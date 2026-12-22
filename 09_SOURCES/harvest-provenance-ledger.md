@@ -20907,3 +20907,7 @@ Every entry in this ledger must capture:
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `74d0ec43` | Multi-dimensional audit evidence | 2026-12-21T23:45:05.498Z |
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `05876977` | Multi-dimensional audit evidence | 2026-12-21T23:57:57.687Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `1f340674` | Multi-dimensional audit evidence | 2026-12-21T23:58:10.149Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `5d6862bc` | Multi-dimensional audit evidence | 2026-12-22T00:11:34.537Z |
+| `learn-github-nitrojs-nitro` | `https://github.com/unjs/nitro` | `1496fcbd` | Multi-dimensional audit evidence | 2026-12-22T00:11:38.810Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `d51bd46b` | Multi-dimensional audit evidence | 2026-12-22T00:11:44.858Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `a2c6cb2d` | Multi-dimensional audit evidence | 2026-12-22T00:11:48.569Z |

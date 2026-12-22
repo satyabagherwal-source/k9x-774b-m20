@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:58:10.157Z",
-  "total_cycles_completed": 19599,
-  "total_learnings_persisted": 19599,
-  "total_rules_promoted": 16608,
+  "last_updated": "2026-12-22T00:11:48.576Z",
+  "total_cycles_completed": 19603,
+  "total_learnings_persisted": 19603,
+  "total_rules_promoted": 16612,
   "history": [
-    {
-      "timestamp": "2026-12-21T00:28:29.964Z",
-      "repository": "react/react-native-web",
-      "learningId": "learn-github-react-react-native-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T00:40:46.308Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T00:40:54.022Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T00:53:13.665Z",
-      "repository": "astral-sh/uv",
-      "learningId": "learn-github-astral-sh-uv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T00:53:18.555Z",
       "repository": "Tencent-TDS/KuiklyUI",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-21T23:58:10.157Z",
       "repository": "ShayanAbbas1/dbdelve",
       "learningId": "learn-github-shayanabbas1-dbdelve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:11:34.544Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:11:38.817Z",
+      "repository": "nitrojs/nitro",
+      "learningId": "learn-github-nitrojs-nitro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:11:44.865Z",
+      "repository": "nolabs-ai/nono",
+      "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:11:48.576Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

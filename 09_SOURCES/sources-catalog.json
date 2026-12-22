@@ -2023,10 +2023,10 @@
     "repository": "nitrojs/nitro",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/nitro",
-    "sourceVersion": "666c03f1",
+    "sourceVersion": "1496fcbd",
     "license": "NOASSERTION",
-    "contentHash": "871aaa0fce764c1312812baa3da17876248cf97ad768731e142354669b0b9c3a",
-    "lastHarvestedAt": "2026-12-16T04:04:35.105Z",
+    "contentHash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
+    "lastHarvestedAt": "2026-12-22T00:11:38.810Z",
     "learningId": "learn-github-nitrojs-nitro"
   },
   "unjs-h3": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "8b96bddb",
+    "sourceVersion": "d51bd46b",
     "license": "Apache-2.0",
-    "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
-    "lastHarvestedAt": "2026-12-21T17:33:00.619Z",
+    "contentHash": "1e1b814be441c3becaf63b5ecab48698be3e85d2496881094b300898b627dbb2",
+    "lastHarvestedAt": "2026-12-22T00:11:44.858Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "5a4848be",
+    "sourceVersion": "a2c6cb2d",
     "license": "Apache-2.0",
-    "contentHash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
-    "lastHarvestedAt": "2026-12-20T17:18:43.307Z",
+    "contentHash": "ed86ecbfbdc523a1b5fba041cea89c9d3cf50682b2cc0e4b46646042ae7f0b54",
+    "lastHarvestedAt": "2026-12-22T00:11:48.569Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "251511c3",
+    "sourceVersion": "5d6862bc",
     "license": "Apache-2.0",
-    "contentHash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
-    "lastHarvestedAt": "2026-12-18T15:45:03.228Z",
+    "contentHash": "860fc929d22d471bb4d701118e8a3af6bc6ab62a8b4bd597e8b5a702a476b12b",
+    "lastHarvestedAt": "2026-12-22T00:11:34.537Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {

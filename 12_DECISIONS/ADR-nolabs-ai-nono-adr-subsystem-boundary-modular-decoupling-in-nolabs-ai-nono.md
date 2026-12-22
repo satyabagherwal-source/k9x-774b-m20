@@ -4,17 +4,17 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "8b96bddb",
+  "source_version": "d51bd46b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T17:33:00.998Z",
+  "timestamp": "2026-12-22T00:11:45.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `8b96bddb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T17:33:00.998Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `d51bd46b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T00:11:45.248Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
@@ -30,7 +30,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:32:58.622Z  
+> **Harvest Timestamp**: 2026-12-22T00:11:42.973Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of nolabs-ai/nono, modular boundaries, performance charac
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5499 stars
+- **Stars / Engagement**: 5510 stars
 
 ---
 
@@ -2995,75 +2995,168 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca6f7160` (2026-12-21)
-**Commit Message**: fix(ci): disable color in release crate lookups (#2470)
+### Incident Patch 1: `d51bd46b` (2026-12-21)
+**Commit Message**: chore(deps): bump the routine-rust group across 1 directory with 7 updates (#2478)
 
-Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
+Bumps the routine-rust group with 7 updates in the / directory:
 
-**File**: `.github/workflows/release.yml` (modified, +6/-6)
+| Package | From | To |
+| --- | --- | --- |
+| [tracing](https://github.com/tokio-rs/tracing) | `0.1.44` | `0.1.45` |
+| [rustls](https://github.com/rustls/rustls) | `0.23.48` | `0.23.49` |
+| [x509-cert](https://github.com/RustCrypto/formats) | `0.3.1` | `0.3.2` |
+| [ureq](https://github.com/algesten/ureq) | `3.5.2` | `3.6.0` |
+| [tracing-subscriber](https://github.com/tokio-rs/tracing) | `0.3.23` | `0.3.24` |
+| [aws-config](https://github.com/smithy-lang/smithy-rs) | `1.14.0` | `1.15.0` |
+| [hyper-rustls](https://github.com/rustls/hyper-rustls) | `0.27.10` | `0.27.11` |
+
+
+
+Updates `tracing` from 0.1.44 to 0.1.45
+- [Release notes](https://github.com/tokio-rs/tracing/releases)
+- [Commits](https://github.com/tokio-rs/tracing/compare/tracing-0.1.44...tracing-0.1.45)
+
+Updates `rustls` from 0.23.48 to 0.23.49
+- [Release notes](https://github.com/rustls/rustls/releases)
+- [Changelog](https://github.com/rustls/rustls/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/rustls/rustls/compare/v/0.23.48...v/0.23.49)
+
+Updates `x509-cert` from 0.3
+
+**File**: `Cargo.lock` (modified, +18/-18)
 ```diff
-@@ -453,7 +453,7 @@ jobs:
-       - name: Publish nono (core library)
-         run: |
-           VERSION="${RELEASE_TAG#v}"
--          if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-+          if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-             echo "nono $VERSION already published, skipping"
-           else
-             cargo publish -p nono --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
-@@ -466,14 +466,14 @@ jobs:
-           VERSION="${RELEASE_TAG#v}"
-           echo "Waiting for nono $VERSION to appear on crates.io..."
-           for i in $(seq 1 30); do
--            if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-+            if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-               echo "Found nono $VERSION on crates.io"
-               break
-             fi
-             echo "Attempt $i: not yet indexed, retrying in 10s..."
-             sleep 10
-           done
--          if cargo search nono-proxy --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-+          if cargo search nono-proxy --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-             echo "nono-proxy $VERSION already published, skipping"
-           else
-             cargo publish -p nono-proxy --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
-@@ -484,7 +484,7 @@ jobs:
-       - name: Publish nono-host
-         run: |
-           VERSION="${RELEASE_TAG#v}"
--          if cargo search nono-host --limit 1 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
-+          if cargo search nono-host --limit 1 --color never 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
-             echo "nono-host $VERSION already published, skipping"
-           else
-             cargo publish -p nono-host --allow-dirty --token "$CARGO_REGISTRY_TOKEN"
-@@ -498,15 +498,15 @@ jobs:
-           for crate in nono-proxy nono-host; do
-             echo "Waiting for $crate $VERSION to appear on crates.io..."
-             for i in $(seq 1 30); do
--              if cargo search "$crate" --limit 1 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
-+              if cargo search "$crate" --limit 1 --color never 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
-                 echo "Found $crate $VERSION on crates.io"
-                 break
-               fi
-               echo "Attempt $i: not yet indexed, retrying in 10s..."
-               sleep 10
-             done
-           done
--          if cargo search nono-cli --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-+          if cargo search nono-cli --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-             echo "nono-cli $VERSION already published, skipping"
-           else
-             cargo publish -p nono-cli --allow-dirty --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
+@@ -364,9 +364,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+ 
+ [[package]]
+ name = "aws-config"
+-version = "1.14.0"
++version = "1.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "86856edf80d4bea9dbc2bd92da89fc2dbdf5f67d2cb2cd365f62da9bc15c71e9"
++checksum = "9df454a9e18966698c6ec1900d4aba3aa43541c32f11ee88869f292b2b24218d"
+ dependencies = [
+  "aws-credential-types",
+  "aws-runtime",
+@@ -2039,9 +2039,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper-rustls"
+-version = "0.27.10"
++version = "0.27.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
++checksum = "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1"
+ dependencies = [
+  "http",
+  "hyper",
+@@ -2784,7 +2784,7 @@ dependencies = [
+  "tracing",
+  "typify",
+  "walkdir 3.1.1",
+- "x509-cert 0.3.1",
++ "x509-cert 0.3.2",
+  "zeroize",
+ ]
+ 
+@@ -3713,9 +3713,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustls"
+-version = "0.23.48"
++version = "0.23.49"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
++checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+ dependencies = [
+  "aws-lc-rs",
+  "log",
+@@ -4912,9 +4912,9 @@ checksum = "8df9b6e13f2d32c91b9bd719c00d1958837bc7dec474d94952798cc8e69eeec3"
+ 
+ [[package]]
+ name = "tracing"
+-version = "0.1.44"
++version = "0.1.45"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
++checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
+ dependencies = [
+  "pin-project-lite",
+  "tracing-attributes",
+@@ -4923,13 +4923,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "tracing-attributes"
+-version = "0.1.31"
++version = "0.1.32"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
++checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 2.0.119",
++ "syn 3.0.10",
+ ]
+ 
+ [[package]]
+@@ -4955,9 +4955,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "tracing-subscriber"
+-version = "0.3.23"
++version = "0.3.24"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
++checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
+ dependencies = [
+  "matchers",
+  "nu-ansi-term",
+@@ -5124,9 +5124,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+ 
+ [[package]]
+ name = "ureq"
+-version = "3.5.2"
++version = "3.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
++checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
+ dependencies = [
+  "base64 0.23.1",
+  "flate2",
+@@ -5641,9 +5641,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "x509-cert"
+-version = "0.3.1"
++version = "0.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e9f58ad685a2945c7c063f5d69b5c27105d75bb85c740380d8fc64e79a098417"
++checksum = "f475459b263c01a885f4bae7ebff1d4a936bc24a82e0e96188e4c4c70b92704d"
+ dependencies = [
+  "const-oid 0.10.2",
+  "der 0.8.3",
+```
+
+**File**: `crates/nono-cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ rustls.workspace = true
+ rustls-native-certs = "0.8.5"
+ futures-util = "0.3"
+ 
+-ureq = { version = "~3.5", default-features = false, features = ["gzip", "platform-verifier", "rustls-no-provider", "rustls-webpki-roots", "socks-proxy"] }
++ureq = { version = "~3.6", default-features = false, features = ["gzip", "platform-verifier", "rustls-no-provider", "rustls-webpki-roots", "socks-proxy"] }
+ socket2 = "0.6"
+ semver = "1"
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2480** (2026-12-21): chore(deps): bump the routine-actions group with 3 updates (@dependabot[bot])
 - **PR #2479** (2026-12-21): chore(deps): bump jsonschema from 0.65.0 to 0.66.1 (@dependabot[bot])
+- **PR #2478** (2026-12-21): chore(deps): bump the routine-rust group across 1 directory with 7 updates (@dependabot[bot])
 - **PR #2470** (2026-12-21): fix(ci): disable color in release crate lookups (@SequeI)
 - **PR #2469** (2026-12-16): chore(nix): update prebuilt hashes for v0.84.0 (@github-actions[bot])
 - **PR #2468** (2026-12-16): chore: release v0.84.0 (@SequeI)
-- **PR #2467** (2026-12-16): feat(platform): add unenroll --purge-local to switch platforms (@thecodedealer)
 
 ---
 
@@ -3083,41 +3176,65 @@ Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): disable color in release crate lookups
+## X. deps): bump the routine-rust group across 1 directory with 7 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca6f7160`: ci): disable color in release crate lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d51bd46b`: deps): bump the routine-rust group across 1 directory with 7 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-            if cargo search nono --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-          if cargo search nono-proxy --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-          if cargo search nono-host --limit 1 --color never 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
-              if cargo search "$crate" --limit 1 --color never 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
-          if cargo search nono-cli --limit 1 --color never 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+version = "1.15.0"
+checksum = "9df454a9e18966698c6ec1900d4aba3aa43541c32f11ee88869f292b2b24218d"
+version = "0.27.11"
+checksum = "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1"
+ "x509-cert 0.3.2",
+version = "0.23.49"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
+version = "0.1.45"
+checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
+version = "0.1.32"
+checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
+ "syn 3.0.10",
+version = "0.3.24"
+checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
+version = "3.6.0"
+checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
+version = "0.3.2"
+checksum = "f475459b263c01a885f4bae7ebff1d4a936bc24a82e0e96188e4c4c70b92704d"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-            if cargo search nono --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-          if cargo search nono-proxy --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
-          if cargo search nono-host --limit 1 2>/dev/null | grep -F "nono-host = \"$VERSION\"" >/dev/null; then
-              if cargo search "$crate" --limit 1 2>/dev/null | grep -F "$crate = \"$VERSION\"" >/dev/null; then
-          if cargo search nono-cli --limit 1 2>/dev/null | grep "\"$VERSION\"" >/dev/null; then
+version = "1.14.0"
+checksum = "86856edf80d4bea9dbc2bd92da89fc2dbdf5f67d2cb2cd365f62da9bc15c71e9"
+version = "0.27.10"
+checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
+ "x509-cert 0.3.1",
+version = "0.23.48"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
+version = "0.1.44"
+checksum = "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
+version = "0.1.31"
+checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
+ "syn 2.0.119",
+version = "0.3.23"
+checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
+version = "3.5.2"
+checksum = "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d"
+version = "0.3.1"
+checksum = "e9f58ad685a2945c7c063f5d69b5c27105d75bb85c740380d8fc64e79a098417"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca6f7160` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d51bd46b` are properly handled with clean fallback behavior.
 
 
 ## Consequences

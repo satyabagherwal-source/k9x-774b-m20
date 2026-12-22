@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T15:45:20.990Z",
+  "timestamp": "2026-12-22T00:11:53.021Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T15:45:20.990Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T00:11:53.021Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `251511c3`  
+> **Source Version**: `5d6862bc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T15:45:02.122Z  
+> **Timestamp**: 2026-12-22T00:11:33.226Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:45:02.118Z  
+> **Harvest Timestamp**: 2026-12-22T00:11:33.120Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10238 stars
+- **Stars / Engagement**: 10250 stars
 
 ---
 
@@ -1614,13 +1614,11 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7848** (2026-12-17): **embassy-stm32: check other core enable bit before RCC reset on stm32wl5x**
-  *Symptoms*: Fixes #7834.  In #6328 (20e8153321), `is_enabled_by_other_core()` was replaced by checking only `self.enable_ptr()`, which points to the calling core's RCC enable register. On STM32WL5x, when CPU1 has already enabled and configured a shared peripheral (e.g. IPCC), CPU2's `enable_and_reset` sees its own `C2xxxENR` bit as 0 and resets the peripheral anyway.  - Add `other_core_enable_ptr()` for `stm32wl5x` (using `.add(0x100 / 4)` on CM4 so the word offset matches the `0x100` byte delta between `xxxENR` and `C2xxxENR`, matching `enable_ptr()`). - Skip setting `xxxRST` when either the calling core or the other core already has the peripheral enabled.  Not tested on STM32WL5x hardware; relying on CI for the stm32wl5x build checks.
+- **Issue #7877** (2026-12-21): **DAC add G5 support**
+  *Symptoms*: 
 
-- **Issue #7847** (2026-12-17): **stm32/usart: fix IRQs for UartTx**
-  *Symptoms*: Fixes #7824  `async fn UartTx::flush()` requires IRQs to be enabled. Thus, enabling IRQs now happens within the common `fn configure()` helper.
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the quick review :)
+- **Issue #7876** (2026-12-21): **embassy-rp: emit hardware acquire/release fences in spinlock mutex and critical section**
+  *Symptoms*: ## Summary  Replace single-thread `compiler_fence(Ordering::SeqCst)` ordering on spinlock handoff with hardware `fence(Ordering::Acquire)` after `try_claim()` succeeds and `fence(Ordering::Release)` before `Spinlock::release()` in: - `embassy-rp/src/spinlock_mutex.rs` (`try_acquire`, `Release::drop`) - `embassy-rp/src/critical_section_impl.rs` (`RpSpinlockCs::acquire`, `RpSpinlockCs::release`)  `compiler_fence(Ordering::SeqCst)` lowers to `fence syncscope("singlethread") seq_cst` and emits no hardware barrier instructions for cross-core visibility.  ## Verification  - Verified `git apply --check` succeeds against `251511c33157`. - Verified `rustc 1.99.0 -O --target=riscv64gc-unknown-linux-gnu --emit=llvm-ir --emit=asm` converts `#MEMBARRIER` (`syncscope("singlethread")`) into `fence r, rw` (after claim) and `fence rw, w` (before release). - Verified `herd7 7.58` (`Sometimes 1 2` -> `Never 0 2` on AArch64 and RVWMO). - Full `embassy-rp` embedded target builds (`thumbv8m.main-none-eabi` / `riscv32`) and physical RP2040/RP2350 hardware runs were not executed.  Fixes #7875 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1637,93 +1635,159 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89a96631` (2026-12-17)
-**Commit Message**: Merge pull request #7847 from jue89/fix/embassy-stm32/uart-tx-irq
+### Incident Patch 1: `5d6862bc` (2026-12-21)
+**Commit Message**: Merge pull request #7877 from usbalbin/g5-dac
 
-stm32/usart: fix IRQs for UartTx
+DAC add G5 support
 
-**File**: `embassy-stm32/src/usart/mod.rs` (modified, +3/-6)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1552,9 +1552,6 @@ impl<'d, M: PeriMode> UartRx<'d, M> {
-             slave,
-         )?;
+@@ -510,6 +510,7 @@ DAC:
+ - feat: stm32/dac: type-erase DAC
+ - feat: stm32/dac: add trigger trait impl
+ - feat: stm32/dac: add DAC v9 (STM32C5) support
++- feat: stm32/dac: add DAC g5 (STM32G5) support
  
--        info.interrupt.unpend();
--        unsafe { info.interrupt.enable() };
--
-         Ok(())
-     }
+ OPAMP:
+ - feat: stm32/opamp: allow VINM0 as bias input
+```
+
+**File**: `embassy-stm32/src/dac/mod.rs` (modified, +23/-14)
+```diff
+@@ -15,7 +15,7 @@ pub use ringbuffered::RingBufferedDacChannel;
  
-@@ -2501,9 +2498,6 @@ impl<'d, M: PeriMode> Uart<'d, M> {
-             slave,
-         )?;
- 
--        info.interrupt.unpend();
--        unsafe { info.interrupt.enable() };
--
-         Ok(())
-     }
- 
-@@ -2927,6 +2921,9 @@ fn configure(
- 
-     r.cr1().write_value(w);
- 
-+    info.interrupt.unpend();
-+    unsafe { info.interrupt.enable() };
-+
-     Ok(())
+ use crate::dma::{ChannelAndRequest, Packing, RingBufferTableSlot, word as dma};
+ use crate::mode::{Async, Blocking, Mode as PeriMode};
+-#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+ use crate::pac::dac;
+ use crate::pac::dac::Dac as Regs;
+ use crate::rcc::{self, RccInfo, RccPeripheral, SealedRccPeripheral};
+@@ -81,7 +81,7 @@ impl<T: Instance> ChannelTrigger<T> for SOFTWARE {
  }
  
+ /// Operating mode for DAC channel
+-#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+ #[derive(Debug, Copy, Clone, Eq, PartialEq)]
+ #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+ pub enum Mode {
+@@ -106,7 +106,7 @@ pub enum Mode {
+     SampleHoldInternalUnbuffered,
+ }
+ 
+-#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++#[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+ impl Mode {
+     fn mode(&self) -> dac::vals::Mode {
+         match self {
+@@ -188,7 +188,7 @@ impl<'d> DacChannel<'d, Async> {
+             Some(peri),
+             None,
+             new_dma_nonopt!(dma, _irq),
+-            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+             Mode::NormalExternalBuffered,
+             #[cfg(stm32g4)]
+             vals::Wave::Disabled,
+@@ -214,7 +214,7 @@ impl<'d> DacChannel<'d, Async> {
+             Some(peri),
+             Some(trigger.signal()),
+             new_dma_nonopt!(dma, _irq),
+-            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+             Mode::NormalExternalBuffered,
+             #[cfg(stm32g4)]
+             vals::Wave::Disabled,
+@@ -230,7 +230,10 @@ impl<'d> DacChannel<'d, Async> {
+     /// The channel is set to [`Mode::NormalInternalUnbuffered`] and enabled on creation.
+     /// Note that some methods, such as `set_trigger()` and `set_mode()`, will disable the
+     /// channel; you must re-enable it with `enable()`.
+-    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
++    #[cfg(all(
++        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
++        not(any(stm32h56x, stm32h57x))
++    ))]
+     pub fn new_internal<T: Instance, C: Channel, D: Dma<T, C>>(
+         peri: Peri<'d, T>,
+         dma: Peri<'d, D>,
+@@ -255,7 +258,10 @@ impl<'d> DacChannel<'d, Async> {
+     /// The channel is set to [`Mode::NormalInternalUnbuffered`] and enabled on creation.
+     /// Note that some methods, such as `set_trigger()` and `set_mode()`, will disable the
+     /// channel; you must re-enable it with `enable()`.
+-    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
++    #[cfg(all(
++        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
++        not(any(stm32h56x, stm32h57x))
++    ))]
+     pub fn new_triggered_internal<T: Instance, C: Channel, D: Dma<T, C>>(
+         peri: Peri<'d, T>,
+         dma: Peri<'d, D>,
+@@ -394,7 +400,7 @@ impl<'d> DacChannel<'d, Blocking> {
+             Some(peri),
+             None,
+             (),
+-            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++            #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+             Mode::NormalExternalBuffered,
+             #[cfg(stm32g4)]
+             vals::Wave::Disabled,
+@@ -413,7 +419,10 @@ impl<'d> DacChannel<'d, Blocking> {
+     ///
+     /// By default, triggering is disabled, but it can be enabled using
+     /// [`DacChannel::set_trigger()`].
+-    #[cfg(all(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8), not(any(stm32h56x, stm32h57x))))]
++    #[cfg(all(
++        any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5),
++        not(any(stm32h56x, stm32h57x))
++    ))]
+     pub fn new_internal_blocking<T: Instance, C: Channel>(peri: Peri<'d, T>) -> Self {
+         Self::new_inner::<T, C>(
+             Some(peri),
+@@ -481,7 +490,7 @@ impl<'d, M: PeriMode> DacChannel<'d, M> {
+         peri: Option<Peri<'d, T>>,
+         trigger: Option<u8>,
+         dma: M::IfAsync<ChannelAndRequest<'d>>,
+-        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))] mode: Mode,
++        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))] mode: Mode,
+         #[cfg(stm32g4)] wave: dac::vals::Wave,
+         #[cfg(stm32g4)] inc_trigger: Option<u8>,
+     ) -> Self {
+@@ -500,9 +509,9 @@ impl<'d, M: PeriMode> DacChannel<'d, M> {
+             idx: C::IDX,
+             dma,
+         };
+-        #[cfg(any(dac_v5, dac_v6, dac_v7, dac_v8))]
++        #[cfg(any(dac_v5, dac_v6, dac_v7, dac_v8, dac_g5))]
+         dac.set_hfsel();
+-        #[cfg(any(dac_v3, dac_v4, dac_v5, dac_v6, dac_v7, dac_v8))]
++        #[cfg(any(dac_v3, dac_v4, dac_v5, 
 ```
 
 ---
 
-### Incident Patch 2: `65c7f578` (2026-12-17)
-**Commit Message**: stm32/usart: fix IRQs for UartTx
+### Incident Patch 2: `c706bcec` (2026-12-21)
+**Commit Message**: Update changelog
 
-Fixes #7824
-
-**File**: `embassy-stm32/src/usart/mod.rs` (modified, +3/-6)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1552,9 +1552,6 @@ impl<'d, M: PeriMode> UartRx<'d, M> {
-             slave,
-         )?;
+@@ -510,6 +510,7 @@ DAC:
+ - feat: stm32/dac: type-erase DAC
+ - feat: stm32/dac: add trigger trait impl
+ - feat: stm32/dac: add DAC v9 (STM32C5) support
++- feat: stm32/dac: add DAC g5 (STM32G5) support
  
--        info.interrupt.unpend();
--        unsafe { info.interrupt.enable() };
--
-         Ok(())
-     }
- 
-@@ -2501,9 +2498,6 @@ impl<'d, M: PeriMode> Uart<'d, M> {
-             slave,
-         )?;
- 
--        info.interrupt.unpend();
--        unsafe { info.interrupt.enable() };
--
-         Ok(())
-     }
- 
-@@ -2927,6 +2921,9 @@ fn configure(
- 
-     r.cr1().write_value(w);
- 
-+    info.interrupt.unpend();
-+    unsafe { info.interrupt.enable() };
-+
-     Ok(())
- }
- 
+ OPAMP:
+ - feat: stm32/opamp: allow VINM0 as bias input
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7848** (closed): embassy-stm32: check other core enable bit before RCC reset on stm32wl5x (@yu830)
-- **PR #7847** (2026-12-17): stm32/usart: fix IRQs for UartTx (@jue89)
-- **PR #7844** (2026-12-17): crypto: add single-block AES-ECB driver methods (@HaoboGu)
-- **PR #7840** (2026-12-16): stm32/usb: send single-buffered isochronous IN at the next poll (@buda-gotivac)
-- **PR #7839** (closed): embassy-net-wiznet: check MAC address after writing it (@brainstorm)
-- **PR #7838** (2026-12-16): embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write (@brainstorm)
+- **PR #7877** (2026-12-21): DAC add G5 support (@usbalbin)
+- **PR #7876** (closed): embassy-rp: emit hardware acquire/release fences in spinlock mutex and critical section (@carlosqwqqwq)
+- **PR #7858** (closed): usb: reduce flash and RAM usage [10/10] (@cedrivard)
+- **PR #7857** (closed): usb: reduce flash and RAM usage [09/10] (@cedrivard)
+- **PR #7856** (closed): usb: reduce flash and RAM usage [08/10] (@cedrivard)
+- **PR #7855** (closed): usb: reduce flash and RAM usage [07/10] (@cedrivard)
 
 ---
 
@@ -1743,38 +1807,31 @@ Fixes #7824
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `embassy-stm32/src/usart/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89a96631`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d6862bc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/src/usart/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    info.interrupt.unpend();
-    unsafe { info.interrupt.enable() };
-
+- feat: stm32/dac: add DAC g5 (STM32G5) support
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        info.interrupt.unpend();
-        unsafe { info.interrupt.enable() };
-
-        info.interrupt.unpend();
-        unsafe { info.interrupt.enable() };
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89a96631` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d6862bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

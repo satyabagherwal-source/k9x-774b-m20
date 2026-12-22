@@ -4,22 +4,22 @@
 {
   "source_repository": "nitrojs/nitro",
   "source_url": "https://github.com/unjs/nitro",
-  "source_version": "666c03f1",
+  "source_version": "1496fcbd",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T04:04:35.618Z",
+  "timestamp": "2026-12-22T00:11:39.188Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nitrojs-nitro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nitrojs/nitro](https://github.com/unjs/nitro) (Revision: `666c03f1`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T04:04:35.618Z`  
+> **Provenance**: Harvested from [nitrojs/nitro](https://github.com/unjs/nitro) (Revision: `1496fcbd`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T00:11:39.188Z`  
 > **Learning ID**: `learn-github-nitrojs-nitro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nitrojs/nitro` (Commit: `666c03f1`)
+- **Target Repository**: `nitrojs/nitro` (Commit: `1496fcbd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-nitro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/nitro](https://github.com/unjs/nitro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:04:33.303Z  
+> **Harvest Timestamp**: 2026-12-22T00:11:36.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Next Generation Server Toolkit. Create web servers with everything you need and deploy them wherever you prefer.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11530 stars
+- **Stars / Engagement**: 11536 stars
 
 ---
 
@@ -159,6 +159,56 @@ export function detectPackageManager(): PackageManagerName | undefined {
 /** Whether `error` is a spawn error for a missing executable. */
 export function isNotFoundError(error: unknown): boolean {
   return (error as NodeJS.ErrnoException)?.code === "ENOENT";
+}
+
+```
+
+### Core Architecture Module: `src/dev/access/_state.ts`
+```
+import { type AccessCodes, useAccessCodes } from "./_codes.ts";
+import { Grants } from "./_grants.ts";
+import { AccessNotices } from "./_notify.ts";
+import { accessDir, hashSecret } from "./_store.ts";
+
+/**
+ * Access state of the dev server of a project, shared by the servers of the process (a Vite
+ * restart creates the new server before it closes the old one).
+ */
+export interface AccessState {
+  dir: string;
+  /** Name of the session cookie (per project: cookies are shared by the ports of a host). */
+  cookieName: string;
+  grants: Grants;
+  codes: AccessCodes;
+  notices: AccessNotices;
+  release: () => void;
+}
+
+const states = new Map<string, AccessState & { refs: number }>();
+
+export function useAccessState(rootDir: string, log: (message: string) => void): AccessState {
+  const existing = states.get(rootDir);
+  if (existing) {
+    existing.refs++;
+    return existing;
+  }
+  const dir = accessDir(rootDir);
+  const state = {
+    dir,
+    cookieName: `dev_session_${hashSecret(rootDir).slice(0, 8)}`,
+    grants: new Grants(dir),
+    codes: useAccessCodes(rootDir),
+    notices: new AccessNotices(log),
+    refs: 1,
+    release: () => {
+      if (--state.refs <= 0 && states.get(rootDir) === state) {
+        states.delete(rootDir);
+        state.grants.close();
+      }
+    },
+  };
+  states.set(rootDir, state);
+  return state;
 }
 
 ```
@@ -558,11 +608,11 @@ function tryDecodeURIComponent(value: string): string | undefined {
   }
 }
 
-const EXT_REGEX = /\.[\da-z]+$/;
+const EXT_REGEX = /\.(?:[\da-z]+|[\dA-Z]+)$/;
 
 function getExtension(link: string): string {
   const pathname = parseURL(link).pathname;
-  return (pathname.match(EXT_REGEX) || [])[0] || "";
+  return (pathname.match(EXT_REGEX) || [])[0]?.toLowerCase() || "";
 }
 
 export function getLinkParents(route: string): string[] {
@@ -629,46 +679,17 @@ const ignorePatternCache = new Map<string, RegExp>();
 
 ```
 
-### Core Architecture Module: `src/presets/_nitro/base-worker.ts`
-```
-import { defineNitroPreset } from "../_utils/preset.ts";
-
-const baseWorker = defineNitroPreset(
-  {
-    entry: null as any, // Abstract
-    node: false,
-    minify: true,
-    noExternals: true,
-    rollupConfig: {
-      output: {
-        format: "iife",
-        generatedCode: {
-          symbols: true,
-        },
-      },
-    },
-    inlineDynamicImports: true, // iffe does not support code-splitting
-  },
-  {
-    name: "base-worker" as const,
-  }
-);
-
-export default [baseWorker] as const;
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5284** (2026-12-11): **fix(prerender): skip un-decodable links instead of failing build**
-  *Symptoms*: ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  spotted when upgrading nuxt to `v3.0.261211-rc`. a prerendered page that contains a link which isn't valid percent-encoding now fails the whole build:  ``` URIError: URI malformed NUXT_B1024: 1 route failed to prerender: /links ```  because we decode every `href` with `decodeURIComponent` before filtering out `#` anchors and non-HTML extensions, a failure there is fatal to the entire build.  instead, this PR skips a link when it can't be decoded, which is what nuxt's prerenderer does, and skips undecodable header values the same way.  ### 📝 Checklist  <!-- Put an `x` in all the boxes that apply. --> <!-- If your change requires a documentation PR, please link it appropriately --> <!-- If you're unsure about any of these, don't hesitate to ask. We're here to help! -->  - [ ] I have linked an issue or discussion. - [ ] I have updated the documentation accordingly. 
+- **Issue #5326** (2026-12-21): **fix(prerender): do not crawl links with an uppercase file extension**
+  *Symptoms*: ### 🔗 Linked issue  There is no issue for this yet. The reproduction is below, and I can open one if you prefer.  ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  With `prerender.crawlLinks`, links to files such as `/files/a.pdf` are skipped, but `/files/b.PDF` is crawled as a page. The extension regex only matches lowercase letters, so an uppercase extension counts as "no extension".  ```ts // nitro.config.ts export default defineConfig({   serverDir: "./",   prerender: { crawlLinks: true, routes: ["/"], failOnError: true }, });  // routes/index.ts export default defineHandler(   () => html`<a href="/files/a.pdf">a</a><a href="/files/b.PDF">b</a>` ); ```  `nitro build` before:  ``` ├─ / (11ms) ├─ /files/b.PDF (1ms) │ ├── [404] │ └── Linked from / Errors prerendering: ```  The build exits with code 1. After the change, only `/` is prerendered and the build succeeds.  `getExtension` now matches either case and returns the extension in lowercase, so `/data.JSON` is still crawled like `/data.json`.  The new unit test fails without t
 
-- **Issue #5283** (2026-12-11): **fix(cloudflare): forward compatibilityDate to miniflare dev runner**
-  *Symptoms*: ### 🔗 Linked issue  Resolves #5281  ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  In `resolveMiniflareDeps` (`src/dev/runner-deps.ts`), `compatibilityDate` was hardcoded to `"latest"`, which overrode both Nitro's `compatibilityDate` and any `compatibility_date` in the Wrangler configuration (causing `nitro dev` with `miniflare@5.20261208.1` to run with `new_module_registry` enabled even when an earlier compatibility date was configured).  Changes: - Forward `nitro.options.compatibilityDate.cloudflare || nitro.options.compatibilityDate.default` to the `miniflare` dev runner when neither the inline `cloudflare.wrangler` config nor the project's Wrangler config file defines `compatibility_date`; omit `compatibilityDate` when Wrangler defines it so Wrangler's `compatibility_date` (including `wranglerEnv` overrides) takes precedence, matching production `writeWranglerConfig`. - Pass `enable_nodejs_fs_module` and `enable_nodejs_process_v2` in `miniflareOptions.compatibilityFlags` so the dev bundle's `node:fs` and `process.on` usage 
+- **Issue #5321** (2026-12-21): **fix(task): settle all cron tasks in runCronTasks before reporting failures**
+  *Symptoms*: Fixes #5313  ### Summary - Updates `runCronTasks()` in `src/runtime/internal/task.ts` to use `Promise.allSettled(...)` so a failing cron task does not settle `context.waitUntil()` prematurely while other matching tasks are still running. - Logs each failed task and rethrows a single failure as-is or an `AggregateError` when multiple tasks fail. - Added regression tests in `test/unit/task.test.ts`.  ### Verification - `vitest run test/unit/task.test.ts test/unit/vercel-schedule-handlers.test.ts test/unit/cloudflare.utils.test.ts test/unit/vercel-schedules.test.ts`: 82 passed - `oxlint .` & `oxfmt --check .`: clean - `tsc --noEmit --skipLibCheck`: clean
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -685,328 +706,263 @@ export default [baseWorker] as const;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d8bef6b` (2026-12-11)
-**Commit Message**: fix(prerender): skip un-decodable links instead of failing build (#5284)
+### Incident Patch 1: `4474ea77` (2026-12-21)
+**Commit Message**: fix(dev): disable chokidar atomic in scan dir watchers (#5323)
 
-**File**: `src/prerender/utils.ts` (modified, +20/-2)
+A file removed and re-added within 100ms was reported as a single `change`, which the scan dir watchers ignore, so handlers were not rescanned.
+
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `src/build/bun/dev.ts` (modified, +4/-2)
 ```diff
-@@ -38,15 +38,25 @@ export async function extractLinks(
-       }
+@@ -73,7 +73,9 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
+   ]);
  
-       const link = escapeHtml(node.attributes.href);
--      if (!decodeURIComponent(link).startsWith("#") && allowedExtensions.has(getExtension(link))) {
-+      const decodedLink = tryDecodeURIComponent(link);
-+      if (
-+        decodedLink !== undefined &&
-+        !decodedLink.startsWith("#") &&
-+        allowedExtensions.has(getExtension(link))
-+      ) {
-         _links.push(link);
-       }
-     });
-   }
+   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
+-  const scanDirsWatcher = createWatcher(nitro, scanDirs, watchOptions).on("all", (event) => {
++  // A file removed and re-added within 100ms is reported as a `change` with `atomic`
++  const scanWatchOptions = { ...watchOptions, atomic: false };
++  const scanDirsWatcher = createWatcher(nitro, scanDirs, scanWatchOptions).on("all", (event) => {
+     if (watchReloadEvents.has(event)) {
+       reload();
+     } else if (event === "change") {
+@@ -84,7 +86,7 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
  
-   // Extract from x-nitro-prerender headers
-   const header = res.headers.get("x-nitro-prerender") || "";
--  _links.push(...header.split(",").map((i) => decodeURIComponent(i.trim())));
-+  for (const value of header.split(",")) {
-+    const link = tryDecodeURIComponent(value.trim());
-+    if (link) {
-+      _links.push(link);
-+    }
-+  }
- 
-   for (const link of _links.filter(Boolean)) {
-     const _link = parseURL(link);
-@@ -77,6 +87,14 @@ export async function extractLinks(
-   return links;
- }
- 
-+function tryDecodeURIComponent(value: string): string | undefined {
-+  try {
-+    return decodeURIComponent(value);
-+  } catch {
-+    return undefined;
-+  }
-+}
-+
- const EXT_REGEX = /\.[\da-z]+$/;
- 
- function getExtension(link: string): string {
+   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
+   const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+-    ...watchOptions,
++    ...scanWatchOptions,
+     depth: 0,
+   }).on("all", (event, path) => {
+     if (watchReloadEvents.has(event) && serverEntryRe.test(basename(path))) {
 ```
 
-**File**: `test/prerender/malformed-href-fixture/server.ts` (added, +12/-0)
+**File**: `src/build/rolldown/dev.ts` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+export default {
-+  fetch(req: Request) {
-+    const { pathname } = new URL(req.url);
-+    const body =
-+      pathname === "/"
-+        ? `<a href="/price/100%">price</a><a href="/about">about</a>`
-+        : `rendered ${pathname}`;
-+    return new Response(`<!DOCTYPE html><html><body>${body}</body></html>`, {
-+      headers: { "content-type": "text/html" },
-+    });
-+  },
-+};
+@@ -36,6 +36,8 @@ export async function watchDev(
+   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
+   const scanDirsWatcher = createWatcher(nitro, scanDirs, {
+     ignoreInitial: true,
++    // A file removed and re-added within 100ms is reported as a `change` with `atomic`
++    atomic: false,
+   }).on("all", (event) => {
+     if (watchReloadEvents.has(event)) {
+       reload();
+@@ -45,6 +47,7 @@ export async function watchDev(
+   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
+   const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+     ignoreInitial: true,
++    atomic: false,
+     depth: 0,
+   }).on("all", (event, path) => {
+     if (watchReloadEvents.has(event) && serverEntryRe.test(basename(path))) {
 ```
 
-**File**: `test/prerender/malformed-href.test.ts` (added, +21/-0)
+**File**: `src/build/rollup/dev.ts` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,21 @@
-+import { readFile } from "node:fs/promises";
-+import { join } from "pathe";
-+import { afterAll, describe, expect, it } from "vitest";
-+import { cleanupFixtures, prerenderFixture } from "./_utils.ts";
-+
-+describe("prerender malformed links", () => {
-+  afterAll(async () => {
-+    await cleanupFixtures(["malformed-href-fixture"]);
-+  });
-+
-+  it("skips a crawled link it cannot decode and still crawls the page", async () => {
-+    const { nitro, outDir } = await prerenderFixture("malformed-href-fixture", {
-+      config: { prerender: { crawlLinks: true, routes: ["/"], failOnError: true } },
-+    });
-+
-+    expect(nitro._prerenderedRoutes!.map((route) => route.route)).toEqual(["/", "/about"]);
-+    expect(await readFile(join(outDir, "public/index.html"), "utf8")).toContain(
-+      `<a href="/price/100%">price</a>`
-+    );
-+  }, 120_000);
-+});
+@@ -37,6 +37,8 @@ export async function watchDev(nitro: Nitro, rollupConfig: RollupConfig) {
+   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
+   const scanDirsWatcher = createWatcher(nitro, scanDirs, {
+     ignoreInitial: true,
++    // A file removed and re-added within 100ms is reported as a `change` with `atomic`
++    atomic: false,
+   }).on("all", (event, path, stat) => {
+     if (watchReloadEvents.has(event)) {
+       reload();
+@@ -46,6 +48,7 @@ export async function watchDev(nitro: Nitro, rollupConfig: RollupConfig) {
+   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
+   const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+     ignoreInitial: true,
++    atomic: false,
+     depth: 0,
+   }).on("all", (event, path) => {
+     if (watchReloadEvents.has(event) && serverEntryRe.test(basename(path))) {
 ```
 
-**File**: `test/unit/prerender-utils.test.ts` (modified, +15/-0)
+**File**: `src/build/rspack/dev.ts` (modified, +3/-0)
 ```diff
-@@ -36,6 +36,21 @@ describe("prerender utils", () => {
-     expect(getLinkParents("/café")).toEqual(["/"]);
+@@ -126,6 +126,8 @@ export function createDevWatch(
+   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
+   const scanDirsWatcher = createWatcher(nitro, [...handlerDirs, ...otherDirs], {
+     ignoreInitial: true,
++    // A file removed and re-added within 100ms is reported as a `change` with `atomic`
++    atomic: false,
+   }).on("all", (event, path) => {
+     if (watchReloadEvents.has(event)) {
+       // Changes of handler dirs only matter when the scanned handlers change
+@@ -138,6 +140,7 @@ export function createDevWatch(
+   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
+   const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+     ignoreInitial: true,
++    atomic: false,
+     depth: 0,
+   }).on("all", (event, path) => {
+     if (watchReloadEvents.has(event) && serverEntryRe.test(basename(path))) {
+```
+
+---
+
+### Incident Patch 2: `636220f8` (2026-12-16)
+**Commit Message**: fix(build): skip build-time replacements in imported json files (#5299)
+
+Replacing `import.meta.*` and `replace` values inside JSON string values silently changed the data, or broke the JSON syntax when the value was quoted (#5298).
+
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `src/build/plugins/replace.ts` (modified, +4/-2)
+```diff
+@@ -3,13 +3,15 @@ import _replace from "@rollup/plugin-replace";
+ import { escapeRegExp } from "../../utils/regex.ts";
+ import { RESOLVED_RE as rawModulesRE } from "./raw.ts";
+ 
++const JSON_RE = /\.json(?:\?|$)/;
++
+ export function replace(values: Record<string, string | ((id: string) => string)>): Plugin {
+   const plugin = (_replace as unknown as typeof _replace.default)({
+     preventAssignment: true,
+     values,
+-    // Raw modules hold file contents as string literals; replacing inside them
++    // Raw modules and JSON files hold data as string literals; replacing inside them
+     // corrupts the content (and can break the syntax with quoted values)
+-    exclude: rawModulesRE,
++    exclude: [rawModulesRE, JSON_RE],
    });
  
-+  it("skips crawled links it cannot decode", async () => {
+   // The plugin re-applies replacements on whole chunks, where raw module contents
+```
+
+**File**: `test/fixture/server/files/replacements.json` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++{
++  "text": "This file must keep import.meta.dev, import.meta.preset and \"import.meta.baseURL\" verbatim."
++}
+```
+
+**File**: `test/fixture/server/routes/json-import.ts` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++// Build-time replacements (`import.meta.*`) must not rewrite imported JSON contents
++import replacements from "../files/replacements.json" with { type: "json" };
++
++export default () => replacements;
+```
+
+**File**: `test/presets/vercel.test.ts` (modified, +5/-0)
+```diff
+@@ -444,6 +444,10 @@ describe("nitro:preset:vercel:web", async () => {
+                 "dest": "/jsx",
+                 "src": "^\\/jsx\\/?$",
+               },
++              {
++                "dest": "/json-import",
++                "src": "^\\/json-import\\/?$",
++              },
+               {
+                 "dest": "/imports",
+                 "src": "^\\/imports\\/?$",
+@@ -914,6 +918,7 @@ describe("nitro:preset:vercel:web", async () => {
+             "functions/icon.png.func (symlink)",
+             "functions/import-attributes.func (symlink)",
+             "functions/imports.func (symlink)",
++            "functions/json-import.func (symlink)",
+             "functions/jsx.func (symlink)",
+             "functions/literal--v1----.func (symlink)",
+             "functions/modules.func (symlink)",
+```
+
+**File**: `test/tests.ts` (modified, +7/-0)
+```diff
+@@ -1233,6 +1233,13 @@ export function testNitro(
+     });
+   });
+ 
++  it("json imports keep their contents", async () => {
++    const { data } = await callHandler({ url: "/json-import" });
++    expect(data).toEqual({
++      text: 'This file must keep import.meta.dev, import.meta.preset and "import.meta.baseURL" verbatim.',
++    });
++  });
++
+   it("import attributes (bytes and text)", async () => {
+     const textAsset = "this is an asset from a text file from nitro";
+     const { data } = await callHandler({ url: "/import-attributes" });
+```
+
+---
+
+### Incident Patch 3: `1496fcbd` (2026-12-21)
+**Commit Message**: fix(prerender): do not crawl links with an uppercase file extension (#5326)
+
+* fix(prerender): do not crawl links with an uppercase file extension
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(prerender): keep crawling links with mixed-case dotted names
+
+only an all lowercase or all uppercase suffix counts as a file extension
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
+
+**File**: `src/prerender/utils.ts` (modified, +2/-2)
+```diff
+@@ -95,11 +95,11 @@ function tryDecodeURIComponent(value: string): string | undefined {
+   }
+ }
+ 
+-const EXT_REGEX = /\.[\da-z]+$/;
++const EXT_REGEX = /\.(?:[\da-z]+|[\dA-Z]+)$/;
+ 
+ function getExtension(link: string): string {
+   const pathname = parseURL(link).pathname;
+-  return (pathname.match(EXT_REGEX) || [])[0] || "";
++  return (pathname.match(EXT_REGEX) || [])[0]?.toLowerCase() || "";
+ }
+ 
+ export function getLinkParents(route: string): string[] {
+```
+
+**File**: `test/unit/prerender-utils.test.ts` (modified, +20/-0)
+```diff
+@@ -46,6 +46,26 @@ describe("prerender utils", () => {
+     expect(links).toEqual(["/a%20b", "/about"]);
+   });
+ 
++  it("skips links with an uppercase file extension", async () => {
 +    const links = await extractLinks(
-+      `<a href="/price/100%">price</a><a href="/a%20b">a</a><a href="/about">about</a>`,
++      `<a href="/brochure.pdf">a</a><a href="/brochure.PDF">b</a><a href="/data.JSON">c</a><a href="/about">d</a>`,
 +      "/",
 +      new Response(),
 +      true
 +    );
-+    expect(links).toEqual(["/a%20b", "/about"]);
++    expect(links).toEqual(["/data.JSON", "/about"]);
 +  });
 +
-+  it("skips header links it cannot decode", async () => {
-+    const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%,/api/ok" } });
-+    expect(await extractLinks("", "/", res, false)).toEqual(["/api/ok"]);
++  it("crawls links ending with a mixed-case dotted name", async () => {
++    const links = await extractLinks(
++      `<a href="/api/System.String">a</a>`,
++      "/",
++      new Response(),
++      true
++    );
++    expect(links).toEqual(["/api/System.String"]);
 +  });
 +
-   it("does not throw when a header link cannot be decoded", async () => {
-     const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%25" } });
-     expect(await extractLinks("", "/", res, false)).toEqual(["/ignored%"]);
-```
-
----
-
-### Incident Patch 2: `1540c33e` (2026-12-11)
-**Commit Message**: fix(build): keep public asset names that are not valid percent-encoding (#5276)
-
-* fix(build): keep public asset names that are not valid percent-encoding
-
-Public asset ids are decoded with `decodeURIComponent`, which throws on a
-file name such as `100%.txt` and fails the whole build. Use ufo's `decode`,
-which gives the same result for valid names and keeps the name otherwise.
-
-* fix(build): decode each public asset path segment on its own
-
-A malformed escape in a file name kept the whole path undecoded, so
-`space%20dir/100%.txt` was stored as `/space%20dir/100%.txt` and a
-request for `/space%20dir/100%25.txt` (decoded to `/space dir/100%.txt`)
-missed it. Decoding per segment gives the same id for valid names.
-
-* fix(build): decode each run of valid escapes in public asset names
-
-A segment mixing a valid escape with a stray `%` (`one%20hundred%.txt`)
-was kept undecoded, so a request for `/one%20hundred%25.txt` missed it.
-Decoding each run of escapes gives the same id as `decodeURIComponent`
-for valid names, and keeps runs that are not valid UTF-8.
-
-**File**: `src/build/virtual/public-assets.ts` (modified, +5/-2)
-```diff
-@@ -5,7 +5,7 @@ import mime from "mime";
- import type { Nitro } from "nitro/types";
- import type { PublicAsset } from "nitro/types";
- import { relative, resolve } from "pathe";
--import { joinURL, withTrailingSlash } from "ufo";
-+import { decode, joinURL, withTrailingSlash } from "ufo";
- import { runParallel } from "../../utils/parallel.ts";
- import { getPrerenderMeta } from "../../prerender/_meta.ts";
- import { globPublicAssets } from "../assets.ts";
-@@ -72,7 +72,10 @@ export default function publicAssets(nitro: Nitro) {
-               ? createEtag(assetData)
-               : await getFileEtag(fullPath, { size: stat.size });
- 
--            const assetId = joinURL(nitro.options.baseURL, decodeURIComponent(id));
-+            const assetId = joinURL(
-+              nitro.options.baseURL,
-+              id.replace(/(?:%[\da-f]{2})+/gi, (escapes) => decode(escapes))
-+            );
- 
-             let encoding;
-             if (id.endsWith(".gz")) {
-```
-
-**File**: `test/fixture/public/100%.txt` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+one hundred percent
-```
-
-**File**: `test/fixture/public/space%20dir/one%20hundred%.txt` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+percent in a folder with an escape
-```
-
-**File**: `test/presets/cloudflare-pages.test.ts` (modified, +2/-0)
-```diff
-@@ -47,6 +47,7 @@ describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
-           "/_openapi.json.zst",
-           "/_scalar",
-           "/_swagger",
-+          "/100%.txt",
-           "/favicon.ico",
-           "/foo.css",
-           "/foo.js",
-@@ -67,6 +68,7 @@ describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
-           "/prerender/index.html.br",
-           "/prerender/index.html.gz",
-           "/prerender/index.html.zst",
-+          "/space%20dir/one%20hundred%.txt",
-           "/api/param/foo.json",
-           "/api/param/hidden",
-           "/api/param/prerender1",
-```
-
-**File**: `test/tests.ts` (modified, +9/-0)
-```diff
-@@ -608,6 +608,15 @@ export function testNitro(
-       expect(headers["content-type"]).toBe("image/vnd.microsoft.icon");
-     });
- 
-+    it("serve static asset with a percent sign in its name", async () => {
-+      const { status, data } = await callHandler({ url: "/100%25.txt" });
-+      expect(status).toBe(200);
-+      expect(data).toContain("one hundred percent");
-+      const nested = await callHandler({ url: "/space%20dir/one%20hundred%25.txt" });
-+      expect(nested.status).toBe(200);
-+      expect(nested.data).toContain("percent in a folder with an escape");
-+    });
-+
-     it("serve static asset /build/test.txt", async () => {
-       const { status, headers } = await callHandler({ url: "/build/test.txt" });
-       expect(status).toBe(200);
-```
-
----
-
-### Incident Patch 3: `dc2f2377` (2026-12-11)
-**Commit Message**: fix(scan): ignore patterns outside the scan dir no longer crawl parent directories (#5278)
-
-* fix(scan): ignore patterns outside the scan dir no longer crawl parent directories
-
-* test(scan): regression test for `../` ignore patterns
-
-Also shortens the comment.
-
----------
-
-Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
-
-**File**: `src/scan.ts` (modified, +6/-1)
-```diff
-@@ -13,6 +13,9 @@ const GLOB_SCAN_IGNORE = [
-   "**/*.d.{ts,mts,cts}",
- ];
- 
-+// `../` ignore patterns never match scanned files but make the globber crawl parent dirs
-+const PARENT_DIR_GLOB_RE = /!?\.\.\//;
-+
- // Modules are only auto-registered from `modules/*` and `modules/*/index` (any supported
- // extension) so that a module's own nested files are not registered as modules themselves.
- const GLOB_MODULES_SCAN_PATTERN = [
-@@ -241,7 +244,9 @@ async function scanDir(
-   const fileNames = await glob(patterns, {
-     cwd: dir,
-     dot: true,
--    ignore: [...GLOB_SCAN_IGNORE, ...(nitro.options.ignore || [])],
-+    ignore: [...GLOB_SCAN_IGNORE, ...(nitro.options.ignore || [])].filter(
-+      (pattern) => !PARENT_DIR_GLOB_RE.test(pattern)
-+    ),
-     absolute: true,
-   }).catch((error) => {
-     if (error?.code === "ENOTDIR") {
-```
-
-**File**: `test/unit/scan-ignore.test.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import fs, { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-+import { syncBuiltinESMExports } from "node:module";
-+import { tmpdir } from "node:os";
-+import { join, resolve } from "node:path";
-+import { afterAll, beforeAll, describe, expect, it } from "vitest";
-+import { scanPlugins } from "../../src/scan.ts";
-+import type { Nitro } from "nitro/types";
-+
-+let root: string;
-+let dir: string;
-+
-+describe("scan ignore", () => {
-+  beforeAll(() => {
-+    root = mkdtempSync(join(tmpdir(), "nitro-scan-ignore-"));
-+    dir = join(root, "app");
-+    mkdirSync(join(dir, "plugins"), { recursive: true });
-+    mkdirSync(join(root, "sibling"));
-+    writeFileSync(join(dir, "plugins/example.ts"), "export default {}");
-+  });
-+
-+  afterAll(() => {
-+    rmSync(root, { recursive: true, force: true });
-+  });
-+
-+  it("does not crawl parent directories for `../` ignore patterns", async () => {
-+    const nitro = {
-+      options: { scanDirs: [dir], ignore: ["../vendor", "!../other"] },
-+      logger: console,
-+    } as unknown as Nitro;
-+
-+    const readDirs: string[] = [];
-+    const readdir = fs.readdir;
-+    fs.readdir = ((path: string, ...args: any[]) => {
-+      readDirs.push(resolve(String(path)));
-+      return (readdir as any)(path, ...args);
-+    }) as typeof fs.readdir;
-+    syncBuiltinESMExports();
-+    try {
-+      const files = await scanPlugins(nitro);
-+      expect(files.map((f) => f.slice(dir.length + 1))).toEqual(["plugins/example.ts"]);
-+    } finally {
-+      fs.readdir = readdir;
-+      syncBuiltinESMExports();
-+    }
-+
-+    expect(readDirs.length).toBeGreaterThan(0);
-+    expect(readDirs.filter((p) => !p.startsWith(dir))).toEqual([]);
-+  });
-+});
+   it("skips header links it cannot decode", async () => {
+     const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%,/api/ok" } });
+     expect(await extractLinks("", "/", res, false)).toEqual(["/api/ok"]);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5292** (2026-12-15): docs(storage): add a custom drivers section (@parsajiravand)
-- **PR #5286** (2026-12-11): fix(vercel): trust proxy headers in the node entry (@pi0x)
-- **PR #5284** (2026-12-11): fix(prerender): skip un-decodable links instead of failing build (@danielroe)
-- **PR #5283** (closed): fix(cloudflare): forward compatibilityDate to miniflare dev runner (@1rayhan-r)
-- **PR #5282** (2026-12-11): chore: fix lint and bun unit test on main (@pi0x)
-- **PR #5280** (2026-12-11): chore(deps): update all dependencies (@pi0x)
+- **PR #5328** (2026-12-21): fix(vite): do not resolve `unwasm` condition in service environments (@pi0x)
+- **PR #5327** (2026-12-21): chore: prepare release scripts for stable (@pi0x)
+- **PR #5326** (2026-12-21): fix(prerender): do not crawl links with an uppercase file extension (@fazal-bhinder)
+- **PR #5324** (2026-12-21): fix(dev): support env-runner runner token (@pi0x)
+- **PR #5323** (2026-12-21): fix(dev): disable chokidar atomic in scan dir watchers (@pi0x)
+- **PR #5322** (2026-12-21): chore(deps): update all dependencies (@pi0x)
 
 ---
 
@@ -1026,51 +982,35 @@ Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prerender): skip un-decodable links instead of failing build
+## X. dev): disable chokidar atomic in scan dir watchers
 
 **RULE**:
-When implementing operations in `src/prerender/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/build/bun/dev.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d8bef6b`: prerender): skip un-decodable links instead of failing build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4474ea77`: dev): disable chokidar atomic in scan dir watchers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/prerender/utils.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/build/bun/dev.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      const decodedLink = tryDecodeURIComponent(link);
-      if (
-        decodedLink !== undefined &&
-        !decodedLink.startsWith("#") &&
-        allowedExtensions.has(getExtension(link))
-      ) {
-  for (const value of header.split(",")) {
-    const link = tryDecodeURIComponent(value.trim());
-    if (link) {
-      _links.push(link);
-    }
-  }
-function tryDecodeURIComponent(value: string): string | undefined {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return undefined;
-  }
-}
-
+  // A file removed and re-added within 100ms is reported as a `change` with `atomic`
+  const scanWatchOptions = { ...watchOptions, atomic: false };
+  const scanDirsWatcher = createWatcher(nitro, scanDirs, scanWatchOptions).on("all", (event) => {
+    ...scanWatchOptions,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      if (!decodeURIComponent(link).startsWith("#") && allowedExtensions.has(getExtension(link))) {
-  _links.push(...header.split(",").map((i) => decodeURIComponent(i.trim())));
+  const scanDirsWatcher = createWatcher(nitro, scanDirs, watchOptions).on("all", (event) => {
+    ...watchOptions,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d8bef6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4474ea77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

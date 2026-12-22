@@ -20874,3 +20874,7 @@
 | `CYCLE-20261221-A0GL` | `2026-12-21T23:45:05.493Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15358` | Yes (`06adad9b...`) |
 | `CYCLE-20261221-QKA8` | `2026-12-21T23:57:57.680Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15359` | Yes (`8f844f75...`) |
 | `CYCLE-20261221-QTWF` | `2026-12-21T23:58:10.143Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15360` | Yes (`f0ef15d3...`) |
+| `CYCLE-20261222-82KH` | `2026-12-22T00:11:34.529Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`860fc929...`) |
+| `CYCLE-20261222-85V8` | `2026-12-22T00:11:38.804Z` | `nitrojs/nitro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15361` | Yes (`ed2241ad...`) |
+| `CYCLE-20261222-8AJ7` | `2026-12-22T00:11:44.851Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15362` | Yes (`1e1b814b...`) |
+| `CYCLE-20261222-8DEB` | `2026-12-22T00:11:48.563Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15363` | Yes (`ed86ecbf...`) |

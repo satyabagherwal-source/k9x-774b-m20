@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T23:58:10.161Z",
+  "last_updated": "2026-12-22T00:11:48.580Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3171,14 +3171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrojs-nitro",
-      "content_hash": "871aaa0fce764c1312812baa3da17876248cf97ad768731e142354669b0b9c3a",
-      "verified_at": "2026-12-16T04:04:35.115Z",
+      "content_hash": "ed2241ad93d663278b11a95bc6324ef112c30f68dc22447e74abae5c2f8a4995",
+      "verified_at": "2026-12-22T00:11:38.820Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:04:35.115Z"
+      "last_updated": "2026-12-22T00:11:38.820Z"
     },
     "h3js/h3": {
       "repository": "h3js/h3",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
-      "verified_at": "2026-12-21T17:33:00.628Z",
+      "content_hash": "1e1b814be441c3becaf63b5ecab48698be3e85d2496881094b300898b627dbb2",
+      "verified_at": "2026-12-22T00:11:44.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:33:00.628Z"
+      "last_updated": "2026-12-22T00:11:44.868Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
-      "verified_at": "2026-12-20T17:18:43.316Z",
+      "content_hash": "ed86ecbfbdc523a1b5fba041cea89c9d3cf50682b2cc0e4b46646042ae7f0b54",
+      "verified_at": "2026-12-22T00:11:48.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T17:18:43.316Z"
+      "last_updated": "2026-12-22T00:11:48.579Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
-      "verified_at": "2026-12-18T15:45:03.236Z",
+      "content_hash": "860fc929d22d471bb4d701118e8a3af6bc6ab62a8b4bd597e8b5a702a476b12b",
+      "verified_at": "2026-12-22T00:11:34.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:45:03.236Z"
+      "last_updated": "2026-12-22T00:11:34.547Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",

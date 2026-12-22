@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T23:58:18.594Z",
+  "last_updated": "2026-12-22T00:11:59.025Z",
   "total_records": 4585,
   "domains": {
     "A": {
@@ -11336,8 +11336,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "37c8ae0cdd98467c9c6f9fa5513901fc0fc22b34e34da7e5900830dd46f7995c",
-      "created_at": "2026-12-21T17:33:01.342Z"
+      "content_hash": "87b0a24d9386742ba566def49445d4b1ff359adb4d4e1ee133fa142f41f5be5b",
+      "created_at": "2026-12-22T00:11:45.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -11405,8 +11405,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "2aea2741640cd8bc9f0807b8261df03c0bbec8a0505a7aa82196e47977920244",
-      "created_at": "2026-12-21T17:33:10.934Z"
+      "content_hash": "cdeaa4d1ee381389c2e37a77679e7f2b2129d40ae7fed8a0d159fbe33fec0428",
+      "created_at": "2026-12-22T00:11:59.025Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -12398,8 +12398,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "7afe367031c556190bfb094cdff71ef4d81fc8639a64ab4a2119309e4d327897",
-      "created_at": "2026-12-18T15:45:03.916Z"
+      "content_hash": "56ba1424788b9bb85e851e3280c7dbfe94438bd19bc3cda9f03aaa75741e01db",
+      "created_at": "2026-12-22T00:11:35.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -12443,8 +12443,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "8133db6625526e81626c3526985b3d463b0952a9894b6be1e59f7e8856d1660f",
-      "created_at": "2026-12-18T15:45:21.474Z"
+      "content_hash": "a72c2582c566d334a652f6769895ecebdddb8fad724693294f587422f159ff2c",
+      "created_at": "2026-12-22T00:11:53.577Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -19146,8 +19146,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "631d235defec5f7edfba301d6be47ebe1189f58d1ffc83204a44e18ba7690e52",
-      "created_at": "2026-12-20T17:18:43.999Z"
+      "content_hash": "900c048d3338f7e52d63f65bd8f63102e5a787a28d67a270c9badaf54869410e",
+      "created_at": "2026-12-22T00:11:49.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -30022,8 +30022,8 @@
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "repository": "nitrojs/nitro",
-      "content_hash": "70ba023730da5440bfaadc144ba2054647b5613e7e9b181d67926475f8f3fae9",
-      "created_at": "2026-12-16T04:04:36.036Z"
+      "content_hash": "5e0454bd52d0ba4a19983a897df1487b02dc7b71269c91498621283116d8bb7c",
+      "created_at": "2026-12-22T00:11:39.556Z"
     },
     "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants",
@@ -30031,8 +30031,8 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-learnings-technical-construction-intelligence-unjs-nitro-learnings-co.md",
       "repository": "unjs-nitro-learnings",
-      "content_hash": "b0dff905f1730d0da29c270d54a73574f8e9e1a76d04c41d19977130685c3d79",
-      "created_at": "2026-12-16T04:04:43.959Z"
+      "content_hash": "72189545c3e6b6830e6f0a5eb9951cd2608bd504ef9ff8747ed1e1d5fa8d6332",
+      "created_at": "2026-12-22T00:11:55.381Z"
     },
     "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants",
