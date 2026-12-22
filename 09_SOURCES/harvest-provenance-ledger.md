@@ -20958,3 +20958,8 @@ Every entry in this ledger must capture:
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `cd189527` | Multi-dimensional audit evidence | 2026-12-22T04:21:18.705Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `4d73f9c3` | Multi-dimensional audit evidence | 2026-12-22T04:21:27.335Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `6a43a693` | Multi-dimensional audit evidence | 2026-12-22T04:21:32.075Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-22T04:34:10.644Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `702c9817` | Multi-dimensional audit evidence | 2026-12-22T04:34:13.510Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `4778e5f2` | Multi-dimensional audit evidence | 2026-12-22T04:34:21.019Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `8850e878` | Multi-dimensional audit evidence | 2026-12-22T04:34:23.253Z |
+| `learn-dom-h-58831ad2` | `project://projectdiscovery-nuclei` | `8850e878` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T04:34:58.587Z |

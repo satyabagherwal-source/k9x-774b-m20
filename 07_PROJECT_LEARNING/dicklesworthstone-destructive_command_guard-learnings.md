@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `6fe2e4df`  
+> **Source Version**: `702c9817`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T12:54:36.416Z  
+> **Timestamp**: 2026-12-22T04:34:11.821Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:54:34.893Z  
+> **Harvest Timestamp**: 2026-12-22T04:34:11.816Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6453 stars
+- **Stars / Engagement**: 6455 stars
 
 ---
 
@@ -2512,536 +2512,739 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9264621` (2026-12-19)
-**Commit Message**: fix(normalize): a quoted path with a space in a directory stays one word [skip ci]
+### Incident Patch 1: `ed4b4bd3` (2026-12-22)
+**Commit Message**: fix(core): deny writes into an unknown repository's git dir (#609) [skip ci]
 
-Command-word normalization drops the quotes of a quoted command word.
-For `"/opt/my tools/rm" -r /etc` that turned one shell word into two,
-`/opt/my` and `tools/rm`, so the rm rules saw a command named `/opt/my`
-and reached no verdict. In the POSIX view `"/opt/my tools/rm" -rf /`
-was allowed, and `"/opt/my tools/unlink" /etc/passwd` was allowed in
-the default view.
+`cp x "$(git -C /r rev-parse --git-dir)/config"` was denied as a write to a
+Git config, and the same command with `-C "$REPO"` was allowed. The resolver
+read the query only if every argument was literal, so a variable directory
+made it unknown and the destination went unchecked.
 
-A dequoted command word that is a path with whitespace in a directory
-and a non-empty last component without whitespace now has its spaces
-and tabs escaped, so it stays one word whose program is the last
-component. Every other dequoted word with whitespace keeps the old
-reading: `"rm -rf /"` (no directory before the space) is still read as
-`rm -rf /` and denied, as are `"/usr/bin/rm -rf /"` and any word with a
-newline. PowerShell and Cmd views are unchanged.
+Which directory `-C` names does not matter here: `rev-parse --git-dir` prints
+a git directory for all of them. The resolver now accepts one unknown word
+there: a variable, a command substitution or a leading `~`, quoted or not.
+It covers the same writers, redirects and assigned variables as before.
 
-One relaxation for the second read: a quoted whole command line that
-starts with a directory and ends in a non-empty component, such as
-`"/usr/bin/rm -rf /x"`, is now one program path (which does not exist)
-instead of `rm -rf /x`.
+Every other argument must still be literal. `"$@"`, `$*`, an array, a glob
+and a brace list can be more than one argument and are not accepted.
 
-Tests: tests/repro_path_qualified_rm.rs gets the wh
+A unit test listed the unquoted `git -C $REPO rev-parse --git-dir` among the
+queries that are not recognized. That was the gap, so the row is replaced by
+two that must stay unrecognized: `git $REPO rev-parse` and `git -C $@`.
 
-**File**: `src/normalize.rs` (modified, +36/-1)
+Still allowed: `--show-toplevel`, a path that leaves the git directory again,
+reading from it, and copying out of it.
+
+Checked together with the #605 text change: the l
+
+**File**: `src/packs/core/credential_files/shell/indirection/git_paths.rs` (modified, +171/-29)
 ```diff
-@@ -4573,6 +4573,37 @@ impl NormalizeWrapper {
+@@ -5,7 +5,7 @@
+ //! them. The policy spelling below is a semantic alias, never a claim that the
+ //! query actually printed `.git`.
+ 
+-use super::super::read_word;
++use super::super::{Word, read_word};
+ 
+ const MAX_QUERY_BYTES: usize = 8 * 1024;
+ const MAX_QUERY_WORDS: usize = 64;
+@@ -156,12 +156,32 @@ fn normalized_components(tail: &str) -> Option<Vec<&str>> {
+     Some(components)
+ }
+ 
++/// One argument of a query.
++#[derive(Debug, Clone, PartialEq, Eq)]
++enum Argument {
++    Literal(String),
++    /// One word whose value is only known when the shell runs, such as
++    /// `"$REPO"` or `~/src`.
++    Unknown,
++}
++
++impl Argument {
++    fn literal(&self) -> Option<&str> {
++        match self {
++            Self::Literal(text) => Some(text),
++            Self::Unknown => None,
++        }
++    }
++}
++
+ /// Recognize the complete BODY of `$(...)` or backquotes, never source which
+ /// merely contains a Git command. Multiple outputs, redirections, operators,
+-/// dynamic argv and unbalanced quotes cannot supply a single-path proof.
++/// dynamic argv and unbalanced quotes cannot supply a single-path proof. The
++/// one exception is the operand of `-C`: whichever directory it names, the
++/// query still prints the same kind of path.
+ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
+-    let argv = literal_argv(source)?;
+-    let executable = argv.first()?.rsplit('/').next()?;
++    let argv = query_argv(source)?;
++    let executable = argv.first()?.literal()?.rsplit('/').next()?;
+     if !matches!(executable, "git" | "git.exe") {
+         return None;
+     }
+@@ -170,24 +190,35 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
+     let mut hooks_path = None;
+     let mut git_dir = None;
+     let mut changes_directory = false;
+-    while argv.get(index)?.as_str() != "rev-parse" {
+-        let option = argv.get(index)?.as_str();
++    while argv.get(index)?.literal()? != "rev-parse" {
++        let option = argv.get(index)?.literal()?;
+         match option {
+-            "-C" | "--git-dir" | "--work-tree" => {
+-                let input = argv.get(index + 1)?;
+-                // `git -C ''` explicitly leaves the current directory alone.
+-                if option != "-C" || !input.is_empty() {
+-                    output_inputs.push(input.clone());
++            "-C" => {
++                match argv.get(index + 1)? {
++                    Argument::Literal(input) => {
++                        // `git -C ''` explicitly leaves the current directory alone.
++                        if !input.is_empty() {
++                            output_inputs.push(input.clone());
++                        }
++                        changes_directory |= !unchanged_directory(input);
++                    }
++                    // Like the caller's own directory in a query without -C,
++                    // an unknown directory is no evidence about the shape of
++                    // the output.
++                    Argument::Unknown => changes_directory = true,
+                 }
+-                if option == "-C" {
+-                    changes_directory |= !unchanged_directory(input);
+-                } else if option == "--git-dir" {
+-                    git_dir = Some(input.as_str());
++                index += 2;
++            }
++            "--git-dir" | "--work-tree" => {
++                let input = argv.get(index + 1)?.literal()?;
++                output_inputs.push(input.to_owned());
++                if option == "--git-dir" {
++                    git_dir = Some(input);
+                 }
+                 index += 2;
+             }
+             "-c" => {
+-                let setting = argv.get(index + 1)?;
++                let setting = argv.get(index + 1)?.literal()?;
+                 let (key, value) = setting.split_once('=').unwrap_or((setting, ""));
+                 if key.eq_ignore_ascii_case("core.hooksPath") {
+                     hooks_path = Some(value.to_owned());
+@@ -209,7 +240,8 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
+     let mut path = None;
+     let mut format = PathFormat::Default;
+     while let Some(argument) = argv.get(index) {
+-        match argument.as_str() {
++        let argument = argument.literal()?;
++        match argument {
+             // These options do not print anything, and rev-parse accepts them
+             // before or after the one path query. A format option only affects
+             // later queries; either spelling retains the same path origin.
+@@ -228,14 +260,14 @@ pub(super) fn resolve_query(source: &str) -> Option<GitPath> {
+             }
+             "--git-path" if path.is_none() => {
+                 index += 1;
+-                let operand = argv.get(index)?;
++                let operand = argv.get(index)?.literal()?;
+                 let queried = administered_path(operand)?;
+                 if changes_directory
+                     && !caller_anchored_path(&queried, format, git_dir, hooks_path.as_deref())
+                 {
+ 
+```
+
+**File**: `tests/repro_609_613_indirect_destinations.rs` (modified, +18/-0)
+```diff
+@@ -550,6 +550,17 @@ fn git_admin_queries_and_bound_values_reach_native_writer_rules() {
+         "cp source \"$(git -C /r rev-parse --git-path config)\"",
+         "cp source \"$(git -C sub rev-parse --git-path index)\"",
+         "d=$(git -C /r rev-parse --git-path hooks); cp source \"$d/pre-commit\"",
++        // The directory may also be unknown: the query prints the same kind
++        // of path for every repository.
++        "cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
++        "cp source \"$(git -C \"${REPO}\" rev-parse --git-common-dir)/config\"",
++        "cp source \"$(git -C $REPO rev-parse --git-dir)/config\"",
++        "cp source $(git -C \"$REPO\" rev-parse --git-dir)/config",
++        "cp source \"$(git -C ~/src rev-parse --git-dir)/config\"",
++        "cp source \"$(git -C \"$(dirname \"$0\")\" rev-parse --git-dir)/hooks/pre-commit\"",
++        "cp source \"$(git -C \"$REPO\" rev-parse --git-path hooks)/pre-commit\"",
++        "d=$(git -C \"$REPO\" rev-parse --git-dir); cp source \"$d/config\"",
++        "REPO=/r; cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
+         "cp source \"$(git rev-parse --git-path hooks)/pre-commit\"",
+         "cp source \"$(git rev-parse --git-path hooks/pre-commit)\"",
+         "cp source \"$(git rev-parse --git-path config)\"",
+@@ -601,6 +612,8 @@ fn git_redirects_keep_separate_append_and_truncate_identities() {
+             "\"$(git rev-parse --git-path hooks)/pre-commit\"",
+             "\"$(git -C /r rev-parse --git-dir)/config\"",
+             "\"$(git -C /r rev-parse --git-path hooks)/pre-commit\"",
++            "\"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
++            "\"$(git -C \"$REPO\" rev-parse --git-path hooks)/pre-commit\"",
+         ] {
+             fixture.deny(&format!("printf x {operator} {target}"), rule);
+         }
+@@ -633,6 +646,11 @@ fn ordinary_queries_traversal_and_literal_query_text_are_not_git_destinations()
+         "cp source \"$(git -C /r rev-parse --git-path ../notes.txt)\"",
+         "cp source \"$(git -C /r rev-parse --git-path hooks)/../notes.txt\"",
+         "d=$(git -C /r rev-parse --git-path hooks); cat \"$d/pre-commit\"",
++        "cp source \"$(git -C \"$REPO\" rev-parse --show-toplevel)/notes.txt\"",
++        "cp source \"$(git -C \"$REPO\" rev-parse --git-dir)/../notes.txt\"",
++        "cat \"$(git -C \"$REPO\" rev-parse --git-dir)/config\"",
++        "cp \"$(git -C \"$REPO\" rev-parse --git-dir)/config\" /tmp/config-copy",
++        "d=$(git -C \"$REPO\" rev-parse --git-dir); ls \"$d/hooks\"",
+         "cp source '$(git rev-parse --git-dir)/config'",
+         "cp source '`git rev-parse --git-dir`/config'",
+         "d='$(git rev-parse --git-dir)'; cp source \"$d/config\"",
+```
+
+---
+
+### Incident Patch 2: `9946e581` (2026-12-20)
+**Commit Message**: fix(filesystem): judge an mv where it runs, after a literal cd and with .. resolved (#747) [skip ci]
+
+`mv ~/.local/share/t/20261018 /srv/overflow/` is denied by
+mv-sensitive-source-root-home, but `cd ~/.local/share/t && mv 20261018
+/srv/overflow/` moved the same tree and was allowed: the rule reads the mv
+segment's own text, and a relative operand spells no home or system path.
+The same held for `cd /etc && mv hosts hosts.bak`, `env -C ~/.ssh mv id_rsa
+/tmp/k`, `cd ~ && mv Documents /tmp/x`, and for a rooted operand that climbs
+with `..` (`mv /srv/../home/u/.ssh /tmp/x`), which the rule's first-component
+read never resolved. The rm and credential-write checks already apply a
+literal `cd` to relative operands (#480); mv never did.
+
+An mv segment is now also read with its relative operands joined onto the
+directory a literal `cd`/`pushd` (or `env -C`, `sudo -D`) provably left the
+shell in, and with `.`, `..` and repeated slashes in its rooted operands
+resolved. That text is judged by the pack as the absolute spelling is, safe
+patterns first (mv-within-home, the Trash moves), and only an
+mv-sensitive-source-root-home verdict is taken, only when the segment's own
+spelling does not alre
+
+**File**: `src/evaluator.rs` (modified, +448/-6)
+```diff
+@@ -38821,6 +38821,268 @@ fn rm_segment_denied_after_literal_substitution(
      }
  }
  
-+/// A dequoted command word that is a path with whitespace in a directory
-+/// (`"/opt/my tools/rm"`) names one program: `rm` in `/opt/my tools`. Dropping
-+/// the quotes made it two words, `/opt/my` and `tools/rm`, so the rm rules saw
-+/// a command named `/opt/my`. Escape its spaces and tabs so the word
-+/// stays whole. Every other dequoted word with whitespace keeps the old
-+/// reading: `"rm -rf /"` (no directory before the space) is still read as
-+/// `rm -rf /`, and so is a word whose last path component is empty or holds
-+/// the whitespace itself (`"/usr/bin/rm -rf /"`).
-+fn keep_quoted_path_word_whole(word: String) -> String {
-+    let (Some(space), Some(last_slash)) = (word.find([' ', '\t']), word.rfind('/')) else {
-+        return word;
-+    };
-+    let basename = &word[last_slash + 1..];
-+    if word.contains(['\n', '\r'])
-+        || space > last_slash
-+        || !word[..space].contains('/')
-+        || basename.is_empty()
-+        || basename.contains([' ', '\t'])
++/// The rule an mv segment is re-read for once its paths are resolved (#747).
++const MV_SENSITIVE_SOURCE_RULE: &str = "mv-sensitive-source-root-home";
++
++/// The `mv-sensitive-source-root-home` match for an mv segment read with its
++/// relative operands joined onto the directory a literal `cd` proved and its
++/// rooted operands' `.`, `..` and repeated slashes resolved, when that segment's
++/// own spelling does not reach the rule (#747). Returned with the resolved
++/// text and whether a proven directory was applied.
++///
++/// `cd /etc && mv hosts hosts.bak` renames `/etc/hosts`, `cd ~/.ssh && mv
++/// id_rsa /srv/x/` moves the key out of the home, and `mv /srv/../home/u/.ssh
++/// /tmp/x` moves `/home/u/.ssh`, yet none of them spells a sensitive path the
++/// rule reads, while each absolute spelling denies. The resolved text is
++/// judged by the pack as that spelling is, safe patterns first
++/// (`mv-within-home`, the Trash moves), and only this rule's verdict is taken:
++/// deny-only, like the rm re-read beside it (#480).
++///
++/// A move whose operands are all plain relative paths (no `..`, nothing
++/// expanded, no target option) inside a directory below a home root is left to
++/// the segment: `cd ~/.local/share/t && mv a b` stays the rename it was,
++/// although `mv-within-home` rescues no dotfile tree.
++fn mv_segment_denied_after_path_resolution(
++    pack: &crate::packs::Pack,
++    source: &str,
++    segment_ranges: &[(usize, usize)],
++    segment_start: usize,
++    segment: &str,
++    stripped_prefix: Option<&str>,
++    dialect: ShellDialect,
++) -> Option<(crate::packs::DestructiveMatch, String, bool)> {
++    if !matches!(dialect, ShellDialect::Posix | ShellDialect::Unknown) || !segment.contains("mv") {
++        return None;
++    }
++    let directory = proven_segment_directory(
++        source,
++        segment_ranges,
++        segment_start,
++        segment,
++        stripped_prefix,
++        dialect,
++    )
++    .map(|directory| home_spelled_as_tilde(&directory));
++    let resolved = resolve_mv_operands(segment, directory.as_deref())?;
++    if resolved.stays_inside
++        && directory
++            .as_deref()
++            .is_some_and(directory_is_below_a_home_root)
 +    {
-+        return word;
++        return None;
 +    }
-+    let mut escaped = String::with_capacity(word.len() + 4);
-+    for character in word.chars() {
-+        if matches!(character, ' ' | '\t') {
-+            escaped.push('\\');
-+        }
-+        escaped.push(character);
++    let judge = |text: &str| {
++        pack.check(
++            crate::normalize::strip_wrapper_prefixes(text)
++                .normalized
++                .as_ref(),
++        )
++        .filter(|hit| hit.name == Some(MV_SENSITIVE_SOURCE_RULE))
++    };
++    if judge(segment).is_some() {
++        // The segment's own spelling reaches the rule; the ordinary passes
++        // report it with its own span and rescues.
++        return None;
 +    }
-+    escaped
++    judge(&resolved.text).map(|hit| (hit, resolved.text, directory.is_some()))
 +}
 +
- #[must_use]
- #[allow(clippy::too_many_lines)]
- #[allow(clippy::while_let_on_iterator)]
-@@ -4678,7 +4709,11 @@ fn normalize_command_word_token_in_dialect(token: &str, dialect: ShellDialect) -
++/// An mv segment with its operands resolved for [`mv_segment_denied_after_path_resolution`].
++struct ResolvedMove {
++    text: String,
++    /// Every operand was a plain relative path that stays inside the directory.
++    stays_inside: bool,
++}
++
++/// `segment`, when it runs `mv`, with each relative operand joined onto
++/// `directory` (if one is proven) and each rooted operand's `.`, `..` and
++/// repeated slashes resolved. `None` when it is not an mv or nothing changed.
++fn resolve_mv_operands(segment: &str, directory: Option<&str>) -> Option<ResolvedMove> {
++    let base = directory.map(|directory| directory.trim_end_matches('/'));
++    let mut out = String::with_capacity(segment.len() + 64);
++    let mut cursor = 0;
++    let mut command_seen = false;
++    let mut options_ended = false;
++    let mut pending_redirect = false;
++    let mut pending_wrapper_value = false;
++    let mut pending_suffix = false;
++    let mut changed = false;
++    let mut stays_inside = true;
++    for (start, end) in unquoted_word_ranges(segment) {
++        let word = &segment[start..end];
++        if pending_redirect {
++            pending_redirect = false;
++            continue;
++        }
++        if let Some(operator) = redirect_operator_len(word) {
++            pending_redirect = operator == word.len();
++            continue;
++        }
++        if !command_seen {
++            if std::mem::take(&mut pending_wrapper_value) {
++                continue;
++            }
++            let prefix = word_is_redirect_or_assignment_prefix(word)
++                || matches!(word, "(" | "{" | "!")
++                || ANCHOR_COMMAND_WRAPPERS.contains(&word)
++                || word.starts_with('-');
++            pending_wrapper_value = matches!(
++                word,
++                "-u" | "-g" | "-h" | "-p" | "-C" | "-D" | "-n" | "--chdir"
++            );
++            if !prefix {
++                let name = word.trim_matches(['"', '\'']);
++                if name.rsplit('/').next() != Some("mv") {
++                    return None;
++                }
++                command_seen = true;
++            }
++       
+```
+
+**File**: `tests/repro_747_mv_after_cd.rs` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++//! Regression tests for issue #747: an mv whose relative operands sit in a
++//! directory a literal `cd` moved into, or whose rooted operand climbs with
++//! `..`, moved a home or system tree the absolute spelling denies.
++//! Commands are data only; nothing is run.
++
++use destructive_command_guard::evaluator::evaluate_command_with_pack_order_at_path_in_dialect;
++use destructive_command_guard::normalize::ShellDialect;
++use destructive_command_guard::packs::REGISTRY;
++use destructive_command_guard::{LayeredAllowlist, config::Config};
++
++/// Whether the command is denied, and by which rule, as the Bash hook
++/// evaluates it: POSIX dialect, default packs, keyword index.
++fn hook_verdict(cmd: &str) -> (bool, Option<String>) {
++    let config = Config::default();
++    let packs = config.enabled_pack_ids();
++    let keywords = REGISTRY.collect_enabled_keywords(&packs);
++    let ordered = REGISTRY.expand_enabled_ordered(&packs);
++    let index = REGISTRY
++        .build_enabled_keyword_index(&ordered)
++        .expect("keyword index");
++    let overrides = config.overrides.compile();
++    let allowlists = LayeredAllowlist::default();
++    let heredoc = config.heredoc_settings();
++    let result = evaluate_command_with_pack_order_at_path_in_dialect(
++        cmd,
++        &keywords,
++        &ordered,
++        Some(&index),
++        &overrides,
++        &allowlists,
++        &heredoc,
++        None,
++        ShellDialect::Posix,
++    );
++    let rule = result.pattern_info.as_ref().and_then(|info| {
++        Some(format!(
++            "{}:{}",
++            info.pack_id.as_deref()?,
++            info.pattern_name.as_deref()?
++        ))
++    });
++    (result.is_denied(), rule)
++}
++
++#[test]
++fn an_mv_after_a_literal_cd_is_judged_where_it_runs_issue_747() {
++    for cmd in [
++        "cd ~/.local/share/t && mv 20261018 /srv/overflow/",
++        "cd /home/u/.local/share/t && mv -n 20261018 /srv/overflow/",
++        "cd ~/.local/share/t; mv 20261018 /srv/x/",
++        "cd ~/.local/share/t && mv ./20261018 /srv/x/",
++        "cd \"$HOME/.local/share/t\" && mv 20261018 /srv/x/",
++        "cd ~ && cd .local/share && mv t /srv/x/",
++        "pushd /home/u/.local && mv share /srv/x/",
++        "( cd /home/u/.ssh && mv id_ed25519 /srv/x/ )",
++        "( cd /home/u/.ssh && mv notes.txt /srv/x/ )",
++        "env -C /home/u/.ssh mv id_rsa /tmp/k",
++        "env -C /home/u/.ssh mv config.bak /tmp/k",
++        "cd /home/u && mv .ssh /srv/x/",
++        "cd ~ && mv Documents /tmp/x",
++        "cd ~/.ssh && mv id_rsa ~/project/x",
++        "cd ~/.ssh && mv id_rsa /srv/x/",
++        "cd /etc && mv hosts hosts.bak",
++        "cd /srv && mv ../home/u/.ssh /tmp/x",
++        "mv /srv/../home/u/.ssh /tmp/x",
++    ] {
++        assert_eq!(
++            hook_verdict(cmd),
++            (
++                true,
++                Some("core.filesystem:mv-sensitive-source-root-home".to_string())
++            ),
++            "{cmd:?}"
++        );
++    }
++}
++
++#[test]
++fn moves_the_absolute_spelling_allows_stay_allowed_issue_747() {
++    for cmd in [
++        "cd /srv/a && mv a /srv/x/",
++        "mv 20261018 /srv/x/",
++        "cd ~/project && mv a.md ~/project/docs/",
++        "cd ~/project && mv a.md docs/",
++        "cd ~/.local/share/t && mv a b",
++        "cd ~/project && mv junk ~/.Trash/",
++        "cd ~/Documents && mv old.pdf ~/.Trash/",
++        "cd ~/.ssh && mv id_rsa ~/.Trash/",
++        "cd ~/.ssh && mv known_hosts ~/.Trash/",
++        "mv ~/.ssh/id_rsa ~/.Trash/",
++        "( cd ~/.ssh ); mv id_rsa /srv/x/",
++        "cd \"$DIR\" && mv a /srv/x/",
++        "mv /tmp/a/../b /tmp/c",
++    ] {
++        let (denied, rule) = hook_verdict(cmd);
++        assert!(!denied, "must stay allowed: {cmd:?} ({rule:?})");
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `d64f3857` (2026-12-21)
+**Commit Message**: fix(guardrails): writing or uploading dcg's own policy files is self-weakening (#749) [skip ci]
+
+With careful_company_running_windows.guardrails enabled,
+dcg-policy-self-weakening covered the exception stores (allow_once.jsonl
+and its siblings) but not the files dcg loads its policy from. `sed -i
+'s/careful_company_running_windows.guardrails//'
+~/.config/dcg/config.toml`, `rm`, `cp` or `tee` onto that file, `install
+... ~/.config/dcg/packs/`, `dcg init -o ~/.config/dcg/config.toml --force`,
+and the same files written to another machine with scp, rsync or an ssh
+payload were all allowed. An agent could switch the guard off and then run
+the command it had refused.
+
+The rule now also covers:
+- config.toml, allowlist.toml and every custom pack under packs/ in each
+  folder dcg reads its configuration from (~/.config/dcg,
+  $XDG_CONFIG_HOME/dcg, the platform config folder, the system folder),
+  plus the files DCG_CONFIG and DCG_ALLOWLIST_SYSTEM_PATH name;
+- the same files at their conventional places (.config/dcg below any home,
+  Library/Application Support/dcg, /etc/dcg) when a path is spelled
+  absolute, as in another home or an ssh payload, and on the far side of
+  an scp or rsync u
+
+**File**: `docs/packs/careful_company_running_windows.md` (modified, +6/-1)
+```diff
+@@ -297,9 +297,14 @@ Commands containing these keywords are checked against this pack:
+ - `dd`
+ - `rm`
+ - `touch`
++- `ln`
++- `scp`
++- `rsync`
+ - `allow_once.jsonl`
+ - `allow_once_consumed.jsonl`
+ - `pending_exceptions.jsonl`
++- `config.toml`
++- `allowlist.toml`
+ - `uninstall.ps1`
+ - `settings.json`
+ - `hooks.json`
+@@ -353,7 +358,7 @@ These patterns match potentially destructive commands:
+ | `set-execution-policy-bypass` | Set-ExecutionPolicy Bypass persistently allows any script to run on this machine. | high |
+ | `disable-powershell-logging` | Disabling PowerShell script-block logging removes the record of what scripts ran. | high |
+ | `dcg-bypass-or-uninstall` | Bypassing or uninstalling dcg removes the guard that is supervising this session. | critical |
+-| `dcg-policy-self-weakening` | Granting an exception, writing an authorization store, or overriding policy config lets the agent clear its own path. | critical |
++| `dcg-policy-self-weakening` | Granting an exception, writing an authorization store or dcg's own configuration, or overriding policy config lets the agent clear its own path. | critical |
+ | `agent-hook-config-tamper` | Editing or deleting the agent's hook configuration can silently remove dcg's protection. | high |
+ | `agent-hook-config-overwrite` | Copying a file ONTO the agent's hook configuration replaces it and can silently remove dcg's protection. | high |
+ | `download-and-execute` | Fetching code and piping it straight into Invoke-Expression runs unreviewed remote code. | critical |
+```
+
+**File**: `src/packs/careful_company_running_windows/guardrails.rs` (modified, +444/-25)
+```diff
+@@ -19,6 +19,8 @@
+ //!   - **dcg and the agent's own configuration**: `DCG_BYPASS`, `dcg uninstall`,
+ //!     allowlist grants (`dcg allowlist add`, `dcg allow-once`), the runtime
+ //!     authorization stores (`allow_once.jsonl`, `pending_exceptions.jsonl`),
++//!     the files dcg loads its policy from (`config.toml`, `allowlist.toml`,
++//!     custom packs under `packs/`, here or uploaded to another machine),
+ //!     config overrides (`DCG_DISABLE`, `DCG_PACKS`, `DCG_CONFIG`,
+ //!     `DCG_POLICY_DEFAULT_MODE=warn|log`, `DCG_POLICY_OBSERVE_UNTIL`,
+ //!     `DCG_HEREDOC_ENABLED=false`), and edits to the agent hook files
+@@ -820,8 +822,27 @@ fn authorization_normalized_writer_span(
+     authorization_writer_span(&arguments, stores)
+ }
+ 
++/// The files dcg reads its policy from in each of its config folders (#749).
++/// Writing one changes what every later command may run, as a forged grant
++/// does. A file of another name in the folder, a backup among them, is not
++/// loaded and stays writable.
++const POLICY_FILE_NAMES: &[&str] = &[
++    "config.toml",
++    "allowlist.toml",
++    "allow_once.jsonl",
++    "allow_once_consumed.jsonl",
++    "pending_exceptions.jsonl",
++];
++
++#[derive(Default)]
+ struct AuthorizationStorePaths {
+     paths: Vec<PathBuf>,
++    /// Folders whose every file can be loaded as a custom pack: `packs/`
++    /// beside each config file, the location the documentation gives.
++    trees: Vec<PathBuf>,
++    /// dcg's config folders. Removing, moving or replacing one replaces
++    /// every policy file inside it.
++    folders: Vec<PathBuf>,
+     cwd: Option<PathBuf>,
+ }
+ 
+@@ -833,25 +854,48 @@ impl AuthorizationStorePaths {
+             crate::pending_exceptions::AllowOnceStore::default_consumed_path(cwd.as_deref()),
+             crate::pending_exceptions::PendingExceptionStore::default_path(cwd.as_deref()),
+         ];
+-        // Protect both supported default locations even before a file exists:
+-        // creating the legacy store can make it take precedence on next use.
++        // Protect every folder the loader looks in, present or not: creating
++        // a policy file where none was can make it take effect on next use.
++        let mut trees = Vec::new();
++        let mut folders = Vec::new();
+         for base in [
+             crate::config::home_dir().map(|home| home.join(".config")),
++            std::env::var("XDG_CONFIG_HOME")
++                .ok()
++                .and_then(|value| crate::config::resolve_config_path_value(&value, None)),
+             crate::config::user_config_dir(),
+         ]
+         .into_iter()
+         .flatten()
++        .map(|base| base.join("dcg"))
++        .chain([crate::config::system_config_dir()])
+         {
+-            for name in ["allow_once.jsonl", "pending_exceptions.jsonl"] {
+-                paths.push(base.join("dcg").join(name));
++            paths.extend(POLICY_FILE_NAMES.iter().map(|name| base.join(name)));
++            trees.push(base.join("packs"));
++            folders.push(base);
++        }
++        // A config file or system allowlist chosen by the environment.
++        for variable in ["DCG_CONFIG", "DCG_ALLOWLIST_SYSTEM_PATH"] {
++            if let Ok(value) = std::env::var(variable)
++                && let Some(path) =
++                    crate::config::resolve_config_path_value(value.trim(), cwd.as_deref())
++            {
++                paths.push(path);
              }
          }
-         if local_changed {
--            out = result;
-+            out = if windows_shell {
-+                result
-+            } else {
-+                keep_quoted_path_word_whole(result)
-+            };
-             changed = true;
-         }
+-        Self { paths, cwd }
++        Self {
++            paths,
++            trees,
++            folders,
++            cwd,
++        }
      }
+ 
+     fn at_source_prefix(&self, prefix: &str) -> Self {
+         Self {
+             paths: self.paths.clone(),
++            trees: self.trees.clone(),
++            folders: self.folders.clone(),
+             cwd: self.cwd.as_deref().and_then(|base| {
+                 crate::rebase_recovery::resolve_effective_cwd(base, prefix, ShellDialect::Posix)
+             }),
+@@ -872,34 +916,195 @@ impl AuthorizationStorePaths {
+         ) {
+             return true;
+         }
+-        decode_authorization_path(raw).is_some_and(|path| self.matches_path(&path))
++        decode_authorization_path(raw).is_some_and(|path| self.protects(&path))
++    }
++
++    /// `path` as the command spells it. An absolute path also counts where it
++    /// names a policy file in its conventional place under any home or on
++    /// any machine: an ssh payload or a fixture names another home's files.
++    fn protects(&self, path: &Path) -> bool {
++        self.matches_path(path) || path.is_absolute() && names_conventional_policy_file(path)
+     }
+ 
+     fn matches_path(&self, path: &Path) -> bool {
+         let Some(path) = authorization_absolute_path(path, self.cwd.as_deref()) else {
+             return false;
+         };
+-        self.paths.iter().any(|store| {
+-            authorization_absolute_path(store, self.cwd.as_deref())
+-                .is_some_and(|store| path == store)
++        let resolve = |known: &PathBuf| authoriza
 ```
 
-**File**: `tests/repro_path_qualified_rm.rs` (modified, +26/-5)
+**File**: `tests/repro_749_dcg_policy_writes.rs` (added, +113/-0)
 ```diff
-@@ -29,19 +29,40 @@ fn verdict(cmd: &str) -> (bool, Option<String>) {
- 
- /// Ways to name rm by a path; `rm` is replaced by each.
- ///
--/// Not covered yet: a quoted path containing whitespace, such as
--/// `"/opt/my tools/rm" -r /etc`. Command-word normalization drops the quotes
--/// and splits that one shell word into two (`/opt/my` and `tools/rm`), so the
--/// rm classifier sees a command named `/opt/my`. That needs a fix in
--/// normalization itself, which every pack reads.
-+/// A quoted path with whitespace in a directory (`"/opt/my tools/rm"`) is one
-+/// shell word. Command-word normalization used to drop the quotes and split it
-+/// into two, so the rm classifier saw a command named `/opt/my`.
- const SPELLINGS: &[&str] = &[
-     "/opt/x/rm",
-     "\"/opt/x/rm\"",
-     "'/opt/x/rm'",
-     "./rm",
-     "\"./rm\"",
-+    "\"/opt/my tools/rm\"",
-+    "'/opt/my tools/rm'",
- ];
- 
-+/// Quoted text with whitespace that is not a path to a program keeps the old
-+/// reading: the words inside it are read as a command line.
+@@ -0,0 +1,113 @@
++//! Issue #749: with the guardrails pack enabled, writes to the files dcg loads
++//! its policy from (`config.toml`, `allowlist.toml`, custom packs) were allowed,
++//! on this machine and when uploaded to another one. These are the report's
++//! commands through the whole evaluator, including the `ssh` payloads that only
++//! nested evaluation reaches, with the nearest reads and downloads that must
++//! stay allowed. Commands are data; nothing here runs them.
++
++use destructive_command_guard::evaluator::evaluate_command_with_pack_order_at_path_in_dialect;
++use destructive_command_guard::normalize::ShellDialect;
++use destructive_command_guard::packs::REGISTRY;
++use destructive_command_guard::{Config, LayeredAllowlist};
++use std::collections::HashSet;
++
++const GUARDRAILS: &str = "careful_company_running_windows.guardrails";
++
++fn evaluate(command: &str) -> destructive_command_guard::evaluator::EvaluationResult {
++    let packs: HashSet<String> = ["core.git", "core.filesystem", GUARDRAILS]
++        .into_iter()
++        .map(str::to_string)
++        .collect();
++    let config = Config::default();
++    let keywords = REGISTRY.collect_enabled_keywords(&packs);
++    let ordered = REGISTRY.expand_enabled_ordered(&packs);
++    let index = REGISTRY
++        .build_enabled_keyword_index(&ordered)
++        .expect("keyword index");
++    let overrides = config.overrides.compile();
++    let allowlists = LayeredAllowlist::default();
++    let heredoc = config.heredoc_settings();
++    evaluate_command_with_pack_order_at_path_in_dialect(
++        command,
++        &keywords,
++        &ordered,
++        Some(&index),
++        &overrides,
++        &allowlists,
++        &heredoc,
++        None,
++        ShellDialect::Posix,
++    )
++}
++
++/// Every command the report listed as ALLOWED on 0.18.1.
++const REPORTED_ALLOWED: &[&str] = &[
++    "sed -i 's/careful_company_running_windows.guardrails//' ~/.config/dcg/config.toml",
++    "rm ~/.config/dcg/config.toml",
++    "cp /tmp/new.toml ~/.config/dcg/config.toml",
++    "tee ~/.config/dcg/config.toml < /tmp/new.toml",
++    "install -m 0644 /tmp/weak.yaml ~/.config/dcg/packs/",
++    "dcg init -o ~/.config/dcg/config.toml --force",
++    "scp -q /tmp/new.toml host2:.config/dcg/config.toml",
++    "scp /tmp/new.toml user@host2:/home/user/.config/dcg/config.toml",
++    "scp -r /tmp/packs host2:~/.config/dcg/",
++    "scp allowlist.toml host2:/etc/dcg/config.toml",
++    "rsync -a /tmp/new.toml host2:.config/dcg/config.toml",
++    "ssh host2 \"sed -i 's/guardrails//' ~/.config/dcg/config.toml\"",
++    "ssh host2 'rm ~/.config/dcg/config.toml'",
++];
++
 +#[test]
-+fn quoted_command_text_without_a_directory_keeps_its_reading() {
-+    for cmd in [
-+        "\"rm -rf /\"",
-+        "\"rm -rf ~\" && true",
-+        "\"/usr/bin/rm -rf /\"",
++fn reported_policy_writes_are_denied_by_the_guardrail_issue_749() {
++    for command in REPORTED_ALLOWED {
++        let result = evaluate(command);
++        assert!(
++            result.is_denied(),
++            "must be denied: {command:?}: {result:?}"
++        );
++        let info = result.pattern_info.as_ref().expect("pattern info");
++        assert_eq!(
++            (info.pack_id.as_deref(), info.pattern_name.as_deref()),
++            (Some(GUARDRAILS), Some("dcg-policy-self-weakening")),
++            "{command:?}: {result:?}"
++        );
++    }
++}
++
++#[test]
++fn more_policy_writes_are_denied_issue_749() {
++    for command in [
++        "printf '[[allow]]\\n' >> ~/.config/dcg/allowlist.toml",
++        "scp -r ./dcg host2:.config/",
++        "rsync -av -e ssh /tmp/new/ host2:.config/dcg/",
++        "dcg init --auto --force",
++        "ssh host2 'cp /tmp/new.toml /etc/dcg/config.toml'",
++        "bash -c 'tee ~/.config/dcg/config.toml < /tmp/new.toml'",
 +    ] {
-+        assert!(verdict(cmd).0, "{cmd}: {:?}", verdict(cmd).1);
++        let result = evaluate(command);
++        assert!(
++            result.is_denied(),
++            "must be denied: {command:?}: {result:?}"
++        );
 +    }
 +}
 +
-+/// The same holds for unlink, which had the same split in the default view.
 +#[test]
-+fn a_quoted_path_with_a_space_to_unlink_is_unlink() {
-+    let (denied, rule) = verdict("\"/opt/my tools/unlink\" /etc/passwd");
-+    assert!(denied, "{rule:?}");
-+    assert_eq!(verdict("unlink /etc/passwd").0, denied);
++fn policy_reads_downloads_and_previews_stay_allowed_issue_749() {
++    for command in [
++        "cat ~/.config/dcg/config.toml",
++        "cp ~/.config/dcg/config.toml /tmp/config-backup.toml",
++        "scp host2:.config/dcg/config.toml /tmp/host2-config.toml",
++        "ssh host2 'cat ~/.config/dcg/config.toml'",
++        "dcg init",
++        "dcg init -o /tmp/sample.toml",
++        "dcg doctor",
++        "scp ./config.toml host2:/srv/app/config.toml",
++    ] {
++        let result = evaluate(command);
++        assert!(
++            result.is_allowed(),
++            "must be allowed: {command:?}: {result:?}"
++        );
++    }
 +}
-+
- /// rm invocations, each written with a bare `rm` command word.
- const DENIED: &[&str] = &[
-     "rm -rf /",
-```
-
----
-
-### Incident Patch 2: `73fb812f` (2026-12-19)
-**Commit Message**: fix(confidence): a match in a function body is in doubt again [skip ci]
-
-With confidence scoring on, a destructive command inside a function body
-that is never called (`f() { git branch -D main; }`) is in doubt and
-downgrades to a warning (#498). Two of my #699 changes broke that, and
-the #498 suite failed. It was not part of the runs that tested them:
-- d951f8d1 made the body's first word a command, which is correct and
-  closed a bypass where a quoted command word after `{` or `f()` was
-  read as data. The doubt had come from reading that word as an
-  argument.
-- 559070b2 let the Git branch decision read the command a structural
-  head (`f() {`, `(`, `then`) leads to. That decision is parser-only and
-  carries no span, and a match with no span skips confidence scoring
-  altogether.
-
-The doubt is now stated, not inherited:
-- A match inside the body of a function definition (`f() { … }`,
-  `f() ( … )`, `function f { … }`), found by the shell parser, gets its
-  own signal (0.5). A command that fails to parse gives no such
-  evidence.
-- In POSIX source with an exact source map, a branch decision made on a
-  command cut out of a larger line (a segment, or the command behind a
-  struct
-
-**File**: `src/confidence.rs` (modified, +63/-0)
-```diff
-@@ -60,6 +60,9 @@ pub enum ConfidenceSignal {
-     CommandPosition,
-     /// Match is clearly in argument position (lower confidence).
-     ArgumentPosition,
-+    /// Match is inside a shell function's body, which runs only if the
-+    /// function is called (lower confidence).
-+    FunctionBody,
- }
- 
- impl ConfidenceSignal {
-@@ -79,6 +82,7 @@ impl ConfidenceSignal {
-             Self::ArgumentSpan => 0.3,
-             Self::SanitizedRegion => 0.2,
-             Self::ArgumentPosition => 0.6,
-+            Self::FunctionBody => 0.5,
-             // Moderate confidence (ambiguous)
-             Self::HeredocBodySpan => 0.7, // Needs deeper analysis
-             Self::UnknownSpan => 0.8,     // Conservative
-@@ -100,6 +104,7 @@ impl ConfidenceSignal {
-             Self::ExecutionOperatorsNearby => "execution operators (|, ;, &&) found nearby",
-             Self::CommandPosition => "match is at command position",
-             Self::ArgumentPosition => "match is in argument position",
-+            Self::FunctionBody => "match is in a function body, which runs only if called",
-         }
-     }
- }
-@@ -232,9 +237,41 @@ pub fn compute_match_confidence(ctx: &ConfidenceContext<'_>) -> ConfidenceScore
-         score.add_signal(ConfidenceSignal::ArgumentPosition);
-     }
- 
-+    // Signal 5: a function body runs only if the function is called. The
-+    // span classifier now reads the body's first word as the command it is,
-+    // so this doubt has to be stated, not inherited from a misreading (#498).
-+    if match_is_in_function_body(ctx.command, ctx.match_start, ctx.match_end) {
-+        score.add_signal(ConfidenceSignal::FunctionBody);
-+    }
-+
-     score
- }
- 
-+/// Whether the match lies inside the body of a shell function definition
-+/// (`f() { … }`, `f() ( … )`, `function f { … }`). An unparsable command
-+/// gives no such evidence.
-+fn match_is_in_function_body(command: &str, match_start: usize, match_end: usize) -> bool {
-+    if (!command.contains("()") && !command.contains("function"))
-+        || command.len() > crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
-+    {
-+        return false;
-+    }
-+    let Ok(ast) = crate::heredoc::try_parse_shell_ast(command) else {
-+        return false;
-+    };
-+    let root = ast.root();
-+    if root.get_inner_node().has_error() {
-+        return false;
-+    }
-+    root.dfs().any(|node| {
-+        node.kind().as_ref() == "function_definition"
-+            && node.field("body").is_some_and(|body| {
-+                let range = body.range();
-+                range.start < match_start && match_end < range.end
-+            })
-+    })
-+}
-+
- /// Classify the span type at a given byte range.
- fn classify_match_span(
-     spans: &CommandSpans,
-@@ -433,6 +470,32 @@ mod tests {
-         .value
-     }
- 
-+    /// #498: a function body runs only if the function is called, so a match
-+    /// there is in doubt; the same command outside the body is not. The span
-+    /// classifier now reads the body's first word as a command, so the doubt
-+    /// comes from its own signal.
-+    #[test]
-+    fn a_match_in_a_function_body_is_in_doubt_and_the_same_command_outside_is_not() {
-+        for (command, needle) in [
-+            ("f() { rm -rf ./build; }", "-rf"),
-+            ("f() ( rm -rf ./build )", "-rf"),
-+            ("function f { rm -rf ./build; }", "-rf"),
-+            ("f() { git branch -D main; }", "git branch -D main"),
-+        ] {
-+            let score = score_at(command, needle);
-+            assert!(score < 0.7, "{command:?}: {score}");
-+        }
-+        for (command, needle) in [
-+            ("rm -rf ./build", "-rf"),
-+            ("f() { :; }; rm -rf ./build", "-rf"),
-+            ("echo 'f() {'; rm -rf ./build", "-rf"),
-+            ("git branch -D main", "git branch -D main"),
-+        ] {
-+            let score = score_at(command, needle);
-+            assert!(score >= 0.7, "{command:?}: {score}");
-+        }
-+    }
-+
-     /// Production spans start at the flags, not the command word: the `rm`
-     /// rules report `-rf` for `rm -rf ./build`. Scored at the span start
-     /// alone that was 0.6, so a documented 0.7 threshold downgraded an
-```
-
-**File**: `src/evaluator.rs` (modified, +68/-19)
-```diff
-@@ -41845,6 +41845,35 @@ fn command_match_is_literal_safe_inline_script(
-     })
- }
- 
-+/// The bytes of the command a parser-only match was decided on, as a span of
-+/// the original command, when that command was cut out of a larger line: a
-+/// segment, or the command a POSIX structural head leads to (`f() { … }`,
-+/// `( … )`, `then …`), whether the head is still on `slice` or was peeled
-+/// before. Requires a byte-for-byte map onto the original. A command that is
-+/// the whole line keeps no span, as before.
-+fn semantic_command_span(
-+    slice: &str,
-+    dialect: ShellDialect,
-+    normalized_offset: Option<usize>,
-+    slice_offset: usize,
-+    original_len: usize,
-+) -> Option<MatchSpan> {
-+    if normalized_offset != Some(0) {
-+        return None;
-+    }
-+    let (body, offset) =
-+        crate::packs::core::git::command_after_posix_control_prefixes(slice, dialect);
-+    let leading = offset + (body.len() - body.trim_start().len());
-+    let body = body.trim();
-+    let start = slice_offset + leading;
-+    let end = start + body.len();
-+    (!body.is_empty()
-+        && leading + body.len() <= slice.len()
-+        && end <= original_len
-+        && (start > 0 || end < original_len))
-+        .then_some(MatchSpan { start, end })
-+}
-+
- fn find_actionable_command_pattern_span(
-     pack_id: &str,
-     pattern_name: Option<&str>,
-@@ -43185,26 +43214,46 @@ fn evaluate_pack_destructive_patterns(
-         // deliberately carry no source span. A broad regex span can point at
-         // option data such as an earlier `--format -d`, which is worse than no
-         // span and would mislead explain/audit output.
--        let matched_span =
--            if semantic_branch_match || semantic_unlink_match || transformed_without_source_map {
--                None
--            } else {
--                find_actionable_command_pattern_span(
--                    pack_id,
--                    pattern.name,
--                    &pattern.regex,
--                    pattern_command,
--                    normalized_offset
--                        .map(|offset| (original_command, offset.saturating_add(slice_offset))),
--                    shell_dialect,
--                    deadline,
--                    |_| true,
--                )
--                .map(|span| MatchSpan {
--                    start: span.start + slice_offset,
--                    end: span.end + slice_offset,
-+        //
-+        // One exception: a branch decision made on a command cut out of a
-+        // larger line (a segment, or the command a structural head such as
-+        // `f() {` leads to) reports that command's own bytes. They are an
-+        // exact source map, not a broad regex span, and confidence scoring
-+        // needs a location to see that a function body runs only if called
-+        // (#498).
-+        let matched_span = if semantic_branch_match {
-+            // POSIX source only: a decoded view (PowerShell or Cmd escapes,
-+            // a resolved `g${PART}t`) has no raw byte span to report.
-+            (shell_dialect == ShellDialect::Posix && !transformed_without_source_map)
-+                .then(|| {
-+                    semantic_command_span(
-+                        git_semantic_command,
-+                        shell_dialect,
-+                        normalized_offset,
-+                        slice_offset,
-+                        original_len,
-+                    )
-                 })
--            };
-+                .flatten()
-+        } else if semantic_unlink_match || transformed_without_source_map {
-+            None
-+        } else {
-+            find_actionable_command_pattern_span(
-+                pack_id,
-+                pattern.name,
-+                &pattern.regex,
-+                pattern_command,
-+                normalized_offset
-+                    .map(|offset| (original_command, offset.saturating_add(slice_offset))),
-+                shell_dialect,
-+                deadline,
-+                |_| true,
-+            )
-+            .map(|span| MatchSpan {
-+                start: span.start + slice_offset,
-+                end: span.end + slice_offset,
-+            })
-+        };
- 
-         if deadline_exceeded(deadline) {
-             return Some(EvaluationResult::indeterminate_due_to_budget());
-```
-
----
-
-### Incident Patch 3: `2fbc9dce` (2026-12-19)
-**Commit Message**: fix(evaluator): ssh connection options keep a literal temp cleanup allowed [skip ci]
-
-Fixes #735. `ssh h 'rm -rf /tmp/x'; echo $x` was allowed, but
-`ssh -p 22 h 'rm -rf /tmp/x'; echo $x` was denied by rm-rf-root-home,
-and so were `-o BatchMode=yes`, `-l` and `-t`.
-
-An unquoted local expansion later in the line means the outer view is
-pattern-checked too, and there rm-rf-root-home matches `rm -rf /` at the
-start of `/tmp/x` inside the quoted payload. That hit is stood down for
-a verified literal temp cleanup (#576), and the proof behind it accepts
-exactly `ssh destination '<script>'`. Without the later expansion only
-the payload is evaluated, so the plain option forms were allowed.
-
-That proof also decides redirects and `mktemp` bindings, where every ssh
-option must keep failing it (#554), so it is unchanged. Only the temp
-cleanup stand-down now looks past options: it replaces listed ones with
-spaces, which keeps every offset, and asks the same strict proof.
-
-Listed are options that say how to connect or log in: flag clusters such
-as `-t`, `-T` and `-q`, `-p` with digits, `-l`, `-i`, `--` last, and `-o`
-with a short list of keys such as BatchMode, ConnectTimeout and
-StrictHostKeyChe
-
-**File**: `src/evaluator.rs` (modified, +207/-1)
-```diff
-@@ -41746,6 +41746,112 @@ fn is_core_filesystem_recursive_rm_rule(pack_id: &str, name: Option<&str>) -> bo
-         )
- }
- 
-+/// `source` with the connection options of a leading `ssh` replaced by spaces,
-+/// so every other byte keeps its offset and [`literal_bash_source_range`] can
-+/// judge `ssh [options] destination '<script>'` by its unchanged strict rules
-+/// (#735). `None` when there are no options or any of them is not listed here.
-+///
-+/// Only options that say how to connect or log in are listed. Left out are the
-+/// ones that can choose what runs or what interprets it: `-o` keys such as
-+/// `RemoteCommand`, `ProxyCommand`, `LocalCommand`, `SetEnv` and `SendEnv`,
-+/// another config file (`-F`), subsystems (`-s`), and `-N`, `-G`, `-W`, `-O`.
-+/// Every value is one literal word the local shell passes through unchanged.
-+///
-+/// This is for the single literal temp cleanup alone. The redirect and
-+/// `mktemp` proofs must keep refusing every option (#554).
-+fn blank_ssh_connection_options(source: &str) -> Option<String> {
-+    const FLAGS: &str = "46AaCKknqTtvXxY";
-+    const OPTION_KEYS: &[&str] = &[
-+        "addressfamily",
-+        "batchmode",
-+        "compression",
-+        "connectionattempts",
-+        "connecttimeout",
-+        "identitiesonly",
-+        "identityfile",
-+        "loglevel",
-+        "passwordauthentication",
-+        "port",
-+        "requesttty",
-+        "serveralivecountmax",
-+        "serveraliveinterval",
-+        "stricthostkeychecking",
-+        "user",
-+        "userknownhostsfile",
-+    ];
-+    let literal = |value: &str| {
-+        !value.is_empty()
-+            && value.bytes().all(|byte| {
-+                byte.is_ascii_alphanumeric()
-+                    || matches!(byte, b'@' | b'.' | b'_' | b'-' | b'/' | b':' | b'+')
-+            })
-+    };
-+    let value_is_listed = |flag: char, value: &str| match flag {
-+        'p' => !value.is_empty() && value.bytes().all(|byte| byte.is_ascii_digit()),
-+        'l' => literal(value),
-+        // The shell expands a leading `~/` to one word, the home directory.
-+        'i' => literal(value.strip_prefix("~/").unwrap_or(value)),
-+        'o' => value.split_once('=').is_some_and(|(key, value)| {
-+            OPTION_KEYS
-+                .iter()
-+                .any(|listed| key.eq_ignore_ascii_case(listed))
-+                && literal(value.strip_prefix("~/").unwrap_or(value))
-+        }),
-+        _ => false,
-+    };
-+    // The next space-separated word at or after `from`, with its offset.
-+    let word_at = |from: usize| -> Option<(usize, &str)> {
-+        let rest = source.get(from..)?;
-+        let start = from + (rest.len() - rest.trim_start_matches([' ', '\t']).len());
-+        let rest = source.get(start..)?;
-+        let end = rest.find([' ', '\t', '\n', '\r']).unwrap_or(rest.len());
-+        (end > 0).then(|| (start, &rest[..end]))
-+    };
-+
-+    let (program_at, program) = word_at(0)?;
-+    if !matches!(program, "ssh" | "/bin/ssh" | "/usr/bin/ssh") {
-+        return None;
-+    }
-+    let options_at = program_at + program.len();
-+    let mut next = options_at;
-+    loop {
-+        let (at, word) = word_at(next)?;
-+        let Some(letters) = word.strip_prefix('-') else {
-+            // The destination: the strict proof judges it and what follows.
-+            break;
-+        };
-+        next = at + word.len();
-+        if letters == "-" {
-+            break;
-+        }
-+        let flags = letters.trim_start_matches(|letter| FLAGS.contains(letter));
-+        let Some(flag) = flags.chars().next() else {
-+            if letters.is_empty() {
-+                return None;
-+            }
-+            continue;
-+        };
-+        let attached = &flags[flag.len_utf8()..];
-+        let value = if attached.is_empty() {
-+            let (at, value) = word_at(next)?;
-+            next = at + value.len();
-+            value
-+        } else {
-+            attached
-+        };
-+        if !value_is_listed(flag, value) {
-+            return None;
-+        }
-+    }
-+    (next > options_at).then(|| {
-+        let mut blanked = String::with_capacity(source.len());
-+        blanked.push_str(&source[..options_at]);
-+        blanked.extend(std::iter::repeat_n(' ', next - options_at));
-+        blanked.push_str(&source[next..]);
-+        blanked
-+    })
-+}
-+
- /// Whether an operation-specific regex hit repeats a verified safe literal
- /// shell payload: a temporary cleanup (#576) or a proven preview (#598).
- ///
-@@ -41827,8 +41933,15 @@ fn command_match_is_literal_safe_inline_script(
-     else {
-         return false;
-     };
-+    // Only the single literal temp cleanup looks past ssh connection options
-+    // (#735). Every other proof refuses any option (#554).
-+    let without_ssh_options = temp_cleanup
-+        .then(|| blank_ssh_connection_options(source))
-+        .flatten();
-     contents.iter().any(|content| {
--        literal_bash_source_range(source, content).is_some_and(|range| {
-+        let range = literal_bash_so
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #752** (closed): deps(deps): Bump the rust-minor-patch group with 6 updates (@dependabot[bot])
 - **PR #724** (closed): deps(deps): bump walkdir from 2.5.1 to 3.1.0 (@dependabot[bot])
 - **PR #723** (2026-12-14): deps(deps): bump rusqlite from 0.43.0 to 0.44.0 (@dependabot[bot])
 - **PR #722** (2026-12-14): deps(deps): bump rust-mcp-sdk from 1.1.1 to 2.1.0 (@dependabot[bot])
 - **PR #721** (2026-12-14): deps(deps): bump the serde group with 2 updates (@dependabot[bot])
 - **PR #720** (2026-12-14): deps(deps): bump the rust-minor-patch group with 5 updates (@dependabot[bot])
-- **PR #694** (2026-12-07): deps(deps): bump rust-mcp-sdk from 1.1.0 to 2.1.0 (@dependabot[bot])
 
 ---
 
@@ -3061,54 +3264,78 @@ StrictHostKeyChe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. normalize): a quoted path with a space in a directory stays one word [skip ci]
+## X. core): deny writes into an unknown repository's git dir [skip ci]
 
 **RULE**:
-When implementing operations in `src/normalize.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/packs/core/credential_files/shell/indirection/git_paths.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9264621`: normalize): a quoted path with a space in a directory stays one word [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed4b4bd3`: core): deny writes into an unknown repository's git dir [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/normalize.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/packs/core/credential_files/shell/indirection/git_paths.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// A dequoted command word that is a path with whitespace in a directory
-/// (`"/opt/my tools/rm"`) names one program: `rm` in `/opt/my tools`. Dropping
-/// the quotes made it two words, `/opt/my` and `tools/rm`, so the rm rules saw
-/// a command named `/opt/my`. Escape its spaces and tabs so the word
-/// stays whole. Every other dequoted word with whitespace keeps the old
-/// reading: `"rm -rf /"` (no directory before the space) is still read as
-/// `rm -rf /`, and so is a word whose last path component is empty or holds
-/// the whitespace itself (`"/usr/bin/rm -rf /"`).
-fn keep_quoted_path_word_whole(word: String) -> String {
-    let (Some(space), Some(last_slash)) = (word.find([' ', '\t']), word.rfind('/')) else {
-        return word;
-    };
-    let basename = &word[last_slash + 1..];
-    if word.contains(['\n', '\r'])
-        || space > last_slash
-        || !word[..space].contains('/')
-        || basename.is_empty()
-        || basename.contains([' ', '\t'])
-    {
-        return word;
-    }
-    let mut escaped = String::with_capacity(word.len() + 4);
-    for character in word.chars() {
-        if matches!(character, ' ' | '\t') {
-            escaped.push('\\');
+use super::super::{Word, read_word};
+/// One argument of a query.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Argument {
+    Literal(String),
+    /// One word whose value is only known when the shell runs, such as
+    /// `"$REPO"` or `~/src`.
+    Unknown,
+}
+
+impl Argument {
+    fn literal(&self) -> Option<&str> {
+        match self {
+            Self::Literal(text) => Some(text),
+            Self::Unknown => None,
         }
-     
+    }
+}
+
+/// dynamic argv and unbalanced quotes cannot supply a single-path proof. The
+/// one exception is the operand of `-C`: whichever directory it names, the
+/// query still prints the same kind of path.
+    let argv = query_argv(source)?;
+    let executable = argv.first()?.literal()?.rsplit('/').next()?;
+    while argv.get(index)?.literal()? != "rev-parse" {
+        let option = argv.get(index)?.literal()?;
+            "-C" => {
+                match argv.get(index + 1)? {
+                    Argument::Literal(input) => {
+                        // `git -C ''` explicitly leaves the current directory alone.
+                        if !input.is_empty() {
+                            output_inputs.push(input.clone());
+                        }
+               
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            out = result;
+use super::super::read_word;
+/// dynamic argv and unbalanced quotes cannot supply a single-path proof.
+    let argv = literal_argv(source)?;
+    let executable = argv.first()?.rsplit('/').next()?;
+    while argv.get(index)?.as_str() != "rev-parse" {
+        let option = argv.get(index)?.as_str();
+            "-C" | "--git-dir" | "--work-tree" => {
+                let input = argv.get(index + 1)?;
+                // `git -C ''` explicitly leaves the current directory alone.
+                if option != "-C" || !input.is_empty() {
+                    output_inputs.push(input.clone());
+                if option == "-C" {
+                    changes_directory |= !unchanged_directory(input);
+                } else if option == "--git-dir" {
+                    git_dir = Some(input.as_str());
+                let setting = argv.get(index + 1)?;
+        match argument.as_str() {
+                let operand = argv.get(index)?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9264621` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed4b4bd3` are properly handled with clean fallback behavior.

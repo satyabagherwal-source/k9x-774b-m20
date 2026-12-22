@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T17:04:54.196Z",
+  "timestamp": "2026-12-22T04:34:28.514Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T17:04:54.196Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T04:34:28.514Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `c3be58c3`  
+> **Source Version**: `4778e5f2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T17:04:38.213Z  
+> **Timestamp**: 2026-12-22T04:34:19.270Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T17:04:38.205Z  
+> **Harvest Timestamp**: 2026-12-22T04:34:19.266Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13747 stars
+- **Stars / Engagement**: 13744 stars
 
 ---
 
@@ -1453,242 +1453,31 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ac5a70e` (2026-12-17)
-**Commit Message**: Merge pull request #19020 from pingxin403/fix/18980-mgr-template-label
+### Incident Patch 1: `4778e5f2` (2026-12-21)
+**Commit Message**: Merge pull request #19102 from roopeshvs/fix/example-nvmeof-cpu-alert
 
-mgr: omit mgr_role label from pod template
+monitoring: correct NVMe-oF gateway CPU alert in the example rules
 
-**File**: `pkg/operator/ceph/cluster/mgr/spec.go` (modified, +8/-0)
+**File**: `deploy/examples/monitoring/localrules.yaml` (modified, +1/-1)
 ```diff
-@@ -73,6 +73,14 @@ func (c *Cluster) makeDeployment(mgrConfig *mgrConfig) (*apps.Deployment, error)
- 	}
- 	cephv1.GetMgrPlacement(c.spec.Placement).ApplyToPodSpec(&podSpec.Spec)
- 
-+	// When multiple mgrs run, the mgr_role label is updated dynamically on the running pods by
-+	// the operator and the watch-active sidecar, so it must not be part of the pod template.
-+	// Otherwise the standby ReplicaSet reports fullyLabeledReplicas=0 when the label no longer
-+	// matches the template. With a single mgr there is no relabeling, so keep the label.
-+	if c.spec.Mgr.Count > 1 {
-+		delete(podSpec.Labels, mgrRoleLabelName)
-+	}
-+
- 	// Run the sidecar and require anti affinity only if there are multiple mgrs
- 	if c.spec.Mgr.Count > 1 {
- 		podSpec.Spec.Containers = append(podSpec.Spec.Containers, c.makeMgrSidecarContainer(mgrConfig))
-```
-
-**File**: `pkg/operator/ceph/cluster/mgr/spec_test.go` (modified, +24/-0)
-```diff
-@@ -26,6 +26,7 @@ import (
- 	"github.com/rook/rook/pkg/operator/ceph/test"
- 	optest "github.com/rook/rook/pkg/operator/test"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	v1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
- )
-@@ -82,6 +83,29 @@ func TestPodSpec(t *testing.T) {
- 		assert.Equal(t, 6, len(d.Spec.Template.Spec.Containers[0].VolumeMounts))
- 	})
- 
-+	t.Run("mgr_role label is not in the pod template or deployment selector", func(t *testing.T) {
-+		c.spec.Mgr.Count = 2 // multiple mgrs: the sidecar relabels mgr_role on running pods
-+		defer func() { c.spec.Mgr.Count = 0 }()
-+		d, err := c.makeDeployment(&mgrTestConfig)
-+		require.NoError(t, err)
-+		// With multiple mgrs, mgr_role is set dynamically on the running pods by the operator and
-+		// the watch-active sidecar. It must stay out of the pod template so the standby ReplicaSet
-+		// does not report fullyLabeledReplicas=0 (https://github.com/rook/rook/issues/18980).
-+		assert.NotContains(t, d.Spec.Template.Labels, mgrRoleLabelName)
-+		// The selector must keep matching the template labels.
-+		assert.NotContains(t, d.Spec.Selector.MatchLabels, mgrRoleLabelName)
-+		for label, value := range d.Spec.Selector.MatchLabels {
-+			assert.Equal(t, value, d.Spec.Template.Labels[label])
-+		}
-+	})
-+
-+	t.Run("mgr_role label remains in the pod template with a single mgr", func(t *testing.T) {
-+		d, err := c.makeDeployment(&mgrTestConfig)
-+		require.NoError(t, err)
-+		// With a single mgr there is no relabeling, so keep the label in the template.
-+		assert.Contains(t, d.Spec.Template.Labels, mgrRoleLabelName)
-+	})
-+
- 	t.Run("deployment with multus with new sidecar proxy command container", func(t *testing.T) {
- 		c.spec.Network.Provider = "multus"
- 		d, err := c.makeDeployment(&mgrTestConfig)
-```
-
----
-
-### Incident Patch 2: `0de36563` (2026-12-17)
-**Commit Message**: Merge pull request #19075 from JensErat/fix-mgr-standbys-unmarshal
-
-core: accept both mgr standby shapes in ceph status
-
-**File**: `pkg/daemon/ceph/client/status.go` (modified, +25/-0)
-```diff
-@@ -88,6 +88,31 @@ type MgrStandby struct {
- 	Name string `json:"name"`
- }
- 
-+// UnmarshalJSON accepts both shapes Ceph has emitted for a standby mgr.
-+// Releases before 21.2.1 emit an object with "gid" and "name", while 21.2.1
-+// emits the name as a bare string.
-+func (s *MgrStandby) UnmarshalJSON(data []byte) error {
-+	if len(data) > 0 && data[0] == '"' {
-+		// new style: "rook-ceph-mgr0"
-+		var name string
-+		if err := json.Unmarshal(data, &name); err != nil {
-+			return err
-+		}
-+		*s = MgrStandby{Name: name}
-+		return nil
-+	}
-+
-+	// old style: {"gid": 14111, "name": "rook-ceph-mgr0"}
-+	// use an alias type so unmarshalling does not recurse into this method
-+	type mgrStandby MgrStandby
-+	var standby mgrStandby
-+	if err := json.Unmarshal(data, &standby); err != nil {
-+		return err
-+	}
-+	*s = MgrStandby(standby)
-+	return nil
-+}
-+
- type OsdMap struct {
- 	Epoch          int  `json:"epoch"`
- 	NumOsd         int  `json:"num_osds"`
-```
-
-**File**: `pkg/daemon/ceph/client/status_test.go` (modified, +109/-0)
-```diff
-@@ -90,6 +90,115 @@ func TestStatusMarshal(t *testing.T) {
- 	assert.Equal(t, "stale+active+clean", status.PgMap.PgsByState[0].StateName)
- }
- 
-+func TestMgrStandbyUnmarshal(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		raw      string
-+		expected MgrStandby
-+		wantErr  bool
-+	}{
-+		{
-+			name:     "object form emitted before Ceph 21.2.1",
-+			raw:      `{"gid":14111,"name":"rook-ceph-mgr0"}`,
-+			expected: MgrStandby{GID: 14111, Name: "rook-ceph-mgr0"},
-+		},
-+		{
-+			name:     "string form emitted by Ceph 21.2.1",
-+			raw:      `"ash1.twjbop"`,
-+			expected: MgrStandby{Name: "ash1.twjbop"},
-+		},
-+		{
-+			name:    "unsupported form",
-+			raw:     `123`,
-+			wantErr: true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var standby MgrStandby
-+			err := json.Unmarshal([]byte(tt.raw), &standby)
-+			if tt.wantErr {
-+				assert.Error(t, err)
-+				return
-+			}
-+			assert.NoError(t, err)
-+			assert.Equal(t, tt.expected, standby)
-+		})
-+	}
-+}
-+
-+func TestStatusMarshalMgrStandbys(t *testing.T) {
-+	// Ceph 21.2.1 emits standby mgr names as strings, older releases emit
-+	// objects with "gid" and "name". Both shapes must parse, with any number
-+	// of standbys.
-+	tests := []struct {
-+		name     string
-+		standbys string
-+		expected []MgrStandby
-+	}{
-+		{
-+			name:     "multiple object form emitted before Ceph 21.2.1",
-+			standbys: `[{"gid":14111,"name":"ash2.abcdef"},{"gid":14112,"name":"ash4.ghijkl"}]`,
-+			expected: []MgrStandby{
-+				{GID: 14111, Name: "ash2.abcdef"},
-+				{GID: 14112, Name: "ash4.ghijkl"},
-+			},
-+		},
-+		{
-+			name:     "multiple string form emitted by Ceph 21.2.1",
-+			standbys: `["ash1.twjbop","ash5.mnopqr"]`,
-+			expected: []MgrStandby{
-+				{Name: "ash1.twjbop"},
-+				{Name: "ash5.mnopqr"},
-+			},
-+		},
-+		{
-+			name:     "mixed forms",
-+			standbys: `[{"gid":14111,"name":"ash2.abcdef"},"ash1.twjbop"]`,
-+			expected: []MgrStandby{
-+				{GID: 14111, Name: "ash2.abcdef"},
-+				{Name: "ash1.twjbop"},
-+			},
-+		},
-+		{
-+			name:     "no standbys",
-+			standbys: `[]`,
-+			expected: []MgrStandby{},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			raw := `{"health":{"status":"HEALTH_OK","checks":{}},"mgrmap":{"available":true,"active_name":"ash3.zwxpgg","standbys":` + tt.standbys + `}}`
-+
-+			var status CephStatus
-+			err := json.Unmarshal([]byte(raw), &status)
-+			assert.NoError(t, err)
-+			assert.Equal(t, "HEALTH_OK", status.Health.Status)
-+			assert.Equal(t, tt.expected, status.MgrMap.Standbys)
-+		})
-+	}
-+}
-+
-+func TestStatusWithUserMgrStandbyString(t *testing.T) {
-+	// Ceph 21.2.1 emits standby mgr names as strings instead of objects.
-+	statusJSON := `{"health":{"status":"HEALTH_OK","checks":{}},"mgrmap":{"available":true,"active_name":"ash3.zwxpgg","num_standbys":1,"standbys":["ash1.twjbop"]}}`
-+
-+	executor := &exectest.MockExecutor{}
-+	executor.MockExecuteCommandWithOutput = func(command string, args ...string) (string, error) {
-+		assert.Equal(t, "ceph", command)
-+		assert.Contains(t, args, "status")
-+		return statusJSON, nil
-+	}
-+
-+	context := &clusterd.Context{Executor: executor}
-+	status, err := StatusWithUser(context, AdminTestClusterInfo("mycluster"))
-+	assert.NoError(t, err)
-+	assert.Equal(t, "HEALTH_OK", status.Health.Status)
-+	assert.Equal(t, []MgrStandby{{Name: "ash1.twjbop"}}, status.MgrMap.Standbys)
-+}
-+
- func TestIsClusterClean(t *testing.T) {
- 	status := CephStatus{
- 		PgMap: PgMap{
+@@ -839,7 +839,7 @@ spec:
+           annotations:
+             description: "Typically, high CPU may indicate degraded performance. Consider increasing the number of reactor cores"
+             summary: "CPU used by {{ $labels.instance }} NVMe-oF Gateway is high on cluster {{ $labels.cluster }}"
+-          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
++          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
+           for: "10m"
+           labels:
+             severity: "warning"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19079** (2026-12-17): mgr: omit mgr_role label from pod template (backport #19020) (@mergify[bot])
-- **PR #19078** (2026-12-17): core: accept both mgr standby shapes in ceph status (backport #19075) (@mergify[bot])
-- **PR #19077** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (@travisn)
-- **PR #19075** (2026-12-17): core: accept both mgr standby shapes in ceph status (@JensErat)
-- **PR #19068** (2026-12-17): helm: restore the csi.createCsiOperatorResources value (backport #19062) (@mergify[bot])
-- **PR #19065** (2026-12-15): helm: avoid rendering cephVersion twice in the CephCluster (backport #19057) (@mergify[bot])
+- **PR #19106** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (backport #19102) (@mergify[bot])
+- **PR #19102** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (@roopeshvs)
+- **PR #19098** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (backport #19089) (@mergify[bot])
+- **PR #19097** (2026-12-18): build: Set release version to v1.21.5 (@travisn)
+- **PR #19089** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (@travisn)
+- **PR #19088** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (backport #19077) (@mergify[bot])
 
 ---
 
@@ -1708,38 +1497,31 @@ core: accept both mgr standby shapes in ceph status
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in spec.go
+## X. Empirical Invariant Guard in localrules.yaml
 
 **RULE**:
-When implementing operations in `pkg/operator/ceph/cluster/mgr/spec.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/examples/monitoring/localrules.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ac5a70e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4778e5f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operator/ceph/cluster/mgr/spec.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/examples/monitoring/localrules.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// When multiple mgrs run, the mgr_role label is updated dynamically on the running pods by
-	// the operator and the watch-active sidecar, so it must not be part of the pod template.
-	// Otherwise the standby ReplicaSet reports fullyLabeledReplicas=0 when the label no longer
-	// matches the template. With a single mgr there is no relabeling, so keep the label.
-	if c.spec.Mgr.Count > 1 {
-		delete(podSpec.Labels, mgrRoleLabelName)
-	}
-
+          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ac5a70e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4778e5f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

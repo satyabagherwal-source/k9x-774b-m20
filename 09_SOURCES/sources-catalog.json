@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "81dc1125",
+    "sourceVersion": "8850e878",
     "license": "MIT",
-    "contentHash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
-    "lastHarvestedAt": "2026-12-21T21:52:24.984Z",
+    "contentHash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
+    "lastHarvestedAt": "2026-12-22T04:34:23.253Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "ac55ba18",
+    "sourceVersion": "4778e5f2",
     "license": "Apache-2.0",
-    "contentHash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
-    "lastHarvestedAt": "2026-12-19T20:54:00.111Z",
+    "contentHash": "f4a7d54aa389ad74b054c1cc81b47e5f612d6317d766b7ff19467082dcb0c05c",
+    "lastHarvestedAt": "2026-12-22T04:34:21.019Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "6fe2e4df",
+    "sourceVersion": "702c9817",
     "license": "NOASSERTION",
-    "contentHash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
-    "lastHarvestedAt": "2026-12-20T12:54:38.249Z",
+    "contentHash": "acdfdcfa096771a22e1a43c6e1bb0e7e601120a320e305cb8725a9bb08645398",
+    "lastHarvestedAt": "2026-12-22T04:34:13.510Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -10515,8 +10515,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceVersion": "hf-recursivesi-flint",
     "license": "Open-Source",
-    "contentHash": "bc9a37565e5d91174a0bf8375bfc40947e1f364ff99bd75601946b2e4b4f0951",
-    "lastHarvestedAt": "2026-12-16T07:39:34.338Z",
+    "contentHash": "43a5a2327c3170e9acb9fcb34acd45f888e98a6d291b803dcb92a0d8aa2fb6ba",
+    "lastHarvestedAt": "2026-12-22T04:34:10.644Z",
     "learningId": "learn-huggingface-recursivesi-flint"
   },
   "hf-qwen-qwen3-14b": {

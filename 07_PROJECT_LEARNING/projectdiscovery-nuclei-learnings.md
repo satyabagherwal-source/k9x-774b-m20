@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `81dc1125`  
+> **Source Version**: `8850e878`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T21:52:23.412Z  
+> **Timestamp**: 2026-12-22T04:34:21.405Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T21:50:43.402Z  
+> **Harvest Timestamp**: 2026-12-22T04:34:21.400Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33943 stars
+- **Stars / Engagement**: 33945 stars
 
 ---
 
@@ -1999,330 +1999,306 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad3ba2b5` (2026-12-21)
-**Commit Message**: fix(network): refuse a read-size below -1 instead of panicking (#8771)
+### Incident Patch 1: `8850e878` (2026-12-22)
+**Commit Message**: fix(bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input (#9049)
 
-**File**: `pkg/protocols/network/network.go` (modified, +22/-0)
+**File**: `pkg/js/libs/bytes/buffer.go` (modified, +94/-7)
 ```diff
-@@ -18,6 +18,11 @@ import (
- 	fileutil "github.com/projectdiscovery/utils/file"
+@@ -2,6 +2,8 @@ package bytes
+ 
+ import (
+ 	"encoding/hex"
++	"fmt"
++	"math"
+ 
+ 	"github.com/projectdiscovery/goja"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/js/libs/structs"
+@@ -26,16 +28,101 @@ type (
+ 	}
  )
  
-+// maxReadSize caps a single network read for read-size and per-input read so
-+// a template cannot trigger an out-of-range slice panic or an unbounded
-+// allocation. It is large enough for templates that read more than 8 MiB.
-+const maxReadSize = 64 * 1024 * 1024
+-// NewBuffer creates a new buffer from a byte slice.
++// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
+ func NewBuffer(call goja.ConstructorCall, runtime *goja.Runtime) *goja.Object {
+-	if len(call.Arguments) > 0 {
+-		if arg, ok := call.Argument(0).Export().([]byte); ok {
+-			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
+-		} else {
+-			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
++	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
++		return utils.LinkConstructor(call, runtime, &Buffer{})
++	}
++	buf, err := toBytes(call.Argument(0).Export())
++	if err != nil {
++		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
++	}
++	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
++}
 +
- // Request contains a Network protocol request to be made from a template
- type Request struct {
- 	// ID is the optional id of the request
-@@ -171,6 +176,23 @@ func (request *Request) GetID() string {
- func (request *Request) Compile(options *protocols.ExecutorOptions) error {
- 	var err error
- 
-+	// read-size is template input and only -1 (read all) means anything below
-+	// zero. Any other negative size would panic the read allocation at scan
-+	// time, so the template is refused here instead.
-+	if request.ReadSize < -1 {
-+		return errors.Errorf("invalid read-size %d: use -1 to read all, or a positive size", request.ReadSize)
-+	}
-+	// read-all replaces the size with -1 before the read, so a size that is
-+	// never used is not refused for being large.
-+	if !request.ReadAll && request.ReadSize > maxReadSize {
-+		return errors.Errorf("invalid read-size %d: maximum is %d bytes", request.ReadSize, maxReadSize)
-+	}
-+	for _, input := range request.Inputs {
-+		if input != nil && input.Read > maxReadSize {
-+			return errors.Errorf("invalid read %d for input: maximum is %d bytes", input.Read, maxReadSize)
++func toBytes(v any) ([]byte, error) {
++	switch data := v.(type) {
++	case []byte:
++		out := make([]byte, len(data))
++		copy(out, data)
++		return out, nil
++	case goja.ArrayBuffer:
++		src := data.Bytes()
++		out := make([]byte, len(src))
++		copy(out, src)
++		return out, nil
++	case []interface{}:
++		out := make([]byte, len(data))
++		for i, elem := range data {
++			b, ok := toByte(elem)
++			if !ok {
++				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
++			}
++			out[i] = b
 +		}
++		return out, nil
++	default:
++		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
 +	}
++}
 +
- 	request.options = options
- 	for _, address := range request.Address {
- 		// check if the connection should be encrypted
-```
-
-**File**: `pkg/protocols/network/network_test.go` (modified, +67/-0)
-```diff
-@@ -88,6 +88,73 @@ func TestCompileDeduplicatesPorts(t *testing.T) {
- 	require.Equal(t, []string{"21", "22"}, request.ports)
++func toByte(v any) (byte, bool) {
++	switch n := v.(type) {
++	case int64:
++		if n < 0 || n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case int:
++		if n < 0 || n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case int8:
++		if n < 0 {
++			return 0, false
++		}
++		return byte(n), true
++	case int16:
++		if n < 0 || n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case int32:
++		if n < 0 || n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case uint:
++		if n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case uint8:
++		return byte(n), true
++	case uint16:
++		if n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case uint32:
++		if n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case uint64:
++		if n > 255 {
++			return 0, false
++		}
++		return byte(n), true
++	case float64:
++		if math.IsNaN(n) || math.IsInf(n, 0) || n != math.Trunc(n) || n < 0 || n > 255 {
++			return 0, false
+ 		}
++		return byte(n), true
++	default:
++		return 0, false
+ 	}
+-	return utils.LinkConstructor(call, runtime, &Buffer{})
  }
  
-+// Compile refuses a read-size below -1, because any negative size other than -1
-+// (read all) would panic the read allocation at scan time. -1 and a positive
-+// size still compile.
-+func TestCompileRejectsReadSizeBelowMinusOne(t *testing.T) {
-+	options := testutils.DefaultOptions
-+	testutils.Init(options)
-+
-+	templateID := "testing-network-readsize"
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   templateID,
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
-+	})
-+	newRequest := func(readSize int) *Request {
-+		return &Request{
-+			ID:       templateID,
-+			Address:  []string{"{{Host}}"},
-+			Port:     "80",
-+			ReadSize: readSize,
-+			Inputs:   []*Input{{Data: "test-data"}},
-+		}
-+	}
-+
-+	err := newRequest(-2).Compile(executerOpts)
-+	require.ErrorContains(t, err, "invalid read-size")
-+
-+	require.NoError(t, newRequest(-1).Compile(executerOpts))
-+	require.NoError(t, newRequest(1024).Compile(executerOpts))
-+}
-+
-+// Compile keeps accepting the positive sizes that worked before, including
-+// reads above 8 MiB, and refuses a read-size or per-input read above
-+// maxReadSize.
-+func TestCompileRejectsReadSizeAboveMax(t *testing.T) {
-+	options := testutils.DefaultOptions
-+	testutils.Init(options)
-+
-+	templateID := "testing-network-readsize-max"
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   templateID,
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
-+	})
-+	newRequest := func(readSize, inputRead int) *Request {
-+		return &Request{
-+			ID:       templateID,
-+			Address:  []string{"{{Host}}"},
-+			Port:     "80",
-+			ReadSize: readSize,
-+			Inputs:   []*Input{{Data: "test-data", Read: inputRead}},
-+		}
-+	}
-+
-+	require.NoError(t, newRequest(8388608, 0).Compile(executerOpts))
-+	require.NoError(t, newRequest(16777216, 0).Compile(executerOpts))
-+	require.NoError(t, newRequest(0, 8388608).Compile(executerOpts))
-+	require.NoError(t, newRequest(0, 16777216).Compile(executerOpts))
-+	require.NoError(t, newRequest(maxReadSize, 0).Compile(executerOpts))
-+	require.ErrorContains(t, newRequest(maxReadSize+1, 0).Compile(executerOpts), "invalid read-size")
-+	require.NoError(t, newRequest(0, maxReadSize).Compile(executerOpts))
-+	require.ErrorContains(t, newRequest(0, maxReadSize+1).Compile(executerOpts), "invalid read")
-+
-+	// read-all replaces the size with -1 before the read, so the size is not
-+	// used and a large one is not refused.
-+	readAll := newRequest(maxReadSize+1, 0)
-+	readAll.ReadAll = true
-+	require.NoError(t, readAll.Compile(executerOpts))
-+}
-+
- func TestRequestsIncludesPayloadExecutions(t *testing.T) {
- 	options := testutils.DefaultOptions
- 	testutils.Init(options)
+ // Write appends the given data to the buffer.
 ```
 
-**File**: `pkg/protocols/network/request.go` (modified, +9/-0)
+**File**: `pkg/js/libs/bytes/buffer_test.go` (added, +175/-0)
 ```diff
-@@ -763,6 +763,15 @@ func ConnReadNWithTimeout(conn net.Conn, n int64, timeout time.Duration) ([]byte
- 	case 0:
- 		n = 4096 // default buffer size
- 	}
-+	// Compile rejects a read-size below -1, but this function is exported, so a
-+	// negative size other than -1 (read all) is refused here instead of letting
-+	// make panic on it.
-+	if n < 0 {
-+		return nil, fmt.Errorf("invalid read size %d", n)
-+	}
-+	if n > maxReadSize {
-+		return nil, fmt.Errorf("invalid read size %d: maximum is %d bytes", n, maxReadSize)
-+	}
- 	b := make([]byte, n)
- 	_ = conn.SetDeadline(time.Now().Add(timeout))
- 	count, err := conn.Read(b)
-```
-
-**File**: `pkg/protocols/network/request_readsize_test.go` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+package network //nolint:testpackage // it uses the unexported request helpers of this package
+@@ -0,0 +1,175 @@
++package bytes
 +
-+//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
-+	"math"
-+	"net"
 +	"testing"
-+	"time"
 +
++	"github.com/projectdiscovery/goja"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// Compile rejects a read-size below -1, but ConnReadNWithTimeout is exported, so
-+// a negative size other than -1 (read all) has to come back as an error instead
-+// of panicking in the slice allocation.
-+func TestConnReadNWithTimeoutNegativeReadSize(t *testing.T) {
-+	client, server := net.Pipe()
-+	t.Cleanup(func() {
-+		_ = client.Close()
-+		_ = server.Close()
-+	})
-+
-+	_, err := ConnReadNWithTimeout(client, -2, time.Second)
-+	require.Error(t, err)
++func newTestRuntime(t *testing.T) *goja.Runtime {
++	t.Helper()
++	rt := goja.New()
++	require.NoError(t, rt.Set("Buffer", NewBuffer))
++	return rt
 +}
 +
-+// A size above maxReadSize has to come back as an error instead of allocating
-+// that many bytes or panicking on an out-of-range length, while the maximum
-+// itself is still accepted.
-+func TestConnReadNWithTimeoutLargeReadSize(t *testing.T) {
-+	client, server := net.Pipe()
-+	t.Cleanup(func() {
-+		_ = client.Close()
-+		_ = server.Close()
-+	})
-+
-+	go func() {
-+		_, _ = server.Write([]byte("x"))
-+	}()
-+	data, err := ConnReadNWithTimeout(client, maxReadSize, time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "x", string(data))
-+
-+	for _, n := range []int64{maxReadSize + 1, math.MaxInt64} {
-+		_, err := ConnReadNWithTimeout(client, n, 50*time.Millisecond)
-+		require.ErrorContains(t, err, "invalid read size")
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `81dc1125` (2026-12-21)
-**Commit Message**: fix(utils): strip path, query, and fragment before parsing host and port in http probe (#9050)
-
-**File**: `pkg/utils/http_probe.go` (modified, +51/-4)
-```diff
-@@ -31,7 +31,8 @@ var httpFirstSchemes = []string{
- // DetermineSchemeOrder returns the schemes to try for a scheme-less input,
- // most likely first
- func DetermineSchemeOrder(input string) []string {
--	if _, port, err := net.SplitHostPort(input); err == nil {
-+	authority, _ := splitAuthorityAndSuffix(input)
-+	if _, port, err := net.SplitHostPort(authority); err == nil {
- 		// if input has port that is commonly used for HTTP, return http then https
- 		if sliceutil.Contains(commonHttpPorts, port) {
- 			return httpFirstSchemes
-@@ -79,14 +80,60 @@ func ProbeURLWithContext(ctx context.Context, input string, httpxclient *httpx.H
- 
- // normalizeProbeInput rewrites unbracketed IPv6 literals to bracketed host form.
- func normalizeProbeInput(input string) string {
--	if strings.Contains(input, "://") || strings.HasPrefix(input, "[") {
-+	if strings.HasPrefix(input, "[") {
-+		return escapeBracketedZone(input)
-+	}
-+	if hasURLScheme(input) {
- 		return input
- 	}
--	addr, err := netip.ParseAddr(input)
-+	host, suffix := splitAuthorityAndSuffix(input)
-+	addr, err := netip.ParseAddr(host)
- 	if err != nil || !addr.Is6() {
- 		return input
- 	}
--	return fmt.Sprintf("[%s]", addr.String())
-+	return fmt.Sprintf("[%s]%s", escapeZone(addr.String()), suffix)
-+}
-+
-+// hasURLScheme reports whether input has :// before any path, query, or
-+// fragment delimiter.
-+func hasURLScheme(input string) bool {
-+	idx := strings.Index(input, "://")
-+	if idx < 0 {
-+		return false
-+	}
-+	delimiter := strings.IndexAny(input, "/?#")
-+	return delimiter < 0 || idx < delimiter
-+}
-+
-+func escapeZone(host string) string {
-+	percent := strings.IndexByte(host, '%')
-+	if percent < 0 || isPercentEscape(host[percent:]) {
-+		return host
-+	}
-+	return host[:percent] + "%25" + escapeZone(host[percent+1:])
-+}
-+
-+func escapeBracketedZone(input string) string {
-+	end := strings.IndexByte(input, ']')
-+	if end < 0 {
-+		return input
-+	}
-+	percent := strings.IndexByte(input[:end], '%')
-+	if percent < 0 || isPercentEscape(input[percent:end]) {
-+		return input
-+	}
-+	return input[:percent] + "%25" + input[percent+1:]
-+}
-+
-+func isPercentEscape(s string) bool {
-+	return strings.HasPrefix(s, "%25")
-+}
-+
-+func splitAuthorityAndSuffix(input string) (authority, suffix string) {
-+	if idx := strings.IndexAny(input, "/?#"); idx >= 0 {
-+		return input[:idx], input[idx:]
-+	}
-+	return input, ""
- }
- 
- type inputLivenessChecker struct {
-```
-
-**File**: `pkg/utils/http_probe_test.go` (modified, +37/-0)
-```diff
-@@ -82,6 +82,19 @@ func TestNormalizeProbeInput(t *testing.T) {
- 	}{
- 		{"::1:8065", "[::1:8065]"},
- 		{"fe80::1", "[fe80::1]"},
-+		{"fe80::1/status", "[fe80::1]/status"},
-+		{"2001:db8::1?x=1", "[2001:db8::1]?x=1"},
-+		{"fe80::1%eth0/status", "[fe80::1%25eth0]/status"},
-+		{"fe80::1%eth0", "[fe80::1%25eth0]"},
-+		{"fe80::1%12/status", "[fe80::1%2512]/status"},
-+		{"fe80::1%ab/status", "[fe80::1%25ab]/status"},
-+		{"[fe80::1%eth0]/status", "[fe80::1%25eth0]/status"},
-+		{"[fe80::1%25eth0]/status", "[fe80::1%25eth0]/status"},
-+		{"[fe80::1%12]/status", "[fe80::1%2512]/status"},
-+		{"fe80::1/path?next=http://example.com", "[fe80::1]/path?next=http://example.com"},
-+		{"http://example.com:80/path", "http://example.com:80/path"},
-+		{"[::1]/hello%20world", "[::1]/hello%20world"},
-+		{"[::1]?q=%20", "[::1]?q=%20"},
- 		{"[::1]:8065", "[::1]:8065"},
- 		{"127.0.0.1:8080", "127.0.0.1:8080"},
- 		{"example.com:443", "example.com:443"},
-@@ -94,3 +107,27 @@ func TestNormalizeProbeInput(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestDetermineSchemeOrderWithPathQueryAndFragment(t *testing.T) {
++func TestNewBufferAcceptsJSByteInputs(t *testing.T) {
 +	tests := []struct {
-+		input    string
-+		expected []string
++		name   string
++		script string
++		want   []byte
 +	}{
-+		{"example.com:80/login", []string{"http", "https"}},
-+		{"example.com:8080/api/v1", []string{"http", "https"}},
-+		{"example.com:8081/v1:check", []string{"http", "https"}},
-+		{"[::1]:8080/health", []string{"http", "https"}},
-+		{"example.com:8080?x=1", []string{"http", "https"}},
-+		{"example.com:8080#top", []string{"http", "https"}},
-+		{"example.com:443/api", []string{"https", "http"}},
-+		{"example.com/path:8080", []string{"https", "http"}},
-+		{"example.com?next=host:8080", []string{"https", "http"}},
++		{
++			name:   "no arguments",
++			script: `new Buffer()`,
++			want:   nil,
++		},
++		{
++			name:   "undefined argument",
++			script: `new Buffer(undefined)`,
++			want:   nil,
++		},
++		{
++			name:   "null argument",
++			script: `new Buffer(null)`,
++			want:   nil,
++		},
++		{
++			name:   "js array of bytes",
++			script: `new Buffer([1, 2, 3, 255])`,
++			want:   []byte{1, 2, 3, 255},
++		},
++		{
++			name:   "js array lower bound",
++			script: `new Buffer([0])`,
++			want:   []byte{0},
++		},
++		{
++			name:   "empty js array",
++			script: `new Buffer([])`,
++			want:   []byte{},
++		},
++		{
++			name:   "Uint8Array",
++			script: `new Buffer(new Uint8Array([4, 5, 6]))`,
++			want:   []byte{4, 5, 6},
++		},
++		{
++			name:   "ArrayBuffer",
++			script: `new Buffer(new Uint8Array([7, 8, 9]).buffer)`,
++			want:   []byte{7, 8, 9},
++		},
 +	}
 +
 +	for _, tc := range tests {
-+		t.Run(tc.input, func(t *testing.T) {
-+			actual := DetermineSchemeOrder(tc.input)
-+			require.Equal(t, tc.expected, actual)
++		t.Run(tc.name, func(t *testing.T) {
++			rt := newTestRuntime(t)
++			val, err := rt.RunString(tc.script)
++			require.NoError(t, err)
++			buf, ok := val.Export().(*Buffer)
++			require.True(t, ok, "expected *Buffer, got %T", val.Export())
++			require.Equal(t, tc.want, buf.Bytes())
++		})
++	}
++}
++
++func TestNewBufferCopiesInputSlice(t *testing.T) {
++	rt := newTestRuntime(t)
++	val, err := rt.RunString(`
++		const view = new Uint8Array([1, 2, 3]);
++		const buf = new Buffer(view);
++		view[0] = 42;
++		buf.Hex();
++	`)
++	require.NoError(t, err)
++	require.Equal(t, "010203", val.String(), "mutating caller Uint8Array must not corrupt Buffer")
++}
++
++func TestNewBufferCopiesArrayBuffer(t *testing.T) {
++	rt := newTestRuntime(t)
++	val, err := rt.RunString(`
++		const ab = new ArrayBuffer(3);
++		const view = new Uint8Array(ab);
++		view[0] = 1;
++		const buf = new Buffer(ab);
++		view[0] = 42;
++		buf.Hex();
++	`)
++	require.NoError(t, err)
++	require.Equal(t, "010000", val.String(), "mutating caller ArrayBuffer must not corrupt Buffer")
++}
++
++func TestNewBufferAcceptsGoIntegerArray(t *testing.T) {
++	rt := newTestRuntime(t)
++	require.NoError(t, rt.Set("goByteArray", func() []interface{} {
++		return []interface{}{int(1), int8(2), int16(3), int32(4), uint(5), uint8(6), uint16(7), uint32(8), uint64(9)}
++	}))
++	val, err := rt.RunString(`new Buffer(goByteArray()).Hex()`)
++	require.NoError(t, err)
++	require.Equal(t, "010203040506070809", val.String())
++
++	require.NoError(t, rt.Set("goOutOfRange", func() []interface{} {
++		return []interface{}{int(256)}
++	}))
++	_, err = rt.RunString(`new Buffer(goOutOfRange())`)
++	require.Error(t, err)
++}
++
++func TestToByteGoIntegerTypes(t *testing.T) {
++	valid := []struct {
++		v    any
++		want byte
++	}{
++		{int(0), 0}, {int(255), 255},
++		{int8(0), 0}, {int8(127), 127},
++		{int16(255), 255},
++		{int32(255), 255},
++		{uint(255), 255},
++		{uint8(255), 255},
++		{uint16(255), 255},
++		{uint32(255), 255},
++		{uint64(255), 255},
++	}
++	for _, tc := range valid {
++		b, ok := toByte(tc.v)
++		require.True(t, ok, "expected %T(%v) to be accepted", tc.v, tc.v)
++		require.Equal(t, tc.want, b)
++	}
++
++	invalid := []any{
++		int(-1), int8(-1), int16(-1), int16(256), int32(-1), int32(256),
++		uint(256), uint16(256), uint32(256), uint64(256),
++	}
++	for _, v := range invalid {
++		_, ok := toByte(v)
++		require.False(t, ok, "expected %T(%v) to be rejected", v, v)
++	}
++}
++
++func TestNewBufferRejectsInvalidInputs(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++	}{
++		{"string", `new Buffer("hello")`},
++		{"number", `new Buffer(123)`},
++		{"object", `new Buffer({})`},
++		{"array negative byte", `new Buffer([-1])`},
++		{"array byte overflow", `new Buffer([256])`},
++		{"array fractional number", `new Buffer([1.5])`},
++		{"array negative fractional number", `new Buffer([-1.5])`},
++		{"array NaN", `new Buffer([NaN])`},
++		{"array Infinity", `new Buffer([Infinity])`},
++		{"array non-numeric element", `new Buffer(["a"])`},
++		{"cyclic array", `const a = []; a[0] = a; new Buffer(a)`},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			rt := newTestRuntime(t)
++			_, err := rt.RunString(tc.script)
++			require.Error(t, err)
 +		})
 +	}
 +}
@@ -2330,142 +2306,710 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 3: `70765f00` (2026-12-21)
-**Commit Message**: fix(variables): see the variable a nested marker reads (#8860)
+### Incident Patch 2: `aed8b552` (2026-12-21)
+**Commit Message**: fix(workflows): enforce remote-template-domain allowlist on workflow step URLs (#9028)
 
-**File**: `pkg/protocols/common/expressions/referenced_names_test.go` (modified, +48/-0)
+**File**: `internal/runner/runner.go` (modified, +2/-2)
 ```diff
-@@ -50,6 +50,26 @@ func TestReferencedNamesExactKey(t *testing.T) {
- 	require.NotContains(t, ReferencedNames("{{concat(first, second)}}"), "concat(first, second)")
- }
+@@ -1098,10 +1098,10 @@ func (r *Runner) executeSmartWorkflowInput(executorOpts *protocols.ExecutorOptio
+ func (r *Runner) executeTemplatesInput(store *loader.Store, engine *core.Engine) (*atomic.Bool, error) {
+ 	if r.options.VerboseVerbose {
+ 		for _, template := range store.Templates() {
+-			r.logAvailableTemplate(template.Path)
++			r.verboseTemplate(template)
+ 		}
+ 		for _, template := range store.Workflows() {
+-			r.logAvailableTemplate(template.Path)
++			r.verboseTemplate(template)
+ 		}
+ 	}
  
-+// TestReferencedNamesNestedMarker covers a marker inside a helper's string
-+// argument. The scan stops at the first closing brace, so the outer marker's text
-+// is not a name; the name that matters is the inner one, and a value that reads it
-+// has to be evaluated after it.
-+func TestReferencedNamesNestedMarker(t *testing.T) {
-+	for _, tc := range []struct {
-+		value string
-+		want  []string
-+	}{
-+		{value: `{{to_upper('{{second}}')}}`, want: []string{"second"}},
-+		{value: `{{to_upper('x{{second}}y')}}`, want: []string{"second"}},
-+		{value: `{{concat('{{first}}', '{{second}}')}}`, want: []string{"first", "second"}},
-+		{value: `{{to_upper('{{second}}')}}-{{third}}`, want: []string{"second", "third"}},
-+	} {
-+		t.Run(tc.value, func(t *testing.T) {
-+			require.Equal(t, tc.want, ReferencedNames(tc.value))
-+		})
-+	}
-+}
-+
- // TestReferencedNamesNestedMarkers covers names read by a marker nested in an
- // expression's string argument. The inner marker is replaced before the outer
- // expression runs, so the names it reads are dependencies of the outer value.
-@@ -58,6 +78,22 @@ func TestReferencedNamesNestedMarkers(t *testing.T) {
- 	require.Equal(t, []string{"body", "needle"}, ReferencedNames("{{contains(body, '{{needle}}')}}"))
- }
- 
-+// TestReferencedNamesNestedMarkerBraces covers a nested marker whose helper
-+// arguments hold a single brace. A pattern that excludes braces cannot see the
-+// outer marker at all, so the name inside it was lost and the value that read it
-+// ran before it.
-+func TestReferencedNamesNestedMarkerBraces(t *testing.T) {
-+	require.Equal(t, []string{"second"}, ReferencedNames(`{{concat('{', '{{second}}')}}`))
-+	require.Equal(t, []string{"second"}, ReferencedNames(`{{concat('{{second}}', '}')}}`))
-+}
-+
-+// TestReferencedNamesOuterBareNames covers names the outer expression reads
-+// beside the markers nested in it: they are not markers, so only the outer
-+// expression names them.
-+func TestReferencedNamesOuterBareNames(t *testing.T) {
-+	require.ElementsMatch(t, []string{"first", "second"}, ReferencedNames(`{{concat('{{first}}', second)}}`))
-+}
-+
- // TestReferencedNamesSharedSectionDelimiter covers two section markers that share
- // a delimiter: the one that closes the first opens the second, so skipping it
- // loses the second name and the value that reads it runs in the wrong order.
-@@ -142,3 +178,15 @@ func TestAnalyzeValueIncompleteScan(t *testing.T) {
- 	require.True(t, AnalyzeValue("{{hostname}}/{{path}}").Complete)
- 	require.True(t, AnalyzeValue("plain text").Complete)
- }
-+
-+// TestCallsHelperBesideANestedMarker covers a helper call next to a nested
-+// marker. The reading stopped at the nested marker's closing braces, so the
-+// outer call was not a call and the value looked fixed: it was evaluated once at
-+// decode and every input reused that one result.
-+func TestCallsHelperBesideANestedMarker(t *testing.T) {
-+	require.True(t, CallsHelper(`{{concat('{{base}}', rand_int(1, 1000000))}}`))
-+	require.True(t, CallsHelper(`{{to_upper('{{second}}')}}`))
-+	require.True(t, CallsHelper(`{{sha256('{"method":"GET","url":"' + esc_url + '"}')}}`))
-+	require.False(t, CallsHelper(`{{base}}`))
-+	require.False(t, CallsHelper(`{{first + second}}`))
-+}
 ```
 
-**File**: `pkg/protocols/common/expressions/variables_bench_test.go` (modified, +15/-0)
+**File**: `internal/runner/templates.go` (modified, +0/-14)
 ```diff
-@@ -1,6 +1,7 @@
- package expressions
- 
- import (
-+	"fmt"
- 	"strings"
- 	"testing"
+@@ -18,20 +18,6 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
  )
-@@ -28,3 +29,17 @@ func BenchmarkContainsUnresolvedVariables(b *testing.B) {
+ 
+-// log available templates for verbose (-vv)
+-func (r *Runner) logAvailableTemplate(tplPath string) {
+-	t, err := r.parser.ParseTemplate(tplPath, r.catalog)
+-	tpl, ok := t.(*templates.Template)
+-	if !ok {
+-		panic("not a template")
+-	}
+-	if err != nil {
+-		r.Logger.Error().Msgf("Could not parse file '%s': %s\n", tplPath, err)
+-	} else {
+-		r.verboseTemplate(tpl)
+-	}
+-}
+-
+ // log available templates for verbose (-vv)
+ func (r *Runner) verboseTemplate(tpl *templates.Template) {
+ 	r.Logger.Print().Msgf("%s\n", templates.TemplateLogMessage(tpl.ID,
+```
+
+**File**: `pkg/catalog/config/template.go` (modified, +94/-0)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/csv"
+ 	"fmt"
+ 	"io"
++	"net"
+ 	"net/url"
+ 	"os"
+ 	"path/filepath"
+@@ -19,6 +20,8 @@ import (
+ var (
+ 	knownConfigFiles     = []string{"cves.json", "contributors.json", "TEMPLATES-STATS.json"}
+ 	knownMiscDirectories = []string{".git", ".github", "helpers"}
++	// TrustedTemplateDomains lists remote hosts allowed for remote templates without extra config.
++	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
+ )
+ 
+ // TemplateFormat
+@@ -104,6 +107,97 @@ func IsTemplateURL(rawURL string) bool {
+ 	return slices.Contains(GetSupportTemplateFileExtensions(), templateExtension(rawURL))
+ }
+ 
++// IsRemoteTemplateURL reports whether rawURL is an http(s) URL targeting a supported template file.
++func IsRemoteTemplateURL(rawURL string) bool {
++	parsed, err := url.Parse(rawURL)
++	if err != nil {
++		return false
++	}
++	if !strings.EqualFold(parsed.Scheme, "http") && !strings.EqualFold(parsed.Scheme, "https") {
++		return false
++	}
++	return IsTemplateURL(rawURL)
++}
++
++// EffectiveRemoteTemplateDomains returns configured domains combined with built-in trusted domains.
++func EffectiveRemoteTemplateDomains(configured []string) []string {
++	return slices.Concat(configured, TrustedTemplateDomains)
++}
++
++// ValidateRemoteTemplateURL validates that rawURL uses http(s) and targets
++// a host present in remoteTemplateDomainList.
++func ValidateRemoteTemplateURL(rawURL string, remoteTemplateDomainList []string) error {
++	parsedURL, err := url.Parse(rawURL)
++	if err != nil {
++		return err
++	}
++	if !strings.EqualFold(parsedURL.Scheme, "http") && !strings.EqualFold(parsedURL.Scheme, "https") {
++		return fmt.Errorf("remote template URL %s has an unsupported scheme %q", rawURL, parsedURL.Scheme)
++	}
++	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
++		return fmt.Errorf("remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
++	}
++	return nil
++}
++
++// ValidateRemoteTemplateStepURL validates that rawURL targets an http(s) template file
++// hosted on an allowlisted remote template domain.
++func ValidateRemoteTemplateStepURL(rawURL string, remoteTemplateDomainList []string) error {
++	if !IsRemoteTemplateURL(rawURL) {
++		return fmt.Errorf("remote template URL %s has an unsupported scheme or format", rawURL)
++	}
++	return ValidateRemoteTemplateURL(rawURL, remoteTemplateDomainList)
++}
++
++// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
++// allowlist. Host names are case-insensitive. An entry without a port admits
++// only the scheme's default port, so another service on the same host needs
++// its own entry; an entry with a port admits exactly that port.
++func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
++	hostname := parsedURL.Hostname()
++	port := parsedURL.Port()
++	if port == "" {
++		port = defaultRemoteTemplatePort(parsedURL.Scheme)
++	}
++	for _, entry := range remoteTemplateDomainList {
++		entry = strings.TrimSpace(entry)
++		if entry == "" {
++			continue
++		}
++		entryHost, entryPort := splitAllowlistEntry(entry)
++		if !strings.EqualFold(entryHost, hostname) {
++			continue
++		}
++		if entryPort == "" {
++			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
++				return true
++			}
++			continue
++		}
++		if entryPort == port {
++			return true
++		}
++	}
++	return false
++}
++
++// defaultRemoteTemplatePort returns the default port for an http(s) scheme.
++func defaultRemoteTemplatePort(scheme string) string {
++	if strings.EqualFold(scheme, "http") {
++		return "80"
++	}
++	return "443"
++}
++
++// splitAllowlistEntry splits a host or host:port allowlist entry into host and
++// optional port, stripping brackets from bare IPv6 literals.
++func splitAllowlistEntry(entry string) (string, string) {
++	if host, port, err := net.SplitHostPort(entry); err == nil {
++		return host, port
++	}
++	return strings.Trim(entry, "[]"), ""
++}
++
+ // IsTemplate returns true if the file is a template based on its path.
+ // It used by goflags and other places to filter out non-template files.
+ func IsTemplate(fpath string) bool {
+```
+
+**File**: `pkg/catalog/disk/find.go` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ func (c *DiskCatalog) GetTemplatesPath(definitions []string) ([]string, map[stri
+ 		if config.IsKnownConfigFile(t) {
+ 			continue
+ 		}
+-		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsTemplateURL(t) {
++		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsRemoteTemplateURL(t) {
+ 			if _, ok := processed[t]; !ok {
+ 				processed[t] = true
+ 				allTemplates = append(allTemplates, t)
+```
+
+**File**: `pkg/catalog/loader/loader.go` (modified, +87/-32)
+```diff
+@@ -26,9 +26,9 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
+ 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
+-	"github.com/projectdiscovery/retryablehttp-go"
+ 	"github.com/projectdiscovery/utils/errkit"
+ 	mapsutil "github.com/projectdiscovery/utils/maps"
+ 	sliceutil "github.com/projectdiscovery/utils/slice"
+@@ -45,7 +45,7 @@ const (
+ )
+ 
+ var (
+-	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
++	TrustedTemplateDomains = config.TrustedTemplateDomains
+ )
+ 
+ // Config contains the configuration options for the loader
+@@ -144,7 +144,7 @@ func NewConfig(options *types.Options, catalog catalog.Catalog, executerOpts *pr
+ 		AITemplatePrompt:         options.AITemplatePrompt,
+ 		Logger:                   options.Logger,
+ 	}
+-	loaderConfig.RemoteTemplateDomainList = append(loaderConfig.RemoteTemplateDomainList, TrustedTemplateDomains...)
++	loaderConfig.RemoteTemplateDomainList = config.EffectiveRemoteTemplateDomains(options.RemoteTemplateDomainList)
+ 	return &loaderConfig
+ }
+ 
+@@ -160,6 +160,22 @@ func New(cfg *Config) (*Store, error) {
+ 		return nil, err
+ 	}
+ 
++	effectiveDomains := config.EffectiveRemoteTemplateDomains(cfg.RemoteTemplateDomainList)
++	validateRemoteURL := func(rawURL string) error {
++		return config.ValidateRemoteTemplateURL(rawURL, effectiveDomains)
++	}
++	var snapshots *utils.RemoteTemplateSnapshots
++	if cfg.ExecutorOptions != nil {
++		if parser, ok := cfg.ExecutorOptions.Parser.(*templates.Parser); ok && parser != nil && !cfg.ExecutorOptions.DoNotCache {
++			snapshots = parser.RemoteSnapshots(utils.RemoteTemplatePolicyKey(effectiveDomains))
++		}
++	}
++	if cfg.Catalog != nil {
++		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.Catalog, validateRemoteURL, snapshots)
++	} else if cfg.ExecutorOptions != nil && cfg.ExecutorOptions.Catalog != nil {
++		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.ExecutorOptions.Catalog, validateRemoteURL, snapshots)
++	}
++
+ 	store := &Store{
+ 		id:             cfg.StoreId,
+ 		config:         cfg,
+@@ -320,7 +336,14 @@ func (store *Store) ReadTemplateFromURI(uri string, remote bool) ([]byte, error)
+ 			return nil, errkit.Wrapf(err, "Could not load template %s: got %v", uri, remoteTemplates)
+ 		}
+ 
+-		resp, err := retryablehttp.Get(remoteTemplates[0])
++		effectiveDomains := config.EffectiveRemoteTemplateDomains(store.config.RemoteTemplateDomainList)
++		client := utils.NewRemoteRetryableHTTPClient(func(target string) error {
++			return config.ValidateRemoteTemplateURL(target, effectiveDomains)
++		})
++		if client == nil {
++			return nil, errors.New("could not create remote HTTP client")
++		}
++		resp, err := client.Get(remoteTemplates[0])
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -520,7 +543,7 @@ func (store *Store) LoadTemplateTags() (map[string]int, error) {
+ 			continue
+ 		}
+ 
+-		template, _, _ := templatesCache.Has(templatePath)
++		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
+ 		if template == nil {
+ 			continue
+ 		}
+@@ -595,20 +618,17 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
+ 		}
+ 
+ 		if cachedMetadata == nil {
+-			templatesCache := store.parserCacheOnce()
+-			if templatesCache != nil {
+-				if template, _, _ := templatesCache.Has(templatePath); template != nil {
+-					var metadata *index.Metadata
++			if template := store.cachedOrRemoteTemplate(templatePath, store.parserCacheOnce()); template != nil {
++				var metadata *index.Metadata
+ 
+-					if store.metadataIndex != nil {
+-						metadata = store.cacheValidatedMetadata(templatePath, template)
+-					} else {
+-						metadata = index.NewMetadataFromTemplate(templatePath, template)
+-					}
++				if store.metadataIndex != nil {
++					metadata = store.cacheValidatedMetadata(templatePath, template)
++				} else {
++					metadata = index.NewMetadataFromTemplate(templatePath, template)
++				}
+ 
+-					if !indexFilter.Matches(metadata) {
+-						continue
+-					}
++				if !indexFilter.Matches(metadata) {
++					continue
+ 				}
+ 			}
+ 		}
+@@ -629,7 +649,7 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
+ 	// Path order decides which file is kept when two share a template ID, so
+ 	// the kept file doesn't depend on map iteration order.
+ 	for _, templatePath := range slices.SortedFunc(maps.Keys(validPaths), comparePaths) {
+-		template, _, _ := templatesCache.Has(templatePath)
++		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
+ 		if template == nil {
+ 			continue
+ 		}
+@@ -716,7 +736,7 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
+ 		// The load step validates the parsed definition and filters templates.
+ 		// FYI parse must still run because protocol compilation can surface
+ 		// additional validation errors.
+-		template, err := te
+```
+
+**File**: `pkg/catalog/loader/loader_test.go` (modified, +104/-11)
+```diff
+@@ -1388,17 +1388,60 @@ info:
+ 	}
+ }
+ 
++// newValidateStoreWithDomains builds a validation store with explicit RemoteTemplateDomainList entries.
++func newValidateStoreWithDomains(t *testing.T, executionID string, templatePaths, workflowPaths, domains []string) (*Store, *bytes.Buffer) {
++	t.Helper()
++
++	options := testutils.DefaultOptions.Copy()
++	var output bytes.Buffer
++	logger := &gologger.Logger{}
++	logger.SetFormatter(formatter.NewCLI(false))
++	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
++	logger.SetMaxLevel(levels.LevelDebug)
++	options.Logger = logger
++	options.ExecutionId = executionID
++	options.Templates = templatePaths
++	options.Workflows = workflowPaths
++	options.Validate = true
++	options.TemplateLoadingConcurrency = 1
++	options.RemoteTemplateDomainList = append([]string(nil), domains...)
++	testutils.Init(options)
++	t.Cleanup(func() {
++		testutils.Cleanup(options)
++	})
++
++	cat := disk.NewCatalog("")
++	executerOpts := testutils.NewMockExecuterOptions(options, nil)
++	executerOpts.Catalog = cat
++	parser := templates.NewParser()
++	parser.ShouldValidate = true
++	executerOpts.Parser = parser
++	executerOpts.Logger = options.Logger
++
++	workflowLoader, err := workflow.NewLoader(executerOpts)
++	require.NoError(t, err)
++	executerOpts.WorkflowLoader = workflowLoader
++
++	store, err := New(NewConfig(options, cat, executerOpts))
++	require.NoError(t, err)
++	return store, &output
++}
++
+ // TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL covers a step
+-// that names its template by URL. The workflow loader fetches it when the
+-// workflow loads, so there is no path to resolve and validation accepts it,
+-// whichever flag hands the workflow over.
++// that names its template by URL when its scheme is http(s) and its host is
++// allowlisted (built-in trusted domain or configured RemoteTemplateDomainList).
+ func TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL(t *testing.T) {
+-	cases := map[string]string{
+-		"lowercase-scheme": "https://example.com/templates/base.yaml",
+-		"uppercase-scheme": "HTTPS://example.com/templates/base.yaml",
++	cases := []struct {
++		name         string
++		stepTemplate string
++		domains      []string
++	}{
++		{"trusted-lowercase-scheme", "https://cloud.projectdiscovery.io/templates/base.yaml", nil},
++		{"trusted-uppercase-scheme", "HTTPS://cloud.projectdiscovery.io/templates/base.yaml", nil},
++		{"configured-allowlist", "https://example.com/templates/base.yaml", []string{"example.com"}},
+ 	}
+-	for name, stepTemplate := range cases {
+-		t.Run(name, func(t *testing.T) {
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
+ 			workflowPath := writeValidateFile(t, filepath.Join(t.TempDir(), "url-step.yaml"), `id: url-step-workflow
+ 
+ info:
+@@ -1407,22 +1450,72 @@ info:
+   severity: info
+ 
+ workflows:
+-  - template: `+stepTemplate+`
++  - template: `+tc.stepTemplate+`
+ `)
+ 
+ 			t.Run("workflows-flag", func(t *testing.T) {
+-				store, output := newWorkflowValidateStore(t, "loader-validate-url-step-w", []string{workflowPath})
++				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-w-"+tc.name, nil, []string{workflowPath}, tc.domains)
+ 				require.NoError(t, store.ValidateTemplates(), output.String())
+ 			})
+ 
+ 			t.Run("templates-flag", func(t *testing.T) {
+-				store, output := newValidateStore(t, "loader-validate-url-step-t", workflowPath)
++				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-t-"+tc.name, []string{workflowPath}, nil, tc.domains)
+ 				require.NoError(t, store.ValidateTemplates(), output.String())
+ 			})
+ 		})
+ 	}
+ }
+ 
++func TestValidateTemplatesRejectsWorkflowStepURLOutsideAllowlist(t *testing.T) {
++	base := writeValidateFile(t, filepath.Join(t.TempDir(), "base.yaml"), validateWorkflowBaseTemplate)
++	cases := []struct {
++		name         string
++		stepTemplate string
++		domains      []string
++	}{
++		{"unlisted-https-host", "https://attacker.example/step.yaml", nil},
++		{"unsupported-ftp-scheme", "ftp://example.com/step.yaml", []string{"example.com"}},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			rootStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "root-url-step.yaml"), `id: root-disallowed-url
++
++info:
++  name: Root Disallowed URL
++  author: pdteam
++  severity: info
++
++workflows:
++  - template: `+tc.stepTemplate+`
++`)
++			subStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "sub-url-step.yaml"), `id: sub-disallowed-url
++
++info:
++  name: Subtemplate Disallowed URL
++  author: pdteam
++  severity: info
++
++workflows:
++  - template: `+base+`
++    subtemplates:
++      - template: `+tc.stepTemplate+`
++`)
++			t.Run("root-workflows-flag", func(t *testing.T) {
++				store, output := newValidateStoreWithDomains(t, "loader-reject-url-w-"+tc.name, nil, []string{rootStepWF}, tc.domains)
++				require.Error(t, store.ValidateTemplates(), output.String())
++			})
++			t.Run("root-templates-flag", func(t *testing.T) {
++				store, output := newValidateStoreWithDomai
+```
+
+**File**: `pkg/catalog/loader/remote_loader.go` (modified, +9/-76)
+```diff
+@@ -3,16 +3,13 @@ package loader
+ import (
+ 	"bufio"
+ 	"fmt"
+-	"net"
+-	"net/url"
+ 	"strings"
+ 	"sync"
+ 
+ 	"github.com/pkg/errors"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+-	"github.com/projectdiscovery/retryablehttp-go"
+ 	sliceutil "github.com/projectdiscovery/utils/slice"
+ 	syncutil "github.com/projectdiscovery/utils/sync"
+ )
+@@ -89,7 +86,11 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
+ 			Type:    contentType,
+ 		}
+ 	}
+-	response, err := retryablehttp.DefaultClient().Get(URL)
++	effectiveDomains := config.EffectiveRemoteTemplateDomains(remoteTemplateDomainList)
++	client := utils.NewRemoteHTTPClient(func(target string) error {
++		return config.ValidateRemoteTemplateURL(target, effectiveDomains)
++	})
++	response, err := client.Get(URL)
+ 	if err != nil {
+ 		return RemoteContent{Error: err}
+ 	}
+@@ -125,80 +126,12 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
+ 	}
+ }
+ 
+-// isTemplateFileURL reports whether the URL points at a template file. The
+-// extension is read from the URL path, so a template URL that carries a query
+-// string or an upper-case extension is loaded as a template instead of being
+-// fetched and read as a list of URLs.
++// isTemplateFileURL reports whether rawURL points to a template file based on
++// the URL path extension (ignoring query strings and fragments).
+ func isTemplateFileURL(rawURL string) bool {
+-	parsed, err := url.Parse(rawURL)
+-	if err != nil {
+-		return false
+-	}
+-	switch strings.ToLower(parsed.Scheme) {
+-	case "http", "https":
+-	default:
+-		return false
+-	}
+-	return config.IsTemplateURL(rawURL)
++	return config.IsRemoteTemplateURL(rawURL)
+ }
+ 
+ func validateRemoteTemplateURL(inputURL string, remoteTemplateDomainList []string) error {
+-	parsedURL, err := url.Parse(inputURL)
+-	if err != nil {
+-		return err
+-	}
+-	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
+-		return errors.Errorf("Remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
+-	}
+-	return nil
+-}
+-
+-// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
+-// allowlist. Host names are case-insensitive. An entry without a port admits
+-// only the scheme's default port, so another service on the same host needs
+-// its own entry; an entry with a port admits exactly that port.
+-func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
+-	hostname := parsedURL.Hostname()
+-	port := parsedURL.Port()
+-	if port == "" {
+-		port = defaultRemoteTemplatePort(parsedURL.Scheme)
+-	}
+-	for _, entry := range remoteTemplateDomainList {
+-		entry = strings.TrimSpace(entry)
+-		if entry == "" {
+-			continue
+-		}
+-		entryHost, entryPort := splitAllowlistEntry(entry)
+-		if !strings.EqualFold(entryHost, hostname) {
+-			continue
+-		}
+-		if entryPort == "" {
+-			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
+-				return true
+-			}
+-			continue
+-		}
+-		if entryPort == port {
+-			return true
+-		}
+-	}
+-	return false
+-}
+-
+-// defaultRemoteTemplatePort is the port a URL of this scheme uses when it
+-// carries none.
+-func defaultRemoteTemplatePort(scheme string) string {
+-	if strings.EqualFold(scheme, "http") {
+-		return "80"
+-	}
+-	return "443"
+-}
+-
+-// splitAllowlistEntry splits an allowlist entry into its host and port. An
+-// entry without a port keeps an empty port.
+-func splitAllowlistEntry(entry string) (string, string) {
+-	if host, port, err := net.SplitHostPort(entry); err == nil {
+-		return host, port
+-	}
+-	return strings.Trim(entry, "[]"), ""
++	return config.ValidateRemoteTemplateURL(inputURL, remoteTemplateDomainList)
+ }
+```
+
+**File**: `pkg/catalog/loader/remote_loader_test.go` (modified, +460/-0)
+```diff
+@@ -7,6 +7,9 @@ import (
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ )
+ 
+ func serverHost(t *testing.T, raw string) string {
+@@ -109,3 +112,460 @@ func TestRemoteContentLoadsTemplateURLAsTemplate(t *testing.T) {
  		})
  	}
  }
 +
-+// BenchmarkReferencedNamesNestedMarkers measures the dependency scan over a
-+// value that nests a marker in every one of its markers.
-+func BenchmarkReferencedNamesNestedMarkers(b *testing.B) {
-+	for _, count := range []int{400, 800} {
-+		value := strings.Repeat(`{{to_upper('{{second}}')}}`, count)
-+		b.Run(fmt.Sprintf("%d markers", count), func(b *testing.B) {
-+			b.ReportAllocs()
-+			for b.Loop() {
-+				ReferencedNames(value)
-+			}
-+		})
++func TestLoaderNewWrapsCatalogWithRemoteRedirectValidator(t *testing.T) {
++	const validTemplate = `id: loader-redirect-template
++info:
++  name: Loader Redirect Template
++  author: tester
++  severity: info
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++`
++	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		_, _ = w.Write([]byte(validTemplate))
++	}))
++	defer unlistedSrv.Close()
++
++	entrySrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		http.Redirect(w, r, unlistedSrv.URL+"/target.yaml", http.StatusFound)
++	}))
++	defer entrySrv.Close()
++
++	store, _ := newWorkflowValidateStore(t, "loader-remote-redirect-check", nil)
++	store.config.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
++	store.config.Catalog = nil
++
++	options := store.config.ExecutorOptions.Options.Copy()
++	options.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
++	options.Templates = []string{entrySrv.URL + "/entry.yaml"}
++	cfg := NewConfig(options, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
++	cfg.StoreId = "loader-remote-redirect-check-2"
++	wrappedStore, err := New(cfg)
++	if err != nil {
++		t.Fatalf("unexpected New error: %v", err)
++	}
++	if wrappedStore.config.ExecutorOptions != store.config.ExecutorOptions {
++		t.Fatalf("expected New to preserve caller ExecutorOptions pointer")
++	}
++
++	if err := wrappedStore.Load(); err != nil {
++		t.Fatalf("unexpected Load error: %v", err)
++	}
++	if len(wrappedStore.Templates()) != 0 {
++		t.Fatalf("expected redirect to unlisted host to be rejected, got %d template(s)", len(wrappedStore.Templates()))
++	}
++
++	// Reusing a broader-allowlist store's wrapped catalog/options in a narrower
++	// store must rebind to the narrower allowlist and reject the redirect.
++	broadOpts := store.config.ExecutorOptions.Options.Copy()
++	broadOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL), serverHost(t, unlistedSrv.URL)}
++	broadOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
++	broadCfg := NewConfig(broadOpts, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
++	broadCfg.StoreId = "loader-remote-redirect-broad"
++	broadStore, err := New(broadCfg)
++	if err != nil {
++		t.Fatalf("unexpected broad New error: %v", err)
++	}
++
++	narrowOpts := store.config.ExecutorOptions.Options.Copy()
++	narrowOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
++	narrowOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
++	narrowCfg := NewConfig(narrowOpts, broadStore.config.Catalog, broadStore.config.ExecutorOptions)
++	narrowCfg.StoreId = "loader-remote-redirect-narrow"
++	narrowStore, err := New(narrowCfg)
++	if err != nil {
++		t.Fatalf("unexpected narrow New error: %v", err)
++	}
++	if err := narrowStore.Load(); err != nil {
++		t.Fatalf("unexpected narrow Load error: %v", err)
++	}
++	if len(narrowStore.Templates()) != 0 {
++		t.Fatalf("expected rebound narrower allowlist to reject redirect, got %d template(s)", len(narrowStore.Templates()))
 +	}
 +}
-```
-
-**File**: `pkg/protocols/common/variables/variables_order_test.go` (modified, +15/-0)
-```diff
-@@ -274,6 +274,21 @@ variables:
- 	require.Equal(t, "example.com-tail", got["first"])
- }
- 
-+// TestEvaluateNestedMarkerReadsLaterVariable covers a value that reads another
-+// variable through a marker inside a helper's string argument. The dependency is
-+// inside the outer marker's own text, so missing it evaluates the value first and
-+// leaves the unresolved marker where the value belongs.
-+func TestEvaluateNestedMarkerReadsLaterVariable(t *testing.T) {
-+	variables := decodeVariables(t, `
-+variables:
-+  outer: "{{to_upper('{{second}}')}}"
-+  second: "value"
-+`)
 +
-+	got := variables.Evaluate(map[string]interface{}{})
-+	require.Equal(t, "VALUE", got["outer"], "the helper reads the value of second")
-+}
++func TestRemoteTemplateMetadataTagsAndSingleFetch(t *testing.T) {
++	const validTemplate = `id: remote-meta-template
++info:
++  name: Remote Meta Template
++  author: tester
++  severity: info
++  tags: remotetag
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++`
++	var allowedHits atomic.Int32
++	allowedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		allowedHits.Add(1)
++		_, _ = w.Write([]byte(validTemplate))
++	}))
++	defer allowedSrv.Close()
 +
- // TestEvaluateResolvesSectionMarkerAfterText covers a section marker that follows
- // text: the delimiter that opens the second marker is the one that closed the
- // first, so the text between them must not make the scan skip it.
++	var unlistedHits atomic.Int32
++	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		unlistedHits.Add(1)
++		_, _ = w.Write([]byte(validTemplate))
++	}))
++	defer unlistedSrv.Close()
++
++	baseStore, _ := newWorkflowValidateStore(t, "remote-meta-base", nil)
++	options := baseStore.config.ExecutorOptions.Options.Copy()
++	options.RemoteTemplateDomainList = []string{serverHost(t, allowedSrv.URL)}
++	tplURL := allowedSrv.URL + "/meta.yaml"
++	options.Templates = []string{tplURL}
++	cfg := NewConfig(options, baseStore.config.ExecutorOptions.Catalog, baseStore.config.ExecutorOptions)
++	cfg.StoreId = "remote-meta-store"
++	store, err := New(cfg)
++	if err != nil {
++		t.Fatalf("unexpected New error: %v", err)
++	}
++
++	// Direct ReaderFromPathOrURL must reject unlisted initial URL before fetching.
++	if _, err := utils.ReaderFromPathOrURL(unlistedSrv.URL+"/workflow.yaml", store.config.Catalog); err == nil {
++		t.Fatalf("expected unlisted initial URL to be rejected")
++	}
++	if got := unlistedHits.Load(); got != 0 {
++		t.Fatalf("expected 0 requests to unlisted server, got %d", got)
++	}
++
++	// First a
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #9081** (closed): fix(hostratelimit): keep a returning host's spent budget across eviction (@hakarrr)
 - **PR #9079** (closed): fix(templates): parse a template from a reader with the strict syntax setting (@hakarrr)
+- **PR #9078** (closed): fix(reporting/sarif): clear the report of an earlier scan on open (@hakarrr)
 - **PR #9072** (2026-12-21): chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 in the workflows group (@dependabot[bot])
 - **PR #9071** (2026-12-21): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
 - **PR #9059** (2026-12-21): docs: add Arabic translation for README (@moamen-ui)
-- **PR #9055** (2026-12-21): fix(generate-checksum): make paths relative to the input directory (@Manoj7ar)
 
 ---
 
@@ -2485,49 +3029,77 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. network): refuse a read-size below -1 instead of panicking
+## X. bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input
 
 **RULE**:
-When implementing operations in `pkg/protocols/network/network.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/libs/bytes/buffer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad3ba2b5`: network): refuse a read-size below -1 instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8850e878`: bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/network/network.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/libs/bytes/buffer.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// maxReadSize caps a single network read for read-size and per-input read so
-// a template cannot trigger an out-of-range slice panic or an unbounded
-// allocation. It is large enough for templates that read more than 8 MiB.
-const maxReadSize = 64 * 1024 * 1024
+	"fmt"
+	"math"
+// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
+	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
+		return utils.LinkConstructor(call, runtime, &Buffer{})
+	}
+	buf, err := toBytes(call.Argument(0).Export())
+	if err != nil {
+		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
+	}
+	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
+}
 
-	// read-size is template input and only -1 (read all) means anything below
-	// zero. Any other negative size would panic the read allocation at scan
-	// time, so the template is refused here instead.
-	if request.ReadSize < -1 {
-		return errors.Errorf("invalid read-size %d: use -1 to read all, or a positive size", request.ReadSize)
-	}
-	// read-all replaces the size with -1 before the read, so a size that is
-	// never used is not refused for being large.
-	if !request.ReadAll && request.ReadSize > maxReadSize {
-		return errors.Errorf("invalid read-size %d: maximum is %d bytes", request.ReadSize, maxReadSize)
-	}
-	for _, input := range request.Inputs {
-		if input != nil && input.Read > maxReadSize {
-			return errors.Errorf("invalid read %d for input: maximum is %d bytes", input.Read, maxReadSize)
+func toBytes(v any) ([]byte, error) {
+	switch data := v.(type) {
+	case []byte:
+		out := make([]byte, len(data))
+		copy(out, data)
+		return out, nil
+	case goja.ArrayBuffer:
+		src := data.Bytes()
+		out := make([]byte, len(src))
+		copy(out, src)
+		return out, nil
+	case []interface{}:
+		out := make([]byte, len(data))
+		for i, elem := range data {
+			b, ok := toByte(elem)
+			if !ok {
+				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
+			}
+			out[i] = b
 		}
+		return out, nil
+	default:
+		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
 	}
+}
 
+func toByte(v any) (byte, bool) {
+	switch n := v.(type) {
+	case int64:
+		if n < 0 || n > 255 {
+			return 0, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// NewBuffer creates a new buffer from a byte slice.
+	if len(call.Arguments) > 0 {
+		if arg, ok := call.Argument(0).Export().([]byte); ok {
+			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
+		} else {
+			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
+	return utils.LinkConstructor(call, runtime, &Buffer{})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad3ba2b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8850e878` are properly handled with clean fallback behavior.

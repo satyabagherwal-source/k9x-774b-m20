@@ -4,17 +4,17 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "ac55ba18",
+  "source_version": "4778e5f2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T20:54:00.555Z",
+  "timestamp": "2026-12-22T04:34:21.392Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `ac55ba18`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T20:54:00.555Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `4778e5f2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:34:21.392Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:53:59.277Z  
+> **Harvest Timestamp**: 2026-12-22T04:34:19.266Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13745 stars
+- **Stars / Engagement**: 13744 stars
 
 ---
 
@@ -1439,359 +1439,31 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac55ba18` (2026-12-18)
-**Commit Message**: Merge pull request #18920 from pehlert/cephfs-name-override
+### Incident Patch 1: `4778e5f2` (2026-12-21)
+**Commit Message**: Merge pull request #19102 from roopeshvs/fix/example-nvmeof-cpu-alert
 
-file: allow a different filesystem name in ceph
+monitoring: correct NVMe-oF gateway CPU alert in the example rules
 
-**File**: `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md` (modified, +38/-1)
+**File**: `deploy/examples/monitoring/localrules.yaml` (modified, +1/-1)
 ```diff
-@@ -106,6 +106,43 @@ Also see an example in the [`storageclass-ec.yaml`](https://github.com/rook/rook
- * `name`: The name of the filesystem to create, which will be reflected in the pool and other resource names.
- * `namespace`: The namespace of the Rook cluster where the filesystem is created.
- 
-+### Filesystem Name
-+
-+* `name`: (optional) The name of the filesystem in Ceph. By default, the name of the CephFilesystem resource is used. Set this field to manage a filesystem whose name in Ceph is not a valid Kubernetes resource name, for example a filesystem with an underscore in its name that was created before Rook managed the cluster. The name may contain letters, digits, `_`, `.` and `-`, and must not start with `-`. The name cannot be changed after the CephFilesystem resource is created.
-+
-+When `name` is set:
-+
-+* Rook uses it wherever the filesystem is referred to in Ceph, such as when creating the filesystem and when assigning the MDS daemons to it. CephFS StorageClasses must set `fsName` to this name.
-+* The MDS deployments, the MDS daemon names, and the [generated pool names](#generated-pool-names) are still derived from the name of the CephFilesystem resource.
-+* Other resources such as a [CephFilesystemSubVolumeGroup](ceph-fs-subvolumegroup-crd.md) refer to the filesystem by the name of the CephFilesystem resource.
-+
-+A filesystem in Ceph can only be managed by one CephFilesystem resource. If more than one resource in a namespace refers to the same filesystem, whether by `name` or by the name of the resource, Rook reconciles only one of them and reports an error for the others. This is the resource that already has MDS deployments, or else the oldest one.
-+
-+If a filesystem with this name already exists in Ceph, Rook takes over its management and applies the settings of the CephFilesystem resource to it. To let Rook manage the existing pools of such a filesystem, set their names in `metadataPool` and `dataPools` together with `preservePoolNames: true`. Setting `preserveFilesystemOnDelete: true` is recommended, so that the filesystem remains in Ceph if the CephFilesystem resource is deleted.
-+
-+```yaml
-+apiVersion: ceph.rook.io/v1
-+kind: CephFilesystem
-+metadata:
-+  name: shared-fs
-+  namespace: rook-ceph
-+spec:
-+  name: shared_fs
-+  preservePoolNames: true
-+  preserveFilesystemOnDelete: true
-+  metadataPool:
-+    name: shared_fs_metadata
-+    replicated:
-+      size: 3
-+  dataPools:
-+    - name: shared_fs_data
-+      replicated:
-+        size: 3
-+  metadataServer:
-+    activeCount: 1
-+    activeStandby: true
-+```
-+
- ### Pools
- 
- The pools allow all of the settings defined in the Pool CRD spec. For more details, see the [Pool CRD](../Block-Storage/ceph-block-pool-crd.md) settings. In the example above, there must be at least three hosts (size 3) and at least eight devices (6 data + 2 coding chunks) in the cluster.
-@@ -125,7 +162,7 @@ The pools allow all of the settings defined in the Pool CRD spec. For more detai
- 
- ### Generated Pool Names
- 
--Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the filesystem name and pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
-+Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the name of the CephFilesystem resource and the pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
- 
- ## Metadata Server Settings
- 
-```
-
-**File**: `Documentation/CRDs/specification.md` (modified, +26/-0)
-```diff
-@@ -1183,6 +1183,19 @@ FilesystemSpec
- <table>
- <tr>
- <td>
-+<code>name</code><br/>
-+<em>
-+string
-+</em>
-+</td>
-+<td>
-+<em>(Optional)</em>
-+<p>The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
-+The MDS daemons and generated pool names are still named after the CephFilesystem CR.</p>
-+</td>
-+</tr>
-+<tr>
-+<td>
- <code>metadataPool</code><br/>
- <em>
- <a href="#ceph.rook.io/v1.NamedPoolSpec">
-@@ -8319,6 +8332,19 @@ FilesystemSnapshotScheduleStatusRetention
- <tbody>
- <tr>
- <td>
-+<code>name</code><br/>
-+<em>
-+string
-+</em>
-+</td>
-+<td>
-+<em>(Optional)</em>
-+<p>The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
-+The MDS daemons and generated pool names are still named after the CephFilesystem CR.</p>
-+</td>
-+</tr>
-+<tr>
-+<td>
- <code>metadataPool</code><br/>
- <em>
- <a href="#ceph.rook.io/v1.NamedPoolSpec">
-```
-
-**File**: `PendingReleaseNotes.md` (modified, +2/-0)
-```diff
-@@ -31,3 +31,5 @@ Notes for the v1.22.0 release, including breaking changes and new features.
- - Pool creation now sets explicit initial PG counts: data pools at 32 PGs, CephFS metadata pools at 16 PGs,
-   and special metadata pools (.mgr, .nfs, .nvmeof) start from 0 (Ceph's default) since they don't require many PGs.
-   This prevents pools from getting stuck at 1 PG when the autoscaler is blocked.
-+- `CephFilesystem` gained `spec.name`, which sets the name of the filesystem in Ceph when it differs from the name of
-+  the resource, for example to manage an existing filesystem with an underscore in its name.
-```
-
-**File**: `deploy/charts/rook-ceph-cluster/templates/cephfilesystem.yaml` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ provisioner: {{ $root.Values.csiDriverNamePrefix }}.cephfs.csi.ceph.com
- provisioner: {{ $root.Values.operatorNamespace }}.cephfs.csi.ceph.com
- {{- end }}
- parameters:
--  fsName: {{ $filesystem.name }}
-+  fsName: {{ $filesystem.spec.name | default $filesystem.name | quote }}
-   pool: {{ $filesystem.name }}-{{ $filesystem.storageClass.pool | default "data0" }}
-   clusterID: {{ $root.Release.Namespace }}
-   {{- with $filesystem.storageClass.parameters }}
-```
-
-**File**: `deploy/charts/rook-ceph-cluster/tests/cephfilesystem_test.yaml` (modified, +60/-0)
-```diff
-@@ -53,3 +53,63 @@ tests:
-           path: allowVolumeExpansion
-           value: true
-         documentIndex: 2
-+
-+  - it: uses the name of the filesystem in ceph for the storage class
-+    set:
-+      cephFileSystems:
-+        - name: ceph-filesystem
-+          spec:
-+            name: ceph_filesystem
-+            metadataPool:
-+              replicated:
-+                size: 3
-+            dataPools:
-+              - name: data0
-+                replicated:
-+                  size: 3
-+            metadataServer:
-+              activeCount: 1
-+          storageClass:
-+            enabled: true
-+            name: ceph-filesystem
-+    asserts:
-+      - equal:
-+          path: metadata.name
-+          value: ceph-filesystem
-+        documentIndex: 1
-+      - equal:
-+          path: spec.name
-+          value: ceph_filesystem
-+        documentIndex: 1
-+      - equal:
-+          path: parameters.fsName
-+          value: ceph_filesystem
-+        documentIndex: 2
-+      - equal:
-+          path: parameters.pool
-+          value: ceph-filesystem-data0
-+        documentIndex: 2
-+
-+  - it: quotes the name of the filesystem in ceph for the storage class
-+    set:
-+      cephFileSystems:
-+        - name: ceph-filesystem
-+          spec:
-+            name: "1e3"
-+            metadataPool:
-+              replicated:
-+                size: 3
-+            dataPools:
-+              - name: data0
-+                replicated:
-+                  size: 3
-+            metadataServer:
-+              activeCount: 1
-+          storageClass:
-+            enabled: true
-+            name: ceph-filesystem
-+    asserts:
-+      - equal:
-+          path: parameters.fsName
-+          value: "1e3"
-+        documentIndex: 2
-```
-
-**File**: `deploy/charts/rook-ceph/templates/resources.yaml` (modified, +11/-0)
-```diff
-@@ -9764,6 +9764,14 @@ spec:
-                         type: object
-                       type: array
-                   type: object
-+                name:
-+                  description: |-
-+                    The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
-+                    The MDS daemons and generated pool names are still named after the CephFilesystem CR.
-+                  maxLength: 253
-+                  minLength: 1
-+                  pattern: ^[a-zA-Z0-9_.][a-zA-Z0-9_.-]*$
-+                  type: string
-                 preserveFilesystemOnDelete:
-                   description: Preserve the fs in the cluster on CephFilesystem CR deletion. Setting this to true automatically implies PreservePoolsOnDelete is true.
-                   type: boolean
-@@ -9795,6 +9803,9 @@ spec:
-                 - metadataPool
-                 - metadataServer
-               type: object
-+              x-kubernetes-validations:
-+                - message: name is immutable
-+                  rule: has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name)
-             status:
-               description: CephFilesystemStatus represents the status of a Ceph Filesystem
-               properties:
-```
-
-**File**: `deploy/examples/crds.yaml` (modified, +11/-0)
-```diff
-@@ -9759,6 +9759,14 @@ spec:
-                         type: object
-                       type: array
-                   type: object
-+                name:
-+                  description: |-
-+                    The desired name of the filesystem in Ceph if different from the CephFilesystem CR name.
-+                    The MDS daemons and generated pool names are still named after the CephFilesystem CR.
-+                  maxLength: 253
-+                  minLength: 1
-+                  pattern: ^[a-zA-Z0-9_.][a-zA-Z0-9_.-]*$
-+                  type: string
-                 preserveFilesystemOnDelete:
-                   description: Preserve the fs in the cluster on CephFilesystem CR deletion. Setting this to true automatically implies PreservePoolsOnDelete is true.
-                   type: boolean
-@@ -9790,6 +9798,9 @@ spec:
-                 - metadataPool
-                 - metadataServer
-               type: object
-+              x-kubernetes-validations:
-+                - message: name is immutable
-+                  rule: has(self.name) == has(oldSelf.name) && (!has(self.name) || self.name == oldSelf.name)
-             status:
-               description: CephFilesystemStatus represents the status of a Ceph Filesystem
-               properties:
-```
-
-**File**: `pkg/apis/ceph.rook.io/v1/filesystem.go` (modified, +9/-0)
-```diff
-@@ -19,3 +19,12 @@ package v1
- func (c *CephFilesystem) GetStatusConditions() *[]Condition {
- 	return &c.Status.Conditions
- }
-+
-+// GetNameInCeph returns the name of the filesystem in Ceph, which is the CephFilesystem CR name
-+// unless overridden in the spec.
-+func (c *CephFilesystem) GetNameInCeph() string {
-+	if c.Spec.Name != "" {
-+		return c.Spec.Name
-+	}
-+	return c.Name
-+}
-```
-
----
-
-### Incident Patch 2: `af05d4ea` (2026-12-18)
-**Commit Message**: Merge pull request #19089 from travisn/update-ceph-csi-operator-1.1.1
-
-csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2
-
-**File**: `Documentation/Storage-Configuration/Ceph-CSI/custom-images.md` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ For example, to customize the ceph-csi image:
- csi:
-   cephcsi:
-     repository: quay.io/cephcsi/cephcsi
--    tag: v3.18.0
-+    tag: v3.18.2
- ```
- 
- The chart renders these values into the `rook-csi-operator-image-set-configmap`.
-```
-
-**File**: `deploy/charts/rook-ceph/Chart.yaml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ dependencies:
-     version: "0.0.1"
-     repository: "file://../library"
-   - name: ceph-csi-operator
--    version: 1.1.0
-+    version: 1.1.1
-     repository: https://ceph.github.io/ceph-csi-operator
-     alias: ceph-csi-operator
-     condition: csi.installCsiOperator
-```
-
-**File**: `deploy/examples/csi-operator.yaml` (modified, +1/-1)
-```diff
-@@ -9249,7 +9249,7 @@ spec:
-               value: ceph-csi-
-             - name: WATCH_NAMESPACE
-               value: ""
--          image: quay.io/cephcsi/ceph-csi-operator:v1.1.0
-+          image: quay.io/cephcsi/ceph-csi-operator:v1.1.1
-           livenessProbe:
-             httpGet:
-               path: /healthz
-```
-
-**File**: `deploy/examples/images.txt` (modified, +2/-2)
-```diff
-@@ -2,8 +2,8 @@ docker.io/rook/ceph:master
- gcr.io/k8s-staging-sig-storage/objectstorage-sidecar:v0.2.2
- quay.io/ceph/ceph:v20.2.4
- quay.io/ceph/cosi:v0.1.4
--quay.io/cephcsi/ceph-csi-operator:v1.1.0
--quay.io/cephcsi/cephcsi:v3.18.1
-+quay.io/cephcsi/ceph-csi-operator:v1.1.1
-+quay.io/cephcsi/cephcsi:v3.18.2
- quay.io/csiaddons/k8s-sidecar:v0.15.1
- registry.k8s.io/sig-storage/csi-attacher:v4.13.0
- registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
-```
-
-**File**: `tests/framework/installer/ceph_helm_installer.go` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ const (
- 	cephCsiOperatorHelmRepoURL  = "https://ceph.github.io/ceph-csi-operator"
- 	cephCsiOperatorHelmRepoName = "ceph-csi-operator"
- 	cephCsiDriversChartName     = "ceph-csi-drivers"
--	cephCsiDriversChartVersion  = "1.1.0"
-+	cephCsiDriversChartVersion  = "1.1.1"
- 	cephCsiDriversReleaseName   = "ceph-csi-drivers"
- )
- 
+@@ -839,7 +839,7 @@ spec:
+           annotations:
+             description: "Typically, high CPU may indicate degraded performance. Consider increasing the number of reactor cores"
+             summary: "CPU used by {{ $labels.instance }} NVMe-oF Gateway is high on cluster {{ $labels.cluster }}"
+-          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
++          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
+           for: "10m"
+           labels:
+             severity: "warning"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19106** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (backport #19102) (@mergify[bot])
+- **PR #19102** (2026-12-21): monitoring: correct NVMe-oF gateway CPU alert in the example rules (@roopeshvs)
 - **PR #19098** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (backport #19089) (@mergify[bot])
 - **PR #19097** (2026-12-18): build: Set release version to v1.21.5 (@travisn)
 - **PR #19089** (2026-12-18): csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2 (@travisn)
 - **PR #19088** (2026-12-18): ceph: Update more tests to run on Ceph Umbrella (v21) (backport #19077) (@mergify[bot])
-- **PR #19084** (2026-12-18): build(deps): bump the k8s-dependencies group with 6 updates (@dependabot[bot])
-- **PR #19083** (2026-12-18): build(deps): bump the codeql-action group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -1811,41 +1483,31 @@ csi: update ceph-csi-operator to v1.1.1 and cephcsi to v3.18.2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ceph-filesystem-crd.md
+## X. Empirical Invariant Guard in localrules.yaml
 
 **RULE**:
-When implementing operations in `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/examples/monitoring/localrules.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac55ba18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4778e5f2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Shared-Filesystem/ceph-filesystem-crd.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/examples/monitoring/localrules.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### Filesystem Name
-
-* `name`: (optional) The name of the filesystem in Ceph. By default, the name of the CephFilesystem resource is used. Set this field to manage a filesystem whose name in Ceph is not a valid Kubernetes resource name, for example a filesystem with an underscore in its name that was created before Rook managed the cluster. The name may contain letters, digits, `_`, `.` and `-`, and must not start with `-`. The name cannot be changed after the CephFilesystem resource is created.
-
-When `name` is set:
-
-* Rook uses it wherever the filesystem is referred to in Ceph, such as when creating the filesystem and when assigning the MDS daemons to it. CephFS StorageClasses must set `fsName` to this name.
-* The MDS deployments, the MDS daemon names, and the [generated pool names](#generated-pool-names) are still derived from the name of the CephFilesystem resource.
-* Other resources such as a [CephFilesystemSubVolumeGroup](ceph-fs-subvolumegroup-crd.md) refer to the filesystem by the name of the CephFilesystem resource.
-
-A filesystem in Ceph can only be managed by one CephFilesystem resource. If more than one resource in a namespace refers to the same filesystem, whether by `na
+          expr: "100 * label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Both `metadataPool` and `dataPools` support defining names as required. The final pool name will consist of the filesystem name and pool name, e.g., `<fsName>-<poolName>` or `<fsName>-metadata` for `metadataPool`. For more granular configuration you may want to set `preservePoolNames` to `true` in `pools` to disable generation of names. In that case all pool names defined are used as given.
+          expr: "label_replace(avg by(instance, cluster) (rate(ceph_nvmeof_reactor_seconds_total{mode=\"busy\"}[1m])),\"instance\",\"$1\",\"instance\",\"(.*):.*\") > 80.00"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac55ba18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4778e5f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T04:21:41.376Z",
-  "total_records": 4593,
+  "last_updated": "2026-12-22T04:35:00.210Z",
+  "total_records": 4596,
   "domains": {
     "A": {
       "total": 55,
@@ -2555,7 +2555,7 @@
       ]
     },
     "H": {
-      "total": 1245,
+      "total": 1248,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3801,7 +3801,10 @@
         "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor",
         "DOM-H-EFB0E580",
         "DOM-H-E2671ABE",
-        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen"
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen",
+        "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-core-invariants",
+        "DOM-H-58831AD2",
+        "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar"
       ]
     },
     "I": {
@@ -12433,8 +12436,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "b468f2fe9e0376bf8a94746a5e1bdb8b6e66e2b6801b6b392cca1ffa69b0344d",
-      "created_at": "2026-12-19T20:54:00.904Z"
+      "content_hash": "67c0a8c08296be009f2d68d3f34d67f6b09a624729703f0e5e11d0b3c1e58dd5",
+      "created_at": "2026-12-22T04:34:21.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -22014,8 +22017,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "1d5f530fbe427ff609dfce8064e4e047d88abcdb6e0f73b98f2b259187c46554",
-      "created_at": "2026-12-18T17:04:54.877Z"
+      "content_hash": "41e8e3ba9fc103cdbf8f0a1f4027ed5e93a28066012016834dff0692bfda333a",
+      "created_at": "2026-12-22T04:34:29.030Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -25024,8 +25027,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "b7d309e5939716bf7cf78dfd4b1edeab9d55a28527a37cde73ff4eee5130683b",
-      "created_at": "2026-12-20T12:54:38.963Z"
+      "content_hash": "ad9df76b9357b8309e7303f479d7625931d0d35ac4ca8a52a478bc4d83bfca81",
+      "created_at": "2026-12-22T04:34:14.216Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -30564,8 +30567,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-research-knowledge-intelligence-recursivesi-flint-core-inva.md",
       "repository": "RecursiveSI/flint",
-      "content_hash": "2a5ca9ec53e3aa48ded34eb03e0c76206b01c1ac6b49df2462c23a54e59fb221",
-      "created_at": "2026-12-16T07:39:34.830Z"
+      "content_hash": "dc01cdbcd4172bb0accfa55fd2563e324d91a09b6e8eaf7a8fea7e804340f2fd",
+      "created_at": "2026-12-22T04:34:11.003Z"
     },
     "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants",
@@ -30582,8 +30585,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-learnings-research-knowledge-intelligence-hf-recursivesi-fl.md",
       "repository": "hf-recursivesi-flint-learnings",
-      "content_hash": "6352f0424d615f9cc083dd070d468e2b460e608409b1e725250adb08a7a23df0",
-      "created_at": "2026-12-16T07:39:56.774Z"
+      "content_hash": "fc16adec91e0293131dd433eec296a96a7568808d1d99e66282a04642e4db71a",
+      "created_at": "2026-12-22T04:34:27.664Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants",
@@ -82981,6 +82984,72 @@
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
       "content_hash": "c6910e5be5712383898e2841d52de37e4eec83f40cd0db12c262ffddafd27a8e",
       "created_at": "2026-12-22T03:53:09.239Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: projectdiscovery/nuclei Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-technical-construction-intelligence-projectdiscovery-nuc.md",
+      "repository": "projectdiscovery/nuclei",
+      "content_hash": "b107098bd2a9f67bef41b6a80422ae7e0d09d0625f380f3a66730f49a6193f96",
+      "created_at": "2026-12-22T04:34:23.947Z"
+    },
+    "DOM-H-58831AD2": {
+      "record_id": "DOM-H-58831AD2",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input",
+      "content": "When implementing operations in `pkg/js/libs/bytes/buffer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1e057a4b62c481cf2dfbf34ce4ba39522ccef77759fc3d41b0ea1bdbf712f311",
+      "summary": "Prevents defects observed in production commit `8850e878`: bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input. Un -> When implementing operations in `pkg/js/libs/bytes/buffer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, ",
+      "provenance": {
+        "source_uri": "project://projectdiscovery-nuclei/projectdiscovery-nuclei-learnings.md",
+        "source_version": "8850e878",
+        "observed_at": "2026-12-22T04:34:21.405Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (projectdiscovery-nuclei)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of projectdiscovery-nuclei"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T04:34:58.528Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-projectdiscovery-nuclei-learnings-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-learnings-technical-construction-intelligence-projectdis.md",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "content_hash": "cf9973a38aa8d0b8c4a16ba3f8c7dd03eb73462bbd36a049df869245ed91cec2",
+      "created_at": "2026-12-22T04:35:00.210Z"
     }
   }
 }

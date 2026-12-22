@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T04:21:32.085Z",
+  "last_updated": "2026-12-22T04:34:23.263Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
-      "verified_at": "2026-12-21T21:52:24.991Z",
+      "content_hash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
+      "verified_at": "2026-12-22T04:34:23.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:52:24.991Z"
+      "last_updated": "2026-12-22T04:34:23.262Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
-      "verified_at": "2026-12-19T20:54:00.204Z",
+      "content_hash": "f4a7d54aa389ad74b054c1cc81b47e5f612d6317d766b7ff19467082dcb0c05c",
+      "verified_at": "2026-12-22T04:34:21.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:54:00.204Z"
+      "last_updated": "2026-12-22T04:34:21.028Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "cdefc4846b0b5701e22a19416a46ba8b0959dd68c7cfb3b5be352ac1e7a63adf",
-      "verified_at": "2026-12-20T12:54:38.259Z",
+      "content_hash": "acdfdcfa096771a22e1a43c6e1bb0e7e601120a320e305cb8725a9bb08645398",
+      "verified_at": "2026-12-22T04:34:13.518Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:54:38.259Z"
+      "last_updated": "2026-12-22T04:34:13.518Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -15801,14 +15801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-recursivesi-flint",
-      "content_hash": "bc9a37565e5d91174a0bf8375bfc40947e1f364ff99bd75601946b2e4b4f0951",
-      "verified_at": "2026-12-16T07:39:34.350Z",
+      "content_hash": "43a5a2327c3170e9acb9fcb34acd45f888e98a6d291b803dcb92a0d8aa2fb6ba",
+      "verified_at": "2026-12-22T04:34:10.653Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:39:34.350Z"
+      "last_updated": "2026-12-22T04:34:10.653Z"
     },
     "Qwen/Qwen3-14B": {
       "repository": "Qwen/Qwen3-14B",

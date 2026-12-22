@@ -20925,3 +20925,8 @@
 | `CYCLE-20261222-58FF` | `2026-12-22T04:21:18.699Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b6c727ad...`) |
 | `CYCLE-20261222-5F34` | `2026-12-22T04:21:27.328Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15389` | Yes (`20f36838...`) |
 | `CYCLE-20261222-5IQS` | `2026-12-22T04:21:32.068Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15390` | Yes (`708362c1...`) |
+| `CYCLE-20261222-LS20` | `2026-12-22T04:34:10.632Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`43a5a232...`) |
+| `CYCLE-20261222-LU9T` | `2026-12-22T04:34:13.505Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15391` | Yes (`acdfdcfa...`) |
+| `CYCLE-20261222-M02D` | `2026-12-22T04:34:21.013Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15392` | Yes (`f4a7d54a...`) |
+| `CYCLE-20261222-M1SF` | `2026-12-22T04:34:23.247Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15393` | Yes (`e819c751...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T04:34:58.587Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58831AD2` [Domain H] | Yes (`1e057a4b...`) |
