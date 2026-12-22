@@ -21032,3 +21032,5 @@
 | `CYCLE-20261222-Y6MN` | `2026-12-22T14:59:40.943Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`123f85f7...`) |
 | `CYCLE-20261222-YGRN` | `2026-12-22T14:59:54.083Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15456` | Yes (`019a803d...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T15:00:39.221Z` | `hf-comfy-org-comfy-tatami` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5D578361` [Domain D] | Yes (`0430ca38...`) |
+| `CYCLE-20261222-HIO8` | `2026-12-22T15:14:43.016Z` | `LiquidAI/LFM3-Audio-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-audio-2b-learnings.md` | Yes (`9e69b447...`) |
+| `CYCLE-20261222-HS1K` | `2026-12-22T15:14:55.160Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15457` | Yes (`9c09d1a5...`) |

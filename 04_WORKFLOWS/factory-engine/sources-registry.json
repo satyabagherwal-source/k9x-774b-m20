@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T14:59:58.427Z",
-    "lastVerified": "2026-12-22T14:59:58.427Z",
+    "lastChecked": "2026-12-22T15:14:58.928Z",
+    "lastVerified": "2026-12-22T15:14:58.928Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,12 +141,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T14:12:12.585Z",
-    "lastVerified": "2026-12-22T14:12:12.585Z",
+    "lastChecked": "2026-12-22T15:14:54.422Z",
+    "lastVerified": "2026-12-22T15:14:54.422Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -155,7 +155,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0bb04903"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -210,8 +211,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-22T05:54:13.895Z",
-    "lastVerified": "2026-12-22T05:54:13.895Z",
+    "lastChecked": "2026-12-22T15:14:49.264Z",
+    "lastVerified": "2026-12-22T15:14:49.264Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -1991,22 +1992,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "moby-buildkit": {
-    "name": "buildkit",
+    "name": "moby/buildkit",
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T09:54:21.041Z",
-    "lastVerified": "2026-12-21T09:54:21.041Z",
+    "lastChecked": "2026-12-22T15:14:53.562Z",
+    "lastVerified": "2026-12-22T15:14:53.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
-    "contentHash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
+    "contentHash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "be335871"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
     "name": "cilium/cilium",
@@ -4012,9 +4012,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-21T06:24:47.673Z",
+    "lastChecked": "2026-12-22T15:14:51.858Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-21T06:24:47.673Z"
+    "lastVerified": "2026-12-22T15:14:51.858Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -7858,9 +7858,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-20T21:28:05.468Z",
+    "lastChecked": "2026-12-22T15:14:39.340Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-20T21:28:05.468Z"
+    "lastVerified": "2026-12-22T15:14:39.340Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -11458,9 +11458,9 @@
   "simibac-confettiswiftui": {
     "name": "ConfettiSwiftUI",
     "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
-    "lastChecked": "2026-12-19T02:30:11.693Z",
+    "lastChecked": "2026-12-22T15:14:44.475Z",
     "revisionIdentifier": "9ae5bc2c",
-    "lastVerified": "2026-12-19T02:30:11.693Z"
+    "lastVerified": "2026-12-22T15:14:44.475Z"
   },
   "rdflib-pyshacl": {
     "name": "pySHACL",
@@ -13815,12 +13815,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T18:28:51.279Z",
-    "lastVerified": "2026-12-16T18:28:51.279Z",
+    "lastChecked": "2026-12-22T15:14:42.003Z",
+    "lastVerified": "2026-12-22T15:14:42.003Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
-    "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
+    "contentHash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

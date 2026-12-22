@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T15:00:45.026Z",
+  "last_updated": "2026-12-22T15:15:04.340Z",
   "total_records": 4633,
   "domains": {
     "A": {
@@ -15478,8 +15478,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "4ea650187942388041875da3c11708f7d0455ab372b701004c9bfe832df95999",
-      "created_at": "2026-12-20T04:57:04.640Z"
+      "content_hash": "95406f2092228debddcfb63caafe42e414fa416283b1add802cd656b280c58b6",
+      "created_at": "2026-12-22T15:14:55.838Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -15538,8 +15538,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "49afceaff030a0928610da4069ad6346db89cd0365924d88cdc899db777ed422",
-      "created_at": "2026-12-20T04:57:16.907Z"
+      "content_hash": "9b6a61db32e3e85dd2f30e3ae479194b9bdcc3555ebc45e9cf86dcbb681fc7fe",
+      "created_at": "2026-12-22T15:15:02.252Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -26741,8 +26741,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Audio-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-research-knowledge-intelligence-liquidai-lfm3-audio-2b.md",
       "repository": "LiquidAI/LFM3-Audio-2B",
-      "content_hash": "f893b89fe7beae23a502970c5b3beb0a40aea69c34614e1b740a733af4fe03f3",
-      "created_at": "2026-12-16T18:28:52.928Z"
+      "content_hash": "42a47b786f0cacfc26e7d6779223c0041fa0332ff13001c330d1396f1a550c37",
+      "created_at": "2026-12-22T15:14:43.385Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-core-invariants",
@@ -26768,8 +26768,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-audio-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-audio-2b-learnings-research-knowledge-intelligence-hf-liquidai-.md",
       "repository": "hf-liquidai-lfm3-audio-2b-learnings",
-      "content_hash": "7d969648fe098326c38f27518e3f00210bd7076255369711ececc5187b9be666",
-      "created_at": "2026-12-16T18:29:14.827Z"
+      "content_hash": "f808cc4cc02db482f38d62f9ffb49741cd6f3912bd1c6324a72698b27efb7ad6",
+      "created_at": "2026-12-22T15:14:59.610Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-core-invariants",
@@ -35763,8 +35763,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ee958d89493eb6d90aca00dab879917faf7783d1f756d17b5cce45f6ea1ce52f",
-      "created_at": "2026-12-22T13:51:28.343Z"
+      "content_hash": "d5263451288d1f600a080f5b73808754e7c7e9e6213a305068a60f5e1bce0450",
+      "created_at": "2026-12-22T15:15:04.340Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

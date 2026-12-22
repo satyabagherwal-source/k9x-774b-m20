@@ -21065,3 +21065,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-22T14:59:40.949Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `80387464` | Multi-dimensional audit evidence | 2026-12-22T14:59:54.089Z |
 | `learn-dom-d-5d578361` | `project://hf-comfy-org-comfy-tatami` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md` | 2026-12-22T15:00:39.221Z |
+| `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T15:14:43.020Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `6cb726f2` | Multi-dimensional audit evidence | 2026-12-22T15:14:55.165Z |

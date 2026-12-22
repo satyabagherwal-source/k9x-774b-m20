@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "be335871",
+    "sourceVersion": "6cb726f2",
     "license": "Apache-2.0",
-    "contentHash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
-    "lastHarvestedAt": "2026-12-20T04:57:04.003Z",
+    "contentHash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
+    "lastHarvestedAt": "2026-12-22T15:14:55.165Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -11565,8 +11565,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
     "sourceVersion": "hf-liquidai-lfm3-audio-2b",
     "license": "Open-Source",
-    "contentHash": "e6389b855b7fd31da52e667da2f9c945fb431529391c0472a5e42af5e5ac2cae",
-    "lastHarvestedAt": "2026-12-16T18:28:52.420Z",
+    "contentHash": "9e69b44767e52cb1a7859f8daa9d9adcb58bd5ed41124482e4973e653306ee78",
+    "lastHarvestedAt": "2026-12-22T15:14:43.020Z",
     "learningId": "learn-huggingface-liquidai-lfm3-audio-2b"
   },
   "mobile-next-mobile-mcp": {

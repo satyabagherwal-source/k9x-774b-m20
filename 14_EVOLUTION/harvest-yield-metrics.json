@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T14:59:54.097Z",
-  "total_cycles_completed": 19740,
-  "total_learnings_persisted": 19740,
-  "total_rules_promoted": 16713,
+  "last_updated": "2026-12-22T15:14:55.171Z",
+  "total_cycles_completed": 19742,
+  "total_learnings_persisted": 19742,
+  "total_rules_promoted": 16714,
   "history": [
-    {
-      "timestamp": "2026-12-21T18:15:39.013Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T18:28:53.746Z",
-      "repository": "preactjs/preact",
-      "learningId": "learn-github-preactjs-preact",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T18:39:53.962Z",
       "repository": "buresdv/Cork",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T14:59:54.097Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T15:14:43.026Z",
+      "repository": "LiquidAI/LFM3-Audio-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-audio-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T15:14:55.171Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
