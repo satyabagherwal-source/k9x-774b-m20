@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T23:25:41.180Z",
+  "last_updated": "2026-12-22T23:41:44.030Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -143,7 +143,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-qwen3.8-flash-next-gguf-learnings.md": {
-      "processed_at": "2026-12-17T01:25:45.692Z",
+      "processed_at": "2026-12-22T23:40:56.451Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1898,9 +1898,9 @@
       "staged_for_review": 0
     },
     "tauri-apps-tauri-learnings.md": {
-      "processed_at": "2026-12-19T10:48:19.936Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-22T23:41:37.963Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "dragonflydb-dragonfly-learnings.md": {
       "processed_at": "2026-12-21T20:30:43.783Z",
@@ -3833,7 +3833,7 @@
       "staged_for_review": 1
     },
     "indexable-inc-blaze-learnings.md": {
-      "processed_at": "2026-12-21T05:29:56.839Z",
+      "processed_at": "2026-12-22T23:40:53.997Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5228,7 +5228,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13047,
-  "total_canonical_promoted": 1160,
-  "total_staged_for_review": 9667
+  "total_dossiers_evaluated": 13050,
+  "total_canonical_promoted": 1161,
+  "total_staged_for_review": 9668
 }

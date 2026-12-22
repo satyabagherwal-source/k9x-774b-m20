@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T23:25:39.665Z",
+  "updated_at": "2026-12-22T23:41:41.971Z",
   "stats": {
-    "total_discovered": 21825,
-    "approved_pending_harvest": 20755,
+    "total_discovered": 21829,
+    "approved_pending_harvest": 20759,
     "harvested_count": 0,
     "rejected_count": 1070,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20704,
+      "COMMUNITY_AND_EXPERT": 20708,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -472692,6 +472692,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
         "fileName": "software-mansion-react-native-screens-learnings.md"
+      }
+    },
+    "SRC-A031E550DDE5": {
+      "id": "SRC-A031E550DDE5",
+      "url": "https://github.com/indexable-inc/blaze/releases/tag/v0.20261203.1",
+      "title": "https://github.com/indexable-inc/blaze/releases/tag/v0.20261203.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:40:54.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
+        "fileName": "indexable-inc-blaze-learnings.md"
+      }
+    },
+    "SRC-AB450BF87296": {
+      "id": "SRC-AB450BF87296",
+      "url": "https://github.com/tauri-apps/tauri/security/advisories/GHSA-mjp2-7478-7788",
+      "title": "https://github.com/tauri-apps/tauri/security/advisories/GHSA-mjp2-7478-7788",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:41:41.017Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
+      }
+    },
+    "SRC-F79378C05C2F": {
+      "id": "SRC-F79378C05C2F",
+      "url": "https://github.com/tauri-apps/tauri/issues/16811",
+      "title": "https://github.com/tauri-apps/tauri/issues/16811",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:41:41.473Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
+      }
+    },
+    "SRC-C2B6511EEF6A": {
+      "id": "SRC-C2B6511EEF6A",
+      "url": "https://tauri.app.example/",
+      "title": "https://tauri.app.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T23:41:41.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
       }
     }
   }

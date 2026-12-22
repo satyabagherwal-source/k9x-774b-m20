@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "bc21072c",
+    "sourceVersion": "6d61d146",
     "license": "AGPL-3.0",
-    "contentHash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
-    "lastHarvestedAt": "2026-12-15T05:38:11.962Z",
+    "contentHash": "ca88fd75c6e783873cfeb5e72a265c069dfc4e5e0aee6bb76069e432fe907db9",
+    "lastHarvestedAt": "2026-12-22T23:40:49.325Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "acbafd45",
+    "sourceVersion": "cb1e194f",
     "license": "Apache-2.0",
-    "contentHash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
-    "lastHarvestedAt": "2026-12-19T10:48:05.789Z",
+    "contentHash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
+    "lastHarvestedAt": "2026-12-22T23:40:43.767Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {
@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
-    "lastHarvestedAt": "2026-12-17T01:25:41.339Z",
+    "contentHash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
+    "lastHarvestedAt": "2026-12-22T23:40:33.971Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "8dfdb200",
+    "sourceVersion": "b62f24d6",
     "license": "Apache-2.0",
-    "contentHash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
-    "lastHarvestedAt": "2026-12-21T05:29:40.215Z",
+    "contentHash": "af719d4960014ce0f936c11f4808655c3edffdbd86dff44bda3c72789d1cd1e9",
+    "lastHarvestedAt": "2026-12-22T23:40:38.053Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T23:25:03.721Z",
+  "last_updated": "2026-12-22T23:40:49.338Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
-      "verified_at": "2026-12-15T05:38:11.970Z",
+      "content_hash": "ca88fd75c6e783873cfeb5e72a265c069dfc4e5e0aee6bb76069e432fe907db9",
+      "verified_at": "2026-12-22T23:40:49.338Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T05:38:11.970Z"
+      "last_updated": "2026-12-22T23:40:49.338Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
-      "verified_at": "2026-12-19T10:48:05.801Z",
+      "content_hash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
+      "verified_at": "2026-12-22T23:40:43.779Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T10:48:05.801Z"
+      "last_updated": "2026-12-22T23:40:43.779Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",
@@ -18171,14 +18171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "content_hash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
-      "verified_at": "2026-12-17T01:25:41.494Z",
+      "content_hash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
+      "verified_at": "2026-12-22T23:40:33.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T01:25:41.494Z"
+      "last_updated": "2026-12-22T23:40:33.984Z"
     },
     "baidu/ERNIE-5.5-Flash-Base": {
       "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
-      "verified_at": "2026-12-21T05:29:40.226Z",
+      "content_hash": "af719d4960014ce0f936c11f4808655c3edffdbd86dff44bda3c72789d1cd1e9",
+      "verified_at": "2026-12-22T23:40:38.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:29:40.226Z"
+      "last_updated": "2026-12-22T23:40:38.066Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

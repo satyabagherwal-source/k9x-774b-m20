@@ -21142,3 +21142,8 @@
 | `CYCLE-20261222-032P` | `2026-12-22T23:25:02.737Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15528` | Yes (`20429c2a...`) |
 | `CYCLE-20261222-03TL` | `2026-12-22T23:25:03.705Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15341` | Yes (`ddd7eb96...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T23:25:38.934Z` | `software-mansion-react-native-screens` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B5CAD322` [Domain K] | Yes (`0c8b9d39...`) |
+| `CYCLE-20261222-K1M4` | `2026-12-22T23:40:33.964Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`831797dd...`) |
+| `CYCLE-20261222-K4RJ` | `2026-12-22T23:40:38.047Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15529` | Yes (`af719d49...`) |
+| `CYCLE-20261222-K968` | `2026-12-22T23:40:43.760Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15530` | Yes (`29a14ae3...`) |
+| `CYCLE-20261222-KDGN` | `2026-12-22T23:40:49.319Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15531` | Yes (`ca88fd75...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T23:41:37.963Z` | `tauri-apps-tauri` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1AA7F0F5` [Domain H] | Yes (`a75d5b5a...`) |

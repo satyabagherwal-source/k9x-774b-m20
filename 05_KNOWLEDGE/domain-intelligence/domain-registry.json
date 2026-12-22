@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T23:25:40.544Z",
-  "total_records": 4651,
+  "last_updated": "2026-12-22T23:41:43.200Z",
+  "total_records": 4654,
   "domains": {
     "A": {
       "total": 57,
@@ -2584,7 +2584,7 @@
       ]
     },
     "H": {
-      "total": 1264,
+      "total": 1267,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3849,7 +3849,10 @@
         "DOM-H-46D08F25",
         "DOM-H-7DAF5825",
         "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
+        "DOM-H-1AA7F0F5"
       ]
     },
     "I": {
@@ -25537,8 +25540,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-research-knowledge-intelligence-unsloth-qwen3.md",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "content_hash": "f03b27d29e4c002a24989cca10eab09aa41b098193b1f6760be25ea9306003a3",
-      "created_at": "2026-12-08T21:36:09.775Z"
+      "content_hash": "67f540b8379bb53f53ca372e0e4cde16c36cc40ee2d0b1e2b9f9e8cd87d61ff8",
+      "created_at": "2026-12-22T23:40:34.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings-cor",
@@ -25546,8 +25549,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-flash-next-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
-      "content_hash": "2ef8d0d63afa63395824eab92a77e10e94d62ce8b55fedd8b84c081d73f83c89",
-      "created_at": "2026-12-08T21:36:31.429Z"
+      "content_hash": "4227151d02e17d5f5c54326bfe18ce928a6beb1c15d7226f803e41f2db13cb1a",
+      "created_at": "2026-12-22T23:40:57.068Z"
     },
     "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rainbow-me-rainbow-core-invariants",
@@ -29532,8 +29535,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "ffea647786906d995f4b52a4d8d24494951dbadac553334531f069b7c8d6e5dc",
-      "created_at": "2026-12-15T05:38:12.548Z"
+      "content_hash": "b53e272aea3287de21bb2b523eaa6384c556f6007a4ece177d302cf66b6707a9",
+      "created_at": "2026-12-22T23:40:50.311Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -51370,8 +51373,8 @@
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "7b4c3eb2edfa70ad674f4e7955a7955d17ae7be0468e7aec515a7d41459c10b8",
-      "created_at": "2026-12-16T01:26:40.598Z"
+      "content_hash": "2e6347f913f37acb5fa1b10b6dfcbb71fd94ece816ced277261d2b9446d44cb8",
+      "created_at": "2026-12-22T23:40:44.764Z"
     },
     "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -51379,8 +51382,8 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-learnings-content-information-intelligence-tauri-apps-tauri-lea.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "da707f52a74b17fa5606ae36350116dee33208d1a93de29a9ee47e049c658f5e",
-      "created_at": "2026-12-16T01:27:00.225Z"
+      "content_hash": "6cbb3f6a5275c43682341ff9fb1154f427c4fc3c72494b2e57bc39db8baf2c83",
+      "created_at": "2026-12-22T23:41:43.200Z"
     },
     "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",
@@ -84141,6 +84144,66 @@
       "repository": "software-mansion-react-native-screens-learnings",
       "content_hash": "8c3ae9883ecba4df094258d9ce8f0fe24cff22123cbb571cdb3a83e1f12541d9",
       "created_at": "2026-12-22T23:25:40.544Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
+      "repository": "indexable-inc/blaze",
+      "content_hash": "491664f625f8d3c4ec58bb57b3380642ba884d9aaa1aeb0f0e82f0ce02211a82",
+      "created_at": "2026-12-22T23:40:39.091Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-learnings-technical-construction-intelligence-indexable-inc-.md",
+      "repository": "indexable-inc-blaze-learnings",
+      "content_hash": "35821dbc79b40812980620d277d269bd06a487ae063bd99e6a27d77c8eb384fe",
+      "created_at": "2026-12-22T23:40:55.655Z"
+    },
+    "DOM-H-1AA7F0F5": {
+      "record_id": "DOM-H-1AA7F0F5",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "runtime-wry): release the window store before native teardown",
+      "content": "When implementing operations in `.changes/runtime-wry-window-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a75d5b5a4df7817cec57fa2ccfc5b7de74b487bf3160bffb7af1bf7c20a51048",
+      "summary": "Prevents defects observed in production commit `1df0c180`: runtime-wry): release the window store before native teardown. Unvalidated execut -> When implementing operations in `.changes/runtime-wry-window-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://tauri-apps-tauri/tauri-apps-tauri-learnings.md",
+        "source_version": "cb1e194f",
+        "observed_at": "2026-12-22T23:40:41.393Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tauri-apps-tauri)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tauri-apps-tauri"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T23:41:37.878Z"
     }
   }
 }

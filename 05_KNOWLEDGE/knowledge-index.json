@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T23:25:40.878Z",
+  "last_updated": "2026-12-22T23:41:43.639Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39865,
+  "total_items": 39874,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -272310,7 +272310,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
       "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
-      "content_hash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
+      "content_hash": "831797dde399ed77e4524d883ecc4a657920b46e433ab41b32ae7cb05dc9a524",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
       "promoted_rules": [
@@ -272330,7 +272330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T01:25:40.978Z",
+      "verified_at": "2026-12-22T23:40:33.463Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272347,9 +272347,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
       "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
-      "content_hash": "f03b27d29e4c002a24989cca10eab09aa41b098193b1f6760be25ea9306003a3",
+      "content_hash": "67f540b8379bb53f53ca372e0e4cde16c36cc40ee2d0b1e2b9f9e8cd87d61ff8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:36:09.775Z"
+      "persisted_at": "2026-12-22T23:40:34.554Z"
     },
     "rule-8675": {
       "learning_id": "rule-8675",
@@ -272411,9 +272411,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ef8d0d63afa63395824eab92a77e10e94d62ce8b55fedd8b84c081d73f83c89",
+      "content_hash": "4227151d02e17d5f5c54326bfe18ce928a6beb1c15d7226f803e41f2db13cb1a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:36:31.429Z"
+      "persisted_at": "2026-12-22T23:40:57.068Z"
     },
     "learn-github-rainbow-me-rainbow": {
       "learning_id": "learn-github-rainbow-me-rainbow",
@@ -289432,8 +289432,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "acbafd45",
-      "content_hash": "650c815aff5996c5a3d79edac2195992c7cdfdbe1fc71edfd6be0e9167842b97",
+      "source_version": "cb1e194f",
+      "content_hash": "29a14ae38e9ce92603c4bb795990436a60802efd4a57e53e3ac67763294a0d43",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -289486,6 +289486,11 @@
           "number": 14969,
           "title": "throw error on invalid ipc url instead of panicking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15530,
+          "title": "release the window store before native teardown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289493,7 +289498,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T10:48:05.238Z",
+      "verified_at": "2026-12-22T23:40:43.193Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289547,10 +289552,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "acbafd45",
-      "content_hash": "5c8618bb0ff7759d0b97e133a8231612524139226b7bd2f55c6896c0e9ff2e89",
+      "source_version": "cb1e194f",
+      "content_hash": "94c6cce35a59f3bbb6c01cee65b3f1b68e1f59c341666ae534e5e4f2dc570169",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T10:48:07.126Z"
+      "persisted_at": "2026-12-22T23:40:45.214Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -289658,9 +289663,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "550817ff90181f7466cbd9c63fffd2d694eb6d0ff37547f99c37b76d9ea265d5",
+      "content_hash": "2f541930c6ed9cfbb88f8781602147253a3166fa3e680b39f1e2b37969e65ef5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T10:48:23.324Z"
+      "persisted_at": "2026-12-22T23:41:43.639Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -295617,8 +295622,8 @@
       "slug": "citusdata-citus",
       "platform": "github",
       "source_url": "https://github.com/citusdata/citus",
-      "source_version": "bc21072c",
-      "content_hash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
+      "source_version": "6d61d146",
+      "content_hash": "ca88fd75c6e783873cfeb5e72a265c069dfc4e5e0aee6bb76069e432fe907db9",
       "dossier_path": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "promoted_rules": [
@@ -295671,6 +295676,11 @@
           "number": 14110,
           "title": "Automated security dependency sync from Dependabot alerts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15531,
+          "title": "Stabilize row ordering in the alter_table_set_access_method test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295678,7 +295688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T05:38:11.650Z",
+      "verified_at": "2026-12-22T23:40:48.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295720,10 +295730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "repository": "citusdata/citus",
-      "source_version": "bc21072c",
-      "content_hash": "ffea647786906d995f4b52a4d8d24494951dbadac553334531f069b7c8d6e5dc",
+      "source_version": "6d61d146",
+      "content_hash": "b53e272aea3287de21bb2b523eaa6384c556f6007a4ece177d302cf66b6707a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:38:12.548Z"
+      "persisted_at": "2026-12-22T23:40:50.311Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus",
@@ -295732,10 +295742,10 @@
       "relative_path": "08_VERIFICATION/citusdata-citus-verification-protocol-empirical-defect-shield-for-citusdata-citu.md",
       "title": "Verification Protocol: Empirical Defect Shield for citusdata/citus",
       "repository": "citusdata/citus",
-      "source_version": "bc21072c",
-      "content_hash": "b8c804be7568d11a6f913ac383373a6afae5422b34525ff4a0dd24590011c3df",
+      "source_version": "6d61d146",
+      "content_hash": "795a74c49be68ec9f85c38ab47ef49b83e6650be36bc053ad1f6bd31aff84c2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:38:12.865Z"
+      "persisted_at": "2026-12-22T23:40:50.713Z"
     },
     "rule-8944": {
       "learning_id": "rule-8944",
@@ -362033,8 +362043,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "8dfdb200",
-      "content_hash": "f096d78cc2f05877284365f2851123ce120946c0581974df88051c0e1cb22ece",
+      "source_version": "b62f24d6",
+      "content_hash": "af719d4960014ce0f936c11f4808655c3edffdbd86dff44bda3c72789d1cd1e9",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -362132,6 +362142,11 @@
           "number": 15226,
           "title": "stdlib/methods/iter/call/expr/traits lowerings for maps, readers, so",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15529,
+          "title": "Answer an unchanged build from a record",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -362139,7 +362154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:29:39.641Z",
+      "verified_at": "2026-12-22T23:40:37.512Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362205,10 +362220,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "8dfdb200",
-      "content_hash": "dd84931f12e4c751ca4d0571878c947687cc0901bf1cd1256726d728d2d862bb",
+      "source_version": "b62f24d6",
+      "content_hash": "3c9da42e750b5bf54123549425f2a41a6289166aa17cd380cb667b0f5071465b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:29:41.856Z"
+      "persisted_at": "2026-12-22T23:40:39.520Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -362268,9 +362283,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bdb4b3b8ce0295a0202d30fa5cd87b40f614dd6f8f853c29c1e4da83ad73e4e",
+      "content_hash": "ad6f9e98c49f5b9e56b44d7cb402589e94d4518abac80847b2c42dd6641dd087",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:29:58.338Z"
+      "persisted_at": "2026-12-22T23:40:56.068Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -394812,10 +394827,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "11a00203",
-      "content_hash": "7b4c3eb2edfa70ad674f4e7955a7955d17ae7be0468e7aec515a7d41459c10b8",
+      "source_version": "cb1e194f",
+      "content_hash": "2e6347f913f37acb5fa1b10b6dfcbb71fd94ece816ced277261d2b9446d44cb8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T01:26:40.598Z"
+      "persisted_at": "2026-12-22T23:40:44.764Z"
     },
     "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler": {
       "item_id": "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler",
@@ -394837,9 +394852,9 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "da707f52a74b17fa5606ae36350116dee33208d1a93de29a9ee47e049c658f5e",
+      "content_hash": "6cbb3f6a5275c43682341ff9fb1154f427c4fc3c72494b2e57bc39db8baf2c83",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T01:27:00.225Z"
+      "persisted_at": "2026-12-22T23:41:43.200Z"
     },
     "candidate_directive-nuc-162-population-instance-removal": {
       "item_id": "candidate_directive-nuc-162-population-instance-removal",
@@ -560580,6 +560595,120 @@
       "content_hash": "8c3ae9883ecba4df094258d9ce8f0fe24cff22123cbb571cdb3a83e1f12541d9",
       "domain_letter": "K",
       "persisted_at": "2026-12-22T23:25:40.544Z"
+    },
+    "rule-15529": {
+      "learning_id": "rule-15529",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15529,
+      "title": "Answer an unchanged build from a record",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "b62f24d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:40:37.512Z"
+    },
+    "candidate_directive-answer-an-unchanged-build-from-a-record": {
+      "item_id": "candidate_directive-answer-an-unchanged-build-from-a-record",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KHZY-answer-an-unchanged-build-from-a-record.md",
+      "title": "Answer an unchanged build from a record",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dac15c7924abbd731d568d61ab9c43cb58fe90c433e5fe29fd331cfdc2d039da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:40:55.200Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-technical-construction-intelligence-indexable-inc-blaze-core.md",
+      "title": "Technical Construction Intelligence: indexable-inc/blaze Core Invariants",
+      "repository": "indexable-inc/blaze",
+      "source_version": "b62f24d6",
+      "content_hash": "491664f625f8d3c4ec58bb57b3380642ba884d9aaa1aeb0f0e82f0ce02211a82",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:40:39.091Z"
+    },
+    "rule-15530": {
+      "learning_id": "rule-15530",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15530,
+      "title": "release the window store before native teardown",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "cb1e194f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:40:43.193Z"
+    },
+    "candidate_directive-release-the-window-store-before-native-teardown": {
+      "item_id": "candidate_directive-release-the-window-store-before-native-teardown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K9LC-release-the-window-store-before-native-teardown.md",
+      "title": "release the window store before native teardown",
+      "repository": "tauri-apps/tauri",
+      "source_version": "cb1e194f",
+      "content_hash": "171116df7ecf5de1617354a196d0f2133dc9b24d2d2091533e5c418e320827a7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T23:40:44.305Z"
+    },
+    "rule-15531": {
+      "learning_id": "rule-15531",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15531,
+      "title": "Stabilize row ordering in the alter_table_set_access_method test",
+      "source_url": "https://github.com/citusdata/citus",
+      "source_version": "6d61d146",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T23:40:48.763Z"
+    },
+    "candidate_directive-stabilize-row-ordering-in-the-alter_table_set_access_method-test": {
+      "item_id": "candidate_directive-stabilize-row-ordering-in-the-alter_table_set_access_method-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDVO-stabilize-row-ordering-in-the-alter_table_set_access_method-test.md",
+      "title": "Stabilize row ordering in the alter_table_set_access_method test",
+      "repository": "citusdata/citus",
+      "source_version": "6d61d146",
+      "content_hash": "2a8288dd56a9296724072728cc89d6b00a082c05bc9cf1255260656bf7bfacd7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T23:40:49.862Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-indexable-inc-blaze-learnings-technical-construction-intelligence-indexable-inc-.md",
+      "title": "Technical Construction Intelligence: indexable-inc-blaze-learnings Core Invariants",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "35821dbc79b40812980620d277d269bd06a487ae063bd99e6a27d77c8eb384fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T23:40:55.655Z"
+    },
+    "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown": {
+      "item_id": "candidate_directive-runtime-wry-release-the-window-store-before-native-teardown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LINK-runtime-wry-release-the-window-store-before-native-teardown.md",
+      "title": "runtime-wry): release the window store before native teardown",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "235e26da051d486bbb666ce205666f9171cb7ee8eca5279922e006dbba480f68",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T23:41:42.705Z"
     }
   },
   "ai-builder-brain": {

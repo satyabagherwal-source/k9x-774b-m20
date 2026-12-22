@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `acbafd45`  
+> **Source Version**: `cb1e194f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T10:48:03.396Z  
+> **Timestamp**: 2026-12-22T23:40:41.393Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T10:48:03.388Z  
+> **Harvest Timestamp**: 2026-12-22T23:40:41.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113856 stars
+- **Stars / Engagement**: 113985 stars
 
 ---
 
@@ -2276,11 +2276,13 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16844** (2026-12-19): **fix(runtime-wry): release the window store before native teardown (fix #16811)**
-  *Symptoms*: Closes #16811  ## What caused the panic  When Tao reports `Destroyed`, chaining `borrow_mut().remove(...).is_some()` drops the removed window while the mutable borrow is still live. On Windows, closing a WebView2 controller can dispatch a pending message synchronously. If a single-instance callback calls a window method at that point, the runtime tries to borrow the same store and panics.  ## Changes  - End the borrow before dropping a removed window, its native window handle, or a closed child webview. The exit check still runs after teardown. - Release the store and the dispatcher's window ID lock before native reparenting. After a successful call, check the destination again and find the webview by ID in case a callback changed the list. - Snapshot the webviews before calling `set_theme` on Windows. - Add a regression test and a patch release note for `tauri-runtime-wry`.  ## Regression test  The test puts a drop guard in a listener owned by a real `WindowWrapper`. During teardown the guard checks that the window is gone and that the store permits both shared and mutable access. The test also checks that removing the same ID again returns false.  With the original removal expression in the helper, `window_teardown_can_reenter_the_store` failed with `RefCell already mutably borrowed`. It passes with this fix.  ## Verification  All commands passed on Linux with `CARGO_BUILD_JOBS=2`.  - `cargo test -p tauri-runtime-wry` (1 passed, 1 display-dependent test ignored) - `xvfb-run
+- **Issue #16877** (2026-12-22): **fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin**
+  *Symptoms*: In `crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh`, `copy_tree` passes an absolute path (such as `/usr/share/glib-2.0/schemas`) directly to `cp --archive --parents --target-directory="$dst"`.  On distributions shipping `uutils/coreutils <= 0.13.0` (e.g. Ubuntu 26.10), `cp --parents` joins the source path onto `--target-directory` using `Path::join`, which drops `$dst` when the source starts with `/` and causes `cp` to fail with `are the same file`. (Fixed upstream after `0.13.0` in uutils/coreutils@47c66a0.)  This updates `copy_tree` to `pushd /` and strip leading slashes from absolute source paths before calling `cp --parents` (matching the relative-path approach already used by `copy_lib_tree`), while keeping relative inputs unchanged.  Closes #16866 
 
-- **Issue #16835** (2026-12-18): **fix(cli): validate the `plugin new` name does not contain path separators**
-  *Symptoms*: 
+- **Issue #16872** (2026-12-21): **fix(cli): hide private key in `tauri signer sign --help`**
+  *Symptoms*: Fix https://github.com/tauri-apps/tauri/security/advisories/GHSA-mjp2-7478-7788
+  **Post-Mortem & Fix Analysis**:
+  > <!-- Covector Action --> <!-- Covector Action --> ### Package Changes Through fc9314c2715f0fa1e89ac2f5f41e03e351d3bb19 There are 7 changes which include tauri-codegen with patch, tauri with patch, @tauri-apps/cli with patch, tauri-cli with patch, tauri-utils with patch, tauri-build with patch, tauri-bundler with patch  <details> <summary><i>Planned Package Versions</i></summary>  The following package releases are the planned based on the context of changes in this pull request. | package | current | next |   |----|----|----| | tauri-utils | 2.11.1 | 2.11.2 |  tauri-bundler | 2.11.1 | 2.11.2 |  tauri-runtime | 2.13.1 | 2.13.2 |  tauri-runtime-wry | 2.14.0 | 2.14.1 |  tauri-codegen | 2.8.1 | 2.8.2 |  tauri-macros | 2.8.1 | 2.8.2 |  tauri-plugin | 2.8.1 | 2.8.2 |  tauri-build | 2.8.1 | 2.8.2 |  tauri | 2.13.1 | 2.13.2 |  @tauri-apps/cli | 2.13.1 | 2.13.2 |  tauri-cli | 2.13.1 | 2.13.2 |  </details>  [Add another change file through the GitHub UI by following this link.](https://github.co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2297,116 +2299,285 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acbafd45` (2026-12-18)
-**Commit Message**: fix: throw error on invalid ipc url instead of panicking (#16834)
+### Incident Patch 1: `1df0c180` (2026-12-22)
+**Commit Message**: fix(runtime-wry): release the window store before native teardown (#16844)
 
-**File**: `.changes/ipc-invalid-url.md` (added, +5/-0)
+WebView2 can dispatch messages while closing a controller. Drop removed
+windows and webviews after releasing the store so those messages can
+access it again.
+
+Keep the store borrow and dispatcher lock out of the native reparent
+call. Recheck the destination and look up the webview by ID afterwards
+in case the window list changed.
+
+Closes #16811
+
+**File**: `.changes/runtime-wry-window-teardown.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++---
++tauri: "patch:bug"
++tauri-runtime-wry: "patch:bug"
++---
++
++Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
+```
+
+**File**: `crates/tauri-runtime-wry/src/lib.rs` (modified, +61/-30)
+```diff
+@@ -464,6 +464,16 @@ pub enum ActiveTracingSpan {
+ 
+ pub struct WindowsStore(pub RefCell<BTreeMap<WindowId, WindowWrapper>>);
+ 
++impl WindowsStore {
++  fn remove_window(&self, id: WindowId) -> bool {
++    // Dropping a webview can dispatch native messages (e.g. WebView2's Close)
++    // that access the store again. End the borrow before dropping the window.
++    // See https://github.com/tauri-apps/tauri/issues/16811
++    let removed = self.0.borrow_mut().remove(&id);
++    removed.is_some()
++  }
++}
++
+ // Deliberately does not borrow the inner `RefCell`: formatting can happen re-entrantly
+ // while the store is already borrowed (e.g. from an event loop callback),
+ // which would panic with "already borrowed".
+@@ -1699,9 +1709,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+ 
+   fn close(&self) -> Result<()> {
+     self.run_on_main_thread_with_webview(|_, webview, windows, window_id| {
+-      if let Some(window) = windows.0.borrow_mut().get_mut(&window_id) {
+-        window.webviews.retain(|w| w.0.id != webview.0.id);
+-      }
++      // Release the store before dropping the webview.
++      // See https://github.com/tauri-apps/tauri/issues/16811
++      let removed = windows
++        .0
++        .borrow_mut()
++        .get_mut(&window_id)
++        .and_then(|w| w.take_webview(webview.0.id));
++      drop(removed);
+     })
+   }
+ 
+@@ -1788,15 +1803,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+ 
+   #[cfg(desktop)]
+   fn reparent(&self, new_parent_window_id: WindowId) -> Result<()> {
+-    let mut current_window_id = self.window_id.lock().unwrap();
+-
+-    let window_id_before_reparent = *current_window_id;
++    let current_window_id = self.window_id.clone();
+     let webview_id = self.webview_id;
+     self
+       .context
+       .run_on_main_thread_with_event_loop_blocking(move |_, windows| {
+-        let mut windows = windows.0.borrow_mut();
+-        let new_parent = windows
++        let source_id = *current_window_id.lock().unwrap();
++        let store = windows.0.borrow();
++        let new_parent = store
+           .get(&new_parent_window_id)
+           .ok_or(Error::FailedToSendMessage)?;
+         let new_parent_window = new_parent.inner.clone().ok_or(Error::FailedToSendMessage)?;
+@@ -1809,15 +1823,13 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+         ))]
+         let new_parent_gtk_fixed = new_parent.gtk_fixed.clone();
+ 
+-        let webviews = &mut windows
+-          .get_mut(&window_id_before_reparent)
+-          .ok_or(Error::FailedToSendMessage)?
+-          .webviews;
+-        let index = webviews
+-          .iter()
+-          .position(|webview| webview.0.id == webview_id)
++        let webview = store
++          .get(&source_id)
++          .and_then(|w| w.webviews.iter().find(|w| w.0.id == webview_id))
++          .cloned()
+           .ok_or(Error::FailedToSendMessage)?;
+-        let webview = &webviews[index];
++        // Release the store in case native reparenting re-enters the dispatcher.
++        drop(store);
+ 
+         #[cfg(target_os = "macos")]
+         let reparent_result = {
+@@ -1847,18 +1859,25 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+           log::error!("failed to reparent webview: {e}");
+           Error::FailedToSendMessage
+         })?;
+-        let webview = webviews.remove(index);
+-        windows
++
++        // Recheck the destination and source in case they changed during the call.
++        let mut store = windows.0.borrow_mut();
++        store
++          .get(&new_parent_window_id)
++          .and_then(|w| w.inner.as_ref())
++          .ok_or(Error::FailedToSendMessage)?;
++        let moved = store
++          .get_mut(&source_id)
++          .and_then(|w| w.take_webview(webview_id))
++          .ok_or(Error::FailedToSendMessage)?;
++        store
+           .get_mut(&new_parent_window_id)
+           .unwrap()
+           .webviews
+-          .push(webview);
+-        Ok::<_, Error>(())
+-      })??;
+-
+-    *current_window_id = new_parent_window_id;
+-
+-    Ok(())
++          .push(moved);
++        *current_window_id.lock().unwrap() = new_parent_window_id;
++        Ok(())
++      })?
+   }
+ 
+   #[cfg(not(desktop))]
+@@ -2643,6 +2662,14 @@ pub struct WindowWrapper {
+ }
+ 
+ impl WindowWrapper {
++  fn take_webview(&mut self, id: WebviewId) -> Option<WebviewWrapper> {
++    let index = self
++      .webviews
++      .iter()
++      .position(|webview| webview.0.id == id)?;
++    Some(self.webviews.remove(index))
++  }
++
+   pub fn label(&self) -> &str {
+     &self.label
+   }
+@@ -3965,8 +3992,7 @@ fn handle_event_loop<T: UserEvent>(
+             on_close_requested(callback, window_id, windows);
+           }
+           TaoWindowEvent::Destroyed => {
+-            let removed = windows.0.borrow_mut().remove(&window_id).is_some();
+-            if removed {
++            if windows.remove_window(window_id) {
+               let is_empty = windows.0.borrow().is_empty();
+               if is_empty {
+         
+```
+
+---
+
+### Incident Patch 2: `9b7ecc6d` (2026-12-21)
+**Commit Message**: fix: `Menu.popup` locks resource table (#16870)
+
+**File**: `.changes/popup-webview-resource-table-deadlock.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +tauri: "patch:bug"
 +---
 +
-+Fix a panic when handling an IPC message with an invalid URL.
++Fix a deadlock calling menu APIs while a popup's open through `Menu.popup`.
 ```
 
-**File**: `crates/tauri/src/ipc/protocol.rs` (modified, +8/-2)
+**File**: `crates/tauri/src/menu/plugin.rs` (modified, +2/-3)
 ```diff
-@@ -294,15 +294,21 @@ fn handle_ipc_message<R: Runtime>(request: Request<String>, manager: &AppManager
-     serde_json::from_str::<Message>(request.body()).map_err(Into::into)
-   });
+@@ -710,14 +710,13 @@ async fn popup<R: Runtime>(
+     .unwrap_or(Some(current_window));
  
-+  let message = message.and_then(|message| {
-+    Url::parse(&request.uri().to_string())
-+      .map(|url| (message, url))
-+      .map_err(crate::Error::InvalidUrl)
-+  });
-+
-   match message {
--    Ok(message) => {
-+    Ok((message, url)) => {
-       let options = message.options.unwrap_or_default();
- 
-       let request = InvokeRequest {
-         cmd: message.cmd,
-         callback: message.callback,
-         error: message.error,
--        url: Url::parse(&request.uri().to_string()).expect("invalid IPC request URL"),
-+        url,
-         body: message.payload.into(),
-         headers: options.headers.0,
-         invoke_key: message.invoke_key,
+   if let Some(window) = window {
+-    let resources_table = webview.resources_table();
+     match kind {
+       ItemKind::Menu => {
+-        let menu = resources_table.get::<Menu<R>>(rid)?;
++        let menu = webview.resources_table().get::<Menu<R>>(rid)?;
+         menu.popup_inner(window, at)?;
+       }
+       ItemKind::Submenu => {
+-        let submenu = resources_table.get::<Submenu<R>>(rid)?;
++        let submenu = webview.resources_table().get::<Submenu<R>>(rid)?;
+         submenu.popup_inner(window, at)?;
+       }
+       _ => return Err(crate::Error::UnexpectedMenuKind),
 ```
 
 ---
 
-### Incident Patch 2: `c19b6530` (2026-12-17)
-**Commit Message**: fix(bundler): fix missing Restart Manager macros in custom NSIS templates (#16819)
+### Incident Patch 3: `0f80b2cf` (2026-12-21)
+**Commit Message**: fix(utils): match inline CSP sources as whole tokens (#16839)
 
-* fix(bundler): include Win\RestartManager.nsh in NSIS process.nsh
+* fix(utils): match inline CSP sources as whole tokens
 
-* Discard changes to crates/tauri-bundler/src/bundle/windows/nsis/mod.rs
+* test(utils): cover whitespace variations in inline CSP sources
 
-**File**: `.changes/nsis-restart-manager-include.md` (added, +5/-0)
+* fix(utils): revert v1 config change and bump tauri
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changes/csp-inline-contains.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,6 @@
 +---
-+"tauri-bundler": "patch:bug"
-+---
-+
-+Fix a compilation error in custom NSIS templates that use `utils.nsh` or `process.nsh` without explicitly including `Win\RestartManager.nsh`.
-```
-
-**File**: `crates/tauri-bundler/src/bundle/windows/nsis/includes/process.nsh` (modified, +2/-0)
-```diff
-@@ -3,6 +3,8 @@
- ; The restart manager reports every process that has the executable open,
- ; including processes running as a different user.
- 
-+!include "Win\RestartManager.nsh"
-+
- !define /ifndef ERROR_MORE_DATA 234
- 
- ; Messages shown to the user, with the `{{product_name}}`
-```
-
----
-
-### Incident Patch 3: `5595c047` (2026-12-18)
-**Commit Message**: fix(cli): validate the `plugin new` name does not contain path separators (#16835)
-
-**File**: `.changes/validate-plugin-new-name.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'tauri-cli': 'patch:sec'
++"tauri": patch:bug
++"tauri-utils": patch:bug
 +---
 +
-+Reject path separators in `tauri plugin new` names.
++Fix `CspDirectiveSources::contains` for inline CSP source lists with a single source and avoid matching tokens that are only a prefix of a longer source.
 ```
 
-**File**: `crates/tauri-cli/src/plugin/new.rs` (modified, +4/-0)
+**File**: `crates/tauri-utils/src/config.rs` (modified, +24/-1)
 ```diff
-@@ -73,6 +73,10 @@ impl From<Options> for super::init::Options {
- }
+@@ -2918,7 +2918,7 @@ impl CspDirectiveSources {
+   /// Whether the given source is configured on this directive or not.
+   pub fn contains(&self, source: &str) -> bool {
+     match self {
+-      Self::Inline(s) => s.contains(&format!("{source} ")) || s.contains(&format!(" {source}")),
++      Self::Inline(s) => s.split_whitespace().any(|token| token == source),
+       Self::List(l) => l.contains(&source.into()),
+     }
+   }
+@@ -6319,6 +6319,29 @@ mod test {
+     );
+   }
  
- pub fn command(mut options: Options) -> Result<()> {
-+  if options.plugin_name.contains('/') || options.plugin_name.contains('\\') {
-+    crate::error::bail!("plugin name must not contain path separators");
++  #[test]
++  fn csp_directive_sources_contains() {
++    let inline = CspDirectiveSources::Inline("self".into());
++    assert!(inline.contains("self"));
++    assert!(!inline.contains("sel"));
++
++    let inline_multi = CspDirectiveSources::Inline("'self' https://tauri.app".into());
++    assert!(inline_multi.contains("'self'"));
++    assert!(inline_multi.contains("https://tauri.app"));
++    assert!(!inline_multi.contains("https://tauri.app.example"));
++    assert!(!inline_multi.contains("tauri.app"));
++
++    let inline_whitespace = CspDirectiveSources::Inline("  'self'\thttps://tauri.app  \n".into());
++    assert!(inline_whitespace.contains("'self'"));
++    assert!(inline_whitespace.contains("https://tauri.app"));
++    assert!(!inline_whitespace.contains("https://tauri.app.example"));
++    assert!(!inline_whitespace.contains("tauri.app"));
++
++    let list = CspDirectiveSources::List(vec!["'self'".into()]);
++    assert!(list.contains("'self'"));
++    assert!(!list.contains("sel"));
 +  }
 +
-   let cwd = std::env::current_dir().context("failed to get current directory")?;
-   if let Some(dir) = &options.directory {
-     std::fs::create_dir_all(cwd.join(dir))
+   #[test]
+   fn window_config_default_same_as_deserialize() {
+     let config_from_deserialization: WindowConfig = serde_json::from_str("{}").unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16844** (closed): fix(runtime-wry): release the window store before native teardown (fix #16811) (@Dingtaiqi)
-- **PR #16835** (2026-12-18): fix(cli): validate the `plugin new` name does not contain path separators (@FabianLars)
-- **PR #16834** (2026-12-18): fix: throw error on invalid ipc url instead of panicking (@FabianLars)
-- **PR #16823** (2026-12-17): ci: use preinstalled NDK in test-android workflow (@JaviCKP)
-- **PR #16820** (2026-12-17): chore(deps): update dependency rollup to v5 (@renovate[bot])
-- **PR #16819** (2026-12-17): fix(bundler): fix missing Restart Manager macros in custom NSIS templates (@hhelibeb)
+- **PR #16877** (2026-12-22): fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin (@k1yr5)
+- **PR #16872** (2026-12-21): fix(cli): hide private key in `tauri signer sign --help` (@Legend-Master)
+- **PR #16870** (2026-12-21): fix: `Menu.popup` locks resource table (@Legend-Master)
+- **PR #16868** (2026-12-21): refactor: move everything in `WebviewWrapper` to a single `Rc` (@Legend-Master)
+- **PR #16865** (2026-12-21): chore(deps): update rust crate resvg to 0.51 (@renovate[bot])
+- **PR #16864** (2026-12-21): docs: csp common mistakes (@Legend-Master)
 
 ---
 
@@ -2426,25 +2597,26 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. throw error on invalid ipc url instead of panicking
+## X. runtime-wry): release the window store before native teardown
 
 **RULE**:
-When implementing operations in `.changes/ipc-invalid-url.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/runtime-wry-window-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acbafd45`: throw error on invalid ipc url instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1df0c180`: runtime-wry): release the window store before native teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/ipc-invalid-url.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/runtime-wry-window-teardown.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ---
 tauri: "patch:bug"
+tauri-runtime-wry: "patch:bug"
 ---
 
-Fix a panic when handling an IPC message with an invalid URL.
+Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2454,4 +2626,4 @@ Fix a panic when handling an IPC message with an invalid URL.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acbafd45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1df0c180` are properly handled with clean fallback behavior.

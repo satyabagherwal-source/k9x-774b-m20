@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T01:26:59.647Z",
+  "timestamp": "2026-12-22T23:41:42.462Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tauri-apps-tauri-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tauri-apps-tauri-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T01:26:59.647Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T23:41:42.462Z`  
 > **Learning ID**: `LEARN-EVO-tauri-apps-tauri-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tauri-apps-tauri-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `11a00203`  
+> **Source Version**: `cb1e194f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T01:26:38.011Z  
+> **Timestamp**: 2026-12-22T23:40:41.393Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:26:38.003Z  
+> **Harvest Timestamp**: 2026-12-22T23:40:41.385Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113680 stars
+- **Stars / Engagement**: 113985 stars
 
 ---
 
@@ -2304,11 +2304,13 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16807** (2026-12-15): **fix(ci): find `cargo-tauri` from env in integration test**
-  *Symptoms*: Fix #16805  Closes #16806 (guess agents are little faster than me 😂)
+- **Issue #16877** (2026-12-22): **fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin**
+  *Symptoms*: In `crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh`, `copy_tree` passes an absolute path (such as `/usr/share/glib-2.0/schemas`) directly to `cp --archive --parents --target-directory="$dst"`.  On distributions shipping `uutils/coreutils <= 0.13.0` (e.g. Ubuntu 26.10), `cp --parents` joins the source path onto `--target-directory` using `Path::join`, which drops `$dst` when the source starts with `/` and causes `cp` to fail with `are the same file`. (Fixed upstream after `0.13.0` in uutils/coreutils@47c66a0.)  This updates `copy_tree` to `pushd /` and strip leading slashes from absolute source paths before calling `cp --parents` (matching the relative-path approach already used by `copy_lib_tree`), while keeping relative inputs unchanged.  Closes #16866 
 
-- **Issue #16806** (2026-12-15): **fix(cli): locate cargo-tauri via CARGO_BIN_EXE in init test (fix #16805)**
-  *Symptoms*: ## Problem  `cargo test -p tauri-cli --test init` fails on Cargo 1.100 before it ever runs the CLI:  ```text thread 'init_non_interactive_works' panicked at crates/tauri-cli/tests/init.rs:23:3: cargo-tauri binary not found at ".../target/debug/build/tauri-cli/<hash>/cargo-tauri" ```  The test derived the target directory by walking two parents up from `std::env::current_exe()`, which encodes the pre-1.100 layout where the harness lives in `target/<profile>/deps/`. Cargo 1.100 puts each unit's artifacts in `target/<profile>/build/<pkg>/<hash>/out/` and no longer creates `target/debug/deps/`, so the two hops land in a directory that contains no `cargo-tauri`.  ## Solution  Use the path Cargo hands to integration tests instead of reconstructing it:  ```rust let cargo_tauri = Path::new(env!("CARGO_BIN_EXE_cargo-tauri")); ```  Cargo computes that value at compile time, so it does not depend on the target-directory layout, on `CARGO_TARGET_DIR`, or on `--target`. The hand-written `cfg!(windows)` / `.exe` branch goes away with it; the assertions in the test are unchanged.  ## Verification  On rustc/cargo 1.100.1:  - base commit: exit 101, panicking at `tests/init.rs:23` with the path above - with this change: exit 0, `1 passed` - `CARGO_TARGET_DIR=<custom dir> cargo test -p tauri-cli --test init init_non_interactive_works`: exit 0 - `cargo test -p tauri-cli --test init --target x86_64-unknown-linux-gnu init_non_interactive_works`: exit 0 - rustc 1.99.1, where `target/debug/deps/` st
+- **Issue #16872** (2026-12-21): **fix(cli): hide private key in `tauri signer sign --help`**
+  *Symptoms*: Fix https://github.com/tauri-apps/tauri/security/advisories/GHSA-mjp2-7478-7788
+  **Post-Mortem & Fix Analysis**:
+  > <!-- Covector Action --> <!-- Covector Action --> ### Package Changes Through fc9314c2715f0fa1e89ac2f5f41e03e351d3bb19 There are 7 changes which include tauri-codegen with patch, tauri with patch, @tauri-apps/cli with patch, tauri-cli with patch, tauri-utils with patch, tauri-build with patch, tauri-bundler with patch  <details> <summary><i>Planned Package Versions</i></summary>  The following package releases are the planned based on the context of changes in this pull request. | package | current | next |   |----|----|----| | tauri-utils | 2.11.1 | 2.11.2 |  tauri-bundler | 2.11.1 | 2.11.2 |  tauri-runtime | 2.13.1 | 2.13.2 |  tauri-runtime-wry | 2.14.0 | 2.14.1 |  tauri-codegen | 2.8.1 | 2.8.2 |  tauri-macros | 2.8.1 | 2.8.2 |  tauri-plugin | 2.8.1 | 2.8.2 |  tauri-build | 2.8.1 | 2.8.2 |  tauri | 2.13.1 | 2.13.2 |  @tauri-apps/cli | 2.13.1 | 2.13.2 |  tauri-cli | 2.13.1 | 2.13.2 |  </details>  [Add another change file through the GitHub UI by following this link.](https://github.co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2325,241 +2327,285 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea0a2957` (2026-12-12)
-**Commit Message**: fix(tauri): declare the Android env vars the build script reads (#16763)
+### Incident Patch 1: `1df0c180` (2026-12-22)
+**Commit Message**: fix(runtime-wry): release the window store before native teardown (#16844)
 
-* fix(tauri): declare the Android env vars the build script reads
+WebView2 can dispatch messages while closing a controller. Drop removed
+windows and webviews after releasing the store so those messages can
+access it again.
 
-The Android block reads WRY_ANDROID_PACKAGE, WRY_ANDROID_LIBRARY,
-WRY_ANDROID_KOTLIN_FILES_OUT_DIR and TAURI_ANDROID_PROJECT_PATH but never
-prints rerun-if-env-changed for them, so a project that shares a target
-directory with another reuses the first run and never gets its
-TauriActivity.kt. wry already declares the three WRY_ANDROID_* variables.
+Keep the store borrow and dispatcher lock out of the native reparent
+call. Recheck the destination and look up the webview by ID afterwards
+in case the window list changed.
 
-Closes #16762
+Closes #16811
 
-* also declare TAURI_ANDROID_PACKAGE_UNESCAPED and the manifest helper env
+**File**: `.changes/runtime-wry-window-teardown.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++---
++tauri: "patch:bug"
++tauri-runtime-wry: "patch:bug"
++---
++
++Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
+```
 
----------
+**File**: `crates/tauri-runtime-wry/src/lib.rs` (modified, +61/-30)
+```diff
+@@ -464,6 +464,16 @@ pub enum ActiveTracingSpan {
+ 
+ pub struct WindowsStore(pub RefCell<BTreeMap<WindowId, WindowWrapper>>);
+ 
++impl WindowsStore {
++  fn remove_window(&self, id: WindowId) -> bool {
++    // Dropping a webview can dispatch native messages (e.g. WebView2's Close)
++    // that access the store again. End the borrow before dropping the window.
++    // See https://github.com/tauri-apps/tauri/issues/16811
++    let removed = self.0.borrow_mut().remove(&id);
++    removed.is_some()
++  }
++}
++
+ // Deliberately does not borrow the inner `RefCell`: formatting can happen re-entrantly
+ // while the store is already borrowed (e.g. from an event loop callback),
+ // which would panic with "already borrowed".
+@@ -1699,9 +1709,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+ 
+   fn close(&self) -> Result<()> {
+     self.run_on_main_thread_with_webview(|_, webview, windows, window_id| {
+-      if let Some(window) = windows.0.borrow_mut().get_mut(&window_id) {
+-        window.webviews.retain(|w| w.0.id != webview.0.id);
+-      }
++      // Release the store before dropping the webview.
++      // See https://github.com/tauri-apps/tauri/issues/16811
++      let removed = windows
++        .0
++        .borrow_mut()
++        .get_mut(&window_id)
++        .and_then(|w| w.take_webview(webview.0.id));
++      drop(removed);
+     })
+   }
+ 
+@@ -1788,15 +1803,14 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+ 
+   #[cfg(desktop)]
+   fn reparent(&self, new_parent_window_id: WindowId) -> Result<()> {
+-    let mut current_window_id = self.window_id.lock().unwrap();
+-
+-    let window_id_before_reparent = *current_window_id;
++    let current_window_id = self.window_id.clone();
+     let webview_id = self.webview_id;
+     self
+       .context
+       .run_on_main_thread_with_event_loop_blocking(move |_, windows| {
+-        let mut windows = windows.0.borrow_mut();
+-        let new_parent = windows
++        let source_id = *current_window_id.lock().unwrap();
++        let store = windows.0.borrow();
++        let new_parent = store
+           .get(&new_parent_window_id)
+           .ok_or(Error::FailedToSendMessage)?;
+         let new_parent_window = new_parent.inner.clone().ok_or(Error::FailedToSendMessage)?;
+@@ -1809,15 +1823,13 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+         ))]
+         let new_parent_gtk_fixed = new_parent.gtk_fixed.clone();
+ 
+-        let webviews = &mut windows
+-          .get_mut(&window_id_before_reparent)
+-          .ok_or(Error::FailedToSendMessage)?
+-          .webviews;
+-        let index = webviews
+-          .iter()
+-          .position(|webview| webview.0.id == webview_id)
++        let webview = store
++          .get(&source_id)
++          .and_then(|w| w.webviews.iter().find(|w| w.0.id == webview_id))
++          .cloned()
+           .ok_or(Error::FailedToSendMessage)?;
+-        let webview = &webviews[index];
++        // Release the store in case native reparenting re-enters the dispatcher.
++        drop(store);
+ 
+         #[cfg(target_os = "macos")]
+         let reparent_result = {
+@@ -1847,18 +1859,25 @@ impl<T: UserEvent> WebviewDispatch<T> for WryWebviewDispatcher<T> {
+           log::error!("failed to reparent webview: {e}");
+           Error::FailedToSendMessage
+         })?;
+-        let webview = webviews.remove(index);
+-        windows
++
++        // Recheck the destination and source in case they changed during the call.
++        let mut store = windows.0.borrow_mut();
++        store
++          .get(&new_parent_window_id)
++          .and_then(|w| w.inner.as_ref())
++          .ok_or(Error::FailedToSendMessage)?;
++        let moved = store
++          .get_mut(&source_id)
++          .and_then(|w| w.take_webview(webview_id))
++          .ok_or(Error::FailedToSendMessage)?;
++        store
+           .get_mut(&new_parent_window_id)
+           .unwrap()
+           .webviews
+-          .push(webview);
+-        Ok::<_, Error>(())
+-      })??;
+-
+-    *current_window_id = new_parent_window_id;
+-
+-    Ok(())
++          .push(moved);
++        *current_window_id.lock().unwrap() = new_parent_window_id;
++        Ok(())
++      })?
+   }
+ 
+   #[cfg(not(desktop))]
+@@ -2643,6 +2662,14 @@ pub struct WindowWrapper {
+ }
+ 
+ impl WindowWrapper {
++  fn take_webview(&mut self, id: WebviewId) -> Option<WebviewWrapper> {
++    let index = self
++      .webviews
++      .iter()
++      .position(|webview| webview.0.id == id)?;
++    Some(self.webviews.remove(index))
++  }
++
+   pub fn label(&self) -> &str {
+     &self.label
+   }
+@@ -3965,8 +3992,7 @@ fn handle_event_loop<T: UserEvent>(
+             on_close_requested(callback, window_id, windows);
+           }
+           TaoWindowEvent::Destroyed => {
+-            let removed = windows.0.borrow_mut().remove(&window_id).is_some();
+-            if removed {
++            if windows.remove_window(window_id) {
+               let is_empty = windows.0.borrow().is_empty();
+               if is_empty {
+         
+```
 
-Co-authored-by: Lucas Nogueira <[REDACTED_EMAIL]>
+---
 
-**File**: `.changes/android-build-script-env.md` (added, +5/-0)
+### Incident Patch 2: `9b7ecc6d` (2026-12-21)
+**Commit Message**: fix: `Menu.popup` locks resource table (#16870)
+
+**File**: `.changes/popup-webview-resource-table-deadlock.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +tauri: "patch:bug"
 +---
 +
-+Rerun the build script on Android when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRARY`, `WRY_ANDROID_KOTLIN_FILES_OUT_DIR`, `TAURI_ANDROID_PROJECT_PATH` or `TAURI_ANDROID_PACKAGE_UNESCAPED` changes, so a project sharing a target directory with another still gets its `TauriActivity.kt`.
++Fix a deadlock calling menu APIs while a popup's open through `Menu.popup`.
 ```
 
-**File**: `.changes/android-manifest-rerun-env.md` (added, +5/-0)
+**File**: `crates/tauri/src/menu/plugin.rs` (modified, +2/-3)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+tauri-utils: "patch:bug"
-+---
-+
-+`build::update_android_manifest` now emits `cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH`, so a plugin build script that uses it reruns for each Android project sharing a target directory and still updates that project's `AndroidManifest.xml`.
-```
-
-**File**: `crates/tauri-utils/src/build.rs` (modified, +1/-0)
-```diff
-@@ -118,6 +118,7 @@ pub fn update_android_manifest(
-     path::PathBuf,
-   };
+@@ -710,14 +710,13 @@ async fn popup<R: Runtime>(
+     .unwrap_or(Some(current_window));
  
-+  println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH");
-   if let Some(project_path) = var_os("TAURI_ANDROID_PROJECT_PATH").map(PathBuf::from) {
-     let manifest_path = project_path.join("app/src/main/AndroidManifest.xml");
-     if !manifest_path.exists() {
-```
-
-**File**: `crates/tauri/build.rs` (modified, +6/-0)
-```diff
-@@ -291,6 +291,12 @@ fn main() {
-       })
-     }
- 
-+    println!("cargo:rerun-if-env-changed=WRY_ANDROID_PACKAGE");
-+    println!("cargo:rerun-if-env-changed=WRY_ANDROID_LIBRARY");
-+    println!("cargo:rerun-if-env-changed=WRY_ANDROID_KOTLIN_FILES_OUT_DIR");
-+    println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PROJECT_PATH");
-+    println!("cargo:rerun-if-env-changed=TAURI_ANDROID_PACKAGE_UNESCAPED");
-+
-     if let Some(kotlin_out_dir) = std::env::var_os("WRY_ANDROID_KOTLIN_FILES_OUT_DIR") {
-       let package = env_var("WRY_ANDROID_PACKAGE");
-       let library = env_var("WRY_ANDROID_LIBRARY");
+   if let Some(window) = window {
+-    let resources_table = webview.resources_table();
+     match kind {
+       ItemKind::Menu => {
+-        let menu = resources_table.get::<Menu<R>>(rid)?;
++        let menu = webview.resources_table().get::<Menu<R>>(rid)?;
+         menu.popup_inner(window, at)?;
+       }
+       ItemKind::Submenu => {
+-        let submenu = resources_table.get::<Submenu<R>>(rid)?;
++        let submenu = webview.resources_table().get::<Submenu<R>>(rid)?;
+         submenu.popup_inner(window, at)?;
+       }
+       _ => return Err(crate::Error::UnexpectedMenuKind),
 ```
 
 ---
 
-### Incident Patch 2: `f5702edd` (2026-12-13)
-**Commit Message**: fix(tauri-codegen): lock `OUT_DIR` while writing cached files (#16778)
+### Incident Patch 3: `0f80b2cf` (2026-12-21)
+**Commit Message**: fix(utils): match inline CSP sources as whole tokens (#16839)
 
-* fix(tauri-codegen): lock `OUT_DIR` while writing cached files
+* fix(utils): match inline CSP sources as whole tokens
 
-A binary from `cargo test` can contain a 0-byte icon. The binary and
-its test harness share one `OUT_DIR` and write the same cached icon.
-One compilation checks the file before the other writes it, then
-truncates it while the other's `include_bytes!` reads it.
+* test(utils): cover whitespace variations in inline CSP sources
 
-Check and write the file under `File::lock` on
-`OUT_DIR/tauri-codegen.lock`, so the later compilation finds the
-complete file and skips the write. The icon file stays unlocked, since
-Windows blocks other processes from reading a locked file.
+* fix(utils): revert v1 config change and bump tauri
 
-Closes #16776
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* test(tauri-codegen): make the cache stress test opt-in
+---------
 
-**File**: `.changes/codegen-out-dir-lock.md` (added, +6/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changes/csp-inline-contains.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
 +---
-+"tauri-codegen": patch:bug
 +"tauri": patch:bug
++"tauri-utils": patch:bug
 +---
 +
-+Fix `cargo test` sometimes embedding an empty window icon or `include_image!` icon when the binary and its test harness compile in parallel.
++Fix `CspDirectiveSources::contains` for inline CSP source lists with a single source and avoid matching tokens that are only a prefix of a longer source.
 ```
 
-**File**: `crates/tauri-codegen/src/lib.rs` (modified, +51/-2)
+**File**: `crates/tauri-utils/src/config.rs` (modified, +24/-1)
 ```diff
-@@ -131,6 +131,19 @@ fn backdate(path: &Path) {
-     .and_then(|file| file.set_modified(SystemTime::UNIX_EPOCH + Duration::from_secs(946_684_800)));
- }
- 
-+/// Serialize cache writes from a binary and its test harness sharing `$OUT_DIR` to avoid
-+/// [#16776](https://github.com/tauri-apps/tauri/issues/16776). Lock a separate file so
-+/// `include_bytes!` can still read `path` on Windows.
-+fn write_locked(lock: &Path, path: &Path, content: &[u8]) -> std::io::Result<()> {
-+  let lock = std::fs::OpenOptions::new()
-+    .write(true)
-+    .create(true)
-+    .truncate(false)
-+    .open(lock)?;
-+  lock.lock()?;
-+  write_if_changed(path, content)
-+}
-+
- /// Cache the data to `$OUT_DIR`, only if it does not already exist.
- ///
- /// Due to using a checksum as the filename, an existing file should be the exact same content
-@@ -152,9 +165,10 @@ impl TryFrom<Vec<u8>> for Cached {
- 
-   fn try_from(content: Vec<u8>) -> Result<Self, Self::Error> {
-     let checksum = checksum(content.as_ref()).map_err(EmbeddedAssetsError::Hex)?;
--    let path = ensure_out_dir()?.join(&checksum);
-+    let out_dir = ensure_out_dir()?;
-+    let path = out_dir.join(&checksum);
- 
--    write_if_changed(&path, &content)
-+    write_locked(&out_dir.join("tauri-codegen.lock"), &path, &content)
-       .map(|_| {
-         backdate(&path);
-         Self { checksum }
-@@ -175,10 +189,45 @@ mod tests {
-   use crate::{
-     Cached,
-     embedded_assets::{AssetOptions, EmbeddedAssets},
-+    write_locked,
-   };
-   use std::time::{Duration, SystemTime};
-   use tauri_utils::config::PatternKind;
+@@ -2918,7 +2918,7 @@ impl CspDirectiveSources {
+   /// Whether the given source is configured on this directive or not.
+   pub fn contains(&self, source: &str) -> bool {
+     match self {
+-      Self::Inline(s) => s.contains(&format!("{source} ")) || s.contains(&format!(" {source}")),
++      Self::Inline(s) => s.split_whitespace().any(|token| token == source),
+       Self::List(l) => l.contains(&source.into()),
+     }
+   }
+@@ -6319,6 +6319,29 @@ mod test {
+     );
+   }
  
 +  #[test]
-+  #[ignore = "writes 100 MiB and spawns 400 threads"]
-+  fn write_locked_leaves_concurrent_callers_a_complete_file() {
-+    let dir = std::env::temp_dir().join(format!("tauri-codegen-lock-{}", std::process::id()));
-+    let _ = std::fs::remove_dir_all(&dir);
-+    std::fs::create_dir_all(&dir).unwrap();
-+    let lock = dir.join("lock");
-+    let content = vec![1u8; 1 << 20];
-+    let incomplete_reads = (0..100)
-+      .map(|round| {
-+        let path = dir.join(round.to_string());
-+        let barrier = std::sync::Barrier::new(4);
-+        std::thread::scope(|scope| {
-+          let callers: Vec<_> = (0..4)
-+            .map(|_| {
-+              scope.spawn(|| {
-+                barrier.wait();
-+                write_locked(&lock, &path, &content).unwrap();
-+                std::fs::read(&path).unwrap() != content
-+              })
-+            })
-+            .collect();
-+          callers
-+            .into_iter()
-+            .map(|caller| caller.join().unwrap())
-+            .filter(|&incomplete| incomplete)
-+            .count()
-+        })
-+      })
-+      .sum::<usize>();
-+    std::fs::remove_dir_all(&dir).unwrap();
-+    assert_eq!(incomplete_reads, 0);
++  fn csp_directive_sources_contains() {
++    let inline = CspDirectiveSources::Inline("self".into());
++    assert!(inline.contains("self"));
++    assert!(!inline.contains("sel"));
++
++    let inline_multi = CspDirectiveSources::Inline("'self' https://tauri.app".into());
++    assert!(inline_multi.contains("'self'"));
++    assert!(inline_multi.contains("https://tauri.app"));
++    assert!(!inline_multi.contains("https://tauri.app.example"));
++    assert!(!inline_multi.contains("tauri.app"));
++
++    let inline_whitespace = CspDirectiveSources::Inline("  'self'\thttps://tauri.app  \n".into());
++    assert!(inline_whitespace.contains("'self'"));
++    assert!(inline_whitespace.contains("https://tauri.app"));
++    assert!(!inline_whitespace.contains("https://tauri.app.example"));
++    assert!(!inline_whitespace.contains("tauri.app"));
++
++    let list = CspDirectiveSources::List(vec!["'self'".into()]);
++    assert!(list.contains("'self'"));
++    assert!(!list.contains("sel"));
 +  }
 +
    #[test]
-   fn out_dir_files_are_backdated() {
-     let dir = std::env::temp_dir().join(format!("tauri-codegen-backdate-{}", std::process::id()));
-```
-
----
-
-### Incident Patch 3: `5393883a` (2026-12-15)
-**Commit Message**: fix(ci): find `cargo-tauri` from env in integration test (#16807)
-
-* fix(ci): find `cargo-tauri` from env in integration test
-
-* get env from build time?
-weird it worked on my machine on rust 1.100
-
-**File**: `crates/tauri-cli/tests/init.rs` (modified, +3/-11)
-```diff
-@@ -3,27 +3,19 @@
- // SPDX-License-Identifier: MIT
- 
- use std::fs;
-+use std::path::PathBuf;
- use std::process::Command;
- 
- #[test]
- fn init_non_interactive_works() {
-   let temp_dir = tempfile::tempdir().unwrap();
-   let dir = temp_dir.path();
- 
--  // Determine the path to the cargo-tauri binary.
--  // The test binary is in target/debug/deps/, so we navigate up to target/debug/
--  let current_exe = std::env::current_exe().unwrap();
--  let target_debug = current_exe.parent().unwrap().parent().unwrap();
--  let cargo_tauri = if cfg!(windows) {
--    target_debug.join("cargo-tauri.exe")
--  } else {
--    target_debug.join("cargo-tauri")
--  };
-+  let cargo_tauri = PathBuf::from(env!("CARGO_BIN_EXE_cargo-tauri"));
- 
-   assert!(
-     cargo_tauri.exists(),
--    "cargo-tauri binary not found at {:?}",
--    cargo_tauri
-+    "cargo-tauri binary not found at {cargo_tauri:?}",
-   );
- 
-   // Run `init` without --force or --ci; since stdin is not a terminal in tests,
+   fn window_config_default_same_as_deserialize() {
+     let config_from_deserialization: WindowConfig = serde_json::from_str("{}").unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16807** (2026-12-15): fix(ci): find `cargo-tauri` from env in integration test (@Legend-Master)
-- **PR #16806** (closed): fix(cli): locate cargo-tauri via CARGO_BIN_EXE in init test (fix #16805) (@lorenzozanee)
-- **PR #16803** (2026-12-15): ci: check minor versions when publishing (@Legend-Master)
-- **PR #16793** (2026-12-12): fix(cli): get rid of iOS force color attribute (@lucasfernog)
-- **PR #16792** (2026-12-12): refactor: store `restart` for dead code elimination (@Legend-Master)
-- **PR #16789** (closed): fix(cli): terminate beforeDevCommand tree with a job object (fix #16707) (@in100tiva)
+- **PR #16877** (2026-12-22): fix(bundler): pass relative path to cp --parents in linuxdeploy gtk plugin (@k1yr5)
+- **PR #16872** (2026-12-21): fix(cli): hide private key in `tauri signer sign --help` (@Legend-Master)
+- **PR #16870** (2026-12-21): fix: `Menu.popup` locks resource table (@Legend-Master)
+- **PR #16868** (2026-12-21): refactor: move everything in `WebviewWrapper` to a single `Rc` (@Legend-Master)
+- **PR #16865** (2026-12-21): chore(deps): update rust crate resvg to 0.51 (@renovate[bot])
+- **PR #16864** (2026-12-21): docs: csp common mistakes (@Legend-Master)
 
 ---
 
@@ -2579,25 +2625,26 @@ weird it worked on my machine on rust 1.100
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tauri): declare the Android env vars the build script reads
+## X. runtime-wry): release the window store before native teardown
 
 **RULE**:
-When implementing operations in `.changes/android-build-script-env.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/runtime-wry-window-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea0a2957`: tauri): declare the Android env vars the build script reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1df0c180`: runtime-wry): release the window store before native teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/android-build-script-env.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/runtime-wry-window-teardown.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ---
 tauri: "patch:bug"
+tauri-runtime-wry: "patch:bug"
 ---
 
-Rerun the build script on Android when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRARY`, `WRY_ANDROID_KOTLIN_FILES_OUT_DIR`, `TAURI_ANDROID_PROJECT_PATH` or `TAURI_ANDROID_PACKAGE_UNESCAPED` changes, so a project sharing a target directory with another still gets its `TauriActivity.kt`.
+Fix a panic when native callbacks access windows during window or webview teardown, for example when WebView2 closes a controller on Windows.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2607,7 +2654,7 @@ Rerun the build script on Android when `WRY_ANDROID_PACKAGE`, `WRY_ANDROID_LIBRA
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea0a2957` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1df0c180` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

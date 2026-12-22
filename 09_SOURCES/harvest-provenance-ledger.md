@@ -21175,3 +21175,8 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `44c6c209` | Multi-dimensional audit evidence | 2026-12-22T23:25:02.743Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `947aa687` | Multi-dimensional audit evidence | 2026-12-22T23:25:03.711Z |
 | `learn-dom-k-b5cad322` | `project://software-mansion-react-native-screens` | `44c6c209` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md` | 2026-12-22T23:25:38.934Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-22T23:40:33.971Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `b62f24d6` | Multi-dimensional audit evidence | 2026-12-22T23:40:38.053Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `cb1e194f` | Multi-dimensional audit evidence | 2026-12-22T23:40:43.767Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `6d61d146` | Multi-dimensional audit evidence | 2026-12-22T23:40:49.325Z |
+| `learn-dom-h-1aa7f0f5` | `project://tauri-apps-tauri` | `cb1e194f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md` | 2026-12-22T23:41:37.963Z |
