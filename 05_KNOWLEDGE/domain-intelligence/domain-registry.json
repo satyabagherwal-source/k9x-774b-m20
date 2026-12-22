@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T02:26:06.531Z",
-  "total_records": 4587,
+  "last_updated": "2026-12-22T02:40:58.697Z",
+  "total_records": 4589,
   "domains": {
     "A": {
       "total": 55,
@@ -2555,7 +2555,7 @@
       ]
     },
     "H": {
-      "total": 1239,
+      "total": 1241,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3795,7 +3795,9 @@
         "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
         "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants",
-        "DOM-H-E6178272"
+        "DOM-H-E6178272",
+        "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant"
       ]
     },
     "I": {
@@ -17378,8 +17380,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3c5fdc9c26cf4f3671e699d1a6c990cfd05ebc1af52cf240188f57a3c01c6345",
-      "created_at": "2026-12-22T02:26:06.531Z"
+      "content_hash": "97dc2df979a38b14aaf3edb5b20f3cc21af58c6c053aa0267e136e3bec689789",
+      "created_at": "2026-12-22T02:40:58.697Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30351,8 +30353,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-research-knowledge-intelligence-m.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-      "content_hash": "5fbb1855b12dee9614ed0cbab145892c2354ad4a8ffca256147e5ce934b4a562",
-      "created_at": "2026-12-16T06:12:27.022Z"
+      "content_hash": "2a7e32d8ac73fae5386608fac63d2123d4f0f10d054d9f2bfc35ff2dfb47cef5",
+      "created_at": "2026-12-22T02:40:37.951Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -30369,8 +30371,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings-research-knowledge-inte.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
-      "content_hash": "425b0f1fdc2f58e8016135c47ce2e68c6e7a43423dcfb2d82cc08200297718cd",
-      "created_at": "2026-12-16T06:12:38.963Z"
+      "content_hash": "38dd7f5486584e4896281782f8a46993b24339d826919439b9dd3ab67e486a2d",
+      "created_at": "2026-12-22T02:40:52.444Z"
     },
     "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tickernelz-opencode-mem-learnings-core-invar",
@@ -82871,6 +82873,24 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T02:13:11.644Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: architect/architect Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-architect-architect-technical-construction-intelligence-architect-architect-core.md",
+      "repository": "architect/architect",
+      "content_hash": "85fae4e96ba376801ad366ebfa3a59bbc28191dff7351bf9f316c7090640fdfb",
+      "created_at": "2026-12-22T02:40:48.166Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: architect-architect-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-architect-architect-learnings-technical-construction-intelligence-architect-arch.md",
+      "repository": "architect-architect-learnings",
+      "content_hash": "cee324b1a59d4a9ab65b304cfb6ebffb6ddfe7b155ae76d87d6e8b3219a28559",
+      "created_at": "2026-12-22T02:40:56.233Z"
     }
   }
 }

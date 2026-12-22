@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-SVYL",
-    "timestamp": "2026-12-19T14:36:33.357Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "1e4b6df6b90a898cee9af195a33170d6b1f79df61db83babd6586a358c8a9997",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-SZX3",
-    "timestamp": "2026-12-19T14:36:38.487Z",
-    "repository": "Jarvis322/macos-sysdata",
-    "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-T2PW",
     "timestamp": "2026-12-19T14:36:42.116Z",
     "repository": "aws/aws-cdk",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JQXK",
+    "timestamp": "2026-12-22T02:40:37.400Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+    "contentHash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JYHI",
+    "timestamp": "2026-12-22T02:40:47.190Z",
+    "repository": "architect/architect",
+    "learningId": "learn-github-architect-architect",
+    "contentHash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

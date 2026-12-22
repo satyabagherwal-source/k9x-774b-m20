@@ -5613,10 +5613,10 @@
     "repository": "architect/architect",
     "platform": "github",
     "sourceUrl": "https://github.com/architect/architect",
-    "sourceVersion": "9924cd0a",
+    "sourceVersion": "a2f53ff0",
     "license": "Apache-2.0",
-    "contentHash": "f2ff57da605ea3ede3c7b74659438bfb148d7263fca91d88c525853f9a1461b7",
-    "lastHarvestedAt": "2026-10-19T04:07:12.428Z",
+    "contentHash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
+    "lastHarvestedAt": "2026-12-22T02:40:47.196Z",
     "learningId": "learn-github-architect-architect"
   },
   "ytsaurus-ytsaurus": {
@@ -8565,8 +8565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
-    "lastHarvestedAt": "2026-12-16T06:12:26.687Z",
+    "contentHash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
+    "lastHarvestedAt": "2026-12-22T02:40:37.415Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4"
   },
   "rickclephas-kmp-nativecoroutines": {

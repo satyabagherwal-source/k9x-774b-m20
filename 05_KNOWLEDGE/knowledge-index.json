@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T02:26:06.835Z",
-  "total_verified_learnings": 9381,
+  "last_updated": "2026-12-22T02:40:59.097Z",
+  "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39441,
+  "total_items": 39446,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237235,9 +237235,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c5fdc9c26cf4f3671e699d1a6c990cfd05ebc1af52cf240188f57a3c01c6345",
+      "content_hash": "97dc2df979a38b14aaf3edb5b20f3cc21af58c6c053aa0267e136e3bec689789",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T02:26:06.531Z"
+      "persisted_at": "2026-12-22T02:40:58.697Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237247,9 +237247,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "23b0fb7eb360ea8ed88021eba10a3283789d92463ac66c1754fca25145a27157",
+      "content_hash": "71242111857ae275289cd0afb97010fd01de7bf0f531d9bc3e2e6c448a3fd820",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T02:26:06.835Z"
+      "persisted_at": "2026-12-22T02:40:59.097Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -298242,7 +298242,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
+      "content_hash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -298251,7 +298251,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T06:12:26.340Z",
+      "verified_at": "2026-12-22T02:40:36.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298268,9 +298268,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "5fbb1855b12dee9614ed0cbab145892c2354ad4a8ffca256147e5ce934b4a562",
+      "content_hash": "2a7e32d8ac73fae5386608fac63d2123d4f0f10d054d9f2bfc35ff2dfb47cef5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T06:12:27.022Z"
+      "persisted_at": "2026-12-22T02:40:37.951Z"
     },
     "learn-github-tickernelz-opencode-mem": {
       "learning_id": "learn-github-tickernelz-opencode-mem",
@@ -298415,9 +298415,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "425b0f1fdc2f58e8016135c47ce2e68c6e7a43423dcfb2d82cc08200297718cd",
+      "content_hash": "38dd7f5486584e4896281782f8a46993b24339d826919439b9dd3ab67e486a2d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T06:12:38.963Z"
+      "persisted_at": "2026-12-22T02:40:52.444Z"
     },
     "candidate_directive-deps-bump-the-minor-and-patch-group-across-2-directories-with-10-updates": {
       "item_id": "candidate_directive-deps-bump-the-minor-and-patch-group-across-2-directories-with-10-updates",
@@ -385864,26 +385864,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7973,
       "title": "Empirical Invariant Guard in package.json",
-      "source_url": "https://github.com/avajs/ava",
-      "source_version": "8988a729",
+      "source_url": "https://github.com/architect/architect",
+      "source_version": "a2f53ff0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T13:55:44.055Z"
+      "verified_at": "2026-12-22T02:40:46.712Z"
     },
     "candidate_directive-empirical-invariant-guard-in-package-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-package-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5MUT-empirical-invariant-guard-in-package-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K540-empirical-invariant-guard-in-package-json.md",
       "title": "Empirical Invariant Guard in package.json",
-      "repository": "avajs-ava-learnings",
+      "repository": "architect-architect-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bc8f7d78be941c7c090ca349a1e3fcd68bf0c7509e4b442598bc5156596e444",
+      "content_hash": "97d24e78eadcc956b20819a50c7a4753f3722f7838fd62f99f45dde03dcfc827",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T11:59:46.421Z"
+      "persisted_at": "2026-12-22T02:40:55.777Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-core-invariants",
@@ -461599,13 +461599,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-12P8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K70W-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b12e5e69e5e670fa1d946820e0b2e515d84b5b4865e7a13a3e7059ea57010ec",
+      "content_hash": "bace462f40d4aa5bdc6539cda9f0d7da85cb5f7b12b8d1165abb0e4921c51b4f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:26:06.188Z"
+      "persisted_at": "2026-12-22T02:40:58.257Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -554286,6 +554286,87 @@
       "content_hash": "37c5b84851b1cfefd5d3f922ea38b77ee488255a655fb2e05961a28854aa7ddb",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T02:26:04.294Z"
+    },
+    "learn-github-architect-architect": {
+      "learning_id": "learn-github-architect-architect",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "architect/architect",
+      "repository": "architect/architect",
+      "slug": "architect-architect",
+      "platform": "github",
+      "source_url": "https://github.com/architect/architect",
+      "source_version": "a2f53ff0",
+      "content_hash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
+      "dossier_path": "07_PROJECT_LEARNING/architect-architect-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/architect-architect-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 7973,
+          "title": "Empirical Invariant Guard in package.json",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-22T02:40:46.712Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-architect-architect-technical-construction-intelligence-architect-architect-core.md",
+      "title": "Technical Construction Intelligence: architect/architect Core Invariants",
+      "repository": "architect/architect",
+      "source_version": "a2f53ff0",
+      "content_hash": "85fae4e96ba376801ad366ebfa3a59bbc28191dff7351bf9f316c7090640fdfb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:40:48.166Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-architect-architect": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-architect-architect",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/architect-architect-verification-protocol-empirical-defect-shield-for-architect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for architect/architect",
+      "repository": "architect/architect",
+      "source_version": "a2f53ff0",
+      "content_hash": "5a022c779694a297c8dd3b6f6fa1b5e73d6bf9bdf9311a1912d8c7f8b8f7305b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T02:40:48.598Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-architect-architect-learnings-technical-construction-intelligence-architect-arch.md",
+      "title": "Technical Construction Intelligence: architect-architect-learnings Core Invariants",
+      "repository": "architect-architect-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cee324b1a59d4a9ab65b304cfb6ebffb6ddfe7b155ae76d87d6e8b3219a28559",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:40:56.233Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-architect-architect-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-architect-architect-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/architect-architect-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for architect-architect-learnings",
+      "repository": "architect-architect-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30476737a9aa7afbed30b1fad1b7c06c6c5a9c6872eeb0411d1103202139355a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T02:40:56.633Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T02:25:58.575Z",
+  "last_updated": "2026-12-22T02:40:47.209Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8541,14 +8541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-architect-architect",
-      "content_hash": "f2ff57da605ea3ede3c7b74659438bfb148d7263fca91d88c525853f9a1461b7",
-      "verified_at": "2026-10-19T04:07:12.442Z",
+      "content_hash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
+      "verified_at": "2026-12-22T02:40:47.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T04:07:12.442Z"
+      "last_updated": "2026-12-22T02:40:47.208Z"
     },
     "ytsaurus/ytsaurus": {
       "repository": "ytsaurus/ytsaurus",
@@ -12891,14 +12891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
-      "verified_at": "2026-12-16T06:12:26.695Z",
+      "content_hash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
+      "verified_at": "2026-12-22T02:40:37.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:12:26.696Z"
+      "last_updated": "2026-12-22T02:40:37.427Z"
     },
     "rickclephas/KMP-NativeCoroutines": {
       "repository": "rickclephas/KMP-NativeCoroutines",

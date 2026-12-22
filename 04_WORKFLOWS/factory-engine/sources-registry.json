@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T02:26:02.418Z",
-    "lastVerified": "2026-12-22T02:26:02.418Z",
+    "lastChecked": "2026-12-22T02:40:51.546Z",
+    "lastVerified": "2026-12-22T02:40:51.546Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T01:41:15.722Z",
-    "lastVerified": "2026-12-22T01:41:15.722Z",
+    "lastChecked": "2026-12-22T02:40:48.867Z",
+    "lastVerified": "2026-12-22T02:40:48.867Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -898,9 +898,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-20T19:37:50.854Z",
+    "lastChecked": "2026-12-22T02:40:46.125Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-20T19:37:50.854Z"
+    "lastVerified": "2026-12-22T02:40:46.125Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -1391,9 +1391,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-21T19:58:02.344Z",
+    "lastChecked": "2026-12-22T02:40:43.609Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-21T19:58:02.344Z"
+    "lastVerified": "2026-12-22T02:40:43.609Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -5417,9 +5417,9 @@
   "mlua-rs-mlua": {
     "name": "mlua",
     "officialUrl": "https://github.com/mlua-rs/mlua",
-    "lastChecked": "2026-12-20T10:12:18.276Z",
+    "lastChecked": "2026-12-22T02:40:33.650Z",
     "revisionIdentifier": "cbd45a79",
-    "lastVerified": "2026-12-20T10:12:18.276Z"
+    "lastVerified": "2026-12-22T02:40:33.650Z"
   },
   "hf-baidu-unlimited-ocr": {
     "name": "baidu/Unlimited-OCR",
@@ -6254,11 +6254,21 @@
     "revisionIdentifier": "240f7aeb"
   },
   "architect-architect": {
-    "name": "architect",
+    "name": "architect/architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-20T22:06:36.491Z",
-    "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-20T22:06:36.491Z"
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-22T02:40:45.612Z",
+    "lastVerified": "2026-12-22T02:40:45.612Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-architect-architect",
+    "contentHash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -10517,9 +10527,9 @@
   "realm-realm-kotlin": {
     "name": "realm-kotlin",
     "officialUrl": "https://github.com/realm/realm-kotlin",
-    "lastChecked": "2026-12-18T16:01:10.832Z",
+    "lastChecked": "2026-12-22T02:40:39.097Z",
     "revisionIdentifier": "9cdc4556",
-    "lastVerified": "2026-12-18T16:01:10.832Z"
+    "lastVerified": "2026-12-22T02:40:39.097Z"
   },
   "gatenlp-ultimate-sitemap-parser": {
     "name": "ultimate-sitemap-parser",
@@ -12841,12 +12851,12 @@
     "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T06:12:25.748Z",
-    "lastVerified": "2026-12-16T06:12:25.748Z",
+    "lastChecked": "2026-12-22T02:40:36.244Z",
+    "lastVerified": "2026-12-22T02:40:36.244Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-    "contentHash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
+    "contentHash": "e76f09240cf373cff01967e7f4ca463b684cf913738a8bbd8803141333d9523f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

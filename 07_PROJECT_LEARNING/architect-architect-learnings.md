@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/architect-architect-learnings.md`  
 > **Source**: github ([https://github.com/architect/architect](https://github.com/architect/architect))  
-> **Source Version**: `9924cd0a`  
+> **Source Version**: `a2f53ff0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T04:07:12.257Z  
+> **Timestamp**: 2026-12-22T02:40:45.618Z  
 > **Learning ID**: `learn-github-architect-architect`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/architect-architect-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/architect/architect](https://github.com/architect/architect))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T04:07:12.249Z  
+> **Harvest Timestamp**: 2026-12-22T02:40:45.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The simplest, most powerful way to build a functional web app (fwa)
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 2627 stars
+- **Stars / Engagement**: 2633 stars
 
 ---
 
@@ -360,16 +360,14 @@ module.exports = function printVersion () {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1528** (2026-12-21): **Deps**
+  *Symptoms*: ## Thank you for helping out! ✨  ### We really appreciate your commitment to improving Architect  To maintain a high standard of quality in our releases, before merging every pull request we ask that you've completed the following:  - [ ] Forked the repo and created your branch from `main` - [ ] Made sure tests pass (run `npm it` from the repo root) - [ ] Expanded test coverage related to your changes:   - [ ] Added and/or updated unit tests (if appropriate)   - [ ] Added and/or updated integration tests (if appropriate) - [ ] Updated relevant documentation:   - [ ] Internal to this repo (e.g. `readme.md`, help docs, inline docs & comments, etc.)   - [ ] [Architect docs (arc.codes)](https://github.com/architect/arc.codes) - [ ] Summarized your changes in `changelog.md` - [ ] Linked to any related issues, PRs, etc. below that may relate to, consume, or necessitate these changes  Please also be sure to completed the CLA (if you haven't already).  Learn more about [contributing to Architect here](https://arc.codes/intro/community).  Thanks again! 
+
 - **Issue #1526** (2026-09-05): **12.0.1 not published on NPM**
   *Symptoms*: 12.0.1 is in the changelog. So I assume that it should be on NPM. No? ;-)  https://www.npmjs.com/package/@architect/architect
   **Post-Mortem & Fix Analysis**:
   > Not necessarily 😄 but I just pushed a patch version up. It's live!
   > 🙏  On Sat, 5 Sept 2026, 02:22 Fil Maj, ***@***.***> wrote:  > *filmaj* left a comment (architect/architect#1526) > <https://github.com/architect/architect/issues/1526#issuecomment-5548013347> > > Not necessarily 😄 but I just pushed a patch version up. It's live! > > — > Reply to this email directly, view it on GitHub > <https://github.com/architect/architect/issues/1526?email_source=notifications&email_token=AABG464KNWCL75777M3KIQL5NNME5A5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKNJUHAYDCMZTGQ32M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#issuecomment-5548013347>, > or unsubscribe > <https://github.com/notifications/unsubscribe-auth/AABG464YGXEC446XE7VEBVT5NNME5AVCNFSNUABEKJSXA33TNF2G64TZHM4TONZXGM2DENZ3JFZXG5LFHM2TGNBVHEYTKNBZGSQXMAQ> > . > Triage notifications, keep track of coding agent tasks and review pull > requests on the go with GitHub Mobile for iOS > <https://github.com/notifications/mobile/ios/AABG467TCHKES65WZQA3W4L5NNME5A5CNFSNUABFM5U
-
-- **Issue #1525** (2026-08-27): **fixed dependencies for fifo config**
-  *Symptoms*: Dependencies pinned to older versions means `@queues` `fifo` and other properties are being dropped when deployed. See the [changelog.md](https://github.com/architect/architect/compare/fifo-bug?expand=1#diff-3bd14d078188074c410028847113ceae68865d0ad5b844a27183ef87fbe2fcc3) for a description.
-  **Post-Mortem & Fix Analysis**:
-  > ooof ya good catch! 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -386,83 +384,66 @@ module.exports = function printVersion () {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `966636df` (2025-11-25)
-**Commit Message**: fix: version locking
+### Incident Patch 1: `a2f53ff0` (2026-12-21)
+**Commit Message**: 12.0.2
 
-**File**: `package.json` (modified, +2/-2)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -33,10 +33,10 @@
-     "@architect/destroy": "6.0.0-RC.0",
-     "@architect/env": "6.0.0-RC.0",
-     "@architect/hydrate": "5.0.2-RC.0",
--    "@architect/inventory": "6.0.0-RC.0",
-+    "@architect/inventory": "~6.0.0-RC.0",
-     "@architect/logs": "7.0.0-RC.0",
-     "@architect/sandbox": "9.0.0-RC.0",
--    "@architect/utils": "6.0.0-RC.1",
-+    "@architect/utils": "~6.0.0-RC.1",
+@@ -1,7 +1,7 @@
+ {
+   "name": "@architect/architect",
+   "homepage": "https://arc.codes",
+-  "version": "12.0.1",
++  "version": "12.0.2",
+   "description": "Create, deploy, and maintain next-generation AWS cloud function-based serverless infrastructure with full local, offline workflows, and more.",
+   "main": "src/index.js",
+   "bin": {
+```
+
+---
+
+### Incident Patch 2: `bf2e3416` (2026-12-21)
+**Commit Message**: Deps
+
+**File**: `changelog.md` (modified, +8/-0)
+```diff
+@@ -4,6 +4,14 @@
+ 
+ ---
+ 
++## [12.0.2] 2026-12-20
++
++### Changed
++
++- Updated Sandbox
++
++---
++
+ ## [12.0.1] 2026-08-26
+ 
+ This version bumps some of architect's sub-dependencies:
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+     "@architect/hydrate": "6.0.0",
+     "@architect/inventory": "~6.1.0",
+     "@architect/logs": "7.0.0",
+-    "@architect/sandbox": "9.0.0",
++    "@architect/sandbox": "9.0.1",
+     "@architect/utils": "~6.0.0",
      "@aws-lite/client": "^0.23.2",
      "update-notifier-cjs": "5.1.6"
-   },
-```
-
-**File**: `test/unit/src/dependency-version-test.js` (modified, +0/-1)
-```diff
-@@ -21,7 +21,6 @@ test('All primary dependencies must be version locked', t => {
-       t.ok(ver.startsWith('^'), `${dep} version is ok: ${ver}`)
-     }
-     else if (ver.match(startsWithNumber)) {
--      console.log('made it here?')
-       t.pass(`${dep} version is ok: ${ver}`)
-     }
-     else {
-```
-
----
-
-### Incident Patch 2: `b833ab98` (2025-11-27)
-**Commit Message**: fix: add size delta to changelog
-
-**File**: `changelog.md` (modified, +2/-1)
-```diff
-@@ -10,8 +10,9 @@ Bumps all deps to next major. Notable changes:
- 
- - updated all architect modules to `node22.x` and `node24.x`
- - `dynalite` upgraded to latest `leveldb`
--- vendored many stable deps into `@architect/utils` to reduce supply chain threat surface
-+- vendored many stable deps into `@architect/utils` to reduce supply chain threat surface (and nasty warnings)
- - began migration to native node test runner
-+- the entire `@architect/architect` package is now 23MB vs 36MB on disk so install is nicer
- 
- ## [11.3.0] 2025-07-01
- 
-```
-
----
-
-### Incident Patch 3: `26995759` (2025-11-27)
-**Commit Message**: fix: updates changelog to reflect node versions 22 and 24
-
-**File**: `changelog.md` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@
- 
- Bumps all deps to next major. Notable changes:
- 
--- updated runtime to `node20.x`, `node22.x` and `node24.x`
-+- updated all architect modules to `node22.x` and `node24.x`
- - `dynalite` upgraded to latest `leveldb`
- - vendored many stable deps into `@architect/utils` to reduce supply chain threat surface
- - began migration to native node test runner
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1528** (2026-12-21): Deps (@ryanblock)
 - **PR #1525** (2026-08-27): fixed dependencies for fifo config (@ryanbethel)
 - **PR #1517** (2025-12-24): chore: move to oidc npm publishing (@filmaj)
 - **PR #1516** (2025-12-01): chore: update deps and node (@brianleroux)
 - **PR #1513** (2025-07-02): feat: support loading seed data from .mjs and .cjs files (@filmaj)
 - **PR #1510** (2025-04-06): Add ARC_DB_EXTERNAL to CLI help (@lpsinger)
-- **PR #1509** (2025-04-06): chore: test against node 22 (@filmaj)
 
 ---
 
@@ -482,13 +463,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. version locking
+## X. Empirical Invariant Guard in package.json
 
 **RULE**:
 When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in architect/architect. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `966636df`: version locking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a2f53ff0`: 12.0.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
@@ -496,16 +477,14 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    "@architect/inventory": "~6.0.0-RC.0",
-    "@architect/utils": "~6.0.0-RC.1",
+  "version": "12.0.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
-// Anti-pattern to NEVER write (induced failure mode):
-    "@architect/inventory": "6.0.0-RC.0",
-    "@architect/utils": "6.0.0-RC.1",
+// Induced defect failure mode:
+  "version": "12.0.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `966636df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a2f53ff0` are properly handled with clean fallback behavior.

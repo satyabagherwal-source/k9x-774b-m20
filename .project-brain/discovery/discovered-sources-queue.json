@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T02:26:03.836Z",
+  "updated_at": "2026-12-22T02:40:55.145Z",
   "stats": {
-    "total_discovered": 21584,
-    "approved_pending_harvest": 20534,
+    "total_discovered": 21593,
+    "approved_pending_harvest": 20543,
     "harvested_count": 0,
     "rejected_count": 1050,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20467,
+      "COMMUNITY_AND_EXPERT": 20476,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -467529,6 +467529,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-7BB3C6D9650E": {
+      "id": "SRC-7BB3C6D9650E",
+      "url": "https://github.com/architect/architect",
+      "title": "https://github.com/architect/architect",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:53.076Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-F0FB292829C4": {
+      "id": "SRC-F0FB292829C4",
+      "url": "https://github.com/architect/arc.codes",
+      "title": "https://github.com/architect/arc.codes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:53.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-1905BA9AB63B": {
+      "id": "SRC-1905BA9AB63B",
+      "url": "https://arc.codes/intro/community",
+      "title": "https://arc.codes/intro/community",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:53.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-5E1B3C519D83": {
+      "id": "SRC-5E1B3C519D83",
+      "url": "https://www.npmjs.com/package/@architect/architect",
+      "title": "https://www.npmjs.com/package/@architect/architect",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:53.860Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-4E70FB27DF3D": {
+      "id": "SRC-4E70FB27DF3D",
+      "url": "https://github.com/architect/architect/issues/1526",
+      "title": "https://github.com/architect/architect/issues/1526",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:54.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-C7020021A538": {
+      "id": "SRC-C7020021A538",
+      "url": "https://github.com/architect/architect/issues/1526?email_source=notifications&email_token=AABG464KNWCL75777M3KIQL5NNME5A5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKNJUHAYDCMZTGQ32M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L",
+      "title": "https://github.com/architect/architect/issues/1526?email_source=notifications&email_token=AABG464KNWCL75777M3KIQL5NNME5A5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKNJUHAYDCMZTGQ32M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:54.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-A397DB189833": {
+      "id": "SRC-A397DB189833",
+      "url": "https://github.com/notifications/unsubscribe-auth/AABG464YGXEC446XE7VEBVT5NNME5AVCNFSNUABEKJSXA33TNF2G64TZHM4TONZXGM2DENZ3JFZXG5LFHM2TGNBVHEYTKNBZGSQXMAQ",
+      "title": "https://github.com/notifications/unsubscribe-auth/AABG464YGXEC446XE7VEBVT5NNME5AVCNFSNUABEKJSXA33TNF2G64TZHM4TONZXGM2DENZ3JFZXG5LFHM2TGNBVHEYTKNBZGSQXMAQ",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:54.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-43EB63B350C5": {
+      "id": "SRC-43EB63B350C5",
+      "url": "https://github.com/notifications/mobile/ios/AABG467TCHKES65WZQA3W4L5NNME5A5CNFSNUABFM5U",
+      "title": "https://github.com/notifications/mobile/ios/AABG467TCHKES65WZQA3W4L5NNME5A5CNFSNUABFM5U",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:54.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-ABA00F378C5C": {
+      "id": "SRC-ABA00F378C5C",
+      "url": "https://arc.codes/",
+      "title": "https://arc.codes/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:40:55.145Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
+        "fileName": "architect-architect-learnings.md"
       }
     }
   }

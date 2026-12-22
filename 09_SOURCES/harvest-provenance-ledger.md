@@ -20935,3 +20935,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-e6178272` | `project://checkmarx-kics` | `535abc54` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-22T02:13:11.718Z |
 | `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-22T02:25:45.230Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a6b342e6` | Multi-dimensional audit evidence | 2026-12-22T02:25:58.565Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-22T02:40:37.415Z |
+| `learn-github-architect-architect` | `https://github.com/architect/architect` | `a2f53ff0` | Multi-dimensional audit evidence | 2026-12-22T02:40:47.196Z |

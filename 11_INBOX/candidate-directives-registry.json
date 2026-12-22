@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T02:26:06.188Z",
+  "last_updated": "2026-12-22T02:40:58.257Z",
   "directives": [
     {
       "id": "CD-001",
@@ -2512,14 +2512,14 @@
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps"
     },
     {
-      "id": "CD-5MUT",
+      "id": "CD-K540",
       "directive_title": "Empirical Invariant Guard in package.json",
-      "source_repo": "avajs-ava-learnings",
+      "source_repo": "architect-architect-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5MUT-empirical-invariant-guard-in-package-json.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-K540-empirical-invariant-guard-in-package-json.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-03",
+      "date_staged": "2026-12-22",
       "domain_letter": "D"
     },
     {
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-12P8",
+      "id": "CD-K70W",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-12P8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-K70W-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
@@ -178132,6 +178132,24 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C67D02-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-52462E",
+      "directive_title": "Empirical Invariant Guard in package.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "architect-architect",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-52462E-empirical-invariant-guard-in-package-jso.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-FA1C00",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FA1C00-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-22"
     }
   ]
