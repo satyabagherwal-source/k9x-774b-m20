@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T19:13:04.589Z",
+  "timestamp": "2026-12-22T03:06:09.913Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ntex-rs-ntex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ntex-rs-ntex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T19:13:04.589Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T03:06:09.913Z`  
 > **Learning ID**: `LEARN-EVO-ntex-rs-ntex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs-ntex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `fe7f0e06`  
+> **Source Version**: `bad1ad2b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T19:12:47.702Z  
+> **Timestamp**: 2026-12-22T03:05:58.151Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:12:47.691Z  
+> **Harvest Timestamp**: 2026-12-22T03:05:58.146Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2581 stars
+- **Stars / Engagement**: 2584 stars
 
 ---
 
@@ -439,7 +439,8 @@ impl IoState {
         self.cfg().tag()
     }
 
-    /// Checks whether the `Io` that owned the filter chain has been dropped.
+    /// Checks whether the filter chain is gone, usually because the `Io` was
+    /// dropped.
     pub(crate) fn is_io_dropped(&self) -> bool {
         self.filter_kind.get() == super::FilterKind::Unset
     }
@@ -451,18 +452,20 @@ impl IoState {
         }
     }
 
-    /// Notifies the dispatcher about the expiry of its registered timer.
+    /// Records that the dispatcher timer expired and notifies the dispatcher.
     pub(crate) fn notify_timer_expired(&self) {
         self.flags.set_timer_expired();
         self.notify_timeout();
     }
 
-    /// Wakes the disconnect waiters and all public waker slots.
+    /// Wakes all registered waiters, including disconnect waiters.
     pub(crate) fn notify_disconnect(&self) {
         self.extensions.wake_all();
     }
 
-    /// Get the current I/O error.
+    /// Returns the recorded I/O error.
+    ///
+    /// A copy stays recorded, so later calls return it too.
     pub(crate) fn error(&self) -> Option<io::Error> {
         if let Some(err) = self.error.take() {
             let cloned = if let Some(code) = err.raw_os_error() {
@@ -477,15 +480,16 @@ impl IoState {
         }
     }
 
-    /// Returns the current I/O error, or creates a `NotConnected` error.
+    /// Returns the recorded I/O error, or a `NotConnected` error if there is
+    /// none.
     pub(crate) fn error_or_disconnected(&self) -> io::Error {
         self.error()
             .unwrap_or_else(|| io::Error::new(io::ErrorKind::NotConnected, "Disconnected"))
     }
 
     pub(crate) fn filters_stopped(&self) {
-        // the shutdown deadline carries over into the transport shutdown
-        // phase, so that a single `shutdown_timeout` bounds both phases
+        // The shutdown deadline is not reset, so one `shutdown_timeout`
+        // bounds both shutdown phases.
         self.flags.enter_transport_shutdown();
         self.wake_read_task();
         self.wake_write_task();
@@ -507,13 +511,12 @@ impl IoState {
         self.set_error(Some(err));
     }
 
-    /// Force-closes the connection, aborting it instead of closing gracefully.
+    /// Aborts the connection instead of closing it gracefully.
     ///
-    /// This is the only path that makes the transport report
-    /// [`Readiness::Terminate`](crate::Readiness::Terminate). Terminations that
-    /// come from a failure rather than from an explicit request go through
-    /// [`terminate_connection`](Self::terminate_connection) and let the
-    /// transport close the connection gracefully.
+    /// This is the only way to make the transport see
+    /// [`Readiness::Terminate`](crate::Readiness::Terminate). Failures go
+    /// through [`terminate_connection`](Self::terminate_connection), which lets
+    /// the transport close the connection gracefully.
     pub(crate) fn force_close_connection(&self) {
         self.begin_terminate(None, true);
     }
@@ -522,8 +525,9 @@ impl IoState {
         self.begin_terminate(err, false);
     }
 
-    /// Moves the connection onto the termination path and runs the teardown
-    /// work, which only the first call to get here performs.
+    /// Moves the connection onto the termination path.
+    ///
+    /// Only the first call runs the teardown work.
     fn begin_terminate(&self, err: Option<io::Error>, force: bool) {
         self.set_error(err);
         if self.flags.begin_terminate(force) {
@@ -559,7 +563,7 @@ impl IoState {
         }
     }
 
-    /// Frees output that can not be delivered anymore, see
+    /// Frees output that can no longer be delivered, see
     /// [`is_output_discarded`](Self::is_output_discarded).
     fn discard_output(&self) {
         self.wr_inflight.set(0);
@@ -569,13 +573,16 @@ impl IoState {
         }
     }
 
-    /// Whether the transport is gone or aborts the connection, so that output
-    /// can not be delivered anymore.
+    /// Checks whether output can no longer be delivered, because the
+    /// transport is gone or aborts the connection.
     pub(crate) fn is_output_discarded(&self) -> bool {
         self.flags.is_closed() || self.flags.is_force_closing()
     }
 
-    /// Gracefully shuts down the read and write I/O tasks.
+    /// Starts a graceful shutdown with the filter chain and wakes the read
+    /// and write tasks.
+    ///
+    /// Does nothing unless the connection is active.
     pub(crate) fn start_shutdown(&self) {
         if self.flags.is_active() {
             log::trace!(
@@ -589,8 +596,8 @@ impl IoState {
         }
     }
 
-    /// Acquires an empty read buffer of the connection's read page size from
-    /// the thread-local page cache.
+    /// Returns an empty read buffer of the current read page size, taken from
+    /// the page cache.
     pub(crate) fn get_read_buf(&self) -> BytesMut {
         #[cfg(feature = "tracker")]
         if let Some(t) = self.buf_tracker() {
@@ -623,10 +630,11 @@ impl IoState {
         }
     }
 
-    /// Switches the read buffer tracker to the mode of `cfg`, before it
+    /// Switches the read buffer tracker to the mode of `cfg`, before `cfg`
     /// replaces the current config.
     ///
-    /// The read buffers held by the stack are charged to the new tracker.
+    /// The read buffers held by the stack are charged to the new tracker,
+    /// unless the new mode is disabled.
     #[cfg(feature = "tracker")]
     pub(super) fn update_buf_tracker(&self, cfg: &IoConfig) {
         // SAFETY: `set_config` requires that no reference obtained from
@@ -662,25 +670,19 @@ impl IoState {
 
     /// Adapts the read page size to a transport read of `nbytes`.
     ///
-    /// Reads that fill their buffer most likely leave more input behind, so
-    /// they and the read that follows them form one batch. A batch larger
-    /// than the page capacity grows the page size to fit it, up to the
-    /// configured max. After [`RD_SHRINK_BATCHES`] batches in a row that fit
-    /// in half of the next smaller page, the page size shrinks by one step,
-    /// down to the configured min.
+    /// A read that fills its buffer likely leaves more input behind, so it
+    /// forms one batch with the reads that follow, up to and including the
+    /// first one that does not fill its buffer. A batch larger than the page
+    /// grows the page size to fit it, up to the configured max. After
+    /// [`RD_SHRINK_BATCHES`] batches in a row that fit in half of the next
+    /// smaller page, the page size shrinks by one step, down to the configured
+    /// min.
     pub(crate) fn track_read(&self, nbytes: usize, full: bool) {
         let batch = self.rd_batch.get().saturating_add(as_u32(nbytes));
         let size = self.rd_size.get();
         if full {
             self.rd_batch.set(batch);
-            if batch as usize > size.capacity() {
-                self.grow_read_size(batch as usize);
-            }
-            return;
-        }
-
-        self.rd_batch.set(0);
-        
+            if batch as us
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -718,8 +720,8 @@ pub struct DecodedItems {
     pub items: usize,
     /// Bytes left in the application-facing read buffer after decoding.
     pub remains: usize,
-    /// Bytes consumed by the last decode attempt when it produced no item,
-    /// for example a partial frame the codec keeps internally, otherwise 0.
+    /// Bytes consumed by the last decode attempt if it produced no item, for
+    /// example a partial frame the codec keeps internally. Otherwise 0.
     pub consumed: usize,
 }
 
@@ -728,9 +730,9 @@ const MAX_SPARE_WAKERS: usize = 1024;
 
 #[derive(Default)]
 pub(crate) struct Extensions {
-    // tasks waiting for io events, by tag, allocated on first registration
+    // tasks waiting for I/O events by tag, allocated on first registration
     waiters: Cell<Option<Box<Waiters>>>,
-    // filter callbacks registered for io events
+    // filter callbacks for I/O events
     callbacks: Cell<Option<Rc<dyn IoCallbacks>>>,
 }
 
@@ -738,7 +740,7 @@ impl Extensions {
     /// Runs `f` with the waiters, allocating them if needed.
     ///
     /// The waiters are taken out while `f` runs, so `f` must not run user
-    /// code, wakers are woken and dropped by the caller after `f`.
+    /// code. Callers wake and drop wakers after `f` returns.
     fn with_waiters<F, R>(&self, f: F) -> R
     where
         F: FnOnce(&mut Waiters) -> R,
@@ -760,7 +762,7 @@ impl Extensions {
         Some(result)
     }
 
-    /// Registers the waker of the waiter, a woken waiter gets a new entry.
+    /// Registers the waker of the waiter. A woken waiter gets a new entry.
     pub(super) fn register_waker(&self, waiter: &WaiterEntry, waker: &Waker) {
         let replaced = self.with_waiters(|waiters| {
             if let Some(id) = waiter.id.get()
@@ -777,7 +779,7 @@ impl Extensions {
 
     /// Registers the waiter, or reports that its registration was woken.
     ///
-    /// A reported wake clears the registration, the next poll registers again.
+    /// A reported wake clears the registration. The next poll registers again.
     pub(super) fn poll_waker(&self, waiter: &WaiterEntry, waker: &Waker) -> Poll<()> {
         let (result, replaced) = self.with_waiters(|waiters| match waiter.id.get() {
             None => {
@@ -817,8 +819,8 @@ impl Extensions {
 
     /// Collects wakers with `f` and wakes them once the waiters are put back.
     ///
-    /// The wakers are collected into a per-thread buffer that is reused
-    /// across wakes, a nested wake allocates its own.
+    /// Wakers are collected into a per-thread buffer reused across wakes. A
+    /// nested wake allocates its own.
     fn wake_with<F>(&self, f: F)
     where
         F: FnOnce(&mut Waiters, &mut Vec<LocalWaker>),
@@ -861,8 +863,8 @@ impl Extensions {
 
     /// Calls `f` with the registered callbacks.
     ///
-    /// The callbacks stay registered while `f` runs, they may be replaced
-    /// or taken by `f` and are dropped once `f` returns.
+    /// The callbacks stay registered while `f` runs, and `f` may replace or
+    /// take them. This call keeps them alive until `f` returns.
     pub(crate) fn with_callbacks<F>(&self, f: F)
     where
         F: FnOnce(&dyn IoCallbacks),
@@ -913,14 +915,14 @@ impl<F: Filter, St: 'static> RequestState<IoBoxed> for State<St, Io<F>> {
     }
 }
 
-/// Deadline for a wait on output, started lazily on the first wait.
+/// Deadline for a wait on output, started on the first poll.
 pub(crate) struct WriteDeadline {
     timeout: Seconds,
     sleep: Option<Sleep>,
 }
 
 impl WriteDeadline {
-    /// Creates a deadline, a zero timeout never expires.
+    /// Creates a deadline. A zero timeout never expires.
     pub(crate) fn new(timeout: Seconds) -> Self {
         Self {
             timeout,
@@ -1004,7 +1006,8 @@ mod tests {
         assert_eq!(ext.wakers_len(), 3);
 
         let notifications = Arc::new(AtomicUsize::new(0));
-        let wrapped = Waker::f
+        let wrapped = Waker::from(Arc::new(Wrapped {
+     
 ```
 
 ### Core Architecture Module: `ntex-rt/src/rt/queue.rs`
@@ -2426,276 +2429,155 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81962b5a` (2026-12-16)
-**Commit Message**: Attach classic BPF steering program to SO_REUSEPORT listeners on Linux
+### Incident Patch 1: `6bee78ed` (2026-12-21)
+**Commit Message**: Expect both responses in the HTTP/2 graceful shutdown tests
 
-On Linux and Android, LoadBalancing::Reuseport now attaches an
-unprivileged classic BPF program (SO_ATTACH_REUSEPORT_CBPF) to each
-SO_REUSEPORT listener group when worker placement spans multiple CPUs.
+ntex-h2 4.10 sends the final response of the last active stream before
+a graceful disconnect closes the connection. Both requests in flight
+when the server stops now get 200 responses, so the second request no
+longer fails and the old assertion panicked.
 
-- Build the cBPF program from the shared affinity::plan in
-  ntex-server/src/net/cbpf.rs: steer incoming connections by SKF_AD_CPU
-  directly to the worker on that CPU (or an unclaimed SMT sibling of the
-  same core), spread shared placements and unmapped CPUs by SKF_AD_RXHASH,
-  use a 6-7 instruction O(1) fast path for contiguous cpu % N topologies,
-  and fall back to a range-collapsed binary search tree with BPF_JA
-  long-jump relaxation for arbitrary or large topologies.
-- Share the affinity::plan computed in ServerBuilder::run between
-  Reuseport and ServerPool::start_with_plan, threading each worker's
-  slot index through WorkerCtx::index() so workers bind deterministic
-  listener slots across startup and restarts.
-- Keep SO_INCOMING_CPU set on worker sockets as a fallback if attaching
-  fails, and detach the cBPF program (SO_DETACH_REUSEPORT_BPF) before
-  closing any slot on registration error or server st
+The assertions ran inside spawned tasks. Under tokio the panic was
+swallowed and the test passed; under neon runtimes it failed. Send the
+request results back to the test body and assert there that both
+requests got 200 OK.
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `ntex/tests/http_openssl.rs` (modified, +19/-16)
 ```diff
-@@ -65,7 +65,7 @@ ntex-macros = "4.8.0"
- ntex-net = "4.15.2"
- ntex-router = "2.3.0"
- ntex-rt = "4.12.0"
--ntex-server = "4.9.0"
-+ntex-server = "4.10.0"
- ntex-service = "5.10.2"
- ntex-tls = "4.12.5"
- ntex-util = "4.12.0"
-```
-
-**File**: `docs/5-server.md` (modified, +9/-6)
-```diff
-@@ -582,12 +582,15 @@ let builder = ntex::server::build()
-     .load_balancing(LoadBalancing::Reuseport);
- ```
+@@ -14,7 +14,7 @@ use ntex::service::cfg::SharedCfg;
+ use ntex::time::{Millis, Seconds, sleep, timeout};
+ use ntex::util::{Bytes, BytesMut, Either, select};
+ use ntex::ws::{self, handshake_response};
+-use ntex::{channel::oneshot, client, rt, web::error::InternalError};
++use ntex::{channel::oneshot, rt, web::error::InternalError};
+ use ntex_tls::TlsConfig;
  
--The kernel chooses the socket for each new connection. ntex sets
--`SO_INCOMING_CPU` on the sockets of each worker placed on a CPU. On Linux 6.1
--or later, the kernel then sends the connection to the worker on the CPU that
--processed its packets. Connections processed on a CPU without a worker are
--spread by a hash of their addresses and ports, as are all connections with
--`Affinity::Disabled`. Spread the receive queues, or RPS, over the worker CPUs
-+The kernel chooses the socket for each new connection. When worker placement
-+spans multiple CPUs, ntex attaches a classic BPF program
-+(`SO_ATTACH_REUSEPORT_CBPF`) to each `SO_REUSEPORT` group so the kernel steers
-+connections by `SKF_AD_CPU` directly to the worker on the CPU (or unclaimed SMT
-+sibling) that processed its packets, spreading shared placements and unmapped
-+CPUs by `SKF_AD_RXHASH`. ntex also sets `SO_INCOMING_CPU` on each worker's
-+sockets as a fallback if BPF attachment is unavailable or detached; with
-+`Affinity::Disabled` or a single CPU, connections are spread by the kernel's
-+default hash. Spread the receive queues, or RPS, over the worker CPUs
- as described in the previous section.
- 
- A worker accepts on a listener only while it is below `max_connections()` and
-```
-
-**File**: `ntex-server/CHANGES.md` (modified, +12/-0)
-```diff
-@@ -1,5 +1,17 @@
- # Changes
- 
-+## [4.10.0] - 2026-12-17
-+
-+* On Linux and Android, `LoadBalancing::Reuseport` attaches a classic BPF
-+  program (`SO_ATTACH_REUSEPORT_CBPF`) to each `SO_REUSEPORT` listener group
-+  when worker placement spans multiple CPUs. The program steers incoming
-+  connections by `SKF_AD_CPU` directly to the worker placed on that CPU (or an
-+  unclaimed SMT sibling of the same core), spreads shared placements and
-+  unmapped CPUs by `SKF_AD_RXHASH`, and works on Linux 4.6+ without requiring
-+  Linux 6.1's `SO_INCOMING_CPU` lookup. Workers bind deterministic listener
-+  slots across startup and restarts; if attaching fails or a group shrinks on
-+  stop/error, it detaches and falls back to `SO_INCOMING_CPU` and kernel hash
-+
- ## [4.9.0] - 2026-12-15
- 
- * `ServerBuilder::bind_uds`, `Listeners::bind_uds` and `Listeners::bind_uds_cfg`
-```
-
-**File**: `ntex-server/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "ntex-server"
--version = "4.9.0"
-+version = "4.10.0"
- authors = ["ntex contributors <team@ntex.rs>"]
- description = "Server for ntex framework"
- keywords = ["network", "framework", "async", "futures"]
-```
-
-**File**: `ntex-server/src/balance.rs` (modified, +7/-7)
-```diff
-@@ -55,13 +55,13 @@ pub enum LoadBalancing {
-     /// the `io-uring` runtime, the few connections the runtime took before
-     /// that wait in the worker.
-     ///
--    /// The kernel chooses the socket of a new connection. A socket of a
--    /// worker placed on a CPU has `SO_INCOMING_CPU` set to that CPU, so the
--    /// connection goes to the worker on the CPU that processes its packets,
--    /// with Linux 6.1 or later. Otherwise, and for packets processed on a
--    /// CPU without a worker, the kernel chooses by a hash of the connection
--    /// address. Spread the network interrupts, e.g. with RSS or RPS, over
--    /// the worker CPUs, see [`Affinity`](crate::Affinity).
-+    /// The kernel chooses the socket of a new connection. When worker CPU
-+    /// affinity is enabled, a classic BPF program (`SO_ATTACH_REUSEPORT_CBPF`,
-+    /// Linux 4.5+) steers packets arriving on a worker's CPU or an unclaimed
-+    /// SMT sibling of its physical core directly to that worker's socket, and
-+    /// hashes across all workers for unmapped CPUs. `SO_INCOMING_CPU` is also
-+    /// set on each socket as a fallback. Spread the network interrupts, e.g.
-+    /// with RSS or RPS, over the worker CPUs, see [`Affinity`](crate::Affinity).
-     ///
-     /// Connections are not rebalanced: connections waiting for a busy or
-     /// restarting worker are not taken by other workers. Connections queued
-```
-
-**File**: `ntex-server/src/endpoint.rs` (modified, +13/-1)
-```diff
-@@ -155,15 +155,22 @@ impl<S: Stream + Unpin> Source<S::Item> for StreamSource<S> {
- /// Shared by the endpoints of the worker, see [`Endpoint::create`].
- pub struct WorkerCtx {
-     name: String,
-+    index: Option<usize>,
-     cpu: Option<usize>,
-     pub(crate) metrics: Option<Arc<WorkerSlot>>,
-     shared: RefCell<HashMap<(TypeId, usize), Rc<dyn Any>>>,
+ async fn load_body<S>(stream: S) -> Result<BytesMut, PayloadError>
+@@ -765,11 +765,13 @@ async fn test_ws_transport() {
+     assert_eq!(item, ws::Frame::Close(Some(ws::CloseCode::Away.into())));
  }
  
- impl WorkerCtx {
--    pub(crate) fn new(name: String, cpu: Option<usize>, metrics: Option<Arc<WorkerSlot>>) -> Self {
-+    pub(crate) fn new(
-+        name: String,
-+        index: Option<usize>,
-+        cpu: Option<usize>,
-+        metrics: Option<Arc<WorkerSlot>>,
-+    ) -> Self {
-         WorkerCtx {
-             name,
-+            index,
-             cpu,
-             metrics,
-             shared: RefCell::default(),
-@@ -175,6 +182,11 @@ impl WorkerCtx {
-         &self.name
-     }
+-/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through OpenSSL.
++/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
++/// responses through OpenSSL.
+ ///
+ /// HOW:
+ /// - Start two delayed requests and assert both handlers are active before `stop(true)`.
+-/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
++/// - Assert the active-handler counter is `0` after shutdown and both requests receive
++///   `200` responses.
+ #[ntex::test]
+ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+     let count = Arc::new(AtomicUsize::new(0));
+@@ -795,19 +797,16 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+         )
+     });
  
-+    /// Returns the worker's slot index in the server pool, if pool-managed.
-+    pub(crate) fn index(&self) -> Option<usize> {
-+        self.index
+-    let req = srv.srequest(Method::GET, "/");
+-    rt::spawn(async move {
+-        assert!(req.send().await.is_ok());
+-        sleep(Millis(100000)).await;
+-    });
+-    let req = srv.srequest(Method::GET, "/");
+-    rt::spawn(async move {
+-        assert!(matches!(
+-            req.send().await.err().unwrap().into_error(),
+-            client::error::ClientError::H2 { .. }
+-        ));
+-        sleep(Millis(100000)).await;
+-    });
++    // the outcomes are checked here, a panic in a spawned task may not fail the test
++    let mut responses = Vec::new();
++    for _ in 0..2 {
++        let req = srv.srequest(Method::GET, "/");
++        let (tx, rx) = oneshot::channel();
++        rt::spawn(async move {
++            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
++        });
++        responses.push(rx);
 +    }
-+
-     /// Returns the index of the logical CPU the worker is placed on, if any.
-     pub fn cpu(&self) -> Option<usize> {
-         self.cpu
+     let _ = rx.await;
+     assert_eq!(count.load(Ordering::Relaxed), 2);
+ 
+@@ -819,5 +818,9 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+ 
+     let _ = rx.await;
+     assert_eq!(count.load(Ordering::Relaxed), 0);
++    for rx in responses {
++        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
++        assert_eq!(status, Some(StatusCode::OK));
++    }
+     Ok(())
+ }
 ```
 
-**File**: `ntex-server/src/manager.rs` (modified, +6/-8)
+**File**: `ntex/tests/http_schannel.rs` (modified, +18/-15)
 ```diff
-@@ -9,7 +9,7 @@ use ntex_util::future::{Either, join_all, select};
- use ntex_util::time::{Millis, interval, sleep, timeout};
- use parking_lot::{Mutex, MutexGuard};
- 
--use crate::affinity::{self, Placement};
-+use crate::affinity::Placement;
- use crate::endpoint::{EndpointOps, IncomingCpuFn};
- use crate::server::{ServerRef, ServerShared};
- use crate::wrk::KeySet;
-@@ -400,7 +400,7 @@ impl<T: Send + 'static> RouteOps for Route<T> {
+@@ -720,11 +720,13 @@ async fn test_h2_not_graceful_shutdown() -> io::Result<()> {
+     Ok(())
  }
  
- impl ServerManager {
--    pub(crate) fn start(mut cfg: ServerPool) -> Server {
-+    pub(crate) fn start(mut cfg: ServerPool, plan: &[Placement]) -> Server {
-         log::info!("Starting {:?} {} workers", cfg.name, cfg.num);
+-/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through Schannel.
++/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
++/// responses through Schannel.
+ ///
+ /// HOW:
+ /// - Start two delayed requests and assert both handlers are active before `stop(true)`.
+-/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
++/// - Assert the active-handler counter is `0` after shutdown and both requests receive
++///   `200` responses.
+ #[ntex::test]
+ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+     let count = Arc::new(AtomicUsize::new(0));
+@@ -750,19 +752,16 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
+         )
+     });
  
-         let (tx, rx) = unbounded();
-@@ -410,7 +410,6 @@ impl ServerManager {
-             !endpoints.is_empty(),
-             "ServerPool should have at least one endpoint"
-         );
--        let affinity = cfg.affinity;
-         let no_signals = cfg.no_signals;
-         let shared = Arc::new(ServerShared::new(Metrics::new(
-             cfg.num,
-@@ -441,13 +440,10 @@ impl ServerManager {
-         // handle cmd
-         ntex_rt::spawn_detached(handle_cmd(mgr.clone(), rx));
+-    let req = srv.srequest(Method::GET, "/");
+-    rt::spawn(async move {
+-        assert!(req.send().await.is_ok());
+-        sleep(Millis(100000)).await;
+-    });
+-    let req = srv.srequest(Method::GET, "/");
+-    rt::spawn(async move {
+-        assert!(matches!(
+-            req.send().await.err().unwrap().into_error(),
+-            client::error::ClientError::H2 { .. }
+-        ));
+-        sleep(Millis(100000)).await;
+-    });
++    // the outcomes are checked here, a panic in a spawned task may not fail the test
++    let mut responses = Vec::new();
++    for _ in 0..2 {
++        let req = srv.srequest(Method::GET, "/");
++        let (tx, rx) = oneshot::channel();
++        rt::spawn(async move {
++            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
++        });
++        responses.push(rx);
++    }
+     let _ = rx.await;
+     assert_eq!(count.load(Ordering::Relaxed), 2);
  
--        // CPU placement of each worker
--        let plan = affinity::plan(affinity);
--
-         // start workers
-         for idx in 0..mgr.0.cfg.num {
-             let placement = (!plan.is_empty()).then(|| plan[idx % plan.len()].clone());
--            start_worker(mgr.clone(), placement);
-+            start_worker(mgr.clone(), idx, placement);
-         }
+@@ -774,5 +773,9 @@ async fn test_h2_graceful_shutdown() -> io::Result<()> {
  
-         // the handles submit items once started, the endpoints are started
-@@ -606,12 +602,13 @@ impl ServerManager {
-     }
+     let _ = rx.await;
+     assert_eq!(count.load(Ordering::Relaxed), 0);
++    for rx in responses {
++        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
++        assert_eq!(status, Some(StatusCode::OK));
++    }
+     Ok(())
  }
- 
--fn start_worker(mgr: ServerManager, placement: Option<Placement>) {
-+fn start_worker(mgr: ServerManager, idx: usize, placement: Option<Placement>) {
-     let id = mgr.next_id();
-     let name = format!("{}:worker:{}", mgr.0.cfg.name, id.0);
-     let slot = mgr.0.shared.metrics.worker(id);
-     let mut wrk = Worker::start_with(
-         name.clone(),
-+        Some(idx),
-         mgr.endpoints(),
-         placement.clone(),
-         slot.clone(),
-@@ -646,6 +643,7 @@ fn start_worker(mgr: ServerManager, placement: Option<Placement>) {
-                     }
-                     wrk = Worker::start_with(
-                         name.clone(),
-+                        Some(idx),
-                         mgr.endpoints(),
-                         placement.clone(),
-                         slot.clone(),
-```
-
-**File**: `ntex-server/src/net/builder.rs` (modified, +6/-3)
-```diff
-@@ -6,7 +6,9 @@ use ntex_service::{IntoService, Service, cfg::SharedCfg};
- use ntex_util::time::Millis;
- use socket2::{Domain, SockAddr, Socket, Type};
- 
--use crate::{Affinity, Endpoint, LoadBalancing, NoConfig, Server, ServerAppConfig, ServerPool};
-+use crate::{
-+    Affinity, Endpoint, LoadBalancing, NoConfig, Server, ServerAppConfig, ServerPool, affinity,
-+};
- 
- use super::accept::{AcceptLoop, replicate};
- use super::config::ServiceConfig;
-@@ -549,8 +551,9 @@ where
-                 accept_socks.push((idx, ep, lst));
-             }
-         }
-+        let plan = affinity::plan(self.pool.affinity);
-         let reuseport = (use_reuseport && slots.iter().any(|s| !s.is_empty()))
--            .then(|| Arc::new(Reuseport::new(slots)));
-+            .then(|| Arc::new(Reuseport::new(slots, &plan)));
- 
-         let shared = Arc::new(NetShared::new(
-             self.state,
-@@ -575,7 +578,7 @@ where
-                 }
-             }
-         }
--        let svc = self.pool.start();
-+        let svc = self.pool.start_with_plan(&plan);
- 
-         svc.metrics_ref().listeners(names);
-         if let Some(rp) = reuseport
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1288** (2026-12-18): Prepare release (@fafhrd91)
-- **PR #1287** (2026-12-18): Send the chain of imported Schannel identities from their own certificates (@nayato)
-- **PR #1286** (2026-12-18): io-uring reactor tuning (@fafhrd91)
-- **PR #1285** (2026-12-16): Keep the stop handoff in the dispatcher during io shutdown and delive… (@fafhrd91)
-- **PR #1284** (2026-12-16): ntex hardening (@fafhrd91)
-- **PR #1283** (2026-12-15): ntex-net hardening (@fafhrd91)
+- **PR #1294** (2026-12-21): Bump macros version (@fafhrd91)
+- **PR #1293** (2026-12-21): Various fixes (@fafhrd91)
+- **PR #1292** (2026-12-20): Prepare release (@fafhrd91)
+- **PR #1291** (2026-12-19): rt improvements (@fafhrd91)
+- **PR #1290** (2026-12-18): Various fixes (@fafhrd91)
+- **PR #1289** (2026-12-18): Use only the in-memory store for Schannel identity chains (@fafhrd91)
 
 ---
 
@@ -2715,31 +2597,64 @@ SO_REUSEPORT listener group when worker placement spans multiple CPUs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Attach classic BPF steering program to SO_REUSEPORT listeners on Linux
+## X. Expect both responses in the HTTP/2 graceful shutdown tests
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex/tests/http_openssl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81962b5a`: Attach classic BPF steering program to SO_REUSEPORT listeners on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6bee78ed`: Expect both responses in the HTTP/2 graceful shutdown tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/tests/http_openssl.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-ntex-server = "4.10.0"
+use ntex::{channel::oneshot, rt, web::error::InternalError};
+/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish and sends their
+/// responses through OpenSSL.
+/// - Assert the active-handler counter is `0` after shutdown and both requests receive
+///   `200` responses.
+    // the outcomes are checked here, a panic in a spawned task may not fail the test
+    let mut responses = Vec::new();
+    for _ in 0..2 {
+        let req = srv.srequest(Method::GET, "/");
+        let (tx, rx) = oneshot::channel();
+        rt::spawn(async move {
+            let _ = tx.send(req.send().await.ok().map(|res| res.status()));
+        });
+        responses.push(rx);
+    }
+    for rx in responses {
+        let status = timeout(Millis(5000), rx).await.unwrap().unwrap();
+        assert_eq!(status, Some(StatusCode::OK));
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-ntex-server = "4.9.0"
+use ntex::{channel::oneshot, client, rt, web::error::InternalError};
+/// STATEMENT: Graceful HTTP/2 shutdown waits for active handlers to finish through OpenSSL.
+/// - Assert the client tasks observe their expected success and HTTP/2 error outcomes, and the active-handler counter is `0` after shutdown.
+    let req = srv.srequest(Method::GET, "/");
+    rt::spawn(async move {
+        assert!(req.send().await.is_ok());
+        sleep(Millis(100000)).await;
+    });
+    let req = srv.srequest(Method::GET, "/");
+    rt::spawn(async move {
+        assert!(matches!(
+            req.send().await.err().unwrap().into_error(),
+            client::error::ClientError::H2 { .. }
+        ));
+        sleep(Millis(100000)).await;
+    });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81962b5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6bee78ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

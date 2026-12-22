@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T02:54:49.210Z",
+  "last_updated": "2026-12-22T03:05:59.783Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
-      "verified_at": "2026-12-20T10:56:05.703Z",
+      "content_hash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
+      "verified_at": "2026-12-22T03:05:59.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T10:56:05.703Z"
+      "last_updated": "2026-12-22T03:05:59.782Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -15591,14 +15591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "6cddb397a59132dbe4c69b473949082a841dc315c727000010cb4d9c45609799",
-      "verified_at": "2026-12-16T06:37:49.395Z",
+      "content_hash": "a12bce84003d71d3e9441eaf971599271a114ac3acc7bdc1160512b7d54ad8c6",
+      "verified_at": "2026-12-22T03:05:57.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:37:49.395Z"
+      "last_updated": "2026-12-22T03:05:57.592Z"
     },
     "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter": {
       "repository": "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter",

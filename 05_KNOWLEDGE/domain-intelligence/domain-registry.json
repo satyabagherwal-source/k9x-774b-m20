@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T02:55:03.082Z",
+  "last_updated": "2026-12-22T03:06:13.095Z",
   "total_records": 4589,
   "domains": {
     "A": {
@@ -13560,8 +13560,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "c3122b1b59cec01f5918bffb843d3e5c5bcd96bb4d781d9a730ed03caf57a954",
-      "created_at": "2026-12-18T19:12:51.244Z"
+      "content_hash": "bc524e64158fb2304650263295c1e779f448dc00cb62d3ea9e7f227467aec6c5",
+      "created_at": "2026-12-22T03:06:00.517Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -13596,8 +13596,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "cf4698b73b2d6be18f49da6400b0fb57283633f26e8d0762b95a106d2f785194",
-      "created_at": "2026-12-18T19:13:05.226Z"
+      "content_hash": "310070fb7dea5c2f3aaea622a0d40d9684a66850a27f30d98cba993ebd74573b",
+      "created_at": "2026-12-22T03:06:10.428Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -30443,8 +30443,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/MOSS-Image-SFT-8-steps-dmd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-moss-image-sft-8-steps-dmd-research-knowledge-intelligence-lodesto.md",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-      "content_hash": "830542c838a86d2946639f1ab36add472d8d6e7db6ebeab825e630d7b858849f",
-      "created_at": "2026-12-16T06:37:49.750Z"
+      "content_hash": "f58a2cfd659805199a507dd3a0da697c2ac5f9bf25b30f86874bb131d639ee6f",
+      "created_at": "2026-12-22T03:05:57.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-moss-image-sft-8-steps-dmd-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-moss-image-sft-8-steps-dmd-learnin",
@@ -30452,8 +30452,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-moss-image-sft-8-steps-dmd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-moss-image-sft-8-steps-dmd-learnings-research-knowledge-intelligen.md",
       "repository": "hf-lodestones-moss-image-sft-8-steps-dmd-learnings",
-      "content_hash": "e0e8f9099f8e024c8e06e6f87c5b287b28922ac196f52e4932e83f870f4281d7",
-      "created_at": "2026-12-16T06:38:01.227Z"
+      "content_hash": "a638aa4b916631d390f53549e23837ada1fe22f8d59920c9fdae0c3d112edb4f",
+      "created_at": "2026-12-22T03:06:11.420Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-1017-uncensored-fp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-1017-uncensored-fp",
@@ -80996,8 +80996,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "90bd7f204c0a557820a08e41917c1e8381c8f9805d1add79417d87d632e8dcd8",
-      "created_at": "2026-12-22T00:56:26.568Z"
+      "content_hash": "c6032dfca6ae97da6ed9a4829480d602f7ea9ffac1610e9baf1c258bb8143c5e",
+      "created_at": "2026-12-22T03:06:13.095Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T02:55:00.060Z",
+  "last_updated": "2026-12-22T03:06:12.678Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-TTHS",
+      "id": "CD-GNK5",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "source_repo": "zseven-w-openpencil-learnings",
+      "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TTHS-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GNK5-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
@@ -178181,6 +178181,35 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E7602B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-GLJS",
+      "directive_title": "Expect both responses in the HTTP/2 graceful shutdown tests",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GLJS-expect-both-responses-in-the-http-2-graceful-shutdown-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9876AF",
+      "directive_title": "Expect both responses in the HTTP/2 graceful shutdown tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9876AF-expect-both-responses-in-the-http-2-grac.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-50EA9D",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-50EA9D-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-22"
     }
   ]

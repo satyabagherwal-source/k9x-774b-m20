@@ -20906,3 +20906,5 @@
 | `CYCLE-20261222-JYHI` | `2026-12-22T02:40:47.190Z` | `architect/architect` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7973` | Yes (`b23bb0a6...`) |
 | `CYCLE-20261222-1UUD` | `2026-12-22T02:54:42.277Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`a17e6fb6...`) |
 | `CYCLE-20261222-206G` | `2026-12-22T02:54:49.192Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15379` | Yes (`abbee01b...`) |
+| `CYCLE-20261222-GBWK` | `2026-12-22T03:05:57.572Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`a12bce84...`) |
+| `CYCLE-20261222-GDLL` | `2026-12-22T03:05:59.769Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15380` | Yes (`37bb1145...`) |

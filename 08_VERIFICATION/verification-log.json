@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-EJ0O",
-    "timestamp": "2026-12-19T14:53:23.016Z",
-    "repository": "a2ui-project/a2ui",
-    "learningId": "learn-github-a2ui-project-a2ui",
-    "contentHash": "2334c1b39507484037bde27e9ee76637ca06fdc590e37cec064a4c8df7191278",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-EO27",
-    "timestamp": "2026-12-19T14:53:29.551Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-4UHQ",
     "timestamp": "2026-12-19T15:13:50.942Z",
     "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -7490,6 +7460,36 @@
     "repository": "mikepenz/multiplatform-markdown-renderer",
     "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
     "contentHash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-GBWK",
+    "timestamp": "2026-12-22T03:05:57.572Z",
+    "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+    "contentHash": "a12bce84003d71d3e9441eaf971599271a114ac3acc7bdc1160512b7d54ad8c6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-GDLL",
+    "timestamp": "2026-12-22T03:05:59.769Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -20939,3 +20939,5 @@ Every entry in this ledger must capture:
 | `learn-github-architect-architect` | `https://github.com/architect/architect` | `a2f53ff0` | Multi-dimensional audit evidence | 2026-12-22T02:40:47.196Z |
 | `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-22T02:54:42.292Z |
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `b179b6c7` | Multi-dimensional audit evidence | 2026-12-22T02:54:49.198Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-22T03:05:57.584Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `bad1ad2b` | Multi-dimensional audit evidence | 2026-12-22T03:05:59.774Z |

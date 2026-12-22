@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
   "source_version": "hf-lodestones-moss-image-sft-8-steps-dmd",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T06:37:49.749Z",
+  "timestamp": "2026-12-22T03:05:57.979Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lodestones/MOSS-Image-SFT-8-steps-dmd](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) (Revision: `hf-lodesto`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T06:37:49.749Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T03:05:57.979Z`  
 > **Learning ID**: `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T06:37:48.490Z  
+> **Harvest Timestamp**: 2026-12-22T03:05:56.601Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 76004 downloads | 284 likes
+- **Stars / Engagement**: 68983 downloads | 286 likes
 
 ---
 
