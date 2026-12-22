@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/lodestones/Kromoss",
   "source_version": "hf-lodestones-kromoss",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:01:58.501Z",
+  "timestamp": "2026-12-22T03:37:03.490Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lodestones/Kromoss](https://huggingface.co/lodestones/Kromoss) (Revision: `hf-lodesto`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:01:58.501Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T03:37:03.490Z`  
 > **Learning ID**: `learn-huggingface-lodestones-kromoss`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/lodestones/Kromoss](https://huggingface.co/lodestones/Kromoss))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:01:56.981Z  
+> **Harvest Timestamp**: 2026-12-22T03:37:01.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 47571 downloads | 470 likes
+- **Stars / Engagement**: 47141 downloads | 476 likes
 
 ---
 

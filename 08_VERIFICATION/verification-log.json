@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-VN98",
-    "timestamp": "2026-12-19T15:34:41.276Z",
-    "repository": "crossplane/crossplane",
-    "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "65822a75f8cb1ac7a5966829c5512f1fb83fd7d58435c40134e848c40b96d7ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-XAWY",
-    "timestamp": "2026-12-19T15:35:58.594Z",
-    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-    "contentHash": "f944d25b559704af1607225c3a5622fd4498a09cb9d6901b0063e6a704d3885c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-75AA",
     "timestamp": "2026-12-19T16:11:37.474Z",
     "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "chrisbanes/skills",
     "learningId": "learn-github-chrisbanes-skills",
     "contentHash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-KB96",
+    "timestamp": "2026-12-22T03:37:02.970Z",
+    "repository": "lodestones/Kromoss",
+    "learningId": "learn-huggingface-lodestones-kromoss",
+    "contentHash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-KGD3",
+    "timestamp": "2026-12-22T03:37:09.591Z",
+    "repository": "kamgurgul/cpu-info",
+    "learningId": "learn-github-kamgurgul-cpu-info",
+    "contentHash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

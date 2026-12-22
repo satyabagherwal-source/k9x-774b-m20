@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T03:21:54.126Z",
+  "last_updated": "2026-12-22T03:37:19.763Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -49253,13 +49253,13 @@
       "rule_number": 2780,
       "title": "[SHARED] Update libs",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "0593252c",
+      "source_version": "a6a38404",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T12:44:47.224Z"
+      "verified_at": "2026-12-22T03:37:09.076Z"
     },
     "rule-2781": {
       "learning_id": "rule-2781",
@@ -222920,9 +222920,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd19eea435fd9b74876b6d96bcaeea097f877c7436b19dfb6d80adb093a31f5b",
+      "content_hash": "f8bd9baddbf45dfef8fd54fa90dac35ca1fb79e7363231a196a2795feebc7f98",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:56:53.959Z"
+      "persisted_at": "2026-12-22T03:37:19.318Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222932,9 +222932,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d4161f3bba38ca77bb0cd8fa1400d50e41d460a55612418046e6ff55a97f058",
+      "content_hash": "4ba970fb721de5db30944f2741607ee508bd198842e40a01f9e0302ee7015458",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:56:54.358Z"
+      "persisted_at": "2026-12-22T03:37:19.763Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -275637,8 +275637,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "6953bf18",
-      "content_hash": "a5f9857af95638625eafdf41689ca72ff21faf5b5150175bb7d67d8f8c2c130c",
+      "source_version": "a6a38404",
+      "content_hash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -275673,7 +275673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:47:58.300Z",
+      "verified_at": "2026-12-22T03:37:09.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275727,10 +275727,10 @@
       "relative_path": "08_VERIFICATION/kamgurgul-cpu-info-verification-protocol-empirical-defect-shield-for-kamgurgul-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul/cpu-info",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "6953bf18",
-      "content_hash": "9ba80d2146975e5b79c8e1e47fb55a8545d0e38879108947656da9e7a2441725",
+      "source_version": "a6a38404",
+      "content_hash": "19f0a78ca4bed5359a44f8837f781265407b49e8683bdc177a9452f84a11defc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:48:00.016Z"
+      "persisted_at": "2026-12-22T03:37:11.076Z"
     },
     "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases",
@@ -275953,9 +275953,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "a756b23a779a7e04696e659180efb54c19725b0e420c4a46db446865dc957724",
+      "content_hash": "d91fe11c3a305041dbe392136a546b7c114ca11a107600f5db94a49e4f0851e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:48:07.344Z"
+      "persisted_at": "2026-12-22T03:37:17.309Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -299040,7 +299040,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
+      "content_hash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "promoted_rules": [],
@@ -299049,7 +299049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:01:57.615Z",
+      "verified_at": "2026-12-22T03:37:02.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299066,9 +299066,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "repository": "lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "a0d2a77af13ff72052261fcc9b1530834084f60674b0a55772a9783baa54fcdc",
+      "content_hash": "a7b20793dfa9ab344c4a1b26e7514e2801e2638dae3c249ab3e21c9fe7aa5b0d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T07:01:58.503Z"
+      "persisted_at": "2026-12-22T03:37:03.491Z"
     },
     "rule-8995": {
       "learning_id": "rule-8995",
@@ -299104,9 +299104,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "repository": "hf-lodestones-kromoss-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e0a641affaf451d3781a16f17b6e7e2e99033d387d21e23dbbddf2a667b5041",
+      "content_hash": "1b39779a4c071a85d5be4841aa8e8c6254e071285876533e26664819a9731255",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T07:02:12.057Z"
+      "persisted_at": "2026-12-22T03:37:14.912Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -328414,10 +328414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "6953bf18",
-      "content_hash": "253608e69401e39df63a9107d0372100d8f3a2584e82c66b0964b88d17e6b5da",
+      "source_version": "a6a38404",
+      "content_hash": "685fa97222426d7a662ed36dedea060d8851811c630eaefaf5710ef8458a8b56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:47:59.583Z"
+      "persisted_at": "2026-12-22T03:37:10.593Z"
     },
     "rule-9553": {
       "learning_id": "rule-9553",
@@ -328574,9 +328574,9 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6c1ec10aa6331147d218b74cc3e4075fe3f9640527f1060d06e728b86bfc719",
+      "content_hash": "cb54542b65f29c59a6ec2e12499b7cd209dcd87cf7e0b20a44e8a68626dacb62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:07.038Z"
+      "persisted_at": "2026-12-22T03:37:16.858Z"
     },
     "learn-github-kianuni-erosion-cn": {
       "learning_id": "learn-github-kianuni-erosion-cn",
@@ -351150,13 +351150,13 @@
       "item_id": "candidate_directive-shared-update-libs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z33Z-shared-update-libs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KLK2-shared-update-libs.md",
       "title": "[SHARED] Update libs",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6638ed978b8a52e0bbdd957322cdfd9f944fa1728cc71078d2a3b1ce2d2d724",
+      "content_hash": "e809e3f13ef2e4147af7b4837a6ff12c990ec5f3bb91f441aa2de22af1de66ef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T12:45:01.440Z"
+      "persisted_at": "2026-12-22T03:37:16.323Z"
     },
     "domain_intelligence-technical-construction-intelligence-fei-craft-ds-bot-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fei-craft-ds-bot-learnings-core-invariants",
@@ -483280,13 +483280,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZIA9-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KNFA-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "076bcd8fc69192847b1e91ba98eefa0b5f85f8f6eed67e52c980f551aef2d9c0",
+      "content_hash": "fff5ea6ae0107e48723639bf06f760e7d912e0ed3591fe5deedb7fd84bb8d293",
       "domain_letter": "I",
-      "persisted_at": "2026-12-22T01:56:53.457Z"
+      "persisted_at": "2026-12-22T03:37:18.743Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",

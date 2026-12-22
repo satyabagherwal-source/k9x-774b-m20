@@ -20911,3 +20911,5 @@
 | `CYCLE-20261222-0GGL` | `2026-12-22T03:21:36.597Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`400d93c3...`) |
 | `CYCLE-20261222-0IHC` | `2026-12-22T03:21:39.216Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15381` | Yes (`01b203a6...`) |
 | `CYCLE-20261222-0MAC` | `2026-12-22T03:21:44.148Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15382` | Yes (`908358e4...`) |
+| `CYCLE-20261222-KB96` | `2026-12-22T03:37:02.970Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`ad376a80...`) |
+| `CYCLE-20261222-KGD3` | `2026-12-22T03:37:09.591Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2780` | Yes (`d4b29d0e...`) |

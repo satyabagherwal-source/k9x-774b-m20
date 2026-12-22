@@ -20944,3 +20944,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-22T03:21:36.614Z |
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `9554a86b` | Multi-dimensional audit evidence | 2026-12-22T03:21:39.223Z |
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `665bd7c1` | Multi-dimensional audit evidence | 2026-12-22T03:21:44.154Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-22T03:37:02.986Z |
+| `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `a6a38404` | Multi-dimensional audit evidence | 2026-12-22T03:37:09.598Z |

@@ -8843,10 +8843,10 @@
     "repository": "kamgurgul/cpu-info",
     "platform": "github",
     "sourceUrl": "https://github.com/kamgurgul/cpu-info",
-    "sourceVersion": "6953bf18",
+    "sourceVersion": "a6a38404",
     "license": "Apache-2.0",
-    "contentHash": "a5f9857af95638625eafdf41689ca72ff21faf5b5150175bb7d67d8f8c2c130c",
-    "lastHarvestedAt": "2026-12-15T06:47:58.762Z",
+    "contentHash": "d4b29d0e304130c9fcc81e0d0c07bfb6f6093bc0d8ed9b88eea8322d31b9d5e3",
+    "lastHarvestedAt": "2026-12-22T03:37:09.598Z",
     "learningId": "learn-github-kamgurgul-cpu-info"
   },
   "ugolbck-seofordev": {
@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
-    "lastHarvestedAt": "2026-12-16T07:01:58.083Z",
+    "contentHash": "ad376a80fdde64a966df123cc0bfef312a38846a0b3e9eb705295cd947c42c60",
+    "lastHarvestedAt": "2026-12-22T03:37:02.986Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {

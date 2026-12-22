@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T03:21:53.197Z",
+  "last_updated": "2026-12-22T03:37:18.743Z",
   "directives": [
     {
       "id": "CD-001",
@@ -49296,14 +49296,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-Z33Z",
+      "id": "CD-KLK2",
       "directive_title": "[SHARED] Update libs",
       "source_repo": "kamgurgul-cpu-info-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z33Z-shared-update-libs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KLK2-shared-update-libs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-22",
       "domain_letter": "G"
     },
     {
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-ZIA9",
+      "id": "CD-KNFA",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZIA9-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KNFA-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-22",
@@ -178261,6 +178261,24 @@
       "source_repo": "chrisbanes-skills",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-20D4DA-require-reviewers-to-notify-the-owner-fi.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-CAAEA6",
+      "directive_title": "[SHARED] Update libs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kamgurgul-cpu-info",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CAAEA6--shared-update-libs.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-6C11CF",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6C11CF-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-22"
     }
   ]

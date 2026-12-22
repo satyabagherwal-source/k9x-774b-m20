@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T03:21:44.163Z",
-  "total_cycles_completed": 19635,
-  "total_learnings_persisted": 19635,
-  "total_rules_promoted": 16634,
+  "last_updated": "2026-12-22T03:37:09.606Z",
+  "total_cycles_completed": 19637,
+  "total_learnings_persisted": 19637,
+  "total_rules_promoted": 16635,
   "history": [
-    {
-      "timestamp": "2026-12-21T05:15:41.325Z",
-      "repository": "ArchiveBox/ArchiveBox",
-      "learningId": "learn-github-archivebox-archivebox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T05:29:40.223Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T05:29:42.071Z",
       "repository": "buriy/python-readability",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T03:21:44.163Z",
       "repository": "chrisbanes/skills",
       "learningId": "learn-github-chrisbanes-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T03:37:02.994Z",
+      "repository": "lodestones/Kromoss",
+      "learningId": "learn-huggingface-lodestones-kromoss",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T03:37:09.606Z",
+      "repository": "kamgurgul/cpu-info",
+      "learningId": "learn-github-kamgurgul-cpu-info",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

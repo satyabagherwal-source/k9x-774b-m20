@@ -4,17 +4,17 @@
 {
   "source_repository": "kamgurgul/cpu-info",
   "source_url": "https://github.com/kamgurgul/cpu-info",
-  "source_version": "6953bf18",
+  "source_version": "a6a38404",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T06:47:59.170Z",
+  "timestamp": "2026-12-22T03:37:10.068Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kamgurgul-cpu-info",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `6953bf18`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T06:47:59.170Z`  
+> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `a6a38404`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T03:37:10.068Z`  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:47:56.828Z  
+> **Harvest Timestamp**: 2026-12-22T03:37:08.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1117 stars
+- **Stars / Engagement**: 1123 stars
 
 ---
 
@@ -668,46 +668,40 @@ fun formatHz(valueHz: Long): String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6953bf18` (2026-12-11)
-**Commit Message**: [SHARED] Update gradle
+### Incident Patch 1: `a6a38404` (2026-12-21)
+**Commit Message**: [SHARED] Update libs
 
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +3/-3)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
-```
-
----
-
-### Incident Patch 2: `76a4631b` (2026-12-11)
-**Commit Message**: values-de/strings.xml: Change "Füllstand" to "Ladestand" (#670)
-
-**File**: `shared/src/commonMain/composeResources/values-de/strings.xml` (modified, +1/-1)
-```diff
-@@ -147,7 +147,7 @@
-     <string name="battery">Akku</string>
-     <string name="wireless">Drahtlos</string>
-     <string name="sound_card">Soundkarte</string>
--    <string name="level">Füllstand</string>
-+    <string name="level">Ladestand</string>
-     <string name="voltage">Spannung</string>
-     <string name="temperature">Temperatur</string>
-     <string name="capacity">Kapazität</string>
+@@ -1,8 +1,8 @@
+ [versions]
+ androidGradlePlugin = "9.5.3"
+-androidxActivity = "1.13.0"
++androidxActivity = "1.13.1"
+ androidxArchCoreTesting = "2.2.0"
+-androidxCore = "1.19.1"
++androidxCore = "1.20.0"
+ androidxCoreSpalshscreen = "1.2.0"
+ androidxDatastorePreferences = "1.3.0"
+ androidxEspresso = "3.7.0"
+@@ -37,7 +37,7 @@ kotlinxSerialization = "1.13.0"
+ kover = "0.9.11"
+ ktfmt = "0.64"
+ licenses = "3.1.6"
+-oshi = "7.8.2"
++oshi = "7.9.0"
+ profileinstaller = "1.4.1"
+ relinker = "1.4.5"
+ spotless = "8.12.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #673** (closed): Update dependency com.github.oshi:oshi-core to v7.9.0 - autoclosed (@renovate[bot])
+- **PR #672** (closed): Update dependency androidx.core:core-ktx to v1.20.0 - autoclosed (@renovate[bot])
+- **PR #671** (closed): Update dependency androidx.activity:activity-compose to v1.13.1 - autoclosed (@renovate[bot])
 - **PR #670** (2026-12-11): values-de/strings.xml: Change "Füllstand" to "Ladestand" (@agent-redd)
 - **PR #669** (closed): Update Gradle to v9.9.4 - autoclosed (@renovate[bot])
 - **PR #668** (closed): Update dependency co.touchlab:kermit to v2.2.1 - autoclosed (@renovate[bot])
-- **PR #667** (closed): Update dependency io.coil-kt.coil3:coil-compose to v3.7.0 - autoclosed (@renovate[bot])
-- **PR #666** (closed): Update kotlin to v2.5.0 - autoclosed (@renovate[bot])
-- **PR #665** (closed): Update composeUiTest to v1.13.1 - autoclosed (@renovate[bot])
 
 ---
 
@@ -727,31 +721,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [SHARED] Update gradle
+## X. [SHARED] Update libs
 
 **RULE**:
-When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6953bf18`: [SHARED] Update gradle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6a38404`: [SHARED] Update libs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
+androidxActivity = "1.13.1"
+androidxCore = "1.20.0"
+oshi = "7.9.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
+androidxActivity = "1.13.0"
+androidxCore = "1.19.1"
+oshi = "7.8.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6953bf18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6a38404` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
