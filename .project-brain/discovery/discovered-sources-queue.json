@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T05:54:28.824Z",
+  "updated_at": "2026-12-22T06:26:31.076Z",
   "stats": {
-    "total_discovered": 21618,
-    "approved_pending_harvest": 20563,
+    "total_discovered": 21620,
+    "approved_pending_harvest": 20564,
     "harvested_count": 0,
-    "rejected_count": 1055,
+    "rejected_count": 1056,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20501,
+      "COMMUNITY_AND_EXPERT": 20503,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -468242,6 +468242,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
         "fileName": "temporalio-temporal-learnings.md"
+      }
+    },
+    "SRC-D0505C80F26D": {
+      "id": "SRC-D0505C80F26D",
+      "url": "https://github.com/k3s-io/k3s/pull/15175",
+      "title": "https://github.com/k3s-io/k3s/pull/15175",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T06:26:30.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-4396A63DDB51": {
+      "id": "SRC-4396A63DDB51",
+      "url": "http://172.17.0.1:9090/",
+      "title": "http://172.17.0.1:9090/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-22T06:26:31.076Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
       }
     }
   }

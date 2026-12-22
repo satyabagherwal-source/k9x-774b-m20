@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T06:09:22.533Z",
-  "total_cycles_completed": 19668,
-  "total_learnings_persisted": 19668,
-  "total_rules_promoted": 16656,
+  "last_updated": "2026-12-22T06:26:24.086Z",
+  "total_cycles_completed": 19670,
+  "total_learnings_persisted": 19670,
+  "total_rules_promoted": 16657,
   "history": [
-    {
-      "timestamp": "2026-12-21T09:54:20.593Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T09:54:22.390Z",
-      "repository": "nodejs/undici",
-      "learningId": "learn-github-nodejs-undici",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T10:12:32.068Z",
       "repository": "ParthJadhav/app-store-screenshots",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T06:09:22.533Z",
       "repository": "envoyproxy/envoy",
       "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:26:12.320Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:26:24.086Z",
+      "repository": "k3s-io/k3s",
+      "learningId": "learn-github-k3s-io-k3s",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

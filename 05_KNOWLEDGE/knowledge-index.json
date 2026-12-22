@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T06:11:01.726Z",
+  "last_updated": "2026-12-22T06:26:36.781Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39519,
+  "total_items": 39521,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e09ff1ee8e006061df51e551729ce0023cc485a0ae6806ede8b082bb853ec2f1",
+      "content_hash": "3b9de8a42558fffbc2f1068b807fc53a029dd7a676f9f80acaace6fd4b24a9c8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:50:30.405Z"
+      "persisted_at": "2026-12-22T06:26:36.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "37e559dfd7f44065ca6e7dbca401fccb0e8e5076c9bb32611baed75cbe43f6cb",
+      "content_hash": "c851fa6b7ffe417d16b5733c938efeea0c77328854a1f64c9b6548764c2a76dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T22:50:30.689Z"
+      "persisted_at": "2026-12-22T06:26:36.781Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -219052,8 +219052,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "5ef734f1",
-      "content_hash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
+      "source_version": "cff990fc",
+      "content_hash": "96c47e2fec548ae54355761a4e4e7ae628b9b4fd827746b64cb3d6d96ce25e1e",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -219126,6 +219126,11 @@
           "number": 14619,
           "title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15403,
+          "title": "Empirical Invariant Guard in etcd_snapshot.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219133,7 +219138,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:27:21.723Z",
+      "verified_at": "2026-12-22T06:26:23.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219187,10 +219192,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "66879188",
-      "content_hash": "d60554437ac122e563a3f64f38bcadba70749e8a145b012d16d0a773a2cb7939",
+      "source_version": "cff990fc",
+      "content_hash": "46b959a150ee54a37bee61161cea620e9da283e907667b36e083974d7acdfae6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:28:50.203Z"
+      "persisted_at": "2026-12-22T06:26:25.552Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -219272,9 +219277,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "636196d7fd2da856efa10b254800d8fcd63673fa1bb7f5b23669a1c52e5e308a",
+      "content_hash": "63a5721076efc6298fb478acea043a500b82a32fe205687f73b9e1cfd79276dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:29:03.957Z"
+      "persisted_at": "2026-12-22T06:26:32.679Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -300845,7 +300850,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "84e781c583b21f3850aa49cab5135ec191351acb8ec38b450e9e7885679403f2",
+      "content_hash": "8fc352d14770cae6ff395ffc9fb47cf402786ba5d765490e4029faa806bee87f",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -300865,7 +300870,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T09:50:18.190Z",
+      "verified_at": "2026-12-22T06:26:11.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300882,9 +300887,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "728d98b8279501549a68a209f13fbc6bc8774eddfb1db29c92768421d8b96fc7",
+      "content_hash": "cd5b223032e0a137ac6971055d1cb377c6492ea877ce308b776bc10b0e489564",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:18:48.285Z"
+      "persisted_at": "2026-12-22T06:26:12.876Z"
     },
     "rule-9021": {
       "learning_id": "rule-9021",
@@ -300916,13 +300921,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "088a1e5558ce82742e078f786ccbda7b11a8658698d01ede8fa6656e77068827",
+      "content_hash": "c2ab11f2cd7e699012949a2eac7687519fbda78242ad8e4cd267941f9b286807",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:43:56.994Z"
+      "persisted_at": "2026-12-22T06:26:29.436Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -359752,10 +359757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-k3s-io-k3s-technical-construction-intelligence-k3s-io-k3s-core-invariants.md",
       "title": "Technical Construction Intelligence: k3s-io/k3s Core Invariants",
       "repository": "k3s-io/k3s",
-      "source_version": "b9f8b6b0",
-      "content_hash": "814623fe1b1b9e1a0006ec3bee178f2e52c48109f4f767d43c7f95c2e3ce58cb",
+      "source_version": "cff990fc",
+      "content_hash": "5104712e7e9983111985af897bcf43119311d5084750417ecd857bcb45ce2dbc",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T13:04:14.622Z"
+      "persisted_at": "2026-12-22T06:26:25.059Z"
     },
     "domain_intelligence-technical-construction-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -359765,9 +359770,9 @@
       "title": "Technical Construction Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f17dd3243ab364a7663d1d9d399d80da23bc6de73499bc4abf08d164140e021",
+      "content_hash": "7bae4f461ca8f1010bfcaed20b6697b024ea3aeb800c6cdf19127f7a936e46e7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T13:04:19.365Z"
+      "persisted_at": "2026-12-22T06:26:32.276Z"
     },
     "rule-10263": {
       "learning_id": "rule-10263",
@@ -415882,9 +415887,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "710d70a15412120eb05982c518e42651fccfab6200a1db86f240f6e1f2ed1484",
+      "content_hash": "95f88f464ec5f11f4cf794419b8508ff777ef609f34070bb44f1faf7d393eec1",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:50:30.094Z"
+      "persisted_at": "2026-12-22T06:26:36.033Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -536315,13 +536320,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BSVJ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCHR-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd9afa6cbca65088e9fa479deebfeecd9ace5e8835532da1c688c2ec3acc485a",
+      "content_hash": "2238f9f1e3264c5e44589abc1198ccbbc098c8721856ac7cb4604edd353749bf",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T22:50:29.744Z"
+      "persisted_at": "2026-12-22T06:26:35.585Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -555417,6 +555422,32 @@
       "content_hash": "61b7e3d24207e9e3224b3667d180eb0d937d743a3bcc1fc5260e973b1187ed99",
       "domain_letter": "K",
       "persisted_at": "2026-12-22T06:10:57.835Z"
+    },
+    "rule-15403": {
+      "learning_id": "rule-15403",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15403,
+      "title": "Empirical Invariant Guard in etcd_snapshot.go",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "cff990fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T06:26:23.584Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-etcd_snapshot-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-etcd_snapshot-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M9L4-empirical-invariant-guard-in-etcd_snapshot-go.md",
+      "title": "Empirical Invariant Guard in etcd_snapshot.go",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "944ce5ed8e30cadc49365e172cc5d3b5b44f688ec825e94442c29e7937c97208",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T06:26:31.816Z"
     }
   },
   "ai-builder-brain": {

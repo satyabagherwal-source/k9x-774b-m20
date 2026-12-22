@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T06:09:22.538Z",
+  "last_updated": "2026-12-22T06:26:24.091Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "ab1b4b824aef694dd840e4cedf6d6b9d0986af8f7e9aca0c28cbfa4e3b4c2463",
-      "verified_at": "2026-12-18T19:28:48.817Z",
+      "content_hash": "96c47e2fec548ae54355761a4e4e7ae628b9b4fd827746b64cb3d6d96ce25e1e",
+      "verified_at": "2026-12-22T06:26:24.090Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:28:48.817Z"
+      "last_updated": "2026-12-22T06:26:24.090Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",
@@ -15936,14 +15936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "content_hash": "84e781c583b21f3850aa49cab5135ec191351acb8ec38b450e9e7885679403f2",
-      "verified_at": "2026-12-16T09:50:18.561Z",
+      "content_hash": "8fc352d14770cae6ff395ffc9fb47cf402786ba5d765490e4029faa806bee87f",
+      "verified_at": "2026-12-22T06:26:12.324Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:50:18.561Z"
+      "last_updated": "2026-12-22T06:26:12.324Z"
     },
     "Comfy-Org/Fibo-2.0": {
       "repository": "Comfy-Org/Fibo-2.0",

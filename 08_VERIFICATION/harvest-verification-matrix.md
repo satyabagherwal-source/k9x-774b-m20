@@ -20949,3 +20949,5 @@
 | `CYCLE-20261222-07DJ` | `2026-12-22T06:09:22.519Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15402` | Yes (`9a857fb7...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T06:10:06.906Z` | `hf-fishaudio-realtime1-mini-thinker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CE4E3B51` [Domain D] | Yes (`3a7ec3cc...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T06:10:56.668Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E3284F75` [Domain K] | Yes (`a762a071...`) |
+| `CYCLE-20261222-LUIW` | `2026-12-22T06:26:12.296Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`8fc352d1...`) |
+| `CYCLE-20261222-M3M0` | `2026-12-22T06:26:24.072Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15403` | Yes (`96c47e2f...`) |

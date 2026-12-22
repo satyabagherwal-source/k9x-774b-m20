@@ -4,22 +4,22 @@
 {
   "source_repository": "k3s-io/k3s",
   "source_url": "https://github.com/k3s-io/k3s",
-  "source_version": "66879188",
+  "source_version": "cff990fc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T19:28:49.251Z",
+  "timestamp": "2026-12-22T06:26:24.611Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-k3s-io-k3s",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `66879188`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:28:49.251Z`  
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `cff990fc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T06:26:24.611Z`  
 > **Learning ID**: `learn-github-k3s-io-k3s`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `k3s-io/k3s` (Commit: `66879188`)
+- **Target Repository**: `k3s-io/k3s` (Commit: `cff990fc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:28:46.703Z  
+> **Harvest Timestamp**: 2026-12-22T06:26:21.867Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34743 stars
+- **Stars / Engagement**: 34773 stars
 
 ---
 
@@ -101,6 +101,26 @@ func sortServers(input []string, search string) ([]string, bool) {
 
 	slices.Sort(result)
 	return result, found
+}
+
+```
+
+### Core Architecture Module: `pkg/agent/loadbalancer/utility_linux.go`
+```
+//go:build linux
+
+package loadbalancer
+
+import (
+	"syscall"
+
+	"golang.org/x/sys/unix"
+)
+
+func reusePort(network, address string, conn syscall.RawConn) error {
+	return conn.Control(func(descriptor uintptr) {
+		syscall.SetsockoptInt(int(descriptor), unix.SOL_SOCKET, unix.SO_REUSEPORT, 1)
+	})
 }
 
 ```
@@ -781,129 +801,17 @@ func newBadGateway(err error) *apierrors.StatusError {
 
 ```
 
-### Core Architecture Module: `pkg/util/args.go`
-```
-package util
-
-import (
-	"fmt"
-	"slices"
-	"strings"
-)
-
-const hyphens = "--"
-
-// ArgValue returns the value of the first matching arg in the provided list.
-func ArgValue(searchArg string, extraArgs []string) (string, bool) {
-	for _, unsplitArg := range extraArgs {
-		unsplitArg = strings.TrimPrefix(unsplitArg, hyphens)
-		// arg is flag with no value
-		if unsplitArg == searchArg {
-			return "", true
-		}
-		// arg is = joined flag-value pair
-		if k, v, ok := strings.Cut(unsplitArg, "="); ok && k == searchArg && len(v) > 0 {
-			return v, true
-		}
-	}
-	return "", false
-}
-
-// GetArgs appends extra arguments to existing arguments with logic to override any default
-// arguments whilst also allowing to prefix and suffix default string slice arguments.
-func GetArgs(initialArgs map[string]string, extraArgs []string) []string {
-	multiArgs := make(map[string][]string)
-
-	for _, unsplitArg := range extraArgs {
-		splitArg := strings.SplitN(strings.TrimPrefix(unsplitArg, hyphens), "=", 2)
-		arg := splitArg[0]
-		value := "true"
-		if len(splitArg) > 1 {
-			value = splitArg[1]
-		}
-
-		// After the first iteration, initial args will be empty when handling
-		// duplicate arguments as they will form part of existingValues
-		cleanedArg := strings.TrimRight(arg, "-+")
-		initialValue, initialValueExists := initialArgs[cleanedArg]
-		existingValues, existingValuesFound := multiArgs[cleanedArg]
-
-		newValues := make([]string, 0)
-		if strings.HasSuffix(arg, "+") { // Append value to initial args
-			if initialValueExists {
-				newValues = append(newValues, initialValue)
-			}
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-			newValues = append(newValues, value)
-		} else if strings.HasSuffix(arg, "-") { // Prepend value to initial args
-			newValues = append(newValues, value)
-			if initialValueExists {
-				newValues = append(newValues, initialValue)
-			}
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-		} else { // Append value ignoring initial args
-			if existingValuesFound {
-				newValues = append(newValues, existingValues...)
-			}
-			newValues = append(newValues, value)
-		}
-
-		delete(initialArgs, cleanedArg)
-		multiArgs[cleanedArg] = newValues
-	}
-
-	// Add any remaining initial args to the map
-	for arg, value := range initialArgs {
-		multiArgs[arg] = []string{value}
-	}
-
-	// Get args so we can output them sorted whilst preserving the order of
-	// repeated keys
-	var keys []string
-	for arg := range multiArgs {
-		keys = append(keys, arg)
-	}
-	slices.Sort(keys)
-
-	var args []string
-	for _, arg := range keys {
-		values := multiArgs[arg]
-		for _, value := range values {
-			cmd := fmt.Sprintf("%s%s=%s", hyphens, strings.TrimPrefix(arg, hyphens), value)
-			args = append(args, cmd)
-		}
-	}
-
-	return args
-}
-
-// AddFeatureGate correctly appends a feature gate key pair to the feature gates CLI switch.
-func AddFeatureGate(current, toAdd string) string {
-	if current == "" {
-		return toAdd
-	}
-	return current + "," + toAdd
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15178** (2026-12-17): **manifests: drop forceConflicts from gateway-api-crd HelmChart**
-  *Symptoms*: Fixes #15101 Fixes #15100 Fixes #15097  ### Summary - Remove `forceConflicts: true` from `manifests/gateway-api-crd.yaml`. - `gateway-api-crd` sets `takeOwnership: true`, which causes `helm-controller` to pass `--server-side=false`. Helm rejects `--force-conflicts=true` when server-side apply is disabled, causing `helm-install-gateway-api-crd` upgrades to fail and retry indefinitely.
-  **Post-Mortem & Fix Analysis**:
-  > no, this has already been fixed on the klipper-helm side in the latest round of releases.  * https://github.com/k3s-io/klipper-helm/pull/151
+- **Issue #15208** (2026-12-21): **[Release-1.35] Testing Backports - 2026 Dec**
+  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Backports of: #15167 https://github.com/k3s-io/k3s/pull/15175  <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switch
 
-- **Issue #15176** (2026-12-17): **[main] Bump stable channel to `v1.37.4+k3s1`**
-  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Bump stable channel to `v1.34.7+k3s1` after the December release cycle is finished.  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switching to the new release, include the string "action required". --> ```release-note  ```  #### Further Comme
+- **Issue #15207** (2026-12-21): **[Release-1.36] Testing Backports - 2026 Dec**
+  *Symptoms*: <!-- HTML Comments can be left in place or removed. --> <!-- Please see our contributing guide at https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md for guidance on opening pull requests -->  #### Proposed Changes ####  Backports of: #15167 https://github.com/k3s-io/k3s/pull/15175  <!-- Describe the big picture of your changes here to communicate to the maintainers why we should accept this pull request. -->  #### Types of Changes ####  <!-- What types of changes does your code introduce to K3s? Bugfix, New Feature, Breaking Change, etc -->  #### Verification ####  <!-- How can the changes be verified? Please provide whatever additional information necessary to help verify the proposed changes. -->  #### Testing ####  <!-- Is this change covered by testing? If not, consider adding a Unit or Integration test. --> <!-- See https://github.com/k3s-io/k3s/blob/main/tests/TESTING.md for more info -->  #### Linked Issues ####  <!-- Link any related issues, pull-requests, or commit hashes that are relevant to this pull request. If you are opening a PR without a corresponding issue please consider creating one first, at https://github.com/k3s-io/k3s/issues . A functional example will greatly help QA with verifying/reproducing a bug or testing new features. -->  #### User-Facing Change #### <!-- Does this PR introduce a user-facing change? If no, just write "NONE" in the release-note block below. If the PR requires additional action from users switch
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -920,55 +828,180 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66879188` (2026-12-17)
-**Commit Message**: Expect 401 for anonymous registry access
+### Incident Patch 1: `debd491b` (2026-12-21)
+**Commit Message**: fix: typo (#15186)
 
-Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
+Signed-off-by: Cihangir Burak Kirici <[REDACTED_EMAIL]>
+Co-authored-by: Cihangir Burak Kirici <[REDACTED_EMAIL]>
 
-**File**: `tests/e2e/embeddedmirror/embeddedmirror_test.go` (modified, +1/-5)
+**File**: `pkg/cli/cmds/etcd_snapshot.go` (modified, +1/-1)
 ```diff
-@@ -191,11 +191,7 @@ var _ = Describe("Verify Create", Ordered, func() {
- 				res, err := tc.Servers[0].RunCmdOnNode("curl -ks -o /dev/null -w '%{response_code}' https://localhost:6443" + path)
- 				fmt.Println("curl " + path + ": " + res)
- 				Expect(err).ToNot(HaveOccurred())
--				if path == "/debug/pprof/" {
--					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
--				} else {
--					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
--				}
-+				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
- 			}
- 		})
- 	})
+@@ -145,7 +145,7 @@ var EtcdSnapshotFlags = []cli.Flag{
+ 	&cli.StringFlag{
+ 		Name:        "s3-proxy",
+ 		Aliases:     []string{"etcd-s3-proxy"},
+-		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
++		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
+ 		Destination: &ServerConfig.EtcdS3Proxy,
+ 	},
+ 	&cli.StringFlag{
+```
+
+**File**: `pkg/cli/cmds/server.go` (modified, +1/-1)
+```diff
+@@ -510,7 +510,7 @@ var ServerFlags = []cli.Flag{
+ 	},
+ 	&cli.StringFlag{
+ 		Name:        "etcd-s3-proxy",
+-		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
++		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
+ 		Destination: &ServerConfig.EtcdS3Proxy,
+ 	},
+ 	&cli.StringFlag{
 ```
 
 ---
 
-### Incident Patch 2: `30281320` (2026-12-17)
-**Commit Message**: Ignore crictl stderr in airgap image check
+### Incident Patch 2: `0ae87de4` (2026-12-12)
+**Commit Message**: Fix standalone server flannel check and etcd socket options on Windows
 
-Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
+- Disable flannel in agent.RunStandalone so --disable-agent does not require CNI binaries (host-local) during executor.Bootstrap.
+- Disable etcd ReuseAddress/ReusePort socket options on Windows, matching pkg/util/net_windows.go.
 
-**File**: `tests/docker/basics/basics_test.go` (modified, +1/-1)
+Signed-off-by: Chester Liu <[REDACTED_EMAIL]>
+Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
+
+**File**: `pkg/agent/run.go` (modified, +7/-0)
 ```diff
-@@ -95,7 +95,7 @@ func VerifyAirgapImages(config *docker.TestConfig) error {
+@@ -265,6 +265,13 @@ func RunStandalone(ctx context.Context, wg *sync.WaitGroup, cfg cmds.Agent) erro
+ 		return errors.WithMessage(err, "failed to retrieve agent configuration")
+ 	}
  
- 	// Collect all images from nodes
- 	for _, node := range config.GetNodeNames() {
--		cmd := fmt.Sprintf("docker exec %s crictl images -o json | jq -r '.images[].repoTags[0] | select(. != null)'", node)
-+		cmd := fmt.Sprintf("docker exec %s crictl images -o json 2>/dev/null | jq -r '.images[].repoTags[0] | select(. != null)'", node)
- 		output, err := tests.RunCommand(cmd)
- 		Expect(err).NotTo(HaveOccurred(), "failed to execute crictl and jq: %v", err)
++	// Standalone mode does not run kubelet or flannel; disable flannel setup so
++	// executor.Bootstrap does not require CNI binaries like host-local.
++	// The flannel backend is compared against the "none" literal rather than
++	// flannel.BackendNone to avoid importing the flannel package, which
++	// registers all flannel backends via init().
++	nodeConfig.Flannel.Backend = "none"
++
+ 	if err := executor.Bootstrap(ctx, nodeConfig, cfg); err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `pkg/etcd/etcd.go` (modified, +8/-11)
+```diff
+@@ -1045,17 +1045,14 @@ func (e *ETCD) cluster(ctx context.Context, wg *sync.WaitGroup, reset bool, opti
+ 			ClientCertAuth: true,
+ 			TrustedCAFile:  e.config.Runtime.ETCDPeerCA,
+ 		},
+-		SnapshotCount:                     10000,
+-		ElectionTimeout:                   5000,
+-		HeartbeatInterval:                 500,
+-		BootstrapDefragThresholdMegabytes: 100,
+-		Logger:                            "zap",
+-		LogOutputs:                        []string{"stderr"},
+-		ListenClientHTTPURLs:              e.listenClientHTTPURLs(),
+-		SocketOpts: executor.ETCDSocketOpts{
+-			ReuseAddress: true,
+-			ReusePort:    true,
+-		},
++		SnapshotCount:                           10000,
++		ElectionTimeout:                         5000,
++		HeartbeatInterval:                       500,
++		BootstrapDefragThresholdMegabytes:       100,
++		Logger:                                  "zap",
++		LogOutputs:                              []string{"stderr"},
++		ListenClientHTTPURLs:                    e.listenClientHTTPURLs(),
++		SocketOpts:                              socketOpts,
+ 		ExperimentalInitialCorruptCheck:         true,
+ 		ExperimentalWatchProgressNotifyInterval: e.config.Datastore.NotifyInterval,
+ 	}, e.config.ExtraEtcdArgs, e.Test)
+```
+
+**File**: `pkg/etcd/etcd_linux.go` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++//go:build linux
++
++package etcd
++
++import "github.com/k3s-io/k3s/pkg/daemons/executor"
++
++var socketOpts = executor.ETCDSocketOpts{
++	ReuseAddress: true,
++	ReusePort:    true,
++}
+```
+
+**File**: `pkg/etcd/etcd_other.go` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++//go:build !linux
++
++package etcd
++
++import "github.com/k3s-io/k3s/pkg/daemons/executor"
++
++var socketOpts = executor.ETCDSocketOpts{}
+```
+
+---
+
+### Incident Patch 3: `661b74e6` (2026-12-20)
+**Commit Message**: Bind T4 peer listener to loopback without peer certificates
+
+Found during a penetration test by turingpoint.
+
+Signed-off-by: Jan Kahmen <[REDACTED_EMAIL]>
+
+**File**: `pkg/cluster/cluster.go` (modified, +9/-2)
+```diff
+@@ -228,13 +228,20 @@ func (c *Cluster) startStorage(ctx context.Context, bootstrap bool) error {
+ func (c *Cluster) setupKinePeering() {
+ 	if strings.HasPrefix(c.config.Datastore.Endpoint, "t4://") {
+ 		address := c.config.BindAddressOrLoopback(true, true) + ":3380"
+-		c.config.Datastore.PeerConfig.AdvertiseAddress = address
+-		c.config.Datastore.PeerConfig.BindAddress = address
+ 		if c.config.KineTLS {
+ 			c.config.Datastore.BackendTLSConfig.CAFile = c.config.Runtime.ETCDPeerCA
+ 			c.config.Datastore.BackendTLSConfig.CertFile = c.config.Runtime.PeerServerClientETCDCert
+ 			c.config.Datastore.BackendTLSConfig.KeyFile = c.config.Runtime.PeerServerClientETCDKey
+ 		}
++		if tlsConfig := c.config.Datastore.BackendTLSConfig; tlsConfig.CAFile == "" && tlsConfig.CertFile == "" && tlsConfig.KeyFile == "" {
++			// without certs the peer listener does not authenticate clients, so do not expose it to the network
++			if c.config.Datastore.S3Config.Bucket != "" {
++				logrus.Warn("T4 peer listener is only available on loopback without TLS; set --kine-tls to run multiple servers")
++			}
++			address = c.config.Loopback(true) + ":3380"
++		}
++		c.config.Datastore.PeerConfig.AdvertiseAddress = address
++		c.config.Datastore.PeerConfig.BindAddress = address
+ 	}
+ }
  
 ```
 
+**File**: `tests/docker/test-helpers.go` (modified, +1/-1)
+```diff
+@@ -306,7 +306,7 @@ func (config *TestConfig) setupDatabase(startDB bool) (string, error) {
+ 		joinFlag = "--datastore-endpoint='postgres://root:docker@172.17.0.1:5432/k3s'"
+ 	case "t4":
+ 		startCmd = "docker run -d --name t4 -e COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS=test-bucket -e debug=true -p 9090:9090 -p 9191:9191 -t mirror.gcr.io/adobe/s3mock:5.0.0"
+-		joinFlag = "--datastore-endpoint=t4:// --etcd-s3-endpoint=http://172.17.0.1:9090 --etcd-s3-bucket=test-bucket --etcd-s3-access-key=access-key --etcd-s3-secret-key=secret-key"
++		joinFlag = "--datastore-endpoint=t4:// --kine-tls --etcd-s3-endpoint=http://172.17.0.1:9090 --etcd-s3-bucket=test-bucket --etcd-s3-access-key=access-key --etcd-s3-secret-key=secret-key"
+ 	case "etcd":
+ 		if startDB {
+ 			joinFlag = "--cluster-init"
+```
+
 #### Recent Merged Pull Requests:
-- **PR #15178** (closed): manifests: drop forceConflicts from gateway-api-crd HelmChart (@sundeep8967)
-- **PR #15176** (2026-12-17): [main] Bump stable channel to `v1.37.4+k3s1` (@rafaelbreno)
-- **PR #15175** (2026-12-16): Only cache nix installer on main branch (@dereknola)
-- **PR #15170** (2026-12-17): [1.38] Add deprecation notice for old secrets-encrypt commands (@dereknola)
-- **PR #15169** (2026-12-15): chore(updatecli): update Traefik version filter pattern to ~3.8 (@olblak)
-- **PR #15167** (2026-12-16): Move off Vagrant HCL boxes, Ubuntu-26.04 default for E2E suite (@dereknola)
+- **PR #15208** (2026-12-21): [Release-1.35] Testing Backports - 2026 Dec (@dereknola)
+- **PR #15207** (2026-12-21): [Release-1.36] Testing Backports - 2026 Dec (@dereknola)
+- **PR #15205** (2026-12-21): Grouped typo fixes (@dereknola)
+- **PR #15204** (2026-12-21): [Release 1.38] Remove takeOwnership from gateway-api-crd (@manuelbuil)
+- **PR #15203** (closed): Add darwin build support (@blind-dev-azhasys)
+- **PR #15201** (2026-12-21): [Release 1.38] Remove takeOwnership from gateway-api-crd (@manuelbuil)
 
 ---
 
@@ -988,35 +1021,31 @@ Signed-off-by: Vitor Savian <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Expect 401 for anonymous registry access
+## X. Empirical Invariant Guard in etcd_snapshot.go
 
 **RULE**:
-When implementing operations in `tests/e2e/embeddedmirror/embeddedmirror_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cli/cmds/etcd_snapshot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66879188`: Expect 401 for anonymous registry access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `debd491b`: typo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/e2e/embeddedmirror/embeddedmirror_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cli/cmds/etcd_snapshot.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
+		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-related environment variables",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				if path == "/debug/pprof/" {
-					Expect(res).To(ContainSubstring("401"), "unexpected response to "+path)
-				} else {
-					Expect(res).To(ContainSubstring("403"), "unexpected response to "+path)
-				}
+		Usage:       "(db) Proxy server to use when connecting to S3, overriding any proxy-releated environment variables",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66879188` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `debd491b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

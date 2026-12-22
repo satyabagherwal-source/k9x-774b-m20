@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T06:11:01.259Z",
+  "last_updated": "2026-12-22T06:26:36.033Z",
   "total_records": 4604,
   "domains": {
     "A": {
@@ -30806,17 +30806,17 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "content_hash": "728d98b8279501549a68a209f13fbc6bc8774eddfb1db29c92768421d8b96fc7",
-      "created_at": "2026-12-08T06:18:48.285Z"
+      "content_hash": "cd5b223032e0a137ac6971055d1cb377c6492ea877ce308b776bc10b0e489564",
+      "created_at": "2026-12-22T06:26:12.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
-      "content_hash": "088a1e5558ce82742e078f786ccbda7b11a8658698d01ede8fa6656e77068827",
-      "created_at": "2026-12-16T23:43:56.994Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "content_hash": "c2ab11f2cd7e699012949a2eac7687519fbda78242ad8e4cd267941f9b286807",
+      "created_at": "2026-12-22T06:26:29.436Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -44428,8 +44428,8 @@
       "title": "Technical Construction Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-k3s-io-k3s-technical-construction-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "814623fe1b1b9e1a0006ec3bee178f2e52c48109f4f767d43c7f95c2e3ce58cb",
-      "created_at": "2026-11-24T13:04:14.622Z"
+      "content_hash": "5104712e7e9983111985af897bcf43119311d5084750417ecd857bcb45ce2dbc",
+      "created_at": "2026-12-22T06:26:25.059Z"
     },
     "domain_intelligence-technical-construction-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -44437,8 +44437,8 @@
       "title": "Technical Construction Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-k3s-io-k3s-learnings-technical-construction-intelligence-k3s-io-k3s-learnings-co.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "2f17dd3243ab364a7663d1d9d399d80da23bc6de73499bc4abf08d164140e021",
-      "created_at": "2026-11-24T13:04:19.365Z"
+      "content_hash": "7bae4f461ca8f1010bfcaed20b6697b024ea3aeb800c6cdf19127f7a936e46e7",
+      "created_at": "2026-12-22T06:26:32.276Z"
     },
     "domain_intelligence-quality-verification-intelligence-fabio-rovai-open-ontologies-learnings-core-inv": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fabio-rovai-open-ontologies-learnings-core-inv",
@@ -55393,8 +55393,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "710d70a15412120eb05982c518e42651fccfab6200a1db86f240f6e1f2ed1484",
-      "created_at": "2026-12-21T22:50:30.094Z"
+      "content_hash": "95f88f464ec5f11f4cf794419b8508ff777ef609f34070bb44f1faf7d393eec1",
+      "created_at": "2026-12-22T06:26:36.033Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
