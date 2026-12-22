@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T18:18:56.546Z",
+  "last_updated": "2026-12-22T18:37:06.804Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "7abea5f8102bfff4fb548198c7257319135166fb1368ae9e153eaa7b966f6e87",
-      "verified_at": "2026-12-21T13:58:29.125Z",
+      "content_hash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
+      "verified_at": "2026-12-22T18:37:06.804Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:58:29.125Z"
+      "last_updated": "2026-12-22T18:37:06.804Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "4623df27dfe16582c8f0b99619abb81254ae0657e522ea1a0df2384c8f8c0013",
-      "verified_at": "2026-12-21T00:28:13.938Z",
+      "content_hash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
+      "verified_at": "2026-12-22T18:36:58.488Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T00:28:13.938Z"
+      "last_updated": "2026-12-22T18:36:58.488Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -17661,14 +17661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-d1-2b",
-      "content_hash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
-      "verified_at": "2026-12-16T21:00:58.334Z",
+      "content_hash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
+      "verified_at": "2026-12-22T18:36:55.807Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:00:58.334Z"
+      "last_updated": "2026-12-22T18:36:55.807Z"
     },
     "sensenova/SenseNova-Loop-9B-Preview": {
       "repository": "sensenova/SenseNova-Loop-9B-Preview",

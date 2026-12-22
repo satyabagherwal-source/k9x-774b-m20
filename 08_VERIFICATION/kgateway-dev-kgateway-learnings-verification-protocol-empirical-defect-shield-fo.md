@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T13:58:42.867Z",
+  "timestamp": "2026-12-22T18:37:16.942Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T13:58:42.867Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:37:16.942Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `181610b3`  
+> **Source Version**: `fcc01cd4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:58:26.911Z  
+> **Timestamp**: 2026-12-22T18:37:04.749Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:58:26.769Z  
+> **Harvest Timestamp**: 2026-12-22T18:37:04.743Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5782 stars
+- **Stars / Engagement**: 5784 stars
 
 ---
 
@@ -1181,11 +1181,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15297** (2026-12-21): **[2.4] Bump x/net to fix CVEs**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  Bump `golang.org/x/net` to v0.65.0 in the root, tools, and extproc test modules for CVE-2026-97044 and CVE-2026-97047.  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  /kind bump  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note None ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
+- **Issue #15332** (2026-12-22): **test: pull Istio e2e test images from Docker Hub (#15289)**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  Backport [#15289](https://github.com/kgateway-dev/kgateway/pull/15289)  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  /kind cleanup  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note None ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
-- **Issue #15296** (2026-12-21): **[2.5] Bump x/net to fix CVEs**
-  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  Bump `golang.org/x/net` to v0.65.0 in the root and tools modules for CVE-2026-97044 and CVE-2026-97047.  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  /kind bump  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note None ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
+- **Issue #15331** (2026-12-22): **[2.5] backendconfigpolicy: add per-host and per-request SNI to tls (#15285)**
+  *Symptoms*: # Description  Backport of #15285 to v2.5.x.  **Motivation:** A `priorityGroups` Backend merges the hosts of the Static Backends it references into one cluster, so it gets one TLS config from the BackendConfigPolicy that targets it. `tls.sni` is a single value, so when the hosts of different groups (or of one group) need different SNI values, one value is wrong for some of them: their handshakes and health checks fail the certificate check, they are marked unhealthy, and failover has nowhere to go.  **What changed:** three fields on BackendConfigPolicy `tls`, translated as directly as possible to the Envoy fields:  - `autoHostSni` → `UpstreamTlsContext.auto_host_sni`: each host is sent its own hostname as the SNI. Static Backend hosts already carry their hostname on the endpoint, so each host of a priority-groups cluster, and each health check of that host, is sent its own name (Envoy passes the host to health-check connections too). Hosts without a hostname, such as Service endpoints, fall back to `sni`. - `autoSni: {header}` → the cluster's `upstream_http_protocol_options.auto_sni` / `override_auto_sni_header`: the SNI comes from the request's host, or the named header. HTTP only; it is applied with the policy's TLS, so not when a BackendTLSPolicy wins for TLS. - `autoSniSanValidation` → `UpstreamTlsContext.auto_sni_san_validation`: checks the certificate against the SNI actually sent. Only `true` is accepted; CEL rejects it with `verifySubjectAltNames` or `insecureSkipVeri
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1202,361 +1202,1442 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `181610b3` (2026-12-21)
-**Commit Message**: Bump x/net to fix CVEs (#15295)
+### Incident Patch 1: `f6b88a0f` (2026-12-21)
+**Commit Message**: feat(oauth2): expose remote JWKS cache, async fetch, retry and timeout on OAuth2 JWT config (#15017)
 
-Signed-off-by: Alexander Liu <[REDACTED_EMAIL]>
+Signed-off-by: Mo Khan <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +9/-8)
+**File**: `api/tests/testdata/gatewayextension.yaml` (modified, +142/-0)
 ```diff
-@@ -50,7 +50,7 @@ require (
- 	go.uber.org/mock v0.6.0
- 	go.uber.org/zap v1.28.0
- 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba
--	golang.org/x/sync v0.24.0
-+	golang.org/x/sync v0.25.0
- 	golang.org/x/time v0.16.0
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
- 	google.golang.org/grpc v1.85.0
-@@ -210,14 +210,15 @@ require (
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
--	golang.org/x/crypto v0.58.0 // indirect
--	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/crypto v0.61.0 // indirect
-+	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/oauth2 v0.37.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/term v0.47.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
--	golang.org/x/tools v0.52.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
- 	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+@@ -226,3 +226,145 @@ spec:
+         name: ext-proc
+         port: 80
+     messageTimeout: 2h
++---
++# GatewayExtension: oauth2 jwt accepts remote JWKS fetch options
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-remote-jwks-options-valid
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      cacheDuration: 30m
++      timeout: 10s
++      asyncFetch:
++        fastListener: true
++        failedRefetchDuration: 5s
++      retryPolicy:
++        numRetries: 3
++        backOff:
++          baseInterval: 500ms
++          maxInterval: 5s
++      idToken: {}
++---
++# GatewayExtension: oauth2 jwt rejects an invalid cacheDuration
++_err: invalid duration value
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-cache-duration-invalid
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      cacheDuration: 10x
++      idToken: {}
++---
++# GatewayExtension: oauth2 jwt rejects a subsecond cacheDuration, which Envoy truncates to zero
++_err: cacheDuration must be at least 1s.
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-cache-duration-subsecond
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      cacheDuration: 500ms
++      idToken: {}
++---
++# GatewayExtension: oauth2 jwt accepts the minimum cacheDuration
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-cache-duration-minimum
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      cacheDuration: 1s
++      idToken: {}
++---
++# GatewayExtension: oauth2 jwt rejects a zero timeout
++_err: timeout must be at least 1ms.
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-timeout-zero
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      timeout: 0s
++      idToken: {}
++---
++# GatewayExtension: oauth2 jwt rejects a retry maxInterval below baseInterval
++_err: maxInterval must be greater than or equal to baseInterval
++apiVersion: gateway.kgateway.dev/v1alpha1
++kind: GatewayExtension
++metadata:
++  name: oauth2-jwt-retry-backoff-invalid
++spec:
++  oauth2:
++    backendRef:
++      name: oauth-provider
++      port: 443
++    tokenEndpoint: https://auth.example.com/token
++    authorizationEndpoint: https://auth.example.com/auth
++    credentials:
++      clientID: client-id
++      clientSecretRef:
++        name: oauth-client-secret
++    jwt:
++      jwksURI: https://auth.example.com/.well-known/jwks.json
++      retryPolicy:
++        backOff:
++          baseInterval: 5s
++          maxInterval: 1s
++      idToken: {}
 ```
 
-**File**: `go.sum` (modified, +18/-16)
+**File**: `api/v1alpha1/kgateway/oauth2.go` (modified, +33/-0)
 ```diff
-@@ -828,8 +828,10 @@ golang.org/x/crypto v0.13.0/go.mod h1:y6Z2r+Rw4iayiXXAIxJIDAJ1zMW4yaTpebo8fPOliY
- golang.org/x/crypto v0.19.0/go.mod h1:Iy9bg/ha4yyC70EfRS8jz+B6ybOBKMaSxLj6P6oBDfU=
- golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v8=
- golang.org/x/crypto v0.31.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-+golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
-+golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
-+golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
- golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20190306152737-a1d7652674e8/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
- golang.org/x/exp v0.0.0-20190510132918-efd6b22b2522/go.mod h1:ZjyILWgesfNpC6sMxTJOJm9Kp84zZh5NQWvqDGG3Qr8=
-@@ -867,8 +869,8 @@ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
- golang.org/x/mod v0.12.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
- golang.org/x/mod v0.15.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
- golang.org/x/mod v0.17.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
--golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
--golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -903,8 +905,8 @@ golang.org/x/net v0.15.0/go.mod h1:idbUs1IY1+zTqbi8yxTbhexhEEk5ur9LInksu6HrEpk=
- golang.org/x/net v0.21.0/go.mod h1:bIjVDfnllIU7BJ2DNgfnXvpSvtn8VRwhlsaeUTyUS44=
- golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
- golang.org/x/net v0.33.0/go.mod h1:HXLR5J+9DxmrqMwG9qjGCxZ+zKXxBru04zlTvWlWuN4=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
- golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
- golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
-@@ -927,8 +929,8 @@ golang.org/x/sync v0.3.0/go.mod h1:FU7BRWz2tNW+3quACPkgCx/L+uEAv1htQ0V83Z9Rj+Y=
- golang.org/x/sync v0.6.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
- golang.org/x/sync v0.7.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
- golang.org/x/sync v0.10.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180606202747-9527bec2660b/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20180823144017-11551d06cbcc/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
-@@ -977,8 +979,8 @@ golang.org/x/sys v0.12.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.17.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
- golang.org/x/sys v0.20.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
- golang.org/x/sys v0.28.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQ
+@@ -2,6 +2,7 @@ package kgateway
+ 
+ import (
+ 	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+ 
+ 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/shared"
+@@ -212,6 +213,38 @@ type OAuth2JWTConfig struct {
+ 	// +optional
+ 	JWKSBackendRef *gwv1.BackendObjectReference `json:"jwksBackendRef,omitempty"`
+ 
++	// CacheDuration specifies the duration after which the cached JWKS expires.
++	// It applies to the JWKS shared by the access and ID token.
++	// If unspecified, Envoy's default cache duration of 10 minutes is used.
++	// Envoy truncates the value to whole seconds, so it must be at least 1s.
++	// +optional
++	// +kubebuilder:validation:Type=string
++	// +kubebuilder:validation:MaxLength=32
++	// +kubebuilder:validation:XValidation:rule="matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')",message="invalid duration value"
++	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1s')",message="cacheDuration must be at least 1s."
++	CacheDuration *metav1.Duration `json:"cacheDuration,omitempty"`
++
++	// AsyncFetch configures fetching the JWKS asynchronously and caching it on a timer,
++	// instead of fetching it on demand during request handling.
++	// When unset, each Envoy worker thread fetches and caches its own copy of the JWKS on demand,
++	// and requests wait for that fetch whenever the worker's cached copy has expired.
++	// +optional
++	AsyncFetch *JWKSAsyncFetch `json:"asyncFetch,omitempty"`
++
++	// RetryPolicy configures how the JWKS fetch is retried (with exponential backoff)
++	// when the remote JWKS server is unavailable.
++	// If unset, a failed fetch is not retried.
++	// +optional
++	RetryPolicy *JWKSRetryPolicy `json:"retryPolicy,omitempty"`
++
++	// Timeout for fetching the remote JWKS. If not specified, defaults to 5s.
++	// +optional
++	// +kubebuilder:validation:Type=string
++	// +kubebuilder:validation:MaxLength=32
++	// +kubebuilder:validation:XValidation:rule="matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')",message="invalid duration value"
++	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1ms')",message="timeout must be at least 1ms."
++	Timeout *metav1.Duration `json:"timeout,omitempty"`
++
+ 	// AccessToken specifies how to process the retrieved access token.
+ 	// This requires the access token cookie to be enabled. Requests missing the token will be rejected.
+ 	// The token will be verified against the provided JWKS.
 ```
 
-**File**: `hack/utils/oss_compliance/osa_provided.md` (modified, +1/-1)
+**File**: `api/v1alpha1/kgateway/zz_generated.deepcopy.go` (modified, +20/-0)
 ```diff
-@@ -43,7 +43,7 @@ Name|Version|License
- [go.uber.org/mock](https://go.uber.org/mock)|v0.6.0|Apache License 2.0
- [go.uber.org/zap](https://go.uber.org/zap)|v1.28.0|MIT License
- [x/exp](https://golang.org/x/exp)|v0.0.0-20260908205506-85c1c2202aba|BSD 3-clause "New" or "Revised" License
--[x/sync](https://golang.org/x/sync)|v0.24.0|BSD 3-clause "New" or "Revised" License
-+[x/sync](https://golang.org/x/sync)|v0.25.0|BSD 3-clause "New" or "Revised" License
- [x/time](https://golang.org/x/time)|v0.16.0|BSD 3-clause "New" or "Revised" License
- [googleapis/rpc](https://google.golang.org/genproto/googleapis/rpc)|v0.0.0-20260928230214-8a89bd6388cc|Apache License 2.0
- [google.golang.org/grpc](https://google.golang.org/grpc)|v1.85.0|Apache License 2.0
+@@ -4411,6 +4411,26 @@ func (in *OAuth2JWTConfig) DeepCopyInto(out *OAuth2JWTConfig) {
+ 		*out = new(apisv1.BackendObjectReference)
+ 		(*in).DeepCopyInto(*out)
+ 	}
++	if in.CacheDuration != nil {
++		in, out := &in.CacheDuration, &out.CacheDuration
++		*out = new(v1.Duration)
++		**out = **in
++	}
++	if in.AsyncFetch != nil {
++		in, out := &in.AsyncFetch, &out.AsyncFetch
++		*out = new(JWKSAsyncFetch)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.RetryPolicy != nil {
++		in, out := &in.RetryPolicy, &out.RetryPolicy
++		*out = new(JWKSRetryPolicy)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.Timeout != nil {
++		in, out := &in.Timeout, &out.Timeout
++		*out = new(v1.Duration)
++		**out = **in
++	}
+ 	if in.AccessToken != nil {
+ 		in, out := &in.AccessToken, &out.AccessToken
+ 		*out = new(OAuth2JWTProcessingConfig)
 ```
 
-**File**: `tools/go.mod` (modified, +9/-8)
+**File**: `install/helm/kgateway-crds/templates/gateway.kgateway.dev_gatewayextensions.yaml` (modified, +101/-0)
 ```diff
-@@ -492,17 +492,18 @@ require (
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	go.yaml.in/yaml/v4 v4.0.0-rc.6 // indirect
- 	gocloud.dev v0.45.0 // indirect
--	golang.org/x/crypto v0.58.0 // indirect
-+	golang.org/x/crypto v0.61.0 // indirect
-+	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
- 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
--	golang.org/x/mod v0.41.0 // indirect
--	golang.org/x/net v0.62.0 // indirect
-+	golang.org/x/mod v0.43.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/oauth2 v0.36.0 // indirect
--	golang.org/x/sync v0.24.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/term v0.47.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.15.0 // indirect
--	golang.org/x/tools v0.51.0 // indirect
-+	golang.org/x/tools v0.53.0 // indirect
- 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
- 	google.golang.org/api v0.293.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
+@@ -1726,6 +1726,46 @@ spec:
+                             minItems: 1
+                             type: array
+                         type: object
++                      asyncFetch:
++                        description: |-
++                          AsyncFetch configures fetching the JWKS asynchronously and caching it on a timer,
++                          instead of fetching it on demand during request handling.
++                          When unset, each Envoy worker thread fetches and caches its own copy of the JWKS on demand,
++                          and requests wait for that fetch whenever the worker's cached copy has expired.
++                        properties:
++                          failedRefetchDuration:
++                            description: |-
++                              FailedRefetchDuration is how long to wait before retrying the fetch after a failure.
++                              If unspecified, Envoy default of 1 second is used.
++                            maxLength: 32
++                            type: string
++                            x-kubernetes-validations:
++                            - message: invalid duration value
++                              rule: matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')
++                            - message: failedRefetchDuration must be at least 1ms.
++                              rule: duration(self) >= duration('1ms')
++                          fastListener:
++                            description: |-
++                              FastListener controls when the listener is considered ready relative to the
++                              initial JWKS fetch.
++                              If false or unset, the listener waits for the first JWKS fetch to complete before
++                              it starts serving traffic, so requests are never validated against an empty key set.
++                              If true, the listener starts immediately and the first fetch happens in the background.
++                            type: boolean
++                        type: object
++                      cacheDuration:
++                        description: |-
++                          CacheDuration specifies the duration after which the cached JWKS expires.
++                          It applies to the JWKS shared by the access and ID token.
++                          If unspecified, Envoy's default cache duration of 10 minutes is used.
++                          Envoy truncates the value to whole seconds, so it must be at least 1s.
++                        maxLength: 32
++                        type: string
++                        x-kubernetes-validations:
++                        - message: invalid duration value
++                          rule: matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')
++                        - message: cacheDuration must be at least 1s.
++                          rule: duration(self) >= duration('1s')
+                       idToken:
+                         description: |-
+                           IDToken specifies how to process the retrieved ID token.
+@@ -1853,6 +1893,67 @@ spec:
+                           Refer to https://datatracker.ietf.org/doc/html/rfc7517#section-5 for more details.
+                         pattern: ^https://([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)*[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(:[0-9]{1,5})?(/[a-zA-Z0-9\-._~!$&'()*+,;=:@%]*)*/?(\?[a-zA-Z0-9\-._~!$&'()*+,;=:@%/?]*)?$
+                         type: string
++                      retryPolicy:
++                        description: |-
++                          RetryPolicy configures how the JWKS fetch is retried (with exponential backoff)
++                          when the remote JWKS server is unavailable.
++                          If unset, a failed fetch is not retried.
++                        properties:
++                          backOff:
++                            description: |-
++                              BackOff configures the exponential backoff strategy between retries.
++                              If unset, the default base interval is 1000ms and the default maximum interval is
++                              10 times the base interval.
++                            properties:
++                              baseInterval:
++                                description: |-
++                                  BaseInterval is the base interval for the exponential backoff computation.
++                                  It must be greater than zero and less than or equal to MaxInterval.
++                                maxLength: 32
++                                type: string
++                                x-kubernetes-validations:
++                                - message: invalid duration value
++                                  rule: matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')
++                                - message: baseInterval must be at least 1ms.
++                                  rul
 ```
 
-**File**: `tools/go.sum` (modified, +18/-16)
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/jwt.go` (modified, +39/-24)
 ```diff
-@@ -1346,8 +1346,10 @@ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5y
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
- golang.org/x/crypto v0.0.0-20220722155217-630584e8d5aa/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
- golang.org/x/crypto v0.17.0/go.mod h1:gCAAfMLgwOJRpTjQ2zCCt2OcSfYMTeZVSRtQlPC7Nq4=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-+golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
-+golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
-+golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
- golang.org/x/exp/typeparams v0.0.0-20220428152302-39d4317da171/go.mod h1:AbB0pIl9nAr9wVwH+Z2ZpaocVmF5I4GyWCDIsVjR0bk=
-@@ -1363,8 +1365,8 @@ golang.org/x/mod v0.4.2/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
- golang.org/x/mod v0.6.0-dev.0.20220106191415-9b9b3d81d5e3/go.mod h1:3p9vT2HGsQu2K1YbXdKPJLVgG5VJdoTa1poYQBtP1AY=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
- golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
--golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
--golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
-+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
-+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
- golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
-@@ -1378,8 +1380,8 @@ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qx
- golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
- golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
- golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
--golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
--golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
-+golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
- golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
- golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-@@ -1389,8 +1391,8 @@ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJ
- golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20191026070338-33540a1f6037/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
-@@ -1413,15 +1415,15 @@ golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.15.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
-+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/
+@@ -21,6 +21,7 @@ import (
+ 	"google.golang.org/protobuf/types/known/wrapperspb"
+ 	"istio.io/istio/pkg/kube/krt"
+ 	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/utils/ptr"
+ 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+@@ -324,34 +325,48 @@ func translateJwks(
+ 			return fmt.Errorf("remote jwks: unresolved backend ref: %w", err)
+ 		}
+ 
+-		timeout := &durationpb.Duration{Seconds: remoteJWKSTimeoutSecs}
+-		if remote.Timeout != nil {
+-			timeout = durationpb.New(remote.Timeout.Duration)
+-		}
++		out.JwksSourceSpecifier = translateRemoteJwks(
++			remote.URL, backend.ClusterName(),
++			remote.Timeout, remote.CacheDuration, remote.AsyncFetch, remote.RetryPolicy,
++		)
++	}
++	return nil
++}
+ 
+-		jwksOut := &jwtauthnv3.JwtProvider_RemoteJwks{
+-			RemoteJwks: &jwtauthnv3.RemoteJwks{
+-				HttpUri: &envoycorev3.HttpUri{
+-					Timeout: timeout,
+-					Uri:     remote.URL,
+-					HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
+-						Cluster: backend.ClusterName(),
+-					},
++// translateRemoteJwks builds the Envoy remote JWKS source shared by JWT providers and OAuth2 JWT parsing.
++// Unset options keep the defaults: a 5s fetch timeout and Envoy's defaults for everything else.
++func translateRemoteJwks(
++	uri, cluster string,
++	timeout, cacheDuration *metav1.Duration,
++	asyncFetch *kgateway.JWKSAsyncFetch,
++	retryPolicy *kgateway.JWKSRetryPolicy,
++) *jwtauthnv3.JwtProvider_RemoteJwks {
++	fetchTimeout := &durationpb.Duration{Seconds: remoteJWKSTimeoutSecs}
++	if timeout != nil {
++		fetchTimeout = durationpb.New(timeout.Duration)
++	}
++
++	out := &jwtauthnv3.JwtProvider_RemoteJwks{
++		RemoteJwks: &jwtauthnv3.RemoteJwks{
++			HttpUri: &envoycorev3.HttpUri{
++				Timeout: fetchTimeout,
++				Uri:     uri,
++				HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
++					Cluster: cluster,
+ 				},
+ 			},
+-		}
+-		if remote.CacheDuration != nil {
+-			jwksOut.RemoteJwks.CacheDuration = durationpb.New(remote.CacheDuration.Duration)
+-		}
+-		if remote.AsyncFetch != nil {
+-			jwksOut.RemoteJwks.AsyncFetch = translateJwksAsyncFetch(remote.AsyncFetch)
+-		}
+-		if remote.RetryPolicy != nil {
+-			jwksOut.RemoteJwks.RetryPolicy = translateJwksRetryPolicy(remote.RetryPolicy)
+-		}
+-		out.JwksSourceSpecifier = jwksOut
++		},
+ 	}
+-	return nil
++	if cacheDuration != nil {
++		out.RemoteJwks.CacheDuration = durationpb.New(cacheDuration.Duration)
++	}
++	if asyncFetch != nil {
++		out.RemoteJwks.AsyncFetch = translateJwksAsyncFetch(asyncFetch)
++	}
++	if retryPolicy != nil {
++		out.RemoteJwks.RetryPolicy = translateJwksRetryPolicy(retryPolicy)
++	}
++	return out
+ }
+ 
+ func translateJwksAsyncFetch(in *kgateway.JWKSAsyncFetch) *jwtauthnv3.JwksAsyncFetch {
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oauth2.go` (modified, +4/-11)
+```diff
+@@ -445,17 +445,10 @@ func buildOAuth2JWTConfig(
+ 	providers := map[string]*envoyjwtauthnv3.JwtProvider{}
+ 	var requirements []*envoyjwtauthnv3.JwtRequirement
+ 
+-	jwksSource := &envoyjwtauthnv3.JwtProvider_RemoteJwks{
+-		RemoteJwks: &envoyjwtauthnv3.RemoteJwks{
+-			HttpUri: &envoycorev3.HttpUri{
+-				Timeout: &durationpb.Duration{Seconds: remoteJWKSTimeoutSecs},
+-				Uri:     jwksURI,
+-				HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
+-					Cluster: jwksBackend.ClusterName(),
+-				},
+-			},
+-		},
+-	}
++	jwksSource := translateRemoteJwks(
++		jwksURI, jwksBackend.ClusterName(),
++		jwt.Timeout, jwt.CacheDuration, jwt.AsyncFetch, jwt.RetryPolicy,
++	)
+ 	if jwt.AccessToken != nil {
+ 		claimsToHeaders := translateJWTClaimsToHeaders(jwt.AccessToken.ClaimsToHeaders)
+ 		providers[oauthJWTAccessTokenProvider] = &envoyjwtauthnv3.JwtProvider{
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/oauth2_test.go` (modified, +61/-0)
+```diff
+@@ -3,11 +3,13 @@ package trafficpolicy
+ import (
+ 	"fmt"
+ 	"testing"
++	"time"
+ 
+ 	envoyroutev3 "github.com/envoyproxy/go-control-plane/envoy/config/route/v3"
+ 	envoyoauth2v3 "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/http/oauth2/v3"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 
+ 	kgwv1a1 "github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/filters"
+@@ -68,6 +70,65 @@ func TestBuildOAuth2JWTConfig(t *testing.T) {
+ 		assert.Equal(t, jwksBackend.ClusterName(), cluster)
+ 		assert.NotEqual(t, primaryBackend.ClusterName(), cluster)
+ 	})
++
++	t.Run("leaves remote JWKS fetch options at their defaults when unset", func(t *testing.T) {
++		ext := &ir.GatewayExtension{
++			OAuth2: &kgwv1a1.OAuth2Provider{
++				JWT: &kgwv1a1.OAuth2JWTConfig{
++					AccessToken: &kgwv1a1.OAuth2JWTProcessingConfig{},
++				},
++			},
++		}
++
++		jwtCfg, err := buildOAuth2JWTConfig(ext, "https://example.com/jwks.json", cookieNames, makeBackend("jwks-backend"))
++
++		require.NoError(t, err)
++		remote := jwtCfg.Providers[oauthJWTAccessTokenProvider].GetRemoteJwks()
++		require.NotNil(t, remote)
++		assert.Equal(t, 5*time.Second, remote.GetHttpUri().GetTimeout().AsDuration(), "fetch timeout should default to 5s")
++		assert.Nil(t, remote.GetCacheDuration(), "cache duration should be left to Envoy's default")
++		assert.Nil(t, remote.GetAsyncFetch(), "async fetch should be off by default")
++		assert.Nil(t, remote.GetRetryPolicy(), "retry policy should be off by default")
++	})
++
++	t.Run("applies remote JWKS fetch options to access and ID token providers", func(t *testing.T) {
++		ext := &ir.GatewayExtension{
++			OAuth2: &kgwv1a1.OAuth2Provider{
++				JWT: &kgwv1a1.OAuth2JWTConfig{
++					CacheDuration: &metav1.Duration{Duration: 30 * time.Minute},
++					Timeout:       &metav1.Duration{Duration: 10 * time.Second},
++					AsyncFetch: &kgwv1a1.JWKSAsyncFetch{
++						FastListener:          new(true),
++						FailedRefetchDuration: &metav1.Duration{Duration: 5 * time.Second},
++					},
++					RetryPolicy: &kgwv1a1.JWKSRetryPolicy{
++						NumRetries: new(int32(3)),
++						BackOff: &kgwv1a1.JWKSRetryBackOff{
++							BaseInterval: metav1.Duration{Duration: 500 * time.Millisecond},
++							MaxInterval:  &metav1.Duration{Duration: 5 * time.Second},
++						},
++					},
++					AccessToken: &kgwv1a1.OAuth2JWTProcessingConfig{},
++					IDToken:     &kgwv1a1.OAuth2JWTProcessingConfig{},
++				},
++			},
++		}
++
++		jwtCfg, err := buildOAuth2JWTConfig(ext, "https://example.com/jwks.json", cookieNames, makeBackend("jwks-backend"))
++
++		require.NoError(t, err)
++		for _, name := range []string{oauthJWTAccessTokenProvider, oauthJWTIDTokenProvider} {
++			remote := jwtCfg.Providers[name].GetRemoteJwks()
++			require.NotNil(t, remote, "provider %s should use remote JWKS", name)
++			assert.Equal(t, 10*time.Second, remote.GetHttpUri().GetTimeout().AsDuration(), name)
++			assert.Equal(t, 30*time.Minute, remote.GetCacheDuration().AsDuration(), name)
++			assert.True(t, remote.GetAsyncFetch().GetFastListener(), name)
++			assert.Equal(t, 5*time.Second, remote.GetAsyncFetch().GetFailedRefetchDuration().AsDuration(), name)
++			assert.Equal(t, uint32(3), remote.GetRetryPolicy().GetNumRetries().GetValue(), name)
++			assert.Equal(t, 500*time.Millisecond, remote.GetRetryPolicy().GetRetryBackOff().GetBaseInterval().AsDuration(), name)
++			assert.Equal(t, 5*time.Second, remote.GetRetryPolicy().GetRetryBackOff().GetMaxInterval().AsDuration(), name)
++		}
++	})
+ }
+ 
+ func TestRedirectPath(t *testing.T) {
+```
+
+**File**: `pkg/kgateway/translator/gateway/gateway_translator_test.go` (modified, +11/-0)
+```diff
+@@ -4336,6 +4336,17 @@ func TestBasic(t *testing.T) {
+ 			},
+ 		})
+ 	})
++
++	t.Run("OAuth2 policy with remote JWKS fetch options", func(t *testing.T) {
++		test(t, translatorTestCase{
++			inputFiles: []string{"traffic-policy/oauth2-jwks-remote-options.yaml"},
++			outputFile: "traffic-policy/oauth2-jwks-remote-options.yaml",
++			gwNN: types.NamespacedName{
++				Namespace: "default",
++				Name:      "test",
++			},
++		})
++	})
+ }
+ 
+ // setupStructuralSchemas returns the structural schemas for kgateway's CRDs plus the
 ```
 
 ---
 
-### Incident Patch 2: `61d6ba2f` (2026-12-21)
-**Commit Message**: test: run the TCPRoute e2e suite on pre-1.6 experimental Gateway API (#15272)
+### Incident Patch 2: `712b2d69` (2026-12-21)
+**Commit Message**: Various fixes (#15306)
+
+Signed-off-by: Andy Fong <[REDACTED_EMAIL]>
+
+**File**: `design/14789-http-connect-tunnels.md` (modified, +6/-4)
+```diff
+@@ -132,8 +132,10 @@ BackendConfigPolicy's hook:
+    active health checks.
+ 4. Rewrites the destination cluster to `STATIC` with one pipe endpoint,
+    `@tunnel_<hash>`, whose `hostname` is the destination host, for
+-   `autoHostRewrite`. The hash is FNV-64a of the cluster name, which keeps the
+-   socket path within its 108-byte limit.
++   `autoHostRewrite`. The hash is SHA-256 of the cluster name, which keeps the
++   socket path within its 108-byte limit. It is collision resistant because
++   every namespace's tunnels share a proxy's sockets and users choose Backend
++   names.
+ 5. Returns a listener on that socket, named `tunnel_<cluster name>` so
+    its stats and secrets identify the backend, whose TCP proxy has a
+    `tunneling_config` with the destination `host:port` and points at the proxy
+@@ -157,12 +159,12 @@ load_assignment:
+   - lb_endpoints:
+     - endpoint:
+         hostname: api.example.com
+-        address: {pipe: {path: "@tunnel_4f73a2c1d09e8b65"}}
++        address: {pipe: {path: "@tunnel_ad054a114f011a05c5fd6f40e2b5358aee0d81a146b68fa70b987590f2a96edb"}}
+ ---
+ # Generated listener
+ name: tunnel_backend_default_api_0
+ stat_prefix: tunnel_backend_default_api_0
+-address: {pipe: {path: "@tunnel_4f73a2c1d09e8b65"}}
++address: {pipe: {path: "@tunnel_ad054a114f011a05c5fd6f40e2b5358aee0d81a146b68fa70b987590f2a96edb"}}
+ filter_chains:
+ - filters:
+   - name: envoy.filters.network.tcp_proxy
+```
+
+**File**: `internal/envoy_modules/filters/rustformation/src/lib.rs` (modified, +46/-0)
+```diff
+@@ -554,6 +554,29 @@ impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for Filter {
+         abi::envoy_dynamic_module_type_on_http_filter_request_body_status::StopIterationAndBuffer
+     }
+ 
++    fn on_request_trailers(
++        &self,
++        envoy_filter: &mut EHF,
++    ) -> abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status {
++        self.set_per_route_config(envoy_filter);
++        self.populate_request_headers_map(envoy_filter.get_request_headers());
++        let Some(transform) = self.get_request_transform() else {
++            return abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue;
++        };
++        if transform.is_empty() || self.skip_buffering(transform) {
++            return abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue;
++        }
++
++        // Trailers end the stream without an end-of-stream DATA callback. Apply
++        // the pending transform to the headers and complete buffered body here.
++        if self.transform_request(envoy_filter, ProcessFlags::HEADER | ProcessFlags::BODY) {
++            return abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue;
++        }
++
++        // A critical transformation error has already sent a local reply.
++        abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::StopIteration
++    }
++
+     fn on_response_headers(
+         &self,
+         envoy_filter: &mut EHF,
+@@ -640,6 +663,29 @@ impl<EHF: EnvoyHttpFilter> HttpFilter<EHF> for Filter {
+         // so return StopIteration here
+         abi::envoy_dynamic_module_type_on_http_filter_response_body_status::StopIterationAndBuffer
+     }
++
++    fn on_response_trailers(
++        &self,
++        envoy_filter: &mut EHF,
++    ) -> abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status {
++        self.set_per_route_config(envoy_filter);
++        self.populate_request_headers_map(envoy_filter.get_request_headers());
++        let Some(transform) = self.get_response_transform() else {
++            return abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::Continue;
++        };
++        if transform.is_empty() || self.skip_buffering(transform) {
++            return abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::Continue;
++        }
++
++        // Trailers end the stream without an end-of-stream DATA callback. Apply
++        // the pending transform to the headers and complete buffered body here.
++        if self.transform_response(envoy_filter, ProcessFlags::HEADER | ProcessFlags::BODY) {
++            return abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::Continue;
++        }
++
++        // A critical transformation error has already sent a local reply.
++        abi::envoy_dynamic_module_type_on_http_filter_response_trailers_status::StopIteration
++    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `internal/envoy_modules/filters/rustformation/src/tests.rs` (modified, +345/-0)
+```diff
+@@ -72,6 +72,351 @@ fn local_reply_can_reenter_response_headers() {
+     );
+ }
+ 
++#[test]
++fn test_request_transformation_at_trailers() {
++    for with_body in [false, true] {
++        let mut envoy_filter = MockEnvoyHttpFilter::default();
++        let transform = if with_body {
++            serde_json::json!({
++                "remove": ["x-sensitive"],
++                "body": {"parseAs": "AsJson"},
++                "set": [{"name": "x-model", "value": "{{ model }}"}]
++            })
++        } else {
++            serde_json::json!({"remove": ["x-sensitive"]})
++        };
++        let config = serde_json::json!({"request": transform});
++        let filter_conf = FilterConfig::new(&config.to_string()).unwrap();
++        let filter = filter_conf.new_http_filter(&mut envoy_filter);
++        envoy_filter
++            .expect_get_most_specific_route_config()
++            .returning(|| None);
++        envoy_filter
++            .expect_get_request_headers()
++            .returning(Vec::new);
++
++        assert_eq!(
++            filter.on_request_headers(&mut envoy_filter, false),
++            abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::StopIteration
++        );
++        if with_body {
++            // All DATA frames precede trailers and therefore lack END_STREAM.
++            for _ in 0..2 {
++                assert_eq!(
++                    filter.on_request_body(&mut envoy_filter, false),
++                    abi::envoy_dynamic_module_type_on_http_filter_request_body_status::StopIterationAndBuffer
++                );
++            }
++            let mut body = br#"{"model":"gpt-4"}"#.to_vec();
++            // Trailers carry no DATA frame, so Envoy reports no received body.
++            envoy_filter
++                .expect_received_buffered_request_body()
++                .return_const(false);
++            envoy_filter
++                .expect_get_received_request_body()
++                .returning(|| None);
++            envoy_filter
++                .expect_get_buffered_request_body()
++                .returning(move || {
++                    // SAFETY: the mock owns this allocation throughout each synchronous
++                    // transformation; no buffer outlives the callback or mutates it.
++                    Some(unsafe { vec![EnvoyMutBuffer::new(body.as_mut_slice())] })
++                });
++            envoy_filter
++                .expect_set_request_header()
++                .with(predicate::eq("x-model"), predicate::eq(b"gpt-4".as_slice()))
++                .times(1)
++                .return_const(true);
++        }
++        // Register mutations only after headers and DATA: they must happen at trailers.
++        envoy_filter
++            .expect_remove_request_header()
++            .with(predicate::eq("x-sensitive"))
++            .times(1)
++            .return_const(true);
++        assert_eq!(
++            filter.on_request_trailers(&mut envoy_filter),
++            abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue
++        );
++    }
++}
++
++#[test]
++fn test_request_trailers_skip_already_processed_or_absent_transform() {
++    for transform in [
++        serde_json::Value::Null,
++        serde_json::json!({}),
++        serde_json::json!({
++            "body": {"parseAs": "None"},
++            "add": [{"name": "x-once", "value": "once"}]
++        }),
++    ] {
++        let mut envoy_filter = MockEnvoyHttpFilter::default();
++        let skip_buffering = transform.get("body").is_some();
++        let config = serde_json::json!({"request": transform});
++        let filter_conf = FilterConfig::new(&config.to_string()).unwrap();
++        let filter = filter_conf.new_http_filter(&mut envoy_filter);
++        envoy_filter
++            .expect_get_most_specific_route_config()
++            .returning(|| None);
++        envoy_filter
++            .expect_get_request_headers()
++            .returning(Vec::new);
++
++        if skip_buffering {
++            envoy_filter
++                .expect_add_request_header()
++                .with(predicate::eq("x-once"), predicate::eq(b"once".as_slice()))
++                .times(1)
++                .return_const(true);
++        }
++        assert_eq!(
++            filter.on_request_headers(&mut envoy_filter, false),
++            abi::envoy_dynamic_module_type_on_http_filter_request_headers_status::Continue
++        );
++        assert_eq!(
++            filter.on_request_body(&mut envoy_filter, false),
++            abi::envoy_dynamic_module_type_on_http_filter_request_body_status::Continue
++        );
++        assert_eq!(
++            filter.on_request_trailers(&mut envoy_filter),
++            abi::envoy_dynamic_module_type_on_http_filter_request_trailers_status::Continue
++        );
++    }
++}
++
++#[test]
++fn test_request_trailers_stop_on_invalid_json() {
++    let mut envoy_filter = MockEnvoyHttpFilter::default();
++    let config = serde_json::json!({
++        "request": {"body": {"parseAs": "AsJson"}, "remove": ["x-sensitive"]}
+
+```
+
+**File**: `internal/envoy_modules/lib/envoy-helpers/src/http.rs` (modified, +15/-5)
+```diff
+@@ -59,13 +59,20 @@ pub fn detect_upgrade_request(headers: &HashMap<String, Vec<String>>) -> bool {
+ /// separated by ';'. For duplicate names the first occurrence wins. Cookie
+ /// values may contain '=' characters; only the first '=' in each segment is
+ /// used as the name/value delimiter.
++///
++/// Only SP and HTAB (HTTP optional whitespace) are trimmed around names and
++/// values. `str::trim()` must not be used here: it also strips Unicode
++/// whitespace such as U+00A0, which would fold a differently named cookie
++/// (e.g. "\u{a0}session") onto the name being looked up and, being first,
++/// shadow the real one.
+ pub fn parse_cookie_string(cookie_str: &str) -> HashMap<String, String> {
++    const OWS: [char; 2] = [' ', '\t'];
+     let mut cookies = HashMap::new();
+     for segment in cookie_str.split(';') {
+-        let pair = segment.trim();
++        let pair = segment.trim_matches(OWS);
+         if let Some(eq_pos) = pair.find('=') {
+-            let name = pair[..eq_pos].trim().to_string();
+-            let value = pair[eq_pos + 1..].trim().to_string();
++            let name = pair[..eq_pos].trim_matches(OWS).to_string();
++            let value = pair[eq_pos + 1..].trim_matches(OWS).to_string();
+             if !name.is_empty() {
+                 cookies.entry(name).or_insert(value);
+             }
+@@ -84,7 +91,10 @@ type CookieMaps = (
+ /// single pass over the headers.
+ ///
+ /// - `need_exact`: build a map with original-case keys for `get_cookie()`.
+-/// - `need_insensitive`: build a map with lowercase keys for `get_cookie_i()`.
++/// - `need_insensitive`: build a map with ASCII-lowercased keys for
++///   `get_cookie_i()`. Only ASCII letters are folded so that a non-ASCII
++///   character (e.g. U+212A KELVIN SIGN, which `to_lowercase()` maps to 'k')
++///   cannot turn one cookie name into another.
+ ///
+ /// When both flags are true the headers are iterated only once. Returns
+ /// `(exact_map, insensitive_map)` where each is `None` if its flag was false.
+@@ -107,7 +117,7 @@ pub fn parse_cookie_maps(
+         for cookie_str in cookie_values {
+             for (name, value) in parse_cookie_string(cookie_str) {
+                 if let Some(ref mut m) = insensitive_m {
+-                    m.entry(name.to_lowercase())
++                    m.entry(name.to_ascii_lowercase())
+                         .or_insert_with(|| value.clone());
+                 }
+                 if let Some(ref mut m) = exact_m {
+```
+
+**File**: `internal/envoy_modules/lib/envoy-helpers/src/http/tests.rs` (modified, +48/-0)
+```diff
+@@ -145,6 +145,40 @@ fn test_parse_cookie_string_whitespace_trimmed() {
+     assert_eq!(cookies.get("user"), Some(&"johndoe".to_string()));
+ }
+ 
++#[test]
++fn test_parse_cookie_string_tab_trimmed() {
++    let cookies = parse_cookie_string("\tsession\t=\tabc123\t;\tuser=johndoe");
++    assert_eq!(cookies.get("session"), Some(&"abc123".to_string()));
++    assert_eq!(cookies.get("user"), Some(&"johndoe".to_string()));
++}
++
++#[test]
++fn test_parse_cookie_string_non_http_whitespace_not_trimmed() {
++    // Only SP and HTAB are whitespace in a Cookie header. A name padded with
++    // anything else str::trim() would strip is a different cookie and must
++    // not shadow the real one.
++    for ws in [
++        '\u{0b}', '\u{0c}', '\u{85}', '\u{a0}', '\u{1680}', '\u{2000}', '\u{2028}', '\u{202f}',
++        '\u{205f}', '\u{3000}',
++    ] {
++        let cookies = parse_cookie_string(&format!(
++            "{ws}tenant=evil; tenant{ws}=evil; tenant=good; other=val{ws}"
++        ));
++        assert_eq!(cookies.get("tenant"), Some(&"good".to_string()), "{ws:?}");
++        assert_eq!(
++            cookies.get(format!("{ws}tenant").as_str()),
++            Some(&"evil".to_string()),
++            "{ws:?}"
++        );
++        assert_eq!(
++            cookies.get(format!("tenant{ws}").as_str()),
++            Some(&"evil".to_string()),
++            "{ws:?}"
++        );
++        assert_eq!(cookies.get("other"), Some(&format!("val{ws}")), "{ws:?}");
++    }
++}
++
+ #[test]
+ fn test_parse_cookies_from_header_map_missing_cookie() {
+     let headers: HashMap<String, Vec<String>> = HashMap::new();
+@@ -191,6 +225,20 @@ fn test_parse_cookies_from_header_map_case_insensitive() {
+     assert_eq!(cookies.get("Session"), None);
+ }
+ 
++#[test]
++fn test_parse_cookies_from_header_map_case_insensitive_ascii_only() {
++    // U+212A KELVIN SIGN lowercases to ASCII 'k' under Unicode case mapping;
++    // it must not make "to\u{212a}en" shadow the "token" cookie.
++    let mut headers: HashMap<String, Vec<String>> = HashMap::new();
++    headers.insert(
++        "cookie".to_string(),
++        vec!["to\u{212a}en=evil; TOKEN=good".to_string()],
++    );
++    let cookies = parse_cookies_from_header_map(&headers, true);
++    assert_eq!(cookies.get("token"), Some(&"good".to_string()));
++    assert_eq!(cookies.get("to\u{212a}en"), Some(&"evil".to_string()));
++}
++
+ #[test]
+ fn test_parse_cookie_maps_both_none_when_neither_needed() {
+     let mut headers: HashMap<String, Vec<String>> = HashMap::new();
+```
+
+**File**: `internal/envoy_modules/lib/transformation/src/jinja.rs` (modified, +132/-16)
+```diff
+@@ -45,14 +45,16 @@ use serde_json::Value as JsonValue;
+ use std::collections::{HashMap, HashSet};
+ use std::env;
+ 
+-// These keys are used in a shared scope in the State where we will also put the parsed json body in.
+-// So, they needs to be as uniq as possible to minimize collision.
+-const STATE_LOOKUP_KEY_BODY: &str = "body.dev.kgateway";
+-const STATE_LOOKUP_KEY_CONTEXT: &str = "context.dev.kgateway";
+-const STATE_LOOKUP_KEY_HEADERS: &str = "headers.dev.kgateway";
+-const STATE_LOOKUP_KEY_REQ_HEADERS: &str = "request_headers.dev.kgateway";
+-const STATE_LOOKUP_KEY_COOKIES: &str = "cookies.dev.kgateway";
+-const STATE_LOOKUP_KEY_COOKIES_I: &str = "cookies_i.dev.kgateway";
++// Internal state shares a scope with top-level JSON body fields. Reserve this
++// suffix and reject matching fields when merging JSON so clients and upstreams
++// cannot replace the state read by template functions.
++const STATE_LOOKUP_KEY_SUFFIX: &str = "jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_BODY: &str = "body.jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_CONTEXT: &str = "context.jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_HEADERS: &str = "headers.jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_REQ_HEADERS: &str = "request_headers.jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_COOKIES: &str = "cookies.jinja.dev.kgateway";
++const STATE_LOOKUP_KEY_COOKIES_I: &str = "cookies_i.jinja.dev.kgateway";
+ 
+ const REQUEST_BODY_TEMPLATE_LOOKUP_KEY: &str = "request_body_0";
+ const RESPONSE_BODY_TEMPLATE_LOOKUP_KEY: &str = "response_body_0";
+@@ -65,22 +67,29 @@ static GLOBALS_LOOKUP: Lazy<HashSet<&'static str>> =
+ // substring can be called with either two or three arguments --
+ // the first argument is the string to be modified, the second is the start position
+ // of the substring, and the optional third argument is the length of the substring.
++// Start and length count Unicode scalar values, not bytes or grapheme clusters.
+ // If the third argument is not provided or invalid, the substring will extend to
+ // the end of the string.
+ fn substring(input: &str, start: usize, len: Option<usize>) -> String {
+     let input_len = input.len();
+-    if start >= input_len {
++    if start >= input_len || len == Some(0) {
+         return String::default();
+     }
+ 
+-    let mut end = input_len;
+-    if let Some(len) = len {
+-        if start + len <= input_len {
+-            end = start + len
+-        }
++    let end = len.map_or(input_len, |len| start.saturating_add(len).min(input_len));
++    // Only the prefix determining the offsets needs to be ASCII. With no
++    // length, the suffix can contain any UTF-8 without changing the start.
++    let prefix_end = if len.is_none() { start } else { end };
++    if input.as_bytes()[..prefix_end].is_ascii() {
++        return input[start..end].to_string();
+     }
+ 
+-    input[start..end].to_string()
++    // Treat the input as potentially multibyte UTF-8, counting characters instead of bytes.
++    input
++        .chars()
++        .skip(start)
++        .take(len.unwrap_or(usize::MAX))
++        .collect()
+ }
+ 
+ fn lookup_header(headers: Option<minijinja::Value>, key: &str) -> String {
+@@ -131,7 +140,8 @@ fn get_cookie(state: &State, name: &str) -> String {
+ }
+ 
+ fn get_cookie_i(state: &State, name: &str) -> String {
+-    let lower_name = name.to_lowercase();
++    // ASCII-only folding, matching the keys built by parse_cookie_maps().
++    let lower_name = name.to_ascii_lowercase();
+     // Pre-parsed map is stored separately with lowercase keys.
+     if let Some(cookies_value) = state.lookup(STATE_LOOKUP_KEY_COOKIES_I) {
+         if let Ok(cookies) = <HashMap<String, String>>::deserialize(cookies_value) {
+@@ -416,6 +426,9 @@ fn add_context_from_json_body(
+     }
+     if let JsonValue::Object(map) = json_body {
+         for (k, v) in map {
++            if k.ends_with(STATE_LOOKUP_KEY_SUFFIX) {
++                continue;
++            }
+             m.insert(k, minijinja::Value::from_serialize(&v));
+         }
+     }
+@@ -868,3 +881,106 @@ pub fn create_env_with_templates(
+     }
+     Ok(env)
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use serde_json::json;
++
++    #[test]
++    fn substring_counts_characters() {
++        for (input, start, len, expected) in [
++            ("abcdef", 1, Some(2), "bc"),
++            ("abcdef", 1, None, "bcdef"),
++            ("é€🦀-hello", 1, None, "€🦀-hello"),
++            ("é€🦀-hello", 1, Some(2), "€🦀"),
++            ("éabc", 2, Some(1), "b"),
++            ("abé€🦀z", 1, Some(2), "bé"),
++            ("abcdefé", 1, Some(2), "bc"),
++            ("abcdefé", 1, None, "bcdefé"),
++            ("é€🦀", 0, None, "é€🦀"),
++            ("é€🦀", 1, Some(0), ""),
++            ("é€🦀", 3, None, ""),
++            ("", 0, None, ""),
++            ("abc", usize::MAX, None, ""),
++            ("abc", 1, Some(usize::MAX), "bc"),
++            ("é€🦀", 1, Some(usize::MAX), "€🦀"),
++            ("e\u{301}x", 1, Some(1), "\u{301}"),
++        ] {
++            assert_eq!(
++                substring(inpu
+```
+
+**File**: `pkg/deployer/deployer.go` (modified, +30/-0)
+```diff
+@@ -172,6 +172,14 @@ func (d *Deployer) RenderManifest(ns, name string, vals map[string]any) ([]byte,
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to render helm chart for %s.%s: %w", ns, name, err)
+ 	}
++	// The chart has none of these characters, so one in the manifest comes from a helm value.
++	// YAML ends a line there, but Helm's indent and nindent only indent after "\n" and toYaml
++	// leaves LS and PS as they are in the block scalar it writes for a multi-line string. The text
++	// that follows would drop out of its scalar and be parsed as part of the manifest, e.g. as
++	// metadata.namespace or a second pod template.
++	if strings.ContainsAny(release.Manifest, yamlOnlyLineBreaks) {
++		return nil, fmt.Errorf("failed to render helm chart for %s.%s: helm values must not contain the line breaks U+0085, U+2028 or U+2029", ns, name)
++	}
+ 	return []byte(release.Manifest), nil
+ }
+ 
+@@ -187,6 +195,10 @@ func (d *Deployer) objectGVK(obj client.Object) schema.GroupVersionKind {
+ 	return obj.GetObjectKind().GroupVersionKind()
+ }
+ 
++// yamlOnlyLineBreaks are the characters YAML treats as line breaks in addition to CR and LF:
++// NEL (U+0085), LS (U+2028) and PS (U+2029).
++const yamlOnlyLineBreaks = "\u0085\u2028\u2029"
++
+ // GetObjsToDeploy does the following:
+ //
+ // * uses HelmValuesGenerator to perform lookup/merging etc to get a final set of helm values
+@@ -220,6 +232,9 @@ func (d *Deployer) GetObjsToDeploy(ctx context.Context, obj client.Object) ([]cl
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to get objects to deploy %s.%s: %w", obj.GetNamespace(), obj.GetName(), err)
+ 	}
++	if err := checkRenderedNamespaces(objs, rns); err != nil {
++		return nil, fmt.Errorf("failed to get objects to deploy %s.%s: %w", obj.GetNamespace(), obj.GetName(), err)
++	}
+ 
+ 	// Apply post-processing if the HelmValuesGenerator implements ObjectPostProcessor
+ 	if postProcessor, ok := d.helmValues.(ObjectPostProcessor); ok {
+@@ -233,6 +248,21 @@ func (d *Deployer) GetObjsToDeploy(ctx context.Context, obj client.Object) ([]cl
+ 	return objs, nil
+ }
+ 
++// checkRenderedNamespaces returns an error if a rendered object names a namespace other
++// than the release namespace. Charts either leave metadata.namespace empty or set it to
++// the release namespace, so any other value means the rendered manifest is not what the
++// chart is meant to produce, and applying it would write outside the owner's namespace.
++func checkRenderedNamespaces(objs []client.Object, releaseNamespace string) error {
++	var errs []error
++	for _, obj := range objs {
++		if ns := obj.GetNamespace(); ns != "" && ns != releaseNamespace {
++			errs = append(errs, fmt.Errorf("rendered %s %s/%s is outside the release namespace %q",
++				obj.GetObjectKind().GroupVersionKind().Kind, ns, obj.GetName(), releaseNamespace))
++		}
++	}
++	return errors.Join(errs...)
++}
++
+ // Deprecated: use SetNamespaceAndOwnerWithGVK
+ // Using this without specifying the GVK breaks with client-go clients which do not set the
+ // GVK in the TypeMeta after the initial List()
+```
+
+**File**: `pkg/deployer/deployer_internal_test.go` (modified, +83/-0)
+```diff
+@@ -58,6 +58,43 @@ func TestGetObjsToDeployDoesNotLogValues(t *testing.T) {
+ 	assert.NotContains(t, logs.String(), secret)
+ }
+ 
++// TestGetObjsToDeployRejectsOtherNamespaces checks that a rendered object naming a
++// namespace other than the release namespace fails the render instead of being deployed.
++func TestGetObjsToDeployRejectsOtherNamespaces(t *testing.T) {
++	const template = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: test\n" +
++		"{{- with .Values.namespace }}\n  namespace: {{ . }}\n{{- end }}\n"
++	testChart := &chart.Chart{
++		Metadata:  &chart.Metadata{APIVersion: chart.APIVersionV2, Name: "test", Version: "0.1.0"},
++		Templates: []*chart.File{{Name: "templates/configmap.yaml", Data: []byte(template)}},
++	}
++	gw := &gwv1.Gateway{ObjectMeta: metav1.ObjectMeta{Name: "gw", Namespace: "default"}}
++
++	tests := []struct {
++		name      string
++		namespace string
++		wantErr   string
++	}{
++		{name: "namespace left empty"},
++		{name: "release namespace", namespace: "default"},
++		{name: "other namespace", namespace: "other", wantErr: `rendered ConfigMap other/test is outside the release namespace "default"`},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			d := NewDeployer("test", runtime.NewScheme(), nil, testChart, staticValues{"namespace": tt.namespace},
++				func(client.Object) (string, string) { return "test", "default" })
++
++			objs, err := d.GetObjsToDeploy(t.Context(), gw)
++			if tt.wantErr != "" {
++				require.ErrorContains(t, err, tt.wantErr)
++				assert.Nil(t, objs, "no objects should be returned for a rejected render")
++				return
++			}
++			require.NoError(t, err)
++			require.Len(t, objs, 1, "the chart should render the ConfigMap")
++		})
++	}
++}
++
+ // failingValues is a HelmValuesGenerator whose GetValues always fails.
+ type failingValues struct{}
+ 
+@@ -88,3 +125,49 @@ func TestGetObjsToDeployErrorNamesKindStably(t *testing.T) {
+ 		"failed to get helm values for object gateway.networking.k8s.io/v1, Kind=Gateway default/gw: invalid parameters")
+ 	require.EqualError(t, errWith, errWithout.Error(), "the message must not depend on TypeMeta")
+ }
++
++// TestGetObjsToDeployRejectsYAMLOnlyLineBreaks guards against helm values that break out of the
++// scalar they are rendered into: YAML ends a line at NEL, LS and PS, but indent and nindent do not
++// indent the text that follows them.
++func TestGetObjsToDeployRejectsYAMLOnlyLineBreaks(t *testing.T) {
++	annotatedChart := &chart.Chart{
++		Metadata: &chart.Metadata{APIVersion: chart.APIVersionV2, Name: "test", Version: "0.1.0"},
++		Templates: []*chart.File{{
++			Name: "templates/configmap.yaml",
++			Data: []byte("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  annotations:\n    {{- toYaml .Values.annotations | nindent 4 }}\n  name: test\n" +
++				"data:\n  text: |\n{{ .Values.text | indent 4 }}\n"),
++		}},
++	}
++	gw := &gwv1.Gateway{ObjectMeta: metav1.ObjectMeta{Name: "gw", Namespace: "default"}}
++	render := func(annotations any, text string) ([]client.Object, error) {
++		d := NewDeployer("test", runtime.NewScheme(), nil, annotatedChart, staticValues{"annotations": annotations, "text": text},
++			func(client.Object) (string, string) { return "test", "default" })
++		return d.GetObjsToDeploy(t.Context(), gw)
++	}
++
++	objs, err := render(map[string]any{"note": "first\nsecond\nnamespace: other"}, "first\nsecond\nimmutable: true")
++	require.NoError(t, err)
++	require.Len(t, objs, 1)
++	assert.Empty(t, objs[0].GetNamespace(), "a multi-line value stays inside its annotation")
++
++	const rejected = "helm values must not contain the line breaks"
++	for name, lineBreak := range map[string]string{"LS": "\u2028", "PS": "\u2029"} {
++		t.Run(name, func(t *testing.T) {
++			value := "first\nsecond" + lineBreak + "namespace: other"
++			_, err := render(map[string]any{"note": value}, "")
++			require.ErrorContains(t, err, rejected)
++			assert.NotContains(t, err.Error(), "namespace: other", "the value should not be echoed")
++
++			// values that did not go through JSON are rendered the same way
++			_, err = render(map[string]string{"note": value}, "")
++			require.ErrorContains(t, err, rejected)
++		})
++	}
++	// toYaml does not leave NEL as it is, but a value can also be printed without it
++	for name, lineBreak := range map[string]string{"NEL": "\u0085", "LS": "\u2028", "PS": "\u2029"} {
++		t.Run(name+" without toYaml", func(t *testing.T) {
++			_, err := render(map[string]any{}, "first"+lineBreak+"immutable: true")
++			require.ErrorContains(t, err, rejected)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `537be958` (2026-12-21)
+**Commit Message**: fix(ir): carry the listener parent kind in the IR (#15251)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `test/e2e/features/accesslog/types.go` (modified, +1/-1)
+**File**: `pkg/kgateway/proxy_syncer/status_cycle_test.go` (modified, +1/-1)
 ```diff
-@@ -54,7 +54,7 @@ var (
- 		},
- 		"TestAccessLogOnTCPListener": {
- 			Manifests:       []string{tcpManifest},
--			MinGwApiVersion: base.GwApiRequireTcpRoutes,
-+			MinGwApiVersion: base.GwApiRequireTcpRoutesV1,
- 		},
- 	}
- )
+@@ -270,7 +270,7 @@ func newStatusCycleFixture(t *testing.T) statusCycleFixture {
+ 	reporter := reports.NewReporter(&reportMap)
+ 	reporter.Gateway(gw)
+ 	reporter.Route(route).ParentRef(&cycleParentRef)
+-	reporter.ListenerSet(ls)
++	reporter.ListenerSet(wellknown.ListenerSetGVK, ls)
+ 	translated := krt.NewStaticCollection(nil,
+ 		reports.StatusContributionsFromReportMap(
+ 			reports.StatusSource{Kind: reports.GatewayStatusSource, Name: cycleNamespace + "/gw"}, reportMap),
 ```
 
-**File**: `test/e2e/features/services/tcproute/suite.go` (modified, +21/-1)
+**File**: `pkg/kgateway/proxy_syncer/xlistenerset_status_test.go` (modified, +2/-2)
 ```diff
-@@ -3,7 +3,9 @@
- package tcproute
+@@ -75,11 +75,11 @@ func newXListenerSetFixture(t *testing.T, ls *gwv1.ListenerSet) xListenerSetFixt
+ 	// The report comes from the real reporter and is keyed by the object's own GVK, so a
+ 	// writer reading reports under the promoted GVK would find nothing here.
+ 	reportMap := reports.NewReportMap()
+-	reports.NewReporter(&reportMap).ListenerSet(ls)
++	reports.NewReporter(&reportMap).ListenerSet(wellknown.XListenerSetGVK, ls)
+ 	nn := types.NamespacedName{Namespace: ls.Namespace, Name: ls.Name}
+ 	reportCol := krt.NewStaticCollection(nil, []statussync.ResourceReports{{
+ 		Resource: statussync.Resource{GroupVersionKind: wellknown.XListenerSetGVK, NamespacedName: nn},
+-		Report:   reports.StatusReport{ListenerSet: reportMap.ListenerSet(ls)},
++		Report:   reports.StatusReport{ListenerSet: reportMap.ListenerSet(wellknown.XListenerSetGVK, ls)},
+ 	}}, krtopts.ToOptions("XListenerSetStatusReports")...)
+ 	objects := krt.NewMutableCollection(nil, []*gwv1.ListenerSet{ls},
+ 		krtopts.ToOptions("XListenerSets")...)
+```
+
+**File**: `pkg/kgateway/query/query.go` (modified, +4/-15)
+```diff
+@@ -16,7 +16,6 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
  
- import (
-+	"bytes"
- 	"context"
-+	"os"
+-	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/collections"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
+@@ -184,11 +183,11 @@ func parentRefMatchListener(ref *gwv1.ParentReference, l *gwv1.Listener) bool {
+ //   - TCPRoute
+ //   - TLSRoute
+ //   - GRPCRoute
+-func getParentRefsForResource(resource client.Object, obj ir.Route) []gwv1.ParentReference {
++func getParentRefsForResource(gvk schema.GroupVersionKind, resource client.Object, obj ir.Route) []gwv1.ParentReference {
+ 	var ret []gwv1.ParentReference
  
- 	"github.com/stretchr/testify/suite"
+ 	for _, pRef := range obj.GetParentRefs() {
+-		if isParentRefForResource(&pRef, resource, obj.GetNamespace()) {
++		if isParentRefForResource(&pRef, gvk, resource, obj.GetNamespace()) {
+ 			ret = append(ret, pRef)
+ 		}
+ 	}
+@@ -197,22 +196,12 @@ func getParentRefsForResource(resource client.Object, obj ir.Route) []gwv1.Paren
+ }
+ 
+ // isParentRefForResource checks if a ParentReference is associated with the provided resource.
+-// The resource must either be a Gateway or a ListenerSet
+-func isParentRefForResource(pRef *gwv1.ParentReference, resource client.Object, defaultNs string) bool {
++// The resource must either be a Gateway or a ListenerSet, and gvk the kind it was read as.
++func isParentRefForResource(pRef *gwv1.ParentReference, gvk schema.GroupVersionKind, resource client.Object, defaultNs string) bool {
+ 	if resource == nil || pRef == nil {
+ 		return false
+ 	}
+ 
+-	gvk := resource.GetObjectKind().GroupVersionKind()
+-	if gvk.Empty() {
+-		switch resource.(type) {
+-		case *gwv1.Gateway:
+-			gvk = wellknown.GatewayGVK
+-		case *gwv1.ListenerSet:
+-			gvk = wellknown.ListenerSetGVK
+-		}
+-	}
+-
+ 	if pRef.Group != nil && *pRef.Group != gwv1.Group(gvk.Group) {
+ 		return false
+ 	}
+```
+
+**File**: `pkg/kgateway/query/query_test.go` (modified, +12/-2)
+```diff
+@@ -1180,7 +1180,7 @@ func TestQuery(t *testing.T) {
+ 		irGW := ir.Gateway{
+ 			Obj: gwWithListener,
+ 			AllowedListenerSets: map[schema.GroupVersionKind]ir.ListenerSets{
+-				wellknown.XListenerSetGVK: []ir.ListenerSet{{Obj: lsWithListener}},
++				wellknown.XListenerSetGVK: []ir.ListenerSet{listenerSetIR(wellknown.XListenerSetGVK, lsWithListener)},
+ 			},
+ 		}
+ 
+@@ -1249,7 +1249,7 @@ func TestQuery(t *testing.T) {
+ 		irGW := ir.Gateway{
+ 			Obj: gwWithListener,
+ 			AllowedListenerSets: map[schema.GroupVersionKind]ir.ListenerSets{
+-				wellknown.ListenerSetGVK: []ir.ListenerSet{{Obj: lsWithListener}},
++				wellknown.ListenerSetGVK: []ir.ListenerSet{listenerSetIR(wellknown.ListenerSetGVK, lsWithListener)},
+ 			},
+ 		}
+ 
+@@ -1456,3 +1456,13 @@ func ls() *gwv1.ListenerSet {
+ 	ls.SetGroupVersionKind(wellknown.XListenerSetGVK)
+ 	return ls
+ }
++
++// listenerSetIR builds the IR of a ListenerSet read as the given kind. The object itself carries
++// no TypeMeta, as when it comes from a typed informer.
++func listenerSetIR(gvk schema.GroupVersionKind, ls *gwv1.ListenerSet) ir.ListenerSet {
++	return ir.ListenerSet{
++		ObjectSource: ir.ObjectSource{Group: gvk.Group, Kind: gvk.Kind, Namespace: ls.Namespace, Name: ls.Name},
++		Version:      gvk.Version,
++		Obj:          ls,
++	}
++}
+```
+
+**File**: `pkg/kgateway/query/route.go` (modified, +9/-15)
+```diff
+@@ -10,6 +10,7 @@ import (
+ 
+ 	"istio.io/istio/pkg/kube/krt"
  	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-@@ -225,13 +227,31 @@ func (s *testingSuite) TestConfigureTCPRouteBackingDestinations() {
- 	}
++	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/sets"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+@@ -362,7 +363,9 @@ func (r *gatewayQueries) fetchRoutesByRef(
+ 	return refChildren, nil
  }
  
-+// applyManifests applies each manifest, rewriting TCPRoutes to the API version the
-+// installed Gateway API CRDs serve.
- func (s *testingSuite) applyManifests(manifests ...string) {
- 	for _, manifest := range manifests {
--		err := s.TestInstallation.ClusterContext.Manifests().ApplyFiles(manifest)
-+		content, err := os.ReadFile(manifest)
-+		s.Require().NoError(err, "Failed to read manifest "+manifest)
-+		content = tcpRouteManifestForVersion(content, s.CurrentGwApiVersion())
-+		err = s.TestInstallation.ClusterContext.Manifests().Apply(string(content))
- 		s.Require().NoError(err, "Failed to apply manifest "+manifest)
+-func (r *gatewayQueries) GetRoutesForResource(kctx krt.HandlerContext, ctx context.Context, resource client.Object) (*RoutesForGwResult, error) {
++// GetRoutesForResource finds the routes attached to a Gateway or ListenerSet. gvk is the kind
++// the resource was read as (ir.ListenerSet.GVK for a ListenerSet).
++func (r *gatewayQueries) GetRoutesForResource(kctx krt.HandlerContext, ctx context.Context, gvk schema.GroupVersionKind, resource client.Object) (*RoutesForGwResult, error) {
+ 	nns := types.NamespacedName{
+ 		Namespace: resource.GetNamespace(),
+ 		Name:      resource.GetName(),
+@@ -371,20 +374,10 @@ func (r *gatewayQueries) GetRoutesForResource(kctx krt.HandlerContext, ctx conte
+ 	// Process each route
+ 	ret := NewRoutesForGwResult()
+ 
+-	gvk := resource.GetObjectKind().GroupVersionKind()
+-	if gvk.Empty() {
+-		switch resource.(type) {
+-		case *gwv1.Gateway:
+-			gvk = wellknown.GatewayGVK
+-		case *gwv1.ListenerSet:
+-			gvk = wellknown.ListenerSetGVK
+-		}
+-	}
+-
+ 	routes := r.collections.Routes.RoutesFor(kctx, nns, gvk.Group, gvk.Kind)
+ 
+ 	for _, route := range routes {
+-		if err := r.processRoute(kctx, ctx, resource, route, ret); err != nil {
++		if err := r.processRoute(kctx, ctx, gvk, resource, route, ret); err != nil {
+ 			return nil, err
+ 		}
  	}
+@@ -393,14 +386,14 @@ func (r *gatewayQueries) GetRoutesForResource(kctx krt.HandlerContext, ctx conte
  }
  
-+// tcpRouteManifestForVersion rewrites v1 TCPRoutes to v1alpha2 when the Gateway
-+// API version predates the TCPRoute v1 promotion. The testdata is written against
-+// v1, which is only served from Gateway API 1.6.0; older experimental CRDs serve
-+// v1alpha2.
-+func tcpRouteManifestForVersion(content []byte, version base.GwApiVersion) []byte {
-+	if !version.LessThan(&base.GwApiV1_6_0.Version) {
-+		return content
-+	}
-+	return bytes.ReplaceAll(content,
-+		[]byte("apiVersion: gateway.networking.k8s.io/v1\nkind: TCPRoute"),
-+		[]byte("apiVersion: gateway.networking.k8s.io/v1alpha2\nkind: TCPRoute"))
-+}
-+
- func (s *testingSuite) execOpts(ns string) kubectl.PodExecOptions {
- 	opts := defaults.CurlPodExecOpt
- 	opts.Namespace = ns
+ func (r *gatewayQueries) GetRoutesForGateway(kctx krt.HandlerContext, ctx context.Context, gw *ir.Gateway) (*RoutesForGwResult, error) {
+-	routes, err := r.GetRoutesForResource(kctx, ctx, gw.Obj)
++	routes, err := r.GetRoutesForResource(kctx, ctx, wellknown.GatewayGVK, gw.Obj)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+ 	for _, gvkLS := range gw.AllowedListenerSets {
+ 		for _, ls := range gvkLS {
+-			lsRoutes, err := r.GetRoutesForResource(kctx, ctx, ls.Obj)
++			lsRoutes, err := r.GetRoutesForResource(kctx, ctx, ls.GVK(), ls.Obj)
+ 			if err != nil {
+ 				return nil, err
+ 			}
+@@ -439,11 +432,12 @@ func getListeners(resource client.Object) ([]gwv1.Listener, error) {
+ func (r *gatewayQueries) processRoute(
+ 	kctx krt.HandlerContext,
+ 	ctx context.Context,
++	gvk schema.GroupVersionKind,
+ 	resource client.Object,
+ 	route ir.Route,
+ 	ret *RoutesForGwResult,
+ ) error {
+-	refs := getParentRefsForResource(resource, route)
++	refs := getParentRefsForResource(gvk, resource, route)
+ 	routeKind := route.GetGroupKind().Kind
+ 
+ 	for _, ref := range refs {
 ```
 
-**File**: `test/e2e/features/services/tcproute/suite_version_test.go` (added, +39/-0)
+**File**: `pkg/kgateway/translator/irtranslator/gateway_internal_test.go` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,39 @@
-+//go:build e2e
-+
-+package tcproute
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/kgateway-dev/kgateway/v2/test/e2e/tests/base"
-+)
-+
-+func TestTCPRouteManifestForVersion(t *testing.T) {
-+	manifests, err := filepath.Glob(filepath.Join("testdata", "*tcproute.yaml"))
-+	require.NoError(t, err)
-+	require.NotEmpty(t, manifests, "expected TCPRoute testdata")
-+
-+	for _, manifest := range manifests {
-+		content, err := os.ReadFile(manifest)
-+		require.NoError(t, err)
-+		routes := strings.Count(string(content), "kind: TCPRoute")
-+		require.Positive(t, routes, "%s should contain a TCPRoute", manifest)
-+
-+		t.Run(filepath.Base(manifest)+"/pre-1.6 uses v1alpha2", func(t *testing.T) {
-+			out := string(tcpRouteManifestForVersion(content, base.GwApiVersionMustParse("1.5.1")))
-+			require.Equal(t, routes, strings.Count(out, "apiVersion: gateway.networking.k8s.io/v1alpha2\nkind: TCPRoute"),
-+				"every TCPRoute should be rewritten to v1alpha2")
-+		})
-+
-+		t.Run(filepath.Base(manifest)+"/1.6+ is unchanged", func(t *testing.T) {
-+			for _, v := range []string{"1.6.0", "1.7.0"} {
-+				require.Equal(t, string(content), string(tcpRouteManifestForVersion(content, base.GwApiVersionMustParse(v))))
-+			}
-+		})
-+	}
-+}
+@@ -9,6 +9,7 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+ 
++	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
+ 	reportssdk "github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/reporter"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/reports"
+@@ -23,8 +24,8 @@ func TestGetReporterForFilterChain(t *testing.T) {
+ 	rm := reports.NewReportMap()
+ 	r := reports.NewReporter(&rm)
+ 	for _, fc := range []ir.FilterChainCommon{
+-		{FilterChainName: "https", Listener: &ir.Listener{Parent: gw, Listener: gwv1.Listener{Name: "https"}}},
+-		{FilterChainName: "default/ls/https", Listener: &ir.Listener{Parent: ls, Listener: gwv1.Listener{Name: "https"}}},
++		{FilterChainName: "https", Listener: &ir.Listener{Parent: gw, ParentGVK: wellknown.GatewayGVK, Listener: gwv1.Listener{Name: "https"}}},
++		{FilterChainName: "default/ls/https", Listener: &ir.Listener{Parent: ls, ParentGVK: wellknown.ListenerSetGVK, Listener: gwv1.Listener{Name: "https"}}},
+ 	} {
+ 		getReporterForFilterChain(gwIR, r, fc).SetCondition(reportssdk.ListenerCondition{
+ 			Type:   gwv1.ListenerConditionAccepted,
+@@ -35,7 +36,7 @@ func TestGetReporterForFilterChain(t *testing.T) {
+ 
+ 	gwReport := rm.Gateway(gw)
+ 	require.NotNil(t, gwReport, "the Gateway that owns the first chain must have a report")
+-	lsReport := rm.ListenerSet(ls)
++	lsReport := rm.ListenerSet(wellknown.ListenerSetGVK, ls)
+ 	require.NotNil(t, lsReport, "the ListenerSet that owns the second chain must have a report")
+ 	for owner, listener := range map[string]reportssdk.ListenerReporter{
+ 		"Gateway":     gwReport.ListenerName("https"),
 ```
 
-**File**: `test/e2e/tests/base/base_suite.go` (modified, +14/-0)
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator.go` (modified, +1/-11)
 ```diff
-@@ -101,7 +101,15 @@ var (
- 		GwApiChannelExperimental: &GwApiV0_3_0,
- 	}
+@@ -1395,21 +1395,11 @@ func translateTLSConfig(
+ 	var certificates []ir.TLSCertificate
+ 	var certErr error
+ 	for _, certRef := range tls.CertificateRefs {
+-		parentGVK := listener.Parent.GetObjectKind().GroupVersionKind()
+-		if parentGVK.Empty() {
+-			switch listener.Parent.(type) {
+-			case *gwv1.Gateway:
+-				parentGVK = wellknown.GatewayGVK
+-			case *gwv1.ListenerSet:
+-				parentGVK = wellknown.XListenerSetGVK
+-			}
+-		}
+-
+ 		// validate secret reference exists
+ 		secret, err := queries.GetSecretForRef(
+ 			kctx,
+ 			ctx,
+-			parentGVK.GroupKind(),
++			listener.ParentGVK.GroupKind(),
+ 			listener.Parent.GetNamespace(),
+ 			certRef,
+ 		)
+```
+
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator_test.go` (modified, +2/-1)
+```diff
+@@ -156,7 +156,8 @@ func findProgrammedCondition(conds []metav1.Condition) *metav1.Condition {
  
-+	// TCPRoute is served as v1alpha2 in experimental before 1.6.0; suites must apply
-+	// v1alpha2 manifests there (see tcproute.tcpRouteManifestForVersion).
- 	GwApiRequireTcpRoutes = map[GwApiChannel]*GwApiVersion{
-+		GwApiChannelExperimental: &GwApiV0_3_0,
-+		GwApiChannelStandard:     &GwApiV1_6_0,
-+	}
-+
-+	// For tests whose manifests use the v1 TCPRoute API, which is only served from 1.6.0.
-+	GwApiRequireTcpRoutesV1 = map[GwApiChannel]*GwApiVersion{
- 		GwApiChannelExperimental: &GwApiV1_6_0,
- 		GwApiChannelStandard:     &GwApiV1_6_0,
- 	}
-@@ -895,6 +903,12 @@ func (s *BaseTestingSuite) getCurrentGwApiChannel() GwApiChannel {
- 	return s.gwApiChannel
- }
- 
-+// CurrentGwApiVersion returns the Gateway API version detected for this suite.
-+// It is only valid once SetupSuite has run.
-+func (s *BaseTestingSuite) CurrentGwApiVersion() GwApiVersion {
-+	return s.getCurrentGwApiVersion()
-+}
-+
- // getCurrentGwApiVersion returns the cached Gateway API version
- func (s *BaseTestingSuite) getCurrentGwApiVersion() GwApiVersion {
- 	return GwApiVersion{Version: *s.gwApiVersion}
+ func lisToIr(l gwv1.Listener) ir.Listener {
+ 	return ir.Listener{
+-		Listener: l,
++		Listener:  l,
++		ParentGVK: wellknown.GatewayGVK,
+ 		Parent: &gwv1.Gateway{
+ 			ObjectMeta: metav1.ObjectMeta{
+ 				Name:      "gw",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15297** (2026-12-21): [2.4] Bump x/net to fix CVEs (@alexliu541)
-- **PR #15296** (2026-12-21): [2.5] Bump x/net to fix CVEs (@alexliu541)
-- **PR #15295** (2026-12-21): Bump x/net to fix CVEs (@alexliu541)
-- **PR #15293** (closed): fix(listenerpolicy): resolve sectionName scope in the plugin, report what is not applied (@puertomontt)
-- **PR #15291** (2026-12-18): [2.5] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
-- **PR #15290** (2026-12-18): [2.4] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
+- **PR #15332** (closed): test: pull Istio e2e test images from Docker Hub (#15289) (@alexliu541)
+- **PR #15331** (2026-12-22): [2.5] backendconfigpolicy: add per-host and per-request SNI to tls (#15285) (@puertomontt)
+- **PR #15330** (2026-12-22): [2.4] backendconfigpolicy: add per-host and per-request SNI to tls (#15285) (@puertomontt)
+- **PR #15306** (2026-12-21): Various fixes (@andy-fong)
+- **PR #15305** (2026-12-22): [2.4] fix(serviceentry): sort selected workloads so endpoint order is stable (#15288) (@puertomontt)
+- **PR #15304** (2026-12-22): [2.5] fix(serviceentry): sort selected workloads so endpoint order is stable (#15288) (@puertomontt)
 
 ---
 
@@ -1576,46 +2657,75 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump x/net to fix CVEs
+## X. oauth2): expose remote JWKS cache, async fetch, retry and timeout on OAuth2 JWT 
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/tests/testdata/gatewayextension.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `181610b3`: Bump x/net to fix CVEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6b88a0f`: oauth2): expose remote JWKS cache, async fetch, retry and timeout on OAuth2 JWT config. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/tests/testdata/gatewayextension.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/sync v0.25.0
-	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
-	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.65.0 // indirect
-	golang.org/x/sys v0.51.0 // indirect
-	golang.org/x/term v0.49.0 // indirect
-	golang.org/x/text v0.45.0 // indirect
-	golang.org/x/tools v0.53.0 // indirect
+---
+# GatewayExtension: oauth2 jwt accepts remote JWKS fetch options
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: GatewayExtension
+metadata:
+  name: oauth2-jwt-remote-jwks-options-valid
+spec:
+  oauth2:
+    backendRef:
+      name: oauth-provider
+      port: 443
+    tokenEndpoint: https://auth.example.com/token
+    authorizationEndpoint: https://auth.example.com/auth
+    credentials:
+      clientID: client-id
+      clientSecretRef:
+        name: oauth-client-secret
+    jwt:
+      jwksURI: https://auth.example.com/.well-known/jwks.json
+      cacheDuration: 30m
+      timeout: 10s
+      asyncFetch:
+        fastListener: true
+        failedRefetchDuration: 5s
+      retryPolicy:
+        numRetries: 3
+        backOff:
+          baseInterval: 500ms
+          maxInterval: 5s
+      idToken: {}
+---
+# GatewayExtension: oauth2 jwt rejects an invalid cacheDuration
+_err: invalid duration value
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: GatewayExtension
+metadata:
+  name: oauth2-jwt-cache-duration-invalid
+spec:
+  oauth2:
+    backendRef:
+      name: oauth-provider
+      port: 443
+    tokenEndpoint: https://auth.example.com/token
+    authorizationEndpoint: https://auth.example.com/auth
+    cre
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	golang.org/x/sync v0.24.0
-	golang.org/x/crypto v0.58.0 // indirect
-	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.62.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
-	golang.org/x/term v0.47.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `181610b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6b88a0f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

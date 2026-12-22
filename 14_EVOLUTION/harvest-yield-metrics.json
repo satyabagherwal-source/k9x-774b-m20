@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T18:18:56.542Z",
-  "total_cycles_completed": 19782,
-  "total_learnings_persisted": 19782,
-  "total_rules_promoted": 16745,
+  "last_updated": "2026-12-22T18:37:06.800Z",
+  "total_cycles_completed": 19785,
+  "total_learnings_persisted": 19785,
+  "total_rules_promoted": 16747,
   "history": [
-    {
-      "timestamp": "2026-12-21T22:49:41.426Z",
-      "repository": "stencil-hq/tern",
-      "learningId": "learn-github-stencil-hq-tern",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:49:49.492Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T23:05:14.412Z",
-      "repository": "actix/actix-web",
-      "learningId": "learn-github-actix-actix-web",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T23:05:20.522Z",
       "repository": "infracost/infracost",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T18:18:56.542Z",
       "repository": "typedb/typedb",
       "learningId": "learn-github-typedb-typedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:36:55.803Z",
+      "repository": "LiquidAI/d1-2B",
+      "learningId": "learn-huggingface-liquidai-d1-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:36:58.485Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:37:06.800Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

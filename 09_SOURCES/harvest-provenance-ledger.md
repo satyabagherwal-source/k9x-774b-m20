@@ -21108,3 +21108,6 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `b2a45e6b` | Multi-dimensional audit evidence | 2026-12-22T18:18:47.185Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `64b0bd51` | Multi-dimensional audit evidence | 2026-12-22T18:18:53.858Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `65d0fba3` | Multi-dimensional audit evidence | 2026-12-22T18:18:56.535Z |
+| `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T18:36:55.796Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `5215cd56` | Multi-dimensional audit evidence | 2026-12-22T18:36:58.477Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `fcc01cd4` | Multi-dimensional audit evidence | 2026-12-22T18:37:06.792Z |

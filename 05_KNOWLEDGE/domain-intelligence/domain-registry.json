@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T18:19:08.810Z",
+  "last_updated": "2026-12-22T18:37:17.579Z",
   "total_records": 4642,
   "domains": {
     "A": {
@@ -16698,8 +16698,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "314931fe83667282f91782a56b39664cce7b750e5075abdc191594c838fb315c",
-      "created_at": "2026-12-19T04:16:54.440Z"
+      "content_hash": "e7522a1664171d2d62e89e3a992b5505fb38f1aebb023020b8458a5c89a3ce0a",
+      "created_at": "2026-12-22T18:37:07.687Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-core-invariants",
@@ -16860,8 +16860,8 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-learnings-quality-verification-intelligence-kgateway-dev-k.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "b40701fe46515c2109c554f852ae492aca5afcc6f5169d065b9c1dc1c9ff7ca1",
-      "created_at": "2026-12-19T04:17:08.131Z"
+      "content_hash": "85e00a4beaa828dfbe01a67d7c8415ea86e56c9129c521e61ed069b868f50cdb",
+      "created_at": "2026-12-22T18:37:17.579Z"
     },
     "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-venastine-research-xing4-0-29b-a4b-gguf-core-inv",
@@ -19194,8 +19194,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "1103fa4d3979be315fc4ad467b92c6bce025c86fd73dc6803c33903b67f994cf",
-      "created_at": "2026-12-21T00:28:14.902Z"
+      "content_hash": "353590dfccf66e8b5ff519975fde4c96bf902c138af850cd8729892ab72c98ba",
+      "created_at": "2026-12-22T18:36:59.378Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19221,8 +19221,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "bf8b74febdd99ee854676077012a60b4bd9441a469e9eb459eeddad12acdeb40",
-      "created_at": "2026-12-21T00:28:36.584Z"
+      "content_hash": "3cab3369948c5e6b507814584974dbd91bf67a1af1be65d75a4942987a4280e1",
+      "created_at": "2026-12-22T18:37:12.627Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -23224,8 +23224,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/d1-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-research-knowledge-intelligence-liquidai-d1-2b-core-invariants.md",
       "repository": "LiquidAI/d1-2B",
-      "content_hash": "bd6bb02d5c421d86c6762c8d2e68ccf0af82fc5439e81bbe139c5836980c1dd0",
-      "created_at": "2026-12-16T21:00:58.756Z"
+      "content_hash": "8ae64da04ee843b1e4c15cbb752b250acc399b097f98de206be830e12c50d3d4",
+      "created_at": "2026-12-22T18:36:56.268Z"
     },
     "DOM-D-4EE8ADE1": {
       "record_id": "DOM-D-4EE8ADE1",
@@ -23275,8 +23275,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-d1-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-d1-2b-learnings-research-knowledge-intelligence-hf-liquidai-d1-2b-le.md",
       "repository": "hf-liquidai-d1-2b-learnings",
-      "content_hash": "995ea8f310172e4ec7dcddc40050f7f154540de965716c813f506f539a179c6d",
-      "created_at": "2026-12-16T21:01:21.256Z"
+      "content_hash": "885d709322f90ffd50ec8598c048e53a30244e5307a50c7437b2244e26ec54a6",
+      "created_at": "2026-12-22T18:37:13.950Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-learnings-core-invariants",

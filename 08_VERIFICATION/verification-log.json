@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-51OV",
-    "timestamp": "2026-12-20T04:17:49.519Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-    "contentHash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-LRV1",
-    "timestamp": "2026-12-20T04:30:49.933Z",
-    "repository": "fishaudio/drama-3",
-    "learningId": "learn-huggingface-fishaudio-drama-3",
-    "contentHash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-2G9C",
-    "timestamp": "2026-12-20T04:43:48.048Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-    "contentHash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-JAUW",
     "timestamp": "2026-12-20T04:56:54.200Z",
     "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -7490,6 +7445,51 @@
     "repository": "typedb/typedb",
     "learningId": "learn-github-typedb-typedb",
     "contentHash": "300f45279677104f8b6aecca9b5ef09041a190759046cf930f193db80a4fe1f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-PKDR",
+    "timestamp": "2026-12-22T18:36:55.791Z",
+    "repository": "LiquidAI/d1-2B",
+    "learningId": "learn-huggingface-liquidai-d1-2b",
+    "contentHash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-PMG7",
+    "timestamp": "2026-12-22T18:36:58.471Z",
+    "repository": "tokio-rs/tokio",
+    "learningId": "learn-github-tokio-rs-tokio",
+    "contentHash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-PSV6",
+    "timestamp": "2026-12-22T18:37:06.786Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

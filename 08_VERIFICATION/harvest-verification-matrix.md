@@ -21075,3 +21075,6 @@
 | `CYCLE-20261222-28EJ` | `2026-12-22T18:18:47.179Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15486` | Yes (`9c7a8585...`) |
 | `CYCLE-20261222-2DIL` | `2026-12-22T18:18:53.805Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13245` | Yes (`b19ead3a...`) |
 | `CYCLE-20261222-2FM9` | `2026-12-22T18:18:56.529Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15487` | Yes (`300f4527...`) |
+| `CYCLE-20261222-PKDR` | `2026-12-22T18:36:55.791Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`5344364c...`) |
+| `CYCLE-20261222-PMG7` | `2026-12-22T18:36:58.471Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15488` | Yes (`08029676...`) |
+| `CYCLE-20261222-PSV6` | `2026-12-22T18:37:06.786Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15489` | Yes (`d103047a...`) |

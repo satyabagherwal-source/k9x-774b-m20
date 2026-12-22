@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "181610b3",
+    "sourceVersion": "fcc01cd4",
     "license": "Apache-2.0",
-    "contentHash": "7abea5f8102bfff4fb548198c7257319135166fb1368ae9e153eaa7b966f6e87",
-    "lastHarvestedAt": "2026-12-21T13:58:29.114Z",
+    "contentHash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
+    "lastHarvestedAt": "2026-12-22T18:37:06.792Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "5fb19a83",
+    "sourceVersion": "5215cd56",
     "license": "MIT",
-    "contentHash": "4623df27dfe16582c8f0b99619abb81254ae0657e522ea1a0df2384c8f8c0013",
-    "lastHarvestedAt": "2026-12-21T00:28:13.922Z",
+    "contentHash": "08029676838f9f7d1a29859116b4ec1753f0071fd1a6ca5b0498aa4ba3a33490",
+    "lastHarvestedAt": "2026-12-22T18:36:58.477Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
@@ -11735,8 +11735,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/d1-2B",
     "sourceVersion": "hf-liquidai-d1-2b",
     "license": "Open-Source",
-    "contentHash": "8890348313242f23f6a6a4f67f03c09ec80113282df00ba34d6e45534f53e5e2",
-    "lastHarvestedAt": "2026-12-16T21:00:58.315Z",
+    "contentHash": "5344364cc497c74fdff2f3a1c4e732fbd67387636fe9ead4ba9176b0b4385c2e",
+    "lastHarvestedAt": "2026-12-22T18:36:55.796Z",
     "learningId": "learn-huggingface-liquidai-d1-2b"
   },
   "hf-sensenova-sensenova-loop-9b-preview": {

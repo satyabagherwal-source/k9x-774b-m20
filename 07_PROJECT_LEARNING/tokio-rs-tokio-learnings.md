@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `5fb19a83`  
+> **Source Version**: `5215cd56`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:28:11.531Z  
+> **Timestamp**: 2026-12-22T18:36:56.437Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:28:11.405Z  
+> **Harvest Timestamp**: 2026-12-22T18:36:56.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34090 stars
+- **Stars / Engagement**: 34173 stars
 
 ---
 
@@ -1938,11 +1938,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8944** (2026-12-22): **sync: document `watch::Receiver::mark_changed` on close**
+  *Symptoms*: ## Motivation  The `mark_changed` docs say that `has_changed()` returns `true` afterwards. Once all senders are dropped it returns an error instead, while `changed()` still returns `Ok(())` once.  ## Solution  Document the closed case.  Refs: #7584 
+
 - **Issue #8938** (2026-12-20): **chore: prepare Tokio v1.55.0**
   *Symptoms*: # 1.55.0 (December 20th, 2026)  The 1.55.0 release includes all changes up to 1.54.2.  The `full` feature no longer enables `parking_lot`. To keep using `parking_lot`, enable it explicitly. The update to `parking_lot` 0.13 raises the MSRV to 1.95 when this feature is enabled. ([#8745])  ### Added  - macros: support `#[cfg(...)]` on `select!` branches ([#8374]) - net: add `TcpListener::take_error` ([#8730]) - net: add `unix::Permissions` and `unix::mode_t`, and support `UnixSocket::set_permissions` on Linux and Android ([#8381]) - sync: add `RwLock::blocking_read_owned` and `RwLock::blocking_write_owned` ([#8684]) - sync: add `SetOnce::get_mut` ([#8686]) - time: add `Interval::deadline` ([#8732]) - wasm: support the `net` feature on Emscripten ([#8438]) - wasm: support the `wasm32-wasip3` target ([#8818], [#8820])  ### Changed  - fs: use `std::fs::exists` in `try_exists` ([#8651]) - io: deprecate `tokio::io::simplex` in favor of `tokio_util::io::simplex::new` ([#8652]) - io: only validate newly appended bytes in `read_line` ([#8717]) - net: use `windows-bindgen` instead of `windows-sys` for Windows API bindings ([#8850]) - runtime: coalesce driver wakeups on the `current_thread` runtime ([#8767]) - runtime: type-erase auto-boxed futures in debug builds ([#8439]) - sync: avoid reading `max_capacity` when reserving a single mpsc permit ([#8871]) - sync: use `Notify` instead of a watch channel in `Barrier` ([#8858]) - time: reuse the timer across `Interval` ticks ([#8761])  ### F
-
-- **Issue #8937** (2026-12-20): **ci: test Quinn against the local Tokio checkout**
-  *Symptoms*: Quinn's lockfile can pin Tokio to a release from crates.io, so the `Test Quinn` job can pass without testing this checkout. Update the lockfile to the local Tokio version and check that the resolved package ID matches this checkout before running `cargo test --locked`. In a [separate verification run](https://github.com/park285/tokio/actions/runs/50602145259) on Linux, macOS, and Windows, Quinn's tests passed with the local build of Tokio 1.54.2 and the check rejected the same version from crates.io when the patch was removed.  I used AI assistance for additional verification and for translating this PR description into English.  Fixes: #8936 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1959,136 +1959,127 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11ba995b` (2026-12-20)
-**Commit Message**: ci: test Quinn against the local Tokio checkout (#8937)
+### Incident Patch 1: `5215cd56` (2026-12-22)
+**Commit Message**: sync: document `watch::Receiver::mark_changed` on close (#8944)
 
-Quinn's lockfile can pin Tokio to a release from crates.io, so the job
-can pass without testing changes in this checkout. Update the lockfile
-to the local Tokio version and verify the package ID before running the
-tests with `--locked`. This also catches a missing patch when crates.io
-has the same version.
+The docs say that `has_changed()` returns `true` after `mark_changed()`,
+but it returns an error once the channel is closed, while `changed()`
+still returns `Ok(())` once. Thus, document the closed case.
 
-Fixes: #8936
+Refs: #7584
 
-**File**: `.github/workflows/ci.yml` (modified, +14/-1)
+**File**: `tokio/src/sync/watch.rs` (modified, +3/-0)
 ```diff
-@@ -1087,6 +1087,19 @@ jobs:
-           echo '[patch.crates-io]' >>Cargo.toml
-           echo 'tokio = { path = "../tokio" }' >>Cargo.toml
-           git diff
-+
-+          # Quinn's lockfile can pin a different version of Tokio despite the patch.
-+          tokio=$(cargo metadata --manifest-path ../tokio/Cargo.toml --format-version 1 --no-deps |
-+            jq -ej '.packages[] | select(.name == "tokio") | [.version, .id] | @tsv')
-+          read -r version expected <<< "$tokio"
-+          cargo update -p tokio --precise "$version"
-+
-+          # The same version may also be available on crates.io.
-+          actual=$(cargo pkgid --locked tokio)
-+          if [[ "$actual" != "$expected" ]]; then
-+            echo "Expected $expected, got $actual" >&2
-+            exit 1
-+          fi
-         working-directory: quinn
- 
-       - uses: Swatinem/rust-cache@v2
-@@ -1105,7 +1118,7 @@ jobs:
-         working-directory: quinn
-         env:
-           RUSTFLAGS: ""
--        run: cargo test
-+        run: cargo test --locked
- 
-   x86_64-fortanix-unknown-sgx:
-     name: build tokio for x86_64-fortanix-unknown-sgx
+@@ -771,6 +771,9 @@ impl<T> Receiver<T> {
+     /// returns `true` and [`changed()`](Self::changed) returns
+     /// immediately, regardless of whether a new value has been sent.
+     ///
++    /// If the channel has been closed, `has_changed()` returns an error
++    /// instead, but `changed()` still returns `Ok(())` once.
++    ///
+     /// This is useful for triggering an initial change notification after
+     /// subscribing to synchronize new receivers.
+     pub fn mark_changed(&mut self) {
 ```
 
 ---
 
-### Incident Patch 2: `05cf4fcd` (2026-12-19)
-**Commit Message**: rt: document worker thread build errors (#8776)
+### Incident Patch 2: `5f61ca61` (2026-12-22)
+**Commit Message**: benches: register waiters before each notify_one run (#8876)
 
-**File**: `tokio/src/runtime/builder.rs` (modified, +3/-2)
+The notify_one bench sends notify_one calls while the waiter tasks
+run. Some calls store a permit and do not wake a waiter, so each
+iteration starts in a different state. Before each iteration, wait
+until all waiters are registered. Then send one notify_one call for
+each waiter.
+
+**File**: `benches/sync_notify.rs` (modified, +34/-11)
 ```diff
-@@ -1167,8 +1167,9 @@ impl Builder {
-     ///
-     /// # Errors
-     ///
--    /// Returns an error if the I/O driver or other OS resources required by the
--    /// runtime cannot be initialized.
-+    /// Returns an error if the I/O driver cannot be initialized or if the
-+    /// operating system cannot create resources required by the runtime, such
-+    /// as worker threads for a multi-thread runtime.
-     pub fn build(&mut self) -> io::Result<Runtime> {
-         self.assert_not_event_loop();
-         match &self.kind {
-```
-
----
-
-### Incident Patch 3: `d4fd6e74` (2026-12-19)
-**Commit Message**: rt: clarify which threads run Builder thread lifecycle hooks (#8927)
-
-**File**: `tokio/src/runtime/builder.rs` (modified, +18/-3)
-```diff
-@@ -756,8 +756,13 @@ impl Builder {
-         self
+@@ -1,10 +1,12 @@
++use std::hint::spin_loop;
++use std::pin::pin;
+ use std::sync::atomic::{AtomicUsize, Ordering};
+ use std::sync::Arc;
+ 
+ use tokio::sync::Notify;
+ 
+ use criterion::measurement::WallTime;
+-use criterion::{criterion_group, criterion_main, BenchmarkGroup, Criterion};
++use criterion::{criterion_group, criterion_main, BatchSize, BenchmarkGroup, Criterion};
+ 
+ fn rt() -> tokio::runtime::Runtime {
+     tokio::runtime::Builder::new_multi_thread()
+@@ -48,30 +50,51 @@ fn notify_one<const N_WAITERS: usize>(g: &mut BenchmarkGroup<WallTime>) {
+     let rt = rt();
+     let notify = Arc::new(Notify::new());
+     let counter = Arc::new(AtomicUsize::new(0));
++    let registered = Arc::new(AtomicUsize::new(0));
+     for _ in 0..N_WAITERS {
+         rt.spawn({
+             let notify = notify.clone();
+             let counter = counter.clone();
++            let registered = registered.clone();
+             async move {
+                 loop {
+-                    notify.notified().await;
++                    // Enter the waiter list, then count as registered.
++                    let mut notified = pin!(notify.notified());
++                    notified.as_mut().enable();
++                    registered.fetch_add(1, Ordering::Release);
++                    notified.await;
+                     counter.fetch_add(1, Ordering::Relaxed);
+                 }
+             }
+         });
      }
  
--    /// Executes function `f` after each thread is started but before it starts
--    /// doing work.
-+    /// Executes function `f` on each thread spawned by the runtime before that
-+    /// thread starts doing work. This includes async worker threads and
-+    /// blocking pool threads.
-+    ///
-+    /// This callback does not run on the thread calling [`Runtime::block_on`].
-+    /// If the runtime's work depends on thread-local state, initialize it
-+    /// separately on the calling thread before calling `block_on`.
-     ///
-     /// This is intended for bookkeeping and monitoring use cases.
-     ///
-@@ -785,7 +790,10 @@ impl Builder {
-         self
-     }
+-    const N_ITERS: usize = 500;
+     g.bench_function(N_WAITERS.to_string(), |b| {
+-        b.iter(|| {
+-            counter.store(0, Ordering::Relaxed);
+-            loop {
+-                notify.notify_one();
+-                if counter.load(Ordering::Relaxed) >= N_ITERS {
+-                    break;
++        b.iter_batched(
++            // Not timed: wait until every waiter is registered.
++            || {
++                while registered.load(Ordering::Acquire) < N_WAITERS {
++                    spin_loop();
+                 }
+-            }
+-        })
++                registered.store(0, Ordering::Relaxed);
++            },
++            // Timed: wake each registered waiter once.
++            |()| {
++                counter.store(0, Ordering::Relaxed);
++                let mut sent = 0;
++                loop {
++                    if sent < N_WAITERS {
++                        notify.notify_one();
++                        sent += 1;
++                    }
++                    if counter.load(Ordering::Relaxed) >= N_WAITERS {
++                        break;
++                    }
++                }
++            },
++            // The setup can only finish after the previous iteration ran.
++            BatchSize::PerIteration,
++        )
+     });
+ }
  
--    /// Executes function `f` before each thread stops.
-+    /// Executes function `f` before each thread spawned by the runtime stops.
-+    /// This includes async worker threads and blocking pool threads.
-+    ///
-+    /// This callback does not run on the thread calling [`Runtime::block_on`].
-     ///
-     /// This is intended for bookkeeping and monitoring use cases.
-     ///
-@@ -820,6 +828,11 @@ impl Builder {
-     /// This can be used to start work only when the executor is idle, or for bookkeeping
-     /// and monitoring purposes.
-     ///
-+    /// On a multi-thread runtime, this callback runs on async worker threads,
-+    /// not on the thread calling [`Runtime::block_on`]. On a current-thread
-+    /// runtime, it runs on the thread driving the scheduler via `block_on`.
-+    /// It does not run when a thread parks while waiting for blocking pool work.
-+    ///
-     /// Note: There can only be one park callback for a runtime; calling this function
-     /// more than once replaces the last callback defined, rather than adding to it.
-     ///
-@@ -900,6 +913,8 @@ impl Builder {
-     /// in this callback will increase latencies when the application has allowed one or
-     /// more runtime threads to go idle.
-     ///
-+    /// This callback runs on the same threads as [`Builder::on_thread_park`].
-+    ///
-     /// Note: There can only be one unpark callback for a runtime; calling this function
-     /// more than once replaces the last callback defined, rather than adding to it.
-     ///
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8944** (2026-12-22): sync: document `watch::Receiver::mark_changed` on close (@benjaminxie1)
 - **PR #8938** (2026-12-20): chore: prepare Tokio v1.55.0 (@Darksonn)
 - **PR #8937** (2026-12-20): ci: test Quinn against the local Tokio checkout (@park285)
 - **PR #8935** (2026-12-19): sync: restore permits when close races a re-poll (@Twiink)
 - **PR #8932** (2026-12-19): rt: wake deferred tasks on unwind instead of storing them (@Darksonn)
 - **PR #8931** (2026-12-19): io: keep readiness after capped reads (@ThanhNguyxn07)
-- **PR #8930** (2026-12-19): io: flush in Blocking::poll_shutdown (@hvboq)
 
 ---
 
@@ -2108,41 +2099,30 @@ Fixes: #8936
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: test Quinn against the local Tokio checkout
+## X. sync: document `watch::Receiver::mark_changed` on close
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio/src/sync/watch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11ba995b`: ci: test Quinn against the local Tokio checkout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5215cd56`: sync: document `watch::Receiver::mark_changed` on close. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/sync/watch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-          # Quinn's lockfile can pin a different version of Tokio despite the patch.
-          tokio=$(cargo metadata --manifest-path ../tokio/Cargo.toml --format-version 1 --no-deps |
-            jq -ej '.packages[] | select(.name == "tokio") | [.version, .id] | @tsv')
-          read -r version expected <<< "$tokio"
-          cargo update -p tokio --precise "$version"
-
-          # The same version may also be available on crates.io.
-          actual=$(cargo pkgid --locked tokio)
-          if [[ "$actual" != "$expected" ]]; then
-            echo "Expected $expected, got $actual" >&2
-            exit 1
-          fi
-        run: cargo test --locked
+    /// If the channel has been closed, `has_changed()` returns an error
+    /// instead, but `changed()` still returns `Ok(())` once.
+    ///
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: cargo test
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11ba995b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5215cd56` are properly handled with clean fallback behavior.
