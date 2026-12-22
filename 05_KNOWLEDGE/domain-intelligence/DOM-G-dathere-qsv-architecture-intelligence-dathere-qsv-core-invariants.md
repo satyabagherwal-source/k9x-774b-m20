@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "0bb04903",
+  "source_version": "96fa6a05",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T14:12:14.830Z",
+  "timestamp": "2026-12-22T16:25:54.108Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0bb04903`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T14:12:14.830Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `96fa6a05`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T16:25:54.108Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:12:12.585Z  
+> **Harvest Timestamp**: 2026-12-22T16:25:51.435Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,62 +2239,253 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0bb04903` (2026-12-22)
-**Commit Message**: docs(describegpt): list Rapid-MLX as a tested local LLM (#5235)
+### Incident Patch 1: `5eddc41c` (2026-12-22)
+**Commit Message**: fix(diff): detect changes that only move a field boundary (#5221) (#5231)
 
-Rapid-MLX is an OpenAI-compatible local LLM server for Apple Silicon
-(http://localhost:8000/v1). Add it to the --base-url local LLM examples
-and the "Local LLMs tested" line, and regenerate docs/help/describegpt.md
-with `qsv --generate-help-md`.
+* fix(diff): detect changes that only move a field boundary (#5221)
 
-Tested with the 30.0.0 prebuilt and a source build against a live
-Rapid-MLX server (mlx-community/Qwen3.5-4B-MLX-4bit): --description,
---dictionary (Markdown and JSON), --tags and --prompt all complete.
+csv-diff 0.1.2 hashed each record's fields joined with no separator, so
+`map,1,23` and `map,12,3` (both `map123`) got the same hash and `diff`
+reported them as equal, printing only the header. Compound `--key`
+values (`1|23` vs `12|3`) collided the same way.
 
-Co-authored-by: Raullen <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Pin csv-diff to the dathere fork (ef7a4f5), which also hashes the field
+count and each field's length. The upstream MR is pending.
 
-**File**: `docs/help/describegpt.md` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5231 for the diff field-boundary fix
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test(diff): guard the compound-key fix with --drop-equal-fields
+
+Without it, a collapsed compound key renders as a modification with the
+same -/+ rows as a real delete + add, so the test also passed with only
+the record hash fixed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(diff): reject CSVs with different column counts
+
+csv-diff compares fields only up to the shorter row. With the old hash an
+extra all-empty column was invisible, so `diff` passed silently. With the
+#5221 h
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -56,7 +56,7 @@ OpenAI's open-weights gpt-oss model (both 20b and 120b variants) was used during
- is recommended for most use cases.
- It was also tested with OpenAI, TogetherAI, OpenRouter and Google Gemini cloud providers.
- For Gemini, use the base URL "<https://generativelanguage.googleapis.com/v1beta/openai">.
--Local LLMs tested include Ollama, Jan and LM Studio.
-+Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
+@@ -66,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- > [!NOTE]
- > LLMs are prone to inaccurate information being produced. Verify output results before using them.
+ ### Fixed
+ 
++- `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
+ - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+ - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
+ - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
-**File**: `src/cmd/describegpt.rs` (modified, +2/-1)
+**File**: `Cargo.lock` (modified, +1/-2)
 ```diff
-@@ -44,7 +44,7 @@ OpenAI's open-weights gpt-oss model (both 20b and 120b variants) was used during
- is recommended for most use cases.
- It was also tested with OpenAI, TogetherAI, OpenRouter and Google Gemini cloud providers.
- For Gemini, use the base URL "https://generativelanguage.googleapis.com/v1beta/openai".
--Local LLMs tested include Ollama, Jan and LM Studio.
-+Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
+@@ -1929,8 +1929,7 @@ dependencies = [
+ [[package]]
+ name = "csv-diff"
+ version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a106e73fbfa7bcda5b32780ab5f53fa4777dc611078974e0b91c99f1ab06e0f"
++source = "git+https://github.com/dathere/csv-diff?rev=ef7a4f5c48361f6475faf7dd0a1db7676f36c25d#ef7a4f5c48361f6475faf7dd0a1db7676f36c25d"
+ dependencies = [
+  "ahash",
+  "crossbeam-channel",
+```
+
+**File**: `Cargo.toml` (modified, +4/-0)
+```diff
+@@ -556,6 +556,10 @@ quickcheck  = { version = "1", default-features = false }
+ serial_test = { version = "4.0", features = ["file_locks"] }
  
- NOTE: LLMs are prone to inaccurate information being produced. Verify output results before using them.
+ [patch.crates-io]
++# csv-diff 0.1.2 + field-boundary-aware hashing: `1,23` and `12,3` hashed the same,
++# so `diff` reported real changes as equal (#5221). Upstream MR:
++# https://gitlab.com/janriemer/csv-diff/-/merge_requests/42
++csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ef7a4f5c48361f6475faf7dd0a1db7676f36c25d" }
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+ polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
+```
+
+**File**: `src/cmd/diff.rs` (modified, +13/-0)
+```diff
+@@ -184,6 +184,19 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let headers_left = csv_rdr_left.byte_headers()?;
+     let headers_right = csv_rdr_right.byte_headers()?;
  
-@@ -464,6 +464,7 @@ describegpt options:
-                              Ollama: http://localhost:11434/v1
-                              Jan: https://localhost:1337/v1
-                              LM Studio: http://localhost:1234/v1
-+                             Rapid-MLX: http://localhost:8000/v1
-                            Precedence: explicit CLI flag > QSV_LLM_BASE_URL env var > prompt file
-                            base_url > built-in default (http://localhost:1234/v1).
-                            NOTE: no docopt default — the absence of an explicit flag is what
++    // csv-diff compares rows field by field only up to the shorter row, so a
++    // width mismatch would hide an extra column or fail mid-output
++    if !headers_left.is_empty()
++        && !headers_right.is_empty()
++        && headers_left.len() != headers_right.len()
++    {
++        return fail_incorrectusage_clierror!(
++            "diff requires both CSVs to have the same number of columns (left: {}, right: {}).",
++            headers_left.len(),
++            headers_right.len()
++        );
++    }
++
+     let primary_key_cols: Vec<usize> = match args.flag_key {
+         None => vec![0],
+         Some(s) => parse_indices_or_colnames(&s, headers_left, headers_right, "key")?,
+```
+
+**File**: `tests/test_diff.rs` (modified, +134/-0)
+```diff
+@@ -1004,3 +1004,137 @@ diffresult|h1|h2|h3
+ +|1|foo_changed|bar";
+     assert_eq!(got.as_str(), expected);
+ }
++
++// https://github.com/dathere/qsv/issues/5221
++// `1,23` and `12,3` concatenate to the same bytes, so a record hash that ignores
++// field boundaries reported this modification as equal.
++#[test]
++fn diff_shifted_field_boundary_is_modified() {
++    let wrk = Workdir::new("diff_shifted_field_boundary_is_modified");
++    wrk.create(
++        "left.csv",
++        vec![
++            svec!["custom_id", "texts", "files"],
++            svec!["map", "1", "23"],
++            svec!["label", "0", "1"],
++        ],
++    );
++    wrk.create(
++        "right.csv",
++        vec![
++            svec!["custom_id", "texts", "files"],
++            svec!["label", "0", "1"],
++            svec!["map", "12", "3"],
++        ],
++    );
++
++    let mut cmd = wrk.command("diff");
++    cmd.args(["--key", "custom_id", "left.csv", "right.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["diffresult", "custom_id", "texts", "files"],
++        svec!["-", "map", "1", "23"],
++        svec!["+", "map", "12", "3"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn diff_shifted_field_boundary_is_modified_drop_equal_columns() {
++    let wrk = Workdir::new("diff_shifted_field_boundary_is_modified_drop_equal_columns");
++    wrk.create(
++        "left.csv",
++        vec![
++            svec!["custom_id", "same", "texts", "files"],
++            svec!["map", "x", "1", "23"],
++        ],
++    );
++    wrk.create(
++        "right.csv",
++        vec![
++            svec!["custom_id", "same", "texts", "files"],
++            svec!["map", "x", "12", "3"],
++        ],
++    );
++
++    let mut cmd = wrk.command("diff");
++    cmd.args([
++        "--key",
++        "custom_id",
++        "--drop-equal-columns",
++        "left.csv",
++        "right.csv",
++    ]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["diffresult", "custom_id", "texts", "files"],
++        svec!["-", "map", "1", "23"],
++        svec!["+", "map", "12", "3"],
++    ];
++    assert_eq!(got, expected);
++}
++
++// Compound keys `1|23` and `12|3` must not collapse into one key.
++// `--drop-equal-fields` tells a real delete + add (which keep `v`) apart from
++// a modification of one collapsed key (which would blank the unchanged `v`).
++#[test]
++fn diff_shifted_field_boundary_in_compound_key() {
++    let wrk = Workdir::new("diff_shifted_field_boundary_in_compound_key");
++    wrk.create(
++        "left.csv",
++        vec![svec!["a", "b", "v"], svec!["1", "23", "x"]],
++    );
++    wrk.create(
++        "right.csv",
++        vec![svec!["a", "b", "v"], svec!["12", "3", "x"]],
++    );
++
++    let mut cmd = wrk.command("diff");
++    cmd.args([
++        "--key",
++        "a,b",
++        "--drop-equal-fields",
++        "left.csv",
++        "right.csv",
++    ]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["diffresult", "a", "b", "v"],
++        svec!["-", "1", "23", "x"],
++        svec!["+", "12", "3", "x"],
++    ];
++    assert_eq!(got, expected);
++}
++
++// An extra column, even an all-empty one, must not be silently ignored or fail
++// mid-output: different column counts are rejected up front.
++#[test]
++fn diff_different_column_counts_is_error() {
++    for extra in ["", "x"] {
++        let wrk = Workdir::new(&format!("diff_different_column_counts_is_error_{extra}"));
++        wrk.create(
++            "left.csv",
++            vec![svec!["id", "v"], svec!["1", "a"], svec!["2", "b"]],
++        );
++        wrk.create(
++            "right.csv",
++            vec![
++                svec!["id", "v", "w"],
++                svec!["1", "a", extra],
++                svec!["2", "b", extra],
++            ],
++        );
++
++        let mut cmd = wrk.command("diff");
++        cmd.args(["left.csv", "right.csv"]);
++
++        let got = wrk.stderr_on_error(&mut cmd);
++        assert!(
++            got.contains("same number of columns (left: 2, right: 3)"),
++            "extra={extra:?}: {got}"
++        );
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5236** (2026-12-22): deps: bump jsonschema to 0.67 (@jqnatividad)
 - **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
+- **PR #5231** (2026-12-22): fix(diff): detect changes that only move a field boundary (#5221) (@jqnatividad)
 - **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
 - **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
 - **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
-- **PR #5227** (2026-12-21): deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (@jqnatividad)
-- **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
 
 ---
 
@@ -2314,31 +2505,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(describegpt): list Rapid-MLX as a tested local LLM
+## X. diff): detect changes that only move a field boundary
 
 **RULE**:
-When implementing operations in `docs/help/describegpt.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0bb04903`: docs(describegpt): list Rapid-MLX as a tested local LLM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5eddc41c`: diff): detect changes that only move a field boundary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/help/describegpt.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
+- `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Local LLMs tested include Ollama, Jan and LM Studio.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0bb04903` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5eddc41c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

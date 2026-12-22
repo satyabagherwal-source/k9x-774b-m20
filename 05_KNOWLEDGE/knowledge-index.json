@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T16:02:03.345Z",
+  "last_updated": "2026-12-22T16:26:03.782Z",
   "total_verified_learnings": 9388,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39697,
+  "total_items": 39704,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "0bb04903",
-      "content_hash": "e4c503ad21543b291146a21412aad6d18b5cda4aae29f71f4e6734959060c114",
+      "source_version": "96fa6a05",
+      "content_hash": "a922ac6f071be5b96087ece930312674d6e0cc3d9a233607725dd5ca899fd1fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:12:15.456Z"
+      "persisted_at": "2026-12-22T16:25:55.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112311,9 +112311,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "34d4c7c2a82c020a34dde21d5779d2ea25793f2aec56df7c4418173d1a29cd52",
+      "content_hash": "3f14f1610eae28c62069359cbd3598b51e13646f8ff53b538cb65c0314ab1cde",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:20:47.169Z"
+      "persisted_at": "2026-12-22T16:25:36.314Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112479,9 +112479,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e93ac801b2ece968645c5ced72a7e743c9588ef93e4c430a10976f2ca459b7c",
+      "content_hash": "ecb117a253848bfab5bd871f738c63d99ee20df71dceed372c06c078d6cad7d8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T19:20:59.033Z"
+      "persisted_at": "2026-12-22T16:26:01.397Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -224408,8 +224408,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "0bb04903",
-      "content_hash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
+      "source_version": "96fa6a05",
+      "content_hash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225007,6 +225007,11 @@
           "number": 15452,
           "title": "docs(describegpt): list Rapid-MLX as a tested local LLM",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15467,
+          "title": "detect changes that only move a field boundary",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225014,7 +225019,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:12:13.871Z",
+      "verified_at": "2026-12-22T16:25:53.002Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226747,10 +226752,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "0bb04903",
-      "content_hash": "6474c35a9616ebcafc2c6dd222dfba786f1305f6aaa528087fcdeb32eef315d6",
+      "source_version": "96fa6a05",
+      "content_hash": "c706b6ffcb6d7f372c19538551ad71193d46c4a951773b88d9e235d03e9aa406",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T14:12:15.168Z"
+      "persisted_at": "2026-12-22T16:25:54.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -233970,8 +233975,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "80c74a8a",
-      "content_hash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
+      "source_version": "49a8c554",
+      "content_hash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -234129,6 +234134,11 @@
           "number": 15245,
           "title": "allow disabling client metrics push",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15466,
+          "title": "reassign parallel CDC backfill splits on streaming job replacement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234136,7 +234146,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T07:28:07.025Z",
+      "verified_at": "2026-12-22T16:25:51.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234190,10 +234200,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "80c74a8a",
-      "content_hash": "f61f5e39d5700c33033353da03f085ec081c7cc9089e3205c698be7abc63cb52",
+      "source_version": "49a8c554",
+      "content_hash": "c691baf2c840202e243bba7e2553c5bad3fa7cb818b96c8f339734799e6bee3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T07:28:08.463Z"
+      "persisted_at": "2026-12-22T16:25:53.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -234251,9 +234261,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "2770b584ca382cb8f067548924c8db2d05e6c0e3509e6591ef0d9bd0ca90e538",
+      "content_hash": "66af558dbb6de83f59d2cfa8d240c8ac5bec08ccd19da779bba5e718fbdaa033",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T07:28:15.261Z"
+      "persisted_at": "2026-12-22T16:26:03.782Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -307189,7 +307199,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+      "content_hash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -307198,7 +307208,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T19:20:46.531Z",
+      "verified_at": "2026-12-22T16:25:35.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307643,9 +307653,9 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "faab60a390a7c9df795f361c3f6bf6eb1b96272d06770587236e0a9bafcaee9f",
+      "content_hash": "642952c734caf5f1a6b86677ef1c7cc51853e66f98ae9fa8954f788eb9065a2d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T21:03:50.734Z"
+      "persisted_at": "2026-12-22T16:26:03.322Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
@@ -526138,8 +526148,8 @@
       "slug": "atanunq-viu",
       "platform": "github",
       "source_url": "https://github.com/atanunq/viu",
-      "source_version": "c88a5bad",
-      "content_hash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
+      "source_version": "75ca8d42",
+      "content_hash": "6fa94e41a9ef87c8a23ce81302726fa4d5c5fe33cb360f97c26e3389139da06f",
       "dossier_path": "07_PROJECT_LEARNING/atanunq-viu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/atanunq-viu-learnings.md",
       "promoted_rules": [
@@ -526152,6 +526162,11 @@
           "number": 14895,
           "title": "Release 1.8.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15465,
+          "title": "Empirical Invariant Guard in cli.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -526159,7 +526174,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:31:26.552Z",
+      "verified_at": "2026-12-22T16:25:37.544Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -526213,10 +526228,10 @@
       "relative_path": "08_VERIFICATION/atanunq-viu-verification-protocol-empirical-defect-shield-for-atanunq-viu.md",
       "title": "Verification Protocol: Empirical Defect Shield for atanunq/viu",
       "repository": "atanunq/viu",
-      "source_version": "c88a5bad",
-      "content_hash": "5b558c31b914a841033fdf87a604100472370680b73aac7c33027c1b71da5f2d",
+      "source_version": "75ca8d42",
+      "content_hash": "398f63e05ca7ec54484e5244e4124c3ac5e53741463e6fff7610ee4de2a6999e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:31:28.584Z"
+      "persisted_at": "2026-12-22T16:25:39.506Z"
     },
     "rule-14602": {
       "learning_id": "rule-14602",
@@ -526264,9 +526279,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for atanunq-viu-learnings",
       "repository": "atanunq-viu-learnings",
       "source_version": "HEAD",
-      "content_hash": "a02db3589dab587a01c4e5002a67e7f4c601100a2e76ae216242ff4bc4af6840",
+      "content_hash": "890f01a8aa7a83fa5ddba3d1e1cba0efcf4646b99639bde92e004f5e2ac637dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:31:37.953Z"
+      "persisted_at": "2026-12-22T16:26:00.445Z"
     },
     "candidate_directive-gpu-correctly-rounded-fft16x16x4-twiddles": {
       "item_id": "candidate_directive-gpu-correctly-rounded-fft16x16x4-twiddles",
@@ -537289,10 +537304,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-architecture-intelligence-atanunq-viu-core-invariants.md",
       "title": "Architecture Intelligence: atanunq/viu Core Invariants",
       "repository": "atanunq/viu",
-      "source_version": "c88a5bad",
-      "content_hash": "c33fa6f49fdf095e4851c98749d2e907437f1e7767fb9daf3b9d59ee4c3bddb9",
+      "source_version": "75ca8d42",
+      "content_hash": "12cd5fc1916af9df7880c84ab05e2f8ef24228df2abf1e40dd5dc648f3da83d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:31:28.015Z"
+      "persisted_at": "2026-12-22T16:25:39.015Z"
     },
     "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
@@ -537302,9 +537317,9 @@
       "title": "Architecture Intelligence: atanunq-viu-learnings Core Invariants",
       "repository": "atanunq-viu-learnings",
       "source_version": "HEAD",
-      "content_hash": "998e73632e2ee2c76df0dacf8052c7c44a319effa59fbf21ea010742e764b3ec",
+      "content_hash": "7fb3e0f6a762f30362d38502fc9b34cf4056c3a49369014abb3a50b1de1d1577",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:31:37.539Z"
+      "persisted_at": "2026-12-22T16:26:00.012Z"
     },
     "rule-14896": {
       "learning_id": "rule-14896",
@@ -558084,6 +558099,96 @@
       "content_hash": "e3596224b645578e40a7d75449cd974351b67c3dfcc6259361dcf1c9bb534a53",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T16:01:52.749Z"
+    },
+    "rule-15465": {
+      "learning_id": "rule-15465",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15465,
+      "title": "Empirical Invariant Guard in cli.rs",
+      "source_url": "https://github.com/atanunq/viu",
+      "source_version": "75ca8d42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:25:37.544Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-cli-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-cli-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-16GX-empirical-invariant-guard-in-cli-rs.md",
+      "title": "Empirical Invariant Guard in cli.rs",
+      "repository": "atanunq-viu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "427d13e51997f19b02cc3f5e5ea469b70b82e2678302f8cc0478dc373c641abb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T16:25:59.556Z"
+    },
+    "rule-15466": {
+      "learning_id": "rule-15466",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15466,
+      "title": "reassign parallel CDC backfill splits on streaming job replacement",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "49a8c554",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:25:51.377Z"
+    },
+    "candidate_directive-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement": {
+      "item_id": "candidate_directive-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-10ZT-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement.md",
+      "title": "reassign parallel CDC backfill splits on streaming job replacement",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "49a8c554",
+      "content_hash": "f3120e4269347c673c04c162aa9601e69093c342ce783f61bb5a0a737b2caa87",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T16:25:52.458Z"
+    },
+    "rule-15467": {
+      "learning_id": "rule-15467",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15467,
+      "title": "detect changes that only move a field boundary",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "96fa6a05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T16:25:53.002Z"
+    },
+    "candidate_directive-detect-changes-that-only-move-a-field-boundary": {
+      "item_id": "candidate_directive-detect-changes-that-only-move-a-field-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-129N-detect-changes-that-only-move-a-field-boundary.md",
+      "title": "detect changes that only move a field boundary",
+      "repository": "dathere/qsv",
+      "source_version": "96fa6a05",
+      "content_hash": "05486f31eb423fa072b9034f6babf2ce81ff0f78a6a8c3b13289218d64d2183a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T16:25:54.109Z"
+    },
+    "candidate_directive-meta-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement": {
+      "item_id": "candidate_directive-meta-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-18ZM-meta-reassign-parallel-cdc-backfill-splits-on-streaming-job-replacement.md",
+      "title": "meta): reassign parallel CDC backfill splits on streaming job replacement",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0224afd1afb991ae6295d0cad4a7be03834242393a65fc83a609db2c7942f64c",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-22T16:26:02.819Z"
     }
   },
   "ai-builder-brain": {

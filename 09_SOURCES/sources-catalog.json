@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "0bb04903",
+    "sourceVersion": "96fa6a05",
     "license": "NOASSERTION",
-    "contentHash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
-    "lastHarvestedAt": "2026-12-22T14:12:14.458Z",
+    "contentHash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
+    "lastHarvestedAt": "2026-12-22T16:25:53.634Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "80c74a8a",
+    "sourceVersion": "49a8c554",
     "license": "Apache-2.0",
-    "contentHash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
-    "lastHarvestedAt": "2026-12-21T07:28:07.529Z",
+    "contentHash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
+    "lastHarvestedAt": "2026-12-22T16:25:51.987Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -7503,10 +7503,10 @@
     "repository": "atanunq/viu",
     "platform": "github",
     "sourceUrl": "https://github.com/atanunq/viu",
-    "sourceVersion": "c88a5bad",
+    "sourceVersion": "75ca8d42",
     "license": "MIT",
-    "contentHash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
-    "lastHarvestedAt": "2026-12-19T04:31:27.071Z",
+    "contentHash": "6fa94e41a9ef87c8a23ce81302726fa4d5c5fe33cb360f97c26e3389139da06f",
+    "lastHarvestedAt": "2026-12-22T16:25:38.107Z",
     "learningId": "learn-github-atanunq-viu"
   },
   "oblador-react-native-vector-icons": {
@@ -11625,8 +11625,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
     "sourceVersion": "hf-comfy-org-wan-2.2",
     "license": "Open-Source",
-    "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
-    "lastHarvestedAt": "2026-12-16T19:20:46.831Z",
+    "contentHash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
+    "lastHarvestedAt": "2026-12-22T16:25:35.804Z",
     "learningId": "learn-huggingface-comfy-org-wan-2-2"
   },
   "vercel-labs-agent-desktop": {

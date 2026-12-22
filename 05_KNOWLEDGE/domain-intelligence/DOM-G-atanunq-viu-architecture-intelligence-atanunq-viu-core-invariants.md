@@ -4,24 +4,24 @@
 {
   "source_repository": "atanunq/viu",
   "source_url": "https://github.com/atanunq/viu",
-  "source_version": "c88a5bad",
+  "source_version": "75ca8d42",
   "license": "MIT",
-  "timestamp": "2026-12-19T04:31:27.504Z",
+  "timestamp": "2026-12-22T16:25:38.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-atanunq-viu",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [atanunq/viu](https://github.com/atanunq/viu) (Revision: `c88a5bad`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T04:31:27.504Z`  
+> **Provenance**: Harvested from [atanunq/viu](https://github.com/atanunq/viu) (Revision: `75ca8d42`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T16:25:38.557Z`  
 > **Learning ID**: `learn-github-atanunq-viu`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from atanunq/viu:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/atanunq-viu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/atanunq/viu](https://github.com/atanunq/viu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:31:24.775Z  
+> **Harvest Timestamp**: 2026-12-22T16:25:35.916Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Terminal image viewer with native support for iTerm and Kitty
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3327 stars
+- **Stars / Engagement**: 3329 stars
 
 ---
 
@@ -58,7 +58,9 @@ use crossterm::terminal::{Clear, ClearType};
 use crossterm::{cursor, execute};
 use image::{codecs::gif::GifDecoder, AnimationDecoder, DynamicImage};
 use std::fs;
-use std::io::{stdin, stdout, BufRead, BufReader, Cursor, Error, ErrorKind, Read, Seek};
+use std::io::{
+    stdin, stdout, BufRead, BufReader, Cursor, Error, ErrorKind, IsTerminal, Read, Seek, Write,
+};
 use std::sync::mpsc;
 use std::{thread, time::Duration};
 use viuer::{Protocol, ViuResult};
@@ -170,9 +172,45 @@ fn view_directory(conf: &Config, dirname: &str, (tx, rx): TxRx) -> ViuResult {
     Ok(())
 }
 
+fn file_url(filename: &str) -> Option<String> {
+    let path = fs::canonicalize(filename).ok()?;
+    let mut url = String::from("file://");
+    for &byte in path.as_os_str().as_encoded_bytes() {
+        // Keep URL-unreserved characters and '/' path separators literal;
+        // percent-encode everything else so it stays part of the filename.
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~' | b'/') {
+            url.push(char::from(byte));
+        } else {
+            url.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    Some(url)
+}
+
+fn write_file_name(
+    output: &mut impl Write,
+    filename: &str,
+    hyperlink: bool,
+) -> std::io::Result<()> {
+    let url = if cfg!(unix) && hyperlink {
+        file_url(filename)
+    } else {
+        None
+    };
+
+    // Keep control characters in the label from being interpreted by the terminal.
+    let label = filename.replace(char::is_control, "�");
+    match url {
+        Some(url) => writeln!(output, "\x1b]8;;{url}\x1b\\{label}\x1b]8;;\x1b\\:"),
+        None => writeln!(output, "{label}:"),
+    }
+}
+
 fn view_file(conf: &Config, filename: &str, (tx, rx): TxRx) -> ViuResult {
     if conf.name {
-        println!("{}:", filename);
+        let mut output = stdout().lock();
+        let hyperlink = output.is_terminal();
+        write_file_name(&mut output, filename, hyperlink)?;
     }
     let mut file_in = fs::File::open(filename)?;
 
@@ -213,38 +251,32 @@ where
         .into_frames()
         .collect_frames()?;
     let protocol = conf.viuer_config.resolved_protocol();
-    // Only the block renderer uses two samples per terminal cell. Keep the
-    // original pixels for graphics protocols so they can size the image directly.
-    let resize_frames = protocol == Protocol::Blocks;
-    let resized_frames: Vec<(Duration, DynamicImage)> = frames
+    // Cache half-block samples for opaque output. Other modes render from
+    // the original frame, including alpha-aware filtering with --transparent.
+    let resize_frames = protocol == Protocol::Blocks && !conf.viuer_config.transparent;
+    let frames: Vec<_> = frames
         .into_iter()
-        .map(|f| {
-            let delay = Duration::from(f.delay());
-            if resize_frames {
-                (
-                    delay,
-                    viuer::resize(
-                        &DynamicImage::ImageRgba8(f.into_buffer()),
-                        conf.viuer_config.width,
-                        conf.viuer_config.height,
-                    ),
-                )
+        .map(|frame| {
+            let delay = Duration::from(frame.delay());
+            let img = DynamicImage::ImageRgba8(frame.into_buffer());
+            let img = if resize_frames {
+                viuer::resize(&img, conf.viuer_config.width, conf.viuer_config.height)
             } else {
-                (delay, DynamicImage::ImageRgba8(f.into_buffer()))
-            }
+                img
+            };
+            (delay, img)
         })
         .collect();
 
     let mut print_config = conf.viuer_config.clone();
-    if let Some((_, frame)) = resized_frames.first().filter(|_| resize_frames) {
-        // The resized frames already fit the terminal. They have two pixel rows per cell;
-        // fitting them again would treat those pixels as if they were square.
+    if let Some((_, frame)) = frames.first().filter(|_| resize_frames) {
+        // Cached frames are already fitted, with up to two sample rows per terminal cell.
         print_config.width = Some(frame.width());
         print_config.height = Some(frame.height().div_ceil(2));
     }
 
     'infinite: loop {
-        let mut iter = resized_frames.iter().peekable();
+        let mut iter = frames.iter().peekable();
         while let Some((delay, frame)) = iter.next() {
             let (_print_width, print_height) = viuer::print(frame, &print_config)?;
 
@@ -292,13 +324,9 @@ mod test {
     use super::*;
 
     #[test]
-    fn test_view_without_extension() {
-        let conf = Config::test_config();
-        let (tx, rx) = mpsc::channel();
-        view_file(&conf, "img/bfa", (&tx, &rx)).unwrap();
-    }
-}
-
+    fn file_name_link_encodes_the_target_and_keeps_the_label() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.
 ```
 
 ### Core Architecture Module: `src/config.rs`
@@ -348,6 +376,7 @@ impl<'a> Config<'a> {
                 Some("iterm") => Some(Protocol::ITerm),
                 Some("sixel") => Some(Protocol::Sixel),
                 Some("blocks") => Some(Protocol::Blocks),
+                Some("sub-blocks") => Some(Protocol::SubBlocks),
                 Some("auto") => None,
                 _ => unreachable!("clap validates the protocol and defaults to auto"),
             }
@@ -362,6 +391,7 @@ impl<'a> Config<'a> {
             transparent,
             absolute_offset,
             protocol,
+            // preserve_aspect_ratio: true,
             ..Default::default()
         };
 
@@ -483,7 +513,7 @@ fn main() {
             Arg::new("protocol")
                 .long("protocol")
                 .default_value("auto")
-                .value_parser(["auto", "kitty", "iterm", "sixel", "blocks"])
+                .value_parser(["auto", "kitty", "iterm", "sixel", "blocks", "sub-blocks"])
                 .help("Force a graphics protocol or auto-detect terminal support"),
         )
         .arg(
@@ -491,7 +521,7 @@ fn main() {
                 .short('n')
                 .long("name")
                 .action(SetTrue)
-                .help("Output the name of the file before displaying"),
+                .help("Output the file name before displaying, linked in supported Unix terminals"),
         )
         .arg(
             Arg::new("caption")
@@ -554,11 +584,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #156** (2026-12-17): **Add protocol selection**
-  *Symptoms*: - Added --protocol <auto|kitty|iterm|sixel|blocks> and kept -b / --blocks as shortcuts - Updated to viuer 0.13.0 for protocol selection and consistent sizing across renderers - Preserved native iTerm GIF playback and fixed Sixel GIF playback so it keeps the original frame detail - Added CLI integration tests.
+- **Issue #158** (2026-12-22): **Osc8 hyperlinks with `-n`**
+  *Symptoms*: Continuation of https://github.com/atanunq/viu/pull/123
 
-- **Issue #155** (2026-12-16): **Enable sixel by default**
-  *Symptoms*: Updates dependencies and removes the feature flags. `viuer` 0.12 has `icy_sixel` as a default feature  Fixes #144 Fixes #148 Closes #149  
+- **Issue #157** (2026-12-22): **Use sub-blocks protocol by default**
+  *Symptoms*: - Add `sub-blocks` protocol with more block characters for more precise display (https://github.com/atanunq/viuer/pull/62) - Add SVG support (closes #129 #151) - Upgrade to `viuer` 0.15 ([gh release](https://github.com/atanunq/viuer/releases/tag/v0.15.0))
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -575,258 +605,39 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c88a5bad` (2026-12-18)
-**Commit Message**: Release 1.8.0
+### Incident Patch 1: `c7b18f16` (2026-12-21)
+**Commit Message**: Fix test
 
-**File**: `Cargo.lock` (modified, +1/-1)
+**File**: `tests/cli.rs` (modified, +10/-1)
 ```diff
-@@ -914,7 +914,7 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+@@ -10,8 +10,17 @@ fn viu() -> Command {
+ }
  
- [[package]]
- name = "viu"
--version = "1.7.0"
-+version = "1.8.0"
- dependencies = [
-  "base64",
-  "clap",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "viu"
--version = "1.7.0"
-+version = "1.8.0"
- authors = ["Atanas Yankov <atanas.yankov98@gmail.com>"]
- edition = "2021"
- license = "MIT"
-```
-
----
-
-### Incident Patch 2: `7c05b04d` (2026-12-18)
-**Commit Message**: Use only gif feature of image
-
-**File**: `Cargo.lock` (modified, +7/-605)
-```diff
-@@ -8,24 +8,6 @@ version = "2.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
- 
--[[package]]
--name = "aligned"
--version = "0.4.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ee4508988c62edf04abd8d92897fca0c2995d907ce1dfeaf369dac3716a40685"
--dependencies = [
-- "as-slice",
--]
--
--[[package]]
--name = "aligned-vec"
--version = "0.6.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
--dependencies = [
-- "equator",
--]
--
- [[package]]
- name = "ansi_colours"
- version = "1.2.3"
-@@ -85,93 +67,12 @@ dependencies = [
-  "windows-sys 0.101.0",
- ]
- 
--[[package]]
--name = "anyhow"
--version = "1.0.105"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
--
--[[package]]
--name = "arbitrary"
--version = "1.5.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
--
--[[package]]
--name = "arg_enum_proc_macro"
--version = "0.3.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "arrayvec"
--version = "0.7.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
--
--[[package]]
--name = "as-slice"
--version = "0.2.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "516b6b4f0e40d50dcda9365d53964ec74560ad4284da2e7fc97122cd83174516"
--dependencies = [
-- "stable_deref_trait",
--]
--
- [[package]]
- name = "autocfg"
- version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
--[[package]]
--name = "av-scenechange"
--version = "0.14.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0f321d77c20e19b92c39e7471cf986812cbb46659d2af674adc4331ef3f18394"
--dependencies = [
-- "aligned",
-- "anyhow",
-- "arg_enum_proc_macro",
-- "arrayvec",
-- "log",
-- "num-rational",
-- "num-traits",
-- "pastey",
-- "rayon",
-- "thiserror",
-- "v_frame",
-- "y4m",
--]
--
--[[package]]
--name = "av1-grain"
--version = "0.2.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8cfddb07216410377231960af4fcab838eaa12e013417781b78bd95ee22077f8"
--dependencies = [
-- "anyhow",
-- "arrayvec",
-- "log",
-- "nom",
-- "num-rational",
-- "v_frame",
--]
--
--[[package]]
--name = "avif-serialize"
--version = "0.8.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7178fe5f7d460b13895ebb9dcb28a3a6216d2df2574a0806cb51b555d297f38"
--dependencies = [
-- "arrayvec",
--]
--
- [[package]]
- name = "base64"
- version = "0.23.1"
-@@ -190,15 +91,6 @@ version = "2.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
- 
--[[package]]
--name = "bitstream-io"
--version = "4.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7eff00be299a18769011411c9def0d827e8f2d7bf0c3dbf53633147a8867fd1f"
--dependencies = [
-- "no_std_io2",
--]
--
- [[package]]
- name = "bitvec"
- version = "1.1.1"
-@@ -220,18 +112,6 @@ dependencies = [
-  "objc2",
- ]
- 
--[[package]]
--name = "built"
--version = "0.8.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
--
--[[package]]
--name = "bumpalo"
--version = "3.20.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
--
- [[package]]
- name = "by_address"
- version = "1.2.1"
-@@ -264,18 +144,6 @@ version = "0.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
- 
--[[package]]
--name = "cc"
--version = "1.14.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
--dependencies = [
-- "find-msvc-tools",
-- "jobserver",
-- "libc",
-- "shlex",
--]
--
- [[package]]
- name = "cfg-if"
- version = "1.0.5"
-@@ -347,31 +215,6 @@ dependencies = [
-  "cfg-if",
- ]
- 
--[[package]]
--name = "crossbeam-deque"
--version = "0.8.8"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
--dependencies = [
-- "crossbeam-epoch",
-- "crossbeam-utils",
--]
--
--[[package]]
--name = "crossbeam-epoch"
--version = "0.9.21"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "
-```
-
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -14,9 +14,9 @@ exclude = ["/img", "/.github"]
- [dependencies]
- clap = { version = "4.6", features = ["cargo"] }
- crossterm = { version = "0.29", default-features = false }
--viuer = { version = "0.13", features = ["print-file"] }
-+viuer = { version = "0.14", features = ["print-file"] }
- ctrlc = { version = "3.5", features = ["termination"] }
--image = "0.25"
-+image = { version = "0.25", default-features = false, features = ["gif"] }
- 
- [dev-dependencies]
- base64 = "0.23"
+ fn print_png_from_stdin(args: &[&str]) -> Output {
++    // At 2×2 cells, the bottom eighth of each sub-block cell has a distinct color.
++    // A solid color would tie across glyphs and select the half block instead.
++    let image = RgbaImage::from_fn(16, 16, |_, y| {
++        if y % 8 == 7 {
++            Rgba([255, 0, 0, 255])
++        } else {
++            Rgba([0, 0, 255, 255])
++        }
++    });
+     let mut png = Cursor::new(Vec::new());
+-    DynamicImage::new_rgb8(2, 2)
++    DynamicImage::ImageRgba8(image)
+         .write_to(&mut png, ImageFormat::Png)
+         .unwrap();
+     print_from_stdin(args, png.get_ref())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #158** (2026-12-22): Osc8 hyperlinks with `-n` (@atanunq)
+- **PR #157** (2026-12-22): Use sub-blocks protocol by default (@atanunq)
 - **PR #156** (2026-12-17): Add protocol selection (@atanunq)
 - **PR #155** (2026-12-16): Enable sixel by default (@atanunq)
-- **PR #149** (closed): Enable icy_sixel by default (@ViktorBarzin)
-- **PR #146** (closed): chore(cli): Add flag `--sixel` for force sixel output (@Paul-16098)
-- **PR #142** (2025-12-15): Add macos aarch build (@atanunq)
-- **PR #139** (2025-12-09): Bump dependencies and add icy_sixel feature (@atanunq)
+- **PR #154** (closed): feat: add pure-Rust HEIC/HEIF/HIF and AVIF support via heifer (@HarpeLm)
+- **PR #151** (closed): Add SVG support (@T-Diedrich)
 
 ---
 
@@ -846,31 +657,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release 1.8.0
+## X. Empirical Invariant Guard in cli.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atanunq/viu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atanunq/viu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c88a5bad`: Release 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7b18f16`: test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/cli.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.8.0"
+    // At 2×2 cells, the bottom eighth of each sub-block cell has a distinct color.
+    // A solid color would tie across glyphs and select the half block instead.
+    let image = RgbaImage::from_fn(16, 16, |_, y| {
+        if y % 8 == 7 {
+            Rgba([255, 0, 0, 255])
+        } else {
+            Rgba([0, 0, 255, 255])
+        }
+    });
+    DynamicImage::ImageRgba8(image)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.7.0"
+    DynamicImage::new_rgb8(2, 2)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c88a5bad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7b18f16` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

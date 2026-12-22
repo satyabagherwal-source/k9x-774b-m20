@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T16:01:57.384Z",
-    "lastVerified": "2026-12-22T16:01:57.384Z",
+    "lastChecked": "2026-12-22T16:25:57.994Z",
+    "lastVerified": "2026-12-22T16:25:57.994Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,22 +141,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T15:14:54.422Z",
-    "lastVerified": "2026-12-22T15:14:54.422Z",
+    "lastChecked": "2026-12-22T16:25:51.435Z",
+    "lastVerified": "2026-12-22T16:25:51.435Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
+    "contentHash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0bb04903"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -599,8 +598,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T06:52:49.079Z",
-    "lastVerified": "2026-12-22T06:52:49.079Z",
+    "lastChecked": "2026-12-22T16:25:41.955Z",
+    "lastVerified": "2026-12-22T16:25:41.955Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2314,9 +2313,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-21T11:13:32.860Z",
+    "lastChecked": "2026-12-22T16:25:39.506Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-21T11:13:32.860Z"
+    "lastVerified": "2026-12-22T16:25:39.506Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -4245,14 +4244,14 @@
     "officialUrl": "https://github.com/risingwavelabs/risingwave",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T07:28:05.830Z",
-    "lastVerified": "2026-12-21T07:28:05.830Z",
+    "lastChecked": "2026-12-22T16:25:49.881Z",
+    "lastVerified": "2026-12-22T16:25:49.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
+    "contentHash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8096,22 +8095,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "atanunq-viu": {
-    "name": "viu",
+    "name": "atanunq/viu",
     "officialUrl": "https://github.com/atanunq/viu",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T22:06:28.941Z",
-    "lastVerified": "2026-12-20T22:06:28.941Z",
+    "lastChecked": "2026-12-22T16:25:35.916Z",
+    "lastVerified": "2026-12-22T16:25:35.916Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-atanunq-viu",
-    "contentHash": "9ecc882abd5861c5be94b743ce5bac2062252a8996ca47399d8f20f801c0bc4f",
+    "contentHash": "6fa94e41a9ef87c8a23ce81302726fa4d5c5fe33cb360f97c26e3389139da06f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c88a5bad"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -11548,9 +11546,9 @@
   "jtrivedi-wave": {
     "name": "Wave",
     "officialUrl": "https://github.com/jtrivedi/Wave",
-    "lastChecked": "2026-12-19T03:20:57.262Z",
+    "lastChecked": "2026-12-22T16:25:36.946Z",
     "revisionIdentifier": "27b7e1d2",
-    "lastVerified": "2026-12-19T03:20:57.262Z"
+    "lastVerified": "2026-12-22T16:25:36.946Z"
   },
   "andythefactory-newspaper4k": {
     "name": "newspaper4k",
@@ -13879,12 +13877,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T19:20:46.015Z",
-    "lastVerified": "2026-12-16T19:20:46.015Z",
+    "lastChecked": "2026-12-22T16:25:34.564Z",
+    "lastVerified": "2026-12-22T16:25:34.564Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-wan-2-2",
-    "contentHash": "6c5aed04dcef40aca818ad439c34ba6fb19a1112fdaf8c7db672e4d935962876",
+    "contentHash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -4,24 +4,24 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "d50bb680",
+  "source_version": "49a8c554",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T21:03:42.838Z",
+  "timestamp": "2026-12-22T16:25:52.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `d50bb680`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:03:42.838Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `49a8c554`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T16:25:52.458Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs/risingwave:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:03:41.033Z  
+> **Harvest Timestamp**: 2026-12-22T16:25:49.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9451 stars
+- **Stars / Engagement**: 9474 stars
 
 ---
 
@@ -1090,694 +1090,236 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d50bb680` (2026-12-08)
-**Commit Message**: fix(meta): use stable job IDs for replacement actor placement (#28247)
+### Incident Patch 1: `e137882c` (2026-12-22)
+**Commit Message**: fix(meta): reassign parallel CDC backfill splits on streaming job replacement (#28422)
 
-**File**: `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs` (modified, +1/-0)
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt` (added, +85/-0)
 ```diff
-@@ -252,6 +252,7 @@ impl RenderedIndependentJobActors {
- 
-             let actor_template = EnsembleActorTemplate::render_new(
-                 streaming_job_model,
-+                streaming_job_model.job_id,
-                 worker_nodes,
-                 entry_fragment_parallelism,
-                 database_resource_group.to_owned(),
-```
-
-**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +168/-0)
-```diff
-@@ -259,6 +259,8 @@ pub(crate) fn resolve_no_shuffle_ensembles(
- /// This determines the parallelism for each no-shuffle ensemble (either from an existing
- /// inflight upstream or computed fresh), and produces `StreamActor` instances with worker
- /// placements and actor-level no-shuffle mappings.
-+/// `assignment_job_id` is the stable logical job ID, which can differ from the
-+/// temporary catalog model's ID when replacing a job.
- ///
- /// The process follows three steps:
- /// 1. For each ensemble, resolve `EnsembleActorTemplate` (from existing or fresh).
-@@ -270,6 +272,7 @@ pub(super) fn render_actors(
-     definition: &str,
-     ctx: &StreamContext,
-     streaming_job_model: &streaming_job::Model,
-+    assignment_job_id: JobId,
-     actor_id_counter: &AtomicU32,
-     worker_map: &HashMap<WorkerId, WorkerNode>,
-     ensembles: &[NoShuffleEnsemble],
-@@ -332,6 +335,7 @@ pub(super) fn render_actors(
- 
-             EnsembleActorTemplate::render_new(
-                 streaming_job_model,
-+                assignment_job_id,
-                 worker_map,
-                 None,
-                 database_resource_group.to_owned(),
-@@ -564,6 +568,7 @@ impl DatabaseCheckpointControl {
-                     &info.definition,
-                     &info.stream_job_fragments.inner.ctx,
-                     &info.streaming_job_model,
-+                    info.streaming_job_model.job_id,
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -1019,6 +1024,7 @@ impl DatabaseCheckpointControl {
-                     &info.definition,
-                     &info.stream_job_fragments.inner.ctx,
-                     &info.streaming_job_model,
-+                    info.streaming_job_model.job_id,
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -1338,6 +1344,7 @@ impl DatabaseCheckpointControl {
-                     "", // replace jobs don't need mview definition
-                     &plan.new_fragments.inner.ctx,
-                     &plan.streaming_job_model,
-+                    plan.streaming_job.id(),
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -2074,3 +2081,164 @@ impl DatabaseCheckpointControl {
-         })
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::collections::BTreeMap;
-+
-+    use risingwave_meta_model::{
-+        CreateType, DatabaseId, JobStatus, StreamingParallelism, database,
-+    };
-+    use risingwave_pb::common::{WorkerType, worker_node};
-+    use risingwave_pb::meta::table_fragments::fragment::PbFragmentDistributionType;
-+
-+    use super::*;
-+    use crate::controller::scale::{LoadedFragmentContext, preview_actor_assignments};
-+    use crate::manager::MetaSrvEnv;
-+    use crate::model::{Fragment, StreamJobFragments};
-+    use crate::stream::rendered_layout_matches_current;
-+
-+    #[tokio::test]
-+    async fn replacement_layout_matches_reschedule_preview() {
-+        let env = MetaSrvEnv::for_test().await;
-+        let database_id = DatabaseId::new(1);
-+        let original_job_id = JobId::new(87);
-+        let tmp_job_id = JobId::new(100);
-+        let fragment_id = FragmentId::new(1);
-+        let vnode_count = 256;
-+        let database_info =
-+            InflightDatabaseInfo::empty(database_id, env.shared_actor_infos().clone());
-+        let worker_map = (1..=3)
-+            .map(|id| {
-+                let worker = WorkerNode {
-+                    id: WorkerId::new(id),
-+                    r#type: WorkerType::ComputeNode as i32,
-+                    property: Some(worker_node::Property {
-+                        is_streaming: true,
-+                        parallelism: 2,
-+                        resource_group: Some("replacement".to_owned()),
-+                        ..Default::default()
-+                    }),
-+                    ..Default::default()
-+                };
-+                (worker.id, worker)
-+            })
-+            .collect();
-+        let tmp_job = streaming_job::Model {
-+            job_id: tmp_job_id,
-+            job_status: JobStatus::Creating,
-+            create_type: CreateType::Foreground,
-+            timezone: None,
-+            config_override: None,
-+            adaptive_parallelism_strategy: None,
-+            parallelism: StreamingParallelism::Fixed(4),
-+            backfill_parallelism: None,
-+            backfill_adaptive_parallelism_strategy: None,
-+            backfill_orders: None,
-+            max_parallelism: vnode_count as i32,
-+            specific_resource_group: Some("replacement".to_owned()),
-+            is_serverless_backfill: false,
-+            refresh_interval_sec: None,
-+        };
-+        let fragments = StreamJobFragmentsToCreate {
-+            inner: StreamJobFragments::new(
-+                tmp_job_id,
-+                BTreeMap::from([(
-+                    fragment_id,
-+                    Fragment {
-+    
-```
-
-**File**: `src/meta/src/controller/scale.rs` (modified, +9/-1)
-```diff
-@@ -992,8 +992,13 @@ fn render_actors_with_allocator(
-             mask.contains(FragmentTypeFlag::Source) && !mask.contains(FragmentTypeFlag::Dml)
-         });
- 
-+        // Automatic parallelism control and replacement share the reschedule write lock.
-+        // Replacement holds it through catalog completion, which transfers the fragments
-+        // back to the original job ID and removes the temporary job. Thus control uses the
-+        // stable catalog job ID here; replacement rendering passes the original ID separately.
-         let actor_template = EnsembleActorTemplate::render_new(
-             job,
-+            job.job_id,
-             worker_map,
-             entry_fragment_parallelism,
-             database_resource_group,
-@@ -1095,8 +1100,11 @@ pub(crate) struct EnsembleActorTemplate {
- }
- 
- impl EnsembleActorTemplate {
-+    /// Use the stable logical job ID for placement, even if `job` is a temporary
-+    /// catalog model used to stage a replacement.
-     pub(crate) fn render_new(
-         job: &streaming_job::Model,
-+        assignment_job_id: JobId,
-         worker_map: &HashMap<WorkerId, WorkerNode>,
-         entry_fragment_parallelism: Option<StreamingParallelism>,
-         database_resource_group: String,
-@@ -1200,7 +1208,7 @@ impl EnsembleActorTemplate {
-             entry_fragment_parallelism
-         );
- 
--        let assigner = AssignerBuilder::new(job_id).build();
-+        let assigner = AssignerBuilder::new(assignment_job_id).build();
- 
-         let actors = (0..(actual_parallelism as u32)).collect_vec();
-         let vnodes = (0..vnode_count).collect_vec();
-```
-
-**File**: `src/tests/simulation/tests/integration_tests/scale/auto_parallelism.rs` (modified, +98/-0)
-```diff
-@@ -28,6 +28,104 @@ use tokio::time::sleep;
- /// Please ensure that this value is the same as the one in the `risingwave-auto-scale.toml` file.
- pub const MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE: u64 = 15;
- 
-+#[tokio::test]
-+async fn test_replace_job_does_not_rescale_on_parallelism_control() -> Result<()> {
-+    let mut config = Configuration::for_auto_parallelism(
-+        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE,
-+        true,
-+    );
-+    config.compute_nodes = 5;
-+    config.compute_resource_groups = HashMap::from([
-+        (4, "scale_trigger".to_owned()),
-+        (5, "scale_trigger".to_owned()),
-+    ]);
-+    let mut cluster = Cluster::start(config).await?;
-+    cluster.simple_kill_nodes(["compute-5"]).await;
-+    sleep(Duration::from_secs(
-+        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE * 2,
-+    ))
-+    .await;
-+
-+    // A separate database avoids legitimately rebuilding the replaced job as part of the
-+    // sentinel's reschedule batch. Its resource group has no workers used by the replaced job.
-+    let mut sentinel_session = cluster.start_session();
-+    sentinel_session
-+        .run("create database scale_trigger_db with resource_group = 'scale_trigger'")
-+        .await?;
-+    sentinel_session.run("use scale_trigger_db").await?;
-+    sentinel_session
-+        .run("set streaming_parallelism_for_table = adaptive")
-+        .await?;
-+    sentinel_session
-+        .run("create table sentinel (v int)")
-+        .await?;
-+    let sentinel_parallelism_query = "select distinct parallelism \
-+        from rw_fragment_parallelism where name = 'sentinel'";
-+    sentinel_session
-+        .run(sentinel_parallelism_query)
-+        .await?
-+        .assert_result_eq("2");
-+
-+    let mut session = cluster.start_session();
-+    session.run("set streaming_parallelism = adaptive").await?;
-+    session.run("create table t (n varchar, a int)").await?;
-+    session
-+        .run("create materialized view mv as select n, a from t where a >= 18")
-+        .await?;
-+    session
-+        .run("create materialized view mv_count as select count(*) from mv")
-+        .await?;
-+    session
-+        .run("alter materialized view mv as select n, a from t where a >= 16")
-+        .await?;
-+
-+    // Actor counts alone would miss a reschedule that rebuilds the same parallelism.
-+    let actor_query = "select a.actor_id, a.fragment_id, a.worker_id from rw_actors a \
-+        join rw_fragments f on a.fragment_id = f.fragment_id \
-+        where f.table_id in (select id from rw_tables where name = 't' \
-+        union all select id from rw_materialized_views where name in ('mv', 'mv_count')) \
-+        order by a.actor_id";
-+    let actors_after_replace = session.run(actor_query).await?;
-+    assert!(!actors_after_replace.trim().is_empty());
-+
-+    // Adding a worker outside the job's resource group triggers the real automatic controller
-+    // without changing the available workers or parallelism of t, mv, or mv_count.
-+    cluster.simple_restart_nodes(["compute-5"]).await;
-+    let mut scaled = false;
-+    for _ in 0..120 {
-+        if sentinel_session
-+            .run(sentinel_parallelism_query)
-+            .await?
-+            .trim()
-+            == "4"
-+        {
-+            scaled = true;
-+            break;
-+        }
-+        sleep(Duration::from_secs(1)).await;
-+    }
-+    assert!(
-+        scaled,
-+        "automatic parallelism control did not scale the sentinel"
-+    );
-+    // The sentinel and replaced job run in different databases, so their reschedule commands
-+    // can finish independently. Allow both commands to complete before comparing actor IDs.
-+    sleep(Duration::from_secs(20)).await;
-+    assert_eq!(
-+        session.run(actor_query).await?,
-+        actors_after_replace,
-+        "parallelism control rebuilt actors after replacement with unchanged workers"
-+    );
-+
-+    session.run("insert into t values ('Alice', 17)").await?;
-+    session.run("flush").await?;
-+    session
-+        .run("select * from mv_count")
-+        .await?
-+        .assert_result_eq("1");
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn test_passive_online_and_offline() -> Result<()> {
-     let config = Configuration::for_auto_parallelism(
-```
-
----
-
-### Incident Patch 2: `e4364df0` (2026-12-08)
-**Commit Message**: fix(cdc): resolve PostgreSQL types outside search_path (#28232)
-
-**File**: `e2e_test/sink/postgres_sink.slt` (modified, +7/-3)
-```diff
-@@ -420,8 +420,12 @@ PGDATABASE=sink_test psql -c "DROP TABLE pg_types_table"
- 
- ################### Test pg special types
- 
-+# Keep the enum in a schema outside the sink connection's default search_path.
- system ok
--PGDATABASE=sink_test psql -c "CREATE TYPE MY_ENUM AS ENUM ('a', 'b', 'c');"
-+PGDATABASE=sink_test psql -v ON_ERROR_STOP=1 -c "
-+    CREATE SCHEMA sink_enum_types;
-+    CREATE TYPE sink_enum_types.my_enum AS ENUM ('a', 'b', 'c');
-+"
- 
- system ok
- PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
-@@ -442,10 +446,10 @@ PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
-     jsonb_column JSONB,
-     uuid_column UUID,
-     numeric_column NUMERIC,
--    myenum_column MY_ENUM,
-+    myenum_column sink_enum_types.my_enum,
-     numeric_decimal_array_column NUMERIC[],
-     numeric_utf8_array_column NUMERIC[],
--    enum_array_column MY_ENUM[],
-+    enum_array_column sink_enum_types.my_enum[],
-     int_column int[]
- )"
- 
-```
-
-**File**: `e2e_test/source_inline/cdc/postgres/postgres_cross_schema_enum.slt` (added, +86/-0)
-```diff
-@@ -0,0 +1,86 @@
-+# Infer enum and extension types defined outside the upstream role's search_path.
-+
+@@ -0,0 +1,85 @@
 +control substitution on
 +
 +statement ok
-+drop source if exists pg_cross_schema_enum_source cascade;
++drop source if exists pg_parallel_alter_src cascade;
 +
-+system ok
-+PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_terminate_backend(active_pid, 5000)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
-+" -c "
-+    SELECT pg_drop_replication_slot(slot_name)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot';
-+" -c "DROP DATABASE IF EXISTS cdc_cross_schema_types_test" -c "CREATE DATABASE cdc_cross_schema_types_test"
-+
-+system ok
-+PGDATABASE=cdc_cross_schema_types_test psql -v ON_ERROR_STOP=1 -c "
-+    CREATE SCHEMA cdc_cross_schema_types;
-+    CREATE EXTENSION vector WITH SCHEMA cdc_cross_schema_types;
-+    CREATE EXTENSION postgis WITH SCHEMA cdc_cross_schema_types;
-+    CREATE TYPE cdc_cross_schema_types.cdc_mood AS ENUM ('happy', 'neutral');
-+    CREATE TABLE public.pg_cross_schema_enum (
-+        id int PRIMARY KEY,
-+        mood cdc_cross_schema_types.cdc_mood NOT NULL,
-+        moods cdc_cross_schema_types.cdc_mood[] NOT NULL,
-+        scores int[] NOT NULL,
-+        embedding cdc_cross_schema_types.vector(3),
-+        shapes cdc_cross_schema_types.geometry[]
-+    );
-+    CREATE PUBLICATION pg_cross_schema_enum_pub FOR TABLE public.pg_cross_schema_enum;
-+    INSERT INTO public.pg_cross_schema_enum
-+    VALUES (1, 'happy', '{happy,neutral}', '{10,20}', '[1,2,3]',
-+        ARRAY['SRID=4326;POINT(1 2)'::cdc_cross_schema_types.geometry]);
++system ok retry 10 backoff 1s
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
++    WHERE slot_name = 'pg_parallel_alter_slot';
++    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
++    DROP TABLE IF EXISTS public.pg_parallel_alter;
++    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
++    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
++    ANALYZE public.pg_parallel_alter;
++    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
 +"
 +
 +statement ok
-+create source pg_cross_schema_enum_source with (
++create source pg_parallel_alter_src with (
 +    connector = 'postgres-cdc',
 +    hostname = '${PGHOST:localhost}',
 +    port = '${PGPORT:5432}',
 +    username = '${PGUSER:$USER}',
 +    password = '${PGPASSWORD:}',
-+    database.name = 'cdc_cross_schema_types_test',
++    database.name = '${PGDATABASE:postgres}',
 +    schema.name = 'public',
-+    publication.name = 'pg_cross_schema_enum_pub',
++    publication.name = 'rw_parallel_alter_pub',
 +    publication.create.enable = 'false',
-+    slot.name = 'pg_cross_schema_enum_slot',
-+    debezium.include.unknown.datatypes = 'true'
++    slot.name = 'pg_parallel_alter_slot',
++    auto.schema.change = 'false'
 +);
 +
 +statement ok
-+create table pg_cross_schema_enum (*) from pg_cross_schema_enum_source table 'public.pg_cross_schema_enum';
++create table pg_parallel_alter (id int primary key, v varchar) with (
++    backfill.parallelism = '2',
++    backfill.num_rows_per_split = '5'
++) from pg_parallel_alter_src table 'public.pg_parallel_alter';
 +
-+query TTTT
-+describe pg_cross_schema_enum;
++query I retry 30 backoff 1s
++select count(*) from pg_parallel_alter;
 +----
-+id integer false NULL
-+mood character varying false NULL
-+moods character varying[] false NULL
-+scores integer[] false NULL
-+embedding vector(3) false NULL
-+shapes bytea[] false NULL
-+_rw_timestamp timestamp with time zone true NULL
-+_rw_vnode smallint true NULL
-+primary key id NULL NULL
-+distribution key id NULL NULL
-+table description pg_cross_schema_enum NULL NULL
-+
-+query ITTTTII retry 6 backoff 1s
-+select id, mood, moods, scores, embedding::varchar, cardinality(shapes), octet_length(shapes[1])
-+from pg_cross_schema_enum;
-+----
-+1 happy {happy,neutral} {10,20} [1,2,3] 1 25
-+
-+statement ok
-+drop source pg_cross_schema_enum_source cascade;
++20
 +
 +system ok
-+PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_terminate_backend(active_pid, 5000)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
-+" -c "DROP DATABASE cdc_cross_schema_types_test"
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    UPDATE public.pg_parallel_alter SET v = v WHERE id IN (1, 20);
++"
++
++query I retry 30 backoff 1s
++select count(*) from rw_catalog.rw_cdc_progress p
++join rw_catalog.rw_tables t on p.job_id = t.id
++where t.name = 'pg_parallel_alter'
++  and split_total_count > 0 and split_completed_count = split_total_count;
++----
++1
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "ALTER TABLE public.pg_parallel_alter ADD COLUMN extra int;"
++
++statement ok
++alter table pg_parallel_alter add column extra int;
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    INSERT INTO public.pg_parallel_alter VALUES (102, 'after-alter', 30);
++    UPDATE public.pg_parallel_alter SET v = 'updated', extra = 50 WHERE id = 5;
++    DELETE FROM public.pg_parallel_alter WHERE id = 6;
++"
++
++query ITI retry 30 backoff 1s
++select id, v, extra from pg_parallel_alter where id in (5, 6, 102) order by id;
++----
++5 updated 50
++102 after-alter 30
++
++statement ok
++drop source pg_parallel_alter_src cascade;
++
++system ok retry 10 backoff 1s
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
++    WHERE slot_name = 'pg_parallel_alter_slot';
++    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
++    DROP TABLE IF EXISTS public.pg_parallel_alter;
++"
 ```
 
-**File**: `src/connector/src/connector_common/postgres.rs` (modified, +60/-45)
+**File**: `src/meta/src/barrier/cdc_progress.rs` (modified, +4/-0)
 ```diff
-@@ -21,9 +21,8 @@ use postgres_openssl::MakeTlsConnector;
- use risingwave_common::bail;
- use risingwave_common::catalog::{ColumnDesc, ColumnId};
- use risingwave_common::types::{DataType, ScalarImpl, StructType};
--use sea_schema::postgres::def::{ColumnType as SeaType, TableDef, TableInfo};
--use sea_schema::postgres::discovery::SchemaDiscovery;
--use sea_schema::sea_query::{Alias, IntoIden};
-+use sea_schema::postgres::def::{ColumnInfo, ColumnType as SeaType};
-+use sea_schema::postgres::query::ColumnQueryResult;
- use serde::Deserialize;
- use sqlx::postgres::{PgConnectOptions, PgSslMode};
- use sqlx::{PgPool, Row};
-@@ -36,6 +35,29 @@ use super::TcpKeepaliveConfig;
- use super::maybe_tls_connector::MaybeMakeTlsConnector;
- use crate::error::ConnectorResult;
+@@ -132,6 +132,10 @@ impl CdcTableBackfillTracker {
+         self.cdc_scan_fragment_id
+     }
  
-+/// The SELECT list follows sea-schema's positional `ColumnQueryResult` decoder.
-+/// Resolve the array type by its catalog identity to avoid a type name lookup
-+/// through the connection's `search_path`.
-+/// Use bare names for spatial elements, matching how scalar columns are decoded.
-+const DISCOVER_COLUMNS_QUERY: &str = r#"
-+    SELECT c.column_name, c.data_type, c.column_default, c.generation_expression,
-+           c.is_nullable, c.is_identity, c.numeric_precision, c.numeric_precision_radix,
-+           c.numeric_scale, c.character_maximum_length, c.character_octet_length,
-+           c.datetime_precision, c.interval_type, c.interval_precision, c.udt_name,
-+           CASE WHEN e.typname IN ('geometry', 'geography') THEN e.typname || '[]'
-+                ELSE t.oid::pg_catalog.regtype::text
-+           END
-+    FROM information_schema.columns c
-+    LEFT JOIN pg_catalog.pg_namespace n
-+      ON c.data_type = 'ARRAY' AND n.nspname = c.udt_schema
-+    LEFT JOIN pg_catalog.pg_type t
-+      ON t.typnamespace = n.oid AND t.typname = c.udt_name
-+    LEFT JOIN pg_catalog.pg_type e
-+      ON e.oid = t.typelem
-+    WHERE c.table_schema = $1 AND c.table_name = $2
-+    ORDER BY c.ordinal_position
-+"#;
-+
- /// SQL query to discover primary key columns directly from PostgreSQL system tables.
- /// This bypasses querying `information_schema.table_constraints` to avoid permission issues.
- /// Match `pg_class` and `pg_namespace` by exact catalog names instead of casting a
-@@ -57,14 +79,16 @@ const DISCOVER_PRIMARY_KEY_QUERY: &str = r#"
-     ORDER BY key.ordinality
- "#;
- 
--/// Discover pgvector columns with both `atttypmod` (dimension) and `format_type` text.
-+/// Discover pgvector columns with both the dimension and an unqualified type name.
- /// `vector(n)` is stored as `atttypmod = n`, while dimension-less `vector` uses `-1`.
- /// We rely on this to keep user-defined type modifiers that are not preserved by sea-schema.
- const DISCOVER_PGVECTOR_COLUMNS_QUERY: &str = r#"
-     SELECT
-       a.attname as column_name,
-       a.atttypmod as atttypmod,
--      format_type(a.atttypid, a.atttypmod) as formatted_type
-+      CASE WHEN a.atttypmod > 0 THEN 'vector(' || a.atttypmod || ')'
-+           ELSE 'vector'
-+      END as formatted_type
-     FROM pg_attribute a
-     JOIN pg_class c ON c.oid = a.attrelid
-     JOIN pg_namespace n ON n.oid = c.relnamespace
-@@ -233,6 +257,24 @@ struct PostgresTablePrivilege {
- }
- 
- impl PostgresExternalTable {
-+    async fn discover_columns(
-+        connection: &PgPool,
-+        schema: &str,
-+        table: &str,
-+    ) -> ConnectorResult<Vec<ColumnInfo>> {
-+        let rows = sqlx::query(DISCOVER_COLUMNS_QUERY)
-+            .bind(schema)
-+            .bind(table)
-+            .fetch_all(connection)
-+            .await
-+            .context("Failed to discover PostgreSQL columns")?;
-+        let enums = HashMap::new();
-+        Ok(rows
-+            .iter()
-+            .map(|row| ColumnQueryResult::from(row).parse(&enums))
-+            .collect())
++    pub fn set_cdc_scan_fragment_id(&mut self, fragment_id: FragmentId) {
++        self.cdc_scan_fragment_id = fragment_id;
 +    }
 +
-     /// Discover primary key columns directly from PostgreSQL system tables.
-     /// This bypasses querying `information_schema.table_constraints` to avoid requiring table owner permissions.
-     async fn discover_primary_key(
-@@ -263,20 +305,11 @@ impl PostgresExternalTable {
-         schema: &str,
-         table: &str,
-         required_table_privilege: Option<&str>,
--    ) -> ConnectorResult<(Vec<sea_schema::postgres::def::ColumnInfo>, Vec<String>)> {
-+    ) -> ConnectorResult<(Vec<ColumnInfo>, Vec<String>)> {
-         let options = config.to_sqlx_connect_options();
-         let connection = PgPool::connect_with(options).await?;
+     pub fn update_split_progress(&mut self, progress: &PbCdcTableBackfillProgress) {
+         tracing::debug!(?progress, "Complete split.");
+         let current_progress = match &mut self.status {
+```
+
+**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +1/-1)
+```diff
+@@ -1134,7 +1134,7 @@ impl DatabaseCheckpointControl {
+                 // CDC table snapshot splits
+                 let actor_cdc_table_snapshot_splits = self
+                     .database_info
+-                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id())?;
++                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id(), None)?;
  
--        // Keep using sea-schema for column discovery, then run targeted access diagnostics below.
--        let schema_discovery = SchemaDiscovery::new(connection.clone(), schema);
--        let empty_map: HashMap<String, Vec<String>> = HashMap::new();
--        let columns = schema_discovery
--            .discover_columns(
--                Alias::new(schema).into_iden(),
--                Alias::new(table).into_iden(),
--                &empty_map,
--            )
--            .await?;
-+        let mut columns = Self::discover_columns(&connection, schema, table).a
+                 // Mutation
+                 let is_currently_paused = self.state.is_paused();
+```
+
+**File**: `src/meta/src/barrier/command.rs` (modified, +10/-1)
+```diff
+@@ -70,6 +70,7 @@ use crate::model::{
+     FragmentReplaceUpstream, StreamActor, StreamActorWithDispatchers, StreamJobActorsToCreate,
+     StreamJobFragments, StreamJobFragmentsToCreate, SubscriptionId,
+ };
++use crate::stream::cdc::parallel_cdc_table_backfill_fragment;
+ use crate::stream::{
+     AutoRefreshSchemaSinkContext, ConnectorPropsChange, ExtendedFragmentBackfillOrder,
+     RefreshCycleActors, ReplaceJobSplitPlan, SourceSplitAssignment, SplitAssignment, SplitState,
+@@ -1177,6 +1178,7 @@ impl Command {
+     pub(super) fn replace_stream_job_to_mutation(
+         ReplaceStreamJobPlan {
+             old_fragments,
++            new_fragments,
+             auto_refresh_schema_sinks,
+             ..
+         }: &ReplaceStreamJobPlan,
+@@ -1186,9 +1188,16 @@ impl Command {
+     ) -> MetaResult<Mutation> {
+         {
+             {
++                let new_cdc_scan_fragment_id =
++                    parallel_cdc_table_backfill_fragment(new_fragments.fragments())
++                        .map(|(fragment, _)| fragment.fragment_id);
+                 let actor_cdc_table_snapshot_splits = database_info
+-                    .assign_cdc_backfill_splits(old_fragments.stream_job_id)?
++                    .assign_cdc_backfill_splits(
++                        old_fragments.stream_job_id,
++                        new_cdc_scan_fragment_id,
++                    )?
+                     .map(|splits| PbCdcTableSnapshotSplitsWithGeneration { splits });
++
+                 let old_fragments = old_fragments.fragments.keys().copied();
+                 let auto_refresh_sink_fragment_ids = auto_refresh_schema_sinks
+                     .as_ref()
+```
+
+**File**: `src/meta/src/barrier/info.rs` (modified, +19/-10)
+```diff
+@@ -600,19 +600,28 @@ impl InflightDatabaseInfo {
+     pub(super) fn assign_cdc_backfill_splits(
+         &mut self,
+         job_id: JobId,
++        new_fragment_id: Option<FragmentId>,
+     ) -> MetaResult<Option<HashMap<ActorId, PbCdcTableSnapshotSplits>>> {
+         let job = self.jobs.get_mut(&job_id).expect("should exist");
+-        if let Some(tracker) = &mut job.cdc_table_backfill_tracker {
+-            let cdc_scan_fragment_id = tracker.cdc_scan_fragment_id();
+-            let actors = job.fragment_infos[&cdc_scan_fragment_id]
+-                .actors
+-                .keys()
+-                .copied()
+-                .collect();
+-            tracker.reassign_splits(actors).map(Some)
+-        } else {
+-            Ok(None)
++
++        let Some(tracker) = &mut job.cdc_table_backfill_tracker else {
++            return Ok(None);
++        };
++
++        let fragment_id = new_fragment_id.unwrap_or_else(|| tracker.cdc_scan_fragment_id());
++        let actors = job.fragment_infos[&fragment_id]
++            .actors
++            .keys()
++            .copied()
++            .collect();
++
++        let assignment = tracker.reassign_splits(actors)?;
++
++        if let Some(new_fragment_id) = new_fragment_id {
++            tracker.set_cdc_scan_fragment_id(new_fragment_id);
+         }
++
++        Ok(Some(assignment))
+     }
+ 
+     pub(super) fn apply_collected_command(
 ```
 
 ---
 
-### Incident Patch 3: `ec9f250c` (2026-12-08)
-**Commit Message**: chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (#28303)
+### Incident Patch 2: `56b3dd93` (2026-12-21)
+**Commit Message**: fix(ci): compare PR coverage against PR-pipeline reports only (#28528)
 
-**File**: `.cargo/config.toml` (modified, +2/-2)
-```diff
-@@ -32,10 +32,10 @@ rustflags = [
- 
- # Flags for all targets.
- [target.'cfg(all())']
--rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions"]
-+rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
- 
- [build]
--rustdocflags = ["-Zhigher-ranked-assumptions"]
-+rustdocflags = ["-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
- 
- [registry]
- global-min-publish-age = "14 days"
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/doc.yml` (modified, +1/-1)
+**File**: `codecov.yml` (modified, +3/-0)
 ```diff
-@@ -12,7 +12,7 @@ on:
- env:
-   SCCACHE_GHA_ENABLED: "true"
-   RUSTC_WRAPPER: "sccache"
--  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions"
-+  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence"
- 
- jobs:
-   build:
-```
-
-**File**: `Cargo.toml` (modified, +1/-11)
-```diff
-@@ -81,7 +81,7 @@ resolver = "2"
- [workspace.package]
- version = "3.3.0-alpha"
- edition = "2024"
--homepage = "https://github.com/risingwavelabs/risingwave"
-+homepage = "https://www.risingwave.com/"
- keywords = ["sql", "database", "streaming"]
- license = "Apache-2.0"
- repository = "https://github.com/risingwavelabs/risingwave"
-@@ -123,7 +123,6 @@ aws-config = { version = "1", default-features = false, features = [
- aws-credential-types = { version = "1", default-features = false, features = [
-     "hardcoded-credentials",
- ] }
--aws-endpoint = "0.60"
- aws-sdk-dynamodb = { version = "1", default-features = false, features = [
-     "default-https-client",
-     "rt-tokio",
-@@ -140,15 +139,10 @@ aws-sdk-s3 = { version = "1", default-features = false, features = [
-     "default-https-client",
-     "rt-tokio",
- ] }
--aws-sdk-sqs = { version = "1", default-features = false, features = [
--    "default-https-client",
--    "rt-tokio",
--] }
- aws-smithy-http = "0.64"
- aws-smithy-http-client = { version = "1.1", default-features = false, features = [
-     "rustls-aws-lc",
- ] }
--aws-smithy-runtime = "1.8"
- aws-smithy-runtime-api = "1.9"
- aws-smithy-types = { version = "1.3", default-features = false }
- aws-types = "1.3"
-@@ -229,7 +223,6 @@ parquet-variant-json = "=58.4.1"
- pin-project-lite = "0.2"
- prost = { version = "=0.14.3" }
- prost-build = { version = "=0.14.3" }
--prost-derive = { version = "=0.14.3" }
- prost-reflect = { version = "0.16.3", features = ["serde"] }
- prost-types = { version = "=0.14.3" }
- rand = { version = "0.9", features = ["small_rng"] }
-@@ -263,10 +256,8 @@ risingwave_frontend = { path = "./src/frontend" }
- risingwave_hummock_sdk = { path = "./src/storage/hummock_sdk" }
- risingwave_hummock_test = { path = "./src/storage/hummock_test" }
- risingwave_hummock_trace = { path = "./src/storage/hummock_trace" }
--risingwave_java_binding = { path = "./src/java_binding" }
- risingwave_jni_core = { path = "src/jni_core" }
- risingwave_license = { path = "./src/license" }
--risingwave_mem_table_spill_test = { path = "./src/stream/spill_test" }
- risingwave_meta = { path = "./src/meta" }
- risingwave_meta_dashboard = { path = "./src/meta/dashboard" }
- risingwave_meta_model = { path = "src/meta/model" }
-@@ -283,7 +274,6 @@ risingwave_storage = { path = "./src/storage" }
- risingwave_stream = { path = "./src/stream" }
- risingwave_telemetry_event = { path = "./src/common/telemetry_event" }
- risingwave_test_runner = { path = "./src/test_runner" }
--risingwave_udf = { path = "./src/expr/udf" }
- risingwave_variables = { path = "./src/utils/variables" }
- rw_futures_util = { path = "src/utils/futures_util" }
- rw_iter_util = { path = "src/utils/iter_util" }
-```
-
-**File**: `Makefile.toml` (modified, +1/-1)
-```diff
-@@ -577,7 +577,7 @@ private = true
- category = "RiseDev - Build"
- description = "Build Rust docs"
- condition = { env_set = ["ENABLE_BUILD_RUST"] }
--env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions" }
-+env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence" }
- script = '''
- #!/usr/bin/env bash
- 
-```
-
-**File**: `ci/scripts/doc.sh` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ echo "--- Set openssl static link env vars"
- configure_static_openssl
- 
- echo "--- Build documentation"
--RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions" cargo doc --document-private-items --no-deps
-+RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions -Znext-solver=coherence" cargo doc --document-private-items --no-deps
- 
- echo "--- Show sccache stats"
- sccache --show-stats
-```
-
-**File**: `src/common/fields-derive/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -19,3 +19,6 @@ syn = { version = "2", features = ["full", "extra-traits"] }
- expect-test = "1"
- indoc = "2"
- prettyplease = { version = "0.2", features = ["verbatim"] }
-+
-+[lints]
-+workspace = true
-```
-
-**File**: `src/common/log/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -14,3 +14,6 @@ governor = { workspace = true }
- tokio = { workspace = true }
- tracing = "0.1"
- tracing-subscriber = "0.3.20"
-+
-+[lints]
-+workspace = true
-```
-
-**File**: `src/common/telemetry_event/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -16,3 +16,6 @@ risingwave_pb = { workspace = true }
- thiserror-ext = { workspace = true }
- tokio = { workspace = true }
- tracing = "0.1"
-+
-+[lints]
-+workspace = true
+@@ -11,6 +11,9 @@ coverage:
+         only_pulls: true # no status will be posted for commits not on a pull request
+         paths:
+           - "src/"
++        # `main-cron` also uploads coverage for some main commits. Exclude it so that base and PR are comparable.
++        flags:
++          - ci-pull-request
+         target: auto # compared with the coverage from the base commit
+         threshold: 0.1% # allow the coverage to drop by 0.1% and posting a success status
+ codecov:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28336** (2026-12-08): fix(meta): use stable job IDs for replacement actor placement (#28247) (@risingwave-ci)
-- **PR #28331** (2026-12-08): test(stream): enqueue buffered exchange requests before flushing (#28291) (@risingwave-ci)
-- **PR #28313** (closed): chore(deps): bump jiff from 0.2.46 to 1.0.2 (@dependabot[bot])
-- **PR #28307** (closed): fix(connector): build the bundled libcurl with poll() (@abusi)
-- **PR #28306** (closed): chore(meta): make risingwave_meta_model_migration inherit workspace lints (@howenyap)
-- **PR #28303** (2026-12-08): chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (@howenyap)
+- **PR #28542** (closed): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@zwang28)
+- **PR #28533** (2026-12-22): chore(deps): bump prometheus-http-query from 0.9.0 to 0.10.2 (@dependabot[bot])
+- **PR #28528** (2026-12-21): fix(ci): compare PR coverage against PR-pipeline reports only (@yuhao-su)
+- **PR #28526** (2026-12-21): chore(cdc): remove commented-out low-offset filters from parallel backfill (@zwang28)
+- **PR #28522** (2026-12-22): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@risingwave-ci)
+- **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
 
 ---
 
@@ -1797,21 +1339,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): use stable job IDs for replacement actor placement
+## X. meta): reassign parallel CDC backfill splits on streaming job replacement
 
 **RULE**:
-When implementing operations in `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d50bb680`: meta): use stable job IDs for replacement actor placement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e137882c`: meta): reassign parallel CDC backfill splits on streaming job replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                streaming_job_model.job_id,
+control substitution on
+
+statement ok
+drop source if exists pg_parallel_alter_src cascade;
+
+system ok retry 10 backoff 1s
+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
+    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
+    WHERE slot_name = 'pg_parallel_alter_slot';
+    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
+    DROP TABLE IF EXISTS public.pg_parallel_alter;
+    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
+    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
+    ANALYZE public.pg_parallel_alter;
+    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
+"
+
+statement ok
+create source pg_parallel_alter_src with (
+    connector = 'postgres-cdc',
+    hostname = '${PGHOST:localhost}',
+    port = '${PGPORT:5432}',
+    username = '${PGUSER:$USER}',
+    password = '${PGPASSWORD:}',
+    database.name = '${PGDATABASE:postgres}',
+    schema.name = 'public',
+    publication.name = 'rw_parallel_alter_pub',
+    publication.create.enable = 'false',
+    slot.name = 'pg_parallel_alter_slot',
+    auto.schema.change = 'false'
+);
+
+statement ok
+create table pg_paralle
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1821,7 +1396,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d50bb680` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e137882c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

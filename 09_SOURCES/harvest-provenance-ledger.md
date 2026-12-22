@@ -21078,3 +21078,7 @@ Every entry in this ledger must capture:
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `04619fa2` | Multi-dimensional audit evidence | 2026-12-22T16:01:45.002Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `91820f11` | Multi-dimensional audit evidence | 2026-12-22T16:01:47.302Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `59a5ca63` | Multi-dimensional audit evidence | 2026-12-22T16:01:52.187Z |
+| `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T16:25:35.804Z |
+| `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `75ca8d42` | Multi-dimensional audit evidence | 2026-12-22T16:25:38.107Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `49a8c554` | Multi-dimensional audit evidence | 2026-12-22T16:25:51.987Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96fa6a05` | Multi-dimensional audit evidence | 2026-12-22T16:25:53.634Z |

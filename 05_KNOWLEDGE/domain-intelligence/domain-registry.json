@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T16:02:02.929Z",
+  "last_updated": "2026-12-22T16:26:03.322Z",
   "total_records": 4637,
   "domains": {
     "A": {
@@ -10497,8 +10497,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-research-knowledge-intelligence-comfy-org-wan-2-2-core-inva.md",
       "repository": "Comfy-Org/Wan-2.2",
-      "content_hash": "34d4c7c2a82c020a34dde21d5779d2ea25793f2aec56df7c4418173d1a29cd52",
-      "created_at": "2026-12-16T19:20:47.169Z"
+      "content_hash": "3f14f1610eae28c62069359cbd3598b51e13646f8ff53b538cb65c0314ab1cde",
+      "created_at": "2026-12-22T16:25:36.314Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-core-invariants",
@@ -10584,8 +10584,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-learnings-research-knowledge-intelligence-hf-comfy-org-wan-.md",
       "repository": "hf-comfy-org-wan-2.2-learnings",
-      "content_hash": "9e93ac801b2ece968645c5ced72a7e743c9588ef93e4c430a10976f2ca459b7c",
-      "created_at": "2026-12-16T19:20:59.033Z"
+      "content_hash": "ecb117a253848bfab5bd871f738c63d99ee20df71dceed372c06c078d6cad7d8",
+      "created_at": "2026-12-22T16:26:01.397Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -14694,8 +14694,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "6474c35a9616ebcafc2c6dd222dfba786f1305f6aaa528087fcdeb32eef315d6",
-      "created_at": "2026-12-22T14:12:15.168Z"
+      "content_hash": "c706b6ffcb6d7f372c19538551ad71193d46c4a951773b88d9e235d03e9aa406",
+      "created_at": "2026-12-22T16:25:54.571Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -32202,8 +32202,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "0e156d436334fda599bfb1632df57e6b8fb6abce9e542326b9127f2ab104f935",
-      "created_at": "2026-12-08T21:03:43.129Z"
+      "content_hash": "928bf7b9c456276c492e00c96ea29ec10304eb156052dcf370b52d40472d3134",
+      "created_at": "2026-12-22T16:25:52.888Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -32220,8 +32220,8 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-learnings-content-information-intelligence-risingwavel.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "faab60a390a7c9df795f361c3f6bf6eb1b96272d06770587236e0a9bafcaee9f",
-      "created_at": "2026-12-08T21:03:50.734Z"
+      "content_hash": "642952c734caf5f1a6b86677ef1c7cc51853e66f98ae9fa8954f788eb9065a2d",
+      "created_at": "2026-12-22T16:26:03.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants",
@@ -79376,8 +79376,8 @@
       "title": "Architecture Intelligence: atanunq/viu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-architecture-intelligence-atanunq-viu-core-invariants.md",
       "repository": "atanunq/viu",
-      "content_hash": "c33fa6f49fdf095e4851c98749d2e907437f1e7767fb9daf3b9d59ee4c3bddb9",
-      "created_at": "2026-12-19T04:31:28.015Z"
+      "content_hash": "12cd5fc1916af9df7880c84ab05e2f8ef24228df2abf1e40dd5dc648f3da83d6",
+      "created_at": "2026-12-22T16:25:39.015Z"
     },
     "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-atanunq-viu-learnings-core-invariants",
@@ -79385,8 +79385,8 @@
       "title": "Architecture Intelligence: atanunq-viu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atanunq-viu-learnings-architecture-intelligence-atanunq-viu-learnings-core-invar.md",
       "repository": "atanunq-viu-learnings",
-      "content_hash": "998e73632e2ee2c76df0dacf8052c7c44a319effa59fbf21ea010742e764b3ec",
-      "created_at": "2026-12-19T04:31:37.539Z"
+      "content_hash": "7fb3e0f6a762f30362d38502fc9b34cf4056c3a49369014abb3a50b1de1d1577",
+      "created_at": "2026-12-22T16:26:00.012Z"
     },
     "DOM-L-2E1648BD": {
       "record_id": "DOM-L-2E1648BD",

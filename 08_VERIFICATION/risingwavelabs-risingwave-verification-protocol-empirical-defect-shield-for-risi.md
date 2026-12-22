@@ -4,22 +4,22 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "80c74a8a",
+  "source_version": "49a8c554",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T07:28:07.893Z",
+  "timestamp": "2026-12-22T16:25:52.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `80c74a8a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:28:07.893Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `49a8c554`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T16:25:52.458Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `risingwavelabs/risingwave` (Commit: `80c74a8a`)
+- **Target Repository**: `risingwavelabs/risingwave` (Commit: `49a8c554`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:28:05.830Z  
+> **Harvest Timestamp**: 2026-12-22T16:25:49.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9471 stars
+- **Stars / Engagement**: 9474 stars
 
 ---
 
@@ -1087,355 +1087,236 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7d23a71` (2026-12-20)
-**Commit Message**: fix(kafka): allow disabling client metrics push (#28236)
+### Incident Patch 1: `e137882c` (2026-12-22)
+**Commit Message**: fix(meta): reassign parallel CDC backfill splits on streaming job replacement (#28422)
 
-**File**: `e2e_test/source_inline/kafka/metrics_push.slt` (added, +111/-0)
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt` (added, +85/-0)
 ```diff
-@@ -0,0 +1,111 @@
-+# Kafka metrics push can be disabled on a source or inherited from a connection.
+@@ -0,0 +1,85 @@
 +control substitution on
 +
-+system ok
-+rpk topic delete rw_metrics_push_config || true
++statement ok
++drop source if exists pg_parallel_alter_src cascade;
 +
-+system ok
-+rpk topic create rw_metrics_push_config -p 1
-+ retry 10 backoff 1s
-+system ok
-+printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
++system ok retry 10 backoff 1s
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
++    WHERE slot_name = 'pg_parallel_alter_slot';
++    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
++    DROP TABLE IF EXISTS public.pg_parallel_alter;
++    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
++    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
++    ANALYZE public.pg_parallel_alter;
++    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
++"
 +
 +statement ok
-+SET background_ddl = false;
-+
-+# A connection without this option can be used by a source that disables it.
-+statement ok
-+CREATE CONNECTION metrics_push_default_conn WITH (
-+    type = 'kafka',
-+    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
++create source pg_parallel_alter_src with (
++    connector = 'postgres-cdc',
++    hostname = '${PGHOST:localhost}',
++    port = '${PGPORT:5432}',
++    username = '${PGUSER:$USER}',
++    password = '${PGPASSWORD:}',
++    database.name = '${PGDATABASE:postgres}',
++    schema.name = 'public',
++    publication.name = 'rw_parallel_alter_pub',
++    publication.create.enable = 'false',
++    slot.name = 'pg_parallel_alter_slot',
++    auto.schema.change = 'false'
 +);
 +
 +statement ok
-+CREATE SOURCE metrics_push_source (v INT) WITH (
-+    connector = 'kafka',
-+    connection = metrics_push_default_conn,
-+    topic = 'rw_metrics_push_config',
-+    scan.startup.mode = 'earliest',
-+    properties.enable.metrics.push = 'false'
-+) FORMAT PLAIN ENCODE JSON;
++create table pg_parallel_alter (id int primary key, v varchar) with (
++    backfill.parallelism = '2',
++    backfill.num_rows_per_split = '5'
++) from pg_parallel_alter_src table 'public.pg_parallel_alter';
 +
-+statement ok
-+CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
-+
-+query I
-+SELECT v FROM metrics_push_mv;
++query I retry 30 backoff 1s
++select count(*) from pg_parallel_alter;
 +----
-+1
-+
-+# Disable telemetry for connection validation and all sources using the connection.
-+statement ok
-+CREATE CONNECTION metrics_push_disabled_conn WITH (
-+    type = 'kafka',
-+    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}',
-+    properties.enable.metrics.push = 'false'
-+);
-+
-+statement ok
-+CREATE SOURCE metrics_push_inherited_source (v INT) WITH (
-+    connector = 'kafka',
-+    connection = metrics_push_disabled_conn,
-+    topic = 'rw_metrics_push_config',
-+    scan.startup.mode = 'earliest'
-+) FORMAT PLAIN ENCODE JSON;
-+
-+statement ok
-+CREATE MATERIALIZED VIEW metrics_push_inherited_mv AS SELECT * FROM metrics_push_inherited_source;
-+
-+query I
-+SELECT v FROM metrics_push_inherited_mv;
-+----
-+1
-+
-+# Updating either scope rebuilds clients and preserves their ingestion progress.
-+statement ok
-+ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'true');
-+
-+statement ok
-+ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'false');
-+
-+statement ok
-+ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'true');
-+
-+statement ok
-+ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'false');
++20
 +
 +system ok
-+printf '%s\n' '{"v": 2}' | rpk topic produce rw_metrics_push_config
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    UPDATE public.pg_parallel_alter SET v = v WHERE id IN (1, 20);
++"
 +
-+query I rowsort retry 15 backoff 1s
-+SELECT v FROM metrics_push_mv;
++query I retry 30 backoff 1s
++select count(*) from rw_catalog.rw_cdc_progress p
++join rw_catalog.rw_tables t on p.job_id = t.id
++where t.name = 'pg_parallel_alter'
++  and split_total_count > 0 and split_completed_count = split_total_count;
 +----
 +1
-+2
-+
-+query I rowsort retry 15 backoff 1s
-+SELECT v FROM metrics_push_inherited_mv;
-+----
-+1
-+2
-+
-+statement ok
-+DROP MATERIALIZED VIEW metrics_push_inherited_mv;
-+
-+statement ok
-+DROP SOURCE metrics_push_inherited_source;
-+
-+statement ok
-+DROP CONNECTION metrics_push_disabled_conn;
-+
-+statement ok
-+DROP MATERIALIZED VIEW metrics_push_mv;
-+
-+statement ok
-+DROP SOURCE metrics_push_source;
-+
-+statement ok
-+DROP CONNECTION metrics_push_default_conn;
 +
 +system ok
-+rpk topic delete rw_metrics_push_config
-```
-
-**File**: `src/connector/src/allow_alter_on_fly_fields.rs` (modified, +3/-0)
-```diff
-@@ -112,6 +112,7 @@ pub static SOURCE_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<St
-         [
-             "group.id.prefix".to_owned(),
-             "properties.sync.call.timeout".to_owned(),
-+            "properties.enable.metrics.push".to_owned(),
-             "properties.security.protocol".to_owned(),
-             "properties.ssl.endpoint.identification.algorithm".to_owned(),
-             "properties.ssl.ca.location".to_owned(),
-@@ -249,6 +250,7 @@ pub static SINK_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<Stri
-         std::any::type_name::<KafkaConfig>().to_owned(),
-         [
-             "properties.sync.call.timeout".to_owned(),
-+            "properties.enable.metrics.push".to_owned(),
-             "properties.security.protocol".to_owned(),
-             "properties.ssl.endpoint.identification.algorithm".to_owned(),
-             "properties.ssl.ca.location".to_owned(),
-@@ -372,6 +374,7 @@ pub static CONNECTION_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSe
-     map.try_insert(
-         std::any::type_name::<KafkaConnection>().to_owned(),
-         [
-+            "properties.enable.metrics.push".to_owned(),
-             "properties.security.protocol".to_owned(),
-             "properties.ssl.endpoint.identification.algorithm".to_owned(),
-             "properties.ssl.ca.location".to_owned(),
-```
-
-**File**: `src/connector/src/connector_common/common.rs` (modified, +96/-1)
-```diff
-@@ -202,6 +202,13 @@ pub struct KafkaConnectionProps {
-     #[serde(rename = "properties.bootstrap.server", alias = "kafka.brokers")]
-     pub brokers: String,
- 
-+    /// Whether librdkafka pushes client metrics to Kafka brokers.
-+    /// If unset, uses librdkafka's default (`true`).
-+    #[serde(rename = "properties.enable.metrics.push")]
-+    #[serde_as(as = "Option<DisplayFromStr>")]
-+    #[with_option(allow_alter_on_fly)]
-+    enable_metrics_push: Option<bool>,
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "ALTER TABLE public.pg_parallel_alter ADD COLUMN extra int;"
 +
-     /// Security protocol used for RisingWave to communicate with Kafka brokers. Could be
-     /// PLAINTEXT, SSL, `SASL_PLAINTEXT` or `SASL_SSL`.
-     #[serde(rename = "properties.security.protocol")]
-@@ -485,6 +492,7 @@ impl KafkaConnectionProps {
-     pub fn test_default() -> Self {
-         Self {
-             brokers: "localhost:9092".to_owned(),
-+            enable_metrics_push: None,
-             security_protocol: None,
-             ssl_ca_location: None,
-             ssl_certificate_location: None,
-@@ -511,7 +519,14 @@ impl KafkaConnectionProps {
-         }
++statement ok
++alter table pg_parallel_alter add column extra int;
++
++system ok
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    INSERT INTO public.pg_parallel_alter VALUES (102, 'after-alter', 30);
++    UPDATE public.pg_parallel_alter SET v = 'updated', extra = 50 WHERE id = 5;
++    DELETE FROM public.pg_parallel_alter WHERE id = 6;
++"
++
++query ITI retry 30 backoff 1s
++select id, v, extra from pg_parallel_alter where id in (5, 6, 102) order by id;
++----
++5 updated 50
++102 after-alter 30
++
++statement ok
++drop source pg_parallel_alter_src cascade;
++
++system ok retry 10 backoff 1s
++PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
++    WHERE slot_name = 'pg_parallel_alter_slot';
++    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
++    DROP TABLE IF EXISTS public.pg_parallel_alter;
++"
+```
+
+**File**: `src/meta/src/barrier/cdc_progress.rs` (modified, +4/-0)
+```diff
+@@ -132,6 +132,10 @@ impl CdcTableBackfillTracker {
+         self.cdc_scan_fragment_id
      }
  
--    pub(crate) fn set_security_properties(&self, config: &mut ClientConfig) {
-+    pub(crate) fn set_client_properties(&self, config: &mut ClientConfig) {
-+        if let Some(enable_metrics_push) = self.enable_metrics_push {
-+            config.set("enable.metrics.push", enable_metrics_push.to_string());
-+        }
-+        self.set_security_properties(config);
++    pub fn set_cdc_scan_fragment_id(&mut self, fragment_id: FragmentId) {
++        self.cdc_scan_fragment_id = fragment_id;
 +    }
 +
-+    fn set_security_properties(&self, config: &mut ClientConfig) {
-         // AWS_MSK_IAM
-         if self.is_aws_msk_iam() {
-             config.set("security.protocol", "SASL_SSL");
-@@ -1390,6 +1405,86 @@ where
- #[cfg(all(test, not(madsim)))]
- mod tests {
-     use super::*;
-+    use crate::connector_common::KafkaConnection;
-+    use crate::sink::kafka::KafkaConfig;
-+    use crate::source::TryFromBTreeMap;
-+    use crate::source::kafka::KafkaProperties;
-+
-+    #[test]
-+    fn test_kafka_metrics_push_config() {
-+        for value in [None, Some("false"), Some("true")] {
-+            let mut options = BTreeMap::from([(
-+                "properties.bootstrap.server".to_owned(),
-+                "localhost:9092".to_owned(),
-+            )]);
-+            if let Some(value) = value {
-+                options.insert(
-+                    "properties.enable.metrics.push".to_owned(),
-+                    value.to_owned(),
-+                );
-+            }
-+
-+            let connection: KafkaConnection =
-+                serde_json::from_value(serde_json::to_value(&options).unwrap()).unwrap();
-+            let mut connection_config = ClientConfig::new();
-+            connection
-+                .inner
-+                .set_client_properties(&mut connection_config);
-+
-+            options.insert("topic".to_owned(), "test".to_owned());
-+            let source = KafkaProperties::try_from_btreemap(options.clone(), true).unwrap();
-+            let mut source_config = ClientConfig::new();
-+            source.connection.set_client_properties(&mut source_config);
-+            source.set_client(&mut source_config);
-+
-+            let sink = KafkaConfig::from_btreemap(options).unwrap();
-+            let mut sink_config = ClientConfig::new();
-+            sink.connection.set_client_properties(&mut sink_config);
-+            sink.set_client(&mut sink_config);
-+
-+            for config in [connection_config, source_config, sink_config] {
-+                // Check librdkafka's parsed configuration, including its default when omitted.
-+                assert_eq!(
-+                    config
-+                        .create_native_config()
-+                        .unwrap()
-+                        .get("enable.metrics.push")
-+                        .unwrap(),
-+                    value.unwrap_or("true")
-+                );
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn test_kafka_metrics_push_validation() {
-+        for (key, value) in [
-+            ("properties.enable.metrics.push", "not-a-boolean"),
-+            ("properties.enable.metrics.pus", "false"),
-+        ] {
-+            let options = BTreeMap::from([
-+                (
-+                    "properties.bootstrap.server".to_owned(),
-+                    "localhost:9092".to_owned(),
-+                ),
-+                ("topic".to_owned(), "test".to_owned()),
-+                (key.to_owned(), value.to_owned()),
-+            ]);
-+            assert!(KafkaProperties::try_from_btreemap(options, true).is_err());
-+        }
-+    }
-+
-+    #[test]
-+    fn test_kafka_metrics_push_with_aws_msk_iam() {
-+        let mut props = KafkaConnectionProps::test_default();
-+        props.enable_metrics_push = Some(false);
-+        props.sasl_mechanism = Some("AWS_MSK_IAM".to_owned());
-+        let mut config = ClientConfig::new();
-+        props.set_client_properties(&mut config);
-+        assert_eq!(config.get("enable.metrics.push"), Some("false"));
-+        assert_eq!(config.get("security.protocol"), Some("SASL_SSL"));
-+        assert_eq!(config.get("sasl.mechanism"), So
+     pub fn update_split_progress(&mut self, progress: &PbCdcTableBackfillProgress) {
+         tracing::debug!(?progress, "Complete split.");
+         let current_progress = match &mut self.status {
 ```
 
-**File**: `src/connector/src/connector_common/connection.rs` (modified, +1/-1)
+**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +1/-1)
 ```diff
-@@ -123,7 +123,7 @@ impl KafkaConnection {
-         let bootstrap_servers = &self.inner.brokers;
-         let broker_rewrite_map = self.kafka_private_link_common.broker_rewrite_map.clone();
-         config.set("bootstrap.servers", bootstrap_servers);
--        self.inner.set_security_properties(&mut config);
-+        self.inner.set_client_properties(&mut config);
+@@ -1134,7 +1134,7 @@ impl DatabaseCheckpointControl {
+                 // CDC table snapshot splits
+                 let actor_cdc_table_snapshot_splits = self
+                     .database_info
+-                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id())?;
++                    .assign_cdc_backfill_splits(info.stream_job_fragments.stream_job_id(), None)?;
  
-         // dup with Kafka Enumerator
-         let ctx_common = KafkaContextCommon::new(
+                 // Mutation
+                 let is_currently_paused = self.state.is_paused();
 ```
 
-**File**: `src/connector/src/sink/kafka.rs` (modified, +1/-1)
+**File**: `src/meta/src/barrier/command.rs` (modified, +10/-1)
 ```diff
-@@ -458,7 +458,7 @@ impl KafkaSinkWriter {
-             let mut c = ClientConfig::new();
- 
-             // KafkaConfig configuration
--            config.connection.set_security_properties(&mut c);
-+            config.connection.set_client_properties(&mut c);
-             config.set_client(&mut c);
- 
-             // ClientConfig configuration
+@@ -70,6 +70,7 @@ use crate::model::{
+     FragmentReplaceUpstream, StreamActor, StreamActorWithDispatchers, StreamJobActorsToCreate,
+     StreamJobFragments, StreamJobFragmentsToCreate, SubscriptionId,
+ };
++use crate::stream::cdc::parallel_cdc_table_backfill_fragment;
+ use crate::stream::{
+     AutoRefreshSchemaSinkContext, ConnectorPropsChange, ExtendedFragmentBackfillOrder,
+     RefreshCycleActors, ReplaceJobSplitPlan, SourceSplitAssignment, SplitAssignment, SplitState,
+@@ -1177,6 +1178,7 @@ impl Command {
+     pub(super) fn replace_stream_job_to_mutation(
+         ReplaceStreamJobPlan {
+             old_fragments,
++            new_fragments,
+             auto_refresh_schema_sinks,
+             ..
+         }: &ReplaceStreamJobPlan,
+@@ -1186,9 +1188,16 @@ impl Command {
+     ) -> MetaResult<Mutation> {
+         {
+             {
++                let new_cdc_scan_fragment_id =
++                    parallel_cdc_table_backfill_fragment(new_fragments.fragments())
++                        .map(|(fragment, _)| fragment.fragment_id);
+                 let actor_cdc_table_snapshot_splits = database_info
+-                    .assign_cdc_backfill_splits(old_fragments.stream_job_id)?
++                    .assign_cdc_backfill_splits(
++                        old_fragments.stream_job_id,
++                        new_cdc_scan_fragment_id,
++                    )?
+                     .map(|splits| PbCdcTableSnapshotSplitsWithGeneration { splits });
++
+                 let old_fragments = old_fragments.fragments.keys().copied();
+                 let auto_refresh_sink_fragment_ids = auto_refresh_schema_sinks
+                     .as_ref()
 ```
 
-**File**: `src/connector/src/source/kafka/enumerator.rs` (modified, +1/-1)
+**File**: `src/meta/src/barrier/info.rs` (modified, +19/-10)
 ```diff
-@@ -181,7 +181,7 @@ impl SplitEnumerator for KafkaSplitEnumerator {
-         if let Some(log_level) = read_kafka_log_level() {
-             config.set_log_level(log_level);
+@@ -600,19 +600,28 @@ impl InflightDatabaseInfo {
+     pub(super) fn assign_cdc_backfill_splits(
+         &mut self,
+         job_id: JobId,
++        new_fragment_id: Option<FragmentId>,
+     ) -> MetaResult<Option<HashMap<ActorId, PbCdcTableSnapshotSplits>>> {
+         let job = self.jobs.get_mut(&job_id).expect("should exist");
+-        if let Some(tracker) = &mut job.cdc_table_backfill_tracker {
+-            let cdc_scan_fragment_id = tracker.cdc_scan_fragment_id();
+-            let actors = job.fragment_infos[&cdc_scan_fragment_id]
+-                .actors
+-                .keys()
+-                .copied()
+-                .collect();
+-            tracker.reassign_splits(actors).map(Some)
+-        } else {
+-            Ok(None)
++
++        let Some(tracker) = &mut job.cdc_table_backfill_tracker else {
++            return Ok(None);
++        };
++
++        let fragment_id = new_fragment_id.unwrap_or_else(|| tracker.cdc_scan_fragment_id());
++        let actors = job.fragment_infos[&fragment_id]
++            .actors
++            .keys()
++            .copied()
++            .collect();
++
++        let assignment = tracker.reassign_splits(actors)?;
++
++        if let Some(new_fragment_id) = new_fragment_id {
++            tracker.set_cdc_scan_fragment_id(new_fragment_id);
          }
--        properties.connection.set_security_properties(&mut config);
-+        properties.connection.set_client_properties(&mut config);
-         properties.set_client(&mut config);
-         // The meta-side split enumerator does not export librdkafka native stats, so disable
-         // periodic statistics callbacks here even if the source properties enable them for
++
++        Ok(Some(assignment))
+     }
+ 
+     pub(super) fn apply_collected_command(
 ```
 
-**File**: `src/connector/src/source/kafka/source/reader.rs` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ impl SplitReader for KafkaSplitReader {
-         config.set("isolation.level", KAFKA_ISOLATION_LEVEL);
-         config.set("bootstrap.servers", bootstrap_servers);
- 
--        properties.connection.set_security_properties(&mut config);
-+        properties.connection.set_client_properties(&mut config);
-         properties.set_client(&mut config);
- 
-         config.set("group.id", properties.group_id(source_ctx.fragment_id));
-```
+---
 
-**File**: `src/connector/with_options_connection.yaml` (modified, +7/-0)
+### Incident Patch 2: `56b3dd93` (2026-12-21)
+**Commit Message**: fix(ci): compare PR coverage against PR-pipeline reports only (#28528)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `codecov.yml` (modified, +3/-0)
 ```diff
-@@ -213,6 +213,13 @@ KafkaConnection:
-     required: true
-     alias:
-     - kafka.brokers
-+  - name: properties.enable.metrics.push
-+    field_type: bool
-+    comments: |-
-+      Whether librdkafka pushes client metrics to Kafka brokers.
-+      If unset, uses librdkafka's default (`true`).
-+    required: false
-+    allow_alter_on_fly: true
-   - name: properties.security.protocol
-     field_type: String
-     comments: |-
+@@ -11,6 +11,9 @@ coverage:
+         only_pulls: true # no status will be posted for commits not on a pull request
+         paths:
+           - "src/"
++        # `main-cron` also uploads coverage for some main commits. Exclude it so that base and PR are comparable.
++        flags:
++          - ci-pull-request
+         target: auto # compared with the coverage from the base commit
+         threshold: 0.1% # allow the coverage to drop by 0.1% and posting a success status
+ codecov:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28542** (closed): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@zwang28)
+- **PR #28533** (2026-12-22): chore(deps): bump prometheus-http-query from 0.9.0 to 0.10.2 (@dependabot[bot])
+- **PR #28528** (2026-12-21): fix(ci): compare PR coverage against PR-pipeline reports only (@yuhao-su)
+- **PR #28526** (2026-12-21): chore(cdc): remove commented-out low-offset filters from parallel backfill (@zwang28)
+- **PR #28522** (2026-12-22): fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457) (@risingwave-ci)
 - **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
-- **PR #28496** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
-- **PR #28495** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
-- **PR #28484** (2026-12-17): cherry-pick feat(iceberg): include pending rows in batch reads (#26840, #27530) to release-3.1 (@silver-ymz)
-- **PR #28482** (2026-12-16): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@risingwave-ci)
-- **PR #28479** (closed): feat(source): add optional primary heartbeats for idle PostgreSQL CDC (@zwang28)
 
 ---
 
@@ -1455,64 +1336,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. kafka): allow disabling client metrics push
+## X. meta): reassign parallel CDC backfill splits on streaming job replacement
 
 **RULE**:
-When implementing operations in `e2e_test/source_inline/kafka/metrics_push.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7d23a71`: kafka): allow disabling client metrics push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e137882c`: meta): reassign parallel CDC backfill splits on streaming job replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/kafka/metrics_push.slt`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/cdc/postgres/postgres_parallel_backfill_alter_table.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Kafka metrics push can be disabled on a source or inherited from a connection.
 control substitution on
 
-system ok
-rpk topic delete rw_metrics_push_config || true
+statement ok
+drop source if exists pg_parallel_alter_src cascade;
 
-system ok
-rpk topic create rw_metrics_push_config -p 1
- retry 10 backoff 1s
-system ok
-printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
+system ok retry 10 backoff 1s
+PGDATABASE=${PGDATABASE:-postgres} psql -v ON_ERROR_STOP=1 -c "
+    SELECT pg_drop_replication_slot(slot_name) FROM pg_replication_slots
+    WHERE slot_name = 'pg_parallel_alter_slot';
+    DROP PUBLICATION IF EXISTS rw_parallel_alter_pub;
+    DROP TABLE IF EXISTS public.pg_parallel_alter;
+    CREATE TABLE public.pg_parallel_alter (id int PRIMARY KEY, v text);
+    INSERT INTO public.pg_parallel_alter SELECT id, 'orig' FROM generate_series(1, 20) AS id;
+    ANALYZE public.pg_parallel_alter;
+    CREATE PUBLICATION rw_parallel_alter_pub FOR TABLE public.pg_parallel_alter;
+"
 
 statement ok
-SET background_ddl = false;
-
-# A connection without this option can be used by a source that disables it.
-statement ok
-CREATE CONNECTION metrics_push_default_conn WITH (
-    type = 'kafka',
-    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
+create source pg_parallel_alter_src with (
+    connector = 'postgres-cdc',
+    hostname = '${PGHOST:localhost}',
+    port = '${PGPORT:5432}',
+    username = '${PGUSER:$USER}',
+    password = '${PGPASSWORD:}',
+    database.name = '${PGDATABASE:postgres}',
+    schema.name = 'public',
+    publication.name = 'rw_parallel_alter_pub',
+    publication.create.enable = 'false',
+    slot.name = 'pg_parallel_alter_slot',
+    auto.schema.change = 'false'
 );
 
 statement ok
-CREATE SOURCE metrics_push_source (v INT) WITH (
-    connector = 'kafka',
-    connection = metrics_push_default_conn,
-    topic = 'rw_metrics_push_config',
-    scan.startup.mode = 'earliest',
-    properties.enable.metrics.push = 'false'
-) FORMAT PLAIN ENCODE JSON;
-
-statement ok
-CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
-
-query I
-SELECT v FROM metrics_push_mv;
-----
-1
-
-# Disable telemetry for connection validation and all sources using the connection.
-statement ok
-CREATE CONNECTION metrics_push_disabled_conn WITH (
-    type = 'kafka',
-    properties
+create table pg_paralle
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1522,7 +1393,7 @@ CREATE CONNECTION metrics_push_disabled_conn WITH (
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7d23a71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e137882c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

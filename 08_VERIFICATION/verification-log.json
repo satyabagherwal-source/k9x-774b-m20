@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-SSX5",
-    "timestamp": "2026-12-20T00:52:20.969Z",
-    "repository": "zulip/zulip",
-    "learningId": "learn-github-zulip-zulip",
-    "contentHash": "9062c4d794ab0c9cd3a902319884b91e8afa3e49709c6714b2dd9c4a8fe3f769",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-EL5R",
-    "timestamp": "2026-12-20T01:09:17.343Z",
-    "repository": "Qwen/Qwen-Image-2.1-Turbo",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-EREZ",
-    "timestamp": "2026-12-20T01:09:25.451Z",
-    "repository": "react-native-elements/react-native-elements",
-    "learningId": "learn-github-react-native-elements-react-native-elements",
-    "contentHash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-VN4Z",
-    "timestamp": "2026-12-20T01:22:33.059Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "1f14eb61fa6f60577985d6e576cba12dc566eeacbe708f1341bb189e7dad86a3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-VT8J",
     "timestamp": "2026-12-20T01:22:40.963Z",
     "repository": "react-navigation/react-navigation",
@@ -7490,6 +7430,66 @@
     "repository": "pixeltable/pixeltable",
     "learningId": "learn-github-pixeltable-pixeltable",
     "contentHash": "924163afffe377a1fd107d5b4395139fb78194667ae257af2166b7a63a7ec385",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0O52",
+    "timestamp": "2026-12-22T16:25:35.798Z",
+    "repository": "Comfy-Org/Wan-2.2",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "8902abcb7e41dd1c564d0a0462fb2ce92f52ccedffcf3d5c20c62297757680ea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0PX1",
+    "timestamp": "2026-12-22T16:25:38.101Z",
+    "repository": "atanunq/viu",
+    "learningId": "learn-github-atanunq-viu",
+    "contentHash": "6fa94e41a9ef87c8a23ce81302726fa4d5c5fe33cb360f97c26e3389139da06f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-10ML",
+    "timestamp": "2026-12-22T16:25:51.981Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "e646dd48344d9f5ccbf9172b401b0945321a29733d76d10dfc6ac667b5a6e59b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-11WC",
+    "timestamp": "2026-12-22T16:25:53.628Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

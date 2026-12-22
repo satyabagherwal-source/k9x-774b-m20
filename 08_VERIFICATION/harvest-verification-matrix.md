@@ -21045,3 +21045,7 @@
 | `CYCLE-20261222-604H` | `2026-12-22T16:01:44.993Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15462` | Yes (`3ce23d1c...`) |
 | `CYCLE-20261222-61WG` | `2026-12-22T16:01:47.296Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15463` | Yes (`0de8d340...`) |
 | `CYCLE-20261222-65O5` | `2026-12-22T16:01:52.181Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15464` | Yes (`924163af...`) |
+| `CYCLE-20261222-0O52` | `2026-12-22T16:25:35.798Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`8902abcb...`) |
+| `CYCLE-20261222-0PX1` | `2026-12-22T16:25:38.101Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15465` | Yes (`6fa94e41...`) |
+| `CYCLE-20261222-10ML` | `2026-12-22T16:25:51.981Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15466` | Yes (`e646dd48...`) |
+| `CYCLE-20261222-11WC` | `2026-12-22T16:25:53.628Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15467` | Yes (`e2d41376...`) |
