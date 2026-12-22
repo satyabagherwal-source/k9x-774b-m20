@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T00:27:24.577Z",
+  "updated_at": "2026-12-22T00:41:37.105Z",
   "stats": {
-    "total_discovered": 21514,
-    "approved_pending_harvest": 20464,
+    "total_discovered": 21523,
+    "approved_pending_harvest": 20473,
     "harvested_count": 0,
     "rejected_count": 1050,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20447,
+      "COMMUNITY_AND_EXPERT": 20455,
       "OFFICIAL_DOCUMENTATION": 615,
-      "STANDARDS_AND_SPECIFICATIONS": 252,
+      "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 166,
       "LEGAL_AND_REGULATORY": 5,
@@ -465989,6 +465989,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
         "fileName": "mintplex-labs-anything-llm-learnings.md"
+      }
+    },
+    "SRC-F1C3989A5176": {
+      "id": "SRC-F1C3989A5176",
+      "url": "https://github.com/MrCreativ3001/moonlight-web-stream/issues/202",
+      "title": "https://github.com/MrCreativ3001/moonlight-web-stream/issues/202",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:33.543Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-783D25CE2982": {
+      "id": "SRC-783D25CE2982",
+      "url": "https://github.com/webrtc-rs/webrtc.git",
+      "title": "https://github.com/webrtc-rs/webrtc.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:33.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-3BC0F462CEC4": {
+      "id": "SRC-3BC0F462CEC4",
+      "url": "https://github.com/user-attachments/files/35080101/main.rs.gz",
+      "title": "https://github.com/user-attachments/files/35080101/main.rs.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:33.940Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-8820F0E29241": {
+      "id": "SRC-8820F0E29241",
+      "url": "https://www.rfc-editor.org/rfc/rfc7675",
+      "title": "IETF RFC 7675",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:34.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
+        "fileName": "webrtc-rs-webrtc-learnings.md"
+      }
+    },
+    "SRC-844D9EFA5563": {
+      "id": "SRC-844D9EFA5563",
+      "url": "https://www.meilisearch.com/docs/resources/migration/migrating_cloud",
+      "title": "https://www.meilisearch.com/docs/resources/migration/migrating_cloud",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:36.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-96CB377F6493": {
+      "id": "SRC-96CB377F6493",
+      "url": "https://github.com/meilisearch/cli",
+      "title": "https://github.com/meilisearch/cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:36.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-F1424E579AEA": {
+      "id": "SRC-F1424E579AEA",
+      "url": "https://cloud.meilisearch.com/register",
+      "title": "https://cloud.meilisearch.com/register",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:36.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-B5CBDD77513B": {
+      "id": "SRC-B5CBDD77513B",
+      "url": "https://www.meilisearch.com/docs/getting_started/cli",
+      "title": "https://www.meilisearch.com/docs/getting_started/cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:36.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-00470F32BD9A": {
+      "id": "SRC-00470F32BD9A",
+      "url": "https://www.meilisearch.com/cloud?utm_=",
+      "title": "https://www.meilisearch.com/cloud?utm_=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T00:41:37.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
       }
     }
   }

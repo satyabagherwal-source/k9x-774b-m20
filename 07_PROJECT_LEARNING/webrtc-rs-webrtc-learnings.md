@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source**: github ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
-> **Source Version**: `a8973d7c`  
+> **Source Version**: `c4485214`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T07:32:58.994Z  
+> **Timestamp**: 2026-12-22T00:41:11.700Z  
 > **Learning ID**: `learn-github-webrtc-rs-webrtc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T07:32:58.987Z  
+> **Harvest Timestamp**: 2026-12-22T00:41:11.501Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Async-friendly WebRTC implementation in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5209 stars
+- **Stars / Engagement**: 5212 stars
 
 ---
 
@@ -960,12 +960,108 @@ pub async fn serve(
 //! No `#[cfg]` edits, no fork, and no changes to library internals. Because the runtime is
 //! injected per connection, a process can run some connections on this runtime and others
 //! on a different one.
+//!
+//! With `--answer`, the example then answers a base64 offer read from stdin with a peer
+//! connection on the custom runtime, prints its base64 answer, and echoes every data channel
+//! message back until the remote peer closes the connection. The connection needs a crypto
+//! provider, so this mode needs one of the `crypto-*` features (the default build has one).
 
 mod my_runtime;
 
 use std::sync::Arc;
 use std::time::Duration;
-use webrtc::runtime::Runtime;
+use webrtc::data_channel::{DataChannel, DataChannelEvent};
+use webrtc::peer_connection::{
+    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCIceGatheringState,
+    RTCPeerConnectionState, RTCSessionDescription,
+};
+use webrtc::runtime::{Runtime, Sender, channel};
+
+// ── Answering a remote peer ───────────────────────────────────────────────────
+
+struct EchoHandler {
+    runtime: Arc<dyn Runtime>,
+    gather_tx: Sender<()>,
+    done_tx: Sender<()>,
+}
+
+#[async_trait::async_trait]
+impl PeerConnectionEventHandler for EchoHandler {
+    async fn on_ice_gathering_state_change(&self, state: RTCIceGatheringState) {
+        if state == RTCIceGatheringState::Complete {
+            let _ = self.gather_tx.try_send(());
+        }
+    }
+
+    async fn on_connection_state_change(&self, state: RTCPeerConnectionState) {
+        println!("peer connection state: {state}");
+        if matches!(
+            state,
+            RTCPeerConnectionState::Failed | RTCPeerConnectionState::Closed
+        ) {
+            let _ = self.done_tx.try_send(());
+        }
+    }
+
+    async fn on_data_channel(&self, dc: Arc<dyn DataChannel>) {
+        let name = self.runtime.name();
+        // Echo on the custom runtime, like everything else this connection does.
+        self.runtime.spawn(Box::pin(async move {
+            let label = dc.label().await.unwrap_or_default();
+            while let Some(event) = dc.poll().await {
+                match event {
+                    DataChannelEvent::OnOpen => {
+                        println!("data channel '{label}' open on {name}");
+                    }
+                    DataChannelEvent::OnMessage(msg) => {
+                        let text = String::from_utf8_lossy(&msg.data).into_owned();
+                        println!("data channel '{label}' got '{text}'");
+                        let echo = format!("echo from {name}: {text}");
+                        if let Err(err) = dc.send_text(&echo).await {
+                            println!("data channel '{label}' echo failed: {err}");
+                        }
+                    }
+                    DataChannelEvent::OnClose => break,
+                    _ => {}
+                }
+            }
+            println!("data channel '{label}' closed");
+        }));
+    }
+}
+
+/// Answer the offer on stdin with a peer connection on `runtime`, and run until it ends.
+async fn answer(runtime: Arc<dyn Runtime>) -> anyhow::Result<()> {
+    let (gather_tx, mut gather_rx) = channel::<()>(1);
+    let (done_tx, mut done_rx) = channel::<()>(1);
+    let pc = PeerConnectionBuilder::new()
+        .with_handler(Arc::new(EchoHandler {
+            runtime: runtime.clone(),
+            gather_tx,
+            done_tx,
+        }))
+        .with_runtime(runtime)
+        .with_udp_addrs(vec!["0.0.0.0:0".to_string()])
+        .build()
+        .await?;
+
+    let line = signal::must_read_stdin()?;
+    let offer: RTCSessionDescription = serde_json::from_str(&signal::decode(&line)?)?;
+    pc.set_remote_description(offer).await?;
+    let answer = pc.create_answer(None).await?;
+    pc.set_local_description(answer).await?;
+    gather_rx.recv().await;
+    let local = pc
+        .local_description()
+        .await
+        .ok_or_else(|| anyhow::anyhow!("no local description"))?;
+    println!("{}", signal::encode(&serde_json::to_string(&local)?));
+
+    done_rx.recv().await;
+    pc.close().await?;
+    println!("answer done");
+    Ok(())
+}
 
 // ── Demonstration ─────────────────────────────────────────────────────────────
 
@@ -1044,6 +1140,16 @@ fn main() {
          \x20       .build()\n\
          \x20       .await?;\n"
     );
+
+    if std::env::args().any(|arg| arg == "--answer") {
+        let rt = runtime.clone();
+        runtime.block_on(Box::pin(async move {
+            if let Err(err) = answer(rt).await {
+                eprintln!("answer failed: {err}");
+                std::process::exit(1);
+            }
+        }));
+    }
 }
 
 ```
@@ -1886,6 +1992,11 @@ async fn async_main() -> anyhow::Result<()> {
 //!
 //! Uses ONLY public APIs, so the same source builds on upstream master and on the
 //! send-back-pressure branch (no `outstanding_bytes()` dependency).
+//!
+//! `FLOW_ROLE=requester` or `FLOW_ROLE=responder` runs only that side of every pair, so a remote
+//! peer such as a browser takes the other. Each pair's SDP is exchanged as one base64 line: the
+//! requester prints an offer and reads an answer, the responder reads an offer and prints an
+//! answer. A requester runs until the remote peer closes every channel.
 
 use bytes::BytesMut;
 use futures::FutureExt;
@@ -1897,7 +2008,9 @@ use webrtc::peer_connection::{
     MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, Registry,
     register_default_interceptors,
 };
-use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
+use webrtc::peer_connection::{
+    PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCSessionDescription,
+};
 use webrtc::runtime::{Runtime, Sender, channel};
 
 #[path = "../common/mod.rs"]
@@ -1986,47 +2099,81 @@ impl PeerConnectionEventHandler for ResponderHandler {
     }
 }
 
-async fn build_pc(
+/// Which side of every pair this process runs.
+#[derive(Clone, Copy, PartialEq)]
+enum Role {
+    Both,
+    Requester,
+    Responder,
+}
+
+fn role(var: &str) -> anyhow::Result<Role> {
+    match std::env::var(var).as_deref() {
+        Err(_) => Ok(Role::Both),
+        Ok("requester") => Ok(Role::Requester),
+        Ok("responder") => Ok(Role::Responder),
+        Ok(other) => anyhow::bail!("{var}={other}: expected requester or responder"),
+    }
+}
+
+/// Print a local description as one base64 line.
+fn print_description(desc: &RTCSessionDescription) -> anyhow::Result<()> {
+    println!("{}", signal::encode(&serde_json::to_string(desc)?));
+    Ok(())
+}
+
+/// Read a base64 remote description from stdin.
+fn read_description() -> anyhow::Result<RTCSessionDescription> {
+    let line = signal::must_read_stdin()?;
+    Ok(serde_json::from_str(&signal::decode(&line)?)?)
+}
+
+/// What every pair shares.
+#[derive(Clone)]
+struct Bench {
     runtime: Arc<dyn Runtime>,
-    dedicated_reactor: bool,
+    dedicated: bool,
+    /// Loopback for in-process pairs; every interface when the other side is remote.
+    udp_addr: &'static str,
+    warmup_bytes: usize,
+    stop_bytes: usize,
+    chunk_bytes: usize,
+    ordered: bool,
+    mbps_tx: Sender<f64>,
+    /// One message per send loop when it ends.
+    ended_tx: Sender<()>,
+}
+
+async fn build_pc(
+    bench: &Bench,
     handler: Arc<dyn PeerConnectionEventHandler>,
 ) -> anyhow::Result<Arc<dyn PeerConnection>> {
     let mut media = MediaEngine::default();
     media.register_default_codecs()?;
     let registry = register_default_interceptors(Registry::new(), &mut media)?;
-    let dedicated_reactor_pool_size = if dedicated_reactor { 1 } else { 0 };
+    let dedicated_reactor_pool_size = if bench.dedicated { 1 } else { 0 };
 
     let pc = PeerConnectionBuilder::new()
         .with_configuration(RTCConfigurationBuilder::new().build())
         .with_media_engine(media)
         .with_interceptor_registry(registry)
         .with_handler(handler)
-        .with_runtime(runtime.clone())
-        .with_udp_addrs(vec!["127.0.0.1:0".to_string()])
+        .with_runtime(bench.runtime.clone())
+        .with_udp_addrs(vec![bench.udp_addr.to_string()])
         .with_dedicated_reactor_pool_size(dedicated_reactor_pool_size)
         .build()
         .await?;
     Ok(Arc::new(pc) as Arc<dyn PeerConnection>)
 }
 
-/// Build + connect one unordered/no-retransmit pair; spawn its flow-controlled send loop and a
-/// measuring receive loop. Returns both peer connections so the caller keeps them alive.
-async fn run_pair(
-    runtime: Arc<dyn Runtime>,
-    dedicated: bool,
-    warmup_bytes: usize,
-    stop_bytes: usize,
-    chunk_bytes: usize,
-    ordered: bool,
-    mbps_tx: Sender<f64>,
-) -> anyhow::Result<[Arc<dyn PeerConnection>; 2]> {
-    let stop = Arc::new(AtomicBool::new(false));
-
-    // Requester
+/// Build the requester and spawn its flow-controlled send loop. Returns it with its offer.
+async fn start_requester(
+    bench: &Bench,
+    stop: Arc<AtomicBool>,
+) -> anyhow::Result<(Arc<dyn PeerConnection>, RTCSessionDescription)> {
     let (req_gather_tx, mut req_gather_rx) = channel::<()>(1);
     let requester = build_pc(
-        runtime.clone(),
-        dedicated,
+        bench,
         Arc::new(GatherHandler {
             gather_tx: req_gather_tx,
         }),
@@ -2036,7 +2183,7 @@ async fn run_pair(
     // Default: unordered / no-retransmit (matches the stock data-channels-flow-control
     // example and pion's). FLOW_ORDERED=1 switches to ordered + reliable (no
     // max_retransmits), matching the batch-drain issue-101 comment's harness.
-    let dc_init = if ordered {
+    let dc_init = if bench.ordered {
         RTCDataChannelInit {
             ordered: true,
             ..Default::default()
@@ -2054,8 +2201,9 @@ async fn run_pair(
 
     // Flow-controlled send loop (single-task; mirrors data-channels-flow-control).
     {
-        let stop = stop.clone();
-        runtime.spawn(Box::pin(async move {
+        let chunk_bytes = bench.chunk_bytes;
+        let ended_tx = bench.ended_tx.clone();
+        bench.runtime.spawn(Box::pin(async move {
             let buf = BytesMut::from(vec![0u8; chunk_bytes].as_slice());
             let mut dc_open = false;
             let mut paused = false;
@@ -2083,6 +2231,7 @@ async fn run_pair(
                     }
                 }
             }
+            let _ = ended_tx.try_send(());
         }));
     }
 
@@ -2092,50 +2241,7 @@ async fn run_pair(
     let offer_sdp = requester
         .local_description()
         .await
-        .ok_or_else(|| anyhow::anyhow!("requester has no local description"))?;
-
-    // Responder
-    let (resp_gather_tx, mut resp_gather_rx) = channel::<()>(1);
-    let responder = build_pc(
-        runtime.clone(),
-        dedicated,
-        Arc::new(ResponderHandler {
-            runtime: runtime.clone(),
-            gather_tx: resp_gather_tx,
-            warmup_bytes,
-            stop_bytes,
-            stop,
-            mbps_tx,
-        }),
-    )
-    .await?;
-
-    responder.set_remote_description(offer_sdp).await?;
-    let answer = responder.create_answer(None).await?;
-    responder.set_local_description(answer).await?;
-    resp_gather_rx.recv().await;
-    let answer_sdp = responder
-        .local_description()
-        .await
-        .ok_or_else(|| anyhow::anyhow!("responder has no local description"))?;
-    requester.set_remote_description(answer_sdp).await?;
-
-    Ok([requester, responder])
-}
-
-fn main() -> anyhow::Result<()> {
-    block_on(async_main())
-}
-
-async fn async_main() -> anyhow::Result<()> {
-    let pairs = env_usize("FLOW_PAIRS", 10);
-    let warmup_bytes = env_usize("FLOW_WARMUP_MB", 64) * 1024 * 1024;
-    let stop_bytes = env_usize("FLOW_STOP_MB", 128) * 1024 * 1024;
-    // Application message size. Large messages (e.g. 64) fragment into many MTU-sized
-    // SCTP DATA chunks -> many same-size datagrams to one peer, which the driver
-    // coalesces into single UDP GSO syscalls; 1 (the default) is one datagram/message.
-    let chunk_bytes = env_usize("FLOW_MSG_KB", 1) * 1024;
-    // FLO
+        .ok_or_else(|| anyhow::anyhow!("requester has
 ```
 
 ### Core Architecture Module: `examples/data-channels-flow-control/data-channels-flow-control.rs`
@@ -2148,6 +2254,9 @@ async fn async_main() -> anyhow::Result<()> {
 //!
 //! When the send buffer exceeds MAX_BUFFERED_AMOUNT the sender pauses; it resumes once
 //! the buffer drains below BUFFERED_AMOUNT_LOW_THRESHOLD.
+//!
+//! `--role requester` or `--role responder` runs only that side and exchanges its SDP as
+//! base64 through stdin and stdout, so another peer, such as a browser, takes the other side.
 
 use bytes::BytesMut;
 use clap::Parser;
@@ -2160,11 +2269,11 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 use webrtc::data_channel::{DataChannel, DataChannelEvent, RTCDataChannelInit};
 use webrtc::peer_connection::{
-    MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCPeerConnectionState, Registry,
-    register_default_interceptors,
+    MediaEngine, RTCConfigurationBuilder, RTCIceGatheringState, RTCPeerConnectionState,
+    RTCSessionDescription, Registry, register_default_interceptors,
 };
 use webrtc::peer_connection::{PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler};
-use webrtc::runtime::{Runtime, Sender, channel};
+use webrtc::runtime::{Receiver, Runtime, Sender, channel};
 
 #[path = "../common/mod.rs"]
 mod common;
@@ -2328,6 +2437,11 @@ struct Cli {
     log_level: String,
     #[arg(short, long, default_value_t = format!(""))]
     output_log_file: String,
+    /// Run only one side and exchange its SDP as base64 through stdin and
+    /// stdout, so another peer can take the other side. Both sides run in
+    /// this process by default.
+    #[arg(long, value_parser = ["requester", "responder"])]
+    role: Option<String>,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -2362,32 +2476,23 @@ fn main() -> anyhow::Result<()> {
             .init();
     }
 
-    block_on(async_main())
+    block_on(async_main(cli.role))
 }
 
-async fn async_main() -> anyhow::Result<()> {
-    let (done_tx, mut done_rx) = channel::<()>(1);
-    let (ctrlc_tx, mut ctrlc_rx) = channel::<()>(1);
-    ctrlc::set_handler(move || {
-        let _ = ctrlc_tx.try_send(());
-    })?;
+/// Print a local description as one base64 line.
+fn print_description(desc: &RTCSessionDescription) -> anyhow::Result<()> {
+    println!("{}", signal::encode(&serde_json::to_string(desc)?));
+    Ok(())
+}
 
-    let runtime = runtime();
+/// Read a base64 remote description from stdin.
+fn read_description() -> anyhow::Result<RTCSessionDescription> {
+    let line = signal::must_read_stdin()?;
+    Ok(serde_json::from_str(&signal::decode(&line)?)?)
+}
 
-    // Opt into the dedicated per-connection reactor thread (issue #101) via env.
-    let dedicated_reactor = std::env::var("FLOW_DEDICATED_REACTOR").is_ok();
-    let dedicated_reactor_pool_size = if dedicated_reactor { 1 } else { 0 };
-
-    // ── Build requester peer connection ──────────────────────────────────────
-    let (req_gather_tx, mut req_gather_rx) = channel::<()>(1);
-    let mut req_media = MediaEngine::default();
-    req_media.register_default_codecs()?;
-    let req_registry = register_default_interceptors(Registry::new(), &mut req_media)?;
-
-    let requester = PeerConnectionBuilder::new()
-        .with_configuration(RTCConfigurationBuilder::new().build())
-        .with_media_engine(req_media)
-        .with_interceptor_registry(req_regist
+async fn async_main(role: Option<String>) -> anyhow::Result<()> {
+    let (done_tx, done_rx) = channel
 ```
 
 
@@ -2396,13 +2501,14 @@ async fn async_main() -> anyhow::Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #778** (2026-06-23): **Fix localhost ip 127.0.0.1 takes too long to recv RTCIceGatheringState::Complete,  when stun:stun.l.google.com:19302 is set**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > should be fixed in commit a6600fb86b9b9b58c31e63fb9c8adc5faf3c789a
+- **Issue #985** (2026-12-21): **`with_nat_1to1_ips()` does not replace private IPs with public IPs for Host candidates**
+  *Symptoms*: ## Description I'm having an issue with `SettingEngineBuilder::with_nat_1to1_ips()`.  According to the documentation: ``` RTCIceCandidateType::Host: Replace private IP with public IP (mDNS disabled). ```  This functionality worked as expected in version `0.17`, where the configured public IP address was advertised as a host ICE candidate.  However, when using the current version (commit `2092861`), only private interface IP addresses are advertised.  Downstream issue: https://github.com/MrCreativ3001/moonlight-web-stream/issues/202  ## Example  `Cargo.toml`: ```toml [package] name = "webrtc-rs-issue" version = "0.1.0" edition = "2024"  [dependencies] async-trait = "0.1.92" tokio = { version = "1.54.1", features = ["full"] } webrtc = { git = "https://github.com/webrtc-rs/webrtc.git", rev = "20928618886b26b77c30a9c9d6bb1dbd7bd69eb8" } ``` `src/main.rs`: ```rust use std::{sync::Arc, time::Duration};  use async_trait::async_trait; use tokio::time::sleep; use webrtc::peer_connection::{     PeerConnection, PeerConnectionBuilder, PeerConnectionEventHandler, RTCConfigurationBuilder,     RTCIceCandidateType, RTCIceGatheringState, RTCPeerConnectionIceEvent, SettingEngineBuilder, };  #[tokio::main] async fn main() {     let nat_1to1_addr = "8.8.8.8".to_string();     let ice_servers = vec![];      let settings = SettingEngineBuilder::new()         .with_nat_1to1_ips(vec![nat_1to1_addr], RTCIceCandidateType::Host)         .build();      let configuration = RTCConfigurationBuilder::new()  
 
-- **Issue #777** (2026-06-24): **better handling on socket recv error**
-  *Symptoms*: 
+- **Issue #958** (2026-12-21): **Data channel: Message sent in response to OnOpen on negotiated channel is lost**
+  *Symptoms*: If both peers create a negotiated data channel before exchanging the offer and answer, and the peer that sends the offer sends a message on the data channel when it receives the OnOpen event, the message is often lost and not delivered to the peer. The peer that was supposed to receive the message logs a warning:  ``` [2026-11-19T10:17:10Z WARN  rtc::peer_connection::handler] DataChannelHandler.handle_read got error: data channel not existed ```  The attached program reproduces the issue.  [main.rs.gz](https://github.com/user-attachments/files/35080101/main.rs.gz)
+  **Post-Mortem & Fix Analysis**:
+  > The cause of this appears to be that the UDP packet that completes the SCPT handshake and the packet containing the message are read from the UDP socket at the same time and passed to `PeerConnectionDriver::deliver_udp_batch` in one call. When the message is delivered, the `SCTPHandshakeComplete` event hasn't yet been processed, so `data_channel_internal.data_channel` is still `None`.  Adding a call to `self.poll_events()` at the end of `PeerConnectionDriver::handle_read` causes the `SCTPHandshakeComplete` event to be processed before the message is handled, and makes the test case run successfully.
+  > Issue #958 is no longer valid: current webrtc master no longer loses the message.  This was fixed in rtc, not by the workaround the reporter suggested in webrtc's driver:  - rtc #292 (2b251cfa, Nov 11): until that event has been handed on, the SCTP handler holds back data for the new association, and the data follows the event straight after. It came with an rtc test, tests/data_channels_negotiated_first_message_rtc2rtc.rs. - webrtc #963 (Nov 29) was the first webrtc commit whose rtc submodule includes the fix. That was 10 days after the issue was filed on Nov 19, so the reporter's build didn't have it.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2419,358 +2525,419 @@ async fn async_main() -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be9774c8` (2026-12-20)
-**Commit Message**: fix(driver): send the closing packets before releasing TURN allocations (#1008)
+### Incident Patch 1: `f1818e23` (2026-12-21)
+**Commit Message**: Validate async Chrome coverage with the shared rtc regression runner (#1015)
 
-* test(mock): run a MockRuntime until idle, and fail instead of hanging
+* Pin the shared Chrome runner and track async browser evidence by scenario
 
-A test that drives several peers on one MockRuntime needs to know when
-every task has parked, and when the next timer is due, to move virtual
-time without sleeping. MockRuntime gains crate-internal hooks for
-that: is_idle, an idle check over its tasks' polls and wakes;
-run_until_idle, which waits until that holds; and next_deadline, the
-next timer deadline. They are not public API.
+* Require complete async Chrome reports and exercise scheduled capability lanes
 
-run_until_idle must not turn a broken test into a hung one. Tracked
-has a Drop guard that stops counting a task dropped before it
-completed and records whether it was unwinding from a panic;
-run_until_idle panics when a task has panicked, and when its tasks are
-polled RUN_UNTIL_IDLE_POLL_CAP times without the runtime going idle,
-which means a task keeps waking itself. A task that never returns from
-a single poll is not detected. Two mock tests cover both failures,
-without sleeping.
+* update rtc pointer
 
-Co-authored-by: Perplexity <[REDACTED_EMAIL]>
-
-* fix(driver): send the closing packets before releasing TURN allocations
-
-close() queues an SCTP ABORT and a DTLS close_noti
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `.github/workflows/cargo.yml` (modified, +37/-47)
 ```diff
-@@ -128,6 +128,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   addresses. If every attempt fails, the connection continues without
-   mDNS, as `rtc-ice` already does, and still offers its `.local` candidates
-   (draft-ietf-mmusic-mdns-ice-candidates §3.1).
-+- `close()` on a connection whose selected pair is relayed through TURN, UDP relays included,
-+  now sends its SCTP ABORT and DTLS `close_notify` before releasing the allocations. They used
-+  to be dropped, because the release removes the relayed addresses first, so the remote
-+  noticed the close only through ICE consent: in the mock reproduction its data channel had
-+  still not closed 60 s after `close()`. The remote now receives the ABORT and `close_notify`
-+  at once, so its data channels close immediately, and the TURN Refresh with lifetime 0
-+  follows. The remote's ICE connection state still changes only when consent expires.
+@@ -176,69 +176,59 @@ jobs:
+   headless_chrome_integration:
+     name: Integration Tests with Headless Chrome
+     runs-on: ubuntu-latest
+-    timeout-minutes: 30
++    timeout-minutes: 70
+     steps:
+-      - uses: actions/checkout@v3
++      - uses: actions/checkout@v4
+         with:
+           submodules: recursive
+-      - name: Record versions
+-        run: |
+-          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
+-          google-chrome --version
+-      - name: Verify Chrome test inventory
+-        shell: bash
+-        run: |
+-          test -s tests-chrome/cases.txt
+-          cargo test -p webrtc --test chrome_integration -- --ignored --list |
+-            sed -n 's/: test$//p' | LC_ALL=C sort > "$RUNNER_TEMP/discovered.txt"
+-          diff -u tests-chrome/cases.txt "$RUNNER_TEMP/discovered.txt"
+-      - name: Run all Chrome cases
+-        shell: bash
+-        run: |
+-          set -o pipefail
+-          cargo test -p webrtc --test chrome_integration -- --ignored --nocapture --test-threads=1 \
+-            2>&1 | tee "$RUNNER_TEMP/chrome.log"
+-          grep -F "test result: ok. $(wc -l < tests-chrome/cases.txt) passed;" "$RUNNER_TEMP/chrome.log"
+-      - uses: actions/upload-artifact@v4
+-        if: failure()
++      - uses: ./rtc/.github/actions/chrome
+         with:
+-          name: chrome-integration-log
+-          path: ${{ runner.temp }}/chrome.log
+-          if-no-files-found: ignore
++          lane: api
++          selection: --api
  
- ### Security
- 
-```
-
-**File**: `src/peer_connection/driver.rs` (modified, +7/-0)
-```diff
-@@ -2646,10 +2646,17 @@ where
-         messages
-     }
- 
-+    /// First sends what the core has queued while the relayed addresses still route, so the
-+    /// SCTP ABORT and DTLS `close_notify` that `close()` queues reach a peer over the relay
-+    /// instead of being dropped, which would leave that peer to time out.
-+    ///
-     /// Releases every TURN allocation (Refresh with LIFETIME=0) and sends the releases before
-     /// the driver stops, so the server frees them now rather than when their lifetime expires
-     /// (webrtc#903). The sockets are about to go, so this is the last chance to send them.
-     async fn release_turn_allocations(&mut self) {
-+        if let Err(err) = self.poll_writes().await {
-+            error!("Failed to send the closing packets: {}", err);
-+        }
-         if let Err(err) = self.turn_relayer.close() {
-             error!("Failed to close turn_relayer: {}", err);
-         }
-```
-
-**File**: `src/peer_connection/mod.rs` (modified, +412/-0)
-```diff
-@@ -2329,3 +2329,415 @@ mod virtual_clock_tests {
-         }));
-     }
- }
+-  # The example binaries with headless Chrome as the peer. Default runtime and crypto provider
+-  # only: these cases test the async public API, and the feature jobs above cover the rest.
+   headless_chrome_examples:
+     name: Example Tests with Headless Chrome (${{ matrix.group }})
+     runs-on: ubuntu-latest
+-    timeout-minutes: 45
++    timeout-minutes: 60
+     strategy:
+       fail-fast: false
++      max-parallel: 4
+       matrix:
+         group: ["A", "B", "C", "D", "E", "F"]
+     steps:
+-      - uses: actions/checkout@v3
++      - uses: actions/checkout@v4
+         with:
+           submodules: recursive
+-      - name: Record versions
+-        run: |
+-          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
+-          google-chrome --version
+-          if ! command -v ffmpeg; then
+-            sudo apt-get update
+-            sudo apt-get install -y --no-install-recommends ffmpeg
+-          fi
+-          ffmpeg -version | head -1
+-      - name: Verify inventory and exercise example binaries
+-        shell: bash
+-        run: |
+-          set -o pipefail
+-          python3 tests-chrome/examples/inventory.py --run ${{ matrix.group }} 2>&1 | tee "$RUNNER_TEMP/examples.log"
+-      - uses: actions/upload-artifact@v4
+-        if: failure()
++      - uses: ./rtc/.github/actions/chrome
++        with:
++          lane: ${{ matrix.group }}
++          selection: --run ${{ matrix.group }}
 +
-+/// Closing a connection whose selected pair runs through a TURN relay.
-+///
-+/// Every peer and the TURN server share one [`MockRuntime`], and time moves only when all of
-+/// its tasks are parked, straight to the next timer. Nothing here depends on how fast the task
-+/// threads run, so each outcome is the one the protocol produces, not a race.
-+#[cfg(all(test, feature = "runtime-mock"))]
-+mod relayed_close_tests {
-+    use super::*;
-+    use crate::runtime::mock::MockRuntime;
-+    use rtc::shared::{TransportContext, TransportProtocol};
-+    use rtc::stun::message::{
-+        CLASS_INDICATION, CLASS_REQUEST, Getter, METHOD_REFRESH, METHOD_SEND,
-+        Message as StunMessage,
++  chrome_coverage:
++    name: Chrome coverage
++    if: always()
++    needs: [headless_chrome_integration, headless_chrome_examples]
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          submodules: recursive
++      - name: Check inventory failure controls
++        run: python3 -B rtc/tests-chrome/test_chrome_suite.py
++      - uses: actions/download-artifact@v4
+         with:
+-          name: chrome-examples-${{ matrix.group }}
+-          path: ${{ runner.temp }}/examples.log
++          pattern: chrome-evidence-*
++          merge-multiple: true
++          path: evidence
++      - name: Require every scenario at this revision
++        run: python3 tests-chrome/examples/inventory.py --aggregate evidence
++      - name: Require all Chrome jobs
++        if: always()
++        env:
++          EXAMPLES: ${{ needs.headless_chrome_examples.result }}
++          API: ${{ needs.headless_chrome_integration.result }}
++        run: test "$EXAMPLES" = success && test "$API" = success
+ 
+   rustfmt_and_clippy:
+     name: Check rustfmt style && run clippy
+```
+
+**File**: `.github/workflows/chrome-extended.yml` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++name: Extended Chrome coverage
++on:
++  schedule:
++    - cron: '17 4 * * 1'
++  push:
++    tags: ['v*']
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  transitions:
++    name: Repeated transitions (${{ matrix.channel }})
++    strategy:
++      fail-fast: false
++      matrix:
++        channel: [stable, beta]
++    runs-on: ubuntu-latest
++    timeout-minutes: 100
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          submodules: recursive
++      - uses: browser-actions/setup-chrome@v2
++        id: browser
++        with:
++          chrome-version: ${{ matrix.channel }}
++      - uses: ./rtc/.github/actions/chrome
++        env:
++          CHROME_BIN: ${{ steps.browser.outputs.chrome-path }}
++        with:
++          lane: ${{ matrix.channel }}
++          selection: --risk --repeat 3 --seed 417
++
++  capabilities:
++    name: Isolated capability (${{ matrix.capability }})
++    strategy:
++      fail-fast: false
++      max-parallel: 2
++      matrix:
++        capability: [mdns, ice-tcp, nat, turn, loss, av1, h264]
++    runs-on: ${{ (matrix.capability == 'av1' || matrix.capability == 'h264') && 'ubuntu-latest' || vars.CHROME_NETWORK_RUNNER || 'ubuntu-latest' }}
++    timeout-minutes: 60
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          submodules: recursive
++      - uses: ./rtc/.github/actions/chrome
++        with:
++          lane: ${{ matrix.capability }}
++          selection: --capability ${{ matrix.capability }}
++
++  hevc:
++    name: HEVC hardware
++    if: vars.CHROME_HEVC_RUNNER != ''
++    runs-on: ${{ vars.CHROME_HEVC_RUNNER }}
++    timeout-minutes: 45
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          submodules: recursive
++      - uses: ./rtc/.github/actions/chrome
++        with:
++          lane: hevc
++          selection: --capability hevc
++
++  constraints:
++    name: Check hardware assignment
++    runs-on: ubuntu-latest
++    if: vars.CHROME_HEVC_RUNNER == ''
++    steps:
++      - name: Report missing HEVC evidence
++        run: |
++          echo 'HEVC is blocked. Set CHROME_HEVC_RUNNER to a runner with Chrome H.265 encode and decode.' >> "$GITHUB_STEP_SUMMARY"
++          echo '::warning::HEVC browser evidence unavailable'
+```
+
+**File**: `rtc` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-Subproject commit 612d115f2229d6edb2db4222e27dd37d81663cf6
++Subproject commit c1fcdca04e53bfd3258a870681e4da56da774135
+```
+
+**File**: `tests-chrome/GAPS.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++# Browser coverage gaps
++
++Local tracking records for the webrtc maintainers. Review by 2027-03-21. Update the manifest when retiring a gap or documenting a new review.
++
++## hevc
++
++Positive H.265 playback and recording need a Chrome host with hardware support. Portable runs check refusal when unavailable.
++
++## passive-tcp
++
++Chrome cannot act as the passive ICE-TCP peer. The active offer has native evidence only.
++
++## offer-file
++
++Offer-first data-channels-create reads the answer file before Chrome can produce it. Stdin is covered.
++
++## stress-drain
++
++The naive sender with drain checks can hang on small transfers. The combined option is not exercised.
++
++## feedback
++
++The receive-only RTCP demo cannot trigger browser PLI or FIR. Verify the report path only.
+```
+
+**File**: `tests-chrome/README.md` (modified, +2/-0)
+```diff
+@@ -1,5 +1,7 @@
+ # Integration Tests with Headless Chrome
+ 
++Use the [regression runner](examples/README.md#regression-checks) for recorded API and example results, capability selection, and CI checks.
++
+ See [Testing the example binaries](examples/README.md) for the separate `chrome_examples` suite.
+ 
+ Each case pairs an async `webrtc` peer with a real Google Chrome `RTCPeerConnection`. They replace the integration tests in `tests/` that used a sansio `rtc` peer on the other end; the [migration ledger](migration.md) maps each one. Cargo builds one target from [main.rs](main.rs). The cases are ignored in ordinary Cargo runs. GitHub Actions runs them serially in **Integration Tests with Headless Chrome** and compares discovery against [cases.txt](cases.txt).
+```
+
+**File**: `tests-chrome/coverage.toml` (modified, +653/-271)
+```diff
+@@ -1,313 +1,695 @@
+-# Phase 3. Exact libtest IDs for each Cargo example of the async webrtc crate. Every case
+-# drives Chrome, except the B08/B09 native pair: Chrome cannot take the passive ICE-TCP role
+-# ice-tcp-active-offer needs.
+-
+-[A01]
++# Intended scenarios. Runtime results are written to JSON outside this manifest.
++package = "webrtc"
++target_count = 41
++
++[sources]
++"_root" = "ed9f89de9d2406ee1242fbeea0ba542fc1bebb02c29868f73575d4f35fb12713"
++"bandwidth-estimation-from-disk" = "e631fbd374b0eaff4f99f2dc4796f28add6d7194aceea622ce4904b98b0b3db8"
++"broadcast" = "aaede54c9a9fd67282a745de8511028783134de5ff2e9d3700452297a3b4ceed"
++"common" = "b4fc4299643aef3e8f61a819e62af8c8d48e58c14500a11e608748d352f204fc"
++"custom-runtime" = "31af1211b2c2c2e2a2ff97d3b6ba8e08e8b92ff0febde4c37090e0f67659b787"
++"data-channels" = "caeef3d44ad2f8480f9a9feefe470650268169f463cfb13e90ee9b95939de8d0"
++"data-channels-close" = "7b3c81e11ee7591a32156b3ee3340b0e97dfa63a8d97c78c70e042757ef04000"
++"data-channels-create" = "15a8c8aa0a8960080b9a948cf8e0884353e4e4206296bcf465b488e862efdcaf"
++"data-channels-flow-control" = "055ba171c561ac8d151dacc61b6dfdb9e8dc93ccdbb65702f8f3458ac3e87bd6"
++"data-channels-flow-control-multi" = "3c942748940e005d55b394c7f9fa31bd5c85fa8fc26a5bb3e619d5f7b154d5a4"
++"data-channels-offer-answer" = "03fd01e9868373982ac4c49d628795d9465416ea937aeb3b5db8dc285c10d6a5"
++"data-channels-simple" = "4a260d38c69b5b167e75ec49535d5e10218822e77d07d8ce7de8f85ca1ff8938"
++"data-channels-stress-bench" = "b45c3644951f8da29d0bab814c312a3bde02bc1f1d565222961156485d5d6c83"
++"ice-restart" = "c2498183616a0df9ced7a45b1235ee7321c4cff9f786c63d4759428664bdc14e"
++"ice-tcp" = "50edae10c0019677b715843149786c2d77628fdc5e4d901f00c48ba23da8d85f"
++"ice-tcp-active-passive" = "fc4a4842f94cb887fdecd409e7dda9593883f761c39780740fad04877624a773"
++"insertable-streams" = "86dfb07583efadb4af230a480c068d2bf692ba58421a496243660ba2aef622c4"
++"mdns-query-and-gather" = "f7f528f23df67693db558325e186152a4905f124419c95292edd2660a59d0184"
++"play-from-disk-fec" = "12d1b728e92ac1a5202fed5acfc07b08fd57626bd4d9ae22908abcdf0480add3"
++"play-from-disk-h26x" = "2f6fea0481a3d8aeffe4134a490346a3a9e82356b38586292d0c2a00eea78e2d"
++"play-from-disk-playlist-control" = "f437cb46cfe182c6d4f6876edccbcd9a1d0c8afe05471cc9136c53afd43c0cde"
++"play-from-disk-renegotiation" = "fac668f70a61d625ece816dfc1c4795f0d326aa12740de10fa4519180ca4581c"
++"play-from-disk-vpx" = "2da9f09a91b21196b4c0c560af067688e7149e41749dd51d2e3ea365c30c7384"
++"reflect" = "bf01d42c7fcf00ae74e01718eca5e5db54d1862b2d5b1eda9fc4745e137d1170"
++"rtcp-processing" = "4ef561ee7093d09d2bd7f7fc3ddb3150e2318078db9cab59a4df305dbb939a02"
++"rtp-forwarder" = "6bff0dc0cd18913df30230a1b22bb3e86d0f30755111ac489a55694057a88337"
++"rtp-to-webrtc" = "381eac9025a7e8a10b81d8c1e55a85317126ba1bf1eae68efd2b7d068d21064e"
++"save-to-disk-av1" = "7c9ad65ceb8596f9835677536272d8af00d2c3616130e6609ad835d98b28ea56"
++"save-to-disk-fec" = "8ea4d6cae413ffe0b8085131efb5f045c0b84b1eed985df8f07ef05d67abea16"
++"save-to-disk-h26x" = "be283ff839b41d509456ca2722798886a84bb996e840552acc920e1ed293774a"
++"save-to-disk-vpx" = "c10e037ca251d7341a9876f9012d2b186d40defa639e479753b1ac2a22433c09"
++"simulcast" = "9832a12c5fa5726162ad733056589b08855324b14033b762a23605eb4eb8681a"
++"simulcast_add_transceiver_from_kind" = "0b6fbf8d025a43817b30fa1b2548a8581edbc0657149d986ab9c85c6bb3601b3"
++"stats" = "99e7ededacc481706ba1363e0fe76bbaa975d159b83f816fed3b497bfd5b795f"
++"swap-tracks" = "1a63c1658753e867b481e9524cf8548ad664d96dd6042be336c135de5866bef3"
++"tcp-mux" = "1f59438958c849f3d0d530955be93cef20568fb097679d242d84caaa12f11fe8"
++"trickle-ice" = "fc6c2beb43da9d18ef7b45063a519e83da731c173373bec2694e959c95d5dd17"
++"trickle-ice-host" = "0e52711f0159d42c2c1c8dec3ff5068eefe4cfd26cf1ab22703829452100c9c4"
++"trickle-ice-relay" = "7d20533529a7b01d05fdf6820b5f3e51c8ea008715f254b8550e98c234b96f9f"
++"trickle-ice-srflx" = "b359f50389f5acb45744f7cfc085d1afade7c9bcd2cd20fdae3cc769eabf433b"
++"trickle_ice_common" = "a7e9156830f5b299b3f22b00dfa673b02b776c50a88cd6e94933a18a80c9dbc8"
++"udp-mux" = "4259b54d92dd5c4ab3377bbb0a3439bf2044408eb445c8bedf90551ec044b86a"
++
++[gaps.hevc]
++expires = 2027-03-21
++record = "tests-chrome/GAPS.md"
++reason = "Positive H.265 playback and recording need a Chrome host with hardware support. Portable runs check refusal when unavailable."
++
++[gaps.passive-tcp]
++expires = 2027-03-21
++record = "tests-chrome/GAPS.md"
++reason = "Chrome cannot act as the passive ICE-TCP peer. The active offer has native evidence only."
++
++[gaps.offer-file]
++expires = 2027-03-21
++record = "tests-chrome/GAPS.md"
++reason = "Offer-first data-channels-create reads the answer file before Chrome can produce it. Stdin is covered."
++
++[gaps.stress-drain]
++expires = 2027-03-21
++record = "tests-chrome/GAPS.md"
++reason = "The naive sender with drain checks can hang on small transfers. The combined option is not exercised."
++
++[gaps.feedback]
++expires = 2027-03-21
++record = "tests-chrome/GAPS.md"
++reaso
+```
+
+**File**: `tests-chrome/examples/README.md` (modified, +32/-5)
+```diff
+@@ -24,7 +24,7 @@ Allow loopback TCP and UDP and local multicast for mDNS. Several examples listen
+ 
+ The suite supplies its own STUN and TURN endpoints, fake camera and Web Audio source. It needs no public signaling service or capture hardware.
+ 
+-From the repository root, use Python 3.11 or newer for the inventory helper. It checks Cargo targets against the manifest and compares the registered cases with libtest discovery. With `--run`, it builds the selected binaries before case deadlines start and verifies the final test count.
++From the repository root, use Python 3.11 or newer for the inventory helper. It checks Cargo targets against the manifest and compares the registered cases with libtest discovery. With `--run`, it builds the selected binaries before case deadlines start and validates each result against the selected scenario IDs.
+ 
+ ```bash
+ python3 tests-chrome/examples/inventory.py
+@@ -54,7 +54,7 @@ Ordinary Cargo runs leave these cases ignored.
+ | E | E01–E03 | FlexFEC with induced loss in both directions, and bitrate transitions across a shaped link |
+ | F | F01–F06 | Several sessions on one UDP or TCP port, multi-pair data-channel benches, simulcast through `add_transceiver_from_kind`, and a peer connection on a third-party runtime |
+ 
+-When a demo includes a page the harness drives its controls through the Chrome DevTools Protocol. Other cases use local pages that implement the demo's signaling contract. Every case uses Chrome as a peer except one: Chrome cannot take the passive ICE-TCP role, so `ice-tcp-active-offer` is run against `ice-tcp-passive-answer`.
++When a demo includes a page the harness drives its controls through the Chrome DevTools Protocol. Other cases use local pages that implement the demo's signaling contract. Chrome cannot take the passive ICE-TCP role, so `ice-tcp-active-offer` is run against `ice-tcp-passive-answer`.
+ 
+ Some examples only ran both peers in one process. They now take a switch that leaves one side to a remote peer, and the cases give that side to Chrome:
+ 
+@@ -76,8 +76,35 @@ Codec support varies by host. Without HEVC reception the playback test checks re
+ | rtp-to-webrtc | Forwards the input's payload type unchanged. | D05 sends VP8 as payload type 96, the type it negotiates and its README pipelines use. |
+ | broadcast, custom-runtime `--answer`, udp-mux, tcp-mux | They stop a session on `failed` or `closed`. A remote hang-up closes the data channel at once but leaves the connection to ICE consent expiry (RFC 7675), so this takes about 30 seconds. | D02, F01, F02 and F06 allow that long. |
+ 
+-## CI and maintenance
++## Regression checks
+ 
+-The cargo workflow runs each group, A to F, in its own Ubuntu job. Check the failing case and child output in the job log or download the failure artifact. Reproduce a case with its fully qualified name and `--exact`. For timing failures check the browser version, machine load and local port use.
++The manifest describes the intended coverage. The runner writes actual results to `target/chrome/report.json` by default. Supply a different `--report` for each run you want to keep. The commands below use Python 3.11 or later from the repository root.
+ 
+-When adding an example, add its Cargo target, a positive case prefixed with the lowercase group ID and an entry in the manifest. The inventory rejects missing or unlisted targets and tests. Only the ICE-TCP active/passive pair shares a test between entries.
++```bash
++# Compare both Cargo test targets and every example with the checked-in inventory.
++python3 tests-chrome/examples/inventory.py
++python3 tests-chrome/examples/inventory.py --api
++python3 tests-chrome/examples/inventory.py --portable
++python3 tests-chrome/examples/inventory.py --only A01/data_channels B07/ice_tcp
++python3 tests-chrome/examples/inventory.py --capability mdns
++python3 tests-chrome/examples/inventory.py --capability hevc
++python3 tests-chrome/examples/inventory.py --risk --seed 417 --repeat 3
++```
++
++- `--portable` selects API and example cases without a specialist capability tag. The PR jobs cover a larger set. Use `--run A B C D E F` for all example cases.
++- `--capability` selects one of `av1`, `h264`, `hevc`, `mdns`, `ice-tcp`, `nat`, `turn` or `loss`. The selected capability is mandatory. `--strict` applies that policy to any other selection. An empty selection fails.
++- `--risk` exercises transitions and longer sessions. The seed controls case order and ICE-TCP message sizes. Browser timing and real ICE traffic remain nondeterministic. Use `--extended` with `--only` to reproduce the scheduled load for one case.
++
++Each exact test runs in a separate process. The JSON records both revisions, browser and OS, selection, elapsed seconds, scenario IDs, results and any nested variant checks. Outcomes separate direct browser passes, page-controlled demos, negative checks, native peers, unsupported capabilities, blocked starts and failures. B08 and B09 share one native execution and retain both IDs. Unsu
+```
+
+**File**: `tests-chrome/examples/ice.rs` (modified, +13/-2)
+```diff
+@@ -582,9 +582,20 @@ async fn ice_tcp() -> Result<()> {
+         10,
+     )
+     .await?;
+-    for i in 0..3 {
++    // Vary message boundaries reproducibly on repeat runs.
++    let seed = std::env::var("CHROME_TEST_SEED")
++        .ok()
++        .and_then(|v| v.parse::<u64>().ok())
++        .unwrap_or(0);
++    let extended = std::env::var("CHROME_TEST_LOAD").as_deref() == Ok("extended");
++    let stride = if extended {
++        640 + (seed % 193) as usize
++    } else {
++        700
 +    };
-+    use rtc::turn::proto::lifetime::Lifetime;
-+    use rtc::turn::server::{AllocationId, Authenticator, Event, Server, ServerConfig};
-+    use std::net::SocketAddr;
-+    use std::sync::Mutex as StdMutex;
-+
-+    const PASSWORD: &str = "pass";
-+
-+    /// What a TURN client sent the server on its control connection.
-+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+    enum ControlDatagram {
-+        /// Application data for a peer: ChannelData or a Send indication.
-+        Data,
-+        /// A Refresh request with this LIFETIME; zero releases the allocation.
-+        Refresh(Duration),
-+        /// Any other TURN message.
-+        Other,
-+    }
-+
-+    impl ControlDatagram {
-+        fn classify(datagram: &[u8]) -> Self {
-+            if datagram.first().is_some_and(|byte| byte & 0xc0 == 0x40) {
-+                return Self::Data;
-+            }
-+            let mut message = StunMessage::new();
-+            message.raw = datagram.to_vec();
-+            if message.decode().is_err() {
-+                return Self::Other;
-+            }
-+            if message.typ.method == METHOD_SEND && message.typ.class == CLASS_INDICATION {
-+                return Self::Data;
-+            }
-+            if message.typ.method == METHOD_REFRESH && message.typ.class == CLASS_REQUEST {
-+                let mut lifetime = Lifetime::default();
-+                return match lifetime.get_from(&message) {
-+                    Ok(()) => Self::Refresh(lifetime.0),
-+                    Err(_) => Self::Other,
-+                };
-+            }
-+            Self::Other
-+        }
-+    }
-+
-+    struct AnyUser;
-+
-+    impl Authenticator for AnyUser {
-+        fn credential_key(&self, username: &str, realm: &str) -> Option<Vec<u8>> {
-+            rtc::stun::integrity::MessageIntegrity::long_term_integrity_key(
-+                username.into(),
-+                realm.into(),
-+                PASSWORD.into(),
-+                rtc::crypto::default_provider().ok()?.crypto(),
-+            )
-+            .ok()
-+        }
-+
-+        fn allow_peer(&self, _username: &str, _peer: SocketAddr) -> bool {
-+            true
-+        }
-+    }
-+
-+    /// rtc's sans-I/O UDP TURN server, hosted on the mock network, recording what each client
-+    /// sends on its control connection.
-+    struct MockTurnServer {
-+        addr: SocketAddr,
-+        server: StdMutex<Server>,
-+        control: Arc<dyn crate::runtime::AsyncUdpSocket>,
-+        relays: StdMutex<HashMap<AllocationId, Arc<dyn crate::runtime::AsyncUdpSocket>>>,
-+        next_port: StdMutex<u16>,
-+        received: StdMutex<Vec<(SocketAddr, ControlDatagram)>>,
-+        runtime: Arc<MockRuntime>,
-+    }
-+
-+    impl MockTurnServer {
-+        fn start(runtime: &Arc<MockRuntime>) -> Arc<Self> {
-+            let addr: SocketAddr = "127.0.0.2:3478".parse().unwrap();
-+            let server = Server::new(
-+                ServerConfig::default(),
-+                Arc::new(AnyUser),
-+                rtc::crypto::default_provider().unwrap(),
-+                runtime.now(),
-+            )
-+            .unwrap();
-+            let host = Arc::new(Self {
-+                addr,
-+                server: StdMutex::new(server),
-+                control: runtime.network().bind(addr).unwrap(),
-+                relays: StdMutex::new(HashMap::new()),
-+                next_port: StdMutex::new(40000),
-+                received: StdMutex::new(Vec::new()),
-+                runtime: Arc::clone(runtime),
-+            });
-+            let serving = Arc::clone(&host);
-+            runtime.spawn(Box::pin(async move {
-+                let mut buf = vec![0u8; 2048];
-+                while let Ok((n, from)) = serving.control.recv_from(&mut buf).await {
-+                    serving
-+                        .received
-+                        .lock()
-+                        .unwrap()
-+                        .push((from, ControlDatagram::classify(&buf[..n])));
-+                    let transport = TransportContext {
-+                        local_addr: serving.addr,
-+                        peer_addr: from,
-+                        ecn: None,
-+                        transport_protocol: TransportProtocol::UDP,
-+                    };
-+                    let now = serving.runti
-```
-
-**File**: `src/runtime/mock.rs` (modified, +272/-1)
-```diff
-@@ -49,7 +49,7 @@ use std::io;
- use std::io::IoSliceMut;
- use std::net::SocketAddr;
- use std::pin::Pin;
--use std::sync::atomic::{AtomicBool, Ordering};
-+use std::sync::atomic::{AtomicBool, AtomicU8, AtomicUsize, Ordering};
- use std::sync::{Arc, Mutex};
- use std::task::{Context, Poll, Waker};
- use std::time::{Duration, Instant};
-@@ -142,6 +142,19 @@ impl VirtualClock {
-         self.state.lock().expect("clock poisoned").timers.len()
-     }
- 
-+    /// How far the earliest pending timer is from now, or `None` when no timer is pending.
-+    ///
-+    /// With [`MockRuntime::is_idle`] this lets a test step time from one timer to the next,
-+    /// so nothing it waits for depends on how fast the task threads run.
-+    pub(crate) fn next_deadline(&self) -> Option<Duration> {
-+        let state = self.state.lock().expect("clock poisoned");
-+        state
-+            .timers
-+            .values()
-+            .map(|timer| timer.deadline.saturating_sub(state.time_elapsed))
-+            .min()
-+    }
-+
-     /// Spawn a thread that advances this clock in small steps until `stop` is
-     /// set, for tests whose body blocks on a future gated by virtual timers
-     /// (e.g. a DNS resolution bounded by a runtime timeout). The thread paces
-@@ -439,6 +452,164 @@ enum MockDnsEntry {
-     Pending,
- }
- 
-+/// How many task polls one [`MockRuntime::run_until_idle`] waits through before it decides
-+/// a task keeps waking itself and panics.
-+pub(crate) const RUN_UNTIL_IDLE_POLL_CAP: usize = 100_000;
-+
-+/// The number of a runtime's tasks that are being polled or have been woken and not yet
-+/// polled. Zero means every task is parked or finished.
-+#[derive(Debug, Default)]
-+struct Activity {
-+    busy: AtomicUsize,
-+    /// Every poll of every task, so a wait can tell a task that keeps waking itself.
-+    polls: AtomicUsize,
-+    /// Whether a task panicked, which fails every later wait for idle.
-+    panicked: AtomicBool,
-+}
-+
-+/// One spawned task's scheduling state, as seen by [`Activity`].
-+#[derive(Debug)]
-+struct TaskActivity {
-+    state: AtomicU8,
-+    activity: Arc<Activity>,
-+}
-+
-+impl TaskActivity {
-+    const PARKED: u8 = 0;
-+    const RUNNING: u8 = 1;
-+    const WOKEN: u8 = 2;
-+
-+    /// A task that is about to be polled for the first time.
-+    fn started(activity: Arc<Activity>) -> Arc<Self> {
-+        activity.busy.fetch_add(1, Ordering::SeqCst);
-+        Arc::new(Self {
-+            state: AtomicU8::new(Self::RUNNING),
-+            activity,
-+        })
-+    }
-+
-+    /// Records a wake. A parked task counts as busy again before its thread is unparked, so
-+    /// no observer can see the runtime idle while the woken task has yet to run.
-+    fn woken(&self) {
-+        self.activity.busy.fetch_add(1, Ordering::SeqCst);
-+        loop {
-+            let state = self.state.load(Ordering::SeqCst);
-+            if state == Self::WOKEN {
-+                self.activity.busy.fetch_sub(1, Ordering::SeqCst);
-+                return;
-+            }
-+            let next = if state == Self::PARKED {
-+                Self::RUNNING
-+            } else {
-+                Self::WOKEN
-+            };
-+            if self
-+                .state
-+                .compare_exchange(state, next, Ordering::SeqCst, Ordering::SeqCst)
-+                .is_ok()
-+            {
-+                if next == Self::WOKEN {
-+                    self.activity.busy.fetch_sub(1, Ordering::SeqCst);
-+                }
-+                return;
-+            }
-+        }
-+    }
-+
-+    /// Records a poll that returned `Pending`. A task woken during that poll stays busy,
-+    /// since its executor polls it again.
-+    fn parked(&self) {
-+        loop {
-+            let state = self.state.load(Ordering::SeqCst);
-+            let next = if state == Self::WOKEN {
-+                Self::RUNNING
-+            } else {
-+                Self::PARKED
-+            };
-+            if self
-+                .state
-+                .compare_exchange(state, next, Ordering::SeqCst, Ordering::SeqCst)
-+                .is_ok()
-+            {
-+                if next == Self::PARKED {
-+                    self.activity.busy.fetch_sub(1, Ordering::SeqCst);
-+                }
-+                return;
-+            }
-+        }
-+    }
-+
-+    /// Records that the task completed.
-+    fn finished(&self) {
-+        self.activity.busy.fetch_sub(1, Ordering::SeqCst);
-+    }
-+
-+    /// Records that the task was dropped before completing, which a task's thread only does
-+    /// while unwinding from a panic in its poll.
-+    fn abandoned(&self) {
-+        if std::thread::panicking() {
-+            self.activity.panicked.store(true, Ordering::SeqCst);
-+        }
-+        if self.state.load(Ordering::SeqCst) != Self::PARKED {
-+            self.activity.busy.fetch_sub(1, Ordering::SeqCst);
-+        }
-+    }
-+}
-+
-+/// The waker a tracked task is polled with: it records the wake, then wakes the executor.
-+struct TrackedWaker {
-+    task: Arc<TaskActivity>,
-+    inner: Waker,
-+}
-+
-+impl fu
++    for i in 0..if extended { 8 } else { 3 } {
+         // Messages up to several TCP frames long.
+-        let text = format!("b07-{i}-{}", "x".repeat(700 * i));
++        let text = format!("b07-{i}-{}", "x".repeat(stride * i));
+         page.eval(&format!("window.__dcs[0].send({})", js(&text)))
+             .await?;
+         ex.wait_line(&format!("Message from DataChannel 'data': '{text}'"), 10)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1013** (2026-12-20): [v0.17.x] turn: keep a permission request alive when the sender gives up (@akirilyuk)
-- **PR #1011** (2026-12-20): feat(turn): gather from turns: servers over TLS, behind turn-tls (@brady-pplx)
-- **PR #1010** (2026-12-20): feat(turn): report TURN gathering failures as typed candidate errors (@brady-pplx)
-- **PR #1009** (2026-12-20): refactor(turn): type the relayer's server transport, connect id and allocation state (@brady-pplx)
-- **PR #1008** (2026-12-20): fix(driver): send the closing packets before releasing TURN allocations (@brady-pplx)
-- **PR #1007** (2026-12-20): [v0.17.x] bump x25519-dalek to v3 (RUSTSEC-2026-0620) (@rafaelbeckel)
+- **PR #1020** (2026-12-21): Apply 1:1 NAT IP mapping to gathered candidates (#985) (@rainliu)
+- **PR #1019** (2026-12-21): Bind the replacement track in RtpSender::replace_track (#1006) (@rainliu)
+- **PR #1018** (2026-12-21): Merge master into v0.22.x (@rainliu)
+- **PR #1017** (2026-12-21): Relay remote track mute, unmute and end events (rtc#382) (@rainliu)
+- **PR #1016** (2026-12-21): Apply ICE interface and IP filters before binding UDP and TCP sockets (@rainliu)
+- **PR #1015** (2026-12-21): Validate async Chrome coverage with the shared rtc regression runner (@rainliu)
 
 ---
 
@@ -2790,34 +2957,89 @@ close() queues an SCTP ABORT and a DTLS close_noti
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. driver): send the closing packets before releasing TURN allocations
+## X. Validate async Chrome coverage with the shared rtc regression runner
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/cargo.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be9774c8`: driver): send the closing packets before releasing TURN allocations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1818e23`: Validate async Chrome coverage with the shared rtc regression runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `close()` on a connection whose selected pair is relayed through TURN, UDP relays included,
-  now sends its SCTP ABORT and DTLS `close_notify` before releasing the allocations. They used
-  to be dropped, because the release removes the relayed addresses first, so the remote
-  noticed the close only through ICE consent: in the mock reproduction its data channel had
-  still not closed 60 s after `close()`. The remote now receives the ABORT and `close_notify`
-  at once, so its data channels close immediately, and the TURN Refresh with lifetime 0
-  follows. The remote's ICE connection state still changes only when consent expires.
+    timeout-minutes: 70
+      - uses: actions/checkout@v4
+      - uses: ./rtc/.github/actions/chrome
+          lane: api
+          selection: --api
+    timeout-minutes: 60
+      max-parallel: 4
+      - uses: actions/checkout@v4
+      - uses: ./rtc/.github/actions/chrome
+        with:
+          lane: ${{ matrix.group }}
+          selection: --run ${{ matrix.group }}
+
+  chrome_coverage:
+    name: Chrome coverage
+    if: always()
+    needs: [headless_chrome_integration, headless_chrome_examples]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Check inventory failure controls
+        run: python3 -B rtc/tests-chrome/test_chrome_suite.py
+      - uses: actions/download-artifact@v4
+          pattern: chrome-evidence-*
+          merge-multiple: true
+          path: evidence
+      - name: Require every scenario at this revision
+        run: python3 tests-chrome/examples/inventory.py --aggregate evidence
+      - name: Require all Chrome jobs
+        if: always()
+        env:
+          EXAMPLES: ${{ needs.headless_chrome_examples.result }}
+          API: ${{ needs.headless_chrome_integr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    timeout-minutes: 30
+      - uses: actions/checkout@v3
+      - name: Record versions
+        run: |
+          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
+          google-chrome --version
+      - name: Verify Chrome test inventory
+        shell: bash
+        run: |
+          test -s tests-chrome/cases.txt
+          cargo test -p webrtc --test chrome_integration -- --ignored --list |
+            sed -n 's/: test$//p' | LC_ALL=C sort > "$RUNNER_TEMP/discovered.txt"
+          diff -u tests-chrome/cases.txt "$RUNNER_TEMP/discovered.txt"
+      - name: Run all Chrome cases
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p webrtc --test chrome_integration -- --ignored --nocapture --test-threads=1 \
+            2>&1 | tee "$RUNNER_TEMP/chrome.log"
+          grep -F "test result: ok. $(wc -l < tests-chrome/cases.txt) passed;" "$RUNNER_TEMP/chrome.log"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+          name: chrome-integration-log
+          path: ${{ runner.temp }}/chrome.log
+          if-no-files-found: ignore
+  # The example binaries with headless Chrome as the peer. Default runtime and crypto provider
+  
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be9774c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1818e23` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T00:27:26.144Z",
+  "last_updated": "2026-12-22T00:41:40.608Z",
   "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39410,
+  "total_items": 39414,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "39c21696",
-      "content_hash": "898fd78fb892d03607881366c3414834e75a0fb782f60577e77ae9d2e72da057",
+      "source_version": "0c7f8f47",
+      "content_hash": "02c72ea1d150bc8dffe2b6d94444b137b4cb700184605a65bbe13151af1f9ba8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T03:37:35.769Z"
+      "persisted_at": "2026-12-22T00:41:26.303Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "39c21696",
-      "content_hash": "56a0c6b3d0cdbb7c006acb20827dfd2026531f61f20757b33b1e6e0dea140116",
+      "source_version": "0c7f8f47",
+      "content_hash": "bd56a5a362d4526d4311dc35cb1a3cb47d8b5e97452837aa796094d9c785397a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T03:37:36.109Z"
+      "persisted_at": "2026-12-22T00:41:26.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113895,9 +113895,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "51df8c27a3dbf1034dcf03983d7e0b40d9e70454519f2a66f4312c85c89cdd4e",
+      "content_hash": "09ec9828b19d04144798a35c21cdc49b09a16bead7e23c6b1b000d4221e7b24c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:51:26.898Z"
+      "persisted_at": "2026-12-22T00:41:37.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113907,9 +113907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae1fbfa987f7b05899dbbe66f48fd9ef6728266f21d78894a1c75405f7fbc452",
+      "content_hash": "7b1264d097352a9ce80a9f3a6a8d78994d43483e9c482ebf82503f6f5c1aede8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:51:27.289Z"
+      "persisted_at": "2026-12-22T00:41:38.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -238596,8 +238596,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d18f8860",
-      "content_hash": "d4a53e74b9335cc8a16f473251746aab2a6f32475f1a99cb1ae12c7bc4d2f0e2",
+      "source_version": "d9b01204",
+      "content_hash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239400,6 +239400,11 @@
           "number": 15312,
           "title": "Validate ARC implementations in one OpenCode tool loop per object",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15367,
+          "title": "Draft NUC 247 Graphviz Logic Graph Output",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239407,7 +239412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:02:10.023Z",
+      "verified_at": "2026-12-22T00:41:28.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239449,10 +239454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d18f8860",
-      "content_hash": "5c85c75fb4d548b088c429eed76247e814773bd813f7599b76d1f1ee129a07e4",
+      "source_version": "d9b01204",
+      "content_hash": "af1f4e7e1f7b65196e2564e7957f3df9aa2b92831e2530e7248d9eb9e12e5ffd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:02:11.172Z"
+      "persisted_at": "2026-12-22T00:41:29.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -239461,10 +239466,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d18f8860",
-      "content_hash": "890d2385714d22d74316ee2bb90670e9a94337118008d48ec42de341328d7755",
+      "source_version": "d9b01204",
+      "content_hash": "448ebb8c936727db88559a1c6d64a4fec824a6e8fa5d965d0c6e88bdb2a3569f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:02:11.455Z"
+      "persisted_at": "2026-12-22T00:41:30.182Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241072,9 +241077,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "09c1eab0ecaa1e2914544458ffec6b0867902f8b4f75c3b6256a14138f83cb0b",
+      "content_hash": "188ec72d032c2cd33d5bfa1b18876394b81ec27364493a393758ef7dc28710f3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:02:19.433Z"
+      "persisted_at": "2026-12-22T00:41:40.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -241084,9 +241089,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "72fc60483bf3adb7dfaad9828f37d128458a4689b07aa214aa831a3d7c76c421",
+      "content_hash": "67af99324c4efc54c7c095af9f6db24caa7ec529b290c3b94a919eb8c67c4426",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:02:19.698Z"
+      "persisted_at": "2026-12-22T00:41:40.608Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -261028,26 +261033,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "9555e5ab",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "0c7f8f47",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-21T21:50:46.660Z"
+      "verified_at": "2026-12-22T00:41:25.195Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-98YS-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-APV3-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "tickernelz-opencode-mem-learnings",
+      "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "374739fe4e3b29341b13d33eb58d8e5279f737683991bddfa902db8fca13d5ec",
+      "content_hash": "deed0b7a45ca2e7caab1bf4a02914e6b5c692c94408abf930ac8cf274174f234",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T21:52:31.405Z"
+      "persisted_at": "2026-12-22T00:41:37.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -276686,8 +276691,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "39c21696",
-      "content_hash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
+      "source_version": "0c7f8f47",
+      "content_hash": "cbdce12281698c4dc55bc16bc955336b1e132077621e32aa0e231f53cb7832f9",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -276767,7 +276772,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:37:34.699Z",
+      "verified_at": "2026-12-22T00:41:25.195Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -402920,8 +402925,8 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "a8973d7c",
-      "content_hash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
+      "source_version": "c4485214",
+      "content_hash": "cf14960201babe436e95a4614f0289f262800769be0b93703e87431406ea9c53",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
@@ -402964,6 +402969,11 @@
           "number": 15098,
           "title": "send the closing packets before releasing TURN allocations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15366,
+          "title": "Validate async Chrome coverage with the shared rtc regression runner",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -402971,7 +402981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T07:33:00.814Z",
+      "verified_at": "2026-12-22T00:41:13.097Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403013,10 +403023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "a8973d7c",
-      "content_hash": "a50eeafc222a6b07ec8d61ad4096354cf17a717d2a16a6e1a0352c13d6be5f7a",
+      "source_version": "c4485214",
+      "content_hash": "36a1c57908151feed110c3e8a2672947f4f56f487cdcb8e490315f2ae23379f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:33:02.436Z"
+      "persisted_at": "2026-12-22T00:41:14.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -403025,10 +403035,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "a8973d7c",
-      "content_hash": "a459df78a3946e0ab8a60cf0cb5295d5ac9a540b74d4b7c51bc1207ded589a41",
+      "source_version": "c4485214",
+      "content_hash": "ac746ae38d1aa3b5abdf5a233135beb8979bf2299ffba49b8805f1a3daca98aa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T07:33:02.930Z"
+      "persisted_at": "2026-12-22T00:41:14.556Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -403102,9 +403112,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bae4ad588c5516e760698ac2752fbe096b982abe811de36ba7bbf9a9e313942",
+      "content_hash": "34dfac72cc8e370cf6679d62ae0ebb8e5ca383c17ef5273e548ae4ad6ba566d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:33:11.335Z"
+      "persisted_at": "2026-12-22T00:41:34.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -403114,9 +403124,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c02f4217c3e2ffb495fcf98c7639776fd4f393dbff26f589b45e46bf55b4b39",
+      "content_hash": "dcad7c24a775f874bac86f40735948dbdbc9d368ee07052b218096aed4b15e8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T07:33:11.730Z"
+      "persisted_at": "2026-12-22T00:41:35.231Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -553825,6 +553835,58 @@
       "content_hash": "33bbbc6d25695dc25585860a9ea5623ae1f761dbc2dc957f69ae3bdd8a0ceae3",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T00:27:16.228Z"
+    },
+    "rule-15366": {
+      "learning_id": "rule-15366",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15366,
+      "title": "Validate async Chrome coverage with the shared rtc regression runner",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "c4485214",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T00:41:13.097Z"
+    },
+    "candidate_directive-validate-async-chrome-coverage-with-the-shared-rtc-regression-runner": {
+      "item_id": "candidate_directive-validate-async-chrome-coverage-with-the-shared-rtc-regression-runner",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ANI7-validate-async-chrome-coverage-with-the-shared-rtc-regression-runner.md",
+      "title": "Validate async Chrome coverage with the shared rtc regression runner",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "317b9737a7d4a8a69ad08a0a37c25066f8870f4a019d520b77507980d9231831",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T00:41:34.594Z"
+    },
+    "rule-15367": {
+      "learning_id": "rule-15367",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15367,
+      "title": "Draft NUC 247 Graphviz Logic Graph Output",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d9b01204",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T00:41:28.711Z"
+    },
+    "candidate_directive-draft-nuc-247-graphviz-logic-graph-output": {
+      "item_id": "candidate_directive-draft-nuc-247-graphviz-logic-graph-output",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ARNA-draft-nuc-247-graphviz-logic-graph-output.md",
+      "title": "Draft NUC 247 Graphviz Logic Graph Output",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cc23154e9543345f958ec5343c68ea125811329da33105c31c9291cdac2edd6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T00:41:39.959Z"
     }
   },
   "ai-builder-brain": {

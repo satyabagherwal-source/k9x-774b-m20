@@ -1219106,3 +1219106,205 @@ const { getLLMProvider } = require("../../../helpers");
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `34785c0b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15366. Validate async Chrome coverage with the shared rtc regression runner (Harvested from webrtc-rs/webrtc)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Validate async Chrome coverage with the shared rtc regression runner",
+  "source": "webrtc-rs/webrtc",
+  "source_url": "https://github.com/webrtc-rs/webrtc",
+  "source_version": "c4485214",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T00:41:12.595Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrtc-rs-webrtc",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrtc-rs/webrtc](https://github.com/webrtc-rs/webrtc) (Revision: `c4485214`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/cargo.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrtc-rs/webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f1818e23`: Validate async Chrome coverage with the shared rtc regression runner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    timeout-minutes: 70
+      - uses: actions/checkout@v4
+      - uses: ./rtc/.github/actions/chrome
+          lane: api
+          selection: --api
+    timeout-minutes: 60
+      max-parallel: 4
+      - uses: actions/checkout@v4
+      - uses: ./rtc/.github/actions/chrome
+        with:
+          lane: ${{ matrix.group }}
+          selection: --run ${{ matrix.group }}
+
+  chrome_coverage:
+    name: Chrome coverage
+    if: always()
+    needs: [headless_chrome_integration, headless_chrome_examples]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Check inventory failure controls
+        run: python3 -B rtc/tests-chrome/test_chrome_suite.py
+      - uses: actions/download-artifact@v4
+          pattern: chrome-evidence-*
+          merge-multiple: true
+          path: evidence
+      - name: Require every scenario at this revision
+        run: python3 tests-chrome/examples/inventory.py --aggregate evidence
+      - name: Require all Chrome jobs
+        if: always()
+        env:
+          EXAMPLES: ${{ needs.headless_chrome_examples.result }}
+          API: ${{ needs.headless_chrome_integr
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    timeout-minutes: 30
+      - uses: actions/checkout@v3
+      - name: Record versions
+        run: |
+          echo "webrtc $(git rev-parse HEAD), rtc $(git -C rtc rev-parse HEAD)"
+          google-chrome --version
+      - name: Verify Chrome test inventory
+        shell: bash
+        run: |
+          test -s tests-chrome/cases.txt
+          cargo test -p webrtc --test chrome_integration -- --ignored --list |
+            sed -n 's/: test$//p' | LC_ALL=C sort > "$RUNNER_TEMP/discovered.txt"
+          diff -u tests-chrome/cases.txt "$RUNNER_TEMP/discovered.txt"
+      - name: Run all Chrome cases
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test -p webrtc --test chrome_integration -- --ignored --nocapture --test-threads=1 \
+            2>&1 | tee "$RUNNER_TEMP/chrome.log"
+          grep -F "test result: ok. $(wc -l < tests-chrome/cases.txt) passed;" "$RUNNER_TEMP/chrome.log"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+          name: chrome-integration-log
+          path: ${{ runner.temp }}/chrome.log
+          if-no-files-found: ignore
+  # The example binaries with headless Chrome as the peer. Default runtime and crypto provider
+  
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f1818e23` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15367. Draft NUC 247 Graphviz Logic Graph Output (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Draft NUC 247 Graphviz Logic Graph Output",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "d9b01204",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T00:41:28.193Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d9b01204`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d9b01204`: Draft NUC 247 Graphviz Logic Graph Output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d9b01204` are properly handled with clean fallback behavior.

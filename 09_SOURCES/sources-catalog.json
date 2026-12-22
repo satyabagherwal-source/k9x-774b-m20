@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d18f8860",
+    "sourceVersion": "d9b01204",
     "license": "Apache-2.0",
-    "contentHash": "d4a53e74b9335cc8a16f473251746aab2a6f32475f1a99cb1ae12c7bc4d2f0e2",
-    "lastHarvestedAt": "2026-12-21T18:02:10.467Z",
+    "contentHash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
+    "lastHarvestedAt": "2026-12-22T00:41:29.150Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5043,10 +5043,10 @@
     "repository": "webrtc-rs/webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/webrtc-rs/webrtc",
-    "sourceVersion": "a8973d7c",
+    "sourceVersion": "c4485214",
     "license": "Apache-2.0",
-    "contentHash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
-    "lastHarvestedAt": "2026-12-20T07:33:01.306Z",
+    "contentHash": "cf14960201babe436e95a4614f0289f262800769be0b93703e87431406ea9c53",
+    "lastHarvestedAt": "2026-12-22T00:41:13.540Z",
     "learningId": "learn-github-webrtc-rs-webrtc"
   },
   "midudev-preguntas-entrevista-react": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "39c21696",
+    "sourceVersion": "0c7f8f47",
     "license": "NOASSERTION",
-    "contentHash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
-    "lastHarvestedAt": "2026-12-18T03:37:35.090Z",
+    "contentHash": "cbdce12281698c4dc55bc16bc955336b1e132077621e32aa0e231f53cb7832f9",
+    "lastHarvestedAt": "2026-12-22T00:41:25.579Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {

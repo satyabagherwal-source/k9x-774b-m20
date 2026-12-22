@@ -20914,3 +20914,6 @@ Every entry in this ledger must capture:
 | `learn-github-h3js-h3` | `https://github.com/unjs/h3` | `238aa8ae` | Multi-dimensional audit evidence | 2026-12-22T00:26:58.671Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b8d10bd0` | Multi-dimensional audit evidence | 2026-12-22T00:27:03.629Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `5290caa9` | Multi-dimensional audit evidence | 2026-12-22T00:27:08.089Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `c4485214` | Multi-dimensional audit evidence | 2026-12-22T00:41:13.540Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `0c7f8f47` | Multi-dimensional audit evidence | 2026-12-22T00:41:25.579Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d9b01204` | Multi-dimensional audit evidence | 2026-12-22T00:41:29.150Z |

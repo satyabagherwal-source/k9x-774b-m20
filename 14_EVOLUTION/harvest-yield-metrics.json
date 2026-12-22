@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T00:27:08.098Z",
-  "total_cycles_completed": 19606,
-  "total_learnings_persisted": 19606,
-  "total_rules_promoted": 16614,
+  "last_updated": "2026-12-22T00:41:29.156Z",
+  "total_cycles_completed": 19609,
+  "total_learnings_persisted": 19609,
+  "total_rules_promoted": 16617,
   "history": [
-    {
-      "timestamp": "2026-12-21T01:49:15.169Z",
-      "repository": "kubeshark/kubeshark",
-      "learningId": "learn-github-kubeshark-kubeshark",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T01:49:23.192Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T02:02:18.821Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T02:02:32.028Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T00:27:08.098Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:41:13.547Z",
+      "repository": "webrtc-rs/webrtc",
+      "learningId": "learn-github-webrtc-rs-webrtc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:41:25.585Z",
+      "repository": "meilisearch/meilisearch",
+      "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T00:41:29.156Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

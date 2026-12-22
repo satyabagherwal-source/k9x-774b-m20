@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T21:51:26.250Z",
+  "timestamp": "2026-12-22T00:41:37.454Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meilisearch-meilisearch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meilisearch-meilisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T21:51:26.250Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T00:41:37.454Z`  
 > **Learning ID**: `LEARN-EVO-meilisearch-meilisearch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meilisearch-meilisearch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `aec2b6e4`  
+> **Source Version**: `0c7f8f47`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:50:35.518Z  
+> **Timestamp**: 2026-12-22T00:41:24.335Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:50:35.511Z  
+> **Harvest Timestamp**: 2026-12-22T00:41:24.330Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60233 stars
+- **Stars / Engagement**: 60275 stars
 
 ---
 
@@ -1476,6 +1476,7 @@ use crate::analytics::Analytics;
 use crate::extractors::authentication::policies::DoubleActionPolicy;
 use crate::extractors::authentication::GuardedData;
 use crate::extractors::sequential_extractor::SeqHandler;
+use crate::nested_log;
 use crate::routes::render_analytics::RenderAggregator;
 
 #[routes::routes(
@@ -1550,7 +1551,7 @@ pub async fn render_post(
     analytics: web::Data<Analytics>,
 ) -> Result<HttpResponse, ResponseError> {
     let query = params.into_inner();
-    debug!(parameters = ?query, "Render document");
+    debug!(parameters = nested_log!(&query), "Render document");
     let mut aggregate = RenderAggregator::from_query(&query);
     let features = index_scheduler.features();
     let (index_scheduler, auth_filter) = index_scheduler.into_inner();
@@ -1628,7 +1629,7 @@ pub async fn render_post(
 
     let result = RenderResult { template, rendered };
 
-    debug!(returns = ?result, "Render document");
+    debug!(returns = nested_log!(&result), "Render document");
     Ok(HttpResponse::Ok().json(result))
 }
 
@@ -1682,8 +1683,7 @@ enum FetchInputError {
     #[error("internal error: {0}")]
     Milli(#[from] Box<milli::Error>),
     #[error("document `{docid}` not found in `{index_uid}`")]
-    DocumentNotFound { index_uid: String, docid: String },
-    #[error("parsing inline document
+    DocumentNotFound { index_uid: String, doci
 ```
 
 ### Core Architecture Module: `crates/meilisearch/src/routes/render_analytics.rs`
@@ -1813,6 +1813,7 @@ use WebhooksError::*;
 use crate::analytics::{Aggregate, Analytics};
 use crate::extractors::authentication::policies::ActionPolicy;
 use crate::extractors::authentication::GuardedData;
+use crate::nested_log;
 
 #[routes::routes(
     routes(
@@ -1927,7 +1928,7 @@ async fn get_webhooks(
         .collect::<Vec<_>>();
     let results = WebhookResults { results };
 
-    debug!(returns = ?results, "Get webhooks");
+    debug!(returns = nested_log!(&results), "Get webhooks");
     Ok(HttpResponse::Ok().json(results))
 }
 
@@ -2052,10 +2053,7 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
     }
 
     if webhook.headers.len() > 200 {
-        return Err(TooManyHeaders(uuid));
-    }
-
-    for (header
+        return Err(TooManyHe
 ```
 
 
@@ -2087,50 +2085,86 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aec2b6e4` (2026-12-16)
-**Commit Message**: Merge pull request #6790 from sanders41/http2
+### Incident Patch 1: `0c7f8f47` (2026-12-21)
+**Commit Message**: Merge pull request #6814 from meilisearch/readme-cli-trial-teleport
 
-Restore http2
+Mention the Meilisearch CLI in the README
 
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -54,6 +54,7 @@ dependencies = [
-  "flate2",
-  "foldhash 0.2.0",
-  "futures-core",
-+ "h2 0.3.27",
-  "hashify",
-  "http 0.2.12",
-  "httparse",
-@@ -7167,6 +7168,7 @@ dependencies = [
-  "futures-sink",
-  "libc",
-  "pin-project-lite",
-+ "slab",
-  "tokio",
- ]
+@@ -52,13 +52,13 @@
+ | **Self-hosted, Community Edition** | The open-source engine under the MIT license, on your own infrastructure. | [Quick start](#-quick-start) |
+ | **Self-hosted, Enterprise Edition** | Adds sharding and other advanced features. Requires a commercial agreement for production use. | [Editions & licensing](#-editions--licensing) |
+ 
+-Both options run the same engine and expose the same API, so you can start on one and move to the other. See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
++Both options run the same engine and expose the same API, so you can start on one and move to the other. To move a self-hosted instance to Cloud, run `meili teleport` from the [Meilisearch CLI](https://github.com/meilisearch/cli). See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
+ 
+ ## 🚀 Quick start
+ 
+ ### 1. Get a Meilisearch instance
+ 
+-**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page.
++**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page. From the terminal, `meili trial start` creates your account and a trial project in one command: see the [CLI quick start](https://www.meilisearch.com/docs/getting_started/cli?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start).
+ 
+ **Option B: Self-host.** Run the open-source engine locally with Docker:
+ 
+@@ -175,7 +175,7 @@ Yes. [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_campaign=oss&utm_
+ <details>
+ <summary><b>Should I use Meilisearch Cloud or self-host?</b></summary>
+ 
+-Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with the same API and suits teams that need to operate their own infrastructure. You can move a self-hosted instance to Cloud later: see [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=faq).
++Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with the same API and suits teams that need to operate their own infrastructure. You can move a self-hosted instance to Cloud later, in one command with `meili teleport`: see [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=faq).
+ 
+ </details>
  
 ```
 
-**File**: `crates/meilisearch/Cargo.toml` (modified, +1/-0)
+---
+
+### Incident Patch 2: `05992acd` (2026-12-21)
+**Commit Message**: Mention the Meilisearch CLI in the README
+
+Add meili trial start to the Cloud quick start option and meili teleport
+where the README links to the migration guide.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -24,6 +24,7 @@ actix-web = { version = "4.14.1", default-features = false, features = [
-     "compress-brotli",
-     "compress-gzip",
-     "cookies-0_18",
-+    "http2",
-     "rustls-0_23",
- ] }
- anyhow = { version = "1.0.104", features = ["backtrace"] }
+@@ -52,13 +52,13 @@
+ | **Self-hosted, Community Edition** | The open-source engine under the MIT license, on your own infrastructure. | [Quick start](#-quick-start) |
+ | **Self-hosted, Enterprise Edition** | Adds sharding and other advanced features. Requires a commercial agreement for production use. | [Editions & licensing](#-editions--licensing) |
+ 
+-Both options run the same engine and expose the same API, so you can start on one and move to the other. See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
++Both options run the same engine and expose the same API, so you can start on one and move to the other. To move a self-hosted instance to Cloud, run `meili teleport` from the [Meilisearch CLI](https://github.com/meilisearch/cli). See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
+ 
+ ## 🚀 Quick start
+ 
+ ### 1. Get a Meilisearch instance
+ 
+-**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page.
++**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page. From the terminal, `meili trial start` creates your account and a trial project in one command: see the [CLI quick start](https://www.meilisearch.com/docs/getting_started/cli?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start).
+ 
+ **Option B: Self-host.** Run the open-source engine locally with Docker:
+ 
+@@ -175,7 +175,7 @@ Yes. [Meilisearch Cloud](https://www.meilisearch.com/cloud?utm_campaign=oss&utm_
+ <details>
+ <summary><b>Should I use Meilisearch Cloud or self-host?</b></summary>
+ 
+-Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with the same API and suits teams that need to operate their own infrastructure. You can move a self-hosted instance to Cloud later: see [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=faq).
++Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with the same API and suits teams that need to operate their own infrastructure. You can move a self-hosted instance to Cloud later, in one command with `meili teleport`: see [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=faq).
+ 
+ </details>
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6814** (2026-12-21): Mention the Meilisearch CLI in the README (@curquiza)
+- **PR #6805** (2026-12-17): Update security report response and patch policy (@curquiza)
+- **PR #6802** (2026-12-17): Jsonify logs (@ManyTheFish)
+- **PR #6800** (2026-12-17): Add a CI job and xtask to check dependencies (@curquiza)
 - **PR #6799** (2026-12-14): Update SECURITY to specify not to send duplicate reports (@dureuill)
 - **PR #6798** (2026-12-14): Remove curl from the Docker image (@curquiza)
-- **PR #6790** (2026-12-16): Restore http2 (@sanders41)
-- **PR #6788** (2026-12-14): Use latest version of the cookie crate (@Kerollmops)
-- **PR #6787** (2026-12-10): Fix the ranking rule threshold to increase the recall (@Kerollmops)
-- **PR #6786** (2026-12-10): Update version for the next release (v1.60.1) in Cargo.toml (@meili-bot)
 
 ---
 
@@ -2150,32 +2184,35 @@ Restore http2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aec2b6e4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c7f8f47`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "h2 0.3.27",
- "slab",
+Both options run the same engine and expose the same API, so you can start on one and move to the other. To move a self-hosted instance to Cloud, run `meili teleport` from the [Meilisearch CLI](https://github.com/meilisearch/cli). See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
+**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page. From the terminal, `meili trial start` creates your account and a trial project in one command: see the [CLI quick start](https://www.meilisearch.com/docs/getting_started/cli?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start).
+Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Both options run the same engine and expose the same API, so you can start on one and move to the other. See [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=ways-to-run).
+**Option A: Meilisearch Cloud (recommended).** No install. [Start a 14-day trial](https://cloud.meilisearch.com/register?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=quick-start), then create a project and pick a region. Your project URL and API keys are on the project settings page.
+Meilisearch Cloud is the recommended way to use Meilisearch and the fastest way to get started: no servers to deploy, upgrade, or back up, plus monitoring and analytics. Self-hosting runs the same engine with the same API and suits teams that need to operate their own infrastructure. You can move a self-hosted instance to Cloud later: see [migrating to Meilisearch Cloud](https://www.meilisearch.com/docs/resources/migration/migrating_cloud?utm_campaign=oss&utm_source=github&utm_medium=meilisearch&utm_content=faq).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aec2b6e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c7f8f47` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

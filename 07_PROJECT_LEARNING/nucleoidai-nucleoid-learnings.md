@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d18f8860`  
+> **Source Version**: `d9b01204`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T18:02:08.905Z  
+> **Timestamp**: 2026-12-22T00:41:27.335Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:02:08.900Z  
+> **Harvest Timestamp**: 2026-12-22T00:41:27.330Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1728,421 +1728,554 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc5adbe5` (2026-12-21)
-**Commit Message**: Validate ARC implementations in one OpenCode tool loop per object
+### Incident Patch 1: `d9b01204` (2026-12-22)
+**Commit Message**: Draft NUC 247 Graphviz Logic Graph Output
 
-Force validate_instance for each implementation turn. Keep the rejected
-call and its matching JSON result together so OpenCode can correct the
-code in context. Stop after three attempts or immediately reuse the
-first implementation and input state that pass the local Nucleoid check.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 22-Dec-2026. No stale Draft was found
+first: no allocated NUC is still a Draft.
+- No NUC proposes it: no NUC adds a Graphviz, DOT or other
+  graph-description output, and --graph prints only its text listing.
+- At the accepted revision --dot is a usage error ("unexpected argument
+  '--dot' found", exit status 2), and no accepted test or document
+  names it.
+- Set aside:
+  - call spread f(...xs), optional chaining a?.b, try/else and
+    non-literal parameter defaults, whose errors accepted tests pin;
+  - a value for --graph or a --graph-format option, whose usage is
+    wider than the help column that tests/json_diagnostics.rs pins;
+  - continue, const, let and var as keywords, since accepted programs
+    use them as names: continue = 1 runs.
 
-Report each step's usage and validation outcome. Keep declaration
-induction on direct OpenRouter and leave other generations single-shot.
+Requested change: --dot prints the program's logic graph as a Graphviz
+DOT digraph after the run, alone on standard output, so that
+nucleoid --dot model.nuc | dot -Tsvg -o model.svg draws it.
+- Each node that --graph lists becom
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `arc/README.md` (modified, +80/-75)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -46,7 +46,8 @@ variables in the environment or in the CLI's local `.env` file:
-   The default model runs through OpenRouter with the same key. To use
-   OpenCode's own inference service, set `ARC_OPENCODE_MODEL=opencode/<model>`
-   and supply `OPENCODE_API_KEY` as well. Choose a Chat Completions model
--  that supports streaming, JSON objects and the size of the examples.
-+  that supports streaming, JSON objects, forced tool calls and the size
-+  of the examples.
-   `openrouter/<model>` selects a model on the pinned OpenRouter provider.
- - **Direct OpenRouter**: set `ARC_LLM_ADAPTER=openrouter` to send every
-   request directly. `src/lib/openrouter.ts` uses `@openrouter/sdk` with
-@@ -56,39 +57,37 @@ variables in the environment or in the CLI's local `.env` file:
- `src/lib/llm.ts` rejects an unknown `ARC_LLM_ADAPTER` before any request
- and loads only the adapter selected for each call. OpenCode checks its
- model prefix and key only after the billable declaration request.
--Each generation sends one request, with no redirect, transport retry or
--fallback. OpenCode uses `ai.generate` from
--`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
--The SDK's higher-level `experimental.generate.text` can repeat a request on
--a 429 or 503. The engine needs no session, tools, model discovery or
--OpenCode config files.
--The adapter supplies the messages in the HTTP body so the engine
--does not combine or rewrap system messages.
--
--Both adapters request `response_format: { type: "json_object" }`. Each
--message is one JSON document. A request starts with a system `control_id`,
-+Each model turn sends one request, with no redirect, transport retry or
-+fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
-+`@opencode/sdk`, without model discovery or OpenCode config files.
-+
-+`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
- optional system `Grammar` and `few_shot` messages, optional assistant
--`current` data and a user `query` with `json_format`. `src/lib/response.ts`
--accepts only a complete JSON object, not a fenced answer, array or scalar.
--
--Only **OpenCode implementation generation** can ask for a correction, with
--either provider. For each training object, synthesized copy or test object,
--`src/object.ts` allows **three generations total**, including the first.
--Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
--program rejection or an input state that fails the
--[instance checks](#4-encode-instances-and-synthesize-examples) can each
--cost another generation. The first valid candidate ends the loop.
--Direct OpenRouter still generates each implementation once.
--
--`src/lib/llm.ts` prepares the messages once. Each correction appends a user
--JSON document with `error`, `instance_name`, the failed `attempt` and
--`issues` (`code`, `path`, `expected`, `actual`). A Nucleoid `diagnostic`
--can include its kind, position, expected or unexpected token and duplicate
--argument, not stderr, source paths or the rejected response. The same
--messages, including the original control ID and query, go to `ai.generate`
--and `http.body.messages`. No correction repeats orientation, segmentation,
--induction, rendering or the rule run. Configuration, request, cache and
--local executable failures do not trigger another generation.
-+`current` data and a user `query` with `json_format`. All direct OpenRouter
-+calls and OpenCode's `ai.generate` calls for segmentation, orientation and
-+rendering request `response_format: { type: "json_object" }` once.
-+`src/lib/response.ts` accepts only a complete JSON object, not a fenced
-+answer, array or scalar.
-+
-+Only **OpenCode implementation generation** uses `ai.loop`, with either
-+provider. Each training object, synthesized copy or test object gets one
-+conversation with **three model calls at most**, including the first.
-+Each turn forces one `validate_instance` call instead of a text response.
-+Its only argument is a nonblank `implementation` string. The tool runs the
-+[input checks](#4-encode-instances-and-synthesize-examples) locally in
-+Nucleoid. The first success returns the checked code and input state
-+immediately, without asking the model to acknowledge it.
-+
-+On rejection, the next request keeps the original JSON messages and the
-+loop's history: each assistant tool call with its attempted code, followed
-+by a `tool` message with the matching `tool_call_id`. Its JSON result gives
-+`error`, `instance_name`, the failed `attempt` and `issues` (`code`, `path`,
-+`expected`, `actual`). A Nucleoid `diagnostic` can include its kind,
-+position, expected or unexpected token and duplicate argument, not stderr
-+or source paths. Malformed arguments also consume an attempt. They never
-+run: the history carries `{}` and a JSON issue instead of the raw input
-+and SDK error. A missing, unknown or additional tool call, a request or
-+cache failure, or an unavailable executable stops the loop without retry.
+@@ -151,6 +151,7 @@ Created: 31-Jul-2026
+ | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+ | [238](nuc-0238.md) | State Output After Runs | Accepted |
+ | [242](nuc-0242.md) | Interactive State Listing | Accepted |
++| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
  
- Sampling defaults 
-```
-
-**File**: `arc/src/lib/llm.ts` (modified, +7/-5)
-```diff
-@@ -48,13 +48,15 @@ export async function prepare({
-     route === "opencode"
-       ? await import("./opencode.ts")
-       : await import("./openrouter.ts");
-+  const request = { operation, messages: [...context, ...messages] };
-   return {
-     adapter: route,
--    generate: (corrections: { role: "user"; content: string }[] = []) =>
--      client.generate({
--        operation,
--        messages: [...context, ...messages, ...corrections],
--      }),
-+    generate: () => client.generate(request),
-+    implement:
-+      "implement" in client
-+        ? (instance_name: string, validate) =>
-+            client.implement({ ...request, instance_name, validate })
-+        : undefined,
-   };
- }
+ ### Utility enhancement
+ 
+@@ -547,6 +548,7 @@ Created: 31-Jul-2026
+ | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+ | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
++| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
+ 
+ ## Copyright
  
 ```
 
-**File**: `arc/src/lib/opencode.ts` (modified, +227/-6)
+**File**: `docs/nuc-0247.md` (added, +78/-0)
 ```diff
-@@ -1,5 +1,15 @@
-+import { z } from "zod";
- import { modelEvents, response } from "./response.ts";
- 
-+const sampling = {
-+  temperature: 0,
-+  top_p: 1,
-+  top_k: 1,
-+  seed: 42,
-+  frequency_penalty: 0,
-+  presence_penalty: 0,
-+};
+@@ -0,0 +1,78 @@
++# NUC 247 -- Graphviz Logic Graph Output
 +
- async function model() {
-   const selected: string =
-     process.env.ARC_OPENCODE_MODEL ?? "openrouter/qwen/qwen4-35b-a3b";
-@@ -56,12 +66,7 @@ export async function generate({
-       http: {
-         body: {
-           messages,
--          temperature: 0,
--          top_p: 1,
--          top_k: 1,
--          seed: 42,
--          frequency_penalty: 0,
--          presence_penalty: 0,
-+          ...sampling,
-           response_format: { type: "json_object" },
-         },
-         fetch: async (input, init) => {
-@@ -96,3 +101,219 @@ export async function generate({
-     modelEvents.emit("opencode_finish", outcome);
-   }
- }
++```
++NUC: 247
++Title: Graphviz Logic Graph Output
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 22-Dec-2026
++```
 +
-+const IMPLEMENTATION_ATTEMPTS = 3;
-+const implementationInput = z.strictObject({
-+  implementation: z.string().regex(/\S/),
-+});
++## Abstract
 +
-+function argumentIssue(input: unknown) {
-+  const path = ["implementation"];
-+  const object = z.looseObject({}).safeParse(input);
-+  if (!object.success) {
-+    return {
-+      code: "invalid_json",
-+      path,
-+      expected: "json_object",
-+      actual: input === undefined ? "malformed" : "not_object",
-+    };
-+  }
-+  const { implementation } = object.data;
-+  if (typeof implementation === "string" && implementation.trim()) {
-+    return {
-+      code: "invalid_field",
-+      path: [],
-+      expected: ["implementation"],
-+      actual: "extra_fields",
-+    };
-+  }
-+  let actual: string | null = typeof implementation;
-+  if (implementation === undefined) actual = "missing";
-+  if (implementation === null) actual = null;
-+  if (Array.isArray(implementation)) actual = "array";
-+  if (typeof implementation === "string") actual = "blank";
-+  return { code: "invalid_field", path, expected: "nonempty_string", actual };
-+}
++- Add a command-line option, `--dot`, that prints the program's logic
++  graph after the run as a Graphviz DOT digraph, so that
++  `nucleoid --dot model.nuc | dot -Tsvg -o model.svg` draws the graph that
++  `--graph` lists as text.
++  - Standard output holds the digraph alone, without the program's
++    result, so that it pipes into Graphviz unchanged. Errors and failed
++    assertions keep their accepted text on standard error, and the exit
++    status is the run's.
++  - Every node that `--graph` lists becomes a node of the digraph,
++    labelled with its key and its kind, and every `updates` relation
++    becomes an edge from a node to the node it updates. Nodes and edges
++    follow `--graph`'s order, so the output is deterministic.
++  - The proposer specifies the drawing of `observes` relations, the
++    quoting and escaping of keys, the digraph's output after a failed
++    run, and the option's combinations with files, `--stdin`, `-e`,
++    `--graph`, `--json`, `--state`, `--check`, `-i` and a command line
++    without a program.
++- `--graph` keeps its text listing, and no program, session or other
++  command line changes. At the accepted revision every command line with
++  `--dot` is a usage error, `unexpected argument '--dot' found`, with exit
++  status 2, and only those command lines change.
 +
-+function toolHistory(
-+  messages,
-+  attempts: number,
-+  malformed: ReadonlyMap<number, string>
-+) {
-+  const history = messages.filter(
-+    ({ role, tool_calls }) => role === "tool" || tool_calls
-+  );
-+  if (history.length !== attempts * 2) {
-+    throw new Error("Incomplete OpenCode tool history");
-+  }
-+  for (let i: number = 0; i < attempts; i++) {
-+    const { tool_calls } = history[2 * i];
-+    const result = history[2 * i + 1];
-+    if (tool_calls.length !== 1 || tool_calls[0].id !== result.tool_call_id) {
-+      throw new Error("Mismatched OpenCode tool result");
-+    }
-+    history[2 * i] = { role: "assistant", content: null, tool_calls };
-+    const error = malformed.get(i + 1);
-+    if (error) {
-+      tool_calls[0].function.arguments = "{}";
-+      result.content = error;
-+    }
-+  }
-+  return history;
-+}
++## Motivation
 +
-+export async function implement({
-+  operation,
-+  messages = [],
-+  instance_name,
-+  validate,
-+}) {
-+  const selected = await model();
-+  const { ai, tool, AIError } = await import("@opencode/ai");
-+  const malformed = new Map<number, string>();
-+  const calls: { readonly name: string; readonly input?: unknown }[] = [];
-+  let attempt: number = 0;
-+  let active: boolean = false;
-+  let cacheStatus: string = "";
-+  let reason: string;
-+  let accepted:
-+    | {
-+        readonly implementation: string;
-+        readonly input_value: Record<string, unknown>;
-+      }
-+    | undefined;
++- The logic graph is the core of Nucleoid's runtime: every declaration,
++  class-level rule, object and property is a node, and propagation follows
++  its edges. `--graph` lists it after a run as indented text, which reads
++  well for a few nodes but does not show the shape of a world model.
++- Graphviz's DOT language is the common format for drawing dependency
++  graphs: `terraform graph` and `bazel query --output=graph` print it, and
++  Graphviz renders it as SVG, PNG or PDF.
++- People and language models write world models whose rules feed each
++  other. A drawing shows at a glance which values a change reaches, which
++  rules a class contributes, and dependencies that nobody meant.
++- No NUC proposes it. No accepted option prints the logic graph in a
++  graph-description language, and no accepted test or document names
++  `--dot`.
 +
-+  function reject({ issues, diagnostic = undefined }) {
-+    reason = diagnostic
-+      ? `Nucleoid ${JSON.stringify(diagnostic)}`
-+      : issues
-+          .map(({ code, path, expected, actual }) => {
-+            if (code === "grid_mismatch") return "grid differs from input crop";
-+            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
-+            return `${code} (expected ${expected}, got ${actual})`;
-+          })
-+          .join(" · ");
-+    return {
-+      error: "invalid_implementation",
-+      instance_name,
-+      attempt,
-+      issues,
-+      diagnostic,
-+    };
-+  }
++## Rationale
 +
-+  const validator = tool({
-+    name: "validate_instance",
-+    description:
-+      "Validate one Nucleoid implementation against the input object. Correct rejected code and call again.",
-+    input: implementationInput,
-+    execute: async ({ implementation }) => {
-+      const result = await validate(implementation, attempt);
-+      if (!result.accepted) return reject(result);
-+      accepted = result.accepted;
-+      return { accepted: true };
-+    },
-+  });
-+  const events = ai.loop({
-+    model: selected,
-+    messages,
-+    cache: "none",
-+    tools: [validator],
-+    toolChoice: {
-+      type: "tool",
-+      name: validator.name,
-+      disableParallelToolUse: true,
-+    },
-+    http: {
-+      body: {
-+        ...sampling,
-+        tool_choice: { type: "function", function: { name: validator.name } },
-+      },
-+      fetch: async (input, init) => {
-+        if (active || accepted || attempt >= IMPLEMENTATION_ATTEMPTS) {
-+          throw new Error("Unexpected OpenCode implementation request");
-+        }
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
-**File**: `arc/src/object.ts` (modified, +13/-65)
+---
+
+### Incident Patch 2: `936d59c4` (2026-12-22)
+**Commit Message**: NUC 246 Reactive Floored Modulo
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Utility enhancement, drawn
+uniformly; the token comparison ran and passed.
+
+The change: Math.floorMod(dividend, divisor) returns the floored
+modulo, the remainder of a division whose quotient rounds toward
+negative infinity, so a nonzero result has the sign of the divisor.
+- Math.floorMod(-1, 3) is 2, Math.floorMod(7, -3) is -2 and
+  Math.floorMod(5.5, 2) is 1.5; accepted % keeps its truncated
+  remainder, so -1 % 3 stays -1.
+- The edges are Python's float %, except that a zero divisor gives NaN,
+  as % does. A zero result has the sign of the divisor, an infinite
+  divisor gives Python's limits, and Math.floorMod(x, 1) equals
+  Math.fract(x) for every x.
+- Arguments evaluate, gate and convert as those of Math.copySign and
+  Math.atan2. A declaration or class-level rule that calls it stays
+  live with its arguments' dependencies, as every Math call does.
+- src/builtins/numeric.rs gains one arm in math_interpol
+
+**File**: `FEATURES.md` (modified, +24/-0)
 ```diff
-@@ -3,10 +3,8 @@ import { z } from "zod";
- import * as llm from "./lib/llm.ts";
- import * as Matrix from "./lib/Matrix.ts";
- import * as nucleoid from "./lib/nucleoid";
--import { InvalidJSON, modelEvents } from "./lib/response.ts";
-+import { modelEvents } from "./lib/response.ts";
+@@ -1432,6 +1432,30 @@ sag
+   `span` grows to 120. See the
+   [root contract](nucleoid.spec.md#reactive-hyperbolic-functions).
  
--const IMPLEMENTATION_ATTEMPTS = 3;
--const implementationText = z.string().regex(/\S/);
- const population = z.array(z.looseObject({}));
- const colors = z.array(z.array(z.int().min(0).max(9)));
- const gridField = /[(,]\s*grid\s*[:,=)]|\b(?:this|self)\.grid\b/;
-@@ -133,49 +131,17 @@ async function implementation({
-     throw new Error(`Invalid input orientation for ${instance_name}`);
-   }
-   const expected = { id: instance_name, ...bounds, orientation };
--  const corrections: { role: "user"; content: string }[] = [];
--  let reason: string;
--  for (let attempt: number = 1; attempt <= IMPLEMENTATION_ATTEMPTS; attempt++) {
--    const result = await candidate({
--      response: request.generate(corrections),
--      attempt,
--      class_declaration: train.class_declaration,
--      input_matrix,
--      expected,
--      matrix,
--    });
--    if (result.accepted) return result.accepted;
--
--    reason = result.diagnostic
--      ? `Nucleoid ${JSON.stringify(result.diagnostic)}`
--      : result.issues
--          .map(({ code, path, expected, actual }) => {
--            if (code === "grid_mismatch") return "grid differs from input crop";
--            if (path[1]) return `${path[1]} ${actual} ≠ ${expected}`;
--            return `${code} (expected ${expected}, got ${actual})`;
--          })
--          .join(" · ");
--    modelEvents.emit(
--      "implementation_rejected",
--      instance_name,
--      attempt,
--      IMPLEMENTATION_ATTEMPTS,
--      reason
--    );
--    if (attempt === IMPLEMENTATION_ATTEMPTS) break;
--    corrections.push({
--      role: "user",
--      content: JSON.stringify({
--        error: "invalid_implementation",
--        instance_name,
-+  return request.implement(
-+    instance_name,
-+    (implementation: string, attempt: number) =>
-+      candidate({
-+        implementation,
-         attempt,
--        issues: result.issues,
--        diagnostic: result.diagnostic,
--      }),
--    });
--  }
--  throw new Error(
--    `Implementation for ${instance_name} failed after ${IMPLEMENTATION_ATTEMPTS} attempts: ${reason}`
-+        class_declaration: train.class_declaration,
-+        input_matrix,
-+        expected,
-+        matrix,
-+      })
-   );
- }
++## Reactive floored modulo
++
++**Math.floorMod keeps a compass course within one turn**
++
++```nuc
++heading = 88.8
++turn = -725.3
++course = Math.floorMod(heading + turn, 360)
++assert: course, 83.5
++turn = 45
++course
++# return: 133.8
++```
++
++- [NUC 246](docs/nuc-0246.md) adds `Math.floorMod(dividend, divisor)`, the
++  floored modulo, as Python's `%`, Java's `Math.floorMod` and Kotlin's
++  `mod` compute it: a nonzero result has the sign of the divisor, so
++  `Math.floorMod(-1, 3)` is `2`, while `-1 % 3` keeps the sign of the
++  dividend and is `-1`. A zero divisor gives NaN.
++- Turning 725.3 degrees to port from a heading of 88.8 passes two full
++  turns and leaves a course of 83.5, never a negative bearing; turning 45
++  degrees to starboard instead gives 133.8. See the
++  [root contract](nucleoid.spec.md#reactive-floored-modulo).
++
+ ## Hypotheticals
  
-@@ -190,10 +156,7 @@ function issue(
+ **Suppose blocks answer what-if questions without changing the model**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +23/-20)
+```diff
+@@ -1087,23 +1087,26 @@
+ {"id":"spec-1087","description":"Nucleoid keeps cosecants reactive","code":"angle = Math.PI / 2\nratio = Math.csc(angle)\nassert(ratio, 1)\nangle = -Math.PI / 2\nassert(ratio, -1)\nangle = Math.PI / 6\nassert(ratio, 1 / Math.sin(angle))\nangle = -Math.PI / 6\nassert(ratio, 1 / Math.sin(angle))\nangle = Math.PI\nassert(ratio, 1 / Math.sin(angle))\nangle = Math.PI / 2\nassert(ratio, 1)\nratio","return":"1"}
+ {"id":"spec-1088","description":"Nucleoid keeps sign copying reactive","code":"magnitude = 3\ndirection = -1\ncopied = Math.copySign(magnitude, direction)\nassert(copied, -3)\ndirection = 1\nassert(copied, 3)\nmagnitude = -7\nassert(copied, 7)\ndirection = -0\nassert(copied, -7)\nmagnitude = 0\nassert(1 / copied, Number.NEGATIVE_INFINITY)\ndirection = 0\nassert(1 / copied, Number.POSITIVE_INFINITY)\n1","return":"1"}
+ {"id":"spec-1089","description":"Nucleoid keeps squares reactive","code":"sample = {amplitude: 3}\noffset = 2\nsquared = Math.square(sample.amplitude + offset)\nassert(squared, 25)\nsample.amplitude = -4\nassert(squared, 4)\noffset = 1\nassert(squared, 9)\nsample.amplitude = 0\nassert(squared, 1)\noffset = -1\nassert(squared, 1)\nsample.amplitude = 3\nassert(squared, 4)\n1","return":"1"}
+-{"id":"spec-1090","description":"Nucleoid fills nullish values with one-shot assignments","code":"source = 5\nchosen = null\nchosen ??:= source\nassert(chosen, 5)\nsource = 9\nassert(chosen, 5)\nchosen = 0\nchosen ??:= missing\nassert(chosen, 0)\nchosen = false\nchosen ??:= missing\nassert(chosen, false)\nchosen = \"\"\nchosen ??:= missing\nassert(chosen, \"\")\nchosen = null\nchosen ??:= 99\nassert(chosen, 99)\n1","return":"1"}
+-{"id":"spec-1091","description":"Nucleoid reads nil as null in value positions","code":"reply = nil\nlabels = [nil, \"ready\"]\nprofile = {name: \"ada\", email: nil}\nshown = reply ?? \"waiting\"\nassert([labels, profile.email, shown, typeof nil], [[null, \"ready\"], null, \"waiting\", \"null\"])\ndef domain(email):\n    if email == nil:\n        return nil\n    return email.split(\"@\")[1]\nassert([domain(profile.email), domain(nil), domain(\"bo@x.org\")], [null, null, \"x.org\"])\nassert([0, nil, \"\", nil].filter(v -> v != nil), [0, \"\"])\nerr = nil\nif err != nil:\n    status = \"failed\"\nelse:\n    status = \"ok\"\nassert(status, \"ok\")\nerr = \"timeout\"\nreply = \"hi\"\nassert([status, shown], [\"failed\", \"hi\"])\nnil == null","return":"true"}
+-{"id":"spec-1092","description":"Nucleoid takes nil as a literal parameter default and class parameter","code":"def measure(name, unit = nil) => [name, unit]\nclass Contact(name, phone = nil):\n    this.name = name\n    this.phone = phone\nassert([measure(\"width\"), measure(\"depth\", \"cm\")], [[\"width\", null], [\"depth\", \"cm\"]])\nassert([Contact(\"bo\").phone, Contact(\"cy\", \"555\").phone], [null, \"555\"])\nnil = \"bound\"\nassert([measure(\"height\"), Contact(\"dan\").phone, nil], [[\"height\", null], null, \"bound\"])\nContact(\"eve\", nil).phone","return":"\"bound\""}
+-{"id":"spec-1093","description":"Nucleoid reads nil in class-level rules and rolls back failed statements","code":"class Order(total):\n    this.total = total\n$Order.discount = $Order.total / 10 if $Order.total > 100 else nil\nsmall = Order(50)\nlarge = Order(500)\nassert([small.discount, large.discount], [null, 50])\nsmall.total = 200\nassert(small.discount, 20)\nfailure = \"\"\ntry:\n    small.total = 80\n    small.total = missing\ncatch error:\n    failure = error\nassert([small.total, small.discount, failure], [200, 20, \"ReferenceError: missing is not defined\"])\nsmall.total = 90\nsmall.discount","return":"null"}
+-{"id":"spec-1094","description":"Nucleoid lets bindings named nil win and keeps nil as a word","code":"def pick(nil):\n    return nil\nbefore = nil\nstate is nil\nitems is [nil, 2]\nassert([pick(5), before, state, items], [5, null, \"nil\", [\"nil\", 2]])\nnil = 0\nassert([before, state, items, nil], [null, 0, [0, 2], 0])\ndelete nil\nassert([before, state, items, nil], [null, \"nil\", [\"nil\", 2], null])\ndef nil() => \"called\"\nnil()","return":"\"called\""}
+-{"id":"spec-1095","description":"Nucleoid counts direct inputs in reasoning selections","code":"price = 3\nquantity = 4\nsubtotal = price * quantity\ntax = subtotal / 10\ntotal = subtotal + tax\ncounts = total |> why |> indegrees\nassert(counts, [2, 2, 1, 0, 0])\nprice = 5\nassert(counts, [2, 2, 1, 0, 0])\ntax = price * quantity\nassert(counts, [2, 2, 2, 0, 0])\ntax = 0\nassert(counts, [2, 2, 0, 0, 0])\ntotal = subtotal\nassert(counts, [1, 2, 0, 0])\nsubtotal = price\nassert(counts, [1, 1, 0])\n1","return":"1"}
+-{"id":"spec-1096","description":"Nucleoid keeps cubes reactive","code":"sample = {amplitude: 3}\noffset = 2\ncubed = Math.cube(sample.amplitude + offset)\nassert(cubed, 125)\nsample.amplitude = -4\nassert(cubed, -8)\noffset = 1\nassert(cubed, -27)\nsample.amplitude = 0\nassert(cubed, 1)\noffset = -1\nassert(cubed, -1)\nsample.amplitude = 3\nasse
+```
+
+**File**: `dataset/nucleoid.synth.246.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-246-0001","description":"Math.floorMod gives the floored modulo, whose sign follows the divisor","code":"[Math.floorMod(-1, 3), Math.floorMod(7, 3), Math.floorMod(7, -3), Math.floorMod(-7, -3), Math.floorMod(5.5, 2)]","return":"[2,1,-2,-1,1.5]"}
++{"id":"synth-246-0002","description":"The % operator keeps the sign of the dividend while Math.floorMod takes the sign of the divisor","code":"[-1 % 3, Math.floorMod(-1, 3), 1 % -3, Math.floorMod(1, -3)]","return":"[-1,2,1,-2]"}
++{"id":"synth-246-0003","description":"A declaration that calls Math.floorMod stays live as its dividend changes sign","code":"index = 0\nstep = -1\nslot = Math.floorMod(index + step, 5)\nassert: slot, 4\nstep = 7\nslot","return":"2"}
++{"id":"synth-246-0004","description":"Math.floorMod wraps a position backwards into a list","code":"songs = [\"intro\", \"verse\", \"chorus\"]\ncurrent = 0\nprevious = Math.floorMod(current - 1, songs.length)\nsongs[previous]","return":"\"chorus\""}
++{"id":"synth-246-0005","description":"Math.floorMod turns a clock back past twelve","code":"hour = 3\nback = 5\nshown = Math.floorMod(hour - back, 12)\nshown","return":"10"}
++{"id":"synth-246-0006","description":"A class-level rule keeps every seat's left neighbour with Math.floorMod","code":"class Seat\n$Seat.left = Math.floorMod($Seat.n - 1, Seat.length)\na = Seat(n=0)\nb = Seat(n=1)\nc = Seat(n=2)\n[a.left, b.left, c.left]","return":"[2,0,1]"}
++{"id":"synth-246-0007","description":"Math.floorMod normalizes a negative angle into one turn","code":"angle = -90\nMath.floorMod(angle, 360)","return":"270"}
++{"id":"synth-246-0008","description":"Math.floorMod gives NaN for a zero divisor and an infinite dividend","code":"[Number.isNaN(Math.floorMod(5, 0)), Number.isNaN(Math.floorMod(1 / 0, 3)), Number.isNaN(Math.floorMod(0, 0))]","return":"[true,true,true]"}
++{"id":"synth-246-0009","description":"Math.floorMod keeps a zero with the sign of the divisor and returns a dividend of the infinite divisor's sign","code":"[1 / Math.floorMod(-6, 3) > 0, 1 / Math.floorMod(6, -3) < 0, Math.floorMod(5, 1 / 0), Math.floorMod(-5, 1 / 0) == 1 / 0]","return":"[true,true,5,true]"}
++{"id":"synth-246-0010","description":"why explains a Math.floorMod declaration through the values it reads","code":"a = -4\nb = 3\nr = Math.floorMod(a, b)\nassert: r, 2\n(why r)[0].from","return":"[\"a\",\"b\"]"}
++{"id":"synth-246-0011","description":"A failed update through Math.floorMod rolls back","code":"n = 4\nm = Math.floorMod(n, 3)\nif m == 0: throw \"multiple\"\ntry: n = 6 catch e: [e, n, m]","return":"[\"multiple\",4,1]"}
++{"id":"synth-246-0012","description":"Math.floorMod converts its arguments as other Math functions do and ignores extra ones","code":"probe = {}\n[Math.floorMod(\"-7\", \"3\"), Math.floorMod(true, 3), Math.floorMod(-1, 3, 99), typeof Math.floorMod(probe.missing, 3)]","return":"[2,1,2,\"undefined\"]"}
+```
+
+**File**: `docs/README.md` (modified, +39/-0)
+```diff
+@@ -4091,6 +4091,22 @@ Full detail: [NUC 9](nuc-0009.md), [NUC 46](nuc-0046.md), [NUC 119](nuc-0119.md)
+   stay Undefined. No alias, receiver method or syntax is added. See the
+   [hyperbolic functions contract](../nucleoid.spec.md#reactive-hyperbolic-functions).
  
- function observed(field: string, value: unknown) {
-   if (value === undefined) return "missing";
--  if (
--    value === null ||
--    (field !== "implementation" && Number.isFinite(value))
--  ) {
-+  if (value === null || Number.isFinite(value)) {
-     return value;
-   }
-   if (
-@@ -208,7 +171,7 @@ function observed(field: string, value: unknown) {
- }
++- [NUC 246](nuc-0246.md) adds native static
++  `Math.floorMod(dividend, divisor)`, the floored modulo, as Python's `%`,
++  Java's `Math.floorMod` and Kotlin's `mod` compute it: a nonzero result
++  has the sign of the divisor, so `Math.floorMod(-1, 3)` is `2` and
++  `Math.floorMod(7, -3)` is `-2`, while `%` keeps the sign of the
++  dividend. The arguments evaluate once, left to right, the
++  supplied-Undefined gate applies, and the first two arguments then
++  convert as those of `Math.copySign` do; the others are ignored. A zero
++  divisor, a NaN argument or an infinite dividend gives NaN, a zero result
++  has the sign of the divisor, and an infinite divisor returns a dividend
++  of its sign unchanged and gives itself for one of the opposite sign.
++  Dependencies, live-null deferral and rollback are those of every Math
++  call, and native `Math.floorMod` value reads stay Undefined. No alias,
++  receiver method or syntax is added. See the
++  [floored modulo contract](../nucleoid.spec.md#reactive-floored-modulo).
++
+ ### Reactive hypotenuse
  
- async function candidate({
--  response,
-+  implementation,
-   attempt,
-   class_declaration,
-   input_matrix,
-@@ -217,16 +180,6 @@ async function candidate({
- }) {
-   const path = ["implementation"];
-   try {
--    const { implementation } = await response;
--    if (!implementationText.safeParse(implementation).success) {
--      const actual =
--        typeof implementation === "string"
--          ? "blank"
--          : observed("implementation", implementation);
--      return {
--        issues: [issue("invalid_field", path, "nonempty_string", actual)],
--      };
--    }
-     modelEvents.emit("instantiating", expected.id, attempt);
-     const { objects } = await execute({
-       class_declaration,
-@@ -258,11 +211,6 @@ async function candidate({
-       ? { issues }
-       : { accepted: { implementation, input_value } };
-   } catch (error: unknown) {
--    if (error instanceof InvalidJSON) {
--      return {
--        issues: [issue("invalid_json", path, "json_object", error.actual)],
--      };
--    }
-     if (error instanceof nucleoid.ProgramError) {
-       return {
-         issues: [
+ ```
+@@ -4153,6 +4169,28 @@ a.input = 10
+   of the difference of the two outputs as a percentage. Raising `a`'s
+   input to 10 saturates its output at `1`, which re-evaluates `out`.
+ 
++### Reactive floored modulo
++
++```
++class Dancer
++round = 5
++$Dancer.spot = Math.floorMod($Dancer.start - round, Dancer.length)
++lead = Dancer(start=0)
++Dancer(start=1)
++Dancer(start=2)
++assert: lead.spot, 1
++Dancer(start=3)
++Dancer.map(d -> d.spot)
++```
++
++- This is the complete `Nucleoid keeps the place of every dancer in a circle live with Math.floorMod`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is `[3,0,1,2]`.
++- Each dancer's class-level rule keeps its spot in the circle, its
++  starting place moved `round` places back, wrapped by the number of
++  dancers. Every new dancer changes `Dancer.length`, which re-evaluates
++  the spot of every dancer: the lead moves from spot 1 to spot 3.
++
+ ### Reactive cubing argument dependencies
+ 
+ ```
+@@ -9041,6 +9079,7 @@ Math.tanh(value)                         static hyperbolic tangent (NUC 236)
+ Math.asinh(value)                        static inverse hyperbolic sine (NUC 236)
+ Math.acosh(value)                        static inverse hyperbolic cosine; NaN below 1 (NUC 236)
+ Math.atanh(value)                        static inverse hyperbolic tangent; NaN outside -1 to 1 (NUC 236)
++Math.floorMod(dividend, divisor)         static floored modulo with the sign of the divisor; NaN for a zero divisor (NUC 246)
+ Name[0]  Name["id"]  Name.find(...)    address an instance
+ value[start:end]  value[-n:]           slice, negative counts from the end
+ Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+```
+
+**File**: `docs/examples.md` (modified, +25/-0)
+```diff
+@@ -2911,6 +2911,31 @@ twin.impedance
+   See [NUC 236](nuc-0236.md) and the
+   [root contract](../nucleoid.spec.md#reactive-hyperbolic-functions).
+ 
++## Reactive floored modulo
++
++**Math.floorMod wraps a robot around the edges of a grid**
++
++```nuc
++grid = {width 8 height 6}
++robot = {x 3 y 2}
++dx = -13
++dy = -9
++cell = [Math.floorMod(robot.x + dx, grid.width), Math.floorMod(robot.y + dy, grid.height)]
++assert: cell, [6, 5]
++dx = 22
++cell
++# return: [1,5]
++```
++
++- On a grid whose edges wrap around, as on a torus, a robot that leaves
++  one edge comes back through the opposite one. Moving 13 cells left and
++  9 up from column 3 and row 2 of an 8 by 6 grid lands on column 6 and
++  row 5, however many times the move crosses an edge.
++- `cell` stays live: moving 22 cells right instead re-evaluates the column
++  to 1, and the row keeps its value.
++  See [NUC 246](nuc-0246.md) and the
++  [root contract](../nucleoid.spec.md#reactive-floored-modulo).
++
+ ## Hypotheticals
+ 
+ **Suppose blocks test restocking plans without committing them**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -205,7 +205,7 @@ Created: 31-Jul-2026
+ | [211](nuc-0211.md) | List and Population Rotation | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Accepted |
+ | [236](nuc-0236.md) | Reactive Hyperbolic Functions | Accepted |
+-| [246](nuc-0246.md) | Reactive Floored Modulo | Draft |
++| [246](nuc-0246.md) | Reactive Floored Modulo | Accepted |
+ 
+ ### Reasoning enhancement
+ 
+@@ -546,7 +546,7 @@ Created: 31-Jul-2026
+ | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+ | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
+ | [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+-| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Draft |
++| [246](nuc-0246.md) | Reactive Floored Modulo | Standards Track | Utility enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0246.md` (modified, +1369/-17)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 246
+ Title: Reactive Floored Modulo
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Utility enhancement
+ Created: 21-Dec-2026
+@@ -15,19 +15,29 @@ Created: 21-Dec-2026
+ - Add `Math.floorMod(dividend, divisor)`, the floored modulo: the
+   remainder of a division whose quotient rounds toward negative infinity.
+   A nonzero result therefore takes the sign of the divisor, as Python's
+-  `%`, Java's `Math.floorMod` and Kotlin's `mod` compute it.
++  `%`, Java's `Math.floorMod`, which takes integers only, and Kotlin's
++  `mod` compute it.
+   - `Math.floorMod(-1, 3)` is `2` and `Math.floorMod(7, 3)` is `1`.
+   - `Math.floorMod(7, -3)` is `-2` and `Math.floorMod(-7, -3)` is `-1`.
+   - `Math.floorMod(5.5, 2)` is `1.5`.
+ - Accepted `%` keeps JavaScript's truncated remainder, whose sign follows
+   the dividend, and it stays unchanged: `-1 % 3` is `-1`.
+-- The arguments convert as those of the other Math functions. The
+-  proposer specifies conversion, `NaN`, infinite and zero arguments, `-0`
+-  and precision, against accepted `%` and Python's float `%`.
++- The arguments evaluate, gate and convert as those of `Math.atan2` and
++  `Math.copySign` do. An undefined value, such as a missing member, makes
++  the call undefined, while the literal `undefined` reads as `null` and
++  converts to `0`.
++- The edges are those of Python's float `%`, except that a zero divisor
++  gives NaN, as `%` does, where Python raises an error:
++  - a NaN argument or an infinite dividend gives NaN;
++  - a zero result has the sign of the divisor;
++  - an infinite divisor returns a finite dividend of its sign unchanged,
++    and gives itself for a dividend of the opposite sign;
++  - a remainder too small to change the divisor rounds to the divisor, so
++    `Math.floorMod(x, 1)` is `Math.fract(x)` for every `x`.
+ - A declaration or class-level rule that calls `Math.floorMod` stays live
+   with the dependencies of its arguments, as every Math call does.
+ - At the accepted revision, every call of `Math.floorMod` whose arguments
+-  evaluate without error raises
++  evaluate without error and are not undefined raises
+   `TypeError("Math.floorMod is not a function")`, and only those calls
+   change. A bare `Math.floorMod` read stays undefined, as the read of
+   every Math function is.
+@@ -44,32 +54,1374 @@ Created: 21-Dec-2026
+   so programs written by people and models used to Python's `%` get a
+   negative index where they expect a position.
+ - Accepted Nucleoid wraps a value into `0` to `n - 1` with
+-  `(i % n + n) % n`, which writes the divisor twice, or with
+-  `i - n * Math.floor(i / n)`. The Math library already holds the floored
+-  modulo by one, NUC 36's `Math.fract`, and NUC 233's integer helpers
+-  `Math.gcd` and `Math.lcm`, but no floored modulo by any divisor.
+-- No NUC proposes it. `floorMod` appears nowhere in the repository, and
+-  no accepted test or executable case calls it.
++  `(i % n + n) % n`, which writes the divisor three times, or with
++  `i - n * Math.floor(i / n)`, which writes it twice. Both give NaN for
++  an infinite divisor, where the floored modulo of a finite value is
++  defined. The Math library already holds the floored modulo by one,
++  [NUC 36](nuc-0036.md)'s `Math.fract`, and [NUC 233](nuc-0233.md)'s
++  integer helpers `Math.gcd` and `Math.lcm`, but no floored modulo by any
++  divisor.
++- [NUC 103](nuc-0103.md) and [NUC 114](nuc-0114.md) set a floored
++  `Math.mod` aside when they chose their features, because it saves one
++  token against `(a % n + n) % n` for plain operands, and
++  [NUC 233](nuc-0233.md) left it out among other Math functions. None of
++  them proposes it, no other NUC does, and `floorMod` appears nowhere
++  outside this Draft: no accepted test, executable case or dataset record
++  calls it.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft. It drew Utility enhancement with a uniform draw over the five
++  categories that NUC 1's registry marks eligible for automatic
++  selection, index 2 with probability 1/5 and no redraw, and recorded the
++  requested change in the allocation commit `72763abc`, which this
++  revision pins. Utility enhancement requires the token comparison in a
++  continuous cycle. Runtime applicability does not apply to this
++  category, and neither the ARC-requested nor the user-requested basis
++  applies.
++- **Selection.** Within the category the allocating cycle chose the
++  floored modulo, a standard math helper beside [NUC 36](nuc-0036.md)'s
++  `Math.fract`, [NUC 142](nuc-0142.md)'s `Math.copySign` and
++  [NUC 233](nuc-0233.md)'s `Math.gcd` and `Math.lcm`. It set aside
++  `Math.toDegrees`, whose `TypeError` accepted suites pin;
++  `Math.floorDiv`, whose accepted spelling `Math.floor(a / b)` takes as
++  many tokens; and a list `isSorted`, since accepted `sort()` orders
++  lexicographically by default.
+
+```
+
+**File**: `nucleoid.spec.md` (modified, +110/-0)
+```diff
+@@ -39448,6 +39448,44 @@ assert(squared, 4)
+ 1
+ # return: 1
+ ---
++# Nucleoid keeps a weekday live with Math.floorMod
++
++today = 2
++shift = -10
++day = Math.floorMod(today + shift, 7)
++assert: day, 6
++shift = 3
++[day, (why day)[0].from]
++# return: [5,["today","shift"]]
++---
++# Nucleoid gives Math.floorMod the sign of the divisor and NaN for zero divisors and infinite dividends
++
++[
++    Math.floorMod(-7, 3)
++    Math.floorMod(7, -3)
++    Math.floorMod(-7, -3)
++    Math.floorMod(-5.5, 2)
++    1 / Math.floorMod(6, -3) == -1 / 0
++    Math.floorMod(5, 1 / 0)
++    Math.floorMod(-5, 1 / 0) == 1 / 0
++    Math.floorMod(-1e-20, 1)
++    Number.isNaN(Math.floorMod(5, 0))
++    Number.isNaN(Math.floorMod(1 / 0, 3))
++]
++# return: [2,-2,-1,0.5,true,5,true,1,true,true]
++---
++# Nucleoid rolls back failed updates through Math.floorMod
++
++start = 9
++shift = 0
++hour = Math.floorMod(start + shift, 24)
++if hour < 8: throw "closed"
++try: shift = -30 catch e: assert: e, "closed"
++assert: hour, 9
++shift = -37
++hour
++# return: 20
++---
+ # Nucleoid fills nullish values with one-shot assignments
+ 
+ source = 5
+@@ -40552,6 +40590,78 @@ assert(solo.map(s -> s.node), ["alone"])
+   specify the executable behavior. `tests/math_hyperbolic.rs` executes the
+   rest.
+ 
++## Reactive floored modulo
++
++- [NUC 246](docs/nuc-0246.md) adds `Math.floorMod(dividend, divisor)`, the
++  floored modulo: the remainder of `dividend` divided by `divisor` when the
++  quotient is rounded down, so a nonzero result has the sign of the
++  divisor, as Python's `%`, Java's `Math.floorMod` and Kotlin's `mod`
++  compute it. `Math.floorMod(-1, 3)` is `2`, `Math.floorMod(7, 3)` is `1`,
++  `Math.floorMod(7, -3)` is `-2`, `Math.floorMod(-7, -3)` is `-1` and
++  `Math.floorMod(5.5, 2)` is `1.5`. The `%` operator keeps the sign of the
++  dividend, as JavaScript's does, and is unchanged. No token, keyword,
++  syntax tree node, error type or message is added.
++- **Arguments.** It takes two arguments. Every supplied argument is
++  evaluated once, left to right, as for every Math call, and an argument's
++  error propagates before the call runs. Then Math's undefined gate
++  applies: any undefined argument, such as a missing property, makes the
++  call undefined, even one after the second. A declaration whose argument
++  reads a `null` binding holds `null` until the binding is defined, as for
++  every Math call. Otherwise the first two
++  arguments convert as those of `Math.atan2` and `Math.copySign` do, and
++  the others are ignored: `null` and an empty or blank string are `0`,
++  booleans `0` and `1`, a numeric string its trimmed value, an empty list
++  `0`, a one-item list its item, a date its milliseconds, and everything
++  else, such as `"x"`, a longer list, an object or a function, NaN. A
++  missing argument is NaN. The keyword `undefined` reads as `null`, so it
++  converts to `0`.
++- **Result.** The result is the remainder `dividend % divisor` when that
++  remainder is zero or has the sign of the divisor, and that remainder
++  plus the divisor otherwise. The remainder is exact, so the result is
++  exact whenever the sum is, as it is for every integer below 2^53; a
++  fractional sum rounds once, as IEEE addition does.
++- **Edges.** They are those of Python's `%` on floats, except that a zero
++  divisor gives NaN where Python raises an error:
++  - A zero divisor, a NaN argument or an infinite dividend gives NaN, as
++    `%` does.
++  - A zero result has the sign of the divisor: `1 / Math.floorMod(6, -3)`
++    is `-Infinity`, and `Math.floorMod(-6, 3)` and `Math.floorMod(-0, 3)`
++    are `0`.
++  - An infinite divisor returns a finite dividend of its sign unchanged,
++    so `Math.floorMod(5, 1 / 0)` is `5`, and gives the divisor for a
++    dividend of the opposite sign, so `Math.floorMod(-5, 1 / 0)` is
++    `Infinity`.
++  - A remainder too small to change the divisor when added to it rounds
++    to the divisor: `Math.floorMod(-1e-20, 1)` is `1`, as in Python, and
++    as `Math.fract(-1e-20)` already is. `Math.floorMod(value, 1)` is
++    `Math.fract(value)` for every value.
++- **Live.** A declaration or class-level rule that calls it depends on
++  what its arguments read, as every Math call does:
++  `day = Math.floorMod(today + shift, 7)` follows writes of `today` and
++  `shift`, and `$Dancer.spot = Math.floorMod($Dancer.start - round, Dancer.length)`
++  follows each dancer, `round` and the population. Errors roll back
++  through the existing transaction.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys
++  show the call as written, as for every Math call.
++- **Unchanged.** Only calls of `Math.floorMod` whose arguments evaluate
++  without error and are not undefined change; each raised
++  `TypeError("Math.floorMod is not a function")`.
++  - `Math.floorMod` read without a call is undefined, as the read of every
++    Math function is, and so is `Math["floorMod"]`.
++  - Object members, instance methods, functions and variables named
++    `floorMod` keep their va
 ```
 
 #### Recent Merged Pull Requests:
@@ -2171,68 +2304,29 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate ARC implementations in one OpenCode tool loop per object
+## X. Draft NUC 247 Graphviz Logic Graph Output
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc5adbe5`: Validate ARC implementations in one OpenCode tool loop per object. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d9b01204`: Draft NUC 247 Graphviz Logic Graph Output. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  that supports streaming, JSON objects, forced tool calls and the size
-  of the examples.
-Each model turn sends one request, with no redirect, transport retry or
-fallback. OpenCode uses `@opencode/ai` 2.4.5, the generation engine beneath
-`@opencode/sdk`, without model discovery or OpenCode config files.
-
-`src/lib/llm.ts` prepares separate JSON messages: a system `control_id`,
-`current` data and a user `query` with `json_format`. All direct OpenRouter
-calls and OpenCode's `ai.generate` calls for segmentation, orientation and
-rendering request `response_format: { type: "json_object" }` once.
-`src/lib/response.ts` accepts only a complete JSON object, not a fenced
-answer, array or scalar.
-
-Only **OpenCode implementation generation** uses `ai.loop`, with either
-provider. Each training object, synthesized copy or test object gets one
-conversation with **three model calls at most**, including the first.
-Each turn forces one `validate_instance` call instead of a text response.
-Its only argument is a nonblank `implementation` string. The tool runs the
-[input checks](#4-encode-instances-and-synthesize-examples) locally in
-Nucleoid. The first success returns the checked code and input state
-
+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Draft |
+| [247](nuc-0247.md) | Graphviz Logic Graph Output | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  that supports streaming, JSON objects and the size of the examples.
-Each generation sends one request, with no redirect, transport retry or
-fallback. OpenCode uses `ai.generate` from
-`@opencode/ai` 2.4.5, the generation engine beneath `@opencode/sdk`.
-The SDK's higher-level `experimental.generate.text` can repeat a request on
-a 429 or 503. The engine needs no session, tools, model discovery or
-OpenCode config files.
-The adapter supplies the messages in the HTTP body so the engine
-does not combine or rewrap system messages.
-
-Both adapters request `response_format: { type: "json_object" }`. Each
-message is one JSON document. A request starts with a system `control_id`,
-`current` data and a user `query` with `json_format`. `src/lib/response.ts`
-accepts only a complete JSON object, not a fenced answer, array or scalar.
-
-Only **OpenCode implementation generation** can ask for a correction, with
-either provider. For each training object, synthesized copy or test object,
-`src/object.ts` allows **three generations total**, including the first.
-Malformed JSON, a missing, non-string or blank `implementation`, a Nucleoid
-program rejection or an input state that fails the
-[instance checks](#
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc5adbe5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d9b01204` are properly handled with clean fallback behavior.

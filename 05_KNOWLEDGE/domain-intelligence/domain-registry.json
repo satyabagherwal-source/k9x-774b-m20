@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T00:27:25.733Z",
+  "last_updated": "2026-12-22T00:41:40.306Z",
   "total_records": 4585,
   "domains": {
     "A": {
@@ -11345,8 +11345,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "898fd78fb892d03607881366c3414834e75a0fb782f60577e77ae9d2e72da057",
-      "created_at": "2026-12-18T03:37:35.769Z"
+      "content_hash": "02c72ea1d150bc8dffe2b6d94444b137b4cb700184605a65bbe13151af1f9ba8",
+      "created_at": "2026-12-22T00:41:26.303Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -11414,8 +11414,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "51df8c27a3dbf1034dcf03983d7e0b40d9e70454519f2a66f4312c85c89cdd4e",
-      "created_at": "2026-12-16T21:51:26.898Z"
+      "content_hash": "09ec9828b19d04144798a35c21cdc49b09a16bead7e23c6b1b000d4221e7b24c",
+      "created_at": "2026-12-22T00:41:37.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -17664,8 +17664,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5c85c75fb4d548b088c429eed76247e814773bd813f7599b76d1f1ee129a07e4",
-      "created_at": "2026-12-21T18:02:11.172Z"
+      "content_hash": "af1f4e7e1f7b65196e2564e7957f3df9aa2b92831e2530e7248d9eb9e12e5ffd",
+      "created_at": "2026-12-22T00:41:29.873Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18114,8 +18114,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "09c1eab0ecaa1e2914544458ffec6b0867902f8b4f75c3b6256a14138f83cb0b",
-      "created_at": "2026-12-21T18:02:19.433Z"
+      "content_hash": "188ec72d032c2cd33d5bfa1b18876394b81ec27364493a393758ef7dc28710f3",
+      "created_at": "2026-12-22T00:41:40.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -52938,8 +52938,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "a50eeafc222a6b07ec8d61ad4096354cf17a717d2a16a6e1a0352c13d6be5f7a",
-      "created_at": "2026-12-20T07:33:02.436Z"
+      "content_hash": "36a1c57908151feed110c3e8a2672947f4f56f487cdcb8e490315f2ae23379f5",
+      "created_at": "2026-12-22T00:41:14.241Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -52947,8 +52947,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "6bae4ad588c5516e760698ac2752fbe096b982abe811de36ba7bbf9a9e313942",
-      "created_at": "2026-12-20T07:33:11.335Z"
+      "content_hash": "34dfac72cc8e370cf6679d62ae0ebb8e5ca383c17ef5273e548ae4ad6ba566d2",
+      "created_at": "2026-12-22T00:41:34.930Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",
