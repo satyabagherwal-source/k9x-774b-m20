@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T09:36:32.676Z",
+  "updated_at": "2026-12-22T10:26:59.098Z",
   "statistics": {
-    "total_nodes": 1166,
-    "total_edges": 404,
+    "total_nodes": 1167,
+    "total_edges": 405,
     "domain_distribution": {
-      "D": 557,
+      "D": 558,
       "M": 1,
       "H": 309,
       "J": 41,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 391,
+      "CONSTRAINED_BY_ARCHITECTURE": 392,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25984,6 +25984,29 @@
       ],
       "created_at": "2026-12-22T09:36:32.675Z",
       "updated_at": "2026-12-22T09:36:32.675Z"
+    },
+    "DOM-D-2C143B92": {
+      "id": "DOM-D-2C143B92",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/Qwen4-35B-A3B-NVFP4",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-nvidia-qwen4-35b-a3b-nvfp4/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T10:26:21.856Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-qwen4-35b-a3b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-22T10:26:59.097Z",
+      "updated_at": "2026-12-22T10:26:59.097Z"
     }
   },
   "edges": [
@@ -30026,6 +30049,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-A6779D38 [F] with Domain G",
       "created_at": "2026-12-22T09:36:32.675Z"
+    },
+    {
+      "id": "EDGE-A8DB9C6ADC94",
+      "sourceId": "DOM-D-2C143B92",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-2C143B92 [D] with Domain M",
+      "created_at": "2026-12-22T10:26:59.098Z"
     }
   ]
 }

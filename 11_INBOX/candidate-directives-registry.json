@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T09:59:11.283Z",
+  "last_updated": "2026-12-22T10:27:03.893Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179263,6 +179263,26 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AE022C-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-7LG5",
+      "directive_title": "Only reference registry CA file in containerd unit if a registry CA bundle is co",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7LG5-only-reference-registry-ca-file-in-containerd-unit-if-a-registry-ca-bundle-is-co.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-D64B56",
+      "directive_title": "Only reference registry CA file in containerd unit if a registry CA bundle is co",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D64B56-only-reference-registry-ca-file-in-conta.md",
       "staged_date": "2026-12-22"
     }
   ]

@@ -6132,3 +6132,7 @@ https://huggingface.co/FacebookAI/roberta-base
 # --- Automatically Discovered by AI Scout Engine [2026-12-22T08:03:48.647Z] ---
 # [HUGGINGFACE-AI-MODELS] DataifyResearch/Minimax-h3_Singularity_V3 (4440 score) - Verified Hugging Face Model: DataifyResearch/Minimax-h3_Singularity_V3 (244 like
 https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-22T10:25:55.095Z] ---
+# [HUGGINGFACE-AI-MODELS] nvidia/Qwen4-35B-A3B-NVFP4 (5730 score) - Verified Hugging Face Model: nvidia/Qwen4-35B-A3B-NVFP4 (373 likes, 11685 downlo
+https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4

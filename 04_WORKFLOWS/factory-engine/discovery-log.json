@@ -24739,5 +24739,17 @@
     "downloads": 246175,
     "qualityScore": 4440,
     "discoveredAt": "2026-12-22T08:01:40.413Z"
+  },
+  {
+    "name": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "fullName": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: nvidia/Qwen4-35B-A3B-NVFP4 (373 likes, 11685 downloads)",
+    "likes": 373,
+    "downloads": 11685,
+    "qualityScore": 5730,
+    "discoveredAt": "2026-12-22T10:23:46.805Z"
   }
 ]

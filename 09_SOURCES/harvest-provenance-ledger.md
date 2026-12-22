@@ -21022,3 +21022,7 @@ Every entry in this ledger must capture:
 | `learn-dom-f-a6779d38` | `project://restatedev-restate` | `c9ec13e6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-22T09:36:32.680Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `3dfbbd50` | Multi-dimensional audit evidence | 2026-12-22T09:58:05.552Z |
 | `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-22T09:59:01.113Z |
+| `learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4` | `https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T10:26:02.310Z |
+| `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T10:26:05.324Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `af2bb4d4` | Multi-dimensional audit evidence | 2026-12-22T10:26:17.380Z |
+| `learn-dom-d-2c143b92` | `project://hf-nvidia-qwen4-35b-a3b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | 2026-12-22T10:26:59.104Z |

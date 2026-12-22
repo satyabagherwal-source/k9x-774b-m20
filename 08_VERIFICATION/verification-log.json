@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-AAAZ",
-    "timestamp": "2026-12-19T20:54:00.107Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "9c5688f5dc7557354d46dcfd3a9bfa33e775cdf8d38fa54ec789497613424f5c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-TGPC",
-    "timestamp": "2026-12-19T21:08:54.864Z",
-    "repository": "zai-org/GLM-5.3",
-    "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "6d18a752568dc6a6ace562aa0747305c04a48718e208ecd6841106af9a821ee1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-TM7M",
-    "timestamp": "2026-12-19T21:09:02.002Z",
-    "repository": "pierridotite/mobile-agent-testers",
-    "learningId": "learn-github-pierridotite-mobile-agent-testers",
-    "contentHash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-TTKD",
     "timestamp": "2026-12-19T21:09:11.533Z",
     "repository": "lioensky/VCPToolBox",
@@ -7492,6 +7447,51 @@
     "contentHash": "0acd6b7e8a0830df155fbd41710e8b4cd6fee136e04f5afdc19017dd562eec85",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-69XB",
+    "timestamp": "2026-12-22T10:26:02.303Z",
+    "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
+    "contentHash": "0d6b695d3b438f76d9e9e730f0f5ba5eb44912a3e9b69693711ce95466e743f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-6C8V",
+    "timestamp": "2026-12-22T10:26:05.311Z",
+    "repository": "LiquidAI/LFM3-1.7B",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
+    "contentHash": "62526268fb781804516394ea22e5637a06823be9b88ca3fa1728841185b544cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-6LJX",
+    "timestamp": "2026-12-22T10:26:17.373Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "72b9704324c433c366caa2d4a5f608481b602e59c600a7ff57503e3762a54442",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

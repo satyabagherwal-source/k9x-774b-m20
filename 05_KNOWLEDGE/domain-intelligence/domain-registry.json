@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T09:59:11.757Z",
-  "total_records": 4617,
+  "last_updated": "2026-12-22T10:27:04.400Z",
+  "total_records": 4620,
   "domains": {
     "A": {
       "total": 57,
@@ -139,7 +139,7 @@
       ]
     },
     "D": {
-      "total": 1491,
+      "total": 1494,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1631,7 +1631,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari",
         "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i",
         "DOM-D-83D0CFDD",
-        "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea"
+        "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea",
+        "domain_intelligence-research-knowledge-intelligence-nvidia-qwen4-35b-a3b-nvfp4-core-invariants",
+        "DOM-D-2C143B92",
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv"
       ]
     },
     "E": {
@@ -14206,8 +14209,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "921c3beb20572e4419916621a0fa3254f403fa9415c308556d98e3b11d2f3e48",
-      "created_at": "2026-12-21T05:54:42.203Z"
+      "content_hash": "59b1be0e54fef098a9632d2c7e788e393cfd271f43e8203343927ccbb28a0ce6",
+      "created_at": "2026-12-22T10:26:18.307Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14301,8 +14304,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "47afe8a2717be51ea69dccfc1215a9af0721fcc5906b307f2aeb69e837237759",
-      "created_at": "2026-12-21T05:54:49.808Z"
+      "content_hash": "ab98e7c735d361abaf3b11ec0b51ff6dc5243aae49948afa16d34a29229f67d3",
+      "created_at": "2026-12-22T10:27:04.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -31222,8 +31225,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-in.md",
       "repository": "LiquidAI/LFM3-1.7B",
-      "content_hash": "9679d29ad7cba5dbaf8e11cbfa192f035ed9910e153b8ad82dcdb565954865ec",
-      "created_at": "2026-12-16T15:12:58.585Z"
+      "content_hash": "80ae940d22a2346249a2caa9182f9cd6bc5255cfa8b9f511209db4e6e3c20bcc",
+      "created_at": "2026-12-22T10:26:05.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants",
@@ -31231,8 +31234,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-learnings-research-knowledge-intelligence-hf-liquidai-lfm3.md",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
-      "content_hash": "6956445345f35c9aa8f0d02c6a2fe09a9719de20b452250fff39a1cc19b94a61",
-      "created_at": "2026-12-16T15:13:22.347Z"
+      "content_hash": "5d7361f7c098c21f38b30759e4fda92e473482e42efac248c20aa048db4bbdf0",
+      "created_at": "2026-12-22T10:27:01.091Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants",
@@ -83475,6 +83478,66 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T09:36:32.625Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nvidia-qwen4-35b-a3b-nvfp4-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-qwen4-35b-a3b-nvfp4-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nvidia/Qwen4-35B-A3B-NVFP4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen4-35b-a3b-nvfp4-research-knowledge-intelligence-nvidia-qwen4-35b-a.md",
+      "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "content_hash": "f5fc4e67b14575d0fe318aae6eff9d43f9f3605848192a65597acac7eb4dbec8",
+      "created_at": "2026-12-22T10:26:02.796Z"
+    },
+    "DOM-D-2C143B92": {
+      "record_id": "DOM-D-2C143B92",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/Qwen4-35B-A3B-NVFP4",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4](https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4))  \n> **Source Version**: `hf-nvidia-qw`  \n> **License**: Open-Source",
+      "content_hash": "ec73702ceab87b8e604236637560a48179d22e92f2d09086b4df6a4029a0d0c8",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-qwen4-35b-a3b-nvfp4/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T10:26:21.856Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-qwen4-35b-a3b-nvfp4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-qwen4-35b-a3b-nvfp4"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T10:26:59.014Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nvidia-qwen4-35b-a3b-nvfp4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-research-knowledge-intelligence-hf-nvidi.md",
+      "repository": "hf-nvidia-qwen4-35b-a3b-nvfp4-learnings",
+      "content_hash": "3ef20368cd309a04835d4068780086451bdb2b15231c7a6dcde11e40ca5d4d3b",
+      "created_at": "2026-12-22T10:26:59.906Z"
     }
   }
 }

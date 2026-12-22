@@ -20989,3 +20989,7 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T09:36:32.680Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A6779D38` [Domain F] | Yes (`625d2c4e...`) |
 | `CYCLE-20261222-6C4Q` | `2026-12-22T09:58:05.546Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15431, Rule 15432, Rule 15433` | Yes (`3a9dabfe...`) |
 | `CYCLE-20261222-7J03` | `2026-12-22T09:59:01.107Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`0acd6b7e...`) |
+| `CYCLE-20261222-69XB` | `2026-12-22T10:26:02.303Z` | `nvidia/Qwen4-35B-A3B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | Yes (`0d6b695d...`) |
+| `CYCLE-20261222-6C8V` | `2026-12-22T10:26:05.311Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`62526268...`) |
+| `CYCLE-20261222-6LJX` | `2026-12-22T10:26:17.373Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15434` | Yes (`72b97043...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T10:26:59.104Z` | `hf-nvidia-qwen4-35b-a3b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2C143B92` [Domain D] | Yes (`ec73702c...`) |

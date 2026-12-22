@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T09:59:01.126Z",
+  "last_updated": "2026-12-22T10:26:17.392Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
-      "verified_at": "2026-12-21T05:54:41.514Z",
+      "content_hash": "72b9704324c433c366caa2d4a5f608481b602e59c600a7ff57503e3762a54442",
+      "verified_at": "2026-12-22T10:26:17.392Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:54:41.514Z"
+      "last_updated": "2026-12-22T10:26:17.392Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "040ab45d77010592defab8841fab487bbfe66628f46515829b60c7259aafead5",
-      "verified_at": "2026-12-16T15:12:58.233Z",
+      "content_hash": "62526268fb781804516394ea22e5637a06823be9b88ca3fa1728841185b544cb",
+      "verified_at": "2026-12-22T10:26:05.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:12:58.233Z"
+      "last_updated": "2026-12-22T10:26:05.336Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",
@@ -23159,6 +23159,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-22T08:04:12.408Z"
+    },
+    "nvidia/Qwen4-35B-A3B-NVFP4": {
+      "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
+      "content_hash": "0d6b695d3b438f76d9e9e730f0f5ba5eb44912a3e9b69693711ce95466e743f0",
+      "verified_at": "2026-12-22T10:26:02.322Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-22T10:26:02.322Z"
     }
   },
   "repos": {

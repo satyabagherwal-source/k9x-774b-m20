@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T09:59:12.880Z",
+  "last_updated": "2026-12-22T10:27:05.149Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-21T05:54:48.110Z",
+      "processed_at": "2026-12-22T10:27:02.559Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1683,7 +1683,7 @@
       "staged_for_review": 0
     },
     "hf-liquidai-lfm3-1.7b-learnings.md": {
-      "processed_at": "2026-12-16T15:13:21.941Z",
+      "processed_at": "2026-12-22T10:27:00.446Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5196,9 +5196,14 @@
       "processed_at": "2026-12-22T08:07:02.527Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md": {
+      "processed_at": "2026-12-22T10:26:59.104Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12912,
-  "total_canonical_promoted": 1150,
-  "total_staged_for_review": 9578
+  "total_dossiers_evaluated": 12915,
+  "total_canonical_promoted": 1151,
+  "total_staged_for_review": 9579
 }
