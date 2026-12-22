@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T14:12:14.468Z",
+  "last_updated": "2026-12-22T14:28:31.048Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5151,14 +5151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seekstorm-seekstorm",
-      "content_hash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
-      "verified_at": "2026-12-14T22:17:26.494Z",
+      "content_hash": "1578890b2f2fef0163382e03bf87ad647d1f303ef9927af198f60ecc46c1775a",
+      "verified_at": "2026-12-22T14:28:31.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:17:26.494Z"
+      "last_updated": "2026-12-22T14:28:31.047Z"
     },
     "serafimcloud/21st": {
       "repository": "serafimcloud/21st",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
-      "verified_at": "2026-12-20T21:01:01.238Z",
+      "content_hash": "dfc4914b7cba92b89a35fc563b4cb1d6ef598d4a7033076dad9b8db768a6f08e",
+      "verified_at": "2026-12-22T14:28:19.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:01:01.238Z"
+      "last_updated": "2026-12-22T14:28:19.550Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -22656,14 +22656,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
-      "verified_at": "2026-12-16T18:01:06.509Z",
+      "content_hash": "d78eac2734a7c5335c7e601e64e3006cce8f5799c65321955c6c59ed9e4e3ae7",
+      "verified_at": "2026-12-22T14:28:17.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:01:06.509Z"
+      "last_updated": "2026-12-22T14:28:17.723Z"
     },
     "LoyalAI/loyal-6gb": {
       "repository": "LoyalAI/loyal-6gb",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T14:12:23.181Z",
+  "last_updated": "2026-12-22T14:28:42.081Z",
   "total_verified_learnings": 9386,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39661,
+  "total_items": 39665,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238267,8 +238267,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "4da91305",
-      "content_hash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
+      "source_version": "73675bb2",
+      "content_hash": "dfc4914b7cba92b89a35fc563b4cb1d6ef598d4a7033076dad9b8db768a6f08e",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -238386,6 +238386,11 @@
           "number": 15172,
           "title": "Render a node and everything inside it to a PNG",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15453,
+          "title": "skip the render probe when the page's web contents is already destroyed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238393,7 +238398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T21:01:00.647Z",
+      "verified_at": "2026-12-22T14:28:19.003Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238435,10 +238440,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "4da91305",
-      "content_hash": "e7bc8e6bcb2e4944177f699951f1e91aa027fd0475673e7ae79427d98dd676d8",
+      "source_version": "73675bb2",
+      "content_hash": "ee3fb9d45f15f946f7c114d9d0edb6e949f09d69411649d51322ec4f67c8d0e1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T21:01:02.098Z"
+      "persisted_at": "2026-12-22T14:28:20.547Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -238447,10 +238452,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "4da91305",
-      "content_hash": "cf85323a98b65d5bab417a9cda00c623015aeff1d673b7b29594a2dd0d2a342c",
+      "source_version": "73675bb2",
+      "content_hash": "b07df159f21325b19beb48d85e958ee13250664936e82ed0c792e11c3746abe0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:01:02.465Z"
+      "persisted_at": "2026-12-22T14:28:21.040Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -239699,9 +239704,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d68dd1bf08f7312d8c5611bae6e7a0312e9f54b4e953f772c58290bba9b04e7",
+      "content_hash": "217acc2bf9a189623c5cb793088b5f239d1a3c43e69faeeccc38f069331bab5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T21:01:11.368Z"
+      "persisted_at": "2026-12-22T14:28:37.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -239711,9 +239716,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "f443e18bb9b46bec4d91bf244f54d306ca832d3505476ad1c60d0b74bc1df241",
+      "content_hash": "451a65b74e23202f7bfc2006d7143ef0317770f89090755d17635a91cbf7e414",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:01:11.770Z"
+      "persisted_at": "2026-12-22T14:28:37.843Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -267926,8 +267931,8 @@
       "slug": "seekstorm-seekstorm",
       "platform": "github",
       "source_url": "https://github.com/SeekStorm/SeekStorm",
-      "source_version": "96981a3b",
-      "content_hash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
+      "source_version": "1b09c1de",
+      "content_hash": "1578890b2f2fef0163382e03bf87ad647d1f303ef9927af198f60ecc46c1775a",
       "dossier_path": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "promoted_rules": [
@@ -267957,7 +267962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:17:25.998Z",
+      "verified_at": "2026-12-22T14:28:30.339Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267997,10 +268002,10 @@
       "relative_path": "08_VERIFICATION/seekstorm-seekstorm-verification-protocol-empirical-defect-shield-for-seekstorm-.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeekStorm/SeekStorm",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "96981a3b",
-      "content_hash": "4694556069482bf82a105c5d154a9f55817914dc1d24b1fdce0d681e0140d8bc",
+      "source_version": "1b09c1de",
+      "content_hash": "0076b290f33e9df06ed66e8177586467f07228eb6222f057381462ec0ba8f017",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:17:27.910Z"
+      "persisted_at": "2026-12-22T14:28:32.476Z"
     },
     "candidate_directive-ios-make-constantstoexport-return-type-non-optional": {
       "item_id": "candidate_directive-ios-make-constantstoexport-return-type-non-optional",
@@ -268070,9 +268075,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seekstorm-seekstorm-learnings",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff6b09f21f847f080604e0f016af2330c6ebc9e51ea6befd148026c52041386f",
+      "content_hash": "099bbf0d62597663cf5ed53828c1bbbb073a2e8f8b220103ab1caee83ac33362",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:17:40.669Z"
+      "persisted_at": "2026-12-22T14:28:42.081Z"
     },
     "rule-8638": {
       "learning_id": "rule-8638",
@@ -286921,10 +286926,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "96981a3b",
-      "content_hash": "fd12a205de2589ab755b0c44dd56b8c041de2260eff73bdd0c5d3419cf84c350",
+      "source_version": "1b09c1de",
+      "content_hash": "de9ef02bb93c5c66deb46684aa64a354311dc3472f3d2868acf2701cee1caf8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:17:27.349Z"
+      "persisted_at": "2026-12-22T14:28:32.030Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants",
@@ -358633,9 +358638,9 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "71dbf2faac17895c62496276fba1cc1b3df764447c663e51db25c990ccb8a310",
+      "content_hash": "4b20357b6bc8333aa81615ccdc0a68bea03a4d1d1029c2fe4247c5b16f24bc96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:17:40.219Z"
+      "persisted_at": "2026-12-22T14:28:41.630Z"
     },
     "rule-10230": {
       "learning_id": "rule-10230",
@@ -520573,7 +520578,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
+      "content_hash": "d78eac2734a7c5335c7e601e64e3006cce8f5799c65321955c6c59ed9e4e3ae7",
       "dossier_path": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
       "promoted_rules": [],
@@ -520582,7 +520587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:01:06.104Z",
+      "verified_at": "2026-12-22T14:28:17.097Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -520599,9 +520604,9 @@
       "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
       "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "453b07a221f3e9f3fbc836cde03427cd5c7d4e969e6288278cc301c18ba87f52",
+      "content_hash": "2ef3219e2bf6d85e2abe378133af7023f1f8de51ef2633a15e60859a4bea2da5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T18:01:06.866Z"
+      "persisted_at": "2026-12-22T14:28:18.206Z"
     },
     "rule-14459": {
       "learning_id": "rule-14459",
@@ -520663,9 +520668,9 @@
       "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
       "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ea76d0a1bac78cf730d714825bf331b257e52e7ccd8e028ed52c11b711ed2ed",
+      "content_hash": "68d3aed3bd6bb52f4bd53dfca745c0ddf4adcb0af75c4d85891799e3137ad913",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T18:01:33.491Z"
+      "persisted_at": "2026-12-22T14:28:38.882Z"
     },
     "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps": {
       "item_id": "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps",
@@ -557538,6 +557543,56 @@
       "content_hash": "5be5d64480b125fb4db6443b32df8eaf1700ca412318461828282c44937b45df",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T14:12:22.334Z"
+    },
+    "rule-15453": {
+      "learning_id": "rule-15453",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15453,
+      "title": "skip the render probe when the page's web contents is already destroyed",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "73675bb2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T14:28:19.003Z"
+    },
+    "candidate_directive-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed": {
+      "item_id": "candidate_directive-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TVAK-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed.md",
+      "title": "skip the render probe when the page's web contents is already destroyed",
+      "repository": "zenbu-labs/terminal-browser",
+      "source_version": "73675bb2",
+      "content_hash": "9132ef59012b09489324dcf2945582bf582886f40415e981a2dcf9de731a70fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T14:28:20.013Z"
+    },
+    "candidate_directive-faster-result-aggregation-from-multi-sharded-index": {
+      "item_id": "candidate_directive-faster-result-aggregation-from-multi-sharded-index",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UBKL-faster-result-aggregation-from-multi-sharded-index.md",
+      "title": "Faster result aggregation from multi-sharded index",
+      "repository": "seekstorm-seekstorm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c48d024b05aa54800d57a839d01e5dd15d59dd099b3ea55299a0c1d0d911c15",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T14:28:41.110Z"
+    },
+    "candidate_directive-pixel-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed": {
+      "item_id": "candidate_directive-pixel-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U88Y-pixel-skip-the-render-probe-when-the-page-s-web-contents-is-already-destroyed.md",
+      "title": "pixel: skip the render probe when the page's web contents is already destroyed",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c6bd3e31dc3956f0c1cca651d56e9f36d97e50f36e815b18c166baebb4a1374",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T14:28:36.803Z"
     }
   },
   "ai-builder-brain": {

@@ -3353,10 +3353,10 @@
     "repository": "SeekStorm/SeekStorm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeekStorm/SeekStorm",
-    "sourceVersion": "96981a3b",
+    "sourceVersion": "1b09c1de",
     "license": "Apache-2.0",
-    "contentHash": "5d705e0d7395a8781e30da2329326dccd32dd5cafb5eca305831ad42d3514ca6",
-    "lastHarvestedAt": "2026-12-14T22:17:26.483Z",
+    "contentHash": "1578890b2f2fef0163382e03bf87ad647d1f303ef9927af198f60ecc46c1775a",
+    "lastHarvestedAt": "2026-12-22T14:28:30.899Z",
     "learningId": "learn-github-seekstorm-seekstorm"
   },
   "serafimcloud-21st": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "4da91305",
+    "sourceVersion": "73675bb2",
     "license": "MIT",
-    "contentHash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
-    "lastHarvestedAt": "2026-12-20T21:01:01.227Z",
+    "contentHash": "dfc4914b7cba92b89a35fc563b4cb1d6ef598d4a7033076dad9b8db768a6f08e",
+    "lastHarvestedAt": "2026-12-22T14:28:19.539Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -14965,8 +14965,8 @@
     "sourceUrl": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
     "sourceVersion": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
     "license": "Open-Source",
-    "contentHash": "671b1ea3d7fd977a5d065d72da188dcec873f7ce4cfe3d8f8d1ccae31b1f5fc8",
-    "lastHarvestedAt": "2026-12-16T18:01:06.492Z",
+    "contentHash": "d78eac2734a7c5335c7e601e64e3006cce8f5799c65321955c6c59ed9e4e3ae7",
+    "lastHarvestedAt": "2026-12-22T14:28:17.710Z",
     "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf"
   },
   "hf-loyalai-loyal-6gb": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T14:12:22.653Z",
+  "last_updated": "2026-12-22T14:28:41.630Z",
   "total_records": 4630,
   "domains": {
     "A": {
@@ -17682,8 +17682,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "e7bc8e6bcb2e4944177f699951f1e91aa027fd0475673e7ae79427d98dd676d8",
-      "created_at": "2026-12-20T21:01:02.098Z"
+      "content_hash": "ee3fb9d45f15f946f7c114d9d0edb6e949f09d69411649d51322ec4f67c8d0e1",
+      "created_at": "2026-12-22T14:28:20.547Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -17718,8 +17718,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "2d68dd1bf08f7312d8c5611bae6e7a0312e9f54b4e953f772c58290bba9b04e7",
-      "created_at": "2026-12-20T21:01:11.368Z"
+      "content_hash": "217acc2bf9a189623c5cb793088b5f239d1a3c43e69faeeccc38f069331bab5b",
+      "created_at": "2026-12-22T14:28:37.349Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -27800,8 +27800,8 @@
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "repository": "SeekStorm/SeekStorm",
-      "content_hash": "fd12a205de2589ab755b0c44dd56b8c041de2260eff73bdd0c5d3419cf84c350",
-      "created_at": "2026-12-14T22:17:27.349Z"
+      "content_hash": "de9ef02bb93c5c66deb46684aa64a354311dc3472f3d2868acf2701cee1caf8f",
+      "created_at": "2026-12-22T14:28:32.030Z"
     },
     "DOM-D-BFBE4A28": {
       "record_id": "DOM-D-BFBE4A28",
@@ -44163,8 +44163,8 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-learnings-technical-construction-intelligence-seekstorm-seek.md",
       "repository": "seekstorm-seekstorm-learnings",
-      "content_hash": "71dbf2faac17895c62496276fba1cc1b3df764447c663e51db25c990ccb8a310",
-      "created_at": "2026-12-14T22:17:40.219Z"
+      "content_hash": "4b20357b6bc8333aa81615ccdc0a68bea03a4d1d1029c2fe4247c5b16f24bc96",
+      "created_at": "2026-12-22T14:28:41.630Z"
     },
     "DOM-D-F29632A9": {
       "record_id": "DOM-D-F29632A9",
@@ -75828,8 +75828,8 @@
       "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-research-knowledge.md",
       "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "content_hash": "453b07a221f3e9f3fbc836cde03427cd5c7d4e969e6288278cc301c18ba87f52",
-      "created_at": "2026-12-16T18:01:06.866Z"
+      "content_hash": "2ef3219e2bf6d85e2abe378133af7023f1f8de51ef2633a15e60859a4bea2da5",
+      "created_at": "2026-12-22T14:28:18.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
@@ -75837,8 +75837,8 @@
       "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings-research.md",
       "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
-      "content_hash": "6ea76d0a1bac78cf730d714825bf331b257e52e7ccd8e028ed52c11b711ed2ed",
-      "created_at": "2026-12-16T18:01:33.491Z"
+      "content_hash": "68d3aed3bd6bb52f4bd53dfca745c0ddf4adcb0af75c4d85891799e3137ad913",
+      "created_at": "2026-12-22T14:28:38.882Z"
     },
     "DOM-H-023A91E7": {
       "record_id": "DOM-H-023A91E7",

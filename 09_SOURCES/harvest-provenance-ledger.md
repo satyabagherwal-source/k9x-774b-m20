@@ -21055,3 +21055,6 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `ef851475` | Multi-dimensional audit evidence | 2026-12-22T14:12:06.782Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `8ba11cf8` | Multi-dimensional audit evidence | 2026-12-22T14:12:12.409Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0bb04903` | Multi-dimensional audit evidence | 2026-12-22T14:12:14.458Z |
+| `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf` | `https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | `hf-banyoha` | Multi-dimensional audit evidence | 2026-12-22T14:28:17.710Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `73675bb2` | Multi-dimensional audit evidence | 2026-12-22T14:28:19.539Z |
+| `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `1b09c1de` | Multi-dimensional audit evidence | 2026-12-22T14:28:30.899Z |
