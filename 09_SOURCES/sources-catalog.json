@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "3f9382dc",
+    "sourceVersion": "a6b342e6",
     "license": "NOASSERTION",
-    "contentHash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
-    "lastHarvestedAt": "2026-12-21T19:44:49.365Z",
+    "contentHash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
+    "lastHarvestedAt": "2026-12-22T02:25:58.565Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -8455,8 +8455,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
     "sourceVersion": "hf-mistralai-timestral-209m",
     "license": "Open-Source",
-    "contentHash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
-    "lastHarvestedAt": "2026-12-16T05:56:42.315Z",
+    "contentHash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
+    "lastHarvestedAt": "2026-12-22T02:25:45.230Z",
     "learningId": "learn-huggingface-mistralai-timestral-209m"
   },
   "software-mansion-react-native-screens": {

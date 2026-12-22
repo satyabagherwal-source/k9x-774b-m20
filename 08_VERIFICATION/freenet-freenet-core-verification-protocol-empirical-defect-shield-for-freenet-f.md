@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "3f9382dc",
+  "source_version": "a6b342e6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T19:44:49.747Z",
+  "timestamp": "2026-12-22T02:25:58.949Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `3f9382dc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T19:44:49.747Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a6b342e6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T02:25:58.949Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `3f9382dc`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `a6b342e6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:44:47.437Z  
+> **Harvest Timestamp**: 2026-12-22T02:25:56.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,13 +1749,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6892** (2026-12-21): **ci: expect exit-47 release check in hand-run loop e2e (#6889)**
-  *Symptoms*: ## Problem  `#6890` merged the non-systemd installer e2e suite (`scripts/install-e2e-linux.sh` and `.github/workflows/install-e2e-linux.yml`), which expected the hand-run loop to exit on status 47 without running `freenet update`. `#6889` changed the hand-run loop to run `freenet update --quiet` once on exit 47 (without `FREENET_POST_STOP_EXIT_CODE`) and then stop if nothing newer is installed.  ## Solution  Update `scripts/install-e2e-linux.sh` and `.github/workflows/install-e2e-linux.yml` to assert the `#6889` exit-47 release-check behavior in the hand-run loop and document how it differs from the runit service backoff.  ## Testing  - `shellcheck scripts/install-e2e-linux.sh` and `bash -n scripts/install-e2e-linux.sh` pass on `085859dc6`. - Local Alpine and Devuan container runs and exit-47 stub checks passed on the identical file contents prior to rebase onto `#6890`.  Refs backlog #439.  [AI-assisted - Gemini]
+- **Issue #6896** (2026-12-22): **fix(service): replace pkill -f with verified Unix orphan reaper**
+  *Symptoms*: ## Problem  On macOS DMG installs, `kill_stale_freenet_processes` and `freenet service doctor` run `pkill -f "freenet network"`, while the `.app` bundle launches its node as `.../freenet-bin network`. As a result, a node orphaned by a dead wrapper is never cleaned up and holds the API port when a new wrapper starts.  Simply widening the `pkill -f` pattern (as attempted and reverted in #6094) exposes two failure modes: 1. Sending a single `SIGTERM` followed by a 2 s sleep races a busy node's graceful drain. The newly spawned child can hit port-in-use (exit 43) during its 5 s pre-flight and terminate the wrapper loop permanently (`KeepAlive=false`), leaving no node once the orphan finishes draining. 2. `freenet service doctor` had no parent-PID filter despite its comments. Widening the pattern would signal a healthy tray wrapper's live child, causing the tray wrapper to exit cleanly while `doctor` starts the legacy agent.  The generated macOS launchd wrapper script in `crates/core/src/bin/commands/service/macos.rs` also used the literal `"freenet network"` pattern in both its startup cleanup and port-conflict paths, missing `freenet-bin network`.  ## Approach  Replace broad `pkill -f "freenet network"` across Rust and the macOS launchd script with a verified Unix orphan reaper:  - **Shared Unix orphan reaper (`service/purge.rs`):**   - Lists processes using unambiguous POSIX/BSD `ps -A -ww -o uid= -o pid= -o ppid= -o command=` and inspects candidates individually with `LC_ALL=C
 
-- **Issue #6891** (2026-12-21): **CI: Claude rule review is failing to run**
-  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/50800756057  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
+- **Issue #6895** (2026-12-21): **CI: Claude rule review is failing to run**
+  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/50883363473  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
   **Post-Mortem & Fix Analysis**:
-  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/50811598748. Closing.
+  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/50905072348. Closing.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1772,92 +1772,618 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f9382dc` (2026-12-21)
-**Commit Message**: ci: expect exit-47 release check in hand-run loop e2e (#6889) (#6892)
+### Incident Patch 1: `a6b342e6` (2026-12-22)
+**Commit Message**: fix(service): replace pkill -f with verified Unix orphan reaper (#6896)
 
-**File**: `.github/workflows/install-e2e-linux.yml` (modified, +3/-1)
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +1524/-109)
 ```diff
-@@ -5,7 +5,9 @@ name: Install E2E (Linux without systemd)
- # container, driven by scripts/install-e2e-linux.sh (read its header for what
- # each run checks). It installs real releases, runs the supervisor the
- # installer points to, crashes the node to exercise the update path, holds the
--# client API port to check exit 47 does not update, and uninstalls (#5125).
-+# client API port to check the exit 47 handling (runit backs off without
-+# updating; the hand-run loop checks for a release once, then stops), and
-+# uninstalls (#5125).
- #
- # A one-off run of the same journey by hand (2026-12-19) found five defects
- # that no CI job saw; this makes it repeatable.
+@@ -715,31 +715,114 @@ mod tests {
+         );
+     }
+ 
+-    /// Regression guard for the ordering invariant the single-instance
+-    /// guard depends on: `acquire_wrapper_single_instance_lock` MUST run
+-    /// before `kill_stale_freenet_processes` in `run_wrapper` (#5132) — a
+-    /// second wrapper has to detect the first one is still alive BEFORE
+-    /// force-killing what it (wrongly) assumes are only stale orphans. This
+-    /// is a call-order invariant inside one function, not something a
+-    /// behavioral unit test can exercise, so pin it textually — mirrors the
+-    /// `windows_first_run_wiring_is_present` source-scrape pattern above and
+-    /// runs on every platform even though the guarded code is
+-    /// macOS/Windows-only.
++    /// Extract the body of a top-level function from `signature` to its
++    /// matching closing `}`, skipping string and char literals, per `AGENTS.md`
++    /// source-scrape hygiene.
++    fn fn_body<'a>(src: &'a str, signature: &str) -> &'a str {
++        let start = src
++            .find(signature)
++            .unwrap_or_else(|| panic!("missing function signature: {signature}"));
++        let after_sig = &src[start..];
++        let open_rel = after_sig
++            .find('{')
++            .unwrap_or_else(|| panic!("missing opening brace for: {signature}"));
++        let bytes = after_sig.as_bytes();
++        let slice = &bytes[open_rel..];
++        let mut depth = 0usize;
++        let mut in_str = false;
++        let mut escape = false;
++        let mut i = 0usize;
++        while i < slice.len() {
++            let b = slice[i];
++            if in_str {
++                if escape {
++                    escape = false;
++                } else if b == b'\\' {
++                    escape = true;
++                } else if b == b'"' {
++                    in_str = false;
++                }
++                i += 1;
++                continue;
++            }
++            // Skip char literals like `'"'`, `'{'`, `'}'`, `'\''` (without
++            // confusing Rust lifetime tokens like `'a`).
++            if b == b'\'' {
++                if i + 3 < slice.len() && slice[i + 1] == b'\\' && slice[i + 3] == b'\'' {
++                    i += 4;
++                    continue;
++                }
++                if i + 2 < slice.len() && slice[i + 2] == b'\'' {
++                    i += 3;
++                    continue;
++                }
++            }
++            match b {
++                b'"' => in_str = true,
++                b'{' => depth += 1,
++                b'}' => {
++                    depth -= 1;
++                    if depth == 0 {
++                        return &after_sig[..open_rel + i + 1];
++                    }
++                }
++                _ => {}
++            }
++            i += 1;
++        }
++        panic!("unterminated function body for: {signature}");
++    }
++
++    /// Regression pin for the ordering invariant the single-instance guard
++    /// depends on (#5132, #6097): `acquire_wrapper_single_instance_lock` MUST
++    /// run before `run_wrapper_loop` (and its startup `kill_stale_freenet_processes`),
++    /// and `drain_pre_spawn_tray_actions` must honor any buffered Quit/Stop click
++    /// before marking `WrapperStatus::Running` and spawning the node. Mirrors
++    /// `windows_first_run_wiring_is_present` and runs on every platform.
+     #[test]
+     fn wrapper_lock_is_acquired_before_killing_stale_processes() {
+         let wrapper = include_str!("service/wrapper.rs");
+-        let acquire_pos = wrapper
++        let run_wrapper_body = fn_body(wrapper, "pub(super) fn run_wrapper(");
++        let acquire_pos = run_wrapper_body
+             .find("acquire_wrapper_single_instance_lock()")
+             .expect("run_wrapper must call acquire_wrapper_single_instance_lock");
+-        let kill_pos = wrapper
+-            .find("kill_stale_freenet_processes(&log_dir)")
+-            .expect("run_wrapper must call kill_stale_freenet_processes");
++        let loop_call_pos = run_wrapper_body
++            .find("run_wrapper_loop(")
++            .expect("run_wrapper must invoke run_wrapper_loop");
+         assert!(
+-            acquire_pos < kill_pos,
++            acquire_pos < loop_call_pos,
+             "acquire_wrapper_single_instance_lock must run BEFORE \
+-             kill_stale_freenet_processes in run_wrapper, or a second wrapper \
+-             can kill the first wrapper's live backend before the guard has a \
+-             chance to detect it and exit"
++             run_wrapper_loop (and its startup kill_stale_freenet_processes) in \
++             run_wrapper, or a second wrapper can kill the first wrapper's live \
++             backend before the guard has a chance to detect it and exit"
++        );
++        assert!(
++            !run_wrapper_body.contains("kill_stale_freenet_processes("),
++            "startup kill_stale_freenet_processes must run inside run_wrapper_loop \
++             (after the single-instance lock and on the Quit-interrupt
 ```
 
-**File**: `scripts/install-e2e-linux.sh` (modified, +22/-7)
+**File**: `crates/core/src/bin/commands/service/launch_at_login.rs` (modified, +4/-3)
 ```diff
-@@ -16,8 +16,11 @@
- #     (sysvinit);
- #   - the update path: a manual `freenet update`, and a crashed node that the
- #     supervisor updates to the LATEST release and restarts;
--#   - exit 47 (a non-Freenet program holds the client API port): the hand-run
--#     loop and the runit service stop or back off instead of updating;
-+#   - exit 47 (a non-Freenet program holds the client API port): the runit
-+#     service backs off without updating (below its give-up cap, where it
-+#     checks once for a release; the run does not reach the cap); the
-+#     hand-run loop checks once for a newer release (#6889) and, with the
-+#     latest already installed, stops;
- #   - uninstalling with the command the installer prints.
- #
- # Inside the container runit is a runsvdir scanning /var/service (not runit as
-@@ -391,7 +394,7 @@ test_runit() {
+@@ -483,9 +483,10 @@ pub(super) fn legacy_launchd_agent_present() -> bool {
+ // disk (`~/.local/bin/freenet` by default, `/usr/local/bin/freenet`, etc.).
+ //
+ // When such a user installs the signed DMG, both auto-starts race for port
+-// 7509 on every login: launchd respawns the legacy backend, the DMG wrapper's
+-// `kill_stale_freenet_processes` pkills it, launchd respawns it again, and the
+-// new wrapper's backend loses the port race and exits 43.
++// 7509 on every login: launchd keeps the legacy wrapper and backend running
++// (and `kill_stale_freenet_processes` only reaps PPID==1 orphans, sparing the
++// legacy wrapper's live child), so the new wrapper's backend loses the port
++// race and exits 43 unless the legacy migration boots out the old agent.
+ //
+ // On first DMG launch we migrate by removing the legacy plist (after booting
+ // out its launchd agent) and the legacy CLI binaries, then letting the normal
+```
+
+**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +525/-17)
+```diff
+@@ -241,9 +241,10 @@ ondisk_version() {{
+     version_line "{binary}"
+ }}
  
-     # With the latest release installed: an older node exits 42 for its
-     # update before it ever checks the port.
--    log "Void: exit 47 (port held by another program) must not run the updater"
-+    log "Void: exit 47 (port held by another program) must not run the updater below the give-up cap"
-     svc stop || fail "service stop failed"
-     wait_for 60 node_gone || fail "node still running after service stop"
-     # Only lines logged from here on count.
-@@ -484,7 +487,7 @@ test_hand_run_loop() {
+-# Enumerate PIDs of `freenet network` processes owned by the current user.
++# Enumerate PIDs of `freenet network` / `freenet-bin network` processes owned
++# by the current user (#6097).
+ holder_pids() {{
+-    pgrep -f -u "$(id -u)" "freenet network" 2>/dev/null
++    pgrep -f -u "$(id -u)" '(^|/)freenet(-bin)? network($|[[:space:]])' 2>/dev/null
+ }}
  
-     # With the latest release installed by the crash test: an older node exits
-     # 42 for its update before it ever checks the port.
--    log "$distro: exit 47 (port held by another program) must end the loop without updating"
-+    log "$distro: exit 47 (port held by another program) must check for a release once, then end the loop"
-     start_port_holder
-     rc=0
-     as_user timeout 180 sh -x /tmp/loop.sh > /tmp/loop47.log 2>&1 || rc=$?
-@@ -499,9 +502,21 @@ test_hand_run_loop() {
-     if ! grep -qE '^\+* *s=47$' /tmp/loop47.log; then
-         fail "the node did not exit 47 with the client API port held"
-     fi
--    # One grep: under pipefail, `grep -q` closing a pipe early fails it.
--    if grep -qE '^\+.*update --quiet' /tmp/loop47.log; then
--        fail "exit 47 ran 'freenet update' in the loop"
-+    # Since #6889 the loop runs `freenet update` once on 47, without the stop
-+    # status (a 47 there makes the updater skip the check), and stops unless
-+    # it installed a release. The latest is installed, so: one update, no
-+    # stop status in it, and no second start of the node.
-+    # grep -c, not `grep -q` in a pipe: under pipefail an early close fails it.
-+    updates=$(grep -cE '^\+.*update --quiet' /tmp/loop47.log || true)
-+    if [ "$updates" -ne 1 ]; then
-+        fail "exit 47 ran 'freenet update' $updates times in the loop, expected once"
+ # Resolve a PID's executable path on macOS. `ps -o command=` yields the full
+@@ -256,7 +257,85 @@ holder_pids() {{
+ # is gone. (If the holder's argv ever stops ending in ` network` this yields the
+ # full command line, which still drives the version comparison correctly.)
+ holder_exe() {{
+-    ps -o command= -p "$1" 2>/dev/null | sed 's/ network$//'
++    ps -ww -o command= -p "$1" 2>/dev/null | sed 's/ network$//'
++}}
++
++# Return 0 if PID's `ps -ww -o comm=` basename is `freenet` or `freenet-bin`.
++# `-ww` prevents BSD `ps` from truncating long macOS bundle or AppTranslocation
++# paths when stdin is /dev/null under launchd. Per macOS `ps(1)`, BSD `comm=`
++# outputs the command path / argv[0] (unlike Linux procps's 15-byte task name),
++# rejecting shell wrappers and search tools whose executable basename is not
++# `freenet` or `freenet-bin`. Handles both full paths (including spaces in
++# directories) and bare basenames.
++# Known macOS limitation: launchd is PID 1, so a custom same-user LaunchAgent
++# running `freenet network` directly without CLI flags (configured solely via
++# plist EnvironmentVariables) also has PPID==1; still strictly safer than pkill.
++is_freenet_comm() {{
++    local comm base
++    comm="$(ps -ww -o comm= -p "$1" 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
++    base="${{comm##*/}}"
++    [ "$base" = "freenet" ] || [ "$base" = "freenet-bin" ]
++}}
++
++# Return 0 if PID is a zombie (`Z*` in `ps -o stat=`), 1 otherwise.
++pid_is_zombie() {{
++    case "$(ps -o stat= -p "$1" 2>/dev/null | tr -d '[:space:]')" in
++        Z*) return 0 ;;
++        *) return 1 ;;
++    esac
++}}
++
++# Return 0 if the command line specifies a custom instance flag (`--ws-api-port`,
++# `--config-dir`, or `--data-dir`) on token boundaries, matching the Rust reaper.
++has_custom_instance_flag() {{
++    case " $1 " in
++        *" --ws-api-port "*|*" --ws-api-port="*|*" --config-dir "*|*" --config-dir="*|*" --data-dir "*|*" --data-dir="*)
++            return 0 ;;
++        *) return 1 ;;
++    esac
++}}
++
++# Read the locale-invariant process start timestamp (`lstart`) for PID reuse checks.
++pid_lstart() {{
++    LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'
++}}
++
++# Return 0 if PID is a live, non-zombie, same-UID, PPID==1 default-instance
++# `freenet`/`freenet-bin network` orphan. When $3 (expected_lstart) is non-empty,
++# also requires `pid_lstart` to match so a recycled PID is never signaled.
++is_verified_orphan_pid() {{
++    local pid="$1" my_uid="$2" expected_lstart="$3" cur_uid cur_ppid cur_args cur_lstart
++    cur_uid="$(ps -o uid= -p "$pid" 2>/dev/null | tr -d '[:space:]')"
++    [ "$cur_uid" = "$my_uid" ] || return 1
++    cur_ppid="$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d '[:space:]')"
++    [ "$cur_ppid" = "1" ] || return 1
++    is_freenet_comm "$pid" || return 1
++    pid_is_zombie "$pid" && return 1
++    cur_args="$(ps -ww -o command= -p "$pid" 2>/dev/null)"
++    [ -n "$cur_args" ] || return 1
++    printf '%s\n' "$cur_args" | grep -qE '(^|/)freenet(-bin)? network($|[[:space:]])' || return 1
++    has_custom_instance_flag "$cur_args" && return 1
++    if [ -n "$expected_lstart" ]; then
++        cur_lstart="$(pid_lstart "$pid")"
++        [ "$cur_lstart" = "$expected_lstart" ] || return 1
 +    fi
-+    if grep -qE '^\+.*FREENET_POST_STOP_EXIT_CODE=[^ ]' /tmp/loop47.log; then
-+        fail "the update after exit 47 got a stop status, so it skipped the release check"
-+    fi
-+    starts=$(grep -cE '^\+.* network$' /tmp/loop47.log || true)
-+    if [ "$starts" -ne 1 ]; then
-+        fail "with nothing newer to install, the loop started the node $starts times after exit 47, expected once"
-     fi
++    return 0
++}}
++
++# Record a PID in the QUIC breaker deliberate-stop note before signaling it, so
++# the next node start does not misread an intentional orphan reap as a QUIC
++# crash (#5940, #6097). Best effort, atomic rename, bounded to 32 PIDs.
++# Note format: newline-separated numeric PIDs (Rust's `record_deliberate_stop`
++# writes `lines.join("\n")` without a trailing newline, so we always insert a
++# newline after reading any existing file before appending).
++record_quic_stop_note() {{
++    local note_dir="$HOME/Library/Logs/freenet"
++    local note="$note_dir/{quic_stop_note_file}"
++    local tmp="$note.tmp.$$"
++    mkdir -p "$note_dir" 2>/dev/null || return 0
++    {{ if [ -s "$note" ]; then cat "$note" 2>/dev/null; printf '\n'; fi; printf '%s\n' "$1"; }} \
++        | grep -E '^[0-9]+$' | tail -n 32 > "$tmp" 2>/dev/null \
++        && mv -f "$tmp" "$note" 2>/dev/null || rm -f "$tmp" 2>/dev/null
+ }}
  
-     log "$distro: uninstall with the printed command"
+ # Stale-orphan self-heal for exit 43.
+@@ -286,11 +365,16 @@ holder_exe() {{
+ # Kill is SIGTERM, then SIGKILL (the original incident's orphan ignored SIGTERM
+ # for >11s). Returns 0 = killed a stale orphan, relaunch; 1 = defer.
+ heal_stale_orphan_or_defer() {{
+-    local ondisk pid exe holder_ver ppid version_mismatch killed=1
++    local my_uid ondisk
+```
+
+**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +926/-76)
+```diff
+@@ -21,91 +21,931 @@ pub(super) fn doctor_log_dir() -> PathBuf {
+     }
+ }
+ 
+-/// Reap stale `freenet network` processes, escalating to SIGKILL for any that
+-/// ignore the initial SIGTERM.
++/// Maximum time to wait after SIGTERM for orphaned nodes to drain before
++/// escalating to SIGKILL (#3967, #6097).
+ ///
+-/// `kill_stale_freenet_processes` (the wrapper-startup reaper) sends a single
+-/// `pkill` (SIGTERM) and returns. That is right for the startup path — the
+-/// wrapper is about to relaunch and a lingering drainer will exit on its own —
+-/// but `doctor` is invoked precisely because a node is WEDGED, and the original
+-/// incident's orphan ignored SIGTERM for >11s (see `heal_stale_orphan_or_defer`
+-/// in `generate_wrapper_script`). So here we SIGTERM, wait, then SIGKILL the
+-/// holdouts. Returns the number of processes that were still matching after the
+-/// SIGTERM pass (i.e. needed escalation), for the summary output.
+-#[cfg(unix)]
+-fn reap_stale_freenet_processes_escalating(log_dir: &Path) -> usize {
+-    let uid = std::process::Command::new("id")
+-        .arg("-u")
+-        .output()
+-        .ok()
+-        .and_then(|o| String::from_utf8(o.stdout).ok())
+-        .unwrap_or_default();
+-    let escalated = kill_pattern_escalating(uid.trim(), "freenet network", 12);
+-    if escalated > 0 {
+-        log_wrapper_event(
+-            log_dir,
+-            "doctor: stale freenet network process(es) ignored SIGTERM, sent SIGKILL",
+-        );
+-    } else {
+-        log_wrapper_event(log_dir, "doctor: reaped stale freenet network process(es)");
++/// Intentionally shorter than `default_shutdown_drain_secs()` (30s) so a
++/// wedged desktop orphan does not stall app startup for half a minute; healthy
++/// idle orphans typically exit within 1-3s, and tray Quit interrupts the wait
++/// within one `ORPHAN_REAP_POLL_INTERVAL` slice.
++#[cfg_attr(not(unix), allow(dead_code))]
++pub(super) const ORPHAN_REAP_SIGTERM_GRACE: std::time::Duration =
++    std::time::Duration::from_secs(12);
++
++/// Maximum time to wait after SIGKILL for the kernel to reap the process and
++/// release its sockets before restarting.
++#[cfg_attr(not(unix), allow(dead_code))]
++pub(super) const ORPHAN_REAP_SIGKILL_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
++
++/// Polling interval while waiting for signaled orphans to exit. Short enough
++/// that tray Quit interrupts the wait promptly.
++#[cfg_attr(not(unix), allow(dead_code))]
++pub(super) const ORPHAN_REAP_POLL_INTERVAL: std::time::Duration =
++    std::time::Duration::from_millis(200);
++
++/// One row parsed from `ps -A -ww -o uid= -o pid= -o ppid= -o command=`.
++#[cfg_attr(not(unix), allow(dead_code))]
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(super) struct PsRow {
++    pub uid: u32,
++    pub pid: u32,
++    pub ppid: u32,
++    pub command: String,
++}
++
++/// Per-PID verification snapshot parsed from targeted `ps -p <pid>` queries.
++#[cfg_attr(not(unix), allow(dead_code))]
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(super) struct PsProcessInfo {
++    pub uid: u32,
++    pub ppid: u32,
++    pub stat: String,
++    pub comm: String,
++    pub command: String,
++    pub lstart: Option<String>,
++}
++
++/// Result of a Unix orphan-reap pass.
++#[cfg_attr(not(unix), allow(dead_code))]
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
++pub(super) struct ReapSummary {
++    /// Number of verified orphan processes sent SIGTERM.
++    pub signaled: usize,
++    /// Number of survivors that remained live after the grace window and were
++    /// sent SIGKILL after identity re-verification.
++    pub escalated: usize,
++    /// True if `should_abort` fired before the reap finished (e.g. tray Quit).
++    pub aborted: bool,
++}
++
++#[cfg_attr(not(unix), allow(dead_code))]
++fn split_next_ws_token(s: &str) -> Option<(&str, &str)> {
++    let s = s.trim_start_matches(|c: char| c.is_ascii_whitespace());
++    if s.is_empty() {
++        return None;
++    }
++    match s.find(|c: char| c.is_ascii_whitespace()) {
++        Some(idx) => Some((&s[..idx], &s[idx..])),
++        None => Some((s, "")),
++    }
++}
++
++/// Parse lines emitted by `ps -A -ww -o uid= -o pid= -o ppid= -o command=`.
++///
++/// Placing the three fixed numeric columns before the single trailing
++/// free-form `command=` column preserves spaces inside install paths such as
++/// `/Users/Some User/Freenet.app/Contents/MacOS/freenet-bin network`.
++/// Unparseable lines are skipped (fail open).
++#[cfg_attr(not(unix), allow(dead_code))]
++pub(super) fn parse_ps_table(output: &str) -> Vec<PsRow> {
++    let mut rows = Vec::new();
++    for line in output.lines() {
++        let Some((uid_s, rest)) = split_next_ws_token(line) else {
++            continue;
++        };
++        let Some((pid_s, rest)) = split_next_ws_token(rest) else {
++            continue;
++        };
++        let Some((ppid_s, rest)) = split_next_ws_token(rest) else {
++            continue;
++        };
++        let (Ok(uid), Ok(pid), Ok(ppid)) = (
++            uid_s.parse::<u32>(),
++
+```
+
+**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +352/-130)
+```diff
+@@ -756,7 +756,7 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+     //   - `open_log_file` notepad/open/xdg-open    (tray.rs)
+     //   - `taskkill_pid` (nulls all three) and `list_freenet_processes`
+     //     (`.output()` — fresh pipes, no stdin inherit), reached directly via
+-    //     `kill_stale_freenet_processes` (called below) and via
++    //     `kill_stale_freenet_processes` (called in `run_wrapper_loop` after lock acquisition) and via
+     //     `kill_freenet_service_processes` (the `update.rs` restart path)
+     // Add any new child spawn in this module with null stdio by default.
+     // See #3933 / #3934 and `.claude/rules/bug-prevention-patterns.md`
+@@ -786,17 +786,16 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+ 
+     // Wrapper single-instance guard (macOS + Windows). MUST run before
+     // `kill_stale_freenet_processes` and before anything user-visible.
+-    // The kill helper matches the CURRENTLY-RUNNING backend child of a
+-    // live wrapper, not just stale orphans; if we were to kill_stale
+-    // before the single-instance check, a second wrapper would happily
+-    // murder the first wrapper's backend, then see a free port/process
+-    // slot, then proceed to build a duplicate tray — or, on Windows,
+-    // race a freshly spawned `freenet network` against the first
+-    // wrapper's own respawn of its just-killed child, both reading and
+-    // (pre-#5132-fix) non-atomically rewriting config.toml. The guard is
+-    // immune to that race because it inspects wrapper-level state (a
+-    // lockfile on macOS, a named kernel mutex on Windows, held by the
+-    // first wrapper process) rather than backend state.
++    // On Windows, `taskkill` matches the CURRENTLY-RUNNING backend child of a
++    // live wrapper, not just stale orphans; if we were to kill_stale before
++    // the single-instance check, a second wrapper would kill the first
++    // wrapper's backend and race a freshly spawned `freenet network` against
++    // the first wrapper's own respawn, both reading and (pre-#5132-fix)
++    // non-atomically rewriting config.toml. On macOS/Unix the orphan reaper
++    // already restricts reaping to PPID==1 orphans (#6097), so keeping the
++    // lock first is defense-in-depth and prevents duplicate trays. The guard
++    // inspects wrapper-level state (a lockfile on macOS, a named kernel mutex
++    // on Windows, held by the first wrapper process) rather than backend state.
+     //
+     // macOS: phase-1 smoke test on 2026-04-22 reproduced a duplicate
+     // tray whenever launchd's RunAtLoad fired while the user's open-
+@@ -884,12 +883,6 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+         }
+     };
+ 
+-    // Kill stale freenet network processes from a previous wrapper instance.
+-    // Runs AFTER the single-instance lock so we only ever kill orphans:
+-    // any live peer wrapper holds the lock and would have blocked us
+-    // above. Concurrent overlap cases exit silently before reaching here.
+-    kill_stale_freenet_processes(&log_dir);
+-
+     #[cfg(any(target_os = "windows", target_os = "macos"))]
+     {
+         use super::super::tray::{TrayAction, WrapperStatus};
+@@ -1290,33 +1283,25 @@ const NETWORK_PROBE_ADDR: &str = "freenet.org:443";
+ /// the wrapper loop starts.
+ fn wait_for_network_ready(
+     log_dir: &Path,
+-    #[cfg(any(target_os = "windows", target_os = "macos"))] action_rx: Option<
+-        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
+-    >,
+-    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _action_rx: Option<
+-        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
+-    >,
++    #[cfg(any(target_os = "windows", target_os = "macos"))] tray_inbox: Option<TrayInbox<'_>>,
++    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _tray_inbox: Option<()>,
+ ) -> bool {
+     wait_for_network_ready_inner(
+         log_dir,
+         NETWORK_PROBE_ADDR,
+         #[cfg(any(target_os = "windows", target_os = "macos"))]
+-        action_rx,
++        tray_inbox,
+         #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+-        _action_rx,
++        _tray_inbox,
+     )
+ }
+ 
+ /// Inner implementation with configurable probe address for testing.
+ pub(super) fn wait_for_network_ready_inner(
+     log_dir: &Path,
+     probe_addr: &str,
+-    #[cfg(any(target_os = "windows", target_os = "macos"))] action_rx: Option<
+-        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
+-    >,
+-    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _action_rx: Option<
+-        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
+-    >,
++    #[cfg(any(target_os = "windows", target_os = "macos"))] tray_inbox: Option<TrayInbox<'_>>,
++    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _tray_inbox: Option<()>,
+ ) -> bool {
+     use std::net::ToSocketAddrs;
+ 
+@@ -1341,12 +1326,12 @@ pub(super) fn wait_for_network_ready_inner(
+         let jittered = jitte
+```
+
+---
+
+### Incident Patch 2: `4eecacd9` (2026-12-21)
+**Commit Message**: fix: keep the user PATH when the installer cannot read it (#6894)
+
+**File**: `crates/core/src/bin/commands/setup_wizard/installer.rs` (modified, +142/-29)
+```diff
+@@ -418,6 +418,13 @@ fn extract_fdev_from_zip(
+ /// Add a directory to the user's PATH environment variable via the registry.
+ /// Preserves the existing registry value type (REG_EXPAND_SZ) to avoid
+ /// breaking PATH entries that use `%VARIABLE%` expansion.
++///
++/// Leaves PATH untouched and returns the error if the current value cannot
++/// be read for any reason other than it not existing (#6885).
++///
++/// Only the first-install wizard (`run_install`) calls this, and it treats an
++/// error as non-fatal. The in-place upgrade and `freenet update` never touch
++/// PATH.
+ #[cfg(target_os = "windows")]
+ fn add_to_user_path(dir: &Path) -> Result<()> {
+     #[rustfmt::skip] // CI and local rustfmt disagree on ordering
+@@ -426,18 +433,56 @@ fn add_to_user_path(dir: &Path) -> Result<()> {
+     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
+     let env = hkcu.open_subkey_with_flags("Environment", KEY_READ | KEY_WRITE)?;
+ 
+-    // Read as raw value to preserve REG_EXPAND_SZ type
+-    let raw_val = env
+-        .get_raw_value("Path")
+-        .unwrap_or_else(|_| winreg::RegValue {
+-            bytes: std::borrow::Cow::Owned(Vec::new()),
+-            vtype: REG_EXPAND_SZ,
+-        });
++    // Read as raw value to preserve REG_EXPAND_SZ type. A missing value means
++    // the user has no PATH yet; a new one is created as REG_EXPAND_SZ.
++    let existing = registry_value_if_set(env.get_raw_value("Path"))
++        .context("Could not read the user PATH from the registry; leaving it unchanged")?;
++    let (current_bytes, vtype) = match existing {
++        Some(val) => (val.bytes.into_owned(), val.vtype),
++        None => (Vec::new(), REG_EXPAND_SZ),
++    };
++
++    let Some(new_bytes) = user_path_with_dir(&current_bytes, &dir.to_string_lossy()) else {
++        return Ok(());
++    };
++
++    env.set_raw_value(
++        "Path",
++        &winreg::RegValue {
++            bytes: std::borrow::Cow::Owned(new_bytes),
++            vtype, // preserve original type
++        },
++    )?;
++
++    // Broadcast WM_SETTINGCHANGE so running Explorer picks up the change
++    broadcast_environment_change();
++
++    Ok(())
++}
+ 
++/// Treat a registry read that failed because the value does not exist as
++/// "not set", and pass every other error through.
++///
++/// Only `NotFound` says the user has no `Path`. Access denied or a transient
++/// registry error says nothing about its contents, and writing back after one
++/// would replace the user's whole PATH with the Freenet directory (#6885).
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++fn registry_value_if_set<T>(read: std::io::Result<T>) -> std::io::Result<Option<T>> {
++    match read {
++        Ok(value) => Ok(Some(value)),
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
++        Err(e) => Err(e),
++    }
++}
++
++/// Return the new raw value for a user `Path` whose current raw value is
++/// `current` (UTF-16LE, as stored in the registry), with `dir` appended as a
++/// new entry, or `None` if `dir` is already one of its entries.
++#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
++fn user_path_with_dir(current: &[u8], dir: &str) -> Option<Vec<u8>> {
+     // Decode the wide string from the registry
+     let current_path = String::from_utf16_lossy(
+-        &raw_val
+-            .bytes
++        &current
+             .as_chunks::<2>()
+             .0
+             .iter()
+@@ -447,45 +492,32 @@ fn add_to_user_path(dir: &Path) -> Result<()> {
+     .trim_end_matches('\0')
+     .to_string();
+ 
+-    let dir_str = dir.to_string_lossy();
+-
+     // Check if already in PATH: compare individual entries, not substrings
+     let already_present = current_path
+         .split(';')
+-        .any(|entry| entry.trim().eq_ignore_ascii_case(dir_str.as_ref()));
++        .any(|entry| entry.trim().eq_ignore_ascii_case(dir));
+ 
+     if already_present {
+-        return Ok(());
++        return None;
+     }
+ 
+     // Append to PATH
+     let new_path = if current_path.is_empty() {
+-        dir_str.to_string()
++        dir.to_string()
+     } else {
+-        format!("{current_path};{dir_str}")
++        format!("{current_path};{dir}")
+     };
+ 
+-    // Write back preserving the original value type (typically REG_EXPAND_SZ)
++    // Encode back, preserving the original value type at the call site
++    // (typically REG_EXPAND_SZ)
+     let mut new_bytes: Vec<u8> = new_path
+         .encode_utf16()
+         .chain(Some(0)) // null terminator
+         .flat_map(|c| c.to_le_bytes())
+         .collect();
+     // Ensure double-null termination for REG_EXPAND_SZ
+     new_bytes.extend_from_slice(&[0, 0]);
+-
+-    env.set_raw_value(
+-        "Path",
+-        &winreg::RegValue {
+-            bytes: std::borrow::Cow::Owned(new_bytes),
+-            vtype: raw_val.vtype, // preserve original type
+-        },
+-    )?;
+-
+-    // Broadcast WM_SETTINGCHANGE so running Explorer picks up the change
+-    broadcast_environment_change();
+-
+-    Ok(())
++    Some(new_bytes)
+ }
+ 
+ /// Broadcast WM_SETTINGCHANG
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6896** (2026-12-22): fix(service): replace pkill -f with verified Unix orphan reaper (@sanity)
+- **PR #6894** (2026-12-21): fix: keep the user PATH when the installer cannot read it (@sanity)
 - **PR #6892** (2026-12-21): ci: expect exit-47 release check in hand-run loop e2e (#6889) (@sanity)
 - **PR #6890** (2026-12-21): ci: run install.sh end to end on Void, Alpine, and Devuan (@sanity)
 - **PR #6889** (2026-12-21): fix(installer): check for release update before stopping on exit 47 (@sanity)
 - **PR #6888** (2026-12-21): ci: check freenet.org installers against latest release tag (@sanity)
-- **PR #6887** (2026-12-21): fix: demand-gate local-hit subscribe reroot (#6841) (@sanity)
-- **PR #6886** (2026-12-21): build: sync main to 0.2.179 after release (@sanity)
 
 ---
 
@@ -1877,33 +2403,78 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: expect exit-47 release check in hand-run loop e2e
+## X. service): replace pkill -f with verified Unix orphan reaper
 
 **RULE**:
-When implementing operations in `.github/workflows/install-e2e-linux.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f9382dc`: ci: expect exit-47 release check in hand-run loop e2e. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6b342e6`: service): replace pkill -f with verified Unix orphan reaper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/install-e2e-linux.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# client API port to check the exit 47 handling (runit backs off without
-# updating; the hand-run loop checks for a release once, then stops), and
-# uninstalls (#5125).
+    /// Extract the body of a top-level function from `signature` to its
+    /// matching closing `}`, skipping string and char literals, per `AGENTS.md`
+    /// source-scrape hygiene.
+    fn fn_body<'a>(src: &'a str, signature: &str) -> &'a str {
+        let start = src
+            .find(signature)
+            .unwrap_or_else(|| panic!("missing function signature: {signature}"));
+        let after_sig = &src[start..];
+        let open_rel = after_sig
+            .find('{')
+            .unwrap_or_else(|| panic!("missing opening brace for: {signature}"));
+        let bytes = after_sig.as_bytes();
+        let slice = &bytes[open_rel..];
+        let mut depth = 0usize;
+        let mut in_str = false;
+        let mut escape = false;
+        let mut i = 0usize;
+        while i < slice.len() {
+            let b = slice[i];
+            if in_str {
+                if escape {
+                    escape = false;
+                } else if b == b'\\' {
+                    escape = true;
+                } else if b == b'"' {
+                    in_str = false;
+                }
+                i += 1;
+                continue;
+            }
+            // Skip char literals like `'"'`, `'{'`, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# client API port to check exit 47 does not update, and uninstalls (#5125).
+    /// Regression guard for the ordering invariant the single-instance
+    /// guard depends on: `acquire_wrapper_single_instance_lock` MUST run
+    /// before `kill_stale_freenet_processes` in `run_wrapper` (#5132) — a
+    /// second wrapper has to detect the first one is still alive BEFORE
+    /// force-killing what it (wrongly) assumes are only stale orphans. This
+    /// is a call-order invariant inside one function, not something a
+    /// behavioral unit test can exercise, so pin it textually — mirrors the
+    /// `windows_first_run_wiring_is_present` source-scrape pattern above and
+    /// runs on every platform even though the guarded code is
+    /// macOS/Windows-only.
+        let acquire_pos = wrapper
+        let kill_pos = wrapper
+            .find("kill_stale_freenet_processes(&log_dir)")
+            .expect("run_wrapper must call kill_stale_freenet_processes");
+            acquire_pos < kill_pos,
+             kill_stale_freenet_processes in run_wrapper, or a second wrapper \
+             can kill the first wrapper's live backend before the guard has a \
+             chance to detect it and exit"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f9382dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6b342e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

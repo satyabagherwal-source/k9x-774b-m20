@@ -20900,3 +20900,5 @@
 | `CYCLE-20261222-JI80` | `2026-12-22T02:12:26.496Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15376` | Yes (`1e67228a...`) |
 | `CYCLE-20261222-JLUB` | `2026-12-22T02:12:31.187Z` | `qdrant/qdrant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15377` | Yes (`a5e8ed6a...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T02:13:11.718Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E6178272` [Domain H] | Yes (`eb175fbc...`) |
+| `CYCLE-20261222-0MIN` | `2026-12-22T02:25:45.215Z` | `mistralai/Timestral-209M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md` | Yes (`6ac17882...`) |
+| `CYCLE-20261222-0WTB` | `2026-12-22T02:25:58.559Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15378` | Yes (`8577f16d...`) |

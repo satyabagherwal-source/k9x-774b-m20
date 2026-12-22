@@ -20933,3 +20933,5 @@ Every entry in this ledger must capture:
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `535abc54` | Multi-dimensional audit evidence | 2026-12-22T02:12:26.503Z |
 | `learn-github-qdrant-qdrant` | `https://github.com/qdrant/qdrant` | `59dc45d1` | Multi-dimensional audit evidence | 2026-12-22T02:12:31.194Z |
 | `learn-dom-h-e6178272` | `project://checkmarx-kics` | `535abc54` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-22T02:13:11.718Z |
+| `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-22T02:25:45.230Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a6b342e6` | Multi-dimensional audit evidence | 2026-12-22T02:25:58.565Z |

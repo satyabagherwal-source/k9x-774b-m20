@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T02:13:15.013Z",
+  "last_updated": "2026-12-22T02:26:06.835Z",
   "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39438,
+  "total_items": 39441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "3f9382dc",
-      "content_hash": "fd6c2d9fc6cfe7b136160fc37b22b9a79b0651577957823e6fa72a34c0e6d5ac",
+      "source_version": "a6b342e6",
+      "content_hash": "ccc00292e1c856edbbb595c2565297acdceceff3ab4b2db7f5da076364548854",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T19:44:50.102Z"
+      "persisted_at": "2026-12-22T02:25:59.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "3f9382dc",
-      "content_hash": "196985ceb18311aa02cb8458b545c472c8453df109cf700f645ffe0b5ab05234",
+      "source_version": "a6b342e6",
+      "content_hash": "a503aa5314981f9ecbfc4c8056ae2bab23ce618a92e9b31fe31ea3038fbb1e6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:44:50.462Z"
+      "persisted_at": "2026-12-22T02:25:59.605Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e86596b1475f8522adc16b3b970a4d4be46bc13dbf11528280df31636c9101a5",
+      "content_hash": "7a6f9eb66597910fa7d0b9d5aa25ce704ef213a22a55eb62c51063d1dca620eb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T19:44:54.729Z"
+      "persisted_at": "2026-12-22T02:26:04.651Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3bd3c317caf64c99421fb28917826ee0f95bbf3c55a5ccd4c4b284396c60b5c",
+      "content_hash": "73275dbaa10c6eb1c7bde0f8453b35e019769c8479e114949d66bc3087a55b4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T19:44:55.027Z"
+      "persisted_at": "2026-12-22T02:26:04.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225255,8 +225255,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "3f9382dc",
-      "content_hash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
+      "source_version": "a6b342e6",
+      "content_hash": "8577f16dd12b357bad574ee6b6c298090b723c70cc3465b4c6954358dc1eae93",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225834,6 +225834,11 @@
           "number": 15325,
           "title": "expect exit-47 release check in hand-run loop e2e",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15378,
+          "title": "replace pkill -f with verified Unix orphan reaper",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225841,7 +225846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T19:44:48.967Z",
+      "verified_at": "2026-12-22T02:25:58.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237230,9 +237235,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b15a09575405943351b50df20a708a43167306d2008471e4f006b7df5ef2ca1d",
+      "content_hash": "3c5fdc9c26cf4f3671e699d1a6c990cfd05ebc1af52cf240188f57a3c01c6345",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:41:39.053Z"
+      "persisted_at": "2026-12-22T02:26:06.531Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237242,9 +237247,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "483533aeec63d502df36db64c7fd540ea61aebb2f0ce428918c5564be9028ff3",
+      "content_hash": "23b0fb7eb360ea8ed88021eba10a3283789d92463ac66c1754fca25145a27157",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:41:39.500Z"
+      "persisted_at": "2026-12-22T02:26:06.835Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -297870,7 +297875,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
+      "content_hash": "6ac17882b0715df6003eef7a9b35290762e1af0fd78cd2f6e7bd6df6f9b24f37",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "promoted_rules": [],
@@ -297879,7 +297884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:56:41.954Z",
+      "verified_at": "2026-12-22T02:25:44.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297896,9 +297901,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "repository": "mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "782107995e648fd655b2faf7aa3e195943366176a3780d628984db07712f0760",
+      "content_hash": "b0b1e9ca3a4e1c916f77cb93963cac69fadc3010430618cbb876cca4279b80c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:56:42.676Z"
+      "persisted_at": "2026-12-22T02:25:45.598Z"
     },
     "rule-8982": {
       "learning_id": "rule-8982",
@@ -297972,9 +297977,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "repository": "hf-mistralai-timestral-209m-learnings",
       "source_version": "HEAD",
-      "content_hash": "796cd6a1390a068eb40774ce301b4072afc44455ba89abc30969ff6b92dba46e",
+      "content_hash": "12ef7084a31131f6d553485b1054263cb7aacea71dd53290d752574b1314f578",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:57:00.457Z"
+      "persisted_at": "2026-12-22T02:26:03.116Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea",
@@ -461594,13 +461599,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FWCT-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-12P8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfd9e1cc044aea722c7fbe51c5566292756bf33ed1699754df005140bb0cf418",
+      "content_hash": "0b12e5e69e5e670fa1d946820e0b2e515d84b5b4865e7a13a3e7059ea57010ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:41:38.574Z"
+      "persisted_at": "2026-12-22T02:26:06.188Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -554243,6 +554248,44 @@
       "content_hash": "e15a85ebc8b6ff42cfdce91f5f40fb5546a30f1887658451de13968e054e7cfc",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T02:13:13.159Z"
+    },
+    "rule-15378": {
+      "learning_id": "rule-15378",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15378,
+      "title": "replace pkill -f with verified Unix orphan reaper",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "a6b342e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T02:25:58.121Z"
+    },
+    "candidate_directive-replace-pkill-f-with-verified-unix-orphan-reaper": {
+      "item_id": "candidate_directive-replace-pkill-f-with-verified-unix-orphan-reaper",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0X45-replace-pkill-f-with-verified-unix-orphan-reaper.md",
+      "title": "replace pkill -f with verified Unix orphan reaper",
+      "repository": "freenet/freenet-core",
+      "source_version": "a6b342e6",
+      "content_hash": "584b04845d49ab8aadf8d4ef4a09cae389c204266e05b703515744d4c209bba5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:25:58.950Z"
+    },
+    "candidate_directive-service-replace-pkill-f-with-verified-unix-orphan-reaper": {
+      "item_id": "candidate_directive-service-replace-pkill-f-with-verified-unix-orphan-reaper",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-118L-service-replace-pkill-f-with-verified-unix-orphan-reaper.md",
+      "title": "service): replace pkill -f with verified Unix orphan reaper",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "37c5b84851b1cfefd5d3f922ea38b77ee488255a655fb2e05961a28854aa7ddb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:26:04.294Z"
     }
   },
   "ai-builder-brain": {
