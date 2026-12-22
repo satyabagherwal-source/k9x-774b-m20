@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T02:40:55.145Z",
+  "updated_at": "2026-12-22T02:54:57.099Z",
   "stats": {
-    "total_discovered": 21593,
-    "approved_pending_harvest": 20543,
+    "total_discovered": 21601,
+    "approved_pending_harvest": 20551,
     "harvested_count": 0,
     "rejected_count": 1050,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20476,
+      "COMMUNITY_AND_EXPERT": 20484,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -467727,6 +467727,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/architect-architect-learnings.md",
         "fileName": "architect-architect-learnings.md"
+      }
+    },
+    "SRC-6A3AB29D7700": {
+      "id": "SRC-6A3AB29D7700",
+      "url": "https://redirect.github.com/coil-kt/coil",
+      "title": "https://redirect.github.com/coil-kt/coil",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:55.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-008AA9EFA07F": {
+      "id": "SRC-008AA9EFA07F",
+      "url": "https://api.securityscorecards.dev/projects/github.com/coil-kt/coil/badge",
+      "title": "https://api.securityscorecards.dev/projects/github.com/coil-kt/coil/badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:55.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-C0BB1B29C57F": {
+      "id": "SRC-C0BB1B29C57F",
+      "url": "https://securityscorecards.dev/viewer/?uri=github.com%2Fcoil-kt%2Fcoil",
+      "title": "https://securityscorecards.dev/viewer/?uri=github.com%2Fcoil-kt%2Fcoil",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:55.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-0214DE50EB13": {
+      "id": "SRC-0214DE50EB13",
+      "url": "https://redirect.github.com/coil-kt/coil/blob/HEAD/CHANGELOG.md",
+      "title": "https://redirect.github.com/coil-kt/coil/blob/HEAD/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:55.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-D996FEF33599": {
+      "id": "SRC-D996FEF33599",
+      "url": "https://redirect.github.com/coil-kt/coil/compare/3.6.3...3.7.0",
+      "title": "https://redirect.github.com/coil-kt/coil/compare/3.6.3...3.7.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:56.148Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-5C7C7B49C069": {
+      "id": "SRC-5C7C7B49C069",
+      "url": "https://redirect.github.com/coil-kt/coil/pull/3579",
+      "title": "https://redirect.github.com/coil-kt/coil/pull/3579",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:56.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-C16F2D7A5F96": {
+      "id": "SRC-C16F2D7A5F96",
+      "url": "https://api.securityscorecards.dev/projects/github.com/gradle/gradle/badge",
+      "title": "https://api.securityscorecards.dev/projects/github.com/gradle/gradle/badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:56.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-F55E22337E5E": {
+      "id": "SRC-F55E22337E5E",
+      "url": "https://securityscorecards.dev/viewer/?uri=github.com%2Fgradle%2Fgradle",
+      "title": "https://securityscorecards.dev/viewer/?uri=github.com%2Fgradle%2Fgradle",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T02:54:57.099Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
       }
     }
   }

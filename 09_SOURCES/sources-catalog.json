@@ -8833,10 +8833,10 @@
     "repository": "mikepenz/multiplatform-markdown-renderer",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-    "sourceVersion": "bfbd6f4f",
+    "sourceVersion": "b179b6c7",
     "license": "Apache-2.0",
-    "contentHash": "49758b42ac8a281a0ef19e36e205067c75f76e0a1611b6af06cfb299a2c21a26",
-    "lastHarvestedAt": "2026-12-15T06:11:25.980Z",
+    "contentHash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
+    "lastHarvestedAt": "2026-12-22T02:54:49.198Z",
     "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer"
   },
   "kamgurgul-cpu-info": {
@@ -9225,8 +9225,8 @@
     "sourceUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
     "sourceVersion": "hf-reflection-beam-1.0-501b-a23b",
     "license": "Open-Source",
-    "contentHash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
-    "lastHarvestedAt": "2026-12-16T06:26:02.593Z",
+    "contentHash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
+    "lastHarvestedAt": "2026-12-22T02:54:42.292Z",
     "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b"
   },
   "webrecorder-pywb": {

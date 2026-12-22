@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T02:40:47.209Z",
+  "last_updated": "2026-12-22T02:54:49.210Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13296,14 +13296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-multiplatform-markdown-renderer",
-      "content_hash": "49758b42ac8a281a0ef19e36e205067c75f76e0a1611b6af06cfb299a2c21a26",
-      "verified_at": "2026-12-15T06:11:25.989Z",
+      "content_hash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
+      "verified_at": "2026-12-22T02:54:49.209Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:11:25.989Z"
+      "last_updated": "2026-12-22T02:54:49.209Z"
     },
     "kamgurgul/cpu-info": {
       "repository": "kamgurgul/cpu-info",
@@ -13881,14 +13881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "content_hash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
-      "verified_at": "2026-12-16T06:26:02.608Z",
+      "content_hash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
+      "verified_at": "2026-12-22T02:54:42.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:26:02.608Z"
+      "last_updated": "2026-12-22T02:54:42.304Z"
     },
     "webrecorder/pywb": {
       "repository": "webrecorder/pywb",

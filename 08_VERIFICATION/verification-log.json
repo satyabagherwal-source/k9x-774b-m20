@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-T2PW",
-    "timestamp": "2026-12-19T14:36:42.116Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-EBSJ",
-    "timestamp": "2026-12-19T14:53:13.651Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "8816e13e6367434933ef0bad98df956683b824e137fe70d2886a97f88055335a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-EJ0O",
     "timestamp": "2026-12-19T14:53:23.016Z",
     "repository": "a2ui-project/a2ui",
@@ -7490,6 +7460,36 @@
     "repository": "architect/architect",
     "learningId": "learn-github-architect-architect",
     "contentHash": "b23bb0a673a9ff5230a6e032e95f972d9d1999487eecd15adf6ca33615f3a3be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-1UUD",
+    "timestamp": "2026-12-22T02:54:42.277Z",
+    "repository": "reflection/Beam-1.0-501B-A23B",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "a17e6fb6963fc8bddc2a39c145727df5ab96b8e750599d637e2c255f01b790ae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-206G",
+    "timestamp": "2026-12-22T02:54:49.192Z",
+    "repository": "mikepenz/multiplatform-markdown-renderer",
+    "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+    "contentHash": "abbee01b952c7b895dee3caff7f658e93f31e52b108c6bedadbadaf2e2233207",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

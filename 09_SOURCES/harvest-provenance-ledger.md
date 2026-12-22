@@ -20937,3 +20937,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a6b342e6` | Multi-dimensional audit evidence | 2026-12-22T02:25:58.565Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-22T02:40:37.415Z |
 | `learn-github-architect-architect` | `https://github.com/architect/architect` | `a2f53ff0` | Multi-dimensional audit evidence | 2026-12-22T02:40:47.196Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-22T02:54:42.292Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `b179b6c7` | Multi-dimensional audit evidence | 2026-12-22T02:54:49.198Z |

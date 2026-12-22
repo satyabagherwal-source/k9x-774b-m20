@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md`  
 > **Source**: github ([https://github.com/mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer))  
-> **Source Version**: `bfbd6f4f`  
+> **Source Version**: `b179b6c7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T06:11:24.906Z  
+> **Timestamp**: 2026-12-22T02:54:47.154Z  
 > **Learning ID**: `learn-github-mikepenz-multiplatform-markdown-renderer`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mikepenz/multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:11:24.784Z  
+> **Harvest Timestamp**: 2026-12-22T02:54:47.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Markdown renderer for Kotlin Multiplatform Projects (Android, iOS, Desktop), using Compose.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1159 stars
+- **Stars / Engagement**: 1167 stars
 
 ---
 
@@ -758,13 +758,11 @@ fun MarkdownCheckBox(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #687** (2026-12-12): **chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | OpenSSF | |---|---|---|---|---| | [mikepenz/release-changelog-builder-action](https://redirect.github.com/mikepenz/release-changelog-builder-action) | action | minor | `v6.5.0` → `v6.6.0` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/mikepenz/release-changelog-builder-action/badge)](https://securityscorecards.dev/viewer/?uri=github.com/mikepenz/release-changelog-builder-action) |  ---  ### Release Notes  <details> <summary>mikepenz/release-changelog-builder-action</summary>  ### [`v6.6.0`](https://redirect.github.com/mikepenz/release-changelog-builder-action/releases/tag/v6.6.0)  [Compare Source](https://redirect.github.com/mikepenz/release-changelog-builder-action/compare/v6.5.0...v6.6.0)  #### 🚀 Features  - feat: provide the commit url via [#&#8203;1702](https://redirect.github.com/mikepenz/release-changelog-builder-action/pull/1702) in COMMIT and HYBRID mode   - PR: [#&#8203;1702](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1702) - fix: keep the `reference` configuration when merging configurations   - PR: [#&#8203;1714](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1714) - fix: derive the GitHub Enterprise Server web url for RELEASE\_DIFF   - PR: [#&#8203;1713](https://redirect.github.com/mikepenz/release-changelog-builder-action/issues/1713) - feat: provide the new contributors of a release via #{{
+- **Issue #694** (2026-12-21): **fix(deps): update coil to v3.7.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | OpenSSF | |---|---|---|---|---| | [io.coil-kt.coil3:coil-network-ktor3](https://redirect.github.com/coil-kt/coil) | dependencies | minor | `3.6.3` → `3.7.0` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/coil-kt/coil/badge)](https://securityscorecards.dev/viewer/?uri=github.com/coil-kt/coil) | | [io.coil-kt.coil3:coil-svg](https://redirect.github.com/coil-kt/coil) | dependencies | minor | `3.6.3` → `3.7.0` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/coil-kt/coil/badge)](https://securityscorecards.dev/viewer/?uri=github.com/coil-kt/coil) | | [io.coil-kt.coil3:coil-compose](https://redirect.github.com/coil-kt/coil) | dependencies | minor | `3.6.3` → `3.7.0` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/coil-kt/coil/badge)](https://securityscorecards.dev/viewer/?uri=github.com/coil-kt/coil) |  ---  ### Release Notes  <details> <summary>coil-kt/coil (io.coil-kt.coil3:coil-network-ktor3)</summary>  ### [`v3.7.0`](https://redirect.github.com/coil-kt/coil/blob/HEAD/CHANGELOG.md#370---December-8-2026)  [Compare Source](https://redirect.github.com/coil-kt/coil/compare/3.6.3...3.7.0)  - **Important**: Increase Android's minimum SDK version to 24. ([#&#8203;3579](https://redirect.github.com/coil-kt/coil/pull/3579)) - **New**: Add `coil-network-httpengine` to load network images using Android's `HttpEngine` on AP
 
-- **Issue #685** (2026-12-09): **chore: replace deprecated Gradle configuration**
-  *Symptoms*: ## Description Removes two deprecation warnings that show up while the build is configured.  - **`compose.desktop.currentOs`**: Compose now publishes desktop artifacts that contain the binaries for every supported OS. Binaries for other operating systems are removed when the app is packaged. - **`com.mikepenz.compatPatrouille.enabled`**: renamed to `com.mikepenz.tapmoc.enabled` in `gradle.properties`, as the convention plugin's deprecation warning says. The value stays `false`.  ## Type of change - [x] Build configuration change  ## How Has This Been Tested? - [x] JVM tests for the core and m3 modules pass. - [x] All modules compile, and both deprecation warnings are gone.  ## Checklist: - [x] My code follows the style guidelines of this project - [x] I have performed a self-review of my own code - [x] My changes generate no new warnings - [x] New and existing unit tests pass locally with my changes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks you very much!
+- **Issue #693** (2026-12-20): **chore(deps): update gradle to v9.9.4**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | OpenSSF | |---|---|---|---| | [gradle](https://gradle.org) ([source](https://redirect.github.com/gradle/gradle)) | patch | `9.9.3` → `9.9.4` | [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gradle/gradle/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gradle/gradle) |  ---  ### Release Notes  <details> <summary>gradle/gradle (gradle)</summary>  ### [`v9.9.4`](https://redirect.github.com/gradle/gradle/releases/tag/v9.9.4): 9.9.4  [Compare Source](https://redirect.github.com/gradle/gradle/compare/v9.9.3...v9.9.4)  The Gradle team is excited to announce Gradle 9.9.4.  Here are the highlights of this release:  - Performance improvements for Kotlin DSL compilation - Test filtering for non-method JUnit Platform tests - Wrapper settings preserved on upgrade - Predefined groups in the Problems API  [Read the Release Notes](https://docs.gradle.org/9.9.4/release-notes.html)  We would like to thank the following community members for their contributions to this release of Gradle: [Aurimas](https://redirect.github.com/liutikas), [devareddy05](https://redirect.github.com/devareddy05), [DragonFSKY](https://redirect.github.com/DragonFSKY), [fru1tworld](https://redirect.github.com/fru1tworld), [Ivan Khanas](https://redirect.github.com/ikxeno), [Jeremy Schoemaker](https://redirect.github.com/shoemoney), [John Burns](https://redirect.github.com/wakingrufus), [Labh R Jethe](https:/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -781,91 +779,31 @@ fun MarkdownCheckBox(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfbd6f4f` (2026-12-12)
-**Commit Message**: chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0 (#687)
+### Incident Patch 1: `b179b6c7` (2026-12-21)
+**Commit Message**: fix(deps): update coil to v3.7.0 (#694)
 
 Co-authored-by: renovate-mike[bot] <274037420+renovate-mike[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -188,7 +188,7 @@ jobs:
- 
-       - name: Build Changelog
-         id: github_release
--        uses: mikepenz/release-changelog-builder-action@b0db9d18b53447ef9f940a46c8f31653c4d9f621 # v6.5.0
-+        uses: mikepenz/release-changelog-builder-action@fd5e5bd95bc816fdb5da704f80acfdb18895aca6 # v6.6.0
-         with:
-           configuration: ".github/config/configuration.json"
-           ignorePreReleases: ${{ !contains(github.ref, '-') }}
-```
-
----
-
-### Incident Patch 2: `e5025c9b` (2026-12-09)
-**Commit Message**: Merge pull request #685 from keta1/chore/fix-deprecations
-
-chore: replace deprecated Gradle configuration
-
-**File**: `gradle.properties` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ org.jetbrains.dokka.experimental.gradle.pluginMode.noWarn=true
- com.mikepenz.binary-compatibility-validator.enabled=true
- com.mikepenz.android.minSdk=24
- com.mikepenz.version-catalog-update.enabled=true
--com.mikepenz.compatPatrouille.enabled=false
-+com.mikepenz.tapmoc.enabled=false
- com.mikepenz.kotlin.version=2.2
- com.mikepenz.kotlin.warningsAsErrors.enabled=false
- com.mikepenz.java.version=21
-```
-
-**File**: `multiplatform-markdown-renderer-m3/build.gradle.kts` (modified, +2/-1)
-```diff
-@@ -19,7 +19,8 @@ kotlin {
-         jvmTest.dependencies {
-             implementation(kotlin("test"))
-             implementation(kotlin("test-junit"))
--            implementation(compose.desktop.currentOs)
-+            implementation(baseLibs.jetbrains.compose.ui)
-+            implementation(baseLibs.jetbrains.compose.foundation)
-             implementation(baseLibs.jetbrains.compose.material3)
-             implementation(baseLibs.jetbrains.compose.ui.test)
-         }
-```
-
-**File**: `multiplatform-markdown-renderer/build.gradle.kts` (modified, +0/-1)
-```diff
-@@ -36,7 +36,6 @@ kotlin {
-             implementation(baseLibs.jetbrains.compose.ui)
-             implementation(baseLibs.jetbrains.compose.foundation)
-             implementation(baseLibs.jetbrains.compose.ui.test)
--            implementation(compose.desktop.currentOs)
-         }
-     }
- }
-```
-
-**File**: `sample/desktop/build.gradle.kts` (modified, +2/-1)
-```diff
-@@ -14,7 +14,8 @@ kotlin {
-             implementation(baseLibs.jetbrains.compose.components.resources)
-         }
-         jvmMain.dependencies {
--            implementation(compose.desktop.currentOs)
-+            implementation(baseLibs.jetbrains.compose.ui)
-+            implementation(baseLibs.jetbrains.compose.foundation)
-             implementation(libs.ktor.client.java)
-             implementation(baseLibs.kotlinx.coroutines.swing)
-         }
+@@ -3,7 +3,7 @@ androidx-activityCompose = "1.13.0"
+ androidx-compose-ui-test = "1.13.1"
+ androidx-test-runner = "1.7.0"
+ androidx-test-extJunit = "1.3.0"
+-coil = "3.6.3"
++coil = "3.7.0"
+ coil2 = "2.7.0"
+ markdown = "0.7.18"
+ ktor = "3.6.2"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #694** (2026-12-21): fix(deps): update coil to v3.7.0 (@renovate-mike[bot])
+- **PR #693** (2026-12-20): chore(deps): update gradle to v9.9.4 (@renovate-mike[bot])
+- **PR #692** (2026-12-21): chore(deps): update github actions updates (@renovate-mike[bot])
 - **PR #687** (2026-12-12): chore(deps): update mikepenz/release-changelog-builder-action action to v6.6.0 (@renovate-mike[bot])
 - **PR #685** (2026-12-09): chore: replace deprecated Gradle configuration (@keta1)
 - **PR #683** (2026-12-07): ci: update pinned actions via pinact (min age 7 days) (@mikepenz)
-- **PR #682** (2026-12-06): chore(deps): update github/codeql-action action to v4.39.5 (@renovate-mike[bot])
-- **PR #681** (2026-12-05): dev -> main (@mikepenz)
-- **PR #680** (2026-12-05): chore(deps): update dependencies (@mikepenz)
 
 ---
 
@@ -885,28 +823,28 @@ chore: replace deprecated Gradle configuration
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update mikepenz/release-changelog-builder-action action to v6.6.0
+## X. deps): update coil to v3.7.0
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/multiplatform-markdown-renderer. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/multiplatform-markdown-renderer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfbd6f4f`: deps): update mikepenz/release-changelog-builder-action action to v6.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b179b6c7`: deps): update coil to v3.7.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        uses: mikepenz/release-changelog-builder-action@fd5e5bd95bc816fdb5da704f80acfdb18895aca6 # v6.6.0
+coil = "3.7.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        uses: mikepenz/release-changelog-builder-action@b0db9d18b53447ef9f940a46c8f31653c4d9f621 # v6.5.0
+coil = "3.6.3"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfbd6f4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b179b6c7` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T02:40:58.697Z",
+  "last_updated": "2026-12-22T02:55:03.082Z",
   "total_records": 4589,
   "domains": {
     "A": {
@@ -20239,8 +20239,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "20aed82c3e3a7ea5a0e5e7a6a76bd590f449d57a5b554e8d2c5a27f66e5558cb",
-      "created_at": "2026-12-21T22:37:14.846Z"
+      "content_hash": "52bddc7cd87d65d60710431240a0cd9c4e760c2b627b77d4c94a7408ee4c6971",
+      "created_at": "2026-12-22T02:55:03.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -26093,8 +26093,8 @@
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "content_hash": "0fe4ca941b66f5d2d6c7b8cf4a942259f5bcc3cf5f6aaefaf6c676dd0a0f066e",
-      "created_at": "2026-12-15T06:11:26.637Z"
+      "content_hash": "072e5a438c934769b41da75f584f22f211b3a595ef7746a21c828313b9230681",
+      "created_at": "2026-12-22T02:54:50.146Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni",
@@ -26102,8 +26102,8 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-learnings-content-information-intellige.md",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
-      "content_hash": "fb685fd7c5696b4c05abe8e4fd0448bbee53a6b56f5a4c10e6773e9e4b07118a",
-      "created_at": "2026-12-15T06:11:39.980Z"
+      "content_hash": "def7a2c5ee7f080e2c8cc0cdf7b4206e8bfeda95f14b6d89dccc41b6ab52abee",
+      "created_at": "2026-12-22T02:54:59.192Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",
@@ -30389,8 +30389,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "f29c11809265f9894f3103ca3da5ddf6a89b93eaa978fdff28c10ffd6d21a406",
-      "created_at": "2026-12-16T06:26:03.155Z"
+      "content_hash": "d20d4f5192d404647840f555b0f4f52295710e24ece9e7ab2ede07b2bd6c0f22",
+      "created_at": "2026-12-22T02:54:42.787Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -30425,8 +30425,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "1a40245d5e2db6f418e4f94ba6fbcd389e43b75d8c1a5d3df676bd08b13df6cd",
-      "created_at": "2026-12-16T06:26:17.182Z"
+      "content_hash": "4b2ba98c7a93556f4d169a472d234f255c3b6e354889bf434489d1dad87a1665",
+      "created_at": "2026-12-22T02:54:54.494Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",
