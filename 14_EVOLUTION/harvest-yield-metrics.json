@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T06:39:31.364Z",
-  "total_cycles_completed": 19672,
-  "total_learnings_persisted": 19672,
-  "total_rules_promoted": 16658,
+  "last_updated": "2026-12-22T06:52:58.806Z",
+  "total_cycles_completed": 19676,
+  "total_learnings_persisted": 19676,
+  "total_rules_promoted": 16661,
   "history": [
-    {
-      "timestamp": "2026-12-21T10:12:45.809Z",
-      "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T10:29:43.318Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T10:34:41.776Z",
-      "repository": "axios/axios",
-      "learningId": "learn-github-axios-axios",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T11:13:47.645Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T11:36:54.647Z",
       "repository": "momenbasel/PureMac",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-22T06:39:31.364Z",
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:52:43.243Z",
+      "repository": "KRAFTON/Raon-1-mini-preview",
+      "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:52:51.119Z",
+      "repository": "duongductrong/Snapzy",
+      "learningId": "learn-github-duongductrong-snapzy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:52:52.518Z",
+      "repository": "fabio-rovai/open-ontologies",
+      "learningId": "learn-github-fabio-rovai-open-ontologies",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T06:52:58.806Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

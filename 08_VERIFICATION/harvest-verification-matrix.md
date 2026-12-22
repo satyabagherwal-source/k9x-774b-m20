@@ -20953,3 +20953,7 @@
 | `CYCLE-20261222-M3M0` | `2026-12-22T06:26:24.072Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15403` | Yes (`96c47e2f...`) |
 | `CYCLE-20261222-2NSU` | `2026-12-22T06:39:16.734Z` | `Comfy-Org/Fibo-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-fibo-2.0-learnings.md` | Yes (`52fb31a4...`) |
 | `CYCLE-20261222-2Z2V` | `2026-12-22T06:39:31.351Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15404` | Yes (`19a398ba...`) |
+| `CYCLE-20261222-JY3A` | `2026-12-22T06:52:43.222Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`ab181b75...`) |
+| `CYCLE-20261222-K469` | `2026-12-22T06:52:51.105Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15405` | Yes (`f4396e5c...`) |
+| `CYCLE-20261222-K592` | `2026-12-22T06:52:52.502Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`d54e7ae6...`) |
+| `CYCLE-20261222-KA3U` | `2026-12-22T06:52:58.794Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15406` | Yes (`e5675159...`) |

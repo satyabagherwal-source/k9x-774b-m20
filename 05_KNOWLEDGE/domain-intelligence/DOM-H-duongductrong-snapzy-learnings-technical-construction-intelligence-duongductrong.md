@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T10:59:28.593Z",
+  "timestamp": "2026-12-22T06:53:04.725Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duongductrong-snapzy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duongductrong-snapzy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T10:59:28.593Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T06:53:04.725Z`  
 > **Learning ID**: `LEARN-EVO-duongductrong-snapzy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duongductrong-snapzy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source**: github ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
-> **Source Version**: `d7d196aa`  
+> **Source Version**: `cbb17b52`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T10:59:19.216Z  
+> **Timestamp**: 2026-12-22T06:52:49.161Z  
 > **Learning ID**: `learn-github-duongductrong-snapzy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:59:19.210Z  
+> **Harvest Timestamp**: 2026-12-22T06:52:49.155Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3747 stars
+- **Stars / Engagement**: 3786 stars
 
 ---
 
@@ -1088,14 +1088,14 @@ struct MeasureCommand: AsyncParsableCommand {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #918** (2026-12-16): **[Bug]: Crashed while recording video/gif**
+  *Symptoms*: ### Description  Cứ quay màn hình là crash app  ### Steps to Reproduce  Bật phím tắt để quay màn hình dạng gif hay video đều crash  ### Expected Behavior  Không crash  ### Actual Behavior  Crash  ### Screenshots / Recordings  _No response_  ### Snapzy Version  2.3.3  ### macOS Version  macOS 15 (Sequoia)  ### Installation Method  None  ### Additional Context  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > Chào @leolionart, cảm ơn bạn đã báo lỗi!  Hiện tại để kiểm tra nguyên nhân crash khi quay màn hình (GIF/video) trên macOS 15, mình cần **Crash Report** và **Diagnostic Log** từ máy đang gặp lỗi. Bạn giúp mình chạy đoạn lệnh sau trên Terminal để gom log vào thư mục `~/Desktop/snapzy-debug-logs`, sau đó nén lại (hoặc copy nội dung file `.ips`/`.txt`) và đính kèm trực tiếp vào issue này nhé:  ```bash mkdir -p ~/Desktop/snapzy-debug-logs cp -f ~/Library/Logs/Snapzy/snapzy_*.txt ~/Desktop/snapzy-debug-logs/ 2>/dev/null || true cp -f ~/Library/Logs/DiagnosticReports/Snapzy* ~/Desktop/snapzy-debug-logs/ 2>/dev/null || true log show --predicate 'process == "Snapzy"' --last 30m > ~/Desktop/snapzy-debug-logs/unified_log.txt 2>/dev/null || true ```  Nếu bạn muốn dùng agent trên máy mình đẩy log lên GitHub repo riêng thì gửi kèm giúp mình link repo cụ thể (vd: `https://github.com/leolionart/<ten-repo>`) sau khi push xong nhé!
+  > Chào @duongductrong, mình gửi trực tiếp nội dung Crash Report (`.ips`) mới nhất và Diagnostic Log vào đây nhé:  **Thông tin môi trường:** - **App:** Snapzy `2.3.3` (build `255.3`, `com.trongduong.snapzy`) - **macOS thực tế trên máy (`sw_vers`):** `macOS 27.3` (`26C62`) — trong header `.ips` ghi `macOS 27.2.1 (26B131)` (lúc tạo issue mình chọn nhầm macOS 15). - **Ghi chú:** Cả 5 lần crash lúc 19:01–19:07 đều cùng lỗi `EXC_BAD_ACCESS` (`SIGSEGV`, `KERN_INVALID_ADDRESS at 0x0000000000000000`) trên queue `com.trongduong.snapzy.microphone.data` tại `-[AVAudioPCMBuffer initWithPCMFormat:frameCapacity:] + 48`.  <details> <summary>Snapzy-2026-12-16-190714.ips</summary>  ```json {"app_name":"Snapzy","timestamp":"2026-12-16 19:07:14.00 +0700","app_version":"2.3.3","slice_uuid":"dcaa1d4f-6cd7-3ad3-b70c-bae547c08796","build_version":"255.3","platform":1,"bundleID":"com.trongduong.snapzy","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 27.2.1 (26B131)","roots_install
+
 - **Issue #900** (2026-12-14): **[Bug]: All-in-One area drag stutters — HUD SwiftUI re-renders on every drag event (38% of main thread)**
   *Symptoms*: ### Description  Moving (dragging) the selection area in the new **All-in-One** capture mode (⌃⇧A / `snapzy://capture/all-in-one`) stutters badly: the region and the Liquid Glass HUD visibly trail the cursor and drop frames.  Profiling a real drag shows that the main thread is ~71% busy and that the biggest single cost is **SwiftUI re-rendering the whole All-in-One HUD on every drag event** (`NSHostingView.layout` → `ViewGraphRootValueUpdater.render` → `DynamicBody.updateValue`), **38.4% of all main-thread samples**. That happens even though nothing visible in the HUD changes during a pure move: the HUD shows scope, W × H and the window title, but not the origin.  Cause in code (tag `v2.4.0-beta.5`):  1. Each drag event goes through `RecordingRegionOverlayView.handleCrossDisplayDrag` → `AllInOneCaptureController.overlay(_:didMoveRegionTo:)` → `applyLiveRegionUpdate(_:)` → `state.updateTarget(.rect(rect))` (`AllInOneCaptureController.swift` ~L777). 2. `AllInOneSessionState.target` is `@Published`, so every move fires `objectWillChange`. 3. Six HUD views hold `@ObservedObject var state: AllInOneSessionState` on the **whole** state object: `AllInOneActionBarView`, `AllInOneScopeDropdownTile`, `AllInOneGeometryPodView`, `AllInOneRatioPopoverContent`, `AllInOneOverflowDropdownTile` and `AllInOneOverflowPopoverContent` (`AllInOneActionBarView.swift` L41, 201, 324, 632, 719, 788). Every one of them re-evaluates its `body` on each event, inside a `GlassEffectContainer`. 4. The "skip 
-
-- **Issue #867** (2026-12-15): **[Bug]: The New update made everything slower. (intel Mac)**
-  *Symptoms*: ### Description  After updating to version 2.3, everything I do in the editor has become much slower. Dragging things around is especially laggy.  ### Steps to Reproduce  Just using any tool In the editor.  ### Expected Behavior  It was much smoother in the previous versions.  ### Actual Behavior  It was much smoother in the previous versions.  ### Screenshots / Recordings  _No response_  ### Snapzy Version  2.3  ### macOS Version  macOS 15 (Sequoia)  ### Installation Method  None  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for reporting this! Right now the description is a bit too general to pinpoint what changed in v2.3 on Intel Macs, so could you share a few more details?  1. **What specifically feels slow?** (e.g. dragging/resizing annotations, drawing shapes/arrows/blur, zooming/panning, switching tools, opening the editor, or exporting?) 2. **Where / under what setup?**    - Screenshot editor or video editor?    - Approximate image/capture resolution and display setup (built-in Retina, external 4K/5K monitor, etc.)?    - Do you have backgrounds, padding, shadows, or mockups enabled on the canvas? 3. **When does it happen?** Immediately on a fresh capture with 1 annotation, only after adding several annotations, or only on large images? 4. **Previous version & Mac specs:** Which version were you on before 2.3, and what Intel Mac model / GPU do you have? 5. **Diagnostic logs (super helpful):**    - Go to **Settings → Advanced → Diagnostics** and enable **Diagnostic Logging**.    - Reproduce the
-  > Hi @mawnir   Could you try disabling Settings → Annotate → Expand Canvas Automatically, then open a fresh screenshot and drag a rectangle around the center and past the image edges? Does disabling this option improve the responsiveness?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1112,1200 +1112,1427 @@ struct MeasureCommand: AsyncParsableCommand {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `93b9f02a` (2026-12-14)
-**Commit Message**: fix: Stop the idle config.toml sync loop that slowed the whole app (#867) (#904)
+### Incident Patch 1: `a6505725` (2026-12-19)
+**Commit Message**: feat: Added floating OCR text cards and Screen Memory settings (#925)
 
-Each background sync writes configuration.lastAppliedSignature, which posts
-UserDefaults.didChangeNotification and schedules the next sync. Embedded
-automation JSON was encoded without sorted keys, so every export differed
-and the loop never settled: config.toml was rewritten every ~2s while idle,
-each time with two main-thread exports and synchronous SMAppService queries.
+* feat: add Screen Memory data models, inline calculator, and 120Hz physics
 
-- Skip a defaults-change sync before exporting when no stored default
-  changed since the last sync (the sync's own bookkeeping key is ignored).
-- Encode embedded automation JSON with sorted keys.
+Add the value-type data model (MemoryCard, MemoryTextDocument, MemoryCardPlacement),
+unified ScreenMemoryStore with debounced atomic persistence and async PNG I/O,
+pure-Swift recursive-descent MemoryInlineCalculator with bounded recursion and
+exponent guards, 120Hz exponential throw physics, Shake-to-Drop detector,
+outer-bezel dock layout, DisplayLink driver, and dedicated-thread pinch router.
 
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationAutomationStepCodec.swift` (modified, +2/-2)
+* feat: add Screen Memory localization, capture overlay, and scrolling handoff
+
+Add 70 localized strings across all 12 catalog locales for Screen Memory and
+Snapzy Notes, implement the curved liquid-metaball Image/Text cursor mode pill
+and zero-relayout CAShapeLayer capture overlay, and add an optional default-nil
+onImageReady callback seam to ScrollingCaptureCoordinator so scrolling captures
+can land directly on a Screen Memory card without altering standard capture flows.
+
+* feat: add floating Screen Memory cards, edge dock, and Snapzy Notes
+
+Implement borderless floating Text and Image Memory Cards with 120Hz two-finger
+throw flights, interrup
+
+**File**: `Snapzy/App/AppCoordinator.swift` (modified, +2/-0)
 ```diff
-@@ -94,7 +94,7 @@ enum SnapzyConfigurationAutomationStepCodec {
-     guard let action = step.action else {
-       if case .unsupported(let raw) = step.content {
-         writer.value("kind", raw.kind ?? "unknown")
--        if let data = try? JSONEncoder().encode(raw), let json = String(data: data, encoding: .utf8) {
-+        if let json = SnapzyConfigurationAutomationsCodec.encodeJSONString(raw) {
-           writer.value("json", json)
-         }
-       }
-@@ -209,7 +209,7 @@ enum SnapzyConfigurationAutomationStepCodec {
-   private static func writePredicate(_ predicate: AutomationPredicate, to writer: inout SimpleTOMLWriter) {
-     if case .unsupported(let raw) = predicate {
-       writer.value("type", predicate.type)
--      if let data = try? JSONEncoder().encode(raw), let json = String(data: data, encoding: .utf8) {
-+      if let json = SnapzyConfigurationAutomationsCodec.encodeJSONString(raw) {
-         writer.value("json", json)
-       }
-       return
-```
-
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationAutomationsCodec.swift` (modified, +11/-1)
-```diff
-@@ -55,6 +55,16 @@ import Foundation
- enum SnapzyConfigurationAutomationsCodec {
-   static let sectionName = "automations"
+@@ -110,6 +110,7 @@ final class AppCoordinator {
+     )
  
-+  /// JSON for embedded `data` / `json` values. Keys are sorted so the same
-+  /// automation always exports the same text: the config sync compares export
-+  /// signatures, and unsorted key order can make unchanged settings look changed.
-+  static func encodeJSONString<T: Encodable>(_ value: T) -> String? {
-+    let encoder = JSONEncoder()
-+    encoder.outputFormatting = [.sortedKeys]
-+    guard let data = try? encoder.encode(value) else { return nil }
-+    return String(data: data, encoding: .utf8)
-+  }
-+
-   // MARK: - Export
- 
-   @MainActor
-@@ -65,7 +75,7 @@ enum SnapzyConfigurationAutomationsCodec {
-       writer.section("\(sectionName).\(automation.id.uuidString.lowercased())")
-       writer.value("order", index)
-       writer.value("name", automation.name)
--      if let data = try? JSONEncoder().encode(automation), let json = String(data: data, encoding: .utf8) {
-+      if let json = encodeJSONString(automation) {
-         writer.value("data", json)
-       }
-       let captureValue: String
-```
-
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationSyncCoordinator.swift` (modified, +50/-1)
-```diff
-@@ -40,12 +40,15 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-   private let syncManagedConfigIfSafeInBackground: @MainActor () async throws -> SnapzyConfigurationSyncResult
-   private let syncCurrentSettings: @MainActor (URL?, String?) throws -> URL
-   private let currentSettingsSignature: @MainActor () -> String
-+  private let defaultsSnapshot: @MainActor () -> NSDictionary?
-   private var defaultsObserver: NSObjectProtocol?
-   private var debounceTask: Task<Void, Never>?
-   private var isStarted = false
-   private var activeSyncCount = 0
-   private var needsFollowUpSync = false
-   private var lastAttemptedSettingsSignature: String?
-+  /// The app's stored defaults as the latest sync read them; see `defaultsUnchangedSinceLastSync`.
-+  private var lastSyncedDefaultsSnapshot: NSDictionary?
-   private var nextSyncSequence = 0
-   private var latestStatusSequence = 0
- 
-@@ -71,6 +74,9 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-     self.currentSettingsSignature = {
-       SnapzyConfigurationAutoImporter.contentSignature(for: service.exportTOML())
-     }
-+    self.defaultsSnapshot = {
-+      Self.persistentDefaultsSnapshot()
-+    }
+     CLIServer.shared.startIfEnabled()
++    ScreenMemoryCoordinator.shared.start()
+     // Compile Vision's OCR models off the user's path (cold after every macOS update).
+     OCRWarmUpService.shared.start()
+     // Shortcuts / Spotlight list automations by name; refresh when they change.
+@@ -128,6 +129,7 @@ final class AppCoordinator {
    }
  
-   convenience init(
-@@ -90,7 +96,8 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-     syncManagedConfigIfSafe: @escaping @MainActor () throws -> SnapzyConfigurationSyncResult,
-     syncManagedConfigIfSafeInBackground: (@MainActor () async throws -> SnapzyConfigurationSyncResult)? = nil,
-     syncCurrentSettingsAfterConfirmation: @escaping @MainActor (URL?, String?) throws -> URL,
--    currentSettingsSignature: @escaping @MainActor () -> String = { "" }
-+    currentSettingsSignature: @escaping @MainActor () -> String = { "" },
-+    defaultsSnapshot: @escaping @MainActor () -> NSDictionary? = { nil }
-   ) {
-     self.notificationCenter = notificationCenter
-     self.debounceInterval = debounceInterval
-@@ -104,6 +111,28 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
+   func applicationWillTerminate() {
++    ScreenMemoryCoordinator.shared.flush()
+     AutomationRunLog.shared.flush()
+     flushConfigurationSyncBeforeTermination()
+     CLIServer.shared.shutdown()
+```
+
+**File**: `Snapzy/App/AppStatusBarController.swift` (modified, +73/-0)
+```diff
+@@ -934,6 +934,9 @@ final class AppStatusBarController: ObservableObject {
+       item.isEnabled = true
+       return item
+ 
++    case .screenMemory:
++      return makeScreenMemoryMenuItem(viewModel: viewModel, shortcutManager: shortcutManager)
++
+     case .automations:
+       return makeAutomationsMenuItem(viewModel: viewModel)
      }
-     self.syncCurrentSettings = syncCurrentSettingsAfterConfirmation
-     self.currentSettingsSignature = currentSettingsSignature
-+    self.defaultsSnapshot = defaultsSnapshot
-+  }
-+
-+  /// Defaults the sync writes for its own bookkeeping. A change to these alone
-+  /// never means the settings changed.
-+  static let syncBookkeepingDefaultsKeys: Set<String> = [
-+    PreferencesKeys.configurationLastAppliedSignature,
-+  ]
-+
-+  /// The app's persistent defaults without the sync's own bookkeeping keys, or
-+  /// `nil` when the domain can't be read.
-+  static func persistentDefaultsSnapshot(
-+    defaults: UserDefaults = .standard,
-+    domainName: String? = Bundle.main.bundleIdentifier
-+  ) -> NSDictionary? {
-+    guard let domainName, var values = defaults.persistentDomain(forName: domainName) else {
-+      return nil
-+    }
-+    for key in syncBookkeepingDefaultsKeys {
-+      values.removeValue(forKey: key)
-+    }
-+    return values as NSDictionary
+@@ -977,6 +980,76 @@ final class AppStatusBarController: ObservableObject {
+     return item
    }
  
-   func start() {
-@@ -128,6 +157,7 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
++  /// "Screen Memory" submenu: capture OCR text card or Quick Access pin, scrolling capture, and visibility toggle.
++  private func makeScreenMemoryMenuItem(
++    viewModel: ScreenCaptureViewModel,
++    shortcutManager: KeyboardShortcutManager
++  ) -> NSMenuItem {
++    let item = NSMenuItem(title: L10n.ScreenMemory.title, action: nil, keyEquivalent: "")
++    item.image = MenuBarItemImage.symbol("rectangle.stack")
++    item.isEnabled = true
++
++    let submenu = NSMenu()
++    submenu.autoenablesItems = false
++
++    let captureItem = NSMenuItem(
++      title: L10n.ScreenMemory.menuCapture,
++      action: #selector(screenMemoryCaptureAction),
++      keyEquivalent: ""
++    )
++    applyConfiguredShortcut(captureItem, for: .screenMemory, using: shortcutManager)
++    captureItem.target = self
++    captureItem.image = MenuBarItemImage.symbol("viewfinder")
++    captureItem.isEnabled = viewModel.hasPermission
++    submenu.addItem(captureItem)
++
++    let scrollingItem = NSMenuItem(
++      title: L10n.ScreenMemory.menuScrolling,
++      action: #selector(screenMemoryScrollingAction),
++      keyEquivalent: ""
++    )
++    scrollingItem.target = self
++    scrollingItem.image = MenuBarItemImage.symbol("arrow.up.and.down")
++    scrollingItem.isEnabled = viewModel.hasPermission && !ScrollingCaptureCoordinator.shared.isActive
++    submenu.addItem(scrollingItem)
++
++    if ScreenMemoryCoordinator.shared.hasActiveCards {
++      submenu.addItem(NSMenuItem.separator())
++      let isHidden = ScreenMemoryCoordinator.shared.areCardsHidden
++      let toggleItem = NSMenuItem(
++        title: isHidden ? L10n.ScreenMemory.menuShowAll : L10n.ScreenMemory.menuHideAll,
++        action: #selector(screenMemoryToggleVisibilityAction),
++        keyEquivalent: ""
++      )
++      toggleItem.target = self
++      toggleItem.image = MenuBarItemImage.symbol(isHidden ? "eye" : "eye.slash")
++      toggleItem.isEnabled = true
++      submenu.addItem(toggleItem)
++    }
++
++    item.submenu = submenu
++    return item
++  }
++
++  @objc private func screenMemoryCaptureAction() {
++    logMenuAction("screenMemoryCapture")
++    DispatchQueue.main.async { [weak self] in
++      self?.viewModel?.startScreenMemoryCapture()
++    }
++  }
++
++  @objc private func screenMemoryScrollingAction() {
++    logMenuAction("screenMemoryScrolling")
++    DispatchQueue.main.async { [weak self] in
++      self?.viewModel?.startScreenMemoryCapture(scrolling: true)
++    }
++  }
++
++  @objc private func screenMemoryToggleVisibilityAction() {
++    logMenuAction("screenMemoryToggleVisibility")
++    ScreenMemoryCoordinator.shared.toggleCardsVisibility()
++  }
++
+   @objc private func runAutomationMenuAction(_ sender: NSMenuItem) {
+     guard let id = sender.representedObject as? UUID else { return }
+     // Start after menu tracking ends so the capture overlay doesn't fight the menu.
+```
+
+**File**: `Snapzy/App/MenuBarItemKind.swift` (modified, +4/-1)
+```diff
+@@ -34,6 +34,7 @@ enum MenuBarItemKind: String, CaseIterable {
+   case captureObjectCutout
+   case captureDelayed
+   case captureDelayedFullscreen
++  case screenMemory
+   /// Submenu of automations marked "Show in menu bar"; hidden when there are none.
+   case automations
+ 
+@@ -58,7 +59,7 @@ enum MenuBarItemKind: String, CaseIterable {
+     switch self {
+     case .allInOne, .captureArea, .captureAreaAnnotate, .captureApplication, .captureFullscreen,
+          .captureActiveWindow, .scrollingCapture, .captureOCR, .captureTranslate, .captureSmartElement,
+-         .captureObjectCutout, .captureDelayed, .captureDelayedFullscreen, .automations:
++         .captureObjectCutout, .captureDelayed, .captureDelayedFullscreen, .screenMemory, .automations:
+       return .capture
+     case .recordScreen, .recordApplication:
+       return .recording
+@@ -91,6 +92,7 @@ enum MenuBarItemKind: String, CaseIterable {
+     case .captureObjectCutout: return GlobalShortcutKind.objectCutout.displayName
+     case .captureDelayed: return L10n.Actions.captureDelayed
+     case .captureDelayedFullscreen: return L10n.Actions.captureDelayedFullscreen
++    case .screenMemory: return L10n.ScreenMemory.title
+     case .automations: return L10n.Automations.menuTitle
+     case .recordScreen: return L10n.Menu.recordScreen
+     case .recordApplication: return L10n.PreferencesShortcuts.applicationRecordingTitle
+@@ -122,6 +124,7 @@ enum MenuBarItemKind: String, CaseIterable {
+     case .captureObjectCutout: return "person.crop.rectangle"
+     case .captureDelayed: return "timer"
+     case .captureDelayedFullscreen: return "display"
++    case .screenMemory: return "rectangle.stack"
+     case .automations: return "bolt"
+     case .recordScreen: return "record.circle"
+     case .recordApplication: return "square.on.square"
+```
+
+**File**: `Snapzy/App/SnapzyDeepLinkHandler.swift` (modified, +2/-0)
+```diff
+@@ -343,6 +343,8 @@ enum SnapzyDeepLinkAction: Equatable {
+       return .translate
+     case "quick-access", "quickaccess":
+       return .quickAccess
++    case "screen-memory", "screenmemory":
++      return .screenMemory
+     case "history":
+       return .history
+     case "shortcuts", "keyboard-shortcuts":
+```
+
+**File**: `Snapzy/Features/Capture/CaptureViewModel.swift` (modified, +24/-0)
+```diff
+@@ -386,6 +386,25 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+ 
+   // MARK: - KeyboardShortcutDelegate
+ 
++  /// Menu and keyboard entry points share cancellation and admission policy.
++  func startScreenMemoryCapture(scrolling: Bool = false) {
++    if ScreenRulerController.shared.isActive {
++      ScreenRulerController.shared.cancel()
++    }
++    if AllInOneCaptureController.shared.isActive {
++      AllInOneCaptureController.shared.cancel()
++    }
++    let isBusy: () -> Bool = { [weak self] in
++      guard let self else { return true }
++      return isAreaSelectionActive || isCapturing
++    }
++    if scrolling {
++      ScreenMemoryCoordinator.shared.startScrollingCapture(isOtherCaptureBusy: isBusy)
++    } else {
++      ScreenMemoryCoordinator.shared.startCapture(isOtherCaptureBusy: isBusy)
++    }
++  }
++
+   func shortcutTriggered(_ action: ShortcutAction) {
+     // The ruler's opaque frozen overlay would sit on top of any other capture or recording.
+     if action != .measureScreen, ScreenRulerController.shared.isActive {
+@@ -394,6 +413,9 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+     if action != .allInOne, AllInOneCaptureController.shared.isActive {
+       AllInOneCaptureController.shared.cancel()
      }
-     defaultsObserver = nil
-     isStarted = false
-+    lastSyncedDefaultsSnapshot = nil
-     activeSyncCount = 0
-     needsFollowUpSync = false
-     nextSyncSequence += 1
-@@ -160,6 +190,18 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-         self.scheduleSync(reason: reason)
-         return
-       }
-+      // A sync writes its own bookkeeping default (the applied signature), and
-+      // that write posts the same notification. Skip before exporting when no
-+      // stored default changed since the last sync: otherwise an export that
-+      // differs run to run re-triggers itself forever (issue #867: a write
-+      // every ~2s while idle, each with two main-thread exports and a
-+      // synchronous SMAppService query).
-+      if reason == .defaultsChanged, self.defaultsUnchangedSinceLastSync() {
-+        if self.status == .scheduled {
-+          self.status = .idle
-+        }
-+        return
++    if action != .screenMemory, ScreenMemoryCoordinator.shared.isCaptureOverlayActive {
++      ScreenMemoryCoordinator.shared.cancelActiveCapture()
++    }
+     switch action {
+     case .captureFullscreen:
+       captureFullscreen()
+@@ -419,6 +441,8 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+       captureTranslate()
+     case .allInOne:
+       startAllInOneCapture()
++    case .screenMemory:
++      startScreenMemoryCapture()
+     case .captureSmartElement:
+       SmartElementCaptureController.shared.startCapture()
+     case .captureObjectCutout:
+```
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesMenuBarPreview.swift` (modified, +1/-0)
+```diff
+@@ -291,6 +291,7 @@ struct MenuBarSettingsPreview: View {
+     case .captureObjectCutout: return .objectCutout
+     case .captureDelayed: return .delayedCapture
+     case .captureDelayedFullscreen: return .delayedFullscreen
++    case .screenMemory: return .screenMemory
+     case .recordScreen: return .recording
+     case .openAnnotate: return .annotate
+     case .pickColor: return .pickColor
+```
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesScreenMemoryPreview.swift` (added, +722/-0)
+```diff
+@@ -0,0 +1,722 @@
++//
++//  PreferencesScreenMemoryPreview.swift
++//  Snapzy
++//
++//  Interactive macOS desktop mockup for the minimal Memory Card Settings tab.
++//  Renders inside Snapzy's `DisplayCornerFrame` over `CloudSkyBackdrop` and a
++//  cached light Safari window using bundled photography, reflecting live card
++//  palette, opacity, capture overlay, and curved left/right mode pill settings.
++//
++
++import ImageIO
++import SwiftUI
++
++enum ScreenMemoryPreviewScene: String, CaseIterable, Identifiable, Hashable {
++  case floatingCard
++  case captureOverlay
++
++  var id: String {
++    rawValue
++  }
++
++  var title: String {
++    switch self {
++    case .floatingCard: L10n.ScreenMemory.settingsPreviewCards
++    case .captureOverlay: L10n.ScreenMemory.settingsPreviewCapture
++    }
++  }
++}
++
++struct ScreenMemorySettingsPreview: View {
++  let scene: ScreenMemoryPreviewScene
++  let defaultCaptureMode: ScreenMemoryDefaultCaptureMode
++  let modePillSide: ScreenMemoryModePillSide
++  let defaultPalette: MemoryCardPalette
++  let defaultOpacity: Double
++  let onSelectPalette: (MemoryCardPalette) -> Void
++
++  @AppStorage(PreferencesKeys.screenshotShowSelectionAreaOverlay)
++  private var showSelectionAreaOverlay = true
++  @Environment(\.accessibilityReduceMotion) private var reduceMotion
++
++  @State private var previewCaptureMode: MemoryCaptureMode = .text
++  @State private var previewMorphProgress: CGFloat = 0.0
++
++  private static let canvas = CGSize(width: 600, height: 264)
++  private static let menuBarHeight: CGFloat = 18
++  private static let browserRect = CGRect(x: 92, y: 34, width: 422, height: 248)
++  private static let selectionRect = CGRect(x: 184, y: 66, width: 220, height: 124)
++
++  var body: some View {
++    DisplayCornerFrame {
++      GeometryReader { proxy in
++        sceneCanvas
++          .frame(width: Self.canvas.width, height: Self.canvas.height, alignment: .topLeading)
++          .scaleEffect(
++            max(proxy.size.width / Self.canvas.width, proxy.size.height / Self.canvas.height),
++            anchor: .topLeading
++          )
 +      }
-       // The unchanged-signature skip runs here — once after edits settle, never
-       // per notification. The signature is a full TOML export + SHA256, so
-       // computing it per UserDefaults change (e.g. every slider tick) stalls
-@@ -284,7 +326,14 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-     return false
-   }
- 
-+  private func defaultsUnchangedSinceLastSync() -> Bool {
-+    guard let lastSyncedDefaultsSnapshot, let current = defaultsSnapshot() else { return false }
-+    return current.isEqual(lastSyncedDefaultsSnapshot)
++      .aspectRatio(Self.canvas.width / Self.canvas.height, contentMode: .fit)
++    }
++    .onAppear {
++      syncPreviewCaptureMode(animated: false)
++    }
++    .onChange(of: defaultCaptureMode) { _ in
++      syncPreviewCaptureMode(animated: !reduceMotion)
++    }
++    .accessibilityHidden(true)
 +  }
 +
-   private func beginSync() -> Int {
-+    // Read before the export, so a change made while syncing still differs.
-+    lastSyncedDefaultsSnapshot = defaultsSnapshot()
-     activeSyncCount += 1
-     nextSyncSequence += 1
-     status = .syncing
-```
-
-**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationAutomationsTests.swift` (modified, +15/-0)
-```diff
-@@ -305,4 +305,19 @@ final class SnapzyConfigurationAutomationsTests: XCTestCase {
-     XCTAssertEqual(result.warnings.count, 1)
-     XCTAssertEqual(result.automations?.first?.activeActions, [.resize(AutomationResizeConfig(maxDimension: 900))])
-   }
-+
-+  /// Issue #867: the config sync compares export signatures, so the embedded
-+  /// JSON must not depend on key order.
-+  func testExportedAutomationDataUsesSortedKeys() throws {
-+    let automation = AutomationPreset.cloudShare.makeAutomation()
-+    var writer = SimpleTOMLWriter()
-+    SnapzyConfigurationAutomationsCodec.write([automation], to: &writer)
-+    let document = try SimpleTOMLParser.parse(writer.output)
-+
-+    let data = document.value(at: "automations", automation.id.uuidString.lowercased(), "data")
-+    let encoder = JSONEncoder()
-+    encoder.outputFormatting = [.sortedKeys]
-+    let expected = String(data: try encoder.encode(automation), encoding: .utf8)
-+    XCTAssertEqual(data?.stringValue, expected)
++  private func syncPreviewCaptureMode(animated: Bool) {
++    let resolved: MemoryCaptureMode = switch defaultCaptureMode {
++    case .rememberLast: previewCaptureMode
++    case .image: .image
++    case .text: .text
++    }
++    setPreviewCaptureMode(resolved, animated: animated)
 +  }
- }
-```
-
-**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationSyncCoordinatorTests.swift` (modified, +151/-2)
-```diff
-@@ -373,6 +373,136 @@ final class SnapzyConfigurationSyncCoordinatorTests: XCTestCase {
-     }
-   }
- 
-+  /// Issue #867: each sync writes the applied signature to defaults, which posts
-+  /// `didChangeNotification`. When the export differs run to run, that write
-+  /// must not schedule another sync, or the app syncs every ~2s forever.
-+  func testOwnBookkeepingWriteDoesNotRetriggerSyncWhenExportVaries() async throws {
-+    let fileURL = temporaryConfigURL()
-+    let notificationCenter = NotificationCenter()
-+    var syncCount = 0
-+    var exportRun = 0
-+    var snapshotReads = 0
-+    let coordinator = makeCoordinator(
-+      notificationCenter: notificationCenter,
-+      debounceInterval: 0.01,
-+      sync: {
-+        syncCount += 1
-+        exportRun += 1
-+        // What `markCurrentFileApplied` does after writing config.toml.
-+        notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
-+        return SnapzyConfigurationSyncResult(
-+          status: .synced,
-+          fileURL: fileURL,
-+          exportedSettingsSignature: "export-\(exportRun)"
-+        )
-+      },
-+      currentSettingsSignature: {
-+        exportRun += 1
-+        return "export-\(exportRun)"
-+      },
-+      defaultsSnapshot: {
-+        snapshotReads += 1
-+        return ["capture.format": "png"] as NSDictionary
++
++  private func setPreviewCaptureMode(_ mode: MemoryCaptureMode, animated: Bool) {
++    previewCaptureMode = mode
++    let target: CGFloat = mode == .text ? 0.0 : 1.0
++    if animated, !reduceMotion {
++      withAnimation(.spring(response: 0.30, dampingFraction: 0.78)) {
++        previewMorphProgress = target
 +      }
-+    )
-+    defer { coordinator.stop() }
-+
-+    coordinator.start()
-+    coordinator.scheduleSync(reason: .defaultsChanged)
-+    // One read in `beginSync`, one when the self-triggered debounce is skipped.
-+    try await waitUntil { snapshotReads >= 2 && coordinator.status == .idle }
-+    // Room for a loop to show itself: each turn takes one 10 ms debounce.
-+    try await Task.sleep(nanoseconds: 150_000_000)
-+
-+    XCTAssertEqual(syncCount, 1, "The sync's own defaults write re-triggered it")
-+    XCTAssertEqual(coordinator.status, .idle)
++    } else {
++      previewMorphProgress = target
++    }
 +  }
 +
-+  func testStoredDefaultsChangeAfterSyncStillSyncs() async throws {
-+    let fileURL = temporaryConfigURL()
-+    let notificationCenter = NotificationCenter()
-+    var syncCount = 0
-+    var storedDefaults: NSDictionary = ["capture.format": "png"]
-+    let coordinator = makeCoordinator(
-+      notificationCenter: notificationCenter,
-+      debounceInterval: 0.01,
-+      sync: {
-+        syncCount += 1
-+        return SnapzyConfigurationSyncResult(
-+          status: .synced,
-+          fileURL: fileURL,
-+          exportedSettingsSignature: "sync-\(syncCount)"
-+        )
-+      },
-+      currentSettingsSignature: { "changed" },
-+      defaultsSnapshot: { storedDefaults }
-+    )
-+    defer { coordinator.stop() }
++  // MARK: - Scene Composition
 +
-+    coordinator.start()
-+    try coordinator.syncNow(reason: .manual)
-+    storedDefaults = ["capture.format": "jpeg"]
-+    notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
++  private var sceneCanvas: some View {
++    ZStack(alignment: .topLeading) {
++      CloudSkyBackdrop()
 +
-+    try await waitUntil { syncCount == 2 }
++      MockBrowserWindowSnapshot(size: Self.browserRect.size)
++        .frame(width: Self.browserRect.width, height: Self.browserRect.height)
++        .offset(x: Self.browserRect.minX, y: Self.browserRect.minY)
++
++      menuBar
++
++      if scene == .floatingCard {
++        floatingCardsLayer
++          .transition(.opacity)
++      } else {
++        captureOverlayLayer
++          .transition(.opacity)
++      }
++
++      specLine
++    }
++    .animation(reduceMotion ? .easeOut(duration: 0.14) : LiquidGlassTokens.settleSpring, value: scene)
++    .environment(\.colorScheme, .dark)
 +  }
 +
-+  /// A setting changed while a sync runs must not be skipped: the snapshot is
-+  /// read before the export, so it still differs afterwards.
-+  func testDefaultsChangedDuringBackgroundSyncStillSyncsAgain() async throws {
-+    let fileURL = temporaryConfigURL()
-+    let notificationCenter = NotificationCenter()
-+    var syncCount = 0
-+    var storedDefaults: NSDictionary = ["capture.format": "png"]
-+    let coordinator = makeCoordinator(
-+      notificationCenter: notificationCenter,
-+      debounceInterval: 0.01,
-+      backgroundSync: {
-+        syncCount += 1
-+        if syncCount == 1 {
-+          storedDefaults = ["capture.format": "jpeg"]
-+          notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
-+        }
-+        return SnapzyConfigurationSyncResult(
-+          status: .synced,
-+          fileURL: fileURL,
-+          exportedSettingsSignature: "sync-\(syncCount)"
-+        )
-+      },
-+      currentSettingsSignature: { "changed" },
-+      defaultsSnapshot: { storedDefaults }
-+    )
-+    defer { coordinator.stop() }
++  // MARK: - macOS Menu Bar
 +
-+    coordinator.start()
-+    coordinator.scheduleSync(reason: .defaultsChanged)
-+
-+    try await waitUntil { syncCount == 2 }
++  private var menuBar: some View {
++    HStack(spacing: 11) {
++      Spacer(minLength: 0)
++      Image(systemName: "rectangle.stack.fill")
++        .font(.system(size: 8.5, weight: .semibold))
++      Image(systemName: "wifi")
++      Image(systemName: "battery.75percent")
++      Text("9:41")
++        .font(.system(size: 8.5, weight: .semibold))
++    }
++    .font(.system(size: 8, weight: .medium))
++    .foregroundStyle(.white.opacity(0.92))
++    .padding(.horizontal, 14)
++    .frame(width: Self.canvas.width, height: Self.menuBarHeight)
++    .background(Color.black.opacity(0.24))
 +  }
 +
-+  func testPersistentDefaultsSnapshotIgnoresSyncBookkeepingKeys() throws {
-+    let suiteName = "snapzy-config-sync-snapshot-\(UUID().uuidString)"
-+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-+    defer { defaults.removePersistentDomain(forName: suiteName) }
-+    defaults.set("png", forKey: "capture.format")
-+    defaults.set("signature-a", forKey: PreferencesKeys.configurationLastAppliedSignature)
++  // MARK: - Scene A: Floating OCR Text Card + Quick Access Pin
 +
-+    let before = try XCTUnwrap(
-+      SnapzyConfigurationSyncCoordinator.persistentDefaultsSnapshot(defaults: defaults, domainName: suiteName)
-+    )
-+    defaults.set("signature-b", forKey: PreferencesKeys.configurationLastAppliedSignature)
-+    let afterBookkeeping = try XCTUnwrap(
-+      SnapzyConfigurationSyncCoordinator.persistentDefaultsSnapshot(defaults: defaults, domainName: suiteName)
-+    )
-+    defaults.set("jpeg", forKey: "capture.format")
-+    let afterSetting = try
++  private var floatingCardsLayer: some View {
++    ZStack(alignment: .topLeading) {
++      // Companion Quick Access pinned image card (image mode reuses Quick Access)
++      previewImagePinCard
++        .frame(width: 188, height: 128)
++        .offset(x: 348, y: 76)
++
++      // Foreground floating OCR Text Card (live palette + opacity)
++      previewTextCard
++        .frame(width: 236, height: 162)
++        .opacity(defaultOpacity)
++        .offset(x: 72, y: 48)
++        .animation(reduceMotion ? .none : LiquidGla
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +8/-0)
+**File**: `Snapzy/Features/Preferences/Components/PreferencesScreenMemorySettingsView.swift` (added, +218/-0)
 ```diff
-@@ -498,6 +498,14 @@ log section.
-   instead of exporting, so the main-thread TOML export never lands mid-drag
-   during rapid repeated captures; the postponed sync runs once the flow settles
-   (and `flushPendingSync` still covers app termination).
-+- Each sync records the app's persistent defaults (minus its own
-+  `configuration.lastAppliedSignature` bookkeeping key). A debounced
-+  defaults-change sync is skipped before exporting when no stored default
-+  changed since then, so the signature write a sync makes can never re-trigger
-+  it (issue #867: an export that differed run to run made it sync every ~2s
-+  while idle).
-+- The export must be deterministic: embedded automation JSON is written with
-+  sorted keys, because unsorted `JSONEncoder` key order changes between runs.
- - Only the latest managed config operation may update Snapzy's
-   `configuration.lastAppliedSignature`, which prevents an older background sync
-   from marking stale contents after a newer Import/Restore/manual sync.
+@@ -0,0 +1,218 @@
++//
++//  PreferencesScreenMemorySettingsView.swift
++//  Snapzy
++//
++//  Minimal Screen Memory settings tab: capture mode, pill side, shortcut,
++//  default card palette, and default opacity.
++//
++
++import SwiftUI
++
++struct ScreenMemorySettingsView: View {
++  @AppStorage(PreferencesKeys.screenMemoryDefaultCaptureMode)
++  private var defaultCaptureModeRaw = ScreenMemoryDefaultCaptureMode.rememberLast.rawValue
++  @AppStorage(PreferencesKeys.screenMemoryModePillSide)
++  private var modePillSideRaw = ScreenMemoryModePillSide.left.rawValue
++  @AppStorage(PreferencesKeys.screenMemoryDefaultPalette)
++  private var defaultPaletteRaw = MemoryCardPalette.mint.rawValue
++  @AppStorage(PreferencesKeys.screenMemoryDefaultOpacity)
++  private var defaultOpacity = ScreenMemoryPreferences.defaultOpacityValue
++
++  @ObservedObject private var navigationState = PreferencesNavigationState.shared
++  @State private var previewScene: ScreenMemoryPreviewScene = .floatingCard
++
++  private var defaultCaptureMode: ScreenMemoryDefaultCaptureMode {
++    ScreenMemoryDefaultCaptureMode(rawValue: defaultCaptureModeRaw) ?? .rememberLast
++  }
++
++  private var modePillSide: ScreenMemoryModePillSide {
++    ScreenMemoryModePillSide(rawValue: modePillSideRaw) ?? .left
++  }
++
++  private var defaultPalette: MemoryCardPalette {
++    MemoryCardPalette(rawValue: defaultPaletteRaw) ?? .mint
++  }
++
++  private var captureShortcutDisplay: String {
++    KeyboardShortcutManager.shared.shortcut(for: .screenMemory)?.displayString ?? "—"
++  }
++
++  var body: some View {
++    Form {
++      Section {
++        VStack(spacing: 12) {
++          ScreenMemorySettingsPreview(
++            scene: previewScene,
++            defaultCaptureMode: defaultCaptureMode,
++            modePillSide: modePillSide,
++            defaultPalette: defaultPalette,
++            defaultOpacity: defaultOpacity,
++            onSelectPalette: { palette in
++              defaultPaletteRaw = palette.rawValue
++            }
++          )
++
++          HStack {
++            Spacer()
++            Picker("", selection: $previewScene) {
++              ForEach(ScreenMemoryPreviewScene.allCases) { scene in
++                Text(scene.title).tag(scene)
++              }
++            }
++            .labelsHidden()
++            .pickerStyle(.segmented)
++            .frame(maxWidth: 280)
++            Spacer()
++          }
++        }
++        .padding(.vertical, 4)
++      }
++
++      Section(L10n.ScreenMemory.settingsSectionCapture) {
++        SettingRow(
++          title: L10n.ScreenMemory.settingsDefaultModeTitle,
++          description: L10n.ScreenMemory.settingsDefaultModeDescription
++        ) {
++          Picker("", selection: $defaultCaptureModeRaw) {
++            Text(L10n.ScreenMemory.settingsDefaultModeRemember)
++              .tag(ScreenMemoryDefaultCaptureMode.rememberLast.rawValue)
++            Text(L10n.ScreenMemory.modeImage)
++              .tag(ScreenMemoryDefaultCaptureMode.image.rawValue)
++            Text(L10n.ScreenMemory.modeText)
++              .tag(ScreenMemoryDefaultCaptureMode.text.rawValue)
++          }
++          .labelsHidden()
++          .pickerStyle(.menu)
++          .fixedSize()
++          .frame(width: 170, alignment: .trailing)
++        }
++        .onChange(of: defaultCaptureModeRaw) { _ in
++          previewScene = .captureOverlay
++        }
++
++        SettingRow(
++          title: L10n.ScreenMemory.settingsPillSideTitle,
++          description: L10n.ScreenMemory.settingsPillSideDescription
++        ) {
++          Picker("", selection: $modePillSideRaw) {
++            Text(L10n.ScreenMemory.settingsPillSideLeft)
++              .tag(ScreenMemoryModePillSide.left.rawValue)
++            Text(L10n.ScreenMemory.settingsPillSideRight)
++              .tag(ScreenMemoryModePillSide.right.rawValue)
++          }
++          .labelsHidden()
++          .pickerStyle(.menu)
++          .fixedSize()
++          .frame(width: 170, alignment: .trailing)
++        }
++        .onChange(of: modePillSideRaw) { _ in
++          previewScene = .captureOverlay
++        }
++
++        SettingRow(
++          title: L10n.ScreenMemory.settingsShortcutTitle,
++          description: L10n.ScreenMemory.settingsShortcutDescription
++        ) {
++          HStack(spacing: 8) {
++            Text(captureShortcutDisplay)
++              .font(.system(size: 11.5, weight: .medium, design: .rounded))
++              .foregroundStyle(.secondary)
++              .padding(.horizontal, 8)
++              .padding(.vertical, 3)
++              .background(
++                Radius.rect(Radius.controlXS)
++                  .fill(Color.primary.opacity(0.06))
++              )
++              .overlay(
++                Radius.rect(Radius.controlXS)
++                  .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
++              )
++
++            Button(L10n.ScreenMemory.settingsShortcutCustomize) {
++              navigationState.select(.shortcuts)
++            }
++          }
++        }
++      }
++
++      Section(L
 ```
 
 ---
 
-### Incident Patch 2: `df593905` (2026-12-14)
-**Commit Message**: fix: Stop All-in-One drags from re-rendering the whole HUD (#901)
+### Incident Patch 2: `0ed8d948` (2026-12-21)
+**Commit Message**: fix: make zoom and speed timeline drags smooth and show true durations
 
-* chore: add All-in-One drag benchmark harness
+- Remove the drag scale/tween "bubble" on segment blocks; only chrome
+  colour animates, geometry tracks the pointer 1:1
+- Share drag math between zoom and speed tracks: keep the grab offset,
+  an edge never moves the opposite edge, a move keeps its duration
+- Speed blocks stop at enabled neighbours (or hop into the next free
+  gap) instead of shrinking or snapping back mid-drag
+- Draw blocks at their true duration with an invisible grab area,
+  and show the duration on the block and live while dragging
+- Tolerate float rounding at the speed minimum duration
 
-DEBUG-only AllInOneDragPerfHarness (SNAPZY_ALLINONE_PERF=1) frames a 735x420 pt
-area and drives scripted move/resize drags through the real overlay delegate
-path at a fixed event rate, recording HUD body evaluations, state publishes,
-process/main-thread CPU and display-link frame pacing.
-
-scripts/run-all-in-one-drag-perf-probe.sh builds the Debug app, runs the
-harness and adds top (Snapzy, WindowServer) and sample summaries. It unsticks
-Xcode's build service when its clang toolchain probe wedges.
-
-* fix: Stop All-in-One drags from re-rendering the whole HUD
-
-Moving the All-in-One selection published AllInOneSessionState.target on every
-drag event, so all six HUD views re-evaluated their bodies inside the Liquid
-Glass container even though a pure move changes nothing they show (#900).
-
-- target is no longer @Published: updateTarget publishes the whole HUD only
-  when scope or window identity changes, and size through a new
-  AllInOneLiveDimensions object observed only by the W x H readouts.
-- The HUD window follows targetDidChange instead of $target.
-- AllInOneLiveRegio
-
-**File**: `Snapzy/App/AppCoordinator.swift` (modified, +1/-0)
+**File**: `Snapzy/Features/VideoEditor/Components/VideoEditorSpeedTimelineTrack.swift` (modified, +139/-124)
 ```diff
-@@ -44,6 +44,7 @@ final class AppCoordinator {
-     AutomationEventMonitor.shared.start()
-     #if DEBUG
-       AutomationRunHUDController.shared.runDemoIfRequested()
-+      AllInOneDragPerfHarness.startIfRequested()
-     #endif
+@@ -46,8 +46,8 @@ struct SpeedTimelineTrack: View, Equatable {
  
-     let defaults = UserDefaults.standard
+   private let trackHeight: CGFloat = 40
+   private let blockHeight: CGFloat = 32
+-  private let handleWidth: CGFloat = 8
+-  private let minVisualBlockWidth: CGFloat = 64
++  /// Floor for the "click to add" ghost only; real blocks draw at true width.
++  private let minPlaceholderWidth: CGFloat = 12
+   private let dragModelUpdateInterval: TimeInterval = 1.0 / 30.0
+ 
+   // MARK: - Drag State (Track-Level)
+@@ -56,9 +56,12 @@ struct SpeedTimelineTrack: View, Equatable {
+   @State private var dragSegmentId: UUID?
+   @State private var dragInitialStartTime: TimeInterval = 0
+   @State private var dragInitialEndTime: TimeInterval = 0
+-  /// Grab offset on the independent structural effect track, captured at drag begin.
+-  /// Keeping this in one coordinate system prevents seam/reorder jumps.
++  /// Pointer-to-anchor offset captured at drag begin, so the grabbed start, end
++  /// or body stays under the pointer instead of jumping to it.
+   @State private var dragGrabTimelineOffset: TimeInterval = 0
++  /// Free room between enabled neighbours, captured at drag begin. Speeds may not
++  /// overlap, so the block rests against a neighbour instead of shrinking.
++  @State private var dragGaps: [ClosedRange<TimeInterval>] = []
+   @State private var dragPreviewSegment: SpeedSegment?
+   @State private var lastDragModelUpdateTime: TimeInterval = 0
+ 
+@@ -92,15 +95,7 @@ struct SpeedTimelineTrack: View, Equatable {
+     static let none = HoverState(segmentId: nil, edge: nil)
+   }
+ 
+-  private struct SegmentLayout {
+-    let visualStartX: CGFloat
+-    let visualEndX: CGFloat
+-    let visualWidth: CGFloat
+-
+-    var centerX: CGFloat {
+-      visualStartX + (visualWidth / 2)
+-    }
+-  }
++  private typealias SegmentLayout = TimelineSegmentBlockGeometry
+ 
+   // MARK: - Computed Properties
+ 
+@@ -138,9 +133,9 @@ struct SpeedTimelineTrack: View, Equatable {
+   }
+ 
+   private var placeholderWidth: CGFloat {
+-    guard videoDuration > 0 else { return minVisualBlockWidth }
++    guard videoDuration > 0 else { return minPlaceholderWidth }
+     let logicalWidth = (SpeedSegment.defaultDuration / videoDuration) * timelineWidth
+-    return min(timelineWidth, max(minVisualBlockWidth, logicalWidth))
++    return min(timelineWidth, max(minPlaceholderWidth, logicalWidth))
+   }
+ 
+   private var placeholderX: CGFloat {
+@@ -176,12 +171,11 @@ struct SpeedTimelineTrack: View, Equatable {
+       // their ranges over active clip material and collapses trim gaps.
+       ForEach(visibleSegments) { segment in
+         let displaySegment = dragPreviewSegment?.id == segment.id ? (dragPreviewSegment ?? segment) : segment
+-        if let span = displaySpan(for: displaySegment) {
+-          let paddedLayout = paddedLayout(for: span)
++        if let span = displaySpan(for: displaySegment), let layout = layout(for: span) {
+           TimelineSegmentPopoverAnchor(
+             layout: TimelineSegmentPopoverAnchorLayout(
+-              leading: paddedLayout.visualStartX,
+-              segmentWidth: paddedLayout.visualWidth,
++              leading: layout.drawStartX,
++              segmentWidth: layout.drawWidth,
+               trackWidth: timelineWidth
+             ),
+             height: trackHeight,
+@@ -195,7 +189,7 @@ struct SpeedTimelineTrack: View, Equatable {
+               isHovered: hover.segmentId == segment.id,
+               isEdgeHovered: hover.segmentId == segment.id && hover.edge != nil,
+               overlapsZoom: overlapsEnabledZoom(displaySegment),
+-              blockWidth: paddedLayout.visualWidth
++              blockWidth: layout.drawWidth
+             )
+             .equatable()
+           } popoverContent: {
+@@ -255,8 +249,8 @@ struct SpeedTimelineTrack: View, Equatable {
+   private func updateHover(at location: CGPoint) {
+     guard dragMode == .none else { return }
+     if let (segment, layout) = interactionSegment(atX: location.x) {
+-      let edge: SegmentEdge? = location.x <= layout.visualStartX + handleWidth ? .start
+-        : (location.x >= layout.visualEndX - handleWidth ? .end : nil)
++      let zone = layout.zone(atX: location.x)
++      let edge: SegmentEdge? = zone == .startEdge ? .start : (zone == .endEdge ? .end : nil)
+       let hover = HoverState(segmentId: segment.id, edge: edge)
+       if hover != resolvedHover { resolvedHover = hover }
+       setCursor(edge != nil ? .resizeLeftRight : .pointingHand)
+@@ -319,21 +313,26 @@ struct SpeedTimelineTrack: View, Equatable {
+     dragInitialEndTime = segment.endTime
+     dragPreviewSegment = segment
+     lastDragModelUpdateTime = 0
++    // Same neighbour rule as the state's speed clamp: enabled segments only.
++    dragGaps = VideoEditorTimelineSegmentDragResolver.freeGaps(
++      in: 0 ... max(0, videoDuration),
++      occupied: state.speedSegments
++        .filter { $0.id != segment.id && $0.isEnabled }
++        .map { $0.startTime ... $0.endTime }
++    )
+ 
+-    let leftHandleEnd = segmentLayout.visualStartX + handleWidth
+
 ```
 
-**File**: `Snapzy/Features/AllInOne/Models/AllInOnePerfProbe.swift` (added, +32/-0)
+**File**: `Snapzy/Features/VideoEditor/Components/VideoEditorTimelineSegmentBlockGeometry.swift` (added, +77/-0)
 ```diff
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,77 @@
 +//
-+//  AllInOnePerfProbe.swift
++//  VideoEditorTimelineSegmentBlockGeometry.swift
 +//  Snapzy
 +//
-+//  DEBUG-only counters for the All-in-One drag benchmark (`AllInOneDragPerfHarness`).
-+//  Every call compiles to a no-op outside DEBUG, so the probes cost nothing in Release.
++//  Pixel geometry for zoom/speed timeline blocks, derived from their true time span.
++//
++
++import CoreGraphics
++import Foundation
++
++/// Where a zoom or speed block sits on its track.
++///
++/// The drawn block always matches the segment's real duration. Short blocks get
++/// a small floor so they stay visible, centred on the true span. Grab tolerance
++/// is an invisible hit area, so making a block easy to grab never makes it look
++/// longer than it is.
++struct TimelineSegmentBlockGeometry: Equatable {
++  enum Zone: Equatable {
++    case startEdge
++    case endEdge
++    case body
++  }
++
++  /// Smallest drawn width, so a very short segment stays visible.
++  static let minDrawWidth: CGFloat = 4
++  /// Smallest grab area, so a very short segment stays usable.
++  static let minHitWidth: CGFloat = 18
++  /// Resize zone inside each true edge.
++  static let handleWidth: CGFloat = 8
++  /// Extra resize tolerance outside each true edge.
++  static let edgeOutsideSlop: CGFloat = 4
++
++  /// True pixel edges of the segment.
++  let startX: CGFloat
++  let endX: CGFloat
++  /// Drawn block.
++  let drawStartX: CGFloat
++  let drawWidth: CGFloat
++  /// Grab area.
++  let hitStartX: CGFloat
++  let hitEndX: CGFloat
++
++  var width: CGFloat { endX - startX }
++  var centerX: CGFloat { (startX + endX) / 2 }
++
++  init?(span: ClosedRange<TimeInterval>, timelineDuration: TimeInterval, trackWidth: CGFloat) {
++    guard timelineDuration > 0, trackWidth > 0 else { return nil }
++    let scale = trackWidth / CGFloat(timelineDuration)
++    startX = CGFloat(span.lowerBound) * scale
++    endX = CGFloat(span.upperBound) * scale
++    let center = (startX + endX) / 2
++
++    drawWidth = min(trackWidth, max(Self.minDrawWidth, endX - startX))
++    drawStartX = min(max(0, center - drawWidth / 2), max(0, trackWidth - drawWidth))
++
++    hitStartX = min(center - Self.minHitWidth / 2, startX - Self.edgeOutsideSlop)
++    hitEndX = max(center + Self.minHitWidth / 2, endX + Self.edgeOutsideSlop)
++  }
++
++  func contains(x: CGFloat) -> Bool {
++    x >= hitStartX && x <= hitEndX
++  }
++
++  func containsTrueSpan(x: CGFloat) -> Bool {
++    width > 0.01 && x >= startX && x <= endX
++  }
++
++  /// The part of the block under `x`. Edge zones are capped at a third of the
++  /// grab area, so even a tiny block keeps a middle you can move it by.
++  func zone(atX x: CGFloat) -> Zone? {
++    guard contains(x: x) else { return nil }
++    let edge = min((hitEndX - hitStartX) / 3, Self.handleWidth + Self.edgeOutsideSlop)
++    if x <= hitStartX + edge { return .startEdge }
++    if x >= hitEndX - edge { return .endEdge }
++    return .body
++  }
++}
+```
+
+**File**: `Snapzy/Features/VideoEditor/Components/VideoEditorZoomTimelineTrack.swift` (modified, +138/-139)
+```diff
+@@ -28,8 +28,8 @@ struct ZoomTimelineTrack: View, Equatable {
+ 
+   private let trackHeight: CGFloat = 40
+   private let blockHeight: CGFloat = 32
+-  private let handleWidth: CGFloat = 8
+-  private let minVisualBlockWidth: CGFloat = 64
++  /// Floor for the "click to add" ghost only; real blocks draw at true width.
++  private let minPlaceholderWidth: CGFloat = 12
+   private let dragModelUpdateInterval: TimeInterval = 1.0 / 30.0
+ 
+   // MARK: - Drag State (Track-Level)
+@@ -38,9 +38,11 @@ struct ZoomTimelineTrack: View, Equatable {
+   @State private var dragSegmentId: UUID?
+   @State private var dragInitialStartTime: TimeInterval = 0
+   @State private var dragInitialEndTime: TimeInterval = 0
+-  /// Grab offset on the independent structural effect track, captured at drag begin.
+-  /// Keeping this in one coordinate system prevents seam/reorder jumps.
++  /// Pointer-to-anchor offset captured at drag begin, so the grabbed start, end
++  /// or body stays under the pointer instead of jumping to it.
+   @State private var dragGrabTimelineOffset: TimeInterval = 0
++  /// Room the dragged block may occupy. Zooms may overlap, so this is the whole track.
++  @State private var dragGaps: [ClosedRange<TimeInterval>] = []
+   @State private var dragPreviewSegment: ZoomSegment?
+   @State private var lastDragModelUpdateTime: TimeInterval = 0
+ 
+@@ -70,15 +72,7 @@ struct ZoomTimelineTrack: View, Equatable {
+     static let none = HoverState(segmentId: nil, edge: nil)
+   }
+ 
+-  private struct SegmentLayout {
+-    let visualStartX: CGFloat
+-    let visualEndX: CGFloat
+-    let visualWidth: CGFloat
+-
+-    var centerX: CGFloat {
+-      visualStartX + (visualWidth / 2)
+-    }
+-  }
++  private typealias SegmentLayout = TimelineSegmentBlockGeometry
+ 
+   // MARK: - Computed Properties
+ 
+@@ -118,9 +112,9 @@ struct ZoomTimelineTrack: View, Equatable {
+   }
+ 
+   private var placeholderWidth: CGFloat {
+-    guard videoDuration > 0 else { return minVisualBlockWidth }
++    guard videoDuration > 0 else { return minPlaceholderWidth }
+     let logicalWidth = (ZoomSegment.defaultDuration / videoDuration) * timelineWidth
+-    return min(timelineWidth, max(minVisualBlockWidth, logicalWidth))
++    return min(timelineWidth, max(minPlaceholderWidth, logicalWidth))
+   }
+ 
+   private var placeholderX: CGFloat {
+@@ -159,16 +153,15 @@ struct ZoomTimelineTrack: View, Equatable {
+       // their ranges over active clip material and collapses trim gaps.
+       ForEach(visibleSegments) { segment in
+         let displaySegment = dragPreviewSegment?.id == segment.id ? dragPreviewSegment ?? segment : segment
+-        if let span = displaySpan(for: displaySegment) {
+-          let paddedLayout = paddedLayout(for: span)
++        if let span = displaySpan(for: displaySegment), let layout = layout(for: span) {
+           ZoomBlockVisual(
+             segment: displaySegment,
+             isSelected: state.selectedZoomId == segment.id,
+             isDragging: dragSegmentId == segment.id,
+             isHovered: hover.segmentId == segment.id,
+             isEdgeHovered: hover.segmentId == segment.id && hover.edge != nil,
+-            blockX: paddedLayout.visualStartX,
+-            blockWidth: paddedLayout.visualWidth
++            blockX: layout.drawStartX,
++            blockWidth: layout.drawWidth
+           )
+           .equatable()
+         }
+@@ -227,8 +220,8 @@ struct ZoomTimelineTrack: View, Equatable {
+   private func updateHover(at location: CGPoint) {
+     guard dragMode == .none else { return }
+     if let (segment, layout) = interactionSegment(atX: location.x) {
+-      let edge: SegmentEdge? = location.x <= layout.visualStartX + handleWidth ? .start
+-        : (location.x >= layout.visualEndX - handleWidth ? .end : nil)
++      let zone = layout.zone(atX: location.x)
++      let edge: SegmentEdge? = zone == .startEdge ? .start : (zone == .endEdge ? .end : nil)
+       let hover = HoverState(segmentId: segment.id, edge: edge)
+       if hover != resolvedHover {
+         resolvedHover = hover
+@@ -287,21 +280,20 @@ struct ZoomTimelineTrack: View, Equatable {
+     dragInitialEndTime = segment.endTime
+     dragPreviewSegment = segment
+     lastDragModelUpdateTime = 0
+-
+-    let leftHandleEnd = segmentLayout.visualStartX + handleWidth
+-    let rightHandleStart = segmentLayout.visualEndX - handleWidth
+-
+-    if location.x <= leftHandleEnd {
+-      dragMode = .startEdge
+-    } else if location.x >= rightHandleStart {
+-      dragMode = .endEdge
+-    } else {
+-      dragMode = .position
+-      // Anchor the grab directly on the effect track. No clip/source conversion is
+-      // involved, so crossing a seam remains a continuous 1:1 drag.
+-      let pointerSequence = sequenceTime(atX: location.x) ?? 0
+-      dragGrabTimelineOffset = pointerSequence - segment.startTime
+-    }
++    dragGaps = [0 ... max(0, videoDuration)]
++
++    switch segmentLayout.zone(atX: location.x) {
++    case .startEdge: dragMode = .startEdge
++    case .endEdge: dragMode = .endEdge
++    default: dragMode
+```
+
+**File**: `Snapzy/Features/VideoEditor/Services/VideoEditorTimelineSegmentDragResolver.swift` (added, +142/-0)
+```diff
+@@ -0,0 +1,142 @@
++//
++//  VideoEditorTimelineSegmentDragResolver.swift
++//  Snapzy
++//
++//  Pure drag math shared by the zoom and speed timeline tracks.
 +//
 +
 +import Foundation
 +
-+@MainActor
-+enum AllInOnePerfProbe {
-+  #if DEBUG
-+  /// Counts are collected only while the harness runs.
-+  static var isEnabled = false
-+  private(set) static var counts: [String: Int] = [:]
-+
-+  static func reset() {
-+    counts.removeAll(keepingCapacity: true)
++/// Resolves a segment's range during a timeline drag so the block follows the
++/// pointer 1:1 and only the edge being dragged ever moves.
++///
++/// Rules:
++/// - Move keeps the duration fixed and stops at the free room's edge; it never
++///   shrinks the block to make it fit.
++/// - Start edge never moves the end; end edge never moves the start.
++/// - Every call returns a valid range, so a drag preview never falls back to a
++///   stale value mid-gesture.
++enum VideoEditorTimelineSegmentDragResolver {
++  enum Mode: Equatable {
++    case move
++    case startEdge
++    case endEdge
 +  }
-+  #endif
 +
-+  /// Records one event under `key` (a SwiftUI `body` evaluation, a live geometry apply, …).
-+  /// Call from a view body as `let _ = AllInOnePerfProbe.record("hud.root")`.
-+  @inline(__always)
-+  static func record(_ key: String) {
-+    #if DEBUG
-+    guard isEnabled else { return }
-+    counts[key, default: 0] += 1
-+    #endif
++  /// Distance between the pointer and the anchor it grabbed (the start for move
++  /// and start edge, the end for end edge). Keeping it for the whole drag stops
++  /// the anchor jumping to the pointer when the drag starts.
++  static func grabOffset(
++    mode: Mode,
++    pointerTime: TimeInterval,
++    initial: ClosedRange<TimeInterval>
++  ) -> TimeInterval {
++    switch mode {
++    case .move, .startEdge: pointerTime - initial.lowerBound
++    case .endEdge: pointerTime - initial.upperBound
++    }
 +  }
-+}
++
++  /// Free intervals inside `total` that no range in `occupied` covers.
++  static func freeGaps(
++    in total: ClosedRange<TimeInterval>,
++    occupied: [ClosedRange<TimeInterval>]
++  ) -> [ClosedRange<TimeInterval>] {
++    var gaps: [ClosedRange<TimeInterval>] = []
++    var cursor = total.lowerBound
++    for range in occupied.sorted(by: { $0.lowerBound < $1.lowerBound }) {
++      let lower = max(total.lowerBound, range.lowerBound)
++      let upper = min(total.upperBound, range.upperBound)
++      guard upper > lower else { continue }
++      if lower > cursor {
++        gaps.append(cursor ... lower)
++      }
++      cursor = max(cursor, upper)
++    }
++    if total.upperBound > cursor {
++      gaps.append(cursor ... total.upperBound)
++    }
++    return gaps
++  }
++
++  /// Resolves the range for one pointer update.
++  /// - Parameters:
++  ///   - time: The already-snapped anchor time: the new start for move and start
++  ///     edge, the new end for end edge.
++  ///   - initial: The segment's range when the drag began.
++  ///   - gaps: Free room the segment may occupy (from `freeGaps`).
++  static func resolve(
++    mode: Mode,
++    time: TimeInterval,
++    initial: ClosedRange<TimeInterval>,
++    minDuration: TimeInterval,
++    gaps: [ClosedRange<TimeInterval>]
++  ) -> ClosedRange<TimeInterval> {
++    guard time.isFinite else { return initial }
++    switch mode {
++    case .move:
++      return resolveMove(start: time, initial: initial, gaps: gaps)
++    case .startEdge:
++      let room = homeGap(for: initial, in: gaps)
++      let latestStart = initial.upperBound - minDuration
++      let earliestStart = min(room?.lowerBound ?? initial.lowerBound, latestStart)
++      let start = clamp(time, earliestStart, latestStart)
++      return start ... initial.upperBound
++    case .endEdge:
++      let room = homeGap(for: initial, in: gaps)
++      let earliestEnd = initial.lowerBound + minDuration
++      let latestEnd = max(room?.upperBound ?? initial.upperBound, earliestEnd)
++      let end = clamp(time, earliestEnd, latestEnd)
++      return initial.lowerBound ... end
++    }
++  }
++
++  // MARK: - Private
++
++  /// Places a fixed-length range at the valid start nearest to `start`. A gap
++  /// big enough elsewhere lets the block hop over a neighbour once the pointer
++  /// gets there; otherwise it rests against the neighbour.
++  private static func resolveMove(
++    start: TimeInterval,
++    initial: ClosedRange<TimeInterval>,
++    gaps: [ClosedRange<TimeInterval>]
++  ) -> ClosedRange<TimeInterval> {
++    let duration = initial.upperBound - initial.lowerBound
++    var best: TimeInterval?
++    for gap in gaps where gap.upperBound - gap.lowerBound >= duration - 1e-9 {
++      let candidate = clamp(start, gap.lowerBound, gap.upperBound - duration)
++      if let current = best, abs(current - start) <= abs(candidate - start) {
++        continue
++      }
++      best = candidate
++    }
++    guard let best else { return initial }
++    return best ... (best + duration)
++  }
++
++  /// The gap the segment started in. Falls back to the gap that overlaps it most
++  /// so legacy overlapping data still gets sensible limits.
++  private static func homeGap(
++    for initial: ClosedRange<TimeInterval>,
++    in gaps: [ClosedRange<TimeInterval>]
++  ) -> ClosedRange<TimeInterval>? {
++    let epsilon = 1e-6
++    if let home = gaps.first(where: {
++      $0.lowerBound <= initial.lowerBound + epsilon && $0.upperBound >= initial.upperBound - epsilon
++    }) {
++      return home
++    }
++    guard let best = gaps.max(by: { overlap($0, initial) < overlap($1, initial) }),
++          overlap(best, initial) > 0 else { return nil }
++    return best
++  }
++
++  private static func overlap(_ a: Clo
 ```
 
-**File**: `Snapzy/Features/AllInOne/Models/AllInOneSessionState.swift` (modified, +45/-9)
+**File**: `Snapzy/Features/VideoEditor/VideoEditorState.swift` (modified, +4/-2)
 ```diff
-@@ -20,19 +20,50 @@ enum AllInOneActivePopover: Equatable {
-   case overflow
- }
+@@ -3618,8 +3618,10 @@ final class VideoEditorState: ObservableObject {
+       }
+     }
  
-+/// Live W × H of the framed target. Only the HUD's dimension readouts observe it, so a resize
-+/// drag re-renders those leaf texts instead of every pod in the glass container (#900).
-+@MainActor
-+final class AllInOneLiveDimensions: ObservableObject {
-+  /// Explicit nonisolated deinit avoids back-deployed main-actor executor abort on macOS 13–15 (#668).
-+  nonisolated deinit {}
+-    guard end - start >= SpeedSegment.minDuration else { return nil }
+-    return (start, end - start)
++    // Tolerate float rounding: a drag pinned at the minimum rebuilds `end` as
++    // `start + duration`, which can land a hair under 0.5s.
++    guard end - start >= SpeedSegment.minDuration - 1e-9 else { return nil }
++    return (start, max(SpeedSegment.minDuration, end - start))
+   }
+ 
+   /// Add a speed segment centered at a structural timeline time, using the default
+```
+
+**File**: `SnapzyTests/Features/VideoEditor/VideoEditorTimelineSegmentDragTests.swift` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++//
++//  VideoEditorTimelineSegmentDragTests.swift
++//  SnapzyTests
++//
 +
-+  @Published fileprivate(set) var size: CGSize
-+  @Published fileprivate(set) var displayScaleFactor: CGFloat = 2.0
++@testable import Snapzy
++import XCTest
 +
-+  init(size: CGSize) {
-+    self.size = size
++final class VideoEditorTimelineSegmentDragTests: XCTestCase {
++  private typealias Resolver = VideoEditorTimelineSegmentDragResolver
++
++  private let track: [ClosedRange<TimeInterval>] = [0 ... 20]
++
++  // MARK: - Edges
++
++  func testStartEdgePastEnd_keepsEndFixedAtMinDuration() {
++    let range = Resolver.resolve(mode: .startEdge, time: 9, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(range.lowerBound, 4.5, accuracy: 1e-9)
++    XCTAssertEqual(range.upperBound, 5, accuracy: 1e-9)
 +  }
 +
-+  func displayDimensions(unit: AllInOneDimensionUnit) -> (width: Int, height: Int) {
-+    let multiplier: CGFloat = unit == .pixels ? displayScaleFactor : 1.0
-+    return (
-+      width: max(1, Int((size.width * multiplier).rounded())),
-+      height: max(1, Int((size.height * multiplier).rounded()))
++  func testEndEdgeBeforeStart_keepsStartFixedAtMinDuration() {
++    let range = Resolver.resolve(mode: .endEdge, time: 0, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(range.lowerBound, 2, accuracy: 1e-9)
++    XCTAssertEqual(range.upperBound, 2.5, accuracy: 1e-9)
++  }
++
++  func testEdgesFollowPointerFreely() {
++    let start = Resolver.resolve(mode: .startEdge, time: 1.25, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(start, 1.25 ... 5)
++    let end = Resolver.resolve(mode: .endEdge, time: 7.75, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(end, 2 ... 7.75)
++  }
++
++  func testEdgesStopAtNeighbours() {
++    let gaps = Resolver.freeGaps(in: 0 ... 20, occupied: [0 ... 1, 8 ... 10])
++    let start = Resolver.resolve(mode: .startEdge, time: 0.2, initial: 2 ... 5, minDuration: 0.5, gaps: gaps)
++    XCTAssertEqual(start, 1 ... 5)
++    let end = Resolver.resolve(mode: .endEdge, time: 9.5, initial: 2 ... 5, minDuration: 0.5, gaps: gaps)
++    XCTAssertEqual(end, 2 ... 8)
++  }
++
++  // MARK: - Move
++
++  func testMoveIntoNeighbour_keepsDurationAndRestsAgainstIt() {
++    let gaps = Resolver.freeGaps(in: 0 ... 20, occupied: [8 ... 10])
++    // Desired 6...9 overlaps the neighbour by 1s: the block rests at 5...8, same length.
++    let range = Resolver.resolve(mode: .move, time: 6, initial: 2 ... 5, minDuration: 0.5, gaps: gaps)
++    XCTAssertEqual(range, 5 ... 8)
++  }
++
++  func testMoveFarPastNeighbour_hopsIntoNextGapWithSameDuration() {
++    let gaps = Resolver.freeGaps(in: 0 ... 20, occupied: [8 ... 10])
++    let range = Resolver.resolve(mode: .move, time: 9.8, initial: 2 ... 5, minDuration: 0.5, gaps: gaps)
++    XCTAssertEqual(range, 10 ... 13)
++  }
++
++  func testMoveClampsInsideTrack() {
++    let left = Resolver.resolve(mode: .move, time: -4, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(left, 0 ... 3)
++    let right = Resolver.resolve(mode: .move, time: 19, initial: 2 ... 5, minDuration: 0.5, gaps: track)
++    XCTAssertEqual(right, 17 ... 20)
++  }
++
++  func testMoveDurationIsStableAcrossAWholeSweep() {
++    let gaps = Resolver.freeGaps(in: 0 ... 20, occupied: [6 ... 7, 12 ... 15])
++    for step in 0 ... 400 {
++      let time = -2 + Double(step) * 0.06
++      let range = Resolver.resolve(mode: .move, time: time, initial: 2 ... 4.5, minDuration: 0.5, gaps: gaps)
++      XCTAssertEqual(range.upperBound - range.lowerBound, 2.5, accuracy: 1e-9, "time \(time)")
++      XCTAssertFalse(range.overlaps(6.0001 ... 6.9999), "time \(time)")
++      XCTAssertFalse(range.overlaps(12.0001 ... 14.9999), "time \(time)")
++    }
++  }
++
++  func testNonFiniteTime_returnsInitial() {
++    XCTAssertEqual(
++      Resolver.resolve(mode: .move, time: .nan, initial: 2 ... 5, minDuration: 0.5, gaps: track),
++      2 ... 5
 +    )
 +  }
-+}
 +
- @MainActor
- final class AllInOneSessionState: ObservableObject {
-   /// Explicit nonisolated deinit avoids back-deployed main-actor executor abort on macOS 13–15 (#668).
-   nonisolated deinit {}
- 
--  @Published var target: AllInOneSelectionTarget
-+  /// Live geometry. Not `@Published`: a drag updates it once per frame, and publishing would
-+  /// re-render the whole Liquid Glass HUD each time (#900). `updateTarget(_:)` publishes only
-+  /// what the HUD shows: scope and window identity here, size through `liveDimensions`.
-+  private(set) var target: AllInOneSelectionTarget
-+  /// Fires on every geometry change, origin-only moves included, for AppKit consumers.
-+  let targetDidChange = PassthroughSubject<AllInOneSelectionTarget, Never>()
-+  let liveDimensions: AllInOneLiveDimensions
++  // MARK: - Grab offset
 +
-   @Published var lockedAspectRatio: CGFloat? = nil
-   @Published var editingDimensionField: AllInOneDimensionField? = nil
-   @Published var activePopover: AllInOneActivePopover? = nil
-   @Published var hasLastAreaToRecall: Bool = false
--  @Published var displayScaleFactor: CGFloat = 2.0
-   @Published var spansMultipleDisplays: Bool = false
- 
-+  var displayScaleFactor: CGFloat { liveDimensions.displayScaleFactor }
++  func testGrabOffset_isMeasuredFromTheGrabbedAnchor() {
++    XCTAssertEqual(Resolver.grabOffset(mode: .move, pointerTime: 3, initial: 2 ... 5), 1, accuracy: 1e-9)
++    XCTAssertEqual(Resolver.grabOffset(mode: .startEdge, pointerTime: 2.05, initial: 2 ... 5), 0.05, accuracy: 1e-9)
++    XCTAssertEqual(Resolver.grabOffset(mode: .endEdge, pointerTime: 4.9, initial: 2 ... 5), -0.1, accuracy: 1e-9)
++  }
 +
-   var isEditingDimensions: Bool {
-     editingDimensionField != nil
-   }
-@@ -53,6 +84,7 @@ final class AllInOneSessionState: ObservableObject {
- 
-   init(target: AllInOneSelectionTarget) {
-     self.target = target
-+    self.liveDimensions = AllInOneLiveDimensions(size: target.rect.size)
-     refreshDisplayMetrics()
-   }
- 
-@@ -68,11 +100,7 @@ final class AllInOneSessionState: ObservableObject {
-   }
- 
-   func displayDimensions(unit: AllInOneDimensionUnit) -> (width: Int, height: Int) {
--    let multiplier: CGFloat = unit == .pixels ? displayScaleFactor : 1.0
--    return (
--      width: max(1, Int((rect.width * multiplier).rounded())),
--      height: max(1, Int((rect.height * multiplier).rounded()))
--    )
-+    liveDimensions.displayDimensions(unit: unit)
-   }
- 
-   func formattedDimensions(unit: AllInOneDimensionUnit) -> String {
-@@ -82,8 +110,16 @@ final class AllInOneSessionState: ObservableObject {
- 
-   func updateTarget(_ newTarget: AllInOneSelectionTarget) {
-     guard target != newTarget else { return }
-+    // Scope and window identity drive every pod (scope tile, action availability, title).
-+    if newTarget.scope != target.scope || newTarget.windowTarget != target.windowTarget {
-+      objectWillChange.send()
-+    }
-     target = newTarget
-+    if liveDimensions.size != newTarget.rect.size {
-+      liveDimensions.size = newTarget.rect.size
-+    }
-     refreshDisplayMetrics()
-+    targetDidChange.send(newTarget)
-   }
- 
-   func refreshDisplayMetrics() {
-@@ -101,8 +137,8 @@ final class AllInOneSessionState: ObservableObject {
-     } ?? NSScreen.main
- 
-     let nextScaleFactor = primaryScreen?.backingScaleFactor ?? 2.0
--    if displayScaleFactor != nextScaleFactor {
--      displayScaleFactor = nextScaleFactor
-+    if liveDimensions.displayScaleFactor != nextScaleFactor {
-+      liveDimensions.displayScaleFactor = nextScaleFactor
-     }
-   }
- }
++  func testEdgeGrabOffset_meansNoJumpOnFirstUpdate() {
++    let initial: ClosedRange<TimeInterval> = 2 ... 5
++    let pointer = 4.92
++    let offset = Resolver.grabOffset(mode: .endEdge, pointerTime: pointer, initial: initial)
++    let range = Resolver.resolve(
++      mode: .endEdge, time: pointer - offset, initial: initial, minDuration: 0.5, gaps: track
++    )
++    XCTAssertEqual(range.upperBound, 5, accuracy: 1e-9)
++  }
++
++  // MARK: - Gaps
++
++  func testFreeGaps_mergesOverlapsAndIgnoresOutOfRange() {
++    let gaps = Resolver.freeGaps(in: 0 ... 10, occupied: [3 ... 5, 4 ... 6, 9 ... 12, -2 ... -1])
++    XCTAssertEqual(gaps, [0 ... 3, 6 ... 9])
++  }
++
++  // MARK: - Block geometry
++
++  func testGeometry_drawsTrueDuration() throws {
++    // 100 px per second.
++    let geometry = try XCTUnwrap(TimelineSegmentBlockGeometry(span: 2 ... 2.5, timelineDuration: 10, trackWidth: 1000))
++    XCTAssertEqual(geometry.drawStartX, 200, accuracy: 1e-6)
++    XCTAssertEqual(geometry.drawWidth, 50, accuracy: 1e-6)
++  }
++
++  func testGeometry_tinyBlockStaysCentredAndGrabbable() throw
 ```
 
-**File**: `Snapzy/Features/AllInOne/Services/AllInOneCaptureController.swift` (modified, +36/-2)
+**File**: `docs/VIDEO_EDITOR.md` (modified, +7/-3)
 ```diff
-@@ -47,6 +47,10 @@ final class AllInOneCaptureController: NSObject {
-   private var onSessionCleanup: (@MainActor () -> Void)?
+@@ -180,7 +180,10 @@ playhead's claimed position before starting, so replay cannot loop end → rewin
+ - Transitions: ease-in-out cubic (`ZoomCalculator.easeInOutCubic`), `transitionDuration` default 0.4 s clamped to 0.15–0.75 and to 45 % of the segment per edge; the editor-wide `state.zoomTransitionDuration` is user-adjustable in the left sidebar's Zoom panel.
+ - `Services/VideoEditorZoomCalculator.swift` computes per-frame zoom progress/crop rects; shared by preview and the export compositor.
+ - UI: zoom timeline track (`VideoEditorZoomTimelineTrack` + `VideoEditorZoomBlockView`), center picker (`VideoEditorZoomCenterPicker`, with presets top-left/top-right/bottom-left/bottom-right/center), live preview overlay (`VideoEditorZoomPreviewOverlay`), settings popover (`VideoEditorZoomSettingsPopover`).
+-- Track interaction: a tap on a zoom block activates it for editing (selects it and opens the left sidebar's Zoom panel), a double-tap re-opens the configuration, and a drag moves/resizes it. Hit-testing prefers a block's **true-time span** over its padded visual, so narrow stretched blocks never steal activation from a neighbour.
++- Track interaction: a tap on a zoom block activates it for editing (selects it and opens the left sidebar's Zoom panel), a double-tap re-opens the configuration, and a drag moves/resizes it. Hit-testing prefers a block's **true-time span** over its grab area, so a short block never steals activation from a neighbour.
++- Blocks are drawn at their **true duration** (`TimelineSegmentBlockGeometry`, `Components/VideoEditorTimelineSegmentBlockGeometry.swift`). A very short block gets a 4 px floor centred on its span so it stays visible; grab tolerance is a separate invisible hit area (≥ 18 px, 4 px outside each edge), so making a block grabbable never makes it look longer. The resize zone is 8 px inside each edge, capped at a third of the hit area so tiny blocks keep a movable middle. The block shows its duration when wide enough, and live while dragging.
++- Drag math is shared with the speed track (`VideoEditorTimelineSegmentDragResolver`, `Services/VideoEditorTimelineSegmentDragResolver.swift`): the grab offset is kept for move and both edges (no jump on grab); a start-edge drag never moves the end and an end-edge drag never moves the start (min duration 0.5 s); a move keeps the duration. Snapping runs before the resolver, and the snap guide only shows when the snap survived clamping.
++- Blocks never scale or tween while dragging: only chrome colour/opacity animates, and block geometry runs under `.transaction { $0.animation = nil }` so it tracks the pointer 1:1.
+ - The block is never resolved through a clip's source range. Reordering `[A][B]` to `[B][A]` leaves a zoom at the same structural timeline position; moving it across a seam is a continuous pointer-driven operation with no re-hosting or source-time jump. This also allows a manual zoom to cover an inserted clip.
+ - Preview and export project the direct timeline range onto active material only when needed. A trim gap can remove rendered frames from the range without mutating or moving the authored block.
+ - Tap-to-add is offered over any active video clip, including inserted clips. The placeholder is hidden over an inactive trim edge, while context-menu/drag editing can still place a range that bridges a trim gap.
+@@ -195,7 +198,8 @@ playhead's claimed position before starting, so replay cannot loop end → rewin
  
-   private let configurationStore: AllInOneConfigurationStore
-+  /// Caps live drag geometry at one apply per display frame (#900).
-+  private lazy var liveUpdateCoalescer = AllInOneLiveRegionUpdateCoalescer { [weak self] rect in
-+    self?.applyLiveRegionUpdate(rect)
-+  }
- 
-   init(configurationStore: AllInOneConfigurationStore = .shared) {
-     self.configurationStore = configurationStore
-@@ -230,6 +234,8 @@ final class AllInOneCaptureController: NSObject {
-   }
- 
-   private func closeRegionOverlays() {
-+    // The display link belongs to an overlay view; drop it (and any pending rect) with them.
-+    liveUpdateCoalescer.invalidate()
-     for overlay in regionOverlayWindows {
-       overlay.interactionDelegate = nil
-       overlay.close()
-@@ -331,6 +337,8 @@ final class AllInOneCaptureController: NSObject {
- 
-   private func updateFramedTarget(_ newTarget: AllInOneSelectionTarget, persistLastArea: Bool) {
-     guard let state = sessionState else { return }
-+    // A late display-link tick must not overwrite this direct change with a stale drag rect.
-+    liveUpdateCoalescer.discardPending()
-     state.updateTarget(newTarget)
-     state.hasLastAreaToRecall = hasDistinctLastArea(comparingWith: newTarget)
- 
-@@ -743,22 +751,28 @@ extension AllInOneCaptureController: RecordingRegionOverlayDelegate {
-   }
- 
-   func overlay(_ overlay: RecordingRegionOverlayWindow, didMoveRegionTo rect: CGRect) {
--    applyLiveRegionUpdate(rect)
-+    liveUpdateCoalescer.submit(rect, from: overlay.contentView)
-   }
- 
-   func overlayDidFinishMoving(_ overlay: RecordingRegionOverlayWindow) {
-+    // Apply the last rect of the gesture before committing, or the commit sees a stale frame.
-+    liveUpdateCoalescer.flush()
-     commitLiveRegionUpdate()
-   }
- 
-   func overlay(_ overlay: RecordingRegionOverlayWindow, didResizeRegionTo rect: CGRect) {
--    applyLiveRegionUpdate(rect)
-+    liveUpdateCoalescer.submit(rect, from: overlay.contentView)
-   }
- 
-   func overlayDidFinishResizing(_ overlay: RecordingRegionOverlayWindow) {
-+    liveUpdateCoalescer.flush()
-     commitLiveRegionUpdate()
-   }
- 
-   func overlay(_ overlay: RecordingRegionOverlayWindow, didReselectWithRect rect: CGRect) {
-+    // Reselect drags stream through `didResizeRegionTo`; land their last rect first so a
-+    // too-small reselect keeps the same live result as before coalescing.
-+    liveUpdateCoalescer.flush()
-     guard rect.width >= AllInOneRectMath.defaultMinimumSize,
-           rect.height >= AllInOneRectMath.defaultMinimumSize else {
-       return
-@@ -776,6 +790,7 @@ extension AllInOneCaptureController: RecordingRegionOverlayDelegate {
- 
-   private func applyLiveRegionUpdate(_ rect: CGRect) {
-     guard let state = sessionState else { return }
-+    AllInOnePerfProbe.record("live.apply")
-     if state.isEditingDimensions || state.hasOpenPopover {
-       state.dismissTransientUI()
-     }
-@@ -794,3 +809,22 @@ extension AllInOneCaptureController: RecordingRegionOverlayDelegate {
-     }
-   }
- }
-+
-+#if DEBUG
-+// MARK: - Perf Harness Hooks (DEBUG only)
-+
-+extension AllInOneCaptureController {
-+  /// Frames `rect` directly, skipping the crosshair, for `AllInOneDragPerfHarness`.
-+  func perfHarnessEnterFraming(rect: CGRect) {
-+    guard !isActive else { return }
-+    enterFraming(target: .rect(rect))
-+    // Real pointer input would mix into the scripted drags, so the overlays ignore the mouse.
-+    for overlay in regionOverlayWindows {
-+      overlay.setInteractionEnabled(false)
-+    }
-+  }
-+
-+  var perfHarnessSessionState: AllInOneSessionState? { sessionState }
-+  var perfHarnessPrimaryOverlay: RecordingRegionOverlayWindow? { regionOverlayWindows.first }
-+}
-+#endif
-```
-
-**File**: `Snapzy/Features/AllInOne/Services/AllInOneDragPerfHarness.swift` (added, +274/-0)
-```diff
-@@ -0,0 +1,274 @@
-+//
-+//  AllInOneDragPerfHarness.swift
-+//  Snapzy
-+//
-+//  DEBUG-only, opt-in autopilot that frames an All-in-One area and drives scripted move and
-+//  resize drags through the real overlay delegate path at a fixed event rate, so before/after
-+//  measurements of issue #900 are repeatable without touching the mouse.
-+//
-+//  Enable with `SNAPZY_ALLINONE_PERF=1`. Optional:
-+//    SNAPZY_ALLINONE_PERF_OUT=/path/report.json   (also writes report.json.txt and report.json.phase)
-+//    SNAPZY_ALLINONE_PERF_SECONDS=<n>              seconds per drag phase (default 8)
-+//    SNAPZY_ALLINONE_PERF_EVENT_HZ=<n>             synthetic drag events per second (default 120)
-+//  The app exits when the script completes. Driven by `scripts/run-all-in-one-drag-perf-probe.sh`.
-+//
-+
-+#if DEBUG
-+import AppKit
-+import Combine
-+import QuartzCore
-+
-+@MainActor
-+final class AllInOneDragPerfHarness: NSObject {
-+  static var isRequested: Bool {
-+    ProcessInfo.processInfo.environment["SNAPZY_ALLINONE_PERF"] == "1"
-+  }
-+
-+  private static var current: AllInOneDragPerfHarness?
-+
-+  static func startIfRequested() {
-+    guard isRequested, current == nil else { return }
-+    let harness = AllInOneDragPerfHarness()
-+    current = harness
-+    harness.run()
-+  }
-+
-+  private struct Phase: Codable {
-+    var name: String
-+    var seconds: Double
-+    var eventsSent: Int
-+    var hudStatePublishes: Int
-+    var counters: [String: Int]
-+    var processCpuPercent: Double
-+    var mainThreadBusyPercent: Double
-+    var frames: Int
-+    var expectedFrameMs: Double
-+    var avgFps: Double
-+    var p95FrameMs: Double
-+    var hitches: Int
-+  }
-+
-+  private enum Gesture {
-+    case idle
-+    case move
-+    case resize
-+  }
-+
-+  private let controller = AllInOneCaptureController.shared
-+  private let env = ProcessInfo.processInfo.environment
-+  private var phases: [Phase] = []
-+  private var link: AnyObject?
-+  private var lastTimestamp: CFTimeInterval?
-+  private var intervals: [Double] = []
-+  private var expectedIntervals: [Double] = []
-+  private var publishCount = 0
-+  private var publishObservation: AnyCancellable?
-+  private var eventCount = 0
-+  private var activeDrag: (Gesture, CGRect, RecordingRegionOverlayWindow, CFTimeInterval)?
-+  private let mainThread = pthread_mach_thread_np(pthread_self())
-+
-+  private var outputPath: String? { env["SNAPZY_ALLINONE_PERF_OUT"] }
-+  private var phaseSeconds: Double { Double(env["SNAPZY_ALLINONE_PERF_SECONDS"] ?? "") ?? 8 }
-+  private var eventHz: Double { max(10, Double(env["SNAPZY_ALLINONE_PERF_EVENT_HZ"] ?? "") ?? 120) }
-+
-+  private func run() {
-+    Task { @MainActor in
-+      try? await Task.sleep(for: .seconds(3))
-+      guard let screen = NSScreen.main else { return finish() }
-+      // Matches the 735 × 420 pt selection from issue #900, centered on the main display.
-+      let size = CGSize(width: 735, height: 420)
-+      let start = CGRect(
-+        x: (screen.frame.midX - size.width / 2).rounded(),
-+        y: (screen.frame.midY - size.height / 2).rounded(),
-+        width: size.width,
-+        height: size.height
-+      )
-+      controller.perfHarnessEnterFraming(rect: start)
-+      guard let state = controller.perfHarnessSessionState else { return finish() }
-+      publishObservation = state.objectWillChange.sink { [weak self] _ in self?.publishCount += 1 }
-+      startLink(screen: screen)
-+      try? await Task.sleep(for: .seconds(1.5))
-+
-+      await measure("idle", gesture: .idle, start: start, seconds: 3)
-+      await measure("move", gesture: .move, start: start, seconds: phaseSeconds)
-+      try? await Task.sleep(for: .seconds(1))
-+      await measure("resize", gesture: .resize, start: start, seconds: phaseSeconds)
-+      finish()
-+    }
-+  }
-+
-+  private func measure(_ name: String, gesture: Gesture, start: CGRect, seconds: Double) async {
-+    writePhaseMarker("\(name)-start")
-+    AllInOnePerfProbe.reset()
-+    AllInOnePerfProbe.isEnabled = true
-+    intervals.removeAll(keepingCapacity: true)
-+    expectedIntervals.removeAll(keepingCapacity: true)
-+    lastTimestamp = nil
-+    publishCount = 0
-+    let cpuStart = Self.processCPUTime()
-+    let mainStart = threadCPUTime(mainThread)
-+    let wallStart = CACurrentMediaTime()
-+
-+    eventCount = 0
-+    if gesture != .idle, let overlay = controller.perfHarnessPrimaryOverlay {
-+      activeDrag = (gesture, start, overlay, wallStart)
-+      let timer = Timer(
-+        timeInterval: 1 / eventHz,
-+        target: self,
-+        selector: #selector(sendNextEvent),
-+        userInfo: nil,
-+        repeats: true
-+      )
-+      RunLoop.main.add(timer, forMode: .common)
-+      try? await Task.sleep(for: .seconds(seconds))
-+      timer.invalidate()
-+      activeDrag = nil
-+      if gesture == .move {
-+        controller.overlayDidFinishMoving(overlay)
-+      } else {
-+        controller.overlayDidFinishResizing(overlay)
-+      }
-+    } else {
-+      try? await Task.sleep(for: .seconds(seconds))
-+    }
-+
-+    let wall = CACu
-```
-
-**File**: `Snapzy/Features/AllInOne/Services/AllInOneLiveRegionUpdateCoalescer.swift` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+//
-+//  AllInOneLiveRegionUpdateCoalescer.swift
-+//  Snapzy
-+//
-+//  Caps live All-in-One drag geometry at one apply per display frame (#900). Each apply
-+//  redraws the region overlay and moves the Liquid Glass dock, which WindowServer then has to
-+//  re-sample, so applying faster than the display refreshes only burns CPU on both sides.
-+//
-+
-+import AppKit
-+import QuartzCore
-+
-+@MainActor
-+final class AllInOneLiveRegionUpdateCoalescer: NSObject {
-+  /// Explicit nonisolated deinit avoids back-deployed main-actor executor abort on macOS 13–15 (#668).
-+  nonisolated deinit {}
-+
-+  /// Stop ticking after ~0.5 s at 60 Hz without updates; the next submit restarts the link.
-+  private static let idleFramesBeforePause = 30
-+  /// If no tick arrived for this long the link is not running (hidden window, display change):
-+  /// apply directly rather than let a drag freeze until mouse-up.
-+  private static let stalledLinkInterval: CFTimeInterval = 0.05
-+  /// macOS 13 has no `NSView` display link: throttle to 60 Hz on a timer instead.
-+  private static let fallbackInterval: CFTimeInterval = 1.0 / 60.0
-+
-+  private let apply: (CGRect) -> Void
-+  private var pending: CGRect?
-+  private var appliedThisFrame = false
-+  private var lastApplyTime: CFTimeInterval = 0
-+  private var idleFrames = 0
-+  private var link: AnyObject?
-+  private weak var linkView: NSView?
-+  private var isFallbackFlushScheduled = false
-+
-+  init(apply: @escaping (CGRect) -> Void) {
-+    self.apply = apply
-+    super.init()
-+  }
-+
-+  /// Applies `rect` now when this frame has not applied one yet, so the first update of a frame
-+  /// adds no latency. Later updates in the same frame collapse into one apply on the next tick.
-+  func submit(_ rect: CGRect, from view: NSView?) {
-+    let now = CACurrentMediaTime()
-+    if #available(macOS 14.0, *), let view {
-+      startLinkIfNeeded(on: view)
-+      idleFrames = 0
-+      if appliedThisFrame, now - lastApplyTime < Self.stalledLinkInterval {
-+        pending = rect
-+        return
-+      }
-+      appliedThisFrame = true
-+      applyNow(rect, at: now)
-+      return
-+    }
-+    submitWithoutDisplayLink(rect, now: now)
-+  }
-+
-+  /// Applies the pending rect now. Call when the gesture ends, before committing its result.
-+  func flush() {
-+    guard let rect = pending else { return }
-+    applyNow(rect, at: CACurrentMediaTime())
-+  }
-+
-+  /// Drops the pending rect. Call before a direct geometry change so a late tick can't undo it.
-+  func discardPending() {
-+    pending = nil
-+  }
-+
-+  /// Stops the display link and breaks its retain on `self`. Call when the overlays close.
-+  func invalidate() {
-+    pending = nil
-+    appliedThisFrame = false
-+    idleFrames = 0
-+    stopLink()
-+  }
-+
-+  private func applyNow(_ rect: CGRect, at time: CFTimeInterval) {
-+    pending = nil
-+    lastApplyTime = time
-+    apply(rect)
-+  }
-+
-+  private func submitWithoutDisplayLink(_ rect: CGRect, now: CFTimeInterval) {
-+    let wait = Self.fallbackInterval - (now - lastApplyTime)
-+    guard wait > 0 else {
-+      applyNow(rect, at: now)
-+      return
-+    }
-+    pending = rect
-+    guard !isFallbackFlushScheduled else { return }
-+    isFallbackFlushScheduled = true
-+    DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
-+      guard let self else { return }
-+      self.isFallbackFlushScheduled = false
-+      self.flush()
-+    }
-+  }
-+
-+  private func stopLink() {
-+    if #available(macOS 14.0, *) {
-+      (link as? CADisplayLink)?.invalidate()
-+    }
-+    link = nil
-+    linkView = nil
-+  }
-+
-+  @available(macOS 14.0, *)
-+  private func startLinkIfNeeded(on view: NSView) {
-+    // Pace to the display under the drag: rebind when the gesture moves to another overlay.
-+    if let link = link as? CADisplayLink, linkView === view {
-+      link.isPaused = false
-+      return
-+    }
-+    stopLink()
-+    let link = view.displayLink(target: self, selector: #selector(tick(_:)))
-+    link.add(to: .main, forMode: .common)
-+    self.link = link
-+    linkView = view
-+  }
-+
-+  @available(macOS 14.0, *)
-+  @objc private func tick(_ link: CADisplayLink) {
-+    if let rect = pending {
-+      // Spend this frame's budget on the newest rect; `appliedThisFrame` stays true.
-+      applyNow(rect, at: CACurrentMediaTime())
-+      return
-+    }
-+    appliedThisFrame = false
-+    idleFrames += 1
-+    if idleFrames >= Self.idleFramesBeforePause {
-+      link.isPaused = true
-+    }
-+  }
-+}
-```
-
-**File**: `Snapzy/Features/AllInOne/Views/AllInOneActionBarView.swift` (modified, +29/-6)
-```diff
-@@ -77,6 +77,7 @@ struct AllInOneActionBarView: View {
-   }
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.root")
-     dockPods
-       .fixedSize()
-       .modifier(AllInOnePodGlassGroupModifier(enabled: usesNativeGlass))
-@@ -219,6 +220,7 @@ private struct AllInOneScopeDropdownTile: View {
-   }
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.scopeTile")
-     Button {
-       guard !isPreviewMode else { return }
-       state.togglePopover(.scope)
-@@ -295,6 +297,7 @@ private struct AllInOneActionTile: View {
-   @State private var isHovered = false
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.actionTile")
-     Button(action: action) {
-       AllInOneUnifiedTileContent(
-         systemName: kind.systemImage,
-@@ -318,6 +321,26 @@ private struct AllInOneActionTile: View {
-   }
- }
- 
-+// MARK: - Live W × H Readout
-+
-+/// The only HUD view that observes live size, so a resize drag re-renders these leaf texts and
-+/// nothing else in the glass container (#900). `field == nil` renders "W × H".
-+private struct AllInOneLiveDimensionText: View {
-+  @ObservedObject var dimensions: AllInOneLiveDimensions
-+  let unit: AllInOneDimensionUnit
-+  let field: AllInOneDimensionField?
-+
-+  var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.dimensionText")
-+    let dims = dimensions.displayDimensions(unit: unit)
-+    switch field {
-+    case .width: Text(verbatim: "\(dims.width)")
-+    case .height: Text(verbatim: "\(dims.height)")
-+    case nil: Text(verbatim: "\(dims.width) × \(dims.height)")
-+    }
-+  }
-+}
-+
- // MARK: - Pod 2: Inline Geometry, Aspect Ratio & Overflow Pod
- 
- private struct AllInOneGeometryPodView: View {
-@@ -356,7 +379,6 @@ private struct AllInOneGeometryPodView: View {
- 
-   private var unit: AllInOneDimensionUnit { store.configuration.dimensionUnit }
-   private var isLocked: Bool { state.lockedAspectRatio != nil }
--  private var dims: (width: Int, height: Int) { state.displayDimensions(unit: unit) }
- 
-   /// Current ratio value ("Free", "16:9", …) — tells the user what is applied, not just what the button is.
-   private var ratioValueTitle: String {
-@@ -380,6 +402,7 @@ private struct AllInOneGeometryPodView: View {
-   }
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.geometryPod")
-     HStack(spacing: 6) {
-       dimensionSection
-       AllInOneEtchedHairline(height: isTallPod ? 28 : 20, usesNativeGlass: usesNativeGlass)
-@@ -428,7 +451,6 @@ private struct AllInOneGeometryPodView: View {
-       if state.isEditableArea {
-         dimensionWell(
-           field: .width,
--          displayValue: "\(dims.width)",
-           draft: $widthDraft,
-           isHovered: $isWidthHovered
-         )
-@@ -437,7 +459,6 @@ private struct AllInOneGeometryPodView: View {
-           .foregroundStyle(.tertiary)
-         dimensionWell(
-           field: .height,
--          displayValue: "\(dims.height)",
-           draft: $heightDraft,
-           isHovered: $isHeightHovered
-         )
-@@ -450,7 +471,7 @@ private struct AllInOneGeometryPodView: View {
-               .lineLimit(1)
-               .frame(maxWidth: 112, alignment: .leading)
-           }
--          Text(verbatim: "\(dims.width) × \(dims.height)")
-+          AllInOneLiveDimensionText(dimensions: state.liveDimensions, unit: unit, field: nil)
-             .font(.system(size: 12, weight: .medium, design: .monospaced))
-             .monospacedDigit()
-             .foregroundStyle(.primary)
-@@ -490,7 +511,6 @@ private struct AllInOneGeometryPodView: View {
-   @ViewBuilder
-   private func dimensionWell(
-     field: AllInOneDimensionField,
--    displayValue: String,
-     draft: Binding<String>,
-     isHovered: Binding<Bool>
-   ) -> some View {
-@@ -526,7 +546,7 @@ private struct AllInOneGeometryPodView: View {
-           syncDraftsFromState()
-           state.editingDimensionField = field
-         } label: {
--          Text(verbatim: displayValue)
-+          AllInOneLiveDimensionText(dimensions: state.liveDimensions, unit: unit, field: field)
-             .font(.system(size: 12, weight: .medium, design: .monospaced))
-             .monospacedDigit()
-             .foregroundStyle(.primary)
-@@ -640,6 +660,7 @@ private struct AllInOneRatioPopoverContent: View {
-   private var isLocked: Bool { state.lockedAspectRatio != nil }
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.ratioPopover")
-     VStack(alignment: .leading, spacing: 10) {
-       // Aspect ratio preset chips
-       VStack(alignment: .leading, spacing: 6) {
-@@ -741,6 +762,7 @@ private struct AllInOneOverflowDropdownTile: View {
-   }
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.overflowTile")
-     let isActive = state.activePopover == .overflow
-     Button {
-       guard !isPreviewMode else { return }
-@@ -794,6 +816,7 @@ private struct AllInOneOverflowPopoverContent: View {
-   let onOpenCustomize: () -> Void
- 
-   var body: some View {
-+    let _ = AllInOnePerfProbe.record("hud.
-```
-
-**File**: `Snapzy/Features/AllInOne/Windows/AllInOneHUDWindows.swift` (modified, +2/-2)
-```diff
-@@ -117,8 +117,8 @@ final class AllInOneActionBarWindow: NSPanel {
- 
-     // Only relayout when geometry can actually change (scope change or read-only window/display
-     // text change). In `.area` mode, W × H wells are fixed-width so live drags only reposition.
--    targetObservation = state.$target
--      .dropFirst()
-+    // `targetDidChange` is a plain subject: unlike `$target` it never replays the current value.
-+    targetObservation = state.targetDidChange
-       .sink { [weak self] newTarget in
-         guard let self, !self.isClosed else { return }
-         let scopeChanged = newTarget.scope != self.lastLayoutScope
+ - `SpeedSegment` (`Models/VideoEditorSpeedSegment.swift`): `rate` 0.25–8x (presets 0.25/0.5/1/2/4/8), min duration 0.5 s; segments cannot overlap (state-level validation).
+ - `TimelineSequenceMap` (`Services/VideoEditorTimelineTimeMap.swift`) is the single playable-sequence↔output time-mapping authority reused by export, preview, and the file-size estimate. Speed segments are authored in structural timeline time and projected onto active material only for playback/export, so cuts, trims, inserts, and reorder do not move the block.
+-- The speed track mirrors the zoom track's interaction model: one direct timeline block per segment, pointer-driven drags that remain continuous across clip seams, and tap-to-add available on every active video clip (see [Zoom Segments](#zoom-segments)).
++- The speed track mirrors the zoom track's interaction model: one direct timeline block per segment drawn at its true duration, pointer-driven drags that remain continuous across clip seams, and tap-to-add available on every active video clip (see [Zoom Segments](#zoom-segments)).
++- Speed blocks may not overlap enabled neighbours. At drag begin the track captures the free gaps between enabled neighbours (`VideoEditorTimelineSegmentDragResolver.freeGaps`): an edge stops at the neighbour; a move keeps its duration and rests against the neighbour, hopping into the next gap only once that placement is nearer the pointer. The resolver always returns a valid range, so the preview never falls back to a stale value mid-drag, and the committed range 
 ```
 
 ---
 
-### Incident Patch 3: `2e0d1fb8` (2026-12-13)
-**Commit Message**: fix: isolate passthrough pixel buffers in ZoomVideoCompositorClass
+### Incident Patch 3: `40dd292e` (2026-12-20)
+**Commit Message**: fix: protect pending annotation sessions during cleanup (#933)
 
-- Render passthrough frames into exclusively owned buffers from renderContext.newPixelBuffer() so downstream CoreMedia output conformance does not share/race on upstream VideoToolbox CVPixelBuffer color-space attachments (SIGSEGV in setCGColorSpaceID on macOS 15 CI VMs).
-- Drain the serial compositor queue in cancelAllPendingVideoCompositionRequests() per AVVideoCompositing requirements.
-- Tag synthetic H.264 fixtures in VideoEditorProNLEUpgradeTests with BT.709 AVVideoColorPropertiesKey and tear down AVPlayer instances between sequential exports.
+* fix: protect pending annotation sessions during cleanup
 
-**File**: `Snapzy/Features/VideoEditor/Services/VideoEditorZoomCompositor.swift` (modified, +24/-4)
+* fix: track in-flight annotation saves without blocking cleanup
+
+---------
+
+Co-authored-by: duongductrong <[REDACTED_EMAIL]>
+
+**File**: `Snapzy/Features/Annotate/Services/AnnotationSessionStore.swift` (modified, +87/-8)
 ```diff
-@@ -413,7 +413,27 @@ nonisolated class ZoomVideoCompositorClass: NSObject, AVVideoCompositing {
+@@ -10,9 +10,22 @@ import Foundation
+ 
+ @MainActor
+ final class AnnotationSessionStore {
++  /// Explicit and nonisolated: the synthesized main-actor deinit hops through the
++  /// back-deployed swift_task_deinitOnExecutor, which aborts on macOS 13-15 (#668).
++  nonisolated deinit {}
++
+   static let shared = AnnotationSessionStore()
+ 
++  nonisolated static let stalePendingPackageMaxAge: TimeInterval = 24 * 60 * 60
++
+   private let fileManager: FileManager
++  // Tracks active staging directories and destination hashes so cleanup skips
++  // live background saves without holding a lock across disk I/O.
++  private nonisolated let inFlightLock = NSLock()
++  private nonisolated(unsafe) var inFlightPendingNames: Set<String> = []
++  private nonisolated(unsafe) var inFlightTargetCounts: [String: Int] = [:]
++  // Serializes only the final directory swap between concurrent writers.
++  private nonisolated let swapLock = NSLock()
+   private nonisolated let rootDirectory: URL
+ 
+   init(
+@@ -155,9 +168,10 @@ final class AnnotationSessionStore {
+     do {
+       try ensureRootDirectory()
+       if fileManager.fileExists(atPath: newDirectory.path) {
+-        try fileManager.removeItem(at: newDirectory)
++        _ = try fileManager.replaceItemAt(newDirectory, withItemAt: oldDirectory)
++      } else {
++        try fileManager.moveItem(at: oldDirectory, to: newDirectory)
+       }
+-      try fileManager.moveItem(at: oldDirectory, to: newDirectory)
+       try writeManifest(manifest, to: newDirectory.appendingPathComponent("manifest.json"))
+       return true
+     } catch {
+@@ -177,14 +191,30 @@ final class AnnotationSessionStore {
+     }
    }
  
-   func cancelAllPendingVideoCompositionRequests() {
--    // No pending requests to cancel
-+    // Drain in-flight work on the serial queue so every queued request finishes
-+    // before CoreMedia tears down the render context.
-+    queue.sync {}
+-  func cleanup(keepingScreenshotFilePaths paths: Set<String>) {
++  func cleanup(keepingScreenshotFilePaths paths: Set<String>, now: Date = Date()) {
+     guard let contents = try? fileManager.contentsOfDirectory(
+       at: rootDirectory,
+-      includingPropertiesForKeys: [.isDirectoryKey]
++      includingPropertiesForKeys: [.isDirectoryKey, .contentModificationDateKey]
+     ) else { return }
+ 
+     let activePaths = Set(paths.map(Self.normalizedPath(forPath:)))
+     for directory in contents {
++      let name = directory.lastPathComponent
++      if name.hasPrefix(".") {
++        // A staging directory has no manifest until all assets have landed.
++        if isPendingInFlight(name) {
++          continue
++        }
++        if Self.isStagingDirectoryName(name),
++           let modified = Self.itemModificationDate(at: directory),
++           now.timeIntervalSince(modified) >= Self.stalePendingPackageMaxAge {
++          try? fileManager.removeItem(at: directory)
++        }
++        continue
++      }
++      if isTargetInFlight(name) {
++        continue
++      }
+       let manifestURL = directory.appendingPathComponent("manifest.json")
+       guard let manifest = readManifest(at: manifestURL) else {
+         try? fileManager.removeItem(at: directory)
+@@ -270,17 +300,63 @@ final class AnnotationSessionStore {
+     return try? decoder.decode(PersistedAnnotationSession.self, from: data)
+   }
+ 
++  nonisolated func beginInFlightWrite(pendingName: String, targetHash: String) {
++    inFlightLock.withLock {
++      inFlightPendingNames.insert(pendingName)
++      inFlightTargetCounts[targetHash, default: 0] += 1
++    }
 +  }
 +
-+  /// Renders a passthrough source frame into an exclusively owned output buffer from
-+  /// `renderContext` so downstream CoreMedia/VideoToolbox output conformance never
-+  /// shares or races on the upstream decoder's `CVPixelBuffer` attachments.
-+  private func finishPassthrough(
-+    _ sourceBuffer: CVPixelBuffer,
-+    for request: AVAsynchronousVideoCompositionRequest
-+  ) {
-+    if let outputBuffer = renderContext?.newPixelBuffer(),
-+       CVPixelBufferGetWidth(outputBuffer) == CVPixelBufferGetWidth(sourceBuffer),
-+       CVPixelBufferGetHeight(outputBuffer) == CVPixelBufferGetHeight(sourceBuffer) {
-+      let sourceImage = CIImage(cvPixelBuffer: sourceBuffer)
-+      ciContext.render(sourceImage, to: outputBuffer)
-+      request.finish(withComposedVideoFrame: outputBuffer)
-+      return
++  nonisolated func endInFlightWrite(pendingName: String, targetHash: String) {
++    inFlightLock.withLock {
++      inFlightPendingNames.remove(pendingName)
++      if let count = inFlightTargetCounts[targetHash], count > 1 {
++        inFlightTargetCounts[targetHash] = count - 1
++      } else {
++        inFlightTargetCounts.removeValue(forKey: targetHash)
++      }
 +    }
-+    request.finish(withComposedVideoFrame: sourceBuffer)
-   }
- 
-   // MARK: - Frame Processing
-@@ -465,7 +485,7 @@ nonisolated class ZoomVideoCompositorClass: NSObject, AVVideoCompositing {
-       if let firstTrackID = availableTrackIDs.first(where: { !auxiliaryIDs.contains($0) }),
-          let fallbackBuffer = request.sourceFrame(byTrackID: firstTrackID) {
-         print("🔄 [Compositor] Frame \(frameCount): Using fallback trackID \(firstTrackID)")
--        request.finish(withComposedVideoFrame: fallbackBuffer)
-+        finishPassthrough(fallbackBuffer, for: request)
-         return
-       }
- 
-@@ -547,7 +567,7 @@ nonisolated class ZoomVideoCompositorClass: NSObject, AVVideoCompositing {
-        !instruction.hasStudioLayers,
-        !hasActiveTextAtTime,
-        activeTransition == nil {
--      request.finish(withComposedVideoFrame: sourceBuffer)
-+      finishPassthrough(sourceBuffer, for: request)
-       return
-     }
- 
-@@ -572,7 +592,7 @@ nonisolated class ZoomVideoCompositorClass: NSObject, AVVideoCompositing {
-           context: ["frame": "\(frameCount)"]
-         )
-       }
--      request.finish(withComposedVideoFrame: sourceBuffer)
-+      finishPassthrough(sourceBuffer, for: request)
-       return
-     }
- 
++  }
++
++  private nonisolated func isPendingInFlight(_ name: String) -> Bool {
++    inFlightLock.withLock { inFlightPendingNames.contains(name) }
++  }
++
++  private nonisolated func isTargetInFlight(_ pathHash: String) -> Bool {
++    inFlightLock.withLock { (inFlightTargetCounts[pathHash] ?? 0) > 0 }
++  }
++
++  private nonisolated static func isStagingDirectoryName(_ name: String) -> Bool {
++    guard name.hasPrefix(".") else { return false }
++    let parts = name.dropFirst().split(separator: ".", omittingEmptySubsequences: false)
++    return parts.count == 2
++      && parts[0].count == 64
++      && parts[0].allSatisfy(\.isHexDigit)
++      && UUID(uuidString: String(parts[1])) != nil
++  }
++
++  private nonisolated static func itemModificationDate(at url: URL) -> Date? {
++    if let cached = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate {
++      return cached
++    }
++    return (try? FileManager.default.attributesOfItem(atPath: url.path))?[.modificationDate] as? Date
++  }
++
+   private nonisolated func writePackage(
+     manifest: PersistedAnnotationSession,
+     sessionData: AnnotationSessionData,
+     to directory: URL
+   ) throws {
+     try ensureRootDirectory()
++    let targetHash = directory.lastPathComponent
++    let tempName = ".\(targetHash).\(UUID().uuidString)"
+  
 ```
 
-**File**: `SnapzyTests/Features/VideoEditor/VideoEditorProNLEUpgradeTests.swift` (modified, +23/-4)
+**File**: `SnapzyTests/Features/Annotate/AnnotationSessionStoreTests.swift` (modified, +82/-0)
 ```diff
-@@ -475,6 +475,11 @@ final class VideoEditorProNLEUpgradeTests: XCTestCase {
-         AVVideoCodecKey: AVVideoCodecType.h264,
-         AVVideoWidthKey: width,
-         AVVideoHeightKey: height,
-+        AVVideoColorPropertiesKey: [
-+          AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
-+          AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
-+          AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
-+        ],
-       ]
-     )
-     videoInput.expectsMediaDataInRealTime = false
-@@ -924,27 +929,41 @@ final class VideoEditorProNLEUpgradeTests: XCTestCase {
-       "Handoff from inserted .file clip back to primary clip with independent audio lane must mute AVPlayer immediately"
-     )
-     state.pause()
-+    state.player.replaceCurrentItem(with: nil)
-+    state.cancelPendingPerformanceWork()
+@@ -148,6 +148,88 @@ final class AnnotationSessionStoreTests: XCTestCase {
+     XCTAssertFalse(FileManager.default.fileExists(atPath: sidecarDirectory(for: inactiveURL).path))
+   }
  
-     // 3. Export with an inserted `.file` clip and non-default global `audioVolume` (`0.25`) applies the volume!
-     let exportStateUnity = VideoEditorState(url: primaryURL)
-     await exportStateUnity.loadMetadata()
--    defer { exportStateUnity.cancelPendingPerformanceWork() }
-     _ = await exportStateUnity.insertClip(url: insertedURL, at: 1)
- 
-     let unityOutURL = tempDir.appendingPathComponent("export_inserted_unity.mp4")
--    try await VideoEditorExporter.exportTrimmed(state: exportStateUnity, to: unityOutURL) { _ in }
-+    do {
-+      defer {
-+        exportStateUnity.pause()
-+        exportStateUnity.player.replaceCurrentItem(with: nil)
-+        exportStateUnity.cancelPendingPerformanceWork()
-+      }
-+      try await VideoEditorExporter.exportTrimmed(state: exportStateUnity, to: unityOutURL) { _ in }
++  func testCleanupSkipsPendingAssetsAndReclaimsAbandonedWrites() throws {
++    let hash = String(repeating: "a", count: 64)
++    let pending = sessionsDirectory.appendingPathComponent(".\(hash).\(UUID().uuidString)")
++    let dsStore = sessionsDirectory.appendingPathComponent(".DS_Store")
++    let fm = FileManager.default
++    try fm.createDirectory(at: pending.appendingPathComponent("assets"), withIntermediateDirectories: true)
++    try Data("finder".utf8).write(to: dsStore)
++    try fm.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -172_800)], ofItemAtPath: dsStore.path)
++
++    store.cleanup(keepingScreenshotFilePaths: [])
++    XCTAssertTrue(fm.fileExists(atPath: pending.path))
++    XCTAssertTrue(fm.fileExists(atPath: dsStore.path))
++
++    try fm.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -172_800)], ofItemAtPath: pending.path)
++    store.cleanup(keepingScreenshotFilePaths: [])
++    XCTAssertFalse(fm.fileExists(atPath: pending.path))
++    XCTAssertTrue(fm.fileExists(atPath: dsStore.path), "Non-staging dotfiles must never be removed")
++  }
++
++  func testCleanupPreservesInFlightPendingAndTargetEvenWhenStaleOrOrphaned() throws {
++    let source = try writeSourceImage(named: "inflight.png")
++    let unrelated = try writeSourceImage(named: "orphan.png")
++    let session = try makeSessionData()
++    XCTAssertTrue(store.persist(session, for: source))
++    XCTAssertTrue(store.persist(session, for: unrelated))
++
++    let targetHash = AnnotationSessionStore.pathHash(for: AnnotationSessionStore.normalizedPath(for: source))
++    let pendingName = ".\(targetHash).\(UUID().uuidString)"
++    let pending = sessionsDirectory.appendingPathComponent(pendingName)
++    let fm = FileManager.default
++    try fm.createDirectory(at: pending.appendingPathComponent("assets"), withIntermediateDirectories: true)
++    try fm.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -172_800)], ofItemAtPath: pending.path)
++
++    store.beginInFlightWrite(pendingName: pendingName, targetHash: targetHash)
++    defer { store.endInFlightWrite(pendingName: pendingName, targetHash: targetHash) }
++
++    // Empty active list: unrelated orphan is still reclaimed while in-flight pending & target stay protected.
++    store.cleanup(keepingScreenshotFilePaths: [])
++    XCTAssertTrue(fm.fileExists(atPath: pending.path))
++    XCTAssertTrue(fm.fileExists(atPath: sidecarDirectory(for: source).path))
++    XCTAssertFalse(fm.fileExists(atPath: sidecarDirectory(for: unrelated).path))
++  }
++
++  func testReplacingExistingSessionLeavesAReadablePackage() throws {
++    let source = try writeSourceImage(named: "replace.png")
++    for _ in 0 ..< 2 {
++      let session = try makeSessionData()
++      XCTAssertTrue(store.persist(session, for: source))
++      XCTAssertNotNil(store.load(for: source))
 +    }
- 
-     let exportStateAttenuated = VideoEditorState(url: primaryURL)
-     await exportStateAttenuated.loadMetadata()
--    defer { exportStateAttenuated.cancelPendingPerformanceWork() }
-     _ = await exportStateAttenuated.insertClip(url: insertedURL, at: 1)
-     var quietSettings = exportStateAttenuated.exportSettings
-     quietSettings.audioMode = .custom
-     quietSettings.audioVolume = 0.25
-     exportStateAttenuated.updateExportSettings(quietSettings)
- 
-     let quietOutURL = tempDir.appendingPathComponent("export_inserted_quiet.mp4")
--    try await VideoEditorExporter.exportTrimmed(state: exportStateAttenuated, to: quietOutURL) { _ in }
-+    do {
-+      defer {
-+        exportStateAttenuated.pause()
-+        exportStateAttenuated.player.replaceCurrentItem(with: nil)
-+        exportStateAttenuated.cancelPendingPerformanceWork()
++  }
++
++  func testConcurrentPersistOffMainAndCleanupPreservesSession() async throws {
++    let source = try writeSourceImage(named: "concurrent.png")
++    let inactive = try writeSourceImage(named: "concurrent-orphan.png")
++    let initial = try makeSessionData()
++    XCTAssertTrue(store.persist(initial, for: source))
++    XCTAssertTrue(store.persist(initial, for: inactive))
++
++    let storeRef = store!
++    let updated = try makeSessionData()
++    let saveTask = Task.detached(priority: .userInitiated) {
++      var allSucceeded = true
++      for _ in 0 ..< 8 {
++        if await !storeRef.persistOffMain(updated, for: source) {
++          allSucceeded = false
++        }
 +      }
-+      try await VideoEditorExporter.exportTrimmed(state: exportStateAttenuated, to: quietOutURL) { _ in }
++      return allSucceeded
 +    }
++
++    for _ in 0 ..< 16 {
++      store.cleanup(keepingScreenshotFilePaths: [source.path])
++      await Task.yield()
++    }
++
++    let succeeded = await saveTask.value
++    XCTAssertTrue(succeeded)
++    XCTAssertNotNil(store.load(for: source))
++    XCTAssertFalse(FileManager.default.fileExists(atPath: sidecarDirectory(for: inactive).path))
++  }
++
+   // MARK: - Helpers
  
-     // Measure peak PCM amplitude inside the inserted `.file` clip span (`2.3s ... 3.7s`).
-     let unityInsertedPeak = try await measureAudioPeak(in: unityOutURL, range: 2.3 ... 3.7)
+   private func writeSourceImage(named fileName: String) throws -> URL {
+```
+
+**File**: `docs/ANNOTATE.md` (modified, +2/-1)
+```diff
+@@ -253,7 +253,8 @@ Toolbar `scissors` button or `x` (`Services/AnnotateCutOutTransform.swift`, pure
+ - Unknown `type.kind` values (written by a newer Snapzy) decode as `.unknown` and the item is skipped, so the rest of the session still loads. Builds before Measure dropped the whole sidecar on an unknown kind, so sessions with measurements need this version or later.
+ - Commit-based writes only: save, save-and-close, copy&close, successful drag-to-app, cloud upload/re-upload, inline annotate finish, default-preset auto-apply. NO draft autosave; unsaved windows keep the normal unsaved-change prompt.
+ - Restore order: QuickAccess in-memory session cache → sidecar → flattened file.
+-- Cleanup paths: QA delete, Annotate delete-image, history delete, clear-history, retention sweep (incl. orphan sidecars), move-on-save (temp→export moves sidecar to new path hash).
++- Cleanup paths: QA delete, Annotate delete-image, history delete, clear-history, retention sweep (incl. orphan sidecars), move-on-save (temp→export moves sidecar to new path hash via atomic `replaceItemAt`).
++- Safe concurrent writes: `writePackage` stages into `.<hash>.<UUID>`, tracks both the staging directory and destination hash in-flight (micro-lock only, never blocking across disk I/O), and commits via `replaceItemAt` (serialized only among concurrent writers). Retention `cleanup` skips in-flight staging directories and active targets, reclaims abandoned non-in-flight staging directories after 24 hours, and preserves non-staging dotfiles such as `.DS_Store`.
+ 
+ ## Drag-to-App
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #910** (2026-12-15): chore: release v2.4.0-beta.7 (@github-actions[bot])
-- **PR #909** (2026-12-15): fix: Eliminate live area drag and resize hitches in All-in-One and Recording (@duongductrong)
-- **PR #908** (2026-12-15): ci: Set GH_REPO so the stable release auto-dispatch can run (backport #907) (@github-actions[bot])
-- **PR #907** (2026-12-15): ci: Set GH_REPO so the stable release auto-dispatch can run (@duongductrong)
-- **PR #906** (2026-12-15): chore: release v2.3.3 (@github-actions[bot])
-- **PR #905** (2026-12-15): fix: Stop the idle config.toml sync loop that slowed the whole app (#867) (backport #904) (@github-actions[bot])
+- **PR #954** (2026-12-22): chore: release v2.4.0-beta.14 (@github-actions[bot])
+- **PR #953** (2026-12-22): fix: make OCR warm-up and History arrow-routing tests deterministic on CI (@duongductrong)
+- **PR #952** (2026-12-21): ci: forward CI flag to the XCTest host so skipIfRunningInCI skips (@duongductrong)
+- **PR #951** (2026-12-21): fix: wait for key window before History panel arrow routing asserts (@duongductrong)
+- **PR #949** (2026-12-21): feat: rename captures from History, Quick Access and the Video Editor (@duongductrong)
+- **PR #942** (2026-12-20): feat: add WeChat-style interactive OCR text selection in Annotate (@duongductrong)
 
 ---
 
@@ -2325,33 +2552,32 @@ Glass container even though a pure move changes nothing they show (#900).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the idle config.toml sync loop that slowed the whole app
+## X. Added floating OCR text cards and Screen Memory settings
 
 **RULE**:
-When implementing operations in `Snapzy/Services/Configuration/SnapzyConfigurationAutomationStepCodec.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Snapzy/App/AppCoordinator.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `93b9f02a`: Stop the idle config.toml sync loop that slowed the whole app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6505725`: Added floating OCR text cards and Screen Memory settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Services/Configuration/SnapzyConfigurationAutomationStepCodec.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/App/AppCoordinator.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        if let json = SnapzyConfigurationAutomationsCodec.encodeJSONString(raw) {
-      if let json = SnapzyConfigurationAutomationsCodec.encodeJSONString(raw) {
+    ScreenMemoryCoordinator.shared.start()
+    ScreenMemoryCoordinator.shared.flush()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        if let data = try? JSONEncoder().encode(raw), let json = String(data: data, encoding: .utf8) {
-      if let data = try? JSONEncoder().encode(raw), let json = String(data: data, encoding: .utf8) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `93b9f02a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6505725` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

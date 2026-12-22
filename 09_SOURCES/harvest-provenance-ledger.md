@@ -20986,3 +20986,7 @@ Every entry in this ledger must capture:
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `cff990fc` | Multi-dimensional audit evidence | 2026-12-22T06:26:24.078Z |
 | `learn-huggingface-comfy-org-fibo-2-0` | `https://huggingface.co/Comfy-Org/Fibo-2.0` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T06:39:16.749Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `05ac3e28` | Multi-dimensional audit evidence | 2026-12-22T06:39:31.358Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-22T06:52:43.236Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `cbb17b52` | Multi-dimensional audit evidence | 2026-12-22T06:52:51.111Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `b4cf8549` | Multi-dimensional audit evidence | 2026-12-22T06:52:52.508Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `66906666` | Multi-dimensional audit evidence | 2026-12-22T06:52:58.799Z |

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-HA8I",
-    "timestamp": "2026-12-19T18:39:28.530Z",
-    "repository": "google/gemma-4-26B-A4B-it",
-    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-    "contentHash": "c785dac0eeff212a2ea558af52dcdacd58150ceedd9b5756e35116a854aa8eb8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-HFAV",
-    "timestamp": "2026-12-19T18:39:35.095Z",
-    "repository": "alejandrobujan/tendedero",
-    "learningId": "learn-github-alejandrobujan-tendedero",
-    "contentHash": "9de4b01e703ba025be20e88baf88328956bfcd013fd99f973cf5f6e66a38b6d5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-HLIH",
-    "timestamp": "2026-12-19T18:39:43.145Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "a411d6f2a25d7826175ca3743f978813d3bdf18604b4d41bea574f59c76bb465",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-X04Y",
-    "timestamp": "2026-12-19T18:51:41.938Z",
-    "repository": "intfloat/multilingual-e5-small",
-    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-    "contentHash": "5810bf2bd1f2e973ec51778f87dcceaf7336ed1d8aa531097c5fb8a748118db1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-X1XA",
     "timestamp": "2026-12-19T18:51:44.254Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7430,66 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "19a398ba0ed14c5b43912d3897c859e948e2261c7b264e5119acabcc1d416aca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JY3A",
+    "timestamp": "2026-12-22T06:52:43.222Z",
+    "repository": "KRAFTON/Raon-1-mini-preview",
+    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+    "contentHash": "ab181b752411e91c662779454a47ada536ac8c424d2bc5e2c3116e8aea6f0bdb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-K469",
+    "timestamp": "2026-12-22T06:52:51.105Z",
+    "repository": "duongductrong/Snapzy",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "f4396e5c84ed6550c226c622520f0a05a8a3c0281a09a4f96415d74dda2c00b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-K592",
+    "timestamp": "2026-12-22T06:52:52.502Z",
+    "repository": "fabio-rovai/open-ontologies",
+    "learningId": "learn-github-fabio-rovai-open-ontologies",
+    "contentHash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-KA3U",
+    "timestamp": "2026-12-22T06:52:58.794Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "e56751593018d61e7fcf65201cbdc56f6ca5971ae628db7d7252d586b0fa7db2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T06:39:39.354Z",
+  "last_updated": "2026-12-22T06:53:10.112Z",
   "total_records": 4604,
   "domains": {
     "A": {
@@ -23420,8 +23420,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "c34da1ade4d841df915f6e8090cb9984e5fd5997b1508e139dc6900379f67306",
-      "created_at": "2026-12-21T00:12:52.533Z"
+      "content_hash": "8bbfb8aad7c76218df329cfd380fe7f1075d8af88dcc95532e0cc7186c0a06df",
+      "created_at": "2026-12-22T06:52:59.672Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -24948,8 +24948,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "020e92f9afa05cbd4506db6cde3129f43fcf858d5570b4707c77b560c976add5",
-      "created_at": "2026-12-21T03:22:20.270Z"
+      "content_hash": "77f4827945a5b2b36bde8e2607bf7f607d026f345cc57a97b93885be05f62e59",
+      "created_at": "2026-12-22T06:52:53.501Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -25008,8 +25008,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "d037ec683547414e552bde6208598db8c19b006155e0d83cf45afc3359e63398",
-      "created_at": "2026-12-21T03:23:06.817Z"
+      "content_hash": "a2c8b6c1071094be36d1e2ac063bb0560fad23a6eb770029375d544a89ba0391",
+      "created_at": "2026-12-22T06:53:10.112Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",
@@ -26384,8 +26384,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "3f2f667a30e75162238c166d3112712aa1d7eff91ea1b19325405af904f9eec0",
-      "created_at": "2026-12-15T10:59:21.849Z"
+      "content_hash": "534f34e1eaf66a8c5f746f15150f1c9d3ce6dc0a0f0d3960231b8ee771e4e8d8",
+      "created_at": "2026-12-22T06:52:52.326Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -26393,8 +26393,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "5f0bbff541e274f553bee6546ab4a00ac41d66825e207fbd4aea48308a7d31e7",
-      "created_at": "2026-12-15T10:59:29.134Z"
+      "content_hash": "666fcbceb1f1d5c1da8fcb5fefe6355927f6b357ec573446196b5cf4fe744ba0",
+      "created_at": "2026-12-22T06:53:05.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
@@ -30851,8 +30851,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-research-knowledge-intelligence-krafton-raon-1-mi.md",
       "repository": "KRAFTON/Raon-1-mini-preview",
-      "content_hash": "324adca0226fdd75467e2cc0c99d708a1aa3ee00edca1796aefab798f316e5c9",
-      "created_at": "2026-12-16T10:58:40.212Z"
+      "content_hash": "e6149423859fc059e0eb0c3b81f9d9a81c2894b811803c597d465f504db5239c",
+      "created_at": "2026-12-22T06:52:43.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in",
@@ -30860,8 +30860,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-learnings-research-knowledge-intelligence-hf-kraf.md",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
-      "content_hash": "d89a2dd3ca091e380e1a8ad0429df97e75e9ee8408d9783fe557c6af322f6fde",
-      "created_at": "2026-12-16T10:59:41.464Z"
+      "content_hash": "bd9f5efaca0c909df43466d02a1e7caaf963bdd3b3f25f896c7285efa0a31c5f",
+      "created_at": "2026-12-22T06:53:03.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod",

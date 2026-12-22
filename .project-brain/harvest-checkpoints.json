@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T06:39:31.368Z",
+  "last_updated": "2026-12-22T06:52:58.811Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "d9ad9eed8c3cf5a95bc7fcb453707f48c75b4c5cb9a8f29181e2e33d423d854e",
-      "verified_at": "2026-12-21T00:12:51.531Z",
+      "content_hash": "e56751593018d61e7fcf65201cbdc56f6ca5971ae628db7d7252d586b0fa7db2",
+      "verified_at": "2026-12-22T06:52:58.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T00:12:51.531Z"
+      "last_updated": "2026-12-22T06:52:58.810Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "f04c001208f9ffe6b2b552a3204736ee2846070f5cfb06c8ae815eaaa52ac46b",
-      "verified_at": "2026-12-18T20:48:14.336Z",
+      "content_hash": "f4396e5c84ed6550c226c622520f0a05a8a3c0281a09a4f96415d74dda2c00b9",
+      "verified_at": "2026-12-22T06:52:51.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:48:14.336Z"
+      "last_updated": "2026-12-22T06:52:51.123Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",
@@ -15921,14 +15921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini-preview",
-      "content_hash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
-      "verified_at": "2026-12-16T10:58:39.793Z",
+      "content_hash": "ab181b752411e91c662779454a47ada536ac8c424d2bc5e2c3116e8aea6f0bdb",
+      "verified_at": "2026-12-22T06:52:43.246Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:58:39.793Z"
+      "last_updated": "2026-12-22T06:52:43.246Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "0da5ef8b2c695d3e2663e3f8c18b5fba95e051c14306620336aaa1840a119170",
-      "verified_at": "2026-12-21T03:22:19.315Z",
+      "content_hash": "d54e7ae648051f87813298538a0c9a7a5a399bd2a50998fb6b94d07172f32820",
+      "verified_at": "2026-12-22T06:52:52.523Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T03:22:19.315Z"
+      "last_updated": "2026-12-22T06:52:52.523Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",

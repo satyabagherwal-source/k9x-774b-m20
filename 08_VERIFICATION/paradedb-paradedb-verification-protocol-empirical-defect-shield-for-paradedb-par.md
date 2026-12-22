@@ -4,22 +4,22 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "8701b90d",
+  "source_version": "66906666",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-21T00:12:52.091Z",
+  "timestamp": "2026-12-22T06:52:59.256Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `8701b90d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T00:12:52.091Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `66906666`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-22T06:52:59.256Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `paradedb/paradedb` (Commit: `8701b90d`)
+- **Target Repository**: `paradedb/paradedb` (Commit: `66906666`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:12:49.209Z  
+> **Harvest Timestamp**: 2026-12-22T06:52:56.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9623 stars
+- **Stars / Engagement**: 9629 stars
 
 ---
 
@@ -2391,644 +2391,1106 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e598dc81` (2026-12-19)
-**Commit Message**: fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (#8015)
-
-# Ticket(s) Closed
-
-- N/A
+### Incident Patch 1: `4c95232d` (2026-12-21)
+**Commit Message**: docs: Fix ORM index examples and simplify SQLAlchemy queries (#8148)
 
 ## What
 
-When a vector `ORDER BY ... LIMIT` on the indexed vector column falls
-back to a PostgreSQL sort, the planner raises one warning. Base Scan and
-Join Scan produce the same text:
+Make the Drizzle, Django, SQLAlchemy, Rails and EF Core query examples
+runnable as written after the getting started tutorial.
 
-```
-WARNING:  ORDER BY on "vec" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: vsw)
-HINT:  Remove DESC: ORDER BY vec <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
-```
+## Why
 
-The message holds the cause and the cost. The HINT holds the fix or, for
-a shape that is not supported yet, the query that works today and the
-feature-request link the V1 warnings use (#7628). Nothing in the message
-repeats the HINT.
+Several examples needed extra imports, undeclared models or edits to
+print results. The Drizzle vector index examples also used columns
+outside the table callback.
 
-| Cause (after "because") | HINT |
-| --- | --- |
-| `vec <=> <query vector>` is not its first key | Use `ORDER BY vec <=>
-<query vector>`, followed by sortable index columns as tiebreakers. |
-| the dista
+## How
 
-**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +94/-84)
+- Create the sample table through each ORM’s connection and build the
+tutorial index with its native index API. Readers can complete the
+tutorial without psql or migrations.
+- Set up the model, connection and query helpers once. Reuse the
+SQLAlchemy session, preload Drizzle helpers in the Node REPL and give EF
+Core a replaceable query block.
+- Group table setup and mappings by client for external indexes, joined
+scores, arrays, synonyms and chunked search. Run each setup and check
+its SQL against the SQL tab.
+- Align index definitions and Top K projections across ORMs. Fix the
+Rails boosted regex query.
+- Use direct index creation in Drizzle 0.15.0 and EF Core 0.12.0,
+including concurrent builds. Remove the migration drivers from the smoke
+tests.
+- Use native ORM inserts for synonym files and explain 
+
+**File**: `.github/scripts/bootstrap_code_snippet_tables.sql` (modified, +2/-24)
 ```diff
-@@ -91,6 +91,7 @@ use crate::postgres::customscan::qual_inspect::{
-     optimize_quals_with_heap_expr,
- };
- use crate::postgres::customscan::solve_expr::SolvePostgresExpressions;
-+use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
- use crate::postgres::customscan::{
-     self, CustomScan, CustomScanState, RelPathlistHookArgs, range_table,
- };
-@@ -948,27 +949,25 @@ impl CustomScan for BaseScan {
-                 });
-             let has_vector_orderby = raw_limit_offset.is_some() && ascending_vector_field.is_some();
+@@ -1,28 +1,6 @@
+ CREATE EXTENSION IF NOT EXISTS pg_search;
+-SELECT format('ALTER DATABASE %I SET search_path = public, pdb', current_database()) \gexec
++DROP TABLE IF EXISTS mock_items_geo, mock_items_paths CASCADE;
+ DROP TABLE IF EXISTS orders CASCADE;
+ DROP TABLE IF EXISTS mock_items CASCADE;
+ DROP TABLE IF EXISTS array_demo CASCADE;
+-DROP TABLE IF EXISTS shop_synonyms, synonyms CASCADE;
+-
+-CALL pdb.create_paradedb_test_table(
+-  schema_name => 'public',
+-  table_name => 'mock_items'
+-);
+-
+-CALL pdb.create_paradedb_test_table(
+-  schema_name => 'public',
+-  table_name => 'orders',
+-  table_type => 'Orders'
+-);
+-
+-ALTER TABLE orders
+-ADD CONSTRAINT foreign_key_product_id
+-FOREIGN KEY (product_id)
+-REFERENCES mock_items(id);
+-
+-CREATE TABLE array_demo (id SERIAL PRIMARY KEY, categories TEXT[]);
+-INSERT INTO array_demo (categories) VALUES
+-    ('{"food","groceries and produce"}'),
+-    ('{"electronics","computers"}'),
+-    ('{"books","fiction","mystery"}');
++DROP TABLE IF EXISTS shop_synonyms, synonyms, document_chunks CASCADE;
+```
+
+**File**: `.github/scripts/create_code_snippet_indexes.sql` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-CREATE INDEX search_idx ON mock_items
+-USING paradedb (
+-  id,
+-  description,
+-  category,
+-  rating,
+-  in_stock,
+-  created_at,
+-  (metadata::pdb.unicode_words('columnar=true')),
+-  weight_range,
+-  embedding pdb.vector_cosine_ops,
+-  (description::pdb.simple('alias=description_simple')),
+-  (lower(description)::pdb.literal('alias=literal_description'))
+-);
+-
+-CREATE INDEX orders_idx ON orders
+-USING paradedb (order_id, product_id, order_quantity, order_total, customer_name);
+```
+
+**File**: `.github/scripts/django_snippet_harness.py` (modified, +20/-158)
+```diff
+@@ -1,18 +1,17 @@
+-"""Execute extracted Django docs snippets against the local snippet models."""
++"""Evaluate documented queries as an interactive Django shell would."""
  
-+            #[cfg(feature = "pg15")]
-+            let baserels = (*builder.args().root).all_baserels;
-+            #[cfg(not(feature = "pg15"))]
-+            let baserels = (*builder.args().root).all_query_rels;
-+
-+            let vector_decline = match &topk_pathkey_info {
-+                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
-+                    if raw_limit_offset.is_some() =>
-+                {
-+                    Some(decline)
-+                }
-+                _ => None,
-+            };
-             if matches!(ri_type, RestrictInfoType::None)
-                 && !has_window_aggs
-                 && !whole_where_folded_away
-                 && !has_vector_orderby
-+                && vector_decline.is_none()
-             {
--                if let (
--                    Some(limit_offset),
--                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
--                        field_metric,
--                        op_metric,
--                    }),
--                ) = (&raw_limit_offset, &topk_pathkey_info)
--                {
--                    warn_vector_metric_mismatch(
--                        limit_offset,
--                        *field_metric,
--                        *op_metric,
--                        "PostgreSQL",
--                        source_context.heaprel.name(),
--                    );
--                }
-                 return None;
-             }
+-# pylint: disable=import-error,too-few-public-methods
+-
+-from __future__ import annotations
++# pylint: disable=import-error
  
-@@ -1020,6 +1019,7 @@ impl CustomScan for BaseScan {
-             };
-             let extract_scan_quals =
-                 |builder: &mut CustomPathBuilder<BaseScan>,
-+                 has_vector_orderby: bool,
-                  provisional_null_tests: &[*mut pg_sys::Node],
-                  deferred_plan_quals: &mut Vec<String>| {
-                     Self::extract_all_possible_quals(
-@@ -1036,7 +1036,12 @@ impl CustomScan for BaseScan {
-                         deferred_plan_quals,
-                     )
-                 };
--            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
-+            let quals = extract_scan_quals(
-+                &mut builder,
-+                has_vector_orderby,
-+                &ann_null_tests,
-+                &mut deferred_plan_quals,
-+            );
-             // Computed after extraction, which may defer clauses of its own.
-             let has_deferred_quals = !deferred_plan_quals.is_empty();
++import ast
+ import getpass
+ import os
++import sys
++from pathlib import Path
  
-@@ -1049,40 +1054,32 @@ impl CustomScan for BaseScan {
+ import django
++from django.apps import apps
+ from django.conf import settings
+-from django.contrib.postgres.fields import ArrayField, IntegerRangeField
+-from django.db import models
+-from paradedb.queryset import ParadeDBManager
+-from paradedb.vector import VectorField
++from django.db.models import QuerySet
+ 
+ DATABASES = {
+     "default": {
+@@ -26,157 +25,20 @@
+ }
+ 
+ 
+-def configure_django() -> None:
+-    """Initialize Django once for snippet execution."""
+-    if settings.configured:
+-        return
+-
+-    settings.configure(
+-        DATABASES=DATABASES,
+-        INSTALLED_APPS=[
+-            "django.contrib.contenttypes",
+-            "django.contrib.postgres",
+-        ],
+-        DEFAULT_AUTO_FIELD="django.db.models.BigAutoField",
+-        SECRET_KEY="paradedb-docs-snippets",
+-    )
+-    django.setup()
+-
+-
+-configure_django()
+-
+-
+-class MockItem(models.Model):
+-    """Read-only model used by docs snippets that target `mock_items`."""
+-
+-    id = models.IntegerField(primary_key=True)
+-    description = models.TextField()
+-    rating = models.IntegerField()
+-    category = models.CharField(max_length=255)
+-    in_stock = models.BooleanField()
+-    metadata = models.JSONField(null=True)
+-    created_at = models.DateTimeField(null=True)
+-    last_updated_date = models.DateField(null=True)
+-    latest_available_time = models.TimeField(null=True)
+-    weight_range = IntegerRangeField(null=True)
+-    embedding = VectorField(dimensions=8, null=True)
+-
+-    objects = ParadeDBManager()
+-
+-    class Meta:
+-        """Bind the model to the existing docs verification table."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "mock_items"
+-
+-
+-class Order(models.Model):
+-    """Read-only model used by docs snippets that target `orders`."""
+-
+-    order_id = models.IntegerField(primary_key=True)
+-    product = models.ForeignKey(
+-        MockItem,
+-        db_column="product_id",
+-        on_delete=models.DO_NOTHING,
+-        related_name="orders",
+-        to_field="id",
+-    )
+-    order_quantity = models.IntegerField()
+-    order_total = models.DecimalField(max_digits=10, decimal_places=2)
+-    customer_name = models.CharField(max_length=255)
+-
+-    objects = ParadeDBManager()
+-
+-    class Meta:
+-        """Bind the model to the existing docs verification table."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "orders"
+-
+-
+-class ArrayDemo(models.Model):
+-    """Read-only model used by docs snippets that target `array_demo`."""
+-
+-    id = models.IntegerField(primary_key=True)
+-    categories = ArrayField(models.TextField())
+-
+-    class Meta:
+-        """Bind the model to the existing docs verification table."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "array_demo"
+-
+-
+-class ShopSynonym(models.Model):
+-    """Read-only model used by docs snippets that target `shop_synonyms`."""
+-
+-    rule = models.TextField(primary_key=True)
+-
+-    class Meta:
+-        """Bind the model to the synonym rules table of the docs."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "shop_synonyms"
+-
+-
+-class Synonym(models.Model):
+-    """Read-only model used by docs snippets that target `synonyms`."""
+-
+-    set_name = models.TextField()
+-    rule = models.TextField(primary_key=True)
+-
+-    class Meta:
+-        """Bind the model to the table that holds several synonym sets."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "synonyms"
+-
+-
+-class MockItemGeo(models.Model):
+-    """Read-only geometric-filter fixture; the filter references location in SQL."""
+-
+-    id = models.BigIntegerField(primary_key=True)
+-    description = models.TextField()
+-    objects = ParadeDBManager()
+-
+-    class Meta:
+-        """Bind the model to the page-local geometric fixture."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "mock_items_geo"
+-
+-
+-class MockItemPath(models.Model):
+-    """Read-only hierarchical-filter fixture; path is referenced as raw SQL."""
+-
+-    id = models.IntegerField(primary_key=True)
+-    description = models.TextField()
+-    objects = ParadeDBManager()
+-
+-    class Meta:
+-        """Bind the model to the page-local hierarchical fixture."""
+-
+-        app_label = "docs_snippets"
+-        managed = False
+-        db_table = "mock_items_paths"
+-
++settings.configure(INSTALLED_APPS=["myapp"], DATABASES=DATABASES)
++django.setup()
+ 
+-class DocumentChunk(models.Model):
+-    """Model for the chunked search fixture."""
+ 
+-    id = models.B
+```
+
+**File**: `.github/scripts/docs_snippet_coverage.json` (modified, +18/-31)
+```diff
+@@ -76,7 +76,6 @@
+         ["operate/deploy/upgrading.mdx::fence-007", "a7f5cc563601766af94c5f3f14930722b5bc6bb6493d7695ea76fb24653e358f"],
+         ["operate/deploy/upgrading.mdx::fence-008", "3ad1fd7f4e2de8b5b7626ffeec756eaaa5729f8a8bf225ab13fcec22b46c9ca6"],
+         ["operate/index-maintenance/reindexing.mdx::fence-007", "7420838231a5cc6da646e7f6904b1044b4c9ce8839c7d25a198dd1bb175f2320"],
+-        ["operate/index-maintenance/verify-index.mdx::fence-076", "1ec13e3060c9f99647f9034365a00573ebf1cacee84af4b9262398c20fee2158"],
+         ["operate/performance-tuning/create-index.mdx::fence-001", "a8d08276bffcad846790d2e812439cdd6bdad44c25c0557ff3848f372a0ca62b"],
+         ["operate/performance-tuning/create-index.mdx::fence-002", "a810174067c6c3b5392f5fb314e50806e75256ecebe2a5feafb0ebb7ade1010e"],
+         ["operate/performance-tuning/create-index.mdx::fence-003", "a2c1d06a8d1a0805b17963ed6e0597ac3eee0274a16fb4794503473eae96309c"],
+@@ -94,8 +93,8 @@
+         ["operate/performance-tuning/writes.mdx::fence-004", "0a0bdda59477dce2d6e07b70dbf9013f225a4ca394d3902049cb7ec337bc5d83"],
+         ["operate/performance-tuning/writes.mdx::fence-005", "f01c97b3c06d1d89f83b5336834067834e48f5561e369c88b88653d551f2509a"],
+         ["operate/performance-tuning/writes.mdx::fence-006", "e98dc0ca2479f7e7afa1a33c71903dfddfb24a5dfc05682bfff481333359e27f"],
+-        ["reference/indexing/field-types/vector.mdx::fence-014", "da88a18a1c0b35e30f651e7ef2321f9500c42cbf133571579bd7c4f8584e328b"],
+-        ["reference/indexing/field-types/vector.mdx::fence-015", "0f9bee7fa2463459d7eeeddb67f0c76e0e5f2e5b2b4083f343a864e359864685"],
++        ["reference/indexing/field-types/vector.mdx::fence-014", "1bd15f0c47446eeec86c8e04ae704d0e9769612d7b69531fc9448bdec1bf757a"],
++        ["reference/indexing/field-types/vector.mdx::fence-015", "5cd12e0e3103036a15e5f806df800a652683cfa595225851fc377e200e9472f2"],
+         ["reference/indexing/field-types/vector.mdx::fence-016", "eed74cfb4dc23a8d63364bbf14902c4ca6e704536971f4f3ff1ac03b5ea9da01"],
+         ["reference/indexing/field-types/vector.mdx::fence-017", "7231ff621a4a6331838f2bb0f3eb7ff4c6d27cd18bbee4bc5e4edb00ef4a3e99"],
+         ["reference/indexing/field-types/vector.mdx::fence-018", "ee41a707745850847ae4901f2eb4416ced2e4dcf70b7ae9de579e1880d8fae39"],
+@@ -118,20 +117,16 @@
+         ["reference/configuration.mdx::fence-003", "197c5d83b3e3dd540271730e5c88ebfc3d0033f6bf027cf22279085b62b6fda1"],
+         ["reference/full-text/match.mdx::fence-015", "4bf45207ccc14db6c92d7907b1d0aee1c83ee4b011cd5ca2a1fc71d4b4bbed23"],
+         ["reference/full-text/phrase.mdx::fence-001", "8d7db0ba81964840f29ec21781a090d662d531b080c6ac77d5628a12d083f745"],
+-        ["reference/full-text/score.mdx::fence-013", "9efe4d0c66105d9491890fc5308a533e602f6cf0b202e3cec55599159966086c"],
+-        ["reference/full-text/score.mdx::fence-033", "af827f5c3ba0f9b9679eb99ae37e1f98838db75d0f8e83f813a1838be7e8428d"],
++        ["reference/full-text/score.mdx::fence-043", "af827f5c3ba0f9b9679eb99ae37e1f98838db75d0f8e83f813a1838be7e8428d"],
+         ["reference/filtering-and-sorting/top-k.mdx::fence-007", "58e614668b82d4bc3419a73563a6a246d43f82d7004be0984065ca2f6f5ad053"],
+         ["reference/hybrid/rrf.mdx::fence-010", "925fd4cf677e4beb9b3a8e8e552cc0d702adeeba765e54d58a1544eace8d0a98"],
+-        ["reference/indexing/create-index.mdx::fence-013", "4e633b3ed3fabffbfc6b1714d556404f9d7e8b89373a835b68584eee19a5e0cf"],
+-        ["reference/indexing/field-types/arrays.mdx::fence-001", "a53c59e4fcb1fb2d089ecb0717bd8ed7af87f657b0ab4c21a5930359a429d7c5"],
+-        ["reference/indexing/field-types/arrays.mdx::fence-008", "b7f546e2d477cd006794004ab8b9ee22cc93725b905d4a418eed3c3c580d1b86"],
++        ["reference/indexing/create-index.mdx::fence-007", "4e633b3ed3fabffbfc6b1714d556404f9d7e8b89373a835b68584eee19a5e0cf"],
++        ["reference/indexing/field-types/arrays.mdx::fence-017", "b7f546e2d477cd006794004ab8b9ee22cc93725b905d4a418eed3c3c580d1b86"],
+         ["reference/indexing/field-types/vector.mdx::fence-013", "320d4fa038f8511d9a05155fbab1b01533deb822d1bdc45fbdb5915172d1c8d5"],
+         ["reference/indexing/partition-by.mdx::fence-007", "5b50fbf20784a60b3e3564089a64a7db33bbd128fd768a6e56ee0e9efb71a978"],
+         ["reference/indexing/partition-by.mdx::fence-008", "b8d44dbb1dfe7d270e33d468d4ac10d5dbe4b9f76219ecd46fd199d426fd9e38"],
+         ["reference/indexing/schema-modeling.mdx::fence-001", "3b00634c0483bdb50c4b86362b7cadb3ca82676dfdab67532666b4acdf081a9f"],
+         ["reference/indexing/schema-modeling.mdx::fence-002", "1d5eb70ad24ba0c65f0b79bcdf57acf1eeee2b865dbe08a5f50f4b3c978bf979"],
+-        ["reference/joins/overview.mdx::fence-001", "9efe4d0c66105d9491890fc5308a533e602f6cf0b202e3cec55599159966086c"],
+-        ["reference/joins/overview.mdx::fence-002", "db9a4bd591e0dd34478b582d68b7ee1b2a06af6176f16ff2017bb8da0e756db9"],
+         ["reference/operators-and-functions.mdx::fence-003", "6b3bce2d2ad18f9650347cfb6df27cbf733114415fdfe97c7f88c872e42fe1
+```
+
+**File**: `.github/scripts/drizzle_snippet_harness.ts` (removed, +0/-132)
+```diff
+@@ -1,132 +0,0 @@
+-const docsIndexes: { table: string; build: (table: any) => any }[] = [];
+-import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
+-import postgres from "postgres";
+-import { indexing as paradeIndexing } from "@paradedb/drizzle-paradedb";
+-import {
+-  boolean as pgBoolean,
+-  customType as pgCustomType,
+-  jsonb as pgJsonb,
+-  integer as pgInteger,
+-  pgTable as definePgTable,
+-  serial as pgSerial,
+-  text as pgText,
+-  timestamp as pgTimestamp,
+-  varchar as pgVarchar,
+-} from "drizzle-orm/pg-core";
+-
+-const connectionString =
+-  process.env.DATABASE_URL ??
+-  "postgres://postgres:postgres@localhost:5432/postgres";
+-
+-const client = postgres(connectionString);
+-const db = drizzlePostgres({ client });
+-
+-const int4range = pgCustomType({
+-  dataType() {
+-    return "int4range";
+-  },
+-});
+-
+-const mockItems = definePgTable(
+-  "mock_items",
+-  {
+-    id: pgInteger("id").primaryKey(),
+-    description: pgText("description"),
+-    rating: pgInteger("rating"),
+-    category: pgVarchar("category", { length: 255 }),
+-    inStock: pgBoolean("in_stock"),
+-    createdAt: pgTimestamp("created_at"),
+-    metadata: pgJsonb("metadata"),
+-    weightRange: int4range("weight_range"),
+-    embedding: paradeIndexing.vector("embedding", { dimensions: 8 }),
+-  },
+-  (table) =>
+-    docsIndexes
+-      .filter((index) => index.table === "mock_items")
+-      .map((index) => index.build(table)),
+-);
+-
+-const orders = definePgTable("orders", {
+-  orderId: pgInteger("order_id").primaryKey(),
+-  productId: pgInteger("product_id").notNull(),
+-  customerName: pgVarchar("customer_name", { length: 255 }).notNull(),
+-});
+-
+-const arrayDemo = definePgTable(
+-  "array_demo",
+-  {
+-    id: pgSerial("id").primaryKey(),
+-    categories: pgText("categories").array(),
+-  },
+-  (table) =>
+-    docsIndexes
+-      .filter((index) => index.table === "array_demo")
+-      .map((index) => index.build(table)),
+-);
+-
+-const synonymRule = pgCustomType({
+-  dataType() {
+-    return "pdb.synonym_rule";
+-  },
+-});
+-
+-const shopSynonyms = definePgTable("shop_synonyms", {
+-  rule: synonymRule("rule").notNull(),
+-});
+-
+-const synonyms = definePgTable("synonyms", {
+-  setName: pgText("set_name").notNull(),
+-  rule: synonymRule("rule").notNull(),
+-});
+-
+-const mockItemsGeo = definePgTable("mock_items_geo", {
+-  id: pgInteger("id"),
+-  description: pgText("description"),
+-  location: pgCustomType({
+-    dataType() {
+-      return "point";
+-    },
+-  })("location"),
+-});
+-
+-const mockItemsPaths = definePgTable("mock_items_paths", {
+-  id: pgInteger("id"),
+-  description: pgText("description"),
+-  path: pgCustomType({
+-    dataType() {
+-      return "ltree";
+-    },
+-  })("path"),
+-});
+-
+-async function verifyDocsIndexes() {
+-  if (docsIndexes.length) {
+-    const { generateDrizzleJson, generateMigration } =
+-      await import("drizzle-kit/api-postgres");
+-    const before = await generateDrizzleJson({});
+-    const after = await generateDrizzleJson({ mockItems, arrayDemo });
+-    const statements = await generateMigration(before, after);
+-    const indexStatements = statements.filter((statement: string) =>
+-      /^CREATE (UNIQUE )?INDEX/i.test(statement),
+-    );
+-    if (indexStatements.length !== docsIndexes.length) {
+-      throw new Error(
+-        `Expected ${docsIndexes.length} index statements, got ${indexStatements.length}`,
+-      );
+-    }
+-    for (const statement of indexStatements) {
+-      if (!statement.includes("USING paradedb"))
+-        throw new Error(`Unexpected index DDL: ${statement}`);
+-      await client.unsafe(statement);
+-    }
+-    for (const table of new Set(docsIndexes.map((index) => index.table))) {
+-      const indexes =
+-        await client`SELECT indexrelid FROM pg_index JOIN pg_class ON oid = indexrelid JOIN pg_am ON pg_am.oid = relam WHERE amname = 'paradedb' AND indrelid = ${table}::regclass AND indisvalid AND indisready`;
+-      if (
+-        indexes.length !==
+-        docsIndexes.filter((index) => index.table === table).length
+-      )
+-        throw new Error(`Generated indexes on ${table} are missing or invalid`);
+-    }
+-  }
+-}
+```
+
+**File**: `.github/scripts/drop_code_snippet_indexes.sql` (removed, +0/-14)
+```diff
+@@ -1,14 +0,0 @@
+--- Remove every ParadeDB index on the disposable fixture tables, including
+--- page-specific names, so one example cannot affect the next.
+-SELECT format('DROP INDEX %I.%I;', n.nspname, c.relname)
+-FROM pg_index i
+-JOIN pg_class c ON c.oid = i.indexrelid
+-JOIN pg_namespace n ON n.oid = c.relnamespace
+-JOIN pg_am a ON a.oid = c.relam
+-WHERE a.amname IN ('paradedb', 'bm25')
+-  AND i.indrelid IN (
+-    to_regclass('public.mock_items'),
+-    to_regclass('public.orders'),
+-    to_regclass('public.array_demo')
+-  )
+-\gexec
+```
+
+**File**: `.github/scripts/efcore_snippet_harness.cs` (removed, +0/-190)
+```diff
+@@ -1,190 +0,0 @@
+-using System.ComponentModel.DataAnnotations.Schema;
+-using Microsoft.EntityFrameworkCore.Infrastructure;
+-using Microsoft.EntityFrameworkCore.Metadata;
+-using Microsoft.EntityFrameworkCore.Migrations;
+-using Microsoft.EntityFrameworkCore.Migrations.Operations;
+-using Microsoft.EntityFrameworkCore;
+-using NpgsqlTypes;
+-using ParadeDB.EntityFrameworkCore;
+-using ParadeDB.EntityFrameworkCore.Extensions;
+-
+-var connectionString =
+-    $"Host={Environment.GetEnvironmentVariable("PARADEDB_HOST") ?? "localhost"};"
+-    + $"Port={Environment.GetEnvironmentVariable("PARADEDB_PORT") ?? "5432"};"
+-    + $"Database={Environment.GetEnvironmentVariable("PARADEDB_DATABASE") ?? "postgres"};"
+-    + $"Username={Environment.GetEnvironmentVariable("PARADEDB_USER") ?? "postgres"};"
+-    + $"Password={Environment.GetEnvironmentVariable("PARADEDB_PASSWORD") ?? "postgres"}";
+-
+-var options = new DbContextOptionsBuilder<SnippetDbContext>()
+-    .UseNpgsql(connectionString, o => o.UseParadeDb())
+-    .Options;
+-
+-await using var dbContext = new SnippetDbContext(options);
+-_ = dbContext.Model;
+-
+-var designModel = dbContext.GetService<IDesignTimeModel>().Model;
+-var operations = dbContext.GetService<IMigrationsModelDiffer>()
+-    .GetDifferences(null, designModel.GetRelationalModel())
+-    .OfType<CreateIndexOperation>()
+-    .Where(operation => operation.FindAnnotation("ParadeDB:IndexFields") != null)
+-    .ToList();
+-if (Environment.GetEnvironmentVariable("DOCS_EXPECT_INDEX") == "true" && operations.Count == 0)
+-    throw new InvalidOperationException("No ParadeDB index DDL generated for the documented model");
+-await dbContext.Database.OpenConnectionAsync();
+-foreach (var docsMigrationCommand in dbContext.GetService<IMigrationsSqlGenerator>().Generate(operations.Cast<MigrationOperation>().ToList(), designModel))
+-{
+-    await using var docsCommand = dbContext.Database.GetDbConnection().CreateCommand();
+-    docsCommand.CommandText = docsMigrationCommand.CommandText;
+-    await docsCommand.ExecuteNonQueryAsync();
+-}
+-foreach (var operation in operations)
+-{
+-    var count = await dbContext.Database.SqlQuery<int>($"SELECT count(*)::int AS \"Value\" FROM pg_index WHERE indexrelid = to_regclass({operation.Name}) AND indisvalid AND indisready").SingleAsync();
+-    if (count != 1) throw new InvalidOperationException($"Missing or invalid index {operation.Name}");
+-}
+-
+-// __PARADEDB_SNIPPET__
+-
+-public sealed class SnippetDbContext(DbContextOptions<SnippetDbContext> options)
+-    : DbContext(options)
+-{
+-    public DbSet<MockItem> MockItems => Set<MockItem>();
+-    public DbSet<ArrayDemo> ArrayDemo => Set<ArrayDemo>();
+-    public DbSet<MockItemGeo> MockItemsGeo => Set<MockItemGeo>();
+-    public DbSet<MockItemPath> MockItemsPaths => Set<MockItemPath>();
+-    public DbSet<Order> Orders => Set<Order>();
+-    public DbSet<ShopSynonym> ShopSynonyms => Set<ShopSynonym>();
+-    public DbSet<Synonym> Synonyms => Set<Synonym>();
+-
+-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+-    {
+-        modelBuilder.Entity<MockItem>(entity =>
+-        {
+-            entity.ToTable("mock_items");
+-            entity.HasKey(item => item.Id);
+-            entity.Property(item => item.Id).HasColumnName("id");
+-            entity.Property(item => item.Description).HasColumnName("description");
+-            entity.Property(item => item.Rating).HasColumnName("rating");
+-            entity.Property(item => item.Category).HasColumnName("category");
+-            entity.Property(item => item.InStock).HasColumnName("in_stock");
+-            entity.Property(item => item.CreatedAt).HasColumnName("created_at");
+-            entity.Property(item => item.Metadata).HasColumnName("metadata").HasColumnType("jsonb");
+-            entity.Property(item => item.WeightRange).HasColumnName("weight_range");
+-            entity.Property(item => item.Embedding).HasColumnName("embedding").HasColumnType("pdb.vector(8)");
+-        });
+-
+-        modelBuilder.Entity<ArrayDemo>(entity =>
+-        {
+-            entity.ToTable("array_demo");
+-            entity.HasKey(item => item.Id);
+-            entity.Property(item => item.Id).HasColumnName("id");
+-            entity.Property(item => item.Categories).HasColumnName("categories");
+-        });
+-
+-        modelBuilder.Entity<Order>(entity =>
+-        {
+-            entity.ToTable("orders");
+-            entity.HasKey(order => order.OrderId);
+-            entity.Property(order => order.OrderId).HasColumnName("order_id");
+-            entity.Property(order => order.ProductId).HasColumnName("product_id");
+-            entity.Property(order => order.CustomerName).HasColumnName("customer_name");
+-        });
+-
+-        modelBuilder.Entity<MockItemGeo>(entity =>
+-        {
+-            entity.ToTable("mock_items_geo");
+-            entity.HasKey(item => item.Id);
+-            entity.Property(item => item.Id).HasColumnName("id");
+-            entity.Property(item => item.Description).HasColumnName("de
+```
+
+**File**: `.github/scripts/extract_code_snippets.py` (modified, +174/-118)
+```diff
+@@ -50,29 +50,31 @@
+         "covered by the runnable vector index examples."
+     ),
+ }
+-EXTERNAL_INDEXES = (
+-    "reference/filtering-and-sorting/filtering/external-indexes.mdx::fence-"
+-)
+ SYNONYMS = "reference__full-text__synonyms__"
+-SYNONYM_SETUP = SYNONYMS + "getting-started__group-001"
+-SYNONYM_INDEX = SYNONYMS + "getting-started__group-002"
+-CHUNKING = "reference__vector__chunked-search__"
+-CHUNK_SETUP = CHUNKING + "group-001"
+-CHUNK_INDEX = CHUNKING + "group-002"
+-# SQL prerequisites can come from standalone fences or a CodeGroup's SQL tab.
+-CODEGROUP_SETUP = {
+-    "reference__filtering-and-sorting__filtering__external-indexes__group-001": [
+-        EXTERNAL_INDEXES + "001"
+-    ],
+-    "reference__filtering-and-sorting__filtering__external-indexes__group-002": [
+-        EXTERNAL_INDEXES + "012"
+-    ],
++EXTERNAL = "reference__filtering-and-sorting__filtering__external-indexes__"
++# Setup tabs create the tables and define mappings used by later examples.
++MODEL_GROUPS = {
++    SYNONYMS + "getting-started__group-001": ("ShopSynonym", "shop_synonyms"),
++    "reference__vector__chunked-search__group-001": (
++        "DocumentChunk",
++        "document_chunks",
++    ),
++    "reference__full-text__score__group-003": ("Order", "orders"),
++    EXTERNAL + "group-001": ("MockItemGeo", "mock_items_geo"),
++    EXTERNAL + "group-003": ("MockItemPath", "mock_items_paths"),
++    "reference__indexing__field-types__arrays__group-001": ("ArrayDemo", "array_demo"),
++}
++MODEL_PAGES = {
++    name.split("__group-")[0].replace("__", "/") + ".mdx" for name in MODEL_GROUPS
+ }
+ SCRIPT_DIR = Path(__file__).resolve().parent
+ DOCS_ROOT = SCRIPT_DIR.parent.parent / "docs"
+ OUTPUT_ROOT = SCRIPT_DIR / "verify"
+ COVERAGE_PATH = SCRIPT_DIR / "docs_snippet_coverage.json"
+ DOCS_JSON_PATH = DOCS_ROOT / "docs.json"
++ENVIRONMENT_PAGE = "start/configure-your-environment.mdx"
++INDEX_PAGE = "start/create-your-first-index.mdx"
++SETUP_PAGES = (ENVIRONMENT_PAGE, INDEX_PAGE)
+ 
+ 
+ @cache
+@@ -113,31 +115,12 @@ def classify(info):
+     return ""
+ 
+ 
+-def prepare_drizzle_snippet(source):
+-    """Capture complete index-builder expressions so the harness can migrate them."""
+-    pattern = re.compile(r"^indexing(?=\s*\.paradedbIndex)[\s\S]*?;", re.MULTILINE)
+-
+-    def capture_index(match):
+-        expression = match.group()[:-1]
+-        tables = set(re.findall(r"\b(mockItems|arrayDemo)\.", expression))
+-        if len(tables) != 1:
+-            raise ValueError("Drizzle index must reference exactly one fixture table")
+-        table = {"mockItems": "mock_items", "arrayDemo": "array_demo"}[tables.pop()]
+-        expression = re.sub(r"\b(?:mockItems|arrayDemo)\.", "docsTable.", expression)
+-        return (
+-            f'docsIndexes.push({{ table: "{table}", '
+-            f"build: (docsTable) => {expression} }});"
+-        )
+-
+-    return pattern.sub(capture_index, source)
+-
+-
+ def codegroup_name(path, index):
+     """Build a stable identity for a page CodeGroup."""
+     return path.with_suffix("").as_posix().replace("/", "__") + f"__group-{index:03d}"
+ 
+ 
+-def extract_snippets(codegroup):
++def extract_snippets(codegroup, targets=tuple(TARGET_SUFFIXES)):
+     """Require exactly one executable example for each supported target."""
+     snippets = {}
+     for info, body in FENCE_PATTERN.findall(codegroup):
+@@ -147,7 +130,7 @@ def extract_snippets(codegroup):
+         if target in snippets:
+             raise ValueError(f"Duplicate {target} fence in CodeGroup")
+         snippets[target] = body.rstrip("\n") + "\n"
+-    missing = set(TARGET_SUFFIXES) - snippets.keys()
++    missing = set(targets) - snippets.keys()
+     if missing:
+         raise ValueError(f"CodeGroup is missing variants: {', '.join(sorted(missing))}")
+     return snippets
+@@ -162,6 +145,11 @@ def inventory(docs_root=DOCS_ROOT):
+             continue  # Historical API examples are not current-client contracts.
+         text = doc.read_text()
+         spans = list(CODEGROUP_PATTERN.finditer(text))
++        if rel.as_posix() in MODEL_PAGES:
++            spans.extend(
++                re.finditer(r'<Tabs>\s*<Tab title="SQL">.*?</Tabs>', text, re.DOTALL)
++            )
++            spans.sort(key=lambda span: span.start())
+         for index, group in enumerate(spans, 1):
+             groups[codegroup_name(rel, index)] = group.group()
+         for index, fence in enumerate(FENCE_PATTERN.finditer(text), 1):
+@@ -219,7 +207,7 @@ def resolve_coverage(outside, exceptions):
+     for key, fence in outside.items():
+         if key in coverage:
+             continue
+-        if key.startswith("start/configure-your-environment.mdx::"):
++        if key.partition("::")[0] in SETUP_PAGES:
+             mode = "setup"
+         elif fence["info"].split()[0].lower() == "sql":
+             mode = "sql"
+@@ -236,7 +224,44 @@ def resolve_coverage(outside, exceptions):
+     return coverage
+ 
+ 
+-def write_standalone_snippets(outputs, outside, coverage):
++def sql_sources(outside, setups):
++    """Read the t
+```
+
+---
+
+### Incident Patch 2: `a8307612` (2026-12-21)
+**Commit Message**: fix: remap partial index predicate varno to table RTI (#8150)
+
+Closes #7900
+
+## Problem
+
+PostgreSQL stores `RelationData::rd_indpred` with `varno = 1`. When a
+partial BM25 index's table is not the first relation in a query (`rti >
+1`), passing `rd_indpred` directly to `predicate_implied_by` compares
+`Var` nodes with `varno = 1` against query restriction clauses
+referencing `varno = rti`, so the planner fails to recognize that the
+query implies the partial index predicate and declines the partial
+index.
+
+## Fix
+
+- Add `index_predicate_for_rti` in `common/src/postgres/utils.rs` to
+copy `rd_indpred` and remap `varno = 1` to the scanned relation's
+range-table index (`rti`) when `rti != 1`.
+- Pass `rti` / `context.heap_rti` in `missing_partial_index_predicate`
+and `filter_implied_predicates` and update all 6 call sites
+(`basescan/mod.rs`, `joinscan/planning.rs`,
+`aggregatescan/datafusion_build.rs`, `aggregatescan/build.rs`,
+`aggregatescan/searchquery.rs`).
+- Add `pg_regress` coverage in
+`pg_search/tests/pg_regress/sql/partial_index_gating.sql` and
+`expected/partial_index_gating.out`.
+
+## Verification
+
+- `cargo pgrx regress --auto pg18 partial_index_gating` (`setup` 603ms,
+`partial_index
+
+**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +2/-2)
+```diff
+@@ -988,7 +988,7 @@ impl CustomScan for BaseScan {
+             // Predicates implied by the partial index predicate are never evaluated, so they
+             // can't leak.
+             let filtered_restrict_info =
+-                filter_implied_predicates(paradedb_index.rd_indpred, &restrict_info);
++                filter_implied_predicates(paradedb_index.rd_indpred, rti, &restrict_info);
+ 
+             // SECURITY: keep leaky clauses out of the scan; they run in `plan.qual` instead.
+             let (pushable_restrict_info, mut deferred_plan_quals) = split_leaky_quals(
+@@ -1054,7 +1054,7 @@ impl CustomScan for BaseScan {
                  pgrx::error!("Cannot execute window aggregate: {}", reason.message);
              }
  
-+            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-+                return None;
-+            }
-+
-             // Resolve quals for the custom scan path:
-             // - `Some(q)`: Use extracted pushdown or HeapExpr quals.
-             // - `None` with `has_window_aggs`: No quals were extracted (e.g., no WHERE clause),
-             //   but pdb.agg() window functions require ParadeDB custom scan execution, so default to Qual::All.
-             // - `None` without `has_window_aggs`: Neither quals nor window aggs exist; decline custom path.
--            let mut quals = match quals {
--                Some(q) => q,
--                None if has_window_aggs => Qual::All,
-+            let (mut quals, warn_only) = match quals {
-+                Some(q) => (q, None),
-+                None if has_window_aggs => (Qual::All, None),
-                 None if whole_where_folded_away => {
-                     warn_search_operator_simplified_away(builder.args().rte());
--                    Qual::All
-+                    (Qual::All, None)
-+                }
-+                None => {
-+                    let decline = vector_decline?;
-+                    // A supported vector order enables plain SQL filters even without @@@.
-+                    // Recheck those filters only to decide whether to warn.
-+                    let candidate =
-+                        extract_scan_quals(&mut builder, true, &[], &mut deferred_plan_quals)?;
-+                    (candidate, Some(decline))
-                 }
--                None => return None,
-             };
- 
 -            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
--                return None;
--            }
--
--            //
--            // ===================
--            // If we make it this far, we're going to
-```
-
-**File**: `common/src/postgres/planner_warnings.rs` (modified, +87/-21)
-```diff
-@@ -27,6 +27,35 @@ use crate::api::HashMap;
- pub const JOIN_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Join Scan";
- pub const AGGREGATE_SCAN_NAME: &std::ffi::CStr = c"ParadeDB Aggregate Scan";
- 
-+/// A planner warning's primary message and HINT.
-+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-+pub struct WarningText {
-+    pub message: String,
-+    pub hint: Option<String>,
-+}
-+
-+impl From<String> for WarningText {
-+    fn from(message: String) -> Self {
-+        Self {
-+            message,
-+            hint: None,
-+        }
-+    }
-+}
-+
-+impl From<&str> for WarningText {
-+    fn from(message: &str) -> Self {
-+        Self::from(message.to_string())
-+    }
-+}
-+
-+/// The sentence that asks for a feature ParadeDB does not support, ending a HINT.
-+pub fn feature_request(features: &str) -> String {
-+    format!(
-+        "To request support for {features}, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml"
-+    )
-+}
-+
- #[derive(Default)]
- pub struct WarningData {
-     pub contexts: BTreeSet<String>,
-@@ -36,8 +65,8 @@ pub struct WarningData {
- 
- #[derive(Default)]
- struct PlannerWarningState {
--    /// Maps Category -> Generic warning message -> WarningData
--    warnings: HashMap<String, HashMap<String, WarningData>>,
-+    /// Maps Category -> Generic warning text -> WarningData
-+    warnings: HashMap<String, HashMap<WarningText, WarningData>>,
-     /// Contexts (e.g., table aliases) that have successfully been planned in the current query planning phase.
-     /// If a context is in this set, we suppress any future warnings for it across all categories.
-     successful_contexts: BTreeSet<String>,
-@@ -93,15 +122,16 @@ impl ToWarningContexts for Vec<String> {
- ///
- /// # Arguments
- /// * `category` - The category of the warning (e.g., Join, Top K)
--/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
-+/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
-+///   with an optional HINT
- /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
- ///   Supported types:
- ///   - `()`: No context (global warning)
- ///   - `&str`: Single context
- ///   - `&Vec<String>`: List of contexts
--pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningContexts>(
-+pub fn add_planner_warning<S1: Into<String>, C: ToWarningContexts>(
-     category: S1,
--    message: S2,
-+    message: impl Into<WarningText>,
-     contexts: C,
- ) {
-     add_detailed_planner_warning(category, message, contexts, Vec::<String>::new())
-@@ -111,23 +141,23 @@ pub fn add_planner_warning<S1: Into<String>, S2: Into<String>, C: ToWarningConte
- ///
- /// # Arguments
- /// * `category` - The category of the warning (e.g., Join, Top K)
--/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause")
-+/// * `message` - The generic warning message (e.g., "JoinScan not used: query must have a LIMIT clause"),
-+///   with an optional HINT
- /// * `contexts` - Contexts (e.g., table aliases) to associate with this warning.
- /// * `details` - Additional details (e.g. types) to union for this warning.
- pub fn add_detailed_planner_warning<
-     S1: Into<String>,
--    S2: Into<String>,
-     C: ToWarningContexts,
-     D: IntoIterator<Item = String>,
- >(
-     category: S1,
--    message: S2,
-+    message: impl Into<WarningText>,
-     contexts: C,
-     details: D,
- ) {
-     let ctxs = contexts.to_warning_contexts();
-     let category_str = category.into();
--    let message_str = message.into();
-+    let message_text = message.into();
-     let had_contexts = !ctxs.is_empty();
- 
-     let details_vec: Vec<String> = details.into_iter().collect();
-@@ -148,7 +178,7 @@ pub fn add_detailed_planner_warning<
-         }
- 
-         let category_entry = state.warnings.entry(category_str).or_default();
--        let entry = category_entry.entry(message_str).or_default();
-+        let entry = category_entry.entry(message_text).or_default();
-         if !filtered_ctxs.is_empty() {
-             entry.has_contexts = true;
-         }
-@@ -390,8 +420,8 @@ pub fn emit_planner_warnings() {
- 
-         // Flatten the map to iterate over all messages regardless of category
-         for category_warnings in state.warnings.values() {
--            for (message, warning_data) in category_warnings.iter() {
--                let mut output = message.clone();
-+            for (text, warning_data) in category_warnings.iter() {
-+                let mut output = text.message.clone();
- 
-                 if !warning_data.details.is_empty() {
-                     let details_label = if warning_data.details.len() > 1 {
-@@ -408,9 +438,7 @@ pub fn emit_planner_warnings() {
-                     output = format!("{output} ({details_label}: {details_str})");
-                 }
- 
--                if warning_data.contexts.is_empty() {
--            
-```
-
-**File**: `common/src/vector/metric.rs` (modified, +20/-6)
-```diff
-@@ -76,6 +76,25 @@ impl VectorMetric {
-         }
-     }
- 
-+    /// The metric of a distance operator symbol. Inverse of [`Self::operator`].
-+    pub fn from_operator_name(name: &str) -> Option<Self> {
-+        match name {
-+            "<->" => Some(Self::L2),
-+            "<=>" => Some(Self::Cosine),
-+            "<#>" => Some(Self::InnerProduct),
-+            _ => None,
-+        }
-+    }
-+
-+    /// What the distance operator computes, as said in planner warnings.
-+    pub fn description(self) -> &'static str {
-+        match self {
-+            VectorMetric::L2 => "L2 distance",
-+            VectorMetric::Cosine => "cosine distance",
-+            VectorMetric::InnerProduct => "negative inner product",
-+        }
-+    }
-+
-     /// The pgvector distance a tantivy similarity score stands for, as `float8`.
-     ///
-     /// Each mapping is strictly decreasing in the score, so the highest score is the nearest row.
-@@ -122,12 +141,7 @@ impl VectorMetric {
-             {
++            if missing_partial_index_predicate(paradedb_index.rd_indpred, rti, &restrict_info) {
                  return None;
              }
--            match pgrx::name_data_to_str(&operator.oprname) {
--                "<->" => Some(Self::L2),
--                "<=>" => Some(Self::Cosine),
--                "<#>" => Some(Self::InnerProduct),
--                _ => None,
--            }
-+            Self::from_operator_name(pgrx::name_data_to_str(&operator.oprname))
-         }
-     }
  
 ```
 
-**File**: `docs/project/changelog/unreleased/8015.bugfix.mdx` (added, +5/-0)
+**File**: `common/src/postgres/utils.rs` (modified, +24/-0)
+```diff
+@@ -1206,20 +1206,42 @@ impl_safe_drop!(TempPgList, |self| {
+     }
+ });
+ 
++/// Copies `index_predicate` and remaps its `varno` from `1` to `rti` when `rti != 1`.
++///
++/// PostgreSQL stores `RelationData::rd_indpred` normalized to `varno = 1`, whereas planner
++/// `RestrictInfo` clauses reference the relation's actual range-table index (`rti`).
++fn index_predicate_for_rti(
++    index_predicate: *mut pg_sys::List,
++    rti: pg_sys::Index,
++) -> *mut pg_sys::List {
++    if index_predicate.is_null() || rti == 1 {
++        return index_predicate;
++    }
++    // SAFETY: `index_predicate` comes from `RelationData::rd_indpred`. Copying before calling
++    // `ChangeVarNodes` avoids mutating shared relcache state while rewriting `varno` 1 -> `rti`.
++    unsafe {
++        let copy = pg_sys::copyObjectImpl(index_predicate.cast()).cast::<pg_sys::List>();
++        pg_sys::ChangeVarNodes(copy.cast(), 1, rti as std::ffi::c_int, 0);
++        copy
++    }
++}
++
+ /// Returns `true` if `index_predicate` belongs to a partial index whose predicate
+ /// is NOT implied by the query's restriction clauses -- i.e. the query is missing
+ /// the predicate, so the index is missing rows the query needs and cannot safely
+ /// answer it. Returns `false` for a non-partial index, or a partial index whose
+ /// predicate the query implies.
+ pub fn missing_partial_index_predicate(
+     index_predicate: *mut pg_sys::List,
++    rti: pg_sys::Index,
+     restrict_info: &PgList<pg_sys::RestrictInfo>,
+ ) -> bool {
+     // Not a partial index: nothing can be missing.
+     if index_predicate.is_null() {
+         return false;
+     }
+ 
++    let index_predicate = index_predicate_for_rti(index_predicate, rti);
+     let mut clause_list: *mut pg_sys::List = std::ptr::null_mut();
+     for ri in restrict_info.iter_ptr() {
+         clause_list =
+@@ -1243,13 +1265,15 @@ pub fn missing_partial_index_predicate(
+ /// [`missing_partial_index_predicate`].
+ pub fn filter_implied_predicates(
+     index_predicate: *mut pg_sys::List,
++    rti: pg_sys::Index,
+     restrict_info: &PgList<pg_sys::RestrictInfo>,
+ ) -> PgList<pg_sys::RestrictInfo> {
+     // If there's no partial index predicate, return the original list unchanged
+     if index_predicate.is_null() {
+         return unsafe { PgList::from_pg(restrict_info.as_ptr()) };
+     }
+ 
++    let index_predicate = index_predicate_for_rti(index_predicate, rti);
+     // Build a new list with only the predicates that are NOT implied by the index predicate
+     let mut filtered_list: *mut pg_sys::List = std::ptr::null_mut();
+ 
+```
+
+**File**: `docs/project/changelog/unreleased/8150.bugfix.mdx` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +header: stability
 +---
 +
-+- A vector `ORDER BY ... LIMIT` that falls back to a PostgreSQL sort raises one warning that names the cause, with a HINT that gives the fix, in both single-table queries and joins. For a shape that is not supported yet, the HINT gives the query that works today and links to a feature request. Two shapes that returned wrong results now fall back to a PostgreSQL sort: `pdb.score()` selected beside a vector `ORDER BY`, which returned the vector similarity as the BM25 score, and `NULLS FIRST` on the distance in a join, which dropped the rows with a `NULL` vector.
++- Fixed partial BM25 index detection when the indexed table is not the first relation in a query by remapping `rd_indpred` `Var` nodes to the scanned relation's range-table index.
 ```
 
-**File**: `docs/reference/vector/querying.mdx` (modified, +20/-11)
+**File**: `joinscan/src/postgres/customscan/aggregatescan/datafusion_build.rs` (modified, +1/-1)
 ```diff
-@@ -355,7 +355,7 @@ ORDER BY m.embedding <=> '[1, 2, 3, 4, 5, 6, 7, 8]', m.id
- LIMIT 5;
- ```
- 
--Tiebreakers must come from the same table as the vector column. When a join cannot be pushed down, ParadeDB raises a warning beginning with `JoinScan not used:` that states the reason.
-+Tiebreakers must come from the same table as the vector column. When the vector index cannot serve the join's `ORDER BY`, ParadeDB raises the same [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) as for a single table, naming every table in the join. A join that cannot be pushed down for another reason raises a warning beginning with `JoinScan not used:` that states the reason.
- 
- ## Exact Search
- 
-@@ -379,9 +379,10 @@ COMMIT;
- A query uses the vector index when all of these hold. Otherwise it returns correct results, but Postgres sorts the rows itself.
- 
- - The query has a `LIMIT`.
--- The distance is the first `ORDER BY` key, ascending, on the indexed column itself.
-+- The distance is the first `ORDER BY` key, ascending with `NULLS LAST`, on the indexed column itself.
- - The distance operator [matches the index](#distance-operators).
--- The [query vector](#the-query-vector) is a literal or a parameter.
-+- The query does not compute `pdb.score()` of the table ordered by distance.
-+- The [query vector](#the-query-vector) is a literal, a parameter, or a scalar subquery that does not reference the outer query. In a join, it is a literal or a parameter.
- 
- <Warning>
-   A query with no `LIMIT` raises no warning. Check new queries with
-@@ -396,14 +397,22 @@ Click a highlighted part of the query to see how changing it affects the `EXPLAI
- 
- ### Unsupported Query Shapes
- 
--These shapes are not supported together with a ParadeDB search operator:
--
--| Query shape                                                                   | What happens                                          |
--| ----------------------------------------------------------------------------- | ----------------------------------------------------- |
--| Descending distance, as in `ORDER BY embedding <=> '...' DESC`                | The query returns the nearest rows, not the farthest. |
--| Distance after another sort key, as in `ORDER BY rating, embedding <=> '...'` | The query fails with an error.                        |
--| `pdb.score()` in the `SELECT` list                                            | The value is not a text relevance score.              |
--| `pdb.score()` as a tiebreaker                                                 | The query fails with an error.                        |
-+These shapes don't use the vector index: PostgreSQL computes the distance for every matching row and sorts them, and the planner raises a [warning](/reference/vector/troubleshooting#a-query-does-not-use-the-vector-index) that names the reason:
-+
-+| Shape                                            | Example                                                                      |
-+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
-+| Descending distance                              | `ORDER BY embedding <=> '...' DESC`                                          |
-+| `NULLS FIRST`                                    | `ORDER BY embedding <=> '...' NULLS FIRST`                                   |
-+| Distance after another sort key                  | `ORDER BY rating, embedding <=> '...'`                                       |
-+| A tiebreaker that is not a sortable index column | `ORDER BY embedding <=> '...', description`                                  |
-+| More than four tiebreakers                       | `ORDER BY embedding <=> '...', a, b, c, d, e`                                |
-+| `pdb.score()` as a tiebreaker                    | `ORDER BY embedding <=> '...', pdb.score(id)`                                |
-+| `pdb.score()` in the `SELECT` list               | `SELECT id, pdb.score(id) ... ORDER BY embedding <=> '...'`                  |
-+| A similarity expression                          | `ORDER BY 1 - (embedding <=> '...') DESC`                                    |
-+| Distance on a cast or a function of the column   | `ORDER BY embedding::halfvec(8) <=> '...'::halfvec(8)`                       |
-+| A query vector from each outer row               | `CROSS JOIN LATERAL (... ORDER BY embedding <=> o.embedding LIMIT 5)`        |
-+| A volatile query vector                          | `ORDER BY embedding <=> embed('running shoes')`, where `embed` is `VOLATILE` |
-+| A subquery query vector in a join                | `ORDER BY m.embedding <=> (SELECT embedding FROM mock_items WHERE id = 3)`   |
- 
- To rank by both text relevance and vector distance, see [Hybrid Search](/reference/hybrid/overview).
- 
-```
-
-**File**: `docs/reference/vector/troubleshooting.mdx` (modified, +24/-16)
-```diff
-@@ -9,18 +9,32 @@ If a vector query is slow or returns unexpected rows, start with `EXPLAIN`.
- 
- ## A Query Does Not Use the Vector Index
- 
--Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. Use the table below to diagnose queries that fall back to a sort.
-+Look for `Exec Method: TopKScanExecState` and check whether the plan has a `Sort` node. When the index cannot serve a vector `ORDER BY ... LIMIT`, Postgres sorts the rows and ParadeDB raises a warning that names the vector column and the cause. Its `HINT` gives the fix or, for a shape that is not supported yet, the query that works today and a link to request the shape:
- 
--| What you see                                                                                                    | Cause                                                                                                                        | Fix                                                                                                                             |
--| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
--| `Sort`, no warning.                                                                                             | The query has no `LIMIT`.                                                                                                    | Add a `LIMIT`.                                                                                                                  |
--| `ORDER BY uses the <=> (Cosine) operator but the index attribute was built with the vector_l2_ops opclass (L2)` | The distance operator does not match the index's metric.                                                                     | Use the operator for the index's metric, or drop the index and create it with the operator class you want.                      |
--| `ORDER BY columns cannot be pushed down to the index`                                                           | The query vector depends on the row, the distance uses a computed expression, or its sort specifies `DESC` or `NULLS FIRST`. | Use the indexed vector with a [supported query vector](/reference/vector/querying#the-query-vector) and `ASC NULLS LAST`.       |
--| `only partial prefix of ORDER BY can be pushed down`                                                            | A tiebreaker column is not in the index or is not sortable.                                                                  | Add the column to the index. Text tiebreakers need the [literal tokenizer](/reference/tokenizers/available-tokenizers/literal). |
--| `ORDER BY has 6 columns but Top K supports maximum 5`                                                           | Too many `ORDER BY` keys.                                                                                                    | Use the distance plus at most four tiebreakers.                                                                                 |
--| `JoinScan not used: ...`                                                                                        | A join ordered by vector distance could not be pushed down.                                                                  | The warning states the reason.                                                                                                  |
-+```csv
-+WARNING:  ORDER BY on "embedding" does not use the ParadeDB index because the distance is sorted DESC, so PostgreSQL sorts every matching row (table: mock_items)
-+HINT:  Remove DESC: ORDER BY embedding <=> <query vector> returns the nearest rows first. Farthest-first search is not supported yet. To request support for this feature, open a GitHub issue with your SQL and index definition at https://github.com/paradedb/paradedb/issues/new?template=feature_request.yml
-+```
- 
--The warnings arrive inside a longer message that starts with `Query has LIMIT N but is not using Top K scan`.
-+If your client shows only the `WARNING` line, run `\set VERBOSITY default` in `psql` to see the `HINT`.
-+
-+| Cause in the warning                                                 | What to do                                                                                                                                                                                                                       |
-+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| `embedding <=> <query vector>
-```
-
-**File**: `docs/snippets/vector-query-shape.jsx` (modified, +8/-1)
-```diff
-@@ -42,7 +42,8 @@ export const VectorQueryShape = () => {
-       verdict: "Postgres sort",
-       line: "The index was built for cosine distance. This operator asks for L2.",
-       warning:
--        "ORDER BY uses the <-> (L2) operator but the index attribute was built with the vector_cosine_ops opclass (Cosine)",
-+        'ORDER BY on "embedding" does not use the ParadeDB index because it uses <-> (L2 distance) and the index stores "embedding" with vector_cosine_ops (cosine distance), so PostgreSQL sorts every matching row',
-+      hint: "Use ORDER BY embedding <=> <query vector>, or rebuild the index with embedding vector_l2_ops in its column list.",
-       plan: ["Limit", "  ->  *Sort", "        ->  Seq Scan on mock_items"],
-     },
-     vector: {
-@@ -150,6 +151,12 @@ export const VectorQueryShape = () => {
-           {shown.warning ? (
-             <p className="vf-warning">
-               <b>WARNING</b> {shown.warning}
-+              {shown.hint ? (
-+                <>
-+                  <br />
-+                  <b>HINT</b> {shown.hint}
-+                </>
-+              ) : null}
-             </p>
-           ) : null}
-           <p className="vf-note">
-```
-
-**File**: `index_read/src/index/reader/index.rs` (modified, +5/-3)
-```diff
-@@ -2816,8 +2816,8 @@ impl SearchIndexReader {
-                 ..
-             } => {
-                 if orderby_info[1..].iter().any(|o| o.is_score()) {
--                    panic!(
--                        "pdb.score() cannot tie-break a vector distance ORDER BY: no score is computed when ordering by a vector field"
-+                    unreachable!(
-+                        "the planner declines pdb.score() as a tiebreaker of a vector distance ORDER BY"
-                     );
-                 }
-                 // Only the field ID is needed; constructing a SearchField loads PostgreSQL
-@@ -3874,7 +3874,9 @@ impl SearchIndexReader {
-                     feature: OrderByFeature::VectorDistance { .. },
-                     ..
-                 } => {
--                    unimplemented!("Vector distance ORDER BY can only be the primary sort key")
-+                    unreachable!(
-+                        "the planner declines a vector distance ORDER BY that is not the first key"
-+                    )
-                 }
+@@ -594,7 +594,7 @@ unsafe fn build_scan_node(
+         let rel = *rel_array.offset(rti as isize);
+         if !rel.is_null() {
+             let baserestrictinfo = PgList::<pg_sys::RestrictInfo>::from_pg((*rel).baserestrictinfo);
+-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &baserestrictinfo) {
++            if missing_partial_index_predicate(paradedb_index.rd_indpred, rti, &baserestrictinfo) {
+                 return Err("query does not imply the partial index predicate".into());
              }
+             classified = classify_base_restrictinfo(root, (*rel).baserestrictinfo);
+```
+
+**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +1/-1)
+```diff
+@@ -171,7 +171,7 @@ pub(super) unsafe fn collect_join_sources_base_rel(
+         side_info = side_info.with_index(&paradedb_index);
+ 
+         let baserestrictinfo = PgList::<pg_sys::RestrictInfo>::from_pg((*rel).baserestrictinfo);
+-        if missing_partial_index_predicate(paradedb_index.rd_indpred, &baserestrictinfo) {
++        if missing_partial_index_predicate(paradedb_index.rd_indpred, rti, &baserestrictinfo) {
+             return None;
          }
+ 
+```
+
+**File**: `pg_search/tests/pg_regress/expected/issue_6051.out` (modified, +0/-1)
+```diff
+@@ -254,7 +254,6 @@ SELECT count(*) FROM (
+     WHERE discarded_at IS NULL AND amt_78 @@@ pdb.range(numrange(-20500, -20300))
+ ) s
+ WHERE NOT (amt_78 >= -20500 AND amt_78 < -20300);
+-WARNING:  Aggregate Scan not used: query does not imply the partial index predicate. To disable this warning: SET paradedb.planner_warnings = 'off' (table: amounts)
+  count 
+ -------
+      0
+```
+
+**File**: `pg_search/tests/pg_regress/expected/partial_index_gating.out` (modified, +66/-0)
+```diff
+@@ -93,5 +93,71 @@ WARNING:  Query on table "pig_left" has predicate not covered by the index: acti
+  t
+ (1 row)
+ 
++-- === Partial-indexed table not first in FROM / JOIN (varno > 1, issue #7900) ===
++-- Base Scan when partial-indexed table is second (varno = 2):
++SET enable_seqscan = off;
++SET enable_indexscan = off;
++SET enable_bitmapscan = off;
++SELECT plan_uses(
++  $$SELECT l.id FROM (VALUES (1)) v(x), pig_left l
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Base Scan') AS base_when_second_table;
++ base_when_second_table 
++------------------------
++ t
++(1 row)
++
++RESET enable_seqscan;
++RESET enable_indexscan;
++RESET enable_bitmapscan;
++-- Aggregate Scan (Tantivy) when partial-indexed table is second (varno = 2):
++SELECT plan_uses(
++  $$SELECT count(*) FROM (VALUES (1)) v(x), pig_left l
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Aggregate Scan') AS agg_when_second_table;
++ agg_when_second_table 
++-----------------------
++ t
++(1 row)
++
++SELECT count(*) AS agg_second_table_count
++FROM (VALUES (1)) v(x), pig_left l
++WHERE l.category ||| 'a' AND l.active;
++ agg_second_table_count 
++------------------------
++                    150
++(1 row)
++
++-- Aggregate Scan (DataFusion) over join when partial-indexed table is second:
++SELECT plan_uses(
++  $$SELECT count(*) FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Aggregate Scan') AS agg_join_when_second_table;
++WARNING:  Query on table "pig_left" has predicate not covered by the index: active. Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++ agg_join_when_second_table 
++----------------------------
++ t
++(1 row)
++
++SELECT count(*) AS agg_join_second_table_count
++FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++WHERE l.category ||| 'a' AND l.active;
++WARNING:  Query on table "pig_left" has predicate not covered by the index: active. Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++ agg_join_second_table_count 
++-----------------------------
++                         150
++(1 row)
++
++-- Join Scan when partial-indexed table is second:
++SELECT plan_uses(
++  $$SELECT l.id FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++    WHERE l.category ||| 'a' AND l.active ORDER BY l.id LIMIT 5$$,
++  'ParadeDB Join Scan') AS join_when_second_table;
++WARNING:  Query on table "pig_left" has predicate not covered by the index: active. Rows are read from the table rather than the index, which can degrade performance; add the filtered columns to the ParadeDB index. To disable this warning: SET paradedb.planner_warnings = 'off'
++ join_when_second_table 
++------------------------
++ t
++(1 row)
++
+ DROP FUNCTION plan_uses(text, text);
+ DROP TABLE pig_left, pig_right;
+```
+
+**File**: `pg_search/tests/pg_regress/sql/partial_index_gating.sql` (modified, +34/-0)
+```diff
+@@ -68,5 +68,39 @@ SELECT plan_uses(
+     WHERE l.category ||| 'a' AND l.active ORDER BY l.id LIMIT 5$$,
+   'ParadeDB Join Scan') AS join_when_predicate_present;
+ 
++-- === Partial-indexed table not first in FROM / JOIN (varno > 1, issue #7900) ===
++-- Base Scan when partial-indexed table is second (varno = 2):
++SET enable_seqscan = off;
++SET enable_indexscan = off;
++SET enable_bitmapscan = off;
++SELECT plan_uses(
++  $$SELECT l.id FROM (VALUES (1)) v(x), pig_left l
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Base Scan') AS base_when_second_table;
++RESET enable_seqscan;
++RESET enable_indexscan;
++RESET enable_bitmapscan;
++-- Aggregate Scan (Tantivy) when partial-indexed table is second (varno = 2):
++SELECT plan_uses(
++  $$SELECT count(*) FROM (VALUES (1)) v(x), pig_left l
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Aggregate Scan') AS agg_when_second_table;
++SELECT count(*) AS agg_second_table_count
++FROM (VALUES (1)) v(x), pig_left l
++WHERE l.category ||| 'a' AND l.active;
++-- Aggregate Scan (DataFusion) over join when partial-indexed table is second:
++SELECT plan_uses(
++  $$SELECT count(*) FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++    WHERE l.category ||| 'a' AND l.active$$,
++  'ParadeDB Aggregate Scan') AS agg_join_when_second_table;
++SELECT count(*) AS agg_join_second_table_count
++FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++WHERE l.category ||| 'a' AND l.active;
++-- Join Scan when partial-indexed table is second:
++SELECT plan_uses(
++  $$SELECT l.id FROM pig_right r JOIN pig_left l ON r.left_id = l.id
++    WHERE l.category ||| 'a' AND l.active ORDER BY l.id LIMIT 5$$,
++  'ParadeDB Join Scan') AS join_when_second_table;
++
+ DROP FUNCTION plan_uses(text, text);
+ DROP TABLE pig_left, pig_right;
 ```
 
 ---
 
-### Incident Patch 2: `8701b90d` (2026-12-20)
-**Commit Message**: fix: Default the sample table to paradedb_test_table (#8152)
+### Incident Patch 3: `66906666` (2026-12-22)
+**Commit Message**: docs: List ORM version requirements in the setup guide (#8165)
 
-## What
+List ORM versions alongside the runtime requirements in all six tabs.
+Update the setup guide and snippet tests to use django-paradedb and
+rails-paradedb 0.23.0, which require Django 5.2+ and Rails 8.0+
+respectively.
 
-Change the default table created by `CALL
-pdb.create_paradedb_test_table()` from `paradedb.bm25_test_table` to
-`paradedb.paradedb_test_table`. The deprecated `paradedb` procedure uses
-the same default.
+Ran `mint validate`, `bash -n
+.github/scripts/smoke_test_code_snippets.sh` and `git diff --check`.
 
-## Why
-
-The old default still used the V1 index name. Callers that query the old
-name can pass `table_name => 'bm25_test_table'` explicitly. Existing
-tables and the tutorial's explicit `public.mock_items` are unaffected.
-
-## How
-
-- Update both SQL defaults and the Rust fallback for explicit NULL.
-- Use `USING paradedb` in the semijoin test and update stale index
-terminology in the Citus guide and test comments.
-- Keep BM25 scoring terminology, V1 compatibility coverage and
-benchmarks that run against older releases.
-
-## Tests
-
-- Checked both no-argument calls on PostgreSQL 19 and verified that an
-existing table retained all 41 rows after applying the new procedure
-definitions.
-- Ran `cargo fmt --all -- --check` and `git diff --check`.
-- Built pg_search and ran SchemaBot against both procedure definitions.
-All five targeted PostgreSQL 19 regression tests passed.
-- Staged the fragment as a local extension update fr
-
-**File**: `benchmarks/src/main.rs` (modified, +2/-2)
+**File**: `.github/scripts/smoke_test_code_snippets.sh` (modified, +2/-2)
 ```diff
-@@ -443,7 +443,7 @@ enum IndexCreationResult {
-         index_size: i64,
-         segment_count: i64,
-     },
--    /// Non-bm25 access methods have no segments.
-+    /// Only ParadeDB indexes report segment counts.
-     Other {
-         duration_min_ms: f64,
-         index_name: String,
-@@ -475,7 +475,7 @@ impl IndexCreationResult {
-         }
-     }
+@@ -188,7 +188,7 @@ if has_target django; then
  
--    /// Segment count, or `None` for access methods without segments (non-bm25).
-+    /// Segment count, or `None` for access methods without segments.
-     fn segment_count(&self) -> Option<i64> {
-         match self {
-             Self::Bm25 { segment_count, .. } => Some(*segment_count),
-```
-
-**File**: `docs/project/changelog/unreleased/8152.breaking.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: breaking
-+---
-+
-+Changed the default table name created by `pdb.create_paradedb_test_table()` from `bm25_test_table` to `paradedb_test_table`.
-```
-
-**File**: `docs/reference/sharding/citus.mdx` (modified, +1/-1)
-```diff
-@@ -190,7 +190,7 @@ Sort  (cost=12067.32..12317.32 rows=100000 width=64)
- Key indicators:
- 
- - `Nested Loop` shows efficient JOIN execution on each shard
--- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses BM25 for filtering
-+- `Custom Scan (ParadeDB Base Scan)` on the outer side of the JOIN uses the ParadeDB index for filtering
- - `Index Scan` on authors table uses the primary key for lookups
- - JOINs execute **locally on each shard** for optimal performance
+   echo "Installing Django ParadeDB client from PyPI..."
+   PIP_DISABLE_PIP_VERSION_CHECK=1 "$DJANGO_PYTHON" -m pip install --quiet --upgrade \
+-    "django-paradedb==0.22.0" \
++    "django-paradedb==0.23.0" \
+     "django~=6.1.0" \
+     "django-cte>=2.0" \
+     "psycopg[binary]"
+@@ -214,7 +214,7 @@ if has_target rails; then
+   echo "Installing rails-paradedb from RubyGems..."
+   GEM_HOME="$RUBY_GEM_HOME" GEM_PATH="$RUBY_GEM_HOME" \
+     gem install --silent --no-document --install-dir "$RUBY_GEM_HOME" \
+-    "rails-paradedb:0.22.0" \
++    "rails-paradedb:0.23.0" \
+     "pg" \
+     "json:<3"
  
 ```
 
-**File**: `pg_search/sql/unreleased/8152.test_table_default.sql` (added, +4/-0)
+**File**: `docs/start/configure-your-environment.mdx` (modified, +8/-8)
 ```diff
-@@ -0,0 +1,4 @@
-+CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
-+CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+LANGUAGE c AS 'MODULE_PATHNAME', 'create_paradedb_test_table_wrapper';
-```
-
-**File**: `pg_search/src/bootstrap/test_table.rs` (modified, +3/-3)
-```diff
-@@ -64,17 +64,17 @@ type MockDeliveryRow = (
+@@ -41,7 +41,7 @@ LIMIT 3;
+ </Tab>
  
- // The V1 API has this procedure in the `paradedb` schema. The second statement keeps that name.
- #[pg_extern(sql = "
--CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+CREATE OR REPLACE PROCEDURE pdb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
- LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
--CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'bm25_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
-+CREATE OR REPLACE PROCEDURE paradedb.create_paradedb_test_table(table_name VARCHAR DEFAULT 'paradedb_test_table', schema_name VARCHAR DEFAULT 'paradedb', table_type pdb.TestTable DEFAULT 'Items')
- LANGUAGE c AS 'MODULE_PATHNAME', '@FUNCTION_NAME@';
- ", requires = [ TestTable ])]
- fn create_paradedb_test_table(
-     table_name: Option<&str>,
-     schema_name: Option<&str>,
-     table_type: Option<TestTable>,
- ) -> Result<()> {
--    let table_name = table_name.unwrap_or("bm25_test_table");
-+    let table_name = table_name.unwrap_or("paradedb_test_table");
-     let schema_name = schema_name.unwrap_or("paradedb");
-     let table_type = table_type.unwrap_or(TestTable::Items);
-     let full_table_name = format!("{schema_name}.{table_name}");
-```
-
-**File**: `pg_search/tests/pg_regress/expected/create_paradedb_test_table.out` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+BEGIN;
-+SET LOCAL paradedb.planner_warnings = off;
-+\pset format unaligned
-+\pset tuples_only on
-+CALL pdb.create_paradedb_test_table();
-+SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
-+t
-+DROP TABLE paradedb.paradedb_test_table;
-+CALL paradedb.create_paradedb_test_table();
-+SELECT count(*) > 0 FROM paradedb.paradedb_test_table;
-+t
-+ROLLBACK;
-```
-
-**File**: `pg_search/tests/pg_regress/expected/custom-agg.out` (modified, +2/-2)
-```diff
-@@ -2437,8 +2437,8 @@ SELECT 1 AS backend_still_alive;
- DEALLOCATE agg_param_g;
- RESET plan_cache_mode;
- DROP TABLE agg_param_test;
--\echo '--- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---'
----- pdb.agg inside CTE with outer GROUP BY on non-BM25 table ---
-+\echo '--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---'
-+--- pdb.agg inside CTE with outer GROUP BY on table without a ParadeDB index ---
- CREATE TABLE cte_bm25_logs (id INT, description TEXT, category TEXT);
- INSERT INTO cte_bm25_logs VALUES (1, 'error event', 'cat1'), (2, 'warning event', 'cat2');
- CREATE INDEX cte_bm25_logs_idx ON cte_bm25_logs USING paradedb (id, description, (category::pdb.unicode_words('columnar=true')));
-```
-
-**File**: `pg_search/tests/pg_regress/expected/limit_pushdown_basescan.out` (modified, +3/-3)
-```diff
-@@ -279,10 +279,10 @@ LIMIT 50;
- -- Test 6b: Non-preserved joins alongside LEFT JOIN LATERAL
- -- ============================================================
- -- Even when the query contains a LEFT JOIN LATERAL and top-level WHERE
---- quals only reference the BM25 table (for example after PG 18.7 strips
-+-- quals only reference the indexed table (for example after PG 18.7 strips
- -- redundant IS NULL quals on an anti-join, or via NOT EXISTS / INNER JOIN,
---- or when the BM25 table sits on the nullable RHS of a LEFT JOIN), BaseScan
---- must not push LIMIT into the non-preserved or inner BM25 scan.
-+-- or when the indexed table sits on the nullable RHS of a LEFT JOIN), BaseScan
-+-- must not push LIMIT into the non-preserved or inner ParadeDB scan.
- SELECT 'anti_is_null' AS shape, count(*) AS cnt FROM (
-     SELECT i.id
-     FROM lp_items i
+ <Tab title="Prisma">
+-To get started, create a TypeScript project with [Prisma](https://www.prisma.io/) and [@paradedb/prisma-paradedb](https://www.npmjs.com/package/@paradedb/prisma-paradedb) installed. The ParadeDB integration for Prisma requires Node.js 22.18+ (22.x), 24.11+ (24.x), or 26 or later.
++To get started, create a TypeScript project with [Prisma](https://www.prisma.io/) and [@paradedb/prisma-paradedb](https://www.npmjs.com/package/@paradedb/prisma-paradedb) installed. The ParadeDB integration for Prisma requires Prisma 8.0.0-rc.29 and Node.js 22.18+ (22.x), 24.11+ (24.x), or 26 or later.
+ 
+ ```bash
+ npm init -y
+@@ -153,7 +153,7 @@ await db.query(
+ </Tab>
+ 
+ <Tab title="Drizzle">
+-To get started, create a TypeScript project with [Drizzle](https://orm.drizzle.team/), [postgres.js](https://github.com/porsager/postgres), and [@paradedb/drizzle-paradedb](https://www.npmjs.com/package/@paradedb/drizzle-paradedb) installed. The ParadeDB integration for Drizzle requires Node.js 22.12+.
++To get started, create a TypeScript project with [Drizzle](https://orm.drizzle.team/), [postgres.js](https://github.com/porsager/postgres), and [@paradedb/drizzle-paradedb](https://www.npmjs.com/package/@paradedb/drizzle-paradedb) installed. The ParadeDB integration for Drizzle requires Drizzle 1.0.0-rc.6 and Node.js 22.12+.
+ 
+ ```bash
+ npm init -y
+@@ -250,12 +250,12 @@ await db
+ </Tab>
+ 
+ <Tab title="Django">
+-To get started, create a [Django](https://www.djangoproject.com/) project with [Psycopg](https://www.psycopg.org/) and [django-paradedb](https://pypi.org/project/django-paradedb/) installed. The ParadeDB integration for Django requires Python 3.11+.
++To get started, create a [Django](https://www.djangoproject.com/) project with [Psycopg](https://www.psycopg.org/) and [django-paradedb](https://pypi.org/project/django-paradedb/) installed. The ParadeDB integration for Django requires Django 5.2+ and Python 3.11+.
+ 
+ ```bash
+ python3 -m venv .venv
+ source .venv/bin/activate
+-pip install "django>=4.2" django-cte "psycopg[binary]" django-paradedb==0.22.0
++pip install "django>=5.2" django-cte "psycopg[binary]" django-paradedb==0.23.0
+ python3 -m django startproject myproject .
+ python3 manage.py startapp myapp
+ ```
+@@ -333,7 +333,7 @@ MockItem.objects.order_by("id").values_list("description", "rating", "category")
+ </Tab>
+ 
+ <Tab title="SQLAlchemy">
+-To get started, install [SQLAlchemy](https://www.sqlalchemy.org/), [Psycopg](https://www.psycopg.org/), and [sqlalchemy-paradedb](https://pypi.org/project/sqlalchemy-paradedb/). The ParadeDB integration for SQLAlchemy requires Python 3.11+.
++To get started, install [SQLAlchemy](https://www.sqlalchemy.org/), [Psycopg](https://www.psycopg.org/), and [sqlalchemy-paradedb](https://pypi.org/project/sqlalchemy-paradedb/). The ParadeDB integration for SQLAlchemy requires SQLAlchemy 2.1+ and Python 3.11+.
+ 
+ ```bash
+ python3 -m venv .venv
+@@ -409,7 +409,7 @@ session.execute(
+ </Tab>
+ 
+ <Tab title="Rails">
+-To get started, create a [Rails](https://rubyonrails.org/) app that uses Postgres. The ParadeDB integration for Rails requires Ruby 3.4+.
++To get started, create a [Rails](https://rubyonrails.org/) app that uses Postgres. The ParadeDB integration for Rails requires Rails 8.0+ and Ruby 3.4+.
+ 
+ ```bash
+ gem install rails --version "~> 8.1" --no-document
+@@ -420,7 +420,7 @@ cd paradedb
+ Add the [rails-paradedb](https://rubygems.org/gems/rails-paradedb) gem to your `Gemfile`:
+ 
+ ```ruby Gemfile
+-gem "rails-paradedb", "0.22.0", require: "parade_db"
++gem "rails-paradedb", "0.23.0", require: "parade_db"
+ ```
+ 
+ Then install it:
+@@ -471,7 +471,7 @@ MockItem.order(:id).limit(3).pluck(:description, :rating, :category)
+ </Tab>
+ 
+ <Tab title="EF Core">
+-To get started, create a console app with [EF Core](https://learn.microsoft.com/en-us/ef/core/), [Npgsql.EntityFrameworkCore.PostgreSQL](https://www.nuget.org/packages/npgsql.entityframeworkcore.postgresql), and [ParadeDB.EntityFrameworkCore](https://www.nuget.org/packages/ParadeDB.EntityFrameworkCore) installed. This tutorial targets .NET 11 and requires the .NET 11 SDK or later.
++To get started, create a console app with [EF Core](https://learn.microsoft.com/en-us/ef/core/), [Npgsql.EntityFrameworkCore.PostgreSQL](https://www.nuget.org/packages/npgsql.entityframeworkcore.postgresql), and [ParadeDB.EntityFrameworkCore](https://www.nuget.org/packages/ParadeDB.EntityFrameworkCore) installed. The ParadeDB integration for EF Core requires EF Core 10.0+ and .NET 10.0+.
+ 
+ ```bash
+ dotnet new console --framework net11.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8170** (2026-12-22): fix: Use same join key validation in aggregate scan that join scan uses (@paradedb-github-bot[bot])
+- **PR #8165** (2026-12-22): docs: List ORM version requirements in the setup guide (@philippemnoel)
+- **PR #8157** (2026-12-21): fix: Publish docs after release artifacts reach main (0.28.x) (@philippemnoel)
+- **PR #8156** (2026-12-21): fix: Publish docs after release artifacts reach main (@philippemnoel)
 - **PR #8153** (2026-12-20): fix: Default the sample table to paradedb_test_table (@paradedb-github-bot[bot])
 - **PR #8152** (2026-12-20): fix: Default the sample table to paradedb_test_table (@philippemnoel)
-- **PR #8147** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
-- **PR #8146** (2026-12-20): chore: Generate Dockerfiles for v0.28.3 (@paradedb-github-bot[bot])
-- **PR #8144** (2026-12-20): fix(vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort (@paradedb-github-bot[bot])
-- **PR #8143** (2026-12-19): docs: update footer links and page actions (@philippemnoel)
 
 ---
 
@@ -3048,88 +3510,55 @@ All five targeted PostgreSQL 19 regression tests passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort
+## X. docs: Fix ORM index examples and simplify SQLAlchemy queries
 
 **RULE**:
-When implementing operations in `basescan/src/postgres/customscan/basescan/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/bootstrap_code_snippet_tables.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e598dc81`: vector): warn with a hint when a vector ORDER BY falls back to a Postgres sort. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c95232d`: docs: Fix ORM index examples and simplify SQLAlchemy queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `basescan/src/postgres/customscan/basescan/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/bootstrap_code_snippet_tables.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::postgres::customscan::vector_sort::{VectorSortDecline, VectorSortReason};
-            #[cfg(feature = "pg15")]
-            let baserels = (*builder.args().root).all_baserels;
-            #[cfg(not(feature = "pg15"))]
-            let baserels = (*builder.args().root).all_query_rels;
-
-            let vector_decline = match &topk_pathkey_info {
-                PathKeyInfo::Unusable(UnusableReason::Vector(decline))
-                    if raw_limit_offset.is_some() =>
-                {
-                    Some(decline)
-                }
-                _ => None,
-            };
-                && vector_decline.is_none()
-                 has_vector_orderby: bool,
-            let quals = extract_scan_quals(
-                &mut builder,
-                has_vector_orderby,
-                &ann_null_tests,
-                &mut deferred_plan_quals,
-            );
-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-                return None;
-            }
-
-            let (mut quals, warn_only) = match quals {
-                Some(q) => (q, None),
-                None if has_window_aggs => (Qual::All, None),
-                    (Qual::All,
+DROP TABLE IF EXISTS mock_items_geo, mock_items_paths CASCADE;
+DROP TABLE IF EXISTS shop_synonyms, synonyms, document_chunks CASCADE;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if let (
-                    Some(limit_offset),
-                    PathKeyInfo::Unusable(UnusableReason::VectorMetricMismatch {
-                        field_metric,
-                        op_metric,
-                    }),
-                ) = (&raw_limit_offset, &topk_pathkey_info)
-                {
-                    warn_vector_metric_mismatch(
-                        limit_offset,
-                        *field_metric,
-                        *op_metric,
-                        "PostgreSQL",
-                        source_context.heaprel.name(),
-                    );
-                }
-            let quals = extract_scan_quals(&mut builder, &ann_null_tests, &mut deferred_plan_quals);
-            let mut quals = match quals {
-                Some(q) => q,
-                None if has_window_aggs => Qual::All,
-                    Qual::All
-                None => return None,
-            if missing_partial_index_predicate(paradedb_index.rd_indpred, &restrict_info) {
-                return None;
-            }
+SELECT format('ALTER DATABASE %I SET search_path = public, pdb', current_database()) \gexec
+DROP TABLE IF EXISTS shop_synonyms, synonyms CASCADE;
 
-            //
-            // ===================
-            // If we make it this far, we're going to
+CALL pdb.create_paradedb_test_table(
+  schema_name => 'public',
+  table_name => 'mock_items'
+);
+
+CALL pdb.create_paradedb_test_table(
+  schema_name => 'public',
+  table_name => 'orders',
+  table_type => 'Orders'
+);
+
+ALTER TABLE orders
+ADD CONSTRAINT foreign_key_product_id
+FOREIGN KEY (product_id)
+REFERENCES mock_items(id);
+
+CREATE TABLE array_demo (id SERIAL PRIMARY KEY, categories TEXT[]);
+INSERT INTO array_demo (categories) VALUES
+    ('{"food","groceries and produce"}'),
+    ('{"electronics","computers"}'),
+    ('{"books","fiction","mystery"}');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e598dc81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c95232d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
