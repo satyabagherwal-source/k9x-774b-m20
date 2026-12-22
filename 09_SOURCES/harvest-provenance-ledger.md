@@ -20994,3 +20994,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-22T07:21:45.041Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `b9439cf1` | Multi-dimensional audit evidence | 2026-12-22T07:21:54.834Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `201fe206` | Multi-dimensional audit evidence | 2026-12-22T07:22:00.249Z |
+| `learn-huggingface-facebookai-roberta-base` | `https://huggingface.co/FacebookAI/roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-22T07:35:12.394Z |
+| `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-22T07:35:15.028Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `c6d9b59a` | Multi-dimensional audit evidence | 2026-12-22T07:35:22.124Z |
+| `learn-dom-d-37496605` | `project://hf-facebookai-roberta-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md` | 2026-12-22T07:36:02.894Z |

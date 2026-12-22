@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-GISZ",
-    "timestamp": "2026-12-19T19:06:52.595Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "5477988faa25fb98976a1b497d0d8f50dbd279e9f10c8f2557b7c954a999db90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-GKFX",
-    "timestamp": "2026-12-19T19:06:54.717Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "470b618a80178422909e83c8f7b63f4eab8087915c6d9d1e5262c863cbd2683e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-X5FI",
-    "timestamp": "2026-12-19T19:19:48.414Z",
-    "repository": "Qwen/Qwen3-8B",
-    "learningId": "learn-huggingface-qwen-qwen3-8b",
-    "contentHash": "e8a960c7da2d748d87872034aed10b13bb9bdd1022ac23c9bdad25b61a9a4247",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-XBMY",
     "timestamp": "2026-12-19T19:19:56.458Z",
     "repository": "erkamyaman/unslop-anything",
@@ -7490,6 +7445,51 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-2L18",
+    "timestamp": "2026-12-22T07:35:12.380Z",
+    "repository": "FacebookAI/roberta-base",
+    "learningId": "learn-huggingface-facebookai-roberta-base",
+    "contentHash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-2N2E",
+    "timestamp": "2026-12-22T07:35:15.014Z",
+    "repository": "HuggingFaceBio/Carbon-X",
+    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
+    "contentHash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-2SJR",
+    "timestamp": "2026-12-22T07:35:22.119Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

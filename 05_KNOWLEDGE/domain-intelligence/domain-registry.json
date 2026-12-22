@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T07:22:10.703Z",
-  "total_records": 4604,
+  "last_updated": "2026-12-22T07:36:06.783Z",
+  "total_records": 4607,
   "domains": {
     "A": {
       "total": 57,
@@ -139,7 +139,7 @@
       ]
     },
     "D": {
-      "total": 1485,
+      "total": 1488,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1625,7 +1625,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core",
         "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants",
         "DOM-D-CE4E3B51",
-        "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co"
+        "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co",
+        "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants",
+        "DOM-D-37496605",
+        "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari"
       ]
     },
     "E": {
@@ -26489,8 +26492,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "6aa51ff0fc3b76f6de3ea9c8b2926a23eb0348933c0631d45d76fc85091eba3e",
-      "created_at": "2026-12-18T21:32:26.817Z"
+      "content_hash": "a065d29d11e5c9fb6d0d906ef038ed1d9f2cddb71cea58c1a883c905658fefba",
+      "created_at": "2026-12-22T07:35:23.008Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -26507,8 +26510,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "4bee211a15f6d514f66cc71db5e30376235f8ca5a5324fa0ba92da48f47197db",
-      "created_at": "2026-12-18T21:32:31.470Z"
+      "content_hash": "f50e9bfc92ac504bb7e90b522a9bc9800ec7ee33c9e03c4d81164fdf62ecde06",
+      "created_at": "2026-12-22T07:36:06.783Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -30959,8 +30962,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-research-knowledge-intelligence-huggingfacebio-carbon.md",
       "repository": "HuggingFaceBio/Carbon-X",
-      "content_hash": "7641da282546986e76bd83f84bbf7b3839c7725a2a6e93c91033951059870aff",
-      "created_at": "2026-12-08T07:12:29.393Z"
+      "content_hash": "ae063dc0077b3e0135469bbe85c849c70bcf9dcad3ac34f17b23d1b054177378",
+      "created_at": "2026-12-22T07:35:15.512Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -30986,8 +30989,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-learnings-research-knowledge-intelligence-hf-huggingf.md",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
-      "content_hash": "95af95a0d749d5bbd4d83cdc4e05025b297c29ba30b06f666587c1112f52a66b",
-      "created_at": "2026-12-08T07:12:41.233Z"
+      "content_hash": "3affa0ffc39efd8b177fc3e67331f9f1fb3667a2f219cd03a7f04844d557a423",
+      "created_at": "2026-12-22T07:36:04.904Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva",
@@ -83196,6 +83199,66 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T06:10:56.600Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: FacebookAI/roberta-base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-research-knowledge-intelligence-facebookai-roberta-ba.md",
+      "repository": "FacebookAI/roberta-base",
+      "content_hash": "ddefbe95401ac9b47b55dcee9b342fe4ffdbdf14d2fb1d2d7d4226dfd62614e8",
+      "created_at": "2026-12-22T07:35:12.861Z"
+    },
+    "DOM-D-37496605": {
+      "record_id": "DOM-D-37496605",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): FacebookAI/roberta-base",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/FacebookAI/roberta-base](https://huggingface.co/FacebookAI/roberta-base))  \n> **Source Version**: `hf-facebooka`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "7cb5167e71116125f815d1541a4648b24ad6db6e9d14e8daf7ac1863d897d82b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-facebookai-roberta-base/hf-facebookai-roberta-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T07:35:27.087Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-facebookai-roberta-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-facebookai-roberta-base"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T07:36:02.802Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-facebookai-roberta-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-learnings-research-knowledge-intelligence-hf-facebook.md",
+      "repository": "hf-facebookai-roberta-base-learnings",
+      "content_hash": "e9a778a80e14a76e942eaccea2ed301fd6283e2d16dcabc5326961d4d9a03905",
+      "created_at": "2026-12-22T07:36:03.751Z"
     }
   }
 }

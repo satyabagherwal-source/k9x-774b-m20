@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
   "source_version": "hf-huggingfacebio-carbon-x",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T07:12:29.392Z",
+  "timestamp": "2026-12-22T07:35:15.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [HuggingFaceBio/Carbon-X](https://huggingface.co/HuggingFaceBio/Carbon-X) (Revision: `hf-hugging`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T07:12:29.392Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T07:35:15.511Z`  
 > **Learning ID**: `learn-huggingface-huggingfacebio-carbon-x`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/HuggingFaceBio/Carbon-X](https://huggingface.co/HuggingFaceBio/Carbon-X))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T07:12:28.215Z  
+> **Harvest Timestamp**: 2026-12-22T07:35:13.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2359 downloads | 294 likes
+- **Stars / Engagement**: 1988 downloads | 295 likes
 
 ---
 

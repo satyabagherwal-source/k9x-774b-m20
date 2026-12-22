@@ -24715,5 +24715,17 @@
     "downloads": 1468,
     "qualityScore": 4608,
     "discoveredAt": "2026-12-21T23:28:28.812Z"
+  },
+  {
+    "name": "FacebookAI/roberta-base",
+    "fullName": "FacebookAI/roberta-base",
+    "url": "https://huggingface.co/FacebookAI/roberta-base",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: FacebookAI/roberta-base (622 likes, 10596077 downloads)",
+    "likes": 622,
+    "downloads": 10596077,
+    "qualityScore": 8220,
+    "discoveredAt": "2026-12-22T07:32:57.633Z"
   }
 ]

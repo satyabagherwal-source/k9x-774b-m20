@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T07:22:09.575Z",
+  "updated_at": "2026-12-22T07:36:03.021Z",
   "stats": {
-    "total_discovered": 21633,
-    "approved_pending_harvest": 20568,
+    "total_discovered": 21634,
+    "approved_pending_harvest": 20569,
     "harvested_count": 0,
     "rejected_count": 1065,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20513,
+      "COMMUNITY_AND_EXPERT": 20514,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -468502,6 +468502,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
         "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-17B5890BE873": {
+      "id": "SRC-17B5890BE873",
+      "url": "https://huggingface.co/FacebookAI/roberta-base",
+      "title": "https://huggingface.co/FacebookAI/roberta-base",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T07:36:03.020Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
+        "fileName": "hf-facebookai-roberta-base-learnings.md"
       }
     }
   }

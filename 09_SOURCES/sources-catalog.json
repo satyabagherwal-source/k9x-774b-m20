@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "fc1cb6fb",
+    "sourceVersion": "c6d9b59a",
     "license": "MIT",
-    "contentHash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
-    "lastHarvestedAt": "2026-12-18T21:32:26.172Z",
+    "contentHash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
+    "lastHarvestedAt": "2026-12-22T07:35:22.124Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {
@@ -10665,8 +10665,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceVersion": "hf-huggingfacebio-carbon-x",
     "license": "Open-Source",
-    "contentHash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
-    "lastHarvestedAt": "2026-12-16T12:04:17.350Z",
+    "contentHash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
+    "lastHarvestedAt": "2026-12-22T07:35:15.028Z",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x"
   },
   "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {
@@ -15278,5 +15278,15 @@
     "contentHash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
     "lastHarvestedAt": "2026-12-21T23:30:44.008Z",
     "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b"
+  },
+  "hf-facebookai-roberta-base": {
+    "repository": "FacebookAI/roberta-base",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/FacebookAI/roberta-base",
+    "sourceVersion": "hf-facebookai-roberta-base",
+    "license": "Open-Source",
+    "contentHash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
+    "lastHarvestedAt": "2026-12-22T07:35:12.394Z",
+    "learningId": "learn-huggingface-facebookai-roberta-base"
   }
 }

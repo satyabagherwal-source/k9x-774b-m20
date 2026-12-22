@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T07:22:11.178Z",
-  "total_verified_learnings": 9382,
+  "last_updated": "2026-12-22T07:36:07.719Z",
+  "total_verified_learnings": 9383,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39532,
+  "total_items": 39540,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -277902,8 +277902,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "fc1cb6fb",
-      "content_hash": "290976a15716b00cffa4c276c9f7d1a6cee88edad8fc720ac23b89d77f72d3d2",
+      "source_version": "c6d9b59a",
+      "content_hash": "ae232e11bd8430a6019e768162a3087d096cf1bd0033fdec1ad65fe1da4c20c2",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -277956,6 +277956,11 @@
           "number": 14847,
           "title": "test(ios): render every step of a flow page slide and check for gaps or seams (R",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15409,
+          "title": "move the CustomerInfo cache check off the main thread when the app resigns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277963,7 +277968,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T21:32:25.701Z",
+      "verified_at": "2026-12-22T07:35:21.646Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278005,10 +278010,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "fc1cb6fb",
-      "content_hash": "6aa51ff0fc3b76f6de3ea9c8b2926a23eb0348933c0631d45d76fc85091eba3e",
+      "source_version": "c6d9b59a",
+      "content_hash": "a065d29d11e5c9fb6d0d906ef038ed1d9f2cddb71cea58c1a883c905658fefba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T21:32:26.817Z"
+      "persisted_at": "2026-12-22T07:35:23.008Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -278017,10 +278022,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "fc1cb6fb",
-      "content_hash": "3d7c0d91d7d995822cf811472b5e1827a561d8943887cb10ddbcd25a3fec6d28",
+      "source_version": "c6d9b59a",
+      "content_hash": "41fd472d843bcb70dc0af70795fd757adda74660e1e36ac8d87f64629910a1e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T21:32:27.087Z"
+      "persisted_at": "2026-12-22T07:35:23.970Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -278133,9 +278138,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bee211a15f6d514f66cc71db5e30376235f8ca5a5324fa0ba92da48f47197db",
+      "content_hash": "f50e9bfc92ac504bb7e90b522a9bc9800ec7ee33c9e03c4d81164fdf62ecde06",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T21:32:31.470Z"
+      "persisted_at": "2026-12-22T07:36:06.783Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -278145,9 +278150,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "b43c3aeedcbbc6f34382e6aaea8f55672de3740e6de342589c05324abe4a4f1b",
+      "content_hash": "47037d434e20e5b12c7b3d903942e5a0061d9e989597a6d591fd4353783f786f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T21:32:31.708Z"
+      "persisted_at": "2026-12-22T07:36:07.719Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -301606,7 +301611,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "632f562b7a56e7f329243e04db53aff2ec87ad2ef5c57f14cc140f497946b9e3",
+      "content_hash": "600913e2c6fb71ef3dd65e347d66d27aaaef58cc538e7c75fd6048cbfa2c9f83",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "promoted_rules": [
@@ -301631,7 +301636,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:04:16.886Z",
+      "verified_at": "2026-12-22T07:35:14.493Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301648,9 +301653,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "repository": "HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "7641da282546986e76bd83f84bbf7b3839c7725a2a6e93c91033951059870aff",
+      "content_hash": "ae063dc0077b3e0135469bbe85c849c70bcf9dcad3ac34f17b23d1b054177378",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:12:29.393Z"
+      "persisted_at": "2026-12-22T07:35:15.512Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -301684,9 +301689,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "95af95a0d749d5bbd4d83cdc4e05025b297c29ba30b06f666587c1112f52a66b",
+      "content_hash": "3affa0ffc39efd8b177fc3e67331f9f1fb3667a2f219cd03a7f04844d557a423",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T07:12:41.233Z"
+      "persisted_at": "2026-12-22T07:36:04.904Z"
     },
     "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0": {
       "item_id": "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0",
@@ -555620,6 +555625,119 @@
       "content_hash": "c0d1d10ec040b16edd81d0e983378ee25d61f0199b6eebd59dbb27efdc37ea48",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T07:22:10.195Z"
+    },
+    "learn-huggingface-facebookai-roberta-base": {
+      "learning_id": "learn-huggingface-facebookai-roberta-base",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "FacebookAI/roberta-base",
+      "repository": "FacebookAI/roberta-base",
+      "slug": "hf-facebookai-roberta-base",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/FacebookAI/roberta-base",
+      "source_version": "hf-facebookai-roberta-base",
+      "content_hash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
+      "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-22T07:35:11.850Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-research-knowledge-intelligence-facebookai-roberta-ba.md",
+      "title": "Research & Knowledge Intelligence: FacebookAI/roberta-base Core Invariants",
+      "repository": "FacebookAI/roberta-base",
+      "source_version": "hf-facebookai-roberta-base",
+      "content_hash": "ddefbe95401ac9b47b55dcee9b342fe4ffdbdf14d2fb1d2d7d4226dfd62614e8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T07:35:12.861Z"
+    },
+    "rule-15409": {
+      "learning_id": "rule-15409",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15409,
+      "title": "move the CustomerInfo cache check off the main thread when the app resigns",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "c6d9b59a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T07:35:21.646Z"
+    },
+    "candidate_directive-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns": {
+      "item_id": "candidate_directive-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2SWE-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns.md",
+      "title": "move the CustomerInfo cache check off the main thread when the app resigns",
+      "repository": "RevenueCat/purchases-ios",
+      "source_version": "c6d9b59a",
+      "content_hash": "6dc606202bdd0d3d2f1edf4bf1ddccba5ad4f955da01eb9804ba93d39b4e626a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T07:35:22.576Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-revenuecat-purchases-ios": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-revenuecat-purchases-ios",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-revenuecat-purchases-ios-adr-subsystem-boundary-modular-decoupling-in-revenuecat.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in RevenueCat/purchases-ios",
+      "repository": "RevenueCat/purchases-ios",
+      "source_version": "c6d9b59a",
+      "content_hash": "e55364bb575a43835cf9b10930831953e7f949dea3f2453a422ff3b04a885c47",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T07:35:23.468Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-learnings-research-knowledge-intelligence-hf-facebook.md",
+      "title": "Research & Knowledge Intelligence: hf-facebookai-roberta-base-learnings Core Invariants",
+      "repository": "hf-facebookai-roberta-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9a778a80e14a76e942eaccea2ed301fd6283e2d16dcabc5326961d4d9a03905",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T07:36:03.751Z"
+    },
+    "candidate_directive-ios-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns": {
+      "item_id": "candidate_directive-ios-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QLF-ios-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns.md",
+      "title": "ios): move the CustomerInfo cache check off the main thread when the app resigns",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c7b657bf9d976c0315665083d18b226759dc74acb1fd81c7085f0f51d08aaaf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T07:36:06.243Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-revenuecat-purchases-ios-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-revenuecat-purchases-ios-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-revenuecat-purchases-ios-learnings-adr-subsystem-boundary-modular-decoupling-in-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in revenuecat-purchases-ios-learnings",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "652f98fe2b6458b6f6304f44599a96ef4a50f2c13563cdf058ae61d926045890",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T07:36:07.273Z"
     }
   },
   "ai-builder-brain": {

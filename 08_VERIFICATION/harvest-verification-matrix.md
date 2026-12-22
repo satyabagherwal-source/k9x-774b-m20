@@ -20961,3 +20961,7 @@
 | `CYCLE-20261222-LA2Q` | `2026-12-22T07:21:45.026Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`8abf812c...`) |
 | `CYCLE-20261222-LHMZ` | `2026-12-22T07:21:54.827Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15407` | Yes (`5734a250...`) |
 | `CYCLE-20261222-LLTD` | `2026-12-22T07:22:00.241Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15408` | Yes (`81a18541...`) |
+| `CYCLE-20261222-2L18` | `2026-12-22T07:35:12.380Z` | `FacebookAI/roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md` | Yes (`6dd3082b...`) |
+| `CYCLE-20261222-2N2E` | `2026-12-22T07:35:15.014Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`600913e2...`) |
+| `CYCLE-20261222-2SJR` | `2026-12-22T07:35:22.119Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15409` | Yes (`ae232e11...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T07:36:02.894Z` | `hf-facebookai-roberta-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-37496605` [Domain D] | Yes (`7cb5167e...`) |
