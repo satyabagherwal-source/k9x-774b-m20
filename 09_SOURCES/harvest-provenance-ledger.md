@@ -20978,3 +20978,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-22T05:54:08.123Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `bfe4c247` | Multi-dimensional audit evidence | 2026-12-22T05:54:18.641Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `6cb4cb52` | Multi-dimensional audit evidence | 2026-12-22T05:54:22.862Z |
+| `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-22T06:09:10.396Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `41dddb2e` | Multi-dimensional audit evidence | 2026-12-22T06:09:22.525Z |
+| `learn-dom-d-ce4e3b51` | `project://hf-fishaudio-realtime1-mini-thinker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | 2026-12-22T06:10:06.906Z |
+| `learn-dom-k-e3284f75` | `project://envoyproxy-envoy` | `41dddb2e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | 2026-12-22T06:10:56.668Z |

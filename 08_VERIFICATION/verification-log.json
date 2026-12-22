@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-EPLM",
-    "timestamp": "2026-12-19T18:09:28.858Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-EVI2",
-    "timestamp": "2026-12-19T18:09:36.506Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-EYL4",
     "timestamp": "2026-12-19T18:09:40.504Z",
     "repository": "paradedb/paradedb",
@@ -7490,6 +7460,36 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-ZY0C",
+    "timestamp": "2026-12-22T06:09:10.380Z",
+    "repository": "fishaudio/realtime1-mini-thinker",
+    "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
+    "contentHash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-07DJ",
+    "timestamp": "2026-12-22T06:09:22.519Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

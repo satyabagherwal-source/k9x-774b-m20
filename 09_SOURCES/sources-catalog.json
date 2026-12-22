@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "b3144e3d",
+    "sourceVersion": "41dddb2e",
     "license": "Apache-2.0",
-    "contentHash": "805ee368ce67aa16087f98e2244dd0eba8008a99c233be45ae0e7aed57a79be9",
-    "lastHarvestedAt": "2026-12-21T02:37:53.149Z",
+    "contentHash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
+    "lastHarvestedAt": "2026-12-22T06:09:22.525Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -14945,8 +14945,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
     "sourceVersion": "hf-fishaudio-realtime1-mini-thinker",
     "license": "Open-Source",
-    "contentHash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
-    "lastHarvestedAt": "2026-12-16T09:51:02.302Z",
+    "contentHash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
+    "lastHarvestedAt": "2026-12-22T06:09:10.396Z",
     "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker"
   },
   "future-agi-omega": {

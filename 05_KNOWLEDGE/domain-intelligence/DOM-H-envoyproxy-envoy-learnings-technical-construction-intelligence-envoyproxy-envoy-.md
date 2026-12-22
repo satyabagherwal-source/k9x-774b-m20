@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T02:38:07.118Z",
+  "timestamp": "2026-12-22T06:10:57.611Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:07.118Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T06:10:57.611Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy-envoy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `b3144e3d`  
+> **Source Version**: `41dddb2e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:37:51.631Z  
+> **Timestamp**: 2026-12-22T06:09:20.348Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:37:51.626Z  
+> **Harvest Timestamp**: 2026-12-22T06:09:20.341Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29414 stars
+- **Stars / Engagement**: 29430 stars
 
 ---
 
@@ -1077,934 +1077,1194 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3144e3d` (2026-12-20)
-**Commit Message**: ext_proc: keep a request that the HTTP service client starts from a reply callback (#50104)
+### Incident Patch 1: `41dddb2e` (2026-12-22)
+**Commit Message**: test: fix Windows portability across extension unit and integration tests (#49625)
 
-Commit Message: ext_proc: keep a request that the HTTP service client
-starts from a reply callback
+Commit Message: test: fix Windows portability across extension unit and
+integration tests
+
+Fixes Windows build and runtime test failures across extension unit and
+integration tests:
+
+- Disambiguate C++20 `constexpr char[]` /
+`nlohmann::json::get<std::string>()` comparisons in
+`transcoder_integration_test.cc` and
+`mcp_json_rest_bridge_filter_test.cc`.
+- Use `TestEnvironment::setEnvVar` / `unsetEnvVar` in
+`alts_channel_pool_test.cc`.
+- Update Windows `MockOsSysCalls::recv` / `readv` expectations and clean
+up unused lambda capture in `http_inspector_test.cc`,
+`tls_inspector_test.cc`, and `tls_inspector_ja4_test.cc`.
+- Guard `InternalListenerResetIntegrationTest` under
+`ENVOY_PLATFORM_ENABLE_SEND_RST` and skip `UdpProxyUpstreamWriterTest`
+transparent socket tests when `!isTransparentSocketOptionsSupported()`.
+- Compare against `gai_strerror(...)` in
+`proxy_filter_integration_test.cc` and `getaddrinfo_test.cc`, and handle
+fragmented TCP writes/FIN in `ext_proc_integration_test.cc`.
+
 Additional Description:
-`ExtProcHttpClient` (used when `http_service` is configured) cleared
-`callbacks_` and `active_request_` in `onSuccess()` and `onError()` only
-after `callbacks_->onComplete()` / `onError()` had returned. That
-callback can send the next request on the same client before it returns.
-With the default processing mode, the reply to the request headers
-message lets the stream continue. If the route then answers locally (a
-`direct_response` route, for example), the router's local reply calls
-`Filter::encodeHeaders()` on the same call stack, and that calls
-`sendRequest()` for the response headers message. `sendRequest()` stores
-the new request in `active_request_` and sets `callbacks_`, and the
-outer `onSuccess()` then sets both to `nullptr`.
+Partially addresses https://github.com/envoyproxy/envoy/issues/46812.
 
-Two things go wrong:
-- The reply to the new request is dropped because `callbacks_` is null,
-so the stream waits for `message_timeout` and the client gets a 504.
-- `Filter::onDestroy()` calls `cancel()`, which finds no
-`active_request_`, s
+AI disclosure: Created with 
 
-**File**: `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst` (added, +8/-0)
+**File**: `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,8 @@
-+Fixed the :ref:`external processing filter <config_http_filters_ext_proc>` configured with
-+:ref:`http_service <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.http_service>`
-+losing track of a request to the side service that was sent while the reply to the previous request
-+was being handled, for example the response headers message of a local reply sent while handling
-+the request headers reply. The reply to that request was dropped, so the stream waited for
-+:ref:`message_timeout <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.message_timeout>`,
-+and the request was not cancelled when the stream was destroyed, so its completion called into the
-+destroyed HTTP client.
+@@ -1,3 +1,4 @@
++#include "envoy/common/platform.h"
+ #include "envoy/config/bootstrap/v3/bootstrap.pb.h"
+ #include "envoy/config/core/v3/config_source.pb.h"
+ #include "envoy/config/core/v3/grpc_service.pb.h"
+@@ -113,6 +114,7 @@ INSTANTIATE_TEST_SUITE_P(IpVersions, InternalListenerIntegrationTest,
+                          testing::ValuesIn(TestEnvironment::getIpVersionsForTest()),
+                          TestUtility::ipTestParamsToString);
+ 
++#if ENVOY_PLATFORM_ENABLE_SEND_RST
+ class InternalListenerResetIntegrationTest
+     : public testing::TestWithParam<Network::Address::IpVersion>,
+       public BaseIntegrationTest {
+@@ -203,7 +205,6 @@ class InternalListenerResetIntegrationTest
+   std::string internal_access_log_path_;
+ };
+ 
+-#if ENVOY_PLATFORM_ENABLE_SEND_RST
+ // Verifies that downstream RST sent to the real listener propagates across the internal listener
+ // to the upstream connection as an RST.
+ TEST_P(InternalListenerResetIntegrationTest, DownstreamRstPropagation) {
+@@ -311,11 +312,11 @@ TEST_P(InternalListenerResetIntegrationTest, DownstreamHalfClosePreservesNormalC
+   auto real_log = waitForAccessLog(real_access_log_path_);
+   EXPECT_THAT(real_log, testing::Eq("Normal"));
+ }
+-#endif
+ 
+ INSTANTIATE_TEST_SUITE_P(IpVersions, InternalListenerResetIntegrationTest,
+                          testing::ValuesIn(TestEnvironment::getIpVersionsForTest()),
+                          TestUtility::ipTestParamsToString);
++#endif
+ 
+ void configureInternalTlsPair(envoy::config::cluster::v3::Cluster& internal_cluster,
+                               envoy::config::listener::v3::FilterChain& internal_chain) {
 ```
 
-**File**: `source/extensions/filters/http/ext_proc/http_client/http_client_impl.cc` (modified, +21/-9)
+**File**: `test/extensions/filters/http/dynamic_forward_proxy/proxy_filter_integration_test.cc` (modified, +2/-1)
 ```diff
-@@ -98,9 +98,15 @@ void ExtProcHttpClient::onSuccess(const Http::AsyncClient::Request&,
-         return;
-       }
-       if (callbacks_) {
--        callbacks_->onComplete(response_msg);
--        callbacks_ = nullptr;
--        active_request_ = nullptr;
-+        // The callback may send the next request on this client before it returns, for example
-+        // when the filter encodes a local reply on the same call stack. Clear callbacks_ and
-+        // active_request_ before the call, so that the new request is tracked and so that
-+        // sendRequest() or cancel() does not cancel the request that has just completed.
-+        // completed_request_ keeps it for getStreamInfo() during the call.
-+        RequestCallbacks* callbacks = std::exchange(callbacks_, nullptr);
-+        completed_request_ = std::exchange(active_request_, nullptr);
-+        callbacks->onComplete(response_msg);
-+        completed_request_ = nullptr;
-       }
-     } else {
-       ENVOY_LOG(error, "Response status is not OK, status: {}", status_code);
-@@ -124,21 +130,27 @@ void ExtProcHttpClient::onFailure(const Http::AsyncClient::Request&,
- const Envoy::StreamInfo::StreamInfo* ExtProcHttpClient::getStreamInfo() const {
-   if (active_request_ != nullptr) {
-     return &active_request_->streamInfo();
--  } else {
--    return nullptr;
-   }
-+  if (completed_request_ != nullptr) {
-+    return &completed_request_->streamInfo();
-+  }
-+  return nullptr;
+@@ -794,7 +794,8 @@ TEST_P(ProxyFilterIntegrationTest, RequestWithSuspectDomain) {
+ 
+ // Do a sanity check using the getaddrinfo() resolver.
+ TEST_P(ProxyFilterIntegrationTest, RequestWithUnknownDomainGetAddrInfoResolver) {
+-  requestWithUnknownDomainTest("doesnotexist.example.com", "Name_or_service_not_known");
++  requestWithUnknownDomainTest("doesnotexist.example.com",
++                               StringUtil::replaceAllEmptySpace(gai_strerror(EAI_NONAME)));
  }
  
- void ExtProcHttpClient::onError() {
-   ENVOY_LOG(error, "ext_proc HTTP client error condition happens.");
--  if (callbacks_) {
--    callbacks_->onError();
--    callbacks_ = nullptr;
-+  // As in onSuccess(), the callback may send the next request on this client, and the failed
-+  // request must not be cancelled: it has already finished.
-+  RequestCallbacks* callbacks = std::exchange(callbacks_, nullptr);
-+  completed_request_ = std::exchange(active_request_, nullptr);
-+  if (callbacks != nullptr) {
-+    callbacks->onError();
-   }
--  active_request_ = nullptr;
-+  completed_request_ = nullptr;
- }
- 
- void ExtProcHttpClient::cancel() {
-+  callbacks_ = nullptr;
-   if (active_request_) {
-     active_request_->cancel();
-     active_request_ = nullptr;
+ TEST_P(ProxyFilterIntegrationTest, RequestWithUnknownDomainAndNoCaching) {
 ```
 
-**File**: `source/extensions/filters/http/ext_proc/http_client/http_client_impl.h` (modified, +3/-0)
+**File**: `test/extensions/filters/http/mcp_json_rest_bridge/mcp_json_rest_bridge_filter_test.cc` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,9 @@ class ExtProcHttpClient : public Envoy::Extensions::Common::ExternalProcessing::
-   Server::Configuration::ServerFactoryContext& context_;
-   std::shared_ptr<const Http::HttpServiceHeadersApplicator> headers_applicator_;
-   Http::AsyncClient::OngoingRequest* active_request_{};
-+  // The finished request whose reply is being delivered to the callbacks. Set only during that
-+  // call, so that getStreamInfo() can return its stream info. It is never cancelled.
-+  const Http::AsyncClient::OngoingRequest* completed_request_{};
-   Envoy::Extensions::Common::ExternalProcessing::RequestCallbacks<
-       envoy::service::ext_proc::v3::ProcessingResponse>* callbacks_{};
+@@ -466,7 +466,7 @@ class ServerDiscoverCacheConfigTest : public McpJsonRestBridgeFilterTest {
+               Http::FilterDataStatus::StopIterationNoBuffer);
+ 
+     const auto result = nlohmann::json::parse(local_reply_body)["result"];
+-    EXPECT_EQ(result["cacheScope"], expected_cache_scope);
++    EXPECT_EQ(result["cacheScope"].get<std::string>(), expected_cache_scope);
+     EXPECT_EQ(result["ttlMs"], expected_ttl_ms);
+   }
  };
 ```
 
-**File**: `test/extensions/filters/http/ext_proc/http_client/BUILD` (modified, +1/-0)
+**File**: `test/extensions/filters/listener/http_inspector/http_inspector_test.cc` (modified, +39/-7)
 ```diff
-@@ -27,6 +27,7 @@ envoy_extension_cc_test(
-     deps = [
-         "//source/common/http:http_service_headers_lib",
-         "//source/common/http:message_lib",
-+        "//source/common/stream_info:stream_info_lib",
-         "//source/extensions/filters/http/ext_proc/http_client:http_client_lib",
-         "//test/mocks/server:factory_context_mocks",
-         "@envoy_api//envoy/extensions/filters/http/ext_proc/v3:pkg_cc_proto",
-```
-
-**File**: `test/extensions/filters/http/ext_proc/http_client/ext_proc_http_integration_test.cc` (modified, +83/-0)
-```diff
-@@ -273,6 +273,21 @@ class ExtProcHttpClientIntegrationTest : public testing::TestWithParam<ExtProcHt
-     EXPECT_EQ(std::to_string(status_code), response.headers().getStatusValue());
-   }
+@@ -627,13 +627,13 @@ TEST_P(HttpInspectorTest, Http1WithLargeRequestLine) {
+     auto copy_len = std::make_shared<size_t>(1);
+     EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
+         .Times(num_loops)
+-        .WillRepeatedly([&data, ctr, num_loops](os_fd_t, void* buffer, size_t length,
+-                                                int) -> Api::SysCallSizeResult {
+-          ASSERT(length >= 1);
+-          memcpy(buffer, data.data() + *ctr, 1);
+-          *ctr += 1;
+-          return Api::SysCallSizeResult{ssize_t(1), 0};
+-        });
++        .WillRepeatedly(
++            [&data, ctr](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
++              ASSERT(length >= 1);
++              memcpy(buffer, data.data() + *ctr, 1);
++              *ctr += 1;
++              return Api::SysCallSizeResult{ssize_t(1), 0};
++            });
+ #else
+     auto ctr = std::make_shared<size_t>(1);
+     EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+@@ -732,12 +732,25 @@ TEST_P(HttpInspectorTest, HttpExceedMaxBufferSize) {
+   init();
+   buffer_->resetCapacity(Config::MAX_INSPECT_SIZE);
  
-+  // Makes the route answer every request locally with a direct response. The local reply is then
-+  // encoded on the call stack that resumes the request after the request headers message.
-+  void addDirectResponseRoute() {
-+    config_helper_.addConfigModifier(
-+        [](envoy::extensions::filters::network::http_connection_manager::v3::HttpConnectionManager&
-+               hcm) {
-+          auto* direct_response = hcm.mutable_route_config()
-+                                      ->mutable_virtual_hosts(0)
-+                                      ->mutable_routes(0)
-+                                      ->mutable_direct_response();
-+          direct_response->set_status(200);
-+          direct_response->mutable_body()->set_inline_string("local response");
-+        });
-+  }
-+
-   static std::vector<ExtProcHttpTestParams> getValuesForExtProcHttpTest() {
-     std::vector<ExtProcHttpTestParams> ret;
-     for (auto ip_version : TestEnvironment::getIpVersionsForTest()) {
-@@ -600,6 +615,74 @@ TEST_P(ExtProcHttpClientIntegrationTest, RequestWithFormatterHeader) {
-   verifyDownstreamResponse(*response, 200);
- }
- 
-+// With the default processing mode and a route that answers locally, the local reply is encoded
-+// while the filter handles the request headers response, so the response headers message is sent
-+// from inside that callback. The side stream server's reply to it must be applied to the local
-+// reply.
-+TEST_P(ExtProcHttpClientIntegrationTest, LocalReplyAfterRequestHeadersAppliesResponseHeadersReply) {
-+  addDirectResponseRoute();
-+  initializeConfig();
-+  HttpIntegrationTest::initialize();
-+  auto response = sendDownstreamRequest(std::nullopt);
-+
-+  processRequestHeadersMessage(http_side_upstreams_[0], true, std::nullopt);
-+  processResponseHeadersMessage(
-+      http_side_upstreams_[0], false, [](const HttpHeaders&, HeadersResponse& headers_resp) {
-+        auto* mut = headers_resp.mutable_response()->mutable_header_mutation()->add_set_headers();
-+        mut->mutable_append()->set_value(false);
-+        mut->mutable_header()->set_key("x-ext-proc-response");
-+        mut->mutable_header()->set_raw_value("applied");
-+        return true;
++#ifdef WIN32
++  EXPECT_CALL(os_sys_calls_, readv(42, _, _))
++      .WillOnce([&data](os_fd_t, const iovec* iov, int num_iov) -> Api::SysCallSizeResult {
++        size_t total_copied = 0;
++        for (int i = 0; i < num_iov && total_copied < data.size(); ++i) {
++          const size_t amount_to_copy = std::min(iov[i].iov_len, data.size() - total_copied);
++          memcpy(iov[i].iov_base, data.data() + total_copied, amount_to_copy);
++          total_copied += amount_to_copy;
++        }
++        return Api::SysCallSizeResult{ssize_t(total_copied), 0};
 +      });
-+
-+  verifyDownstreamResponse(*response, 200);
-+  EXPECT_THAT(response->headers(), ContainsHeader("x-ext-proc-response", "applied"));
-+  EXPECT_EQ("local response", response->body());
-+}
-+
-+// Same setup, but the downstream client goes away while the response headers message sent from
-+// inside the request headers callback is outstanding. The ext_proc HTTP client is destroyed with
-+// the downstream stream, so it must cancel that side stream request: otherwise the HTTP async
-+// client keeps it running with callbacks that refer to the destroyed client.
-+TEST_P(ExtProcHttpClientIntegrationTest, LocalReplyAfterRequestHeadersThenDownstreamDisconnect) {
-+  addDirectResponseRoute();
-+  initializeConfig();
-+  HttpIntegrationTest::initialize();
-+  auto response = sendDownstreamRequest(std::nullopt);
-+
-+  processRequestHeadersMessage(http_side_upstreams_[0], true, std::nullopt);
-+
-+  // The response headers message for the local reply. Leave it unanswered.
-+  getAndCheckHttpRequest(http_side_upstreams_[0], false);
-+  ProcessingRequest request;
-+  bool has_unknown_field;
-+  ASSERT_TRUE(MessageUtil::loadFromJsonNoThrow(processor_stream_->body().toString(), request,
-+                                               has_unknown_field)
-+                  .ok());
-+  EXPECT_TRUE(request.has_response_headers());
-+
-+  // Close the downstream connection and wait until Envoy has destroyed the downstream stream and
-+  // connection, and with them the ext_proc filter and its HTTP client.
-+  codec_client_->close();
-+  test_server_->waitForGauge("http.config_test.downstream_rq_active", testing::Eq(0));
-+  test_server_->waitForGauge("http.config_test.downstream_cx_active", testing::Eq(0));
-+
-+  // The outstanding side stream request must have been cancelled.
-+  const testing::AssertionResult side_stream_reset =
-+      processor_stream_->waitForReset(std::chrono::milliseconds(1000));
-+  EXPECT_TRUE(side_stream_reset);
-+  if (!side_stream_reset) {
-+    // Answer the request so that the HTTP async client completes it. Then close the side stream
-+    // connection and wait until Envoy has handled the close, which comes after the response.
-+    ProcessingResponse processing_response;
-+    processing_response.mutable_response_headers();
-+    sendHttpResponse(processing_response);
-+    ASSERT_TRUE(processor_connection_->close());
-+    ASSERT_TRUE(processor_connection_->waitForDisconnect());
-+    test_server_->waitForCounter("cluster.ext_proc_server_0.upstream_cx_destroy", testing::Ge(1));
-+  }
-+}
-+
- } // namespace
- } // namespace ExternalProcessing
- } // namespace HttpFilters
++#else
+   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
+         const size_t amount_to_copy = std::min(length, data.size());
+         memcpy(buffer, data.data(), amount_to_copy);
+         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+       });
++#endif
+ 
+   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
+ 
+@@ -761,12 +774,27 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
+ 
+   init();
+ 
++#ifdef WIN32
++  size_t offset = 0;
++  EXPECT_CALL(os_sys_calls_, recv(42, _, _, 0))
++      .WillRepeatedly(
++          [&data, &offset](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
++            if (offset >= data.size()) {
++              return Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN};
++            }
++            const size_t amount_to_copy = std::min(length, data.size() - offset);
++            memcpy(buffer, data.data() + offset, amount_to_copy);
++            offset += amount_to_copy;
++            return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
++          });
++#else
+   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
+         const size_t amount_to_copy = std::min(length, data.size());
+         memcpy(buffer, data.data(), amount_to_copy);
+         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+       });
++#endif
+   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
+ 
+   auto accepted = filter_->onAccept(cb_);
+@@ -777,12 +805,14 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
+   buffer_size *= 2;
+   buffer_->resetCapacity(buffer_size);
+ 
++#ifndef WIN32
+   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
+         const size_t amount_to_copy = std::min(length, data.size());
+         memcpy(buffer, data.data(), amount_to_copy);
+         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+       });
++#endif
+   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
+ 
+   status = filter_->onData(*buffer_);
+@@ -791,12 +821,14 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
+   buffer_size *= 2;
+   buffer_->resetCapacity(buffer_size);
+ 
++#ifndef WIN32
+   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
+         const size_t amount_to_copy = std::min(length, data.size());
+         memcpy(buffer, data.data(), amount_to_copy);
+         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+       });
++#endif
+   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
+ 
+   const std::vector<absl::string_view> alpn_protos{Http::Utility::AlpnNames::get().Http10};
 ```
 
-**File**: `test/extensions/filters/http/ext_proc/http_client/http_client_test.cc` (modified, +195/-0)
+**File**: `test/extensions/filters/listener/tls_inspector/tls_inspector_ja4_test.cc` (modified, +7/-6)
 ```diff
-@@ -5,6 +5,7 @@
+@@ -318,15 +318,16 @@ class TlsInspectorJA4Test
  
- #include "source/common/http/http_service_headers.h"
- #include "source/common/http/message_impl.h"
-+#include "source/common/stream_info/stream_info_impl.h"
- #include "source/extensions/filters/http/ext_proc/http_client/http_client_impl.h"
+   void mockSysCallForPeek(const std::vector<uint8_t>& client_hello) {
+ #ifdef WIN32
+-    EXPECT_CALL(os_sys_calls_, readv(_, _, _))
++    EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
+         .WillOnce(
+-            [&client_hello](os_fd_t fd, const iovec* iov, int iovcnt) -> Api::SysCallSizeResult {
+-              const size_t amount_to_copy = std::min(iov->iov_len, client_hello.size());
+-              if (amount_to_copy > 0 && iov->iov_base != nullptr && !client_hello.empty()) {
+-                memcpy(iov->iov_base, client_hello.data(), amount_to_copy);
++            [&client_hello](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
++              const size_t amount_to_copy = std::min(length, client_hello.size());
++              if (amount_to_copy > 0 && buffer != nullptr && !client_hello.empty()) {
++                memcpy(buffer, client_hello.data(), amount_to_copy);
+               }
+               return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+-            });
++            })
++        .WillRepeatedly(testing::Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
+ #else
+     EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
+         .WillOnce(
+```
+
+**File**: `test/extensions/filters/listener/tls_inspector/tls_inspector_test.cc` (modified, +12/-12)
+```diff
+@@ -178,7 +178,7 @@ class TlsInspectorTest : public testing::TestWithParam<std::tuple<uint16_t, uint
  
- #include "test/mocks/server/server_factory_context.h"
-@@ -18,6 +19,13 @@ namespace HttpFilters {
- namespace ExternalProcessing {
- namespace {
+   void mockSysCallForPeek(std::vector<uint8_t>& client_hello, bool windows_recv = false) {
+ #ifdef WIN32
+-    // In some cases the syscall used for windows is recv, not readv.
++    // Single-slice reads in IoSocketHandleImpl::readv dispatch to os_sys_calls_.recv.
+     if (windows_recv) {
+       EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
+           .WillOnce([=, &client_hello](os_fd_t, void* buffer, size_t length,
+@@ -188,14 +188,14 @@ class TlsInspectorTest : public testing::TestWithParam<std::tuple<uint16_t, uint
+             return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+           });
+     } else {
+-      EXPECT_CALL(os_sys_calls_, readv(_, _, _))
++      EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
+           .WillOnce(
+-              [&client_hello](os_fd_t fd, const iovec* iov, int iovcnt) -> Api::SysCallSizeResult {
+-                const size_t amount_to_copy = std::min(iov->iov_len, client_hello.size());
+-                memcpy(iov->iov_base, client_hello.data(), amount_to_copy);
++              [&client_hello](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
++                const size_t amount_to_copy = std::min(length, client_hello.size());
++                memcpy(buffer, client_hello.data(), amount_to_copy);
+                 return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
+               })
+-          .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
++          .WillRepeatedly(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
+     }
+ #else
+     (void)windows_recv;
+@@ -313,14 +313,14 @@ TEST_P(TlsInspectorTest, MultipleReads) {
+ #ifdef WIN32
+   {
+     InSequence s;
+-    EXPECT_CALL(os_sys_calls_, readv(_, _, _))
++    EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
+         .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
+     for (size_t i = 0; i < client_hello.size(); i++) {
+-      EXPECT_CALL(os_sys_calls_, readv(_, _, _))
+-          .WillOnce([&client_hello, i](os_fd_t fd, const iovec* iov,
+-                                       int iovcnt) -> Api::SysCallSizeResult {
+-            ASSERT(iov->iov_len >= client_hello.size());
+-            memcpy(iov->iov_base, client_hello.data() + i, 1);
++      EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
++          .WillOnce([&client_hello, i](os_fd_t, void* buffer, size_t length,
++                                       int) -> Api::SysCallSizeResult {
++            ASSERT(length >= client_hello.size());
++            memcpy(buffer, client_hello.data() + i, 1);
+             return Api::SysCallSizeResult{ssize_t(1), 0};
+           })
+           .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
+```
+
+**File**: `test/extensions/filters/network/ext_proc/ext_proc_integration_test.cc` (modified, +12/-3)
+```diff
+@@ -600,9 +600,18 @@ TEST_P(NetworkExtProcFilterIntegrationTest, TcpProxyDownstreamHalfCloseBothWays)
+   waitForFirstGrpcMessage(request);
+   EXPECT_EQ(request.has_write_data(), true);
+   EXPECT_EQ(request.write_data().data(), "server_data");
+-  EXPECT_EQ(request.write_data().end_of_stream(), true);
+-
+-  sendWriteGrpcMessage("server_data_inspected", true, true);
++  if (request.write_data().end_of_stream()) {
++    sendWriteGrpcMessage("server_data_inspected", true, true);
++  } else {
++    // Handle potential TCP fragmentation where data and FIN arrive separately.
++    sendWriteGrpcMessage("server_data_inspected", false, true);
++    ProcessingRequest final_write_request;
++    ASSERT_TRUE(processor_stream_->waitForGrpcMessage(*dispatcher_, final_write_request));
++    EXPECT_EQ(final_write_request.has_write_data(), true);
++    EXPECT_EQ(final_write_request.write_data().data(), "");
++    EXPECT_EQ(final_write_request.write_data().end_of_stream(), true);
++    sendWriteGrpcMessage("", true);
++  }
  
-+using envoy::service::ext_proc::v3::ProcessingRequest;
-+using envoy::service::ext_proc::v3::ProcessingResponse;
-+using ::testing::_;
-+using ::testing::Invoke;
-+using ::testing::Return;
-+using ::testing::ReturnRef;
-+
- class ExtProcHttpClientTest : public testing::Test {
- public:
-   ~ExtProcHttpClientTest() override = default;
-@@ -99,6 +107,193 @@ TEST_F(ExtProcHttpClientTest, WrongResponseStatusTest) {
-   client_->onSuccess(async_request_, std::move(response_foo));
+   tcp_client->waitForData("server_data_inspected");
+ 
+```
+
+**File**: `test/extensions/filters/udp/udp_proxy/udp_proxy_filter_test.cc` (modified, +9/-0)
+```diff
+@@ -730,6 +730,9 @@ INSTANTIATE_TEST_SUITE_P(Errors, UdpProxyUpstreamWriterFallbackTest,
+                                          SOCKET_ERROR_MSG_SIZE, EIO));
+ 
+ TEST_F(UdpProxyUpstreamWriterTest, TransparentSourceAddressIsPreserved) {
++  if (!isTransparentSocketOptionsSupported()) {
++    GTEST_SKIP();
++  }
+   auto config = writerConfig();
+   config.set_use_original_src_ip(true);
+   EXPECT_CALL(os_sys_calls_, supportsIpTransparent(_));
+@@ -754,6 +757,9 @@ TEST_F(UdpProxyUpstreamWriterTest, TransparentSourceAddressIsPreserved) {
  }
  
-+class MockRequestCallbacks
-+    : public Envoy::Extensions::Common::ExternalProcessing::RequestCallbacks<ProcessingResponse> {
-+public:
-+  MOCK_METHOD(void, onComplete, (ProcessingResponse & response), (override));
-+  MOCK_METHOD(void, onError, (), (override));
-+};
-+
-+// Builds a side stream server reply with the given status and the ProcessingResponse as JSON body.
-+Http::ResponseMessagePtr makeHttpResponse(const std::string& status,
-+                                          const ProcessingResponse& processing_response) {
-+  Http::ResponseMessagePtr response(new Http::ResponseMessageImpl(
-+      Http::ResponseHeaderMapPtr(new Http::TestResponseHeaderMapImpl({{":status", status}}))));
-+  response->body().add(MessageUtil::getJsonStringFromMessageOrError(processing_response));
-+  return response;
-+}
-+
-+ProcessingResponse requestHeadersResponse() {
-+  ProcessingResponse response;
-+  response.mutable_request_headers();
-+  return response;
-+}
-+
-+ProcessingResponse responseHeadersResponse() {
-+  ProcessingResponse response;
-+  response.mutable_response_headers();
-+  return response;
-+}
-+
-+void setStreamInfo(Http::MockAsyncClientOngoingRequest& request,
-+                   StreamInfo::StreamInfo& stream_info) {
-+  ON_CALL(request, streamInfo()).WillByDefault(ReturnRef(stream_info));
-+  ON_CALL(testing::Const(request), streamInfo()).WillByDefault(ReturnRef(stream_info));
-+}
-+
-+// The ext_proc filter can send its next message from inside RequestCallbacks::onComplete(). For
-+// example, when the request headers response resumes decoding and the route answers locally, the
-+// local reply is encoded on the same call stack and the filter sends the response headers message.
-+// The client must keep tracking that new request, so that cancel() (called by the filter when the
-+// downstream stream is destroyed) cancels it. The request that has just completed must not be
-+// cancelled, and getStreamInfo() returns its stream info until the new request is sent.
-+TEST_F(ExtProcHttpClientTest, ReentrantSendRequestFromOnCompleteIsTrackedAndCancelled) {
-+  cm_.initializeThreadLocalClusters({"ext_proc_server_0"});
-+  auto& async_client = cm_.thread_local_cluster_.async_client_;
-+  testing::NiceMock<Http::MockAsyncClientOngoingRequest> first_request(&async_client);
-+  testing::NiceMock<Http::MockAsyncClientOngoingRequest> second_request(&async_client);
-+  StreamInfo::StreamInfoImpl first_stream_info{context_.timeSource(), nullptr,
-+                                               StreamInfo::FilterState::LifeSpan::FilterChain};
-+  StreamInfo::StreamInfoImpl second_stream_info{context_.timeSource(), nullptr,
-+                                                StreamInfo::FilterState::LifeSpan::FilterChain};
-+  setStreamInfo(first_request, first_stream_info);
-+  setStreamInfo(second_request, second_stream_info);
-+  EXPECT_CALL(async_client, startRequest_(_, _, _))
-+      .WillOnce(Return(&first_request))
-+      .WillOnce(Return(&second_request));
-+  EXPECT_CALL(first_request, cancel()).Times(0);
-+
-+  testing::StrictMock<MockRequestCallbacks> callbacks;
-+  EXPECT_CALL(callbacks, onComplete(_)).WillOnce(Invoke([&](ProcessingResponse& response) {
-+    EXPECT_TRUE(response.has_request_headers());
-+    EXPECT_EQ(&first_stream_info, client_->getStreamInfo());
-+    client_->sendRequest(ProcessingRequest(), false, 1, &callbacks, nullptr);
-+    EXPECT_EQ(&second_stream_info, client_->getStreamInfo());
-+  }));
-+
-+  client_->sendRequest(ProcessingRequest(), false, 1, &callbacks, nullptr);
-+  EXPECT_EQ(&first_stream_info, client_->getStreamInfo());
-+  client_->onSuccess(first_request, makeHttpResponse("200", requestHeadersResponse()));
-+  EXPECT_EQ(&second_stream_info, client_->getStreamInfo());
-+
-+  EXPECT_CALL(second_request, cancel());
-+  client_->cancel();
-+  EXPECT_EQ(nullptr, client_->getStreamInfo());
-+}
-+
-+// Same for RequestCallbacks::onError(): a request sent from inside the error callback must be
-+// tracked, and cancelled when the client is destroyed, and the failed request must not be
-+// cancelled.
-+TEST_F(ExtProcHttpClientTest, ReentrantSendRequestFromOnErrorIsTrackedAndC
+ TEST_F(UdpProxyUpstreamWriterTest, TransparentIpv6SourceAddressIsPreserved) {
++  if (!isTransparentSocketOptionsSupported()) {
++    GTEST_SKIP();
++  }
+   // Address construction may probe IPv6 support once per process.
+   EXPECT_CALL(os_sys_calls_, socket(AF_INET6, SOCK_STREAM, 0))
+       .Times(testing::AtMost(1))
+@@ -804,6 +810,9 @@ TEST_F(UdpProxyUpstreamWriterTest, TransparentPipeHostFailsWithoutCreatingWriter
+ }
+ 
+ TEST_F(UdpProxyUpstreamWriterTest, TransparentBindFailureDoesNotCreateWriterOrRetry) {
++  if (!isTransparentSocketOptionsSupported()) {
++    GTEST_SKIP();
++  }
+   auto config = writerConfig();
+   config.set_use_original_src_ip(true);
+   EXPECT_CALL(os_sys_calls_, supportsIpTransparent(_));
 ```
 
 ---
 
-### Incident Patch 2: `1f545e8f` (2026-12-20)
-**Commit Message**: dynamic_modules: add a config-level timer to network filters (#50307)
+### Incident Patch 2: `0a6b4971` (2026-12-21)
+**Commit Message**: dynamic_modules: add tracers to the Go SDK (#50269)
 
-**File**: `changelogs/current/new_features/dynamic_modules__network-filter-config-timer.rst` (added, +5/-0)
+Commit Message: dynamic_modules: add tracers to the Go SDK
+
+Additional Description: 
+This PR adds Go tracer support. Aimed for parity with current rust impl.
+
+Follow-up (1/2) to #50060
+
+Risk Level: Low
+Testing: `//test/extensions/tracers/dynamic_modules:tracer_test` -
+DriverWithSdkTest
+Docs Changes: N/A
+Release Notes: Added
+Platform Specific Features: N/A
+AI Disclosure: This PR was written with AI assistance. I have reviewed
+and understand all changes.
+
+---------
+
+Signed-off-by: marc-belzamour <[REDACTED_EMAIL]>
+
+**File**: `changelogs/current/new_features/dynamic_modules__go_tracer.rst` (added, +2/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+dynamic modules: added a config-level timer to the network filter ABI
-+(``envoy_dynamic_module_callback_network_filter_config_timer_new``, ``..._timer_enable``, ``..._timer_disable``,
-+``..._timer_enabled`` and ``..._timer_delete``) together with ``envoy_dynamic_module_on_network_filter_config_timer_fired``.
-+Config timers run on the main thread and fire only while the filter config is alive. The Rust SDK exposes them as
-+``EnvoyNetworkFilterConfig::new_timer`` and ``NetworkFilterConfig::on_config_timer_fired``.
+@@ -0,0 +1,2 @@
++Added Go SDK support for the tracer extension point. Register a tracer with
++``sdk.RegisterTracerConfigFactories``.
 ```
 
-**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +141/-0)
+**File**: `source/extensions/dynamic_modules/BUILD` (modified, +3/-0)
 ```diff
-@@ -4653,6 +4653,19 @@ typedef void* envoy_dynamic_module_type_network_filter_timer_module_ptr;
-  */
- typedef void* envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr;
- 
-+/**
-+ * envoy_dynamic_module_type_network_filter_config_timer_module_ptr is a raw pointer to the
-+ * DynamicModuleNetworkFilterConfigTimer class in Envoy. The timer runs on the main thread.
-+ *
-+ * OWNERSHIP: The allocation is done by Envoy but the module is responsible for managing the
-+ * lifetime of the pointer. Notably, it must be explicitly destroyed by the module when the timer is
-+ * no longer needed. The creation of this pointer is done by
-+ * envoy_dynamic_module_callback_network_filter_config_timer_new and the destruction is done by
-+ * envoy_dynamic_module_callback_network_filter_config_timer_delete. Since its lifecycle is
-+ * owned/managed by the module, this has _module_ptr suffix.
-+ */
-+typedef void* envoy_dynamic_module_type_network_filter_config_timer_module_ptr;
-+
- /**
-  * envoy_dynamic_module_type_on_network_filter_data_status represents the status of the filter
-  * after processing data. This corresponds to `Network::FilterStatus` in envoy/network/filter.h.
-@@ -4903,6 +4916,31 @@ void envoy_dynamic_module_on_network_filter_config_scheduled(
-     envoy_dynamic_module_type_network_filter_config_module_ptr filter_config_ptr,
-     uint64_t event_id);
- 
-+/**
-+ * envoy_dynamic_module_on_network_filter_config_timer_fired is called on the main thread when a
-+ * timer created by envoy_dynamic_module_callback_network_filter_config_timer_new fires.
-+ *
-+ * This is optional. Only modules that create config timers need to implement it.
-+ *
-+ * The timer is one-shot per Envoy semantics; the module re-arms it by calling
-+ * envoy_dynamic_module_callback_network_filter_config_timer_enable again for periodic behavior.
-+ *
-+ * If the module calls envoy_dynamic_module_callback_network_filter_config_timer_delete on this
-+ * timer from inside this hook, the deletion is deferred until the hook returns, so timer_ptr stays
-+ * usable until then. The timer is freed when the hook returns, so a call to
-+ * envoy_dynamic_module_callback_network_filter_config_timer_enable made after that delete has no
-+ * lasting effect: the timer will not fire.
-+ *
-+ * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-+ * @param filter_config_module_ptr is the pointer to the in-module network filter configuration
-+ * created by envoy_dynamic_module_on_network_filter_config_new.
-+ * @param timer_ptr is the pointer to the timer that fired.
-+ */
-+void envoy_dynamic_module_on_network_filter_config_timer_fired(
-+    envoy_dynamic_module_type_network_filter_config_envoy_ptr filter_config_envoy_ptr,
-+    envoy_dynamic_module_type_network_filter_config_module_ptr filter_config_module_ptr,
-+    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr);
-+
- /**
-  * envoy_dynamic_module_on_network_filter_above_write_buffer_high_watermark is called when the
-  * write buffer for the connection goes over its high watermark. This can be used to implement
-@@ -6670,6 +6708,109 @@ ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
- void envoy_dynamic_module_callback_network_filter_timer_delete(
-     envoy_dynamic_module_type_network_filter_timer_module_ptr timer_ptr);
- 
-+// --------------------- Network Filter Callbacks - Config Timers ------------------------------
-+
-+/**
-+ * envoy_dynamic_module_callback_network_filter_config_timer_new creates a new timer on the main
-+ * thread. The timer is created disarmed; call
-+ * envoy_dynamic_module_callback_network_filter_config_timer_enable to arm it.
-+ *
-+ * When the timer fires, envoy_dynamic_module_on_network_filter_config_timer_fired is called on the
-+ * main thread as long as the filter configuration is still alive. Envoy destroys a filter
-+ * configuration once its listener or filter chain is gone or an ECDS update has replaced it, and
-+ * the last connection that uses it has closed. Until then, each connection opened before the
-+ * change keeps the old configuration alive, so its timer keeps firing beside the new one's for as
-+ * long as such a connection stays open.
-+ *
-+ * This must be called on the main thread, for example from
-+ * envoy_dynamic_module_on_network_filter_config_new or from a config scheduled event. Off the main
-+ * thread an Envoy bug is logged and the returned timer can't be armed.
-+ *
-+ * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-+ * @return the new timer. It is never NULL.
-+ *
-+ * NOTE: it is the caller's responsibility to delete the timer using
-+ * envoy_dynamic_module_callback_network_filter_config_timer_delete when it is no longer needed. A
-+ * module should delete its timers no later than
-+ * envoy_dynamic_module_on_network_filter_config_destroy.
-+ */
-+ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
-+envoy_dynamic_module_type_network_filter_config_timer_module_ptr
-+envoy_dynamic_module_callback_network_
+@@ -141,6 +141,8 @@ go_library(
+         "sdk/go/shared/network_base.go",
+         "sdk/go/shared/stats_sink.go",
+         "sdk/go/shared/stats_sink_api.go",
++        "sdk/go/shared/tracer.go",
++        "sdk/go/shared/tracer_api.go",
+         "sdk/go/shared/types.go",
+         "sdk/go/shared/udp_listener_api.go",
+         "sdk/go/shared/udp_listener_base.go",
+@@ -210,6 +212,7 @@ go_library(
+         "sdk/go/abi/listener.go",
+         "sdk/go/abi/network.go",
+         "sdk/go/abi/panic_barrier.go",
++        "sdk/go/abi/tracer.go",
+         "sdk/go/abi/udp_listener.go",
+         "//source/extensions/dynamic_modules/abi:abi.h",
+     ],
 ```
 
-**File**: `source/extensions/dynamic_modules/abi_impl.cc` (modified, +16/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/abi/tracer.go` (added, +483/-0)
 ```diff
-@@ -1650,6 +1650,22 @@ WEAK_STUB(envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr,
- WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_scheduler_delete,
-                envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr)
- 
-+WEAK_STUB(envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+          envoy_dynamic_module_callback_network_filter_config_timer_new, nullptr,
-+          envoy_dynamic_module_type_network_filter_config_envoy_ptr)
+@@ -0,0 +1,483 @@
++package abi
 +
-+WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_enable,
-+               envoy_dynamic_module_type_network_filter_config_timer_module_ptr, uint64_t)
++/*
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include "../../../abi/abi.h"
++*/
++import "C"
 +
-+WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_disable,
-+               envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++import (
++	"runtime"
++	"unsafe"
 +
-+WEAK_STUB(bool, envoy_dynamic_module_callback_network_filter_config_timer_enabled, false,
-+          envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++	sdk "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go"
++	"github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/internal/recovery"
++	"github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
++)
 +
-+WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_delete,
-+               envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++////////////////////////////////////////////////////////////////////////////////////////////////////
++// Tracer
++////////////////////////////////////////////////////////////////////////////////////////////////////
 +
- WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_scheduler_commit,
-                envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr, uint64_t)
- 
++// tracerConfigWrapper holds the per-config Go state that must stay alive for as long as Envoy
++// keeps the in-module config pointer.
++type tracerConfigWrapper struct {
++	config shared.TracerConfig
++}
++
++// tracerSpanWrapper holds the per-span state. It has no handle field; see dymTracerSpanHandle for
++// why.
++type tracerSpanWrapper struct {
++	span shared.TracerSpan
++	// scratch keeps GetBaggage/GetTraceID/GetSpanID's returned bytes reachable from the Go heap
++	// after the call returns, even if the module computes a fresh value every time. Safe to share
++	// one field across all three: only one of their results is ever unread by Envoy at a time.
++	scratch string
++}
++
++// tracerConfigManager keeps each tracerConfigWrapper alive for as long as Envoy holds the
++// in-module config pointer and maps that pointer back to the wrapper.
++var tracerConfigManager = newManager[tracerConfigWrapper]()
++
++// tracerSpanManager does the same for spans.
++var tracerSpanManager = newManager[tracerSpanWrapper]()
++
++// dymTracerConfigHandle implements shared.TracerConfigHandle.
++type dymTracerConfigHandle struct {
++	hostConfigPtr C.envoy_dynamic_module_type_tracer_config_envoy_ptr
++}
++
++func (h *dymTracerConfigHandle) Log(level shared.LogLevel, format string, args ...any) {
++	hostLog(level, format, args)
++}
++
++func (h *dymTracerConfigHandle) GetLogLevel() shared.LogLevel {
++	return shared.LogLevel(C.envoy_dynamic_module_callback_get_log_level())
++}
++
++func (h *dymTracerConfigHandle) IsLogLevelEnabled(level shared.LogLevel) bool {
++	return bool(C.envoy_dynamic_module_callback_log_enabled(
++		(C.envoy_dynamic_module_type_log_level)(uint32(level)),
++	))
++}
++
++func (h *dymTracerConfigHandle) DefineHistogram(name string,
++	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
++	var metricID C.size_t
++	result := C.envoy_dynamic_module_callback_tracer_define_histogram(
++		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
++		C.size_t(len(tagKeyViews)), &metricID)
++	runtime.KeepAlive(name)
++	runtime.KeepAlive(tagKeys)
++	runtime.KeepAlive(tagKeyViews)
++	return shared.MetricID(metricID), shared.MetricsResult(result)
++}
++
++func (h *dymTracerConfigHandle) DefineGauge(name string,
++	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
++	var metricID C.size_t
++	result := C.envoy_dynamic_module_callback_tracer_define_gauge(
++		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
++		C.size_t(len(tagKeyViews)), &metricID)
++	runtime.KeepAlive(name)
++	runtime.KeepAlive(tagKeys)
++	runtime.KeepAlive(tagKeyViews)
++	return shared.MetricID(metricID), shared.MetricsResult(result)
++}
++
++func (h *dymTracerConfigHandle) DefineCounter(name string,
++	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
++	var metricID C.size_t
++	result := C.envoy_dynamic_module_callback_tracer_define_counter(
++		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
++		C.size_t(len(tagKeyViews)), &metricID)
++	runtime.KeepAlive(name)
++	runtime.KeepAlive(tagKeys)
++	runtime.KeepAlive(tagKeyViews)
++	return shared.MetricID(metricID), shared.MetricsResult(result)
++}
++
++func (h *dymTracerConfigHandle) RecordHistogramValue(id shared.MetricID, value uint64,
++	tagsValues ...string) shared.MetricsResult {
++	tagValueViews := stringArrayToModuleBufferSlice(tagsValues)
++	result := C.envoy_dynamic_module_callback_tracer_record_histogram_value(
++		h.hostConfigPtr, C.size_t(uint64(id)), unsafe.SliceData(tagValueViews),
++		C.size_t(len(tagValueViews)), C.uint64_t(value))
++	runtime.KeepAlive(tagsValues)
++	runtime.KeepAlive(tagValueViews)
++	return shared.MetricsResult(result)
++}
++
++func (h *dymTracerConfigHandle) SetGaugeValue(id shared.MetricID, value uint64,
++	tagsValues ...string) shared.MetricsResult {
++	tagValueViews := stringArrayToModuleBufferSlice(tagsValues)
++	result := C.envoy_dynamic_module_callback_tracer_set_gauge(
++		h.hostConfigPtr, C.size_t(uint64(id)), unsafe.SliceData(tagValueViews),
++		C.size_t(len(tagValueViews)), C.uint64_t(value))
++	runtime.KeepAlive(tagsValues)
++	runtime.KeepAlive(tagValueViews)
++	return shared.MetricsResult(result)
++}
++
++func (h *dymTracerConfigHandle
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +136/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/sdk.go` (modified, +27/-0)
 ```diff
-@@ -4757,6 +4757,16 @@ pub type envoy_dynamic_module_type_network_filter_timer_module_ptr = *mut ::std:
-  destruction is done by envoy_dynamic_module_callback_network_filter_config_scheduler_delete.
-  Since its lifecycle is owned/managed by the module, this has _module_ptr suffix.*/
- pub type envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr = *mut ::std::os::raw::c_void;
-+/** envoy_dynamic_module_type_network_filter_config_timer_module_ptr is a raw pointer to the
-+ DynamicModuleNetworkFilterConfigTimer class in Envoy. The timer runs on the main thread.
-+
-+ OWNERSHIP: The allocation is done by Envoy but the module is responsible for managing the
-+ lifetime of the pointer. Notably, it must be explicitly destroyed by the module when the timer is
-+ no longer needed. The creation of this pointer is done by
-+ envoy_dynamic_module_callback_network_filter_config_timer_new and the destruction is done by
-+ envoy_dynamic_module_callback_network_filter_config_timer_delete. Since its lifecycle is
-+ owned/managed by the module, this has _module_ptr suffix.*/
-+pub type envoy_dynamic_module_type_network_filter_config_timer_module_ptr = *mut ::std::os::raw::c_void;
- #[repr(u32)]
- /** envoy_dynamic_module_type_on_network_filter_data_status represents the status of the filter
-  after processing data. This corresponds to `Network::FilterStatus` in envoy/network/filter.h.*/
-@@ -4993,6 +5003,32 @@ unsafe extern "C" {
-     );
+@@ -16,6 +16,7 @@ var statSinkConfigFactoryRegistry = make(map[string]shared.StatSinkConfigFactory
+ var earlyHeaderMutationConfigFactoryRegistry = make(map[string]shared.EarlyHeaderMutationConfigFactory)
+ var headerFormatterConfigFactoryRegistry = make(map[string]shared.HeaderFormatterConfigFactory)
+ var bootstrapExtensionConfigFactoryRegistry = make(map[string]shared.BootstrapExtensionConfigFactory)
++var tracerConfigFactoryRegistry = make(map[string]shared.TracerConfigFactory)
+ 
+ // NewBootstrapExtensionConfig creates a bootstrap configuration for the given name and config.
+ func NewBootstrapExtensionConfig(handle shared.BootstrapExtensionConfigHandle, name string,
+@@ -266,3 +267,29 @@ func RegisterEarlyHeaderMutationConfigFactories(
+ 		earlyHeaderMutationConfigFactoryRegistry[name] = factory
+ 	}
  }
- #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
-+unsafe extern "C" {
-+    /** envoy_dynamic_module_on_network_filter_config_timer_fired is called on the main thread when a
-+ timer created by envoy_dynamic_module_callback_network_filter_config_timer_new fires.
 +
-+ This is optional. Only modules that create config timers need to implement it.
-+
-+ The timer is one-shot per Envoy semantics; the module re-arms it by calling
-+ envoy_dynamic_module_callback_network_filter_config_timer_enable again for periodic behavior.
-+
-+ If the module calls envoy_dynamic_module_callback_network_filter_config_timer_delete on this
-+ timer from inside this hook, the deletion is deferred until the hook returns, so timer_ptr stays
-+ usable until then. The timer is freed when the hook returns, so a call to
-+ envoy_dynamic_module_callback_network_filter_config_timer_enable made after that delete has no
-+ lasting effect: the timer will not fire.
-+
-+ @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-+ @param filter_config_module_ptr is the pointer to the in-module network filter configuration
-+ created by envoy_dynamic_module_on_network_filter_config_new.
-+ @param timer_ptr is the pointer to the timer that fired.*/
-+    pub fn envoy_dynamic_module_on_network_filter_config_timer_fired(
-+        filter_config_envoy_ptr: envoy_dynamic_module_type_network_filter_config_envoy_ptr,
-+        filter_config_module_ptr: envoy_dynamic_module_type_network_filter_config_module_ptr,
-+        timer_ptr: envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+    );
++// NewTracerConfig creates a new TracerConfig for the given tracer name and unparsed config bytes.
++func NewTracerConfig(handle shared.TracerConfigHandle, name string,
++	unparsedConfig shared.UnsafeEnvoyBuffer) (shared.TracerConfig, error) {
++	configFactory := tracerConfigFactoryRegistry[name]
++	if configFactory == nil {
++		return nil, fmt.Errorf("failed to get tracer config factory for %s", name)
++	}
++	return configFactory.Create(handle, unparsedConfig)
 +}
-+#[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
- unsafe extern "C" {
-     /** envoy_dynamic_module_on_network_filter_above_write_buffer_high_watermark is called when the
-  write buffer for the connection goes over its high watermark. This can be used to implement
-@@ -6773,6 +6809,106 @@ unsafe extern "C" {
-     );
- }
- #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
-+unsafe extern "C" {
-+    /** envoy_dynamic_module_callback_network_filter_config_timer_new creates a new timer on the main
-+ thread. The timer is created disarmed; call
-+ envoy_dynamic_module_callback_network_filter_config_timer_enable to arm it.
 +
-+ When the timer fires, envoy_dynamic_module_on_network_filter_config_timer_fired is called on the
-+ main thread as long as the filter configuration is still alive. Envoy destroys a filter
-+ configuration once its listener or filter chain is gone or an ECDS update has replaced it, and
-+ the last connection that uses it has closed. Until then, each connection opened before the
-+ change keeps the old configuration alive, so its timer keeps firing beside the new one's for as
-+ long as such a connection stays open.
++// GetTracerConfigFactory gets the tracer config factory for the given tracer name.
++func GetTracerConfigFactory(name string) shared.TracerConfigFactory {
++	return tracerConfigFactoryRegistry[name]
++}
 +
-+ This must be called on the main thread, for example from
-+ envoy_dynamic_module_on_network_filter_config_new or from a config scheduled event. Off the main
-+ thread an Envoy bug is logged and the returned timer can't be armed.
-+
-+ @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-+ @return the new timer. It is never NULL.
-+
-+ NOTE: it is the caller's responsibility to delete the timer using
-+ envoy_dynamic_module_callback_network_filter_config_timer_delete when it is no longer needed. A
-+ module should delete its timers no later than
-+ envoy_dynamic_module_on_network_filter_config_destroy.*/
-+    pub fn envoy_dynamic_module_callback_network_filter_config_t
++// RegisterTracerConfigFactories registers tracer config factories for plugins in the composer
++// binary itself. This function MUST only be called from init() functions.
++func RegisterTracerConfigFactories(factories map[string]shared.TracerConfigFactory) {
++	for name, factory := range factories {
++		if _, ok := tracerConfigFactoryRegistry[name]; ok {
++			panic("tracer config factory already registered: " + name)
++		}
++		tracerConfigFactoryRegistry[name] = factory
++	}
++}
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +198/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/shared/mocks/mock_tracer.go` (added, +371/-0)
 ```diff
-@@ -2130,6 +2130,204 @@ fn test_envoy_dynamic_module_on_network_filter_config_destroy() {
-   assert!(DROPPED.load(std::sync::atomic::Ordering::SeqCst));
- }
- 
-+// Recorded state of the network filter config timer stubs. The timer pointer is a fixed address
-+// that the stubs never dereference.
-+static MOCK_CONFIG_TIMER_DELAY_MS: std::sync::atomic::AtomicU64 =
-+  std::sync::atomic::AtomicU64::new(0);
-+static MOCK_CONFIG_TIMER_ENABLED: AtomicBool = AtomicBool::new(false);
-+static MOCK_CONFIG_TIMER_DELETED: AtomicBool = AtomicBool::new(false);
-+static MOCK_CONFIG_TIMER_BYTE: u8 = 0;
-+static CONFIG_TIMER_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+@@ -0,0 +1,371 @@
++// Code generated by MockGen. DO NOT EDIT.
++// Source: tracer.go
++//
++// Generated by this command:
++//
++//	mockgen -source=tracer.go -destination=mocks/mock_tracer.go -package=mocks
++//
 +
-+fn reset_config_timer_mocks() {
-+  MOCK_CONFIG_TIMER_DELAY_MS.store(0, std::sync::atomic::Ordering::SeqCst);
-+  MOCK_CONFIG_TIMER_ENABLED.store(false, std::sync::atomic::Ordering::SeqCst);
-+  MOCK_CONFIG_TIMER_DELETED.store(false, std::sync::atomic::Ordering::SeqCst);
++// Package mocks is a generated GoMock package.
++package mocks
++
++import (
++	reflect "reflect"
++
++	shared "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
++	gomock "go.uber.org/mock/gomock"
++)
++
++// MockTracerConfigHandle is a mock of TracerConfigHandle interface.
++type MockTracerConfigHandle struct {
++	ctrl     *gomock.Controller
++	recorder *MockTracerConfigHandleMockRecorder
++	isgomock struct{}
 +}
 +
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_new(
-+  _filter_config_envoy_ptr: abi::envoy_dynamic_module_type_network_filter_config_envoy_ptr,
-+) -> abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr {
-+  &MOCK_CONFIG_TIMER_BYTE as *const u8 as *mut std::ffi::c_void
++// MockTracerConfigHandleMockRecorder is the mock recorder for MockTracerConfigHandle.
++type MockTracerConfigHandleMockRecorder struct {
++	mock *MockTracerConfigHandle
 +}
 +
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_enable(
-+  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+  delay_milliseconds: u64,
-+) {
-+  MOCK_CONFIG_TIMER_DELAY_MS.store(delay_milliseconds, std::sync::atomic::Ordering::SeqCst);
-+  MOCK_CONFIG_TIMER_ENABLED.store(true, std::sync::atomic::Ordering::SeqCst);
++// NewMockTracerConfigHandle creates a new mock instance.
++func NewMockTracerConfigHandle(ctrl *gomock.Controller) *MockTracerConfigHandle {
++	mock := &MockTracerConfigHandle{ctrl: ctrl}
++	mock.recorder = &MockTracerConfigHandleMockRecorder{mock}
++	return mock
 +}
 +
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_disable(
-+  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+) {
-+  MOCK_CONFIG_TIMER_ENABLED.store(false, std::sync::atomic::Ordering::SeqCst);
++// EXPECT returns an object that allows the caller to indicate expected use.
++func (m *MockTracerConfigHandle) EXPECT() *MockTracerConfigHandleMockRecorder {
++	return m.recorder
 +}
 +
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_enabled(
-+  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+) -> bool {
-+  MOCK_CONFIG_TIMER_ENABLED.load(std::sync::atomic::Ordering::SeqCst)
++// DefineCounter mocks base method.
++func (m *MockTracerConfigHandle) DefineCounter(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	m.ctrl.T.Helper()
++	varargs := []any{name}
++	for _, a := range tagKeys {
++		varargs = append(varargs, a)
++	}
++	ret := m.ctrl.Call(m, "DefineCounter", varargs...)
++	ret0, _ := ret[0].(shared.MetricID)
++	ret1, _ := ret[1].(shared.MetricsResult)
++	return ret0, ret1
 +}
 +
-+#[no_mangle]
-+pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_delete(
-+  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
-+) {
-+  MOCK_CONFIG_TIMER_DELETED.store(true, std::sync::atomic::Ordering::SeqCst);
++// DefineCounter indicates an expected call of DefineCounter.
++func (mr *MockTracerConfigHandleMockRecorder) DefineCounter(name any, tagKeys ...any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	varargs := append([]any{name}, tagKeys...)
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineCounter", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineCounter), varargs...)
 +}
 +
-+#[test]
-+fn test_network_filter_config_new_timer_enable_disable_drop() {
-+  let _guard = CONFIG_TIMER_TEST_LOCK
-+    .lock()
-+    .unwrap_or_else(|e| e.into_inner());
-+  reset_config_timer_mocks();
-+  let config = EnvoyNetworkFilterConfigImpl {
-+    raw: std::ptr::null_mut(),
-+  };
-+  let timer = config.new_timer();
-+  assert_ne!(timer.id(), 0);
-+  assert!(!timer.enabled());
-+  timer.enable(std::time::Duration::from_millis(250));
-+  assert!(timer.enabled());
-+  assert_eq!(
-+    MOCK_CONFIG_TIMER_DELAY_MS.load(std::sync::atomic::Ordering::SeqCst),
-+    250
-+  );
-+  timer.disable();
-+  assert!(!timer.enabled());
-+  assert!(!MOCK_CONFIG_TIMER_DELETED.load(std::sync::atomic::Ordering::SeqCst));
-+  drop(timer);
-+  assert!(MOCK_CONFIG_TIMER_DELETED.load(std::sync::atomic::Ordering::SeqCst));
-+  reset_config_timer_mocks();
++// DefineGauge mocks base method.
++func (m *MockTracerConfigHandle) DefineGauge(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	m.ctrl.T.Helper()
++	varargs := []any{name}
++	for _, a := range tagKeys {
++		varargs = append(varargs, a)
++	}
++	ret := m.ctrl.Call(m, "DefineGauge", varargs...)
++	ret0, _ := ret[0].(shared.MetricID)
++	ret1, _ := ret[1].(shared.MetricsResult)
++	return ret0, ret1
 +}
 +
-+#[test]
-+fn test_network_filter_config_timer_enable_saturates_huge_delay() {
-+  let _guard = CONFIG_TIMER_TEST_LOCK
-+    .lock()
-+    .unwrap_or_else(|e| e.into_inner());
-+  reset_config_timer_mocks();
-+  let config = EnvoyNetworkFilterConfigImpl {
-+    raw: std::ptr::null_mut(),
-+  };
-+  let timer = config.new_timer();
-+  timer.enable(std::time::Duration::from_secs(u64::MAX));
-+  assert_eq!(
-+    MOCK_CONFIG_TIMER_DELAY_MS.load(std::sync::atomic::Ordering::SeqCst),
-+    u64::MAX
-+  );
-+  drop(timer);
-+  reset_config_timer_mocks();
++// DefineGauge indicates an expected call of DefineGauge.
++func (mr *MockTracerConfigHandleMockRecorder) DefineGauge(name any, tagKeys ...any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	varargs := append([]any{name}, tagKeys...)
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineGauge", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineGauge), varargs...)
 +}
 +
-+#[test]
-+fn test_network_filter_config_timer_fired_callback() {
-+  let _guard = CONFIG_TIMER_TEST_LOCK
-+    .lock()
-+    .unwrap_or_else(|e| e.into_inner());
-+  reset_config_timer_mocks();
-+  static FIRED_TIMER_ID: AtomicUsize = AtomicUsize::new(0);
-+  static FIRED_CONFIG_ENVOY_PTR: AtomicUsize = AtomicUsize::new(0);
-+  struct TestNetworkFilterConfig;
-+  impl<ENF: EnvoyNetworkFilter> NetworkFilterConfig<ENF> for TestNetworkFilterConfig {
-+    fn new_network_filter(&self, _envoy: &mut ENF) -> Box<dyn NetworkFilter<ENF>> {
-+      Box::new(TestNetworkFilter)
-+    }
++// DefineHistogram mocks base method.
++func (m *MockTracerConfigHandle) DefineHistogram(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
++	m.ctrl.T.Helper()
++	varargs := []any{name}
++	for _, a := range tagKeys {
++		varargs = append(varargs, a)
++	}
++	ret := m.ctrl.Call(m, "DefineHistogram", varargs...)
++	ret0, _ := ret[0].(shared.MetricID)
++	ret1, _ := ret[1].(shared.MetricsResult)
++	return ret0, ret1
++}
 +
-+    fn on_config_timer_fired(
-+      &self,
-+      envoy_config: &mut EnvoyNetworkFilterConfigImpl,
-+      timer: &dyn EnvoyNetworkFilterConfigTimer,
-+    ) {
-+      FIRED_CONFIG_ENVOY_PTR.store(
-+        envoy_config.raw as usize,
-+        std::sync::atomic::Ordering::SeqCst,
-+      );
-+      FIRED_TIMER_ID.store(timer.id(), std::sync::atomic::Ordering::SeqCst);
-+      // Re-arming through the non-owning reference keeps the timer periodic.
-+      timer.enable(std::time::Duration::from_millis(40));
-+    }
-+  }
-+  struct TestNetworkFilter;
++// DefineHistogram indicates an expected call of DefineHistogram.
++func (mr *MockTracerConfigHandleMockRecorder) DefineHistogram(name any, tagKeys ...any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	varargs := append([]any{name}, tagKeys...)
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineHistogram", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineHistogram), varargs...)
++}
 +
++// GetLogLevel mocks base method.
++func (m *MockTracerConfigHandle) GetLogLevel() shared.LogLevel {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "GetLogLevel")
++	ret0, _ := ret[0].(shared.LogLevel)
++	return ret0
++}
++
++// GetLogLevel indicates an expected call of GetLogLevel.
++func (mr *MockTracerConfigHandleMockRecorder) GetLogLevel() *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLogLevel", reflect.TypeOf((*MockTracerConfigHandle)(nil).GetLogLevel))
++}
++
++// IncrementCounterValue mocks base method.
++func (m *MockTracerConfigHandle) IncrementCounterValue(id shared.MetricID, value uint64, tagsValues ...string) shared.MetricsResult {
++	m.ctrl.T.Helper()
++	varargs := []any{id, value}
++	for _, a := range tagsValues {
++		varargs = append(varargs, a)
++	}
++	ret := m.ctrl.Call(m, "IncrementCounterValue", varargs...)
++	ret0, _ := ret[0].(shared.MetricsResult)
++	return ret0
++}
++
++// IncrementCounterValue indicates an expected call of IncrementCounterValue.
++func (mr *MockTracerConfigHandleMockRecorder) IncrementCounterValue(id, value any, tagsValues ...any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	varargs := append([]any{id, value}, tagsValues...)
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncrementCou
 ```
 
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/network.rs` (modified, +192/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/shared/mocks/mock_tracer_api.go` (added, +299/-0)
 ```diff
-@@ -97,6 +97,17 @@ pub trait EnvoyNetworkFilterConfig {
-   /// of the filter bypasses the overload manager. Filters of a filter chain that FCDS delivers do
-   /// not see the bypass and get the load shed point.
-   fn get_load_shed_point(&self, name: &str) -> Option<Box<dyn EnvoyLoadShedPoint>>;
+@@ -0,0 +1,299 @@
++// Code generated by MockGen. DO NOT EDIT.
++// Source: tracer_api.go
++//
++// Generated by this command:
++//
++//	mockgen -source=tracer_api.go -destination=mocks/mock_tracer_api.go -package=mocks
++//
 +
-+  /// Create a timer on the main thread. The timer is created disarmed; call
-+  /// [`EnvoyNetworkFilterConfigTimer::enable`] to arm it. When it fires,
-+  /// [`NetworkFilterConfig::on_config_timer_fired`] is called on the main thread as long as the
-+  /// filter configuration is still alive.
-+  ///
-+  /// This must only be called on the main thread, e.g. while the filter configuration is being
-+  /// created or from [`NetworkFilterConfig::on_config_timer_fired`]. Dropping the returned handle
-+  /// destroys the timer. See [`EnvoyNetworkFilterConfigTimer`] for the threads it may be dropped
-+  /// on.
-+  fn new_timer(&self) -> Box<dyn EnvoyNetworkFilterConfigTimer>;
- }
- 
- /// The trait that represents the configuration for an Envoy network filter configuration.
-@@ -119,6 +130,24 @@ pub trait NetworkFilterConfig<ENF: EnvoyNetworkFilter>: Sync {
-   ///
-   /// See [`EnvoyNetworkFilterConfig::new_config_scheduler`] for more details on how to use this.
-   fn on_config_scheduled(&self, _event_id: u64) {}
++// Package mocks is a generated GoMock package.
++package mocks
 +
-+  /// This is called on the main thread when a timer created by
-+  /// [`EnvoyNetworkFilterConfig::new_timer`] fires.
-+  ///
-+  /// * `envoy_config` can be used to interact with the underlying Envoy filter config object, for
-+  ///   example to emit the metrics defined on it or to create another timer.
-+  /// * `timer` is a non-owning reference to the timer that fired.
-+  ///
-+  /// The timer is one-shot: re-arm it with [`EnvoyNetworkFilterConfigTimer::enable`] for periodic
-+  /// behavior, or stop it with [`EnvoyNetworkFilterConfigTimer::disable`]. Use
-+  /// [`EnvoyNetworkFilterConfigTimer::id`] to tell which timer fired when the config owns several.
-+  /// The default implementation does nothing.
-+  fn on_config_timer_fired(
-+    &self,
-+    _envoy_config: &mut EnvoyNetworkFilterConfigImpl,
-+    _timer: &dyn EnvoyNetworkFilterConfigTimer,
-+  ) {
-+  }
- }
- 
- /// The trait that corresponds to an Envoy network filter for each TCP connection
-@@ -948,6 +977,104 @@ fn saturating_millis(delay: std::time::Duration) -> u64 {
-   u64::try_from(delay.as_millis()).unwrap_or(u64::MAX)
- }
- 
-+/// Owning implementation of [`EnvoyNetworkFilterConfigTimer`]. Calls `config_timer_delete` on
-+/// drop.
-+struct EnvoyNetworkFilterConfigTimerImpl {
-+  raw_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++import (
++	reflect "reflect"
++
++	shared "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
++	gomock "go.uber.org/mock/gomock"
++)
++
++// MockTracerSpan is a mock of TracerSpan interface.
++type MockTracerSpan struct {
++	ctrl     *gomock.Controller
++	recorder *MockTracerSpanMockRecorder
++	isgomock struct{}
 +}
 +
-+// SAFETY: The raw pointer is only used to call the Envoy callbacks, which are main thread only
-+// except for the delete, which Envoy posts to the main thread when called from a worker.
-+unsafe impl Send for EnvoyNetworkFilterConfigTimerImpl {}
-+unsafe impl Sync for EnvoyNetworkFilterConfigTimerImpl {}
-+
-+impl Drop for EnvoyNetworkFilterConfigTimerImpl {
-+  fn drop(&mut self) {
-+    unsafe {
-+      abi::envoy_dynamic_module_callback_network_filter_config_timer_delete(self.raw_ptr);
-+    }
-+  }
++// MockTracerSpanMockRecorder is the mock recorder for MockTracerSpan.
++type MockTracerSpanMockRecorder struct {
++	mock *MockTracerSpan
 +}
 +
-+impl EnvoyNetworkFilterConfigTimer for EnvoyNetworkFilterConfigTimerImpl {
-+  fn id(&self) -> usize {
-+    self.raw_ptr as usize
-+  }
-+
-+  fn enable(&self, delay: std::time::Duration) {
-+    unsafe {
-+      abi::envoy_dynamic_module_callback_network_filter_config_timer_enable(
-+        self.raw_ptr,
-+        saturating_millis(delay),
-+      );
-+    }
-+  }
-+
-+  fn disable(&self) {
-+    unsafe {
-+      abi::envoy_dynamic_module_callback_network_filter_config_timer_disable(self.raw_ptr);
-+    }
-+  }
-+
-+  fn enabled(&self) -> bool {
-+    unsafe { abi::envoy_dynamic_module_callback_network_filter_config_timer_enabled(self.raw_ptr) }
-+  }
++// NewMockTracerSpan creates a new mock instance.
++func NewMockTracerSpan(ctrl *gomock.Controller) *MockTracerSpan {
++	mock := &MockTracerSpan{ctrl: ctrl}
++	mock.recorder = &MockTracerSpanMockRecorder{mock}
++	return mock
 +}
 +
-+/// Non-owning reference to a config timer, used in the
-+/// [`NetworkFilterConfig::on_config_timer_fired`] callback. Does NOT call `config_timer_delete` on
-+/// drop.
-+struct EnvoyNetworkFilterConfigTimerRef {
-+  raw_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++// EXPECT returns an object that allows the caller to indicate expected use.
++func (m *MockTracerSpan) EXPECT() *MockTracerSpanMockRecorder {
++	return m.recorder
 +}
 +
-+// SAFETY: The reference is only used on the main thread inside the fired hook.
-+unsafe impl Send for EnvoyNetworkFilterConfigTimerRef {}
-+unsafe impl Sync for EnvoyNetworkFilterConfigTimerRef {}
-+
-+impl EnvoyNetworkFilterConfigTimer for EnvoyNetworkFilterConfigTimerRef {
-+  fn id(&self) -> usize {
-+    self.raw_ptr as usize
-+  }
-+
-+  fn enable(&self, delay: std::time::Duration) {
-+    unsafe {
-+      abi::envoy_dynamic_module_callback_network_filter_config_timer_enable(
-+        self.raw_ptr,
-+        saturating_millis(delay),
-+      );
-+    }
-+  }
-+
-+  fn disable(&self) {
-+    unsafe {
-+      abi::envoy_dynamic_module_callback_network_filter_config_timer_disable(self.raw_ptr);
-+    }
-+  }
-+
-+  fn enabled(&self) -> bool {
-+    unsafe { abi::envoy_dynamic_module_callback_network_filter_config_timer_enabled(self.raw_ptr) }
-+  }
++// Finish mocks base method.
++func (m *MockTracerSpan) Finish() {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "Finish")
 +}
 +
-+impl EnvoyNetworkFilterConfigTimer for Box<dyn Envoy
++// Finish indicates an expected call of Finish.
++func (mr *MockTracerSpanMockRecorder) Finish() *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Finish", reflect.TypeOf((*MockTracerSpan)(nil).Finish))
++}
++
++// GetBaggage mocks base method.
++func (m *MockTracerSpan) GetBaggage(key shared.UnsafeEnvoyBuffer) (string, bool) {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "GetBaggage", key)
++	ret0, _ := ret[0].(string)
++	ret1, _ := ret[1].(bool)
++	return ret0, ret1
++}
++
++// GetBaggage indicates an expected call of GetBaggage.
++func (mr *MockTracerSpanMockRecorder) GetBaggage(key any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBaggage", reflect.TypeOf((*MockTracerSpan)(nil).GetBaggage), key)
++}
++
++// GetSpanID mocks base method.
++func (m *MockTracerSpan) GetSpanID() (string, bool) {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "GetSpanID")
++	ret0, _ := ret[0].(string)
++	ret1, _ := ret[1].(bool)
++	return ret0, ret1
++}
++
++// GetSpanID indicates an expected call of GetSpanID.
++func (mr *MockTracerSpanMockRecorder) GetSpanID() *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetSpanID", reflect.TypeOf((*MockTracerSpan)(nil).GetSpanID))
++}
++
++// GetTraceID mocks base method.
++func (m *MockTracerSpan) GetTraceID() (string, bool) {
++	m.ctrl.T.Helper()
++	ret := m.ctrl.Call(m, "GetTraceID")
++	ret0, _ := ret[0].(string)
++	ret1, _ := ret[1].(bool)
++	return ret0, ret1
++}
++
++// GetTraceID indicates an expected call of GetTraceID.
++func (mr *MockTracerSpanMockRecorder) GetTraceID() *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTraceID", reflect.TypeOf((*MockTracerSpan)(nil).GetTraceID))
++}
++
++// InjectContext mocks base method.
++func (m *MockTracerSpan) InjectContext(envoySpan shared.TracerSpanHandle) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "InjectContext", envoySpan)
++}
++
++// InjectContext indicates an expected call of InjectContext.
++func (mr *MockTracerSpanMockRecorder) InjectContext(envoySpan any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectContext", reflect.TypeOf((*MockTracerSpan)(nil).InjectContext), envoySpan)
++}
++
++// Log mocks base method.
++func (m *MockTracerSpan) Log(timestampNs int64, event shared.UnsafeEnvoyBuffer) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "Log", timestampNs, event)
++}
++
++// Log indicates an expected call of Log.
++func (mr *MockTracerSpanMockRecorder) Log(timestampNs, event any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Log", reflect.TypeOf((*MockTracerSpan)(nil).Log), timestampNs, event)
++}
++
++// ReserveTags mocks base method.
++func (m *MockTracerSpan) ReserveTags(tagsSize uint64) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "ReserveTags", tagsSize)
++}
++
++// ReserveTags indicates an expected call of ReserveTags.
++func (mr *MockTracerSpanMockRecorder) ReserveTags(tagsSize any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReserveTags", reflect.TypeOf((*MockTracerSpan)(nil).ReserveTags), tagsSize)
++}
++
++// SetBaggage mocks base method.
++func (m *MockTracerSpan) SetBaggage(key, value shared.UnsafeEnvoyBuffer) {
++	m.ctrl.T.Helper()
++	m.ctrl.Call(m, "SetBaggage", key, value)
++}
++
++// SetBaggage indicates an expected call of SetBaggage.
++func (mr *MockTracerSpanMockRecorder) SetBaggage(key, value any) *gomock.Call {
++	mr.mock.ctrl.T.Helper()
++	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetBaggage", reflect.TypeOf((*MockTracerSpan)(nil).SetBaggage), key, value)
++}
++
++// SetOpe
 ```
 
-**File**: `source/extensions/filters/network/dynamic_modules/BUILD` (modified, +2/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/shared/tracer.go` (added, +82/-0)
 ```diff
-@@ -36,6 +36,8 @@ envoy_cc_library(
-     deps = [
-         ":filter_config_lib",
-         "//envoy/access_log:access_log_interface",
-+        "//envoy/event:dispatcher_interface",
-+        "//envoy/event:dispatcher_thread_deletable",
-         "//envoy/event:schedulable_cb_interface",
-         "//envoy/event:timer_interface",
-         "//envoy/http:async_client_interface",
+@@ -0,0 +1,82 @@
++//go:generate mockgen -source=tracer.go -destination=mocks/mock_tracer.go -package=mocks
++package shared
++
++// TracerConfigHandle exposes host services while a tracer configuration is being created. The
++// TracerConfig is expected to retain it afterward, so spans can update metrics for as long as the
++// tracer configuration exists.
++type TracerConfigHandle interface {
++	// Log writes a message to Envoy's logger at the given level.
++	Log(level LogLevel, format string, args ...any)
++
++	// GetLogLevel returns the current effective log level of Envoy's logger.
++	GetLogLevel() LogLevel
++
++	// IsLogLevelEnabled reports whether the given log level is enabled.
++	IsLogLevelEnabled(level LogLevel) bool
++
++	// DefineHistogram defines a histogram metric with optional tag keys. Only legal while the
++	// tracer configuration is being created, i.e. during TracerConfigFactory.Create; returns
++	// MetricsFrozen if called afterwards.
++	DefineHistogram(name string, tagKeys ...string) (MetricID, MetricsResult)
++
++	// DefineGauge defines a gauge metric. See DefineHistogram for when this may be called.
++	DefineGauge(name string, tagKeys ...string) (MetricID, MetricsResult)
++
++	// DefineCounter defines a counter metric. See DefineHistogram for when this may be called.
++	DefineCounter(name string, tagKeys ...string) (MetricID, MetricsResult)
++
++	// RecordHistogramValue records a histogram value with optional tag values. May be called at
++	// any time after the histogram is defined, including from a span created later.
++	RecordHistogramValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
++
++	// SetGaugeValue sets a gauge value with optional tag values. May be called at any time.
++	SetGaugeValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
++
++	// IncrementCounterValue increments a counter value with optional tag values. May be called
++	// at any time.
++	IncrementCounterValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
++}
++
++// TracerSpanHandle reads and writes the trace context (propagation headers) and stream metadata
++// of the request a span belongs to.
++//
++// It is handed to TracerConfig.StartSpan and TracerSpan.InjectContext as a call parameter: the
++// ABI only supplies the underlying pointer for the duration of those two calls, so a TracerSpan
++// must not retain it.
++type TracerSpanHandle interface {
++	// Log writes a message to Envoy's logger at the given level.
++	Log(level LogLevel, format string, args ...any)
++
++	// GetLogLevel returns the current effective log level of Envoy's logger.
++	GetLogLevel() LogLevel
++
++	// IsLogLevelEnabled reports whether the given log level is enabled.
++	IsLogLevelEnabled(level LogLevel) bool
++
++	// GetContextValue looks up a trace context (propagation header) value by key. Operates on
++	// whichever context is currently active: the incoming request during StartSpan, the outgoing
++	// request during InjectContext. The returned buffer aliases Envoy-owned memory valid only for
++	// the duration of this call.
++	GetContextValue(key string) (UnsafeEnvoyBuffer, bool)
++
++	// SetContextValue sets a trace context value, typically used from InjectContext to write
++	// propagation headers.
++	SetContextValue(key, value string)
++
++	// RemoveContextValue removes a trace context value.
++	RemoveContextValue(key string)
++
++	// GetProtocol returns the protocol of the traceable stream, for example "HTTP/1.1" or
++	// "HTTP/2". The returned buffer aliases Envoy-owned memory valid only for the duration of
++	// this call.
++	GetProtocol() (UnsafeEnvoyBuffer, bool)
++
++	// GetHost returns the host of the traceable stream. Same aliasing as GetProtocol.
++	GetHost() (UnsafeEnvoyBuffer, bool)
++
++	// GetPath returns the path of the traceable stream. Same aliasing as GetProtocol.
++	GetPath() (UnsafeEnvoyBuffer, bool)
++
++	// GetMethod returns the method of the traceable stream. Same aliasing as GetProtocol.
++	GetMethod() (UnsafeEnvoyBuffer, bool)
++}
 ```
 
-**File**: `source/extensions/filters/network/dynamic_modules/abi_impl.cc` (modified, +121/-0)
+**File**: `source/extensions/dynamic_modules/sdk/go/shared/tracer_api.go` (added, +127/-0)
 ```diff
-@@ -2,8 +2,11 @@
- #include <chrono>
- #include <cstddef>
- #include <limits>
-+#include <memory>
- 
- #include "envoy/config/core/v3/socket_option.pb.h"
-+#include "envoy/event/dispatcher.h"
-+#include "envoy/event/dispatcher_thread_deletable.h"
- #include "envoy/http/message.h"
- #include "envoy/registry/registry.h"
- #include "envoy/router/string_accessor.h"
-@@ -41,6 +44,7 @@ using Envoy::Extensions::DynamicModules::narrowToInt;
- using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilter;
- using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfig;
- using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfigScheduler;
-+using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfigTimer;
- using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterScheduler;
- using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterTimer;
- namespace Buffer = Envoy::Buffer;
-@@ -1738,6 +1742,123 @@ envoy_dynamic_module_callback_network_filter_config_scheduler_new(
-   return new DynamicModuleNetworkFilterConfigScheduler(filter_config->scheduler_target_);
- }
- 
-+envoy_dynamic_module_type_network_filter_config_timer_module_ptr
-+envoy_dynamic_module_callback_network_filter_config_timer_new(
-+    envoy_dynamic_module_type_network_filter_config_envoy_ptr filter_config_envoy_ptr) {
-+  auto* config = static_cast<DynamicModuleNetworkFilterConfig*>(filter_config_envoy_ptr);
-+  // The wrapper is allocated first so the callback can capture its stable heap address.
-+  auto* timer_wrapper = new DynamicModuleNetworkFilterConfigTimer(config->weak_from_this(),
-+                                                                  config->main_thread_dispatcher_);
-+  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
-+    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_new must be called on "
-+                 "the main thread");
-+    return static_cast<void*>(timer_wrapper);
-+  }
-+  timer_wrapper->setTimer(config->main_thread_dispatcher_.createTimer(
-+      [weak_config = config->weak_from_this(), timer_wrapper]() {
-+        // Released last, when the callback returns. If it is the last reference, that runs the
-+        // config's destroy hook, which may delete this timer, so nothing below may run after it.
-+        auto config_shared = weak_config.lock();
-+        if (config_shared == nullptr || timer_wrapper->inactive() ||
-+            config_shared->in_module_config_ == nullptr ||
-+            config_shared->on_network_filter_config_timer_fired_ == nullptr) {
-+          return;
-+        }
-+        timer_wrapper->beginFiring();
-+        config_shared->on_network_filter_config_timer_fired_(config_shared.get(),
-+                                                             config_shared->in_module_config_,
-+                                                             static_cast<void*>(timer_wrapper));
-+        if (timer_wrapper->endFiring()) {
-+          delete timer_wrapper;
-+        }
-+      }));
-+  return static_cast<void*>(timer_wrapper);
+@@ -0,0 +1,127 @@
++//go:generate mockgen -source=tracer_api.go -destination=mocks/mock_tracer_api.go -package=mocks
++package shared
++
++// TraceReason is the reason Envoy decided to trace, or not trace, a request.
++type TraceReason uint32
++
++const (
++	TraceReasonNotTraceable TraceReason = iota
++	TraceReasonHealthCheck
++	TraceReasonSampling
++	TraceReasonServiceForced
++	TraceReasonClientForced
++)
++
++// TracerSpan is a single trace span, created per StartSpan or SpawnChild call and alive until
++// Envoy destroys it. Every method is called by the single thread that owns it, so it may keep
++// mutable per-span state without synchronization.
++type TracerSpan interface {
++	// SetOperation updates the span's operation name.
++	//
++	// operation aliases Envoy-owned memory valid only for the duration of this call.
++	SetOperation(operation UnsafeEnvoyBuffer)
++
++	// SetTag sets a tag on the span.
++	//
++	// key and value alias Envoy-owned memory valid only for the duration of this call.
++	SetTag(key, value UnsafeEnvoyBuffer)
++
++	// ReserveTags reserves capacity for tags that will be set via SetTag.
++	ReserveTags(tagsSize uint64)
++
++	// Log records a log event on the span.
++	//
++	// event aliases Envoy-owned memory valid only for the duration of this call.
++	Log(timestampNs int64, event UnsafeEnvoyBuffer)
++
++	// Finish finishes the span and reports it.
++	Finish()
++
++	// InjectContext is called when Envoy needs to propagate trace context to an upstream
++	// request. Use envoySpan's Set/Remove methods to write propagation headers.
++	InjectContext(envoySpan TracerSpanHandle)
++
++	// SpawnChild creates a child span. Returning nil results in a NullSpan being used for the
++	// child.
++	//
++	// name aliases Envoy-owned memory valid only for the duration of this call.
++	SpawnChild(name UnsafeEnvoyBuffer, startTimeNs int64) TracerSpan
++
++	// SetSampled overrides the sampling decision.
++	SetSampled(sampled bool)
++
++	// UseLocalDecision reports whether Envoy's own sampling decision should be used (true) or the
++	// module's own (false).
++	UseLocalDecision() bool
++
++	// GetBaggage returns a baggage value by key.
++	//
++	// key aliases Envoy-owned memory valid only for the duration of this call. The returned
++	// string need only stay reachable until this call returns.
++	GetBaggage(key UnsafeEnvoyBuffer) (string, bool)
++
++	// SetBaggage sets a baggage key/value pair.
++	//
++	// key and value alias Envoy-owned memory valid only for the duration of this call.
++	SetBaggage(key, value UnsafeEnvoyBuffer)
++
++	// GetTraceID returns the trace ID.
++	//
++	// Unlike GetBaggage, the returned bytes must stay valid until the span is destroyed, per the
++	// ABI. The SDK keeps them reachable that long, so a fresh value on every call is fine.
++	GetTraceID() (string, bool)
++
++	// GetSpanID returns the span ID. Same lifetime requirement as GetTraceID.
++	GetSpanID() (string, bool)
 +}
 +
-+void envoy_dynamic_module_callback_network_filter_config_timer_enable(
-+    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr,
-+    uint64_t delay_milliseconds) {
-+  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
-+    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_enable must be called "
-+                 "on the main thread");
-+    return;
-+  }
-+  auto* timer = static_cast<DynamicModuleNetworkFilterConfigTimer*>(timer_ptr);
-+  // A timer of a destroyed config, or one a worker deleted, stays disarmed.
-+  if (timer->inactive() || !timer->timer().has_value()) {
-+    return;
-+  }
-+  // Keeps a huge delay from overflowing the signed time arithmetic of the dispatcher.
-+  constexpr uint64_t max_delay_milliseconds =
-+      std::chrono::milliseconds(std::chrono::hours(24 * 365)).count();
-+  timer->timer()->enableTimer(
-+      std::chrono::milliseconds(std::min(delay_milliseconds, max_delay_milliseconds)));
++// EmptyTracerSpan is a no-op TracerSpan. Embed it to get forward-compatible defaults for the
++// optional methods.
++type EmptyTracerSpan struct{}
++
++func (s *EmptyTracerSpan) ReserveTags(uint64) {}
++
++func (s *EmptyTracerSpan) UseLocalDecision() bool { return true }
++
++func (s *EmptyTracerSpan) GetBaggage(UnsafeEnvoyBuffer) (string, bool) { return "", false }
++
++func (s *EmptyTracerSpan) SetBaggage(UnsafeEnvoyBuffer, UnsafeEnvoyBuffer) {}
++
++func (s *EmptyTracerSpan) GetTraceID() (string, bool) { return "", false }
++
++func (s *EmptyTracerSpan) GetSpanID() (string, bool) { return "", false }
++
++// TracerConfig produces spans for one tracer entry.
++//
++// A single instance is created once on the main thread when the tracer is loaded. StartSpan is
++// then called from whichever thread handles the request being traced, so it must be safe for
++// concurrent use.
++type TracerConfig interface {
++	// StartSpan starts a new span. Returning nil results in a NullSpan being used.
++	//
++	// operationName aliases Envoy-owned memory valid only for the duration of this call.
++	StartSpan(handle TracerSpanHandle, operationName UnsafeEnvoyBuffer, traced bool,
++		reason TraceReason) TracerSpan
++
++	// OnDestroy is called when Envoy destroys the tracer configuration. Every span this
++	// configuration produced has already been destroyed by then.
++	OnDestroy()
 +}
 +
-+void envoy_dynamic_module_callback_network_filter_config_timer_disable(
-+    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr) {
-+  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
-+    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_disable must be "
-+                 "called on the main thread");
-+    return;
-+  }
-+  auto timer = static_cast<DynamicModuleNetworkFilterConfigTimer*>(timer_ptr)->timer();
-+  if (timer.has_value()) {
-+    timer->disableTimer();
-+  }
-+}
++// EmptyTracerConfig is a no-op OnDestroy for TracerConfig implementations with nothing to clean
++// up. It does not implement StartSpan, since that method has no sensible default.
++type EmptyTracerConfig struct{}
 +
-+bool envoy_dynamic_module_callback_network_filter_config_timer_enabled(
-+    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr) {
-+  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
-+    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_enabled must be "
-+                 "called on the main 
++// OnDestroy implements TracerConfig.
++func (c *EmptyTracerConfig) OnDestroy() {}
++
++// TracerConfigFactory parses the configuration for one tracer entry and builds the TracerConfig
++// that produces its spans.
++type TracerConfigFactory interface {
++	// Create parses unparsedConfig and returns the tracer configuration, or an error if the
++	// configuration is invalid. A nil TracerConfig with no error is also a failure; either way,
++	// Envoy rejects the configuration.
++	//
++	// unparsedConfig aliases Envoy-owned memory val
+```
+
+---
+
+### Incident Patch 3: `1b8ddeca` (2026-12-21)
+**Commit Message**: compat/openssl: fix const-discarding warnings in generated mappings (#50357)
+
+Add handwritten mappings that `const_cast` arguments where BoringSSL
+takes `const T*` but OpenSSL takes `T*`, silencing
+`-Wincompatible-pointer-types-discards-qualifiers`.
+
+Signed-off-by: Jonh Wendell <[REDACTED_EMAIL]>
+
+**File**: `compat/openssl/source/ASN1_STRING_data.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/asn1.h>
++#include <ossl.h>
++
++extern "C" const uint8_t* ASN1_STRING_data(const ASN1_STRING* str) {
++  return ossl.ossl_ASN1_STRING_data(const_cast<ASN1_STRING*>(str));
++}
+```
+
+**File**: `compat/openssl/source/EVP_DigestSignInit.cc` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++#include <openssl/evp.h>
++#include <ossl.h>
++
++extern "C" int EVP_DigestSignInit(EVP_MD_CTX* ctx, EVP_PKEY_CTX** pctx, const EVP_MD* type,
++                                  ENGINE* e, const EVP_PKEY* pkey) {
++  return ossl.ossl_EVP_DigestSignInit(ctx, pctx, type, e, const_cast<EVP_PKEY*>(pkey));
++}
+```
+
+**File**: `compat/openssl/source/EVP_DigestVerifyInit.cc` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++#include <openssl/evp.h>
++#include <ossl.h>
++
++extern "C" int EVP_DigestVerifyInit(EVP_MD_CTX* ctx, EVP_PKEY_CTX** pctx, const EVP_MD* type,
++                                    ENGINE* e, const EVP_PKEY* pkey) {
++  return ossl.ossl_EVP_DigestVerifyInit(ctx, pctx, type, e, const_cast<EVP_PKEY*>(pkey));
++}
+```
+
+**File**: `compat/openssl/source/EVP_PKEY_CTX_new.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/evp.h>
++#include <ossl.h>
++
++extern "C" EVP_PKEY_CTX* EVP_PKEY_CTX_new(const EVP_PKEY* pkey, ENGINE* e) {
++  return ossl.ossl_EVP_PKEY_CTX_new(const_cast<EVP_PKEY*>(pkey), e);
++}
+```
+
+**File**: `compat/openssl/source/EVP_PKEY_set1_RSA.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/evp.h>
++#include <ossl.h>
++
++extern "C" int EVP_PKEY_set1_RSA(EVP_PKEY* pkey, const RSA* key) {
++  return ossl.ossl_EVP_PKEY_set1_RSA(pkey, const_cast<RSA*>(key));
++}
+```
+
+**File**: `compat/openssl/source/SSL_get1_session.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/ssl.h>
++#include <ossl.h>
++
++extern "C" SSL_SESSION* SSL_get1_session(const SSL* ssl) {
++  return ossl.ossl_SSL_get1_session(const_cast<SSL*>(ssl));
++}
+```
+
+**File**: `compat/openssl/source/SSL_set_SSL_CTX.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/ssl.h>
++#include <ossl.h>
++
++extern "C" SSL_CTX* SSL_set_SSL_CTX(SSL* ssl, const SSL_CTX* ctx) {
++  return ossl.ossl_SSL_set_SSL_CTX(ssl, const_cast<SSL_CTX*>(ctx));
++}
+```
+
+**File**: `compat/openssl/source/SSL_set_session.cc` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++#include <openssl/ssl.h>
++#include <ossl.h>
++
++extern "C" int SSL_set_session(SSL* ssl, const SSL_SESSION* session) {
++  return ossl.ossl_SSL_set_session(ssl, const_cast<SSL_SESSION*>(session));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50309** (2026-12-19): dynamic_modules: fail closed after nested Rust network hook panics (@mathetake)
-- **PR #50307** (2026-12-20): dynamic_modules: add a config-level timer to network filters (@mathetake)
-- **PR #50302** (2026-12-18): dynamic_modules: revert 48974 - let a stats sink retain its flush snapshot past the flush hook (@jmarantz)
-- **PR #50300** (2026-12-18): deps: Bump `bazel-registry` -> 9f53d68 (+gperftools) (@dependency-envoy[bot])
-- **PR #50299** (closed): deps: Bump `bazel-registry` -> 98f58b1 (@dependency-envoy[bot])
-- **PR #50298** (2026-12-18): deps: Bump `bazel-registry` -> 42aa598 (+2 deps) (@dependency-envoy[bot])
+- **PR #50360** (2026-12-21): ci: avoid duplicate `--host_platform` expansion warning with `--config=rbe` (@jwendell)
+- **PR #50359** (2026-12-21): http: extract LowerCaseString into a standalone header target (@botengyao)
+- **PR #50357** (2026-12-21): compat/openssl: fix const-discarding warnings in generated mappings (@jwendell)
+- **PR #50356** (2026-12-21): ext_authz: look up exact header patterns in a hash set (@agrawroh)
+- **PR #50353** (2026-12-21): dynamic_modules: fail a bootstrap writer's write when its manager throws a non-Envoy exception (@agrawroh)
+- **PR #50323** (2026-12-21): http: resolve request-path runtime guards once per call site (@agrawroh)
 
 ---
 
@@ -2024,38 +2284,34 @@ so the stream waits for `message_timeout` and the client gets a 504.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ext_proc: keep a request that the HTTP service client starts from a reply callba
+## X. test: fix Windows portability across extension unit and integration tests
 
 **RULE**:
-When implementing operations in `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b3144e3d`: ext_proc: keep a request that the HTTP service client starts from a reply callback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41dddb2e`: test: fix Windows portability across extension unit and integration tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Fixed the :ref:`external processing filter <config_http_filters_ext_proc>` configured with
-:ref:`http_service <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.http_service>`
-losing track of a request to the side service that was sent while the reply to the previous request
-was being handled, for example the response headers message of a local reply sent while handling
-the request headers reply. The reply to that request was dropped, so the stream waited for
-:ref:`message_timeout <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.message_timeout>`,
-and the request was not cancelled when the stream was destroyed, so its completion called into the
-destroyed HTTP client.
+#include "envoy/common/platform.h"
+#if ENVOY_PLATFORM_ENABLE_SEND_RST
+#endif
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#if ENVOY_PLATFORM_ENABLE_SEND_RST
+#endif
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3144e3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41dddb2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

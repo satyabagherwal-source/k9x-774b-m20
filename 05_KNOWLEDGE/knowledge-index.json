@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T05:54:32.073Z",
+  "last_updated": "2026-12-22T06:11:01.726Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39514,
+  "total_items": 39519,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218050,8 +218050,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "b3144e3d",
-      "content_hash": "805ee368ce67aa16087f98e2244dd0eba8008a99c233be45ae0e7aed57a79be9",
+      "source_version": "41dddb2e",
+      "content_hash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -218214,6 +218214,11 @@
           "number": 15204,
           "title": "keep a request that the HTTP service client starts from a reply callba",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15402,
+          "title": "fix Windows portability across extension unit and integration tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218221,7 +218226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T02:37:52.774Z",
+      "verified_at": "2026-12-22T06:09:22.043Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218263,10 +218268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "b3144e3d",
-      "content_hash": "9375f5fbd4ce68396e4f0d450aa5ed43b3f6709a7595217c44fd52b1c4f2523d",
+      "source_version": "41dddb2e",
+      "content_hash": "e0489a8e6be4f2f7d4f9315cc363e5213121fe4faca4f8175017db2acb45ae45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T02:37:53.811Z"
+      "persisted_at": "2026-12-22T06:09:23.505Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -218275,10 +218280,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "b3144e3d",
-      "content_hash": "9e7490b72cdd835a8295d131fe7aca71e45601c2653b35fffdc54cb8f12ce12b",
+      "source_version": "41dddb2e",
+      "content_hash": "689c55c4bd2b34da8ca1413b4ce50154375935c7df0bc458fc0cfdac2dcc94e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:37:54.157Z"
+      "persisted_at": "2026-12-22T06:09:23.988Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -218819,9 +218824,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a80a1da551af21dc2e008b96e355968347fa7909e2cc62ec5d4404c23d067ab",
+      "content_hash": "f522f953725349910d6f08b653a7212404e5e7a29d13fbaa4d9196d863ab3fed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T02:38:07.632Z"
+      "persisted_at": "2026-12-22T06:10:58.352Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -218831,9 +218836,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "31228e04d58cf95f15ef64d7edb941172ade69135918fc9d6a7c08d369d4a1b8",
+      "content_hash": "85422d569f0b7ac5f826a5f5960ae39f3609d022f3eca42d12db2664acd17076",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:38:07.906Z"
+      "persisted_at": "2026-12-22T06:10:58.807Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -237305,9 +237310,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "daadc7b368a358c467ccb37f4ed20c793ea6c2d7e20f7c14d15f124e89a7a3d0",
+      "content_hash": "d1a2732c0594ceec3ddcf02c93c13592e99e6bc318db1d38aea1157cf5b83160",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T05:27:58.222Z"
+      "persisted_at": "2026-12-22T06:11:01.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237317,9 +237322,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ecf712142a8da6c2be45fb4cccf9dc9ea50567370637a1d4c6e009ee9accf2c",
+      "content_hash": "d85674fc12e6710c6ace772fc2ad304b151f4c0c280286258209b7bb93193b46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:27:58.656Z"
+      "persisted_at": "2026-12-22T06:11:01.726Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -461704,13 +461709,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IY4I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2B60-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "80e4da1a8eac562d6d72239c028a1eafd5c479b49224e579efaf16f263d54cda",
+      "content_hash": "92e0b08e24806b27f49f99c1ae11b7afda2ba8963c6b9ed964f267a7e680d779",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T05:27:57.762Z"
+      "persisted_at": "2026-12-22T06:11:00.745Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -517588,7 +517593,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
       "source_version": "hf-fishaudio-realtime1-mini-thinker",
-      "content_hash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
+      "content_hash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
       "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
       "promoted_rules": [
@@ -517608,7 +517613,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T09:51:01.949Z",
+      "verified_at": "2026-12-22T06:09:09.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -555350,6 +555355,68 @@
       "content_hash": "0a2f7e84343027d765b9d57a5800836777835d8875268d1d2d3a79eeb9e42d53",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T05:54:31.255Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-research-knowledge-intelligence-fishaudio-re.md",
+      "title": "Research & Knowledge Intelligence: fishaudio/realtime1-mini-thinker Core Invariants",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "content_hash": "0ad5fef2d1a8d5ff90728539e4e6a9aa708b3b91c70940396679b4d2035561fc",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T06:09:10.943Z"
+    },
+    "rule-15402": {
+      "learning_id": "rule-15402",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15402,
+      "title": "fix Windows portability across extension unit and integration tests",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "41dddb2e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T06:09:22.043Z"
+    },
+    "candidate_directive-fix-windows-portability-across-extension-unit-and-integration-tests": {
+      "item_id": "candidate_directive-fix-windows-portability-across-extension-unit-and-integration-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-07SE-fix-windows-portability-across-extension-unit-and-integration-tests.md",
+      "title": "fix Windows portability across extension unit and integration tests",
+      "repository": "envoyproxy/envoy",
+      "source_version": "41dddb2e",
+      "content_hash": "7d76938ccbf41af0557ac7ffc6101e4405a7bbbd99e59e95748e748f30c03fd5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T06:09:23.056Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-learnings-research-knowledge-intelligence-hf.md",
+      "title": "Research & Knowledge Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40b8aeabf346c74275ee2af3c21584bdf6f5af8baa5b2f71b8401462b4a38fe3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-22T06:10:07.596Z"
+    },
+    "candidate_directive-test-fix-windows-portability-across-extension-unit-and-integration-tests": {
+      "item_id": "candidate_directive-test-fix-windows-portability-across-extension-unit-and-integration-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-28X6-test-fix-windows-portability-across-extension-unit-and-integration-tests.md",
+      "title": "test: fix Windows portability across extension unit and integration tests",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61b7e3d24207e9e3224b3667d180eb0d937d743a3bcc1fc5260e973b1187ed99",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T06:10:57.835Z"
     }
   },
   "ai-builder-brain": {

@@ -20945,3 +20945,7 @@
 | `CYCLE-20261222-GLT8` | `2026-12-22T05:54:08.108Z` | `MiniMaxAI/MiniMax-M3.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-m3.1-flash-learnings.md` | Yes (`c2afe567...`) |
 | `CYCLE-20261222-GTXN` | `2026-12-22T05:54:18.635Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15400` | Yes (`2b33414f...`) |
 | `CYCLE-20261222-GX6W` | `2026-12-22T05:54:22.856Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15401` | Yes (`6c904f59...`) |
+| `CYCLE-20261222-ZY0C` | `2026-12-22T06:09:10.380Z` | `fishaudio/realtime1-mini-thinker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | Yes (`6d4a633a...`) |
+| `CYCLE-20261222-07DJ` | `2026-12-22T06:09:22.519Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15402` | Yes (`9a857fb7...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T06:10:06.906Z` | `hf-fishaudio-realtime1-mini-thinker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CE4E3B51` [Domain D] | Yes (`3a7ec3cc...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T06:10:56.668Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-E3284F75` [Domain K] | Yes (`a762a071...`) |

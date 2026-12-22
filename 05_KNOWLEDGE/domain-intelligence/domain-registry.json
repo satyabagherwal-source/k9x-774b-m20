@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T05:54:31.724Z",
-  "total_records": 4600,
+  "last_updated": "2026-12-22T06:11:01.259Z",
+  "total_records": 4604,
   "domains": {
     "A": {
       "total": 57,
@@ -139,7 +139,7 @@
       ]
     },
     "D": {
-      "total": 1482,
+      "total": 1485,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1622,7 +1622,10 @@
         "DOM-D-A98CA79D",
         "domain_intelligence-research-knowledge-intelligence-huggingfaceswarms-smolswarm-9b-core-invariants",
         "DOM-D-2434814C",
-        "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core"
+        "domain_intelligence-research-knowledge-intelligence-hf-huggingfaceswarms-smolswarm-9b-learnings-core",
+        "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants",
+        "DOM-D-CE4E3B51",
+        "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co"
       ]
     },
     "E": {
@@ -4196,7 +4199,7 @@
       ]
     },
     "K": {
-      "total": 379,
+      "total": 380,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4576,7 +4579,8 @@
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants",
         "DOM-K-FCA7E28C",
         "DOM-K-A00A6CCC",
-        "DOM-K-77496ED6"
+        "DOM-K-77496ED6",
+        "DOM-K-E3284F75"
       ]
     },
     "L": {
@@ -13052,8 +13056,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "9375f5fbd4ce68396e4f0d450aa5ed43b3f6709a7595217c44fd52b1c4f2523d",
-      "created_at": "2026-12-21T02:37:53.811Z"
+      "content_hash": "e0489a8e6be4f2f7d4f9315cc363e5213121fe4faca4f8175017db2acb45ae45",
+      "created_at": "2026-12-22T06:09:23.505Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13172,8 +13176,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "4a80a1da551af21dc2e008b96e355968347fa7909e2cc62ec5d4404c23d067ab",
-      "created_at": "2026-12-21T02:38:07.632Z"
+      "content_hash": "f522f953725349910d6f08b653a7212404e5e7a29d13fbaa4d9196d863ab3fed",
+      "created_at": "2026-12-22T06:10:58.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -17391,8 +17395,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "daadc7b368a358c467ccb37f4ed20c793ea6c2d7e20f7c14d15f124e89a7a3d0",
-      "created_at": "2026-12-22T05:27:58.222Z"
+      "content_hash": "d1a2732c0594ceec3ddcf02c93c13592e99e6bc318db1d38aea1157cf5b83160",
+      "created_at": "2026-12-22T06:11:01.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -83090,6 +83094,108 @@
       "repository": "temporalio-temporal-learnings",
       "content_hash": "69ef81e3150814446998881f80d69c7db0faec6191edba43f41617371b70f9b4",
       "created_at": "2026-12-22T05:54:29.875Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-fishaudio-realtime1-mini-thinker-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: fishaudio/realtime1-mini-thinker Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-research-knowledge-intelligence-fishaudio-re.md",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "content_hash": "0ad5fef2d1a8d5ff90728539e4e6a9aa708b3b91c70940396679b4d2035561fc",
+      "created_at": "2026-12-22T06:09:10.943Z"
+    },
+    "DOM-D-CE4E3B51": {
+      "record_id": "DOM-D-CE4E3B51",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): fishaudio/realtime1-mini-thinker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/fishaudio/realtime1-mini-thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker))  \n> **Source Version**: `hf-fishaudio`  \n> **Lice",
+      "content_hash": "3a7ec3cc513df7b28c336d221fd37fbfcf67b8b699f5fbd7fdcaf801abc06c3a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md`  \n> **Source**: huggingface ([http -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md`  \n> **Source**: huggingface ([http",
+      "provenance": {
+        "source_uri": "project://hf-fishaudio-realtime1-mini-thinker/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T06:09:27.145Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fishaudio-realtime1-mini-thinker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-fishaudio-realtime1-mini-thinker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T06:10:06.817Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-learnings-research-knowledge-intelligence-hf.md",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "content_hash": "40b8aeabf346c74275ee2af3c21584bdf6f5af8baa5b2f71b8401462b4a38fe3",
+      "created_at": "2026-12-22T06:10:07.596Z"
+    },
+    "DOM-K-E3284F75": {
+      "record_id": "DOM-K-E3284F75",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test: fix Windows portability across extension unit and integration tests",
+      "content": "When implementing operations in `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "a762a07156636916b86049ef01de5a61557bfd3413df301b140d8606897855d5",
+      "summary": "Prevents defects observed in production commit `41dddb2e`: test: fix Windows portability across extension unit and integration tests. Unvali -> When implementing operations in `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`, engineers MUST enforce ",
+      "provenance": {
+        "source_uri": "project://envoyproxy-envoy/envoyproxy-envoy-learnings.md",
+        "source_version": "41dddb2e",
+        "observed_at": "2026-12-22T06:09:20.348Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (envoyproxy-envoy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of envoyproxy-envoy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T06:10:56.600Z"
     }
   }
 }
