@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T20:13:17.538Z",
+  "last_updated": "2026-12-22T20:28:33.892Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180618,6 +180618,46 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F184AD-withhold-rule-mismatch-beside-a-kind-mis.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-P32E",
+      "directive_title": "Stop the log and account lookups from hanging the main thread",
+      "source_repo": "rafsoh-dimeapp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P32E-stop-the-log-and-account-lookups-from-hanging-the-main-thread.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-P4O4",
+      "directive_title": "LEFT, RIGHT, LPAD, and RPAD for multibyte strings",
+      "source_repo": "gluesql-gluesql-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P4O4-left-right-lpad-and-rpad-for-multibyte-strings.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-18EB3D",
+      "directive_title": "Stop the log and account lookups from hanging the main thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rafsoh-dimeapp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-18EB3D-stop-the-log-and-account-lookups-from-ha.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-8873A8",
+      "directive_title": "LEFT, RIGHT, LPAD, and RPAD for multibyte strings",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gluesql-gluesql",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8873A8-left-right-lpad-and-rpad-for-multibyte-s.md",
       "staged_date": "2026-12-22"
     }
   ]

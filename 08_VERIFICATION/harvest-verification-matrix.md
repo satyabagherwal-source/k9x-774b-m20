@@ -21096,3 +21096,6 @@
 | `CYCLE-20261222-4X7E` | `2026-12-22T20:12:51.098Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`b85102f6...`) |
 | `CYCLE-20261222-4ZI1` | `2026-12-22T20:12:54.073Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15498` | Yes (`0dd5ea16...`) |
 | `CYCLE-20261222-5BFT` | `2026-12-22T20:13:09.545Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15499` | Yes (`ff60eb38...`) |
+| `CYCLE-20261222-OLTQ` | `2026-12-22T20:28:09.470Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`483de8f5...`) |
+| `CYCLE-20261222-OSBH` | `2026-12-22T20:28:17.885Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15500` | Yes (`186f35b2...`) |
+| `CYCLE-20261222-OXRP` | `2026-12-22T20:28:24.949Z` | `gluesql/gluesql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15501` | Yes (`07c17e98...`) |

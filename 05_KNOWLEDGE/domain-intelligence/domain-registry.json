@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T20:13:17.879Z",
+  "last_updated": "2026-12-22T20:28:34.363Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -26982,8 +26982,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "11b587a9e3f1eb32aa192fd4d0a94032cfa2a302ebc39fb787cb048db7cb8f8f",
-      "created_at": "2026-12-16T22:28:29.759Z"
+      "content_hash": "77a88b2f3542684409d7944fa3e3c76db0caa7e462cca9931f1d3dc4a7d56280",
+      "created_at": "2026-12-22T20:28:10.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -26991,8 +26991,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "0a5afb2df719ae2e5126da6797353fbeda0353722b86c5521661592142afbf25",
-      "created_at": "2026-12-16T22:28:49.186Z"
+      "content_hash": "ded3d93ce1fd431c7819e7b94ed9089116bc5d24dbd02cfcec96448e79b52a1d",
+      "created_at": "2026-12-22T20:28:30.235Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",
@@ -28614,8 +28614,8 @@
       "title": "Architecture Intelligence: gluesql/gluesql Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gluesql-gluesql-architecture-intelligence-gluesql-gluesql-core-invariants.md",
       "repository": "gluesql/gluesql",
-      "content_hash": "5913731d32b39b491c8ee0b2179dc1e89531746a255151137cb9194629d1febe",
-      "created_at": "2026-11-27T21:47:56.785Z"
+      "content_hash": "63fd17af447f9e605e9f1eaa4ac709c8b66613452b3be0fda2a998ac22d48886",
+      "created_at": "2026-12-22T20:28:25.929Z"
     },
     "domain_intelligence-design-intelligence-cypress-io-cypress-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-cypress-io-cypress-learnings-core-invariants",
@@ -28632,8 +28632,8 @@
       "title": "Architecture Intelligence: gluesql-gluesql-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gluesql-gluesql-learnings-architecture-intelligence-gluesql-gluesql-learnings-co.md",
       "repository": "gluesql-gluesql-learnings",
-      "content_hash": "5258563adfe27e5e76e719315c91044f8a5c7edb19a243e6eb554d7e15c00423",
-      "created_at": "2026-11-27T21:48:01.668Z"
+      "content_hash": "d0ec378ce63d8ceb82d2d5fcfe789246db538bdbcc3c460afbd4264d74a83eaa",
+      "created_at": "2026-12-22T20:28:34.363Z"
     },
     "domain_intelligence-architecture-intelligence-webdriverio-webdriverio-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-webdriverio-webdriverio-core-invariants",
@@ -43423,8 +43423,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "ffac60ed8ab2a897b06058d637ee822492893ea6be9d813b4acd4663b6b29900",
-      "created_at": "2026-12-19T06:43:36.357Z"
+      "content_hash": "ce2fbacaaa9742db89e159d4502e0d9b87bef51d57fd9753443300d219355505",
+      "created_at": "2026-12-22T20:28:18.934Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -43432,8 +43432,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "c90637eaf4d9562ce9f8982f1046de43174914247562f3ef7e3f4f13280fe868",
-      "created_at": "2026-12-19T06:43:46.956Z"
+      "content_hash": "ad1bbe783907e0c51cbf5ebe85ccda5b88efd9ac4a4f540571afc308fa7a07a6",
+      "created_at": "2026-12-22T20:28:32.307Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",

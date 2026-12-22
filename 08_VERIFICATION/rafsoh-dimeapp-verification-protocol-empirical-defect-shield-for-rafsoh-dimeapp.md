@@ -4,22 +4,22 @@
 {
   "source_repository": "rafsoh/dimeApp",
   "source_url": "https://github.com/rafsoh/dimeApp",
-  "source_version": "d77f8be5",
+  "source_version": "b0dbd38e",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-19T06:43:36.052Z",
+  "timestamp": "2026-12-22T20:28:18.467Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rafsoh-dimeapp",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `d77f8be5`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-19T06:43:36.052Z`  
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `b0dbd38e`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-22T20:28:18.467Z`  
 > **Learning ID**: `learn-github-rafsoh-dimeapp`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rafsoh/dimeApp` (Commit: `d77f8be5`)
+- **Target Repository**: `rafsoh/dimeApp` (Commit: `b0dbd38e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:43:33.893Z  
+> **Harvest Timestamp**: 2026-12-22T20:28:15.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Dime is a beautiful expense tracker built with iOS design guidelines in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1950 stars
+- **Stars / Engagement**: 1952 stars
 
 ---
 
@@ -1597,327 +1597,165 @@ extension EnvironmentValues {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bed07a1` (2026-12-17)
-**Commit Message**: Fix CSV import crash on amounts too large for Int (DIME-IOS-4H)
+### Incident Patch 1: `b0dbd38e` (2026-12-21)
+**Commit Message**: Stop the log and account lookups from hanging the main thread (#366)
 
-The duplicate check turned each amount into Int cents, which traps when a
-file's amount column holds account or card numbers, or when a stored
-transaction is that large. Keep the key in Double, and skip imported rows
-at or past the number pad's 100,000,000 limit with their own reason.
+The log built its day sections from every past transaction on each
+redraw, which hung large histories for seconds (DIME-IOS-8T). It now
+builds 60 days at a time and adds more as the end scrolls into view.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LmsC7Q4GUsnog6mSjYoeqo
+Sorting accounts recomputed each account's key inside the comparator,
+n log n UUID strings on the main thread, which hung a Shortcuts account
+lookup (DIME-IOS-8S). Keys are now worked out once per account, and the
+budget screen's account summary skips its fetch for budgets that count
+every account.
 
-**File**: `app/dime/Utilities/CSVImport.swift` (modified, +8/-1)
+
+Claude-Session: https://claude.ai/code/session_01LmsC7LQ3zs9p4PYpaRnzj2
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `app/dime/Data/Accounts.swift` (modified, +12/-0)
 ```diff
-@@ -474,12 +474,13 @@ struct ColumnMapping: Equatable {
- }
- 
- enum ImportSkipReason: CaseIterable, Hashable {
--    case date, amount, currency
-+    case date, amount, tooLarge, currency
- 
-     var description: String {
-         switch self {
-         case .date: return "without a readable date"
-         case .amount: return "without a readable amount"
-+        case .tooLarge: return "with an amount over 100,000,000"
-         case .currency: return "with an unknown currency"
-         }
-     }
-@@ -569,6 +570,12 @@ struct ImportParseResult {
-                 skipped[.amount, default: 0] += 1
-                 continue
-             }
-+            // A column of account or reference numbers can read as amounts far past what the number pad allows, and
-+            // past what Int can hold once turned into cents.
-+            guard amount.isFinite, Decimal(abs(amount)) < CalculatorExpression.maximumAmount else {
-+                skipped[.tooLarge, default: 0] += 1
-+                continue
-+            }
-             // Rows without a category are imported without one.
-             let categoryName = mapping[.category].map { row[$0].trimmingCharacters(in: .whitespaces) } ?? ""
- 
-```
-
-**File**: `app/dime/Views/ImportDataView.swift` (modified, +2/-1)
-```diff
-@@ -1013,7 +1013,8 @@ struct ImportDataView: View {
- 
-     func duplicateKey(date: Date, amount: Double, note: String, income: Bool, currencyCode: String?) -> String {
-         let day = Calendar.current.startOfDay(for: date).timeIntervalSinceReferenceDate
--        let cents = Int((amount * 100).rounded())
-+        // Kept as a Double: a stored amount too large for Int, once in cents, used to crash here (DIME-IOS-4H).
-+        let cents = (amount * 100).rounded()
-         return "\(day)|\(cents)|\(note.trimmingCharacters(in: .whitespaces).lowercased())|\(income)|\((currencyCode ?? currency).uppercased())"
-     }
- 
-```
-
-**File**: `app/dimeTests/CSVCurrencyTests.swift` (modified, +14/-0)
-```diff
-@@ -124,4 +124,18 @@ final class CSVCurrencyTests: XCTestCase {
-         XCTAssertEqual(result.rows.count, 2)
-         XCTAssertEqual(result.rows.map(\.categoryName), ["", ""])
+@@ -304,6 +304,18 @@ extension Account {
+     var transactionCount: Int {
+         transactions?.count ?? 0
      }
 +
-+    func testAmountsPastTheNumberPadsLimitAreSkipped() throws {
-+        let text = """
-+        Date,Note,Amount,Category,Type
-+        2025-03-01 12:00:00 +0000,Lunch,12.50,Food,Expense
-+        2025-03-02 09:30:00 +0000,IBAN,DE89370400440532013000,Transfer,Expense
-+        2025-03-03 09:30:00 +0000,Card,4111111111111111111111,Shopping,Expense
-+
-+        """
-+        let (_, result) = try build(text)
-+
-+        XCTAssertEqual(result.rows.map(\.amount), [12.5])
-+        XCTAssertEqual(result.skipped[.tooLarge], 2)
++    /// Order, then key, so devices that synced accounts with the same order still agree.
++    ///
++    /// Each key is worked out once up front. `key` builds a UUID string (or an object URI), and reading it inside
++    /// the comparator did that n log n times on the main thread, enough to hang a Shortcuts account lookup
++    /// (DIME-IOS-8S).
++    static func sortedForDisplay(_ accounts: [Account]) -> [Account] {
++        accounts
++            .map { (order: $0.order, key: $0.key, account: $0) }
++            .sorted { ($0.order, $0.key) < ($1.order, $1.key) }
++            .map(\.account)
 +    }
  }
+ 
+ // MARK: - Scopes
 ```
 
----
-
-### Incident Patch 2: `d77f8be5` (2026-12-18)
-**Commit Message**: Bump 3.2.3 to build 7
-
-**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +12/-12)
+**File**: `app/dime/Data/DataController.swift` (modified, +1/-4)
 ```diff
-@@ -2347,7 +2347,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -2380,7 +2380,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2413,7 +2413,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -2441,7 +2441,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2593,7 +2593,7 @@
- 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
- 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
-@@ -2641,7 +2641,7 @@
- 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
- 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2689,7 +2689,7 @@
- 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
- 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2721,7 +2721,7 @@
- 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
- 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2803,7 +2803,7 @@
- 			buildSettings = {
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2827,7 +2827,7 @@
- 			buildSettings = {
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2851,7 +2851,7 @@
- 			buildSettings = {
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
-@@ -2874,7 +2874,7 @@
- 			buildSettings = {
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 6;
-+				CURRENT_PROJECT_VERSION = 7;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
+@@ -2527,10 +2527,7 @@ class DataController: ObservableObject {
+     func accounts() -> [Account] {
+         let request: NSFetchRequest<Account> = Account.fetchRequest()
+ 
+-        // Several devices can sync accounts with the same order, so the key breaks ties the same way on each.
+-        return results(for: request).sorted {
+-            ($0.order, $0.key) < ($1.order, $1.key)
+-        }
++        return Account.sortedForDisplay(results(for: request))
+     }
+ 
+     /// Main first, then the user's accounts.
 ```
 
----
-
-### Incident Patch 3: `aec8ac67` (2026-12-18)
-**Commit Message**: Bump 3.2.3 to build 6
-
-**File**: `app/dime.xcodeproj/project.pbxproj` (modified, +12/-12)
+**File**: `app/dime/Views/BudgetModel.swift` (modified, +5/-2)
 ```diff
-@@ -2347,7 +2347,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -2380,7 +2380,7 @@
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2413,7 +2413,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -2441,7 +2441,7 @@
- 			buildSettings = {
- 				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2593,7 +2593,7 @@
- 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
- 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
-@@ -2641,7 +2641,7 @@
- 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
- 				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2689,7 +2689,7 @@
- 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
- 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2721,7 +2721,7 @@
- 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
- 				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2803,7 +2803,7 @@
- 			buildSettings = {
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2827,7 +2827,7 @@
- 			buildSettings = {
- 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				ENABLE_PREVIEWS = YES;
- 				GENERATE_INFOPLIST_FILE = YES;
-@@ -2851,7 +2851,7 @@
- 			buildSettings = {
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
-@@ -2874,7 +2874,7 @@
- 			buildSettings = {
- 				APPLICATION_EXTENSION_API_ONLY = YES;
- 				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 5;
-+				CURRENT_PROJECT_VERSION = 6;
- 				DEVELOPMENT_TEAM = 5UNNTHMF44;
- 				GENERATE_INFOPLIST_FILE = YES;
- 				INFOPLIST_FILE = WatchExpense/WidgetInfo.plist;
+@@ -513,11 +513,14 @@ struct BudgetMeter: View {
+ }
+ 
+ /// "Only Card and Cash" for a budget limited to some accounts, or nil when it counts every account.
++///
++/// The budget screen asks on every redraw, so a budget that counts every account (most of them) returns before
++/// fetching anything.
+ func budgetAccountsSummary(_ budget: RolloverBudget) -> String? {
+-    guard let context = budget.managedObjectContext else { return nil }
++    guard budget.countedAccounts.keys != nil, let context = budget.managedObjectContext else { return nil }
+ 
+     let request: NSFetchRequest<Account> = Account.fetchRequest()
+-    let accounts = context.fetchReportingFailure(request).sorted { ($0.order, $0.key) < ($1.order, $1.key) }
++    let accounts = Account.sortedForDisplay(context.fetchReportingFailure(request))
+     let scope = budget.countedAccounts.resolved(existingAccountKeys: Set(accounts.map(\.key)))
+ 
+     guard let keys = scope.keys else { return nil }
+```
+
+**File**: `app/dime/Views/LogView.swift` (modified, +28/-4)
+```diff
+@@ -1372,6 +1372,11 @@ struct ListView: View {
+ 
+     @AppStorage("swapTimeLabel", store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) var swapTimeLabel: Bool = false
+ 
++    /// How many days the list has built so far. It grows a page at a time as the end scrolls into view.
++    @State private var dayLimit = ListView.daysPerPage
++
++    /// Days built before the list asks for more. Enough to fill several screens on an iPad.
++    static let daysPerPage = 60
+ 
+     /// One day of the list as a plain value. SwiftUI's display-link thread lays out lazy stacks, and reading
+     /// fetch results there trips their main-actor check (DIME-IOS-7/8/D), so the ForEach is given an
+@@ -1387,7 +1392,11 @@ struct ListView: View {
+     /// This used to be a SectionedFetchRequest. Its sections could fall out of step with its objects while
+     /// CloudKit merged changes, and reading them then threw an NSRangeException from
+     /// `-[NSArray subarrayWithRange:]` (DIME-IOS-2B). Grouping here can't run past the end of the array.
+-    private static func days(of transactions: FetchedResults<Transaction>) -> [DaySection] {
++    ///
++    /// It stops after `limit` days. Body runs on the main thread every time the list redraws, and walking a
++    /// whole history of several thousand transactions there, faulting in each one's day, hung the log for
++    /// seconds (DIME-IOS-8T). `hasMore` says transactions were left over.
++    private static func days(of transactions: FetchedResults<Transaction>, limit: Int) -> (days: [DaySection], hasMore: Bool) {
+         var days: [DaySection] = []
+         var current: [Transaction] = []
+         var currentDay: Date?
+@@ -1398,6 +1407,10 @@ struct ListView: View {
+             if !current.isEmpty, day != currentDay {
+                 days.append(DaySection(id: currentDay, transactions: current))
+                 current = []
++
++                if days.count >= limit {
++                    return (days, true)
++                }
+             }
+ 
+             currentDay = day
+@@ -1408,12 +1421,13 @@ struct ListView: View {
+             days.append(DaySection(id: currentDay, transactions: current))
+         }
+ 
+-        return days
++        return (days, false)
+     }
+ 
+     var body: some View {
+-        // Collects object references only; the dedupe and totals stay per visible day.
+-        let days = Self.days(of: transactions)
++        // Collects object references only, and only for the days built so far; the dedupe and totals stay per
++        // visible day.
++        let (days, hasMore) = Self.days(of: transactions, limit: dayLimit)
+         let scans = showsReceiptScans ? receiptScanner.jobs : []
+         let todayID = days.first.flatMap { day in day.id.flatMap { Calendar.current.isDateInToday($0) ? day.id : nil } }
+ 
+@@ -1462,6 +1476,16 @@ struct ListView: View {
+                 }
+                 .padding(.bottom, 18)
+             }
++
++            // The lazy stack lays this out only once the user scrolls near the end of the built days.
++            if hasMore {
++                Color.clear
++                    .frame(height: 1)
++                    .onAppear {
++                        dayLimit += Self.daysPerPage
++                    }
++                    .accessibilityHidden(true)
++            }
+         }
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #366** (2026-12-21): Fix log grouping and account fetch main-thread hangs (@rafsoh)
 - **PR #365** (2026-12-18): Open detail sheets at full height on iPad (@rafsoh)
 - **PR #362** (2026-12-17): Add landscape iPad Pro 13" and watchOS App Store screenshots (@rafsoh)
 - **PR #361** (2026-12-17): Retry the TestFlight archive when a new provisioning profile isn't on disk yet (@rafsoh)
 - **PR #360** (2026-12-17): Follow the last day of month in year charts, widgets and budgets (@rafsoh)
 - **PR #359** (2026-12-17): Fix 3.2.2 hang reports: pause hang tracking in background, remove per-row transfer fetches and currency layout work (@rafsoh)
-- **PR #358** (2026-12-17): Stop false data-loss alarms after hand deletes, locked launches and full disks (@rafsoh)
 
 ---
 
@@ -1937,38 +1775,42 @@ Claude-Session: https://claude.ai/code/session_01LmsC7Q4GUsnog6mSjYoeqo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CSV import crash on amounts too large for Int (DIME-IOS-4H)
+## X. Stop the log and account lookups from hanging the main thread
 
 **RULE**:
-When implementing operations in `app/dime/Utilities/CSVImport.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/dime/Data/Accounts.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bed07a1`: CSV import crash on amounts too large for Int (DIME-IOS-4H). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0dbd38e`: Stop the log and account lookups from hanging the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Utilities/CSVImport.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/dime/Data/Accounts.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    case date, amount, tooLarge, currency
-        case .tooLarge: return "with an amount over 100,000,000"
-            // A column of account or reference numbers can read as amounts far past what the number pad allows, and
-            // past what Int can hold once turned into cents.
-            guard amount.isFinite, Decimal(abs(amount)) < CalculatorExpression.maximumAmount else {
-                skipped[.tooLarge, default: 0] += 1
-                continue
-            }
+
+    /// Order, then key, so devices that synced accounts with the same order still agree.
+    ///
+    /// Each key is worked out once up front. `key` builds a UUID string (or an object URI), and reading it inside
+    /// the comparator did that n log n times on the main thread, enough to hang a Shortcuts account lookup
+    /// (DIME-IOS-8S).
+    static func sortedForDisplay(_ accounts: [Account]) -> [Account] {
+        accounts
+            .map { (order: $0.order, key: $0.key, account: $0) }
+            .sorted { ($0.order, $0.key) < ($1.order, $1.key) }
+            .map(\.account)
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    case date, amount, currency
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bed07a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0dbd38e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

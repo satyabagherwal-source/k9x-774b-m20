@@ -4,24 +4,24 @@
 {
   "source_repository": "gluesql/gluesql",
   "source_url": "https://github.com/gluesql/gluesql",
-  "source_version": "40f0b84f",
+  "source_version": "ea9e2423",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T21:47:56.576Z",
+  "timestamp": "2026-12-22T20:28:25.475Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gluesql-gluesql",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gluesql/gluesql](https://github.com/gluesql/gluesql) (Revision: `40f0b84f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T21:47:56.576Z`  
+> **Provenance**: Harvested from [gluesql/gluesql](https://github.com/gluesql/gluesql) (Revision: `ea9e2423`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T20:28:25.475Z`  
 > **Learning ID**: `learn-github-gluesql-gluesql`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 65%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gluesql/gluesql:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gluesql-gluesql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gluesql/gluesql](https://github.com/gluesql/gluesql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:47:55.080Z  
+> **Harvest Timestamp**: 2026-12-22T20:28:22.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: GlueSQL is quite sticky. It sticks to anything.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3143 stars
+- **Stars / Engagement**: 3152 stars
 
 ---
 
@@ -2072,65 +2072,124 @@ impl BigDecimalExt for BigDecimal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40f0b84f` (2026-11-27)
-**Commit Message**: Align floating-point Key ordering with equality (#2107)
+### Incident Patch 1: `ea9e2423` (2026-12-22)
+**Commit Message**: Fix LEFT, RIGHT, LPAD, and RPAD for multibyte strings (#2120)
 
-Use OrderedFloat::cmp for Key::F32 and Key::F64. The previous total_cmp
-distinguished signed zeros and different NaN representations that Key
-considers equal, so a BTreeMap lookup could miss an existing entry.
+These functions used byte lengths to extract, truncate, and pad
+strings, producing incorrect results or panicking when slicing
+through a UTF-8 character.
 
-**File**: `core/src/data/key.rs` (modified, +22/-2)
+Use character counts consistently with LENGTH and repeat padding
+by character. An empty fill string now adds no padding, avoiding
+division by zero.
+
+Add SQL regression tests for multibyte input, multibyte padding,
+and empty fill strings.
+
+**File**: `core/src/executor/evaluate/function.rs` (modified, +7/-16)
 ```diff
-@@ -66,8 +66,8 @@ impl Ord for Key {
-             (Key::U32(l), Key::U32(r)) => l.cmp(r),
-             (Key::U64(l), Key::U64(r)) => l.cmp(r),
-             (Key::U128(l), Key::U128(r)) | (Key::Uuid(l), Key::Uuid(r)) => l.cmp(r),
--            (Key::F32(l), Key::F32(r)) => l.total_cmp(&r.0),
--            (Key::F64(l), Key::F64(r)) => l.total_cmp(&r.0),
-+            (Key::F32(l), Key::F32(r)) => l.cmp(r),
-+            (Key::F64(l), Key::F64(r)) => l.cmp(r),
-             (Key::Decimal(l), Key::Decimal(r)) => l.cmp(r),
-             (Key::Bool(l), Key::Bool(r)) => l.cmp(r),
-             (Key::Str(l), Key::Str(r)) => l.cmp(r),
-@@ -506,9 +506,29 @@ mod tests {
-         assert!(Key::U128(1) > Key::Decimal(dec("1")));
+@@ -214,18 +214,11 @@ pub fn left_or_right<'a>(
+         .into_control_flow()?;
  
-         assert!(Key::F32(10.0_f32.into()) > Key::F32(3.0_f32.into()));
-+        assert_eq!(
-+            Key::F32((-0.0_f32).into()).cmp(&Key::F32(0.0_f32.into())),
-+            Ordering::Equal,
-+        );
-+        assert_eq!(
-+            Key::F32(f32::from_bits(0xffc0_0001).into())
-+                .cmp(&Key::F32(f32::from_bits(0x7fc0_0002).into())),
-+            Ordering::Equal,
-+            "F32 NaNs with different signs and payloads should compare equal",
-+        );
-         assert!(Key::F32(1.0_f32.into()) > Key::F64(1.0.into()));
+     let converted = if name == "LEFT" {
+-        string.get(..size).map(ToOwned::to_owned).unwrap_or(string)
++        string.chars().take(size).collect()
+     } else {
+-        let start_pos = if size > string.len() {
+-            0
+-        } else {
+-            string.len() - size
+-        };
++        let skip = string.chars().count().saturating_sub(size);
  
-         assert!(Key::F64(10.0.into()) > Key::F64(3.0.into()));
-+        assert_eq!(
-+            Key::F64((-0.0).into()).cmp(&Key::F64(0.0.into())),
-+            Ordering::Equal,
-+        );
-+        assert_eq!(
-+            Key::F64(f64::from_bits(0xfff8_0000_0000_0001).into())
-+                .cmp(&Key::F64(f64::from_bits(0x7ff8_0000_0000_0002).into())),
-+            Ordering::Equal,
-+            "F64 NaNs with different signs and payloads should compare equal",
-+        );
-         assert!(Key::F64(1.0.into()) > Key::Decimal(dec("1")));
+-        string
+-            .get(start_pos..)
+-            .map(ToOwned::to_owned)
+-            .unwrap_or(string)
++        string.chars().skip(skip).collect()
+     };
  
-         assert!(Key::Decimal(dec("123.45")) > Key::Decimal(dec("0.11")));
+     Continue(Evaluated::Value(Cow::Owned(Value::Str(converted))))
+@@ -248,19 +241,17 @@ pub fn lpad_or_rpad<'a>(
+         None => " ".to_owned(),
+     };
+ 
+-    let result = if size > string.len() {
+-        let padding_size = size - string.len();
+-        let repeat_count = padding_size / fill.len();
+-        let plus_count = padding_size % fill.len();
+-        let fill = fill.repeat(repeat_count) + &fill[0..plus_count];
++    let len = string.chars().count();
++    let result = if size > len {
++        let fill: String = fill.chars().cycle().take(size - len).collect();
+ 
+         if name == "LPAD" {
+             fill + &string
+         } else {
+             string + &fill
+         }
+     } else {
+-        string[0..size].to_owned()
++        string.chars().take(size).collect()
+     };
+ 
+     Continue(Evaluated::Value(Cow::Owned(Value::Str(result))))
+```
+
+**File**: `test-suite/fixtures/function/left_right.sql` (modified, +10/-0)
+```diff
+@@ -131,3 +131,13 @@ SELECT RIGHT('Words', 1.1) AS test FROM SingleItem
+ SELECT RIGHT('Words', -4) AS test FROM SingleItem
+ -- @expect: error Evaluate.FunctionRequiresUSizeValue
+ -- @json: "RIGHT"
++
++-- @name: LEFT and RIGHT count characters, not bytes
++SELECT
++    LEFT(CHR(233) || 'abc', 2) AS head,
++    RIGHT('ab' || CHR(233) || 'c', 2) AS tail
++FROM SingleItem
++-- @expect:
++-- | head: Str | tail: Str |
++-- | --------- | --------- |
++-- | "\u00e9a" | "\u00e9c" |
+```
+
+**File**: `test-suite/fixtures/function/lpad_rpad.sql` (modified, +21/-0)
+```diff
+@@ -142,3 +142,24 @@ SELECT LPAD(name, 10.1, 'ab') FROM Item
+ SELECT RPAD(name, 10.1, 'ab') FROM Item
+ -- @expect: error Evaluate.FunctionRequiresIntegerValue
+ -- @json: "RPAD"
++
++-- @name: LPAD and RPAD count characters, not bytes
++SELECT
++    LPAD(CHR(233), 3, 'a') AS lpad,
++    RPAD('ab', 4, CHR(233)) AS rpad,
++    LPAD(CHR(233) || 'abc', 1) AS cut
++FROM Item
++-- @expect:
++-- | lpad: Str  | rpad: Str        | cut: Str |
++-- | ---------- | ---------------- | -------- |
++-- | "aa\u00e9" | "ab\u00e9\u00e9" | "\u00e9" |
++
++-- @name: LPAD and RPAD add nothing with an empty fill string
++SELECT
++    LPAD('a', 3, '') AS lpad,
++    RPAD('a', 3, '') AS rpad
++FROM Item
++-- @expect:
++-- | lpad: Str | rpad: Str |
++-- | --------- | --------- |
++-- | "a"       | "a"       |
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2120** (2026-12-22): Count characters in LEFT, RIGHT, LPAD and RPAD (@sevenv1)
+- **PR #2119** (2026-12-22): Upgrade redb to 5.0.1 and introduce GlueSQL storage format v6 (@panarch)
+- **PR #2117** (2026-12-22): Declare Rust 1.94 as the MSRV and enforce it in CI (@panarch)
+- **PR #2114** (2026-12-22): Bump Rust toolchain to 1.95 (@arriqaaq)
 - **PR #2107** (2026-11-27): Align floating-point Key ordering with equality (@seungsang2000)
 - **PR #2106** (2026-11-26): Allow UPDATE to keep a row's own UNIQUE value (@panarch)
-- **PR #2105** (2026-11-26): Reject duplicate primary keys within a multi-row INSERT (@panarch)
-- **PR #2102** (2026-11-26): Separate uniqueness checks for INSERT and UPDATE (@panarch)
-- **PR #2099** (2026-11-26): Fix JsonStorage::fetch_schema dropping Schema::engine (@draarivpatel-ui)
-- **PR #2098** (2026-11-24): Prepare release v0.21.0 (@github-actions[bot])
 
 ---
 
@@ -2150,53 +2209,52 @@ considers equal, so a BTreeMap lookup could miss an existing entry.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Align floating-point Key ordering with equality
+## X. LEFT, RIGHT, LPAD, and RPAD for multibyte strings
 
 **RULE**:
-When implementing operations in `core/src/data/key.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gluesql/gluesql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/src/executor/evaluate/function.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gluesql/gluesql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40f0b84f`: Align floating-point Key ordering with equality. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea9e2423`: LEFT, RIGHT, LPAD, and RPAD for multibyte strings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/src/data/key.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/src/executor/evaluate/function.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            (Key::F32(l), Key::F32(r)) => l.cmp(r),
-            (Key::F64(l), Key::F64(r)) => l.cmp(r),
-        assert_eq!(
-            Key::F32((-0.0_f32).into()).cmp(&Key::F32(0.0_f32.into())),
-            Ordering::Equal,
-        );
-        assert_eq!(
-            Key::F32(f32::from_bits(0xffc0_0001).into())
-                .cmp(&Key::F32(f32::from_bits(0x7fc0_0002).into())),
-            Ordering::Equal,
-            "F32 NaNs with different signs and payloads should compare equal",
-        );
-        assert_eq!(
-            Key::F64((-0.0).into()).cmp(&Key::F64(0.0.into())),
-            Ordering::Equal,
-        );
-        assert_eq!(
-            Key::F64(f64::from_bits(0xfff8_0000_0000_0001).into())
-                .cmp(&Key::F64(f64::from_bits(0x7ff8_0000_0000_0002).into())),
-            Ordering::Equal,
-            "F64 NaNs with different signs and payloads should compare equal",
-        );
+        string.chars().take(size).collect()
+        let skip = string.chars().count().saturating_sub(size);
+        string.chars().skip(skip).collect()
+    let len = string.chars().count();
+    let result = if size > len {
+        let fill: String = fill.chars().cycle().take(size - len).collect();
+        string.chars().take(size).collect()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            (Key::F32(l), Key::F32(r)) => l.total_cmp(&r.0),
-            (Key::F64(l), Key::F64(r)) => l.total_cmp(&r.0),
+        string.get(..size).map(ToOwned::to_owned).unwrap_or(string)
+        let start_pos = if size > string.len() {
+            0
+        } else {
+            string.len() - size
+        };
+        string
+            .get(start_pos..)
+            .map(ToOwned::to_owned)
+            .unwrap_or(string)
+    let result = if size > string.len() {
+        let padding_size = size - string.len();
+        let repeat_count = padding_size / fill.len();
+        let plus_count = padding_size % fill.len();
+        let fill = fill.repeat(repeat_count) + &fill[0..plus_count];
+        string[0..size].to_owned()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40f0b84f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea9e2423` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-LBAI",
-    "timestamp": "2026-12-20T06:22:26.922Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-2X9E",
-    "timestamp": "2026-12-20T06:36:08.546Z",
-    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-    "contentHash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-2YEJ",
-    "timestamp": "2026-12-20T06:36:10.027Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "3e2874341acc544d39f46cc0e247b8541942d8bd63066c2f8d9aff6ac5459800",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-JGY4",
     "timestamp": "2026-12-20T06:49:00.556Z",
     "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OLTQ",
+    "timestamp": "2026-12-22T20:28:09.470Z",
+    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
+    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+    "contentHash": "483de8f5f4a11a553c8b366d73ed89121492427a0f49dfe13b0d96e31a9a30ef",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OSBH",
+    "timestamp": "2026-12-22T20:28:17.885Z",
+    "repository": "rafsoh/dimeApp",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OXRP",
+    "timestamp": "2026-12-22T20:28:24.949Z",
+    "repository": "gluesql/gluesql",
+    "learningId": "learn-github-gluesql-gluesql",
+    "contentHash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T20:13:18.702Z",
+  "last_updated": "2026-12-22T20:28:35.124Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -673,7 +673,7 @@
       "staged_for_review": 1
     },
     "hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md": {
-      "processed_at": "2026-12-16T22:28:48.776Z",
+      "processed_at": "2026-12-22T20:28:29.574Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1633,7 +1633,7 @@
       "staged_for_review": 0
     },
     "gluesql-gluesql-learnings.md": {
-      "processed_at": "2026-11-27T21:48:01.163Z",
+      "processed_at": "2026-12-22T20:28:33.178Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3643,7 +3643,7 @@
       "staged_for_review": 1
     },
     "rafsoh-dimeapp-learnings.md": {
-      "processed_at": "2026-12-19T06:43:45.966Z",
+      "processed_at": "2026-12-22T20:28:30.744Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5223,7 +5223,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13008,
+  "total_dossiers_evaluated": 13011,
   "total_canonical_promoted": 1158,
-  "total_staged_for_review": 9642
+  "total_staged_for_review": 9644
 }

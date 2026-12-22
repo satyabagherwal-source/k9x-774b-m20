@@ -4123,10 +4123,10 @@
     "repository": "gluesql/gluesql",
     "platform": "github",
     "sourceUrl": "https://github.com/gluesql/gluesql",
-    "sourceVersion": "40f0b84f",
+    "sourceVersion": "ea9e2423",
     "license": "Apache-2.0",
-    "contentHash": "7de45d4c17f5cc6179fc2cdef9d86b99fe1c53b5948f66ef136119c40a72100f",
-    "lastHarvestedAt": "2026-11-27T21:47:56.317Z",
+    "contentHash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
+    "lastHarvestedAt": "2026-12-22T20:28:24.955Z",
     "learningId": "learn-github-gluesql-gluesql"
   },
   "mui-base-ui": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "d77f8be5",
+    "sourceVersion": "b0dbd38e",
     "license": "GPL-3.0",
-    "contentHash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
-    "lastHarvestedAt": "2026-12-19T06:43:35.695Z",
+    "contentHash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
+    "lastHarvestedAt": "2026-12-22T20:28:17.891Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {
@@ -11825,8 +11825,8 @@
     "sourceUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceVersion": "hf-divagr1925-qwen3.5-4b-qwenputer",
     "license": "Open-Source",
-    "contentHash": "5f588fb90773347b8585f3ceed159549d5d3a99312140f17ab299241ae5cb8c5",
-    "lastHarvestedAt": "2026-12-16T22:28:29.382Z",
+    "contentHash": "483de8f5f4a11a553c8b366d73ed89121492427a0f49dfe13b0d96e31a9a30ef",
+    "lastHarvestedAt": "2026-12-22T20:28:09.476Z",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer"
   },
   "hf-abenzerps-qwen-image-2.1-turbo-quantized": {

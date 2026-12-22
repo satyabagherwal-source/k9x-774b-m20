@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T20:13:09.561Z",
+  "last_updated": "2026-12-22T20:28:24.968Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6306,14 +6306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gluesql-gluesql",
-      "content_hash": "7de45d4c17f5cc6179fc2cdef9d86b99fe1c53b5948f66ef136119c40a72100f",
-      "verified_at": "2026-11-27T21:47:56.325Z",
+      "content_hash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
+      "verified_at": "2026-12-22T20:28:24.967Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T21:47:56.325Z"
+      "last_updated": "2026-12-22T20:28:24.967Z"
     },
     "mui/base-ui": {
       "repository": "mui/base-ui",
@@ -15081,14 +15081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rafsoh-dimeapp",
-      "content_hash": "959ba70bc04d14be831cb0517bee97686e9559c42625181b51f8a7314d56dfbf",
-      "verified_at": "2026-12-19T06:43:35.704Z",
+      "content_hash": "186f35b239dcd1a28b7e52b0182d32c4bb5bd159a8b76b8f7d88d712947ab422",
+      "verified_at": "2026-12-22T20:28:17.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:43:35.704Z"
+      "last_updated": "2026-12-22T20:28:17.904Z"
     },
     "exyte/Chat": {
       "repository": "exyte/Chat",
@@ -17796,14 +17796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "content_hash": "5f588fb90773347b8585f3ceed159549d5d3a99312140f17ab299241ae5cb8c5",
-      "verified_at": "2026-12-16T22:28:29.401Z",
+      "content_hash": "483de8f5f4a11a553c8b366d73ed89121492427a0f49dfe13b0d96e31a9a30ef",
+      "verified_at": "2026-12-22T20:28:09.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:28:29.401Z"
+      "last_updated": "2026-12-22T20:28:09.489Z"
     },
     "abenzerps/Qwen-Image-2.1-Turbo-Quantized": {
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
