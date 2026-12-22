@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T17:50:39.808Z",
+  "last_updated": "2026-12-22T18:05:24.463Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4251,14 +4251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-easegress-io-easegress",
-      "content_hash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
-      "verified_at": "2026-12-18T00:12:47.593Z",
+      "content_hash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
+      "verified_at": "2026-12-22T18:05:24.463Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T00:12:47.593Z"
+      "last_updated": "2026-12-22T18:05:24.463Z"
     },
     "mimblewimble/grin": {
       "repository": "mimblewimble/grin",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "5a5e36019b5b9d88246e7b297f4f533e72e775192b797279b538aa27701eb988",
-      "verified_at": "2026-12-20T23:26:47.049Z",
+      "content_hash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
+      "verified_at": "2026-12-22T18:05:15.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T23:26:47.049Z"
+      "last_updated": "2026-12-22T18:05:15.230Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -14781,14 +14781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
-      "verified_at": "2026-12-19T04:43:29.072Z",
+      "content_hash": "6bb4b128d97b9d82d5b9652debbc9b2ac4091ca931ff75fa26aaafc6346cbf3d",
+      "verified_at": "2026-12-22T18:05:19.730Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:43:29.072Z"
+      "last_updated": "2026-12-22T18:05:19.730Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -17585,15 +17585,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "content_hash": "1bcc5d186208de64d86167bf3e08604b6e3ad01be3607e82e30f2dbea3c1b0f6",
-      "verified_at": "2026-12-22T17:27:31.308Z",
+      "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "content_hash": "a42b5270a1faa220ee094cecabc4877ee47cff29f3007c38bbd72af2fe4617e6",
+      "verified_at": "2026-12-22T18:05:09.404Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:27:31.308Z"
+      "last_updated": "2026-12-22T18:05:09.404Z"
     },
     "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated": {
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",

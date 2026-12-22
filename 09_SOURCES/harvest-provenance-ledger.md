@@ -21100,3 +21100,7 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `d1e31637` | Multi-dimensional audit evidence | 2026-12-22T17:46:14.668Z |
 | `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-22T17:50:39.794Z |
 | `learn-dom-h-7daf5825` | `project://oxc-project-oxc` | `38bae289` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | 2026-12-22T17:51:26.859Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-22T18:05:09.391Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `f8d55a03` | Multi-dimensional audit evidence | 2026-12-22T18:05:15.219Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `5b953b76` | Multi-dimensional audit evidence | 2026-12-22T18:05:19.720Z |
+| `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `203ad0f4` | Multi-dimensional audit evidence | 2026-12-22T18:05:24.452Z |

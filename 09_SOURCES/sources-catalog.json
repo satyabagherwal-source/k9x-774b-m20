@@ -2743,10 +2743,10 @@
     "repository": "easegress-io/easegress",
     "platform": "github",
     "sourceUrl": "https://github.com/easegress-io/easegress",
-    "sourceVersion": "1616633b",
+    "sourceVersion": "203ad0f4",
     "license": "Apache-2.0",
-    "contentHash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
-    "lastHarvestedAt": "2026-12-18T00:12:47.581Z",
+    "contentHash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
+    "lastHarvestedAt": "2026-12-22T18:05:24.452Z",
     "learningId": "learn-github-easegress-io-easegress"
   },
   "mimblewimble-grin": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "424843ec",
+    "sourceVersion": "f8d55a03",
     "license": "NOASSERTION",
-    "contentHash": "5a5e36019b5b9d88246e7b297f4f533e72e775192b797279b538aa27701eb988",
-    "lastHarvestedAt": "2026-12-20T23:26:47.035Z",
+    "contentHash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
+    "lastHarvestedAt": "2026-12-22T18:05:15.219Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "60581a35",
-    "license": "Apache-2.0",
-    "contentHash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
-    "lastHarvestedAt": "2026-12-19T04:43:29.063Z",
+    "sourceVersion": "5b953b76",
+    "license": "GPL-3.0",
+    "contentHash": "6bb4b128d97b9d82d5b9652debbc9b2ac4091ca931ff75fa26aaafc6346cbf3d",
+    "lastHarvestedAt": "2026-12-22T18:05:19.720Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
-    "lastHarvestedAt": "2026-12-16T20:31:38.522Z",
+    "contentHash": "a42b5270a1faa220ee094cecabc4877ee47cff29f3007c38bbd72af2fe4617e6",
+    "lastHarvestedAt": "2026-12-22T18:05:09.391Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {

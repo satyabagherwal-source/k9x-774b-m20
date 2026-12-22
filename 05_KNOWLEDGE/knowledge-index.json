@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T17:51:42.885Z",
+  "last_updated": "2026-12-22T18:05:34.984Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39749,
+  "total_items": 39756,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244778,8 +244778,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "424843ec",
-      "content_hash": "5a5e36019b5b9d88246e7b297f4f533e72e775192b797279b538aa27701eb988",
+      "source_version": "f8d55a03",
+      "content_hash": "b5df749e41f6fefccb433d46ce517a4f56d95d5178a5a842b11123d710440fdc",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -244917,6 +244917,11 @@
           "number": 15186,
           "title": "Mouse cell selection and drag-to-select",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15483,
+          "title": "Update COMMUNITY_CHAMPIONS list in workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244924,7 +244929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T23:26:46.589Z",
+      "verified_at": "2026-12-22T18:05:14.666Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244966,10 +244971,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "424843ec",
-      "content_hash": "3c8d8e86f70bab2da4e31f180f94daaf87b6bf8f6d6d0810e47d5cae58543d6f",
+      "source_version": "f8d55a03",
+      "content_hash": "078db19d029a3b01dcc94e5cc90c1ed1111c57d537ba6db46279196caa818f9c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T23:26:47.748Z"
+      "persisted_at": "2026-12-22T18:05:16.154Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -244978,10 +244983,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "424843ec",
-      "content_hash": "204f540dedf901cda37a858f8f8e45822661883f2229234e75ccd5ddf687ac87",
+      "source_version": "f8d55a03",
+      "content_hash": "98f54c09238d54ab32f5329cddd35d3e82feb4d11a48c5ab101ccdaadad444d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:26:48.086Z"
+      "persisted_at": "2026-12-22T18:05:16.555Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -245003,9 +245008,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "6428e5cf2319fe1f38659f00511943fb3573d3e2f667929e38ca39bf21f12088",
+      "content_hash": "41f3567a0ab4454f097062e2f5b498d44312bd57ec977553933b8f9abb89604e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T23:27:04.937Z"
+      "persisted_at": "2026-12-22T18:05:30.943Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -245015,9 +245020,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c13ce35d4d0e6a195990ece537d67f2109837f3a56139558e27896fe06a3dec",
+      "content_hash": "3696ce72be7cc946c730731cb8e9b3f1783fe58050d6550ea8fdab2c46336883",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:27:05.204Z"
+      "persisted_at": "2026-12-22T18:05:31.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -262217,7 +262222,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
       "source_version": "hf-edge0-audio8-tts-realistic-air",
-      "content_hash": "0f5e5fa733c9b75ea4d6b0dd13ef76870e411c17980a4249cd130fec4d1020fb",
+      "content_hash": "a42b5270a1faa220ee094cecabc4877ee47cff29f3007c38bbd72af2fe4617e6",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md",
       "promoted_rules": [
@@ -262242,7 +262247,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:31:38.070Z",
+      "verified_at": "2026-12-22T18:05:08.853Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262255,13 +262260,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "source_version": "hf-edge0-audio8-tts-realistic-0.6b",
-      "content_hash": "58f7e06ed70ad10267eeef9fa3c6fb8e32df0315759437ddb0229dcb61c0e19c",
+      "source_version": "hf-edge0-audio8-tts-realistic-air",
+      "content_hash": "fda075a5284550a1f7d91a3e61bbebcd56cb2c21cda13126611953a437b721ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T17:27:31.896Z"
+      "persisted_at": "2026-12-22T18:05:09.867Z"
     },
     "learn-github-mrkai77-loop": {
       "learning_id": "learn-github-mrkai77-loop",
@@ -262552,9 +262557,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "43238bc5aa0f82becd83ad6bf2175b687d3c94dfd74e7c031bfeaf6445d495a7",
+      "content_hash": "fa9bc70e1939cd25af6b99191079487bfca53a6bf6aec0076a9c5da702fa59d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T20:32:31.768Z"
+      "persisted_at": "2026-12-22T18:05:32.318Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -285094,8 +285099,8 @@
       "slug": "wzh4869-appports",
       "platform": "github",
       "source_url": "https://github.com/wzh4869/AppPorts",
-      "source_version": "60581a35",
-      "content_hash": "02a9d3c757a3103bf66ae6efe80787129f5669bd56fe6c0d24f08a306950f282",
+      "source_version": "5b953b76",
+      "content_hash": "6bb4b128d97b9d82d5b9652debbc9b2ac4091ca931ff75fa26aaafc6346cbf3d",
       "dossier_path": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "promoted_rules": [
@@ -285143,6 +285148,11 @@
           "number": 14896,
           "title": "修复取消恢复并发替换场景误校验旧目标保护令牌并更新构建号至 162",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15484,
+          "title": "打通嵌套 root 子项与符号链接父路径的旧副本提权清理",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285150,7 +285160,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:43:28.665Z",
+      "verified_at": "2026-12-22T18:05:19.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285192,10 +285202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "repository": "wzh4869/AppPorts",
-      "source_version": "60581a35",
-      "content_hash": "8fcb9d1101bb54fa19cf08029d58487758fc88aa5f5c85ffba28576c7f321c88",
+      "source_version": "5b953b76",
+      "content_hash": "9ed30bb5b4b954fe9231d8c6fa78bf073822f2528e3da51e5ec8d69b92360768",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:43:29.776Z"
+      "persisted_at": "2026-12-22T18:05:20.662Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports",
@@ -285204,10 +285214,10 @@
       "relative_path": "08_VERIFICATION/wzh4869-appports-verification-protocol-empirical-defect-shield-for-wzh4869-apppo.md",
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869/AppPorts",
       "repository": "wzh4869/AppPorts",
-      "source_version": "60581a35",
-      "content_hash": "054140355fa102c3beea947eeff2d6490cfbe1d24cd86274234249933817d7f9",
+      "source_version": "5b953b76",
+      "content_hash": "9e557f3da844547a4314048f8b49de10c8228e27a7edf712d4b080b2e5f16037",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:43:30.526Z"
+      "persisted_at": "2026-12-22T18:05:21.502Z"
     },
     "learn-github-kubeedge-kubeedge": {
       "learning_id": "learn-github-kubeedge-kubeedge",
@@ -285423,9 +285433,9 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce44cef8eec47dbfaafabf1fd2492d17b36752b2d1e076728e173a71544217f2",
+      "content_hash": "5676e488a4c43fea8497d86aabea6b93f4988ba6e8e3f636594bf87f9a3c666b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:43:42.627Z"
+      "persisted_at": "2026-12-22T18:05:34.168Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings",
@@ -285435,9 +285445,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869-appports-learnings",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "33b03e0b44948b0a023993183cf0b5ce31b0cd6c80e7638afa736bb16d52b0e0",
+      "content_hash": "dda36815436891492fdaea1bd6992e6fbfcdb195d7a356bf63805f3d5d544127",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:43:43.122Z"
+      "persisted_at": "2026-12-22T18:05:34.984Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -482949,8 +482959,8 @@
       "slug": "easegress-io-easegress",
       "platform": "github",
       "source_url": "https://github.com/easegress-io/easegress",
-      "source_version": "1616633b",
-      "content_hash": "f75d6f85a524d49e8e064f08b8d9832b4060d834b397c44e3be597738d9687b1",
+      "source_version": "203ad0f4",
+      "content_hash": "202c71b6c867a413c99adb2d55b678ea30c32d713d142f102a7d39ac00b73a02",
       "dossier_path": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/easegress-io-easegress-learnings.md",
       "promoted_rules": [
@@ -482963,6 +482973,11 @@
           "number": 14698,
           "title": "don't panic on an OIDCAdaptor redirectURI that can't be parsed",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15485,
+          "title": "Accept float arguments in the builder addf, subf, mulf and divf template functio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -482970,7 +482985,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T00:12:47.067Z",
+      "verified_at": "2026-12-22T18:05:23.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -482998,10 +483013,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "repository": "easegress-io/easegress",
-      "source_version": "1616633b",
-      "content_hash": "1e432234c0e797cca97a734612d217c3a61657f13e29f2026b6aa66cae19ed92",
+      "source_version": "203ad0f4",
+      "content_hash": "f088358835d46e6f19b45ff0ef45aaed77962c84eeadf2d4759cb9687f521440",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:12:48.436Z"
+      "persisted_at": "2026-12-22T18:05:25.338Z"
     },
     "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-easegress-io-easegress-autonomous-specialist-persona",
@@ -483010,10 +483025,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/easegress-io-easegress-agent-contract-easegress-io-easegress-autonomous-speciali.md",
       "title": "Agent Contract: easegress-io/easegress Autonomous Specialist Persona",
       "repository": "easegress-io/easegress",
-      "source_version": "1616633b",
-      "content_hash": "953149f034a464cb4cece717978e8fc948fc0fba543e7c25b917747bbbdb2659",
+      "source_version": "203ad0f4",
+      "content_hash": "30dce89fe8c6c0725aa94f26e2b5abc16e21c54183afb4a1adda95fa5c61fe88",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T00:12:48.914Z"
+      "persisted_at": "2026-12-22T18:05:25.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-easegress-io-easegress",
@@ -483022,10 +483037,10 @@
       "relative_path": "08_VERIFICATION/easegress-io-easegress-verification-protocol-empirical-defect-shield-for-easegre.md",
       "title": "Verification Protocol: Empirical Defect Shield for easegress-io/easegress",
       "repository": "easegress-io/easegress",
-      "source_version": "1616633b",
-      "content_hash": "2fed997993004422cbedc04776298c2eb7559a4bea0b7f476af0e1bf75c6d808",
+      "source_version": "203ad0f4",
+      "content_hash": "b90dec506ed6a255297a644432719632eedb718231992f4ec7dcebdc03f00ea8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:12:49.308Z"
+      "persisted_at": "2026-12-22T18:05:26.159Z"
     },
     "rule-13465": {
       "learning_id": "rule-13465",
@@ -512055,10 +512070,10 @@
       "relative_path": "12_DECISIONS/ADR-wzh4869-appports-adr-subsystem-boundary-modular-decoupling-in-wzh4869-appports.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in wzh4869/AppPorts",
       "repository": "wzh4869/AppPorts",
-      "source_version": "60581a35",
-      "content_hash": "7b3a1abc094396868ca6d5dea7f420cb2e5ab6628dd397c41a9f9686a94fb10d",
+      "source_version": "5b953b76",
+      "content_hash": "469f7283916f0b8379c90122d87c4b0595da4933bb3240c1632a1cc4d30ee4b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:43:30.183Z"
+      "persisted_at": "2026-12-22T18:05:21.093Z"
     },
     "candidate_directive-build-147": {
       "item_id": "candidate_directive-build-147",
@@ -512080,9 +512095,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in wzh4869-appports-learnings",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "46ab08b313ceb047e0d164a846255e149200190a4f419d60621271551a6c3e46",
+      "content_hash": "622634fa41ff3c6e42815e4c5e6ca66d1b05cf9774744bb47fec309b932db429",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:43:42.891Z"
+      "persisted_at": "2026-12-22T18:05:34.598Z"
     },
     "candidate_directive-discard-deferred-commits-in-deselected-branch-managers": {
       "item_id": "candidate_directive-discard-deferred-commits-in-deselected-branch-managers",
@@ -558851,6 +558866,96 @@
       "content_hash": "856c25ec534a8c57dcf3eef6775117ea97c3f32fcc78dae8153888bd6ab80f58",
       "domain_letter": "K",
       "persisted_at": "2026-12-22T17:51:36.352Z"
+    },
+    "rule-15483": {
+      "learning_id": "rule-15483",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15483,
+      "title": "Update COMMUNITY_CHAMPIONS list in workflow",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "f8d55a03",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T18:05:14.666Z"
+    },
+    "candidate_directive-update-community_champions-list-in-workflow": {
+      "item_id": "candidate_directive-update-community_champions-list-in-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5NR-update-community_champions-list-in-workflow.md",
+      "title": "Update COMMUNITY_CHAMPIONS list in workflow",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b461e13214e65e8ae31123a7713008712b2f25a55b0234ef63daf3fe66014a04",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-22T18:05:30.472Z"
+    },
+    "rule-15484": {
+      "learning_id": "rule-15484",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15484,
+      "title": "打通嵌套 root 子项与符号链接父路径的旧副本提权清理",
+      "source_url": "https://github.com/wzh4869/AppPorts",
+      "source_version": "5b953b76",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T18:05:19.170Z"
+    },
+    "candidate_directive-root": {
+      "item_id": "candidate_directive-root",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KXQ3-root.md",
+      "title": "打通嵌套 root 子项与符号链接父路径的旧副本提权清理",
+      "repository": "wzh4869/AppPorts",
+      "source_version": "5b953b76",
+      "content_hash": "b47b245b92c1b2c84feac7e79684270d3a403ef319e7435ca10a2b964a3005fd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T18:05:20.189Z"
+    },
+    "rule-15485": {
+      "learning_id": "rule-15485",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15485,
+      "title": "Accept float arguments in the builder addf, subf, mulf and divf template functio",
+      "source_url": "https://github.com/easegress-io/easegress",
+      "source_version": "203ad0f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T18:05:23.940Z"
+    },
+    "candidate_directive-accept-float-arguments-in-the-builder-addf-subf-mulf-and-divf-template-functio": {
+      "item_id": "candidate_directive-accept-float-arguments-in-the-builder-addf-subf-mulf-and-divf-template-functio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1DB-accept-float-arguments-in-the-builder-addf-subf-mulf-and-divf-template-functio.md",
+      "title": "Accept float arguments in the builder addf, subf, mulf and divf template functio",
+      "repository": "easegress-io/easegress",
+      "source_version": "203ad0f4",
+      "content_hash": "e9c31018abe07e3cfe50a9404e7809bca833e05dd82fa9aa530d3ae9ad098651",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T18:05:24.912Z"
+    },
+    "candidate_directive-cleanup-root": {
+      "item_id": "candidate_directive-cleanup-root",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L860-cleanup-root.md",
+      "title": "cleanup): 打通嵌套 root 子项与符号链接父路径的旧副本提权清理",
+      "repository": "wzh4869-appports-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52e9eb9ff446d60a035b1e3ebf58b0269417998e89c241b780c257bc6a7e2ffb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T18:05:33.721Z"
     }
   },
   "ai-builder-brain": {

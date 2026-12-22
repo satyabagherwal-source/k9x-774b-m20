@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T17:50:39.803Z",
-  "total_cycles_completed": 19774,
-  "total_learnings_persisted": 19774,
-  "total_rules_promoted": 16739,
+  "last_updated": "2026-12-22T18:05:24.459Z",
+  "total_cycles_completed": 19778,
+  "total_learnings_persisted": 19778,
+  "total_rules_promoted": 16742,
   "history": [
-    {
-      "timestamp": "2026-12-21T22:05:28.631Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:05:31.834Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:21:36.872Z",
-      "repository": "mtkennerly/ludusavi",
-      "learningId": "learn-github-mtkennerly-ludusavi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T22:21:46.838Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T22:21:47.411Z",
       "repository": "tailscale/tailscale",
@@ -1403,6 +1375,34 @@
       "repository": "burner22/numbat",
       "learningId": "learn-huggingface-burner22-numbat",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:05:09.400Z",
+      "repository": "Edge0/Audio8-TTS-Realistic-Air",
+      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:05:15.226Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:05:19.727Z",
+      "repository": "wzh4869/AppPorts",
+      "learningId": "learn-github-wzh4869-appports",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:05:24.459Z",
+      "repository": "easegress-io/easegress",
+      "learningId": "learn-github-easegress-io-easegress",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

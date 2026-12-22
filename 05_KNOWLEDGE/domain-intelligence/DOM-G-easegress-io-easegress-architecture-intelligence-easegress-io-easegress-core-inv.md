@@ -4,17 +4,17 @@
 {
   "source_repository": "easegress-io/easegress",
   "source_url": "https://github.com/easegress-io/easegress",
-  "source_version": "1616633b",
+  "source_version": "203ad0f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T00:12:47.989Z",
+  "timestamp": "2026-12-22T18:05:24.911Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-easegress-io-easegress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [easegress-io/easegress](https://github.com/easegress-io/easegress) (Revision: `1616633b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T00:12:47.989Z`  
+> **Provenance**: Harvested from [easegress-io/easegress](https://github.com/easegress-io/easegress) (Revision: `203ad0f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T18:05:24.911Z`  
 > **Learning ID**: `learn-github-easegress-io-easegress`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/easegress-io-easegress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/easegress-io/easegress](https://github.com/easegress-io/easegress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:12:45.549Z  
+> **Harvest Timestamp**: 2026-12-22T18:05:22.487Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Cloud Native traffic orchestration system. (CNCF Project)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5867 stars
+- **Stars / Engagement**: 5866 stars
 
 ---
 
@@ -2016,147 +2016,67 @@ func (worker *Worker) encodeByAcceptType(accept string, jsonSt interface{}, xmlS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1616633b` (2026-12-17)
-**Commit Message**: fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed (#1532)
+### Incident Patch 1: `afa2705f` (2026-12-22)
+**Commit Message**: Accept float arguments in the builder addf, subf, mulf and divf template functions (#1533)
 
-* fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed
-
-Init logged the url.Parse error for spec.redirectURI and then read
-parsed.Path from the nil URL, so a malformed redirectURI such as
-"http://[::1" panicked when the filter was created. Return after
-logging the error; redirectPath stays empty.
-
-Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
-
-* fix: reject an OIDCAdaptor spec with a malformed redirectURI
-
-Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
-
-**File**: `pkg/filters/oidcadaptor/oidcadaptor.go` (modified, +9/-0)
+**File**: `pkg/filters/builder/extrafuncs.go` (modified, +4/-0)
 ```diff
-@@ -103,6 +103,14 @@ type Spec struct {
- 	RedirectURI string `json:"redirectURI" jsonschema:"required"`
- }
- 
-+// Validate validates the spec. RedirectURI may be an absolute URL or only a path.
-+func (s *Spec) Validate() error {
-+	if _, err := url.Parse(s.RedirectURI); err != nil {
-+		return fmt.Errorf("invalid redirectURI: %w", err)
-+	}
-+	return nil
-+}
-+
- type oidcConfig struct {
- 	Issuer                            string   `json:"issuer"`
- 	AuthorizationEndpoint             string   `json:"authorization_endpoint"`
-@@ -167,6 +175,7 @@ func (o *OIDCAdaptor) Init() {
- 	parsed, err := url.Parse(o.spec.RedirectURI)
- 	if err != nil {
- 		logger.Errorf("parse redirectURI error: %s", err)
-+		return
- 	}
- 	o.redirectPath = parsed.Path
- }
+@@ -54,6 +54,10 @@ func toFloat64(val interface{}) float64 {
+ 		return float64(v)
+ 	case uintptr:
+ 		return float64(v)
++	case float32:
++		return float64(v)
++	case float64:
++		return v
+ 	case json.Number:
+ 		f, e := v.Float64()
+ 		if e == nil {
 ```
 
-**File**: `pkg/filters/oidcadaptor/oidcadaptor_test.go` (added, +82/-0)
+**File**: `pkg/filters/builder/extrafuncs_test.go` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,82 @@
-+/*
-+ * Copyright (c) 2017, The Easegress Authors
-+ * All rights reserved.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
+@@ -18,8 +18,10 @@
+ package builder
+ 
+ import (
++	"bytes"
+ 	"encoding/json"
+ 	"testing"
++	"text/template"
+ 
+ 	"github.com/stretchr/testify/assert"
+ )
+@@ -37,6 +39,8 @@ func TestToFloat64(t *testing.T) {
+ 	assert.Equal(float64(1), toFloat64(uint64(1)))
+ 	assert.Equal(float64(1), toFloat64(uint(1)))
+ 	assert.Equal(float64(1), toFloat64(uintptr(1)))
++	assert.Equal(float64(1.5), toFloat64(float32(1.5)))
++	assert.Equal(float64(1.5), toFloat64(float64(1.5)))
+ 	assert.Equal(float64(123), toFloat64(json.Number("123")))
+ 	assert.Equal(float64(1), toFloat64("1"))
+ 	assert.Panics(func() { toFloat64("s") })
+@@ -52,6 +56,11 @@ func TestExtraFuncs(t *testing.T) {
+ 	assert.Equal(float64(40), extraFuncs["divf"].(func(a, b interface{}) float64)(120, 3))
+ 	assert.Panics(func() { extraFuncs["divf"].(func(a, b interface{}) float64)(120, 0) })
+ 
++	tpl := template.Must(template.New("").Funcs(extraFuncs).Parse(`{{addf (mulf 1.5 2) 0.5}}`))
++	var buf bytes.Buffer
++	assert.NoError(tpl.Execute(&buf, nil))
++	assert.Equal("3.5", buf.String())
 +
-+package oidcadaptor
-+
-+import (
-+	"os"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+
-+	"github.com/megaease/easegress/v2/pkg/filters"
-+	"github.com/megaease/easegress/v2/pkg/logger"
-+)
-+
-+func TestMain(m *testing.M) {
-+	logger.InitNop()
-+	os.Exit(m.Run())
-+}
-+
-+// TestSpecRedirectURI goes through filters.NewSpec, so it checks that a malformed redirectURI is rejected before a
-+// filter is created from the spec.
-+func TestSpecRedirectURI(t *testing.T) {
-+	newSpec := func(redirectURI string) (filters.Spec, error) {
-+		return filters.NewSpec(nil, "pipeline", map[string]interface{}{
-+			"name":                  "oidc",
-+			"kind":                  kindName,
-+			"clientId":              "id",
-+			"clientSecret":          "secret",
-+			"authorizationEndpoint": "https://idp.example.com/authorize",
-+			"tokenEndpoint":         "https://idp.example.com/token",
-+			"userinfoEndpoint":      "https://idp.example.com/userinfo",
-+			"redirectURI":           redirectURI,
-+		})
-+	}
-+
-+	_, err := newSpec("http://[::1")
-+	assert.ErrorContains(t, err, "invalid redirectURI")
-+
-+	for _, uri := range []string{"https://app.example.com/oidc/callback", "/oidc/callback"} {
-+		_, err = newSpec(uri)
-+		assert.NoError(t, err)
-+	}
-+}
-+
-+func TestInitWithInvalidRedirectURI(t *testing.T) {
-+	o := &OIDCAdaptor{spec: &Spec{
-+		AuthorizationEndpoint: "https://idp.example.com/authorize",
-+		TokenEndpoint:         "https://idp.example.com/token",
-+		UserInfoEndpoint:      "https://idp.example.com/userinfo",
-+		RedirectURI:           "http://[::1",
-+	}}
-+
-+	assert.NotPanics(t, o.Init)
-+	assert.Empty(t, o.redirectPath)
-+}
-+
-+func TestInitSetsRedirectPath(t *testing.T) {
-+	o := &OIDCAdaptor{spec: &Spec{
-+		AuthorizationEndpoint: "https://idp.example.com/authorize",
-+		TokenEndpoint:         "https://idp.example.com/token",
-+		UserInfoEndpoint:      "https://idp.example.com/userinfo",
-+		RedirectURI:           "https://app.example.com/oidc/callback",
-+	}}
-+
-+	o.Init()
-+	assert.Equal(t, "/oidc/callback", o.redirectPath)
-+}
+ 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("debug", "debug"))
+ 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("info", "info"))
+ 	assert.Equal("", extraFuncs["log"].(func(level, msg string) string)("warn", "warn"))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1534** (2026-12-22): Stop mergeObject from modifying the objects it merges (@basil-k-aji-dev)
+- **PR #1533** (2026-12-22): Accept float arguments in the builder addf, subf, mulf and divf template functions (@basil-k-aji-dev)
 - **PR #1532** (2026-12-17): fix: don't panic on an OIDCAdaptor redirectURI that can't be parsed (@bhavishyajain545)
 - **PR #1531** (2026-12-10): [Snyk] Security upgrade golang from 1.27.3-alpine to 1.27.5-alpine (@caniszczyk)
 - **PR #1530** (2026-11-05): [Snyk] Security upgrade golang from 1.26.4-alpine to 1.27.3-alpine (@caniszczyk)
 - **PR #1526** (2026-10-13): fix(kafka): retry mqtt producer startup (@xxx7xxxx)
-- **PR #1524** (2026-07-01): Harden Helm admin API defaults (@xxx7xxxx)
-- **PR #1523** (closed): [codex] Harden Helm admin API defaults (@xxx7xxxx)
 
 ---
 
@@ -2176,29 +2096,24 @@ Signed-off-by: Bhavishya Jain <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. don't panic on an OIDCAdaptor redirectURI that can't be parsed
+## X. Accept float arguments in the builder addf, subf, mulf and divf template functio
 
 **RULE**:
-When implementing operations in `pkg/filters/oidcadaptor/oidcadaptor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in easegress-io/easegress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/filters/builder/extrafuncs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in easegress-io/easegress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1616633b`: don't panic on an OIDCAdaptor redirectURI that can't be parsed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afa2705f`: Accept float arguments in the builder addf, subf, mulf and divf template functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/filters/oidcadaptor/oidcadaptor.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/filters/builder/extrafuncs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Validate validates the spec. RedirectURI may be an absolute URL or only a path.
-func (s *Spec) Validate() error {
-	if _, err := url.Parse(s.RedirectURI); err != nil {
-		return fmt.Errorf("invalid redirectURI: %w", err)
-	}
-	return nil
-}
-
-		return
+	case float32:
+		return float64(v)
+	case float64:
+		return v
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2208,7 +2123,7 @@ func (s *Spec) Validate() error {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1616633b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afa2705f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

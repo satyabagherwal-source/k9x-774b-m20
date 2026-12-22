@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T17:51:42.434Z",
+  "last_updated": "2026-12-22T18:05:34.168Z",
   "total_records": 4642,
   "domains": {
     "A": {
@@ -18987,8 +18987,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "3c8d8e86f70bab2da4e31f180f94daaf87b6bf8f6d6d0810e47d5cae58543d6f",
-      "created_at": "2026-12-20T23:26:47.748Z"
+      "content_hash": "078db19d029a3b01dcc94e5cc90c1ed1111c57d537ba6db46279196caa818f9c",
+      "created_at": "2026-12-22T18:05:16.154Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18996,8 +18996,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "6428e5cf2319fe1f38659f00511943fb3573d3e2f667929e38ca39bf21f12088",
-      "created_at": "2026-12-20T23:27:04.937Z"
+      "content_hash": "41f3567a0ab4454f097062e2f5b498d44312bd57ec977553933b8f9abb89604e",
+      "created_at": "2026-12-22T18:05:30.943Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -22880,10 +22880,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "58f7e06ed70ad10267eeef9fa3c6fb8e32df0315759437ddb0229dcb61c0e19c",
-      "created_at": "2026-12-22T17:27:31.896Z"
+      "content_hash": "fda075a5284550a1f7d91a3e61bbebcd56cb2c21cda13126611953a437b721ea",
+      "created_at": "2026-12-22T18:05:09.867Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -22951,8 +22951,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-learnings-research-knowledge-intelligence-hf-e.md",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
-      "content_hash": "43238bc5aa0f82becd83ad6bf2175b687d3c94dfd74e7c031bfeaf6445d495a7",
-      "created_at": "2026-12-16T20:32:31.768Z"
+      "content_hash": "fa9bc70e1939cd25af6b99191079487bfca53a6bf6aec0076a9c5da702fa59d0",
+      "created_at": "2026-12-22T18:05:32.318Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -27500,8 +27500,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "8fcb9d1101bb54fa19cf08029d58487758fc88aa5f5c85ffba28576c7f321c88",
-      "created_at": "2026-12-19T04:43:29.776Z"
+      "content_hash": "9ed30bb5b4b954fe9231d8c6fa78bf073822f2528e3da51e5ec8d69b92360768",
+      "created_at": "2026-12-22T18:05:20.662Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -27527,8 +27527,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "ce44cef8eec47dbfaafabf1fd2492d17b36752b2d1e076728e173a71544217f2",
-      "created_at": "2026-12-19T04:43:42.627Z"
+      "content_hash": "5676e488a4c43fea8497d86aabea6b93f4988ba6e8e3f636594bf87f9a3c666b",
+      "created_at": "2026-12-22T18:05:34.168Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -67884,8 +67884,8 @@
       "title": "Architecture Intelligence: easegress-io/easegress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-easegress-io-easegress-architecture-intelligence-easegress-io-easegress-core-inv.md",
       "repository": "easegress-io/easegress",
-      "content_hash": "1e432234c0e797cca97a734612d217c3a61657f13e29f2026b6aa66cae19ed92",
-      "created_at": "2026-12-18T00:12:48.436Z"
+      "content_hash": "f088358835d46e6f19b45ff0ef45aaed77962c84eeadf2d4759cb9687f521440",
+      "created_at": "2026-12-22T18:05:25.338Z"
     },
     "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-easegress-io-easegress-learnings-core-invariants",

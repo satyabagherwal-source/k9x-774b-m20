@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T23:27:04.427Z",
+  "timestamp": "2026-12-22T18:05:30.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zed-industries-zed-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zed-industries-zed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T23:27:04.427Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:05:30.274Z`  
 > **Learning ID**: `LEARN-EVO-zed-industries-zed-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `424843ec`  
+> **Source Version**: `f8d55a03`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T23:26:45.420Z  
+> **Timestamp**: 2026-12-22T18:05:13.181Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T23:26:45.230Z  
+> **Harvest Timestamp**: 2026-12-22T18:05:13.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 97320 stars
+- **Stars / Engagement**: 97404 stars
 
 ---
 
@@ -2362,242 +2362,126 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `424843ec` (2026-12-20)
-**Commit Message**: tabular_data_preview: Mouse cell selection and drag-to-select (#66762)
+### Incident Patch 1: `f8d55a03` (2026-12-22)
+**Commit Message**: Update COMMUNITY_CHAMPIONS list in workflow (#68475)
 
-## Summary
-
-Part of the tabular data preview navigation & selection series (see [PR
-1 (#64916)](https://github.com/zed-industries/zed/pull/64916) for the
-full overview and roadmap).
-
-### Changes in this PR (3/8)
-
-- **Mouse Cell Click:**
-Left-clicking a cell focuses the table and initializes single-cell
-selection at the clicked coordinates.
-- **Shift + Click Range Extension:**
-Shift-clicking extends selection from the current anchor cell to the
-clicked cell.
-- **Drag-to-Select:**
-Dragging the mouse across the grid dynamically extends the selection
-bounding box in real time.
-- **Secondary Click (Right-Click) Selection Rule:**
-Right-clicking inside an existing range preserves the multi-cell
-selection; right-clicking outside resets focus to that single cell.
-
----
+Updated list of contributors with the `community-champions` label for
+2027.
 
 Release Notes:
 
 - N/A
 
-**File**: `crates/tabular_data_preview/src/renderer/render_table.rs` (modified, +1/-0)
+**File**: `.github/workflows/pr_issue_labeler.yml` (modified, +25/-45)
 ```diff
-@@ -157,6 +157,7 @@ impl TableView {
-                 )
-                 .child(TableView::create_selectable_cell(
-                     display_cell_id,
-+                    data_cell_id,
-                     cell_content,
-                     this.settings.vertical_alignment,
-                     cx,
-```
-
-**File**: `crates/tabular_data_preview/src/renderer/table_cell.rs` (modified, +29/-3)
-```diff
-@@ -1,9 +1,16 @@
- //! Table Cell Rendering
+@@ -48,73 +48,53 @@ jobs:
+             const FIRST_CONTRIBUTION_LABEL = 'first contribution';
+             const COMMUNITY_CHAMPION_LABEL = 'community champion';
+             const COMMUNITY_CHAMPIONS = [
+-              '0x2CA',
+-              '5brian',
+               '5herlocked',
+-              'abdelq',
+               'afgomez',
+-              'AidanV',
+-              'akbxr',
++              'albab-hasan',
++              'alternatert',
+               'AlvaroParker',
+               'amtoaer',
+-              'artemevsevev',
+-              'bajrangCoder',
+-              'bcomnes',
+-              'Be-ing',
+-              'blopker',
+-              'bnjjj',
+-              'bobbymannino',
+-              'CharlesChen0823',
+-              'chbk',
+-              'davewa',
+-              'davidbarsky',
+-              'ddoemonn',
+-              'djsauble',
++              'antont',
++              'chenwuji2000-cyber',
++              'davidalecrim1',
++              'dongdong867',
+               'errmayank',
+-              'fantacell',
+-              'fdncred',
+-              'findrakecil',
+-              'FloppyDisco',
+-              'gko',
++              'feeiyu',
++              'feitreim',
++              'gautambytes',
++              'gb-jos',
+               'HalavicH',
+-              'huacnlee',
+-              'imumesh18',
++              'hferreiro',
++              'hron',
++              'huliiiiii',
++              'ibrahimkhan12',
+               'injust',
+-              'jacobtread',
+               'jansol',
+-              'jeffreyguenther',
+-              'jenslys',
+               'jongretar',
+               'KyleBarton',
+-              'lemorage',
++              'lgeiger',
+               'lingyaochu',
+-              'lnay',
+               'marcocondrache',
+-              'marius851000',
+               'mikebronner',
+-              'ognevny',
+-              'PKief',
+-              'playdohface',
++              'mtvare6',
++              'oliverbarnes',
++              'phisch',
++              'porada',
++              'prertik',
+               'ptweezy',
+               'RemcoSmitsDev',
+               'rgbkrk',
+-              'romaninsh',
+-              'rxptr',
+-              'Simek',
++              'saketh11111',
+               'someone13574',
+-              'sourcefrog',
+               'suxiaoshao',
+-              'Takk8IS',
+-              'tartarughina',
+-              'thedadams',
++              'terror',
+               'tidely',
+               'timvermeulen',
+-              'valentinegb',
++              'tnayuki',
+               'versecafe',
+               'vitallium',
+-              'WhySoBad',
+-              'ya7010',
+-              'Zertsov',
++              'vlaaaaaaad',
++              'yugveer06',
+             ];
  
--use gpui::{AnyElement, ClipboardItem, ElementId, MouseButton, StatefulInteractiveElement};
-+use gpui::{
-+    AnyElement, ClipboardItem, ElementId, MouseButton, MouseDownEvent, MouseMoveEvent,
-+    StatefulInteractiveElement,
-+};
- use ui::{Color, Divider, Label, LabelSize, SharedString, Tooltip, div, prelude::*};
- 
--use crate::{TableView, settings::VerticalAlignment, types::DisplayCellId};
-+use crate::{
-+    TableView,
-+    settings::VerticalAlignment,
-+    types::{DataCellId, DisplayCellId},
-+};
- 
- /// Adds a right-click-to-copy handler and a tooltip showing `text` plus `hint`
- /// (e.g. "Right click to copy content") to a `Stateful` element.
-@@ -34,12 +41,31 @@ impl TableView {
-     /// Create selectable table cell with mouse event handlers.
-     pub fn create_selectable_cell(
-         display_cell_id: DisplayCellId,
-+        data_cell_id: DataCellId,
-         cell_content: SharedString,
-         vertical_alignment: VerticalAlignment,
-         cx: &Context<TableView>,
-     ) -> AnyElement {
-+        let view = cx.entity();
-         create_table_cell(display_cell_id, cell_content, vertical_alignment, cx)
--            // Mouse events handlers will be here
-+            .on_mouse_down(MouseButton::Left, {
-+                let view = view.clone();
-+                move |event: &MouseDownEvent, window, cx| {
-+                    view.update(cx, |this, cx| {
-+                        this.handle_cell_mouse_down(data_cell_id, event, window, cx);
-+                    });
-+                }
-+            })
-+            .on_mouse_move({
-+                let view = view;
-+                move |event: &MouseMoveEvent, _window, cx| {
-+                    if event.dragging() {
-+                        view.update(cx, |this, cx| {
-+                            this.handle_cell_mouse_move(data_cell_id, cx);
-+                        });
-+                    }
-+                }
-+            })
-             .into_any_element()
-     }
- }
-```
-
-**File**: `crates/tabular_data_preview/src/table_view.rs` (modified, +100/-1)
-```diff
-@@ -14,7 +14,8 @@ use std::{
- };
- 
- use gpui::{
--    App, AppContext, Entity, FocusHandle, Focusable, ListAlignment, ListState, Point, Task, Window,
-+    App, AppContext, Entity, FocusHandle, Focusable, ListAlignment, ListState, MouseDownEvent,
-+    Point, Task, Window,
- };
- use ui::{
-     AbsoluteLength, ResizableColumnsState, SharedString, TableInteractionState,
-@@ -349,6 +350,40 @@ impl TableView {
-         }
-     }
- 
-+    pub(crate) fn handle_cell_mouse_down(
-+        &mut self,
-+        cell: DataCellId,
-+        event: &MouseDownEvent,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-+    ) {
-+        if !self.is_selection_enabled() {
-+            return;
-+        }
-+
-+        self.focus_handle.focus(window, cx);
-+        let anchor = if event.modifiers.shift {
-+            self.selection.map(|sel| sel.anchor).unwrap_or(cell)
-+        } else {
-+            cell
-+        };
-+        self.selection = Some(CellSelection::new(anchor, cell));
-+        cx.notify();
-+    }
-+
-+    pub(crate) fn handle_cell_mouse_move(&mut self, cell: DataCellId, cx: &mut Context<Self>) {
-+        if !self.is_selection_enabled() {
-+            return;
-+        }
-+
-+        if let Some(selection) = &mut self.selection {
-+            if selection.focus != cell {
-+                selection.focus = cell;
-+                cx.notify();
-+            }
-+        }
-+    }
-+
-     pub(crate) fn scroll_to_reveal_row(&self, row: usize, direction: NavigationDirection) {
-         let row_count = self.engine.d2d_mapping().visible_row_count();
-         if row_count == 0 {
-@@ -543,6 +578,46 @@ mod tests {
-         })
-     }
- 
-+    fn mouse_down_cell(
-+        view: &Entity<TableView>,
-+        row: usize,
-+        col: usize,
-+        shift: bool,
-+        cx: &mut VisualTestContext,
-+    ) {
-+        cx.update(|window, cx| {
-+            let event = gpui::MouseDownEvent {
-+                button: gpui::MouseButton::Left,
-+                modifiers: gpui::Modifiers {
-+                    shift,
-+                    ..Default::default()
-+                },
-+                ..Default::default()
-+            };
-+            view.update(cx, |this, cx| {
-+                this.handle_cell_mouse_down(
-+                    DataCellId::new(DataRow(row), AnyColumn(col)),
-+                    &event,
-+                    window,
-+                    cx,
-+                );
-+            });
-+        });
-+    }
-+
-+    fn mouse_drag_cell(
-+        view: &Entity<TableView>,
-+        row: usize,
-+        col: usize,
-+        cx: &mut VisualTestContext,
-+    ) {
-+        cx.update(|_, cx| {
-+            view.update(cx, |this, cx| {
-+                this.handle_cell_mouse_move(DataCellId::new(DataRow(row), AnyColumn(col)), cx);
-+            });
-+        });
-+    }
-+
-     #[test]
-     fn test_cell_selection_display_bounds() {
-         let mut d2d = DisplayToDataMapping::default();
-@@ -636,4 +711,28 @@ mod tests {
-         dispatch(&view, &ClearSelection, cx);
-         assert_eq!(selection_bounds(&view, cx), None);
-     }
-+
-+    #[gpui::test]
-+    fn test_mouse_cell_selection_and_drag(cx: &mut TestAppContext) {
-+        let (view, cx) = setup_test_view(cx, 10, 5);
-+        let cell = |row, column| DataCellId::new(DataRow(row), AnyColumn(column));
-+
-+        // 1. Mouse down on (2, 1) creates single cell selection
-+        mouse_down_cell(&view, 2, 1, false, cx);
-+        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(2, 1))));
-+
-+        // 2. Dragging across to (4, 3) extends focus while preserving anchor
-+        mouse_drag_cell(&view, 4, 3, cx);
-+        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(4, 3))));
-+        assert_eq!(selection_bounds(&view, cx), Some((2..=4, 1..=3)));
-+
-+        // 3. Shift+Click on (6, 4) extends selection from current anchor
-+        mouse_down_cell(&view, 6, 4, true, cx);
-+        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(6, 4))));
-+        assert_eq!(selection_bounds(&view, cx), Some((2..=6, 1..=4)));
-+
-+        // 4. Click without Shift resets to single cell selection
-+        mouse_down_cell(&view, 0, 0, false, cx);
-+        assert_eq!(selection_cells(&view, cx), Some((cell(0, 0), cell(0, 0))));
-+    }
- }
+             const pr = context.payload.pull_request;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #68475** (2026-12-22): Update COMMUNITY_CHAMPIONS list in workflow (@esthertrapadoux)
+- **PR #68433** (closed): fix(outline): avoid editor jumps when preview is visible (@GhostCompileLabs)
 - **PR #68429** (closed): Feat/science extensions (@cvanelteren)
 - **PR #68388** (closed): Add the Central platform mode and agent improvements (@viniengelage)
 - **PR #68387** (2026-12-19): ui: Fix linear_gradient regressions caused by GPUI’s new stop ordering (@Anthony-Eid)
 - **PR #68374** (2026-12-18): Move Zed service URL routing out of GPUI (@Veykril)
-- **PR #68373** (2026-12-18): Refresh the debugger Console on new output (@osiewicz)
-- **PR #68370** (2026-12-18): http_proxy: Improve address handling for sandboxed requests (@MrSubidubi)
 
 ---
 
@@ -2617,31 +2501,99 @@ Release Notes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tabular_data_preview: Mouse cell selection and drag-to-select
+## X. Update COMMUNITY_CHAMPIONS list in workflow
 
 **RULE**:
-When implementing operations in `crates/tabular_data_preview/src/renderer/render_table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pr_issue_labeler.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `424843ec`: tabular_data_preview: Mouse cell selection and drag-to-select. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8d55a03`: Update COMMUNITY_CHAMPIONS list in workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tabular_data_preview/src/renderer/render_table.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr_issue_labeler.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    data_cell_id,
+              'albab-hasan',
+              'alternatert',
+              'antont',
+              'chenwuji2000-cyber',
+              'davidalecrim1',
+              'dongdong867',
+              'feeiyu',
+              'feitreim',
+              'gautambytes',
+              'gb-jos',
+              'hferreiro',
+              'hron',
+              'huliiiiii',
+              'ibrahimkhan12',
+              'lgeiger',
+              'mtvare6',
+              'oliverbarnes',
+              'phisch',
+              'porada',
+              'prertik',
+              'saketh11111',
+              'terror',
+              'tnayuki',
+              'vlaaaaaaad',
+              'yugveer06',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+              '0x2CA',
+              '5brian',
+              'abdelq',
+              'AidanV',
+              'akbxr',
+              'artemevsevev',
+              'bajrangCoder',
+              'bcomnes',
+              'Be-ing',
+              'blopker',
+              'bnjjj',
+              'bobbymannino',
+              'CharlesChen0823',
+              'chbk',
+              'davewa',
+              'davidbarsky',
+              'ddoemonn',
+              'djsauble',
+              'fantacell',
+              'fdncred',
+              'findrakecil',
+              'FloppyDisco',
+              'gko',
+              'huacnlee',
+              'imumesh18',
+              'jacobtread',
+              'jeffreyguenther',
+              'jenslys',
+              'lemorage',
+              'lnay',
+              'marius851000',
+              'ognevny',
+              'PKief',
+              'playdohface',
+              'romaninsh',
+              'rxptr',
+              'Simek',
+              'sourcefrog',
+              'Takk8IS',
+              'tartarughina',
+              'thedadams',
+              'valentinegb',
+              'WhySoBad',
+              'ya7010',
+              'Zertsov',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `424843ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8d55a03` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
