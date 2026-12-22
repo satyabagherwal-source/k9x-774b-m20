@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T12:00:54.470Z",
+  "last_updated": "2026-12-22T12:24:28.087Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179424,6 +179424,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-423569-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-EHPQ",
+      "directive_title": "check archive format position before non-archive compression hint",
+      "source_repo": "ouch-org-ouch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EHPQ-check-archive-format-position-before-non-archive-compression-hint.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-EDPX",
+      "directive_title": "keep rollback jobs recoverable on transient panics and pace retries",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "8c2eb8b4",
+      "staged_file": "11_INBOX/candidate-directives/CD-EDPX-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FC42BE",
+      "directive_title": "check archive format position before non-archive compression hint",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ouch-org-ouch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC42BE-check-archive-format-position-before-non.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-EKS6",
+      "directive_title": "ddl: keep rollback jobs recoverable on transient panics and pace retries",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EKS6-ddl-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
     }
   ]
 }

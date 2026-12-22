@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T12:00:40.388Z",
+  "last_updated": "2026-12-22T12:24:18.399Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "779929f478a1a61380db4716a9c663287152dea704dfb6508aa74b1352375167",
-      "verified_at": "2026-12-21T07:16:26.518Z",
+      "content_hash": "ecf09cf6b24a8ffe922dc182df8050e76af748dcd1b9ced04a071b0b3defaf84",
+      "verified_at": "2026-12-22T12:24:18.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T07:16:26.518Z"
+      "last_updated": "2026-12-22T12:24:18.398Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
-      "verified_at": "2026-12-20T19:49:57.868Z",
+      "content_hash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
+      "verified_at": "2026-12-22T12:24:09.563Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T19:49:57.868Z"
+      "last_updated": "2026-12-22T12:24:09.563Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",
@@ -17196,14 +17196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "content_hash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
-      "verified_at": "2026-12-16T16:38:09.883Z",
+      "content_hash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
+      "verified_at": "2026-12-22T12:24:07.749Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:38:09.883Z"
+      "last_updated": "2026-12-22T12:24:07.749Z"
     },
     "fabio-rovai/open-ontologies": {
       "repository": "fabio-rovai/open-ontologies",

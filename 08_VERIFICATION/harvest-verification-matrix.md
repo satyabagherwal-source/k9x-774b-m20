@@ -21004,3 +21004,6 @@
 | `CYCLE-20261222-ONBI` | `2026-12-22T11:36:18.702Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15439` | Yes (`fce85b49...`) |
 | `CYCLE-20261222-JX2H` | `2026-12-22T12:00:37.673Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`748b3754...`) |
 | `CYCLE-20261222-JZ5E` | `2026-12-22T12:00:40.370Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15440` | Yes (`28ea37a0...`) |
+| `CYCLE-20261222-E52F` | `2026-12-22T12:24:07.719Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`f0146d2e...`) |
+| `CYCLE-20261222-E6H5` | `2026-12-22T12:24:09.545Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15441` | Yes (`3facee07...`) |
+| `CYCLE-20261222-EDAK` | `2026-12-22T12:24:18.380Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15442` | Yes (`ecf09cf6...`) |

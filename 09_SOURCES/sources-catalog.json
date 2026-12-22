@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "9fcb9b88",
+    "sourceVersion": "8c2eb8b4",
     "license": "Apache-2.0",
-    "contentHash": "779929f478a1a61380db4716a9c663287152dea704dfb6508aa74b1352375167",
-    "lastHarvestedAt": "2026-12-21T07:16:26.507Z",
+    "contentHash": "ecf09cf6b24a8ffe922dc182df8050e76af748dcd1b9ced04a071b0b3defaf84",
+    "lastHarvestedAt": "2026-12-22T12:24:18.386Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "99ffbfc8",
+    "sourceVersion": "0f08174c",
     "license": "NOASSERTION",
-    "contentHash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
-    "lastHarvestedAt": "2026-12-20T19:49:57.767Z",
+    "contentHash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
+    "lastHarvestedAt": "2026-12-22T12:24:09.551Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {
@@ -11435,8 +11435,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
     "sourceVersion": "hf-liquidai-lfm3-omni-2b",
     "license": "Open-Source",
-    "contentHash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
-    "lastHarvestedAt": "2026-12-16T16:38:09.868Z",
+    "contentHash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
+    "lastHarvestedAt": "2026-12-22T12:24:07.737Z",
     "learningId": "learn-huggingface-liquidai-lfm3-omni-2b"
   },
   "fabio-rovai-open-ontologies": {

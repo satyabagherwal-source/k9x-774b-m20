@@ -21037,3 +21037,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7efa957` | Multi-dimensional audit evidence | 2026-12-22T11:36:18.707Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T12:00:37.679Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `ef8277ba` | Multi-dimensional audit evidence | 2026-12-22T12:00:40.376Z |
+| `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T12:24:07.737Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `0f08174c` | Multi-dimensional audit evidence | 2026-12-22T12:24:09.551Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `8c2eb8b4` | Multi-dimensional audit evidence | 2026-12-22T12:24:18.386Z |

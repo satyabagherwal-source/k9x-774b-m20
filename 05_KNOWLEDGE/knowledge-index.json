@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T12:00:55.375Z",
+  "last_updated": "2026-12-22T12:24:28.955Z",
   "total_verified_learnings": 9385,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39628,
+  "total_items": 39633,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226459,8 +226459,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "9fcb9b88",
-      "content_hash": "779929f478a1a61380db4716a9c663287152dea704dfb6508aa74b1352375167",
+      "source_version": "8c2eb8b4",
+      "content_hash": "ecf09cf6b24a8ffe922dc182df8050e76af748dcd1b9ced04a071b0b3defaf84",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -226628,6 +226628,11 @@
           "number": 15242,
           "title": "avoid the sort for reversed expressions over a nullable column",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15442,
+          "title": "keep rollback jobs recoverable on transient panics and pace retries",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226635,7 +226640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T07:16:26.098Z",
+      "verified_at": "2026-12-22T12:24:17.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226689,10 +226694,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "9fcb9b88",
-      "content_hash": "6d7beca8f53c01c9d5dc1bb80f74bcdcdb5d6e6f5a30fe3e0def19397c999db8",
+      "source_version": "8c2eb8b4",
+      "content_hash": "1f484da9349b4d8a1799a233c3d7422a59898a4347446e1a70eaaa2732b16cd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T07:16:27.634Z"
+      "persisted_at": "2026-12-22T12:24:19.884Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -226776,9 +226781,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b62bd92045c3c63d161fc1f6dc0f6bbdc508a12f76a2e5c9d8009b4224c8fbeb",
+      "content_hash": "51a5d926c2a2851383263de973efaef9f20f8c326b9cd24c5d16c50482c535a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T07:16:43.072Z"
+      "persisted_at": "2026-12-22T12:24:28.955Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -261306,7 +261311,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
+      "content_hash": "f0146d2e1ae3b4b5fd9f9abf2d50b4929e1c5557b71f8da3f2ce3b0601abbdba",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -261315,7 +261320,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T16:38:09.578Z",
+      "verified_at": "2026-12-22T12:24:07.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261332,9 +261337,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "1af7c229d7571bca5c66f62ae58562d9ee2fd7d776bfb7aa2eef26c0da74c5fa",
+      "content_hash": "2f32b428aa5ed47e0086eea4d2ee17f4e6e8d483c45a6a98aa52cf434e20be42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T16:38:10.214Z"
+      "persisted_at": "2026-12-22T12:24:08.312Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -261556,9 +261561,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca4d36a6f8871cc3726d723e746e5293a6611483bbed590e49d59bbda6456e5d",
+      "content_hash": "8399e81dea7bdf3a35aa8b37a2c9faf982bc33f484d0d02cabdaef51d52f1aa3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T16:38:35.149Z"
+      "persisted_at": "2026-12-22T12:24:26.009Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -382541,10 +382546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "998f7d7b",
-      "content_hash": "e78467e9d955759b680186b048084b2973a5a220f963f85368f8b4ddf888b82e",
+      "source_version": "8c2eb8b4",
+      "content_hash": "bb001173e556d2bff95178b60164676cbfab1f8cade16d1cf141dda50c0d3d6f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T17:10:21.277Z"
+      "persisted_at": "2026-12-22T12:24:19.397Z"
     },
     "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting": {
       "item_id": "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting",
@@ -382566,9 +382571,9 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c682faa75695afb0f0257abc82e0e3bf3fbe70b2e9defd77e18dade64aca0ec3",
+      "content_hash": "921b70b56bd5f2a9153240b4197376f723c2d51c6eaa5851d688ed50e0fc37d4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T17:10:32.837Z"
+      "persisted_at": "2026-12-22T12:24:28.548Z"
     },
     "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci": {
       "item_id": "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci",
@@ -525318,8 +525323,8 @@
       "slug": "ouch-org-ouch",
       "platform": "github",
       "source_url": "https://github.com/ouch-org/ouch",
-      "source_version": "99ffbfc8",
-      "content_hash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
+      "source_version": "0f08174c",
+      "content_hash": "3facee0748bc546b0751b5b3b142810010f6e06586d77de8a9a91b99edae6921",
       "dossier_path": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "promoted_rules": [
@@ -525332,6 +525337,11 @@
           "number": 14879,
           "title": "detect legacy lz4 frames from their signature",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15441,
+          "title": "check archive format position before non-archive compression hint",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -525339,7 +525349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T19:49:57.355Z",
+      "verified_at": "2026-12-22T12:24:09.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -525381,10 +525391,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "repository": "ouch-org/ouch",
-      "source_version": "99ffbfc8",
-      "content_hash": "2e912dbabd15395e585ceb71efcef974abdd8da757bb4c40d682964fad74cdf2",
+      "source_version": "0f08174c",
+      "content_hash": "2ae5903fb02c7ea695752c604a016b193d58891ae895a3116a88fb6e460ade3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:49:58.525Z"
+      "persisted_at": "2026-12-22T12:24:10.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch",
@@ -525393,10 +525403,10 @@
       "relative_path": "08_VERIFICATION/ouch-org-ouch-verification-protocol-empirical-defect-shield-for-ouch-org-ouch.md",
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org/ouch",
       "repository": "ouch-org/ouch",
-      "source_version": "99ffbfc8",
-      "content_hash": "f34b002da6fcaa3e577e6ad098a9cec0fb391d48b4bb23d59f71165ea43c39c1",
+      "source_version": "0f08174c",
+      "content_hash": "d843ba64fcac4e8bce47918ca1b63ecf44aa15756696dbdaa0bdcbc51f47f214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:49:58.840Z"
+      "persisted_at": "2026-12-22T12:24:11.006Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -525406,9 +525416,9 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "050a12c39dcb8efd71740a0dbaa8cbfc4f7740aa6963a2b67aa5f60517f184a2",
+      "content_hash": "48822c5fc772a711d1d69ada84dfeeaf3d1988c153309c367977beb7b4e65ddf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:50:14.463Z"
+      "persisted_at": "2026-12-22T12:24:24.584Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings",
@@ -525418,9 +525428,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org-ouch-learnings",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bdeb9600cbac8a334ac2be8b4fe5a2cb1cbfc5e7c12bb4d89d0595d457a289a",
+      "content_hash": "36ade2fc3a8726b08b8f0ac6f1e43c6ed1508d50e7cd299634892c192ac2020c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:50:14.742Z"
+      "persisted_at": "2026-12-22T12:24:24.992Z"
     },
     "learn-github-lysine-dev-okio": {
       "learning_id": "learn-github-lysine-dev-okio",
@@ -557049,6 +557059,70 @@
       "content_hash": "55f2dd67a452704b0549d133f07ceb40e371c589111688bd06687060e98de078",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T12:00:50.473Z"
+    },
+    "rule-15441": {
+      "learning_id": "rule-15441",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15441,
+      "title": "check archive format position before non-archive compression hint",
+      "source_url": "https://github.com/ouch-org/ouch",
+      "source_version": "0f08174c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T12:24:09.054Z"
+    },
+    "candidate_directive-check-archive-format-position-before-non-archive-compression-hint": {
+      "item_id": "candidate_directive-check-archive-format-position-before-non-archive-compression-hint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EHPQ-check-archive-format-position-before-non-archive-compression-hint.md",
+      "title": "check archive format position before non-archive compression hint",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "142dca4ae147385524b4a3a05789cdaf6fe7982515337f1aed1f52d5a728f317",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T12:24:24.112Z"
+    },
+    "rule-15442": {
+      "learning_id": "rule-15442",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15442,
+      "title": "keep rollback jobs recoverable on transient panics and pace retries",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "8c2eb8b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T12:24:17.902Z"
+    },
+    "candidate_directive-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries": {
+      "item_id": "candidate_directive-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EDPX-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries.md",
+      "title": "keep rollback jobs recoverable on transient panics and pace retries",
+      "repository": "pingcap/tidb",
+      "source_version": "8c2eb8b4",
+      "content_hash": "afeae9383e946d8ecaba01e51ac9a13f66c47d72b74893a19874801b41c1724f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T12:24:18.935Z"
+    },
+    "candidate_directive-ddl-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries": {
+      "item_id": "candidate_directive-ddl-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EKS6-ddl-keep-rollback-jobs-recoverable-on-transient-panics-and-pace-retries.md",
+      "title": "ddl: keep rollback jobs recoverable on transient panics and pace retries",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "623ada2b592d114dfe56d88add071bc94dd2a22a2fb93c652258e343fcd222b9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T12:24:28.087Z"
     }
   },
   "ai-builder-brain": {

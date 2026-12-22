@@ -4,22 +4,22 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "9fcb9b88",
+  "source_version": "8c2eb8b4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T07:16:26.906Z",
+  "timestamp": "2026-12-22T12:24:18.934Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `9fcb9b88`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:16:26.906Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `8c2eb8b4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T12:24:18.934Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pingcap/tidb` (Commit: `9fcb9b88`)
+- **Target Repository**: `pingcap/tidb` (Commit: `8c2eb8b4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:16:24.766Z  
+> **Harvest Timestamp**: 2026-12-22T12:24:16.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40847 stars
+- **Stars / Engagement**: 40878 stars
 
 ---
 
@@ -1937,11 +1937,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #75008** (2026-12-21): **planner: keep the handle column for ordered IndexMerge with root filters**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #75007  Problem Summary:  A query that uses an ordered union IndexMerge fails with `Can't find column ..._tidb_rowid in schema` when one of its table filters can't be pushed to TiKV.  `BuildIndexMergeTableScan` returned early when it found such a filter. The return came before the code that adds the handle column to the table scan, which an ordered IndexMerge needs.  ### What changed and how does it work?  `BuildIndexMergeTableScan` no longer returns early. It adds the handle column as it does for other ordered IndexMerge plans, and returns the unpushed filters at the end. The caller already evaluates those filters in a root Selection above the reader, and the Projection that drops the extra handle column sits below that Selection.  This also unblocks #74931, whose `mysql-test` run hits this bug in `index_merge_sqlgen_exprs_orandor_1_no_out_trans`.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  The new case in `tests/integrationtest/t/planner/core/indexmerge_path.test` fails without the fix with the `_tidb_rowid` error and passes with it. Manual test: the statements in #75007 return an empty result on this branch.  Side effects  - [ ] Performance regression: Consumes m
+- **Issue #75200** (2026-12-22): **[release-nextgen-20251011] ddl: reject EXCHANGE PARTITION on tables with partial index**
+  *Symptoms*: This is an automated cherry-pick of #75054  /assign YangKeao  <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #74272  Problem Summary:  `checkExchangePartitionTableDefCompatible` (previously `checkTableDefCompatible`) in `pkg/ddl/executor.go` did not check whether an index is a partial index. As a result, `ALTER TABLE ... EXCHANGE PARTITION` allowed swapping a non-partitioned table with a partial index (`KEY iv (v) WHERE v > 10`) into a partitioned table whose matching index is a full index. After the swap, the planner and unique checks treat the partition's incomplete index as complete, so `SELECT`/`DELETE`/`UPDATE` through the index miss rows and unique indexes accept duplicates.  ### What changed and how does it work?  - Rename `checkTableDefCompatible(source, target)` to `checkExchangePartitionTableDefCompatible(source, target)` in `pkg/ddl/executor.go` (and update both call sites in `pkg/ddl/executor.go` and `pkg/ddl/partition.go`), keeping the existing parameter and local variable names to minimize diff. Document that it is only intended 
 
-- **Issue #75007** (2026-12-21): **planner: ordered union IndexMerge fails with "Can't find column _tidb_rowid in schema" on a table with a nonclustered primary key**
-  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  ```sql set tidb_enable_clustered_index='int_only'; drop table if exists tbl_9; create table tbl_9 ( col_90 mediumint unsigned default 2879484 , col_91 char(47) collate utf8_bin not null , col_92 int unsigned default 2478966067 , col_93 char(27) collate utf8_general_ci default 'aKzKaWlfVcjYMc' not null , col_94 char(20) collate utf8mb4_unicode_ci , col_95 char collate utf8mb4_bin not null , col_96 char(198) collate utf8mb4_general_ci default 'p' , col_97 char(32) collate utf8mb4_bin not null , col_98 int default 39984279 not null , col_99 int unsigned default 3937492072 , primary key idx_32 ( col_91 ) , key idx_33 ( col_98,col_96,col_94,col_93,col_91(5),col_92,col_95 ) , key idx_34 ( col_94(5),col_96,col_92 ) , unique key idx_35 ( col_90,col_99,col_95 ) , unique key idx_36 ( col_98,col_90,col_95,col_92,col_97,col_93,col_99,col_94 ) , key idx_37 ( col_95,col_90,col_91 ) , unique key idx_38 ( col_93,col_90,col_91,col_94,col_98,col_97,col_99,col_96(3),col_95,col_92 ) , unique key idx_39 ( col_96,col_99,col_97(4),col_93,col_90,col_92 ) , unique key idx_40 ( col_91,col_93,col_90,col_95,col_97,col_94,col_98,col_96,col_99 ) ) collate utf8mb4_unicode_ci ; select /*+ use_index_merge( tbl_9 ) */ col_95,col_90,col_91,col_97,col_98,col_96,col_99,col_94,col_93,col_92 from tbl_9 where ( tbl_9.col_94 in ( 'rOqupZ' , 'VCpZm' , 'GezEGbzpk' ) or tbl_9.col_90 between 7842031 and 12409643 ) and ( tbl_9.col_98 between 2040056622 and -1775545
+- **Issue #75131** (2026-12-22): **planner: skip alternative logical plans for non-repeatable expressions**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #75121, close #74447  Problem Summary:  Building another logical plan can evaluate a scalar subquery twice. In #75121 an `IN` predicate triggers a rebuild, a sibling subquery consumes a second sequence value, and the query loses its only row.  ### What changed and how does it work?  Mark the statement during expression rewriting if a function fails `expression.IsFunctionSafeToReuse` or the statement accesses a user variable. Skip all additional logical plan rounds for that statement, even when a different part of the query requested them.  This conservative check can skip cost comparisons for expressions that would only run at execution time. The existing `MATCH` fallback is unchanged. If the native plan is discarded and rebuilding is unsafe, the optimizer returns `failed to build logical plan`. The first build can still consume one sequence value.  Regression tests cover `NEXTVAL()`, user variables, advisory locks, and a `MATCH` query with a sequence in a view. T
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1958,117 +1958,630 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e46bd211` (2026-12-21)
-**Commit Message**: planner: avoid the sort for reversed expressions over a nullable column (#72508)
+### Incident Patch 1: `2135ef00` (2026-12-21)
+**Commit Message**: ddl: keep rollback jobs recoverable on transient panics and pace retries (#74982)
 
-ref pingcap/tidb#69480, ref pingcap/tidb#72473
+close pingcap/tidb#74329
 
-**File**: `pkg/planner/core/nulls_order_test.go` (modified, +28/-0)
+**File**: `pkg/ddl/job_worker.go` (modified, +30/-16)
 ```diff
-@@ -74,6 +74,13 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
- 		{"select a from t use index(ia) order by a is not null, a", []string{"<nil>", "<nil>", "1", "2", "3"}},
- 		{"select id from t use index(ia) order by case when a is null then 1 else 0 end, a, id limit 4", []string{"3", "1", "5", "2"}},
- 		{"select a, b from t use index(icab) where c = 1 order by case when a is null then 1 else 0 end, a, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
-+		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
-+		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-+		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
-+		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-+		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
-+		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
-+		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
- 	} {
- 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("Sort")
- 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("TopN")
-@@ -108,6 +115,27 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
- 		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
- 	}
- 
-+	// Floating-point arithmetic can map distinct values to the same result, so the
-+	// index order cannot break its ties for later sort items.
-+	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
-+	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
-+	for _, tc := range []struct {
-+		sql  string
-+		rows []string
-+	}{
-+		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
-+		{"select id from tf use index(ia) order by a+1e20, id", []string{"3", "1", "2"}},
-+		{"select id from tf use index(ib) where id < 3 order by b+1e20, id", []string{"1", "2"}},
-+		{"select id from tf use index(ib) where id < 3 order by -(b+1e20) desc, id", []string{"1", "2"}},
-+	} {
-+		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckContain("Sort")
-+		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
-+	}
-+	// Negation is exact, and ties of the last sort item may come in any order.
-+	tk.MustQuery("explain format = 'brief' select id from tf use index(ia) order by -a desc, id").CheckNotContain("Sort")
-+	tk.MustQuery("select id from tf use index(ia) order by -a desc, id").Check(testkit.Rows("2", "1", "3"))
-+	tk.MustQuery("explain format = 'brief' select a from tf use index(ia) order by -(a+1e20) desc").CheckNotContain("Sort")
-+
- 	// Union scan merges the transaction's rows with the default NULL order.
- 	tk.MustExec("begin")
- 	tk.MustExec("insert into t values (6, null, 60, 3), (7, 0, 70, 3)")
-```
-
-**File**: `pkg/planner/core/operator/physicalop/physical_sort.go` (modified, +29/-4)
-```diff
-@@ -238,12 +238,17 @@ func GetPropByOrderByItemsContainScalarFunc(items []*util.ByItems) (_ *property.
- 			if col == nil {
- 				return nil, false, false
- 			}
--			// Reversing value order does not reverse NULL order: -NULL is still
--			// NULL. An opposite index scan cannot satisfy this sort for nullable columns.
--			if desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag()) {
-+			// The order of col decides ties of expr only when expr never maps
-+			// distinct values of col to the same value. Otherwise the later items
-+			// must break those ties, which the order of col does not do.
-+			if i+1 < len(items) && mayTieDistinctValues(expr) {
- 				return nil, false, false
- 			}
--			propItems = append(propItems, property.SortItem{Col: col, Desc: desc})
-+			// Reversing value order does not reverse NULL order: -NULL is still
-+			// NULL. So `-c DESC` on a nullable column is `c ASC NULLS LAST`, which
-+			// is the NULLs-high order of c rather than its plain opposite order.
-+			nullsHigh := desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag())
-+			propItems = append(propItems, property.SortItem{Col: col, Desc: desc, NullsHigh: nullsHigh})
- 			onlyColumn = false
- 		default:
- 			return nil, false, false
-@@ -314,6 +319,26 @@ func GetPropByOrderByItems(items []*util.ByItems) (*property.PhysicalProperty, b
- 	return &property.PhysicalProperty{SortItems: propItems}, true
+@@ -740,12 +740,27 @@ func (w *worker) transitOneJobStep(
+ 	return w.applyStepOutcome(jobCtx, jobW, sp, outcome)
  }
  
-+// mayTieDistinctValues reports whether sf, which GetSingleColumn maps to a
-+// single column, can map distinct values of that column to the same result.
-+// Floating-point addition or subtraction of a constant can round distinct
-+// values together (1+1e20 = 2+1e20). Negation, and integer or decimal
-+// arithmetic, which is exact or fails with an overflow error, cannot.
-+func mayTieDistinctValues(sf *expression.ScalarFunction) bool {
-+	switch sf.FuncName.L {
-+	case ast.Plus, ast.Minus:
-+		if sf.RetType.EvalType() == types.ETReal {
-+			return true
-+		}
++func (w *worker) waitBeforeRetry(jobCtx *jobContext, jobID int64, waitErr error, panicked bool) {
++	// Do not hold the global schema version lock during the retry sleep.
++	jobCtx.unlockSchemaVersion(jobCtx, jobID)
++	waitTime := GetWaitTimeWhenErrorOccurred()
++	jobCtx.logger.Info("run DDL job failed, sleeps a while then retries it.",
++		zap.Duration("waitTime", waitTime), zap.Error(waitErr), zap.Bool("panicked", panicked))
++	// wait a while to retry again. If we don't wait here, DDL will retry this job immediately,
++	// which may act like a deadlock.
++	select {
++	case <-time.After(waitTime):
++	case <-w.workCtx.Done():
 +	}
-+	for _, arg := range sf.GetArgs() {
-+		if f, ok := arg.(*expression.ScalarFunction); ok && mayTieDistinctValues(f) {
-+			return true
-+		}
-+	}
-+	return false
 +}
 +
- // matchIsNullPair checks whether items[i] and items[i+1] are a NULL indicator
- // of col followed by col, such as `ISNULL(col), col` or
- // `CASE WHEN col IS NULL THEN 1 ELSE 0 END, col`, the usual ways to write
+ func (w *worker) commitActiveJobStep(
+ 	jobCtx *jobContext,
+ 	jobW *model.JobW,
+ 	schemaVer int64,
+ 	updateRawArgs bool,
+ 	runJobErr error,
++	panicked bool,
+ ) (int64, error) {
+ 	job := jobW.Job
+ 	err := w.registerMDLInfo(job, schemaVer)
+@@ -781,21 +796,14 @@ func (w *worker) commitActiveJobStep(
+ 	}
+ 	jobCtx.addUnSynced(job.ID)
+ 
+-	// If error is non-retryable, we can ignore the sleep unless the job is
+-	// rolling back or in a non-rollbackable state and must keep retrying.
++	// If error is non-retryable, we can ignore the sleep unless the job panicked
++	// and must retry, or is rolling back / in a non-rollbackable state.
+ 	retryableErr := runJobErr != nil && isRetryableJobError(runJobErr, job.ErrorCount)
+ 	if retryableErr {
+ 		metrics.RetryableErrorCount.WithLabelValues(runJobErr.Error()).Inc()
+ 	}
+-	if retryableErr || (runJobErr != nil && (job.IsRollingback() || (job.State == model.JobStateRunning && !job.IsRollbackable()))) {
+-		jobCtx.logger.Info("run DDL job failed, sleeps a while then retries it.",
+-			zap.Duration("waitTime", GetWaitTimeWhenErrorOccurred()), zap.Error(runJobErr))
+-		// wait a while to retry again. If we don't wait here, DDL will retry this job immediately,
+-		// which may act like a deadlock.
+-		select {
+-		case <-time.After(GetWaitTimeWhenErrorOccurred()):
+-		case <-w.workCtx.Done():
+-		}
++	if retryableErr || panicked || (runJobErr != nil && (job.IsRollingback() || (job.State == model.JobStateRunning && !job.IsRollbackable()))) {
++		w.waitBeforeRetry(jobCtx, job.ID, runJobErr, panicked)
+ 	}
+ 
+ 	return schemaVer, nil
+@@ -849,10 +857,15 @@ func chooseLeaseTime(t, maxv time.Duration) time.Duration {
+ }
+ 
+ // countForPanic records the error count for DDL job.
+-func (w *worker) countForPanic(jobCtx *jobContext, job *model.Job) {
+-	// If run DDL job panic, just cancel the DDL jobs.
+-	if job.State == model.JobStateRollingback && !needsSchemaReadOnlyRollback(job) {
+-		job.State = model.JobStateCancelled
++func (w *worker) countForPanic(jobCtx *jobContext, job *model.Job, entryState model.JobState) {
++	// Keep an already-persisted rollback job in JobStateRollingback so a
++	// transient panic does not abandon non-public schema cleanup on the first
++	// failure. If a running or cancelling step panicked after mutating
++	// job.State to JobStateRollingback in memory before commit, the step
++	// savepoint restores the pre-rollback entry job and RawArgs, so move to
++	// JobStateCancelling to re-enter rollback conversion cleanly.
++	if entryState == model.JobStateRollingback {
++		job.State = model.JobStateRollingback
+ 	} else {
+ 		job.State = model.JobStateCancelling
+ 	}
+@@ -943,6 +956,7 @@ func (w *worker) runOneJobStep(
+ 	jobCtx *jobContext,
+ 	job *model.Job,
+ ) (res runStepResult) {
++	entryState := job.State
+ 	prevStepOutcome := jobCtx.stepOutcome
+ 	jobCtx.stepOutcome = nil
+ 	defer func() {
+@@ -953,7 +967,7 @@ func (w *worker) runOneJobStep(
+ 		func() {
+ 			res.panicked = true
+ 			if !jobCtx.inInnerRunOneJobStep {
+-				w.countForPanic(jobCtx, job)
++				w.countForPanic(jobCtx, job, entryState)
+ 			}
+ 		}, false)
+ 
+```
+
+**File**: `pkg/ddl/job_worker_test.go` (modified, +219/-0)
+```diff
+@@ -1349,3 +1349,222 @@ func TestMultiSchemaPanicRecoveryAndCancellation(t *testing.T) {
+ 		require.Nil(t, historyJob.BinlogInfo.TableInfo)
+ 	})
+ }
++
++func TestRollbackPanicRecovery(t *testing.T) {
++	store := testkit.CreateMockStore(t)
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("USE test")
++
++	type rollbackPanicHarness struct {
++		mu            sync.Mutex
++		currentJob    *model.Job
++		jobID         int64
++		cancelled     bool
++		panicTimes    []time.Time
++		retriedAfterP bool
++	}
++
++	setupRollbackPanic := func(
++		t *testing.T,
++		action model.ActionType,
++		retryWait time.Duration,
++		errLimit int64,
++		maxPanics int, // <= 0 means panic on every rollback step
++		panicMsg string,
++	) *rollbackPanicHarness {
++		t.Helper()
++		origWait := ddl.GetWaitTimeWhenErrorOccurred()
++		ddl.SetWaitTimeWhenErrorOccurred(retryWait)
++		t.Cleanup(func() { ddl.SetWaitTimeWhenErrorOccurred(origWait) })
++		withDDLErrorCountLimit(t, tk, errLimit)
++
++		h := &rollbackPanicHarness{}
++		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeRunOneJobStep", func(job *model.Job) {
++			if job.Type != action {
++				return
++			}
++			h.mu.Lock()
++			defer h.mu.Unlock()
++			h.currentJob = job
++			h.jobID = job.ID
++			if len(h.panicTimes) > 0 && job.IsRollingback() {
++				h.retriedAfterP = true
++			}
++		})
++		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterRunOneJobStep", func(job *model.Job) {
++			if job.Type != action {
++				return
++			}
++			h.mu.Lock()
++			defer h.mu.Unlock()
++			if !h.cancelled && job.State == model.JobStateRunning && job.SchemaState == model.StateWriteOnly {
++				h.cancelled = true
++				job.State = model.JobStateCancelling
++			}
++		})
++		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/onRunOneJobStep", func() {
++			h.mu.Lock()
++			j := h.currentJob
++			shouldPanic := j != nil && j.Type == action && j.IsRollingback() &&
++				(maxPanics <= 0 || len(h.panicTimes) < maxPanics)
++			if shouldPanic {
++				h.panicTimes = append(h.panicTimes, time.Now())
++			}
++			h.mu.Unlock()
++			if shouldPanic {
++				panic(panicMsg)
++			}
++		})
++		return h
++	}
++
++	t.Run("transient panic during ADD INDEX rollback completes cleanup and allows same-name ADD INDEX", func(t *testing.T) {
++		h := setupRollbackPanic(t, model.ActionAddIndex, 10*time.Millisecond, 5, 1, "one transient panic during ADD INDEX rollback")
++
++		tk.MustExec("DROP TABLE IF EXISTS rollback_probe")
++		tk.MustExec("CREATE TABLE rollback_probe(a INT, b INT)")
++		tk.MustExec("INSERT INTO rollback_probe VALUES (1, 10), (2, 20)")
++
++		err := tk.ExecToErr("ALTER TABLE rollback_probe ADD INDEX idx(a)")
++		require.Error(t, err)
++
++		h.mu.Lock()
++		gotJobID := h.jobID
++		gotPanicked := len(h.panicTimes) == 1
++		gotRetried := h.retriedAfterP
++		h.mu.Unlock()
++		require.True(t, gotPanicked)
++		require.True(t, gotRetried)
++
++		historyJob, histErr := ddl.GetHistoryJobByID(tk.Session(), gotJobID)
++		require.NoError(t, histErr)
++		require.NotNil(t, historyJob)
++		require.Equal(t, model.JobStateRollbackDone, historyJob.State)
++		require.Equal(t, model.StateNone, historyJob.SchemaState)
++
++		tbl, tblErr := domain.GetDomain(tk.Session()).InfoSchema().TableByName(
++			context.Background(), ast.NewCIStr("test"), ast.NewCIStr("rollback_probe"))
++		require.NoError(t, tblErr)
++		require.Empty(t, tbl.Meta().Indices)
++
++		// Ordinary DML and same-name ADD INDEX must succeed without manual DROP INDEX.
++		tk.MustExec("INSERT INTO rollback_probe VALUES (3, 30)")
++		tk.MustExec("UPDATE rollback_probe SET b = 11 WHERE a = 1")
++		tk.MustExec("DELETE FROM rollback_probe WHERE a = 2")
++		tk.MustQuery("SELECT a, b FROM rollback_probe ORDER BY a").Check(testkit.Rows("1 11", "3 30"))
++
++		tk.MustExec("ALTER TABLE rollback_probe ADD INDEX idx(b)")
++		tbl, tblErr = domain.GetDomain(tk.Session()).InfoSchema().TableByName(
++			context.Background(), ast.NewCIStr("test"), ast.NewCIStr("rollback_probe"))
++		require.NoError(t, tblErr)
++		require.Len(t, tbl.Meta().Indices, 1)
++		require.Equal(t, model.StatePublic, tbl.Meta().Indices[0].State)
++		require.Equal(t, "b", tbl.Meta().Indices[0].Columns[0].Name.O)
++		tk.MustExec("ADMIN CHECK TABLE rollback_probe")
++	})
++
++	t.Run("transient panic during ADD PRIMARY KEY rollback clears residual PRIMARY and PreventNullInsertFlag", func(t *testing.T) {
++		h := setupRollbackPanic(t, model.ActionAddPrimaryKey, 10*time.Millisecond, 5, 1, "one transient panic during ADD PRIMARY KEY rollback")
++
++		tk.MustExec("DROP TABLE IF EXISTS pk_rollback_probe")
++		tk.MustExec("CREATE TABLE pk_rollback_probe(id INT, k VARCHAR(36) DEFAULT NULL)")
++		tk.MustExec("INSERT INTO pk_rollback_probe VALUES (1, 'k1'), (2, 'k2')")
++
++		err := tk.ExecToErr("ALTER TABLE pk_rollback_probe ADD PRIMARY KEY (k) NONCLUSTERED")
++		require.Error(t, err)
++
++		h.mu.Lock()
++		gotJobID := h.jobID
++		gotPanicked := len(h.panicTimes) == 1
++		h.mu.Unlock()
++		require.True(t, gotPanicked)
++
++		historyJob, histErr := ddl.GetHistoryJobByID(tk.Session(), gotJobID)
++		require.
+```
+
+**File**: `pkg/ddl/step_savepoint.go` (modified, +7/-2)
+```diff
+@@ -326,11 +326,16 @@ func (w *worker) applyStepOutcome(
+ 	jobW *model.JobW,
+ 	sp *stepSavepoint,
+ 	outcome stepOutcome,
+-) (int64, error) {
++) (retVer int64, retErr error) {
+ 	job := jobW.Job
+ 	if err := w.checkBeforeCommit(); err != nil {
+ 		return 0, err
+ 	}
++	defer func() {
++		if retErr != nil && outcome.panicked && !dbterror.ErrNotOwner.Equal(retErr) {
++			w.waitBeforeRetry(jobCtx, job.ID, retErr, true)
++		}
++	}()
+ 
+ 	if outcome.discardWrites {
+ 		if err := sp.discardWrites(w, jobCtx, jobW); err != nil {
+@@ -362,7 +367,7 @@ func (w *worker) applyStepOutcome(
+ 		}
+ 		return 0, w.handleJobDone(jobCtx, job, !outcome.restoreEntryJob)
+ 	case stepFinishUpdateJob:
+-		return w.commitActiveJobStep(jobCtx, jobW, outcome.schemaVer, updateRawArgs, outcome.err)
++		return w.commitActiveJobStep(jobCtx, jobW, outcome.schemaVer, updateRawArgs, outcome.err, outcome.panicked)
+ 	default:
+ 		w.sess.Rollback()
+ 		return 0, dbterror.ErrInvalidDDLJob.GenWithStack("invalid step finish action: %d", outcome.finish)
+```
+
+**File**: `pkg/ddl/step_savepoint_test.go` (modified, +171/-0)
+```diff
+@@ -21,7 +21,9 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"testing"
++	"time"
+ 
++	"github.com/ngaut/pools"
+ 	"github.com/pingcap/errors"
+ 	ddlmock "github.com/pingcap/tidb/pkg/ddl/mock"
+ 	sess "github.com/pingcap/tidb/pkg/ddl/session"
+@@ -32,6 +34,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/owner"
+ 	"github.com/pingcap/tidb/pkg/parser/terror"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
++	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
+ 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+ 	"github.com/pingcap/tidb/pkg/store/mockstore"
+ 	"github.com/pingcap/tidb/pkg/util/dbterror"
+@@ -962,3 +965,171 @@ func TestApplyStepOutcomeGuards(t *testing.T) {
+ 		require.Equal(t, `{"storage_class":"IA"}`, restoredArgs.EngineAttribute)
+ 	})
+ }
++
++func TestCountForPanicEntryStatePolicy(t *testing.T) {
++	origLimit := vardef.GetDDLErrorCountLimit()
++	vardef.SetDDLErrorCountLimit(3)
++	t.Cleanup(func() { vardef.SetDDLErrorCountLimit(origLimit) })
++
++	ctx := context.Background()
++	resPool := pools.NewResourcePool(func() (pools.Resource, error) {
++		return nil, errors.New("test session pool unavailable")
++	}, 1, 1, 0)
++	pool := sess.NewSessionPool(resPool)
++	pool.Close()
++	unitWorker := &worker{sessPool: pool}
++	unitJobCtx := &jobContext{ctx: ctx, logger: zap.NewNop()}
++
++	t.Run("panic after in-memory transition to Rollingback restores entry RawArgs and persists Cancelling", func(t *testing.T) {
++		origWait := GetWaitTimeWhenErrorOccurred()
++		SetWaitTimeWhenErrorOccurred(time.Millisecond)
++		t.Cleanup(func() { SetWaitTimeWhenErrorOccurred(origWait) })
++
++		store, err := mockstore.NewMockStore()
++		require.NoError(t, err)
++		t.Cleanup(func() { require.NoError(t, store.Close()) })
++		ownerID := "panic-savepoint-owner"
++		ownerMgr := owner.NewMockManager(ctx, ownerID, store, ddlutil.DDLOwnerKey)
++		owner.MockGlobalStateEntry.OwnerKey(store.UUID(), ddlutil.DDLOwnerKey).SetOwner(ownerID)
++		t.Cleanup(func() {
++			owner.MockGlobalStateEntry.OwnerKey(store.UUID(), ddlutil.DDLOwnerKey).UnsetOwner(ownerID)
++		})
++
++		for idx, entryState := range []model.JobState{model.JobStateRunning, model.JobStateCancelling} {
++			entryJob := &model.Job{
++				ID:          int64(301 + idx),
++				Version:     model.JobVersion2,
++				Type:        model.ActionModifyEngineAttribute,
++				State:       entryState,
++				SchemaState: model.StateWriteOnly,
++			}
++			entryJob.FillArgs(&model.ModifyTableEngineAttributeArgs{EngineAttribute: `{"storage_class":"IA"}`})
++			entryBytes, err := entryJob.Encode(true)
++			require.NoError(t, err)
++			origRawArgs := append([]byte(nil), entryJob.RawArgs...)
++
++			baseCtx := mock.NewContext()
++			baseCtx.Store = store
++			rowCtx := &jobMetaRowContext{
++				Context: baseCtx,
++				rows:    map[int64][]byte{entryJob.ID: append([]byte(nil), entryBytes...)},
++			}
++			w, _ := newSavepointTestWorker(ctx, t, store, ownerMgr, rowCtx)
++			w.sessPool = pool
++
++			txn, err := w.prepareTxn(entryJob)
++			require.NoError(t, err)
++			jobW := model.NewJobW(entryJob, entryBytes)
++			sp, err := captureStepSavepoint(w.sess, txn, jobW)
++			require.NoError(t, err)
++
++			// Simulate convertJob2RollbackJob mutating State, SchemaState, and RawArgs in memory before panicking.
++			jobW.Job.State = model.JobStateRollingback
++			jobW.Job.SchemaState = model.StateDeleteOnly
++			jobW.Job.FillArgs(&model.ModifyTableEngineAttributeArgs{EngineAttribute: `{"storage_class":"STANDARD"}`})
++
++			jobCtx := &jobContext{
++				ctx:                  ctx,
++				logger:               zap.NewNop(),
++				metaMut:              meta.NewMutator(txn),
++				schemaVersionManager: &schemaVersionManager{},
++				unSyncedJobTracker:   &unSyncedJobTracker{unSyncedJobs: map[int64]struct{}{}},
++			}
++			w.countForPanic(jobCtx, jobW.Job, entryState)
++			require.Equal(t, model.JobStateCancelling, jobW.Job.State)
++			require.Equal(t, int64(1), jobW.Job.ErrorCount)
++
++			outcome := resolveStepOutcome(jobW.Job, runStepResult{panicked: true})
++			ver, err := w.applyStepOutcome(jobCtx, jobW, sp, outcome)
++			require.NoError(t, err)
++			require.Zero(t, ver)
++			require.Equal(t, 1, rowCtx.updateCount)
++
++			var persisted model.Job
++			require.NoError(t, persisted.Decode(rowCtx.rows[entryJob.ID]))
++			require.Equal(t, model.JobStateCancelling, persisted.State)
++			require.Equal(t, model.StateWriteOnly, persisted.SchemaState)
++			require.Equal(t, int64(1), persisted.ErrorCount)
++			require.Equal(t, string(origRawArgs), string(persisted.RawArgs))
++			restoredArgs, err := model.GetModifyTableEngineAttributeArgs(&persisted)
++			require.NoError(t, err)
++			require.Equal(t, `{"storage_class":"IA"}`, restoredArgs.EngineAttribute)
++		}
++	})
++
++	t.Run("applyStepOutcome paces retry when restoreJob fails after panic", func(t *testing.T) {
++		origWait := GetWaitTimeWhenErrorOccurred()
++		const retryWait = 40 * time.Millisecond
++		SetWaitTimeWhenErrorOccurred(retryWait)
++		t.Cleanup(func() { SetWaitTimeWhenErrorOccurred(origWait) })
++
++		store, err := mockstore.NewMockStore()
++		require.NoError(t, err)
++		t.Clea
+```
+
+---
+
+### Incident Patch 2: `56f2f419` (2026-12-22)
+**Commit Message**: ci: retry Bazel Go module fetches on TLS handshake timeouts (#75126)
+
+ref pingcap/tidb#69513
+
+**File**: `.github/actions/tidb_build/action.yml` (modified, +6/-0)
+```diff
+@@ -45,3 +45,9 @@ runs:
+       with:
+         go-version: ${{ inputs.go-version }}
+         cache: false
++
++    - name: Configure Go proxy fallback
++      shell: bash
++      run: |
++        # A pipe allows direct fetching on timeouts as well as HTTP 404 and 410.
++        echo 'GOPROXY=https://proxy.golang.org|direct' >> "$GITHUB_ENV"
+```
+
+**File**: `.github/actions/tidb_build/retry-go-fetch.sh` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++#!/usr/bin/env bash
++#
++# Copyright 2026 PingCAP, Inc.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++set -euo pipefail
++
++log=$(mktemp)
++trap 'rm -f "$log"' EXIT
++
++if "$@" 2>&1 | tee "$log"; then
++  exit 0
++else
++  status=$?
++fi
++
++# Go may report only the direct fetch error after the module proxy times out.
++if ! grep -q 'fetch_repo: .*net/http: TLS handshake timeout' "$log"; then
++  exit "$status"
++fi
++
++echo "::warning::TLS handshake timed out while fetching a Go module. Retrying once in 5 seconds."
++sleep 5
++"$@"
+```
+
+**File**: `.github/workflows/bazel-build-crossbuild.yml` (modified, +1/-1)
+```diff
+@@ -47,4 +47,4 @@ jobs:
+             sed -i '/bazel-cache/d' WORKSPACE
+             sed -i '/ats.apps.svc/d' WORKSPACE
+           fi
+-          make bazel_bin
++          bash .github/actions/tidb_build/retry-go-fetch.sh make bazel_bin
+```
+
+**File**: `.github/workflows/bazel-lint-crossbuild.yml` (modified, +1/-1)
+```diff
+@@ -43,4 +43,4 @@ jobs:
+             sed -i '/bazel-cache/d' WORKSPACE
+             sed -i '/ats.apps.svc/d' WORKSPACE
+           fi
+-          make bazel_lint_changed
++          bash .github/actions/tidb_build/retry-go-fetch.sh make bazel_lint_changed
+```
+
+---
+
+### Incident Patch 3: `320b63e6` (2026-12-22)
+**Commit Message**: dumpling: prevent overlapping chunks for collation-equivalent primary key prefixes (#75066)
+
+close pingcap/tidb#75004
+
+**File**: `dumpling/export/sql.go` (modified, +10/-0)
+```diff
+@@ -1229,6 +1229,12 @@ func buildBetweenClause(buf *bytes.Buffer, quotaCols []string, low []string, up
+ 		singleBetween(true)
+ 		return
+ 	}
++	// Different SQL literals can compare equal under the column collation even
++	// after getCommonLength removes identical prefixes. For ('A', 1) and ('a', 3)
++	// under utf8mb4_general_ci, the endpoint branches alone match id >= 1 OR id < 3,
++	// overlapping neighboring chunks. Add the opposite full bound to each branch
++	// so both require 1 <= id < 3. Keeping these comparisons in SQL lets the source
++	// apply its collation without normalizing sampled values in Dumpling.
+ 	buf.WriteByte('(')
+ 	singleBetween(false)
+ 	buf.WriteString(")or(")
+@@ -1237,12 +1243,16 @@ func buildBetweenClause(buf *bytes.Buffer, quotaCols []string, low []string, up
+ 	buf.WriteString(low[0])
+ 	buf.WriteString(" and(")
+ 	buildCompareClause(buf, quotaCols[1:], low[1:], greater, true)
++	buf.WriteString(") and(")
++	buildCompareClause(buf, quotaCols, up, less, false)
+ 	buf.WriteString("))or(")
+ 	buf.WriteString(quotaCols[0])
+ 	buf.WriteByte(equal)
+ 	buf.WriteString(up[0])
+ 	buf.WriteString(" and(")
+ 	buildCompareClause(buf, quotaCols[1:], up[1:], less, false)
++	buf.WriteString(") and(")
++	buildCompareClause(buf, quotaCols, low, greater, true)
+ 	buf.WriteString("))")
+ }
+ 
+```
+
+**File**: `dumpling/export/sql_test.go` (modified, +97/-7)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"github.com/pingcap/tidb/br/pkg/version"
+ 	tcontext "github.com/pingcap/tidb/dumpling/context"
+ 	dbconfig "github.com/pingcap/tidb/pkg/config"
++	"github.com/pingcap/tidb/pkg/testkit"
+ 	"github.com/pingcap/tidb/pkg/util/promutil"
+ 	"github.com/stretchr/testify/require"
+ )
+@@ -554,8 +555,8 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<1 or(`a`=1 and `b`<2)",
+-				"(`a`>1 and `a`<3)or(`a`=1 and(`b`>=2))or(`a`=3 and(`b`<4))",
+-				"(`a`>3 and `a`<5)or(`a`=3 and(`b`>=4))or(`a`=5 and(`b`<6))",
++				"(`a`>1 and `a`<3)or(`a`=1 and(`b`>=2) and(`a`<3 or(`a`=3 and `b`<4)))or(`a`=3 and(`b`<4) and(`a`>1 or(`a`=1 and `b`>=2)))",
++				"(`a`>3 and `a`<5)or(`a`=3 and(`b`>=4) and(`a`<5 or(`a`=5 and `b`<6)))or(`a`=5 and(`b`<6) and(`a`>3 or(`a`=3 and `b`>=4)))",
+ 				"`a`>5 or(`a`=5 and `b`>=6)",
+ 			},
+ 			false,
+@@ -569,7 +570,7 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<1 or(`a`=1 and `b`<2)or(`a`=1 and `b`=2 and `c`<3)",
+-				"(`a`>1 and `a`<4)or(`a`=1 and(`b`>2 or(`b`=2 and `c`>=3)))or(`a`=4 and(`b`<5 or(`b`=5 and `c`<6)))",
++				"(`a`>1 and `a`<4)or(`a`=1 and(`b`>2 or(`b`=2 and `c`>=3)) and(`a`<4 or(`a`=4 and `b`<5)or(`a`=4 and `b`=5 and `c`<6)))or(`a`=4 and(`b`<5 or(`b`=5 and `c`<6)) and(`a`>1 or(`a`=1 and `b`>2)or(`a`=1 and `b`=2 and `c`>=3)))",
+ 				"`a`>4 or(`a`=4 and `b`>5)or(`a`=4 and `b`=5 and `c`>=6)",
+ 			},
+ 			false,
+@@ -583,7 +584,7 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<1 or(`a`=1 and `b`<2)or(`a`=1 and `b`=2 and `c`<3)",
+-				"`a`=1 and((`b`>2 and `b`<4)or(`b`=2 and(`c`>=3))or(`b`=4 and(`c`<5)))",
++				"`a`=1 and((`b`>2 and `b`<4)or(`b`=2 and(`c`>=3) and(`b`<4 or(`b`=4 and `c`<5)))or(`b`=4 and(`c`<5) and(`b`>2 or(`b`=2 and `c`>=3))))",
+ 				"`a`>1 or(`a`=1 and `b`>4)or(`a`=1 and `b`=4 and `c`>=5)",
+ 			},
+ 			false,
+@@ -627,7 +628,7 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<12 or(`a`=12 and `b`<2)or(`a`=12 and `b`=2 and `c`<3)",
+-				"(`a`>12 and `a`<111)or(`a`=12 and(`b`>2 or(`b`=2 and `c`>=3)))or(`a`=111 and(`b`<4 or(`b`=4 and `c`<5)))", // should return sql correctly
++				"(`a`>12 and `a`<111)or(`a`=12 and(`b`>2 or(`b`=2 and `c`>=3)) and(`a`<111 or(`a`=111 and `b`<4)or(`a`=111 and `b`=4 and `c`<5)))or(`a`=111 and(`b`<4 or(`b`=4 and `c`<5)) and(`a`>12 or(`a`=12 and `b`>2)or(`a`=12 and `b`=2 and `c`>=3)))", // should return sql correctly
+ 				"`a`>111 or(`a`=111 and `b`>4)or(`a`=111 and `b`=4 and `c`>=5)",
+ 			},
+ 			false,
+@@ -642,7 +643,7 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<1 or(`a`=1 and `b`<2)or(`a`=1 and `b`=2 and `c`<'3')",
+-				"`a`=1 and((`b`>2 and `b`<4)or(`b`=2 and(`c`>='3'))or(`b`=4 and(`c`<'5')))",
++				"`a`=1 and((`b`>2 and `b`<4)or(`b`=2 and(`c`>='3') and(`b`<4 or(`b`=4 and `c`<'5')))or(`b`=4 and(`c`<'5') and(`b`>2 or(`b`=2 and `c`>='3'))))",
+ 				"`a`>1 or(`a`=1 and `b`>4)or(`a`=1 and `b`=4 and `c`>='5')",
+ 			},
+ 			false,
+@@ -656,7 +657,7 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 			},
+ 			[]string{
+ 				"`a`<1 or(`a`=1 and `b`<2)or(`a`=1 and `b`=2 and `c`<3)or(`a`=1 and `b`=2 and `c`=3 and `d`<4)",
+-				"(`a`>1 and `a`<5)or(`a`=1 and(`b`>2 or(`b`=2 and `c`>3)or(`b`=2 and `c`=3 and `d`>=4)))or(`a`=5 and(`b`<6 or(`b`=6 and `c`<7)or(`b`=6 and `c`=7 and `d`<8)))",
++				"(`a`>1 and `a`<5)or(`a`=1 and(`b`>2 or(`b`=2 and `c`>3)or(`b`=2 and `c`=3 and `d`>=4)) and(`a`<5 or(`a`=5 and `b`<6)or(`a`=5 and `b`=6 and `c`<7)or(`a`=5 and `b`=6 and `c`=7 and `d`<8)))or(`a`=5 and(`b`<6 or(`b`=6 and `c`<7)or(`b`=6 and `c`=7 and `d`<8)) and(`a`>1 or(`a`=1 and `b`>2)or(`a`=1 and `b`=2 and `c`>3)or(`a`=1 and `b`=2 and `c`=3 and `d`>=4)))",
+ 				"`a`>5 or(`a`=5 and `b`>6)or(`a`=5 and `b`=6 and `c`>7)or(`a`=5 and `b`=6 and `c`=7 and `d`>=8)",
+ 			},
+ 			false,
+@@ -774,6 +775,95 @@ func TestBuildTableSampleQueries(t *testing.T) {
+ 	}
+ }
+ 
++func TestBuildWhereClausesCollation(t *testing.T) {
++	store := testkit.CreateMockStore(t)
++	testCases := []struct {
++		name           string
++		columns        string
++		handleColNames []string
++		handleVals     [][]string
++		rows           string
++		expectedRows   [][]string
++	}{
++		{
++			name:           "case insensitive prefix",
++			columns:        "a varchar(16) collate utf8mb4_general_ci, b int",
++			handleColNames: []string{"a", "b"},
++			handleVals:     [][]string{{"'A'", "1"}, {"'a'", "3"}},
++			rows:           "('0', 9, 0), ('a', 0, 1), ('A', 1, 2), ('a', 2, 3), ('a', 3, 4), ('A', 4, 5), ('b', 0, 6)",
++			expectedRows:   [][]string{{"0", "1"}, {"2", "3"}, {"4", "5", "6"}},
++		},
++		{
++			name:           "accent insensitive prefix",
++			columns:        "a varchar(16) collate utf8mb4_unicode_ci, b int",
++			handleColNames: []string{"a", "b"},
++			handleVals:     [][]string{{"'É'", "1"}, {"'e'", "3"}},
++			rows:           "('d', 9, 0), ('e', 0, 1), ('É', 1, 2), ('é', 2, 3), ('e', 3, 4), ('E', 4, 5), ('f', 0, 6)",
++			expectedRows
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #75008** (2026-12-21): planner: keep the handle column for ordered IndexMerge with root filters (@terry1purcell)
-- **PR #74941** (2026-12-21): br: mark automatic index and foreign key repair DDL for TiCDC (@asddongmen)
-- **PR #74913** (closed): session, executor, stmtsummary, privilege, execdetails: reduce per-statement observation, summary, and privilege overhead (@dbsid)
-- **PR #74911** (closed): session, kv, domain, infoschema: reduce per-statement transaction lifecycle, ActiveStartTs, and MDL overhead (@dbsid)
-- **PR #74910** (2026-12-21): ddl, domain: remove mixed-cluster affinity GC fallback gate (@JmPotato)
-- **PR #74909** (closed): sessionctx, executor, variable, memory, chunk: pool and reset StmtContext, OOM actions, and chunk allocators across statements (@dbsid)
+- **PR #75200** (closed): [release-nextgen-20251011] ddl: reject EXCHANGE PARTITION on tables with partial index (@ti-chi-bot[bot])
+- **PR #75131** (2026-12-22): planner: skip alternative logical plans for non-repeatable expressions (@qw4990)
+- **PR #75126** (2026-12-22): ci: retry Bazel Go module fetches on TLS handshake timeouts (@D3Hunter)
+- **PR #75125** (closed): [release-nextgen-202609] parser: support per-column analyzers in FTS_MATCH_WORD (@ti-chi-bot[bot])
+- **PR #75124** (closed): [release-nextgen-202609] ddl: support multi-column fulltext indexes with column-level parsers (@ti-chi-bot[bot])
+- **PR #75123** (closed): [release-nextgen-202609] *: support multiple column fts index  (@ti-chi-bot[bot])
 
 ---
 
@@ -2088,47 +2601,67 @@ ref pingcap/tidb#69480, ref pingcap/tidb#72473
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner: avoid the sort for reversed expressions over a nullable column
+## X. ddl: keep rollback jobs recoverable on transient panics and pace retries
 
 **RULE**:
-When implementing operations in `pkg/planner/core/nulls_order_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/job_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e46bd211`: planner: avoid the sort for reversed expressions over a nullable column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2135ef00`: ddl: keep rollback jobs recoverable on transient panics and pace retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/nulls_order_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/job_worker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
-		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
-		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
-		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
-		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
-		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
-	// Floating-point arithmetic can map distinct values to the same result, so the
-	// index order cannot break its ties for later sort items.
-	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
-	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
-	for _, tc := range []struct {
-		sql  string
-		rows []string
-	}{
-		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
-		{"select id from tf use index(ia) order by a+1e20
+func (w *worker) waitBeforeRetry(jobCtx *jobContext, jobID int64, waitErr error, panicked bool) {
+	// Do not hold the global schema version lock during the retry sleep.
+	jobCtx.unlockSchemaVersion(jobCtx, jobID)
+	waitTime := GetWaitTimeWhenErrorOccurred()
+	jobCtx.logger.Info("run DDL job failed, sleeps a while then retries it.",
+		zap.Duration("waitTime", waitTime), zap.Error(waitErr), zap.Bool("panicked", panicked))
+	// wait a while to retry again. If we don't wait here, DDL will retry this job immediately,
+	// which may act like a deadlock.
+	select {
+	case <-time.After(waitTime):
+	case <-w.workCtx.Done():
+	}
+}
+
+	panicked bool,
+	// If error is non-retryable, we can ignore the sleep unless the job panicked
+	// and must retry, or is rolling back / in a non-rollbackable state.
+	if retryableErr || panicked || (runJobErr != nil && (job.IsRollingback() || (job.State == model.JobStateRunning && !job.IsRollbackable()))) {
+		w.waitBeforeRetry(jobCtx, job.ID, runJobErr, panicked)
+func (w *worker) countForPanic(jobCtx *jobContext, job *model.Job, entryState model.JobState) {
+	// Keep an already-persisted rollback job in JobStateRollingback so a
+	// transient panic does not abandon non-public
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// If error is non-retryable, we can ignore the sleep unless the job is
+	// rolling back or in a non-rollbackable state and must keep retrying.
+	if retryableErr || (runJobErr != nil && (job.IsRollingback() || (job.State == model.JobStateRunning && !job.IsRollbackable()))) {
+		jobCtx.logger.Info("run DDL job failed, sleeps a while then retries it.",
+			zap.Duration("waitTime", GetWaitTimeWhenErrorOccurred()), zap.Error(runJobErr))
+		// wait a while to retry again. If we don't wait here, DDL will retry this job immediately,
+		// which may act like a deadlock.
+		select {
+		case <-time.After(GetWaitTimeWhenErrorOccurred()):
+		case <-w.workCtx.Done():
+		}
+func (w *worker) countForPanic(jobCtx *jobContext, job *model.Job) {
+	// If run DDL job panic, just cancel the DDL jobs.
+	if job.State == model.JobStateRollingback && !needsSchemaReadOnlyRollback(job) {
+		job.State = model.JobStateCancelled
+				w.countForPanic(jobCtx, job)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e46bd211` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2135ef00` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

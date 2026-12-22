@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T12:00:54.942Z",
+  "last_updated": "2026-12-22T12:24:28.548Z",
   "total_records": 4627,
   "domains": {
     "A": {
@@ -22534,8 +22534,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-research-knowledge-intelligence-liquidai-lfm3-omni-2b-c.md",
       "repository": "LiquidAI/LFM3-Omni-2B",
-      "content_hash": "1af7c229d7571bca5c66f62ae58562d9ee2fd7d776bfb7aa2eef26c0da74c5fa",
-      "created_at": "2026-12-16T16:38:10.214Z"
+      "content_hash": "2f32b428aa5ed47e0086eea4d2ee17f4e6e8d483c45a6a98aa52cf434e20be42",
+      "created_at": "2026-12-22T12:24:08.312Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants",
@@ -22603,8 +22603,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-learnings-research-knowledge-intelligence-hf-liquidai-l.md",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
-      "content_hash": "ca4d36a6f8871cc3726d723e746e5293a6611483bbed590e49d59bbda6456e5d",
-      "created_at": "2026-12-16T16:38:35.149Z"
+      "content_hash": "8399e81dea7bdf3a35aa8b37a2c9faf982bc33f484d0d02cabdaef51d52f1aa3",
+      "created_at": "2026-12-22T12:24:26.009Z"
     },
     "DOM-D-7DB1294C": {
       "record_id": "DOM-D-7DB1294C",
@@ -49042,8 +49042,8 @@
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "e78467e9d955759b680186b048084b2973a5a220f963f85368f8b4ddf888b82e",
-      "created_at": "2026-12-16T17:10:21.277Z"
+      "content_hash": "bb001173e556d2bff95178b60164676cbfab1f8cade16d1cf141dda50c0d3d6f",
+      "created_at": "2026-12-22T12:24:19.397Z"
     },
     "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -49051,8 +49051,8 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-learnings-architecture-intelligence-pingcap-tidb-learnings-core-inv.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "c682faa75695afb0f0257abc82e0e3bf3fbe70b2e9defd77e18dade64aca0ec3",
-      "created_at": "2026-12-16T17:10:32.837Z"
+      "content_hash": "921b70b56bd5f2a9153240b4197376f723c2d51c6eaa5851d688ed50e0fc37d4",
+      "created_at": "2026-12-22T12:24:28.548Z"
     },
     "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -77114,8 +77114,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "2e912dbabd15395e585ceb71efcef974abdd8da757bb4c40d682964fad74cdf2",
-      "created_at": "2026-12-20T19:49:58.525Z"
+      "content_hash": "2ae5903fb02c7ea695752c604a016b193d58891ae895a3116a88fb6e460ade3a",
+      "created_at": "2026-12-22T12:24:10.525Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -77123,8 +77123,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "050a12c39dcb8efd71740a0dbaa8cbfc4f7740aa6963a2b67aa5f60517f184a2",
-      "created_at": "2026-12-20T19:50:14.463Z"
+      "content_hash": "48822c5fc772a711d1d69ada84dfeeaf3d1988c153309c367977beb7b4e65ddf",
+      "created_at": "2026-12-22T12:24:24.584Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
