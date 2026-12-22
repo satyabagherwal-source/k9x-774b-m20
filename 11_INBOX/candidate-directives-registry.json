@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T15:41:04.330Z",
+  "last_updated": "2026-12-22T16:02:02.454Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179870,6 +179870,68 @@
       "source_repo": "fission-fission",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-81333E-preserve-pool-deployment-identity-and-as.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-6AP1",
+      "directive_title": "ci(renovate): let the develop Rust batch open alongside the flake refresh",
+      "source_repo": "pamburus-hl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6AP1-ci-renovate-let-the-develop-rust-batch-open-alongside-the-flake-refresh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6DLH",
+      "directive_title": "Empirical Invariant Guard in IPlugCLAP.cpp",
+      "source_repo": "iplug2-iplug2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6DLH-empirical-invariant-guard-in-iplugclap-cpp.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-62CM",
+      "directive_title": "trim PhysicalMachineChaos inputs on create and simplify admission",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "91820f11",
+      "staged_file": "11_INBOX/candidate-directives/CD-62CM-trim-physicalmachinechaos-inputs-on-create-and-simplify-admission.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-663V",
+      "directive_title": "Keep inline code and formatted headings in document_splitter markdown sections",
+      "source_repo": "pixeltable/pixeltable",
+      "source_commit": "59a5ca63",
+      "staged_file": "11_INBOX/candidate-directives/CD-663V-keep-inline-code-and-formatted-headings-in-document_splitter-markdown-sections.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-099660",
+      "directive_title": "ci(renovate): let the develop Rust batch open alongside the flake refresh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pamburus-hl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-099660-ci-renovate-let-the-develop-rust-batch-o.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-19BAEA",
+      "directive_title": "Empirical Invariant Guard in IPlugCLAP.cpp",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "iplug2-iplug2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-19BAEA-empirical-invariant-guard-in-iplugclap-c.md",
       "staged_date": "2026-12-22"
     }
   ]

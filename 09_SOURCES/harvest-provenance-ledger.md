@@ -21073,3 +21073,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-22T15:40:44.366Z |
 | `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T15:40:45.583Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `8f11a1d6` | Multi-dimensional audit evidence | 2026-12-22T15:40:56.304Z |
+| `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-22T16:01:33.893Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `628f8ed4` | Multi-dimensional audit evidence | 2026-12-22T16:01:38.510Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `04619fa2` | Multi-dimensional audit evidence | 2026-12-22T16:01:45.002Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `91820f11` | Multi-dimensional audit evidence | 2026-12-22T16:01:47.302Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `59a5ca63` | Multi-dimensional audit evidence | 2026-12-22T16:01:52.187Z |

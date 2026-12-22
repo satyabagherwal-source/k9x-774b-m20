@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T15:40:56.317Z",
+  "last_updated": "2026-12-22T16:01:52.201Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "9314b815bc58102dfc7b1b0563473e817aadd422903311d42589b460134a1d35",
-      "verified_at": "2026-12-20T05:41:31.269Z",
+      "content_hash": "0de8d34058a821bcdab0979f294e377e421c842455ea09a4b9d517b261791644",
+      "verified_at": "2026-12-22T16:01:47.315Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:41:31.269Z"
+      "last_updated": "2026-12-22T16:01:47.315Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "ed25baea6b205a2b7787683e5fd7dd3820d58f8f83495034cb2ac67435479bbf",
-      "verified_at": "2026-12-20T00:26:47.566Z",
+      "content_hash": "924163afffe377a1fd107d5b4395139fb78194667ae257af2166b7a63a7ec385",
+      "verified_at": "2026-12-22T16:01:52.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:26:47.566Z"
+      "last_updated": "2026-12-22T16:01:52.200Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -11256,14 +11256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pamburus-hl",
-      "content_hash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
-      "verified_at": "2026-12-20T21:55:32.539Z",
+      "content_hash": "6f6ecbc545d1c3fb4454557c000e495949c6b32054d9fdf5cf75a5f5998e9e81",
+      "verified_at": "2026-12-22T16:01:38.523Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:55:32.539Z"
+      "last_updated": "2026-12-22T16:01:38.523Z"
     },
     "linkwarden/linkwarden": {
       "repository": "linkwarden/linkwarden",
@@ -14571,14 +14571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iplug2-iplug2",
-      "content_hash": "15388d7a8287c4083253032f0ee133154bbc163afd5853bca85d39173c2abf18",
-      "verified_at": "2026-12-19T03:10:08.332Z",
+      "content_hash": "3ce23d1cc8939d2097c83b354dd0a31eef85f6632f817e639848bcd03a15145b",
+      "verified_at": "2026-12-22T16:01:45.015Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:10:08.332Z"
+      "last_updated": "2026-12-22T16:01:45.015Z"
     },
     "digitalbazaar/jsonld.js": {
       "repository": "digitalbazaar/jsonld.js",
@@ -17451,14 +17451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-idol",
-      "content_hash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
-      "verified_at": "2026-12-16T19:09:25.966Z",
+      "content_hash": "f8266829fdc08ed974c62d6b6753d3a05907715862897a3e9f5cbe00b7a6dc78",
+      "verified_at": "2026-12-22T16:01:33.906Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:09:25.966Z"
+      "last_updated": "2026-12-22T16:01:33.906Z"
     },
     "meta/docusaurus": {
       "repository": "meta/docusaurus",

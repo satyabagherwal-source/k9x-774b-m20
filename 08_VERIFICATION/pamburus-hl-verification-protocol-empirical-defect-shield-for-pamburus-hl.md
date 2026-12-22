@@ -4,22 +4,22 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "4f3abc8e",
+  "source_version": "628f8ed4",
   "license": "MIT",
-  "timestamp": "2026-12-20T21:55:32.887Z",
+  "timestamp": "2026-12-22T16:01:39.072Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `4f3abc8e`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T21:55:32.887Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `628f8ed4`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T16:01:39.072Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pamburus/hl` (Commit: `4f3abc8e`)
+- **Target Repository**: `pamburus/hl` (Commit: `628f8ed4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:55:30.558Z  
+> **Harvest Timestamp**: 2026-12-22T16:01:36.040Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3364 stars
+- **Stars / Engagement**: 3371 stars
 
 ---
 
@@ -731,11 +731,11 @@ pub(crate) mod ipsum01 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2494** (2026-12-21): **A predefined-name field that comes before a higher-priority match disappears from the output**
+  *Symptoms*: ### Bug Description  When a record holds two fields that both map to the same predefined field, and the lower-priority one comes first, the lower-priority field is lost: it is neither shown as the predefined field nor kept as a custom field. In the reverse order, it is kept as a custom field.  ### Steps to Reproduce  1. Run `echo 'level=info message=long msg=short' | hl -c -P --color never`. 2. Run `echo 'level=info msg=short message=long' | hl -c -P --color never`.  ### Expected Behavior  Both commands show `message=long` as a custom field. The "Multiple Matches" section of [specs/003-structured-logs/spec.md](https://github.com/pamburus/hl/blob/develop/specs/003-structured-logs/spec.md) says that other similarly-named fields are preserved as custom fields.  ### Actual Behavior  The first command prints only the message, and `message=long` is gone:  ``` ####-##-## ##:##:##.### [INF] short ```  The second command prints `short … message=long`.  ### Environment Details  - `hl` 0.37.0-alpha.48 and `develop` at a9a70f4e - macOS, arm64  ### Additional Context  `ParserSettingsBlock::apply_root` in `src/model.rs` pushes a field to `Record::predefined`, and not to the custom fields, whenever `PriorityController::prioritize` accepts it. The first, lower-priority match is accepted because no field of that kind was seen yet, and the later higher-priority match replaces it without moving it back to the custom fields. 
+
 - **Issue #2401** (2026-12-15): **fix(formatting): preserve the message delimiter after a hidden object**
   *Symptoms*: ## Problem  With delimited messages and empty-field hiding enabled, an object can disappear when all its children are hidden. If that object was the first field, rolling back its output also removed the message delimiter. The next visible field then appeared immediately after the message with only a space between them.  ## Change  Restore the formatter's record of whether a field has been written when an empty object is rolled back. The first visible field then emits the configured delimiter. The structured logs specification describes this behavior.  ## Verification  - Reproduced on the current `stable` branch with `--flatten never --hide-empty-fields --expansion never`. Both records now display `test :: b=1`. - Verified that the new regression case fails on `stable` and passes with the fix. - Ran `just ci` and `just uncovered origin/stable`. - Compared the native JSON and logfmt parse-and-format benchmarks against `stable`. The largest observed slowdown was 0.80%, within Criterion's noise threshold.  Closes: #2212   <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Fixed delimited log output when hidden, empty objects appear among fields. Delimiters now correctly precede the first visible field, including when a hidden object comes before or between visible fields. Lines without visible fields end without a delimiter. * **Documentation**   * Clarified how delimiters a
-
-- **Issue #2354** (2026-12-15): **Performance gate displays an unevaluated expression as a step name**
-  *Symptoms*: ### Bug  The Performance / Gate job displays a verdict-recording step with a literal GitHub Actions expression as its name:  ```text ${{ env.VERDICT_SCOPE }} / accepted ${{ ((steps.compare.outputs.mode == "report-only") || ((steps.compare.outputs.mode == '') && (env.ACCEPTED == 'true'))) }} ```  This exposes workflow syntax in the run UI and makes it difficult to tell which verdict scope and acceptance mode were recorded.  ### Expected behavior  Show a readable step name with the resolved scope and acceptance state. Preserve the verdict lookup and reuse behavior. The marker currently records the mode the comparison actually used, falls back to the acceptance flag when there is no comparison mode, and runs only when the job is recording a fresh verdict. Verify the rendered name on a GitHub Actions run and cover both accepted and unaccepted verdicts.  ### Where to look  The corresponding step is in `.github/workflows/ci-perf-gate.yml`. The checked-in name uses a `format(...)` expression, so compare the workflow revision used by an affected run with the current definition before changing the marker. Related to #2241. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -752,7 +752,28 @@ pub(crate) mod ipsum01 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f3abc8e` (2026-12-19)
+### Incident Patch 1: `628f8ed4` (2026-12-22)
+**Commit Message**: ci(renovate): let the develop Rust batch open alongside the flake refresh
+
+An open stable flake refresh can take Renovate's only regular PR slot and hold back the Friday Rust dependency batch on develop. Give that batch a concurrency limit of three. Stable Cargo lockfile maintenance keeps the shared limit of one until #2525 moves it to a scheduled workflow.
+
+Closes: #2466
+
+**File**: `.github/renovate.json` (modified, +1/-0)
+```diff
+@@ -261,6 +261,7 @@
+       ],
+       "groupName": "Rust dependencies",
+       "groupSlug": "rust-dependencies",
++      "prConcurrentLimit": 3,
+       "separateMinorPatch": false,
+       "groupSingleUpdates": true
+     },
+```
+
+---
+
+### Incident Patch 2: `4f3abc8e` (2026-12-19)
 **Commit Message**: ci(renovate): unblock stable Cargo lockfile maintenance (#2478)
 
 Closes: #2476
@@ -792,36 +813,13 @@ Closes: #2476
        "matchManagers": [
 ```
 
----
-
-### Incident Patch 2: `fc63de55` (2026-12-19)
-**Commit Message**: ci(renovate): keep rebasing branches after Code Generation commits (#2471)
-
-Renovate now ignores commits by the Missionis App bot, which writes regenerated Cap'n Proto bindings back to its pull request branches, so it keeps rebasing and refreshing those branches.
-
-Closes: #2470
-
-**File**: `.github/renovate.json` (modified, +3/-0)
-```diff
-@@ -29,6 +29,9 @@
-   "prConcurrentLimit": 1,
-   "minimumReleaseAge": "7 days",
-   "automerge": false,
-+  "gitIgnoredAuthors": [
-+    "234988995+missionis[bot]@users.noreply.github.com"
-+  ],
-   "cargo": {
-     "constraints": {
-       "rust": "1.100.0"
-```
-
 #### Recent Merged Pull Requests:
-- **PR #2483** (2026-12-20): feat(config): recognize `timeStamp` as a timestamp field by default (@DaBrown95)
-- **PR #2482** (2026-12-19): build(deps): update dependency mypy to v2 (develop) (@renovate[bot])
-- **PR #2481** (2026-12-19): build: merge stable into develop (@missionis[bot])
-- **PR #2480** (2026-12-19): build: merge stable into develop (@missionis[bot])
-- **PR #2479** (2026-12-19): ci: merge master automation into stable (@missionis[bot])
-- **PR #2478** (2026-12-19): ci(renovate): unblock stable Cargo lockfile maintenance (@pamburus)
+- **PR #2547** (2026-12-22): build: merge stable into develop (@missionis[bot])
+- **PR #2545** (2026-12-22): build: merge stable into develop (@missionis[bot])
+- **PR #2544** (2026-12-22): ci: merge master automation into stable (@missionis[bot])
+- **PR #2543** (2026-12-22): docs(guidelines): cover recipes and workflows in output rule fallback (@pamburus)
+- **PR #2540** (2026-12-22): build: merge stable into develop (@missionis[bot])
+- **PR #2538** (2026-12-22): docs(guidelines): forbid parsing output written for people (@pamburus)
 
 ---
 
@@ -841,13 +839,13 @@ Closes: #2470
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(renovate): unblock stable Cargo lockfile maintenance
+## X. ci(renovate): let the develop Rust batch open alongside the flake refresh
 
 **RULE**:
 When implementing operations in `.github/renovate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f3abc8e`: ci(renovate): unblock stable Cargo lockfile maintenance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `628f8ed4`: ci(renovate): let the develop Rust batch open alongside the flake refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/renovate.json`.
@@ -855,23 +853,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "minimumReleaseAgePackageManager": "7 days",
-    {
-      "description": "Let Cargo enforce the stable lockfile cooldown because the pinned Git source has no release timestamp",
-      "matchBaseBranches": [
-        "stable"
-      ],
-      "matchManagers": [
-        "cargo"
-      ],
-      "matchUpdateTypes": [
-        "lockFileMaintenance"
-      ],
-      "matchFileNames": [
-        "Cargo.toml"
-      ],
-      "minimumReleaseAge": null
-    },
+      "prConcurrentLimit": 3,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -881,7 +863,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f3abc8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `628f8ed4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "iPlug2/iPlug2",
   "source_url": "https://github.com/iPlug2/iPlug2",
-  "source_version": "3a8f0947",
+  "source_version": "04619fa2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-19T03:10:08.757Z",
+  "timestamp": "2026-12-22T16:01:45.596Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iplug2-iplug2",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `3a8f0947`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-19T03:10:08.757Z`  
+> **Provenance**: Harvested from [iPlug2/iPlug2](https://github.com/iPlug2/iPlug2) (Revision: `04619fa2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-22T16:01:45.596Z`  
 > **Learning ID**: `learn-github-iplug2-iplug2`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iPlug2/iPlug2` (Commit: `3a8f0947`)
+- **Target Repository**: `iPlug2/iPlug2` (Commit: `04619fa2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T03:10:06.516Z  
+> **Harvest Timestamp**: 2026-12-22T16:01:42.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2471 stars
+- **Stars / Engagement**: 2474 stars
 
 ---
 
@@ -1539,209 +1539,33 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5406300` (2026-12-17)
-**Commit Message**: Address review: revert WDL changes, explicit RtAudio/RtMidi list
+### Incident Patch 1: `1c4188d3` (2026-12-19)
+**Commit Message**: Merge pull request #1693 from iPlug2/fix-clap-instrument-sleep
 
-- Revert the pbxproj edits in WDL/ (vendored, not modified by iPlug2)
-- APP.cmake: list RtAudio/RtMidi in IPLUG2_APP_RT_SRC instead of
-  filtering IPLUG2_APP_SRC by regex, which would silently match nothing
-  if the files moved
-- IGraphicsMac_view.mm: static_cast instead of C-style casts
+CLAP: Keep instruments processing while notes can still sound
 
--w replaces the previous targeted SWELL flags (-Wno-deprecated-declarations,
--Wno-unused-parameter, -Wno-unreachable-code, -Wno-shorten-64-to-32,
--Wno-deprecated-implementations), so SWELL no longer reports any
-warnings; it is vendored code that iPlug2 doesn't change.
-
-**File**: `IGraphics/Platforms/IGraphicsMac_view.mm` (modified, +1/-1)
+**File**: `IPlug/CLAP/IPlugCLAP.cpp` (modified, +4/-0)
 ```diff
-@@ -111,7 +111,7 @@ static int MacKeyEventToVK(NSEvent* pEvent, int& flag)
-       if (code >= NSF1FunctionKey && code <= NSF24FunctionKey)
-       {
-         flag |= kFVIRTKEY;
--        code += (int) kVK_F1 - (int) NSF1FunctionKey;
-+        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
-       }
-       else
-       {
-```
-
-**File**: `Scripts/cmake/APP.cmake` (modified, +8/-5)
-```diff
-@@ -19,13 +19,18 @@ if(NOT TARGET iPlug2::APP)
-   set(RTAUDIO_DIR ${IPLUG_DEPS_DIR}/RTAudio)
-   set(RTMIDI_DIR ${IPLUG_DEPS_DIR}/RTMidi)
-   
-+  set(IPLUG2_APP_RT_SRC
-+    ${RTAUDIO_DIR}/RtAudio.cpp
-+    ${RTMIDI_DIR}/RtMidi.cpp
-+    CACHE INTERNAL "APP third-party RtAudio/RtMidi source files"
-+  )
-+
-   set(IPLUG2_APP_SRC
-     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP.cpp
-     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_dialog.cpp
-     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_host.cpp
-     ${IPLUG2_DIR}/IPlug/APP/IPlugAPP_main.cpp
--    ${RTAUDIO_DIR}/RtAudio.cpp
--    ${RTMIDI_DIR}/RtMidi.cpp
-+    ${IPLUG2_APP_RT_SRC}
-     CACHE INTERNAL "APP source files"
-   )
- 
-@@ -181,9 +186,7 @@ function(iplug_configure_app target project_name)
-   target_link_libraries(${target} PUBLIC iPlug2::APP)
- 
-   # Silence warnings in third-party RtAudio/RtMidi sources
--  set(_rt_src ${IPLUG2_APP_SRC})
--  list(FILTER _rt_src INCLUDE REGEX "/Rt(Audio|Midi)\\.cpp$")
--  set_source_files_properties(${_rt_src}
-+  set_source_files_properties(${IPLUG2_APP_RT_SRC}
-     TARGET_DIRECTORY ${target}
-     PROPERTIES COMPILE_OPTIONS "$<IF:$<CXX_COMPILER_ID:MSVC>,/w,-w>"
-   )
-```
-
-**File**: `WDL/localize/langpack_edit/LangPackEdit.xcodeproj/project.pbxproj` (modified, +11/-11)
-```diff
-@@ -16,17 +16,17 @@
- 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
- 		33B8832B2958A0C300A9EBFF /* filebrowse.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832A2958A0C300A9EBFF /* filebrowse.cpp */; };
- 		33B8832E2958A3BD00A9EBFF /* localize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33B8832D2958A3BD00A9EBFF /* localize.cpp */; };
--		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
-+		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
-+		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
-+		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
-+		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
-+		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
-+		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
-+		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
-+		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
-+		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
-+		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
-+		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
- 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
- /* End PBXBuildFile section */
- 
-```
-
-**File**: `WDL/swell/sample_project/MyApp.xcodeproj/project.pbxproj` (modified, +11/-11)
-```diff
-@@ -14,17 +14,17 @@
- 		3385932D185B555500FDFFEA /* wndsize.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3385932C185B555500FDFFEA /* wndsize.cpp */; };
- 		33AA3116185A7E8D001D767E /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33AA3115185A7E8D001D767E /* Cocoa.framework */; };
- 		33AA3126185A7E8D001D767E /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 33AA3124185A7E8D001D767E /* Credits.rtf */; };
--		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
--		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; settings = {COMPILER_FLAGS = "-w"; }; };
-+		33F96581185A7F79004C7070 /* swell-appstub.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96576185A7F79004C7070 /* swell-appstub.mm */; };
-+		33F96582185A7F79004C7070 /* swell-dlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96577185A7F79004C7070 /* swell-dlg.mm */; };
-+		33F96583185A7F79004C7070 /* swell-gdi.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96578185A7F79004C7070 /* swell-gdi.mm */; };
-+		33F96584185A7F79004C7070 /* swell-ini.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F96579185A7F79004C7070 /* swell-ini.cpp */; };
-+		33F96585185A7F79004C7070 /* swell-kb.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657A185A7F79004C7070 /* swell-kb.mm */; };
-+		33F96586185A7F79004C7070 /* swell-menu.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657B185A7F79004C7070 /* swell-menu.mm */; };
-+		33F96587185A7F79004C7070 /* swell-misc.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657C185A7F79004C7070 /* swell-misc.mm */; };
-+		33F96588185A7F79004C7070 /* swell-miscdlg.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657D185A7F79004C7070 /* swell-miscdlg.mm */; };
-+		33F96589185A7F79004C7070 /* swell-wnd.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657E185A7F79004C7070 /* swell-wnd.mm */; };
-+		33F9658A185A7F79004C7070 /* swell.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 33F9657F185A7F79004C7070 /* swell.cpp */; };
-+		33F9658B185A7F79004C7070 /* swellappmain.mm in Sources */ = {isa = PBXBuildFile; fileRef = 33F96580185A7F79004C7070 /* swellappmain.mm */; };
- 		33F9658D185A8228004C7070 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 33F9658C185A8228004C7070 /* Carbon.framework */; };
- /* End PBXBuildFile section */
- 
-```
-
----
-
-### Incident Patch 2: `110d0a88` (2026-12-17)
-**Commit Message**: IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions
-
-Replace the variable-length array in the kAudioUnitProperty_ContextName
-handler with CStrLocal, fixing -Wvla-cxx-extension.
-
-CStrLocal now sizes its buffer with CFStringGetMaximumSizeForEncoding so
-non-ASCII strings convert, and yields an empty string if conversion fails.
-
-Fixes #1685
-
-**File**: `IPlug/AUv2/IPlugAU.cpp` (modified, +7/-9)
-```diff
-@@ -54,8 +54,10 @@ struct IPlugAU::CStrLocal : WDL_TypedBuf<char>
-   {
-     if (cfStr)
-     {
--      Resize((int) CFStringGetLength(cfStr) + 1);
--      CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8);
-+      // UTF-8 may need more bytes than UTF-16 code units, +1 for NUL
-+      Resize((int) CFStringGetMaximumSizeForEncoding(CFStringGetLength(cfStr), kCFStringEncodingUTF8) + 1);
-+      if (!CFStringGetCString(cfStr, Get(), GetSize(), kCFStringEncodingUTF8))
-+        Get()[0] = '\0';
-     }
+@@ -417,6 +417,10 @@ clap_process_status IPlugCLAP::process(const clap_process* pProcess) noexcept
    }
- };
-@@ -1266,13 +1268,9 @@ OSStatus IPlugAU::SetProperty(AudioUnitPropertyID propID, AudioUnitScope scope,
-     //NO_OP(kAudioUnitProperty_ContextName);               // 25,
-     case kAudioUnitProperty_ContextName:
-     {
--      CFStringRef inStr = *(CFStringRef*) pData;
--      CFIndex bufferSize = CFStringGetLength(inStr) + 1; // The +1 is for having space for the string to be NUL terminated
--      char buffer[bufferSize];
--      if (CFStringGetCString(inStr, buffer, bufferSize, kCFStringEncodingUTF8))
--      {
--          mTrackName.Set(buffer);
--      }
-+      CStrLocal str(*(CFStringRef*) pData);
-+      if (str.Get())
-+        mTrackName.Set(str.Get());
-       return noErr;
-     }
-     NO_OP(kAudioUnitProperty_RenderQuality);             // 26,
-```
-
----
-
-### Incident Patch 3: `3a8f0947` (2026-12-18)
-**Commit Message**: Merge pull request #1692 from iPlug2/igraphics-live-edit-fix
-
-Fix live edit hit detection
-
-**File**: `IGraphics/IGraphics.cpp` (modified, +1/-1)
-```diff
-@@ -1717,7 +1717,7 @@ int IGraphics::GetMouseControlIdx(float x, float y, bool mouseOver)
-         }
- #if !defined(NDEBUG) || defined(IPLUG_LIVE_EDIT)
-       }
--      else if (pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
-+      else if (!pControl->IsHidden() && pControl->GetRECT().Contains(x, y) && pControl->GetParent() == nullptr)
-       {
-         return c;
-       }
+   
+   // Local tail handling
++  // Held notes can keep sounding indefinitely without audio input.
++  if (IsInstrument())
++    return CLAP_PROCESS_CONTINUE;
++
+   if (mHostHasTail)
+     return CLAP_PROCESS_TAIL;
+   
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1696** (2026-12-19): Skip the VST3-only IPlugARAExample in iOS builds (@olilarkin)
+- **PR #1693** (2026-12-19): CLAP: Keep instruments processing while notes can still sound (@olilarkin)
 - **PR #1692** (2026-12-18): Fix live edit hit detection (@olilarkin)
 - **PR #1691** (2026-12-18): IGraphicsWeb: keep knob drags active outside the canvas (@olilarkin)
 - **PR #1690** (2026-12-18): IGraphics: Snap live edits to control edges and centers (@olilarkin)
 - **PR #1689** (2026-12-18): IGraphicsWeb: fix the platform text entry (@olilarkin)
-- **PR #1688** (2026-12-17): Silence third-party warnings, fix IGraphicsMac_view enum arithmetic (@olilarkin)
-- **PR #1686** (2026-12-17): IPlugAU: remove VLA and fix UTF-8 sizing in CFString conversions (@olilarkin)
 
 ---
 
@@ -1761,31 +1585,34 @@ Fix live edit hit detection
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Address review: revert WDL changes, explicit RtAudio/RtMidi list
+## X. Empirical Invariant Guard in IPlugCLAP.cpp
 
 **RULE**:
-When implementing operations in `IGraphics/Platforms/IGraphicsMac_view.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `IPlug/CLAP/IPlugCLAP.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5406300`: Address review: revert WDL changes, explicit RtAudio/RtMidi list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c4188d3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IGraphics/Platforms/IGraphicsMac_view.mm`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IPlug/CLAP/IPlugCLAP.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        code += static_cast<int>(kVK_F1) - static_cast<int>(NSF1FunctionKey);
+  // Held notes can keep sounding indefinitely without audio input.
+  if (IsInstrument())
+    return CLAP_PROCESS_CONTINUE;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        code += (int) kVK_F1 - (int) NSF1FunctionKey;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5406300` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c4188d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

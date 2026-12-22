@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T15:41:04.858Z",
+  "last_updated": "2026-12-22T16:02:02.929Z",
   "total_records": 4637,
   "domains": {
     "A": {
@@ -24546,8 +24546,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "f6b1d2640fed7906499a0e772cba92a07a70f3a7d51d8e3da49c1db98911efd5",
-      "created_at": "2026-12-18T18:19:46.051Z"
+      "content_hash": "a41d3198024c1e3f1bc8dd26c92a2988e7bdefff10e30774ed579f5afc4608c3",
+      "created_at": "2026-12-22T16:01:53.212Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -27288,8 +27288,8 @@
       "title": "Architecture Intelligence: iPlug2/iPlug2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-architecture-intelligence-iplug2-iplug2-core-invariants.md",
       "repository": "iPlug2/iPlug2",
-      "content_hash": "8986480b610149b29f5ff46d3da4a1ce91c4bbc63a545a05db309a75082fa73a",
-      "created_at": "2026-12-15T18:57:54.202Z"
+      "content_hash": "aea56b9ef4656b944bd9c02d58dd407374996f56417d77ef395cb6b3d7860fcb",
+      "created_at": "2026-12-22T16:01:46.079Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants",
@@ -27324,8 +27324,8 @@
       "title": "Architecture Intelligence: iplug2-iplug2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-learnings-architecture-intelligence-iplug2-iplug2-learnings-core-i.md",
       "repository": "iplug2-iplug2-learnings",
-      "content_hash": "da90a7c806038a5253c35ed1366078599f49a472e7f0f2031f814d64ea0c7d12",
-      "created_at": "2026-12-15T18:58:07.300Z"
+      "content_hash": "068f24c32e8eff782096239b6f864d0d6c9bc3a27b34d95bf8491a3383866edb",
+      "created_at": "2026-12-22T16:02:02.929Z"
     },
     "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants",
@@ -29570,8 +29570,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-research-knowledge-intelligence-speridlabs-idol-core-invarian.md",
       "repository": "speridlabs/idol",
-      "content_hash": "81b6f1ca3b21c33c73f0df866173e53f41ff908dfa86af5356d32280b67546c4",
-      "created_at": "2026-12-16T19:09:26.285Z"
+      "content_hash": "d435298e24991318775de96f44d57d604d90fd5a837efd3c258f917fa1322c66",
+      "created_at": "2026-12-22T16:01:34.501Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants",
@@ -29597,8 +29597,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-learnings-research-knowledge-intelligence-hf-speridlabs-idol-.md",
       "repository": "hf-speridlabs-idol-learnings",
-      "content_hash": "d02c9f39dc5ddc652a1f8ed120b71a39adbdd839a460fba60f6c4ad2fc7da4ce",
-      "created_at": "2026-12-16T19:09:45.498Z"
+      "content_hash": "ef68c712de80005b633a32d51f4e38fd0a7438456e00701a5854300c16eaccb5",
+      "created_at": "2026-12-22T16:02:00.649Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants",
@@ -59416,8 +59416,8 @@
       "title": "Technical Construction Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chaos-mesh-chaos-mesh-technical-construction-intelligence-chaos-mesh-chaos-mesh-.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "38a5cf5060f60dd1b36a77df4d4b6a50629267ff7082e8bca99e649a1c53d5e5",
-      "created_at": "2026-12-08T00:22:13.810Z"
+      "content_hash": "a2748570b947a6c5987829cd7cb13f43b0039aa800e085d530e63ab7742d1599",
+      "created_at": "2026-12-22T16:01:48.346Z"
     },
     "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chaos-mesh-chaos-mesh-learnings-core-invaria",
@@ -72199,8 +72199,8 @@
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "repository": "pamburus/hl",
-      "content_hash": "5231351eb81d486a83a88519363eebfbc02bbd10e3072d51a8f66ef5c87e2c65",
-      "created_at": "2026-12-20T21:55:33.235Z"
+      "content_hash": "801548511e44f781f9d5542cf33cbc6a1fb1e2d9b20e3a268ad5fbb46c1f310d",
+      "created_at": "2026-12-22T16:01:39.541Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
@@ -72208,8 +72208,8 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
       "repository": "pamburus-hl-learnings",
-      "content_hash": "0f98fa9fdf19b23c1093173b67b93a514def464447c84aeeb39075ac706e3c75",
-      "created_at": "2026-12-20T21:55:42.347Z"
+      "content_hash": "8e8f809989febf00cb0a6a633ee4d01f1a5724f6f7aa4183d38e49c91fc94af3",
+      "created_at": "2026-12-22T16:01:59.169Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",

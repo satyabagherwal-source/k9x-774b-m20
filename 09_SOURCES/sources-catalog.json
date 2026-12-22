@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "b419fb9a",
+    "sourceVersion": "91820f11",
     "license": "Apache-2.0",
-    "contentHash": "9314b815bc58102dfc7b1b0563473e817aadd422903311d42589b460134a1d35",
-    "lastHarvestedAt": "2026-12-20T05:41:31.259Z",
+    "contentHash": "0de8d34058a821bcdab0979f294e377e421c842455ea09a4b9d517b261791644",
+    "lastHarvestedAt": "2026-12-22T16:01:47.302Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "b39fbfa0",
+    "sourceVersion": "59a5ca63",
     "license": "Apache-2.0",
-    "contentHash": "ed25baea6b205a2b7787683e5fd7dd3820d58f8f83495034cb2ac67435479bbf",
-    "lastHarvestedAt": "2026-12-20T00:26:47.555Z",
+    "contentHash": "924163afffe377a1fd107d5b4395139fb78194667ae257af2166b7a63a7ec385",
+    "lastHarvestedAt": "2026-12-22T16:01:52.187Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "4f3abc8e",
+    "sourceVersion": "628f8ed4",
     "license": "MIT",
-    "contentHash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
-    "lastHarvestedAt": "2026-12-20T21:55:32.529Z",
+    "contentHash": "6f6ecbc545d1c3fb4454557c000e495949c6b32054d9fdf5cf75a5f5998e9e81",
+    "lastHarvestedAt": "2026-12-22T16:01:38.510Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {
@@ -9683,10 +9683,10 @@
     "repository": "iPlug2/iPlug2",
     "platform": "github",
     "sourceUrl": "https://github.com/iPlug2/iPlug2",
-    "sourceVersion": "3a8f0947",
+    "sourceVersion": "04619fa2",
     "license": "NOASSERTION",
-    "contentHash": "15388d7a8287c4083253032f0ee133154bbc163afd5853bca85d39173c2abf18",
-    "lastHarvestedAt": "2026-12-19T03:10:08.322Z",
+    "contentHash": "3ce23d1cc8939d2097c83b354dd0a31eef85f6632f817e639848bcd03a15145b",
+    "lastHarvestedAt": "2026-12-22T16:01:45.002Z",
     "learningId": "learn-github-iplug2-iplug2"
   },
   "digitalbazaar-jsonld.js": {
@@ -11605,8 +11605,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/idol",
     "sourceVersion": "hf-speridlabs-idol",
     "license": "Open-Source",
-    "contentHash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
-    "lastHarvestedAt": "2026-12-16T19:09:25.952Z",
+    "contentHash": "f8266829fdc08ed974c62d6b6753d3a05907715862897a3e9f5cbe00b7a6dc78",
+    "lastHarvestedAt": "2026-12-22T16:01:33.893Z",
     "learningId": "learn-huggingface-speridlabs-idol"
   },
   "krishhgg-insomnia": {

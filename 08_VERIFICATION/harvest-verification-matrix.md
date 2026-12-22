@@ -21040,3 +21040,8 @@
 | `CYCLE-20261222-EZEV` | `2026-12-22T15:40:44.359Z` | `ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md` | Yes (`968e7fc8...`) |
 | `CYCLE-20261222-F0CO` | `2026-12-22T15:40:45.576Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`decf57e1...`) |
 | `CYCLE-20261222-F8MH` | `2026-12-22T15:40:56.297Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15460` | Yes (`4008ffca...`) |
+| `CYCLE-20261222-5RJZ` | `2026-12-22T16:01:33.887Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`f8266829...`) |
+| `CYCLE-20261222-5V47` | `2026-12-22T16:01:38.503Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15461` | Yes (`6f6ecbc5...`) |
+| `CYCLE-20261222-604H` | `2026-12-22T16:01:44.993Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15462` | Yes (`3ce23d1c...`) |
+| `CYCLE-20261222-61WG` | `2026-12-22T16:01:47.296Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15463` | Yes (`0de8d340...`) |
+| `CYCLE-20261222-65O5` | `2026-12-22T16:01:52.181Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15464` | Yes (`924163af...`) |
