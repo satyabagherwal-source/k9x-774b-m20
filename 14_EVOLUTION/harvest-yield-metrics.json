@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T03:05:59.780Z",
-  "total_cycles_completed": 19632,
-  "total_learnings_persisted": 19632,
-  "total_rules_promoted": 16632,
+  "last_updated": "2026-12-22T03:21:44.163Z",
+  "total_cycles_completed": 19635,
+  "total_learnings_persisted": 19635,
+  "total_rules_promoted": 16634,
   "history": [
-    {
-      "timestamp": "2026-12-21T04:58:48.363Z",
-      "repository": "webrecorder/browsertrix-crawler",
-      "learningId": "learn-github-webrecorder-browsertrix-crawler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T04:58:59.235Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T05:15:37.723Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T05:15:41.325Z",
       "repository": "ArchiveBox/ArchiveBox",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T03:05:59.780Z",
       "repository": "ntex-rs/ntex",
       "learningId": "learn-github-ntex-rs-ntex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T03:21:36.623Z",
+      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T03:21:39.233Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T03:21:44.163Z",
+      "repository": "chrisbanes/skills",
+      "learningId": "learn-github-chrisbanes-skills",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

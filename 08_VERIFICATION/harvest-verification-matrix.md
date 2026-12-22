@@ -20908,3 +20908,6 @@
 | `CYCLE-20261222-206G` | `2026-12-22T02:54:49.192Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15379` | Yes (`abbee01b...`) |
 | `CYCLE-20261222-GBWK` | `2026-12-22T03:05:57.572Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`a12bce84...`) |
 | `CYCLE-20261222-GDLL` | `2026-12-22T03:05:59.769Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15380` | Yes (`37bb1145...`) |
+| `CYCLE-20261222-0GGL` | `2026-12-22T03:21:36.597Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`400d93c3...`) |
+| `CYCLE-20261222-0IHC` | `2026-12-22T03:21:39.216Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15381` | Yes (`01b203a6...`) |
+| `CYCLE-20261222-0MAC` | `2026-12-22T03:21:44.148Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15382` | Yes (`908358e4...`) |

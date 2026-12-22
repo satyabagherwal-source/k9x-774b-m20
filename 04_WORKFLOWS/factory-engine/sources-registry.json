@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T03:06:09.070Z",
-    "lastVerified": "2026-12-22T03:06:09.070Z",
+    "lastChecked": "2026-12-22T03:21:48.640Z",
+    "lastVerified": "2026-12-22T03:21:48.640Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T02:25:56.372Z",
+    "lastChecked": "2026-12-22T03:21:47.928Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T02:25:56.372Z"
+    "lastVerified": "2026-12-22T03:21:47.928Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1138,9 +1138,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-20T20:20:49.973Z",
+    "lastChecked": "2026-12-22T03:21:45.537Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-20T20:20:49.973Z"
+    "lastVerified": "2026-12-22T03:21:45.537Z"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1652,9 +1652,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-21T20:43:13.880Z",
+    "lastChecked": "2026-12-22T03:21:43.210Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-21T20:43:13.880Z"
+    "lastVerified": "2026-12-22T03:21:43.210Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -5606,14 +5606,14 @@
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T11:34:53.117Z",
-    "lastVerified": "2026-12-20T11:34:53.117Z",
+    "lastChecked": "2026-12-22T03:21:36.630Z",
+    "lastVerified": "2026-12-22T03:21:36.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "6af81f3d7ee50413d43daf28f862f2167c232531b0fc93006a3fca56de342730",
+    "contentHash": "01b203a66c256d2a36c5c53cfee3c3e7b9889e46ed629ed7534002cc866e952c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 5,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6432,9 +6432,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-20T22:52:20.965Z",
+    "lastChecked": "2026-12-22T03:21:40.490Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-20T22:52:20.965Z"
+    "lastVerified": "2026-12-22T03:21:40.490Z"
   },
   "olric-data-olric": {
     "name": "olric-data/olric",
@@ -10581,14 +10581,14 @@
     "officialUrl": "https://github.com/chrisbanes/skills",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-18T16:47:27.806Z",
-    "lastVerified": "2026-12-18T16:47:27.806Z",
+    "lastChecked": "2026-12-22T03:21:41.597Z",
+    "lastVerified": "2026-12-22T03:21:41.597Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
+    "contentHash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12942,12 +12942,12 @@
     "officialUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T06:49:49.406Z",
-    "lastVerified": "2026-12-16T06:49:49.406Z",
+    "lastChecked": "2026-12-22T03:21:35.270Z",
+    "lastVerified": "2026-12-22T03:21:35.270Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-    "contentHash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
+    "contentHash": "400d93c3bd675b0a9956975aeaedcf96a5a706d88111a9c2b3e1d9df6bc062b1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

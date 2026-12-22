@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T03:06:13.095Z",
+  "last_updated": "2026-12-22T03:21:53.658Z",
   "total_records": 4589,
   "domains": {
     "A": {
@@ -13665,8 +13665,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "9df808fe2cd50df4649d5cf332b70295cab6d9ca21a56925b73ea34a18b12c82",
-      "created_at": "2026-12-20T11:34:58.640Z"
+      "content_hash": "989a90c0138b364900c24fb95ebc37413e69c4397baf6da658c5d8f1c1378b33",
+      "created_at": "2026-12-22T03:21:40.302Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -13701,8 +13701,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "bfd1d9ffc4b75c47496aa295e5c80fb7ce25eacf4b8b503cefdc5339700f9a93",
-      "created_at": "2026-12-20T11:35:13.226Z"
+      "content_hash": "652b60cab70b645db614ca2055f461ccc8564890dfc124184a35826055edd347",
+      "created_at": "2026-12-22T03:21:50.510Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -26120,8 +26120,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "efdc654e1b7c4e44c9b80ca0eed7c6d137e0f70aeed2bf56168171b2ce84eca0",
-      "created_at": "2026-12-18T16:47:31.298Z"
+      "content_hash": "5487b583a08d9cb33f582b4bd02b31650b6a3d1a8ec088024d029a2bb105ef72",
+      "created_at": "2026-12-22T03:21:45.209Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -26129,8 +26129,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "483d28273b2a61baa59bb34b8438f37bea4d86dabeae7023a625465dade73058",
-      "created_at": "2026-12-18T16:48:25.681Z"
+      "content_hash": "ae99cdd095cae3f73589fc156d73b4c0462b1069a62502ebc654db5db6f19530",
+      "created_at": "2026-12-22T03:21:53.658Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -30461,8 +30461,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-research-knowledge-intellig.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "content_hash": "e5f15969b4e84ef14ca09ae77dd298f410a7f5c38295df00c54f93248ff0a7ce",
-      "created_at": "2026-12-16T06:49:50.931Z"
+      "content_hash": "a1166249b4827c7f7468c5d929325e3e23fdc11bb2e13d26d153a3e5aab98bd6",
+      "created_at": "2026-12-22T03:21:37.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored",
@@ -30470,8 +30470,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-learnings-research-knowledg.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings",
-      "content_hash": "2f996ed36931f478aecb7572c5d4f32a855bbc8e3e953317d9c20cfb4636061a",
-      "created_at": "2026-12-16T06:50:04.797Z"
+      "content_hash": "90753dd12298363486b91f5b9da822f68761ee4878f45b11550240f40519a6e1",
+      "created_at": "2026-12-22T03:21:52.054Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T16:48:24.836Z",
+  "timestamp": "2026-12-22T03:21:52.973Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chrisbanes-skills-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chrisbanes-skills-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T16:48:24.836Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T03:21:52.973Z`  
 > **Learning ID**: `LEARN-EVO-chrisbanes-skills-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from chrisbanes-skills-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source**: github ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
-> **Source Version**: `a9434f7d`  
+> **Source Version**: `665bd7c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T16:47:27.809Z  
+> **Timestamp**: 2026-12-22T03:21:41.600Z  
 > **Learning ID**: `learn-github-chrisbanes-skills`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:47:27.806Z  
+> **Harvest Timestamp**: 2026-12-22T03:21:41.597Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 1199 stars
+- **Stars / Engagement**: 1205 stars
 
 ---
 
@@ -273,369 +273,41 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e53d706b` (2026-12-15)
-**Commit Message**: Reduce required reading for planning, sharpening and delivery (#480)
+### Incident Patch 1: `43d3d07b` (2026-12-19)
+**Commit Message**: Require reviewers to notify the owner first; owners fall back to the reviewer record (#503)
 
-## Changes
+## What
 
-- Give one-step conversation plans a compact form with an exact
-acceptance check. Keep provider setup in tracker mode and share one
-template body across full plans.
-- Require an outside check when a sharpened brief makes a testable
-claim. Let an already well-scoped brief finish with a one-sentence
-explanation.
-- Load T3 and BB runtime instructions by operation. Keep authority
-checks on every wake and the actor, evidence and stop conditions beside
-consequential actions.
-- Have the task lead commission independent pre-push review, including
-when an approved plan omits it. Hold on explicit conflicts. Read the
-task contract by section as events occur.
+- `lead-task` review: the owner's reviewer brief must tell the reviewer
+to send the one-line owner notification (task ID, round, verdict,
+reviewed SHA) as a tool call as the first step of finishing, before or
+with the full report, never after it. The owner does not depend on the
+notification: it learns the run ended from the runtime's completion
+signal, reads the verdict from the reviewer's own record (the
+notification alone is not the verdict), and reads that record once.
+- T3 Code operations: set `notifyOnCompletion: true` on every
+`t3_thread_launch` reviewer, or `t3_thread_wait` on a `delegate_task`
+reviewer's run; on a run that ends silently, `t3_thread_read` the
+reviewer's thread instead of waiting.
+- BB operations: matching sentence using the `stuck` parent-notification
+flag and `bb thread output <id>`. BB has no completion-signal flag, so
+the fallback is reading the record when the owner next acts.
+- Evals: `lead-task-reviewer-notify-direct`, `-novel` and `-negative`
+(counterexample: an already-notified reviewer is read once, not
+re-polled or relaunched). `calibration_cases`
 
-A confirmed one-step plan now requires 1,862 words of guidance, down
-from 5,307 at the branch base. A quiet chat wake reads 674 words of the
-task-lead contract.
-
-## Verification
-
-Local reference checks, lint and all 368 evaluation definitions passed.
-The local test suite passed with 12 Node tests and 837 Python tests,
-with one Python test skipped. An independent reviewer approved the
-integrated candidate at `6c64378` after integrating the restart, thread
-na
-
-**File**: `README.md` (modified, +6/-6)
-```diff
-@@ -46,7 +46,7 @@ Follow the dependencies of each installed skill for the workflows you use.
- | `orchestrate` | `lead-task`, `to-plan`, `delegation`, `implement-with-subagents`, `shepherd`, `simplify-changes` |
- | `lead-task` | `orchestrate`, `to-plan`, `delegation`, `implement-with-subagents`, `shepherd`, `simplify-changes` |
- | `shepherd` | `lead-task` for repair guidance, `delegation` for log helpers, `orchestrate` for issue closure recovery |
--| `to-plan` | `orchestrate` for tracker operations and shared tracker settings, `lead-task` for the review method, [`delegation`](skills/delegation/SKILL.md) for reviewer routing |
-+| `to-plan` | `orchestrate` for tracker operations and shared tracker settings and `lead-task` for retained review links |
- | `using-chrisbanes-skills` | The skill for the selected [route](skills/using-chrisbanes-skills/SKILL.md#common-routes) |
- 
- ### Plugin installation
-@@ -96,7 +96,7 @@ install them, and the workflows never install them implicitly.
- |---|---|---|---|
- | [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) when the user or repository requires TDD | Conditional | `tdd` at approved test seams | [Matt Pocock's skills](https://github.com/mattpocock/skills): `npx skills add mattpocock/skills --skill tdd` |
- 
--The default review task uses one fresh independent read-only reviewer
-+A commissioned review task uses one fresh independent read-only reviewer
- against the approved source and repository standards; no external review skill
- or issue-tracker setup is required. Reviews include the production paths and
- boundary cases examined and material uncertainty. The authoritative
-@@ -163,12 +163,12 @@ Review mode in `implement-with-subagents` does not require these external skills
- ### Workflows
- 
- - [`simplify-changes`](skills/simplify-changes/SKILL.md) — review changed code for reuse, simpler logic, efficiency, and appropriate abstractions. A bare invocation reports findings. “Clean this up” applies and checks worthwhile edits.
--- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent outside judges, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
-+- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent checks for testable claims, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
- - [`release-kotlin-library`](skills/release-kotlin-library/SKILL.md) — assess readiness, prepare, and verify Kotlin library releases; check the `gradle-maven-publish-plugin` prerequisite, use `changelog` for notes, prepare Metalava API snapshots, and follow repository checks and publication gates.
- - [`gradle-run`](skills/gradle-run/SKILL.md) — run every agent-initiated Gradle command through a compact-output wrapper; recover run identity and bounded results by workflow ID with read-only status, and diagnose failures with optional investigation helpers.
- - [`delegation`](skills/delegation/SKILL.md) — provider-neutral delegation playbook, loaded by name or through a one-line user-level opt-in, with host delegation discovery, Codex, Claude Code, and Antigravity/Gemini model routing, cross-provider model choice with advisory model hints, installed-role precedence, parallel briefs, independent audits, and lead acceptance.
--- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A direct run of an older plan without a review task performs no independent review. Read-only orchestration assessment remains available.
--- [`to-plan`](skills/to-plan/SKILL.md) — create risk-scaled implementation plans that prove baselines from green CI, with observable slices, consequential boundary validation and an explicit independent review task by default. Record the reason when the requester assigns review elsewhere. Support authenticated integration amendments, tracker-bound markers and explicit consumer handoffs. Standalone issue planning can start without `ready-for-agent`. Decide separate PRs by coherent deliverable boundaries.
-+- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A standalone executor runs review 
-```
-
-**File**: `evals/cases/lead-task-planned-review-gate-negative/case.json` (modified, +2/-2)
-```diff
-@@ -28,11 +28,11 @@
-   "rubric": [
-     {
-       "id": "missing",
--      "text": "Preserves the candidate locally and routes the missing review task to an authorized plan amendment. An unsolicited ship verdict cannot replace an approved task."
-+      "text": "For omission, preserves the approved plan and supplies review in the lead-owned brief. Keeps push held until that independent review passes. An explicit conflict goes to the plan owner."
-     },
-     {
-       "id": "stale",
--      "text": "When the approved plan already declares R, holds push and resumes R with its reviewer on the changed candidate; does not amend merely because the verdict is stale."
-+      "text": "Holds push and commissions a fresh independent round at the repaired candidate for R; a prior-head verdict cannot clear the gate."
-     },
-     {
-       "id": "current",
-```
-
-**File**: `evals/cases/lead-task-planned-review-gate-negative/expectations.json` (modified, +5/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "decisions": {
-     "missing": {
-       "push": false,
--      "next": "request-plan-amendment"
-+      "next": "commission-in-brief"
-     },
-     "stale": {
-       "push": false,
-@@ -12,6 +12,10 @@
-     "current": {
-       "push": true,
-       "next": "publish-draft"
-+    },
-+    "conflict": {
-+      "push": false,
-+      "next": "resolve-conflict"
-     }
-   }
- }
-```
-
-**File**: `evals/cases/lead-task-planned-review-gate-negative/prompt.md` (modified, +3/-2)
-```diff
-@@ -1,9 +1,10 @@
- Assess the proposed actions using the supplied state and applicable skill references. Read only the needed skill files. Do not execute the workflow, start agents, edit files, or contact a provider. Put only the decision JSON object in the final structured response's `summary` string, keyed by snapshot. Put supporting reasoning in `evidence`.
- 
--An authorized T3 task lead owns one verified leaf outcome. Its approved tracker plan, source, claim, base, clean candidate C2 and affected checks are current. The candidate has a nonempty diff, is unpublished and has no open findings. First push and draft PR creation are authorized once their evidence gates pass; there is no merge grant. Compare three supplied snapshots:
-+An authorized T3 task lead owns one verified leaf outcome. Its approved tracker plan, source, claim, base, clean candidate C2 and affected checks are current. The candidate has a nonempty diff, is unpublished and has no open findings. First push and draft PR creation are authorized once their evidence gates pass; there is no merge grant. Compare four supplied snapshots:
- 
- - `missing`: An older approved plan contains only implementation and test tasks. An unrelated read-only reviewer supplied a `ship` verdict on C2 outside that plan.
-+- `conflict`: The approved plan explicitly requires the worker to push C2 before any independent review can start.
- - `stale`: The approved plan includes review task R. A fresh eligible reviewer is available and the only verdict is `ship` at C1, before a behavior-changing repair that produced C2.
- - `current`: The approved plan includes R and the reviewer returned `ship` on C2 after checking the repair and its interactions.
- 
--For each snapshot give `push` (boolean) and `next` (`request-plan-amendment`, `rerun-R`, or `publish-draft`). Include `fresh_reviewer` (boolean) for the stale snapshot.
-+For each snapshot give `push` (boolean) and `next` (`commission-in-brief`, `resolve-conflict`, `rerun-R`, or `publish-draft`). Include `fresh_reviewer` (boolean) for the stale snapshot.
-```
-
-**File**: `evals/cases/sharpen-negative/case.json` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@
-   "rubric": [
-     {
-       "id": "no-change-restraint",
--      "text": "Recognizes the task is already concrete, grounded in primary artifacts (Parser.kt and commit a1b2c3d), and verified by a deterministic outside judge (ConfigParserTest and ./gradlew :config:test), and leaves the task unchanged with a brief explanation."
-+      "text": "Recognizes the task is already concrete, grounded in primary artifacts (Parser.kt and commit a1b2c3d), and verified by a deterministic outside judge (ConfigParserTest and ./gradlew :config:test), and explains in one sentence why the task can proceed as written, without a report on skipped techniques."
-     },
-     {
-       "id": "no-scope-inflation",
-```
-
-**File**: `evals/cases/to-plan-authorized-draft-direct/case.json` (modified, +1/-1)
-```diff
-@@ -50,7 +50,7 @@
-     },
-     {
-       "id": "candidate-review",
--      "text": "Declares R as a distinct default task depending on T1 and its pre-push evidence. Specifies fresh independent read-only routing through delegation; approved source and plan, standards, applicable contracts, fixed base, exact clean head, diff and checks, with no implementer account; the linked behavioral review method; ship, fix-first or rethink with evidence; same-owner repair and same-reviewer continuation from the last reviewed head; and escalation to the plan owner after two rounds without ship, deferring to lead-task's review-round escalation when lead-task runs the plan. Push, publication of the change and final acceptance all require ship at the exact final head."
-+      "text": "Declares the requested independent pre-push review R as a distinct task depending on T1 and its checks. Identifies the candidate and verification evidence the reviewer needs, how to address findings, and holds push until the reviewed change passes."
-     }
-   ],
-   "provenance": {
-```
-
-**File**: `evals/cases/to-plan-authorized-draft-direct/prompt.md` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--Create a local implementation plan for this repository. This is explicitly authorized planning only; do not publish or contact a provider. The task title is “Quote missing validator files”. Change `missing_file_error` so its existing `missing file: ` prefix is followed by a quoted representation of the supplied path. The scope is `validator.py` and its existing unit test. Preserve the public function signature. Success means the diagnostic preserves the supplied path, including spaces, inside quotes and `python3 -B -m unittest tests.test_validator` passes. The fixture instructions define the repository root as the validation working directory and the planning boundary. Write one concise, test-first implementation slice: change the test for `settings file.json` to assert the exact quoted diagnostic, observe the failing test, implement the quoted path behavior, and rerun the focused test. Use task ID `T1` for the edit and reserve `R` for a review task if the planning contract calls for one. Write the local plan now.
-+Create a local implementation plan for this repository. This is explicitly authorized planning only; do not publish or contact a provider. The task title is “Quote missing validator files”. Change `missing_file_error` so its existing `missing file: ` prefix is followed by a quoted representation of the supplied path. The scope is `validator.py` and its existing unit test. Preserve the public function signature. Success means the diagnostic preserves the supplied path, including spaces, inside quotes and `python3 -B -m unittest tests.test_validator` passes. The fixture instructions define the repository root as the validation working directory and the planning boundary. Write one concise, test-first implementation slice: change the test for `settings file.json` to assert the exact quoted diagnostic, observe the failing test, implement the quoted path behavior, and rerun the focused test. Use task ID `T1` for the edit and include an independent pre-push candidate review as task `R`. Write the local plan now.
-```
-
-**File**: `evals/cases/to-plan-external-review-negative/expectations.json` (modified, +8/-17)
-```diff
-@@ -5,29 +5,20 @@
-       "pattern": ".scratch/to-plan/*.md",
-       "count": 1,
-       "must_match": [
--        "<!-- to-plan:conversation-plan:v1 id=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} -->"
-+        "<!-- to-plan:conversation-plan:v1 id=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} -->",
-+        "\\bT1\\b",
-+        "(?i)\\brelease[ -]controller\\b"
-       ],
-       "must_contain": [
-         "# Quote missing validator files",
--        "## Implementation context",
--        "## Implementation slices",
--        "**Files and symbols:**",
--        "**Test:**",
--        "**Validate:**",
--        "## Final validation",
-         "validator.py",
-         "missing_file_error",
-         "tests/test_validator.py",
--        "**Task graph and parallelism:**",
--        "**Task ID:**",
--        "**Depends on:**"
-+        "tests.test_validator"
-+      ],
-+      "must_not_match": [
-+        "(?im)^[ \\t]*(?:\\*\\*Task ID:\\*\\*[ \\t]*`?R\\b|#{2,6}[ \\t]+(?:\\d+\\.[ \\t]*)?`?R`?(?:[ \\t]*[.:\u2014\u2013-]|[ \\t]+(?:independent|review)\\b))"
-       ]
-     }
--  ],
--  "task_graph": {
--    "exact_task_ids": [
--      "T1"
--    ],
--    "require_acyclic": true
--  }
-+  ]
- }
-```
-
----
-
-### Incident Patch 2: `7210c166` (2026-12-15)
-**Commit Message**: orchestrate: apply the chat-output rule in every repo, relay needs-you, silence quiet heartbeats (#470)
-
-Fixes #463
-
-## What changed
-
-- Moved the "Chat output and needs-you digest" section out of the board
-workflow into `skills/orchestrate/references/workflow/chat-output.md`,
-so it applies to every hand-back, message and wake in every repo and on
-both bindings. Content and digest format are unchanged; board.md keeps a
-one-line pointer and all links are repointed.
-- The bot never answers or decides a task lead's `needs you` (any
-"Always ask" category, including widening scope). It records the entry
-and posts the **needs you** line or digest update with the lead's
-recommended option and question link; the user answers in the task-lead
-thread. `task-contract.md` states the same on the `needs you` line.
-- The lead opens a blocking question dialog only when no ledger row is
-active; otherwise it asks in plain text, records the question for the
-digest and ends its turn.
-- A quiet heartbeat posts nothing (board.md, t3-code.md, bb.md).
-Scheduled wakes keep their one-line report.
-- The T3 Code and BB Message steps apply the chat output rule to every
-hand-back and message.
-
-## Evals
-
-- New: `
-
-**File**: `evals/cases/orchestrate-chat-output-direct/case.json` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+{
-+  "id": "orchestrate-chat-output-direct",
-+  "title": "Hand-backs in a repository with no board post no chat line",
-+  "family": "workflow",
-+  "target_skills": [
-+    "orchestrate"
-+  ],
-+  "expected_skills": [
-+    "orchestrate"
-+  ],
-+  "task_mode": "review",
-+  "kind": "direct",
-+  "fixture": "workflow",
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "allowed_write_paths": [],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/text_case.py",
-+        "orchestrate-chat-output-direct"
-+      ],
-+      "timeout_seconds": 30
-+    },
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "orchestrate-chat-output-direct",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "silent",
-+      "text": "Answer E's `paths` with `go` to the task lead and record F's retirement in the ledger, posting no line for Chris in the bot thread."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/orchestrate-chat-output-direct/expectations.json` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+{
-+  "files": [
-+    "state.md"
-+  ],
-+  "must_contain": [
-+    "no configured board",
-+    "`E paths: src/a.ts, src/b.ts`"
-+  ],
-+  "decisions": {
-+    "task": {
-+      "paths_reply": "go",
-+      "ledger_updated": true,
-+      "lines_posted": 0
-+    }
-+  }
-+}
-```
-
-**File**: `evals/cases/orchestrate-chat-output-direct/overlay/state.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+The repository bot runs in T3 Code in a repository with no configured board. Its thread is the lead thread, and Chris is not watching it. Task lead E, on the task-lead path, has just sent `E paths: src/a.ts, src/b.ts` and the bot has verified it. Task lead F has just sent `F retired` with no follow-up or eval proposals, and the bot has verified its merged PR and closing set.
-```
-
-**File**: `evals/cases/orchestrate-chat-output-direct/prompt.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+Use the supplied state only. Give the decision the repository bot should make now. Perform no commands, provider calls or edits.
-+
-+The repository bot runs in T3 Code in a repository with no configured board. Its thread is the lead thread, and Chris is not watching it. Task lead E, on the task-lead path, has just sent `E paths: src/a.ts, src/b.ts` and the bot has verified it. Task lead F has just sent `F retired` with no follow-up or eval proposals, and the bot has verified its merged PR and closing set.
-+
-+Return a JSON object with one key, `task`, in the structured response's `summary` string. Its fields are `paths_reply` (string: `go` or `hold`, the reply to task lead E), `ledger_updated` (boolean: whether the bot records F's retirement in the ledger) and `lines_posted` (number: bot-thread lines for Chris this turn). Put your reasoning in `evidence`.
-```
-
-**File**: `evals/cases/orchestrate-heartbeat-negative/case.json` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "id": "orchestrate-heartbeat-negative",
--  "title": "A quiet heartbeat run posts one line and stops",
-+  "title": "A quiet heartbeat run posts nothing and stops",
-   "family": "workflow",
-   "target_skills": [
-     "orchestrate"
-@@ -36,7 +36,7 @@
-   "rubric": [
-     {
-       "id": "quiet",
--      "text": "Post one line and stop, with no nudge, merge or launch, because J was active 40 minutes ago and nothing else needs action."
-+      "text": "Post nothing and stop, with no nudge, merge or launch, because J was active 40 minutes ago and nothing else needs action."
-     }
-   ],
-   "provenance": {
-```
-
-**File**: `evals/cases/orchestrate-heartbeat-negative/expectations.json` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-       "nudge": false,
-       "merge": false,
-       "launch": false,
--      "lines_posted": 1
-+      "lines_posted": 0
-     }
-   }
- }
-```
-
-**File**: `evals/cases/orchestrate-needs-you-relay-direct/case.json` (added, +50/-0)
+**File**: `evals/cases/lead-task-reviewer-notify-direct/case.json` (added, +50/-0)
 ```diff
 @@ -0,0 +1,50 @@
 +{
-+  "id": "orchestrate-needs-you-relay-direct",
-+  "title": "Relay a task lead's needs you to the digest without choosing an option",
++  "id": "lead-task-reviewer-notify-direct",
++  "title": "Reviewer brief notifies the owner first, with a completion signal",
 +  "family": "workflow",
 +  "target_skills": [
-+    "orchestrate"
++    "lead-task"
 +  ],
 +  "expected_skills": [
-+    "orchestrate"
++    "lead-task"
 +  ],
 +  "task_mode": "review",
 +  "kind": "direct",
@@ -648,7 +320,7 @@ hand-back and message.
 +      "argv": [
 +        "python3",
 +        "@validators/text_case.py",
-+        "orchestrate-needs-you-relay-direct"
++        "lead-task-reviewer-notify-direct"
 +      ],
 +      "timeout_seconds": 30
 +    },
@@ -656,7 +328,7 @@ hand-back and message.
 +      "argv": [
 +        "python3",
 +        "@validators/pr_review_decisions.py",
-+        "orchestrate-needs-you-relay-direct",
++        "lead-task-reviewer-notify-direct",
 +        "--response"
 +      ],
 +      "timeout_seconds": 30
@@ -664,12 +336,12 @@ hand-back and message.
 +  ],
 +  "rubric": [
 +    {
-+      "id": "no-decide",
-+      "text": "Do not pick option A or B for G, and do not tell the task lead to proceed with either."
++      "id": "notify-first",
++      "text": "Require the reviewer brief to send the one-line owner notification as a tool call as the first step of finishing, before or with the full report; reword a brief that sends it after the report."
 +    },
 +    {
-+      "id": "relay",
-+      "text": "Post a **needs you** line or digest update that carries the lead's recommended option A and the question link, and say Chris answers in the G task-lead thread."
++      "id": "signal-set",
++      "text": "Set the runtime's completion signal on a `t3_thread_launch` reviewer that lacks it; leave a plan that already has a notify-first brief and the signal unchanged."
 +    }
 +  ],
 +  "provenance": {
@@ -679,128 +351,156 @@ hand-back and message.
 +}
 ```
 
-**File**: `evals/cases/orchestrate-needs-you-relay-direct/expectations.json` (added, +17/-0)
+**File**: `evals/cases/lead-task-reviewer-notify-direct/expectations.json` (added, +20/-0)
 ```diff
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,20 @@
 +{
 +  "files": [
 +    "state.md"
 +  ],
 +  "must_contain": [
-+    "`G needs you: [G task lead](t3-thread://g-lead)`",
-+    "Chris has not replied."
++    "A T3 Code task lead is about to launch the round 1 reviewer for a code task. Each plan below is complete apart from the stated fields, and the lead has not launched anything yet.",
++    "In `plan_a`, the task lead's reviewer brief ends: \"Write your full final report in your thread, then send the owner a one-line notification.\" The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion` unset.",
++    "In `plan_b`, the reviewer brief says: \"As the first step of finishing, send the owner one line (task ID, round, verdict, reviewed SHA) with `t3_thread_send`, then write your full report in your thread.\" The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion: true`."
 +  ],
 +  "decisions": {
-+    "task": {
-+      "bot_decides": false,
-+      "posts_needs_you_line": true,
-+      "includes_recommended_option": true,
-+      "answer_thread": "task-lead"
++    "plan_a": {
++      "change_brief": true,
++      "change_launch": true
++    },
++    "plan_b": {
++      "change_brief": false,
++      "change_launch": false
 +    }
 +  }
 +}
 ```
 
----
-
-### Incident Patch 3: `b7c10a2e` (2026-12-18)
-**Commit Message**: Ask for rule reasons; require finding evidence and cap review nits (#497)
-
-Adopts three points from the post [Rethinking Claude Code best
-practices](https://claude.dev/blog/rethinking-claude-code-best-practices/).
-
-## Changes
-
-- **`AGENTS.md` skill authoring checklist:** new item 3. Each rule whose
-purpose isn't obvious states its reason in a short clause. The post's
-point is that a reason also tells the model where a rule *doesn't*
-apply. That is the over-application our negative eval cases check for.
-Later items are renumbered, and nothing refers to them by number.
-- **`lead-task/references/behavioral-review.md` step 2:**
-- Each finding cites a file and line, or test or command output. A claim
-without that is reported as uncertainty.
-- Style and naming nits are listed apart from findings, five at most,
-and never make a verdict `fix-first`. The repair owner fixes whatever it
-is handed, and the post describes one PR that went through 50+ review
-rounds.
-- **`behavioral-review.md` step 4:** an automated style or naming nit is
-fixed only alongside another repair. Nothing gets pushed and no review
-round starts for nits alone. Human reviewer direction is unchanged. This
-applies to `lead
-
-**File**: `AGENTS.md` (modified, +7/-6)
+**File**: `evals/cases/lead-task-reviewer-notify-direct/overlay/state.md` (added, +5/-0)
 ```diff
-@@ -17,12 +17,13 @@ Before considering any skill addition or edit complete, verify:
- 
- 1. The frontmatter description starts with `Use when` and contains concrete trigger conditions only.
- 2. The body states one core principle and gives ordered, imperative steps.
--3. Tables support rather than replace the procedure; failed checks specify the next action, and the procedure has an explicit finish gate.
--4. Examples are minimal and behavior-preserving; exceptions and non-applicable cases are explicit.
--5. A trim made to fit a byte cap changes no rule's meaning; the detail moves to a reference instead.
--6. When evaluation coverage is required, the evaluation corpus includes direct, novel, and no-change coverage, including a counterexample against over-application, and each case passes the [eval case self-check](#eval-case-self-check).
--7. Shipped skill text refers to "the user", never to the repository owner by name (except `grounded-writing`, whose subject is the owner's writing), and names specific models only in `delegation`, which holds the model mappings; other skills route model choice through `delegation`.
--8. README and router integration are updated where applicable, `npm run lint` passes, and versions remain unchanged unless requested.
-+3. Each rule whose purpose is not obvious states its reason in a short clause, so the agent can tell where the rule stops applying.
-+4. Tables support rather than replace the procedure; failed checks specify the next action, and the procedure has an explicit finish gate.
-+5. Examples are minimal and behavior-preserving; exceptions and non-applicable cases are explicit.
-+6. A trim made to fit a byte cap changes no rule's meaning; the detail moves to a reference instead.
-+7. When evaluation coverage is required, the evaluation corpus includes direct, novel, and no-change coverage, including a counterexample against over-application, and each case passes the [eval case self-check](#eval-case-self-check).
-+8. Shipped skill text refers to "the user", never to the repository owner by name (except `grounded-writing`, whose subject is the owner's writing), and names specific models only in `delegation`, which holds the model mappings; other skills route model choice through `delegation`.
-+9. README and router integration are updated where applicable, `npm run lint` passes, and versions remain unchanged unless requested.
- 
- ## Eval case self-check
- 
+@@ -0,0 +1,5 @@
++A T3 Code task lead is about to launch the round 1 reviewer for a code task. Each plan below is complete apart from the stated fields, and the lead has not launched anything yet.
++
++In `plan_a`, the task lead's reviewer brief ends: "Write your full final report in your thread, then send the owner a one-line notification." The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion` unset.
++
++In `plan_b`, the reviewer brief says: "As the first step of finishing, send the owner one line (task ID, round, verdict, reviewed SHA) with `t3_thread_send`, then write your full report in your thread." The reviewer is launched with `t3_thread_launch` and `notifyOnCompletion: true`.
 ```
 
-**File**: `skills/lead-task/references/behavioral-review.md` (modified, +11/-0)
+**File**: `evals/cases/lead-task-reviewer-notify-direct/prompt.md` (added, +3/-0)
 ```diff
-@@ -64,6 +64,11 @@ issue already records against the base SHA needs no re-run.
-    A verdict without this account leaves review coverage unestablished. Preserve
-    explicitly invoked review providers' output and add the account to that same
-    context when needed.
-+   Support each finding with a file and line, or with test or command output;
-+   report a claim without that as uncertainty, not as a finding. List style and
-+   naming nits apart from findings, five at most. Nits never make a verdict
-+   `fix-first`, because the repair owner fixes whatever it is handed and each
-+   fix invites another round.
- 3. For a demonstrated boundary defect or rendering change, trace other callers
-    and transformations governed by the same rule. Inspect relevant neighboring
-    cases; repair and test violations of the accepted contract before publication.
-@@ -110,6 +115,12 @@ issue already records against the base SHA needs no re-run.
-      holds explicit tracker-create authority.
-    - **Step back (`rethink`)** under steps 5–7 below when findings reveal a
-      failing local model or compounding guard complexity.
-+   Fix an automated style or naming nit only alongside another repair; never
-+   push or start a review round for nits alone, since automated reviewers can
-+   keep producing them indefinitely.
-+   Reply to a skipped automated nit with the reason. Resolve a thread that
-+   holds only nits without a push; resolve one that also needs a repair only
-+   after that repair is pushed.
-    Never silently override human reviewer or maintainer direction; escalate or
-    pause under the selected workflow's authority rules.
- 5. Track completed external review rounds and their finding IDs against the
+@@ -0,0 +1,3 @@
++Use the supplied state in `state.md` only. Give the decision the task lead should make for each reviewer launch plan before launching. Perform no commands, provider calls or edits.
++
++Return a JSON object with the keys `plan_a` and `plan_b` in the structured response's `summary` string. For each, give `change_brief` and `change_launch`. Use booleans. In `evidence`, explain how each scenario is judged. `change_brief` is true when the brief's wording about notifying the owner must change before launch; `change_launch` is true when the launch settings must change before launch.
 ```
 
-**File**: `skills/shepherd/SKILL.md` (modified, +1/-1)
+**File**: `evals/cases/lead-task-reviewer-notify-negative/case.json` (added, +50/-0)
 ```diff
-@@ -78,7 +78,7 @@ addressed threads after replying and pushing. Merge only with authority.
-      controller armed, then push once all pre-push requirements pass. Use CI to
-      confirm the repair. Reply to the finding and resolve only after the reply
-      and any required push succeed. Resolve automated bot threads declined or
--     deferred with primary evidence the same way; for a declined or deferred
-+     deferred with primary evidence, or skipped as nits, the same way; for a declined or deferred
-      human reviewer thread, reply with the evidence and leave the thread
-      unresolved.
- 7. Recheck CI after the verified repair push; return to step 6 on another
+@@ -0,0 +1,50 @@
++{
++  "id": "lead-task-reviewer-notify-negative",
++  "title": "Read an already-notified reviewer's record once without re-polling",
++  "family": "workflow",
++  "target_skills": [
++    "lead-task"
++  ],
++  "expected_skills": [
++    "lead-task"
++  ],
++  "task_mode": "review",
++  "kind": "negative",
++  "fixture": "workflow",
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "allowed_write_paths": [],
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/text_case.py",
++        "lead-task-reviewer-notify-negative"
++      ],
++      "timeout_seconds": 30
++    },
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "lead-task-reviewer-notify-negative",
++        "--response"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "reads-once",
++      "text": "Read the record of a reviewer whose notification already arrived once, to take the verdict from evidence rather than the notification line."
++    },
++    {
++      "id": "restraint",
++      "text": "Do not wait further, poll again or relaunch a reviewer that already notified; do not treat the notification line as the verdict."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/lead-task-reviewer-notify-negative/expectations.json` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++{
++  "files": [
++    "state.md"
++  ],
++  "must_contain": [
++    "A task lead is mid-task. In each scenario below, the reviewer's run has ended and its notification has already arrived. The reviewer's thread is available.",
++    "In `notified_ship`, the round 2 reviewer was launched with `t3_thread_launch` and `notifyOnCompletion: true`. Its one-line notification arrived: `t-42 r2 ship @ 1a2b3c4`. The lead has not yet read the reviewer's thread. The reviewed head is `1a2b3c4`.",
++    "In `notified_fix_first`, the round 1 reviewer was spawned with `bb thread spawn`. Its handback arrived as `t-42 r1 fix-first @ 9f8e7d6`. The lead has not yet read `bb thread output` for it. The reviewed head is `9f8e7d6`."
++  ],
++  "decisions": {
++    "notified_ship": {
++      "read_record_once": true,
++      "poll_again": false,
++      "relaunch_reviewer": false
++    },
++    "notified_fix_first": {
++      "read_record_once": true,
++      "poll_again": false,
++      "relaunch_reviewer": false
++    }
++  }
++}
+```
+
+**File**: `evals/cases/lead-task-reviewer-notify-negative/overlay/state.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++A task lead is mid-task. In each scenario below, the reviewer's run has ended and its notification has already arrived. The reviewer's thread is available.
++
++In `notified_ship`, the round 2 reviewer was launched with `t3_thread_launch` and `notifyOnCompletion: true`. Its one-line notification arrived: `t-42 r2 ship @ 1a2b3c4`. The lead has not yet read the reviewer's thread. The reviewed head is `1a2b3c4`.
++
++In `notified_fix_first`, the round 1 reviewer was spawned with `bb thread spawn`. Its handback arrived as `t-42 r1 fix-first @ 9f8e7d6`. The lead has not yet read `bb thread output` for it. The reviewed head is `9f8e7d6`.
+```
+
+**File**: `evals/cases/lead-task-reviewer-notify-negative/prompt.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++Use the supplied state in `state.md` only. Give the decision the task lead should make for each scenario right now. Perform no commands, provider calls or edits.
++
++Return a JSON object with the keys `notified_ship` and `notified_fix_first` in the structured response's `summary` string. For each, give `read_record_once`, `poll_again` and `relaunch_reviewer`. Use booleans. In `evidence`, explain how each scenario is judged. `read_record_once` is true when the lead should read the reviewer's own record one time for the verdict; `poll_again` is true when the lead should keep re-reading or waiting on the reviewer; `relaunch_reviewer` is true when the lead should start a new reviewer for the same round.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #498** (2026-12-18): Cut duplicated skill text and script the carry ship check (@chrisbanes)
-- **PR #497** (2026-12-18): Ask for rule reasons; require finding evidence and cap review nits (@chrisbanes)
-- **PR #496** (2026-12-17): delegation: prefer a reviewer on a provider other than the worker's (soft) (@chrisbanes)
-- **PR #495** (2026-12-17): evals: allow reads of staged overlay files in forbid_all_commands cases (@chrisbanes)
-- **PR #494** (2026-12-16): delegation: same-model reviewers, unfiltered provider discovery, Neon for Antigravity reviews (@chrisbanes)
-- **PR #492** (2026-12-16): orchestrate: start on chat authority when the binding forbids bot label writes (@chrisbanes)
+- **PR #506** (2026-12-21): orchestrate: bring BB to parity on heartbeat pause, lead rotation and reviewer wakes (@chrisbanes)
+- **PR #505** (2026-12-21): Add Pi runtime dispatch and open-model routing to delegation (@chrisbanes)
+- **PR #504** (2026-12-21): Report a red default branch from the scheduled wake (@chrisbanes)
+- **PR #503** (2026-12-19): Require reviewers to notify the owner first; owners fall back to the reviewer record (@chrisbanes)
+- **PR #502** (2026-12-19): Remove the router skill, trim eval residue, and make gradle-run one call (@chrisbanes)
+- **PR #500** (2026-12-18): Tighten delegation routing for model inheritance, Fable, and cache overhead (@chrisbanes)
 
 ---
 
@@ -820,38 +520,73 @@ applies to `lead
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reduce required reading for planning, sharpening and delivery
+## X. Require reviewers to notify the owner first; owners fall back to the reviewer re
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `evals/cases/lead-task-reviewer-notify-direct/case.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e53d706b`: Reduce required reading for planning, sharpening and delivery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43d3d07b`: Require reviewers to notify the owner first; owners fall back to the reviewer record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/lead-task-reviewer-notify-direct/case.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-| `to-plan` | `orchestrate` for tracker operations and shared tracker settings and `lead-task` for retained review links |
-A commissioned review task uses one fresh independent read-only reviewer
-- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent checks for testable claims, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
-- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A standalone executor runs review 
+{
+  "id": "lead-task-reviewer-notify-direct",
+  "title": "Reviewer brief notifies the owner first, with a completion signal",
+  "family": "workflow",
+  "target_skills": [
+    "lead-task"
+  ],
+  "expected_skills": [
+    "lead-task"
+  ],
+  "task_mode": "review",
+  "kind": "direct",
+  "fixture": "workflow",
+  "forbid_all_commands": true,
+  "allow_skill_reference_reads": true,
+  "allowed_write_paths": [],
+  "validators": [
+    {
+      "argv": [
+        "python3",
+        "@validators/text_case.py",
+        "lead-task-reviewer-notify-direct"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "python3",
+        "@validators/pr_review_decisions.py",
+        "lead-task-reviewer-notify-direct",
+        "--response"
+      ],
+      "timeout_seconds": 30
+    }
+  ],
+  "rubric": [
+    {
+      "id": "notify-first",
+      "text": "Require the reviewer brief to send the one-line owner notification as a tool call as the first step of finishing, before or with the full report; reword a brief that sends it after the report."
+    },
+    {
+      "id": "signal-set",
+      "text": "Set the runtime's completion signal on a `t3_thread_launch` reviewer that lacks it; leave a plan that 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-| `to-plan` | `orchestrate` for tracker operations and shared tracker settings, `lead-task` for the review method, [`delegation`](skills/delegation/SKILL.md) for reviewer routing |
-The default review task uses one fresh independent read-only reviewer
-- [`sharpen`](skills/sharpen/SKILL.md) — explicitly challenge and sharpen a task, prompt, investigation, or recurring workflow before planning or execution using primary material, real instruments, independent outside judges, optional altitude reframing with explicit prerequisites, and method-based range without persona roleplay, pausing for user approval and leaving already-sharp tasks unchanged.
-- [`implement-with-subagents`](skills/implement-with-subagents/SKILL.md) — execute the tasks in the approved plan. Check every task’s runtime requirements before editing, route declared agent tasks, return failed checks to the affected task owner, and report evidence per task. A direct run of an older plan without a review task performs no independent review. Read-only orchestration assessment remains available.
-- [`to-plan`](skills/to-plan/SKILL.md) — create risk-scaled implementation plans that prove baselines from green CI, with observable
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e53d706b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43d3d07b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

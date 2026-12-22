@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-4UHQ",
-    "timestamp": "2026-12-19T15:13:50.942Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "77db795b0064e53165e497b6ab46f4e4a1f10ec15b0a8e7f7de617751eda465d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-4W9P",
-    "timestamp": "2026-12-19T15:13:53.245Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-52NM",
-    "timestamp": "2026-12-19T15:14:01.522Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-VN98",
     "timestamp": "2026-12-19T15:34:41.276Z",
     "repository": "crossplane/crossplane",
@@ -7490,6 +7445,51 @@
     "repository": "ntex-rs/ntex",
     "learningId": "learn-github-ntex-rs-ntex",
     "contentHash": "37bb11455fddc56e32a17b2ed736130ac4fe7d3b4ecc024196e72939f71ca2e3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0GGL",
+    "timestamp": "2026-12-22T03:21:36.597Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
+    "contentHash": "400d93c3bd675b0a9956975aeaedcf96a5a706d88111a9c2b3e1d9df6bc062b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0IHC",
+    "timestamp": "2026-12-22T03:21:39.216Z",
+    "repository": "Xudong-Huang/may",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "01b203a66c256d2a36c5c53cfee3c3e7b9889e46ed629ed7534002cc866e952c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-0MAC",
+    "timestamp": "2026-12-22T03:21:44.148Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

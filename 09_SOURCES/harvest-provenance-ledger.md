@@ -20941,3 +20941,6 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `b179b6c7` | Multi-dimensional audit evidence | 2026-12-22T02:54:49.198Z |
 | `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-22T03:05:57.584Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `bad1ad2b` | Multi-dimensional audit evidence | 2026-12-22T03:05:59.774Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-22T03:21:36.614Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `9554a86b` | Multi-dimensional audit evidence | 2026-12-22T03:21:39.223Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `665bd7c1` | Multi-dimensional audit evidence | 2026-12-22T03:21:44.154Z |

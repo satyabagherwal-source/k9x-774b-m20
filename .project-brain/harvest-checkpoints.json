@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T03:05:59.783Z",
+  "last_updated": "2026-12-22T03:21:44.168Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "6af81f3d7ee50413d43daf28f862f2167c232531b0fc93006a3fca56de342730",
-      "verified_at": "2026-12-20T11:34:57.651Z",
+      "content_hash": "01b203a66c256d2a36c5c53cfee3c3e7b9889e46ed629ed7534002cc866e952c",
+      "verified_at": "2026-12-22T03:21:39.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T11:34:57.651Z"
+      "last_updated": "2026-12-22T03:21:39.237Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -13356,14 +13356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chrisbanes-skills",
-      "content_hash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
-      "verified_at": "2026-12-18T16:47:30.208Z",
+      "content_hash": "908358e4e9835e2afe8775e8b2e0f20a7e50ef6550c7241b7d9636cc01ad99f4",
+      "verified_at": "2026-12-22T03:21:44.167Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:47:30.208Z"
+      "last_updated": "2026-12-22T03:21:44.167Z"
     },
     "joreilly/Confetti": {
       "repository": "joreilly/Confetti",
@@ -15576,14 +15576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "content_hash": "89c721eab32c26f24eb3b1c833050898d28108fa326ae82843ea5ce0e28b8dbe",
-      "verified_at": "2026-12-16T06:49:50.517Z",
+      "content_hash": "400d93c3bd675b0a9956975aeaedcf96a5a706d88111a9c2b3e1d9df6bc062b1",
+      "verified_at": "2026-12-22T03:21:36.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:49:50.517Z"
+      "last_updated": "2026-12-22T03:21:36.628Z"
     },
     "lodestones/MOSS-Image-SFT-8-steps-dmd": {
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
