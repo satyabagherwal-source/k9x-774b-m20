@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T07:52:37.971Z",
+  "last_updated": "2026-12-22T08:06:22.369Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
-      "verified_at": "2026-12-21T02:02:32.032Z",
+      "content_hash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
+      "verified_at": "2026-12-22T08:06:22.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T02:02:32.032Z"
+      "last_updated": "2026-12-22T08:06:22.369Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -16176,14 +16176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
-      "content_hash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
-      "verified_at": "2026-12-16T12:50:32.299Z",
+      "content_hash": "7e3df9c9063088426fc93065ad65e18addf24a7ae710c99d410f6e73fdc04b34",
+      "verified_at": "2026-12-22T08:03:59.786Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:50:32.299Z"
+      "last_updated": "2026-12-22T08:03:59.786Z"
     },
     "Vincentwei1021/video-shotcraft": {
       "repository": "Vincentwei1021/video-shotcraft",
@@ -23144,6 +23144,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-22T07:35:12.406Z"
+    },
+    "DataifyResearch/Minimax-h3_Singularity_V3": {
+      "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
+      "content_hash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
+      "verified_at": "2026-12-22T08:04:12.408Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-22T08:04:12.408Z"
     }
   },
   "repos": {

@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "7d341190",
+    "sourceVersion": "323e132d",
     "license": "Apache-2.0",
-    "contentHash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
-    "lastHarvestedAt": "2026-12-21T02:02:32.021Z",
+    "contentHash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
+    "lastHarvestedAt": "2026-12-22T08:06:22.361Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "117fac8dbb7c736eaaae2bd6988b5389a9b93bbd9c08957953e98aaf5c59c893",
-    "lastHarvestedAt": "2026-12-16T12:50:32.282Z",
+    "contentHash": "7e3df9c9063088426fc93065ad65e18addf24a7ae710c99d410f6e73fdc04b34",
+    "lastHarvestedAt": "2026-12-22T08:03:59.778Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {
@@ -15288,5 +15288,15 @@
     "contentHash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
     "lastHarvestedAt": "2026-12-22T07:35:12.394Z",
     "learningId": "learn-huggingface-facebookai-roberta-base"
+  },
+  "hf-dataifyresearch-minimax-h3_singularity_v3": {
+    "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+    "sourceVersion": "hf-dataifyresearch-minimax-h3_singularity_v3",
+    "license": "Open-Source",
+    "contentHash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
+    "lastHarvestedAt": "2026-12-22T08:04:12.399Z",
+    "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3"
   }
 }

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T07:52:37.967Z",
-  "total_cycles_completed": 19685,
-  "total_learnings_persisted": 19685,
-  "total_rules_promoted": 16665,
+  "last_updated": "2026-12-22T08:06:22.366Z",
+  "total_cycles_completed": 19688,
+  "total_learnings_persisted": 19688,
+  "total_rules_promoted": 16668,
   "history": [
-    {
-      "timestamp": "2026-12-21T13:41:41.107Z",
-      "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T13:41:43.894Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T13:41:51.041Z",
-      "repository": "jacklandrin/OnlySwitch",
-      "learningId": "learn-github-jacklandrin-onlyswitch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T13:41:54.261Z",
       "repository": "karmada-io/karmada",
@@ -1403,6 +1382,27 @@
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T08:03:59.784Z",
+      "repository": "briaai/Fibo-2.0-dev",
+      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T08:04:12.405Z",
+      "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+      "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T08:06:22.366Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T07:52:47.099Z",
+  "last_updated": "2026-12-22T08:07:03.601Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -218,9 +218,9 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-21T02:02:39.051Z",
+      "processed_at": "2026-12-22T08:06:28.666Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "hf-comfy-org-relayvsr-learnings.md": {
       "processed_at": "2026-12-17T05:11:22.453Z",
@@ -1638,7 +1638,7 @@
       "staged_for_review": 1
     },
     "hf-briaai-fibo-2.0-dev-learnings.md": {
-      "processed_at": "2026-12-16T12:50:53.203Z",
+      "processed_at": "2026-12-22T08:06:27.760Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5191,9 +5191,14 @@
       "processed_at": "2026-12-22T07:36:02.894Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md": {
+      "processed_at": "2026-12-22T08:07:02.527Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12894,
-  "total_canonical_promoted": 1146,
-  "total_staged_for_review": 9567
+  "total_dossiers_evaluated": 12897,
+  "total_canonical_promoted": 1147,
+  "total_staged_for_review": 9569
 }

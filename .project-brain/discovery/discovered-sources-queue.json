@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T07:36:03.021Z",
+  "updated_at": "2026-12-22T08:07:02.632Z",
   "stats": {
-    "total_discovered": 21634,
-    "approved_pending_harvest": 20569,
+    "total_discovered": 21635,
+    "approved_pending_harvest": 20570,
     "harvested_count": 0,
     "rejected_count": 1065,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20514,
+      "COMMUNITY_AND_EXPERT": 20515,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -468524,6 +468524,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
         "fileName": "hf-facebookai-roberta-base-learnings.md"
+      }
+    },
+    "SRC-D5504B3B4E32": {
+      "id": "SRC-D5504B3B4E32",
+      "url": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+      "title": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T08:07:02.632Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
+        "fileName": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md"
       }
     }
   }

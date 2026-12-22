@@ -6128,3 +6128,7 @@ https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B
 # --- Automatically Discovered by AI Scout Engine [2026-12-22T07:35:05.453Z] ---
 # [HUGGINGFACE-AI-MODELS] FacebookAI/roberta-base (8220 score) - Verified Hugging Face Model: FacebookAI/roberta-base (622 likes, 10596077 downlo
 https://huggingface.co/FacebookAI/roberta-base
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-22T08:03:48.647Z] ---
+# [HUGGINGFACE-AI-MODELS] DataifyResearch/Minimax-h3_Singularity_V3 (4440 score) - Verified Hugging Face Model: DataifyResearch/Minimax-h3_Singularity_V3 (244 like
+https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3

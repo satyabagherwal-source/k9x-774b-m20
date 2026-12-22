@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T07:36:02.888Z",
+  "updated_at": "2026-12-22T08:07:02.523Z",
   "statistics": {
-    "total_nodes": 1162,
+    "total_nodes": 1163,
     "total_edges": 403,
     "domain_distribution": {
-      "D": 556,
+      "D": 557,
       "M": 1,
       "H": 307,
       "J": 41,
@@ -25895,6 +25895,28 @@
       ],
       "created_at": "2026-12-22T07:36:02.888Z",
       "updated_at": "2026-12-22T07:36:02.888Z"
+    },
+    "DOM-D-83D0CFDD": {
+      "id": "DOM-D-83D0CFDD",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): DataifyResearch/Minimax-h3_Singularity_V3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  \n> **Source**: huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  \n> **Source**: huggingfa",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-dataifyresearch-minimax-h3_singularity_v3/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T08:06:31.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-dataifyresearch-minimax-h3_singularity_v3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-22T08:07:02.523Z",
+      "updated_at": "2026-12-22T08:07:02.523Z"
     }
   },
   "edges": [

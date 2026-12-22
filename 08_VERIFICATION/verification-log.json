@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-XJD9",
-    "timestamp": "2026-12-19T19:20:06.477Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "e744831dcc8c0a272b648827723c945d89c15f1df46d0df611aca690252dad90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-GOO0",
-    "timestamp": "2026-12-19T19:34:59.808Z",
-    "repository": "google/vit-base-patch16-224",
-    "learningId": "learn-huggingface-google-vit-base-patch16-224",
-    "contentHash": "5f9ed425eff20278741dec83f55f55c86930bfabbc7163cc6f1578e3eb9c8ac4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-GUQN",
-    "timestamp": "2026-12-19T19:35:07.679Z",
-    "repository": "gee1k/uPic",
-    "learningId": "learn-github-gee1k-upic",
-    "contentHash": "12e46ec9d1c262e0d3d5a4e981f662acda2150e3dcb8c544aa2ff265e4964f2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-Y6AQ",
     "timestamp": "2026-12-19T19:48:35.810Z",
     "repository": "BAAI/bge-base-en-v1.5",
@@ -7492,6 +7447,51 @@
     "contentHash": "570b463a9fcf2f99c8238bad6b37988e42e5fa9113496c6d1627fcc523094038",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-3LW6",
+    "timestamp": "2026-12-22T08:03:59.766Z",
+    "repository": "briaai/Fibo-2.0-dev",
+    "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+    "contentHash": "7e3df9c9063088426fc93065ad65e18addf24a7ae710c99d410f6e73fdc04b34",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-3VMY",
+    "timestamp": "2026-12-22T08:04:12.394Z",
+    "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+    "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
+    "contentHash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-6NX0",
+    "timestamp": "2026-12-22T08:06:22.356Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "cedb57c169ef1461c28d80264c7fb09fdc130975f9aabfe1dcaf4c7363d6cb54",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

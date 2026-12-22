@@ -21000,3 +21000,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-37496605` | `project://hf-facebookai-roberta-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md` | 2026-12-22T07:36:02.894Z |
 | `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-22T07:52:23.960Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `e4c21e25` | Multi-dimensional audit evidence | 2026-12-22T07:52:37.961Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-22T08:03:59.778Z |
+| `learn-huggingface-dataifyresearch-minimax-h3_singularity_v3` | `https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3` | `hf-dataify` | Multi-dimensional audit evidence | 2026-12-22T08:04:12.399Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `323e132d` | Multi-dimensional audit evidence | 2026-12-22T08:06:22.361Z |
+| `learn-dom-d-83d0cfdd` | `project://hf-dataifyresearch-minimax-h3_singularity_v3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | 2026-12-22T08:07:02.527Z |

@@ -20967,3 +20967,7 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T07:36:02.894Z` | `hf-facebookai-roberta-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-37496605` [Domain D] | Yes (`7cb5167e...`) |
 | `CYCLE-20261222-OOZV` | `2026-12-22T07:52:23.947Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`d1252373...`) |
 | `CYCLE-20261222-OZSZ` | `2026-12-22T07:52:37.955Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15410` | Yes (`570b463a...`) |
+| `CYCLE-20261222-3LW6` | `2026-12-22T08:03:59.766Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`7e3df9c9...`) |
+| `CYCLE-20261222-3VMY` | `2026-12-22T08:04:12.394Z` | `DataifyResearch/Minimax-h3_Singularity_V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | Yes (`13957b1a...`) |
+| `CYCLE-20261222-6NX0` | `2026-12-22T08:06:22.356Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15411, Rule 15412, Rule 15413` | Yes (`cedb57c1...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T08:07:02.527Z` | `hf-dataifyresearch-minimax-h3_singularity_v3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-83D0CFDD` [Domain D] | Yes (`84883d18...`) |

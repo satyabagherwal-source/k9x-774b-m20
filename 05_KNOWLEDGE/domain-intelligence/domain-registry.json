@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T07:52:46.806Z",
-  "total_records": 4607,
+  "last_updated": "2026-12-22T08:07:03.225Z",
+  "total_records": 4610,
   "domains": {
     "A": {
       "total": 57,
@@ -139,7 +139,7 @@
       ]
     },
     "D": {
-      "total": 1488,
+      "total": 1491,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1628,7 +1628,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-realtime1-mini-thinker-learnings-co",
         "domain_intelligence-research-knowledge-intelligence-facebookai-roberta-base-core-invariants",
         "DOM-D-37496605",
-        "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-facebookai-roberta-base-learnings-core-invari",
+        "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i",
+        "DOM-D-83D0CFDD",
+        "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea"
       ]
     },
     "E": {
@@ -14121,8 +14124,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "d0f18c7d3a8f9b2958c6b83e3604836cf26da9ba2f3c824eedbad0ae5236dcd4",
-      "created_at": "2026-12-21T02:02:32.946Z"
+      "content_hash": "107c0b54aa66b1e35984cf9f26a1a33c5ab79cfc1b5c146ff8f0528bf448d919",
+      "created_at": "2026-12-22T08:06:24.012Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -14187,8 +14190,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "f5279717eefb61c1c1f42602f4e3e8172bf96cfb7ba3b9600ad3cddd12941cbb",
-      "created_at": "2026-12-21T02:02:40.030Z"
+      "content_hash": "356db1beda0ffe63773ada8be4a561ba18497986958950a08cbd59890d254f75",
+      "created_at": "2026-12-22T08:06:30.131Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -31077,8 +31080,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "93190e047b29040251e78c4fa9b033e5d784e1f42795f148e1c7edb773a6e08c",
-      "created_at": "2026-12-16T12:50:32.632Z"
+      "content_hash": "73101ce8cf79274a90ae3915982bea622da45a594dffd8725deea22566b64c11",
+      "created_at": "2026-12-22T08:04:00.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -31086,8 +31089,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "de1feed1b1072a684dc3670ab1e766676b0bab654ed03843f5d56a1540253221",
-      "created_at": "2026-12-16T12:50:53.607Z"
+      "content_hash": "858781eb5ac78d5f71e5701de643f5ff6cb1151b5f7c0ec629441a123fec0152",
+      "created_at": "2026-12-22T08:06:28.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",
@@ -83259,6 +83262,66 @@
       "repository": "hf-facebookai-roberta-base-learnings",
       "content_hash": "e9a778a80e14a76e942eaccea2ed301fd6283e2d16dcabc5326961d4d9a03905",
       "created_at": "2026-12-22T07:36:03.751Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: DataifyResearch/Minimax-h3_Singularity_V3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dataifyresearch-minimax-h3_singularity_v3-research-knowledge-intelligence-dat.md",
+      "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+      "content_hash": "42e63ee97282a9d91f332c5a3bde9a64161b6390052741a80df803fdb16ce59a",
+      "created_at": "2026-12-22T08:04:12.775Z"
+    },
+    "DOM-D-83D0CFDD": {
+      "record_id": "DOM-D-83D0CFDD",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): DataifyResearch/Minimax-h3_Singularity_V3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3))  \n> **Source Version**",
+      "content_hash": "84883d186cb1a58ebe0db2aaa5b77aa684fd3bfd654927b8134abce9f9783324",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  \n> **Source**: huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  \n> **Source**: huggingfa",
+      "provenance": {
+        "source_uri": "project://hf-dataifyresearch-minimax-h3_singularity_v3/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T08:06:31.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-dataifyresearch-minimax-h3_singularity_v3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-dataifyresearch-minimax-h3_singularity_v3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T08:07:02.454Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-dataifyresearch-minimax-h3_singularity_v3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dataifyresearch-minimax-h3_singularity_v3-learnings-research-knowledge-intell.md",
+      "repository": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings",
+      "content_hash": "080893c968aeae07e081be0000dba3d131cc97a7d2f6ce552e7d35ecee4da327",
+      "created_at": "2026-12-22T08:07:03.225Z"
     }
   }
 }

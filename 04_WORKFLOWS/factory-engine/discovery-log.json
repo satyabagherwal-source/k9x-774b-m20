@@ -24727,5 +24727,17 @@
     "downloads": 10596077,
     "qualityScore": 8220,
     "discoveredAt": "2026-12-22T07:32:57.633Z"
+  },
+  {
+    "name": "DataifyResearch/Minimax-h3_Singularity_V3",
+    "fullName": "DataifyResearch/Minimax-h3_Singularity_V3",
+    "url": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: DataifyResearch/Minimax-h3_Singularity_V3 (244 likes, 246175 downloads)",
+    "likes": 244,
+    "downloads": 246175,
+    "qualityScore": 4440,
+    "discoveredAt": "2026-12-22T08:01:40.413Z"
   }
 ]

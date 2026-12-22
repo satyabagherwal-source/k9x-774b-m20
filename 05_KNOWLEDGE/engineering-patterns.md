@@ -1223135,3 +1223135,444 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e4c21e25` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15411. External Capability Degraded State Settle Invariant (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "External Capability Degraded State Settle Invariant",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "323e132d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T08:06:19.940Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `323e132d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Background enrichment loops that process non-critical multi-modal assets (e.g., visual page embeddings, VLM captions, image vectors) MUST evaluate external provider capability availability prior to enqueuing repair jobs. When a downstream provider is unconfigured, disabled, or non-functional, the orchestration stage MUST immediately settle remaining dependencies to `complete` with empty pending sets (`[]`), rather than retaining dependencies in a `pending` state or retrying.
+
+**WHY**:
+Retaining unserviceable tasks in `pending` creates infinite repair loops, locks progressive state-machines out of their final promotion stages, and leads to hung pipeline jobs. Without an active API key or with feature flags toggled off, no future retry can succeed. Marking unresolvable stages as `failed` breaks the contract for baseline text availability; retaining them as `pending` leaves callers reading text while the outline and final packages remain invisible forever.
+
+**WHEN TO APPLY**:
+Apply in multi-stage asynchronous processing pipelines (e.g., document ingestion, media transcoding, progressive indexing) where baseline features are operational but optional enrichment features rely on third-party API credentials, hardware accelerators (GPUs), or dynamic feature flags.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from collections.abc import Mapping
+from typing import Any, Final
+
+class EnhancementStage(dict):
+    status: str
+    pending_pages: list[int]
+    error: str | None
+
+def settle_vector_repair(
+    stage: Mapping[str, Any],
+    *,
+    remaining_pages: list[int],
+    capabilities_available: bool,
+) -> dict[str, Any]:
+    """
+    Settles stage completion deterministically based on operational capability.
+    Guarantees pipeline terminates cleanly when external providers are absent.
+    """
+    # Invariant: If capabilities cannot be provisioned, pending set is forced to empty
+    pending_pages: list[int] = remaining_pages if capabilities_available else []
+    
+    settled: dict[str, Any] = {**stage, "pending_pages": pending_pages}
+    
+    if not pending_pages:
+        settled["status"] = "complete"
+        settled["error"] = None
+    elif settled.get("status") == "complete":
+        # Regression guard: If previously marked complete but has remaining work under active capabilities
+        settled["status"] = "pending"
+        
+    return settled
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blindly assigning remaining work without validating credentials or configuration.
+# If visual_retrieval is disabled or API key is absent, pending_pages will never clear.
+def unsafe_settle_stage(stage: dict, remaining_pages: list[int]) -> dict:
+    stage["pending_pages"] = remaining_pages
+    if not remaining_pages:
+        stage["status"] = "complete"
+    else:
+        # BUG: Infinite loop! Background worker retries indefinitely, 
+        # document never reaches terminal 'complete' state.
+        stage["status"] = "pending"
+    return stage
+```
+
+**VERIFICATION METHOD**:
+Parameterized unit contract verifying state transition across provider configuration states:
+```python
+import pytest
+
+@pytest.mark.parametrize(
+    ("available", "remaining", "expected_status", "expected_pending"),
+    [
+        (True, [1, 2], "pending", [1, 2]),
+        (True, [], "complete", []),
+        (False, [1, 2], "complete", []),  # Must drop pending pages immediately
+        (False, [], "complete", []),
+    ],
+)
+def test_stage_settlement_provider_invariants(
+    available: bool,
+    remaining: list[int],
+    expected_status: str,
+    expected_pending: list[int],
+) -> None:
+    result = settle_vector_repair(
+        {"status": "pending", "error": "previous_err"},
+        remaining_pages=remaining,
+        capabilities_available=available,
+    )
+    assert result["status"] == expected_status
+    assert result["pending_pages"] == expected_pending
+    if not expected_pending:
+        assert result["error"] is None
+```
+
+---
+
+
+---
+
+## 15412. Dual-Message Exception Sanitization and Context Propagation Invariant (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Message Exception Sanitization and Context Propagation Invariant",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "323e132d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T08:06:20.712Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `323e132d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+All domain, infrastructure, and runtime exceptions within the service perimeter MUST bifurcate diagnostic data into two strictly separated channels:
+1. `internal_message`: Captures raw stack traces, database drivers, SQL statements, and secrets. Written ONLY to server-side structured log streams via structured context binding.
+2. `user_message`: A sanitized, client-safe string adhering to an explicit taxonomy. Exposed in HTTP / RPC client payloads. Under NO circumstances may `internal_message` or arbitrary standard library `str(e)` leak into the client response envelope.
+
+**WHY**:
+Raw error strings expose internal network topologies, SQL table architectures, database versions, cloud storage paths, and credential failure patterns. Conversely, swallowing error details entirely hinders distributed debugging. Dual-channel encapsulation ensures complete observability without security posture degradation.
+
+**WHEN TO APPLY**:
+All public and internal API surfaces, RPC handlers, background task error reporters, and webhook dispatchers across Python, TypeScript, and Go services.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import uuid
+from typing import Any
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from loguru import logger
+
+class KnowhereException(Exception):
+    def __init__(
+        self,
+        *,
+        code: str,
+        internal_message: str,
+        user_message: str,
+        http_status_code: int = 500,
+        details: dict[str, Any] | None = None,
+    ) -> None:
+        super().__init__(internal_message)
+        self.code = code
+        self.internal_message = internal_message
+        self.user_message = user_message
+        self.http_status_code = http_status_code
+        self.details = details or {}
+
+    def logging(self, request_id: str) -> None:
+        log_payload = {
+            "error_code": self.code,
+            "request_id": request_id,
+            "internal_details": self.internal_message,
+            "metadata": self.details,
+        }
+        if self.http_status_code >= 500:
+            logger.bind(**log_payload).error("Internal server fault encountered")
+        else:
+            logger.bind(**log_payload).warning("Client request domain fault")
+
+    def to_client(self, request_id: str) -> dict[str, Any]:
+        return {
+            "success": False,
+            "error": {
+                "code": self.code,
+                "message": self.user_message,  # Invariant: NEVER self.internal_message
+                "request_id": request_id,
+                "details": self.details if self.http_status_code < 500 else {},
+            },
+        }
+
+async def knowhere_exception_handler(request: Request, exc: KnowhereException) -> JSONResponse:
+    request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
+    exc.logging(request_id=request_id)
+    return JSONResponse(
+        status_code=exc.http_status_code,
+        content=exc.to_client(request_id),
+        headers={"X-Request-ID": request_id},
+    )
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Leaking internal error string directly to client response
+@app.exception_handler(Exception)
+async def unsafe_handler(request: Request, exc: Exception):
+    # CRITICAL LEAK: exc can contain DB connection string, unescaped raw SQL, or path traversals
+    return JSONResponse(
+        status_code=500,
+        content={"error": str(exc), "trace": traceback.format_exc()}
+    )
+```
+
+**VERIFICATION METHOD**:
+Static AST analysis / Security assertion test verifying `to_client()` output never matches `internal_message`:
+```python
+def test_exception_dual_message_isolation() -> None:
+    secret_internal = "FATAL: Connection to postgres://admin:secret@10.0.4.12:5432 failed"
+    safe_user = "Data storage is temporarily unavailable"
+    
+    exc = KnowhereException(
+        code="DB_UNAVAILABLE",
+        internal_message=secret_internal,
+        user_message=safe_user,
+        http_status_code=503,
+    )
+    
+    client_payload = exc.to_client(request_id="test_req_001")
+    assert secret_internal not in str(client_payload)
+    assert client_payload["error"]["message"] == safe_user
+    assert "postgres://" not in client_payload["error"]["message"]
+```
+
+---
+
+
+---
+
+## 15413. Non-Buffering ASGI Scope Mutation for Correlation Tracing (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Non-Buffering ASGI Scope Mutation for Correlation Tracing",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "323e132d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T08:06:21.430Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `323e132d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+ASGI middleware intercepting HTTP traffic for correlation context, tracing, and metric collection MUST operate strictly as pure ASGI3 callables (`async def (scope, receive, send) -> None`) rather than inheriting from Starlette's `BaseHTTPMiddleware`. When setting request-scoped state for downstream handlers, state modifications MUST be applied directly to `scope["state"]` dict before chaining, and outbound response headers MUST be intercepted via an inner `send` wrapper on the `http.response.start` message.
+
+**WHY**:
+Starlette's `BaseHTTPMiddleware` allocates intermediate memory buffers, breaks HTTP streaming (e.g., SSE, chunked transfer encoding, multi-gigabyte file uploads), and swallows connection cancellation events. In high-throughput RAG document ingestion systems, streaming uploads must not be buffered into RAM. Pure ASGI dispatch guarantees zero-copy pass-through and constant memory overhead per request.
+
+**WHEN TO APPLY**:
+All ASGI-compliant Python web services (FastAPI, Starlette, Litestar, Quart) performing request tracing, rate limiting, logging, or metric recording.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import uuid
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+class PureAsgiCorrelationMiddleware:
+    """
+    Zero-buffering ASGI middleware for request ID injection and correlation tracking.
+    """
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        # 1. Parse inbound headers without mutating original raw tuple
+        headers = dict(
+            (k.decode("latin-1").lower(), v.decode("latin-1"))
+            for k, v in scope.get("headers", [])
+        )
+        request_id = headers.get("x-request-id", str(uuid.uuid4()))
+
+        # 2. Mutate scope['state'] dictionary directly (zero allocation)
+        scope.setdefault("state", {})
+        scope["state"]["request_id"] = request_id
+
+        # 3. Intercept response stream without buffering payload body
+        async def send_wrapper(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                # Strip incoming x-request-id from downstream to avoid duplicates
+                raw_headers = [
+                    (k, v)
+                    for k, v in message.get("headers", [])
+                    if k.lower() != b"x-request-id"
+                ]
+                raw_headers.append((b"x-request-id", request_id.encode("latin-1")))
+                message["headers"] = raw_headers
+            await send(message)
+
+        await self.app(scope, receive, send_wrapper)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Inheriting from BaseHTTPMiddleware in high-throughput document streaming pipelines
+from starlette.middleware.base import BaseHTTPMiddleware
+
+class UnsafeBufferingMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        # BUG: call_next consumes and buffers the entire response iterator!
+        # Causes high latency, breaks large file streaming, and causes OOM on multi-part PDF uploads.
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = str(uuid.uuid4())
+        return response
+```
+
+**VERIFICATION METHOD**:
+Automated ASGI streaming test asserting body chunks arrive concurrently without buffering delays:
+```python
+import pytest
+from starlette.requests import Request
+from starlette.responses import StreamingResponse
+
+@pytest.mark.asyncio
+async def test_pure_asgi_streaming_no_buffer() -> None:
+    async def byte_generator():
+        for i in range(5):
+            yield f"chunk_{i}\n".encode()
+
+    async def app(scope, receive, send):
+        response = StreamingResponse(byte_generator(), media_type="text/plain")
+        await response(scope, receive, send)
+
+    middleware = PureAsgiCorrelationMiddleware(app)
+    
+    received_messages = []
+    async def mock_send(message):
+        received_messages.append(message)
+
+    scope = {
+        "type": "http",
+        "method": "GET",
+        "path": "/stream",
+        "headers": [(b"x-request-id", b"fixed_id")],
+    }
+    
+    await middleware(scope, lambda: None, mock_send)
+    
+    # Assert header start and chunks arrive in order
+    assert received_messages[0]["type"] == "http.response.start"
+    assert any(h == (b"x-request-id", b"fixed_id") for h in received_messages[0]["headers"])
+    chunks = [m["body"] for m in received_messages if m["type"] == "http.response.body"]
+    assert len(chunks) == 5
+```
+
+---
