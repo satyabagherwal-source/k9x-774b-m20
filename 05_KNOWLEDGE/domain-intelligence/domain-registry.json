@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T04:08:43.354Z",
+  "last_updated": "2026-12-22T04:21:41.376Z",
   "total_records": 4593,
   "domains": {
     "A": {
@@ -12361,8 +12361,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "98c8e863ecef5186b657121187acdd32676c9fad34fddae72e2a8dab68ad2fc7",
-      "created_at": "2026-12-18T16:47:34.258Z"
+      "content_hash": "6fa10780150b1085dee93cbe960a0291648e24f3a7f594e73f61046e3bc82a9f",
+      "created_at": "2026-12-22T04:21:28.060Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -12634,8 +12634,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "d2c4137dce28fa4eef7917206c2d5dca30816bde03532977d1e6560d755b773a",
-      "created_at": "2026-12-20T21:14:12.746Z"
+      "content_hash": "c641614f4723f47d9d095d7d04e848903db6674b10de73c4983178f042fe7e06",
+      "created_at": "2026-12-22T04:21:32.804Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -26328,8 +26328,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "bf1af21718161b0000166a3606cd54b229650ff1197a9b01c7cae0f54f0b3cad",
-      "created_at": "2026-12-18T16:48:29.001Z"
+      "content_hash": "f7d67a56b5ac3911b1df9ae0d35c57a7f0fa6c61d046b69bf7b16dd9df9c5ef3",
+      "created_at": "2026-12-22T04:21:41.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -30546,8 +30546,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "3fc1915848e51cc250790c49e6f820ae1a38e65f22b448bc220132290a6367d8",
-      "created_at": "2026-12-16T07:25:54.364Z"
+      "content_hash": "39ad6c25eba719c386299b4571b220f3ff086d4a04f654e53ee9e3af0e324fdc",
+      "created_at": "2026-12-22T04:21:15.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -30555,8 +30555,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "dcf7f16b279ddd156eaf65feb65acddd941de547208f28dd95c6bfb6694eee78",
-      "created_at": "2026-12-16T07:26:19.067Z"
+      "content_hash": "28475caeb45ec489ec9c7d94857bf5f2918497f6a4344df33aa1c963885dba45",
+      "created_at": "2026-12-22T04:21:39.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",
@@ -35060,8 +35060,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "6b00b1b21154fb49bf5b7796ddd1fde7abbd84d6ea2d1b2ede3b1023f4aac080",
-      "created_at": "2026-12-18T20:17:31.552Z"
+      "content_hash": "dad6c7a7237bdb21ab57f37fc3515b0f94b167be036a999d5954b93597b5bf13",
+      "created_at": "2026-12-22T04:21:19.479Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -35069,8 +35069,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "f29a5bb58a09955452b2cd773bffec8e68d84b6e2dcf4f4709a95097a3fc76cd",
-      "created_at": "2026-12-18T20:17:49.245Z"
+      "content_hash": "18e15162b36dae4016c9aebdc72d21caa1ac50cf9dc1bd196409396dab8850ba",
+      "created_at": "2026-12-22T04:21:38.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",

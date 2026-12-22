@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T03:53:11.064Z",
+  "updated_at": "2026-12-22T04:21:40.566Z",
   "stats": {
-    "total_discovered": 21604,
-    "approved_pending_harvest": 20554,
+    "total_discovered": 21606,
+    "approved_pending_harvest": 20556,
     "harvested_count": 0,
     "rejected_count": 1050,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20487,
+      "COMMUNITY_AND_EXPERT": 20489,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -467969,6 +467969,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
         "fileName": "joreilly-confetti-learnings.md"
+      }
+    },
+    "SRC-423661C37168": {
+      "id": "SRC-423661C37168",
+      "url": "https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847891",
+      "title": "https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847891",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T04:21:40.383Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
+        "fileName": "juicedata-juicefs-learnings.md"
+      }
+    },
+    "SRC-23A677ABB8BA": {
+      "id": "SRC-23A677ABB8BA",
+      "url": "https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847374",
+      "title": "https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847374",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T04:21:40.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
+        "fileName": "juicedata-juicefs-learnings.md"
       }
     }
   }

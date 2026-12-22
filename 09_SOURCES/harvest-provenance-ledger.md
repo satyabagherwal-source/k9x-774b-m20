@@ -20954,3 +20954,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-e2671abe` | `project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | 2026-12-22T03:53:07.487Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T04:08:21.461Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `d2fb586d` | Multi-dimensional audit evidence | 2026-12-22T04:08:31.663Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-22T04:21:15.134Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `cd189527` | Multi-dimensional audit evidence | 2026-12-22T04:21:18.705Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `4d73f9c3` | Multi-dimensional audit evidence | 2026-12-22T04:21:27.335Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `6a43a693` | Multi-dimensional audit evidence | 2026-12-22T04:21:32.075Z |

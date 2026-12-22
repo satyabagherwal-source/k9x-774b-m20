@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T04:08:31.675Z",
+  "last_updated": "2026-12-22T04:21:32.085Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
-      "verified_at": "2026-12-18T16:47:33.266Z",
+      "content_hash": "20f36838e0453b086ed8754212a21a7cf7270cf280b8c629e82f73dd0293ce33",
+      "verified_at": "2026-12-22T04:21:27.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:47:33.266Z"
+      "last_updated": "2026-12-22T04:21:27.344Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "bbf3fdef351445aa23ce79c325f360e57da890e50a51eb62affe1cd50b54bc65",
-      "verified_at": "2026-12-18T20:17:30.887Z",
+      "content_hash": "b6c727ad2ce0871f8e2abc8a8b1e605411440f94e88651d186809e5ee59e2859",
+      "verified_at": "2026-12-22T04:21:18.714Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:17:30.887Z"
+      "last_updated": "2026-12-22T04:21:18.714Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
-      "verified_at": "2026-12-20T21:14:11.823Z",
+      "content_hash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
+      "verified_at": "2026-12-22T04:21:32.084Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:14:11.823Z"
+      "last_updated": "2026-12-22T04:21:32.084Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -15681,14 +15681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-      "content_hash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
-      "verified_at": "2026-12-16T07:25:53.954Z",
+      "content_hash": "77cb7052d2cbd1a85571d417293d4b4e6aad76cac76cdf65abec63b4ca598768",
+      "verified_at": "2026-12-22T04:21:15.143Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:25:53.954Z"
+      "last_updated": "2026-12-22T04:21:15.143Z"
     },
     "Ryder-Sun/Meldwork": {
       "repository": "Ryder-Sun/Meldwork",

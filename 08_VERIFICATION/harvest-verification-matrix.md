@@ -20921,3 +20921,7 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T03:53:07.487Z` | `hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E2671ABE` [Domain H] | Yes (`0d513620...`) |
 | `CYCLE-20261222-OKP2` | `2026-12-22T04:08:21.446Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`2fba83de...`) |
 | `CYCLE-20261222-OSKP` | `2026-12-22T04:08:31.657Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15388` | Yes (`908fc267...`) |
+| `CYCLE-20261222-55NZ` | `2026-12-22T04:21:15.119Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`77cb7052...`) |
+| `CYCLE-20261222-58FF` | `2026-12-22T04:21:18.699Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b6c727ad...`) |
+| `CYCLE-20261222-5F34` | `2026-12-22T04:21:27.328Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15389` | Yes (`20f36838...`) |
+| `CYCLE-20261222-5IQS` | `2026-12-22T04:21:32.068Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15390` | Yes (`708362c1...`) |

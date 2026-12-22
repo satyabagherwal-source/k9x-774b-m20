@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T04:08:36.006Z",
-    "lastVerified": "2026-12-22T04:08:36.006Z",
+    "lastChecked": "2026-12-22T04:21:36.225Z",
+    "lastVerified": "2026-12-22T04:21:36.225Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T03:21:47.928Z",
+    "lastChecked": "2026-12-22T04:21:26.239Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T03:21:47.928Z"
+    "lastVerified": "2026-12-22T04:21:26.239Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1495,14 +1495,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T21:14:09.658Z",
-    "lastVerified": "2026-12-20T21:14:09.658Z",
+    "lastChecked": "2026-12-22T04:21:30.260Z",
+    "lastVerified": "2026-12-22T04:21:30.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
+    "contentHash": "708362c126c0822256d56c6b3452cc4628fae8395181da31f892c8e4faeb6636",
     "promotedRulesCount": 1,
-    "recentFixesCount": 26,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2005,12 +2005,12 @@
     "revisionIdentifier": "be335871"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T21:38:41.556Z",
-    "lastVerified": "2026-12-21T21:38:41.556Z",
+    "lastChecked": "2026-12-22T04:21:21.464Z",
+    "lastVerified": "2026-12-22T04:21:21.464Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -2019,7 +2019,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a290ffee"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -5875,22 +5876,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubearmor-kubearmor": {
-    "name": "KubeArmor",
+    "name": "kubearmor/KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T12:37:14.410Z",
-    "lastVerified": "2026-12-20T12:37:14.410Z",
+    "lastChecked": "2026-12-22T04:21:17.415Z",
+    "lastVerified": "2026-12-22T04:21:17.415Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubearmor-kubearmor",
-    "contentHash": "bbf3fdef351445aa23ce79c325f360e57da890e50a51eb62affe1cd50b54bc65",
+    "contentHash": "b6c727ad2ce0871f8e2abc8a8b1e605411440f94e88651d186809e5ee59e2859",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c5403494"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-clip-vit-base-patch32": {
     "name": "openai/clip-vit-base-patch32",
@@ -6674,22 +6674,21 @@
     "revisionIdentifier": "73e3bffa"
   },
   "juicedata-juicefs": {
-    "name": "juicefs",
+    "name": "juicedata/juicefs",
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T00:12:40.988Z",
-    "lastVerified": "2026-12-21T00:12:40.988Z",
+    "lastChecked": "2026-12-22T04:21:25.443Z",
+    "lastVerified": "2026-12-22T04:21:25.443Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
+    "contentHash": "20f36838e0453b086ed8754212a21a7cf7270cf280b8c629e82f73dd0293ce33",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "787c8c52"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "startrail-org-leann": {
     "name": "StarTrail-org/LEANN",
@@ -10676,9 +10675,9 @@
   "kevinnzou-compose-webview-multiplatform": {
     "name": "compose-webview-multiplatform",
     "officialUrl": "https://github.com/KevinnZou/compose-webview-multiplatform",
-    "lastChecked": "2026-12-18T18:05:10.285Z",
+    "lastChecked": "2026-12-22T04:21:16.743Z",
     "revisionIdentifier": "68e76907",
-    "lastVerified": "2026-12-18T18:05:10.285Z"
+    "lastVerified": "2026-12-22T04:21:16.743Z"
   },
   "santifer-santifer-irepair": {
     "name": "santifer-irepair",
@@ -13061,12 +13060,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T07:25:52.931Z",
-    "lastVerified": "2026-12-16T07:25:52.931Z",
+    "lastChecked": "2026-12-22T04:21:14.094Z",
+    "lastVerified": "2026-12-22T04:21:14.094Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "787120c8972309ddf383a50d1bfbf2c272a0ef15e403f0f88a416b12788b92d8",
+    "contentHash": "77cb7052d2cbd1a85571d417293d4b4e6aad76cac76cdf65abec63b4ca598768",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

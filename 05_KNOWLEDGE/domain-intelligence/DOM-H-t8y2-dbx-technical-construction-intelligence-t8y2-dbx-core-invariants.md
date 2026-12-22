@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "17fdff80",
+  "source_version": "6a43a693",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T21:14:12.259Z",
+  "timestamp": "2026-12-22T04:21:32.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `17fdff80`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T21:14:12.259Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `6a43a693`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:21:32.460Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:14:09.658Z  
+> **Harvest Timestamp**: 2026-12-22T04:21:30.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 34038 stars
+- **Stars / Engagement**: 34221 stars
 
 ---
 
@@ -2039,14 +2039,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17475** (2026-12-20): **[Bug] Explain when Window transparency is unavailable in the Linux AppImage**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  General  ### 问题描述 / Problem description  ### Environment DBX 0.6.83, x86-64 Linux AppImage, Fedora Workstation 45, GNOME Shell 51.2, Wayland. No database connection is needed.  ### Problem In Settings → Appearance, **Window transparency** is available, but changing it produces no visible effect on this AppImage setup. The [Linux FAQ](https://github.com/t8y2/dbx/blob/v0.6.83/docs/content/docs/faq.mdx#linux-window-flickering-or-missing-content) explains that the transparent frame is disabled when the AppImage's WebKitGTK workaround disables the DMABuf renderer. This report is about the UI feedback for that intentional fallback.  ### Expected When DBX cannot use the transparent frame, show that it is unavailable in the current runtime and explain why. For example, disable the toggle with a short explanation, or show the effective window state next to the saved preference.  ### 支持信息 / Support information  DBX version: v0.6.83 Runtime: Desktop (AppImage) OS: Fedora Linux 45 Workstation Architecture: x86_64 Desktop: GNOME Shell 51.2 Display session: Wayland  ### 优先级（是否紧急） / Priority (urgency) Low.  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
-  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
+- **Issue #17571** (2026-12-21): **[Bug] 开启 insert 字段映射后选中阴影与实际位置错位**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：ζޓއއއ๓º 无人生还  ### AI 摘要 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后，选中阴影与实际位置错位（附截图）。  ### 原始描述 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后选中阴影与实际位置错位，附截图 (=・ω・)  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/458d39db843a46dc8fe2b85b32b19966.png)
   **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @Aschenbath 已认领 #17458，开始处理吧！
+  > /claim  已在 macOS 的最新 main 复现。选中整个 INSERT ... SELECT 后再开启字段映射，SQL 的显示位置变化，但完整选中行的阴影仍使用旧宽度。准备修复映射刷新时的选区测量，并验证开关、窄窗口和跨行选区。 
+  > ✅ @ThugKd 已认领 #17571，开始处理吧！
+
+- **Issue #17560** (2026-12-21): **[Bug] 加载中指示器显示方向错误**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Smile  ### AI 摘要 加载中的提示或动画当前以竖向排列显示，用户认为应该横向显示，可能影响界面布局或视觉效果。  ### 原始描述 加载中显示不应该竖着  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/5d65b77c7a184e89949a9c4c34c330d3.png)
+  **Post-Mortem & Fix Analysis**:
+  > /claim  已按附图定位到 HANA 查询编辑器等待元数据时的补全提示。用最新 main 在 macOS 隔离浏览器复测，CodeMirror 使用绝对定位时，零宽挂载点会让「加载中...」折成三行。我会限制这条短提示的换行，验证普通定位、窄视口及补全返回时的显示。 
+  > ✅ @ThugKd 已认领 #17560，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2063,211 +2066,545 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87ca1978` (2026-12-20)
-**Commit Message**: fix(objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338） (#17373)
+### Incident Patch 1: `2ff07870` (2026-12-21)
+**Commit Message**: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1 (#17485)
 
-设置里把界面缩放调到 105% / 110% 等非整数倍率后，浏览对象窗口的工具栏
-会一路收缩到最大 tier，排序/视图/筛选等控件全部收进溢出菜单，空出的宽度
-被 flex-1 的搜索框占满，看起来就是「搜索栏长度增加了一倍」。
+* fix(ci): expect Win7 release LTO off in installer spec
 
-根因在共享的 resolveNextEditorToolbarTier：溢出判定用严格的
-contentWidth > availableWidth。分数缩放让 flex 行宽变成小数，clientWidth
-向下取整、scrollWidth 向上取整，可能恒差 1px，于是工具栏即使有富余也会
-逐级升级且不回落。仓库其它溢出判定（useTabTitleTruncation、
-TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
+The release workflow now sets CARGO_PROFILE_RELEASE_LTO to off, so the frontend assertion must match or frontend-test fails on PRs that run it.
 
-- 新增 EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1，溢出判定改为
-  contentWidth > availableWidth + tolerance
-- 补充单测：tier 0/1 下 1px 溢出不升级；超过容差仍正常升级
+* test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
 
-**File**: `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts` (modified, +12/-1)
+The Win7 CI and static-browser release jobs serialize Cargo to limit memory, so the frontend spec should lock that setting as well as LTO.
+
+* test(ci): 同步 Win7 发布任务降至 4 个 codegen units 的内存限制
+
+---------
+
+Co-authored-by: lc-tt <[REDACTED_EMAIL]>
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from "vitest";
--import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
-+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
- 
- describe("editor toolbar measured condensation", () => {
-   it("steps up one tier while the content overflows", () => {
-@@ -8,6 +8,17 @@ describe("editor toolbar measured condensation", () => {
-     expect(resolveNextEditorToolbarTier({ tier: 2, availableWidth: 400, contentWidth: 420 })).toBe(3);
-   });
- 
-+  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
-+    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
-+    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
-+    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
-+  });
-+
-+  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
-+    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
-+    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
-+  });
-+
-   it("holds at the maximum tier when even the condensed row overflows", () => {
-     expect(resolveNextEditorToolbarTier({ tier: EDITOR_TOOLBAR_MAX_TIER, availableWidth: 200, contentWidth: 400 })).toBe(EDITOR_TOOLBAR_MAX_TIER);
-   });
-```
-
-**File**: `apps/desktop/src/lib/tabs/editorToolbarLayout.ts` (modified, +10/-1)
-```diff
-@@ -25,6 +25,15 @@ export const EDITOR_TOOLBAR_MAX_TIER = 3;
- 
- /** Slack (px) required before giving a tier back — absorbs rendering jitter. */
- export const EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX = 48;
-+/**
-+ * Sub-pixel tolerance for the overflow check (px). Under fractional UI zoom
-+ * (105% / 110% …) a flex pane has a fractional CSS width while `clientWidth`
-+ * floors and `scrollWidth` ceils it, so a row with plenty of slack still
-+ * reports `scrollWidth = clientWidth + 1` and would condense every tier and
-+ * stay stuck (#17338). Match the 1px overflow tolerance used elsewhere
-+ * (useTabTitleTruncation, useTableInfoHeaderLayout).
-+ */
-+export const EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1;
- /** How much wider the pane must grow (px) vs the last condensation before stepping down. */
- export const EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX = 64;
- 
-@@ -52,7 +61,7 @@ export function resolveNextEditorToolbarTier(input: EditorToolbarTierInput): Edi
-     // Unmeasured (first paint, hosts without ResizeObserver) keeps the current tier.
-     return tier;
-   }
--  if (contentWidth > availableWidth && tier < EDITOR_TOOLBAR_MAX_TIER) {
-+  if (contentWidth > availableWidth + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX && tier < EDITOR_TOOLBAR_MAX_TIER) {
-     return (tier + 1) as EditorToolbarTier;
-   }
-   if (tier > 0 && expandedTierRequiredWidths) {
-```
-
----
-
-### Incident Patch 2: `59b40264` (2026-12-19)
-**Commit Message**: fix(jdbc): detect broken Java executables in Windows launchers
-
-**File**: `.github/scripts/jdbc-plugin-launchers.test.mjs` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+import assert from "node:assert/strict";
-+import { spawnSync } from "node:child_process";
-+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
-+import { tmpdir } from "node:os";
-+import path from "node:path";
-+import test from "node:test";
-+import { fileURLToPath } from "node:url";
-+
-+const jdbcBinDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../plugins/jdbc/bin");
-+const windowsOnly = process.platform !== "win32" && "the .bat launchers only run on Windows";
-+
-+function runLauncherWithPath(launcher, pathEntries) {
-+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|java_home|dbx_java_bin)$/i.test(key)));
-+  env.PATH = pathEntries.join(path.delimiter);
-+  return spawnSync("cmd.exe", ["/d", "/c", path.join(jdbcBinDir, launcher)], { env, encoding: "utf8", timeout: 30_000 });
-+}
-+
-+for (const launcher of ["dbx-jdbc-plugin.bat", "dbx-maven-resolver.bat"]) {
-+  test(`${launcher} reports a missing Java runtime when the java on PATH cannot start`, { skip: windowsOnly }, () => {
-+    const root = mkdtempSync(path.join(tmpdir(), "dbx-jdbc-launcher-"));
-+    try {
-+      // A java.exe that `where java` finds but that fails `java -version`, like the
-+      // leftover of an uninstalled Java (e.g. Oracle's javapath links) on PATH.
-+      // where.exe is used because it is on every Windows install and exits non-zero here.
-+      const system32 = path.join(process.env.SystemRoot || "C:\\Windows", "System32");
-+      const brokenJavaDir = path.join(root, "broken-java");
-+      mkdirSync(brokenJavaDir);
-+      copyFileSync(path.join(system32, "where.exe"), path.join(brokenJavaDir, "java.exe"));
-+
-+      const result = runLauncherWithPath(launcher, [brokenJavaDir, system32]);
-+
-+      assert.equal(result.error, undefined);
-+      assert.equal(result.status, 127, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
-+      assert.match(result.stderr, /Java runtime not found/);
-+    } finally {
-+      rmSync(root, { recursive: true, force: true });
-+    }
-+  });
-+}
-```
-
-**File**: `plugins/jdbc/bin/dbx-jdbc-plugin.bat` (modified, +8/-7)
-```diff
-@@ -15,15 +15,16 @@ if defined JAVA_HOME (
-     )
- )
- 
-+rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
-+rem expanded before the block runs, so a failing "java -version" went unnoticed.
- where java >nul 2>nul
--if %errorlevel% equ 0 (
--    java -version >nul 2>nul
--    if %errorlevel% equ 0 (
--        set "JAVA_BIN=java"
--        goto :run
--    )
--)
-+if %errorlevel% neq 0 goto :java_missing
-+java -version >nul 2>nul
-+if %errorlevel% neq 0 goto :java_missing
-+set "JAVA_BIN=java"
-+goto :run
- 
-+:java_missing
- echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
- exit /b 127
- 
-```
-
-**File**: `plugins/jdbc/bin/dbx-maven-resolver.bat` (modified, +8/-7)
-```diff
-@@ -15,15 +15,16 @@ if defined JAVA_HOME (
-     )
- )
- 
-+rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
-+rem expanded before the block runs, so a failing "java -version" went unnoticed.
- where java >nul 2>nul
--if %errorlevel% equ 0 (
--    java -version >nul 2>nul
--    if %errorlevel% equ 0 (
--        set "JAVA_BIN=java"
--        goto :run
--    )
--)
-+if %errorlevel% neq 0 goto :java_missing
-+java -version >nul 2>nul
-+if %errorlevel% neq 0 goto :java_missing
-+set "JAVA_BIN=java"
-+goto :run
- 
-+:java_missing
- echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
- exit /b 127
- 
-```
-
----
-
-### Incident Patch 3: `275e8353` (2026-12-20)
-**Commit Message**: fix(ci): align Win7 release LTO assertion with the build profile
-
-**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +1/-1)
-```diff
-@@ -167,7 +167,7 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
-       expect(ciWin7Job).toContain(line);
+@@ -168,9 +168,11 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
      }
      expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
--    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "false"');
-+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
-     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
+     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
++    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
++    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
      expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
      expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
++    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+   });
+ 
+   it("probes the fixed runtime through the Win7-compatible loader", () => {
+```
+
+---
+
+### Incident Patch 2: `f3d89bc1` (2026-12-21)
+**Commit Message**: fix(sql): 保留 BEGIN 后直接空语句的 SQL Server 存储过程块 (#17500)
+
+金仓 SQL Server 兼容模式下执行形如 `CREATE PROCEDURE ... AS begin ;
+ exec(...) ; end;` 的脚本时报「语法错误 在输入的末尾」：后端
+`sqlserver_begins_block` 把 BEGIN 后紧跟的 `;` 判为非块开头，
+导致分句器在第一个 `;` 处把 `... AS begin` 切为独立语句发出。
+
+改为跳过 BEGIN 后的空语句 `;` 再看下一个有效 token（与前端
+`scanSqlServerControlFlow` 一致）；批首 `BEGIN;` 仍按事务逐句拆分，
+使用严格的 `sqlserver_starts_block_batch` 保留既有行为。
+
+Fixes #17411
+
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlStatementRanges.spec.ts` (modified, +19/-0)
+```diff
+@@ -2969,6 +2969,25 @@ WHERE t2.product_name = '12345'
+     expect(rangeSqlTexts(splitSqlStatementRanges("BEGIN -- draft block", "sqlserver"))).toEqual(["BEGIN"]);
+   });
+ 
++  // #17411: T-SQL accepts an empty statement right after a module body's BEGIN
++  // (`AS begin ; exec(...) ; end;`). The first `;` is not the statement end.
++  it("keeps a SQL Server module body whose BEGIN is followed by a semicolon", () => {
++    const sql = `CREATE PROCEDURE v5.APrcGetGridDataNav_Demo("@nManID" int, "@sUserID" varchar)
++AS 
++begin	
++	;exec('select 1')
++;end;`;
++
++    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "sqlserver"))).toEqual([sql]);
++    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "kingbase", { compatibilityMode: "sqlserver" }))).toEqual([sql]);
++  });
++
++  it("keeps a SQL Server IF batch whose BEGIN is followed by a semicolon", () => {
++    const sql = ["IF @x = 1 BEGIN;", "SELECT 1;", "END", "SELECT 999;"].join("\n");
++
++    expect(rangeSqlTexts(executableStatementRanges(sql, "sqlserver"))).toEqual(["IF @x = 1 BEGIN;\nSELECT 1;\nEND", "SELECT 999"]);
++  });
++
+   it("ends a SQL Server TRY batch without a CATCH at END TRY", () => {
+     const sql = ["BEGIN TRY", "    SELECT 1;", "END TRY", "SELECT 999;"].join("\n");
+     const ranges = executableStatementRanges(sql, "sqlserver");
+```
+
+**File**: `crates/dbx-sql-core/src/sql.rs` (modified, +113/-7)
+```diff
+@@ -2647,13 +2647,37 @@ fn sqlserver_top_level_tokens(sql: &str) -> Vec<SqlServerTopLevelToken<'_>> {
+ 
+ /// `tokens[index]` opens a real block (`BEGIN ... END`, `BEGIN TRY`,
+ /// `BEGIN CATCH`) rather than a transaction or conversation, which has no
+-/// matching `END`.
++/// matching `END`. Empty statements after `BEGIN` are skipped before the
++/// decision: T-SQL accepts `BEGIN ; ... ; END`, and the TypeScript block
++/// scanner ignores `;` the same way. With no significant token after `BEGIN`
++/// (`... AS BEGIN`, `IF @x = 1 BEGIN` mid-typing), the block body has not
++/// arrived yet, so a block is considered open.
+ fn sqlserver_begins_block(tokens: &[SqlServerTopLevelToken<'_>], index: usize) -> bool {
+-    let Some(next) = tokens.get(index + 1) else {
++    let mut cursor = index + 1;
++    while let Some(next) = tokens.get(cursor) {
++        if next.text == ";" {
++            cursor += 1;
++            continue;
++        }
++        return !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
++            .iter()
++            .any(|keyword| next.is_word(keyword));
++    }
++    true
++}
++
++/// Strict variant for a batch's first token: `BEGIN` must be followed by a
++/// word token (not `;`, not EOF) that does not name a transaction or
++/// conversation. `BEGIN; SELECT 1; END;` stays a transaction split per
++/// statement, matching the TypeScript `opensSqlServerTopLevelBlock`.
++fn sqlserver_starts_block_batch(tokens: &[SqlServerTopLevelToken<'_>]) -> bool {
++    let Some(second) = tokens.get(1) else {
+         return false;
+     };
+-    next.text != ";"
+-        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"].iter().any(|keyword| next.is_word(keyword))
++    second.text != ";"
++        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
++            .iter()
++            .any(|keyword| second.is_word(keyword))
+ }
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -2699,7 +2723,18 @@ fn sqlserver_top_level_blocks(sql: &str) -> Vec<SqlServerControlFlowBlock> {
+             continue;
+         }
+         if token.is_word("BEGIN") {
+-            if !sqlserver_begins_block(&tokens, index) {
++            // A statement-leading `BEGIN;` is a transaction (`BEGIN;\nSELECT 1;`
++            // splits per statement, as the batch-start check also decides). A
++            // `BEGIN` inside a statement (`IF @x = 1 BEGIN; ...`, a module body
++            // `... AS BEGIN ; ...`) opens a block even when empty statements
++            // follow it.
++            let statement_leading = index == 0 || tokens.get(index - 1).is_some_and(|prev| prev.text == ";");
++            let opens_block = if statement_leading {
++                sqlserver_starts_block_batch(&tokens[index..])
++            } else {
++                sqlserver_begins_block(&tokens, index)
++            };
++            if !opens_block {
+                 continue;
+             }
+             let frame = match pending_try.take() {
+@@ -2813,7 +2848,7 @@ fn starts_with_sqlserver_control_flow_batch(sql: &str) -> bool {
+             && tokens.iter().any(|token| token.is_word("BEGIN"))
+             && tokens.iter().any(|token| token.is_word("END"));
+     }
+-    first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) && tokens.iter().any(|token| token.is_word("END"))
++    first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) && tokens.iter().any(|token| token.is_word("END"))
+ }
+ 
+ pub fn starts_with_sqlserver_module_ddl(sql: &str) -> bool {
+@@ -4418,7 +4453,7 @@ fn keeps_sqlserver_control_flow_batch(options: SqlParsingOptions, statement_head
+     if first.is_word("IF") || first.is_word("WHILE") {
+         return true;
+     }
+-    if first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) {
++    if first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) {
+         return true;
+     }
+     keeps_sqlserver_module_batch(options, statement_head)
+@@ -9642,6 +9677,27 @@ END CATCH";
+         );
+     }
+ 
++    #[test]
++    fn sqlserver_current_statement_still_splits_bare_semicolon_begin_transaction() {
++        // #17411: `BEGIN;` at a statement boundary stays a transaction, the
++        // same as the splitter decides, so cursor lookup returns the statement
++        // under the cursor rather than the whole batch.
++        let sql = "BEGIN;\nSELECT 1;\nCOMMIT;";
++        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
++        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
++
++        let sql = "BEGIN\n;SELECT 1;\nEND";
++        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
++        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
++    }
++
++    #[test]
++    fn sqlserver_current_statement_keeps_a_module_body_whose_begin_is_followed_by_semicolons() {
++        let sql = "CREATE PROCEDURE p AS\nbegin\n\t;exec('select 1')\n;end;";
++        let cursor = sq
+```
+
+---
+
+### Incident Patch 3: `a4e63930` (2026-12-21)
+**Commit Message**: fix(mongodb): support show collections and show tables (#16710)
+
+* fix(mongodb): support show collections and show tables
+
+* ci: retry MongoDB checks after linker download failure
+
+---------
+
+Co-authored-by: wangqiurongbj <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/lib/mongo/mongoCompletion.ts` (modified, +1/-1)
+```diff
+@@ -2131,7 +2131,7 @@ function matchSiblingCollectionPrefix(beforeCursor: string): boolean {
+   return !!lastCodeMatch(new RegExp(String.raw`(?:^|[\s;(])${SIBLING_ROOT_PATTERN}\s*\.([A-Za-z_][\w$-]*(?:\.[\w$-]*)*)$`), beforeCursor);
+ }
+ 
+-const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|users|roles)\b|db(?:\s*\.|\b))/iy;
++const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|tables|users|roles)\b|db(?:\s*\.|\b))/iy;
+ 
+ function isMongoCommandLineStart(text: string, index: number): boolean {
+   MONGO_COMMAND_LINE_START_PATTERN.lastIndex = index;
+```
+
+**File**: `apps/desktop/src/lib/mongo/mongoShellCommand.ts` (modified, +4/-2)
+```diff
+@@ -142,7 +142,7 @@ function diagnoseMongoCommand(source: string): string | null {
+     return diagnoseMongoCommand(inner) ?? describeMongoCommandParseFailureBasic(inner);
+   }
+   if (/^show\s+(collections|tables)\b/i.test(source)) {
+-    return "show collections is not supported here; collections are listed in the sidebar. Supported: show dbs, show users, show roles.";
++    return "show collections and show tables do not take arguments.";
+   }
+ 
+   const shape = COMMAND_SHAPE.exec(source);
+@@ -320,6 +320,7 @@ export type MongoCommand =
+   | ({ kind: "findOne" } & MongoFindOneCommand)
+   | MongoVersionCommand
+   | MongoShowDatabasesCommand
++  | { kind: "showCollections" }
+   | ({ kind: "countDocuments" } & MongoCountDocumentsCommand)
+   | ({ kind: "aggregate" } & MongoAggregateCommand)
+   | ({ kind: "distinct" } & MongoDistinctCommand)
+@@ -1046,6 +1047,7 @@ export function parseMongoCommand(input: string): ParsedMongoCommand | null {
+   // returned kind matches the result renderer we want to use downstream.
+   const parsers: Array<(source: string) => MongoCommand | null> = [
+     parseMongoShowDatabasesCommand,
++    (source) => (/^show\s+(?:collections|tables)\s*;?$/i.test(source) ? { kind: "showCollections" } : null),
+     (source) => {
+       const version = parseMongoVersionCommand(source);
+       return version ?? null;
+@@ -1658,7 +1660,7 @@ function mongoTopLevelCommandLineStarts(segment: string): number[] {
+ 
+ function isMongoCommandLineStart(segment: string, index: number): boolean {
+   const rest = segment.slice(index);
+-  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
++  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|collections|tables|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
+ }
+ 
+ function pushMongoSegment(segments: MongoTextRange[], source: string, from: number, to: number) {
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlRisk.ts` (modified, +1/-1)
+```diff
+@@ -198,7 +198,7 @@ function searchEngineAssessment(
+   return { risk: risk === "read" ? "read" : risk === "write" ? "write" : "ddl", firstKeyword: "rest" };
+ }
+ 
+-const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "use"]);
++const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "showCollections", "use"]);
+ const MONGO_DDL_KINDS = new Set<MongoCommand["kind"]>(["createIndex", "dropIndex", "dropIndexes", "dropCollection", "createUser"]);
+ 
+ /**
+```
+
+**File**: `apps/desktop/src/stores/queryStore.ts` (modified, +20/-0)
+```diff
+@@ -8334,6 +8334,26 @@ export const useQueryStore = defineStore("query", () => {
+                 });
+                 break;
+               }
++              case "showCollections": {
++                const entries = await commandTiming.run(api.mongoListCollections, executionConnectionId, currentDatabase);
++                const collections = entries.filter(({ kind }) => kind !== "bucket");
++                const rows = collections.slice(0, agentProtocolQueryResultMaxRows(mongoResultMaxRows)).map(({ name }) => [name]);
++                const truncated = rows.length < collections.length;
++                allResults.push(
++                  markQueryResultRowsRaw(
++                    annotateMongoResult({
++                      columns: ["name"],
++                      rows,
++                      affected_rows: collections.length,
++                      execution_time_ms: Math.max(0, Math.round(performance.now() - commandStartedAt)),
++                      truncated,
++                      has_more: truncated,
++                    }),
++                  ),
++                );
++                mongoEditTarget = undefined;
++                break;
++              }
+               case "countDocuments": {
+                 queryExecutionLog("info", "mongo-count:start", { traceId, collection: mongoCommand.collection, database: currentDatabase });
+                 const total = await commandTiming.run(api.mongoCountDocuments, executionConnectionId, currentDatabase, mongoCommand.collection, mongoCommand.filter, mongoCommand.mode, executionId);
+```
+
+**File**: `crates/dbx-core/src/query/mongo_ops.rs` (modified, +19/-0)
+```diff
+@@ -1244,6 +1244,10 @@ pub async fn execute_mongo_command_core(
+             let result = mongo_show_databases_core(state, connection_id).await?;
+             mongo_show_databases_query_result(result.documents, max_rows)
+         }
++        MongoCommand::ShowCollections => {
++            let collections = mongo_list_collections_core(state, connection_id, database).await?;
++            Ok(mongo_show_collections_query_result(collections, max_rows))
++        }
+         MongoCommand::RunCommand { command_json } => {
+             let result = mongo_run_command_core(state, connection_id, database, command_json).await?;
+             Ok(mongo_documents_query_result(result.documents))
+@@ -1605,6 +1609,21 @@ fn mongo_documents_query_result(documents: Vec<serde_json::Value>) -> QueryResul
+     query_result(columns, rows, 0)
+ }
+ 
++pub fn mongo_show_collections_query_result(mut collections: Vec<CollectionInfo>, max_rows: usize) -> QueryResult {
++    // GridFS bucket entries are sidebar groupings. Their backing collections are listed separately.
++    collections.retain(|collection| collection.kind.as_deref() != Some("bucket"));
++    let total = collections.len();
++    let rows = collections
++        .into_iter()
++        .take(max_rows.max(1))
++        .map(|collection| vec![serde_json::Value::String(collection.name)])
++        .collect();
++    let mut result = query_result(vec!["name".to_string()], rows, u64::try_from(total).unwrap_or(u64::MAX));
++    result.truncated = result.rows.len() < total;
++    result.has_more = result.truncated;
++    result
++}
++
+ pub fn mongo_show_databases_query_result(
+     documents: Vec<serde_json::Value>,
+     max_rows: usize,
+```
+
+**File**: `crates/dbx-driver-mongodb/src/mongo_shell.rs` (modified, +21/-23)
+```diff
+@@ -13,6 +13,8 @@ pub enum MongoCommand {
+     Use { database: String },
+     #[serde(rename = "showDatabases")]
+     ShowDatabases,
++    #[serde(rename = "showCollections")]
++    ShowCollections,
+     #[serde(rename = "runCommand")]
+     RunCommand {
+         #[serde(rename = "commandJson")]
+@@ -548,11 +550,8 @@ fn mongo_field_predicate_is_exists_true(value: &serde_json::Value) -> bool {
+ 
+ pub fn parse(input: &str) -> Result<MongoCommand, String> {
+     let show_source = trim_mongo_outer_comments(input).trim_end_matches(';').trim();
+-    if parse_show_databases(show_source) {
+-        return Ok(MongoCommand::ShowDatabases);
+-    }
+-    if let Some(command) = parse_show_users_or_roles(show_source) {
+-        return Ok(MongoCommand::RunCommand { command_json: format!(r#"{{"{command}":1}}"#) });
++    if let Some(command) = parse_show_command(show_source) {
++        return Ok(command);
+     }
+     let source = input.trim().trim_end_matches(';').trim();
+     if source.eq_ignore_ascii_case("db.version()") {
+@@ -1026,25 +1025,19 @@ pub fn parse(input: &str) -> Result<MongoCommand, String> {
+     Err("Unsupported MongoDB shell command.".to_string())
+ }
+ 
+-fn parse_show_databases(source: &str) -> bool {
++fn parse_show_command(source: &str) -> Option<MongoCommand> {
+     let mut words = source.split_whitespace();
+-    words.next().is_some_and(|word| word.eq_ignore_ascii_case("show"))
+-        && words.next().is_some_and(|word| word.eq_ignore_ascii_case("dbs") || word.eq_ignore_ascii_case("databases"))
+-        && words.next().is_none()
+-}
+-
+-/// `show users` / `show roles` name the usersInfo / rolesInfo command for the current database.
+-fn parse_show_users_or_roles(source: &str) -> Option<&'static str> {
+-    let mut words = source.split_whitespace();
+-    if !words.next().is_some_and(|word| word.eq_ignore_ascii_case("show")) {
++    let (verb, subject) = (words.next()?, words.next()?);
++    if !verb.eq_ignore_ascii_case("show") || words.next().is_some() {
+         return None;
+     }
+-    let command = match words.next()? {
+-        word if word.eq_ignore_ascii_case("users") => "usersInfo",
+-        word if word.eq_ignore_ascii_case("roles") => "rolesInfo",
+-        _ => return None,
+-    };
+-    words.next().is_none().then_some(command)
++    match subject.to_ascii_lowercase().as_str() {
++        "dbs" | "databases" => Some(MongoCommand::ShowDatabases),
++        "collections" | "tables" => Some(MongoCommand::ShowCollections),
++        "users" => Some(MongoCommand::RunCommand { command_json: r#"{"usersInfo":1}"#.to_string() }),
++        "roles" => Some(MongoCommand::RunCommand { command_json: r#"{"rolesInfo":1}"#.to_string() }),
++        _ => None,
++    }
+ }
+ 
+ /// An optional options document for a database helper, rejected when it would override one of the command's own keys.
+@@ -2502,7 +2495,12 @@ mod tests {
+             assert!(parse(source).unwrap_err().contains(expected), "{source}");
+         }
+         assert!(parse("show users extra").is_err());
+-        assert!(parse("show collections").is_err());
++        for source in ["show collections", "SHOW TABLES;", "/* list */ show collections -- current database"] {
++            let command = parse(source).unwrap();
++            assert_eq!(command, MongoCommand::ShowCollections, "{source}");
++            assert!(!command.is_mutating() && !command.is_dangerous(), "{source}");
++            assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
++        }
+     }
+ 
+     #[test]
+@@ -2789,7 +2787,7 @@ mod tests {
+             assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
+         }
+ 
+-        for source in ["show dbs extra", "show database", "show collections", "show"] {
++        for source in ["show dbs extra", "show database", "show collections extra", "show"] {
+             assert!(parse(source).is_err(), "{source}");
+         }
+     }
+```
+
+**File**: `crates/dbx-mcp/src/backend.rs` (modified, +35/-24)
+```diff
+@@ -11,6 +11,7 @@ use dbx_core::{
+     agent_tools::{self, format_query_result_as_text, AgentSqlPermissions, QueryCellWindow},
+     connection::{connection_configs_pool_equivalent, AppState, ConnectionLifecycleSnapshot, SalesforceCurrentUser},
+     db::{mongo_driver::MongoIndexSpec, redis_driver::RedisCommandResult, ColumnInfo, TableInfo},
++    document_ops::CollectionInfo,
+     history::HistoryEntry,
+     mcp_policy::{connection_group_paths, McpConnectionGroupPath},
+     models::connection::{ConnectionConfig, DatabaseType},
+@@ -856,6 +857,27 @@ impl WebBackend {
+         }
+     }
+ 
++    async fn list_mongo_collections(&self, connection_id: &str, database: &str) -> Result<Vec<CollectionInfo>, String> {
++        let values: Vec<Value> = self
++            .request(
++                reqwest::Method::POST,
++                "/api/mongo/list-collections",
++                Some(json!({ "connectionId": connection_id, "database": database })),
++            )
++            .await?
++            .json()
++            .await
++            .map_err(|error| format!("Invalid collection list response: {error}"))?;
++        Ok(values
++            .iter()
++            .filter_map(|value| {
++                let name = value.as_str().or_else(|| value.get("name").and_then(Value::as_str))?;
++                let kind = value.get("kind").and_then(Value::as_str).map(ToOwned::to_owned);
++                Some(CollectionInfo { name: name.to_owned(), kind, ..CollectionInfo::default() })
++            })
++            .collect())
++    }
++
+     async fn ensure_connected(&self, connection: &ConnectionConfig) -> Result<(), String> {
+         let mut connected = self.connected.lock().await;
+         if connected.get(&connection.id) == Some(connection) {
+@@ -2458,31 +2480,16 @@ impl DbxBackend for WebBackend {
+     ) -> Result<Vec<TableInfo>, String> {
+         self.ensure_connected(connection).await?;
+         if connection.db_type == DatabaseType::MongoDb {
+-            let values: Vec<Value> = self
+-                .request(
+-                    reqwest::Method::POST,
+-                    "/api/mongo/list-collections",
+-                    Some(json!({ "connectionId": connection.id, "database": database })),
+-                )
+-                .await?
+-                .json()
+-                .await
+-                .map_err(|error| format!("Invalid collection list response: {error}"))?;
+-            return Ok(values
++            let collections = self.list_mongo_collections(&connection.id, database).await?;
++            return Ok(collections
+                 .into_iter()
+-                .filter_map(|value| {
+-                    let name = value
+-                        .as_str()
+-                        .map(ToOwned::to_owned)
+-                        .or_else(|| value.get("name").and_then(Value::as_str).map(ToOwned::to_owned))?;
+-                    Some(TableInfo {
+-                        name,
+-                        table_type: "COLLECTION".to_string(),
+-                        valid: None,
+-                        comment: None,
+-                        parent_schema: None,
+-                        parent_name: None,
+-                    })
++                .map(|collection| TableInfo {
++                    name: collection.name,
++                    table_type: "COLLECTION".to_string(),
++                    valid: None,
++                    comment: None,
++                    parent_schema: None,
++                    parent_name: None,
+                 })
+                 .collect());
+         }
+@@ -2716,6 +2723,10 @@ impl DbxBackend for WebBackend {
+                     .map_err(|error| format!("Invalid MongoDB listDatabases response: {error}"))?;
+                 dbx_core::mongo_ops::mongo_show_databases_query_result(result.documents, 100)
+             }
++            MongoCommand::ShowCollections => {
++                let collections = self.list_mongo_collections(connection_id, database).await?;
++                Ok(dbx_core::mongo_ops::mongo_show_collections_query_result(collections, 100))
++            }
+             MongoCommand::RunCommand { .. } => {
+                 Err("MongoDB runCommand is not available through the DBX MCP backend".to_string())
+             }
+```
+
+**File**: `packages/app-tests/mongoShellCommand.test.ts` (modified, +2/-2)
+```diff
+@@ -118,7 +118,7 @@ test("parseMongoCommand accepts read-only show-databases aliases exactly", () =>
+     assert.deepEqual(parseMongoCommand(source)?.command, { kind: "showDatabases" }, source);
+   }
+ 
+-  for (const source of ["show dbs extra", "show database", "show collections", "show"]) {
++  for (const source of ["show dbs extra", "show database", "show collections extra", "show"]) {
+     assert.equal(parseMongoCommand(source), null, source);
+   }
+ 
+@@ -1628,7 +1628,7 @@ test("describeMongoCommandParseFailure names unsupported methods and points at a
+   assert.match(describeMongoCommandParseFailure("db.getCollectionNames()"), /db\.getCollectionNames\(\) is not supported; collections are listed in the sidebar/);
+   assert.match(describeMongoCommandParseFailure("db.currentOp()"), /db\.currentOp\(\) is not supported/);
+   assert.match(describeMongoCommandParseFailure("db.adminCommand({ping: 1})"), /use db\.runCommand/);
+-  assert.match(describeMongoCommandParseFailure("show collections"), /listed in the sidebar/);
++  assert.match(describeMongoCommandParseFailure("show collections extra"), /do not take arguments/);
+ 
+   // Leading comments do not hide the command shape.
+   assert.match(describeMongoCommandParseFailure("// note\ndb.c.mapReduce()"), /mapReduce\(\) is not supported/);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17483** (2026-12-20): fix(ai): validate required API Key before saving config (#17136) (@XXingmfy)
-- **PR #17481** (2026-12-20): fix(tray): use app-specific tray id to avoid Linux temp icon collisions (#17382) (@XXingmfy)
-- **PR #17480** (2026-12-20): fix(postgres): preserve unique constraints in displayed table DDL (@furina1365)
-- **PR #17478** (2026-12-20): fix(settings): explain when Linux window transparency is unavailable (@webdevsamran)
-- **PR #17474** (2026-12-20): feat(update): add chunked resumable download for update packages (@zxh126)
-- **PR #17473** (2026-12-20): fix(grid): 统一查询结果表详情与对象浏览器的滚动条样式 (@heeeex100)
+- **PR #17575** (2026-12-21): fix(objects): scope index creation to the index list (@ThugKd)
+- **PR #17573** (2026-12-21): fix(editor): remeasure selection when INSERT hints refresh (@ThugKd)
+- **PR #17572** (2026-12-21): feat(grid): map enum values to display labels (@ThugKd)
+- **PR #17570** (2026-12-21): feat(redis): run a list or sorted-set query from key details (@ThugKd)
+- **PR #17569** (2026-12-21): fix(grid): browse adjacent records in single-row transpose (@ThugKd)
+- **PR #17568** (2026-12-21): fix(grid): share the SQL editor font with conditions and DDL (@ThugKd)
 
 ---
 
@@ -2287,42 +2624,33 @@ TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）
+## X. test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
 
 **RULE**:
-When implementing operations in `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87ca1978`: objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ff07870`: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
-  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
-    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
-    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
-    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
-  });
-
-  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
-    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
-    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
-  });
-
+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
+    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87ca1978` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ff07870` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

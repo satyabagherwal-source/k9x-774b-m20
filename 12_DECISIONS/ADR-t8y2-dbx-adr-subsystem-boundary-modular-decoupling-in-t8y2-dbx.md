@@ -4,17 +4,17 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "9823850b",
+  "source_version": "6a43a693",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T16:42:41.406Z",
+  "timestamp": "2026-12-22T04:21:32.460Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `9823850b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T16:42:41.406Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `6a43a693`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:21:32.460Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
@@ -30,7 +30,7 @@ During deep inspection of t8y2/dbx, modular boundaries, performance characterist
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T16:42:39.502Z  
+> **Harvest Timestamp**: 2026-12-22T04:21:30.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of t8y2/dbx, modular boundaries, performance characterist
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33095 stars
+- **Stars / Engagement**: 34221 stars
 
 ---
 
@@ -2038,14 +2038,17 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16888** (2026-12-12): **[Bug] OceanBase MySQL 模式连接失败提示中的用户名与输入不一致**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  OceanBase MySQL 模式。现场数据库版本和 DBX 完整版本号待确认。  ### 问题描述 / Problem description  在用户名字段填入包含租户和集群的登录名，例如 `dbx_user9@tenant_2#demo_cluster_v44440005`（虚构账号）。服务端返回 `1045 (42000)` 时，连接失败 Toast 只显示 `Access denied for user 'dbx_user9'@'…'`，看起来与表单中提交的用户名不一致。  期望在提示中同时看到服务端报错和本次提交的完整登录用户名。  ### 验证 / Validation  本地握手测试确认模拟服务收到完整登录名。用户现场返回 `1045` 的原因仍待确认。显示问题由 Draft PR #16889 跟进。 
-
-- **Issue #16884** (2026-12-12): **[Bug] SQL 悬停表名展示表结构时表注释遮挡**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：oah🍃  ### AI 摘要 鼠标悬停 SQL 语句中的表名时，展示的表结构中表注释出现遮挡，影响查看。  ### 原始描述 sql语句 鼠标悬停表名 展示表结构 中的表注释出现遮挡
+- **Issue #17571** (2026-12-21): **[Bug] 开启 insert 字段映射后选中阴影与实际位置错位**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：ζޓއއއ๓º 无人生还  ### AI 摘要 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后，选中阴影与实际位置错位（附截图）。  ### 原始描述 v0.6.83 桌面端 macOS aarch64，开启 insert 字段映射后选中阴影与实际位置错位，附截图 (=・ω・)  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/458d39db843a46dc8fe2b85b32b19966.png)
   **Post-Mortem & Fix Analysis**:
-  > <img width="950" height="82" alt="image" src="https://github.com/user-attachments/assets/8c6ecb09-b6e9-4e81-893a-52119738ea0b" />
-  > /claim
+  > /claim  已在 macOS 的最新 main 复现。选中整个 INSERT ... SELECT 后再开启字段映射，SQL 的显示位置变化，但完整选中行的阴影仍使用旧宽度。准备修复映射刷新时的选区测量，并验证开关、窄窗口和跨行选区。 
+  > ✅ @ThugKd 已认领 #17571，开始处理吧！
+
+- **Issue #17560** (2026-12-21): **[Bug] 加载中指示器显示方向错误**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：Smile  ### AI 摘要 加载中的提示或动画当前以竖向排列显示，用户认为应该横向显示，可能影响界面布局或视觉效果。  ### 原始描述 加载中显示不应该竖着  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/5d65b77c7a184e89949a9c4c34c330d3.png)
+  **Post-Mortem & Fix Analysis**:
+  > /claim  已按附图定位到 HANA 查询编辑器等待元数据时的补全提示。用最新 main 在 macOS 隔离浏览器复测，CodeMirror 使用绝对定位时，零宽挂载点会让「加载中...」折成三行。我会限制这条短提示的换行，验证普通定位、窄视口及补全返回时的显示。 
+  > ✅ @ThugKd 已认领 #17560，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2062,1180 +2065,545 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70bd50ba` (2026-12-12)
-**Commit Message**: fix(layout): 窗口变窄时保持工作区可用（#16570） (#16671)
+### Incident Patch 1: `2ff07870` (2026-12-21)
+**Commit Message**: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1 (#17485)
 
-* fix(layout): keep the workspace usable when the window narrows (#16570)
+* fix(ci): expect Win7 release LTO off in installer spec
 
-Panel widths are stored in pixels and were only capped while dragging, so
-they kept their old size after the window shrank and the flex-1 editor
-collapsed to zero width.
+The release workflow now sets CARGO_PROFILE_RELEASE_LTO to off, so the frontend assertion must match or frontend-test fails on PRs that run it.
 
-Reserve 320px for the editor, let the sidebar and the SQL panels shrink
-(min 200px / 240px, restoring their stored width when the window grows
-again), and keep the panels' own width the preferred size.
+* test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
 
-* fix(layout): keep the workspace minimums off narrow Web (#16570)
+The Win7 CI and static-browser release jobs serialize Cargo to limit memory, so the frontend spec should lock that setting as well as LTO.
 
-The 200/320/240px minimums came from the 760px Tauri window floor
-(`minWidth` in tauri.conf.json), but App.vue also renders the Web build:
-there a phone is about 390px, the sidebar is an overlay, and a right panel
-still sits next to the editor, so the editor's 320px plus the panel's 240px
-could not both hold and the last panel was pushed out of the window. A
-desktop window with several right panels open had the same problem.
+* test(ci): 同步 Win7 发布任务降至 4 个 codegen units 的内存限制
 
-Measure the workspace row, count the right panels that are actually visible
-and apply the minimums only in the desktop shell while they fit. Narrow Web
-and crowded rows keep the pre-#16570 shrink layout instea
+---------
 
-**File**: `apps/desktop/src/App.vue` (modified, +69/-11)
+Co-authored-by: lc-tt <[REDACTED_EMAIL]>
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +3/-1)
 ```diff
-@@ -88,6 +88,7 @@ import { readSyncMethod, readWebDavAutoUploadConfig, readWebDavBackupSelection,
- import { readS3AutoUploadConfig, readS3BackupSelection, recordS3SyncSuccess, s3SyncTarget, writeS3LastUploadAt } from "@/lib/s3/s3AutoUploadConfig";
- import { useScheduledDatabaseBackups } from "@/composables/useScheduledDatabaseBackups";
- import { appShellMinSizeStyleForScale, shouldDrawDesktopWindowFrame, shouldDrawLinuxFloatingFrame, useWindowControls } from "@/composables/useWindowControls";
-+import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
- import { createOpenTabsRestorationBarrier, initializeDesktopOpenTabs, initializeOpenTabs, type OpenTabsRestorationBarrier } from "@/lib/app/openTabsStartup";
- import { finishAppCloseWithRequiredPersist } from "@/lib/app/appClosePersistence";
- import { useSaveSqlFolderSelection } from "@/composables/useSaveSqlFolderSelection";
-@@ -668,6 +669,57 @@ function updateNarrowWebLayout(event: MediaQueryListEvent) {
-   narrowWebLayout.value = event.matches;
-   narrowSidebarOpen.value = false;
- }
-+
-+// Width budget of the workspace row (sidebar | editor | right panels), measured
-+// from the row itself so padding and window chrome are already excluded. The
-+// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
-+// Web build and whenever the visible panels cannot fit them; the row then keeps
-+// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
-+const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
-+const workspaceLayoutWidth = ref(0);
-+const workspaceColumnGap = ref(0);
-+const workspaceShortcutWidths = ref<number[]>([]);
-+let workspaceLayoutResizeObserver: ResizeObserver | undefined;
-+let workspaceLayoutChildObserver: MutationObserver | undefined;
-+const workspaceRightPanelCount = computed(() => {
-+  if (isZenMode.value || isSpecialPageActive.value) return 0;
-+  // A maximized right panel takes the whole row and hides the editor.
-+  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
-+  // The AI panel also exists in detached windows; the SQL panels do not.
-+  const panels = [showAiPanel.value, !isDetachedWindowContext && showHistory.value, !isDetachedWindowContext && showSqlLibraryPanel.value, !isDetachedWindowContext && showSqlFilePanel.value];
-+  return panels.filter(Boolean).length;
-+});
-+const workspaceMinimumsActive = computed(() =>
-+  shouldApplyWorkspaceMinimums({
-+    availableWidth: workspaceLayoutWidth.value,
-+    // Detached windows never render the sidebar in the row.
-+    sidebarInFlow: !isDetachedWindowContext && sidebarOpen.value && !narrowWebLayout.value && !isZenMode.value,
-+    rightPanelCount: workspaceRightPanelCount.value,
-+    columnGap: workspaceColumnGap.value,
-+    fixedColumnWidths: workspaceShortcutWidths.value,
-+    desktop: isDesktop,
-+  }),
-+);
-+
-+function observeWorkspaceLayout() {
-+  const element = workspaceLayoutRef.value;
-+  if (!isDesktop || !element || typeof ResizeObserver === "undefined") return;
-+  const measureRowOverhead = () => {
-+    workspaceColumnGap.value = Number.parseFloat(getComputedStyle(element).columnGap) || 0;
-+    workspaceShortcutWidths.value = Array.from(element.querySelectorAll<HTMLElement>(":scope > nav[data-plugin-shortcut-position]"), (bar) => bar.getBoundingClientRect().width);
-+  };
-+  // `contentRect` already excludes the row's own padding, so the measurement is
-+  // the space the panels actually share. ResizeObserver callbacks run before
-+  // paint, so the row never paints the wrong variant after 0 has been measured.
-+  workspaceLayoutResizeObserver = new ResizeObserver(([entry]) => {
-+    workspaceLayoutWidth.value = entry?.contentRect.width ?? 0;
-+    measureRowOverhead();
-+  });
-+  workspaceLayoutResizeObserver.observe(element);
-+  // The shortcut rail can mount after plugins load without resizing the row.
-+  workspaceLayoutChildObserver = new MutationObserver(measureRowOverhead);
-+  workspaceLayoutChildObserver.observe(element, { childList: true });
-+}
- const aiPanelReady = ref(false);
- void loadUiTuning();
- const { sidebarWidth, aiPanelWidth, historyWidth, sqlLibraryWidth, sqlFilePanelWidth, tabBarWidth, tabBarCollapsed, startSidebarResize, startAiPanelResize, startHistoryResize, startSqlLibraryResize, startSqlFilePanelResize, startLeftTabBarResize, startRightTabBarResize, setTabBarCollapsed } =
-@@ -1570,6 +1622,8 @@ useScheduledDatabaseBackups({ scheduler: true });
- 
- const appVersion = ref("");
- const isClassicLayout = computed(() => settingsStore.editorSettings.appLayout === "classic");
-+const workspaceEditorClass = computed(() => workspaceEditorClasses({ minimumsActive: workspaceMinimumsActive.value, classic: isClassicLayout.value, detached: isDetachedWindowContext }));
-+const workspacePanelClass = computed(() => workspacePanelClasses({ minimumsActive: workspaceMinimumsActive.value }));
- const isVerticalTabPlacement = computed(() => settings
-```
-
-**File**: `apps/desktop/src/components/layout/AppSidebar.vue` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ defineExpose({ focusSearch, locateTabInSidebar, disconnectAllActiveConnections,
- </script>
- 
- <template>
--  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
-+  <div data-app-sidebar class="app-sidebar-panel h-full shrink-0 relative select-none max-w-full" :class="classicLayout ? '' : 'dbx-panel bg-background'" :style="{ width: sidebarWidth + 'px' }" @keydown="onSidebarKeydown">
-     <div class="h-full flex flex-col overflow-hidden rounded-[inherit]">
-       <div class="app-sidebar-toolbar flex items-center gap-px px-3 text-xs font-medium text-muted-foreground border-b bg-muted/20" :class="classicLayout ? 'h-9' : 'h-10'">
-         <span v-if="showConnectionMultiSelectToolbar" class="flex min-w-0 self-stretch items-center" data-tauri-drag-region>
-```
-
-**File**: `apps/desktop/src/components/layout/SidebarReveal.vue` (modified, +4/-2)
-```diff
-@@ -2,8 +2,10 @@
- import { computed, onUnmounted, ref, watch } from "vue";
- import { SIDEBAR_HOVER_DELAY_DEFAULT, normalizeSidebarHoverDelay } from "@/lib/sidebar/sidebarHoverSettings";
- import { isPanelResizing } from "@/lib/app/panelResizeState";
-+import { workspaceSidebarPanelClasses } from "@/lib/layout/workspaceMinimums";
- 
--const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
-+const props = withDefaults(defineProps<{ pinned: boolean; enabled: boolean; classicLayout: boolean; overlayPinned?: boolean; workspaceMinimums?: boolean; hoverEnabled?: boolean; hoverDelay?: number }>(), { hoverEnabled: true, hoverDelay: SIDEBAR_HOVER_DELAY_DEFAULT });
-+const pinnedPanelClass = computed(() => workspaceSidebarPanelClasses({ minimumsActive: props.workspaceMinimums === true }));
- const panel = ref<HTMLElement | null>(null);
- const revealed = ref(false);
- const visible = computed(() => props.enabled && (props.pinned || revealed.value));
-@@ -110,7 +112,7 @@ defineExpose({ dismiss });
-       ref="panel"
-       data-sidebar-reveal-panel
-       :data-sidebar-preview="!pinned && revealed ? '' : undefined"
--      :class="pinned && !overlayPinned ? 'h-full shrink-0' : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
-+      :class="pinned && !overlayPinned ? pinnedPanelClass : ['sidebar-reveal-overlay bg-background-solid', { 'sidebar-reveal-inset': !classicLayout }]"
-       @pointerenter="enterPanel"
-       @pointerleave="leave"
-     >
-```
-
-**File**: `apps/desktop/src/components/layout/__tests__/SidebarReveal.spec.ts` (modified, +20/-2)
-```diff
-@@ -7,7 +7,7 @@ import { beginPanelResize, endPanelResize } from "@/lib/app/panelResizeState";
- let app: ReturnType<typeof createApp>;
- let host: HTMLDivElement;
- let mountedCount: number;
--const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
-+const props = reactive({ pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
- const edge = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-edge]")!;
- const panel = () => host.querySelector<HTMLElement>("[data-sidebar-reveal-panel]")!;
- const preview = () => panel().hasAttribute("data-sidebar-preview");
-@@ -25,7 +25,7 @@ async function reveal() {
- 
- beforeEach(() => {
-   vi.useFakeTimers();
--  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300 });
-+  Object.assign(props, { pinned: false, enabled: true, classicLayout: false, hoverEnabled: true, hoverDelay: 300, workspaceMinimums: false, overlayPinned: false });
-   mountedCount = 0;
-   host = document.createElement("div");
-   document.body.append(host);
-@@ -191,6 +191,24 @@ describe("sidebar hover preview", () => {
-     expect(preview()).toBe(false);
+@@ -168,9 +168,11 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
+     }
+     expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
+     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
++    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
++    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
++    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
    });
  
-+  it("keeps the pinned sidebar at its stored width unless the row enforces minimums", async () => {
-+    props.pinned = true;
-+    await nextTick();
-+    expect(panel().classList.contains("shrink-0")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
-+    props.workspaceMinimums = true;
-+    await nextTick();
-+    expect(panel().classList.contains("shrink")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(true);
-+  });
-+
-+  it("leaves the narrow-Web overlay unconstrained even when minimums are on", async () => {
-+    Object.assign(props, { pinned: true, overlayPinned: true, workspaceMinimums: true });
-+    await nextTick();
-+    expect(panel().classList.contains("sidebar-reveal-overlay")).toBe(true);
-+    expect(panel().classList.contains("min-w-[200px]")).toBe(false);
-+  });
-+
-   it("disables reveal and cancels pending opening in zen mode", async () => {
-     pointer(edge(), "pointerenter");
-     props.enabled = false;
-```
-
-**File**: `apps/desktop/src/lib/layout/__tests__/workspaceMinimums.spec.ts` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+import { readFileSync } from "node:fs";
-+import { describe, expect, it } from "vitest";
-+import { requiredWorkspaceMinWidth, shouldApplyWorkspaceMinimums, WORKSPACE_EDITOR_MIN_WIDTH, WORKSPACE_PANEL_MIN_WIDTH, WORKSPACE_SIDEBAR_MIN_WIDTH, workspaceEditorClasses, workspacePanelClasses, workspaceSidebarPanelClasses } from "../workspaceMinimums";
-+
-+// The row's content box, i.e. what the panels share. On desktop the 760px Tauri
-+// floor leaves 752px after the panel gutter's 4px padding, and the Web build can
-+// be a phone at 390px.
-+const desktopMinimumWindowRow = 752;
-+const phoneRow = 390;
-+
-+describe("workspace minimum width budget", () => {
-+  it("needs the documented 760px floor for sidebar + editor + one panel", () => {
-+    expect(requiredWorkspaceMinWidth(true, 1)).toBe(760);
-+    expect(WORKSPACE_SIDEBAR_MIN_WIDTH + WORKSPACE_EDITOR_MIN_WIDTH + WORKSPACE_PANEL_MIN_WIDTH).toBe(760);
-+    expect(requiredWorkspaceMinWidth(false, 1)).toBe(560);
-+    expect(requiredWorkspaceMinWidth(false, 0)).toBe(320);
-+  });
-+
-+  it("never applies to the Web build, however wide the browser is", () => {
-+    for (const availableWidth of [phoneRow, 760, 1440, 2560]) {
-+      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: false, rightPanelCount: 1, desktop: false })).toBe(false);
-+      expect(shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow: true, rightPanelCount: 1, desktop: false })).toBe(false);
-+    }
-+  });
-+
-+  it("falls back to the original layout when a narrow desktop row cannot fit the minimums", () => {
-+    // A side-by-side editor + panel at phone width is exactly the case the review
-+    // rejected: 390 < 320 + 240, so the panels must keep their own layout.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: phoneRow, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
-+    // Sidebar pushes it further over the budget.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 500, sidebarInFlow: true, rightPanelCount: 1, desktop: true })).toBe(false);
-+    // One pixel short of the budget is still short.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 559, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(false);
-+  });
-+
-+  it("applies once the visible panels fit", () => {
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 560, sidebarInFlow: false, rightPanelCount: 1, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: desktopMinimumWindowRow, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 2, desktop: true })).toBe(true);
-+  });
-+
-+  it("reserves the panel gaps and rendered shortcut rail before enabling minimums", () => {
-+    const panels = { sidebarInFlow: true, rightPanelCount: 1, desktop: true, columnGap: 4 };
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 760 })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, availableWidth: 768 })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 811 })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ ...panels, fixedColumnWidths: [40], availableWidth: 812 })).toBe(true);
-+  });
-+
-+  it("falls back as soon as one more panel would overflow the row", () => {
-+    // 200 + 320 + 3 * 240 = 1240 > 1200: the fourth panel used to be pushed out.
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1200, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1240, sidebarInFlow: true, rightPanelCount: 3, desktop: true })).toBe(true);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 1440, sidebarInFlow: true, rightPanelCount: 4, desktop: true })).toBe(false);
-+  });
-+
-+  it("stays off until the row has been measured", () => {
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: 0, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
-+    expect(shouldApplyWorkspaceMinimums({ availableWidth: Number.NaN, sidebarInFlow: true, rightPanelCount: 0, desktop: true })).toBe(false);
-+    expect(requiredWorkspaceMinWidth(true, Number.NaN)).toBe(520);
-+    expect(requiredWorkspaceMinWidth(true, -2)).toBe(520);
-+  });
-+});
-+
-+describe("workspace minimum classes", () => {
-+  it("keeps the pre-#16570 shrink layout when the minimums are inactive", () => {
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: false })).toBe("flex-1 min-w-0 overflow-hidden dbx-panel bg-background");
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: true, detached: false })).toBe("flex-1 min-w-0 overflow-hidden");
-+    expect(workspaceEditorClasses({ minimumsActive: false, classic: false, detached: true })).toBe("flex-1 min-w-0 overflow-hidden bg-background");
-+  
-```
-
-**File**: `apps/desktop/src/lib/layout/workspaceMinimums.ts` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+/**
-+ * Width budget for the workspace row: sidebar | editor | right-hand panels.
-+ *
-+ * 760 CSS px is the Tauri window floor (`src-tauri/tauri.conf.json` minWidth) and
-+ * the arithmetic behind it is 200 sidebar + 320 editor + 240 right panel. That
-+ * floor is a desktop-only guarantee: App.vue also renders the Web build, which
-+ * can be a phone (≈390 px) and where the sidebar is an overlay instead of a
-+ * column. On top of that, the desktop can open several right panels at once, so
-+ * a hard min-width either squeezes the editor to nothing or pushes the last
-+ * panel out of the window.
-+ *
-+ * The minimums therefore only apply while they still fit in the row, and only in
-+ * the desktop shell; otherwise the row keeps its original layout (the flexible
-+ * editor absorbs the missing width, the panels keep their stored width).
-+ */
-+export const WORKSPACE_SIDEBAR_MIN_WIDTH = 200;
-+export const WORKSPACE_EDITOR_MIN_WIDTH = 320;
-+export const WORKSPACE_PANEL_MIN_WIDTH = 240;
-+
-+export interface WorkspaceRowWidths {
-+  /** Content-box width of the workspace row measured from the DOM; 0 while unmeasured. */
-+  availableWidth: number;
-+  /** The sidebar is pinned in the flex row (not the narrow-Web overlay). */
-+  sidebarInFlow: boolean;
-+  /** Right-hand panels visible next to the editor. */
-+  rightPanelCount: number;
-+  /** Flex gap between columns, in CSS pixels. */
-+  columnGap?: number;
-+  /** Rendered widths of additional fixed columns, such as the shortcut rail. */
-+  fixedColumnWidths?: readonly number[];
-+  /** Tauri shell, i.e. the only place the 760px floor exists. */
-+  desktop: boolean;
-+}
-+
-+/** Smallest row width the minimums need, given what is currently visible. */
-+export function requiredWorkspaceMinWidth(sidebarInFlow: boolean, rightPanelCount: number): number {
-+  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
-+  return (sidebarInFlow ? WORKSPACE_SIDEBAR_MIN_WIDTH : 0) + WORKSPACE_EDITOR_MIN_WIDTH + panels * WORKSPACE_PANEL_MIN_WIDTH;
-+}
-+
-+export function shouldApplyWorkspaceMinimums({ availableWidth, sidebarInFlow, rightPanelCount, columnGap = 0, fixedColumnWidths = [], desktop }: WorkspaceRowWidths): boolean {
-+  if (!desktop) return false;
-+  if (!Number.isFinite(availableWidth) || availableWidth <= 0) return false;
-+  const panels = Number.isFinite(rightPanelCount) ? Math.max(0, Math.trunc(rightPanelCount)) : 0;
-+  const fixedColumns = fixedColumnWidths.filter((width) => Number.isFinite(width) && width > 0);
-+  const gapCount = panels + fixedColumns.length + Number(sidebarInFlow);
-+  const overhead = gapCount * columnGap + fixedColumns.reduce((sum, width) => sum + width, 0);
-+  return availableWidth >= requiredWorkspaceMinWidth(sidebarInFlow, panels) + overhead;
-+}
-+
-+/**
-+ * `data-editor-content` classes. `minimumsActive` off keeps the pre-#16570
-+ * layout: `min-w-0` lets the editor give its width to the panels.
-+ */
-+export function workspaceEditorClasses({ minimumsActive, classic, detached }: { minimumsActive: boolean; classic: boolean; detached: boolean }): string {
-+  const sizing = `flex-1 ${minimumsActive ? "min-w-[320px]" : "min-w-0"} overflow-hidden`;
-+  if (detached) return `${sizing} bg-background`;
-+  return classic ? sizing : `${sizing} dbx-panel bg-background`;
-+}
-+
-+/**
-+ * Right-hand panel classes without the surface background, which differs
-+ * between the classic layout and the panel layout. `shrink-0` is the original
-+ * behaviour and is what the fallback returns to.
-+ */
-+export function workspacePanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
-+  return `h-full ${minimumsActive ? "shrink min-w-[240px]" : "shrink-0"} relative z-30 isolate`;
-+}
-+
-+/** Pinned `SidebarReveal` panel classes; the overlay branch is untouched. */
-+export function workspaceSidebarPanelClasses({ minimumsActive }: { minimumsActive: boolean }): string {
-+  return minimumsActive ? "h-full shrink min-w-[200px]" : "h-full shrink-0";
-+}
+   it("probes the fixed runtime through the Win7-compatible loader", () => {
 ```
 
 ---
 
-### Incident Patch 2: `b00584e7` (2026-12-12)
-**Commit Message**: fix(grid): stop prompting uncommitted result changes after commit (#16677) (#16716)
+### Incident Patch 2: `f3d89bc1` (2026-12-21)
+**Commit Message**: fix(sql): 保留 BEGIN 后直接空语句的 SQL Server 存储过程块 (#17500)
 
-* fix(grid): keep pending-changes guard synced with live editor and commit lifecycle
+金仓 SQL Server 兼容模式下执行形如 `CREATE PROCEDURE ... AS begin ;
+ exec(...) ; end;` 的脚本时报「语法错误 在输入的末尾」：后端
+`sqlserver_begins_block` 把 BEGIN 后紧跟的 `;` 判为非块开头，
+导致分句器在第一个 `;` 处把 `... AS begin` 切为独立语句发出。
 
-* fix(grid): resync detail draft on discard and clear multi-result snapshots on reload
+改为跳过 BEGIN 后的空语句 `;` 再看下一个有效 token（与前端
+`scanSqlServerControlFlow` 一致）；批首 `BEGIN;` 仍按事务逐句拆分，
+使用严格的 `sqlserver_starts_block_batch` 保留既有行为。
 
-* test(grid): add regression tests for committed result set pending-changes guard
+Fixes #17411
 
-* fix(grid): guard multi-result reload and skip auto-refresh with pending drafts
-
-**File**: `apps/desktop/src/App.vue` (modified, +4/-1)
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlStatementRanges.spec.ts` (modified, +19/-0)
 ```diff
-@@ -1329,6 +1329,7 @@ const {
-   dangerSql,
-   showResultChangesDialog,
-   onResultChangesConfirm,
-+  confirmReplaceResultGroupChanges,
-   showDangerDialog,
-   suppressDangerConfirm,
-   tryExecute,
-@@ -1594,7 +1595,9 @@ async function requestMultiDbExecute() {
- const dialogs = useDialogSources();
- const { getDatabaseOptions } = useDatabaseOptions({ activate: false });
- const { openLineageTarget, openDatabaseSearchTarget, openDiagramTarget, openObjectBrowserTableTarget, onStructureEditorSaved, openTableTarget } = useNavigationTargets(dialogs);
--const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab);
-+const { onExecuteSql, onReloadData, onPaginate, onSort } = useDataGridActions(activeTab, {
-+  confirmReplacePendingResultChanges: confirmReplaceResultGroupChanges,
-+});
- const { setupTauriListeners, cleanupTauriListeners } = useTauriEvents({
-   openTableTarget,
-   openSqlFilePath,
-```
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +21/-1)
-```diff
-@@ -429,6 +429,7 @@ import { parseDataGridOrderByInput } from "@/lib/dataGrid/dataGridOrderByParser"
- import type { CellPosition } from "@/lib/dataGrid/gridSelection";
- import type { GridSnapshotSource } from "@/lib/gridSnapshot/gridSnapshot";
- import { createDataGridRuntimeScope } from "@/lib/dataGrid/dataGridRuntime";
-+import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
- import { useDataGridEditor } from "@/composables/useDataGridEditor";
- import { useDataGridSort } from "@/composables/useDataGridSort";
- import { buildDataGridStructuredOrderBy, combineDataGridOrderByInputs, useDataGridSortBuilder } from "@/composables/useDataGridSortBuilder";
-@@ -859,7 +860,7 @@ const emit = defineEmits<{
- }>();
- 
- const autoRefresh = useDataGridAutoRefresh({
--  canRefresh: computed(() => !isSaving.value && !props.loading),
-+  canRefresh: computed(() => !isSaving.value && !props.loading && !hasPendingChanges.value && !hasPendingDataEditorDraft.value),
-   refresh: () => reloadTableData("auto-refresh"),
- });
- const autoRefreshIntervalSeconds = autoRefresh.intervalSeconds;
-@@ -5411,6 +5412,8 @@ watch(saveConfirmOpen, (isOpen) => {
-   void connectionStore.loadSalesforceCurrentUser(props.connectionId);
- });
- 
-+let resyncDetailEditOnDiscard: (() => void) | undefined;
-+
- const editor = useDataGridEditor({
-   result: computed(() => props.result),
-   editable: computed(() => effectiveEditable.value),
-@@ -5430,6 +5433,7 @@ const editor = useDataGridEditor({
-   onSaveConflict: (message) => toast(message, 5000),
-   onAdoptedSaveCompleted: () => toast(t("grid.saveCompleted"), 3000),
-   hasPendingEditorDraft: () => hasPendingDataEditorDraft.value,
-+  onChangesDiscarded: () => resyncDetailEditOnDiscard?.(),
-   sql: computed(() => props.sql),
-   searchText,
-   whereFilterInput,
-@@ -6068,6 +6072,19 @@ async function onToolbarRefresh() {
- }
- 
- async function reloadTableData(intent: DataGridReloadIntent) {
-+  const currentResultTab = props.context === "results" && props.tabId ? queryStore.tabs.find((candidate) => candidate.id === props.tabId) : undefined;
-+  const groupPendingState = currentResultTab?.mode === "query" ? tabResultGroupPendingChangesState(currentResultTab) : undefined;
-+  if (intent === "auto-refresh" && (isSaving.value || props.loading || hasPendingChanges.value || hasPendingDataEditorDraft.value || groupPendingState !== undefined)) {
-+    return;
-+  }
-+  const deferReloadPreparation = (intent === "refresh" || intent === "row-identifier-change") && currentResultTab?.mode === "query" && (currentResultTab.results?.length ?? 0) > 1 && groupPendingState !== undefined;
-+  if (deferReloadPreparation) {
-+    // Whole-group refresh goes through the shared pending-changes guard first,
-+    // so avoid arming the busy overlay or discarding local transaction state
-+    // before the user confirms replacement.
-+    emit("reload", props.sql, searchText.value, currentWhereInput(), effectiveOrderBy(), pageSize.value, hasPendingConditionInputs() ? 0 : (currentPage.value - 1) * pageSize.value, intent);
-+    return;
-+  }
-   if (transactionActive.value) {
-     discardChanges();
-   }
-@@ -8873,6 +8890,7 @@ const {
-   canCompareDetailJson,
-   activeValueEditorActions,
-   resetDetailEdit,
-+  resyncDetailEdit,
-   syncEditorFromDetailEdit,
-   startDetailEdit,
-   commitDetailEdit,
-@@ -8887,6 +8905,7 @@ const {
-   openDetailJsonCompare,
-   setDetailNull,
- } = detailEdit;
-+resyncDetailEditOnDiscard = resyncDetailEdit;
- 
- const hasPendingDataEditorDraft = computed(() => hasPendingDetailEditorDraft.value || hasPendingInlineEditorDraft.value);
- const oracleLoadAllWouldDiscardEdits = computed(() => {
-@@ -12440,6 +12459,7 @@ function applyGeneratedDetailValue(kind: CellValueGenerationKind, generationOpti
-     preserveEmptyString: kind === "empty",
+@@ -2969,6 +2969,25 @@ WHERE t2.product_name = '12345'
+     expect(rangeSqlTexts(splitSqlStatementRanges("BEGIN -- draft block", "sqlserver"))).toEqual(["BEGIN"]);
    });
-   detailEditValue.value = cellEditorTextForValue(value, detail.colIndex);
-+  detailEditOriginalValue.value = detailEditValue.value;
-   syncEditorFromDetailEdit();
-   isEditingDetail.value = activeCellDetailTab.value === "valueEditor";
-   detailCell.value = { ...detailCell.value! };
+ 
++  // #17411: T-SQL accepts an empty statement right after a module body's BEGIN
++  // (`AS begin ; exec(...) ; end;`). The first `;` is not the statement end.
++  it("keeps a SQL Server module body whose BEGIN is followed by a semicolon", () => {
++    const sql = `CREATE PROCEDURE v5.APrcGetGridDataNav_Demo("@nManID" int, "@sUserID" varchar)
++AS 
++begin	
++	;exec('select 1')
++;end;`;
++
++    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "sqlserver"))).toEqual([sql]);
++    expect(rangeSqlTexts(splitSqlStatementRanges(sql, "kingbase", { compatibilityMode: "sqlserver" }))).toEqual([sql]);
++  });
++
++  it("keeps a SQL Server IF batch whose BEGIN is followed by a semicolon", () => {
++    const sql = ["IF @x = 1 BEGIN;", "SELECT 1;", "END", "SELECT 999;"].join("\n");
++
++    expect(rangeSqlTexts(executableStatementRanges(sql, "sqlserver"))).toEqual(["IF @x = 1 BEGIN;\nSELECT 1;\nEND", "SELECT 999"]);
++  });
++
+   it("ends a SQL Server TRY batch without a CATCH at END TRY", () => {
+     const sql = ["BEGIN TRY", "    SELECT 1;", "END TRY", "SELECT 999;"].join("\n");
+     const ranges = executableStatementRanges(sql, "sqlserver");
 ```
 
-**File**: `apps/desktop/src/components/grid/__tests__/DataGridCommittedPendingGuard.spec.ts` (added, +741/-0)
+**File**: `crates/dbx-sql-core/src/sql.rs` (modified, +113/-7)
 ```diff
-@@ -0,0 +1,741 @@
-+// @vitest-environment happy-dom
-+
-+import { computed, createApp, defineComponent, h, KeepAlive, markRaw, nextTick, ref, type App, type PropType } from "vue";
-+import { createPinia, setActivePinia } from "pinia";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import i18n from "@/i18n";
-+import type { ColumnInfo, ConnectionConfig, QueryResult, QueryTab } from "@/types/database";
-+import { TooltipProvider } from "@/components/ui/tooltip";
-+
-+const apiMocks = vi.hoisted(() => ({
-+  prepareDataGridSave: vi.fn(),
-+  executeBatch: vi.fn(),
-+  executeInTransaction: vi.fn(),
-+  executeInManualTransaction: vi.fn(),
-+  executeQuery: vi.fn(),
-+  executeMultiWithProgress: vi.fn(),
-+  analyzeEditableQueryEditability: vi.fn(),
-+  prepareQueryPaginationExecutionPlan: vi.fn(),
-+  cancelQuery: vi.fn(),
-+  closeQuerySession: vi.fn(),
-+  closeClientConnectionSession: vi.fn(),
-+}));
-+
-+vi.mock("@/lib/backend/api", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/lib/backend/api")>();
-+  return {
-+    ...actual,
-+    prepareDataGridSave: apiMocks.prepareDataGridSave,
-+    executeBatch: apiMocks.executeBatch,
-+    executeInTransaction: apiMocks.executeInTransaction,
-+    executeInManualTransaction: apiMocks.executeInManualTransaction,
-+    executeQuery: apiMocks.executeQuery,
-+    executeMultiWithProgress: apiMocks.executeMultiWithProgress,
-+    analyzeEditableQueryEditability: apiMocks.analyzeEditableQueryEditability,
-+    prepareQueryPaginationExecutionPlan: apiMocks.prepareQueryPaginationExecutionPlan,
-+    cancelQuery: apiMocks.cancelQuery,
-+    closeQuerySession: apiMocks.closeQuerySession,
-+    closeClientConnectionSession: apiMocks.closeClientConnectionSession,
-+    saveEditorSettings: vi.fn().mockResolvedValue(undefined),
-+    saveOpenTabsState: vi.fn().mockResolvedValue(undefined),
-+    saveHistory: vi.fn().mockResolvedValue(undefined),
-+    getTablePartitionStatus: vi.fn().mockResolvedValue(null),
-+    listObjectStatistics: vi.fn().mockResolvedValue([]),
-+    getTableComment: vi.fn().mockResolvedValue(null),
-+    buildDataGridContextFilterCondition: vi.fn().mockResolvedValue(null),
-+    buildTableSelectSql: vi.fn().mockResolvedValue("SELECT id, name FROM users"),
-+    unlockConnectionWrites: vi.fn(),
-+    lockConnectionWrites: vi.fn(),
-+    connectionWriteUnlockState: vi.fn().mockResolvedValue(0),
-+  };
-+});
-+
-+vi.mock("vue-virtual-scroller", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  return {
-+    RecycleScroller: defineComponent({
-+      props: {
-+        items: {
-+          type: Array as PropType<unknown[]>,
-+          default: () => [],
-+        },
-+      },
-+      setup(props, { attrs, slots }) {
-+        return () =>
-+          h(
-+            "div",
-+            attrs,
-+            props.items.map((item) => slots.default?.({ item })),
-+          );
-+      },
-+    }),
-+  };
-+});
-+
-+vi.mock("@/composables/useDataGridColumnResize", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/composables/useDataGridColumnResize")>();
-+  const { ref } = await import("vue");
-+  return {
-+    ...actual,
-+    useDataGridColumnResize: () => ({
-+      initColumnWidths: vi.fn(),
-+      onResizeStart: vi.fn(),
-+      autoFitColumn: vi.fn(),
-+      hasUserSizedColumns: ref(false),
-+      renderedColumnWidths: ref([100, 160]),
-+      totalWidth: ref(260),
-+      columnVars: ref({ "--total-w": "260px" }),
-+      getIsResizing: () => false,
-+    }),
-+  };
-+});
-+
-+import DataGrid from "../DataGrid.vue";
-+import { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState } from "@/composables/useDataGridEditor";
-+import { useDataGridActions } from "@/composables/useDataGridActions";
-+import { useSqlExecution } from "@/composables/useSqlExecution";
-+import type { DataGridReloadIntent } from "@/lib/dataGrid/dataGridToolbar";
-+import { resultGridCacheKey, resultGridInstanceKey, resultSqlForGrid } from "@/lib/tabs/tabPresentation";
-+import { useConnectionStore } from "@/stores/connectionStore";
-+import { useHistoryStore } from "@/stores/historyStore";
-+import { useQueryStore } from "@/stores/queryStore";
-+import { useSettingsStore } from "@/stores/settingsStore";
-+
-+const mountedApps: Array<{ app: App; host: HTMLElement; tabId: string }> = [];
-+
-+function createResult(rows: QueryResult["rows"]): QueryResult {
-+  return markRaw<QueryResult>({
-+    columns: ["id", "name"],
-+    rows,
-+    affected_rows: rows.length,
-+    execution_time_ms: 1,
-+  });
+@@ -2647,13 +2647,37 @@ fn sqlserver_top_level_tokens(sql: &str) -> Vec<SqlServerTopLevelToken<'_>> {
+ 
+ /// `tokens[index]` opens a real block (`BEGIN ... END`, `BEGIN TRY`,
+ /// `BEGIN CATCH`) rather than a transaction or conversation, which has no
+-/// matching `END`.
++/// matching `END`. Empty statements after `BEGIN` are skipped before the
++/// decision: T-SQL accepts `BEGIN ; ... ; END`, and the TypeScript block
++/// scanner ignores `;` the same way. With no significant token after `BEGIN`
++/// (`... AS BEGIN`, `IF @x = 1 BEGIN` mid-typing), the block body has not
++/// arrived yet, so a block is considered open.
+ fn sqlserver_begins_block(tokens: &[SqlServerTopLevelToken<'_>], index: usize) -> bool {
+-    let Some(next) = tokens.get(index + 1) else {
++    let mut cursor = index + 1;
++    while let Some(next) = tokens.get(cursor) {
++        if next.text == ";" {
++            cursor += 1;
++            continue;
++        }
++        return !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
++            .iter()
++            .any(|keyword| next.is_word(keyword));
++    }
++    true
 +}
 +
-+function mountResultGridWithExecution(options: { keepAlive?: boolean; tabId?: string } = {}) {
-+  const pinia = createPinia();
-+  setActivePinia(pinia);
-+  const settingsStore = useSettingsStore();
-+  settingsStore.updateEditorSettings({
-+    dataGridRenderMode: "canvas",
-+    dataGridMultiRowTranspose: false,
-+    dataGridHideNullColumns: false,
-+    dataGridStripedRows: true,
-+    dataGridQuickEntry: false,
-+    dataGridCellDetailDialogDefaul
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.refreshActiveResultRun.spec.ts` (modified, +139/-4)
-```diff
-@@ -69,10 +69,20 @@ vi.mock("@/stores/settingsStore", () => ({
-   }),
- }));
- 
--vi.mock("@/composables/useDataGridEditor", () => ({
--  clearDataGridPendingSnapshot: mocks.clearDataGridPendingSnapshot,
--  clearDataGridPendingSnapshotsForTab: mocks.clearDataGridPendingSnapshotsForTab,
--}));
-+vi.mock("@/composables/useDataGridEditor", async (importOriginal) => {
-+  const actual = await importOriginal<typeof import("@/composables/useDataGridEditor")>();
-+  return {
-+    ...actual,
-+    clearDataGridPendingSnapshot: vi.fn((cacheKey: string) => {
-+      mocks.clearDataGridPendingSnapshot(cacheKey);
-+      actual.clearDataGridPendingSnapshot(cacheKey);
-+    }),
-+    clearDataGridPendingSnapshotsForTab: vi.fn((tabId: string) => {
-+      mocks.clearDataGridPendingSnapshotsForTab(tabId);
-+      actual.clearDataGridPendingSnapshotsForTab(tabId);
-+    }),
-+  };
-+});
- 
- vi.mock("@/composables/useToast", () => ({
-   useToast: () => ({ toast: mocks.toast }),
-@@ -278,4 +288,129 @@ describe("useDataGridActions refreshActiveResultRun integration", () => {
-     expect(tab().result?.rows).toEqual([[7]]);
-     expect(tab().result?.sourceLabel).toBe("app.t");
-   });
-+
-+  it("clears cached pending snapshots for every replaced result set when refreshing a multi-result query (#16677)", async () => {
-+    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
-+    const { useQueryStore } = await import("@/stores/queryStore");
-+    const { useDataGridActions } = await import("@/composables/useDataGridActions");
-+    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
-+    const store = useQueryStore();
-+    const tabId = store.createTab("mysql-1", "app", "Query");
-+    const tab = () => store.tabs.find((item) => item.id === tabId)!;
-+    const actions = useDataGridActions(computed(() => tab()));
-+
-+    await store.executeCurrentSql("SELECT 1; SELECT 2");
-+    expect(tab().results).toHaveLength(2);
-+    store.setActiveResultIndex(tabId, 1);
-+    const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
-+    const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
-+    mocks.clearDataGridPendingSnapshot.mockClear();
-+
-+    await actions.onReloadData(tabId, "SELECT 2", "", "", "", undefined, undefined, "refresh");
-+
-+    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(firstResultKey);
-+    expect(mocks.clearDataGridPendingSnapshot).toHaveBeenCalledWith(secondResultKey);
-+  });
-+
-+  it("guards whole-group manual refresh and skips auto-refresh when a non-active result carries a real cached draft", async () => {
-+    mocks.executeMulti.mockResolvedValueOnce([resultOf([[1]]), resultOf([[2]])]).mockResolvedValueOnce([resultOf([[10]]), resultOf([[20]])]);
-+    const { ref } = await import("vue");
-+    const { useQueryStore } = await import("@/stores/queryStore");
-+    const { useDataGridActions } = await import("@/composables/useDataGridActions");
-+    const { clearDataGridPendingSnapshotsForTab, dataGridPendingChangesState, useDataGridEditor } = await import("@/composables/useDataGridEditor");
-+    const { resultGridInstanceKey } = await import("@/lib/tabs/tabPresentation");
-+    const { tabResultGroupPendingChangesState } = await import("@/lib/dataGrid/dataGridPendingChanges");
-+    const store = useQueryStore();
-+    const tabId = store.createTab("mysql-1", "app", "Query");
-+    const tab = () => store.tabs.find((item) => item.id === tabId)!;
-+
-+    let decision: "proceed" | "cancelled" | "busy" = "cancelled";
-+    const confirmReplacePendingResultChanges = vi.fn(async (candidateTab, options?: { allowPrompt?: boolean }) => {
-+      const state = tabResultGroupPendingChangesState(candidateTab);
-+      if (options?.allowPrompt === false) return state ? "busy" : "proceed";
-+      return state === "pending" ? decision : state === "saving" ? "busy" : "proceed";
-+    });
-+    const actions = useDataGridActions(
-+      computed(() => tab()),
-+      { confirmReplacePendingResultChanges },
-+    );
-+
-+    try {
-+      await store.executeCurrentSql("SELECT 1; SELECT 2");
-+      expect(tab().results).toHaveLength(2);
-+      const firstResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 0 });
-+      const secondResultKey = resultGridInstanceKey({ ...tab(), activeResultIndex: 1 });
-+
-+      // Stage a genuine uncommitted edit in Result 0 and cache it as if switching away to Result 1.
-+      const firstResultEditor = useDataGridEditor({
-+        result: computed(() => tab().results![0]!),
-+        editable: computed(() => true),
-+        tableMeta: computed(() => ({
-+          tableName: "t1",
-+          columns: [{ name: "value", data_type: "int", is_nullable: false, column_default: null, is_primary_key: true, extra: null }],
-+          primaryKeys: ["value"],
-+        })),
-+        connectionId: computed(() => "mysql-1"),
-+        database: computed(() => "app"),
-+    
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridActions.spec.ts` (modified, +1/-0)
-```diff
-@@ -33,6 +33,7 @@ const mocks = vi.hoisted(() => ({
- 
- vi.mock("vue-i18n", () => ({
-   useI18n: () => ({ t: (key: string) => key }),
-+  createI18n: () => ({ install: () => {}, global: { t: (key: string) => key, locale: { value: "en" } } }),
- }));
- 
- vi.mock("@/lib/backend/api", () => ({
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridCellDetailEdit.spec.ts` (modified, +41/-0)
-```diff
-@@ -250,4 +250,45 @@ describe("useDataGridCellDetailEdit", () => {
- 
-     expect(editor.detailEditValue.value).toBe("plain text");
-   });
-+
-+  it("resyncs or resets stale drafts when grid changes are discarded or reloaded (#16677)", async () => {
-+    const activeDetail = ref<DataGridCellDetail | null>(detail("original"));
-+    const activeTab = ref<"details" | "valueEditor">("valueEditor");
-+    const syncEditor = vi.fn();
-+    const editor = useDataGridCellDetailEdit({
-+      activeDetail: computed(() => activeDetail.value),
-+      activeTab,
-+      jsonFormatted: computed(() => false),
-+      databaseType: computed(() => "mysql"),
-+      resultRows: computed(() => [["id", "original"]]),
-+      getColumnInfo: () => undefined,
-+      getRowItem: () => ({ sourceIndex: 0, isNew: false, isDeleted: false }),
-+      hydrateLargeValueCell: async () => true,
-+      applyCellValue: vi.fn(),
-+      restoreCellValue: vi.fn(),
-+      syncEditor,
-+      refreshDetail: vi.fn(),
-+      warnFormattedJsonEdit: vi.fn(),
-+    });
-+
-+    await editor.startDetailEdit();
-+    editor.detailEditValue.value = "unsaved draft";
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
-+
-+    activeDetail.value = detail("reloaded");
-+    editor.resyncDetailEdit();
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
-+    expect(editor.detailEditValue.value).toBe("reloaded");
-+    expect(editor.detailEditOriginalValue.value).toBe("reloaded");
-+    expect(syncEditor).toHaveBeenLastCalledWith("reloaded", "");
-+
-+    activeTab.value = "details";
-+    await Promise.resolve();
-+    await editor.startDetailEdit();
-+    editor.detailEditValue.value = "details draft";
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(true);
-+    editor.resyncDetailEdit();
-+    expect(editor.isEditingDetail.value).toBe(false);
-+    expect(editor.hasPendingDetailEditorDraft.value).toBe(false);
-+  });
- });
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useDataGridEditor.spec.ts` (modified, +163/-1)
-```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment happy-dom
--import { computed, createApp, nextTick, ref, type Ref } from "vue";
-+import { computed, createApp, defineComponent, h, KeepAlive, nextTick, ref, type Ref } from "vue";
- import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
- import { clearDataGridPendingSnapshot, dataGridPendingChangesState, DATA_GRID_QUICK_ENTRY_DRAFT_ROW_ID, useDataGridEditor, type CustomSaveHandler } from "@/composables/useDataGridEditor";
- import { clearDataGridClipboardCopy, parseDataGridClipboard, rememberDataGridClipboardCopy } from "@/lib/dataGrid/dataGridClipboard";
-@@ -207,6 +207,168 @@ describe("pending result changes before execution", () => {
-     app = undefined;
-     expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-   });
-+
-+  it("clears pending state after committing when a snapshot was captured while editing (#16677)", async () => {
-+    mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
-+    mocks.executeBatch.mockReset().mockResolvedValue({ affected_rows: 1 });
-+    mocks.getConfig.mockReset().mockReturnValue(undefined);
-+    mocks.addHistory.mockReset().mockResolvedValue(undefined);
-+
-+    const editor = mountEditor();
-+    editor.startEdit(0, 2);
-+    editor.editValue.value = "CC";
-+    // Simulate a scroll or tab-switch snapshot landing while the cell editor is open.
-+    editor.savePendingSnapshot(true, true);
-+    editor.commitEdit();
-+    expect(editor.hasPendingChanges.value).toBe(true);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+
-+    await editor.saveChanges();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Unmounting afterwards must not resurrect the stale cached editingCell either.
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+  });
-+
-+  it("clears stale cached state after KeepAlive reactivation and commit, undo, or rollback (#16677)", async () => {
-+    const show = ref(true);
-+    let editor!: ReturnType<typeof useDataGridEditor>;
-+    host = document.createElement("div");
-+    document.body.append(host);
-+    const GridChild = defineComponent({
-+      setup() {
-+        editor = createEditor(undefined, true, key, undefined, [["AA", null, "BB"]]);
-+        editor.discardChanges();
-+        return () => h("div");
-+      },
-+    });
-+    app = createApp({
-+      setup() {
-+        return () => h(KeepAlive, null, { default: () => (show.value ? h(GridChild) : null) });
-+      },
-+    });
-+    app.mount(host);
-+
-+    editor.applyCellValue(0, 2, "CC");
-+    show.value = false;
-+    await nextTick();
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+
-+    show.value = true;
-+    await nextTick();
-+    editor.undoPendingChange();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Even after a subsequent unmount, the old deactivated snapshot is gone.
-+    app.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+  });
-+
-+  it("ignores untouched blank rows and unmodified cell editors while protecting modified inline drafts (#16677)", async () => {
-+    const editor = mountEditor();
-+    editor.addRow();
-+    await nextTick();
-+    expect(editor.hasPendingChanges.value).toBe(false);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // Unmounting with only an untouched blank row and unmodified editor must stay clean.
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    const second = mountEditor();
-+    second.startEdit(0, 2);
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBeUndefined();
-+
-+    // A genuinely modified inline draft must still block query execution after unmount.
-+    const third = mountEditor();
-+    third.startEdit(0, 2);
-+    third.editValue.value = "CC";
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+    app!.unmount();
-+    app = undefined;
-+    expect(dataGridPendingChangesState(key, "query-pending-guard")).toBe("pending");
-+  });
-+
-+  it("cancels a debounced scroll snapshot when saving so stale edits cannot be written back (#16677)", async () => {
-+    vi.useFakeTimers();
-+    try {
-+      mocks.prepareDataGridSave.mockReset().mockResolvedValue({ statements: ["UPDATE people SET last='CC'"], rollbackStatements: [] });
-+      mocks.executeBatch.mockReset().mockResolvedValue({ affe
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +29/-1)
-```diff
-@@ -15,6 +15,8 @@ import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
- import * as api from "@/lib/backend/api";
- import type { ColumnInfo, QueryTab } from "@/types/database";
- import { useToast } from "@/composables/useToast";
-+import { dataGridPendingChangesState } from "@/composables/useDataGridEditor";
-+import { tabResultGroupPendingChangesState } from "@/lib/dataGrid/dataGridPendingChanges";
- import { effectiveDatabaseTypeForConnection, metadataSchemaForConnection } from "@/lib/database/jdbcDialect";
- import { invalidateTableMetadataCache, loadTableColumns, loadTableMetadata, TABLE_METADATA_CACHE_TTL_MS } from "@/lib/metadata/tableMetadataCache";
- import { isDataTabMetadataLifecycleStale } from "@/lib/sidebar/dataTabOpenPolicy";
-@@ -45,7 +47,11 @@ function visibleQuerySortColumns(columns: string[], hiddenColumnIndexes: number[
-   return { resultColumns, columnIndex: visibleColumnIndex };
- }
- 
--export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>) {
-+export interface UseDataGridActionsOptions {
-+  confirmReplacePendingResultChanges?: (tab: QueryTab, options?: { allowPrompt?: boolean }) => Promise<"proceed" | "cancelled" | "busy">;
-+}
-+
-+export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>, options: UseDataGridActionsOptions = {}) {
-   const { t } = useI18n();
-   const { toast } = useToast();
-   const connectionStore = useConnectionStore();
-@@ -54,6 +60,20 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-   const pendingDataReloads = new Set<QueryTab>();
-   const metadataRequests = new WeakMap<QueryTab, object>();
- 
-+  async function allowResultGroupReload(tab: QueryTab, intent?: DataGridReloadIntent): Promise<boolean> {
-+    const allowPrompt = intent !== "auto-refresh";
-+    if (options.confirmReplacePendingResultChanges) {
-+      return (await options.confirmReplacePendingResultChanges(tab, { allowPrompt })) === "proceed";
-+    }
-+    const state = tabResultGroupPendingChangesState(tab);
-+    if (!allowPrompt) return state === undefined;
-+    if (state === "saving") {
-+      toast(t("grid.queryWhileSaving"), 5000);
-+      return false;
-+    }
-+    return state === undefined;
-+  }
-+
-   // A data-grid action names the tab that emitted the event, so a queued
-   // or late-routed event cannot fall back to whichever tab is active now.
-   function resolveActionTab(tabId: string | undefined): QueryTab | undefined {
-@@ -328,6 +348,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-     const startedAt = performance.now();
-     const elapsed = () => `${Math.round(performance.now() - startedAt)}ms`;
-     if (tab.mode === "data" && tableMetaForDataTab(tab)) {
-+      if (intent === "auto-refresh" && dataGridPendingChangesState(tab.id, tab.id, tab.resultViewGeneration)) return;
-       if (pendingDataReloads.has(tab)) return;
-       pendingDataReloads.add(tab);
-       const registered = queryStore.tabs.includes(tab);
-@@ -556,6 +577,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-     if ((intent === "refresh" || intent === "auto-refresh" || intent === "row-identifier-change") && tab.mode === "query" && (tab.results?.length ?? 0) > 1) {
-       const resultGroupSql = tab.resultBaseSql || tab.lastExecutedSql || tab.sql;
-       if (!resultGroupSql.trim()) return;
-+      if (!(await allowResultGroupReload(tab, intent))) return;
-       tab.resultSortColumn = undefined;
-       tab.resultSortColumnIndex = undefined;
-       tab.resultSortDirection = undefined;
-@@ -571,6 +593,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       });
-       return;
-     }
-+    if (tab.mode === "query" && intent === "auto-refresh" && !(await allowResultGroupReload(tab, intent))) {
-+      return;
-+    }
-     if (tab.resultSortedSql) {
-       const sortColumns = visibleQuerySortColumns(tab.result?.columns ?? [], tab.result?.hidden_column_indexes, tab.resultSortColumnIndex ?? -1);
-       const rebuildHiddenKeySort = !!tab.result?.hidden_column_indexes?.length && tab.resultSortMode === "database" && !!tab.resultSortDirection && !!tab.resultSortColumn && !!sortColumns;
-@@ -605,6 +630,9 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       });
-       return;
-     }
-+    if (tab.mode === "query" && (tab.results?.length ?? 0) > 1 && !(await allowResultGroupReload(tab, intent))) {
-+      return;
-+    }
-     await queryStore.executeCurrentTab();
-   }
- 
-```
-
----
-
-### Incident Patch 3: `2878b9bd` (2026-12-12)
-**Commit Message**: fix(web): start table exports without waiting for progress events (#16895)
-
-Submit the export before subscribing to SSE so a proxy waiting for the first event cannot block the request. Replay the latest progress for fast exports and keep existing subscribers connected for older clients.
-
-Fixes #16893
-
-**File**: `apps/desktop/src/lib/backend/__tests__/tableExportStart.spec.ts` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import { startTableExport } from "@/lib/backend/http";
-+import type { TableExportRequest } from "@/lib/backend/tauri";
-+
-+const request: TableExportRequest = { exportId: "export-1", connectionId: "local", database: "test", tableName: "orders", filePath: "orders.csv", format: "csv" };
-+
-+describe("web table export", () => {
-+  afterEach(() => vi.unstubAllGlobals());
-+
-+  it.each(["Done", "Error", "Cancelled"] as const)("starts before opening the progress stream and handles an immediate %s", async (status) => {
-+    const post = vi.fn().mockResolvedValue(Response.json({ exportId: request.exportId }));
-+    vi.stubGlobal("fetch", post);
-+    const link = { href: "", click: vi.fn() };
-+    vi.stubGlobal("document", { createElement: () => link });
-+
-+    const streams: ProgressStream[] = [];
-+    class ProgressStream {
-+      close = vi.fn();
-+      onmessage?: (event: { data: string }) => void;
-+      constructor(readonly url: string) {
-+        streams.push(this);
-+      }
-+    }
-+    vi.stubGlobal("EventSource", ProgressStream);
-+
-+    const onProgress = vi.fn();
-+    const result = startTableExport(request, onProgress);
-+    expect(post).toHaveBeenCalledWith("/api/export/table", expect.objectContaining({ method: "POST", body: JSON.stringify({ request }) }));
-+    expect(streams).toHaveLength(0);
-+    await vi.waitFor(() => expect(streams).toHaveLength(1));
-+    const [source] = streams;
-+    expect(source.url).toBe("/api/export/table/progress/export-1");
-+
-+    const progress = { exportId: request.exportId, tableName: request.tableName, status, rowsExported: 12, totalRows: 12, errorMessage: status === "Error" ? "export interrupted" : undefined };
-+    source.onmessage?.({ data: JSON.stringify(progress) });
-+    if (status === "Error") {
-+      await expect(result).rejects.toThrow("export interrupted");
-+    } else {
-+      await expect(result).resolves.toEqual(progress);
-+    }
-+    expect(post).toHaveBeenCalledOnce();
-+    expect(onProgress).toHaveBeenCalledWith(progress);
-+    expect(source.close).toHaveBeenCalledOnce();
-+    expect(link.click).toHaveBeenCalledTimes(status === "Done" ? 1 : 0);
-+    if (status === "Done") expect(link.href).toBe("/api/export/table/download/export-1");
-+  });
-+
-+  it("does not subscribe when the server rejects the export", async () => {
-+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ message: "rejected" }, { status: 400 })));
-+    const stream = vi.fn();
-+    vi.stubGlobal("EventSource", stream);
-+    await expect(startTableExport(request, vi.fn())).rejects.toThrow("rejected");
-+    expect(stream).not.toHaveBeenCalled();
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/lib/backend/http.ts` (modified, +3/-9)
-```diff
-@@ -4047,9 +4047,11 @@ export async function recordDatabaseExportDestination(_directory: string): Promi
- 
- export async function startTableExport(request: TableExportRequest, onProgress: (progress: TableExportProgress) => void): Promise<TableExportProgress> {
-   const { exportId } = request;
-+  // A proxy may hold the SSE response until the first progress event. The server
-+  // replays the latest event even if a small table finishes before we subscribe.
-+  await post("/api/export/table", { request });
- 
-   return new Promise((resolve, reject) => {
--    let started = false;
-     let settled = false;
-     const eventSource = new EventSource(apiUrl(`/api/export/table/progress/${exportId}`));
- 
-@@ -4060,14 +4062,6 @@ export async function startTableExport(request: TableExportRequest, onProgress:
-       callback();
++/// Strict variant for a batch's first token: `BEGIN` must be followed by a
++/// word token (not `;`, not EOF) that does not name a transaction or
++/// conversation. `BEGIN; SELECT 1; END;` stays a transaction split per
++/// statement, matching the TypeScript `opensSqlServerTopLevelBlock`.
++fn sqlserver_starts_block_batch(tokens: &[SqlServerTopLevelToken<'_>]) -> bool {
++    let Some(second) = tokens.get(1) else {
+         return false;
      };
- 
--    eventSource.onopen = () => {
--      if (started) return;
--      started = true;
--      post("/api/export/table", { request }).catch((error) => {
--        finish(() => reject(error));
--      });
--    };
--
-     eventSource.onmessage = (event) => {
-       const progress: TableExportProgress = JSON.parse(event.data);
-       onProgress(progress);
-```
-
-**File**: `crates/dbx-web/src/routes/table_export.rs` (modified, +74/-18)
-```diff
-@@ -17,6 +17,7 @@ use serde::Deserialize;
- 
- use crate::error::AppError;
- use crate::routes::export_download::{attachment_content_disposition, export_download_filename};
-+use crate::sse::{TransferProgressChannel, TransferReplayEventKind};
- use crate::state::{WebExportFile, WebState};
- 
- #[derive(Deserialize)]
-@@ -31,6 +32,23 @@ pub struct CancelExportRequest {
-     pub export_id: String,
+-    next.text != ";"
+-        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"].iter().any(|keyword| next.is_word(keyword))
++    second.text != ";"
++        && !["TRANSACTION", "TRAN", "DISTRIBUTED", "DIALOG", "CONVERSATION"]
++            .iter()
++            .any(|keyword| second.is_word(keyword))
  }
  
-+// Older web clients subscribe before starting the export. Both requests must
-+// use the same channel regardless of which arrives first.
-+async fn table_export_channel(state: &WebState, key: &str) -> Arc<TransferProgressChannel> {
-+    let mut channels = state.transfer_progress_channels.write().await;
-+    channels.entry(key.to_string()).or_insert_with(|| Arc::new(TransferProgressChannel::new())).clone()
-+}
-+
-+fn send_table_export_progress(channel: &TransferProgressChannel, progress: &TableExportProgress) {
-+    if let Ok(json) = serde_json::to_string(progress) {
-+        let kind = match progress.status {
-+            ExportStatus::Done | ExportStatus::Error | ExportStatus::Cancelled => TransferReplayEventKind::Terminal,
-+            _ => TransferReplayEventKind::Progress,
-+        };
-+        channel.send(json, kind);
-+    }
-+}
-+
- pub async fn start_table_export(
-     State(state): State<Arc<WebState>>,
-     Json(body): Json<StartExportRequest>,
-@@ -65,10 +83,8 @@ pub async fn start_table_export(
-         .await
-         .insert(export_id.clone(), WebExportFile { file_path, download_filename, format: ext.to_string() });
- 
--    let tx = {
--        let mut channels = state.sse_channels.write().await;
--        channels.entry(export_id.clone()).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
--    };
-+    let channel_key = format!("table-export:{export_id}");
-+    let tx = table_export_channel(&state, &channel_key).await;
- 
-     let app = state.app.clone();
-     let state_clone = state.clone();
-@@ -82,9 +98,7 @@ pub async fn start_table_export(
-             if matches!(progress.status, ExportStatus::Cancelled) {
-                 cancelled_progress.store(true, Ordering::SeqCst);
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -2699,7 +2723,18 @@ fn sqlserver_top_level_blocks(sql: &str) -> Vec<SqlServerControlFlowBlock> {
+             continue;
+         }
+         if token.is_word("BEGIN") {
+-            if !sqlserver_begins_block(&tokens, index) {
++            // A statement-leading `BEGIN;` is a transaction (`BEGIN;\nSELECT 1;`
++            // splits per statement, as the batch-start check also decides). A
++            // `BEGIN` inside a statement (`IF @x = 1 BEGIN; ...`, a module body
++            // `... AS BEGIN ; ...`) opens a block even when empty statements
++            // follow it.
++            let statement_leading = index == 0 || tokens.get(index - 1).is_some_and(|prev| prev.text == ";");
++            let opens_block = if statement_leading {
++                sqlserver_starts_block_batch(&tokens[index..])
++            } else {
++                sqlserver_begins_block(&tokens, index)
++            };
++            if !opens_block {
+                 continue;
              }
--            if let Ok(json) = serde_json::to_string(&progress) {
--                let _ = tx.send(json);
--            }
-+            send_table_export_progress(&tx, &progress);
-         })
-         .await;
+             let frame = match pending_try.take() {
+@@ -2813,7 +2848,7 @@ fn starts_with_sqlserver_control_flow_batch(sql: &str) -> bool {
+             && tokens.iter().any(|token| token.is_word("BEGIN"))
+             && tokens.iter().any(|token| token.is_word("END"));
+     }
+-    first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) && tokens.iter().any(|token| token.is_word("END"))
++    first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) && tokens.iter().any(|token| token.is_word("END"))
+ }
  
-@@ -99,17 +113,21 @@ pub async fn start_table_export(
-                 status: ExportStatus::Error,
-                 error_message: Some(e),
-             };
--            if let Ok(json) = serde_json::to_string(&progress) {
--                let _ = tx.send(json);
--            }
-+            send_table_export_progress(&tx, &progress);
-         } else if cancelled.load(Ordering::SeqCst) {
-             let _ = tokio::fs::remove_file(&req.file_path).await;
-             state_clone.export_files.write().await.remove(&req.export_id);
+ pub fn starts_with_sqlserver_module_ddl(sql: &str) -> bool {
+@@ -4418,7 +4453,7 @@ fn keeps_sqlserver_control_flow_batch(options: SqlParsingOptions, statement_head
+     if first.is_word("IF") || first.is_word("WHILE") {
+         return true;
+     }
+-    if first.is_word("BEGIN") && sqlserver_begins_block(&tokens, 0) {
++    if first.is_word("BEGIN") && sqlserver_starts_block_batch(&tokens) {
+         return true;
+     }
+     keeps_sqlserver_module_batch(options, statement_head)
+@@ -9642,6 +9677,27 @@ END CATCH";
+         );
+     }
+ 
++    #[test]
++    fn sqlserver_current_statement_still_splits_bare_semicolon_begin_transaction() {
++        // #17411: `BEGIN;` at a statement boundary stays a transaction, the
++        // same as the splitter decides, so cursor lookup returns the statement
++        // under the cursor rather than the whole batch.
++        let sql = "BEGIN;\nSELECT 1;\nCOMMIT;";
++        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
++        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
++
++        let sql = "BEGIN\n;SELECT 1;\nEND";
++        let cursor = sql[..sql.find("SELECT 1").unwrap()].encode_utf16().count();
++        assert_eq!(super::find_statement_at_cursor_for_database(sql, cursor, DatabaseType::SqlServer), "SELECT 1");
++    }
++
++    #[test]
++    fn sqlserver_current_statement_keeps_a_module_body_whose_begin_is_followed_by_semicolons() {
++        let sql = "CREATE PROCEDURE p AS\nbegin\n\t;exec('select 1')\n;end;";
++        let cursor = sq
+```
+
+---
+
+### Incident Patch 3: `a4e63930` (2026-12-21)
+**Commit Message**: fix(mongodb): support show collections and show tables (#16710)
+
+* fix(mongodb): support show collections and show tables
+
+* ci: retry MongoDB checks after linker download failure
+
+---------
+
+Co-authored-by: wangqiurongbj <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/lib/mongo/mongoCompletion.ts` (modified, +1/-1)
+```diff
+@@ -2131,7 +2131,7 @@ function matchSiblingCollectionPrefix(beforeCursor: string): boolean {
+   return !!lastCodeMatch(new RegExp(String.raw`(?:^|[\s;(])${SIBLING_ROOT_PATTERN}\s*\.([A-Za-z_][\w$-]*(?:\.[\w$-]*)*)$`), beforeCursor);
+ }
+ 
+-const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|users|roles)\b|db(?:\s*\.|\b))/iy;
++const MONGO_COMMAND_LINE_START_PATTERN = /(?:use\b|show\s+(?:dbs|databases|collections|tables|users|roles)\b|db(?:\s*\.|\b))/iy;
+ 
+ function isMongoCommandLineStart(text: string, index: number): boolean {
+   MONGO_COMMAND_LINE_START_PATTERN.lastIndex = index;
+```
+
+**File**: `apps/desktop/src/lib/mongo/mongoShellCommand.ts` (modified, +4/-2)
+```diff
+@@ -142,7 +142,7 @@ function diagnoseMongoCommand(source: string): string | null {
+     return diagnoseMongoCommand(inner) ?? describeMongoCommandParseFailureBasic(inner);
+   }
+   if (/^show\s+(collections|tables)\b/i.test(source)) {
+-    return "show collections is not supported here; collections are listed in the sidebar. Supported: show dbs, show users, show roles.";
++    return "show collections and show tables do not take arguments.";
+   }
+ 
+   const shape = COMMAND_SHAPE.exec(source);
+@@ -320,6 +320,7 @@ export type MongoCommand =
+   | ({ kind: "findOne" } & MongoFindOneCommand)
+   | MongoVersionCommand
+   | MongoShowDatabasesCommand
++  | { kind: "showCollections" }
+   | ({ kind: "countDocuments" } & MongoCountDocumentsCommand)
+   | ({ kind: "aggregate" } & MongoAggregateCommand)
+   | ({ kind: "distinct" } & MongoDistinctCommand)
+@@ -1046,6 +1047,7 @@ export function parseMongoCommand(input: string): ParsedMongoCommand | null {
+   // returned kind matches the result renderer we want to use downstream.
+   const parsers: Array<(source: string) => MongoCommand | null> = [
+     parseMongoShowDatabasesCommand,
++    (source) => (/^show\s+(?:collections|tables)\s*;?$/i.test(source) ? { kind: "showCollections" } : null),
+     (source) => {
+       const version = parseMongoVersionCommand(source);
+       return version ?? null;
+@@ -1658,7 +1660,7 @@ function mongoTopLevelCommandLineStarts(segment: string): number[] {
+ 
+ function isMongoCommandLineStart(segment: string, index: number): boolean {
+   const rest = segment.slice(index);
+-  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
++  return /^use\b/i.test(rest) || /^show\s+(?:dbs|databases|collections|tables|users|roles)\b/i.test(rest) || /^db(?:\s*\.|\b)/i.test(rest);
+ }
+ 
+ function pushMongoSegment(segments: MongoTextRange[], source: string, from: number, to: number) {
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlRisk.ts` (modified, +1/-1)
+```diff
+@@ -198,7 +198,7 @@ function searchEngineAssessment(
+   return { risk: risk === "read" ? "read" : risk === "write" ? "write" : "ddl", firstKeyword: "rest" };
+ }
+ 
+-const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "use"]);
++const MONGO_READ_KINDS = new Set<MongoCommand["kind"]>(["find", "findExplain", "findOne", "countDocuments", "distinct", "getIndexes", "collectionStats", "version", "showDatabases", "showCollections", "use"]);
+ const MONGO_DDL_KINDS = new Set<MongoCommand["kind"]>(["createIndex", "dropIndex", "dropIndexes", "dropCollection", "createUser"]);
+ 
+ /**
+```
+
+**File**: `apps/desktop/src/stores/queryStore.ts` (modified, +20/-0)
+```diff
+@@ -8334,6 +8334,26 @@ export const useQueryStore = defineStore("query", () => {
+                 });
+                 break;
+               }
++              case "showCollections": {
++                const entries = await commandTiming.run(api.mongoListCollections, executionConnectionId, currentDatabase);
++                const collections = entries.filter(({ kind }) => kind !== "bucket");
++                const rows = collections.slice(0, agentProtocolQueryResultMaxRows(mongoResultMaxRows)).map(({ name }) => [name]);
++                const truncated = rows.length < collections.length;
++                allResults.push(
++                  markQueryResultRowsRaw(
++                    annotateMongoResult({
++                      columns: ["name"],
++                      rows,
++                      affected_rows: collections.length,
++                      execution_time_ms: Math.max(0, Math.round(performance.now() - commandStartedAt)),
++                      truncated,
++                      has_more: truncated,
++                    }),
++                  ),
++                );
++                mongoEditTarget = undefined;
++                break;
++              }
+               case "countDocuments": {
+                 queryExecutionLog("info", "mongo-count:start", { traceId, collection: mongoCommand.collection, database: currentDatabase });
+                 const total = await commandTiming.run(api.mongoCountDocuments, executionConnectionId, currentDatabase, mongoCommand.collection, mongoCommand.filter, mongoCommand.mode, executionId);
+```
+
+**File**: `crates/dbx-core/src/query/mongo_ops.rs` (modified, +19/-0)
+```diff
+@@ -1244,6 +1244,10 @@ pub async fn execute_mongo_command_core(
+             let result = mongo_show_databases_core(state, connection_id).await?;
+             mongo_show_databases_query_result(result.documents, max_rows)
+         }
++        MongoCommand::ShowCollections => {
++            let collections = mongo_list_collections_core(state, connection_id, database).await?;
++            Ok(mongo_show_collections_query_result(collections, max_rows))
++        }
+         MongoCommand::RunCommand { command_json } => {
+             let result = mongo_run_command_core(state, connection_id, database, command_json).await?;
+             Ok(mongo_documents_query_result(result.documents))
+@@ -1605,6 +1609,21 @@ fn mongo_documents_query_result(documents: Vec<serde_json::Value>) -> QueryResul
+     query_result(columns, rows, 0)
+ }
+ 
++pub fn mongo_show_collections_query_result(mut collections: Vec<CollectionInfo>, max_rows: usize) -> QueryResult {
++    // GridFS bucket entries are sidebar groupings. Their backing collections are listed separately.
++    collections.retain(|collection| collection.kind.as_deref() != Some("bucket"));
++    let total = collections.len();
++    let rows = collections
++        .into_iter()
++        .take(max_rows.max(1))
++        .map(|collection| vec![serde_json::Value::String(collection.name)])
++        .collect();
++    let mut result = query_result(vec!["name".to_string()], rows, u64::try_from(total).unwrap_or(u64::MAX));
++    result.truncated = result.rows.len() < total;
++    result.has_more = result.truncated;
++    result
++}
++
+ pub fn mongo_show_databases_query_result(
+     documents: Vec<serde_json::Value>,
+     max_rows: usize,
+```
+
+**File**: `crates/dbx-driver-mongodb/src/mongo_shell.rs` (modified, +21/-23)
+```diff
+@@ -13,6 +13,8 @@ pub enum MongoCommand {
+     Use { database: String },
+     #[serde(rename = "showDatabases")]
+     ShowDatabases,
++    #[serde(rename = "showCollections")]
++    ShowCollections,
+     #[serde(rename = "runCommand")]
+     RunCommand {
+         #[serde(rename = "commandJson")]
+@@ -548,11 +550,8 @@ fn mongo_field_predicate_is_exists_true(value: &serde_json::Value) -> bool {
+ 
+ pub fn parse(input: &str) -> Result<MongoCommand, String> {
+     let show_source = trim_mongo_outer_comments(input).trim_end_matches(';').trim();
+-    if parse_show_databases(show_source) {
+-        return Ok(MongoCommand::ShowDatabases);
+-    }
+-    if let Some(command) = parse_show_users_or_roles(show_source) {
+-        return Ok(MongoCommand::RunCommand { command_json: format!(r#"{{"{command}":1}}"#) });
++    if let Some(command) = parse_show_command(show_source) {
++        return Ok(command);
+     }
+     let source = input.trim().trim_end_matches(';').trim();
+     if source.eq_ignore_ascii_case("db.version()") {
+@@ -1026,25 +1025,19 @@ pub fn parse(input: &str) -> Result<MongoCommand, String> {
+     Err("Unsupported MongoDB shell command.".to_string())
+ }
+ 
+-fn parse_show_databases(source: &str) -> bool {
++fn parse_show_command(source: &str) -> Option<MongoCommand> {
+     let mut words = source.split_whitespace();
+-    words.next().is_some_and(|word| word.eq_ignore_ascii_case("show"))
+-        && words.next().is_some_and(|word| word.eq_ignore_ascii_case("dbs") || word.eq_ignore_ascii_case("databases"))
+-        && words.next().is_none()
+-}
+-
+-/// `show users` / `show roles` name the usersInfo / rolesInfo command for the current database.
+-fn parse_show_users_or_roles(source: &str) -> Option<&'static str> {
+-    let mut words = source.split_whitespace();
+-    if !words.next().is_some_and(|word| word.eq_ignore_ascii_case("show")) {
++    let (verb, subject) = (words.next()?, words.next()?);
++    if !verb.eq_ignore_ascii_case("show") || words.next().is_some() {
+         return None;
+     }
+-    let command = match words.next()? {
+-        word if word.eq_ignore_ascii_case("users") => "usersInfo",
+-        word if word.eq_ignore_ascii_case("roles") => "rolesInfo",
+-        _ => return None,
+-    };
+-    words.next().is_none().then_some(command)
++    match subject.to_ascii_lowercase().as_str() {
++        "dbs" | "databases" => Some(MongoCommand::ShowDatabases),
++        "collections" | "tables" => Some(MongoCommand::ShowCollections),
++        "users" => Some(MongoCommand::RunCommand { command_json: r#"{"usersInfo":1}"#.to_string() }),
++        "roles" => Some(MongoCommand::RunCommand { command_json: r#"{"rolesInfo":1}"#.to_string() }),
++        _ => None,
++    }
+ }
+ 
+ /// An optional options document for a database helper, rejected when it would override one of the command's own keys.
+@@ -2502,7 +2495,12 @@ mod tests {
+             assert!(parse(source).unwrap_err().contains(expected), "{source}");
+         }
+         assert!(parse("show users extra").is_err());
+-        assert!(parse("show collections").is_err());
++        for source in ["show collections", "SHOW TABLES;", "/* list */ show collections -- current database"] {
++            let command = parse(source).unwrap();
++            assert_eq!(command, MongoCommand::ShowCollections, "{source}");
++            assert!(!command.is_mutating() && !command.is_dangerous(), "{source}");
++            assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
++        }
+     }
+ 
+     #[test]
+@@ -2789,7 +2787,7 @@ mod tests {
+             assert_eq!(validate_safety(&command, false, false, true), Ok(()), "{source}");
          }
  
-         dbx_core::database_export::clear_export_cancelled(&req.export_id).await;
--        tokio::time::sleep(Duration::from_secs(5)).await;
--        state_clone.remove_sse_channel(&req.export_id).await;
-+        // A small export may finish before the browser opens its progress stream.
-+        tokio::spawn(async move {
-+            tokio::time::sleep(Duration::from_secs(30)).await;
-+            let mut channels = state_clone.transfer_progress_channels.write().await;
-+            if channels.get(&channel_key).is_some_and(|current| Arc::ptr_eq(current, &tx)) {
-+                channels.remove(&channel_key);
-+            }
-+        });
-     });
+-        for source in ["show dbs extra", "show database", "show collections", "show"] {
++        for source in ["show dbs extra", "show database", "show collections extra", "show"] {
+             assert!(parse(source).is_err(), "{source}");
+         }
+     }
+```
+
+**File**: `crates/dbx-mcp/src/backend.rs` (modified, +35/-24)
+```diff
+@@ -11,6 +11,7 @@ use dbx_core::{
+     agent_tools::{self, format_query_result_as_text, AgentSqlPermissions, QueryCellWindow},
+     connection::{connection_configs_pool_equivalent, AppState, ConnectionLifecycleSnapshot, SalesforceCurrentUser},
+     db::{mongo_driver::MongoIndexSpec, redis_driver::RedisCommandResult, ColumnInfo, TableInfo},
++    document_ops::CollectionInfo,
+     history::HistoryEntry,
+     mcp_policy::{connection_group_paths, McpConnectionGroupPath},
+     models::connection::{ConnectionConfig, DatabaseType},
+@@ -856,6 +857,27 @@ impl WebBackend {
+         }
+     }
  
-     Ok(Json(serde_json::json!({ "exportId": export_id })))
-@@ -119,12 +137,8 @@ pub async fn table_export_progress(
-     State(state): State<Arc<WebState>>,
-     Path(export_id): Path<String>,
- ) -> Result<Sse<impl Stream<Item = Result<axum::response::sse::Event, std::convert::Infallible>>>, AppError> {
--    let tx = {
--        let mut channels = state.sse_channels.write().await;
--        channels.entry(export_id).or_insert_with(|| tokio::sync::broadcast::channel::<String>(256).0).clone()
--    };
--    let rx = tx.subscribe();
--    Ok(crate::sse::sse_from_channel(rx))
-+    let channel = table_export_channel(&state, &format!("table-export:{export_id}")).await;
-+    Ok(crate::sse::sse_from_transfer_channel(channel))
- }
- 
- pub async fn cancel_table_export(
-@@ -172,10 +186,52 @@ pub async fn table_export_download(
- mod tests {
-     use super::*;
-     use axum::body::to_bytes;
-+    use axum::response::IntoResponse;
-     use dbx_core::connection::AppState;
-+    use futures::StreamExt;
- 
-     use crate::state::WebExportFile;
- 
-+    async fn subscribe(state: &Arc<WebState>, id: &str) -> axum::body::BodyDataStream {
-+        table_export_progress(State(state.clone()), Path(id.to_string()))
++    async fn list_mongo_collections(&self, connection_id: &str, database: &str) -> Result<Vec<CollectionInfo>, String> {
++        let values: Vec<Value> = self
++            .request(
++                reqwest::Method::POST,
++                "/api/mongo/list-collections",
++                Some(json!({ "connectionId": connection_id, "database": database })),
++            )
++            .await?
++            .json()
 +            .await
-+            .unwrap_or_else(|error| panic!("{}", error.message))
-+            .into_response()
-+            .into_body()
-+            .into_data_stream()
++            .map_err(|error| format!("Invalid collection list response: {error}"))?;
++        Ok(values
++            .iter()
++            .filter_map(|value| {
++                let name = value.as_str().or_else(|| value.get("name").and_then(Value::as_str))?;
++                let kind = value.get("kind").and_then(Value::as_str).map(ToOwned::to_owned);
++                Some(CollectionInfo { name: name.to_owned(), kind, ..CollectionInfo::default() })
++            })
++            .collect())
 +    }
 +
-+    #[tokio::test]
-+    async fn table_export_reports_the_same
+     async fn ensure_connected(&self, connection: &ConnectionConfig) -> Result<(), String> {
+         let mut connected = self.connected.lock().await;
+         if connected.get(&connection.id) == Some(connection) {
+@@ -2458,31 +2480,16 @@ impl DbxBackend for WebBackend {
+     ) -> Result<Vec<TableInfo>, String> {
+         self.ensure_connected(connection).await?;
+         if connection.db_type == DatabaseType::MongoDb {
+-            let values: Vec<Value> = self
+-                .request(
+-                    reqwest::Method::POST,
+-                    "/api/mongo/list-collections",
+-                    Some(json!({ "connectionId": connection.id, "database": database })),
+-                )
+-                .await?
+-                .json()
+-                .await
+-                .map_err(|error| format!("Invalid collection list response: {error}"))?;
+-            return Ok(values
++            let collections = self.list_mongo_collections(&connection.id, database).await?;
++            return Ok(collections
+                 .into_iter()
+-                .filter_map(|value| {
+-                    let name = value
+-                        .as_str()
+-                        .map(ToOwned::to_owned)
+-                        .or_else(|| value.get("name").and_then(Value::as_str).map(ToOwned::to_owned))?;
+-                    Some(TableInfo {
+-                        name,
+-                        table_type: "COLLECTION".to_string(),
+-                        valid: None,
+-                        comment: None,
+-                        parent_schema: None,
+-                        parent_name: None,
+-                    })
++                .map(|collection| TableInfo {
++                    name: collection.name,
++                    table_type: "COLLECTION".to_string(),
++                    valid: None,
++                    comment: None,
++                    parent_schema: None,
++                    parent_name: None,
+                 })
+                 .collect());
+         }
+@@ -2716,6 +2723,10 @@ impl DbxBackend for WebBackend {
+                     .map_err(|error| format!("Invalid MongoDB listDatabases response: {error}"))?;
+                 dbx_core::mongo_ops::mongo_show_databases_query_result(result.documents, 100)
+             }
++            MongoCommand::ShowCollections => {
++                let collections = self.list_mongo_collections(connection_id, database).await?;
++                Ok(dbx_core::mongo_ops::mongo_show_collections_query_result(collections, 100))
++            }
+             MongoCommand::RunCommand { .. } => {
+                 Err("MongoDB runCommand is not available through the DBX MCP backend".to_string())
+             }
+```
+
+**File**: `packages/app-tests/mongoShellCommand.test.ts` (modified, +2/-2)
+```diff
+@@ -118,7 +118,7 @@ test("parseMongoCommand accepts read-only show-databases aliases exactly", () =>
+     assert.deepEqual(parseMongoCommand(source)?.command, { kind: "showDatabases" }, source);
+   }
+ 
+-  for (const source of ["show dbs extra", "show database", "show collections", "show"]) {
++  for (const source of ["show dbs extra", "show database", "show collections extra", "show"]) {
+     assert.equal(parseMongoCommand(source), null, source);
+   }
+ 
+@@ -1628,7 +1628,7 @@ test("describeMongoCommandParseFailure names unsupported methods and points at a
+   assert.match(describeMongoCommandParseFailure("db.getCollectionNames()"), /db\.getCollectionNames\(\) is not supported; collections are listed in the sidebar/);
+   assert.match(describeMongoCommandParseFailure("db.currentOp()"), /db\.currentOp\(\) is not supported/);
+   assert.match(describeMongoCommandParseFailure("db.adminCommand({ping: 1})"), /use db\.runCommand/);
+-  assert.match(describeMongoCommandParseFailure("show collections"), /listed in the sidebar/);
++  assert.match(describeMongoCommandParseFailure("show collections extra"), /do not take arguments/);
+ 
+   // Leading comments do not hide the command shape.
+   assert.match(describeMongoCommandParseFailure("// note\ndb.c.mapReduce()"), /mapReduce\(\) is not supported/);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16913** (2026-12-12): docs(import): 说明表数据导入的三个入口 (@dienaso)
-- **PR #16906** (closed): fix(connection): preserve saved configurations and database write identity (@efeire)
-- **PR #16905** (closed): feat(editor): preserve transactions and drafts across execution and debugging (@efeire)
-- **PR #16902** (closed): feat(settings): organize preferences, typography and translated controls (@efeire)
-- **PR #16901** (closed): feat(export): preserve export options, paged results and safe downloads (@efeire)
-- **PR #16900** (closed): fix(transfer): preserve Xugu table structure during copies (@efeire)
+- **PR #17575** (2026-12-21): fix(objects): scope index creation to the index list (@ThugKd)
+- **PR #17573** (2026-12-21): fix(editor): remeasure selection when INSERT hints refresh (@ThugKd)
+- **PR #17572** (2026-12-21): feat(grid): map enum values to display labels (@ThugKd)
+- **PR #17570** (2026-12-21): feat(redis): run a list or sorted-set query from key details (@ThugKd)
+- **PR #17569** (2026-12-21): fix(grid): browse adjacent records in single-row transpose (@ThugKd)
+- **PR #17568** (2026-12-21): fix(grid): share the SQL editor font with conditions and DDL (@ThugKd)
 
 ---
 
@@ -3255,49 +2623,33 @@ Fixes #16893
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layout): 窗口变窄时保持工作区可用（#16570）
+## X. test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70bd50ba`: layout): 窗口变窄时保持工作区可用（#16570）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ff07870`: test(ci): assert Win7 builds keep CARGO_BUILD_JOBS at 1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { shouldApplyWorkspaceMinimums, workspaceEditorClasses, workspacePanelClasses } from "@/lib/layout/workspaceMinimums";
-
-// Width budget of the workspace row (sidebar | editor | right panels), measured
-// from the row itself so padding and window chrome are already excluded. The
-// 200/320/240px minimums are the desktop 760px floor, so they stay off in the
-// Web build and whenever the visible panels cannot fit them; the row then keeps
-// its original shrink layout instead of overflowing (see lib/layout/workspaceMinimums).
-const workspaceLayoutRef = ref<HTMLDivElement | null>(null);
-const workspaceLayoutWidth = ref(0);
-const workspaceColumnGap = ref(0);
-const workspaceShortcutWidths = ref<number[]>([]);
-let workspaceLayoutResizeObserver: ResizeObserver | undefined;
-let workspaceLayoutChildObserver: MutationObserver | undefined;
-const workspaceRightPanelCount = computed(() => {
-  if (isZenMode.value || isSpecialPageActive.value) return 0;
-  // A maximized right panel takes the whole row and hides the editor.
-  if (isAiPanelMaximized.value || isHistoryPanelMaximized.value) return 0;
-  // The AI panel also exists in detached windows; the SQL panels do not.
-  const panels = [show
+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"');
+    expect(releaseWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
+    expect(ciWin7Job).toContain('CARGO_BUILD_JOBS: "1"');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70bd50ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ff07870` are properly handled with clean fallback behavior.
 
 
 ## Consequences

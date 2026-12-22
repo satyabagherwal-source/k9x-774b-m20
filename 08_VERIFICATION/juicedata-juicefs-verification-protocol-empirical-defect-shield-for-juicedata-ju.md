@@ -4,22 +4,22 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "787c8c52",
+  "source_version": "4d73f9c3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T16:47:33.738Z",
+  "timestamp": "2026-12-22T04:21:27.704Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `787c8c52`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T16:47:33.738Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `4d73f9c3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:21:27.704Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `juicedata/juicefs` (Commit: `787c8c52`)
+- **Target Repository**: `juicedata/juicefs` (Commit: `4d73f9c3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:47:30.642Z  
+> **Harvest Timestamp**: 2026-12-22T04:21:25.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1170,11 +1170,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8071** (2026-12-17): **sync: release parallel download slots on early close (#7989)**
-  *Symptoms*: cherry pick from main
+- **Issue #8088** (2026-12-21): **chunk: remove Mockey from disk cache tests**
+  *Symptoms*: ## Problem  The disk cache tests patch `getDiskUsage` and `time.Now` process-wide. Background goroutines can call these functions while they are being patched, as seen in #7856.  ## Change  Pass the latest `DiskFreeRatio` from `checkFreeSpace` to `uploadStaging`, reusing the refreshed value after eviction. This saves a disk query and lets tests check exact upload counts for space and inode pressure.  Use the existing I/O mutex to pause the disk check and `testing/synctest` to control time. Remove the unused Mockey dependency.  ## Validation  - `go test -count=1 ./pkg/chunk` and `go vet ./pkg/chunk` passed on macOS with Go 1.25.10. - The three rewritten tests passed 20 runs with `-race`. Holding the cache lock across the disk check made the nonblocking load test fail as expected. - `make test.pkg` could not build locally because `glusterfs-api` is missing. A separate `-race` run of `TestNewCacheStore` reported the same shutdown race on this branch and on `main`.
 
-- **Issue #8066** (2026-12-18): **fs: use adaptive buffer size in juiceFS.Put to avoid read amplification**
-  *Symptoms*: ## Problem  `juiceFS.Put` used a fixed 128 KiB buffer for `io.CopyBuffer`. When syncing `jfs://` to `jfs://` with compression enabled (e.g., `lz4`/`zstd`) and no cache/readahead (`DefaultChunkConf`), files larger than 128 KiB were read in 128 KiB chunks, causing each read to re-fetch and decompress the entire block from object storage (e.g., 3x read amplification for a 384 KiB file).  ## Change  - In `juiceFS.Put`, size the copy buffer to `min(lr.N, BlockSize)` when `in` is an `*io.LimitedReader` (falling back to 128 KiB otherwise), allocated via `utils.Alloc0`/`utils.Free0` so small files do not allocate full block-sized buffers and memory-throttled write pools are unaffected. - Replace the duplicate `dynAlloc`/`dynFree` pool in `pkg/sync/copy.go` with `utils.Alloc0`/`utils.Free0`. - Add a regression test in `TestJFS` verifying that copying a 384 KiB compressed file triggers 1 object `GET` instead of 3.  ## Validation  - `go test -race -count=1 -run TestJFS ./pkg/fs` (passed) - `go test -count=1 ./pkg/sync` (passed) - `go vet ./pkg/fs/... ./pkg/sync/...` (passed)
+- **Issue #8085** (2026-12-21): **ci: merge mixed coverage modes before generating reports**
+  *Symptoms*: ## Problem  The [ut](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847891) and [all](https://github.com/juicedata/juicefs/actions/runs/50691887763/job/156420847374) reports fail at `go tool covdata textfmt` with `previous file had set, new file has atomic`. The Go SDK tests run with `-race`, which selects `atomic` coverage. Other unit tests write `set` counters to the same directory. `covdata percent` accepts this mix, but `textfmt` rejects it.  ## Change  Run `go tool covdata merge -pcombine` in a runner-local temporary directory when the report includes unit tests. Generate the reports from the merged data. This preserves SDK race detection and leaves the source profiles, IT-only reports and upload step unchanged.  ## Validation  - Reproduced the failure on main using `pkg/version` coverage and `sdk/go` coverage from `TestPushLabels` with `-race`. Added `pkg/acl` and overlapping `pkg/version` data to the integration input. - Ran the report step locally with Go 1.25.10 and 1.26.12. All three reports produced percent, text and HTML output with the expected packages and unchanged coverage percentages. Also checked missing and empty input selections. - `git diff --check` passed. `actionlint` reported the same two existing findings on main and this branch for checkout v3 and the mount action metadata. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,201 +1191,51 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4912f33a` (2026-12-18)
-**Commit Message**: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (#8066)
+### Incident Patch 1: `4d73f9c3` (2026-12-21)
+**Commit Message**: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (#8082)
 
-**File**: `pkg/fs/jfs.go` (modified, +7/-11)
+**File**: `.github/workflows/security.yml` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,6 @@ import (
- 	"sort"
- 	"strconv"
- 	"strings"
--	"sync"
- 	"syscall"
- 	"time"
- 
-@@ -116,13 +115,6 @@ func (j *juiceFS) Get(rCtx context.Context, key string, off, limit int64, getter
- 	return &jFile{f, limit}, nil
- }
- 
--var bufPool = sync.Pool{
--	New: func() interface{} {
--		buf := make([]byte, 128<<10)
--		return &buf
--	},
--}
--
- func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ...object.AttrGetter) (err error) {
- 	if err := object.CheckKey(key); err != nil {
- 		return err
-@@ -171,9 +163,13 @@ func (j *juiceFS) Put(rCtx context.Context, key string, in io.Reader, getters ..
- 	if eno != 0 {
- 		return toError(eno)
- 	}
--	buf := bufPool.Get().(*[]byte)
--	defer bufPool.Put(buf)
--	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
-+	bufSize := 128 << 10
-+	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
-+		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
-+	}
-+	buf := utils.Alloc0(bufSize)
-+	defer utils.Free0(buf)
-+	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
- 	if err != nil {
- 		return
- 	}
+@@ -203,7 +203,7 @@ jobs:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-go@v5
+         with:
+-          go-version: '1.25'
++          go-version: '1.26.12'
+           cache: true
+       - name: Restore fuzz corpus
+         uses: actions/cache@v4
 ```
 
-**File**: `pkg/fs/jfs_test.go` (modified, +67/-0)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"os"
- 	"path/filepath"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -336,4 +337,70 @@ func TestJFS(t *testing.T) {
- 			t.Fatalf("Chown(%q, %q) = %v, want not found error", tc.owner, tc.group, err)
- 		}
- 	}
-+
-+	t.Run("no read amplification", func(t *testing.T) {
-+		m := meta.NewClient("memkv://", nil)
-+		format := &meta.Format{
-+			Name:        "amp-test",
-+			UUID:        uuid.New().String(),
-+			BlockSize:   4096,
-+			Compression: "lz4",
-+			Capacity:    1 << 30,
-+		}
-+		if err := m.Init(format, true); err != nil {
-+			t.Fatal(err)
-+		}
-+		raw, err := object.CreateStorage("mem", "", "", "", "")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		counting := &countingObjectStorage{ObjectStorage: raw}
-+		chunkConf := DefaultChunkConf(format)
-+		store := chunk.NewCachedStore(counting, *chunkConf, nil)
-+		jfs, err := NewFileSystem(&vfs.Config{
-+			Meta:   meta.DefaultConf(),
-+			Format: *format,
-+			Chunk:  chunkConf,
-+		}, m, store, nil)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer jfs.Close()
-+		jstore := &juiceFS{object.DefaultObjectStorage{}, format.Name, uint16(utils.GetUmask()), jfs}
-+
-+		data := bytes.Repeat([]byte("0123456789abcdef"), (384<<10)/16)
-+		size := int64(len(data))
-+		if err := jstore.Put(ctx, "src", bytes.NewReader(data)); err != nil {
-+			t.Fatal(err)
-+		}
-+		src, err := jstore.Get(ctx, "src", 0, size)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer src.Close()
-+		if err := jstore.Put(ctx, "dst", io.LimitReader(src, size)); err != nil {
-+			t.Fatal(err)
-+		}
-+		if gets := counting.gets.Load(); gets != 1 {
-+			t.Fatalf("copy 384 KiB: got %d object GETs, want 1", gets)
-+		}
-+		dst, err := jstore.Get(ctx, "dst", 0, -1)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer dst.Close()
-+		if got, err := io.ReadAll(dst); err != nil || !bytes.Equal(got, data) {
-+			t.Fatalf("dst content mismatch: err=%v len=%d", err, len(got))
-+		}
-+	})
-+}
-+
-+type countingObjectStorage struct {
-+	object.ObjectStorage
-+	gets atomic.Int64
-+}
-+
-+func (c *countingObjectStorage) Get(ctx context.Context, key string, off, limit int64, getters ...object.AttrGetter) (io.ReadCloser, error) {
-+	c.gets.Add(1)
-+	return c.ObjectStorage.Get(ctx, key, off, limit, getters...)
- }
-```
+---
 
-**File**: `pkg/sync/copy.go` (modified, +2/-32)
+### Incident Patch 2: `1a3fe272` (2026-12-21)
+**Commit Message**: ci: merge mixed coverage modes before generating reports (#8085)
+
+**File**: `.github/workflows/coverage-report.yml` (modified, +6/-0)
 ```diff
-@@ -25,7 +25,6 @@ import (
- 	"io"
- 	"os"
- 	"strings"
--	"sync"
- 	"time"
- 
- 	"github.com/juicedata/juicefs/pkg/object"
-@@ -145,35 +144,6 @@ func (w *withProgress) Read(b []byte) (int, error) {
- 	return n, err
- }
- 
--func dynAlloc(size int) []byte {
--	zeros := utils.PowerOf2(size)
--	b := *dynPools[zeros].Get().(*[]byte)
--	if cap(b) < size {
--		panic(fmt.Sprintf("%d < %d", cap(b), size))
--	}
--	return b[:size]
--}
--
--func dynFree(b []byte) {
--	dynPools[utils.PowerOf2(cap(b))].Put(&b)
--}
--
--var dynPools []*sync.Pool
--
--func init() {
--	dynPools = make([]*sync.Pool, 33) // 1 - 8G
--	for i := 0; i < 33; i++ {
--		func(bits int) {
--			dynPools[i] = &sync.Pool{
--				New: func() interface{} {
--					b := make([]byte, 1<<bits)
--					return &b
--				},
--			}
--		}(i)
--	}
--}
--
- func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64, key, uploadID string, num int, calChksum bool) (*object.Part, uint32, error) {
- 	start := time.Now()
- 	sz := size
-@@ -193,8 +163,8 @@ func doUploadPart(src, dst object.ObjectStorage, srckey string, off, size int64,
- 		}
- 
- 		if errors.Is(err, utils.ErrNotSUP) {
--			data := dynAlloc(int(size))
--			defer dynFree(data)
-+			data := utils.Alloc0(int(size))
-+			defer utils.Free0(data)
- 			if _, err = io.ReadFull(pr, data); err != nil {
- 				return err
- 			}
+@@ -113,6 +113,12 @@ jobs:
+           coverdirs=${coverdirs%,}
+           echo coverdirs is $coverdirs
+           [[ -z "$coverdirs" ]] && echo "no coverage dir found" && exit 0
++          # SDK tests use -race (atomic), while other unit tests use set.
++          if [[ ${{matrix.test}} != "it" && -d unittests ]]; then
++            merged=$(mktemp -d "$RUNNER_TEMP/coverage.XXXXXX")
++            sudo go tool covdata merge -pcombine -i="$coverdirs" -o="$merged"
++            coverdirs=$merged
++          fi
+           name=cover_${{matrix.test}}
+           sudo go tool covdata percent -i=$coverdirs | sudo tee ${name}.percent
+           echo "generated coverage percent report:" $(realpath ${name}.percent)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8088** (2026-12-21): chunk: remove Mockey from disk cache tests (@jiefenghuang)
+- **PR #8085** (2026-12-21): ci: merge mixed coverage modes before generating reports (@myangitzh)
+- **PR #8084** (2026-12-21): ci: send the coverage upload token as a multipart form field (@myangitzh)
+- **PR #8082** (2026-12-21): ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures (@myangitzh)
 - **PR #8071** (2026-12-17): sync: release parallel download slots on early close (#7989) (@winglq)
 - **PR #8066** (2026-12-18): fs: use adaptive buffer size in juiceFS.Put to avoid read amplification (@zxh326)
-- **PR #8064** (2026-12-16): gateway: avoid duplicate upload ID checks in CopyObjectPart (@myangitzh)
-- **PR #8062** (2026-12-16): gateway: validate multipart upload IDs against object keys (@myangitzh)
-- **PR #8060** (2026-12-16): meta: reset ACL IDs when unmarshaling attrs without ACL (@jiefenghuang)
-- **PR #8058** (2026-12-16): webdav: enforce --disallowList for PROPFIND and Readdir (@zxh326)
 
 ---
 
@@ -1405,47 +1255,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fs: use adaptive buffer size in juiceFS.Put to avoid read amplification
+## X. ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures
 
 **RULE**:
-When implementing operations in `pkg/fs/jfs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/security.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4912f33a`: fs: use adaptive buffer size in juiceFS.Put to avoid read amplification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d73f9c3`: ci: use Go 1.26.12 for fuzzing to avoid spurious deadline failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fs/jfs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/security.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	bufSize := 128 << 10
-	if lr, ok := in.(*io.LimitedReader); ok && lr.N > 0 {
-		bufSize = int(min(lr.N, max(int64(bufSize), int64(j.jfs.conf.Chunk.BlockSize))))
-	}
-	buf := utils.Alloc0(bufSize)
-	defer utils.Free0(buf)
-	_, err = io.CopyBuffer(&jFile{f, 0}, in, buf)
+          go-version: '1.26.12'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"sync"
-var bufPool = sync.Pool{
-	New: func() interface{} {
-		buf := make([]byte, 128<<10)
-		return &buf
-	},
-}
-
-	buf := bufPool.Get().(*[]byte)
-	defer bufPool.Put(buf)
-	_, err = io.CopyBuffer(&jFile{f, 0}, in, *buf)
+          go-version: '1.25'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4912f33a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d73f9c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
