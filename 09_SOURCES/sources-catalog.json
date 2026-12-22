@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "2be1c04c",
+    "sourceVersion": "6b80a2cd",
     "license": "Apache-2.0",
-    "contentHash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
-    "lastHarvestedAt": "2026-12-21T16:24:49.045Z",
+    "contentHash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
+    "lastHarvestedAt": "2026-12-22T20:57:17.099Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -11855,8 +11855,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
     "sourceVersion": "hf-microsoft-mage-vl-cowork",
     "license": "Open-Source",
-    "contentHash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
-    "lastHarvestedAt": "2026-12-16T22:54:34.136Z",
+    "contentHash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
+    "lastHarvestedAt": "2026-12-22T20:57:07.493Z",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork"
   },
   "hf-qwen-qwen3-embedding-0.6b": {

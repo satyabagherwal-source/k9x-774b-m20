@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T20:43:53.442Z",
+  "last_updated": "2026-12-22T20:57:17.111Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
-      "verified_at": "2026-12-21T16:24:49.054Z",
+      "content_hash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
+      "verified_at": "2026-12-22T20:57:17.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T16:24:49.054Z"
+      "last_updated": "2026-12-22T20:57:17.110Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -17841,14 +17841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-mage-vl-cowork",
-      "content_hash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
-      "verified_at": "2026-12-16T22:54:34.158Z",
+      "content_hash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
+      "verified_at": "2026-12-22T20:57:07.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:54:34.158Z"
+      "last_updated": "2026-12-22T20:57:07.504Z"
     },
     "Qwen/Qwen3-Embedding-0.6B": {
       "repository": "Qwen/Qwen3-Embedding-0.6B",

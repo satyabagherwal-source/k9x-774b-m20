@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-2HF3",
-    "timestamp": "2026-12-20T07:03:47.631Z",
-    "repository": "i18next/react-i18next",
-    "learningId": "learn-github-i18next-react-i18next",
-    "contentHash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-LICC",
-    "timestamp": "2026-12-20T07:18:35.292Z",
-    "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf",
-    "contentHash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-LKI0",
     "timestamp": "2026-12-20T07:18:38.088Z",
     "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -7490,6 +7460,36 @@
     "repository": "KeyboardKit/KeyboardKit",
     "learningId": "learn-github-keyboardkit-keyboardkit",
     "contentHash": "25ee424d60779274ba1ec9e8c50107288d6337770494234d8480d4865c54f23c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-PUVZ",
+    "timestamp": "2026-12-22T20:57:07.487Z",
+    "repository": "microsoft/Mage-VL-Cowork",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-Q2AU",
+    "timestamp": "2026-12-22T20:57:17.094Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

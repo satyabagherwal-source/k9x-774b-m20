@@ -21102,3 +21102,5 @@
 | `CYCLE-20261222-8NW5` | `2026-12-22T20:43:45.269Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`df2e621e...`) |
 | `CYCLE-20261222-8PBS` | `2026-12-22T20:43:47.128Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15502` | Yes (`dcaf3fbf...`) |
 | `CYCLE-20261222-8U6O` | `2026-12-22T20:43:53.424Z` | `KeyboardKit/KeyboardKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15503` | Yes (`25ee424d...`) |
+| `CYCLE-20261222-PUVZ` | `2026-12-22T20:57:07.487Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`b47675ee...`) |
+| `CYCLE-20261222-Q2AU` | `2026-12-22T20:57:17.094Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15504` | Yes (`464ecd9c...`) |

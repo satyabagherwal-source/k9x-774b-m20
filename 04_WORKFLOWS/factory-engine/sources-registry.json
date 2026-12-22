@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T20:43:57.663Z",
-    "lastVerified": "2026-12-22T20:43:57.663Z",
+    "lastChecked": "2026-12-22T20:57:21.490Z",
+    "lastVerified": "2026-12-22T20:57:21.490Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T19:59:48.111Z",
+    "lastChecked": "2026-12-22T20:57:19.113Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T19:59:48.111Z"
+    "lastVerified": "2026-12-22T20:57:19.113Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2006,12 +2006,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T12:55:09.288Z",
-    "lastVerified": "2026-12-22T12:55:09.288Z",
+    "lastChecked": "2026-12-22T20:57:13.752Z",
+    "lastVerified": "2026-12-22T20:57:13.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -2020,7 +2020,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1741f0c3"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -3473,14 +3474,14 @@
     "officialUrl": "https://github.com/skyhook-io/radar",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T16:24:47.261Z",
-    "lastVerified": "2026-12-21T16:24:47.261Z",
+    "lastChecked": "2026-12-22T20:57:15.140Z",
+    "lastVerified": "2026-12-22T20:57:15.140Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "f34cef19798f8b73ede6dac7406a5058739e4be4a345f626a9d8bcc2196fb1e5",
+    "contentHash": "464ecd9c9144a8cbd00b9409c8bed7a9bdb4d0d23c2a7cd3d0f3233e22c20c97",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5330,9 +5331,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-21T13:16:16.802Z",
+    "lastChecked": "2026-12-22T20:57:16.181Z",
     "revisionIdentifier": "b5e93bbc",
-    "lastVerified": "2026-12-21T13:16:16.802Z"
+    "lastVerified": "2026-12-22T20:57:16.181Z"
   },
   "nvidia-cuda-rust": {
     "name": "cuda-rust",
@@ -8951,8 +8952,8 @@
     "officialUrl": "https://github.com/mrjackwills/oxker",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T03:08:05.746Z",
-    "lastVerified": "2026-12-21T03:08:05.746Z",
+    "lastChecked": "2026-12-22T20:57:03.676Z",
+    "lastVerified": "2026-12-22T20:57:03.676Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mrjackwills-oxker",
@@ -11979,9 +11980,9 @@
   "exyte-chat": {
     "name": "Chat",
     "officialUrl": "https://github.com/exyte/Chat",
-    "lastChecked": "2026-12-19T07:12:37.431Z",
+    "lastChecked": "2026-12-22T20:57:09.070Z",
     "revisionIdentifier": "a1191692",
-    "lastVerified": "2026-12-19T07:12:37.431Z"
+    "lastVerified": "2026-12-22T20:57:09.070Z"
   },
   "vitest-dev-vitest": {
     "name": "vitest-dev/vitest",
@@ -14178,12 +14179,12 @@
     "officialUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T22:54:33.001Z",
-    "lastVerified": "2026-12-16T22:54:33.001Z",
+    "lastChecked": "2026-12-22T20:57:06.278Z",
+    "lastVerified": "2026-12-22T20:57:06.278Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
+    "contentHash": "b47675eef00ea520762b1f113da97e94aeca86a99e522467c4e265238eab433f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

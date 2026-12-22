@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T20:44:03.175Z",
+  "last_updated": "2026-12-22T20:57:29.601Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -17434,8 +17434,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b49d3a2489b949ddd138a4159b80ca72f26fa96dabb2e474635dc0642d7d5f00",
-      "created_at": "2026-12-22T13:51:31.233Z"
+      "content_hash": "78130801747fb727dea7f71651a3375b3a0a932553c56c42217753ccfe332cfe",
+      "created_at": "2026-12-22T20:57:29.601Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17566,8 +17566,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "2cfb42648961801f68d64b9217637ae093b1ea222372ecc2f3a29ef79162a4ff",
-      "created_at": "2026-12-21T16:24:49.761Z"
+      "content_hash": "1a353cc0bb2443afc86b199e819327d3ffa74808e06b1a2035ac71df1f43fa44",
+      "created_at": "2026-12-22T20:57:17.975Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17677,8 +17677,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "14321d608c6be9d2f6d315e1a913032158ec9f8df076b5d15ec460f7afbd0304",
-      "created_at": "2026-12-21T16:25:11.825Z"
+      "content_hash": "502694e77be334da6b044b991be38a0fc4f24c05f856832a7e878950e53d5e5b",
+      "created_at": "2026-12-22T20:57:27.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -28100,8 +28100,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "0d0ace97fcb8e706995db3c7b387af90390a1bbf7cac4b31bb4280e61336d063",
-      "created_at": "2026-12-16T22:54:34.651Z"
+      "content_hash": "136d2f20eca87be031d8931dfed22c69983fc444e3b17e51196d4ddface9efb1",
+      "created_at": "2026-12-22T20:57:07.975Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -28118,8 +28118,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "bb057e30b8217f617a1a2365c8a5f3da88646deec2a854564b40e2896b2d3bc1",
-      "created_at": "2026-12-16T22:54:50.593Z"
+      "content_hash": "16d4e7b4707a0d8c60d3fcdaad024b0858978ce1d131ab487f4407fb487190d8",
+      "created_at": "2026-12-22T20:57:22.289Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",

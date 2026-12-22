@@ -21135,3 +21135,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-22T20:43:45.275Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `3764ce32` | Multi-dimensional audit evidence | 2026-12-22T20:43:47.135Z |
 | `learn-github-keyboardkit-keyboardkit` | `https://github.com/KeyboardKit/KeyboardKit` | `29865c8b` | Multi-dimensional audit evidence | 2026-12-22T20:43:53.430Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-22T20:57:07.493Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `6b80a2cd` | Multi-dimensional audit evidence | 2026-12-22T20:57:17.099Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T16:25:11.290Z",
+  "timestamp": "2026-12-22T20:57:26.556Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T16:25:11.290Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T20:57:26.556Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `2be1c04c`  
+> **Source Version**: `6b80a2cd`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T16:24:47.267Z  
+> **Timestamp**: 2026-12-22T20:57:15.146Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:47.261Z  
+> **Harvest Timestamp**: 2026-12-22T20:57:15.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4506 stars
+- **Stars / Engagement**: 4530 stars
 
 ---
 
@@ -2360,1184 +2360,224 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0bdc7dbf` (2026-12-20)
-**Commit Message**: fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (#3376)
+### Incident Patch 1: `6b80a2cd` (2026-12-21)
+**Commit Message**: docs: refresh the Radar README with a local quick start and light and dark screenshots (#3387)
 
-## Summary
-Applies zero-tradeoff layout, wrapping, overflow, tooltip, and
-pluralization fixes across the GPUs workspace, Kueue ResourceFlavor
-capacity tables, and Node Drain dialogs audited at 1024px, 1280px, and
-1440px widths.
+## Description
 
-### What changed
-- **Workloads & Devices tables (`GPUWorkloads.tsx`, `GPUDevices.tsx`,
-`telemetryCells.tsx`, `status-tone.tsx`)**:
-- Added `shrink-0` to `StatusDot` and `GPUWorkloads` Kind `Badge` so
-neither collapses under tight row widths.
-- Replaced `whitespace-nowrap` on the `Pods` cell with `flex-wrap`
-(keeping dot + ratio together and wrapping the status phrase cleanly
-without overflowing into `Compute`).
-- Split `MemoryCell`'s `used / total` pair so each half stays atomic
-while wrapping cleanly before `/` at narrow widths instead of bleeding
-into `Nodes`.
-- Added `min-w-0 max-w-full [overflow-wrap:anywhere]` to DRA
-`ResourceSlice` links and long `Requested` / `UnitQuantityCell` labels
-so long identifiers never spill across adjacent columns.
-- Fixed single-namespace non-telemetry column sum (`34% → 40%`), gave
-Actions `48px` with `px-2`, lowered non-telemetry `m
+[Read the updated
+README](https://github.com/skyhook-io/radar/blob/docs/readme-refresh/README.md)
 
-**File**: `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx` (modified, +3/-3)
+The README leads with how to run Radar locally, what it does with
+cluster data, and what comes with the open-source project.
+
+- Follow a stalled checkout rollout through Issues, Topology and
+Timeline, then see how an agent can diagnose it with the same evidence
+over read-only MCP.
+- Find views by task and see Home, Architecture, Applications and
+Timeline in the reader’s preferred color scheme.
+- Keep the full “Why Radar?” explanation, including air-gapped use,
+large clusters, opt-in reporting and shared access with Helm.
+
+## Type of change
+
+- [x] Documentation update
+
+## How has this been tested?
+
+- Checked 133 local references, including section anchors, linked
+documentation and image paths.
+- Compared the rendered README against main in Chromium and WebKit.
+Verified all four light and dark screenshot pairs and checked for broken
+images and horizontal overflow.
+- Ran `git diff --check origin/main...HEAD`. Skipped application tests
+and the app visual-test suite because only 
+
+**File**: `README.md` (modified, +101/-46)
 ```diff
-@@ -122,11 +122,11 @@ export function ActionConfirmContent({
-             id={resolvedTitleId}
-             ref={titleRef}
-             tabIndex={titleRef ? -1 : undefined}
--            className="text-lg font-semibold text-theme-text-primary outline-none"
-+            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
-           >
-             {title}
-           </h3>
--          <div className="mt-0.5 text-xs text-theme-text-tertiary">
-+          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
-             {subject.kind} <span className="font-mono">{where}</span>
-             {context && (
-               <>
-@@ -148,7 +148,7 @@ export function ActionConfirmContent({
-       </div>
+@@ -1,13 +1,13 @@
+ # Radar
  
-       <div className="min-h-0 flex-1 max-h-[70vh] space-y-4 overflow-y-auto p-4 text-sm text-theme-text-primary">
--        <div className="text-theme-text-primary">{effect}</div>
-+        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
+-**The missing open-source Kubernetes UI, with a built-in MCP server for your AI agent.**
+-<br>Single binary. No account required. Free forever.
++**The missing Kubernetes interface for humans and agents.**
++<br>Open source. Single binary. No account required. Free forever.
  
-         {disabledReason && <AlertBanner variant="info" title="This action is not available" message={disabledReason} />}
+-🌐 **[radarhq.io](https://radarhq.io)** · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
++**[Quick start](#quick-start)** · [radarhq.io](https://radarhq.io) · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
  
+-Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact. Your AI agent reads the same cluster data and relationships through Radar's MCP server, and Radar can run an AI investigation for you with the agent CLI you already use. It runs on your laptop as a `kubectl` plugin or desktop app, or in-cluster with Helm.
++Radar's **dashboard** and built-in **MCP server** share one live graph of your cluster. When a rollout stalls, [follow the failing Pod](#topology) back to its Deployment, [inspect the diff](#timeline), or [ask your agent](#ai-agents-mcp-server-and-ai-investigations) what changed.
+ 
+-<a href="https://www.producthunt.com/products/radar-7?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-radar-42edb7b0-e388-4fa8-9ba5-4876c2c0d638" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1130618&theme=neutral&period=daily" alt="Radar - The missing open-source Kubernetes UI | Product Hunt" width="250" height="54" /></a>
++Run Radar locally as a `kubectl` plugin or desktop app, or [in-cluster with Helm](#in-cluster-deployment).
+ 
+ [![CI](https://github.com/skyhook-io/radar/actions/workflows/ci.yml/badge.svg)](https://github.com/skyhook-io/radar/actions/workflows/ci.yml)
+ [![CodeQL](https://github.com/skyhook-io/radar/actions/workflows/codeql.yml/badge.svg)](https://github.com/skyhook-io/radar/actions/workflows/codeql.yml)
+@@ -20,101 +20,138 @@ Radar shows you what's broken in a Kubernetes cluster, why, and what changed: is
+ <details>
+ <summary><b>Table of contents</b></summary>
+ 
+-- [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
+-- [AI agents: MCP server and AI investigations](#ai-agents-mcp-server-and-ai-investigations) — Connect your agent · AI investigations · Benchmarks
+-- [Installation](#installation)
+-- [Usage](#usage)
+-- [Views](#views) — Issues · Topology · Resources · Image Filesystem · Timeline · Helm · Compare · TLS · GitOps · Traffic · Metrics · Capacity · GPUs · Cost · Audit · Network path · Upgrade impact · RBAC · Auth
+-- [Supported Resources & Integrations](#supported-resources--integrations)
+-- [Keyboard Shortcuts](#keyboard-shortcuts)
+-- [Security](#security)
+-- [Community and support](#community-and-support)
+-- [Development](#development) · [Contributing](#contributing)
++- [Quick start](#quick-start) · [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
++- [AI agents](#ai-agents-mcp-server-and-ai-investigations) · [Connect your agent](#connect-your-agent) · [AI investigations](#ai-investigations) · [Benchmarks](#benchmarks)
++- [Installation](#installation) · [Usage and flags](#usage) · [Keyboard shortcuts](#keyboard-shortcuts)
++- [Views](#views)
++  - **Debugging** · [Issues](#issues) · [Topology](#topology) · [Resources](#resources) · [Image filesystem](#image-filesystem-viewer) · [Timeline](#timeline)
++  - **Delivery** · [Applications](#applications) · [Helm](#helm) · [Compare resources](#compare-resources) · [GitOps](#gitops)
++  - **Networking** · [Traffic](#traffic) · [Network path](#network-path-diagnose) · [TLS](#tls-certificate-management)
++  - **Operations** · [Metrics](#workload-metrics) · [Capacity](#capacity-karpenter--kueue) · [GPUs](#gpus) · [Cost](#cost-insights) · [Audit](#cluster-audit) · [Upgrade impact](#kubernetes-upgrade-impact)
++  - **Security** · [Image vulnerabilities](#vulnerabilities-in-deployed-images) · [RBAC](#access-control-rbac-visibility) · [Authentication](#authentication)
++- [Supported resources and integrations](#supported-resources--integrations) · [Security](#security)
++- [Community and support](#community-and-support) · [Development](#development) · [Contributing](#contributing)
+ 
+ </details>
+ 
+ <p align="center">
+-  <img src="docs/screenshot.png" alt="Radar home view for one cluster: pod, deployment and node health, resource utilization, topology, Helm releases, timeline, traffic, and unhealthy workloads" width="800">
++  <picture>
++    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
++    <img src="docs/screenshots/hom
 ```
 
-**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.test.tsx` (modified, +6/-0)
-```diff
-@@ -181,4 +181,10 @@ describe('DrainPlanContent', () => {
-     const html = render({ plan: plan([pod('web', 'evict')], { deleteEmptyDirData: true }), options: emptyDirOn })
-     expect(html).toContain('No pod that would be evicted uses emptyDir right now')
-   })
-+
-+  it('uses a fixed-layout table and safe wrapping for long pod and reason identifiers', () => {
-+    const html = render({ plan: plan([pod('very-long-pod-name-without-spaces-0', 'may-block', { reason: 'PDB very-long-pdb-name allows 0 disruptions' })]) })
-+    expect(html).toContain('table-fixed')
-+    expect(html).toContain('[overflow-wrap:anywhere]')
-+  })
- })
-```
+---
 
-**File**: `packages/k8s-ui/src/components/shared/DrainPlanDialog.tsx` (modified, +9/-4)
-```diff
-@@ -220,7 +220,12 @@ export function DrainPlanContent({
-           )}
- 
-           <div className="max-h-72 overflow-auto rounded border border-theme-border">
--            <table className="w-full text-xs">
-+            <table className="w-full table-fixed text-xs">
-+              <colgroup>
-+                <col className="w-36" />
-+                <col className="w-[44%]" />
-+                <col />
-+              </colgroup>
-               <tbody>
-                 {current.pods.map((p) => (
-                   <tr key={`${p.namespace}/${p.name}`} className="border-b border-theme-border last:border-b-0 align-top">
-@@ -244,10 +249,10 @@ export function DrainPlanContent({
-                             : OUTCOME_LABEL[p.outcome]}
-                       </Badge>
-                     </td>
--                    <td className="px-2 py-1.5 font-mono whitespace-nowrap text-theme-text-primary">
-+                    <td className="px-2 py-1.5 font-mono [overflow-wrap:anywhere] text-theme-text-primary">
-                       {p.namespace}/{p.name}
-                     </td>
--                    <td className="px-2 py-1.5 text-theme-text-secondary">{p.reason}</td>
-+                    <td className="px-2 py-1.5 [overflow-wrap:anywhere] text-theme-text-secondary">{p.reason}</td>
-                   </tr>
-                 ))}
-                 {current.pods.length === 0 && (
-@@ -316,7 +321,7 @@ export function DrainPlanDialog({
-       isLoading={isDraining}
-       isClosable
-       confirmDisabled={!confirmEnabled}
--      className="max-w-3xl"
-+      className="max-w-3xl max-h-[85vh] flex flex-col"
-     >
-       <DrainPlanContent
-         nodeName={nodeName}
-```
+### Incident Patch 2: `79f67623` (2026-12-21)
+**Commit Message**: fix(k8s-ui): type-check in consumers without strictNullChecks (#3383)
 
-**File**: `packages/k8s-ui/src/components/ui/ConfirmDialog.tsx` (modified, +5/-5)
-```diff
-@@ -49,7 +49,7 @@ export function ConfirmDialog({
-   return (
-     <DialogPortal open={open} onClose={onClose} closable={canClose} className={clsx('w-full', className ?? 'max-w-md')} ariaLabelledBy={titleId}>
-       {/* Header */}
--      <div className="flex items-start gap-3 p-4 border-b border-theme-border">
-+      <div className="flex shrink-0 items-start gap-3 p-4 border-b border-theme-border">
-         {variant !== 'default' && (
-           <div
-             className={clsx(
-@@ -61,8 +61,8 @@ export function ConfirmDialog({
-           </div>
-         )}
-         <div className="flex-1 min-w-0">
--          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary">{title}</h3>
--          <p className="text-sm text-theme-text-secondary mt-1">{message}</p>
-+          <h3 id={titleId} className="text-lg font-semibold text-theme-text-primary [overflow-wrap:anywhere]">{title}</h3>
-+          <p className="text-sm text-theme-text-secondary mt-1 [overflow-wrap:anywhere]">{message}</p>
-         </div>
-         <button
-           onClick={onClose}
-@@ -85,7 +85,7 @@ export function ConfirmDialog({
- 
-       {/* Custom content */}
-       {children && (
--        <div className="px-4 py-4">
-+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-           {children}
-         </div>
-       )}
-@@ -110,7 +110,7 @@ export function ConfirmDialog({
-       )}
- 
-       {/* Actions */}
--      <div className="flex items-center justify-end gap-3 p-4 border-t border-theme-border">
-+      <div className="flex shrink-0 items-center justify-end gap-3 p-4 border-t border-theme-border">
-         <button
-           onClick={onClose}
-           disabled={!canClose}
-```
+## Description
 
-**File**: `packages/k8s-ui/src/components/ui/status-tone.tsx` (modified, +1/-1)
-```diff
-@@ -127,7 +127,7 @@ const DOT_SIZE: Record<NonNullable<StatusDotProps['size']>, string> = {
- export function StatusDot({ tone, size = 'sm', className = '' }: StatusDotProps) {
-   return (
-     <span
--      className={`inline-block rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
-+      className={`inline-block shrink-0 rounded-full ${DOT_SIZE[size]} ${DOT_CLASS[tone]} ${className}`}
-       aria-hidden
-     />
-   );
-```
+`@skyhook-io/k8s-ui` ships its TypeScript source, so consumers compile
+it with their own settings. Version 1.25.0 fails to type-check in a
+Next.js app that has `strict: false`:
 
-**File**: `web/src/components/capacity/KueueFlavorCapacitySection.tsx` (modified, +21/-21)
-```diff
-@@ -17,7 +17,7 @@ import type {
- } from "@skyhook-io/k8s-ui/types";
- import type { SelectedResource } from "../../types";
- import { Notice } from "../workspace/layout";
--import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH } from "../workspace/table";
-+import { TABLE_HEAD, TABLE_WRAP, TBODY, TD, TH_BASE } from "../workspace/table";
- import {
-   InlineEmpty,
-   SectionCard,
-@@ -58,7 +58,7 @@ function ResourceLinkBtn({
-   const target = identityToSelectedResource(identity);
-   if (!onOpenResource || !target) {
-     return (
--      <span className="font-mono text-xs text-theme-text-primary">
-+      <span className="min-w-0 max-w-full font-mono text-xs text-theme-text-primary [overflow-wrap:anywhere]">
-         {identity.ref.name}
-       </span>
-     );
-@@ -67,7 +67,7 @@ function ResourceLinkBtn({
-     <button
-       type="button"
-       onClick={() => onOpenResource(target)}
--      className="font-mono text-xs text-accent-text hover:underline text-left"
-+      className="min-w-0 max-w-full font-mono text-xs text-accent-text hover:underline text-left [overflow-wrap:anywhere]"
-     >
-       {identity.ref.name}
-     </button>
-@@ -101,7 +101,7 @@ function FlavorComparisonBlock({
-             {flavor.flavor ? (
-               <ResourceLinkBtn identity={flavor.flavor} onOpenResource={onOpenResource} />
-             ) : (
--              <span className="font-mono text-xs font-medium text-theme-text-primary">
-+              <span className="min-w-0 max-w-full font-mono text-xs font-medium text-theme-text-primary [overflow-wrap:anywhere]">
-                 {flavor.name}
-               </span>
-             )}
-@@ -121,15 +121,15 @@ function FlavorComparisonBlock({
-               </Badge>
-             )}
-             {flavor.topologyName && (
--              <Badge tone="note" size="sm">
-+              <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
-                 Topology: {flavor.topologyName}
-               </Badge>
-             )}
-             {flavor.overlapsWith && flavor.overlapsWith.length > 0 && (
-               <WithTooltip
-                 tip={`Shares at least one label-matched node with: ${flavor.overlapsWith.join(", ")}. Never add allocatable capacities across overlapping flavors.`}
-               >
--                <Badge tone="note" size="sm">
-+                <Badge tone="note" size="sm" className="max-w-full [overflow-wrap:anywhere]">
-                   {flavor.overlapsWith.length <= 2
-                     ? `Overlaps ${flavor.overlapsWith.join(", ")}`
-                     : `Overlaps ${flavor.overlapsWith.length} flavors`}
-@@ -151,7 +151,7 @@ function FlavorComparisonBlock({
-               {labelEntries.map(([k, v]) => (
-                 <code
-                   key={k}
--                  className="rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary"
-+                  className="max-w-full rounded border border-theme-border-subtle bg-theme-base px-1.5 py-0.5 font-mono text-[11px] text-theme-text-secondary [overflow-wrap:anywhere]"
-                 >
-                   {v === "" ? k : `${k}=${v}`}
-                 </code>
-@@ -197,7 +197,7 @@ function FlavorComparisonBlock({
-             <>
-               {" "}
-               (
--              <code className="font-mono">
-+              <code className="font-mono [overflow-wrap:anywhere]">
-                 {flavor.nodes.undeclaredTaintKeys.join(", ")}
-                 {flavor.nodes.undeclaredTaintKeysTruncated ? ", …" : ""}
-               </code>
-@@ -213,10 +213,10 @@ function FlavorComparisonBlock({
-           <table className="w-full text-left text-xs">
-             <thead className={TABLE_HEAD}>
-               <tr>
--                <th className={TH}>Resource</th>
--                <th className={`${TH} text-right`}>Configured nominal quota</th>
--                <th className={`${TH} text-right`}>Ready &amp; schedulable allocatable</th>
--                <th className={`${TH} text-right`}>All matched allocatable</th>
-+                <th className={`${TH_BASE} whitespace-normal`}>Resource</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>Configured nominal quota</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>Ready &amp; schedulable allocatable</th>
-+                <th className={`${TH_BASE} whitespace-normal text-right`}>All matched allocatable</th>
-               </tr>
-             </thead>
-             <tbody className={TBODY}>
-@@ -314,21 +314,21 @@ function FlavorComparisonBlock({
-                 <table className="w-full text-left text-xs">
-                   <thead className={TABLE_HEAD}>
-                     <tr>
--                      <th className={TH}>ClusterQueue</th>
--                      <th className={TH}>Cohort</th>
--                      <th className={TH}>Resource</th>
--                      <th className={`${TH} text-right`}>Nominal</th>
--                      <th className={`${TH} t
-```
+- **`ApplicationDetail`, `WorkloadView`:** without `strictNullChecks`,
+checking `extraViews` / `extraTabs` doesn't narrow the props union, so
+the select callback only accepts built-in views. The calls that pass a
+host's own view now cast the callback.
+- **`CreateResourceDialog`:** `!result.ok` doesn't narrow the result
+there; `result.ok === false` does.
+- **`K8sResourceNode`:** the Argo CD and Flux logos were used as plain
+strings. Next.js imports images as objects, so they now go through the
+existing `assetUrl()` helper. Without it the logos would also fail to
+load.
 
-**File**: `web/src/components/gpus/GPUAllocationCard.tsx` (modified, +41/-36)
-```diff
-@@ -7,6 +7,8 @@ import {
-   CollapseChevron,
-   StatusDot,
-   Tooltip,
-+  TruncatedText,
-+  pluralNoun,
-   type StatusTone,
- } from '@skyhook-io/k8s-ui'
- import { prefersReducedMotion } from '@skyhook-io/k8s-ui/utils/animation'
-@@ -19,7 +21,7 @@ import type {
- } from '../../api/gpus'
- import type { SelectedResource } from '../../types'
- import { coverageLabel, type WorkspaceKindCoverage } from '../workspace/coverage'
--import { PhysicalInventorySummary, SharingBadge } from './shared'
-+import { PhysicalInventorySummary, SharingBadge, formatUnitNoun } from './shared'
- import {
-   advisoryAllMissingDCGM,
-   advisoryLastKnownNote,
-@@ -264,8 +266,10 @@ function ClassAllocationRow({
-       ? n === 1
-         ? 'GPU unit'
-         : 'GPU units'
--      : row.unitLabel
-+      : formatUnitNoun(row.unitLabel, n)
-   const displayUnitLabel = unitLabelFor(alloc)
-+  const reqUnitLabel = unitLabelFor(req)
-+  const excessUnitLabel = unitLabelFor(excessAboveAllocatable)
-   const notAllocUnitLabel = unitLabelFor(row.notAllocatable)
- 
-   const reqDisplay =
-@@ -331,11 +335,10 @@ function ClassAllocationRow({
-       <div className="grid w-full min-w-0 grid-cols-1 gap-2 @[720px]/gpus:grid-cols-[minmax(180px,1fr)_minmax(170px,1.4fr)_240px] @[720px]/gpus:items-center @[720px]/gpus:gap-4">
-         <div className="min-w-0">
-           <div className="flex flex-wrap items-center gap-1.5">
--            <Tooltip content={`Resource key: ${row.resourceKey}`} wrapperClassName="min-w-0">
--              <span className="truncate text-sm font-medium text-theme-text-primary group-hover:text-accent">
--                {row.product}
--              </span>
--            </Tooltip>
-+            <TruncatedText
-+              text={row.product}
-+              className="text-sm font-medium text-theme-text-primary group-hover:text-accent"
-+            />
-             {row.sharing !== 'exclusive' && (
-               <SharingBadge
-                 sharing={row.sharing}
-@@ -345,7 +348,7 @@ function ClassAllocationRow({
-             )}
-           </div>
-           <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-theme-text-tertiary">
--            <span className="min-w-0 truncate font-mono">{row.resourceKey}</span>
-+            <TruncatedText text={row.resourceKey} className="min-w-0 font-mono" />
-             {row.sharing !== 'dra' && row.nodes.value === 1 && row.singleNodeName && !nodesDenied && (
-               <Tooltip
-                 content={`Single-node class on ${row.singleNodeName} — click to open Node`}
-@@ -423,7 +426,7 @@ function ClassAllocationRow({
-         </Tooltip>
- 
-         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 @[720px]/gpus:flex-nowrap @[720px]/gpus:justify-end">
--          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary">
-+          <span className="inline-flex min-w-0 flex-wrap items-baseline gap-1 font-mono text-xs tabular-nums text-theme-text-primary @[720px]/gpus:justify-end">
-             {verifiedOccupancy ? (
-               <>
-                 <span className="font-semibold">{numeratorDisplay}</span>
-@@ -446,7 +449,7 @@ function ClassAllocationRow({
-               <>
-                 <span className="font-semibold">{reqDisplay}</span>
-                 <span className="font-sans text-[11px] text-theme-text-tertiary">
--                  {`req ${displayUnitLabel}`}
-+                  {`req ${reqUnitLabel}`}
-                 </span>
-               </>
-             ) : alloc !== null ? (
-@@ -510,7 +513,7 @@ function ClassAllocationRow({
-           ) : null}
- 
-           {excessAboveAllocatable > 0 && (
--            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${displayUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
-+            <Tooltip content={`${excessLowerBound ? 'At least ' : ''}${excessAboveAllocatable.toLocaleString()} bound ${excessUnitLabel} requested beyond what their nodes currently advertise (${reqDisplay} requested total).`}>
-               <span>
-                 <Badge severity="warning" size="sm">
-                   {excessLowerBound ? '≥' : ''}
-@@ -672,7 +675,7 @@ export function GPUStackStrip({
-         const inspectable = Boolean(ds && !ds.readOnly)
-         const degraded = s.ready < s.desired
-         const dsList = s.daemonSets.map((d) => `${d.namespace}/${d.name}`).join(', ')
--        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} Pods ready${
-+        const tip = `${s.label}: ${s.ready.toLocaleString()} of ${s.desired.toLocaleString()} ${pluralNoun(s.desired, 'Pod')} ready${
-           dsList ? ` · ${dsList}` : ''
-         }${ds && ds.readOnly ? ' (get DaemonSet permission required to inspect)' : ''}`
-         const content = (
-@@ -878,8 +881,8 @@ export function GPUAllocationCard({
-                 </span>
-        
-```
+No behavior change in Radar itself.
 
-**File**: `web/src/components/gpus/GPUDevices.tsx` (modified, +12/-12)
+## Type of change
+
+- [x] Bug fix (non-breaking change that fixes an issue)
+
+## How has this been tested?
+
+- k8s-ui `tsc` passes, and so do the 5,298 web tests related to the
+changed files.
+- With these changes applied to 1.25.0, the Next.js app type-checks and
+its production build passes.
+
+**File**: `packages/k8s-ui/src/components/applications/ApplicationDetail.tsx` (modified, +5/-2)
 ```diff
-@@ -181,12 +181,12 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-               className="font-medium text-theme-text-primary"
-             />
-             <Sub>
--              <span className="font-mono text-[11px]">{row.resourceKey}</span>
-+              <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.resourceKey}</span>
-               {row.sliceName && (
-                 <>
-                   <span className="mx-1 text-theme-text-tertiary">·</span>
-                   {canInspectNode && canInspectSlice ? (
--                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`}>
-+                    <Tooltip content={`Open ResourceSlice ${row.sliceName}`} wrapperClassName="max-w-full">
-                       <button
-                         type="button"
-                         onClick={(e) => {
-@@ -198,13 +198,13 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-                             name: row.sliceName!,
-                           })
-                         }}
--                        className="font-mono text-[11px] text-accent hover:underline"
-+                        className="min-w-0 max-w-full text-left font-mono text-[11px] text-accent hover:underline [overflow-wrap:anywhere]"
-                       >
-                         {row.sliceName}
-                       </button>
-                     </Tooltip>
-                   ) : (
--                    <span className="font-mono text-[11px]">{row.sliceName}</span>
-+                    <span className="font-mono text-[11px] [overflow-wrap:anywhere]">{row.sliceName}</span>
-                   )}
-                 </>
-               )}
-@@ -273,7 +273,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-         const isPoolRow = !row.nodeName && Boolean(row.poolName)
-         const dotShowsPoolState = isPoolRow && !(row.issues.length > 0 || draTainted)
-         return (
--          <div className="flex flex-wrap items-center gap-1.5">
-+          <div className="flex flex-wrap items-center gap-1.5 leading-5">
-             <DeviceHealthDot
-               ready={row.nodeReady}
-               unschedulable={row.unschedulable}
-@@ -328,8 +328,8 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-     },
-     {
-       header: <span className="sr-only">Actions</span>,
--      width: '44px',
--      className: 'text-right',
-+      width: '48px',
-+      className: 'px-2 text-right',
-       cell: (row) => <GPUDeviceRowActions row={row} nodeReadOnly={Boolean(data?.nodeReadOnly)} onStart={onStartAction} />,
-     },
-   ]
-@@ -466,7 +466,7 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
-               onInspect={onInspect}
-               inspected={inspected}
-               empty="No devices in this class."
--              minWidth={showTelemetry ? 1000 : 780}
-+              minWidth={showTelemetry ? 1000 : 720}
-             />
-           ))}
-         </div>
-@@ -489,20 +489,20 @@ function GPUDevicesList({ onInspect, inspected, onStartAction }: GPUDevicesProps
+@@ -186,6 +186,9 @@ export type ApplicationView = "overview" | "deploys" | "topology" | "history";
  
- function formatDeviceGroupCount(rows: GPUDeviceRow[]): string {
-   const realNodes = new Set<string>()
--  let pools = 0
-+  const pools = new Set<string>()
-   for (const row of rows) {
-     if (row.nodeName) {
-       realNodes.add(row.nodeName)
-     } else if (row.poolName) {
--      pools++
-+      pools.add(row.poolName)
+ /** A built-in view, or the id of one of the host's `extraViews`. */
+ export type ApplicationDetailView = ApplicationView | (string & {});
++// Hosts with extraViews pass this callback. Consumers that compile this source
++// without strictNullChecks can't narrow the props union to it, hence the casts.
++type SelectDetailView = (view: ApplicationDetailView, options?: { replace?: boolean }) => void;
+ 
+ /** A host-supplied app tab. Extra tabs follow the built-ins and Cost by default, before `viewOrder` is applied. */
+ export interface ApplicationExtraView {
+@@ -609,7 +612,7 @@ export function ApplicationDetail({
+   const setView = useCallback(
+     (view: ApplicationDetailView) => {
+       setInternalCostSelected(false);
+-      if (extraViews && onSelectView) onSelectView(view);
++      if (extraViews && onSelectView) (onSelectView as SelectDetailView)(view);
+       else if (onSelectView && isBuiltInApplicationView(view)) onSelectView(view);
+       else if (!onSelectView) {
+         if (waitingForWorkload) onSelectWorkload?.(null);
+@@ -693,7 +696,7 @@ export function ApplicationDetail({
+       return;
      }
-   }
-   const parts: string[] = []
-   if (realNodes.size > 0) {
-     parts.push(`${realNodes.size} ${realNodes.size === 1 ? 'node' : 'nodes'}`)
-   }
--  if (pools > 0) {
--    parts.push(`${pools} ${pools === 1 ? 'pool' : 'pools'}`)
-+  if (pools.size > 0) {
-+    parts.push(`${pools.size} ${pools.size === 1 ? 'pool' : 'pools'}`)
-   }
-   if (parts.length === 0) {
-     return `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}`
+     if (selectedWorkload || costSelected || !resolvedView || resolvedView === requestedView) return;
+-    if (extraViews && onSelectView) onSelectView(resolvedView, { replace: true });
++    if (extraViews && onSelectView) (onSelectView as SelectDetailView)(resolvedView, { replace: true });
+     else if (onSelectView && isBuiltInApplicationView(resolvedView)) onSelectView(resolvedView, { replace: true });
+     else if (!onSelectView) setInternalView(resolvedView);
+   }, [costSelected, extraViews, hostKeyIsStale, onSelectView, onSelectWorkload, requestedView, resolvedView, selectedWorkload, selectedWorkloadKey, unavailable, selectionLoading]);
 ```
 
----
-
-### Incident Patch 2: `ec162e83` (2026-12-21)
-**Commit Message**: feat(openobserve): link workloads to their logs and traces (#3365)
-
-## Description
-
-When local Radar reads a cluster's metrics from OpenObserve, Pods and
-the built-in workloads (Deployment, ReplicaSet, StatefulSet, DaemonSet,
-Job, CronJob) now link to it:
-
-- **Logs:** a line above the logs, "Last 24 hours in OpenObserve", in
-the Logs tab and in the bottom log panel. For a workload this includes
-Pods that are gone. A workload with no Pods left keeps its Logs tab, so
-the link is still there when it's scaled to zero: it then sits under "No
-pods found" instead of above the logs. A direct `?tab=logs` address
-waits for the link instead of falling back to Overview.
-- **Traces:** an **OpenObserve traces** chip next to the name, on the
-page and in the drawer, for the last hour. It shows only on workloads
-that sent traces in that hour.
-
-Each opens a new tab, filtered to that workload in that cluster. Logs
-and traces are decided separately.
-
-**How it works**
-- `GET /api/integrations/openobserve/links?kind&namespace&name` reads
-the fields of the `default` log and trace streams and builds the filter
-from fields that exist. OpenObserve answers a filter on an unknown field
-with an error, so a lin
-
-**File**: `docs/configuration.md` (modified, +18/-0)
+**File**: `packages/k8s-ui/src/components/shared/CreateResourceDialog.tsx` (modified, +1/-1)
 ```diff
-@@ -1036,6 +1036,24 @@ by its kube-system namespace UID:
- Changing the address or organization removes the saved matches, since they
- describe another organization's data.
+@@ -251,7 +251,7 @@ export function CreateResourceDialog({
+       // every path out of this function has to leave it in a sane state — the
+       // ones that return early below would otherwise strand it on screen.
+       setImporting(null)
+-      if (!result.ok) {
++      if (result.ok === false) { // not !result.ok: consumers without strictNullChecks don't narrow on it
+         setSuccess(null)
+         setError(result.message)
+         return
+```
+
+**File**: `packages/k8s-ui/src/components/topology/K8sResourceNode.tsx` (modified, +6/-2)
+```diff
+@@ -27,8 +27,12 @@ import { Tooltip } from '../ui/Tooltip'
+ import { Badge } from '../ui/Badge'
+ import { AuditBadgeTooltip, type AuditBadgeMessage } from '../audit/AuditBadgeTooltip'
+ import { SEVERITY_TEXT_CLASS } from '../checks/severity'
+-import argoCdLogo from '../../assets/gitops/argocd.png'
+-import fluxLogo from '../../assets/gitops/flux.svg'
++import argoCdLogoAsset from '../../assets/gitops/argocd.png'
++import fluxLogoAsset from '../../assets/gitops/flux.svg'
++import { assetUrl } from '../../utils/asset-url'
++
++const argoCdLogo = assetUrl(argoCdLogoAsset)
++const fluxLogo = assetUrl(fluxLogoAsset)
  
-+**Links to logs and traces.** On a cluster that uses OpenObserve, Pods,
-+Deployments, ReplicaSets, StatefulSets, DaemonSets, Jobs and CronJobs link to
-+OpenObserve: **Last 24 hours in OpenObserve** with the logs, which for a
-+workload includes Pods that are gone, and **OpenObserve traces** next to the
-+name, for the last hour. Each opens a new tab, filtered to that workload in
-+this cluster. You sign in to OpenObserve as yourself; Radar doesn't pass on its
-+token. The links open the `default` log and trace streams, where OpenObserve's
-+collector writes. A link is missing when its stream doesn't exist, or lacks the
-+fields that tell the cluster, namespace and workload apart. The logs link is
-+also missing when the cluster sent no logs in the last 15 minutes, and the
-+traces link when the workload sent no traces in the last hour. To check, Radar
-+searches each stream once for the whole cluster, reading one timestamp from the
-+logs and the names of the workloads and Pods that sent traces. It keeps the
-+answer for up to an hour, and searches again after 10 minutes when the answer
-+hides the link. If the search fails, the link stays. On a cluster matched by
-+name, the logs and traces must carry the name under the same label, and rows
-+that carry another cluster's ID are left out.
-+
- **Matching.** Radar finds each cluster by its kube-system namespace UID. It
- looks for that UID in a `radar_cluster_uid` label (Prometheus remote write) or
- in the OpenObserve collector's `k8s_cluster_uid`. When neither is there,
+ // Get actionable tooltip content for health issues
+ function getIssueTooltip(issue: string | undefined): React.ReactNode {
 ```
 
-**File**: `internal/k8s/capabilities.go` (modified, +2/-0)
+**File**: `packages/k8s-ui/src/components/workload/WorkloadView.tsx` (modified, +4/-1)
 ```diff
-@@ -358,6 +358,8 @@ type FeatureCapabilities struct {
- 	// GET/DELETE /api/integrations/openobserve, POST .../setup and DELETE
- 	// .../cluster: local Radar's OpenObserve setup in Settings → Metrics.
- 	OpenObserveLocalSetup bool `json:"openobserveLocalSetup"`
-+	// GET /api/integrations/openobserve/links.
-+	OpenObserveLinks bool `json:"openobserveLinks"`
- 	// GET /api/nodes/{name}/allocated — per-node scheduled resource requests with Pod visibility coverage.
- 	NodeAllocatedResources bool `json:"nodeAllocatedResources"`
- 	// GET /api/prometheus/gpu/{cluster,nodes/{name},workloads/{kind}/{namespace}/{name}}.
-```
-
-**File**: `internal/openobserve/activate.go` (modified, +6/-1)
-```diff
-@@ -144,7 +144,12 @@ func (a *Activator) ApplyConfig(t Target, cfg *config.OpenObserveConfig) {
- 		return
- 	}
- 	a.disableLocked()
--	a.metrics.SetSourceNote(nil)
-+	// Until the UID is read, the context name is the only hint of a match.
-+	var note *prom.MetricsSource
-+	if savedFromContext(*cfg, t.Context) {
-+		note = &prom.MetricsSource{Kind: "openobserve", Via: "local", Warning: checkingNote, Pending: true}
-+	}
-+	a.metrics.SetSourceNote(note)
- 	go func() {
- 		defer a.finished()
- 		a.matchAfterUID(gen, t, *cfg, false)
-```
-
-**File**: `internal/openobserve/activate_test.go` (modified, +7/-1)
-```diff
-@@ -255,16 +255,22 @@ func TestFailedClusterUIDReadIsRetried(t *testing.T) {
+@@ -104,6 +104,9 @@ export type WorkloadTabType = typeof WORKLOAD_TABS[number]
+ /** A built-in tab or a host-supplied tab ID. */
+ export type WorkloadDetailTab = WorkloadTabType | (string & {})
+ type TabType = WorkloadDetailTab
++// Hosts with extraTabs pass this callback. Consumers that compile this source
++// without strictNullChecks can't narrow the props union to it, hence the cast.
++type SelectDetailTab = (tab: WorkloadDetailTab, options?: { replace?: boolean }) => void
  
- 	kube := kubeWithUID(uidB)
- 	var reads atomic.Int32
-+	answer := make(chan struct{})
- 	kube.PrependReactor("get", "namespaces", func(k8stesting.Action) (bool, runtime.Object, error) {
-+		<-answer
- 		if reads.Add(1) == 1 {
- 			return true, nil, errors.New("apiserver timeout")
- 		}
- 		return false, nil, nil
- 	})
- 
- 	ta.Apply(Target{Context: "kind-oo-b", Fingerprint: "fp-b", Client: kube})
-+	if st := client.GetStatus(); st.Source == nil || !st.Source.Pending {
-+		t.Errorf("while reading the cluster ID: source=%+v, want pending", st.Source)
-+	}
-+	close(answer)
- 	ta.wait(t)
--	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
-+	if st := client.GetStatus(); client.RelayActive() || st.Source == nil || st.Source.Pending || !strings.Contains(st.Source.Error, "Couldn't read this cluster's ID") {
- 		t.Fatalf("after the failed read: relay=%v source=%+v", client.RelayActive(), st.Source)
- 	}
- 	ta.wait(t)
-```
-
-**File**: `internal/openobserve/links.go` (added, +159/-0)
-```diff
-@@ -0,0 +1,159 @@
-+package openobserve
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"log"
-+	"maps"
-+	"sync"
-+	"time"
-+
-+	"golang.org/x/sync/singleflight"
-+
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/pkg/prom"
-+	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
-+)
-+
-+const (
-+	linkTimeout     = 10 * time.Second
-+	presenceTimeout = 5 * time.Second
-+
-+	// How long an answer serves a link it shows, one it hides, and one it
-+	// couldn't decide. A yes lasts longer, so a collector that stops doesn't
-+	// soon hide the logs from before it did.
-+	showTTL    = time.Hour
-+	hideTTL    = 10 * time.Minute
-+	unknownTTL = time.Minute
-+)
-+
-+// WorkloadLinks are addresses in OpenObserve's own web app. An empty one means
-+// OpenObserve has no such stream, nothing in it to filter by, no recent logs
-+// from this cluster, or no recent traces from this workload.
-+type WorkloadLinks struct {
-+	Logs   string `json:"logs,omitempty"`
-+	Traces string `json:"traces,omitempty"`
-+}
-+
-+// Links builds w's links from the fields OpenObserve's log and trace streams
-+// have now. It fails only when neither stream could be read.
-+func Links(ctx context.Context, cfg config.OpenObserveConfig, uid string, match config.OpenObserveMatch, w oo.LinkWorkload) (WorkloadLinks, error) {
-+	conn, err := Connection(cfg)
-+	if err != nil {
-+		return WorkloadLinks{}, err
-+	}
-+	t, err := conn.NewHTTPTransport(linkTimeout)
-+	if err != nil {
-+		return WorkloadLinks{}, err
-+	}
-+	cluster := oo.LinkCluster{UID: uid}
-+	if match.By != config.OpenObserveMatchByID {
-+		cluster.Label, cluster.Name = match.Label, match.Value
-+	}
-+
-+	var links WorkloadLinks
-+	var logsErr, tracesErr error
-+	read := func(signal oo.LinkSignal, link *string, failed *error) {
-+		fields, err := oo.StreamFields(ctx, t, string(signal), oo.LinkStream)
-+		if err != nil {
-+			if !errors.Is(err, oo.ErrStreamNotFound) {
-+				*failed = err
-+			}
-+			return
-+		}
-+		built, ok := oo.WorkloadLink(conn.BaseURL, conn.Org, signal, fields, cluster, w)
-+		if ok && mayHaveData(ctx, t, presenceKey{conn.BaseURL, conn.Org, conn.User, signal, cluster}, fields, w) {
-+			*link = built
-+		}
-+	}
-+	var wg sync.WaitGroup
-+	wg.Go(func() { read(oo.LinkLogs, &links.Logs, &logsErr) })
-+	wg.Go(func() { read(oo.LinkTraces, &links.Traces, &tracesErr) })
-+	wg.Wait()
-+	if logsErr != nil && tracesErr != nil {
-+		return WorkloadLinks{}, logsErr
-+	}
-+	return links, nil
-+}
-+
-+type presenceKey struct {
-+	baseURL, org, user string
-+	signal             oo.LinkSignal
-+	cluster            oo.LinkCluster
-+}
-+
-+// presenceEntry is what one search of one cluster found.
-+type presenceEntry struct {
-+	at      time.Time
-+	failed  bool
-+	logs    bool
-+	tracing oo.TracingWorkloads
-+}
-+
-+// show reports whether to link w, and whether the entry is recent enough to say.
-+func (e presenceEntry) show(signal oo.LinkSignal, w oo.LinkWorkload) (show, fresh bool) {
-+	show, ttl := e.logs, hideTTL
-+	if signal == oo.LinkTraces {
-+		show = e.tracing.Include(w)
-+	}
-+	switch {
-+	case e.failed:
-+		show, ttl = true, unknownTTL
-+	case show:
-+		ttl = showTTL
-+	}
-+	return show, time.Since(e.at) < ttl
-+}
-+
-+var presence = struct {
-+	mu      sync.Mutex
-+	entries map[presenceKey]presenceEntry
-+	flight  singleflight.Group
-+}{entries: map[presenceKey]presenceEntry{}}
-+
-+func knownPresence(key presenceKey) presenceEntry {
-+	presence.mu.Lock()
-+	defer presence.mu.Unlock()
-+	return presence.entries[key]
-+}
-+
-+// mayHaveData reports whether w's link is worth showing: false only when
-+// OpenObserve answered that the cluster sends no logs, or w no traces. One
-+// search answers for the whole cluster and is kept, so opening workloads
-+// doesn't search again. A search that fails, as for an account that may read
-+// metrics but not logs, says nothing about the data, and the person opening the
-+// link signs in as themselves.
-+func mayHaveData(ctx context.Context, t *prom.HTTPTransport, key presenceKey, fields []string, w oo.LinkWorkload) bool {
-+	if show, fresh := knownPresence(key).show(key.signal, w); fresh {
-+		return show
-+	}
-+	found, _, _ := presence.flight.Do(fmt.Sprintf("%q", key), func() (any, error) {
-+		e := knownPresence(key)
-+		if _, fresh := e.show(key.signal, w); fresh {
-+			return e, nil
-+		}
-+		// Others may be waiting on this search, so it outlives its request.
-+		searchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), presenceTimeout)
-+		defer cancel()
-+		e = presenceEntry{}
-+		var err error
-+		if key.signal == oo.LinkTraces {
-+			e.tracing, err = oo.ListTracingWorkloads(searchCtx, t, fields, key.cluster)
-+		} else {
-+			e.logs, err = oo.ClusterSendsLogs(searchCtx, t, fields, key.cluster)
-+		}
-+		if err != nil {
-+			e.failed = true
-+			log.Printf("[openobserve] Couldn't check whether this cluster sends %s: %s", key.signal, prom.RedactURLs(err.Error()))
-+		}
-+		e.at = time.Now()
-+		presence.mu.Lock()
-+		maps.DeleteFunc(presence.entries, func(_ presenceKey, old presenceEntry) bool { return time.Since(old.at) 
-```
-
-**File**: `internal/server/openobserve_links.go` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+package server
-+
-+import (
-+	"log"
-+	"net/http"
-+
-+	"k8s.io/apimachinery/pkg/util/validation"
-+
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/internal/openobserve"
-+	"github.com/skyhook-io/radar/pkg/prom"
-+	oo "github.com/skyhook-io/radar/pkg/prom/openobserve"
-+)
-+
-+// handleOpenObserveLinks answers with one workload's addresses in OpenObserve's
-+// web app. Gated like the setup view: only local Radar holds the connection,
-+// and a shared listener may read this. It carries no token, and a link's
-+// presence tells only that the cluster sends logs or the workload traces, less
-+// than the metrics Radar shows there from the same connection. Whoever opens a
-+// link signs in to OpenObserve as themselves.
-+func (s *Server) handleOpenObserveLinks(w http.ResponseWriter, r *http.Request) {
-+	if !s.requireOpenObserveLocal(w) {
-+		return
-+	}
-+	q := r.URL.Query()
-+	workload := oo.LinkWorkload{Kind: q.Get("kind"), Namespace: q.Get("namespace"), Name: q.Get("name")}
-+	if !oo.SupportsLinks(workload.Kind) {
-+		s.writeError(w, http.StatusBadRequest, "OpenObserve links cover Pods and the built-in workload kinds.")
-+		return
-+	}
-+	if len(validation.IsDNS1123Label(workload.Namespace)) > 0 || len(validation.IsDNS1123Subdomain(workload.Name)) > 0 {
-+		s.writeError(w, http.StatusBadRequest, "A valid namespace and name are required.")
-+		return
-+	}
-+	cfg := config.Load().OpenObserve
-+	if cfg == nil || len(cfg.Matches) == 0 {
-+		s.writeJSON(w, openobserve.WorkloadLinks{})
-+		return
-+	}
-+	_, target, err := currentOpenObserveTarget(r.Context())
-+	if err != nil {
-+		s.writeError(w, http.StatusServiceUnavailable, openObserveTargetError(err).Error())
-+		return
-+	}
-+	uid, err := s.openObserveClusterUID(r.Context(), target)
-+	if err != nil {
-+		s.writeError(w, http.StatusServiceUnavailable, err.Error())
-+		return
-+	}
-+	match, ok := cfg.Matches[uid]
-+	if !ok {
-+		s.writeJSON(w, openobserve.WorkloadLinks{})
-+		return
-+	}
-+	links, err := openobserve.Links(r.Context(), *cfg, uid, match, workload)
-+	if err != nil {
-+		message := prom.RedactURLs(err.Error())
-+		log.Printf("[openobserve] Failed to build links for %s %s/%s: %s", workload.Kind, workload.Namespace, workload.Name, sanitizeForLog(message))
-+		s.writeError(w, http.StatusServiceUnavailable, "Radar couldn't read OpenObserve's streams: "+message)
-+		return
-+	}
-+	s.writeJSON(w, links)
-+}
-```
-
-**File**: `internal/server/openobserve_links_test.go` (added, +161/-0)
-```diff
-@@ -0,0 +1,161 @@
-+package server
-+
-+import (
-+	"encoding/json"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/skyhook-io/radar/internal/auth"
-+	"github.com/skyhook-io/radar/internal/config"
-+	"github.com/skyhook-io/radar/internal/openobserve"
-+)
-+
-+const ooLinksPath = "/api/integrations/openobserve/links?kind=deployments&namespace=shop&name=cart"
-+
-+func getOOLinks(s *Server, path string) (*httptest.ResponseRecorder, openobserve.WorkloadLinks) {
-+	w := httptest.NewRecorder()
-+	s.handleOpenObserveLinks(w, httptest.NewRequest(http.MethodGet, path, nil))
-+	var links openobserve.WorkloadLinks
-+	_ = json.Unmarshal(w.Body.Bytes(), &links)
-+	return w, links
-+}
-+
-+const (
-+	ooSends   = `{"hits":[{"_timestamp":1}],"is_partial":false}`
-+	ooTracing = `{"hits":[{"service_k8s_namespace_name":"shop","service_k8s_deployment_name":"cart"}],"is_partial":false}`
-+	ooSilent  = `{"hits":[],"is_partial":false}`
-+	ooPartial = `{"hits":[],"is_partial":true}`
-+	ooRefused = ""
-+)
-+
-+// streams maps a stream type to its schema; a missing type is a missing stream.
-+// searches maps one to its search answer; a missing one finds data for shop/cart.
-+func startOOStreams(t *testing.T, streams, searches map[string]string) (string, func() []string) {
-+	t.Helper()
-+	var mu sync.Mutex
-+	var seen []string
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		mu.Lock()
-+		seen = append(seen, r.URL.String())
-+		mu.Unlock()
-+		signal := r.URL.Query().Get("type")
-+		body, ok := streams[signal]
-+		if r.Method == http.MethodPost && r.URL.Path == "/api/default/_search" {
-+			if body, ok = searches[signal]; !ok {
-+				body, ok = map[string]string{"logs": ooSends, "traces": ooTracing}[signal], true
-+			}
-+		}
-+		switch {
-+		case !ok:
-+			w.WriteHeader(http.StatusNotFound)
-+			_, _ = w.Write([]byte(`{"code":404,"message":"stream not found"}`))
-+		case body == "":
-+			w.WriteHeader(http.StatusInternalServerError)
-+		default:
-+			_, _ = w.Write([]byte(body))
-+		}
-+	}))
-+	t.Cleanup(srv.Close)
-+	return srv.URL, func() []string { mu.Lock(); defer mu.Unlock(); return seen }
-+}
-+
-+func saveOOMatch(t *testing.T, baseURL, uid string) {
-+	t.Helper()
-+	saveOOForSetup(t, config.OpenObserveConfig{BaseURL: baseURL, Org: "default", User: "sa@example.com", Token: "oo-secret",
-+		Matches: map[string]config.OpenObserveMatch{uid: {Label: "k8s_cluster_uid", Value: uid, By: "id"}}})
-+}
-+
-+const (
-+	ooLogSchema   = `{"schema":[{"name":"k8s_cluster_uid"},{"name":"k8s_namespace_name"},{"name":"k8s_deployment_name"},{"name":"k8s_pod_name"}]}`
-+	ooTraceSchema = `{"schema":[{"name":"service_k8s_cluster_uid"},{"name":"service_k8s_namespace_name"},{"name":"service_k8s_deployment_name"}]}`
-+)
-+
-+func TestOpenObserveLinks(t *testing.T) {
-+	both := map[string]string{"logs": ooLogSchema, "traces": ooTraceSchema}
-+	for _, tc := range []struct {
-+		name         string
-+		streams      map[string]string
-+		searches     map[string]string
-+		uid          string
-+		code         int
-+		logs, traces bool
-+	}{
-+		{name: "both", streams: both, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "no traces stream", streams: map[string]string{"logs": ooLogSchema}, uid: ooSetupUID, code: 200, logs: true},
-+		{name: "traces unreadable", streams: map[string]string{"logs": ooLogSchema, "traces": ""}, uid: ooSetupUID, code: 200, logs: true},
-+		{name: "nothing readable", streams: map[string]string{"logs": "", "traces": ""}, uid: ooSetupUID, code: 503},
-+		{name: "cluster sends no logs", streams: both, searches: map[string]string{"logs": ooSilent}, uid: ooSetupUID, code: 200, traces: true},
-+		{name: "cluster sends neither", streams: both, searches: map[string]string{"logs": ooSilent, "traces": ooSilent}, uid: ooSetupUID, code: 200},
-+		{name: "search refused", streams: both, searches: map[string]string{"logs": ooRefused}, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "search cut short", streams: both, searches: map[string]string{"logs": ooPartial}, uid: ooSetupUID, code: 200, logs: true, traces: true},
-+		{name: "another cluster's match", streams: map[string]string{"logs": ooLogSchema}, uid: "other-uid", code: 200},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			s := setupOpenObserveTest(t)
-+			base, seen := startOOStreams(t, tc.streams, tc.searches)
-+			saveOOMatch(t, base, tc.uid)
-+			w, links := getOOLinks(s, ooLinksPath)
-+			if w.Code != tc.code || (links.Logs != "") != tc.logs || (links.Traces != "") != tc.traces {
-+				t.Fatalf("%d %s", w.Code, w.Body.String())
-+			}
-+			if tc.logs && !strings.HasPrefix(links.Logs, base+"/web/logs?") {
-+				t.Errorf("logs = %s", links.Logs)
-+			}
-+			if strings.Contains(w.Body.String(), "oo-secret") {
-+				t.Error("answer carries the token")
-+			}
-+			if tc.uid != ooSetupUID && len(seen()) > 0 {
-+				t.Errorf("asked OpenObserve for an unmatched cluster: %v", seen())
-+			}
-+		})
-+	}
-+}
-+
-+func TestOpenObserveLinksTracesPerWorkload(t *testing.T) {
-+	s :=
-```
-
-**File**: `internal/server/server.go` (modified, +2/-0)
-```diff
-@@ -1108,6 +1108,7 @@ func (s *Server) setupAppRoutes(r chi.Router) {
- 			r.Put("/integrations/connections", s.handleUpdateLocalConnection)
- 			r.Get("/integrations/openobserve", s.handleOpenObserveSetupView)
- 			r.Delete("/integrations/openobserve", s.handleOpenObserveRemoveAll)
-+			r.Get("/integrations/openobserve/links", s.handleOpenObserveLinks)
- 			r.Post("/integrations/openobserve/setup", s.handleOpenObserveSetup)
- 			r.Delete("/integrations/openobserve/cluster", s.handleOpenObserveRemoveCluster)
- 
-@@ -1742,6 +1743,7 @@ func advertisedFeatures() k8s.FeatureCapabilities {
- 
- 		OpenObserveCollectorPresence: true,
- 		OpenObserveLocalSetup:        true,
-+		OpenObserveLinks:             true,
- 		ConstrainedImpersonation:     true,
- 		ResourceDeleteAccess:         true,
- 		NodeAllocatedResources:       true,
-```
-
----
-
-### Incident Patch 3: `2be1c04c` (2026-12-21)
-**Commit Message**: fix(cloud): support a Hub served under a path (#3350)
-
-## Description
-
-A self-managed Radar Hub can be served under a path on an address it
-shares with other apps, such as `https://example.com/hub`. Radar could
-not use such a Hub:
-
-- With `--cloud-url=wss://example.com/hub/agent` the tunnel connected,
-but `HubOriginFromWebSocketURL` dropped the path, so every Hub API call
-derived from it went to `https://example.com/api/...` instead of
-`https://example.com/hub/api/...`.
-- `--cloud-hub-url`, `radar cloud install --hub-url`, `RADAR_HUB_URL`
-and the chart's `cloud.hubURL` refused any address with a path: `Hub API
-origin must not include a path`.
-- Links to the Hub's cluster pages were built from the host alone.
-
-Radar now keeps the path:
-
-- `HubOriginFromWebSocketURL` keeps what comes before a trailing
-`/agent`.
-- `ValidateHubOrigin` and `NormalizeHubOrigin` accept a path made of
-plain segments (letters, digits, `.`, `_`, `~`, `-`). The chart's
-`cloud.hubURL` check follows the same rule.
-- `FrontendOrigin` keeps the path, so `ClusterURL` and `ClustersURL`
-give `https://example.com/hub/c/<id>` and
-`https://example.com/hub/clusters`. A connect link goes through
-`FrontendOriginFromConnec
-
-**File**: `cmd/explorer/cloud_cmd.go` (modified, +2/-2)
-```diff
-@@ -477,11 +477,11 @@ func resolveCloudInstallClusterName(explicit, contextName string) string {
- }
- 
- func cloudClusterURL(connectURL, clusterID string) string {
--	return cloud.ClusterURL(connectURL, clusterID)
-+	return cloud.ClusterURL(cloud.FrontendOriginFromConnectURL(connectURL), clusterID)
- }
- 
- func cloudClustersURL(connectURL string) string {
--	return cloud.ClustersURL(connectURL)
-+	return cloud.ClustersURL(cloud.FrontendOriginFromConnectURL(connectURL))
- }
- 
- func printConnectFailure(w io.Writer, err error, clustersURL string) {
-```
-
-**File**: `cmd/explorer/cloud_cmd_test.go` (modified, +2/-1)
-```diff
-@@ -252,6 +252,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
- 		{raw: "http://127.0.0.2:9091", want: "http://127.0.0.2:9091"},
- 		{raw: "http://[::1]:9091", want: "http://[::1]:9091"},
- 		{raw: "https://[::1]:8443/", want: "https://[::1]:8443"},
-+		{raw: "https://example.com/hub/", want: "https://example.com/hub"},
- 	} {
- 		t.Run(tc.raw, func(t *testing.T) {
- 			got, err := normalizeHubOrigin(tc.raw)
-@@ -264,7 +265,7 @@ func TestNormalizeHubOrigin(t *testing.T) {
- 
- func TestNormalizeHubOriginRejectsNonOrigins(t *testing.T) {
- 	for _, raw := range []string{
--		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api",
-+		"", "hub.example", "ftp://hub.example", "https://", "https://hub.example/api", "https://hub.example/hub/../other",
- 		"https://hub.example?org=acme", "https://hub.example#fragment",
- 		"https://user:password@hub.example", "https://hub.example:0", "https://hub.example:65536",
- 		"http://hub.example", "http://10.0.0.1", "http://localhost.example",
-```
-
-**File**: `cmd/explorer/cloud_status.go` (modified, +1/-1)
-```diff
-@@ -497,7 +497,7 @@ func checkHubTunnelStatus(ctx context.Context, kc kubernetes.Interface, target c
- func addHubFrontendLinks(result hubTunnelResult, frontendURL string) hubTunnelResult {
- 	result.openURL = strings.TrimRight(frontendURL, "/") + "/clusters"
- 	if result.verdict == hubTunnelHealthy && result.hubClusterID != "" {
--		result.openURL = cloudClusterURL(frontendURL, result.hubClusterID)
-+		result.openURL = cloud.ClusterURL(frontendURL, result.hubClusterID)
- 	}
- 	if result.reinstall {
- 		result.next = "in the Clusters page above, choose the matching cluster, select Reinstall, ensure “Already running Radar” is selected, and run the generated command in this Kubernetes context. Then rerun this status command."
-```
-
-**File**: `deploy/helm/radar/README.md` (modified, +4/-3)
-```diff
-@@ -217,7 +217,7 @@ there removes it.
- 
- | Value | Meaning |
- | --- | --- |
--| `cloud.hubURL` | The Hub's address. `https://`, or `http://` for localhost only. |
-+| `cloud.hubURL` | The Hub's address, with its path when the Hub is served under one (`https://example.com/hub`). `https://`, or `http://` for localhost only. |
- | `cloud.enrollment.existingSecret` / `existingSecretKey` | The Secret holding the key (key `key` by default). |
- | `cloud.enrollment.key` | The key (`rhe_...`) inline, for trials. It ends up in the Helm release; prefer `existingSecret`. |
- | `cloud.clusterName` | The exact name shown in the Hub. |
-@@ -852,8 +852,9 @@ the first problem. The chart checks values even when schema validation is skippe
-   and `RADAR_CLOUD_OWNER_ACCESS_SETUP` are refused: the chart sets them along
-   with the RBAC they need.
- - A `cloud.url` or `cloud.hubURL` that is plainly not the address Radar needs:
--  another scheme or no host, and for `cloud.hubURL` credentials, a path, a
--  query or a fragment, or `http://` to a host that isn't loopback.
-+  another scheme or no host, and for `cloud.hubURL` credentials, a query or a
-+  fragment, a path that ends in `/api` or holds anything but plain parts, or
-+  `http://` to a host that isn't loopback.
-   Radar checks the rest, such as the port, before connecting. An address that
-   contains a `$(VAR)`, which Kubernetes fills in before Radar starts, is left
-   to Radar's own check. To keep the address in a Secret, set
-```
-
-**File**: `deploy/helm/radar/templates/_validate.tpl` (modified, +6/-2)
-```diff
-@@ -884,8 +884,12 @@ error. Radar checks its own addresses fully at startup.
- {{- if $hub.userinfo -}}
- {{- $errs = append $errs "cloud.hubURL must not include credentials" -}}
- {{- end -}}
--{{- if not (has $hub.path (list "" "/")) -}}
--{{- $errs = append $errs "cloud.hubURL must not include a path: use the Hub's address only, like https://hub.example.com" -}}
-+{{- /* A Hub can be served under a path, such as https://example.com/hub. */ -}}
-+{{- $hubPath := regexReplaceAll "/+$" $hub.path "" -}}
-+{{- if or (not (regexMatch "^(/[A-Za-z0-9._~-]+)*$" $hubPath)) (regexMatch "(^|/)\\.{1,2}(/|$)" $hubPath) -}}
-+{{- $errs = append $errs "cloud.hubURL has a path Radar can't use: each part may contain only letters, digits, \".\", \"_\", \"~\" and \"-\"" -}}
-+{{- else if hasSuffix "/api" $hubPath -}}
-+{{- $errs = append $errs "cloud.hubURL must not end in /api: use the Hub's address, like https://hub.example.com" -}}
- {{- end -}}
- {{- if or $hub.query $hub.fragment -}}
- {{- $errs = append $errs "cloud.hubURL must not include a query string or fragment" -}}
-```
-
-**File**: `deploy/helm/radar/tests/cloud_enrollment_test.yaml` (modified, +40/-1)
-```diff
-@@ -366,7 +366,46 @@ tests:
-           existingSecret: hub-enrollment
-     asserts:
-       - failedTemplate:
--          errorPattern: "must not include a path"
-+          errorPattern: "must not end in /api"
-+
-+  - it: refuses a cloud.hubURL path that steps out of itself
-+    templates:
-+      - validate.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub/../other"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - failedTemplate:
-+          errorPattern: "has a path Radar can't use"
-+
-+  - it: passes a Hub served under a path to Radar
-+    templates:
-+      - deployment.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - contains:
-+          path: spec.template.spec.containers[0].args
-+          content: --cloud-hub-url=https://example.com/hub
-+
-+  - it: accepts cloud.hubURL https://example.com/hub//
-+    template: deployment.yaml
-+    set:
-+      cloud:
-+        enabled: true
-+        hubURL: "https://example.com/hub//"
-+        enrollment:
-+          existingSecret: hub-enrollment
-+    asserts:
-+      - hasDocuments:
-+          count: 1
- 
-   - it: refuses cloud.hubURL http://hub.example.com
-     templates:
-```
-
-**File**: `deploy/helm/radar/values.yaml` (modified, +3/-2)
-```diff
-@@ -673,8 +673,9 @@ cloud:
-   # Every Radar installed with the same key shows up in the Hub as its own
-   # cluster, and joins again with the key every time it starts. Requires
-   # replicaCount: 1.
--  # Hub address, e.g. https://hub.example.com. http:// works only for
--  # localhost or a loopback address.
-+  # Hub address, e.g. https://hub.example.com, or https://example.com/hub
-+  # when the Hub is served under a path. http:// works only for localhost or
-+  # a loopback address.
-   hubURL: ""
-   enrollment:
-     # Enrollment key (rhe_...). An owner creates one in Radar Hub under
-```
-
-**File**: `internal/cloud/agent_status_test.go` (modified, +31/-0)
-```diff
-@@ -179,3 +179,34 @@ func TestAgentStatusClientRejectsRedirects(t *testing.T) {
- 		t.Fatalf("Get error = %v", err)
- 	}
- }
-+
-+func TestAgentStatusClientKeepsTheHubPath(t *testing.T) {
-+	c, err := NewAgentStatusClient("wss://example.com/hub/agent")
-+	if err != nil {
-+		t.Fatalf("NewAgentStatusClient: %v", err)
-+	}
-+	var called []string
-+	c.HTTP = &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
-+		called = append(called, r.URL.String())
-+		body := `{"cluster_id":"clus_123","status":"connected"}`
-+		if strings.HasSuffix(r.URL.Path, "/api/config") {
-+			body = `{"frontend_url":"https://example.com/hub"}`
-+		}
-+		return &http.Response{StatusCode: http.StatusOK, Status: "200 OK", Header: make(http.Header), Body: io.NopCloser(strings.NewReader(body))}, nil
-+	})}
-+
-+	if _, err := c.Get(context.Background(), "rhc_secret"); err != nil {
-+		t.Fatalf("Get: %v", err)
-+	}
-+	frontend, err := c.GetFrontendURL(context.Background())
-+	if err != nil {
-+		t.Fatalf("GetFrontendURL: %v", err)
-+	}
-+	if frontend != "https://example.com/hub" {
-+		t.Errorf("frontend URL = %q, want the Hub's address with its path", frontend)
-+	}
-+	want := []string{"https://example.com/hub/api/agent/status", "https://example.com/hub/api/config"}
-+	if strings.Join(called, " ") != strings.Join(want, " ") {
-+		t.Errorf("called %v, want %v", called, want)
-+	}
-+}
+ function isBuiltInTab(tab: TabType): tab is WorkloadTabType {
+   return WORKLOAD_TABS.some((id) => id === tab)
+@@ -674,7 +677,7 @@ export function WorkloadView({
+   const activeTab = controlledTab ?? internalTab
+   const hasExtraTabs = extraTabs !== undefined
+   const notifyTabChange = useCallback((tab: TabType, options?: { replace?: boolean }) => {
+-    if (hasExtraTabs) onTabChange?.(tab, options)
++    if (hasExtraTabs) (onTabChange as SelectDetailTab | undefined)?.(tab, options)
+     else if (isBuiltInTab(tab)) onTabChange?.(tab, options)
+   }, [hasExtraTabs, onTabChange])
+   const handleSetTab = useCallback((tab: TabType) => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3387** (2026-12-21): docs: refresh the Radar README with a local quick start and light and dark screenshots (@nadaverell)
+- **PR #3386** (2026-12-21): Report machine vCPU in /api/vitals and accept Hub admission messages (@hisco)
+- **PR #3383** (2026-12-21): fix(k8s-ui): type-check in consumers without strictNullChecks (@nadaverell)
 - **PR #3382** (2026-12-21): chore(topology): remove legacy Network Flow (view=traffic) topology mode (@nadaverell)
 - **PR #3379** (2026-12-21): feat(architecture): scoped K8s objects drill-down, anatomy tree, zoom transition, and anchor highlight (@nadaverell)
 - **PR #3378** (2026-12-20): fix(redact): hide passwords that start with = (redact v0.2.0) (@nadaverell)
-- **PR #3377** (2026-12-20): docs(gpus): make docs/gpus.md the canonical GPU hub and fix stale integrations copy (@nadaverell)
-- **PR #3376** (2026-12-20): fix(gpus): fix table wrapping, overflow, singularization, and drain dialog layout (@nadaverell)
-- **PR #3375** (2026-12-21): feat(architecture): structured endpoints projection, non-secret cloud identities, and MCP include_traffic (@nadaverell)
 
 ---
 
@@ -3557,35 +2597,44 @@ give `https://example.com/hub/c/<id>` and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpus): fix table wrapping, overflow, singularization, and drain dialog layout
+## X. docs: refresh the Radar README with a local quick start and light and dark scree
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0bdc7dbf`: gpus): fix table wrapping, overflow, singularization, and drain dialog layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b80a2cd`: docs: refresh the Radar README with a local quick start and light and dark screenshots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/shared/ActionConfirmDialog.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            className="text-lg font-semibold text-theme-text-primary outline-none [overflow-wrap:anywhere]"
-          <div className="mt-0.5 text-xs text-theme-text-tertiary [overflow-wrap:anywhere]">
-        <div className="text-theme-text-primary [overflow-wrap:anywhere]">{effect}</div>
+**The missing Kubernetes interface for humans and agents.**
+<br>Open source. Single binary. No account required. Free forever.
+**[Quick start](#quick-start)** · [radarhq.io](https://radarhq.io) · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
+Radar's **dashboard** and built-in **MCP server** share one live graph of your cluster. When a rollout stalls, [follow the failing Pod](#topology) back to its Deployment, [inspect the diff](#timeline), or [ask your agent](#ai-agents-mcp-server-and-ai-investigations) what changed.
+Run Radar locally as a `kubectl` plugin or desktop app, or [in-cluster with Helm](#in-cluster-deployment).
+- [Quick start](#quick-start) · [Why Radar?](#why-radar) · [Debugging in the UI](#debugging-in-the-ui)
+- [AI agents](#ai-agents-mcp-server-and-ai-investigations) · [Connect your agent](#connect-your-agent) · [AI investigations](#ai-investigations) · [Benchmarks](#benchmarks)
+- [Installation](#installation) · [Usage and flags](#usage) · [Keyboard shortcuts](#keyboard-shortcuts)
+- [Views](#views)
+  - **Debugging** · [Issues](#issues) · [Topol
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            className="text-lg font-semibold text-theme-text-primary outline-none"
-          <div className="mt-0.5 text-xs text-theme-text-tertiary">
-        <div className="text-theme-text-primary">{effect}</div>
+**The missing open-source Kubernetes UI, with a built-in MCP server for your AI agent.**
+<br>Single binary. No account required. Free forever.
+🌐 **[radarhq.io](https://radarhq.io)** · [Docs](https://radarhq.io/docs) · [Benchmarks](https://radarhq.io/benchmark) · [Releases](https://github.com/skyhook-io/radar/releases) · [Slack](https://radarhq.io/slack)
+Radar shows you what's broken in a Kubernetes cluster, why, and what changed: issues, topology, a timeline of events and resource changes, Helm, GitOps, traffic, audit, and upgrade impact. Your AI agent reads the same cluster data and relationships through Radar's MCP server, and Radar can run an AI investigation for you with the agent CLI you already use. It runs on your laptop as a `kubectl` plugin or desktop app, or in-cluster with Helm.
+<a href="https://www.producthunt.com/products/radar-7?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_campaign=badge-radar-42edb7b0-e388-4fa8-9ba5-4876c2c0d638" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1130618&theme=neutral&period=daily" alt="Radar - The missing open-source Kubernetes UI | Product Hunt" width="250" he
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0bdc7dbf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b80a2cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

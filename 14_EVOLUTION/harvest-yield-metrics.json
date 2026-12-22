@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T20:43:53.438Z",
-  "total_cycles_completed": 19808,
-  "total_learnings_persisted": 19808,
-  "total_rules_promoted": 16761,
+  "last_updated": "2026-12-22T20:57:17.107Z",
+  "total_cycles_completed": 19810,
+  "total_learnings_persisted": 19810,
+  "total_rules_promoted": 16762,
   "history": [
-    {
-      "timestamp": "2026-12-22T00:41:29.156Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T01:09:21.050Z",
-      "repository": "meta/docusaurus",
-      "learningId": "learn-github-meta-docusaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T01:09:21.811Z",
       "repository": "prof18/feed-flow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T20:43:53.438Z",
       "repository": "KeyboardKit/KeyboardKit",
       "learningId": "learn-github-keyboardkit-keyboardkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T20:57:07.501Z",
+      "repository": "microsoft/Mage-VL-Cowork",
+      "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T20:57:17.107Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
