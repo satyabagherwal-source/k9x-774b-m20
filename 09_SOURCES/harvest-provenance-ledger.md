@@ -20971,3 +20971,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-22T05:12:21.062Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `23df2c85` | Multi-dimensional audit evidence | 2026-12-22T05:12:31.179Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `77cb6a06` | Multi-dimensional audit evidence | 2026-12-22T05:12:36.332Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T05:27:34.099Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `c732e6e7` | Multi-dimensional audit evidence | 2026-12-22T05:27:49.084Z |

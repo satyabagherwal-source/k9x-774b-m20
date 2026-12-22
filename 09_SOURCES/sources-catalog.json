@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "98887945",
+    "sourceVersion": "c732e6e7",
     "license": "Apache-2.0",
-    "contentHash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
-    "lastHarvestedAt": "2026-12-19T16:43:07.162Z",
+    "contentHash": "0df8a72fe628161f2ad2d95e2bf54b0cae60b25fe224f0abb0be2033bb8d619f",
+    "lastHarvestedAt": "2026-12-22T05:27:49.084Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -10545,8 +10545,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceVersion": "hf-comfy-org-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
-    "lastHarvestedAt": "2026-12-16T08:51:15.836Z",
+    "contentHash": "ee247768c4f50bbaec5a6864706ca985b061597a89d975aeddf56217b46f571a",
+    "lastHarvestedAt": "2026-12-22T05:27:34.099Z",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo"
   },
   "hf-unsloth-flint-gguf": {

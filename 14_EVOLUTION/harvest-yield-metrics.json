@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T05:12:36.338Z",
-  "total_cycles_completed": 19659,
-  "total_learnings_persisted": 19659,
-  "total_rules_promoted": 16651,
+  "last_updated": "2026-12-22T05:27:49.092Z",
+  "total_cycles_completed": 19661,
+  "total_learnings_persisted": 19661,
+  "total_rules_promoted": 16652,
   "history": [
-    {
-      "timestamp": "2026-12-21T07:28:07.535Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T07:59:02.472Z",
-      "repository": "Systran/faster-whisper-small",
-      "learningId": "learn-huggingface-systran-faster-whisper-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T07:59:11.811Z",
       "repository": "darrylmorley/whatcable",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T05:12:36.338Z",
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:27:34.107Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T05:27:49.092Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

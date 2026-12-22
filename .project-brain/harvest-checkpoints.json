@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T05:12:36.342Z",
+  "last_updated": "2026-12-22T05:27:49.096Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
-      "verified_at": "2026-12-19T16:43:07.172Z",
+      "content_hash": "0df8a72fe628161f2ad2d95e2bf54b0cae60b25fe224f0abb0be2033bb8d619f",
+      "verified_at": "2026-12-22T05:27:49.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:43:07.172Z"
+      "last_updated": "2026-12-22T05:27:49.095Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "48b80f69cca48969ab49e3502f376f590d3a2b78aeefe6ac76de5e9c5918c712",
-      "verified_at": "2026-12-22T01:56:37.484Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "ee247768c4f50bbaec5a6864706ca985b061597a89d975aeddf56217b46f571a",
+      "verified_at": "2026-12-22T05:27:34.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:56:37.484Z"
+      "last_updated": "2026-12-22T05:27:34.110Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",

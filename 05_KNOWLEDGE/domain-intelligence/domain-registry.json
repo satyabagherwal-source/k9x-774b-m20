@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T05:12:44.946Z",
-  "total_records": 4596,
+  "last_updated": "2026-12-22T05:27:58.222Z",
+  "total_records": 4598,
   "domains": {
     "A": {
       "total": 55,
@@ -3808,7 +3808,7 @@
       ]
     },
     "I": {
-      "total": 272,
+      "total": 274,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4081,7 +4081,9 @@
         "DOM-I-0BF1FFD9",
         "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-core-invariants",
         "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
+        "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian"
       ]
     },
     "J": {
@@ -17387,8 +17389,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "97dc2df979a38b14aaf3edb5b20f3cc21af58c6c053aa0267e136e3bec689789",
-      "created_at": "2026-12-22T02:40:58.697Z"
+      "content_hash": "daadc7b368a358c467ccb37f4ed20c793ea6c2d7e20f7c14d15f124e89a7a3d0",
+      "created_at": "2026-12-22T05:27:58.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30208,10 +30210,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "content_hash": "9373c7f4f90055abdcb43e413833bd5919bf7258fa676a7745286d86d206e081",
-      "created_at": "2026-12-22T01:56:38.021Z"
+      "content_hash": "a720531098ee4711b243300b40d5a88c9beeac529c9dd89bcd26cf002eeb34fe",
+      "created_at": "2026-12-22T05:27:34.569Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-z-image-turbo-learnings-core-invari",
@@ -30219,8 +30221,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-learnings-research-knowledge-intelligence-hf-comfy-or.md",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
-      "content_hash": "7d9433b3659da300d3860b87fb797115e58fe0257654b97ceaff76a900bf189f",
-      "created_at": "2026-12-16T05:31:41.312Z"
+      "content_hash": "91ec3289f1b37847bad74482c8b307e42a00dee64132bad3c354c024500244bf",
+      "created_at": "2026-12-22T05:27:54.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nv",
@@ -83050,6 +83052,24 @@
       "repository": "projectdiscovery-nuclei-learnings",
       "content_hash": "cf9973a38aa8d0b8c4a16ba3f8c7dd03eb73462bbd36a049df869245ed91cec2",
       "created_at": "2026-12-22T04:35:00.210Z"
+    },
+    "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: langchain4j/langchain4j Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-langchain4j-langchain4j-content-information-intelligence-langchain4j-langchain4j.md",
+      "repository": "langchain4j/langchain4j",
+      "content_hash": "5d1a67f5b4d976d533d193bc19d22cf7604512057e36d4363dcf6cc2cabd7de3",
+      "created_at": "2026-12-22T05:27:49.997Z"
+    },
+    "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian": {
+      "record_id": "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: langchain4j-langchain4j-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-langchain4j-langchain4j-learnings-content-information-intelligence-langchain4j-l.md",
+      "repository": "langchain4j-langchain4j-learnings",
+      "content_hash": "1a6c1b4a9e26ed2f3a0aaa4b3b02127304ecc46ec9a89e8c4addbab4ec9d0505",
+      "created_at": "2026-12-22T05:27:55.837Z"
     }
   }
 }

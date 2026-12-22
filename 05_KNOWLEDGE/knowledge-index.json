@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T05:12:45.247Z",
+  "last_updated": "2026-12-22T05:27:58.656Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39499,
+  "total_items": 39504,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218572,8 +218572,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "98887945",
-      "content_hash": "dcc71a1f9fbf58caebbfe2eac0535efb373a5ea2ece42b7d2f8b845045851857",
+      "source_version": "c732e6e7",
+      "content_hash": "0df8a72fe628161f2ad2d95e2bf54b0cae60b25fe224f0abb0be2033bb8d619f",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -218706,6 +218706,11 @@
           "number": 15009,
           "title": "Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15398,
+          "title": "cancel pending operations and clear connection on WebSocket error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218713,7 +218718,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:43:06.653Z",
+      "verified_at": "2026-12-22T05:27:48.531Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218767,10 +218772,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "98887945",
-      "content_hash": "dcc835cbfb9719a7feffc03124e751e1eb35606275f5f9f522acc2648cc54a06",
+      "source_version": "c732e6e7",
+      "content_hash": "b31f83bd5759f77b76a164da39fdf9d46417d519f9a4a4a250474f1c49143aa7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:43:08.454Z"
+      "persisted_at": "2026-12-22T05:27:50.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -237285,9 +237290,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "97dc2df979a38b14aaf3edb5b20f3cc21af58c6c053aa0267e136e3bec689789",
+      "content_hash": "daadc7b368a358c467ccb37f4ed20c793ea6c2d7e20f7c14d15f124e89a7a3d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T02:40:58.697Z"
+      "persisted_at": "2026-12-22T05:27:58.222Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237297,9 +237302,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "71242111857ae275289cd0afb97010fd01de7bf0f531d9bc3e2e6c448a3fd820",
+      "content_hash": "5ecf712142a8da6c2be45fb4cccf9dc9ea50567370637a1d4c6e009ee9accf2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T02:40:59.097Z"
+      "persisted_at": "2026-12-22T05:27:58.656Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -297768,13 +297773,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-z-image-turbo-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z_image_turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-z-image-turbo-research-knowledge-intelligence-comfy-org-z-image-tur.md",
       "title": "Research & Knowledge Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
       "repository": "Comfy-Org/Z-Image-Turbo",
-      "source_version": "hf-comfy-org-z_image_turbo",
-      "content_hash": "9373c7f4f90055abdcb43e413833bd5919bf7258fa676a7745286d86d206e081",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "a720531098ee4711b243300b40d5a88c9beeac529c9dd89bcd26cf002eeb34fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T01:56:38.021Z"
+      "persisted_at": "2026-12-22T05:27:34.569Z"
     },
     "rule-8978": {
       "learning_id": "rule-8978",
@@ -297836,9 +297841,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
       "repository": "hf-comfy-org-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d9433b3659da300d3860b87fb797115e58fe0257654b97ceaff76a900bf189f",
+      "content_hash": "91ec3289f1b37847bad74482c8b307e42a00dee64132bad3c354c024500244bf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:31:41.312Z"
+      "persisted_at": "2026-12-22T05:27:54.255Z"
     },
     "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn": {
       "item_id": "candidate_directive-test-fix-flaky-tests-in-socket-auth-capture-and-fd-churn",
@@ -300317,7 +300322,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
+      "content_hash": "ee247768c4f50bbaec5a6864706ca985b061597a89d975aeddf56217b46f571a",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "promoted_rules": [
@@ -300337,7 +300342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:51:15.383Z",
+      "verified_at": "2026-12-22T05:27:33.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302305,9 +302310,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ada5e8991bcfe561386581d4446dd471269bc280c550cc63e9e5e7e87d98b83",
+      "content_hash": "372d654126eba9f086469bff47a8a23c480bb357f7652ecbc1323e362f11c7ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:43:18.476Z"
+      "persisted_at": "2026-12-22T05:27:56.250Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -461684,13 +461689,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K70W-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IY4I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bace462f40d4aa5bdc6539cda9f0d7da85cb5f7b12b8d1165abb0e4921c51b4f",
+      "content_hash": "80e4da1a8eac562d6d72239c028a1eafd5c479b49224e579efaf16f263d54cda",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T02:40:58.257Z"
+      "persisted_at": "2026-12-22T05:27:57.762Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -555142,6 +555147,68 @@
       "content_hash": "9b0f107b2bff91c07d11f7266717fea4404da3d41a21db79077ce00d5afe003c",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T05:12:44.613Z"
+    },
+    "rule-15398": {
+      "learning_id": "rule-15398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15398,
+      "title": "cancel pending operations and clear connection on WebSocket error",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "c732e6e7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T05:27:48.531Z"
+    },
+    "candidate_directive-cancel-pending-operations-and-clear-connection-on-websocket-error": {
+      "item_id": "candidate_directive-cancel-pending-operations-and-clear-connection-on-websocket-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IRSC-cancel-pending-operations-and-clear-connection-on-websocket-error.md",
+      "title": "cancel pending operations and clear connection on WebSocket error",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "c732e6e7",
+      "content_hash": "f52046a15bd42f75e682ba486922444bd8c1d7a0a909ab1f8228b05c47613f7c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T05:27:49.549Z"
+    },
+    "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-langchain4j-langchain4j-content-information-intelligence-langchain4j-langchain4j.md",
+      "title": "Content & Information Intelligence: langchain4j/langchain4j Core Invariants",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "c732e6e7",
+      "content_hash": "5d1a67f5b4d976d533d193bc19d22cf7604512057e36d4363dcf6cc2cabd7de3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T05:27:49.997Z"
+    },
+    "candidate_directive-mcp-cancel-pending-operations-and-clear-connection-on-websocket-error": {
+      "item_id": "candidate_directive-mcp-cancel-pending-operations-and-clear-connection-on-websocket-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IW9O-mcp-cancel-pending-operations-and-clear-connection-on-websocket-error.md",
+      "title": "mcp): cancel pending operations and clear connection on WebSocket error",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f27618dd76048e49d179664a2fd0e25d79f942654959ceae0777f076a363cb2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T05:27:55.357Z"
+    },
+    "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian": {
+      "item_id": "domain_intelligence-content-information-intelligence-langchain4j-langchain4j-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-langchain4j-langchain4j-learnings-content-information-intelligence-langchain4j-l.md",
+      "title": "Content & Information Intelligence: langchain4j-langchain4j-learnings Core Invariants",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a6c1b4a9e26ed2f3a0aaa4b3b02127304ecc46ec9a89e8c4addbab4ec9d0505",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T05:27:55.837Z"
     }
   },
   "ai-builder-brain": {

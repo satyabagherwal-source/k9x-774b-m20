@@ -20938,3 +20938,5 @@
 | `CYCLE-20261222-YVCP` | `2026-12-22T05:12:21.049Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-14b-learnings.md` | Yes (`02c06d2e...`) |
 | `CYCLE-20261222-Z35W` | `2026-12-22T05:12:31.172Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15396` | Yes (`efb2f446...`) |
 | `CYCLE-20261222-Z751` | `2026-12-22T05:12:36.325Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15397` | Yes (`504a69af...`) |
+| `CYCLE-20261222-IFUU` | `2026-12-22T05:27:34.086Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md` | Yes (`ee247768...`) |
+| `CYCLE-20261222-IRFB` | `2026-12-22T05:27:49.079Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15398` | Yes (`0df8a72f...`) |
