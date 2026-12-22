@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T13:27:00.296Z",
+  "last_updated": "2026-12-22T13:51:31.233Z",
   "total_records": 4630,
   "domains": {
     "A": {
@@ -17421,8 +17421,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0db6d753182e3e583733340935fdd5f0854536cda8d0a092f7c87e16061cb39b",
-      "created_at": "2026-12-22T09:17:42.274Z"
+      "content_hash": "b49d3a2489b949ddd138a4159b80ca72f26fa96dabb2e474635dc0642d7d5f00",
+      "created_at": "2026-12-22T13:51:31.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24218,8 +24218,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "06f2062be1ff160a7cec2e047ee354f2bb76cb0c81c14c794d98d6f908343764",
-      "created_at": "2026-12-16T17:30:40.650Z"
+      "content_hash": "8bfb1079ca58a6729e2d2a09b6b4f79c0804ea059df2bd4e8eeb5864c2d5b7a6",
+      "created_at": "2026-12-22T13:51:14.178Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -24269,8 +24269,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "9eff46a6143566dd14d7e7d14e16d8372512c7b0b1f49c3c68918212aa40f0a3",
-      "created_at": "2026-12-16T17:31:01.268Z"
+      "content_hash": "b21bfb9297f9cb813e26497a25dec1c8af7dce09be93483b3105ed5a369296f7",
+      "created_at": "2026-12-22T13:51:25.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",
@@ -35760,8 +35760,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "32b80b82d966676648d5b3e9c33144f4590b7e8b3b620243c2dd6dcb9f80c53a",
-      "created_at": "2026-12-22T12:00:50.962Z"
+      "content_hash": "ee958d89493eb6d90aca00dab879917faf7783d1f756d17b5cce45f6ea1ce52f",
+      "created_at": "2026-12-22T13:51:28.343Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

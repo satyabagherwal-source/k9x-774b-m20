@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T13:27:02.220Z",
+  "last_updated": "2026-12-22T13:51:31.637Z",
   "total_verified_learnings": 9386,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fe4134b758bea800da69dee0e1973eea4f890fa676a53029f5312579abb69ee",
+      "content_hash": "5147c16768149ba2cbcd9761aad7c091a9dfce37c1d42dd0217b508e64ade8e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:00:51.403Z"
+      "persisted_at": "2026-12-22T13:51:28.749Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8090d9d29004ae4b8a15e6bc02c07b9adba5747cd4bca0167f275df9b6888092",
+      "content_hash": "569a3fd58697a4c994339c6c8cb844b473c83532986739724357c3e89caede4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:00:51.704Z"
+      "persisted_at": "2026-12-22T13:51:29.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237415,9 +237415,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0db6d753182e3e583733340935fdd5f0854536cda8d0a092f7c87e16061cb39b",
+      "content_hash": "b49d3a2489b949ddd138a4159b80ca72f26fa96dabb2e474635dc0642d7d5f00",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T09:17:42.274Z"
+      "persisted_at": "2026-12-22T13:51:31.233Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237427,9 +237427,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "68a7e09dd3e80cad2b48c691a2ac0436c5bbe4f85170928138d205a4f3a8df26",
+      "content_hash": "89aba88031575359f06735ac8fb20e05100f4ae395baa1a75c009377f1487a14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T09:17:42.746Z"
+      "persisted_at": "2026-12-22T13:51:31.637Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -267307,7 +267307,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "12f06793cf77b6c71b1c5ba31daa720b7666724073dc7447816feeea7db97b08",
+      "content_hash": "42f4ef6ac78b804a0a2228d6d4d35d7c20304628d99019473eda27ed9d61cc82",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md",
       "promoted_rules": [],
@@ -267316,7 +267316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:30:39.689Z",
+      "verified_at": "2026-12-22T13:51:13.144Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267333,9 +267333,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
       "source_version": "hf-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "06f2062be1ff160a7cec2e047ee354f2bb76cb0c81c14c794d98d6f908343764",
+      "content_hash": "8bfb1079ca58a6729e2d2a09b6b4f79c0804ea059df2bd4e8eeb5864c2d5b7a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T17:30:40.650Z"
+      "persisted_at": "2026-12-22T13:51:14.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-large-4-1t-a52b-learnings-c",
@@ -267345,9 +267345,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9eff46a6143566dd14d7e7d14e16d8372512c7b0b1f49c3c68918212aa40f0a3",
+      "content_hash": "b21bfb9297f9cb813e26497a25dec1c8af7dce09be93483b3105ed5a369296f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T17:31:01.268Z"
+      "persisted_at": "2026-12-22T13:51:25.773Z"
     },
     "learn-github-nats-io-nats-go": {
       "learning_id": "learn-github-nats-io-nats-go",
@@ -320588,9 +320588,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "32b80b82d966676648d5b3e9c33144f4590b7e8b3b620243c2dd6dcb9f80c53a",
+      "content_hash": "ee958d89493eb6d90aca00dab879917faf7783d1f756d17b5cce45f6ea1ce52f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:00:50.962Z"
+      "persisted_at": "2026-12-22T13:51:28.343Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -461927,13 +461927,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QDV6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IINA-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "84a9538666e1659b39f9e8740fd3c72add6a20324da902c49f8b1de06f314a80",
+      "content_hash": "0f8bcfc27cd9e144759bb416dfd76934357ac8efff655222cadd66bc653c9d7d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T09:17:41.683Z"
+      "persisted_at": "2026-12-22T13:51:30.790Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -557077,13 +557077,13 @@
       "item_id": "candidate_directive-daemon-reconcile-watcher-after-saved-scan-rules-change",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K6Y0-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IGF1-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "title": "daemon): reconcile watcher after saved scan rules change",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f2dd67a452704b0549d133f07ceb40e371c589111688bd06687060e98de078",
+      "content_hash": "5ee77cffdee9e849c587ea4611be9818010fe480ad83997053aa026aa4b749b1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:00:50.473Z"
+      "persisted_at": "2026-12-22T13:51:27.902Z"
     },
     "rule-15441": {
       "learning_id": "rule-15441",

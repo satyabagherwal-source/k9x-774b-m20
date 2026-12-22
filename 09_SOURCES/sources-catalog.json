@@ -11485,8 +11485,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceVersion": "hf-mistralai-mistral-large-4-1t-a52b",
     "license": "Open-Source",
-    "contentHash": "12f06793cf77b6c71b1c5ba31daa720b7666724073dc7447816feeea7db97b08",
-    "lastHarvestedAt": "2026-12-16T17:30:40.140Z",
+    "contentHash": "42f4ef6ac78b804a0a2228d6d4d35d7c20304628d99019473eda27ed9d61cc82",
+    "lastHarvestedAt": "2026-12-22T13:51:13.632Z",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b"
   },
   "jakeschincariol-arena-skill": {

@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T12:00:48.476Z",
-    "lastVerified": "2026-12-22T12:00:48.476Z",
+    "lastChecked": "2026-12-22T13:51:24.851Z",
+    "lastVerified": "2026-12-22T13:51:24.851Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T13:26:13.102Z",
-    "lastVerified": "2026-12-22T13:26:13.102Z",
+    "lastChecked": "2026-12-22T13:51:24.865Z",
+    "lastVerified": "2026-12-22T13:51:24.865Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1569,9 +1569,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-21T07:59:08.702Z",
+    "lastChecked": "2026-12-22T13:51:18.376Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-21T07:59:08.702Z"
+    "lastVerified": "2026-12-22T13:51:18.376Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -2177,12 +2177,12 @@
     "revisionIdentifier": "7d7ce340"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T04:48:30.797Z",
-    "lastVerified": "2026-12-22T04:48:30.797Z",
+    "lastChecked": "2026-12-22T13:51:19.907Z",
+    "lastVerified": "2026-12-22T13:51:19.907Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2191,7 +2191,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "385835b6"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3706,9 +3707,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-21T05:15:43.554Z",
+    "lastChecked": "2026-12-22T13:51:22.371Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-21T05:15:43.554Z"
+    "lastVerified": "2026-12-22T13:51:22.371Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -7659,9 +7660,9 @@
   "str4d-rage": {
     "name": "rage",
     "officialUrl": "https://github.com/str4d/rage",
-    "lastChecked": "2026-12-20T20:35:23.229Z",
+    "lastChecked": "2026-12-22T13:51:09.858Z",
     "revisionIdentifier": "39ca692d",
-    "lastVerified": "2026-12-20T20:35:23.229Z"
+    "lastVerified": "2026-12-22T13:51:09.858Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -11362,8 +11363,8 @@
     "officialUrl": "https://github.com/superhighfives/pika",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-19T01:24:41.893Z",
-    "lastVerified": "2026-12-19T01:24:41.893Z",
+    "lastChecked": "2026-12-22T13:51:15.292Z",
+    "lastVerified": "2026-12-22T13:51:15.292Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-superhighfives-pika",
@@ -13716,12 +13717,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T17:30:38.955Z",
-    "lastVerified": "2026-12-16T17:30:38.955Z",
+    "lastChecked": "2026-12-22T13:51:12.449Z",
+    "lastVerified": "2026-12-22T13:51:12.449Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-    "contentHash": "12f06793cf77b6c71b1c5ba31daa720b7666724073dc7447816feeea7db97b08",
+    "contentHash": "42f4ef6ac78b804a0a2228d6d4d35d7c20304628d99019473eda27ed9d61cc82",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -21017,3 +21017,4 @@
 | `CYCLE-20261222-LU5M` | `2026-12-22T13:26:06.058Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15448` | Yes (`6bd592e8...`) |
 | `CYCLE-20261222-LVXV` | `2026-12-22T13:26:08.371Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15449` | Yes (`479744f2...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T13:26:58.133Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-46D08F25` [Domain H] | Yes (`e0f6e1c3...`) |
+| `CYCLE-20261222-I5EH` | `2026-12-22T13:51:13.625Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`42f4ef6a...`) |

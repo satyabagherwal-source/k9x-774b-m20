@@ -21050,3 +21050,4 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `dc990f50` | Multi-dimensional audit evidence | 2026-12-22T13:26:06.064Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d660e394` | Multi-dimensional audit evidence | 2026-12-22T13:26:08.377Z |
 | `learn-dom-h-46d08f25` | `project://projectdiscovery-nuclei` | `cc37f381` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T13:26:58.133Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-22T13:51:13.632Z |
