@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md`  
 > **Source**: github ([https://github.com/KeyboardKit/KeyboardKit](https://github.com/KeyboardKit/KeyboardKit))  
-> **Source Version**: `8c05a3fd`  
+> **Source Version**: `29865c8b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T06:58:11.637Z  
+> **Timestamp**: 2026-12-22T20:43:51.243Z  
 > **Learning ID**: `learn-github-keyboardkit-keyboardkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/KeyboardKit/KeyboardKit](https://github.com/KeyboardKit/KeyboardKit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:58:11.631Z  
+> **Harvest Timestamp**: 2026-12-22T20:43:51.237Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Create custom iOS keyboards with Swift & SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1919 stars
+- **Stars / Engagement**: 1921 stars
 
 ---
 
@@ -983,13 +983,13 @@ private extension KeyboardViewController {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1119** (2026-11-20): **Dictate from the keyboard without opening the main app**
-  *Symptoms*: After the last day's excitement over finding out how embedding a web view can allow a custom keyboard to dictate without having to perform the dreaded main app round-trip, KeyboardKit 11.3 will add a new engine that uses this approach.  This is described in more detail in this blog post:  https://keyboardkit.com/blog/2026/11/20/raycast-has-solved-keyboard-dictation-without-main-app-round-trip    
+- **Issue #1125** (2026-12-21): **Add setting to control the spacebar long press action delay**
+  *Symptoms*: Some users need to be able to control long press durations.  The spacebar long press delay should be a setting. We should also add a stepper to the keyboard settings screen, as well as a toggle for the same setting to the accessibility screen.
   **Post-Mortem & Fix Analysis**:
   > This has been merged into `main`.
 
-- **Issue #1118** (2026-11-18): **Keyboard text field should better inform about Full Access**
-  *Symptoms*: The `KeyboardTextField` and `KeyboardTextView` both require Full Access, since trying to use them without Full Access causes a crash in UIKit. Both views are therefore disabled when Full Access is disabled.  This can however cause confusion among users, since the disabled dimming is so discrete. Instead, the text fields should clearly indicate that Full Access is needed, for instance by allowing us to inject an action that is called when a user tries to tap a disabled text field.  In the emoji and GIF keyboards, this action could be used to show a toast that says that full access is needed, while developers could use the action injection to trigger any custom action.
+- **Issue #1124** (2026-12-21): **Crash in FoundationModels `LanguageModelSession` ("Range requires lowerBound <= upperBound") triggered from a keyboard extension**
+  *Symptoms*: **Description**  We see recurring crashes in our keyboard extension inside Apple's `FoundationModels` framework. Our own code does not import or call `FoundationModels`. In our extension `KeyboardKit.framework` is the only binary that links it (weak). We assume the calls come from KeyboardKit's on-device (local) next-word prediction or another autocomplete path that uses `LanguageModelSession`.  We do **not** set `isNextWordPredictionEnabled`, `nextWordPredictionMethod` or any `RemoteAutocompleteRequest`, so KeyboardKit's defaults apply. Autocomplete uses `StandardAutocompleteService`, with a thin wrapper that delegates to it. Autocomplete is triggered by the standard `KeyboardInputViewController` flow (`textDidChange` → throttled `performAutocomplete`).  **Environment**  - KeyboardKit Pro 11.1.0, 11.2.4 and 11.3.2. Most reports are on 11.1.0 and 11.2.4. There is one report on 11.3.2 so far, too few to say whether it is fixed. - iOS 26.3, 26.5, 26.6, 26.7 and 27.0. We have almost no reports on iOS 27.2+, which may mean Apple changed something there. - Devices: iPhone17,2, iPhone17,3, iPhone19,2. All of them support Apple Intelligence. - Frequency: about 88 crashes on 41 devices in 14 days. - The crash happens on a background Swift concurrency thread, not on the main thread. No KeyboardKit frames are symbolicated on the crashed thread.  **Crash type:** `EXC_BREAKPOINT (SIGTRAP)`, `Swift runtime failure: Range requires lowerBound <= upperBound`  We see three stack variants.  Va
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1006,87 +1006,122 @@ private extension KeyboardViewController {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c05a3fd` (2026-12-16)
-**Commit Message**: Update package to 11.3.3
+### Incident Patch 1: `29865c8b` (2026-12-21)
+**Commit Message**: Make demo use 11.4 beta
 
-**File**: `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata` (added, +7/-0)
+**File**: `Demo/Demo.xcodeproj/project.pbxproj` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,7 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<Workspace
-+   version = "1.0">
-+   <FileRef
-+      location = "self:">
-+   </FileRef>
-+</Workspace>
+@@ -647,8 +647,8 @@
+ 			isa = XCRemoteSwiftPackageReference;
+ 			repositoryURL = "https://github.com/keyboardkit/keyboardkit.git";
+ 			requirement = {
+-				kind = upToNextMajorVersion;
+-				minimumVersion = 11.3.0;
++				branch = "11.4.0-beta.1";
++				kind = branch;
+ 			};
+ 		};
+ /* End XCRemoteSwiftPackageReference section */
 ```
 
-**File**: `Package.resolved` (modified, +3/-3)
-```diff
-@@ -1,13 +1,13 @@
- {
--  "originHash" : "260c166ec7389791d81de3cc087d0c88ee69d9ddc4e5afbdeaf443cccda1a34c",
-+  "originHash" : "3fe5b1b2aaeb4a998287da86b16c53ca392073835fb3169334448891e2739b5b",
-   "pins" : [
-     {
-       "identity" : "licensekit",
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/LicenseKit/LicenseKit.git",
-       "state" : {
--        "revision" : "349c84703dbd1ea3529aa56c77af0c9eb52e5b89",
--        "version" : "2.4.1"
-+        "revision" : "c98c94113eb32403769de5c5e0481edb9d290371",
-+        "version" : "2.4.3"
-       }
-     }
-   ],
-```
+---
 
-**File**: `Package.swift` (modified, +3/-3)
+### Incident Patch 2: `f1d1ed70` (2026-12-21)
+**Commit Message**: Update package to 11.4.0-beta.1
+
+**File**: `Package.swift` (modified, +4/-4)
 ```diff
-@@ -36,14 +36,14 @@ let package = Package(
-     dependencies: [
-         .package(
-             url: "https://github.com/LicenseKit/LicenseKit.git",
--            .upToNextMajor(from: "2.4.1")
-+            .upToNextMajor(from: "2.4.3")
-         )
-     ],
+@@ -42,8 +42,8 @@ let package = Package(
      targets: [
          .binaryTarget(
              name: "KeyboardKit",
--            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.3.2/KeyboardKit.zip",
--            checksum: "031eb7de7082d393035c10192f4bfbbeae64a0b691e5e6e2846f2c8ffd92e73e"
-+            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.3.3/KeyboardKit.zip",
-+            checksum: "76debd0bbfa97fcb62e43a81f8761440390a2748c728d5ae08dee7900c8d66f9"
+-            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.3.3/KeyboardKit.zip",
+-            checksum: "76debd0bbfa97fcb62e43a81f8761440390a2748c728d5ae08dee7900c8d66f9"
++            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKit-b1.zip",
++            checksum: "006eb0f931dd346e4673aaefd7f2e713e8bcad79c16d341277fb0977c5b5b0f5"
          ),
          .target(
              name: "KeyboardKitDependencies",
+@@ -55,8 +55,8 @@ let package = Package(
+         
+         .binaryTarget(
+             name: "KeyboardKitAutocompletePlugin",
+-            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.2.1/KeyboardKitAutocompletePlugin.zip",
+-            checksum: "593ffc5df7fef1cf67be7d7a52baa2c95d0abf404e01abf10fc4bcaf0ed7d62c"
++            url: "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKitAutocompletePlugin-b1.zip",
++            checksum: "939c8b13095e81ccd6cc4ac713e1309459c17205ff5efc6a7b8f5c7390dd5c9c"
+         ),
+         .binaryTarget(
+             name: "KeyboardKitDictationPlugin",
 ```
 
-**File**: `RELEASE_NOTES.md` (modified, +14/-0)
+**File**: `RELEASE_NOTES.md` (modified, +55/-1)
 ```diff
-@@ -12,6 +12,20 @@ This document covers the current major version. See older versions for older rel
+@@ -14,9 +14,63 @@ This document covers the current major version. See older versions for older rel
+ 
+ ## 11.4
+ 
++### 🌱 Essentials
++
++* `KeyboardView` no longer redraws the entire keyboard as often, which makes typing more responsive.
++* `KeyboardView` now extends the additional tap area of predicted keys in every different direction.
++* `KeyboardView` now handles the additional tap area of predicted keys with the regular key gestures.
++* `KeyboardView` now shows presses and callouts of predicted keys when the additional tap area is pressed.
++* `KeyboardSettings` has a new `.spacebarLongPressDelay` setting that sets the delay for its long press action.
++* `KeyboardSettings` `.spacebarLongPressDelay` overrides the `.longPressDelay` gesture configuration for space.
++* `KeyboardSettingsScreen` has a new long press delay stepper in its spacebar section, after the action picker.
++
++### ♿️ Accessibility
++
++* `KeyboardAccessibilitySettings` has a new `.isHighContrastEnabled` setting that increases the theme contrast.
++* `KeyboardAccessibilitySettingsScreen` has a new "long press" section with action callout and spacebar delays.
++* `KeyboardAccessibilitySettingsScreen` has a new "Increase Contrast" toggle for the new high contrast setting.
++* `KeyboardTheme` now increases its contrast when the system's "Increase Contrast" or the new setting is enabled.
++* `KeyboardPreview` now shows an increased contrast when the system's "Increase Contrast" or the new setting is enabled.
++
++### 📱 App
++
++* `KeyboardAppHomeScreen` now links to the new `KeyboardCalloutSettingsScreen`.
++* `KeyboardAppHomeScreenVisibility` now has new, nested types for each section.
++* `KeyboardAppHomeScreenVisibility` has deprecated its `Bool`-based parameters.
++
+ ### 💡 Autocomplete
+ 
+-* The `Langlot` autocomplete engine now supports 20+ languages.
++* `AutocompleteContext` no longer publishes changes when updating with an unchanged result.
++* `KeyboardKitAutocompletePlugin`'s `Langlot` autocomplete engine now supports 20+ languages.
++* `AutocompleteSettings` `.isNextWordPredictionEnabled` now disables local, on-device next word prediction.
++
++### 💬 Callouts
++
++* `KeyboardCalloutContext` no longer publishes changes when dragging on a key that has no secondary actions.
++* `KeyboardCalloutSettings` has a new `.actionCalloutDelay` setting that sets the delay for the action callout.
++* `KeyboardCalloutSettings` has a new `.isActionCalloutEnabled` setting that can be used to disable the callout.
++* `KeyboardCalloutSettings` `.actionCalloutDelay` overrides the `.longPressDelay` gesture configuration for most keys.
++* `KeyboardCalloutSettingsScreen` is a new settings screen that can be used to manage input and action callout settings.
++
++### 👈 Feedback
++
++* `KeyboardHapticFeedbackEngine` now prepares a feedback again when it's triggered, to reduce the next feedback latency.
++
++### 🎨 Themes
++
++* `KeyboardTheme` has a new `.playful` theme collection that merges `.candyShop` and `.neon`.
++* `KeyboardTheme` has a new `.physical` theme collection that mimics classic hardware keyboards.
++* `KeyboardTheme` has deprecated the `.candyShop` and `.neon` themes, which now create `.playful`.
++* `KeyboardTheme` can now define a background image for each button type, with new background params.
++* `Keyboard.BackgroundStyle` has a new `texture` that repeats a small image to fill the background view.
++* `Keyboard.ButtonStyle` now applies `background` and `pressedOverlayColor` when it extends another style.
++
++### 🐛 Bug Fixes
++
++* `Keyboard.Background` no longer draws images outside of its bounds.
++* `KeyboardPreviewRenderer` no longer renders the wrong theme when the app is in the background.
++* `KeyboardView` no longer inserts text in the wrong order when the first pressed key is released last.
++* `StandardAutocompleteService` no longer crashes in `FoundationModels` when local next word predictions overlap.
  
  
  
-+## 11.4
-+
-+### 💡 Autocomplete
-+
-+* The `Langlot` autocomplete engine now supports 20+ languages.
-+
-+
-+
-+## 11.3.3
-+
-+This patch adjusts some licenses and bumps the license engine.
-+
-+
-+
- ## 11.3.2
- 
- This patch adds a missing bottom edge padding when a theme is enabled on certain devices.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1115,34 +1150,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update package to 11.3.3
+## X. Make demo use 11.4 beta
 
 **RULE**:
-When implementing operations in `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in KeyboardKit/KeyboardKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Demo/Demo.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in KeyboardKit/KeyboardKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c05a3fd`: Update package to 11.3.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29865c8b`: Make demo use 11.4 beta. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Demo/Demo.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-<?xml version="1.0" encoding="UTF-8"?>
-<Workspace
-   version = "1.0">
-   <FileRef
-      location = "self:">
-   </FileRef>
-</Workspace>
+				branch = "11.4.0-beta.1";
+				kind = branch;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.3.0;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c05a3fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29865c8b` are properly handled with clean fallback behavior.

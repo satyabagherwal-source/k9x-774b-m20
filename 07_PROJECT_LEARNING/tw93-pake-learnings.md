@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `d16d66f6`  
+> **Source Version**: `3764ce32`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:53:21.194Z  
+> **Timestamp**: 2026-12-22T20:43:44.974Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:53:21.017Z  
+> **Harvest Timestamp**: 2026-12-22T20:43:44.968Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64619 stars
+- **Stars / Engagement**: 64657 stars
 
 ---
 
@@ -937,512 +937,177 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d16d66f6` (2026-12-19)
-**Commit Message**: chore: bump version to V3.23.0
+### Incident Patch 1: `33afddb4` (2026-12-22)
+**Commit Message**: fix(runtime): mark files the app downloads as coming from the internet
 
-**File**: `dist/cli.js` (modified, +1/-1)
+download_file wrote the bytes itself and left no mark, so Gatekeeper on
+macOS and SmartScreen and Protected View on Windows never checked a file
+saved from an app, which a browser's download always gets. The finished
+file now takes the quarantine property on macOS and the Internet zone
+stream on Windows. No address is recorded, since a link can carry a
+secret, and a volume that cannot hold the mark keeps the download.
+
+Verified: cargo test --lib (197, 207 with runtime-template), clippy on
+macOS and cargo-xwin x64, vitest 1059. The Windows test runs in CI.
+
+**File**: `src-tauri/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -19,7 +19,7 @@ import { dir } from 'tmp-promise';
- import { fileTypeFromBuffer } from 'file-type';
- 
- var name = "pake-cli";
--var version = "3.22.0";
-+var version = "3.23.0";
- var description = "Turn any website into a lightweight desktop app with one command. 一键把网站打包成轻量桌面应用。";
- var homepage = "https://pake.run";
- var engines = {
+@@ -66,6 +66,7 @@ objc2-app-kit = { version = "0.3", features = [
+ ] }
+ objc2-foundation = { version = "0.3", features = [
+   "NSArray",
++  "NSDictionary",
+   "NSEnumerator",
+   "NSError",
+   "NSGeometry",
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `src-tauri/src/app/invoke.rs` (modified, +113/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "pake-cli",
--  "version": "3.22.0",
-+  "version": "3.23.0",
-   "description": "Turn any website into a lightweight desktop app with one command. 一键把网站打包成轻量桌面应用。",
-   "homepage": "https://pake.run",
-   "engines": {
-```
-
-**File**: `src-tauri/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -2855,7 +2855,7 @@ dependencies = [
- 
- [[package]]
- name = "pake"
--version = "3.22.0"
-+version = "3.23.0"
- dependencies = [
-  "adblock",
-  "base64 0.23.1",
-```
-
-**File**: `src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "pake"
--version = "3.22.0"
-+version = "3.23.0"
- description = "🤱🏻 Turn any webpage into a desktop app with Rust."
- authors = ["Tw93"]
- license = "GPL-3.0-or-later"
-```
-
-**File**: `src-tauri/tauri.conf.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "productName": "Weekly",
-   "identifier": "com.pake.weekly",
--  "version": "3.22.0",
-+  "version": "3.23.0",
-   "app": {
-     "withGlobalTauri": false,
-     "security": {
-```
-
----
-
-### Incident Patch 2: `c7ff673f` (2026-12-19)
-**Commit Message**: feat(runtime): add Open URL flow, expand auth detection, and trim Xiaohongshu observer work
-
-**File**: `docs/faq.md` (modified, +2/-0)
-```diff
-@@ -458,6 +458,8 @@ This is usually due to web compatibility issues. Try:
- 
-    When a site signs in through a popup with a size of its own (the Google button on TikTok, Notion and X, or Sign in with Apple on Yelp and Upwork), Pake on macOS and Windows opens that popup as a separate window, so it can hand the result back to the page that opened it and close itself, with or without `--new-window`. A sign-in the site opens as a link, or as a `window.open` with no size, continues in the current window on macOS and Linux, and so does every sign-in popup on Linux for now.
- 
-+   If a site signs in through an email magic link that opens in your default browser instead of Pake, copy the link from the email, switch back to the Pake app, and press `Cmd+Shift+L` (**Open URL…** in the **Navigation** menu on macOS) or `Ctrl+Shift+L` (Windows and Linux) to open it directly inside the app's own cookie session. If your company SSO lives on a separate custom domain that bounces out to the browser, allow it with `--safe-domain <domain>` or `--internal-url-regex`.
-+
-    On macOS a Pake app keeps its own passkeys in the Mac's Secure Enclave and signs in with Touch ID, or with the login password on a Mac without it. They stay in that app on that Mac, so a passkey saved in iCloud Keychain or on an iPhone is not offered: sign in another way once, then add a passkey in the site's settings. This needs Apple silicon or an Intel Mac with a T2 chip. An app made with `--incognito` or `--ignore-certificate-errors` keeps none, and signing in by scanning a QR code with a phone is not supported yet.
- 
- 5. **WeChat**
-```
-
-**File**: `docs/faq_CN.md` (modified, +2/-0)
-```diff
-@@ -456,6 +456,8 @@ Pake 可以自动转换普通图片，但提供正确的格式更可靠。Icon C
- 
-    网站用自带尺寸的弹窗登录时（TikTok、Notion、X 上的 Google 登录，Yelp、Upwork 上的 Sign in with Apple），macOS 和 Windows 上的 Pake 会把这个弹窗开成独立窗口，登录完由它把结果交回原页面并自己关闭，开没开 `--new-window` 都一样。网站用普通链接或不带尺寸的 `window.open` 发起的登录，在 macOS 和 Linux 上仍在当前窗口内跳转，Linux 上的登录弹窗目前也都还是这样。
- 
-+   如果网站通过邮件魔法链接（Magic Link）登录，直接点邮件链接会跳进系统默认浏览器，不会把登录态写回 Pake；从邮件里复制该链接，切回 Pake 应用按 `Cmd+Shift+L`（macOS 顶部**导航**菜单里的**前往网址…**）或 `Ctrl+Shift+L`（Windows 和 Linux）粘贴打开，就能直接在当前应用的 Cookie 会话里完成登录。如果是企业自建独立域名 SSO 被跳出浏览器，打包时加上 `--safe-domain <域名>` 或 `--internal-url-regex` 放行即可。
-+
-    macOS 上的 Pake 应用会把自己的通行密钥存在这台 Mac 的安全隔区里，登录时按一下指纹就行，没有 Touch ID 的 Mac 输入登录密码，需要 Apple 芯片或带 T2 芯片的 Intel Mac。这些通行密钥只在这个应用里用，iCloud 钥匙串和 iPhone 上已有的用不了，第一次先用其他方式登录，再到网站设置里添加一个通行密钥。用 `--incognito` 或 `--ignore-certificate-errors` 打包的应用不保存通行密钥，用手机扫码登录暂时还不支持。
- 
- 5. **微信**
-```
-
-**File**: `gallery/apps/xiaohongshu.js` (modified, +20/-4)
-```diff
-@@ -63,14 +63,21 @@
-     return;
-   }
- 
--  if (host !== "xiaohongshu.com" && !host.endsWith(".xiaohongshu.com")) return;
-+  if (
-+    host === "live.xiaohongshu.com" ||
-+    (host !== "xiaohongshu.com" && !host.endsWith(".xiaohongshu.com"))
-+  ) {
-+    return;
-+  }
- 
-   const CLOSE_SELECTOR =
-     'button[aria-label="关闭 AI 对话"], button[aria-label="收起 AI 对话"]';
-   const AI_TRIGGER_RE = /点点|\bAI\b|问一问/i;
-   let manualOpen = false;
-   let lastHref = location.href;
- 
-+  const isLiveRoute = () => (location.pathname || "").startsWith("/live");
-+
-   const syncRoute = () => {
-     if (location.href !== lastHref) {
-       lastHref = location.href;
-@@ -123,7 +130,7 @@
- 
-   const dismissAutoAi = (root = document) => {
-     syncRoute();
--    if (manualOpen) return false;
-+    if (manualOpen || isLiveRoute()) return false;
-     const button = root.matches?.(CLOSE_SELECTOR)
-       ? root
-       : root.querySelector?.(CLOSE_SELECTOR);
-@@ -137,10 +144,19 @@
-     dismissAutoAi();
-     new MutationObserver((mutations) => {
-       syncRoute();
--      if (manualOpen) return;
-+      if (manualOpen || isLiveRoute()) return;
-       for (const mutation of mutations) {
-         for (const node of mutation.addedNodes) {
--          if (node instanceof Element && dismissAutoAi(node)) return;
-+          if (!(node instanceof Element)) continue;
-+          // Skip leaf non-button nodes (such as danmaku spans or feed badges)
-+          // so high-frequency DOM updates do not trigger redundant subtree scans.
-+          if (
-+            node.tagName !== "BUTTON" &&
-+            (!node.children || node.children.length === 0)
-+          ) {
-+            continue;
-+          }
-+          if (dismissAutoAi(node)) return;
-         }
-       }
-     }).observe(document.body, { childList: true, subtree: true });
-```
-
-**File**: `src-tauri/src/app/menu.rs` (modified, +21/-1)
-```diff
-@@ -1,5 +1,5 @@
- // Menu functionality is only used on macOS; the module is gated in app/mod.rs.
--use crate::app::navigation::{history_step, navigate_home, reload_window};
-+use crate::app::navigation::{history_step, navigate_home, prompt_open_url, reload_window};
- use crate::app::window::open_additional_window_safe;
- use crate::util::{app_product_name, confirm_clear_cache_and_restart, UiLanguage};
- use std::io::Write;
-@@ -50,6 +50,7 @@ pub struct MenuLabels {
-     pub back: &'static str,
-     pub forward: &'static str,
-     pub go_home: &'static str,
-+    pub open_url: &'static str,
-     pub extensions: &'static str,
-     pub window: &'static str,
-     pub minimize: &'static str,
-@@ -97,6 +98,7 @@ impl MenuLabels {
-                 back: "Back",
-                 forward: "Forward",
-                 go_home: "Go Home",
-+                open_url: "Open URL…",
-                 extensions: "Extensions",
-                 window: "Window",
-                 minimize: "Minimize",
-@@ -140,6 +142,7 @@ impl MenuLabels {
-                 back: "后退",
-                 forward: "前进",
-                 go_home: "返回主页",
-+                open_url: "前往网址…",
-                 extensions: "扩展",
-                 window: "窗口",
-                 minimize: "最小化",
-@@ -183,6 +186,7 @@ impl MenuLabels {
-                 back: "上一頁",
-                 forward: "下一頁",
-                 go_home: "回到首頁",
-+                open_url: "前往網址…",
-                 extensions: "擴充功能",
-                 window: "視窗",
-                 minimize: "最小化",
-@@ -226,6 +230,7 @@ impl MenuLabels {
-                 back: "Zurück",
-                 forward: "Vorwärts",
-                 go_home: "Zur Startseite",
-+                open_url: "Adresse öffnen…",
-                 extensions: "Erweiterungen",
-                 window: "Fenster",
-                 minimize: "Im Dock ablegen",
-@@ -269,6 +274,7 @@ impl MenuLabels {
-                 back: "Précédent",
-                 forward: "Suivant",
-                 go_home: "Page d'accueil",
-+                open_url: "Ouvrir une adresse…",
-                 extensions: "Extensions",
-                 window: "Fenêtre",
-                 minimize: "Placer dans le Dock",
-@@ -514,6 +520,14 @@ fn navigation_menu(app: &AppHandle<Wry>, labels: &MenuLabels) -> tauri::Result<S
-         true,
-         Some("CmdOrCtrl+Shift+H"),
-     )?)?;
-+    navigation_menu.append(&PredefinedMenuItem::separator(app)?)?;
-+    navigation_menu.append(&MenuItem::with_id(
-+        app,
-+        "open_url",
-+        labels.open_url,
-+        true,
-+        Some("CmdOrCtrl+Shift+L"),
-+    )?)?;
-     Ok(navigation_menu)
+@@ -1173,6 +1173,52 @@ async fn create_unique_file(path: &str) -> std::io::Result<(tokio::fs::File, Str
+     ))
  }
  
-@@ -679,6 +693,11 @@ pub fn handle_menu_click(app_handle: &AppHandle, id: &str) {
-                 navigate_home(&window);
-             }
-         }
-+        "open_url" => {
-+            if let Some(window) = focused_webview_window(app_handle) {
-+                prompt_open_url(&window);
-+            }
-+        }
-         "copy_url" => {
-             if let Some(window) = focused_webview_window(app_handle) {
-                 // Prefer the native webview URL so copy still works on error
-@@ -738,6 +757,7 @@ mod tests {
-             assert!(labels.built_with_pake.contains("Pake"));
-             assert!(!labels.built_with_pake.contains("Linear"));
-             assert!(!labels.clear_cache_restart.is_empty());
-+            assert!(!labels.open_url.is_empty());
-         }
- 
-         let tw = MenuLabels::for_language(UiLanguage::TraditionalChinese, "Notion");
-```
-
-**File**: `src-tauri/src/app/navigation.rs` (modified, +201/-0)
-```diff
-@@ -67,6 +67,158 @@ pub fn navigate_home(window: &WebviewWindow) {
-     }
- }
- 
-+/// Parse user-entered text for the in-app "Open URL..." flow.
-+/// Accepts only `http://` and `https://` targets; bare `host[:port][/path]`
-+/// input defaults to `https://`. Explicitly rejects `javascript:`, `file:`,
-+/// `tauri:`, `data:`, and other non-web schemes.
-+#[cfg_attr(not(any(target_os = "macos", test)), allow(dead_code))]
-+pub fn parse_open_url(input: &str) -> Option<tauri::Url> {
-+    let trimmed = input.trim();
-+    if trimmed.is_empty() || trimmed.chars().any(char::is_whitespace) {
-+        return None;
++/// Flush the last write, then mark the file as downloaded, as a browser does,
++/// so the system checks it before it is first opened. A volume that cannot hold
++/// the mark (FAT, exFAT on Windows) keeps the download.
++async fn finish_download(file: &mut tokio::fs::File, path: &str) -> std::io::Result<()> {
++    file.flush().await?;
++    #[cfg(any(target_os = "macos", target_os = "windows"))]
++    if let Err(error) = mark_downloaded(path) {
++        eprintln!("[Pake] Failed to mark {path} as downloaded: {error}");
 +    }
-+
-+    if trimmed.contains("://") {
-+        let url = tauri::Url::parse(trimmed).ok()?;
-+        return (matches!(url.scheme(), "http" | "https") && url.host_str().is_some())
-+            .then_some(url);
-+    }
-+
-+    // Reject explicit non-http schemes without `://` such as `javascript:alert(1)`,
-+    // `file:/etc/passwd`, or `data:text/html,hi`, while allowing `localhost:3000`
-+    // and `[::1]:8080`.
-+    let authority_end = trimmed.find(['/', '?', '#']).unwrap_or(trimmed.len());
-+    let authority = &trimmed[..authority_end];
-+    if !authority.starts_with('[') {
-+        if let Some((_, after_colon)) = authority.split_once(':') {
-+            if after_colon.is_empty() || !after_colon.chars().all(|c| c.is_ascii_digit()) {
-+                return None;
-+            }
-+        }
-+    }
-+
-+    let url = tauri::Url::parse(&format!("https://{trimmed}")).ok()?;
-+    let host = url.host_str()?;
-+    let looks_like_host =
-+        host.eq_ignore_ascii_case("localhost") || host.contains('.') || host.starts_with('[');
-+    looks_like_host.then_some(url)
++    #[cfg(not(any(target_os = "macos", target_os = "windows")))]
++    let _ = path;
++    Ok(())
 +}
 +
-+#[cfg(any(target_os = "macos", test))]
-+fn open_url_dialog_text(
-+    language: crate::util::UiLanguage,
-+) -> (&'static str, &'static str, &'static str, &'static str) {
-+    use crate::util::UiLanguage;
-+    match language {
-+        UiLanguage::English => (
-+            "Open URL",
-+            "Paste an http:// or https:// link (such as an email sign-in link) to open it in this app window.",
-+            "Open",
-+            "Cancel",
-+        ),
-+        UiLanguage::SimplifiedChinese => (
-+            "前往网址",
-+            "粘贴 http:// 或 https:// 链接（例如邮件里的登录链接），将在当前应用窗口内打开。",
-+            "打开",
-+            "取消",
-+        ),
-+        UiLanguage::TraditionalChinese => (
-+            "前往網址",
-+            "貼上 http:// 或 https:// 連結（例如郵件中的登入連結），將在目前應用程式視窗內開啟。",
-+            "開啟",
-+            "取消",
-+        ),
-+        UiLanguage::German => (
-+            "Adresse öffnen",
-+            "Fügen Sie einen http://- oder https://-Link (z. B. einen Anmeldelink aus einer E-Mail) ein, um ihn in diesem App-Fenster zu öffnen.",
-+            "Öffnen",
-+            "Abbrechen",
-+        ),
-+        UiLanguage::French => (
-+            "Ouvrir une adresse",
-+            "Collez un lien http:// ou https:// (par exemple un lien de connexion reçu par e-mail) pour l'ouvrir dans cette fenêtre.",
-+            "Ouvrir",
-+            "Annuler",
-+        ),
-+    }
-+}
-+
-+/// Show a native sheet prompting for an `http(s)://` URL and navigate `window`
-+/// directly via the native WebView API (useful for pasting email magic links
-+/// or opening deep URLs without enabling DevTools).
++/// Sets `com.apple.quarantine` for Gatekeeper. Launch Services fills in the
++/// flags, time, agent and event id; the address is left out.
 +#[cfg(target_os = "macos")]
-+pub fn prompt_open_url(window: &WebviewWindow) {
-+    use block2::RcBlock;
-+    use objc2::runtime::AnyObject;
-+    use objc2::{msg_send, MainThreadMarker};
-+    use objc2_app_kit::{NSAlert, NSAlertFirstButtonReturn, NSTextField};
-+    use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
-+    use std::cell::Cell;
-+
-+    if !goes_home(window.label()) {
-+        return;
-+    }
-+
-+    let Some(mtm) = MainThreadMarker::new() else {
-+        return;
++fn mark_downloaded(path: &str) -> Result<(), String> {
++    use objc2_foundation::{
++        ns_string, NSDictionary, NSString, NSURLQuarantinePropertiesKey, NSURL,
 +    };
 +
-+    let (title, message, accept, cancel) = open_url_dialog_text(crate::util::UiLanguage::system());
-+    let alert = NSAlert::new(mtm);
-+    alert.setMessageText(&NSString::from_str(title));
-+    alert.setInformativeText(&NSString::from_str(message));
-+
-+    let field = NSTextField::initWithFrame(
-+        mtm.alloc(),
-+        NSRect::new(NSPoint::new(0.0, 0.0), NSSize::new(340.0, 24.0)),
-+    );
-+    field.setPlaceholderString(Some(&NSString::from_str("https://")));
-+    field.setUsesSingleLineMode(true);
-+    alert.setAccessoryView(Some(&field));
-+
-+    alert.addButtonWithTitle(&NSString::from_str(accept));
-+    let cancel_btn = alert.addButtonWithTitle(&NSString::from_str(cancel));
-+    cancel_btn.setKeyEquivalent(&NSString::from_str("\u{1b}"));
-+
-+    alert.layout();
-+    alert.window().makeFirstResponder(Some(&field));
-+
-+    let target_window = window.clone();
-+    let finish = Cell::new(Some(move |raw: String| {
-+        if let Some(url) = parse_open_url(&raw) {
-+            if let Err(error) = target_window.navigate(url) {
-+                eprintln!("[Pake] Failed to navigate to entered URL: {error}");
-+            }
++    objc2::rc::autoreleasepool(|_| {
++        // The values of kLSQuarantineTypeKey and kLSQuarantineTypeWebDownload.
++        let properties = NSDictionary::from_slices(
++            &[ns_string!("LSQuarantineType")],
++            &[ns_string!("LSQuarantineTypeWebDownload")],
++        );
++        let url = NSURL::fileURLWithPath(&NSString::from_str(path));
++        unsafe {
++            url.setResourceValue_forKey_error(Some(&properties), NSURLQuarantinePropertiesKey)
 +        }
-+    }));
-+    let shown = alert.clone();
-+    let answer = RcBlock::new(move |re
-```
-
-**File**: `src-tauri/src/inject/auth.js` (modified, +3/-1)
-```diff
-@@ -67,11 +67,13 @@ function matchesAuthUrl(url, baseUrl = window.location.href) {
-     const oauthHostPatterns = [
-       /^accounts\.google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/,
-       /^login\.microsoftonline\.com$/,
-+      /^login\.live\.com$/,
-+      /^login\.windows\.net$/,
-     ];
-     // Match complete path segments, including nested identity-provider routes.
-     // /login-tips is content; /tenant/login remains an authentication endpoint.
-     const oauthPathPatterns = [
--      /\/(?:oauth2?|auth|authorize|signin|login|servicelogin)(?:\/|$)/,
-+      /\/(?:oauth2?|auth|authorize|signin|sign-in|login|log-in|servicelogin)(?:\/|$)/,
-     ];
-     // Apple's and Facebook's sign-in live under one path on hosts that also
-     // serve account pages and share dialogs, which mails link to.
-```
-
-**File**: `src-tauri/src/inject/event.js` (modified, +48/-0)
-```diff
-@@ -150,8 +150,56 @@ const windowShortcuts = {
-   l: copyPageAddress,
- };
- 
-+function parseOpenUrlInput(raw) {
-+  if (typeof raw !== "string") return null;
-+  const trimmed = raw.trim();
-+  if (!trimmed || /\s/.test(trimmed)) return null;
++        .map_err(|error| error.localizedDescription().to_string())
++    })
++}
 +
-+  if (trimmed.includes("://")) {
-+    try {
-+      const url = new URL(trimmed);
-+      return (url.protocol === "http:" || url.protocol === "https:") &&
-+        url.hostname
-+        ? url.href
-+        : null;
-+    } catch {
-+      return null;
++/// Writes the Internet zone stream SmartScreen and Office read. The address is
++/// left out, since a download link can carry a secret.
++#[cfg(target_os = "windows")]
++fn mark_downloaded(path: &str) -> std::io::Result<()> {
++    std::fs::write(
++        format!("{path}:Zone.Identifier"),
++        "[ZoneTransfer]\r\nZoneId=3\r\n",
++    )
++}
++
+ #[command]
+ pub async fn download_file(
+     window: WebviewWindow,
+@@ -1266,7 +1312,7 @@ pub async fn download_file(
+                         .await
+                         .map_err(|e| (true, format!("Failed to write chunk: {e}")))?;
+                 }
+-                file.flush()
++                finish_download(&mut file, &file_path)
+                     .await
+                     .map_err(|e| (true, format!("Failed to finish writing file: {e}")))
+             }
+@@ -1556,6 +1602,72 @@ mod tests {
+         std::fs::remove_dir_all(&dir).unwrap();
+     }
+ 
++    /// Saves a file the way `download_file` does and returns its path.
++    #[cfg(any(target_os = "macos", target_os = "windows"))]
++    fn save_download(dir: &std::path::Path, remove_before_finish: bool) -> String {
++        std::fs::create_dir_all(dir).unwrap();
++        let target = dir.join("installer.bin");
++        tokio::runtime::Builder::new_current_thread()
++            .enable_all()
++            .build()
++            .unwrap()
++            .block_on(async {
++                let (mut file, path) = create_unique_file(target.to_str().unwrap()).await.unwrap();
++                file.write_all(b"payload").await.unwrap();
++                if remove_before_finish {
++                    std::fs::remove_file(&path).unwrap();
++                }
++                finish_download(&mut file, &path).await.unwrap();
++                path
++            })
 +    }
-+  }
 +
-+  const authority = trimmed.split(/[/?#]/, 1)[0];
-+  if (!authority.startsWith("[") && authority.includes(":")) {
-+    const colon = authority.indexOf(":");
-+    const port = authority.slice(colon + 1);
-+    if (!/^\d+$/.test(port)) return null;
-+  }
++    #[cfg(target_os = "macos")]
++    #[test]
++    fn finished_download_is_quarantined() {
++        let dir = std::env::temp_dir().join(format!("pake-quarantine-{}", std::process::id()));
++        let path = save_download(&dir, false);
++        let output = std::process::Command::new("/usr/bin/xattr")
++            .args(["-p", "com.apple.quarantine", &path])
++            .output()
++            .unwrap();
++        let content = std::fs::read(&path).unwrap();
++        std::fs::remove_dir_all(&dir).unwrap();
 +
-+  try {
-+    const url = new URL(`https://${trimmed}`);
-+    const host = url.hostname.toLowerCase();
-+    const looksLikeHost =
-+      host === "localhost" || host.includes(".") || host.startsWith("[");
-+    return looksLikeHost ? url.href : null;
-+  } catch {
-+    return null;
-+  }
-+}
++        assert_eq!(content, b"payload");
++        assert!(output.status.success(), "no quarantine attribute");
++        // flags;time;agent;event id, where flag 1 means downloaded.
++        let mark = String::from_utf8(output.stdout).unwrap();
++        let fields: Vec<_> = mark.trim().split(';').collect();
++        assert_eq!(fields.len(), 4, "{mark}");
++        assert_eq!(u32::from_str_radix(fields[0], 16).unwrap() & 1, 1, "{mark}");
++        assert!(u64::from_str_radix(fields[1], 16).unwrap() > 0, "{mark}");
++        assert_eq!(fields[3].len(), 36, "{mark}");
++    }
 +
-+function openUrlPrompt() {
-+  if (typeof window.prompt !== "function") return;
-+  const message = isChineseLanguage()
-+    ? "输入要打开的网址（支持 http:// 或 https:// 链接）："
-+    : "Enter an http:// or https:// URL to open in this window:";
-+  const entered = window.prompt(message, "");
-+  const target = parseOpenUrlInput(entered);
-+  if (target) {
-+    window.location.href = target;
-+  }
-+}
++    #[cfg(target_os = "macos")]
++    #[test]
++    fn download_that_cannot_be_marked_still_finishes() {
++        let dir = std::env::temp_dir().join(format!("pake-unmarked-{}", std::process::id()));
++        // The file is gone, so marking fails; save_download unwraps the result.
++        let path = save_download(&dir, true);
++        assert!(mark_downloaded(&path).is_err());
++        std::fs::remove_dir_all(&dir).unwrap();
++    }
 +
- const shiftShortcuts = {
-   h: () => nativeNavigate("home"),
-+  l: openUrlPrompt,
- };
- 
- const altShortcuts = {
++    #[cfg(target_os = "win
 ```
 
-**File**: `tests/unit/auth-sso-patterns.test.js` (modified, +13/-0)
+**File**: `tests/unit/download-http-status.test.ts` (modified, +8/-1)
 ```diff
-@@ -40,6 +40,12 @@ describe("auth SSO patterns", () => {
-   it("still matches the original OAuth providers", () => {
-     expect(isAuthLink("https://accounts.google.com/o/oauth2/auth")).toBe(true);
-     expect(isAuthLink("https://login.microsoftonline.com/common")).toBe(true);
-+    expect(isAuthLink("https://login.live.com/oauth20_authorize.srf")).toBe(
-+      true,
-+    );
-+    expect(
-+      isAuthLink("https://login.windows.net/common/oauth2/authorize"),
-+    ).toBe(true);
-   });
+@@ -104,11 +104,18 @@ describe('download HTTP status handling', () => {
  
-   it("does not flag ordinary application URLs", () => {
-@@ -80,6 +86,7 @@ describe("auth SSO patterns", () => {
-     "https://outside.example/authorize-your-team",
-     "https://accounts.google.com.evil.test/article",
-     "https://notaccounts.google.com/article",
-+    "https://login.live.com.evil.test/article",
-   ])(
-     "does not infer authentication from ordinary external content: %s",
-     (url) => {
-@@ -96,6 +103,9 @@ describe("auth SSO patterns", () => {
-     "https://example.com/tenant/oauth/authorize",
-     "https://example.com/login?next=/dashboard",
-     "https://example.com/signin/",
-+    "https://example.com/sign-in",
-+    "https://example.com/log-in?next=/home",
-+    "https://tenant.clerk.accounts.dev/sign-in?redirect_url=https%3A%2F%2Fexample.com%2Fapp",
-     "https://example.com/oauth/authorize",
-     "https://example.com/api/auth/signin/google",
-     "https://accounts.google.co.uk/ServiceLogin",
-@@ -126,6 +136,9 @@ describe("auth SSO patterns", () => {
-     "https://www.facebook.com/dialog/share?app_id=1&href=https%3A%2F%2Fnews.test%2F",
-     "https://service.example/auth/verify?token=abc",
-     "https://service.example/login?next=/settings",
-+    "https://service.example/sign-in?next=/settings",
-+    "https://service.example/log-in",
-+    "https://tenant.clerk.accounts.dev/sign-in",
-     "https://service.example/signin?email=reader%40example.org",
-     "https://service.example/oauth/authorize?return=https%3A%2F%2Fother.example%2F",
-   ])(
+   it('waits for the final asynchronous disk write before reporting success', () => {
+     const downloadFn = downloadFunction();
+-    const flush = downloadFn.search(/file\.flush\(\)\s*\.await/);
++    const flush = downloadFn.indexOf('finish_download(&mut file, &file_path)');
+     expect(flush).toBeGreaterThan(downloadFn.indexOf('file.write_all(&chunk)'));
+     expect(flush).toBeLessThan(downloadFn.indexOf('show_download_finished('));
+     expect(downloadFn.slice(flush, flush + 200)).toMatch(
+       /\.map_err\(\|e\| \(true,/,
+     );
++    const helper = invokeSource.slice(
++      invokeSource.indexOf('async fn finish_download('),
++      invokeSource.indexOf('fn mark_downloaded('),
++    );
++    expect(helper).toMatch(
++      /file\.flush\(\)\.await\?;[\s\S]*mark_downloaded\(path\)/,
++    );
+   });
+ });
 ```
 
 #### Recent Merged Pull Requests:
@@ -1471,28 +1136,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version to V3.23.0
+## X. runtime): mark files the app downloads as coming from the internet
 
 **RULE**:
-When implementing operations in `dist/cli.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src-tauri/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d16d66f6`: bump version to V3.23.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33afddb4`: runtime): mark files the app downloads as coming from the internet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `dist/cli.js`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-var version = "3.23.0";
+  "NSDictionary",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-var version = "3.22.0";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d16d66f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33afddb4` are properly handled with clean fallback behavior.

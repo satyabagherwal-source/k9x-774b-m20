@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T20:28:34.766Z",
+  "last_updated": "2026-12-22T20:44:03.592Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39794,
+  "total_items": 39799,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -249500,8 +249500,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "d16d66f6",
-      "content_hash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
+      "source_version": "3764ce32",
+      "content_hash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -249614,6 +249614,11 @@
           "number": 15206,
           "title": "bump version to V3.23.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15502,
+          "title": "mark files the app downloads as coming from the internet",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249621,7 +249626,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T02:53:22.951Z",
+      "verified_at": "2026-12-22T20:43:46.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249663,10 +249668,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "d16d66f6",
-      "content_hash": "d9b786d2be3c09dcf7ecbee6865d5e61b8ce8c5a7c88d872ce7037facf5decf1",
+      "source_version": "3764ce32",
+      "content_hash": "5f0e271d957dd4ade171b5feddbbf5526510b86c50196d3d9acf1645d6297d81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T02:53:24.595Z"
+      "persisted_at": "2026-12-22T20:43:48.059Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -249675,10 +249680,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "d16d66f6",
-      "content_hash": "5f1fe0ce36b61b1cb6924dfd82ad5e4fc5fc672a3061b8f94486f81434c8fce2",
+      "source_version": "3764ce32",
+      "content_hash": "344aff2601a463ccd518bc2f4d5eac10fe18d19d77ca50ab8c8f1d80335a7277",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:53:25.009Z"
+      "persisted_at": "2026-12-22T20:43:48.534Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -249944,9 +249949,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "484d45a5d30d75b3154a295694d639724084f59a8c24c5f3d5ee9e46983563b0",
+      "content_hash": "0ae71dba68dbd9a05141ae7a717553f683ebabe8552bcfc125eaa8b8d6ee97e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T02:53:41.268Z"
+      "persisted_at": "2026-12-22T20:43:59.201Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -249956,9 +249961,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "e08a0070ac529ab63a486e4fbdfebc5b860815ca5923eca4d281fa728abb9733",
+      "content_hash": "c06238c1c62b64cfa041160667bf39316d9cca648a6431e4a051a34b20e571e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:53:41.670Z"
+      "persisted_at": "2026-12-22T20:43:59.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -255237,13 +255242,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "33ff3aa0433a89c9c33c7efc3e6e2b3f6ef81a2138da64001fdf98ac6e3bbea3",
+      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
+      "content_hash": "e2fccf938fe66991c6bce136728d39f5dba501b10130b641a48a4cc30857add1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T02:56:00.691Z"
+      "persisted_at": "2026-12-22T20:43:45.733Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -284018,7 +284023,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
+      "content_hash": "df2e621e51e267e1be1d54299819da64cd5d676e44c06356858c46182b281be3",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "promoted_rules": [],
@@ -284027,7 +284032,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T22:40:44.836Z",
+      "verified_at": "2026-12-22T20:43:44.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284231,9 +284236,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "08fbc1f9c3e83e228c0a95d827d45a56aacead0a15c5f3077f72ca56483ab4d9",
+      "content_hash": "66cca88efaba6d72ed30269304afa7b4fe4f0304ac689d269cfd73ca34dba754",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T22:41:06.950Z"
+      "persisted_at": "2026-12-22T20:44:00.569Z"
     },
     "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue": {
       "item_id": "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue",
@@ -286932,8 +286937,8 @@
       "slug": "keyboardkit-keyboardkit",
       "platform": "github",
       "source_url": "https://github.com/KeyboardKit/KeyboardKit",
-      "source_version": "8c05a3fd",
-      "content_hash": "196c93052d356cc914c0e1ba3d0fb3aa9a2e6e355162d0cf5efaef9a14b62493",
+      "source_version": "29865c8b",
+      "content_hash": "25ee424d60779274ba1ec9e8c50107288d6337770494234d8480d4865c54f23c",
       "dossier_path": "07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
       "promoted_rules": [
@@ -286951,6 +286956,11 @@
           "number": 14918,
           "title": "Update package to 11.3.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15503,
+          "title": "Make demo use 11.4 beta",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286958,7 +286968,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:58:13.343Z",
+      "verified_at": "2026-12-22T20:43:52.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287000,10 +287010,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keyboardkit-keyboardkit-architecture-intelligence-keyboardkit-keyboardkit-core-i.md",
       "title": "Architecture Intelligence: KeyboardKit/KeyboardKit Core Invariants",
       "repository": "KeyboardKit/KeyboardKit",
-      "source_version": "8c05a3fd",
-      "content_hash": "1a53e907eb8a425f1ac9c6dc12faddd1512da7467f558e87cac35d9feec20014",
+      "source_version": "29865c8b",
+      "content_hash": "36ceefb7c8003a8d510cc0333487a6ffd7615a85e9e0e081e94df4bddbe53684",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:58:14.880Z"
+      "persisted_at": "2026-12-22T20:43:54.364Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keyboardkit-keyboardkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keyboardkit-keyboardkit",
@@ -287012,10 +287022,10 @@
       "relative_path": "08_VERIFICATION/keyboardkit-keyboardkit-verification-protocol-empirical-defect-shield-for-keyboa.md",
       "title": "Verification Protocol: Empirical Defect Shield for KeyboardKit/KeyboardKit",
       "repository": "KeyboardKit/KeyboardKit",
-      "source_version": "8c05a3fd",
-      "content_hash": "d52d4390e9c9d892b5b0449b627b2f1139082bd02d40c1998788732df7674024",
+      "source_version": "29865c8b",
+      "content_hash": "0601558bd76f1a320a56720bed7a81c9c5849b667b81bc4327aa39dcf724534e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:58:15.453Z"
+      "persisted_at": "2026-12-22T20:43:54.730Z"
     },
     "learn-github-openkruise-kruise": {
       "learning_id": "learn-github-openkruise-kruise",
@@ -287140,9 +287150,9 @@
       "title": "Architecture Intelligence: keyboardkit-keyboardkit-learnings Core Invariants",
       "repository": "keyboardkit-keyboardkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d21ae10a51d6f8557eac063f9688f5f5942919f3b196541a6cfcc0042a34c7bf",
+      "content_hash": "4cee1f1dd39ce5f8ce2e8997ff870c6fea818160bbf3eaddcbc3fa329dc29b5a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:58:34.250Z"
+      "persisted_at": "2026-12-22T20:44:03.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keyboardkit-keyboardkit-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keyboardkit-keyboardkit-learni",
@@ -287152,9 +287162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keyboardkit-keyboardkit-learnings",
       "repository": "keyboardkit-keyboardkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a91937c4d01cced15e7cd7f52f4c4286355ae109a94cf69410886239ab2c01",
+      "content_hash": "53f163924ec5ce0cb5108b5abd5f4651f5a2a7fcda4d01bbdb41c44d86506c99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:58:34.682Z"
+      "persisted_at": "2026-12-22T20:44:03.592Z"
     },
     "candidate_directive-persistentpodstate-only-manage-auto-generated-persistentpodstate-owned-by-the": {
       "item_id": "candidate_directive-persistentpodstate-only-manage-auto-generated-persistentpodstate-owned-by-the",
@@ -559524,6 +559534,70 @@
       "content_hash": "6df1077a3ea61be7274e995750badb793e69a21c73d0003af0842d47c4d335a7",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T20:28:33.892Z"
+    },
+    "rule-15502": {
+      "learning_id": "rule-15502",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15502,
+      "title": "mark files the app downloads as coming from the internet",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "3764ce32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T20:43:46.656Z"
+    },
+    "candidate_directive-mark-files-the-app-downloads-as-coming-from-the-internet": {
+      "item_id": "candidate_directive-mark-files-the-app-downloads-as-coming-from-the-internet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8PO9-mark-files-the-app-downloads-as-coming-from-the-internet.md",
+      "title": "mark files the app downloads as coming from the internet",
+      "repository": "tw93/Pake",
+      "source_version": "3764ce32",
+      "content_hash": "965b0fe59d6fccf07a29270c35f9719f06654bfda73057d0287cbc557363d73a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T20:43:47.579Z"
+    },
+    "rule-15503": {
+      "learning_id": "rule-15503",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15503,
+      "title": "Make demo use 11.4 beta",
+      "source_url": "https://github.com/KeyboardKit/KeyboardKit",
+      "source_version": "29865c8b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T20:43:52.865Z"
+    },
+    "candidate_directive-make-demo-use-11-4-beta": {
+      "item_id": "candidate_directive-make-demo-use-11-4-beta",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-91DA-make-demo-use-11-4-beta.md",
+      "title": "Make demo use 11.4 beta",
+      "repository": "keyboardkit-keyboardkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "815b1246f179539478d5a4450650e5849e5de00f1187d0e70228b3892ce02682",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T20:44:02.734Z"
+    },
+    "candidate_directive-runtime-mark-files-the-app-downloads-as-coming-from-the-internet": {
+      "item_id": "candidate_directive-runtime-mark-files-the-app-downloads-as-coming-from-the-internet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Y9E-runtime-mark-files-the-app-downloads-as-coming-from-the-internet.md",
+      "title": "runtime): mark files the app downloads as coming from the internet",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "800c65256e171c4d52be8c2512287eea4ee4eb5864856963385b888364b231bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T20:43:58.707Z"
     }
   },
   "ai-builder-brain": {

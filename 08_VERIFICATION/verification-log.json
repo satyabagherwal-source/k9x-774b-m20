@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-JGY4",
-    "timestamp": "2026-12-20T06:49:00.556Z",
-    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "6c5e3068ac2ce12e21eda794565a00a9b844ca56cd32585316692f7cbc85c76a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-JT4K",
-    "timestamp": "2026-12-20T06:49:16.340Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-2BNO",
-    "timestamp": "2026-12-20T07:03:40.164Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-Base",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-    "contentHash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-2HF3",
     "timestamp": "2026-12-20T07:03:47.631Z",
     "repository": "i18next/react-i18next",
@@ -7490,6 +7445,51 @@
     "repository": "gluesql/gluesql",
     "learningId": "learn-github-gluesql-gluesql",
     "contentHash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-8NW5",
+    "timestamp": "2026-12-22T20:43:45.269Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+    "contentHash": "df2e621e51e267e1be1d54299819da64cd5d676e44c06356858c46182b281be3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-8PBS",
+    "timestamp": "2026-12-22T20:43:47.128Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-8U6O",
+    "timestamp": "2026-12-22T20:43:53.424Z",
+    "repository": "KeyboardKit/KeyboardKit",
+    "learningId": "learn-github-keyboardkit-keyboardkit",
+    "contentHash": "25ee424d60779274ba1ec9e8c50107288d6337770494234d8480d4865c54f23c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T20:28:33.892Z",
+  "last_updated": "2026-12-22T20:44:02.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180658,6 +180658,48 @@
       "source_repo": "gluesql-gluesql",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8873A8-left-right-lpad-and-rpad-for-multibyte-s.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-8PO9",
+      "directive_title": "mark files the app downloads as coming from the internet",
+      "source_repo": "tw93/Pake",
+      "source_commit": "3764ce32",
+      "staged_file": "11_INBOX/candidate-directives/CD-8PO9-mark-files-the-app-downloads-as-coming-from-the-internet.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-91DA",
+      "directive_title": "Make demo use 11.4 beta",
+      "source_repo": "keyboardkit-keyboardkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-91DA-make-demo-use-11-4-beta.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8Y9E",
+      "directive_title": "runtime): mark files the app downloads as coming from the internet",
+      "source_repo": "tw93-pake-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8Y9E-runtime-mark-files-the-app-downloads-as-coming-from-the-internet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BAD3F3",
+      "directive_title": "Make demo use 11.4 beta",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keyboardkit-keyboardkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BAD3F3-make-demo-use-11-4-beta.md",
       "staged_date": "2026-12-22"
     }
   ]

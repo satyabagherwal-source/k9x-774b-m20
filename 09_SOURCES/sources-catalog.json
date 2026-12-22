@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "d16d66f6",
+    "sourceVersion": "3764ce32",
     "license": "GPL-3.0",
-    "contentHash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
-    "lastHarvestedAt": "2026-12-21T02:53:23.544Z",
+    "contentHash": "dcaf3fbffeb89d6df137524721f5e36748dd79fd0923fb6561d9d9a4d814f463",
+    "lastHarvestedAt": "2026-12-22T20:43:47.135Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -10003,10 +10003,10 @@
     "repository": "KeyboardKit/KeyboardKit",
     "platform": "github",
     "sourceUrl": "https://github.com/KeyboardKit/KeyboardKit",
-    "sourceVersion": "8c05a3fd",
+    "sourceVersion": "29865c8b",
     "license": "NOASSERTION",
-    "contentHash": "196c93052d356cc914c0e1ba3d0fb3aa9a2e6e355162d0cf5efaef9a14b62493",
-    "lastHarvestedAt": "2026-12-19T06:58:13.873Z",
+    "contentHash": "25ee424d60779274ba1ec9e8c50107288d6337770494234d8480d4865c54f23c",
+    "lastHarvestedAt": "2026-12-22T20:43:53.430Z",
     "learningId": "learn-github-keyboardkit-keyboardkit"
   },
   "evanw-esbuild": {
@@ -11835,8 +11835,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
     "license": "Open-Source",
-    "contentHash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
-    "lastHarvestedAt": "2026-12-16T22:40:45.307Z",
+    "contentHash": "df2e621e51e267e1be1d54299819da64cd5d676e44c06356858c46182b281be3",
+    "lastHarvestedAt": "2026-12-22T20:43:45.275Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized"
   },
   "agentlas-ai-agentlas-os": {

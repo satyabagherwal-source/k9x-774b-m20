@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T20:28:31.173Z",
+  "updated_at": "2026-12-22T20:44:02.219Z",
   "stats": {
-    "total_discovered": 21784,
-    "approved_pending_harvest": 20714,
+    "total_discovered": 21787,
+    "approved_pending_harvest": 20717,
     "harvested_count": 0,
     "rejected_count": 1070,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20663,
+      "COMMUNITY_AND_EXPERT": 20666,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -471790,6 +471790,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
         "fileName": "rafsoh-dimeapp-learnings.md"
+      }
+    },
+    "SRC-09C55648019F": {
+      "id": "SRC-09C55648019F",
+      "url": "https://github.com/keyboardkit/keyboardkit.git",
+      "title": "https://github.com/keyboardkit/keyboardkit.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T20:44:01.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-B2FE60BE5D6F": {
+      "id": "SRC-B2FE60BE5D6F",
+      "url": "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKit-b1.zip",
+      "title": "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKit-b1.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T20:44:01.840Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-DDA2C1C801A7": {
+      "id": "SRC-DDA2C1C801A7",
+      "url": "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKitAutocompletePlugin-b1.zip",
+      "title": "https://github.com/KeyboardKit/KeyboardKit-Binaries/releases/download/11.4.0/KeyboardKitAutocompletePlugin-b1.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T20:44:02.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
+        "fileName": "keyboardkit-keyboardkit-learnings.md"
       }
     }
   }

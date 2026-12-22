@@ -21132,3 +21132,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-22T20:28:09.476Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `b0dbd38e` | Multi-dimensional audit evidence | 2026-12-22T20:28:17.891Z |
 | `learn-github-gluesql-gluesql` | `https://github.com/gluesql/gluesql` | `ea9e2423` | Multi-dimensional audit evidence | 2026-12-22T20:28:24.955Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-22T20:43:45.275Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `3764ce32` | Multi-dimensional audit evidence | 2026-12-22T20:43:47.135Z |
+| `learn-github-keyboardkit-keyboardkit` | `https://github.com/KeyboardKit/KeyboardKit` | `29865c8b` | Multi-dimensional audit evidence | 2026-12-22T20:43:53.430Z |

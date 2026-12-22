@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T20:28:34.363Z",
+  "last_updated": "2026-12-22T20:44:03.175Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -19996,8 +19996,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "d9b786d2be3c09dcf7ecbee6865d5e61b8ce8c5a7c88d872ce7037facf5decf1",
-      "created_at": "2026-12-21T02:53:24.595Z"
+      "content_hash": "5f0e271d957dd4ade171b5feddbbf5526510b86c50196d3d9acf1645d6297d81",
+      "created_at": "2026-12-22T20:43:48.059Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -20014,8 +20014,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "484d45a5d30d75b3154a295694d639724084f59a8c24c5f3d5ee9e46983563b0",
-      "created_at": "2026-12-21T02:53:41.268Z"
+      "content_hash": "0ae71dba68dbd9a05141ae7a717553f683ebabe8552bcfc125eaa8b8d6ee97e0",
+      "created_at": "2026-12-22T20:43:59.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -21042,10 +21042,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "33ff3aa0433a89c9c33c7efc3e6e2b3f6ef81a2138da64001fdf98ac6e3bbea3",
-      "created_at": "2026-12-20T02:56:00.691Z"
+      "content_hash": "e2fccf938fe66991c6bce136728d39f5dba501b10130b641a48a4cc30857add1",
+      "created_at": "2026-12-22T20:43:45.733Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -27402,8 +27402,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "08fbc1f9c3e83e228c0a95d827d45a56aacead0a15c5f3077f72ca56483ab4d9",
-      "created_at": "2026-12-16T22:41:06.950Z"
+      "content_hash": "66cca88efaba6d72ed30269304afa7b4fe4f0304ac689d269cfd73ca34dba754",
+      "created_at": "2026-12-22T20:44:00.569Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -27795,8 +27795,8 @@
       "title": "Architecture Intelligence: KeyboardKit/KeyboardKit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keyboardkit-keyboardkit-architecture-intelligence-keyboardkit-keyboardkit-core-i.md",
       "repository": "KeyboardKit/KeyboardKit",
-      "content_hash": "1a53e907eb8a425f1ac9c6dc12faddd1512da7467f558e87cac35d9feec20014",
-      "created_at": "2026-12-19T06:58:14.880Z"
+      "content_hash": "36ceefb7c8003a8d510cc0333487a6ffd7615a85e9e0e081e94df4bddbe53684",
+      "created_at": "2026-12-22T20:43:54.364Z"
     },
     "domain_intelligence-architecture-intelligence-openkruise-kruise-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openkruise-kruise-core-invariants",
@@ -27864,8 +27864,8 @@
       "title": "Architecture Intelligence: keyboardkit-keyboardkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keyboardkit-keyboardkit-learnings-architecture-intelligence-keyboardkit-keyboard.md",
       "repository": "keyboardkit-keyboardkit-learnings",
-      "content_hash": "d21ae10a51d6f8557eac063f9688f5f5942919f3b196541a6cfcc0042a34c7bf",
-      "created_at": "2026-12-19T06:58:34.250Z"
+      "content_hash": "4cee1f1dd39ce5f8ce2e8997ff870c6fea818160bbf3eaddcbc3fa329dc29b5a",
+      "created_at": "2026-12-22T20:44:03.175Z"
     },
     "domain_intelligence-architecture-intelligence-openkruise-kruise-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openkruise-kruise-learnings-core-invariants",
