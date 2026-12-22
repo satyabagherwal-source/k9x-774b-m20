@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T13:51:31.637Z",
+  "last_updated": "2026-12-22T14:12:23.181Z",
   "total_verified_learnings": 9386,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39653,
+  "total_items": 39661,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "e5601f4f",
-      "content_hash": "d94e136c86b63e844b5c00d3b9aced629259eb69764f47a499f5b146dbbaf193",
+      "source_version": "0bb04903",
+      "content_hash": "e4c503ad21543b291146a21412aad6d18b5cda4aae29f71f4e6734959060c114",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:30:40.736Z"
+      "persisted_at": "2026-12-22T14:12:15.456Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -224403,8 +224403,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "e5601f4f",
-      "content_hash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
+      "source_version": "0bb04903",
+      "content_hash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224997,6 +224997,11 @@
           "number": 15329,
           "title": "docs(stats): the stats cache serves 17 smart commands, not just repeat stats run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15452,
+          "title": "docs(describegpt): list Rapid-MLX as a tested local LLM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225004,7 +225009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T20:30:39.324Z",
+      "verified_at": "2026-12-22T14:12:13.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226737,10 +226742,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "e5601f4f",
-      "content_hash": "a53431f9c07b1c37569445f620a896fa8042c90dd1be8d7ec6d517dd83fe025f",
+      "source_version": "0bb04903",
+      "content_hash": "6474c35a9616ebcafc2c6dd222dfba786f1305f6aaa528087fcdeb32eef315d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T20:30:40.428Z"
+      "persisted_at": "2026-12-22T14:12:15.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -228006,8 +228011,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "99d56b48",
-      "content_hash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
+      "source_version": "ef851475",
+      "content_hash": "74514138420436b8b85177de42671a7d27d826f7f8db71f765ffddaac9dd6f44",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -228130,6 +228135,11 @@
           "number": 14867,
           "title": "[FIXED] Prevent double interest removal when UNSUB races with connection close",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15450,
+          "title": "copy subject on cache insert in canSubscribeInternal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228137,7 +228147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:43:00.399Z",
+      "verified_at": "2026-12-22T14:12:06.350Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228179,10 +228189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "99d56b48",
-      "content_hash": "0bd8a49165f5ec2a7ba27884dee7312dfffb75d676aa656707ea963c918398fe",
+      "source_version": "ef851475",
+      "content_hash": "29808d89429ce3250322b97327c8d79c5dcac473e260baf43641e9ac172c9b40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T00:43:01.828Z"
+      "persisted_at": "2026-12-22T14:12:07.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -228191,10 +228201,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "99d56b48",
-      "content_hash": "a80198a1416c058ca3d1a9d43739f7cf57b91c671fd45e03fff1ebed6143f1f4",
+      "source_version": "ef851475",
+      "content_hash": "b938a31e070db773827d22e8961fda88c5bd229851012dd3bc509f20857631a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:43:02.324Z"
+      "persisted_at": "2026-12-22T14:12:07.764Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -228228,9 +228238,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b45d039b6b3fa0dae9decafea0e4984c7ac758d846eabacde75312ae8ef2e5e",
+      "content_hash": "88c1aa87eb2a38506e39276bf479dec243d45797fe586e52d8b2b5d32b2667aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T00:43:15.812Z"
+      "persisted_at": "2026-12-22T14:12:21.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -228240,9 +228250,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "a48316b37cc8e025eada59a99e6201a698d532516141d3f107cea0f329c84207",
+      "content_hash": "5d0f37c14e383e2565c8379a5c7f6a89728181bfb8cee24dd66bce03566e1902",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:43:16.206Z"
+      "persisted_at": "2026-12-22T14:12:21.321Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -231076,8 +231086,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "a854b29a",
-      "content_hash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
+      "source_version": "8ba11cf8",
+      "content_hash": "6d3aca4f7cb9508cf4dcaa04b06977aba39963acc3185a673e708005ab4d82b3",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -231270,6 +231280,11 @@
           "number": 15228,
           "title": "honor document chunk size and overlap settings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15451,
+          "title": "stop an invalid dedup threshold from crashing startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231277,7 +231292,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T05:29:51.402Z",
+      "verified_at": "2026-12-22T14:12:11.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231319,10 +231334,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a854b29a",
-      "content_hash": "681238c2b1194afffcf057f25857ca85f40b8922c6b90cf6a789425cab1dddbd",
+      "source_version": "8ba11cf8",
+      "content_hash": "2b7a70c36c97e2a674d8b3e87028d47fa61caa0b524acb5049a1aa881b4eb6ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T05:29:52.759Z"
+      "persisted_at": "2026-12-22T14:12:13.152Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -267614,9 +267629,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8b919ddc7cbe214f25592245ddbaf906f81e15903751d01453d35345c3d87f3",
+      "content_hash": "ca752dc7c81542040764df8bc3944962ce4a8e8fb1127e2709fdfa1920c59b45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:18:21.911Z"
+      "persisted_at": "2026-12-22T14:12:22.653Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -267626,9 +267641,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7bc3fb183c9bed542ebd691b4bc7c78d80277ecbd478adf6dbe33789ab900b8",
+      "content_hash": "110d0bef01f3646aa7f7139c857c6145e82867f92a9818a2cde8fd89af00f3a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:18:22.265Z"
+      "persisted_at": "2026-12-22T14:12:22.934Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -267638,9 +267653,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "f502c1e93b1bdfd38a9aabd564f939965fdb8907e3618b3049fe7da1282291cc",
+      "content_hash": "765b075a8497302023dd6d94ba4e8fcb6b8ea22577f6c706e17d94caf3f89492",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:18:22.685Z"
+      "persisted_at": "2026-12-22T14:12:23.181Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -268282,7 +268297,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
+      "content_hash": "3057bb307d1bef5fe6ef1adf39e54c7b2d87e64dae2f89cb4db23cfd71ef038d",
       "dossier_path": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md",
       "promoted_rules": [
@@ -268307,7 +268322,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:43:19.685Z",
+      "verified_at": "2026-12-22T14:11:55.254Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268324,9 +268339,9 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
       "source_version": "hf-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "c0584a369ae5b129e899458053e0d5e08232f206b445a2bb5e5e707b92fd3d59",
+      "content_hash": "9c358b59d26c67c873da1e4af562eead2e2c4be4a7c5fd9ec3cacd0d37d9e444",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:56:23.466Z"
+      "persisted_at": "2026-12-22T14:11:56.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-diffuspace-clover-35b-a3b-preview-learnings-c",
@@ -268336,9 +268351,9 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "9838ce7ad644ef51dc2bd3dad92b09e19bb8f2546e4e69d97c56501fe34eb99e",
+      "content_hash": "ba54bcca9fd8a44b48581bfbcc54f5e60876c04460c0d62f30d7e2335052da89",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T17:44:11.919Z"
+      "persisted_at": "2026-12-22T14:12:18.957Z"
     },
     "learn-huggingface-pyannote-speaker-diarization-3-1": {
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
@@ -557421,6 +557436,108 @@
       "content_hash": "dfa303927fc66bd5cf8575c26b5cae56c7ca63a0d97541a97e1310cd04bdcd82",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T13:26:18.187Z"
+    },
+    "rule-15450": {
+      "learning_id": "rule-15450",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15450,
+      "title": "copy subject on cache insert in canSubscribeInternal",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "ef851475",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T14:12:06.350Z"
+    },
+    "candidate_directive-copy-subject-on-cache-insert-in-cansubscribeinternal": {
+      "item_id": "candidate_directive-copy-subject-on-cache-insert-in-cansubscribeinternal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-90N0-copy-subject-on-cache-insert-in-cansubscribeinternal.md",
+      "title": "copy subject on cache insert in canSubscribeInternal",
+      "repository": "nats-io/nats-server",
+      "source_version": "ef851475",
+      "content_hash": "e079bfe7f709fb379583e4bf16d4ba842455f5b06e91b84e91c75e8154a2b969",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T14:12:07.165Z"
+    },
+    "rule-15451": {
+      "learning_id": "rule-15451",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15451,
+      "title": "stop an invalid dedup threshold from crashing startup",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "8ba11cf8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T14:12:11.988Z"
+    },
+    "candidate_directive-stop-an-invalid-dedup-threshold-from-crashing-startup": {
+      "item_id": "candidate_directive-stop-an-invalid-dedup-threshold-from-crashing-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-94ZY-stop-an-invalid-dedup-threshold-from-crashing-startup.md",
+      "title": "stop an invalid dedup threshold from crashing startup",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "8ba11cf8",
+      "content_hash": "40175bbf428df31a6903f3072e8d0a297f4623e6282f0bd09d3c373b71cbaa67",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T14:12:12.816Z"
+    },
+    "rule-15452": {
+      "learning_id": "rule-15452",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15452,
+      "title": "docs(describegpt): list Rapid-MLX as a tested local LLM",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "0bb04903",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T14:12:13.871Z"
+    },
+    "candidate_directive-docs-describegpt-list-rapid-mlx-as-a-tested-local-llm": {
+      "item_id": "candidate_directive-docs-describegpt-list-rapid-mlx-as-a-tested-local-llm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-96JY-docs-describegpt-list-rapid-mlx-as-a-tested-local-llm.md",
+      "title": "docs(describegpt): list Rapid-MLX as a tested local LLM",
+      "repository": "dathere/qsv",
+      "source_version": "0bb04903",
+      "content_hash": "d54a2e5cdf4032d913d7c26bf5e9ff2e85b3e041e2f716d6d4eaebddca42112b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T14:12:14.831Z"
+    },
+    "candidate_directive-leafnode-copy-subject-on-cache-insert-in-cansubscribeinternal": {
+      "item_id": "candidate_directive-leafnode-copy-subject-on-cache-insert-in-cansubscribeinternal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9B1X-leafnode-copy-subject-on-cache-insert-in-cansubscribeinternal.md",
+      "title": "leafnode): copy subject on cache insert in canSubscribeInternal",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b29d8da0860e8b44de045387f02c15023ab7b1e572d6b45420e29370bb019733",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T14:12:20.662Z"
+    },
+    "candidate_directive-config-stop-an-invalid-dedup-threshold-from-crashing-startup": {
+      "item_id": "candidate_directive-config-stop-an-invalid-dedup-threshold-from-crashing-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9CCD-config-stop-an-invalid-dedup-threshold-from-crashing-startup.md",
+      "title": "config): stop an invalid dedup threshold from crashing startup",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5be5d64480b125fb4db6443b32df8eaf1700ca412318461828282c44937b45df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T14:12:22.334Z"
     }
   },
   "ai-builder-brain": {

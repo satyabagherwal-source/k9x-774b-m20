@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e5601f4f",
+    "sourceVersion": "0bb04903",
     "license": "NOASSERTION",
-    "contentHash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
-    "lastHarvestedAt": "2026-12-21T20:30:39.734Z",
+    "contentHash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
+    "lastHarvestedAt": "2026-12-22T14:12:14.458Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "a854b29a",
+    "sourceVersion": "8ba11cf8",
     "license": "Apache-2.0",
-    "contentHash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
-    "lastHarvestedAt": "2026-12-21T05:29:51.904Z",
+    "contentHash": "6d3aca4f7cb9508cf4dcaa04b06977aba39963acc3185a673e708005ab4d82b3",
+    "lastHarvestedAt": "2026-12-22T14:12:12.409Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "99d56b48",
+    "sourceVersion": "ef851475",
     "license": "Apache-2.0",
-    "contentHash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
-    "lastHarvestedAt": "2026-12-19T00:43:00.871Z",
+    "contentHash": "74514138420436b8b85177de42671a7d27d826f7f8db71f765ffddaac9dd6f44",
+    "lastHarvestedAt": "2026-12-22T14:12:06.782Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -11505,8 +11505,8 @@
     "sourceUrl": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview",
     "sourceVersion": "hf-diffuspace-clover-35b-a3b-preview",
     "license": "Open-Source",
-    "contentHash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
-    "lastHarvestedAt": "2026-12-16T17:43:20.031Z",
+    "contentHash": "3057bb307d1bef5fe6ef1adf39e54c7b2d87e64dae2f89cb4db23cfd71ef038d",
+    "lastHarvestedAt": "2026-12-22T14:11:55.664Z",
     "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview"
   },
   "cherryhq-cherry-studio": {

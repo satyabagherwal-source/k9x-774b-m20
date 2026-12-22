@@ -21051,3 +21051,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d660e394` | Multi-dimensional audit evidence | 2026-12-22T13:26:08.377Z |
 | `learn-dom-h-46d08f25` | `project://projectdiscovery-nuclei` | `cc37f381` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T13:26:58.133Z |
 | `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-22T13:51:13.632Z |
+| `learn-huggingface-diffuspace-clover-35b-a3b-preview` | `https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview` | `hf-diffusp` | Multi-dimensional audit evidence | 2026-12-22T14:11:55.664Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `ef851475` | Multi-dimensional audit evidence | 2026-12-22T14:12:06.782Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `8ba11cf8` | Multi-dimensional audit evidence | 2026-12-22T14:12:12.409Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0bb04903` | Multi-dimensional audit evidence | 2026-12-22T14:12:14.458Z |

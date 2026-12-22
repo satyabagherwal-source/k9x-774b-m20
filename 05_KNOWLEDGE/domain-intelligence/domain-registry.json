@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T13:51:31.233Z",
+  "last_updated": "2026-12-22T14:12:22.653Z",
   "total_records": 4630,
   "domains": {
     "A": {
@@ -14687,8 +14687,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a53431f9c07b1c37569445f620a896fa8042c90dd1be8d7ec6d517dd83fe025f",
-      "created_at": "2026-12-21T20:30:40.428Z"
+      "content_hash": "6474c35a9616ebcafc2c6dd222dfba786f1305f6aaa528087fcdeb32eef315d6",
+      "created_at": "2026-12-22T14:12:15.168Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15044,8 +15044,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "0bd8a49165f5ec2a7ba27884dee7312dfffb75d676aa656707ea963c918398fe",
-      "created_at": "2026-12-19T00:43:01.828Z"
+      "content_hash": "29808d89429ce3250322b97327c8d79c5dcac473e260baf43641e9ac172c9b40",
+      "created_at": "2026-12-22T14:12:07.488Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -15155,8 +15155,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "9b45d039b6b3fa0dae9decafea0e4984c7ac758d846eabacde75312ae8ef2e5e",
-      "created_at": "2026-12-19T00:43:15.812Z"
+      "content_hash": "88c1aa87eb2a38506e39276bf479dec243d45797fe586e52d8b2b5d32b2667aa",
+      "created_at": "2026-12-22T14:12:21.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -15580,8 +15580,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "681238c2b1194afffcf057f25857ca85f40b8922c6b90cf6a789425cab1dddbd",
-      "created_at": "2026-12-21T05:29:52.759Z"
+      "content_hash": "2b7a70c36c97e2a674d8b3e87028d47fa61caa0b524acb5049a1aa881b4eb6ea",
+      "created_at": "2026-12-22T14:12:13.152Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -24296,8 +24296,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "a8b919ddc7cbe214f25592245ddbaf906f81e15903751d01453d35345c3d87f3",
-      "created_at": "2026-12-18T16:18:21.911Z"
+      "content_hash": "ca752dc7c81542040764df8bc3944962ce4a8e8fb1127e2709fdfa1920c59b45",
+      "created_at": "2026-12-22T14:12:22.653Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -24419,8 +24419,8 @@
       "title": "Research & Knowledge Intelligence: Diffuspace/Clover-35B-A3B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-research-knowledge-intelligence-diffuspace-.md",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "content_hash": "b294fbc90a0bd8028665a3b1592a8e7289f5635c4cd375b079d31659eea35431",
-      "created_at": "2026-12-16T17:43:20.391Z"
+      "content_hash": "9c358b59d26c67c873da1e4af562eead2e2c4be4a7c5fd9ec3cacd0d37d9e444",
+      "created_at": "2026-12-22T14:11:56.041Z"
     },
     "DOM-D-CBBB279C": {
       "record_id": "DOM-D-CBBB279C",
@@ -24470,8 +24470,8 @@
       "title": "Research & Knowledge Intelligence: hf-diffuspace-clover-35b-a3b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-diffuspace-clover-35b-a3b-preview-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-diffuspace-clover-35b-a3b-preview-learnings",
-      "content_hash": "9838ce7ad644ef51dc2bd3dad92b09e19bb8f2546e4e69d97c56501fe34eb99e",
-      "created_at": "2026-12-16T17:44:11.919Z"
+      "content_hash": "ba54bcca9fd8a44b48581bfbcc54f5e60876c04460c0d62f30d7e2335052da89",
+      "created_at": "2026-12-22T14:12:18.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-3-1-core-invariants",

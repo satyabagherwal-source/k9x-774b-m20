@@ -21018,3 +21018,7 @@
 | `CYCLE-20261222-LVXV` | `2026-12-22T13:26:08.371Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15449` | Yes (`479744f2...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T13:26:58.133Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-46D08F25` [Domain H] | Yes (`e0f6e1c3...`) |
 | `CYCLE-20261222-I5EH` | `2026-12-22T13:51:13.625Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`42f4ef6a...`) |
+| `CYCLE-20261222-8RRF` | `2026-12-22T14:11:55.659Z` | `Diffuspace/Clover-35B-A3B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-diffuspace-clover-35b-a3b-preview-learnings.md` | Yes (`3057bb30...`) |
+| `CYCLE-20261222-90CA` | `2026-12-22T14:12:06.778Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15450` | Yes (`74514138...`) |
+| `CYCLE-20261222-94OL` | `2026-12-22T14:12:12.405Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15451` | Yes (`6d3aca4f...`) |
+| `CYCLE-20261222-969H` | `2026-12-22T14:12:14.453Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15452` | Yes (`76a37ca0...`) |

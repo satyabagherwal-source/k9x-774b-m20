@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T13:51:13.644Z",
+  "last_updated": "2026-12-22T14:12:14.468Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
-      "verified_at": "2026-12-21T20:30:39.743Z",
+      "content_hash": "76a37ca0eb81c3d52699bc547e13905400cee6b9f0d7c33bfa7ff1ddc67fbedb",
+      "verified_at": "2026-12-22T14:12:14.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:30:39.743Z"
+      "last_updated": "2026-12-22T14:12:14.467Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "4883be1f9705dffd409a6f888b825ef3320b5029afefd7dadfbfc31a9794e7f4",
-      "verified_at": "2026-12-21T05:29:51.914Z",
+      "content_hash": "6d3aca4f7cb9508cf4dcaa04b06977aba39963acc3185a673e708005ab4d82b3",
+      "verified_at": "2026-12-22T14:12:12.418Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T05:29:51.914Z"
+      "last_updated": "2026-12-22T14:12:12.418Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "f761e881682fbbfdd52bb151e804557dea3d4a1a8914dd7134604f1cd5443a87",
-      "verified_at": "2026-12-19T00:43:00.883Z",
+      "content_hash": "74514138420436b8b85177de42671a7d27d826f7f8db71f765ffddaac9dd6f44",
+      "verified_at": "2026-12-22T14:12:06.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:43:00.883Z"
+      "last_updated": "2026-12-22T14:12:06.792Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
@@ -17301,14 +17301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "content_hash": "ed516045a23ae8de679d0e38adcbf6eeb5035d2c681e244cfdee132b9fa1d60c",
-      "verified_at": "2026-12-16T17:43:20.049Z",
+      "content_hash": "3057bb307d1bef5fe6ef1adf39e54c7b2d87e64dae2f89cb4db23cfd71ef038d",
+      "verified_at": "2026-12-22T14:11:55.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:43:20.049Z"
+      "last_updated": "2026-12-22T14:11:55.673Z"
     },
     "CherryHQ/cherry-studio": {
       "repository": "CherryHQ/cherry-studio",

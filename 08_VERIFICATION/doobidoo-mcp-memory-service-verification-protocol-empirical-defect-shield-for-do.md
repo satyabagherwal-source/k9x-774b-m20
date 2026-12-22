@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "a854b29a",
+  "source_version": "8ba11cf8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T05:29:52.340Z",
+  "timestamp": "2026-12-22T14:12:12.815Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `a854b29a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T05:29:52.340Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `8ba11cf8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T14:12:12.815Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `a854b29a`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `8ba11cf8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T05:29:49.837Z  
+> **Harvest Timestamp**: 2026-12-22T14:12:10.757Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2215 stars
+- **Stars / Engagement**: 2224 stars
 
 ---
 
@@ -2836,11 +2836,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2284** (2026-12-19): **[Bug]: v13.5 Docker image fails to generate ONNX embeddings ('tokenizers.Tokenizer' object has no attribute 'encode_batch')**
-  *Symptoms*: ### Bug Description  After updating to the latest Docker image (`doobidoo/mcp-memory-service:latest`, v13.5), both storing memories (`memory_store`) and semantic search (`POST /api/search`) fail with a `500 Internal Server Error`.  The ONNX model (`all-MiniLM-L6-v2`) loads successfully at startup, but any attempt to generate embeddings fails with an `AttributeError` because `tokenizers.Tokenizer` no longer has the `encode_batch` attribute.  ### Steps to Reproduce  1. Pull and run the latest Docker image `doobidoo/mcp-memory-service:latest` (v13.5) with `MCP_STORAGE_BACKEND=sqlite_vec` and default ONNX embeddings. 2. Wait for startup to complete (`ONNX embedding model loaded successfully. Dimension: 384`). 3. Perform a semantic search via Web UI (`POST /api/search`) or call the `memory_store` MCP tool.  ### Expected Behavior  The ONNX embedding model should generate embeddings normally, allowing memories to be stored and semantic search to return `200 OK`.  ### Actual Behavior  Both `memory_store` and `POST /api/search` fail with `500 Internal Server Error` and log: `Failed to generate embedding: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'`  ### Storage Backend  sqlite-vec (local)  ### Operating System  Linux  ### Python Version  Python 3.8.15  ### MCP Memory Service Version  Docker image default (doobidoo/mcp-memory-service:latest)  ### Installation Method  Docker  ### Interface Used  HTTP API (dashboard)  ### Configuration  ```shell MCP_MODE=http MCP_HTTP_E
+- **Issue #2312** (2026-12-21): **memory_distill rewrites get the run's date instead of the source note's**
+  *Symptoms*: ### Bug Description  `memory_distill` stores each rewrite as a new memory without a date, so the rewrite's `created_at` is the time of the distill run. The source's hash is kept in `metadata.source_hash`, but its date is not.  That reverses older and newer for any pair that involves a rewrite. A distilled copy of an old note looks newer than a note that replaced the source in the meantime. Anything that orders by `created_at` reads it the wrong way round, for example the #1460 pair export and `as_of` queries.  I found it while labeling pairs for #1460. One distill run on my store wrote about 53 rewrites in seven minutes, and 4 of the pairs I labeled came out with older and newer reversed because of it.  ### Steps to Reproduce  1. Store note A (long enough for distill, 200+ characters). 2. Some time later, store note B that replaces A. 3. Run `memory_distill` with `dry_run: false` so that A is among the candidates. 4. Compare the rewrite of A with B: the rewrite carries the run's `created_at`, later than B.  ### Expected Behavior  The rewrite carries the source's `created_at`, as the forgetting step already does when it writes a compressed copy (`consolidation/forgetting.py` passes `created_at=memory.created_at`). The time of the run could go in metadata next to `source_hash`.  ### Actual Behavior  The rewrite is dated at the run. The code is unchanged on main at a854b29a: `handle_memory_distill` in `server_impl.py` calls `memory_service.store_memory(content=..., tags=..., mem
 
-- **Issue #2277** (2026-12-18): **[Bug]: v13.5.0: ONNX embeddings broken with tokenizers 1.0.0 (missing encode_batch)**
-  *Symptoms*: ### Bug Description  ### Bug description  After updating mcp-memory-service to v13.5.0 using the official Docker image, memory storage and semantic search fail when using the ONNX embedding backend with `tokenizers 1.0.0`.  The container starts normally, exact searches still work, and `pip check` reports no broken requirements.  ### Environment  - mcp-memory-service: 13.5.0 - Deployment: Docker on TrueNAS SCALE 25.10.9 (amd64) - Python: 3.12 - Storage backend: SQLite-vec - Embedding backend: ONNX - Embedding model: all-MiniLM-L6-v2 - tokenizers: 1.0.0 - onnxruntime: 1.32.0  ### Steps to reproduce  1. Start the Docker image with the ONNX embedding backend. 2. Call the `memory_store` MCP tool. 3. Observe that memory storage fails. 4. Call `memory_search` using semantic mode and observe that it also fails.  ### Actual behavior  Memory storage fails with the following traceback:  ```python File "/app/src/mcp_memory_service/embeddings/onnx_embeddings.py", line 402, in encode     encoded = self._tokenizer.encode_batch(texts) AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch' ```  Semantic search returns:  ```text retrieve(): failed to generate query embedding ```  Inspecting the installed tokenizers package confirms the missing methods:  ```python import tokenizers  print(tokenizers.__version__) print(hasattr(tokenizers.Tokenizer, "encode_batch")) print(hasattr(tokenizers.Tokenizer, "encode")) ```  Output:  ```text 1.0.0 False False ```  ### Expected beha
+- **Issue #2304** (2026-12-21): **[Bug]: time_expr "between january 2025 and march" ends at March 2026, not March 2025**
+  *Symptoms*: ### Bug Description  `memory_search(time_expr="between january 2025 and march")` searches 2025-01-01 .. 2026-03-31, a 15-month window instead of January to March 2025. It happens when the start month has a year and the end month has none: the end month resolves to its most recent occurrence instead of the first one after the start. `from january 2025 to march` behaves the same, and `from november 2024 to february` gives 2024-11-01 .. 2026-02-28.  This is the mirror case of #2237 (yearless start, fixed in #2247). #2227 noted it as a possible follow-up ("a bare end month after a start with a year").  ### Steps to Reproduce  1. Clone main (tested on a854b29a) and `cd` into it. 2. Save this as `repro.py`:  ```python from datetime import datetime  from mcp_memory_service.utils.time_parser import parse_time_expression  for query in (     "between january 2025 and march",     "from january 2025 to march",     "from november 2024 to february",     "between march and may 2025", ):     start, end = parse_time_expression(query)     print(f"{query!r}: {datetime.fromtimestamp(start):%Y-%m-%d} .. {datetime.fromtimestamp(end):%Y-%m-%d}") ```  3. Run `PYTHONPATH=src python repro.py`.  `memory_search` passes `time_expr` to this function directly (`storage/base.py:1526`).  ### Expected Behavior  The end month is the first one after the start month:  ``` 'between january 2025 and march': 2025-01-01 .. 2025-03-31 'from january 2025 to march': 2025-01-01 .. 2025-03-31 'from november 2024 to febru
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2857,1025 +2857,56 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `def1c8f8` (2026-12-20)
-**Commit Message**: fix(ingestion): honor document chunk size and overlap settings (#2299)
+### Incident Patch 1: `b9447908` (2026-12-21)
+**Commit Message**: fix(config): stop an invalid dedup threshold from crashing startup (#2305)
 
-* fix(config): resolve document chunk settings independently (#2276)
+* fix(config): stop an invalid dedup threshold from crashing startup
 
-Add resolve_document_chunk_settings: explicit values first, then MCP_DOCUMENT_CHUNK_SIZE / MCP_DOCUMENT_CHUNK_OVERLAP, then 1000/200, with the env bounds applied to explicit values and an actionable error when overlap >= size.
+MCP_MISTAKE_NOTE_DEDUP_THRESHOLD was parsed with a bare float() at config
+import, so a malformed or empty value raised ValueError and the service did
+not start, and nan silently became 1.0.
 
-* fix(cli): pass chunk settings at loader construction (#2276)
+Read it through safe_get_float_env like the hybrid weights next to it.
+Finite out-of-range values are still clamped to 0.0-1.0.
 
-ingest-document and ingest-directory now resolve chunk size and overlap through resolve_document_chunk_settings and pass both to get_loader_for_file; ingest-directory gains --chunk-overlap.
+* chore(changelog): use PR number for the fragment
 
-* fix(mcp): use shared chunk fallback in ingestion handlers (#2276)
+* chore(changelog): reference the PR number
 
-Omitted chunk_size / chunk_overlap arguments now fall back to the configured defaults instead of hard-coded 1000/200, and invalid explicit values return an error before ingestion.
-
-* fix(tools): document chunk bounds in memory_ingest schema (#2276)
-
-Drop the hard-coded 1000/200 schema defaults, which the handler now resolves from configuration, and declare the same numeric bounds.
-
-* fix(web): honor chunk settings in document uploads (#2276)
-
-Upload form fields default to None so omitted values use th
-
-**File**: `changelog.d/2299.fixed.md` (added, +8/-0)
+**File**: `changelog.d/2305.fixed.md` (added, +3/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+- **Document chunk size and overlap settings are now honored (#2299, fixes #2276, kimiliu077).**
-+  CLI, web upload, and MCP document ingestion previously ignored some explicit
-+  values or the `MCP_DOCUMENT_CHUNK_SIZE` / `MCP_DOCUMENT_CHUNK_OVERLAP`
-+  defaults because loaders were configured after construction. Each setting now
-+  resolves independently—explicit value first, then environment, then 1000/200—
-+  including explicit zero overlap; `ingest-directory` also gained
-+  `--chunk-overlap`. Explicit values are bounded to size 100–10000 and overlap
-+  0–1000, and overlap must be smaller than chunk size.
+@@ -0,0 +1,3 @@
++- **An invalid `MCP_MISTAKE_NOTE_DEDUP_THRESHOLD` no longer prevents startup (#2305, Sprayer115).**
++  Malformed, empty or non-finite values now fall back to the default of 0.85. Finite
++  values outside 0.0-1.0 are still clamped.
 ```
 
-**File**: `src/mcp_memory_service/cli/ingestion.py` (modified, +51/-16)
+**File**: `src/mcp_memory_service/config/search.py` (modified, +5/-2)
 ```diff
-@@ -21,8 +21,11 @@
- import sys
- import time
- from pathlib import Path
-+from typing import Optional
-+
- import click
+@@ -40,8 +40,11 @@
+     "MCP_HYBRID_SEMANTIC_WEIGHT", 0.7, min_value=0.0, max_value=1.0
+ )
  
-+from ..config.documents import resolve_document_chunk_settings
- from ..ingestion import get_loader_for_file, is_supported_file, SUPPORTED_FORMATS
- from ..models.memory import Memory
- from ..models.ontology import coerce_memory_type
-@@ -41,14 +44,25 @@ def add_ingestion_commands(cli_group):
- @click.command()
- @click.argument('file_path', type=click.Path(exists=True, path_type=Path))
- @click.option('--tags', '-t', multiple=True, help='Tags to apply to all memories (can be used multiple times)')
--@click.option('--chunk-size', '-c', default=1000, help='Target size for text chunks in characters')
--@click.option('--chunk-overlap', '-o', default=200, help='Characters to overlap between chunks')
-+@click.option("--chunk-size", "-c", default=None, type=int, help=(
-+    "Target size for text chunks in characters "
-+    "(100-10000; default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"))
-+@click.option("--chunk-overlap", "-o", default=None, type=int, help=(
-+    "Characters to overlap between chunks "
-+    "(0-1000; default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"))
- @click.option('--memory-type', '-m', default='document', help='Type label for created memories')
- @click.option('--storage-backend', '-s', default='sqlite_vec',
-               type=click.Choice(['sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid']), help='Storage backend to use')
- @click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
--def ingest_document(file_path: Path, tags: tuple, chunk_size: int, chunk_overlap: int,
--                   memory_type: str, storage_backend: str, verbose: bool):
-+def ingest_document(
-+    file_path: Path,
-+    tags: tuple,
-+    chunk_size: Optional[int],
-+    chunk_overlap: Optional[int],
-+    memory_type: str,
-+    storage_backend: str,
-+    verbose: bool,
-+):
-     """
-     Ingest a single document file into the memory database.
-     
-@@ -60,6 +74,13 @@ def ingest_document(file_path: Path, tags: tuple, chunk_size: int, chunk_overlap
-         memory ingest-document README.md --chunk-size 500 --verbose
-         memory ingest-document data.txt --memory-type reference --tags important
-     """
-+    try:
-+        chunk_size, chunk_overlap = resolve_document_chunk_settings(
-+            chunk_size, chunk_overlap
-+        )
-+    except ValueError as exc:
-+        raise click.ClickException(str(exc)) from exc
-+
-     if verbose:
-         logging.basicConfig(level=logging.INFO)
-         click.echo(f"📄 Processing document: {file_path}")
-@@ -72,15 +93,13 @@ async def run_ingestion():
-             storage = await get_storage(storage_backend)
-             
-             # Get appropriate document loader
--            loader = get_loader_for_file(file_path)
-+            loader = get_loader_for_file(
-+                file_path, chunk_size=chunk_size, chunk_overlap=chunk_overlap
-+            )
-             if loader is None:
-                 click.echo(f"❌ Error: Unsupported file format: {file_path.suffix}", err=True)
-                 return False
-             
--            # Configure loader
--            loader.chunk_size = chunk_size
--            loader.chunk_overlap = chunk_overlap
--            
-             if verbose:
-                 click.echo(f"🔧 Using loader: {loader.__class__.__name__}")
-                 click.echo(f"⚙️  Chunk size: {chunk_size}, Overlap: {chunk_overlap}")
-@@ -170,14 +189,21 @@ async def run_ingestion():
- @click.option('--tags', '-t', multiple=True, help='Tags to apply to all memories (can be used multiple times)')
- @click.option('--recursive', '-r', is_flag=True, default=True, help='Process subdirectories recursively')
- @click.option('--extensions', '-e', multiple=True, help='File extensions to process (default: all supported)')
--@click.option('--chunk-size', '-c', default=1000, help='Target size for text chunks in characters')
-+@click.option("--chunk-size", "-c", default=None, type=int, help=(
-+    "Target size for text chunks in characters "
-+    "(100-10000; default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"))
-+@click.option("--chunk-overlap", "-o", default=None, type=int, help=(
-+    "Characters to overlap between chunks "
-+    "(0-1000; default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"))
- @click.option('--max-files', default=100, help='Maximum number of files to process')
- @click.option('--storage-backend', '-s', default='sqlite_vec',
-               type=click.Choice(['sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid']), help='Storage backend to use')
- @click.option('--verbose', '-v', is_flag=True, help='Enable verbose output')
- @click.option('--dry-run', is_flag=True, help='Show what would be processed without storing')
- def ingest_directory(directory_path: Path, tags: tuple, recursive: bool, extensions: tuple,
--                    chunk_size: int, max_files: int, storage_backend: str, verbose: bool, dry_run: bool):
-+                    chunk_size: Optional[int],
-+                    chunk_overla
-```
-
-**File**: `src/mcp_memory_service/config/documents.py` (modified, +83/-2)
-```diff
-@@ -1,6 +1,7 @@
- """Document processing configuration — LlamaParse, chunking."""
- import os
- import logging
-+from typing import Optional, Tuple
- 
- from .base import safe_get_int_env
- 
-@@ -15,8 +16,88 @@
- LLAMAPARSE_API_KEY = os.getenv('LLAMAPARSE_API_KEY', None)
- 
- # Document chunking configuration
--DOCUMENT_CHUNK_SIZE = safe_get_int_env('MCP_DOCUMENT_CHUNK_SIZE', 1000, min_value=100, max_value=10000)
--DOCUMENT_CHUNK_OVERLAP = safe_get_int_env('MCP_DOCUMENT_CHUNK_OVERLAP', 200, min_value=0, max_value=1000)
-+DEFAULT_DOCUMENT_CHUNK_SIZE = 1000
-+DEFAULT_DOCUMENT_CHUNK_OVERLAP = 200
-+MIN_DOCUMENT_CHUNK_SIZE = 100
-+MAX_DOCUMENT_CHUNK_SIZE = 10000
-+MIN_DOCUMENT_CHUNK_OVERLAP = 0
-+MAX_DOCUMENT_CHUNK_OVERLAP = 1000
-+
-+DOCUMENT_CHUNK_SIZE = safe_get_int_env(
-+    "MCP_DOCUMENT_CHUNK_SIZE",
-+    DEFAULT_DOCUMENT_CHUNK_SIZE,
-+    min_value=MIN_DOCUMENT_CHUNK_SIZE,
-+    max_value=MAX_DOCUMENT_CHUNK_SIZE,
-+)
-+DOCUMENT_CHUNK_OVERLAP = safe_get_int_env(
-+    "MCP_DOCUMENT_CHUNK_OVERLAP",
-+    DEFAULT_DOCUMENT_CHUNK_OVERLAP,
-+    min_value=MIN_DOCUMENT_CHUNK_OVERLAP,
-+    max_value=MAX_DOCUMENT_CHUNK_OVERLAP,
-+)
-+
-+
-+def _validate_explicit_chunk_value(
-+    name: str, value: Optional[int], minimum: int, maximum: int
-+) -> None:
-+    """Validate one explicitly supplied chunking value."""
-+    if value is None:
-+        return
-+    if isinstance(value, bool) or not isinstance(value, int):
-+        raise ValueError(f"{name} must be an integer")
-+    if not minimum <= value <= maximum:
-+        raise ValueError(f"{name} must be between {minimum} and {maximum}")
-+
-+
-+def resolve_document_chunk_settings(
-+    chunk_size: Optional[int] = None,
-+    chunk_overlap: Optional[int] = None,
-+) -> Tuple[int, int]:
-+    """Resolve chunk settings independently for size and overlap.
-+
-+    An explicit value wins for its own setting, including an explicit
-+    overlap of zero. An omitted value falls back to the corresponding
-+    ``MCP_DOCUMENT_CHUNK_*`` environment setting, which itself defaults to
-+    1000/200. Explicit values use the same bounds as the environment
-+    settings, and the resolved overlap must be smaller than the resolved
-+    chunk size.
-+
-+    Args:
-+        chunk_size: Explicit chunk size, or ``None`` to use configuration.
-+        chunk_overlap: Explicit chunk overlap, or ``None`` to use
-+            configuration.
-+
-+    Returns:
-+        The resolved ``(chunk_size, chunk_overlap)`` pair.
-+
-+    Raises:
-+        ValueError: If an explicit value is not an integer in bounds, or if
-+            the resolved overlap is not smaller than the resolved size.
-+    """
-+    _validate_explicit_chunk_value(
-+        "chunk_size",
-+        chunk_size,
-+        MIN_DOCUMENT_CHUNK_SIZE,
-+        MAX_DOCUMENT_CHUNK_SIZE,
-+    )
-+    _validate_explicit_chunk_value(
-+        "chunk_overlap",
-+        chunk_overlap,
-+        MIN_DOCUMENT_CHUNK_OVERLAP,
-+        MAX_DOCUMENT_CHUNK_OVERLAP,
-+    )
-+
-+    resolved_size = DOCUMENT_CHUNK_SIZE if chunk_size is None else chunk_size
-+    resolved_overlap = (
-+        DOCUMENT_CHUNK_OVERLAP if chunk_overlap is None else chunk_overlap
-+    )
-+    if resolved_overlap >= resolved_size:
-+        raise ValueError(
-+            f"chunk_overlap ({resolved_overlap}) must be smaller than "
-+            f"chunk_size ({resolved_size}); use a smaller chunk_overlap "
-+            "or a larger chunk_size"
-+        )
-+    return resolved_size, resolved_overlap
- 
- # Log semtools configuration
- if LLAMAPARSE_API_KEY:
-```
-
-**File**: `src/mcp_memory_service/server/handlers/documents.py` (modified, +9/-4)
-```diff
-@@ -28,6 +28,7 @@
- 
- 
- from ...compat import _sanitize_log_value
-+from ...config.documents import resolve_document_chunk_settings
- 
- async def handle_memory_ingest(server, arguments: dict) -> List[types.TextContent]:
-     """Unified handler for document/directory ingestion."""
-@@ -65,6 +66,10 @@ async def handle_ingest_document(server, arguments: dict) -> List[types.TextCont
-         from ...utils import create_memory_from_chunk
-         import time  # inline import: keep optional dependencies lazy
- 
-+        chunk_size, chunk_overlap = resolve_document_chunk_settings(
-+            arguments.get("chunk_size"), arguments.get("chunk_overlap")
-+        )
-+
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
- 
-@@ -78,8 +83,6 @@ async def handle_ingest_document(server, arguments: dict) -> List[types.TextCont
-         except (OSError, ValueError):
-             file_path = raw_path
-         tags = normalize_tags(arguments.get("tags", []))
--        chunk_size = arguments.get("chunk_size", 1000)
--        chunk_overlap = arguments.get("chunk_overlap", 200)
-         memory_type = arguments.get("memory_type", "document")
-         store = arguments.get("store", "default")
- 
-@@ -184,6 +187,10 @@ async def handle_ingest_directory(server, arguments: dict) -> List[types.TextCon
-             IngestionResultFormatter
-         )
- 
-+        chunk_size, chunk_overlap = resolve_document_chunk_settings(
-+            arguments.get("chunk_size"), arguments.get("chunk_overlap")
-+        )
-+
-         # Initialize storage lazily when needed
-         storage = await server._ensure_storage_initialized()
- 
-@@ -198,8 +205,6 @@ async def handle_ingest_directory(server, arguments: dict) -> List[types.TextCon
-         tags = normalize_tags(arguments.get("tags", []))
-         recursive = arguments.get("recursive", True)
-         file_extensions = arguments.get("file_extensions", ["pdf", "txt", "md", "json"])
--        chunk_size = arguments.get("chunk_size", 1000)
--        chunk_overlap = arguments.get("chunk_overlap", 200)
-         memory_type = arguments.get("memory_type", "document")
-         max_files = arguments.get("max_files", 100)
- 
-```
-
-**File**: `src/mcp_memory_service/tools/registry.py` (modified, +12/-4)
-```diff
-@@ -751,13 +751,21 @@ class ToolDef:
-                 },
-                 "chunk_size": {
-                     "type": "integer",
--                    "default": 1000,
--                    "description": "Target chunk size in characters",
-+                    "minimum": 100,
-+                    "maximum": 10000,
-+                    "description": (
-+                        "Target chunk size in characters "
-+                        "(default: MCP_DOCUMENT_CHUNK_SIZE or 1000)"
-+                    ),
-                 },
-                 "chunk_overlap": {
-                     "type": "integer",
--                    "default": 200,
--                    "description": "Overlap between chunks",
-+                    "minimum": 0,
-+                    "maximum": 1000,
-+                    "description": (
-+                        "Overlap between chunks; must be smaller than "
-+                        "chunk_size (default: MCP_DOCUMENT_CHUNK_OVERLAP or 200)"
-+                    ),
-                 },
-                 "memory_type": {
-                     "type": "string",
-```
-
-**File**: `src/mcp_memory_service/web/api/documents.py` (modified, +26/-15)
-```diff
-@@ -25,7 +25,7 @@
- import asyncio
- import logging
- import tempfile
--from typing import List, Dict, Any, Optional
-+from typing import Annotated, List, Dict, Any, Optional
- from datetime import datetime
- from pathlib import Path
- from urllib.parse import urlparse, unquote
-@@ -35,6 +35,7 @@
- 
- from ..oauth.middleware import require_read_access, require_write_access, AuthenticationResult
- 
-+from ...config.documents import resolve_document_chunk_settings
- from ...ingestion import get_loader_for_file, SUPPORTED_FORMATS
- from ...models.memory import Memory
- from ...models.ontology import coerce_memory_type
-@@ -163,8 +164,8 @@ async def upload_document(
-     background_tasks: BackgroundTasks,
-     file: UploadFile = File(...),
-     tags: str = Form(""),
--    chunk_size: int = Form(1000),
--    chunk_overlap: int = Form(200),
-+    chunk_size: Annotated[Optional[int], Form()] = None,
-+    chunk_overlap: Annotated[Optional[int], Form()] = None,
-     memory_type: str = Form("document"),
-     user: AuthenticationResult = Depends(require_write_access),
- ):
-@@ -184,6 +185,12 @@ async def upload_document(
-     Uses FastAPI BackgroundTasks for proper async processing.
-     """
-     logger.info("Document upload endpoint called")
-+    try:
-+        chunk_size, chunk_overlap = resolve_document_chunk_settings(
-+            chunk_size, chunk_overlap
-+        )
-+    except ValueError as exc:
-+        raise HTTPException(status_code=422, detail=str(exc)) from exc
-     temp_path = None
-     try:
-         # Read file content
-@@ -263,8 +270,8 @@ async def batch_upload_documents(
-     background_tasks: BackgroundTasks,
-     files: List[UploadFile] = File(...),
-     tags: str = Form(""),
--    chunk_size: int = Form(1000),
--    chunk_overlap: int = Form(200),
-+    chunk_size: Annotated[Optional[int], Form()] = None,
-+    chunk_overlap: Annotated[Optional[int], Form()] = None,
-     memory_type: str = Form("document"),
-     user: AuthenticationResult = Depends(require_write_access),
- ):
-@@ -281,6 +288,12 @@ async def batch_upload_documents(
-     Returns:
-         Batch upload session information
-     """
-+    try:
-+        chunk_size, chunk_overlap = resolve_document_chunk_settings(
-+            chunk_size, chunk_overlap
-+        )
-+    except ValueError as exc:
-+        raise HTTPException(status_code=422, detail=str(exc)) from exc
-     temp_paths = []
-     try:
-         if not files:
-@@ -426,14 +439,12 @@ async def process_single_file_upload(
- 
-         # Get appropriate loader
-         file_path_obj = Path(file_path)
--        loader = get_loader_for_file(file_path_obj)
-+        loader = get_loader_for_file(
-+            file_path_obj, chunk_size=chunk_size, chunk_overlap=chunk_overlap
-+        )
-         if loader is None:
-             raise ValueError(f"No loader available for file: {filename}")
- 
--        # Configure loader
--        loader.chunk_size = chunk_size
--        loader.chunk_overlap = chunk_overlap
--
-         chunks_processed = 0
-         chunks_stored = 0
- 
-@@ -538,16 +549,16 @@ async def process_batch_upload(
-             try:
-                 # Get appropriate loader
-                 file_path_obj = Path(temp_path)
--                loader = get_loader_for_file(file_path_obj)
-+                loader = get_loader_for_file(
-+                    file_path_obj,
-+                    chunk_size=chunk_size,
-+                    chunk_overlap=chunk_overlap,
-+                )
-                 if loader is None:
-                     all_errors.append(f"{filename}: No loader available")
-                     processed_files += 1
-                     continue
- 
--                # Configure loader
--                loader.chunk_size = chunk_size
--                loader.chunk_overlap = chunk_overlap
--
-                 file_chunks_processed = 0
-                 file_chunks_stored = 0
- 
-```
-
-**File**: `tests/test_document_chunk_settings.py` (added, +551/-0)
-```diff
-@@ -0,0 +1,551 @@
-+"""Regression tests for document chunk setting resolution (issue #2276)."""
-+
-+import io
-+from pathlib import Path
-+from typing import (
-+    Any,
-+    Awaitable,
-+    Callable,
-+    Dict,
-+    Iterator,
-+    List,
-+    Optional,
-+    Tuple,
-+)
-+from unittest.mock import AsyncMock, MagicMock
-+
-+import pytest
-+from click.testing import CliRunner
-+from fastapi import FastAPI, HTTPException, UploadFile
-+from fastapi.testclient import TestClient
-+
-+from mcp_memory_service.cli.main import cli
-+from mcp_memory_service.config import documents as document_config
-+from mcp_memory_service.config.documents import resolve_document_chunk_settings
-+from mcp_memory_service.server.handlers.documents import (
-+    handle_ingest_directory,
-+    handle_ingest_document,
-+)
-+from mcp_memory_service.utils.directory_ingestion import FileIngestionProcessor
-+from mcp_memory_service.web.api import documents as web_documents
-+
-+
-+def _document_text() -> str:
-+    paragraph = "alpha beta gamma delta epsilon zeta eta theta iota kappa. " * 4
-+    return "\n\n".join([paragraph] * 12)
-+
-+
-+@pytest.fixture(autouse=True)
-+def configured_chunk_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 1000)
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 200)
-+
-+
-+def test_resolver_defaults_and_independent_environment_fallback(
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    assert resolve_document_chunk_settings() == (1000, 200)
-+
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 350)
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 40)
-+    assert resolve_document_chunk_settings() == (350, 40)
-+    assert resolve_document_chunk_settings(chunk_size=500) == (500, 40)
-+    assert resolve_document_chunk_settings(chunk_overlap=0) == (350, 0)
-+    assert resolve_document_chunk_settings(500, 0) == (500, 0)
-+
-+
-+@pytest.mark.parametrize(
-+    ("chunk_size", "chunk_overlap"),
-+    [
-+        (99, None),
-+        (10001, None),
-+        (None, -1),
-+        (None, 1001),
-+        (True, None),
-+        (200.0, None),
-+        ("200", None),
-+        (None, False),
-+    ],
-+)
-+def test_resolver_rejects_explicit_values_outside_bounds(
-+    chunk_size: Optional[object], chunk_overlap: Optional[object]
-+) -> None:
-+    with pytest.raises(ValueError):
-+        resolve_document_chunk_settings(chunk_size, chunk_overlap)
-+
-+
-+@pytest.mark.parametrize(
-+    ("chunk_size", "chunk_overlap", "env_size", "env_overlap"),
-+    [
-+        (200, 200, 1000, 200),
-+        (200, 201, 1000, 200),
-+        (200, None, 1000, 200),
-+        (None, 350, 350, 40),
-+        (None, None, 200, 200),
-+    ],
-+)
-+def test_resolver_rejects_overlap_not_smaller_than_size(
-+    monkeypatch: pytest.MonkeyPatch,
-+    chunk_size: Optional[int],
-+    chunk_overlap: Optional[int],
-+    env_size: int,
-+    env_overlap: int,
-+) -> None:
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", env_size)
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", env_overlap)
-+    with pytest.raises(ValueError, match="chunk_overlap.*chunk_size"):
-+        resolve_document_chunk_settings(chunk_size, chunk_overlap)
-+
-+
-+class _RecordingStorage:
-+    def __init__(self) -> None:
-+        self.memories: List[Any] = []
-+
-+    async def store(self, memory: Any, **kwargs: Any) -> Tuple[bool, None]:
-+        self.memories.append(memory)
-+        return True, None
-+
-+    async def close(self) -> None:
-+        return None
-+
-+
-+@pytest.fixture
-+def cli_storage(
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> Tuple[_RecordingStorage, AsyncMock]:
-+    storage = _RecordingStorage()
-+    get_storage = AsyncMock(return_value=storage)
-+    monkeypatch.setattr("mcp_memory_service.cli.utils.get_storage", get_storage)
-+    return storage, get_storage
-+
-+
-+def test_cli_ingest_document_honors_explicit_chunk_settings(
-+    tmp_path: Path, cli_storage: Tuple[_RecordingStorage, AsyncMock]
-+) -> None:
-+    storage, _ = cli_storage
-+    document = tmp_path / "doc.txt"
-+    document.write_text(_document_text(), encoding="utf-8")
-+
-+    result = CliRunner().invoke(
-+        cli,
-+        [
-+            "ingest-document",
-+            str(document),
-+            "--chunk-size",
-+            "200",
-+            "--chunk-overlap",
-+            "0",
-+            "--verbose",
-+        ],
-+    )
-+
-+    assert result.exit_code == 0, result.output
-+    assert "Chunk size: 200, Overlap: 0" in result.output
-+    assert len(storage.memories) >= 10
-+    assert max(len(memory.content) for memory in storage.memories) <= 231
-+
-+
-+def test_cli_ingest_document_uses_environment_and_mixed_values(
-+    tmp_path: Path,
-+    cli_storage: Tuple[_RecordingStorage, AsyncMock],
-+    monkeypatch: pytest.MonkeyPatch,
-+) -> None:
-+    storage, _ = cli_storage
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_SIZE", 200)
-+    monkeypatch.setattr(document_config, "DOCUMENT_CHUNK_OVERLAP", 0)
-+   
-```
-
----
-
-### Incident Patch 2: `60e5e5c0` (2026-12-20)
-**Commit Message**: fix(ingestion): ignore quoted delimiters and newlines when detecting CSV delimiter (#2261)
-
-* fix(ingestion): ignore quoted delimiters and newlines when detecting CSV delimiter
-
-* fix(ingestion): rank quote-consistent CSV delimiters above competing quoted punctuation
-
-* fix(ingestion): lower _sample_field_counts complexity and number changelog fragment
-
-Validate raw CSV quote structure in helper methods so escaped literal quotes do not penalize the real delimiter and keep _sample_field_counts complexity <= 8. Also rename changelog fragment to changelog.d/2261.fixed.md.
-
-* fix(ingestion): handle unquoted inch marks, skip blank records in quote scan, and use double quotes in CSV tests
-
-* fix(ingestion): bound delimiter detection sample, allow trailing spaces after quotes, and fix style
-
-* fix(ingestion): exclude cut CSV records and preserve tabs after quotes
-
-* fix(ingestion): keep complete CSV records ending at the sample boundary
-
----------
-
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
-Co-authored-by: doobidoo-merge-train[bot] <354003843+doobidoo-merge-train[bot]@users.noreply.github.com>
-
-**File**: `changelog.d/2261.fixed.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+- **CSV delimiter auto-detection no longer breaks on quoted fields (#2261, RobinALG87).**
-+  `CSVLoader._detect_delimiter` previously split raw lines on newlines and counted
-+  candidate delimiters with `str.count()`, so a delimiter or newline inside a quoted
-+  field produced uneven counts and caused semicolon-, tab-, or pipe-delimited files
-+  to fall back to commas. Detection now samples logical records through `csv.reader`
-+  using the active `quotechar` and validates raw quote structure so competing
-+  delimiters and escaped quotes are ranked accurately.
-```
-
-**File**: `src/mcp_memory_service/ingestion/csv_loader.py` (modified, +215/-29)
-```diff
-@@ -18,9 +18,8 @@
- 
- import csv
- import logging
--import re
- from pathlib import Path
--from typing import AsyncGenerator, List, Optional
-+from typing import AsyncGenerator, Iterable, List, Optional
- import asyncio
- import io
- 
-@@ -42,6 +41,8 @@ class CSVLoader(DocumentLoader):
-     - Preserves table structure in metadata
-     """
- 
-+    _DETECTION_SAMPLE_CHARS = 65536
-+
-     def __init__(self, chunk_size: int = 1000, chunk_overlap: int = 200):
-         """
-         Initialize CSV loader.
-@@ -209,7 +210,9 @@ def _read_sync():
-             # Auto-detect delimiter if not specified
-             detected_delimiter = delimiter
-             if detected_delimiter is None:
--                detected_delimiter = self._detect_delimiter(content)
-+                detected_delimiter = self._detect_delimiter(
-+                    content, quotechar=quotechar
-+                )
- 
-             # Parse CSV
-             csv_reader = csv.reader(
-@@ -247,42 +250,225 @@ def _read_sync():
-         loop = asyncio.get_event_loop()
-         return await loop.run_in_executor(None, _read_sync)
- 
--    def _detect_delimiter(self, content: str) -> str:
-+    @staticmethod
-+    def _collect_sample_counts(
-+        reader: Iterable[list[str]], sample_size: int
-+    ) -> list[int]:
-+        """Collect field counts from the first ``sample_size`` non-empty CSV rows."""
-+        counts: list[int] = []
-+        try:
-+            for row in reader:
-+                if any(cell.strip() for cell in row):
-+                    counts.append(len(row))
-+                    if len(counts) >= sample_size:
-+                        break
-+        except csv.Error:
-+            return []
-+        return counts
-+
-+    @staticmethod
-+    def _find_field_end(content: str, pos: int, delimiter: str) -> int:
-+        """Return the index of the next delimiter, CR/LF newline, or EOF."""
-+        end = len(content)
-+        for sep in (delimiter, "\r", "\n"):
-+            idx = content.find(sep, pos, end)
-+            if idx != -1:
-+                end = idx
-+        return end
-+
-+    @staticmethod
-+    def _advance_newline(content: str, pos: int) -> int:
-+        """Advance past a single CR, LF, or CRLF record terminator if present."""
-+        if content[pos:pos + 2] == "\r\n":
-+            return pos + 2
-+        if pos < len(content) and content[pos] in ("\r", "\n"):
-+            return pos + 1
-+        return pos
-+
-+    @staticmethod
-+    def _consume_quoted_field(
-+        content: str, pos: int, delimiter: str, quotechar: str
-+    ) -> tuple[int, bool, bool, bool]:
-+        """Scan a quote-started CSV field.
-+
-+        Returns:
-+            Tuple of (field_end, is_broken, is_valid_quoted, has_text)
-+        """
-+        n = len(content)
-+        inner_start = pos + 1
-+        pos = inner_start
-+        while True:
-+            quote_idx = content.find(quotechar, pos)
-+            if quote_idx == -1:
-+                has_text = bool(content[inner_start:n].strip())
-+                return n, True, False, has_text
-+            pos = quote_idx + 1
-+            if pos < n and content[pos] == quotechar:
-+                pos += 1  # Escaped quote pair ("") inside quoted field
-+                continue
-+            end = CSVLoader._find_field_end(content, pos, delimiter)
-+            trailing_text = content[pos:end].strip(" ")
-+            has_text = bool(
-+                content[inner_start:quote_idx].strip() or trailing_text
-+            )
-+            is_broken = bool(trailing_text)
-+            return end, is_broken, not is_broken, has_text
-+
-+    @staticmethod
-+    def _consume_raw_field(
-+        content: str, pos: int, delimiter: str, quotechar: str
-+    ) -> tuple[int, bool, bool, bool]:
-+        """Scan one raw CSV field and report quote structure and text presence."""
-+        if pos < len(content) and content[pos] == quotechar:
-+            return CSVLoader._consume_quoted_field(content, pos, delimiter, quotechar)
-+        field_end = CSVLoader._find_field_end(content, pos, delimiter)
-+        return field_end, False, False, bool(content[pos:field_end].strip())
-+
-+    @staticmethod
-+    def _consume_raw_record(
-+        content: str, pos: int, delimiter: str, quotechar: str
-+    ) -> tuple[int, int, int, bool]:
-+        """Scan one raw CSV record and return quote metrics and text presence."""
-+        broken = 0
-+        valid_quoted = 0
-+        has_text = False
-+        while True:
-+            pos, is_broken, is_valid_quoted, field_has_text = (
-+                CSVLoader._consume_raw_field(content, pos, delimiter, quotechar)
-+            )
-+            broken += int(is_broken)
-+            valid_quoted += int(is_valid_quoted)
-+            has_text = has_text or field_has_text
-+            if pos >= len(content) or content[pos] != delimiter:
-+                break
-+            pos += 1
-+        return CSVLoader._advance_newline(content, pos), broken, valid_quoted, has_text
-+
-+    @staticmethod
-+    def _count_quote_metrics(
-+        content: str, delimite
-```
-
-**File**: `tests/unit/test_csv_loader.py` (modified, +287/-0)
-```diff
-@@ -298,6 +298,45 @@ async def test_extract_chunks_auto_detects_semicolon_with_newline(self):
-         assert "name: John" in chunks[0].content
-         assert "age: 25" in chunks[0].content
- 
-+    @pytest.mark.asyncio
-+    async def test_extract_chunks_auto_detects_delimiter_with_quoted_fields(self):
-+        """Quoted delimiters and multiline quoted cells keep the real delimiter."""
-+        loader = CSVLoader()
-+        csv_content = (
-+            "name;notes;age\n"
-+            'John;"first; second\ncontinued";25\n'
-+            'Jane;"quoted ""a; b""";30\n'
-+        )
-+        chunks = await extract_chunks_from_temp_file(loader, "quoted.csv", csv_content)
-+
-+        assert len(chunks) > 0
-+        assert chunks[0].metadata["delimiter"] == ";"
-+        assert chunks[0].metadata["headers"] == ["name", "notes", "age"]
-+        assert "name: John" in chunks[0].content
-+        assert "age: 25" in chunks[0].content
-+        assert 'notes: quoted "a; b"' in chunks[0].content
-+
-+    @pytest.mark.asyncio
-+    async def test_extract_chunks_auto_detects_delimiter_with_custom_quotechar(self):
-+        """Delimiter auto-detection respects a caller-supplied quotechar."""
-+        loader = CSVLoader()
-+        csv_content = (
-+            "name;notes;age\n"
-+            "John;'first; second';25\n"
-+            "Jane;plain;30\n"
-+        )
-+        chunks = await extract_chunks_from_temp_file(
-+            loader,
-+            "single_quote.csv",
-+            csv_content,
-+            quotechar="'",
-+        )
-+
-+        assert len(chunks) > 0
-+        assert chunks[0].metadata["delimiter"] == ";"
-+        assert chunks[0].metadata["headers"] == ["name", "notes", "age"]
-+        assert "notes: first; second" in chunks[0].content
-+
- 
- class TestCSVLoaderRegistry:
-     """Test CSV loader registration."""
-@@ -379,6 +418,254 @@ def test_detect_delimiter_with_unicode_separator_in_field(self):
-         )
-         assert loader._detect_delimiter(content) == ';'
- 
-+    def test_detect_delimiter_ignores_delimiters_inside_quoted_fields(self):
-+        """Delimiters inside quoted cells do not break consistency checks."""
-+        loader = CSVLoader()
-+        content = (
-+            "name;notes;age\n"
-+            'John;"first; second";25\n'
-+            "Jane;plain;30\n"
-+        )
-+        assert loader._detect_delimiter(content) == ";"
-+
-+    def test_detect_delimiter_handles_multiline_quoted_fields(self):
-+        """Newlines inside quoted cells do not split a record into uneven lines."""
-+        loader = CSVLoader()
-+        content = (
-+            "name;notes;age\r\n"
-+            'John;"line 1\r\nline 2";25\r\n'
-+            "Jane;plain;30\r\n"
-+        )
-+        assert loader._detect_delimiter(content) == ";"
-+
-+    def test_detect_delimiter_respects_custom_quotechar(self):
-+        """A non-default quotechar protects embedded delimiters during detection."""
-+        loader = CSVLoader()
-+        content = (
-+            "name|notes|age\n"
-+            "John|'a|b|c'|25\n"
-+            "Jane|plain|30\n"
-+        )
-+        assert loader._detect_delimiter(content, quotechar="'") == "|"
-+
-+    def test_detect_delimiter_prefers_quote_consistent_over_quoted_punctuation(
-+        self,
-+    ):
-+        """Punctuation inside quoted cells must not outrank the real delimiter."""
-+        loader = CSVLoader()
-+        content = (
-+            'John;"a,b,c;foo;bar;baz"\n'
-+            'Jane;"d,e,f;foo;bar;baz"\n'
-+        )
-+        assert loader._detect_delimiter(content) == ";"
-+
-+    @pytest.mark.asyncio
-+    async def test_extract_chunks_headerless_quoted_competing_delimiters(
-+        self, tmp_path
-+    ):
-+        """Headerless semicolon CSV with quoted commas keeps two columns."""
-+        csv_file = tmp_path / "competing.csv"
-+        csv_file.write_text(
-+            'John;"a,b,c;foo;bar;baz"\n'
-+            'Jane;"d,e,f;foo;bar;baz"\n',
-+            encoding="utf-8",
-+        )
-+        loader = CSVLoader()
-+        chunks = [
-+            chunk
-+            async for chunk in loader.extract_chunks(
-+                csv_file, has_header=False, include_row_numbers=False
-+            )
-+        ]
-+        assert len(chunks) == 1
-+        text = chunks[0].content
-+        assert "col_1: John" in text
-+        assert "col_2: a,b,c;foo;bar;baz" in text
-+        assert "col_1: Jane" in text
-+        assert "col_2: d,e,f;foo;bar;baz" in text
-+        assert "col_3:" not in text
-+
-+    def test_detect_delimiter_handles_escaped_quotes_with_competing_delimiter(self):
-+        """Valid escaped literal quotes (\"\") must not penalize the real delimiter."""
-+        loader = CSVLoader()
-+        content = (
-+            'John;"12""";x,y\n'
-+            'Jane;"34""";z,w\n'
-+        )
-+        assert loader._detect_delimiter(content) == ";"
-+
-+    def test_detect_delimiter_handles_escaped_quotes_and_quoted_delimiters(
-+        self,
-+    ):
-+        """Escaped quotes inside a field that also contains competing delimiters."""
-+   
-```
-
----
-
-### Incident Patch 3: `e93cd504` (2026-12-20)
-**Commit Message**: fix(config): fall back to defaults for invalid hybrid weight env vars (#2280)
-
-* fix(config): fall back to defaults for invalid hybrid weight env vars
-
-* test(config): cover invalid hybrid weight env vars (#2278)
-
-* docs(changelog): add fragment for #2278
-
-* docs(changelog): name fragment after PR #2280
-
-* Apply suggestion from @greptile-apps[bot]
-
-lgtm
-
-Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>
-
-* style(config): use double quotes in hybrid weight env calls
-
-Addresses review feedback on #2280: AGENTS.md asks for double quotes.
-
-* test(config): add type hints to hybrid weight tests
-
-Addresses review feedback on #2280: AGENTS.md asks for typed function signatures.
-
----------
-
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
-Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>
-
-**File**: `changelog.d/2280.fixed.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+- **Hybrid search weight env vars no longer crash startup (#2280, fixes #2278, kimiliu077).**
-+  Setting both `MCP_HYBRID_KEYWORD_WEIGHT` and `MCP_HYBRID_SEMANTIC_WEIGHT` to
-+  `0` raised `ZeroDivisionError` during config import, and malformed or
-+  non-finite values (`abc`, `nan`, `inf`) raised `ValueError` or propagated
-+  silently. The weights and `MCP_HYBRID_RRF_CONSENSUS_BOOST` now go through
-+  `safe_get_float_env` and fall back to their defaults with a logged error; a
-+  zero total falls back to 0.3/0.7, while a single zero weight stays valid
-+  and normalizes to 0.0/1.0.
-```
-
-**File**: `src/mcp_memory_service/config/search.py` (modified, +22/-14)
-```diff
-@@ -3,7 +3,7 @@
- import logging
- 
- from ..compat import _sanitize_log_value
--from .base import safe_get_int_env, safe_get_bool_env
-+from .base import safe_get_int_env, safe_get_bool_env, safe_get_float_env
- 
- logger = logging.getLogger(__name__)
- 
-@@ -26,31 +26,39 @@
- 
- # RRF parameters (only used when fusion_method='rrf')
- MCP_HYBRID_RRF_K = safe_get_int_env('MCP_HYBRID_RRF_K', 60, min_value=1, max_value=1000)
--MCP_HYBRID_RRF_CONSENSUS_BOOST = float(os.getenv('MCP_HYBRID_RRF_CONSENSUS_BOOST', '0.1'))
-+MCP_HYBRID_RRF_CONSENSUS_BOOST = safe_get_float_env(
-+    "MCP_HYBRID_RRF_CONSENSUS_BOOST", 0.1, min_value=0.0
+-# Mistake Notes configuration
+-MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(0.0, min(1.0, float(os.getenv('MCP_MISTAKE_NOTE_DEDUP_THRESHOLD', '0.85'))))
++# Mistake Notes configuration. A malformed or non-finite value falls back to
++# the default instead of crashing config import; finite values are clamped.
++MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(
++    0.0, min(1.0, safe_get_float_env("MCP_MISTAKE_NOTE_DEDUP_THRESHOLD", 0.85))
 +)
  
--# Score fusion weights (must sum to 1.0)
--MCP_HYBRID_KEYWORD_WEIGHT = float(os.getenv('MCP_HYBRID_KEYWORD_WEIGHT', '0.3'))
--MCP_HYBRID_SEMANTIC_WEIGHT = float(os.getenv('MCP_HYBRID_SEMANTIC_WEIGHT', '0.7'))
-+# Score fusion weights (must sum to 1.0). Malformed, non-finite or
-+# out-of-range values fall back to the defaults instead of crashing
-+# config import.
-+MCP_HYBRID_KEYWORD_WEIGHT = safe_get_float_env(
-+    "MCP_HYBRID_KEYWORD_WEIGHT", 0.3, min_value=0.0, max_value=1.0
-+)
-+MCP_HYBRID_SEMANTIC_WEIGHT = safe_get_float_env(
-+    "MCP_HYBRID_SEMANTIC_WEIGHT", 0.7, min_value=0.0, max_value=1.0
-+)
- 
- # Mistake Notes configuration
- MCP_MISTAKE_NOTE_DEDUP_THRESHOLD = max(0.0, min(1.0, float(os.getenv('MCP_MISTAKE_NOTE_DEDUP_THRESHOLD', '0.85'))))
- 
--# Validate weights
--if not 0.0 <= MCP_HYBRID_KEYWORD_WEIGHT <= 1.0:
--    logger.warning("Invalid keyword weight: %s. Using default 0.3", MCP_HYBRID_KEYWORD_WEIGHT)
-+# Both weights at zero leave nothing to normalize; fall back to the
-+# defaults. A single zero weight is valid (pure semantic / pure keyword
-+# search) and normalizes to 0.0/1.0 below.
-+if MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT <= 0.0:
-+    logger.warning(
-+        "Hybrid weights sum to zero. Using defaults 0.3/0.7"
-+    )
-     MCP_HYBRID_KEYWORD_WEIGHT = 0.3
--
--if not 0.0 <= MCP_HYBRID_SEMANTIC_WEIGHT <= 1.0:
--    logger.warning("Invalid semantic weight: %s. Using default 0.7", MCP_HYBRID_SEMANTIC_WEIGHT)
-     MCP_HYBRID_SEMANTIC_WEIGHT = 0.7
- 
- # Warn if weights don't sum to 1.0 (within tolerance)
- weight_sum = MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT
- if abs(weight_sum - 1.0) > 0.01:
-     logger.warning("Hybrid weights sum to %s, expected 1.0. Normalizing...", weight_sum)
--    total = MCP_HYBRID_KEYWORD_WEIGHT + MCP_HYBRID_SEMANTIC_WEIGHT
--    MCP_HYBRID_KEYWORD_WEIGHT /= total
--    MCP_HYBRID_SEMANTIC_WEIGHT /= total
-+    MCP_HYBRID_KEYWORD_WEIGHT /= weight_sum
-+    MCP_HYBRID_SEMANTIC_WEIGHT /= weight_sum
- 
- if MCP_HYBRID_FUSION_METHOD == 'rrf':
-     logger.info("Hybrid Search: enabled=%s, fusion=%s, keyword_weight=%.2f, semantic_weight=%.2f, rrf_k=%s, consensus_boost=%s",
+ # Both weights at zero leave nothing to normalize; fall back to the
+ # defaults. A single zero weight is valid (pure semantic / pure keyword
 ```
 
-**File**: `tests/test_hybrid_weight_config.py` (added, +110/-0)
+**File**: `tests/test_mistake_note_dedup_config.py` (added, +69/-0)
 ```diff
-@@ -0,0 +1,110 @@
-+"""Regression tests for hybrid weight env parsing (#2278).
+@@ -0,0 +1,69 @@
++"""Regression tests for ``MCP_MISTAKE_NOTE_DEDUP_THRESHOLD`` env parsing.
 +
 +Config values are read at import time, so each case imports
 +``mcp_memory_service.config.search`` in a subprocess with a controlled
-+environment and prints the resolved values as JSON.
++environment and prints the resolved value as JSON.
 +"""
 +
 +import json
@@ -3886,25 +2917,20 @@ Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.g
 +
 +import pytest
 +
++ENV_VAR = "MCP_MISTAKE_NOTE_DEDUP_THRESHOLD"
++DEFAULT_THRESHOLD = 0.85
++
 +PROBE = (
 +    "import json;"
 +    "from mcp_memory_service.config import search;"
-+    "print(json.dumps({"
-+    "'keyword': search.MCP_HYBRID_KEYWORD_WEIGHT,"
-+    "'semantic': search.MCP_HYBRID_SEMANTIC_WEIGHT,"
-+    "'boost': search.MCP_HYBRID_RRF_CONSENSUS_BOOST}))"
++    "print(json.dumps(search.MCP_MISTAKE_NOTE_DEDUP_THRESHOLD))"
 +)
 +
 +
-+def _load_search_config(tmp_path: Path, **env: str) -> dict[str, float]:
++def _load_threshold(tmp_path: Path, value: str) -> float:
++    """Import the search config in a subprocess and return the threshold."""
 +    proc_env = dict(os.environ)
-+    for key in (
-+        "MCP_HYBRID_KEYWORD_WEIGHT",
-+        "MCP_HYBRID_SEMANTIC_WEIGHT",
-+        "MCP_HYBRID_RRF_CONSENSUS_BOOST",
-+    ):
-+        proc_env[key] = ""
-+    proc_env.update(env)
++    proc_env[ENV_VAR] = value
 +    proc_env["MCP_MEMORY_BASE_DIR"] = str(tmp_path)
 +    result = subprocess.run(
 +        [sys.executable, "-c", PROBE],
@@ -3918,78 +2944,816 @@ Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.g
 +    return json.loads(result.stdout.strip().splitlines()[-1])
 +
 +
-+def test_both_weights_zero_fall_back_to_defaults(tmp_path: Path) -> None:
-+    values = _load_search_config(
-+        tmp_path,
-+        MCP_HYBRID_KEYWORD_WEIGHT="0",
-+        MCP_HYBRID_SEMANTIC_WEIGHT="0",
-+    )
-+    assert values["keyword"] == pytest.approx(0.3)
-+    assert values["semantic"] == pytest.approx(0.7)
++@pytest.mark.parametrize("value", ["abc", "0.8x"])
++def test_malformed_threshold_falls_back_to_default(
++    tmp_path: Path, value: str
++) -> None:
++    assert _load_threshold(tmp_path, value) == pytest.approx(DEFAULT_THRESHOLD)
 +
 +
++@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
++def test_non_finite_threshold_falls_back_to_default(
++    tmp_path: Path, value: str
++) -> None:
++    assert _load_threshold(tmp_path, value) == pytest.approx(DEFAULT_THRESHOLD)
++
++
++def test_empty_threshold_uses_default(tmp_path: Path) -> None:
++    assert _load_threshold(tmp_path, "") == pytest.approx(DEFAULT_THRESHOLD)
++
++
++def test_valid_threshold_is_kept(tmp_path: Path) -> None:
++    assert _load_threshold(tmp_path, "0.9") == pytest.approx(0.9)
++
++
++@pytest.mark.parametrize("value,expected", [("1.5", 1.0), ("-0.2", 0.0)])
++def test_out_of_range_threshold_is_still_clamped(
++    tmp_path: Path, value: str, expected: float
++) -> None:
++    assert _load_threshold(tmp_path, value) == pytest.approx(expected)
+```
+
+---
+
+### Incident Patch 2: `6dd59352` (2026-12-22)
+**Commit Message**: feat(graph): record evidence on fixes edges and mark remedies in memory_explore (#2309)
+
+* feat(graph): record evidence on fixes edges and mark remedies in memory_explore
+
+A fixes edge that inference drew is a claim; nothing said under which
+conditions the remedy held. memory_graph gains the write action
+record_evidence, which stores an outcome under the checked conditions on
+an existing edge, keyed by observation id: the same report again writes
+nothing, other content under the same id is refused, and store_association
+keeps the namespace when inference rewrites the edge. memory_explore takes
+an opt-in context (error_hash and the facts the caller can see) and marks
+each returned remedy matches, mismatches or unknown; without it nothing
+changes.
+
+GRAPH_WRITE_ACTIONS is an explicit set now. The read set used to be every
+action except extract_entities, so a new write action landed in it by
+itself.
+
+Refs #1580
+
+* fix(graph): count a report only under the conditions it was made
+
+evaluate took a report whose conditions were a subset of the caller's
+facts, so a success recorded with only the result code stood over a
+failure recorded with the code and the phase. A report now counts only
+w
+
+**File**: `changelog.d/1580.added.md` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++- **A `fixes` edge can now carry evidence of when its remedy worked (#1580, Yoel-qin).**
++  A learning that fixes an error says nothing about the conditions, so a caller
++  hitting "database is locked" got the same candidate whether a writer still
++  holds the transaction or its read snapshot has gone stale. `memory_graph` has
++  a new write action, `record_evidence`: against an existing `fixes` edge it
++  stores an outcome under the conditions that were checked. The same
++  `observation_id` with the same content writes nothing, with different content
++  it is refused, and a later inference run keeps what is stored. `memory_explore`
++  takes an opt-in `context` (`error_hash` plus the facts the caller can see);
++  each returned remedy then gains `applicability` (`matches`, `mismatches` or
++  `unknown`) and, per entity, matching chunks come first and mismatching ones
++  last. With no facts the report says `context missing` and nothing is ordered;
++  without `context` the response is unchanged. `record_evidence` needs write
++  scope and the `sqlite_vec` or `hybrid` backend; on `milvus` it is refused and
++  applicability reads as `unknown`. The write actions of `memory_graph` are an
++  explicit set now: the read set used to be every other action, so the next
++  write action would have been callable with a read token.
+```
+
+**File**: `docs/guides/token-efficient-retrieval.md` (modified, +31/-0)
+```diff
+@@ -175,6 +175,37 @@ have nothing to work with, and the fix is one of:
+ Graph storage exists for the `sqlite_vec`, `hybrid` and `milvus` backends. Cloudflare has
+ none, so these tools are unavailable there.
+ 
++### Telling a candidate remedy from one that worked under your conditions
++
++A `fixes` edge says that one memory remedies another. It does not say under which
++conditions that held. `memory_graph` with `record_evidence` stores an outcome against an
++edge that is already there, and `memory_explore` with `context` marks the remedies it
++returns:
++
++```json
++{"action": "record_evidence", "remedy_hash": "<remedy hash>", "error_hash": "<error hash>",
++ "observation_id": "run-7-attempt-1", "outcome": "failure",
++ "conditions": {"sqlite.extended_code": 517, "sqlite.transaction_phase": "stale_read_snapshot"},
++ "evidence_ref": "logs/run-7.txt", "observed_at": "2026-12-21T02:00:00Z"}
++```
++
++```json
++{"query": "database is locked",
++ "context": {"error_hash": "<error hash>",
++             "facts": {"sqlite.extended_code": 517, "sqlite.transaction_phase": "stale_read_snapshot"}}}
++```
++
++Each returned chunk that is a remedy of that error gains `applicability`: `matches` when a
++success was recorded under exactly your conditions, `mismatches` when everything recorded
++under them failed, `unknown` otherwise. Within an entity, matching chunks come first and
++mismatching ones last. Nothing is added or removed, and with no facts the report says
++`context missing` and nothing is ordered. Fact names and values come from a fixed
++vocabulary, listed in the tool description.
++
++`record_evidence` needs write scope and the `sqlite_vec` or `hybrid` backend. On `milvus`
++it is refused, and applicability reads as `unknown`. Typed edges are off by default
++(`MCP_TYPED_EDGES_ENABLED`), so a default store has no `fixes` edges to attach evidence to.
++
+ ### The scan limit will surprise you on a large store
+ 
+ `maintain` scans at most `MCP_MAINTAIN_SCAN_LIMIT` memories per run, **default 2000**, and
+```
+
+**File**: `docs/mastery/api-reference.md` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ these twelve (`grep -c 'ToolDef(' src/mcp_memory_service/tools/registry.py`):
+ | `memory_consolidate` | Run/manage consolidation (replaces `trigger_consolidation`, `scheduler_status`) |
+ | `memory_quality` | Rate / get / analyze quality (replaces `rate_memory`, `get_memory_quality`, `analyze_quality_distribution`); maintain or rebuild all entity edges (`rebuild_entities`, dry-run by default) |
+ | `memory_ingest` | Ingest documents (PDF/DOCX/TXT/JSON) |
+-| `memory_graph` | Knowledge-graph queries (`connected`, `path`, `subgraph`, `extract_entities`, `infer`, `suggest`, `abduct`, `list_entities`, `entity_profile`) |
++| `memory_graph` | Knowledge-graph queries (`connected`, `path`, `subgraph`, `infer`, `suggest`, `abduct`, `list_entities`, `entity_profile`); writes: `extract_entities`, `record_evidence` |
+ | `memory_explore` | Knowledge map of entities for a query, with ranked chunks per entity |
+ | `memory_detail` | Full ranked chunk list for one entity, plus its neighbours |
+ 
+```
+
+**File**: `scripts/verification/verify_applicability_evidence.py` (added, +815/-0)
+```diff
+@@ -0,0 +1,815 @@
++#!/usr/bin/env python3
++"""
++Acceptance run for applicability evidence on remedy edges (#1580).
++
++Goes through the actual retrieval path and prints one JSON report, in the
++order the RFC asks for:
++
++1. seeds a synthetic corpus, its entity links and two ``fixes`` edges;
++2. records the baseline view (``memory_explore``, no context);
++3. runs the two SQLite schedules in a sandbox and records each outcome
++   through ``memory_graph`` ``record_evidence``;
++4. evaluates the view under each context and compares it with the baseline,
++   at the default three chunks per entity and at ten;
++5. runs the controls, the later-version record and the re-inference case.
++
++Usage:
++    python scripts/verification/verify_applicability_evidence.py <workdir>
++
++``<workdir>`` is a fresh directory: the store and the sandbox databases are
++written there. Nothing is read from a configured database: the backend is
++set to ``sqlite_vec`` for this process, whatever the service is set to.
++The ranking is only meaningful with a real embedding model, so check
++``embedding_backend`` in the report; a hash fallback ranks by hash.
++"""
++
++import asyncio
++import importlib.util
++import json
++import os
++import platform
++import sqlite3
++import sys
++import threading
++import time
++from datetime import datetime, timezone
++from pathlib import Path
++from types import ModuleType
++from typing import Any, Dict, List, Optional, Tuple
++
++REPO_ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(REPO_ROOT / "src"))
++
++QUERY = "database is locked"
++HELD = {"sqlite.transaction_phase": "writer_held_at_begin"}
++STALE = {"sqlite.transaction_phase": "stale_read_snapshot"}
++INFERRED = {"discovery_method": "semantic", "relationship_confidence": 0.8}
++
++# name, memory type, content, entities the fixture links it to. Synthetic and
++# non-sensitive: a fictional team's notes about SQLite.
++CORPUS = [
++    (
++        "error", "error",
++        "Sync job failed: SqliteError: database is locked (SQLITE_BUSY) while "
++        "writing crawl results.",
++        ["SQLite", "sync job"],
++    ),
++    (
++        "wait", "learning",
++        "When SQLite reports database is locked because another connection still "
++        "holds its write transaction, wait briefly and retry: the lock clears "
++        "when that writer commits.",
++        ["SQLite"],
++    ),
++    (
++        "reread", "learning",
++        "When SQLite reports database is locked with SQLITE_BUSY_SNAPSHOT (517), "
++        "the read snapshot is stale: roll back, read again and recompute. "
++        "Retrying the update in the same transaction fails again.",
++        ["SQLite"],
++    ),
++    (
++        "busy_timeout", "decision",
++        "Decision: set PRAGMA busy_timeout to 5000 ms on every connection in "
++        "the worker pool.",
++        ["SQLite", "worker pool"],
++    ),
++    (
++        "wal", "learning",
++        "Enable WAL mode with PRAGMA journal_mode=WAL so that readers do not "
++        "block writers.",
++        ["SQLite", "WAL mode"],
++    ),
++    (
++        "antivirus", "observation",
++        "Observation: database is locked also showed up on a Windows laptop "
++        "while an antivirus scanner held the file open; excluding the data "
++        "directory fixed it.",
++        ["SQLite", "antivirus"],
++    ),
++    (
++        "begin_immediate", "pattern",
++        "Pattern: begin write transactions with BEGIN IMMEDIATE so the write "
++        "lock is taken up front.",
++        ["worker pool"],
++    ),
++    (
++        "short_transactions", "pattern",
++        "Pattern: keep transactions short in request handlers and commit before "
++        "calling external services.",
++        ["worker pool"],
++    ),
++    (
++        "no_such_table", "error",
++        "Import failed: SqliteError: no such table: crawl_pages. The cause was a "
++        "migration that had not run; running migrations at startup fixed it.",
++        ["crawl_pages"],
++    ),
++    (
++        "disk_io", "error",
++        "Export failed: SqliteError: disk I/O error (1034). The volume was full; "
++        "freeing space and running PRAGMA integrity_check fixed it.",
++        ["exports"],
++    ),
++    (
++        "long_transaction", "observation",
++        "Observation: the dashboard read connection held a transaction open for "
++        "the whole export.",
++        ["exports"],
++    ),
++    (
++        "batch_rows", "learning",
++        "The importer batches 500 rows per transaction to keep each write lock "
++        "brief.",
++        ["importer"],
++    ),
++    (
++        "vacuum", "decision",
++        "Decision: the nightly VACUUM runs at 03:00 to keep the database "
++        "compact.",
++        ["maintenance"],
++    ),
++    (
++        "mysql_deadlock", "learning",
++        "MySQL deadlock (1213): roll back and retry the transaction after a "
++        "short, random delay.",
++        ["MySQL"],
++    ),
++    (
++        "postgres_lock_timeout", "learning",
++        "Postgres canceled a statement due
+```
+
+**File**: `src/mcp_memory_service/models/applicability.py` (added, +326/-0)
+```diff
+@@ -0,0 +1,326 @@
++# Copyright 2024 Heinrich Krupp
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""
++Applicability evidence for candidate remedy edges (#1580).
++
++A ``fixes`` edge that inference drew is a claim: this memory remedies that
++one. It says nothing about the conditions under which that held. These are
++the pieces that let a caller tell the two apart:
++
++- the ``applicability_v1`` namespace kept in an edge's metadata,
++- the vocabulary its facts are written in,
++- a matcher that is a pure function of a namespace and a caller's context.
++
++A match means a success was recorded under exactly the caller's conditions.
++It does not mean the remedy will work. A record made under other conditions
++is neither a failure observation nor a contradiction, and a stored report
++stays an attributed observation: storing it does not verify it.
++"""
++
++import re
++from datetime import datetime, timezone
++from typing import Any, Dict, FrozenSet, List, Optional, Tuple
++
++NAMESPACE = "applicability_v1"
++SCHEMA_VERSION = 1
++
++OUTCOMES = ("success", "failure", "partial", "uncertain", "not attempted")
++
++# Facts a report and a context may name, with the values each one takes. The
++# two extended codes are what the RFC's SQLite case produces: SQLITE_BUSY
++# under a writer that holds the transaction, SQLITE_BUSY_SNAPSHOT when a
++# read snapshot has gone stale.
++FACT_VOCABULARY: Dict[str, FrozenSet[str]] = {
++    "sqlite.extended_code": frozenset({"5", "517"}),
++    "sqlite.transaction_phase": frozenset({
++        "writer_held_at_begin", "stale_read_snapshot",
++    }),
++}
++
++MATCHES = "matches"
++MISMATCHES = "mismatches"
++UNKNOWN = "unknown"
++CONTEXT_MISSING = "context missing"
++
++MAX_ID_LENGTH = 128
++MAX_TEXT_LENGTH = 1024
++_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]*")
++_FRACTION = re.compile(r"[.,](\d+)")
++
++
++class ApplicabilityError(ValueError):
++    """A report or context the contract refuses."""
++
++
++def normalize_fact(value: Any) -> str:
++    """The stored spelling of a fact value. 517 and "517" are one value."""
++    if isinstance(value, bool):
++        raise ApplicabilityError("a fact value is a string or an integer")
++    if isinstance(value, int):
++        value = str(value)
++    if not isinstance(value, str):
++        raise ApplicabilityError("a fact value is a string or an integer")
++    return value.strip()
++
++
++def validate_facts(facts: Any, what: str = "facts") -> Dict[str, str]:
++    """Check fact names and values against the vocabulary.
++
++    Returns the facts in their stored spelling. An empty set is valid: it is
++    the bare error message, and the matcher reports it as context missing.
++    """
++    if not isinstance(facts, dict):
++        raise ApplicabilityError(f"{what} must be an object from fact name to value")
++    checked: Dict[str, str] = {}
++    for name, value in facts.items():
++        allowed = FACT_VOCABULARY.get(name)
++        if allowed is None:
++            known = ", ".join(sorted(FACT_VOCABULARY))
++            raise ApplicabilityError(f"{what}: unknown fact '{name}'. Known: {known}")
++        try:
++            stored = normalize_fact(value)
++        except ApplicabilityError:
++            raise ApplicabilityError(
++                f"{what}: '{name}' has a value that is not a string or an integer"
++            ) from None
++        if stored not in allowed:
++            known = ", ".join(sorted(allowed))
++            raise ApplicabilityError(
++                f"{what}: '{stored}' is not a value of '{name}'. Known: {known}"
++            )
++        checked[name] = stored
++    return checked
++
++
++def _one_line(text: str, field: str) -> str:
++    """The text, if it is one line of bounded length."""
++    if len(text) > MAX_TEXT_LENGTH or "\n" in text or "\r" in text:
++        raise ApplicabilityError(
++            f"{field} must be one line of at most {MAX_TEXT_LENGTH} characters"
++        )
++    return text
++
++
++def _text(value: Any, field: str, *, required: bool) -> str:
++    """A single line of bounded length, or an empty string when optional."""
++    if value is None and not required:
++        return ""
++    if not isinstance(value, str):
++        raise ApplicabilityError(f"{field} must be a string")
++    text = value.strip()
++    if not text and not required:
++        return ""
++    if not text:
++        raise ApplicabilityError(f"{field} is required")
++    return _one_line(text, field)
++
++
++def _stored_time(observed_at: Any) -> str:
++    """An ISO 8601 time in its stored
+```
+
+**File**: `src/mcp_memory_service/server/handlers/graph.py` (modified, +227/-10)
+```diff
+@@ -24,11 +24,22 @@
+ import json
+ import logging
+ import traceback
+-from typing import Any, Dict, List, Optional
++from typing import Any, Dict, List, Optional, Tuple
+ 
+ from mcp import types
+ from ...scoring import composite_score, score_components
+ from ...storage.graph import GraphStorage, normalize_entity_id
++from ...models.applicability import (
++    CONTEXT_MISSING,
++    MATCHES,
++    MISMATCHES,
++    NAMESPACE,
++    UNKNOWN,
++    ApplicabilityError,
++    build_observation,
++    evaluate,
++    validate_facts,
++)
+ from ...config import SQLITE_VEC_PATH, STORAGE_BACKEND
+ 
+ logger = logging.getLogger(__name__)
+@@ -72,17 +83,26 @@ async def get_graph_storage() -> Optional[GraphStorage]:
+ 
+ 
+ # Every action handle_memory_graph accepts. The tool schema enum in
+-# tools/registry.py and the write-scope exemption in server_impl.py both
+-# derive from this list — tests/web/api/test_mcp_transport_consistency.py
+-# pins the three against each other so they cannot drift again.
++# tools/registry.py and the write-scope gate in server_impl.py both derive
++# from these lists — tests/web/api/test_transport_consistency.py pins the
++# three against each other so they cannot drift again.
+ GRAPH_ACTIONS = [
+-    "connected", "path", "subgraph", "extract_entities", "infer",
+-    "suggest", "abduct", "list_entities", "entity_profile",
++    "connected", "path", "subgraph", "extract_entities", "record_evidence",
++    "infer", "suggest", "abduct", "list_entities", "entity_profile",
+ ]
+ 
+-# Actions that only read the graph. extract_entities stores entity links,
+-# so it is deliberately absent (GHSA-2mw6-h564-86wv).
+-GRAPH_READ_ACTIONS = tuple(a for a in GRAPH_ACTIONS if a != "extract_entities")
++# Actions that write. extract_entities stores entity links
++# (GHSA-2mw6-h564-86wv); record_evidence stores an observation on an edge.
++# Both this set and GRAPH_READ_ACTIONS are spelled out in full. The read set
++# used to be "every action except extract_entities", which took each new
++# action by default, so a write action landed in it by itself.
++GRAPH_WRITE_ACTIONS = frozenset({"extract_entities", "record_evidence"})
++
++# Actions that only read the graph.
++GRAPH_READ_ACTIONS = (
++    "connected", "path", "subgraph", "infer", "suggest", "abduct",
++    "list_entities", "entity_profile",
++)
+ 
+ 
+ async def handle_memory_graph(server, arguments: dict) -> List[types.TextContent]:
+@@ -191,6 +211,9 @@ async def handle_memory_graph(server, arguments: dict) -> List[types.TextContent
+             }
+             return [types.TextContent(type="text", text=json.dumps(result, indent=2))]
+ 
++        elif action == "record_evidence":
++            return await handle_record_evidence(server, arguments)
++
+         elif action == "infer":
+             return await handle_infer(arguments)
+ 
+@@ -845,6 +868,189 @@ async def _build_knowledge_map(
+     return knowledge_map
+ 
+ 
++def _refused(message: str) -> List[types.TextContent]:
++    return [types.TextContent(
++        type="text", text=json.dumps({"success": False, "error": message}, indent=2)
++    )]
++
++
++async def handle_record_evidence(
++    server: Any, arguments: Dict[str, Any]
++) -> List[types.TextContent]:
++    """Record on a ``fixes`` edge that its remedy was tried against its error.
++
++    ``server`` is the ``MemoryServer`` the dispatcher runs on. This handler
++    does not use it, and its type is not named here: ``server_impl`` imports
++    this module, so the import would close a cycle.
++
++    A write action. The edge has to be there already and run
++    remedy_hash → error_hash; this never creates one. The report is keyed by
++    ``observation_id``: the same id with the same content writes nothing,
++    the same id with different content is refused, and so is an outcome or
++    a fact outside the vocabulary.
++
++    Response: {"success": True, "status": "recorded" | "already recorded",
++    "remedy_hash", "error_hash", "observation_id", "outcome"}.
++    """
++    try:
++        observation = build_observation(
++            observation_id=arguments.get("observation_id"),
++            outcome=arguments.get("outcome"),
++            conditions=arguments.get("conditions"),
++            evidence_ref=arguments.get("evidence_ref"),
++            observed_at=arguments.get("observed_at"),
++            environment=arguments.get("environment"),
++        )
++        for field in ("remedy_hash", "error_hash"):
++            value = arguments.get(field)
++            if not isinstance(value, str) or not value.strip():
++                raise ApplicabilityError(f"{field} is required")
++        remedy_hash = arguments["remedy_hash"].strip()
++        error_hash = arguments["error_hash"].strip()
++    except ApplicabilityError as e:
++        return _refused(str(e))
++
++    graph = await get_graph_storage()
++    if graph is None:
++        return _refused(
++            f"Graph operations not available for backend: {STORAGE_BACKEND}"
++        )
++    if not isinstance(graph, GraphStorage):
++        return _refused(
++          
+```
+
+**File**: `src/mcp_memory_service/storage/graph.py` (modified, +299/-26)
+```diff
+@@ -34,6 +34,11 @@
+ from typing import List, Dict, Any, Tuple, Optional
+ from datetime import datetime, timezone
+ 
++from mcp_memory_service.models.applicability import (
++    NAMESPACE,
++    new_namespace,
++    readable_namespace,
++)
+ from mcp_memory_service.models.ontology import (
+     get_aliases_for_entity,
+     get_entity_aliases,
+@@ -100,6 +105,186 @@ def _compare_entity_names(left, right):
+     return (left > right) - (left < right)
+ 
+ 
++def _stored_applicability(metadata_json: Optional[str]) -> Optional[Dict[str, Any]]:
++    """The applicability namespace of a stored metadata column, or None.
++
++    Carried as it is, whatever its version: a record this version cannot
++    read is still not this version's to drop.
++    """
++    if not metadata_json:
++        return None
++    try:
++        metadata = json.loads(metadata_json)
++    except (TypeError, ValueError):
++        return None
++    namespace = metadata.get(NAMESPACE) if isinstance(metadata, dict) else None
++    return namespace if isinstance(namespace, dict) else None
++
++
++def _replaced_metadata_json(
++    cursor: sqlite3.Cursor,
++    source_hash: str,
++    target_hash: str,
++    metadata: Optional[Dict[str, Any]],
++) -> str:
++    """The metadata a row of an edge is replaced with.
++
++    INSERT OR REPLACE drops the stored metadata with the row. Applicability
++    observations belong to the row, not to the inference run, and not to
++    the type the row carries now: they are read from a ``fixes`` row only,
++    so they wait on the row while it is something else and count again
++    when it is ``fixes`` once more (#1580). The row is asked for its own;
++    the reverse row of a symmetric type does not get the forward row's. A
++    caller that brings a namespace of its own is not overruled.
++
++    Call it in a write transaction, between BEGIN IMMEDIATE and the
++    REPLACE: the row is read here and replaced by the caller, and a record
++    another process writes in between would be lost.
++    """
++    written = dict(metadata or {})
++    if not metadata or NAMESPACE not in metadata:
++        cursor.execute(
++            "SELECT metadata FROM memory_graph "
++            "WHERE source_hash = ? AND target_hash = ?",
++            (source_hash, target_hash),
++        )
++        row = cursor.fetchone()
++        kept = _stored_applicability(row["metadata"] if row else None)
++        if kept is not None:
++            written[NAMESPACE] = kept
++    return json.dumps(written)
++
++
++def _replace_edge_rows(
++    conn: sqlite3.Connection,
++    source_hash: str,
++    target_hash: str,
++    similarity: float,
++    connection_types_json: str,
++    metadata: Optional[Dict[str, Any]],
++    created_at: float,
++    relationship_type: str,
++) -> None:
++    """Replace the row of an edge and, for a symmetric type, its reverse row.
++
++    Both are read and replaced under one BEGIN IMMEDIATE. record_evidence
++    writes the same column from another process; the lock of this instance
++    does not reach it, and without the file's lock its commit could fall
++    between the read here and the REPLACE, and be replaced.
++    """
++    cursor = conn.cursor()
++    # A transaction this call opened itself is its own to roll back.
++    began = not conn.in_transaction
++    try:
++        if began:
++            cursor.execute("BEGIN IMMEDIATE")
++        forward_json = _replaced_metadata_json(
++            cursor, source_hash, target_hash, metadata
++        )
++
++        # Always store the forward edge (source → target)
++        cursor.execute("""
++            INSERT OR REPLACE INTO memory_graph
++            (source_hash, target_hash, similarity, connection_types, metadata, created_at, relationship_type)
++            VALUES (?, ?, ?, ?, ?, ?, ?)
++        """, (source_hash, target_hash, similarity, connection_types_json,
++              forward_json, created_at, relationship_type))
++
++        # Only store reverse edge for symmetric relationships. It keeps the
++        # observations that name it, not the ones of the forward row.
++        if is_symmetric_relationship(relationship_type):
++            reverse_json = _replaced_metadata_json(
++                cursor, target_hash, source_hash, metadata
++            )
++            cursor.execute("""
++                INSERT OR REPLACE INTO memory_graph
++                (source_hash, target_hash, similarity, connection_types, metadata, created_at, relationship_type)
++                VALUES (?, ?, ?, ?, ?, ?, ?)
++            """, (target_hash, source_hash, similarity, connection_types_json,
++                  reverse_json, created_at, relationship_type))
++            logger.debug(f"Stored bidirectional association: {_sanitize_log_value(source_hash)} ↔ {_sanitize_log_value(target_hash)} (type: {_sanitize_log_value(relationship_type)})")
++        else:
++            logger.debug(f"Stored directed association: {_sanitize_log_value(source_hash)} → {_sanitize_log_value(target_hash)} (type: {_sanitize_log_value(relationship_type)})")
++
++        conn.commit()
++
+```
+
+**File**: `src/mcp_memory_service/tools/profiles.py` (modified, +2/-1)
+```diff
+@@ -53,7 +53,8 @@
+     ),
+     "memory_graph": (
+         "Follow links by hash, explore entities by query, or manage ontology "
+-        "with ontology_* actions. extract_entities writes links."
++        "with ontology_* actions. extract_entities writes links and "
++        "record_evidence records an outcome on a fixes edge."
+     ),
+     "memory_quality": (
+         "Rate or inspect by content_hash, analyze scores, list conflicts or "
+```
+
+---
+
+### Incident Patch 3: `7f4b38cd` (2026-12-22)
+**Commit Message**: fix(ingestion): keep a short piece no other chunk holds (#2320)
+
+* fix(ingestion): keep a short piece no other chunk holds
+
+The character chunker dropped pieces under min_chunk_size even when
+their text was in no other chunk, so CSV and JSON ingestion could lose
+the last value of a file.
+
+* docs: format the changelog entry as a list item
+
+* fix(ingestion): check only the current window for new text
+
+Skipped blank windows made the check rescan the same spaces each time.
+
+* style: keep the new lines within 88 characters
+
+* test: add type hints to the short-piece tests
+
+**File**: `changelog.d/2319.fixed.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++- **CSV and JSON ingestion no longer drops the end of a file (#2320, fixes #2319, mrhard9090).**
++  The character chunker threw away any piece shorter than `min_chunk_size`, even
++  when no other chunk held that text. With `chunk_overlap` at 0 or very small,
++  the last value of a file could be lost while the ingest reported success.
+```
+
+**File**: `src/mcp_memory_service/ingestion/chunker.py` (modified, +6/-1)
+```diff
+@@ -261,6 +261,7 @@ def _chunk_by_characters(self, text: str) -> List[str]:
+         
+         chunks = []
+         start = 0
++        covered = 0  # end of the text already held by a kept chunk
+         
+         while start < len(text):
+             end = start + self.strategy.chunk_size
+@@ -274,8 +275,12 @@ def _chunk_by_characters(self, text: str) -> List[str]:
+                         break
+             
+             chunk = text[start:end].strip()
+-            if len(chunk) >= self.strategy.min_chunk_size:
++            # A short piece still stays when no kept chunk holds some of its text.
++            # Text before start was already kept or blank, so only look from there.
++            new_text = text[max(start, covered):end].strip()
++            if len(chunk) >= self.strategy.min_chunk_size or new_text:
+                 chunks.append(chunk)
++                covered = end
+             
+             # This chunk reached the end of the text. Stepping back by the
+             # overlap would emit a trailing chunk already contained in this one.
+```
+
+**File**: `tests/unit/test_chunker_short_final_piece.py` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++"""The character chunker must not drop a short final piece (#2319)."""
++
++from pathlib import Path
++
++import pytest
++
++from mcp_memory_service.ingestion.chunker import ChunkingStrategy, TextChunker
++from mcp_memory_service.ingestion.csv_loader import CSVLoader
++from mcp_memory_service.ingestion.json_loader import JSONLoader
++
++
++@pytest.mark.asyncio
 +@pytest.mark.parametrize(
-+    "env,expected_keyword,expected_semantic",
++    "loader_class, filename, content",
 +    [
-+        ({"MCP_HYBRID_KEYWORD_WEIGHT": "abc"}, 0.3, 0.7),
-+        ({"MCP_HYBRID_SEMANTIC_WEIGHT": "nan"}, 0.3, 0.7),
-+        ({"MCP_HYBRID_SEMANTIC_WEIGHT": "inf"}, 0.3, 0.7),
-+        ({"MCP_HYBRID_KEYWORD_WEIGHT": "-inf"}, 0.3, 0.7),
-+        ({"MCP_HYBRID_KEYWORD_WEIGHT": "2"}, 0.3, 0.7),
++        (CSVLoader, "people.csv", "name,city\nAlice,Paris\nBob,Oslo\nCarol,Rome\n"),
++        (
++            JSONLoader,
++            "people.json",
++            (
++                '[{"name": "Alice", "city": "Paris"}, {"name": "Bob", "city": "Oslo"},'
++                ' {"name": "Carol", "city": "Rome"}]'
++            ),
++        ),
 +    ],
 +)
-+def test_malformed_or_non_finite_weights_fall_back_to_defaults(
++async def test_loader_keeps_every_value_without_overlap(
 +    tmp_path: Path,
-+    env: dict[str, str],
-+    expected_keyword: float,
-+    expected_semantic: float,
++    loader_class: type[CSVLoader] | type[JSONLoader],
++    filename: str,
++    content: str,
 +) -> None:
-+    values = _load_search_config(tmp_path, **env)
-+    assert values["keyword"] == pytest.approx(expected_keyword)
-+    assert values["semantic"] == pytest.approx(expected_semantic)
++    path = tmp_path / filename
++    path.write_text(content)
++
++    # Each chunk_size in this range cuts the file in a different place.
++    for chunk_size in range(40, 140):
++        loader = loader_class(chunk_size=chunk_size, chunk_overlap=0)
++        chunks = [chunk.content async for chunk in loader.extract_chunks(path)]
++
++        assert "Rome" in " ".join(chunks), f"chunk_size={chunk_size}"
 +
 +
-+@pytest.mark.parametrize(
-+    "env,expected_keyword,expected_semantic",
-+    [
-+        (
-+            {"MCP_HYBRID_KEYWORD_WEIGHT": "0", "MCP_HYBRID_SEMANTIC_WEIGHT": "0.7"},
-+            0.0,
-+            1.0,
-+        ),
-+        (
-+            {"MCP_HYBRID_KEYWORD_WEIGHT": "0.3", "MCP_HYBRID_SEMANTIC_WEIGHT": "0"},
-+            1.0,
-+            0.0,
-+        ),
-+    ],
-+)
-+def test_single_zero_weight_is_valid_and_normalized(
-+    tmp_path: Path,
-+    env: dict[str, str],
-+    expected_keyword: float,
-+    expected_semantic: float,
-+) -> None:
-+    values = _load_search_config(tmp_path, **env)
-+    assert values["keyword"] == pytest.approx(expected_keyword)
-+    assert values["semantic"] == pytest.approx(expected_semantic)
++@pytest.mark.parametrize("overlap", [0, 3])
++def test_short_tail_is_kept(overlap: int) -> None:
++    strategy = ChunkingStrategy(chunk_size=20, min_chunk_size=10, chunk_overlap=overlap)
++    text = "a" * 20 + " tail"
++
++    chunks = TextChunker(strategy)._chunk_by_characters(text)
++
++    assert chunks[-1].endswith("tail")
 +
 +
-+@pytest.mark.parametrize("boost", ["abc", "nan", "inf"])
-+def test_malformed_or_non_finite_consensus_boost_falls_back(
-+    tmp_path: Path, boost: str
-+) -> None:
-+    values = _load_search_config(tmp_path, MCP_HYBRID_RRF_CONSENSUS_BOOST=boost)
-+    assert values["boost"] == pytest.approx(0.1)
++@pytest.mark.parametrize("overlap", [0, 19])
++def test_short_tail_after_blank_run_is_kept(overlap: int) -> None:
++    strategy = ChunkingStrategy(chunk_size=20, min_chunk_size=10, chunk_overlap=overlap)
++    text = "a" * 20 + " " * 200 + "tail"
++
++    chunks = TextChunker(strategy)._chunk_by_characters(text)
++
++    assert chunks[-1].endswith("tail")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2303** (2026-12-20): test(benchmarks): ten-note fixture and deterministic replay for adaptive retrieval (#2301) (@kimiliu077)
-- **PR #2302** (2026-12-20): docs: update sponsorship page with download figures and Glama rankings (@doobidoo)
-- **PR #2300** (2026-12-19): feat(dashboard): say how many memories the graph can draw, and draw edge targets (@doobidoo)
-- **PR #2299** (2026-12-20): fix(ingestion): honor document chunk size and overlap settings (@kimiliu077)
-- **PR #2298** (2026-12-19): docs(release): verify security notes after advisory publication (@doobidoo)
-- **PR #2297** (2026-12-19): chore(release): v13.6.0 (@doobidoo)
+- **PR #2326** (2026-12-22): chore(release): v14.0.0 Christmas Edition (@doobidoo)
+- **PR #2325** (2026-12-22): feat(mcp): default to 12 local and 11 remote tools in v14 (@doobidoo)
+- **PR #2324** (2026-12-22): docs: restore the README logo, align badges and expand integrations (@doobidoo)
+- **PR #2323** (2026-12-22): docs: identify the official repository and distribution channels (@doobidoo)
+- **PR #2322** (2026-12-22): docs: add MCPVault claimed badge to README (@doobidoo)
+- **PR #2321** (2026-12-22): docs: review the roadmap after each release and before quarter end (@doobidoo)
 
 ---
 
@@ -4009,28 +3773,23 @@ Co-authored-by: greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.g
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ingestion): honor document chunk size and overlap settings
+## X. config): stop an invalid dedup threshold from crashing startup
 
 **RULE**:
-When implementing operations in `changelog.d/2299.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2305.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `def1c8f8`: ingestion): honor document chunk size and overlap settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9447908`: config): stop an invalid dedup threshold from crashing startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2299.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2305.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Document chunk size and overlap settings are now honored (#2299, fixes #2276, kimiliu077).**
-  CLI, web upload, and MCP document ingestion previously ignored some explicit
-  values or the `MCP_DOCUMENT_CHUNK_SIZE` / `MCP_DOCUMENT_CHUNK_OVERLAP`
-  defaults because loaders were configured after construction. Each setting now
-  resolves independently—explicit value first, then environment, then 1000/200—
-  including explicit zero overlap; `ingest-directory` also gained
-  `--chunk-overlap`. Explicit values are bounded to size 100–10000 and overlap
-  0–1000, and overlap must be smaller than chunk size.
+- **An invalid `MCP_MISTAKE_NOTE_DEDUP_THRESHOLD` no longer prevents startup (#2305, Sprayer115).**
+  Malformed, empty or non-finite values now fall back to the default of 0.85. Finite
+  values outside 0.0-1.0 are still clamped.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4040,7 +3799,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `def1c8f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9447908` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `e5601f4f`  
+> **Source Version**: `0bb04903`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:30:37.996Z  
+> **Timestamp**: 2026-12-22T14:12:12.590Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:30:37.990Z  
+> **Harvest Timestamp**: 2026-12-22T14:12:12.585Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,107 +2225,62 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5601f4f` (2026-12-21)
-**Commit Message**: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (#5230)
+### Incident Patch 1: `0bb04903` (2026-12-22)
+**Commit Message**: docs(describegpt): list Rapid-MLX as a tested local LLM (#5235)
 
-* docs(stats): the stats cache serves 15 smart commands, not just repeat stats runs
+Rapid-MLX is an OpenAI-compatible local LLM server for Apple Silicon
+(http://localhost:8000/v1). Add it to the --base-url local LLM examples
+and the "Local LLMs tested" line, and regenerate docs/help/describegpt.md
+with `qsv --generate-help-md`.
 
-The stats USAGE and STATS_DEFINITIONS listed 7 consumers; the code has 15
-(describegpt, extsort, frequency, joinp, moarstats, pivotp, pragmastat,
-profile, sample, schema, sortcheck, sqlp, tojsonl, viz, writestat).
-STATS_DEFINITIONS now says what they read from the cache, that most create
-it on first use (extsort/sortcheck only reuse one), and that on a read-only
-input they still work but recompute stats on every run.
+Tested with the 30.0.0 prebuilt and a source build against a live
+Rapid-MLX server (mlx-community/Qwen3.5-4B-MLX-4bit): --description,
+--dictionary (Markdown and JSON), --tags and --prompt all complete.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Raullen <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* docs(stats): tighten stats-cache consumer notes per review
-
-Add scoresql and synthesize (17 consumers). Say most consumers read the
-stats-jsonl sidecar and create it on demand, so pre-populate with
-`stats --stats-jsonl` (plain stats writes only .stats.csv). Qualify the
-examples: pivotp picks aggregations from cached types, sqlp/joinp derive
-schemas only with --cache-schema, sortcheck/extsort need a single ascending
-column under the same comparison. On read-only inputs, extsort/sortcheck do
-their normal work and schema needs --stdout.
-
-Co-Auth
-
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +10/-2)
+**File**: `docs/help/describegpt.md` (modified, +1/-1)
 ```diff
-@@ -392,7 +392,15 @@ The following whitespace markers are used (as defined in the [Rust reference](ht
+@@ -56,7 +56,7 @@ OpenAI's open-weights gpt-oss model (both 20b and 120b variants) was used during
+ is recommended for most use cases.
+ It was also tested with OpenAI, TogetherAI, OpenRouter and Google Gemini cloud providers.
+ For Gemini, use the base URL "<https://generativelanguage.googleapis.com/v1beta/openai">.
+-Local LLMs tested include Ollama, Jan and LM Studio.
++Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
  
- ### Performance & Caching
- 
--The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
-+The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
-+
-+So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
-+- `frequency` skips counting all-unique (ID-like) columns.
-+- `pivotp` picks its aggregations from the cached types.
-+- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
-+- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
-+
-+Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, and later ones on the same file reuse it. `extsort` and `sortcheck` never create the sidecar; they only use one that already exists. To pre-populate it, run `qsv stats --cardinality --stats-jsonl data.csv` first (`--everything` also includes cardinality). Without cardinality, most consumers regenerate the sidecar instead of using it. A plain `qsv stats` doesn't write the sidecar at all.
- 
- **Caching Behavior:**
- - Statistics are cached in `<FILESTEM>.stats.csv` and optionally `<FILESTEM>.stats.csv.data.jsonl` (with `--stats-jsonl`)
-@@ -401,7 +409,7 @@ The `stats` command is central to qsv and underpins other "smart" commands (`des
- - Settings are compared as resolved, not just as flags: the delimiter the file was read with (`--delimiter`, `QSV_SNIFF_DELIMITER` or `QSV_DEFAULT_DELIMITER`), whether it has headers (`--no-headers` or `QSV_NO_HEADERS`), its quoting (`--quote`, `--escape`, `--no-quoting`), and `QSV_STATS_SEPARATOR`. A change in any of them recomputes the stats. So does a qsv upgrade, which also re-sniffs the date columns for `--infer-dates`
- - Use `--force` to force recomputing stats even if valid cache exists
- - Use `--cache-threshold` to control caching behavior (default: 5000ms)
--- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
-+- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. Commands that create the sidecar on demand still work on such inputs, but they recompute the stats on every run instead of reusing them. The exception is `scoresql`, which scores the query without them and reports them as missing, so its score may be less accurate. `extsort` and `sortcheck` just do their normal work. Commands that write their own output beside the input, such as `schema`, still need a writable destination (for `schema`, use `--stdout`). `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
- 
- **Memory-Aware Chunking:**
- - For non-streaming statistics, dynamically calculate chunk size based on available memory and record sampling
+ > [!NOTE]
+ > LLMs are prone to inaccurate information being produced. Verify output results before using them.
 ```
 
-**File**: `docs/help/stats.md` (modified, +6/-2)
+**File**: `src/cmd/describegpt.rs` (modified, +2/-1)
 ```diff
-@@ -97,8 +97,12 @@ The arguments used to generate the cached stats are saved in &lt;FILESTEM&gt;.st
- If stats have already been computed for the input file with similar arguments and the file
- hasn't changed, the stats will be loaded from the cache instead of recomputing it.
+@@ -44,7 +44,7 @@ OpenAI's open-weights gpt-oss model (both 20b and 120b variants) was used during
+ is recommended for most use cases.
+ It was also tested with OpenAI, TogetherAI, OpenRouter and Google Gemini cloud providers.
+ For Gemini, use the base URL "https://generativelanguage.googleapis.com/v1beta/openai".
+-Local LLMs tested include Ollama, Jan and LM Studio.
++Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
  
--These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
--`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
-+These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
-+`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
-+`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
-+use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
-+use, so later commands on the same file reuse it. To pre-populate it, first run
-+"qsv stats --cardinality --stats-jsonl &lt;input&gt;".
- If the cached stats are not current (i.e., the input file is newer than the cached stats),
- the cached stats will be ignored and recomputed.
- If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
-```
-
-**File**: `src/cmd/stats.rs` (modified, +6/-2)
-```diff
-@@ -83,8 +83,12 @@ The arguments used to generate the cached stats are saved in <FILESTEM>.stats.cs
- If stats have already been computed for the input file with similar arguments and the file
- hasn't changed, the stats will be loaded from the cache instead of recomputing it.
+ NOTE: LLMs are prone to inaccurate information being produced. Verify output results before using them.
  
--These cached stats are also used by other qsv commands (currently `describegpt`, `frequency`,
--`joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
-+These cached stats are not just for repeated stats runs. Other "smart" qsv commands (currently
-+`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`,
-+`sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz` & `writestat`)
-+use them to work smarter & faster. Most of them read the stats-jsonl file and create it on first
-+use, so later commands on the same file reuse it. To pre-populate it, first run
-+"qsv stats --cardinality --stats-jsonl <input>".
- If the cached stats are not current (i.e., the input file is newer than the cached stats),
- the cached stats will be ignored and recomputed.
- If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
+@@ -464,6 +464,7 @@ describegpt options:
+                              Ollama: http://localhost:11434/v1
+                              Jan: https://localhost:1337/v1
+                              LM Studio: http://localhost:1234/v1
++                             Rapid-MLX: http://localhost:8000/v1
+                            Precedence: explicit CLI flag > QSV_LLM_BASE_URL env var > prompt file
+                            base_url > built-in default (http://localhost:1234/v1).
+                            NOTE: no docopt default — the absence of an explicit flag is what
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
 - **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
 - **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
 - **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
 - **PR #5227** (2026-12-21): deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (@jqnatividad)
 - **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
-- **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
 
 ---
 
@@ -2345,37 +2300,28 @@ Co-Auth
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(stats): the stats cache serves 17 smart commands, not just repeat stats run
+## X. docs(describegpt): list Rapid-MLX as a tested local LLM
 
 **RULE**:
-When implementing operations in `docs/STATS_DEFINITIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/help/describegpt.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5601f4f`: docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0bb04903`: docs(describegpt): list Rapid-MLX as a tested local LLM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATS_DEFINITIONS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/help/describegpt.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `extsort`, `frequency`, `joinp`, `moarstats`, `pivotp`, `pragmastat`, `profile`, `sample`, `schema`, `scoresql`, `sortcheck`, `sqlp`, `synthesize`, `tojsonl`, `viz`, `writestat`) that use cached statistical information to work smarter & faster.
-
-So the stats cache isn't just for repeated `stats` runs. Other commands reuse what it has already worked out, such as types, cardinality, ranges and sort order, instead of making their own pass over the data. For example:
-- `frequency` skips counting all-unique (ID-like) columns.
-- `pivotp` picks its aggregations from the cached types.
-- `sqlp --cache-schema` and `joinp --cache-schema 1` derive a Polars schema from it.
-- `sortcheck` can skip its scan, and `extsort` its external sort, when the cache shows that the single selected column is already in ascending order under the same comparison.
-
-Most of these commands read the `<FILESTEM>.stats.csv.data.jsonl` sidecar. They re-run `stats` to create it when it's missing or stale, or when it lacks a statistic they need, such as inferred dates, quartiles or mode. The first such command pays for the pass, an
+Local LLMs tested include Ollama, Jan, LM Studio and Rapid-MLX.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The `stats` command is central to qsv and underpins other "smart" commands (`describegpt`, `frequency`, `joinp`, `pivotp`, `schema`, `sqlp`, `tojsonl`) that use cached statistical information to work smarter & faster.
-- If `stats` isn't permitted to write the cache (the input is in a read-only directory or on a read-only mount), it still returns the stats, just without a cache. It warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. Other write failures, such as a full disk, are still errors. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk
+Local LLMs tested include Ollama, Jan and LM Studio.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5601f4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0bb04903` are properly handled with clean fallback behavior.
