@@ -2085,8 +2085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceVersion": "hf-comfy-org-moss-image",
     "license": "Open-Source",
-    "contentHash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
-    "lastHarvestedAt": "2026-12-16T05:17:21.259Z",
+    "contentHash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
+    "lastHarvestedAt": "2026-12-22T01:41:04.879Z",
     "learningId": "learn-huggingface-comfy-org-moss-image"
   },
   "bvaughn-react-virtualized": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "45b087fe",
+    "sourceVersion": "80d41e00",
     "license": "MIT",
-    "contentHash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
-    "lastHarvestedAt": "2026-12-19T18:09:36.512Z",
+    "contentHash": "52e42eaf9d584a139196061dde9cca21844d0aad7549fcb4fb5572142affab11",
+    "lastHarvestedAt": "2026-12-22T01:41:15.726Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {

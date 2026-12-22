@@ -20892,3 +20892,5 @@
 | `CYCLE-20261222-VB5G` | `2026-12-22T01:25:37.972Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12625` | Yes (`ddfffe5f...`) |
 | `CYCLE-20261222-VGBE` | `2026-12-22T01:25:44.666Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15372` | Yes (`16965734...`) |
 | `CYCLE-20261222-VJBX` | `2026-12-22T01:25:48.573Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15373` | Yes (`9f7a43bc...`) |
+| `CYCLE-20261222-F6CE` | `2026-12-22T01:41:04.862Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`d1760a23...`) |
+| `CYCLE-20261222-FEPZ` | `2026-12-22T01:41:15.719Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15374` | Yes (`52e42eaf...`) |

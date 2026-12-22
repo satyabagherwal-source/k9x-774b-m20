@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T01:25:52.931Z",
-    "lastVerified": "2026-12-22T01:25:52.931Z",
+    "lastChecked": "2026-12-22T01:41:20.207Z",
+    "lastVerified": "2026-12-22T01:41:20.207Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -333,12 +333,12 @@
     "lastVerified": "2026-12-22T00:56:21.823Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T00:41:27.330Z",
-    "lastVerified": "2026-12-22T00:41:27.330Z",
+    "lastChecked": "2026-12-22T01:41:15.722Z",
+    "lastVerified": "2026-12-22T01:41:15.722Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -347,7 +347,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d9b01204"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -540,9 +541,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-20T18:37:36.200Z",
+    "lastChecked": "2026-12-22T01:41:13.270Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-20T18:37:36.200Z"
+    "lastVerified": "2026-12-22T01:41:13.270Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -1039,8 +1040,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T18:59:17.524Z",
-    "lastVerified": "2026-12-21T18:59:17.524Z",
+    "lastChecked": "2026-12-22T01:41:10.749Z",
+    "lastVerified": "2026-12-22T01:41:10.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -5155,9 +5156,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-20T08:51:19.572Z",
+    "lastChecked": "2026-12-22T01:41:00.924Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-20T08:51:19.572Z"
+    "lastVerified": "2026-12-22T01:41:00.924Z"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
     "name": "meta-llama/Llama-2-7b-chat-hf",
@@ -5990,22 +5991,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "dnscontrol",
+    "name": "DNSControl/dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T21:13:59.960Z",
-    "lastVerified": "2026-12-20T21:13:59.960Z",
+    "lastChecked": "2026-12-22T01:41:13.452Z",
+    "lastVerified": "2026-12-22T01:41:13.452Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "cf2341393d3da92ced4753801919e9bd43c4e484c651e3968d82c903dc996f16",
+    "contentHash": "52e42eaf9d584a139196061dde9cca21844d0aad7549fcb4fb5572142affab11",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "45b087fe"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-zookeeper": {
     "name": "apache/zookeeper",
@@ -10452,9 +10452,9 @@
   "badoo-reaktive": {
     "name": "Reaktive",
     "officialUrl": "https://github.com/badoo/Reaktive",
-    "lastChecked": "2026-12-18T14:57:02.631Z",
+    "lastChecked": "2026-12-22T01:41:05.994Z",
     "revisionIdentifier": "9d6cb630",
-    "lastVerified": "2026-12-18T14:57:02.631Z"
+    "lastVerified": "2026-12-22T01:41:05.994Z"
   },
   "ugolbck-seofordev": {
     "name": "seofordev",
@@ -12705,12 +12705,12 @@
     "officialUrl": "https://huggingface.co/Comfy-Org/MOSS-Image",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T05:17:20.386Z",
-    "lastVerified": "2026-12-16T05:17:20.386Z",
+    "lastChecked": "2026-12-22T01:41:03.518Z",
+    "lastVerified": "2026-12-22T01:41:03.518Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-moss-image",
-    "contentHash": "a48b221c15411da2de1ba6e599e05ace4f0af28f7111e38ad9d6b9c2b39b1689",
+    "contentHash": "d1760a232ff4c9a41723241998d0c8d30743675918dff6e045e2a4a8110d8f03",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

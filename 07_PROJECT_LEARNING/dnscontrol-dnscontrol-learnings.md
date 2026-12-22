@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source**: github ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
-> **Source Version**: `45b087fe`  
+> **Source Version**: `80d41e00`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T18:09:34.534Z  
+> **Timestamp**: 2026-12-22T01:41:13.459Z  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:09:34.529Z  
+> **Harvest Timestamp**: 2026-12-22T01:41:13.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4038 stars
+- **Stars / Engagement**: 4040 stars
 
 ---
 
@@ -657,11 +657,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5256** (2026-12-19): **fix(namecheap): fix whitespace issue in apex NS warning**
-  *Symptoms*: The Namecheap provider printed its apex NS warning with:  ```go printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.") ```  `Println` puts a space between every argument, so the line after the newline started with a stray space. On current `main` the whole message is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap ...]`) because of the `Println` bug fixed in #5255.  This switches the call to `printer.Printf` with an explicit format, and adds a colon after the target:  ``` ns1.example.com.: Namecheap does not support changing apex NS records. Skipping. ```  It doesn't depend on #5255, and the two PRs can merge in either order.  Tested with `go build ./...`, `go test ./providers/namecheap` and `golangci-lint`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5262** (2026-12-21): **chore: update deps and regenerate**
+  *Symptoms*: 
 
-- **Issue #5255** (2026-12-19): **fix(printer): make Println take ...any so it prints like fmt.Println**
-  *Symptoms*: `ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a single value, so every message came out wrapped in slice brackets. For example, the obsolete `--diff2` warning in `commands/ppreviewPush.go` printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.  This changes `Println`'s parameter from `...string` to `...any` (in the `Printer` interface, the package-level `Println` and `ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`. It now behaves like `fmt.Println` and matches the other `Printer` methods, which already take `...any`. No copy loop is needed. All existing callers pass strings and need no changes.  This is an alternative to #5254, which kept the `...string` signature and copied the arguments into a `[]any`.  Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a b\n", actual "[a b]\n"`) and passes with the fix.  Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #5261** (2026-12-20): **docs: use gform to collect new provider info**
+  *Symptoms*: # Issue  We used to ask new provider maintainers to send email to FM.  Now we ask them to send that info via a google form.  # Resolution  Update documentation/advanced-features/writing-providers.md to use the form.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -678,253 +678,389 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45b087fe` (2026-12-19)
-**Commit Message**: fix(printer): make Println take ...any so it prints like fmt.Println (#5255)
+### Incident Patch 1: `80d41e00` (2026-12-21)
+**Commit Message**: chore: update deps and regenerate (#5262)
 
-`ConsolePrinter.Println` passed its `[]string` to `fmt.Fprintln` as a
-single value, so every message came out wrapped in slice brackets. For
-example, the obsolete `--diff2` warning in `commands/ppreviewPush.go`
-printed as `[WARNING: Please remove obsolete --diff2 flag. ...]`.
-
-This changes `Println`'s parameter from `...string` to `...any` (in the
-`Printer` interface, the package-level `Println` and
-`ConsolePrinter.Println`) and spreads the arguments into `fmt.Fprintln`.
-It now behaves like `fmt.Println` and matches the other `Printer`
-methods, which already take `...any`. No copy loop is needed. All
-existing callers pass strings and need no changes.
-
-This is an alternative to #5254, which kept the `...string` signature
-and copied the arguments into a `[]any`.
-
-Adds `pkg/printer/println_test.go`, which fails on `main` (`expected "a
-b\n", actual "[a b]\n"`) and passes with the fix.
-
-Tested with `go build ./...` and `go test ./pkg/printer ./commands/...`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pkg/printer/printer.go` (modified, +5/-5)
+**File**: `.github/workflows/pr_integration_tests.yml` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ type CLI interface {
- type Printer interface {
- 	Debugf(fmt string, args ...any)
- 	Printf(fmt string, args ...any)
--	Println(lines ...string)
-+	Println(args ...any)
- 	Warnf(fmt string, args ...any)
- 	Errorf(fmt string, args ...any)
- 	PrintfIf(prnt bool, fmt string, args ...any)
-@@ -46,8 +46,8 @@ func Printf(fmt string, args ...any) {
- }
+@@ -91,7 +91,7 @@ jobs:
+           ENV_CONTEXT: ${{ toJson(env) }}
+           VARS_CONTEXT: ${{ toJson(vars) }}
+           # BEGIN GENERATED GHA PROFILES
+-          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
++          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
+           # END GENERATED GHA PROFILES
  
- // Println is called to print/format information.
--func Println(lines ...string) {
--	DefaultPrinter.Println(lines...)
-+func Println(args ...any) {
-+	DefaultPrinter.Println(args...)
- }
- 
- // Warnf is called to print/format a warning.
-@@ -191,8 +191,8 @@ func (c ConsolePrinter) Printf(format string, args ...any) {
- }
- 
- // Println is called to print/format information.
--func (c ConsolePrinter) Println(lines ...string) {
--	fmt.Fprintln(c.Writer, lines)
-+func (c ConsolePrinter) Println(args ...any) {
-+	fmt.Fprintln(c.Writer, args...)
- }
- 
- // Warnf is called to print/format a warning.
+   # warm-gomod-cache: Downloads and compiles the module graph exactly once
 ```
 
-**File**: `pkg/printer/println_test.go` (added, +18/-0)
+**File**: `README.md` (modified, +7/-7)
 ```diff
-@@ -0,0 +1,18 @@
-+package printer
-+
-+import (
-+	"bytes"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+// TestPrintln checks that Println prints its arguments like fmt.Println,
-+// not as a bracketed slice.
-+func TestPrintln(t *testing.T) {
-+	output := &bytes.Buffer{}
-+	p := ConsolePrinter{Writer: output}
-+
-+	p.Println("a", "b")
-+	assert.Equal(t, "a b\n", output.String())
-+}
+@@ -47,7 +47,7 @@ Want full "GitOps" control of your DNS data? Clone the [dns-config](https://gith
+ 
+ <!-- provider-table-start -->
+ 
+-DNSControl supports 84 DNS providers and registrars:
++DNSControl supports 85 DNS providers and registrars:
+ 
+ | | | | | |
+ | ----- | ----- | ----- | ----- | ----- |
+@@ -62,12 +62,12 @@ DNSControl supports 84 DNS providers and registrars:
+ | [INWX](https://docs.dnscontrol.org/provider/inwx)¹ | [IONOS](https://docs.dnscontrol.org/provider/ionos) | [ISC BIND](https://docs.dnscontrol.org/provider/bind) | [Joker.com](https://docs.dnscontrol.org/provider/joker) | [Linode](https://docs.dnscontrol.org/provider/linode) |
+ | [Loopia](https://docs.dnscontrol.org/provider/loopia)¹ | [LuaDNS](https://docs.dnscontrol.org/provider/luadns) | [MikroTik RouterOS](https://docs.dnscontrol.org/provider/mikrotik) | [Misaka.io](https://docs.dnscontrol.org/provider/misaka) | [mittwald mStudio](https://docs.dnscontrol.org/provider/mittwald) |
+ | [Mythic Beasts](https://docs.dnscontrol.org/provider/mythicbeasts) | [Name.com](https://docs.dnscontrol.org/provider/namedotcom)¹ | [Namecheap](https://docs.dnscontrol.org/provider/namecheap)¹ | [NameOcean](https://docs.dnscontrol.org/provider/nameocean) | [Netbird](https://docs.dnscontrol.org/provider/netbird) |
+-| [netcup](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
+-| [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) | [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) |
+-| [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) | [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) |
+-| [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) | [Scaleway](https://docs.dnscontrol.org/provider/scaleway) |
+-| [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) | [TransIP](https://docs.dnscontrol.org/provider/transip) |
+-| [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |  |
++| [netcup (Legacy)](https://docs.dnscontrol.org/provider/netcup) | [netcup CloudDNS](https://docs.dnscontrol.org/provider/netcupv2) | [Netlify](https://docs.dnscontrol.org/provider/netlify) | [Netnod](https://docs.dnscontrol.org/provider/netnod) | [NexDNS](https://docs.dnscontrol.org/provider/nexdns) |
++| [NodeRings](https://docs.dnscontrol.org/provider/noderings) | [NS1](https://docs.dnscontrol.org/provider/ns1) | [Openprovider](https://docs.dnscontrol.org/provider/openprovider) | [OpenSRS](https://docs.dnscontrol.org/provider/opensrs)² | [OpenWrt](https://docs.dnscontrol.org/provider/openwrt) |
++| [Oracle Cloud Infrastructure](https://docs.dnscontrol.org/provider/oracle) | [OVHcloud](https://docs.dnscontrol.org/provider/ovh)¹ | [Packetframe](https://docs.dnscontrol.org/provider/packetframe) | [Porkbun](https://docs.dnscontrol.org/provider/porkbun)¹ | [PowerDNS](https://docs.dnscontrol.org/provider/powerdns) |
++| [PrimeDNS](https://docs.dnscontrol.org/provider/primedns) | [questeldomains.com](https://docs.dnscontrol.org/provider/questeldomains) | [Realtime Register](https://docs.dnscontrol.org/provider/realtimeregister)¹ | [RWTH Aachen](https://docs.dnscontrol.org/provider/rwth) | [Sakura Cloud](https://docs.dnscontrol.org/provider/sakuracloud) |
++| [Scaleway](https://docs.dnscontrol.org/provider/scaleway) | [SoftLayer](https://docs.dnscontrol.org/provider/softlayer) | [Spaceship](https://docs.dnscontrol.org/provider/spaceship)¹ | [Tencent Cloud DNS](https://docs.dnscontrol.org/provider/tencentdns)¹ | [Timeweb Cloud](https://docs.dnscontrol.org/provider/timeweb) |
++| [TransIP](https://docs.dnscontrol.org/provider/transip) | [UniFi](https://docs.dnscontrol.org/provider/unifi) | [Vercel](https://docs.dnscontrol.org/provider/vercel) | [Vultr](https://docs.dnscontrol.org/provider/vultr) | [WebSupport](https://docs.dnscontrol.org/provider/websupport) |
+ 
+ ¹also supports reg
+```
+
+**File**: `go.mod` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ module github.com/DNSControl/dnscontrol/v5
+ 
+-go 1.27.3
++go 1.27.5
+ 
+ require (
+ 	charm.land/bubbles/v2 v2.2.2
+@@ -44,7 +44,7 @@ require (
+ 	github.com/kylelemons/godebug v1.1.0
+ 	github.com/luadns/luadns-go v0.3.0
+ 	github.com/mattn/go-isatty v0.0.24
+-	github.com/mittwald/api-client-go v0.2.265
++	github.com/mittwald/api-client-go v0.2.267
+ 	github.com/mittwald/go-powerdns v0.6.7
+ 	github.com/namecheap/go-spaceship-sdk v0.2.4
+ 	github.com/namedotcom/go/v4 v4.0.2
+@@ -62,8 +62,8 @@ require (
+ 	github.com/scaleway/scaleway-sdk-go v1.44.0
+ 	github.com/softlayer/softlayer-go v1.2.1
+ 	github.com/stretchr/testify v1.12.1
+-	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible
+-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235
++	github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible
++	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236
+ 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230
+ 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66
+ 	github.com/transip/gotransip/v6 v6.30.0
+```
+
+**File**: `go.sum` (modified, +6/-6)
+```diff
+@@ -294,8 +294,8 @@ github.com/maxatome/go-testdeep v1.12.0 h1:Ql7Go8Tg0C1D/uMMX59LAoYK7LffeJQ6X2T04
+ github.com/maxatome/go-testdeep v1.12.0/go.mod h1:lPZc/HAcJMP92l7yI6TRz1aZN5URwUBUAfUNvrclaNM=
+ github.com/mitchellh/go-testing-interface v1.14.1 h1:jrgshOhYAUVNMAJiKbEu7EqAwgJJ2JqpQmpLJOu07cU=
+ github.com/mitchellh/go-testing-interface v1.14.1/go.mod h1:gfgS7OtZj6MA4U1UrDRp04twqAjfvlZyCfX3sDjEym8=
+-github.com/mittwald/api-client-go v0.2.265 h1:YbkCMusC9jnb2VMwdxcqZ0H0cwQC11A0lwmAy/ijh5k=
+-github.com/mittwald/api-client-go v0.2.265/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
++github.com/mittwald/api-client-go v0.2.267 h1:D7BUrqJzGjnOHwcUAdQfU2kumQ8xx19GqWBHk5XwM+I=
++github.com/mittwald/api-client-go v0.2.267/go.mod h1:Bt7vRruB6T40YXyH99rN1adZSSDBxKcfVDFQQkyzy08=
+ github.com/mittwald/go-powerdns v0.6.7 h1:r638QOYLWyJ5Wy+qynlq5nTRlhmfQMJvM9BDsbhyiro=
+ github.com/mittwald/go-powerdns v0.6.7/go.mod h1:zFe/i17IP6/NGFkWGGsPL0t7VrL6u14HU8Hr06X4Qmg=
+ github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421/go.mod h1:6dJC0mAP4ikYIbvyc7fijjWJddQyLn8Ig3JB5CqoB9Q=
+@@ -406,12 +406,12 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
+ github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
+ github.com/subosito/gotenv v1.6.0 h1:9NlTDc1FTs4qu0DDq7AEtTPNw6SVm7uBMsUCUjABIf8=
+ github.com/subosito/gotenv v1.6.0/go.mod h1:Dk4QP5c2W3ibzajGcXpNraDfq2IrhjMIvMSWPKKo0FU=
+-github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible h1:7huLio4TtWR32sUdohDiXeqoIcUeGhYtcXFKUqUUtjw=
+-github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1547+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
++github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible h1:qDf7q29Vwd7ZrEqIQaNFt3mgCpKOCh2NOpGwYIwhNuU=
++github.com/tencentcloud/tencentcloud-sdk-go-intl-en v3.0.1548+incompatible/go.mod h1:72Wo6Gt6F8d8V+njrAmduVoT9QjPwCyXktpqCWr7PUc=
+ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.66/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
+ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.230/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
+-github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235 h1:GFo6ExqKgVYDBy9POql0GoBWf4v+cL2Pk+mLawlGpbY=
+-github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.235/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
++github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236 h1:0I7UOKxwftRCBhc4ckkc0XIhRxSm9S7l2NU9c2dpMz4=
++github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.236/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
+ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230 h1:lBBQS+MPT6tJBvI2MkghcjWgAjEbYqhN/YrayRlJONs=
+ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/dnspod v1.3.230/go.mod h1:/tRCSvSVfEIFFW3dJ+tQT/SGjINAxPiuicLstxTLFyA=
+ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/domain v1.3.66 h1:cn5pZx45fXoqKIiNbNVzrVNfky16tPL2x1Fq6kBFlgc=
 ```
 
 ---
 
-### Incident Patch 2: `c2296230` (2026-12-19)
-**Commit Message**: fix(spflib): improve SPF parsing to not be tricked by typos that look like A/MX mechanisms (#5248)
+### Incident Patch 2: `711adcb0` (2026-12-20)
+**Commit Message**: feat: add NODERINGS (NEW PROVIDER) (#5207)
 
-## Problem
+This adds a DNS provider for NodeRings (https://noderings.com/geodns).
+NodeRings is a marketplace for VPS providers, founded in 2025, and it
+runs hosted authoritative DNS for customer zones.
 
-`pkg/spflib` decided whether a term is an `a`/`mx` mechanism (and
-therefore costs a DNS lookup) with a bare prefix match:
+What's in here:
 
-```go
-strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx")
-```
+- `providers/noderings`, using the public REST API (one PUT/DELETE per
+RRset, so corrections use `diff2.ByRecordSet`)
+- Record types: A, AAAA, ALIAS, CAA, CNAME, DNAME, HTTPS, LOC, MX,
+NAPTR, NS (non-apex), OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB,
+TLSA, TXT, plus DS for child delegations
+- SOA, apex NS and apex DS are managed by NodeRings, so they're ignored
+when reading and skipped in the "NS only APEX" test group
+- `get-zones`, `create-domains` and `GetNameservers` are implemented
+- Docs page, provider table updates (`go generate`), CODEOWNERS, labeler
+and integration-test workflow entries
 
-So invalid mechanisms such as `afoo`, `address`, `mxfoo` and
-`mxfoo:example.com` were silently accepted and counted as DNS lookups,
-instead of being rejected like other unknown mechanisms. That pollutes
-the SPF flattening / lookup-count statistics for a record that is
-actually malformed.
+Unit tests are in `providers/noderings/noderings_test.go`. I'll post the
+integration test output against a live test zone as a comment below.
 
-## Fix
+Please create the GitHub label 'provider-NODERINGS'.
 
-Match the mechanism name on a boundary. `isAMechanism` / `isMXMechanism`
-accept only `a`, `a:domain`, `a/cidr`, `a:domain/cidr` (including dual
-CIDR lengths) and the `mx` equivalents. Anything else falls through to
-the existing unknown-mechanism error.
+I'm happy to be listed as maintainer and will keep an eye on issues for
+this provider.
 
-Note: this touches the same file as #5214 (exp= / unknown modifiers) but
-a different branch of the term dispatch; happy to rebase if that lands
-first.
+---------
 
-## Tests
+Co-authored-by: Tom Limoncelli <[REDACTED_EMA
 
-Added `TestParseAMXMechanismBoundaries` with 14 cases: the valid
-`a`/`mx` forms (bare, `:domain`, `/cidr`, `:domain/cidr//cidr`, with
-`+`/`~` qualifiers) still parse with 1 l
-
-**File**: `pkg/spflib/parse.go` (modified, +15/-1)
+**File**: `.github/CODEOWNERS` (modified, +1/-0)
 ```diff
-@@ -65,7 +65,7 @@ func parse(text string, dnsres Resolver, chain []string) (*SPFRecord, error) {
- 		if lcpart == "all" {
- 			// all. nothing else matters.
- 			break
--		} else if strings.HasPrefix(lcpart, "a") || strings.HasPrefix(lcpart, "mx") {
-+		} else if isAMechanism(lcpart) || isMXMechanism(lcpart) {
- 			p.IsLookup = true
- 		} else if strings.HasPrefix(lcpart, "ip4:") || strings.HasPrefix(lcpart, "ip6:") {
- 			// ip address, 0 lookups
-@@ -117,3 +117,17 @@ func inChain(chain []string, domain string) bool {
- 	}
- 	return false
- }
-+
-+// isAMechanism reports whether part is an "a" mechanism: "a", "a:domain",
-+// "a/cidr", or "a:domain/cidr" (including dual CIDR lengths). A bare prefix
-+// match would also accept invalid mechanisms such as "afoo" or "address".
-+func isAMechanism(part string) bool {
-+	return part == "a" || strings.HasPrefix(part, "a:") || strings.HasPrefix(part, "a/")
-+}
-+
-+// isMXMechanism reports whether part is an "mx" mechanism, with the same
-+// forms as isAMechanism. A bare prefix match would also accept invalid
-+// mechanisms such as "mxfoo".
-+func isMXMechanism(part string) bool {
-+	return part == "mx" || strings.HasPrefix(part, "mx:") || strings.HasPrefix(part, "mx/")
-+}
+@@ -56,6 +56,7 @@ providers/netcupv2 @kordianbruck
+ providers/netlify @SphericalKat
+ providers/netnod @Netnod @vilhelmprytz
+ providers/nexdns @nexdns
++providers/noderings @shaygun
+ providers/ns1 @costasd
+ providers/openprovider @nvanlaerebeke
+ # providers/opensrs NEEDS VOLUNTEER
 ```
 
-**File**: `pkg/spflib/parse_test.go` (modified, +34/-0)
+**File**: `.github/labeler.yml` (modified, +3/-0)
 ```diff
-@@ -314,3 +314,37 @@ func TestParseCaseInsensitiveMechanisms(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestParseAMXMechanismBoundaries(t *testing.T) {
-+	tests := []struct {
-+		input   string
-+		wantErr bool
-+		lookups int
-+	}{
-+		{"v=spf1 a -all", false, 1},
-+		{"v=spf1 a:example.com -all", false, 1},
-+		{"v=spf1 a/24 -all", false, 1},
-+		{"v=spf1 a:example.com/24//64 -all", false, 1},
-+		{"v=spf1 +a -all", false, 1},
-+		{"v=spf1 mx -all", false, 1},
-+		{"v=spf1 mx:example.com -all", false, 1},
-+		{"v=spf1 mx/24 -all", false, 1},
-+		{"v=spf1 mx:example.com/24//64 -all", false, 1},
-+		{"v=spf1 ~mx -all", false, 1},
-+		{"v=spf1 afoo -all", true, 0},
-+		{"v=spf1 address -all", true, 0},
-+		{"v=spf1 mxfoo -all", true, 0},
-+		{"v=spf1 mxfoo:example.com -all", true, 0},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.input, func(t *testing.T) {
-+			rec, err := Parse(tt.input, nil)
-+			if (err != nil) != tt.wantErr {
-+				t.Fatalf("Parse(%q) error = %v, wantErr %v", tt.input, err, tt.wantErr)
-+			}
-+			if err == nil && rec.Lookups() != tt.lookups {
-+				t.Errorf("Parse(%q) lookups = %d, want %d", tt.input, rec.Lookups(), tt.lookups)
-+			}
-+		})
-+	}
-+}
+@@ -172,6 +172,9 @@ provider-NETNOD:
+ provider-NEXDNS:
+   - changed-files:
+       - any-glob-to-any-file: providers/nexdns/**
++provider-NODERINGS:
++  - changed-files:
++      - any-glob-to-any-file: providers/noderings/**
+ provider-NS1:
+   - changed-files:
+       - any-glob-to-any-file: providers/ns1/**
 ```
 
----
-
-### Incident Patch 3: `1f8ea723` (2026-12-19)
-**Commit Message**: fix(namecheap): fix whitespace issue in apex NS warning (#5256)
-
-The Namecheap provider printed its apex NS warning with:
-
-```go
-printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
-```
-
-`Println` puts a space between every argument, so the line after the
-newline started with a stray space. On current `main` the whole message
-is also wrapped in slice brackets (`[\n ns1.example.com. Namecheap
-...]`) because of the `Println` bug fixed in #5255.
-
-This switches the call to `printer.Printf` with an explicit format, and
-adds a colon after the target:
-
-```
-ns1.example.com.: Namecheap does not support changing apex NS records. Skipping.
-```
-
-It doesn't depend on #5255, and the two PRs can merge in either order.
-
-Tested with `go build ./...`, `go test ./providers/namecheap` and
-`golangci-lint`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `providers/namecheap/namecheapProvider.go` (modified, +1/-1)
+**File**: `.github/workflows/pr_integration_tests.yml` (modified, +5/-0)
 ```diff
-@@ -204,7 +204,7 @@ func (n *namecheapProvider) GetZoneRecordsCorrections(dc *models.DomainConfig, a
- 		if r.Type == "NS" && r.GetLabel() == "@" {
- 			target := r.AsNS().Ns
- 			if !strings.HasSuffix(target, "registrar-servers.com.") {
--				printer.Println("\n", target, "Namecheap does not support changing apex NS records. Skipping.")
-+				printer.Printf("\n%s: Namecheap does not support changing apex NS records. Skipping.\n", target)
- 			}
- 			return false
- 		}
+@@ -211,6 +211,7 @@ jobs:
+       NETLIFY_DOMAIN: ${{ vars.NETLIFY_DOMAIN }}
+       NETNOD_DOMAIN: ${{ vars.NETNOD_DOMAIN }}
+       NEXDNS_DOMAIN: ${{ vars.NEXDNS_DOMAIN }}
++      NODERINGS_DOMAIN: ${{ vars.NODERINGS_DOMAIN }}
+       NS1_DOMAIN: ${{ vars.NS1_DOMAIN }}
+       OPENPROVIDER_DOMAIN: ${{ vars.OPENPROVIDER_DOMAIN }}
+       ORACLE_DOMAIN: ${{ vars.ORACLE_DOMAIN }}
+@@ -403,6 +404,10 @@ jobs:
+       #
+       NEXDNS_API_TOKEN: ${{ secrets.NEXDNS_API_TOKEN }}
+       #
++      NODERINGS_API_TOKEN: ${{ secrets.NODERINGS_API_TOKEN }}
++      NODERINGS_API_URL: ${{ secrets.NODERINGS_API_URL }}
++      NODERINGS_ORGANIZATION_ID: ${{ secrets.NODERINGS_ORGANIZATION_ID }}
++      #
+       NS1_TOKEN: ${{ secrets.NS1_TOKEN }}
+       #
+       OPENPROVIDER_API_URL: ${{ secrets.OPENPROVIDER_API_URL }}
+```
+
+**File**: `documentation/SUMMARY.md` (modified, +1/-0)
+```diff
+@@ -191,6 +191,7 @@
+ * [Netlify](provider/netlify.md)
+ * [Netnod](provider/netnod.md)
+ * [NexDNS](provider/nexdns.md)
++* [NodeRings](provider/noderings.md)
+ * [NS1](provider/ns1.md)
+ * [Openprovider](provider/openprovider.md)
+ * [OpenSRS](provider/opensrs.md)
+```
+
+**File**: `documentation/provider/index.md` (modified, +4/-0)
+```diff
+@@ -78,6 +78,7 @@ Jump to a section:
+ | [NETLIFY](netlify.md) | ❌ | ✅ | ❌ |
+ | [NETNOD](netnod.md) | ❌ | ✅ | ❌ |
+ | [NEXDNS](nexdns.md) | ❌ | ✅ | ❌ |
++| [NODERINGS](noderings.md) | ❌ | ✅ | ❌ |
+ | [NS1](ns1.md) | ❌ | ✅ | ❌ |
+ | [OPENPROVIDER](openprovider.md) | ❌ | ✅ | ❌ |
+ | [OPENSRS](opensrs.md) | ❌ | ❌ | ✅ |
+@@ -168,6 +169,7 @@ Jump to a section:
+ | [NETLIFY](netlify.md) | ✅ | ❌ | ❌ | ✅ | ❌ |
+ | [NETNOD](netnod.md) | ✅ | ✅ | ✅ | ✅ | ❌ |
+ | [NEXDNS](nexdns.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
++| [NODERINGS](noderings.md) | ✅ | ❌ | ✅ | ✅ | ❌ |
+ | [NS1](ns1.md) | ✅ | ✅ | ✅ | ✅ | ✅ |
+ | [OPENPROVIDER](openprovider.md) | ✅ | ❌ | ✅ | ✅ | ❔ |
+ | [OPENSRS](opensrs.md) | ✅ | ✅ | ❌ | ❌ | ❌ |
+@@ -305,6 +307,7 @@ NOTE: "Unimplemented" means that the provider's API supports this record type bu
+ - [NEXDNS](nexdns.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
+   - Not supported: [DS](../language-reference/domain-modifiers/DS.md) (DS at the zone apex belongs in the parent zone)
+   - Not supported: [SOA](../language-reference/domain-modifiers/SOA.md) (The SOA record is maintained by the platform)
++- [NODERINGS](noderings.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
+ - [NS1](ns1.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DHCID](../language-reference/domain-modifiers/DHCID.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [DS](../language-reference/domain-modifiers/DS.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [PTR](../language-reference/domain-modifiers/PTR.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
+ - [OPENPROVIDER](openprovider.md): [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [MX](../language-reference/domain-modifiers/MX.md) [SRV](../language-reference/domain-modifiers/SRV.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
+   - Not supported: [DNSKEY](../language-reference/domain-modifiers/DNSKEY.md) (DNSSEC keys are managed by Openprovider)
+@@ -424,6 +427,7 @@ Providers in this category and their maintainers are:
+ |[`NETCUP`](netcup.md)|@kordianbruck|
+ |[`NETLIFY`](netlify.md)|@SphericalKat|
+ |[`NETNOD`](netnod.md)|@Netnod @vilhelmprytz|
++|[`NODERINGS`](noderings.md)|@shaygun|
+ |[`NS1`](ns1.md)|@costasd|
+ |[`OPENPROVIDER`](openprovider.md)|@nvanlaerebeke|
+ |[`OPENSRS`](opensrs.md)|@philhug|
+```
+
+**File**: `documentation/provider/noderings.md` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++## Configuration
++
++To use this provider, add an entry to `creds.json` with `TYPE` set to `NODERINGS`
++along with a NodeRings API token.
++
++Example:
++
++{% code title="creds.json" %}
++```json
++{
++  "noderings": {
++    "TYPE": "NODERINGS",
++    "api_token": "your-api-token"
++  }
++}
++```
++{% endcode %}
++
++The token is a NodeRings service account token that can manage DNS records.
++
++Optional fields:
++
++* `organization_id`: the organization to work in. Only needed when the token can reach more than one organization.
++* `api_url`: overrides the API base URL (default `https://api.noderings.com/v1`).
++
++## Metadata
++
++This provider does not recognize any special metadata fields unique to NodeRings.
++
++## Usage
++
++An example configuration:
++
++{% code title="dnsconfig.js" %}
++```javascript
++var REG_NONE = NewRegistrar("none");
++var DSP_NODERINGS = NewDnsProvider("noderings");
++
++D("example.com", REG_NONE, DnsProvider(DSP_NODERINGS),
++    A("@", "192.0.2.1"),
++    A("www", "192.0.2.1"),
++    AAAA("@", "2001:db8::1"),
++    CNAME("blog", "example.github.io."),
++    MX("@", 10, "mail.example.com."),
++    TXT("@", "v=spf1 include:_spf.google.com ~all"),
++    CAA("@", "issue", "letsencrypt.org"),
++);
++```
++{% endcode %}
++
++## Activation
++
++Sign up at <https://noderings.com>, then create a service account token with access to DNS. DNS hosting is free.
++
++## Supported record types
++
++The provider manages A, AAAA, ALIAS, CAA, CNAME, DNAME, DS (for delegated subdomains), HTTPS, LOC, MX, NAPTR, NS,
++OPENPGPKEY, PTR, RP, SMIMEA, SRV, SSHFP, SVCB, TLSA and TXT records.
++
++NodeRings manages the SOA record, the NS records at the apex and, with DNSSEC on, the DS record at the apex. DNSControl
++does not show or change them. NS records for subdomains work as usual.
++
++GeoDNS records made in the NodeRings dashboard are not visible to DNSControl and are left alone.
++
++TTLs must be between 30 and 86400 seconds.
++
++## Nameservers
++
++NodeRings assigns name servers to each zone. `GetNameservers` returns them, so DNSControl can set the delegation at a
++registrar it manages.
++
++## New domains
++
++If a domain does not exist in your NodeRings account, `dnscontrol push` creates it. It becomes active once the
++domain is delegated to the name servers NodeRings assigned to it.
++
++## How changes are made
++
++The API replaces a whole record set (all records of one name and type) in one request. Deletions run before the other
++changes, so a label can switch between a CNAME and other record types in one push.
++
++API calls that hit the rate limit (HTTP 429) or a temporary error (502, 503, 504) are retried a few times.
++
++## Feature Summary
++
++<!-- provider-features-start -->
++- Support Level and Type
++  - [Official Support](../provider/index.md#providers-with-official-support): ❌
++  - DNS Provider: ✅
++  - Registrar: ❌
++- API-level Features
++  - [Concurrent fetching](../advanced-features/concurrency-verified.md): ✅
++  - [dual host](../advanced-features/dual-host.md): ❌
++  - create-domains: ✅
++  - [get-zones](../commands/get-zones.md): ✅
++  - [AUTODNSSEC](../language-reference/domain-modifiers/AUTODNSSEC_ON.md): ❌
++- Supported Record Types
++  - [A](../language-reference/domain-modifiers/A.md) [AAAA](../language-reference/domain-modifiers/AAAA.md) [ALIAS](../language-reference/domain-modifiers/ALIAS.md) [CAA](../language-reference/domain-modifiers/CAA.md) [CNAME](../language-reference/domain-modifiers/CNAME.md) [DNAME](../language-reference/domain-modifiers/DNAME.md) [HTTPS](../language-reference/domain-modifiers/HTTPS.md) [LOC](../language-reference/domain-modifiers/LOC.md) [MX](../language-reference/domain-modifiers/MX.md) [NAPTR](../language-reference/domain-modifiers/NAPTR.md) [NS](../language-reference/domain-modifiers/NS.md) [OPENPGPKEY](../language-reference/domain-modifiers/OPENPGPKEY.md) [PTR](../language-reference/domain-modifiers/PTR.md) [RP](../language-reference/domain-modifiers/RP.md) [SMIMEA](../language-reference/domain-modifiers/SMIMEA.md) [SRV](../language-reference/domain-modifiers/SRV.md) [SSHFP](../language-reference/domain-modifiers/SSHFP.md) [SVCB](../language-reference/domain-modifiers/SVCB.md) [TLSA](../language-reference/domain-modifiers/TLSA.md) [TXT](../language-reference/domain-modifiers/TXT.md)
++<!-- provider-features-end -->
+```
+
+**File**: `integrationTest/integration_test.go` (modified, +1/-0)
+```diff
+@@ -492,6 +492,7 @@ func makeTests() []*TestGroup {
+ 				"NETCUP",            // NS records not currently supported.
+ 				"NETCUP_V2",         // Apex NS records are immutable in netcup CloudDNS.
+ 				"NEXDNS",            // The apex NS records follow the zone's nameserver group and are not editable.
++				"NODERINGS",         // Apex NS records are managed by NodeRings.
+ 				"NS1",               // Test leaves NS1 in a confused state.
+ 				"OPENPROVIDER",      // Openprovider manages the apex NS records and does not allow changing them.
+ 				"PORKBUN",           // Record ignored.
+```
+
+**File**: `integrationTest/profiles.json` (modified, +7/-0)
+```diff
+@@ -363,6 +363,13 @@
+     "api_token": "$NEXDNS_API_TOKEN",
+     "domain": "$NEXDNS_DOMAIN"
+   },
++  "NODERINGS": {
++    "TYPE": "NODERINGS",
++    "api_token": "$NODERINGS_API_TOKEN",
++    "api_url": "$NODERINGS_API_URL",
++    "domain": "$NODERINGS_DOMAIN",
++    "organization_id": "$NODERINGS_ORGANIZATION_ID"
++  },
+   "NS1": {
+     "TYPE": "NS1",
+     "api_token": "$NS1_TOKEN",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5262** (2026-12-21): chore: update deps and regenerate (@TomOnTime)
+- **PR #5261** (2026-12-20): docs: use gform to collect new provider info (@TomOnTime)
+- **PR #5260** (2026-12-20): docs(p/NETCUP): relabel NETCUP provider as legacy and reference NETCUP_V2 (@kordianbruck)
+- **PR #5259** (2026-12-20): feat: add NETCUP_V2 / CloudDNS (NEW PROVIDER) (@kordianbruck)
 - **PR #5256** (2026-12-19): fix(namecheap): fix whitespace issue in apex NS warning (@TomOnTime)
 - **PR #5255** (2026-12-19): fix(printer): make Println take ...any so it prints like fmt.Println (@TomOnTime)
-- **PR #5254** (closed): fix(printer): print Println arguments without slice brackets (@chicks-net)
-- **PR #5253** (2026-12-19): test: add unit tests for pkg/printer (@chicks-net)
-- **PR #5252** (2026-12-19): chore: update dependencies (@TomOnTime)
-- **PR #5251** (2026-12-19): docs: add SPF idea to REFACTORING_PROJECTS.md (@TomOnTime)
 
 ---
 
@@ -944,36 +1080,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. printer): make Println take ...any so it prints like fmt.Println
+## X. update deps and regenerate
 
 **RULE**:
-When implementing operations in `pkg/printer/printer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/pr_integration_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45b087fe`: printer): make Println take ...any so it prints like fmt.Println. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80d41e00`: update deps and regenerate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/printer/printer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr_integration_tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	Println(args ...any)
-func Println(args ...any) {
-	DefaultPrinter.Println(args...)
-func (c ConsolePrinter) Println(args ...any) {
-	fmt.Fprintln(c.Writer, args...)
+          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NODERINGS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	Println(lines ...string)
-func Println(lines ...string) {
-	DefaultPrinter.Println(lines...)
-func (c ConsolePrinter) Println(lines ...string) {
-	fmt.Fprintln(c.Writer, lines)
+          GHA_PROFILES: '["AKAMAIEDGEDNS","ALIDNS","AUTODNS","AXFRDDNS","AXFRDDNS_DNSSEC","AZURE_DNS","AZURE_PRIVATE_DNS","BIND","BUNNY_DNS","CLOUDFLAREAPI","CLOUDNS","CLOUDPRESS","CNR","CONSTELLIX","CSCGLOBAL","DESEC","DIGITALOCEAN","DNSCALE","DNSIMPLE","DNSKITCHEN","DNSMADEEASY","DOMAINNAMESHOP","DYNU","EXOSCALE","GANDI_V5","GCLOUD","GCORE","GIDINET","GIGAHOST","HEDNS","HETZNER_V2","HOSTINGDE","HUAWEICLOUD","INFOMANIAK","INWX","IONOS","JOKER","LINODE","LOOPIA","LUADNS","MISAKA","MITTWALD","MYTHICBEASTS","NAMECHEAP","NAMEDOTCOM","NAMEOCEAN","NETBIRD","NETCUP","NETCUP_V2","NETLIFY","NETNOD","NEXDNS","NS1","OPENPROVIDER","ORACLE","OVH","PACKETFRAME","PORKBUN","POWERDNS","PRIMEDNS","QUESTELDOMAINS","REALTIMEREGISTER","ROUTE53","SAKURACLOUD","SCALEWAY","SOFTLAYER","SPACESHIP","TENCENTDNS","TIMEWEB","TRANSIP","VERCEL","VULTR","WEBSUPPORT"]'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45b087fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80d41e00` are properly handled with clean fallback behavior.

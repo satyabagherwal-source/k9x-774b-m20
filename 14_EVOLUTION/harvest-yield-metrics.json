@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T01:25:48.590Z",
-  "total_cycles_completed": 19617,
-  "total_learnings_persisted": 19617,
-  "total_rules_promoted": 16624,
+  "last_updated": "2026-12-22T01:41:15.737Z",
+  "total_cycles_completed": 19619,
+  "total_learnings_persisted": 19619,
+  "total_rules_promoted": 16625,
   "history": [
-    {
-      "timestamp": "2026-12-21T03:22:12.393Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T03:22:16.182Z",
-      "repository": "linkwarden/linkwarden",
-      "learningId": "learn-github-linkwarden-linkwarden",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T03:22:19.311Z",
       "repository": "fabio-rovai/open-ontologies",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-22T01:25:48.590Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T01:41:04.888Z",
+      "repository": "Comfy-Org/MOSS-Image",
+      "learningId": "learn-huggingface-comfy-org-moss-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T01:41:15.737Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

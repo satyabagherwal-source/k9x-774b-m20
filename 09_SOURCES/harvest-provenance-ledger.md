@@ -20925,3 +20925,5 @@ Every entry in this ledger must capture:
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `715242fe` | Multi-dimensional audit evidence | 2026-12-22T01:25:37.979Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `cdf18bce` | Multi-dimensional audit evidence | 2026-12-22T01:25:44.672Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `b239d529` | Multi-dimensional audit evidence | 2026-12-22T01:25:48.583Z |
+| `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T01:41:04.879Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `80d41e00` | Multi-dimensional audit evidence | 2026-12-22T01:41:15.726Z |
