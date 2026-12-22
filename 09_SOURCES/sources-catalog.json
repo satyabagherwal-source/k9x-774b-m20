@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "bb0bc617",
+    "sourceVersion": "80387464",
     "license": "MPL-2.0",
-    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
-    "lastHarvestedAt": "2026-12-21T09:20:42.958Z",
+    "contentHash": "019a803dfdd87eff8edf81c3d8b06572a45c4e8c0a89159a3c590685219473c4",
+    "lastHarvestedAt": "2026-12-22T14:59:54.089Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -11555,8 +11555,8 @@
     "sourceUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceVersion": "hf-pika-labs-pika-h3-flex",
     "license": "Open-Source",
-    "contentHash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
-    "lastHarvestedAt": "2026-12-16T18:14:03.964Z",
+    "contentHash": "123f85f7defc39d78d21644f25d6edbf11089ea883befd25cfcc1d8881091042",
+    "lastHarvestedAt": "2026-12-22T14:59:40.949Z",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex"
   },
   "hf-liquidai-lfm3-audio-2b": {
@@ -15318,5 +15318,15 @@
     "contentHash": "656deffe80f43f259345899bdd50fe9ddb7d1ffaad1d453260f0020711fd8ac6",
     "lastHarvestedAt": "2026-12-22T12:54:59.451Z",
     "learningId": "learn-github-xingkongliang-skills-manager"
+  },
+  "hf-comfy-org-comfy-tatami": {
+    "repository": "Comfy-Org/Comfy-Tatami",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+    "sourceVersion": "hf-comfy-org-comfy-tatami",
+    "license": "Open-Source",
+    "contentHash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
+    "lastHarvestedAt": "2026-12-22T14:59:38.300Z",
+    "learningId": "learn-huggingface-comfy-org-comfy-tatami"
   }
 }

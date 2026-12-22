@@ -21061,3 +21061,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-22T14:43:33.860Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `29335cbe` | Multi-dimensional audit evidence | 2026-12-22T14:43:43.390Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4f276180` | Multi-dimensional audit evidence | 2026-12-22T14:43:51.464Z |
+| `learn-huggingface-comfy-org-comfy-tatami` | `https://huggingface.co/Comfy-Org/Comfy-Tatami` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T14:59:38.300Z |
+| `learn-huggingface-pika-labs-pika-h3-flex` | `https://huggingface.co/Pika-Labs/Pika-H3-Flex` | `hf-pika-la` | Multi-dimensional audit evidence | 2026-12-22T14:59:40.949Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `80387464` | Multi-dimensional audit evidence | 2026-12-22T14:59:54.089Z |
+| `learn-dom-d-5d578361` | `project://hf-comfy-org-comfy-tatami` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md` | 2026-12-22T15:00:39.221Z |

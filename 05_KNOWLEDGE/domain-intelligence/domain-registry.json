@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T14:44:03.312Z",
-  "total_records": 4630,
+  "last_updated": "2026-12-22T15:00:45.026Z",
+  "total_records": 4633,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1494,
+      "total": 1497,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1635,7 +1635,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-dataifyresearch-minimax-h3_singularity_v3-lea",
         "domain_intelligence-research-knowledge-intelligence-nvidia-qwen4-35b-a3b-nvfp4-core-invariants",
         "DOM-D-2C143B92",
-        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-comfy-org-comfy-tatami-core-invariants",
+        "DOM-D-5D578361",
+        "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria"
       ]
     },
     "E": {
@@ -15335,8 +15338,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "65563ab80f69632eef2ff3ab7c739e16fc0fc0dc1d48aeb59392c83f85a0a474",
-      "created_at": "2026-12-21T09:20:43.676Z"
+      "content_hash": "a3d0c40b4e920aa23ab327718bb96e6f8bf00e102fbff2dd235a714f2bc76779",
+      "created_at": "2026-12-22T14:59:55.082Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15457,8 +15460,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "2f6246034a1a57c1f7d33c886ac11c4835e2bc22562b69c678c531b91ea1cae5",
-      "created_at": "2026-12-21T09:20:51.134Z"
+      "content_hash": "884338bceaa3a4c628d50d7174f9119518a558185f81548114e507cd9b888371",
+      "created_at": "2026-12-22T15:00:45.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -26374,8 +26377,8 @@
       "title": "Research & Knowledge Intelligence: Pika-Labs/Pika-H3-Flex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-research-knowledge-intelligence-pika-labs-pika-h3-flex.md",
       "repository": "Pika-Labs/Pika-H3-Flex",
-      "content_hash": "fd097820a57e1a43f5642f4cfd347810ce603d115cab5be06eafa0f644f4681a",
-      "created_at": "2026-12-16T18:14:04.331Z"
+      "content_hash": "dad577acfb653257719d9090263b63acd393e1a8775de6ba1d4db3cfa07e8444",
+      "created_at": "2026-12-22T14:59:41.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -26383,8 +26386,8 @@
       "title": "Research & Knowledge Intelligence: hf-pika-labs-pika-h3-flex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pika-labs-pika-h3-flex-learnings-research-knowledge-intelligence-hf-pika-labs.md",
       "repository": "hf-pika-labs-pika-h3-flex-learnings",
-      "content_hash": "a1eddd855f99f5679aeaab50067e6aa19c9b65beacf0a4fedbd2df3562eb163b",
-      "created_at": "2026-12-16T18:14:27.426Z"
+      "content_hash": "c9249689e42b9e141809e5d6376a7d397923c2dc6ce899b35e204a919e91d7a3",
+      "created_at": "2026-12-22T15:00:41.320Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapy-scrapy-core-invariants",
@@ -83760,6 +83763,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T13:26:58.043Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-comfy-org-comfy-tatami-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-comfy-tatami-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Comfy-Org/Comfy-Tatami Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-comfy-tatami-research-knowledge-intelligence-comfy-org-comfy-tatami.md",
+      "repository": "Comfy-Org/Comfy-Tatami",
+      "content_hash": "605615a1fd3baba1af8bee797bab3d7b77ac5bf9e5d1491a6c8470f537831af1",
+      "created_at": "2026-12-22T14:59:38.846Z"
+    },
+    "DOM-D-5D578361": {
+      "record_id": "DOM-D-5D578361",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Comfy-Org/Comfy-Tatami",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Comfy-Org/Comfy-Tatami](https://huggingface.co/Comfy-Org/Comfy-Tatami))  \n> **Source Version**: `hf-comfy-org`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "0430ca3829397445cdc04ba1149853908f95a0df471cafb879e2f60c991013cd",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-comfy-org-comfy-tatami/hf-comfy-org-comfy-tatami-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T14:59:58.690Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-comfy-org-comfy-tatami)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-comfy-org-comfy-tatami"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T15:00:39.126Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-comfy-org-comfy-tatami-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-comfy-tatami-learnings-research-knowledge-intelligence-hf-comfy-org.md",
+      "repository": "hf-comfy-org-comfy-tatami-learnings",
+      "content_hash": "0f106f637642d0505ec779191488114c0cd88ec86d81e2da75a06f2e6088c505",
+      "created_at": "2026-12-22T15:00:40.117Z"
     }
   }
 }

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T13:26:58.126Z",
+  "updated_at": "2026-12-22T15:00:39.213Z",
   "statistics": {
-    "total_nodes": 1171,
-    "total_edges": 407,
+    "total_nodes": 1172,
+    "total_edges": 408,
     "domain_distribution": {
-      "D": 558,
+      "D": 559,
       "M": 1,
       "H": 312,
       "J": 41,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 393,
+      "CONSTRAINED_BY_ARCHITECTURE": 394,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26097,6 +26097,29 @@
       ],
       "created_at": "2026-12-22T13:26:58.125Z",
       "updated_at": "2026-12-22T13:26:58.125Z"
+    },
+    "DOM-D-5D578361": {
+      "id": "DOM-D-5D578361",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Comfy-Org/Comfy-Tatami",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-comfy-org-comfy-tatami/hf-comfy-org-comfy-tatami-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T14:59:58.690Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-comfy-org-comfy-tatami)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-22T15:00:39.213Z",
+      "updated_at": "2026-12-22T15:00:39.213Z"
     }
   },
   "edges": [
@@ -30169,6 +30192,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-46D08F25 [H] with Domain K",
       "created_at": "2026-12-22T13:26:58.126Z"
+    },
+    {
+      "id": "EDGE-8FA3A317DDF5",
+      "sourceId": "DOM-D-5D578361",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-5D578361 [D] with Domain M",
+      "created_at": "2026-12-22T15:00:39.213Z"
     }
   ]
 }

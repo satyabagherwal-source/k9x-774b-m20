@@ -24766,5 +24766,17 @@
     "qualityScore": 4658,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-22T12:52:26.306Z"
+  },
+  {
+    "name": "Comfy-Org/Comfy-Tatami",
+    "fullName": "Comfy-Org/Comfy-Tatami",
+    "url": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Comfy-Org/Comfy-Tatami (338 likes, 597470 downloads)",
+    "likes": 338,
+    "downloads": 597470,
+    "qualityScore": 5380,
+    "discoveredAt": "2026-12-22T14:57:22.821Z"
   }
 ]

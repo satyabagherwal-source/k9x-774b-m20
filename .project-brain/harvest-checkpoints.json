@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T14:43:51.478Z",
+  "last_updated": "2026-12-22T14:59:54.102Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
-      "verified_at": "2026-12-21T09:20:42.967Z",
+      "content_hash": "019a803dfdd87eff8edf81c3d8b06572a45c4e8c0a89159a3c590685219473c4",
+      "verified_at": "2026-12-22T14:59:54.101Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T09:20:42.967Z"
+      "last_updated": "2026-12-22T14:59:54.101Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -17376,14 +17376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
-      "content_hash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
-      "verified_at": "2026-12-16T18:14:03.982Z",
+      "content_hash": "123f85f7defc39d78d21644f25d6edbf11089ea883befd25cfcc1d8881091042",
+      "verified_at": "2026-12-22T14:59:40.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:14:03.982Z"
+      "last_updated": "2026-12-22T14:59:40.962Z"
     },
     "LiquidAI/LFM3-Audio-2B": {
       "repository": "LiquidAI/LFM3-Audio-2B",
@@ -23189,6 +23189,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-22T12:54:59.462Z"
+    },
+    "Comfy-Org/Comfy-Tatami": {
+      "repository": "Comfy-Org/Comfy-Tatami",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-comfy-org-comfy-tatami",
+      "content_hash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
+      "verified_at": "2026-12-22T14:59:38.313Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-22T14:59:38.313Z"
     }
   },
   "repos": {

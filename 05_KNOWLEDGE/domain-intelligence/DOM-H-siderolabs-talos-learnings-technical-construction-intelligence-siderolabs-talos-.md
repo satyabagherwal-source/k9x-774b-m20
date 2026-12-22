@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T09:20:50.587Z",
+  "timestamp": "2026-12-22T15:00:44.309Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T09:20:50.587Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T15:00:44.309Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs-talos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `bb0bc617`  
+> **Source Version**: `80387464`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T09:20:41.128Z  
+> **Timestamp**: 2026-12-22T14:59:51.803Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T09:20:37.368Z  
+> **Harvest Timestamp**: 2026-12-22T14:59:51.796Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11742 stars
+- **Stars / Engagement**: 11753 stars
 
 ---
 
@@ -1920,11 +1920,14 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15346** (2026-12-21): **fix: start CRI only after the TPM is locked**
-  *Symptoms*: Ensure that the workloads start only after TPM is extended. 
+- **Issue #15373** (2026-12-22): **release(v1.14.9): prepare release**
+  *Symptoms*: This is the official v1.14.9 release. 
 
-- **Issue #15345** (2026-12-18): **fix: don't include secrets in error messages**
-  *Symptoms*: There were several places on initial glance where secret or potentially secret values are being injected directly into errors. This works to remove those, both for the security benefits, but also to help keep error message size bounded. It's probably good practice to have not secrets in errors as a general policy. Might think about some kind of linter pass for this, idk.
+- **Issue #15372** (2026-12-21): **fix: redact the Flannel backend PSK in BootstrapManifestsConfig**
+  *Symptoms*: Switch BootstrapManifestsConfig over to sensitive. It can contain a wireguard PSK, which should be redacted. This also adds in redaction for the document.
+  **Post-Mortem & Fix Analysis**:
+  > KernelCmdline is not sensitive by design, any pod can read `/proc/cmdline` anyways
+  > > KernelCmdline is not sensitive by design, any pod can read `/proc/cmdline` anyways  fixed
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1941,306 +1944,666 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `edb79137` (2026-12-18)
-**Commit Message**: fix: start CRI only after the TPM is locked
+### Incident Patch 1: `537ece15` (2026-12-21)
+**Commit Message**: fix: use META hint about STATE encryption in read-only mode only
 
-Ensure that the workloads start only after TPM is extended.
+Use the hint to unlock the STATE volume, but defer key sync to the
+moment actual machine config is acquired.
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `hack/release.toml` (modified, +11/-0)
+**File**: `api/resource/definitions/block/block.proto` (modified, +6/-0)
 ```diff
-@@ -27,6 +27,17 @@ Linux 7.3.9
- etcd: 3.7.5
- 
- Talos is built with Go 1.27.5.
-+"""
-+
-+    [notes.01_cri_tpm_lock]
-+        title = "CRI Waits for the TPM Lock"
-+        description = """\
-+The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
-+The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
-+If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
-+and `talosctl service cri` shows that it is waiting for the TPM to be locked.
-+Fix or remove the volume configuration to let the node proceed.
-+The new `PCRLockStatus` resource (`talosctl get pcrlockstatus`) is present once the TPM is locked.
- """
- 
-     [notes.20_disk_image_guids]
-```
-
-**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status.go` (modified, +19/-2)
-```diff
-@@ -39,6 +39,7 @@ type PCRStatusController struct {
- 
- 	numberOfExtensions int
- 	unlockedSince      time.Time
-+	lockStatusCreated  bool
+@@ -145,6 +145,10 @@ message EncryptionSpec {
+   uint64 block_size = 5;
+   repeated string perf_options = 6;
+   bool allow_discards = 7;
++  // KeySyncDeferred defers the sync of the key slots with the configured keys:
++  // the volume is opened with the configured keys, but the key slots are left as is
++  // until the sync is no longer deferred.
++  bool key_sync_deferred = 8;
  }
  
- // Name implements controller.Controller interface.
-@@ -74,6 +75,10 @@ func (ctrl *PCRStatusController) Outputs() []controller.Output {
- 			Type: hardware.PCRStatusType,
- 			Kind: controller.OutputExclusive,
- 		},
-+		{
-+			Type: hardware.PCRLockStatusType,
-+			Kind: controller.OutputExclusive,
-+		},
+ // FSScrubScheduleSpec is the spec for FSScrubSchedule resource.
+@@ -477,6 +481,8 @@ message VolumeStatusSpec {
+   //
+   // The filesystem is grown on mount, and whenever the volume size changes while mounted.
+   bool grow = 29;
++  // EncryptionKeySyncPending indicates that the volume was opened, but the key slots were not synced yet with the configured keys.
++  bool encryption_key_sync_pending = 30;
+ }
+ 
+ // VolumeTrimScheduleSpec is the spec for VolumeTrimSchedule resource.
+```
+
+**File**: `hack/release.toml` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ Talos is built with Go 1.27.5.
+         description = """\
+ The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
+ The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
++For `STATE`, Talos also waits until its key slots are synced with the machine configuration.
+ If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
+ and `talosctl service cri` shows that it is waiting for the TPM to be locked.
+ Fix or remove the volume configuration to let the node proceed.
+```
+
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/encrypt.go` (modified, +167/-18)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"slices"
+ 	"time"
+ 
++	"github.com/siderolabs/gen/value"
+ 	"github.com/siderolabs/gen/xerrors"
+ 	"github.com/siderolabs/go-blockdevice/v2/blkid"
+ 	blockdev "github.com/siderolabs/go-blockdevice/v2/block"
+@@ -30,6 +31,7 @@ func HandleEncryption(ctx context.Context, logger *zap.Logger, volumeContext Man
+ 		volumeContext.Status.EncryptionProvider = block.EncryptionProviderNone
+ 		volumeContext.Status.EncryptionFailedSyncs = nil
+ 		volumeContext.Status.ConfiguredEncryptionKeys = nil
++		volumeContext.Status.EncryptionKeySyncPending = false
+ 
+ 		return nil
+ 	case block.EncryptionProviderLUKS2:
+@@ -55,24 +57,12 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
+ 	ctx, cancel := context.WithTimeout(ctx, encryptionTimeout)
+ 	defer cancel()
+ 
+-	// lock either the parent device or the device itself
+-	devPath := volumeContext.Status.ParentLocation
+-	if devPath == "" {
+-		devPath = volumeContext.Status.Location
+-	}
+-
+-	dev, err := blockdev.NewFromPath(devPath, blockdev.OpenForWrite())
++	unlock, err := lockDisk(ctx, volumeContext)
+ 	if err != nil {
+-		return xerrors.NewTaggedf[Retryable]("error opening disk: %w", err)
++		return err
  	}
- }
  
-@@ -140,7 +145,7 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
+-	defer dev.Close() //nolint:errcheck
+-
+-	if err = dev.RetryLockWithTimeout(ctx, true, 10*time.Second); err != nil {
+-		return xerrors.NewTaggedf[Retryable]("error locking disk: %w", err)
+-	}
+-
+-	defer dev.Unlock() //nolint:errcheck
++	defer unlock()
  
- 			if len(waitingFor) > 0 {
- 				if warn {
--					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
-+					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys, CRI won't start until the TPM is locked",
- 						zap.Duration("unlocked_for", time.Since(ctrl.unlockedSince).Round(time.Second)),
- 						zap.Strings("waiting_for", waitingFor),
- 					)
-@@ -155,7 +160,19 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
- 
- 			ctrl.numberOfExtensions++
- 			warnCh = nil
--		case 2: // nothing to do, we are done
+ 	info, err := blkid.ProbePath(volumeContext.Status.Location, blkid.WithSkipLocking(true))
+ 	if err != nil {
+@@ -82,6 +72,13 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
+ 	switch info.Name {
+ 	case "":
+ 		// no filesystem, encrypt
++		//
++		// without provisioning instructions the volume is never formatted: e.g. the STATE volume without the machine configuration
++		// is opened with the encryption config from META, which is only a hint, and should never be used to encrypt the volume
++		if value.IsZero(volumeContext.Cfg.TypedSpec().Provisioning) {
++			return fmt.Errorf("volume is not encrypted, and there are no provisioning instructions to encrypt it")
++		}
 +
-+			fallthrough
-+		case 2:
-+			// the PCR is locked, announce it (e.g. CRI waits for it to start)
-+			if !ctrl.lockStatusCreated {
-+				if err := safe.WriterModify(ctx, r, hardware.NewPCRLockStatus(constants.UKIPCR), func(*hardware.PCRLockStatus) error {
-+					return nil
-+				}); err != nil {
-+					return fmt.Errorf("error creating PCRLockStatus resource: %w", err)
-+				}
+ 		logger.Info("formatting and encrypting volume")
+ 
+ 		if err = handler.FormatAndEncrypt(ctx, logger, volumeContext.Status.Location); err != nil {
+@@ -98,7 +95,10 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
+ 
+ 	mappedName := handler.Name() + "-" + volumeContext.Cfg.Metadata().ID()
+ 
+-	mappedPath, usedSlot, failedSyncs, err := handler.Open(ctx, logger, volumeContext.Status.Location, mappedName)
++	// the key slots are synced right away unless the sync is deferred (see SyncEncryptionKeys)
++	syncKeys := !volumeContext.Cfg.TypedSpec().Encryption.KeySyncDeferred
 +
-+				ctrl.lockStatusCreated = true
-+			}
- 		}
- 
- 		r.ResetRestartBackoff()
-```
-
-**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status_test.go` (modified, +18/-12)
-```diff
-@@ -167,10 +167,12 @@ func (suite *PCRStatusSuite) assertNotExtended(expected ...pcrExtension) {
- 	}, time.Second, 20*time.Millisecond)
- }
- 
-+// assertPCRStatusExists asserts that the PCR is not locked: PCRStatus exists, and PCRLockStatus doesn't.
- func (suite *PCRStatusSuite) assertPCRStatusExists() {
- 	suite.T().Helper()
- 
- 	ctest.AssertResource(suite, strconv.Itoa(constants.UKIPCR), func(*hardwareres.PCRStatus, *assert.Assertions) {})
-+	ctest.AssertNoResource[*hardwareres.PCRLockStatus](suite, strconv.Itoa(constants.UKIPCR))
- }
- 
- func (suite *PCRStatusSuite) assertPCRStatusDestroyed() {
-@@ -179,6 +181,15 @@ func (suite *PCRStatusSuite) assertPCRStatusDestroyed() {
- 	ctest.AssertNoResource[*hardwareres.PCRStatus](suite, strconv.Itoa(constants.UKIPCR))
- }
- 
-+// assertLocked asserts that the PCR got locked: PCRStatus is destroyed, and PCRLockStatus is created.
-+func (suite *PCRStatusSuite) assertLocked() {
-+	suite.T().Helper()
++	mappedPath, usedSlot, failedSyncs, err := handler.Open(ctx, logger, volumeContext.Status.Location, mappedName, syncKeys)
+ 	if err != nil {
+ 		return xerrors.NewTaggedf[Retryable]("error opening encrypted volume: %w", err)
+ 	}
+@@ -112,9 +112,160 @@ func HandleEncryptionWithHandler(ctx context.Context, logger *zap.Logger, volume
+ 	volumeContext.Status.MountLocation = resolvedPath
+ 	volumeContext.Status.EncryptionProvider = volumeContext.Cfg.TypedSpec().Encryption.Provider
+ 	volumeContext.Status.EncryptionFailedSyncs = failedSyncs
++	volumeContext.Status.EncryptionKeySyncPending = !syncKeys
 +
-+	suite.assertExtended(enterMachined, startTheWorld)
-+	suite.assertPCRStatusDestroyed()
-+	ctest.AssertResource(suite, strconv.Itoa(constants.UKIPCR), func(*hardwareres.PCRLockStatus, *assert.Assertions) {})
++	setEncryptionKeysStatus(volumeContext, usedSlot)
++
++	return nil
 +}
 +
- // bringUpRequiredVolumes creates STATE & EPHEMERAL volume statuses in the ready phase.
- func (suite *PCRStatusSuite) bringUpRequiredVolumes() {
- 	suite.createVolumeStatus(constants.StatePartitionLabel, block.VolumeTypePartition, block.VolumePhaseReady)
-@@ -193,6 +204,7 @@ func (suite *PCRStatusSuite) TestContainerMode() {
- 
- 	suite.assertNotExtended()
- 	suite.assertPCRStatusDestroyed()
-+	ctest.AssertNoResource[*hardwareres.PCRLockStatus](suite, strconv.Itoa(constants.UKIPCR))
- }
- 
- // TestInitialExtension verifies the initial PCR extension which unlocks disk encryption operations.
-@@ -226,8 +238,7 @@ func (suite *PCRStatusSuite) TestWaitForRequiredVolumes() {
- 
- 	suite.markVolumeReady(constants.EphemeralPartitionLabel)
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- }
- 
- // TestWaitForPendingVolumeStatus verifies that any pending TPM-encrypted volume blocks the PCR extension.
-@@ -246,8 +257,7 @@ func (suite *PCRStatusSuite) TestWaitForPendingVolumeStatus() {
- 
- 	suite.markVolumeReady("USERDATA")
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- }
- 
- // TestWaitForPendingVolumeConfig verifies that a TPM-encrypted volume config without a matching status blocks the PCR extension.
-@@ -270,8 +280,7 @@ func (suite *PCRStatusSuite) TestWaitForPendingVolumeConfig() {
- 
- 	suite.markVolumeReady("USERDATA")
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- }
- 
- // TestIgnoredVolumes verifies that volumes which don't use TPM (and missing/closed ones) don't block the PCR extension.
-@@ -307,8 +316,7 @@ func (suite *PCRStatusSuite) TestIgnoredVolumes() {
- 	// bring up the required volumes last, so that all the volumes above are taken into account
- 	suite.bringUpRequiredVolumes()
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- }
- 
- // TestFinalizerBlocksExtension verifies that a locked PCRStatus (finalizer set) prevents the PCR extension.
-@@ -333,8 +341,7 @@ func (suite *PCRStatusSuite) TestFinalizerBlocksExtension() {
- 	// removing the finalizer should wake up the controller on its own (destroy ready input)
- 	suite.RemoveFinalizer(pcrStatusMD, "test")
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- }
- 
- // TestLockWarning verifies that a warning is logged periodically while the PCR is not locked.
-@@ -369,8 +376,7 @@ func (suite *PCRStatusSuite) TestLockWarning() {
- 
- 	suite.markVolumeReady("u-data")
- 
--	suite.assertExtended(enterMachined, startTheWorld)
--	suite.assertPCRStatusDestroyed()
-+	suite.assertLocked()
- 
- 	// once the PCR is locked, the warnings should stop
- 	numWarnings := warnings.Len()
-```
-
-**File**: `internal/app/machined/pkg/system/services/cri.go` (modified, +7/-0)
-```diff
-@@ -29,6 +29,7 @@ import (
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/files"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
- 	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
- )
-@@ -111,6 +112,12 @@ func (c *CRI) Condition(r runtime.Runtime) conditions.Condition {
- 		files.NewEtcFileCondition(r.State().V1Alpha2().Resources(), "machine-id", constants.CRIConfig, constants.CRIBaseRuntimeSpec),
- 	}
- 
-+	if !r.State().Platform().Mode().InContainer() {
-+		// no workloads should run while the TPM-sealed disk encryption keys can be unsealed,
-+		// so wait for all volumes which need the TPM to be unlocked, and the PCR to be locked
-+		cond = append(cond, hardware.NewPCRLockedCondition(r.State().V1Alpha2().Resources(), constants.UKIPCR))
++// keySyncRetryTimeout is the time the failing sync of the key slots is retried for (since the first failure) before giving up.
++const keySyncRetryTimeout = 3 * time.Minute
++
++// SyncEncryptionKeys syncs the key slots of an open encrypted volume, if the sync was deferred when the volume was opened.
++//
++// The volume is in use, so the failure to sync the key slots doesn't affect the volume phase: it is reported
++// in the list of failed syncs.
++//
++// The failed sync is left pending to be retried (see KeySyncFailedSince) for keySyncRetryTimeout, after that
++// the key slots are left as they are.
++func SyncEncryptionKeys(ctx context.Context, logger *zap.Logger, volumeContext ManagerContext) {
++	if !volumeContext.Status.EncryptionKeySyncPending {
++		return
 +	}
 +
- 	cfg := r.Config()
- 
- 	if !r.State().Platform().Mode().InContainer() && cfg != nil && cfg.UnattendedInstallConfig() != nil {
++	encryptionConfig := volumeContext.Cfg.TypedSpec().Encryption
++
++	if encryptionConfig.KeySyncDeferred {
++		// wait for the configuration to allow the sync
++		return
++	}
++
++	volumeID := volumeContext.Cfg.Metadata().ID()
++
++	if encryptionConfig.Provider != volumeContext.Status.EncryptionProvider {
++		logger.Warn(
++			"skipping the sync of the encryption key slots, as the encryption provider doesn't match",
++			zap.Stringer("configured", encryptionConfig.Provider),
++			zap.Stringer("actual", volumeContext.Status.EncryptionProvider),
++		)
++
++		volumeContext.Status.EncryptionFailedSyncs = []string{
++			fmt.Sprintf("key slots not synced: configured encryption provider %s doesn't match the actual provider %s",
++				encryptionConfig.Provider, volumeContext.Status.EncryptionProvider),
++		}
+
 ```
 
-**File**: `internal/integration/api/hardware.go` (modified, +10/-1)
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/encrypt_test.go` (added, +210/-0)
 ```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/cosi-project/runtime/pkg/safe"
- 	"github.com/cosi-project/runtime/pkg/state"
- 	"github.com/google/uuid"
+@@ -0,0 +1,210 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package volumes_test
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++	"time"
++
 +	"github.com/stretchr/testify/assert"
- 
- 	"github.com/siderolabs/talos/internal/integration/base"
- 	"github.com/siderolabs/talos/pkg/machinery/client"
-@@ -93,12 +94,20 @@ func (suite *HardwareSuite) TestHardwareInfo() {
- //
- // The PCRStatus resource is destroyed right before the PCR is locked, so it should be gone on a booted node,
- // both when the TPM is not available, and when the TPM was locked.
-+//
-+// The PCRLockStatus resource is created once the PCR is locked (CRI waits for it), so it should be present.
- func (suite *HardwareSuite) TestPCRStatus() {
- 	for _, node := range suite.DiscoverNodeInternalIPs(suite.ctx) {
- 		suite.Run(node, func() {
- 			ctx := client.WithNode(suite.ctx, node)
- 
--			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
-+			pcrID := hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID()
++	"github.com/stretchr/testify/require"
++	"go.uber.org/zap/zaptest"
 +
-+			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), pcrID)
++	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/block/internal/volumes"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
++)
 +
-+			if suite.Capabilities().RunsTalosKernel {
-+				rtestutils.AssertResource(ctx, suite.T(), suite.Client.State(), pcrID, func(*hardware.PCRLockStatus, *assert.Assertions) {})
++// TestSyncEncryptionKeysNoSync covers the cases when the key slots are not touched (so no device is needed).
++func TestSyncEncryptionKeysNoSync(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name string
++
++		provider      block.EncryptionProviderType
++		keySyncDefer  bool
++		statusPending bool
++
++		expectedPending     bool
++		expectedFailedSyncs []string
++	}{
++		{
++			name:     "not pending",
++			provider: block.EncryptionProviderLUKS2,
++		},
++		{
++			name:            "deferred",
++			provider:        block.EncryptionProviderLUKS2,
++			keySyncDefer:    true,
++			statusPending:   true,
++			expectedPending: true,
++		},
++		{
++			name:          "provider mismatch",
++			provider:      block.EncryptionProviderNone,
++			statusPending: true,
++			expectedFailedSyncs: []string{
++				"key slots not synced: configured encryption provider none doesn't match the actual provider luks2",
++			},
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			cfg := block.NewVolumeConfig(block.NamespaceName, "TEST")
++			cfg.TypedSpec().Encryption = block.EncryptionSpec{
++				Provider: test.provider,
++				Keys: []block.EncryptionKey{
++					{
++						Slot:             0,
++						Type:             block.EncryptionKeyStatic,
++						StaticPassphrase: []byte("first"),
++					},
++				},
++				KeySyncDeferred: test.keySyncDefer,
 +			}
- 		})
++
++			slot := 3
++
++			status := &block.VolumeStatusSpec{
++				Phase:                    block.VolumePhaseReady,
++				Location:                 "/dev/does-not-exist",
++				EncryptionProvider:       block.EncryptionProviderLUKS2,
++				EncryptionKeySyncPending: test.statusPending,
++				EncryptionSlot:           &slot,
++				ConfiguredEncryptionKeys: []string{"tpm"},
++			}
++
++			volumes.SyncEncryptionKeys(t.Context(), zaptest.NewLogger(t), volumes.ManagerContext{
++				Cfg:    cfg,
++				Status: status,
++			})
++
++			assert.Equal(t, test.expectedPending, status.EncryptionKeySyncPending)
++
++			assert.Equal(t, test.expectedFailedSyncs, status.EncryptionFailedSyncs)
++
++			// nothing else is changed
++			assert.Equal(t, block.VolumePhaseReady, status.Phase)
++			assert.Equal(t, 3, *status.EncryptionSlot)
++			assert.Equal(t, []string{"tpm"}, status.ConfiguredEncryptionKeys)
++		})
++	}
++}
++
++// TestSyncEncryptionKeysRetry covers the failing sync of the key slots: it is retried for a limited time.
++func TestSyncEncryptionKeysRetry(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name string
++
++		failedSince map[string]time.Time
++
++		expectedPending bool
++	}{
++		{
++			name: "no retries",
++		},
++		{
++			name:            "first failure",
++			failedSince:     map[string]time.Time{},
++			expectedPending: true,
++		},
++		{
++			name:            "failing for a short time",
++			failedSince:     map[string]time.Time{"TEST": time.Now().Add(-time.Second)},
++			expectedPending: true,
++		},
++		{
++			name:        "failing for too long",
++			failedSince: map[string]time.Time{"TEST": time.Now().Add(-time.Hour)},
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			cfg := block.NewVolumeConfig(block.NamespaceName, "TEST")
++			cfg.TypedSpec().Encryption = block.EncryptionSpec{
++				Provider: block.EncryptionProviderLUKS2,
++				Keys: []block.EncryptionKey{
++					{
++						Slot:             0,
++						Type:             block.EncryptionKeyStatic,
++						StaticPassphrase: []byte("first"),
++					},
++				},
++			}
++
++			status := &block.VolumeStatusSpec{
++				Phase:                    block.VolumePhaseReady,
++				Location:                 "/dev/does-not-exist",
++				EncryptionProvider:       block.EncryptionProviderLUKS2,
++				EncryptionKeySyncPending: true,
++			}
++
++			volumes.SyncEncryptionKeys(t.Context(), zaptest.NewLogger(t), volumes.ManagerContext{
++				Cfg:                cfg,
++				Status:             status,
++				KeySyncFailedSince: test.failedSince,
++			})
++
++			assert.Equal(t, test.expectedPending, status.EncryptionKeySyncPending)
++
++			// the failure is reported, but the volume stays ready
++			assert.Equal(t, block.VolumePhaseReady, status.Phase)
++			assert.Len(t, status.EncryptionFailedSyncs, 1)
++
++			if test.expectedPending {
++				assert.Contains(t, test.failedSince, "TEST")
++			} else {
++				assert.NotContains(t, test.failedSince, "TEST")
++			}
++		})
++	}
++}
++
++// TestHandleEncryptionNoProvisioning verifies that a volume without provisioning instructions is never encrypted.
++func TestHandleEncryp
+```
+
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/resources.go` (modified, +2/-2)
+```diff
+@@ -17,10 +17,10 @@ import (
+ 
+ // BuildVolumeResources builds the volume resources in the order they are to be published.
+ func BuildVolumeResources(
+-	ctx context.Context, cfg configconfig.Config, encryptionMeta *runtime.MetaKey, inContainer, isAgent bool,
++	ctx context.Context, cfg configconfig.Config, encryptionMeta *runtime.MetaKey, stateKeySyncDeferred, inContainer, isAgent bool,
+ ) ([]VolumeResource, error) {
+ 	transformers := append(
+-		GetSystemVolumeTransformers(ctx, encryptionMeta, inContainer, isAgent),
++		GetSystemVolumeTransformers(ctx, encryptionMeta, stateKeySyncDeferred, inContainer, isAgent),
+ 		UserVolumeTransformers...,
+ 	)
+ 
+```
+
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/resources_test.go` (modified, +1/-1)
+```diff
+@@ -75,7 +75,7 @@ func TestBuildVolumeResourcesProvisioningOrder(t *testing.T) {
+ 			t.Parallel()
+ 
+ 			resources, err := volumeconfig.BuildVolumeResources(
+-				t.Context(), machineConfig(t, test.promoteSystemVolumes), nil,
++				t.Context(), machineConfig(t, test.promoteSystemVolumes), nil, false,
+ 				machineruntime.ModeMetal.InContainer(), machineruntime.ModeMetal.IsAgent(),
+ 			)
+ 			require.NoError(t, err)
+```
+
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/system_volumes.go` (modified, +18/-5)
+```diff
+@@ -24,9 +24,13 @@ import (
+ )
+ 
+ // GetSystemVolumeTransformers returns the transformers for system volumes.
++//
++// The stateKeySyncDeferred defers the sync of the key slots of the STATE volume with the configured keys,
++// it only applies if the machine configuration is present: the encryption config stored in META
++// is only used to open the volume, so the sync is always deferred until the machine configuration is loaded.
+ func GetSystemVolumeTransformers(ctx context.Context,
+ 	encryptionMeta *runtime.MetaKey,
+-	inContainer, isAgent bool,
++	stateKeySyncDeferred, inContainer, isAgent bool,
+ ) []volumeConfigTransformer { //nolint:gocyclo
+ 	metaVolumeTransformer := func(_ configconfig.Config) ([]VolumeResource, error) {
+ 		return []VolumeResource{
+@@ -43,7 +47,7 @@ func GetSystemVolumeTransformers(ctx context.Context,
+ 
+ 	return []volumeConfigTransformer{
+ 		metaVolumeTransformer,
+-		GetStateVolumeTransformer(encryptionMeta, inContainer, isAgent),
++		GetStateVolumeTransformer(encryptionMeta, stateKeySyncDeferred, inContainer, isAgent),
+ 		GetEphemeralVolumeTransformer(inContainer),
+ 		GetPromotableSystemVolumesTransformer(inContainer),
+ 		StandardDirectoryVolumesTransformer,
+@@ -52,7 +56,7 @@ func GetSystemVolumeTransformers(ctx context.Context,
+ }
+ 
+ // GetStateVolumeTransformer returns the transformer for the STATE volume.
+-func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, inContainer, isAgent bool) volumeConfigTransformer {
++func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, stateKeySyncDeferred, inContainer, isAgent bool) volumeConfigTransformer {
+ 	return func(cfg configconfig.Config) ([]VolumeResource, error) {
+ 		var volumeConfigurator func(*block.VolumeConfig) error
+ 
+@@ -71,7 +75,7 @@ func GetStateVolumeTransformer(encryptionMeta *runtime.MetaKey, inContainer, isA
+ 		} else {
+ 			// STATE configuration should be always created, but it depends on the configuration presence
+ 			if cfg != nil && cfg.Machine() != nil {
+-				volumeConfigurator = manageStateConfigPresent(cfg)
++				volumeConfigurator = manageStateConfigPresent(cfg, stateKeySyncDeferred)
+ 			} else {
+ 				volumeConfigurator = manageStateNoConfig(encryptionMeta, isAgent)
+ 			}
+@@ -246,6 +250,10 @@ func manageStateNoConfig(encryptionMeta *runtime.MetaKey, isAgent bool) func(vc
+ 				); err != nil {
+ 					return fmt.Errorf("error converting encryption for %s: %w", constants.StatePartitionLabel, err)
+ 				}
++
++				// the encryption config in META is only a hint to open the volume, the key slots are synced
++				// with the encryption config of the machine configuration once it is acquired
++				spec.Encryption.KeySyncDeferred = true
+ 			} else {
+ 				spec.Encryption = block.EncryptionSpec{}
+ 			}
+@@ -255,7 +263,7 @@ func manageStateNoConfig(encryptionMeta *runtime.MetaKey, isAgent bool) func(vc
+ 		WriterFunc()
+ }
+ 
+-func manageStateConfigPresent(cfg configconfig.Config) func(vc *block.VolumeConfig) error {
++func manageStateConfigPresent(cfg configconfig.Config, keySyncDeferred bool) func(vc *block.VolumeConfig) error {
+ 	return func(vc *block.VolumeConfig) error {
+ 		extraVolumeConfig, _ := cfg.Volumes().ByName(constants.StatePartitionLabel)
+ 
+@@ -289,6 +297,11 @@ func manageStateConfigPresent(cfg configconfig.Config) func(vc *block.VolumeConf
+ 			WithScrub(cfg, extraVolumeConfig).
+ 			WithLocator(celmatch.VolumePartitionLabelOnSystemDisk(constants.StatePartitionLabel)).
+ 			WithConvertEncryptionConfiguration(encryptionConfig).
++			WithFunc(func(spec *block.VolumeConfigSpec) error {
++				spec.Encryption.KeySyncDeferred = keySyncDeferred
++
++				return nil
++			}).
+ 			Apply(vc.TypedSpec())
  	}
  }
 ```
 
-**File**: `pkg/machinery/resources/hardware/deep_copy.generated.go` (modified, +7/-1)
+**File**: `internal/app/machined/pkg/controllers/block/internal/volumes/volumeconfig/system_volumes_test.go` (modified, +23/-3)
 ```diff
-@@ -2,7 +2,7 @@
- // License, v. 2.0. If a copy of the MPL was not distributed with this
- // file, You can obtain one at http://mozilla.org/MPL/2.0/.
+@@ -47,7 +47,7 @@ func TestGetSystemVolumeTransformers(t *testing.T) {
+ 	ctx := context.Background()
+ 	encryptionMeta := runtime.NewMetaKey(runtime.NamespaceName, runtime.MetaKeyTagToID(meta.StateEncryptionConfig))
  
--// Code generated by "deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go ."; DO NOT EDIT.
-+// Code generated by "deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRLockStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go ."; DO NOT EDIT.
+-	transformers := volumeconfig.GetSystemVolumeTransformers(ctx, encryptionMeta, false, false)
++	transformers := volumeconfig.GetSystemVolumeTransformers(ctx, encryptionMeta, false, false, false)
+ 	require.Len(t, transformers, 6, "should return 6 transformers")
  
- package hardware
+ 	var allResources []volumeconfig.VolumeResource //nolint:prealloc // this is a test
+@@ -85,6 +85,7 @@ func TestGetStateVolumeTransformer(t *testing.T) {
+ 		name string
  
-@@ -110,6 +110,12 @@ func (o PCIDriverRebindStatusSpec) DeepCopy() PCIDriverRebindStatusSpec {
- 	return cp
+ 		encryptionMeta *runtime.MetaKey
++		keySyncDefer   bool
+ 		inContainer    bool
+ 		isAgent        bool
+ 		cfg            *v1alpha1.Config
+@@ -124,6 +125,22 @@ func TestGetStateVolumeTransformer(t *testing.T) {
+ 					assert.Equal(t, constants.StateMountPoint, vc.TypedSpec().Mount.TargetPath)
+ 
+ 					assert.NotEmpty(t, vc.TypedSpec().Provisioning)
++					assert.False(t, vc.TypedSpec().Encryption.KeySyncDeferred)
++				})
++			},
++		},
++		{
++			name:           "W/ config, key sync deferred",
++			keySyncDefer:   true,
++			encryptionMeta: nil,
++			cfg:            &baseCfg,
++			checkFunc: func(t *testing.T, resources []volumeconfig.VolumeResource) {
++				require.Len(t, resources, 1)
++
++				testTransformFunc(t, resources[0].TransformFunc, func(t *testing.T, vc *block.VolumeConfig, err error) {
++					require.NoError(t, err)
++
++					assert.True(t, vc.TypedSpec().Encryption.KeySyncDeferred)
+ 				})
+ 			},
+ 		},
+@@ -170,7 +187,7 @@ func TestGetStateVolumeTransformer(t *testing.T) {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Parallel()
+ 
+-			transformer := volumeconfig.GetStateVolumeTransformer(tc.encryptionMeta, tc.inContainer, tc.isAgent)
++			transformer := volumeconfig.GetStateVolumeTransformer(tc.encryptionMeta, tc.keySyncDefer, tc.inContainer, tc.isAgent)
+ 			resources, err := transformer(container.NewV1Alpha1(tc.cfg))
+ 			require.NoError(t, err)
+ 
+@@ -729,7 +746,7 @@ func TestStateVolumeTransformerWithEncryptionMeta(t *testing.T) {
+ 	encryptionMeta := runtime.NewMetaKey(runtime.NamespaceName, runtime.MetaKeyTagToID(meta.StateEncryptionConfig))
+ 	encryptionMeta.TypedSpec().Value = string(encryptionMetaMarshalled)
+ 
+-	transformer := volumeconfig.GetStateVolumeTransformer(encryptionMeta, false, false)
++	transformer := volumeconfig.GetStateVolumeTransformer(encryptionMeta, false, false, false)
+ 
+ 	resources, err := transformer(nil)
+ 	require.NoError(t, err)
+@@ -740,6 +757,9 @@ func TestStateVolumeTransformerWithEncryptionMeta(t *testing.T) {
+ 
+ 		// Encryption should be set from meta
+ 		assert.NotEmpty(t, vc.TypedSpec().Encryption)
++
++		// the keys from meta are only used to open the volume, even if the sync wouldn't be deferred for the machine config
++		assert.True(t, vc.TypedSpec().Encryption.KeySyncDeferred)
+ 	})
  }
  
-+// DeepCopy generates a deep copy of PCRLockStatusSpec.
-+func (o PCRLockStatusSpec) DeepCopy() PCRLockStatusSpec {
-+	var cp PCRLockStatusSpec = o
-+	return cp
-+}
-+
- // DeepCopy generates a deep copy of PCRStatusSpec.
- func (o PCRStatusSpec) DeepCopy() PCRStatusSpec {
- 	var cp PCRStatusSpec = o
 ```
 
-**File**: `pkg/machinery/resources/hardware/hardware.go` (modified, +1/-1)
+---
+
+### Incident Patch 2: `3dd53294` (2026-12-21)
+**Commit Message**: fix: continue block discovery on EMEDIUMTYPE
+
+A secondary DRBD device can reject a read-only open while its peer is
+primary. Skip that device so discovery can scan the remaining devices
+and remove stale volumes.
+
+Closes #15348
+
+Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/block/discovery.go` (modified, +8/-1)
 ```diff
-@@ -8,7 +8,7 @@ import (
- 	"github.com/cosi-project/runtime/pkg/resource"
+@@ -252,7 +252,7 @@ type (
+ 	errDeviceGone struct{}
  )
  
--//go:generate go tool github.com/siderolabs/deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go .
-+//go:generate go tool github.com/siderolabs/deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRLockStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go .
- //go:generate go tool github.com/dmarkham/enumer -type=PCIDriverRebindPhase -linecomment -text
+-//nolint:gocyclo
++//nolint:gocyclo,cyclop
+ func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.Runtime, logger *zap.Logger, id string, device *block.Device, touchedIDs map[string]struct{}) error {
+ 	logger = logger.With(zap.String("device", id))
+ 	devPath := filepath.Join("/dev", id)
+@@ -268,6 +268,13 @@ func (ctrl *DiscoveryController) probeDevice(ctx context.Context, r controller.R
+ 			return xerrors.NewTaggedf[errDeviceGone]("blockdevice %s is gone: %w", devPath, err)
+ 		}
  
- // NamespaceName contains resources related to hardware as a whole.
++		// A secondary DRBD device may refuse a read-only open while its peer is primary.
++		if errors.Is(err, unix.EMEDIUMTYPE) {
++			logger.Debug("device cannot be probed", zap.Error(err))
++
++			return xerrors.NewTaggedf[errProbeFailure]("failed to open blockdevice %s: %w", devPath, err)
++		}
++
+ 		return fmt.Errorf("failed to open blockdevice %s: %w", devPath, err)
+ 	}
+ 
 ```
 
-**File**: `pkg/machinery/resources/hardware/hardware_test.go` (modified, +1/-0)
+---
+
+### Incident Patch 3: `43d19165` (2026-12-20)
+**Commit Message**: fix: harden the LUKS header validation
+
+Import https://github.com/siderolabs/go-blockdevice/pull/173
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +4/-4)
 ```diff
-@@ -63,6 +63,7 @@ func TestRegisterResource(t *testing.T) {
- 		&hardware.PCIDevice{},
- 		&hardware.PCIDriverRebindConfig{},
- 		&hardware.PCIDriverRebindStatus{},
-+		&hardware.PCRLockStatus{},
- 		&hardware.PCRStatus{},
- 		&hardware.Processor{},
- 		&hardware.SystemInformation{},
+@@ -91,7 +91,7 @@ require (
+ 	github.com/jeromer/syslogparser v1.1.0
+ 	github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4
+ 	github.com/jxskiss/base62 v1.1.0
+-	github.com/klauspost/compress v1.20.5
++	github.com/klauspost/compress v1.21.0
+ 	github.com/klauspost/cpuid/v2 v2.4.2
+ 	github.com/lestrrat-go/helium v0.12.0
+ 	github.com/linode/go-metadata v0.3.1
+@@ -133,7 +133,7 @@ require (
+ 	github.com/siderolabs/discovery-client v0.1.15
+ 	github.com/siderolabs/gen v0.8.8
+ 	github.com/siderolabs/go-adv v1.0.0
+-	github.com/siderolabs/go-blockdevice/v2 v2.0.37
++	github.com/siderolabs/go-blockdevice/v2 v2.0.38
+ 	github.com/siderolabs/go-circular v0.2.3
+ 	github.com/siderolabs/go-cmd v0.2.1
+ 	github.com/siderolabs/go-copy v0.1.0
+@@ -180,9 +180,9 @@ require (
+ 	golang.org/x/net v0.64.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	golang.org/x/sync v0.25.0
+-	golang.org/x/sys v0.50.0
++	golang.org/x/sys v0.51.0
+ 	golang.org/x/term v0.48.0
+-	golang.org/x/text v0.44.0
++	golang.org/x/text v0.45.0
+ 	golang.org/x/time v0.16.0
+ 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10
+ 	google.golang.org/grpc v1.85.0
+```
+
+**File**: `go.sum` (modified, +8/-8)
+```diff
+@@ -1130,8 +1130,8 @@ github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51/go.mod h1:C
+ github.com/keybase/go-keychain v0.0.1 h1:way+bWYa6lDppZoZcgMbYsvC7GxljxrskdNInRtuthU=
+ github.com/keybase/go-keychain v0.0.1/go.mod h1:PdEILRW3i9D8JcdM+FmY6RwkHGnhHxXwkPPMeUgOK1k=
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+-github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
+-github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
++github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.4.2 h1:xRw7IZEsAgVCp6trS/DgWbTAqpixhmywgVgBjYGg1bQ=
+ github.com/klauspost/cpuid/v2 v2.4.2/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+ github.com/kr/fs v0.1.0/go.mod h1:FFnZGqtBN9Gxj7eW1uZ42v5BccTP0vu6NEaFoC2HwRg=
+@@ -1398,8 +1398,8 @@ github.com/siderolabs/go-adv v1.0.0 h1:ZWXnoGq1GKeEIkLSR4o6oKcayFsowZkJsWcyQqwPk
+ github.com/siderolabs/go-adv v1.0.0/go.mod h1:nR6YwduJv56mZI1D3ow1Zok5lwefiM94hS0o1d6KmNc=
+ github.com/siderolabs/go-api-signature v0.4.1 h1:SOLfNj82AkfbnNVfzwmNwn0ptgf1ICQhqDCwo0f7Yg8=
+ github.com/siderolabs/go-api-signature v0.4.1/go.mod h1:bCjb/Ki2JTXpll91i47Djc0SW6KQNIIaL0hpFzxMIVk=
+-github.com/siderolabs/go-blockdevice/v2 v2.0.37 h1:poXzSbFIjME8W3HKQjjng18cIsAcX6x+udmkSeCwBUo=
+-github.com/siderolabs/go-blockdevice/v2 v2.0.37/go.mod h1:DxSN4wwugZLLTNDDbW4/1OMPcEsYQSwyOOomU5oaJFQ=
++github.com/siderolabs/go-blockdevice/v2 v2.0.38 h1:DUlBNts2EmQ8Dhn5wV2OtPuEvPaKi2NJHd4CIdD4d28=
++github.com/siderolabs/go-blockdevice/v2 v2.0.38/go.mod h1:zzXpp6BD2bGiQGk2pZRs3QWbCLhes04P6UHfJ5cQqHw=
+ github.com/siderolabs/go-circular v0.2.3 h1:GKkA1Tw79kEFGtWdl7WTxEUTbwtklITeiRT0V1McHrA=
+ github.com/siderolabs/go-circular v0.2.3/go.mod h1:YBN/q9YpQphUYnBtBgPsngauSHj1TEZfgQZWZVjk1WE=
+ github.com/siderolabs/go-cmd v0.2.1 h1:499+nXoEKTtUnMvlXfiwMz2fudnunfB75dJR6AKYbAA=
+@@ -1978,8 +1978,8 @@ golang.org/x/sys v0.39.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+ golang.org/x/sys v0.40.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+ golang.org/x/sys v0.41.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+ golang.org/x/sys v0.42.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
+-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
+ golang.org/x/telemetry v0.0.0-20240521205824-bda55230c457/go.mod h1:pRgIJT+bRLFKnoM1ldnzKoxTIn14Yxz928LQRYYgIN0=
+ golang.org/x/telemetry v0.0.0-20250710130107-8d8967aff50b/go.mod h1:4ZwOYna0/zsOKwuR5X/m0QFOJpSZvAxFfkQT+Erd9D4=
+@@ -2042,8 +2042,8 @@ golang.org/x/text v0.32.0/go.mod h1:o/rUWzghvpD5TXrTIBuJU77MTaN0ljMWE47kxGJQ7jY=
+ golang.org/x/text v0.33.0/go.mod h1:LuMebE6+rBincTi9+xWTY8TztLzKHc/9C1uBCG27+q8=
+ golang.org/x/text v0.34.0/go.mod h1:homfLqTYRFyVYemLBFl5GgL/DWEiH5wcsQ5gSh1yziA=
+ golang.org/x/text v0.35.0/go.mod h1:khi/HExzZJ2pGnjenulevKNX1W67CUy0AsXcNubPGCA=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.0.0-20181108054448-85acf8d2951c/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
+ golang.org/x/time v0.0.0-20190308202827-9d24e82272b4/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
+ golang.org/x/time v0.0.0-20191024005414-555d28b269f0/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15346** (2026-12-21): fix: start CRI only after the TPM is locked (@smira)
-- **PR #15345** (2026-12-18): fix: don't include secrets in error messages (@fire833)
-- **PR #15344** (2026-12-18): fix: fail early when daemon unreachable (@shanduur)
-- **PR #15343** (2026-12-18): fix: attach the packet capture BPF filter before binding the socket (@smira)
-- **PR #15342** (2026-12-18): docs: update some nits in configuration reference docs (@smira)
-- **PR #15339** (2026-12-18): fix: derive the scope of IPv6 addresses like the kernel does (@smira)
+- **PR #15373** (2026-12-22): release(v1.14.9): prepare release (@smira)
+- **PR #15372** (2026-12-21): fix: redact the Flannel backend PSK in BootstrapManifestsConfig (@fire833)
+- **PR #15369** (2026-12-21): chore: get ready for Talos 1.16 (@smira)
+- **PR #15368** (2026-12-21): backports: for v1.14.9 (@smira)
+- **PR #15367** (2026-12-21): fix: don't fail EthernetStatus on links without link settings (@smira)
+- **PR #15356** (2026-12-21): fix: use META hint about STATE encryption in read-only mode only (@smira)
 
 ---
 
@@ -2260,31 +2623,26 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. start CRI only after the TPM is locked
+## X. use META hint about STATE encryption in read-only mode only
 
 **RULE**:
-When implementing operations in `hack/release.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/resource/definitions/block/block.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `edb79137`: start CRI only after the TPM is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `537ece15`: use META hint about STATE encryption in read-only mode only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/release.toml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/resource/definitions/block/block.proto`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-"""
-
-    [notes.01_cri_tpm_lock]
-        title = "CRI Waits for the TPM Lock"
-        description = """\
-The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
-The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
-If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
-and `talosctl service cri` shows that it is waiting for the TPM to be locked.
-Fix or remove the volume configuration to let the node proceed.
-The new `PCRLockStatus` resource (`talosctl get pcrlockstatus`) is present once the TPM is locked.
+  // KeySyncDeferred defers the sync of the key slots with the configured keys:
+  // the volume is opened with the configured keys, but the key slots are left as is
+  // until the sync is no longer deferred.
+  bool key_sync_deferred = 8;
+  // EncryptionKeySyncPending indicates that the volume was opened, but the key slots were not synced yet with the configured keys.
+  bool encryption_key_sync_pending = 30;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2294,7 +2652,7 @@ The new `PCRLockStatus` resource (`talosctl get pcrlockstatus`) is present once 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `edb79137` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `537ece15` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T13:51:24.851Z",
-    "lastVerified": "2026-12-22T13:51:24.851Z",
+    "lastChecked": "2026-12-22T14:59:51.994Z",
+    "lastVerified": "2026-12-22T14:59:51.994Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T14:43:56.229Z",
-    "lastVerified": "2026-12-22T14:43:56.229Z",
+    "lastChecked": "2026-12-22T14:59:58.427Z",
+    "lastVerified": "2026-12-22T14:59:58.427Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1891,14 +1891,14 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T09:20:37.368Z",
-    "lastVerified": "2026-12-21T09:20:37.368Z",
+    "lastChecked": "2026-12-22T14:59:51.796Z",
+    "lastVerified": "2026-12-22T14:59:51.796Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
+    "contentHash": "019a803dfdd87eff8edf81c3d8b06572a45c4e8c0a89159a3c590685219473c4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2521,9 +2521,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-22T05:40:51.417Z",
+    "lastChecked": "2026-12-22T14:59:47.029Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-22T05:40:51.417Z"
+    "lastVerified": "2026-12-22T14:59:47.029Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3956,9 +3956,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-21T06:07:16.737Z",
+    "lastChecked": "2026-12-22T14:59:49.422Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-21T06:07:16.737Z"
+    "lastVerified": "2026-12-22T14:59:49.422Z"
   },
   "timvisee-ffsend": {
     "name": "ffsend",
@@ -11434,9 +11434,9 @@
   "jasonjmcghee-rem": {
     "name": "rem",
     "officialUrl": "https://github.com/jasonjmcghee/rem",
-    "lastChecked": "2026-12-19T02:17:54.570Z",
+    "lastChecked": "2026-12-22T14:59:42.202Z",
     "revisionIdentifier": "f4f68049",
-    "lastVerified": "2026-12-19T02:17:54.570Z"
+    "lastVerified": "2026-12-22T14:59:42.202Z"
   },
   "rdflib-rdflib": {
     "name": "RDFLib/rdflib",
@@ -13798,12 +13798,12 @@
     "officialUrl": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T18:14:02.993Z",
-    "lastVerified": "2026-12-16T18:14:02.993Z",
+    "lastChecked": "2026-12-22T14:59:39.855Z",
+    "lastVerified": "2026-12-22T14:59:39.855Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-    "contentHash": "3e8f482178404868745c319f3202258d0a6a3ba31f36221fb3956ab68951d6db",
+    "contentHash": "123f85f7defc39d78d21644f25d6edbf11089ea883befd25cfcc1d8881091042",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -17588,6 +17588,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 14,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-comfy-tatami": {
+    "name": "Comfy-Org/Comfy-Tatami",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-22T14:59:37.056Z",
+    "lastVerified": "2026-12-22T14:59:37.056Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-comfy-tatami",
+    "contentHash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

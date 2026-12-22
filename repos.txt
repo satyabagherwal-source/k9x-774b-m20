@@ -6140,3 +6140,7 @@ https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4
 # --- Automatically Discovered by AI Scout Engine [2026-12-22T12:54:46.301Z] ---
 # [HIGH-PERF-SYSTEMS] xingkongliang/skills-manager (4658 score) - A lightweight desktop app to manage, sync, and organize AI agent skills across 5
 https://github.com/xingkongliang/skills-manager
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-22T14:59:31.090Z] ---
+# [HUGGINGFACE-AI-MODELS] Comfy-Org/Comfy-Tatami (5380 score) - Verified Hugging Face Model: Comfy-Org/Comfy-Tatami (338 likes, 597470 downloads
+https://huggingface.co/Comfy-Org/Comfy-Tatami

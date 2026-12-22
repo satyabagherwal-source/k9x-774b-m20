@@ -21028,3 +21028,7 @@
 | `CYCLE-20261222-DGF1` | `2026-12-22T14:43:33.853Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`c5406b3a...`) |
 | `CYCLE-20261222-DNRS` | `2026-12-22T14:43:43.384Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15454` | Yes (`ec115a4f...`) |
 | `CYCLE-20261222-DU02` | `2026-12-22T14:43:51.458Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15455` | Yes (`326db49d...`) |
+| `CYCLE-20261222-Y4L1` | `2026-12-22T14:59:38.293Z` | `Comfy-Org/Comfy-Tatami` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md` | Yes (`08c86c35...`) |
+| `CYCLE-20261222-Y6MN` | `2026-12-22T14:59:40.943Z` | `Pika-Labs/Pika-H3-Flex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pika-labs-pika-h3-flex-learnings.md` | Yes (`123f85f7...`) |
+| `CYCLE-20261222-YGRN` | `2026-12-22T14:59:54.083Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15456` | Yes (`019a803d...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T15:00:39.221Z` | `hf-comfy-org-comfy-tatami` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5D578361` [Domain D] | Yes (`0430ca38...`) |
