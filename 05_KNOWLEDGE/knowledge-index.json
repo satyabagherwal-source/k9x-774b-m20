@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T20:57:30.036Z",
+  "last_updated": "2026-12-22T21:12:35.281Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39802,
+  "total_items": 39812,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238545,8 +238545,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "e64d1d4b",
-      "content_hash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
+      "source_version": "7b7ca9fa",
+      "content_hash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -238634,6 +238634,11 @@
           "number": 14913,
           "title": "build(deps): bump renovatebot/github-action from 48.0.1 to 48.0.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15505,
+          "title": "add the divert header to the virtual services deployed with the istio d",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238641,7 +238646,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:31:29.148Z",
+      "verified_at": "2026-12-22T21:12:19.689Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239852,9 +239857,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b61010f481279fab180791e89b4724aa149919ae526a5fe0c4d5837154092f7",
+      "content_hash": "7deaf2657c85d1c4c276dd5678f641acef79d6e85bbcb1d9b1950735f050d08b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:31:40.038Z"
+      "persisted_at": "2026-12-22T21:12:33.236Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -240890,8 +240895,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "8850e878",
-      "content_hash": "e819c751864b5780b58a043e96f559dae5ec51b2102032d42f95a61fc7f17a2b",
+      "source_version": "109286dc",
+      "content_hash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -241179,6 +241184,11 @@
           "number": 15393,
           "title": "accept JS arrays and ArrayBuffer in Buffer constructor and copy input",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15506,
+          "title": "read the environment once under a guard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241186,7 +241196,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:34:22.852Z",
+      "verified_at": "2026-12-22T21:12:22.021Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241228,10 +241238,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "cc37f381",
-      "content_hash": "a17a26b8d7b252dd9e07e4ed05e0ea924b23d863ed2a1eed9a59284fe7995ce3",
+      "source_version": "109286dc",
+      "content_hash": "a29b4d1a8f29dc6aaf0430a34d7d6b2102792805ebce0b780b45aeee337a1d01",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T13:26:03.550Z"
+      "persisted_at": "2026-12-22T21:12:23.555Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -261496,9 +261506,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f2e9d9f4c905f0b6858b0f56f656f7fdf7a3415fff5a072c3c9bfe3c5da7b7b",
+      "content_hash": "ecb2e79362bf7d4e7de6c8f3fa605391272958e4734ac69dad4e16fb875a5179",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T13:27:00.296Z"
+      "persisted_at": "2026-12-22T21:12:34.881Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -261508,9 +261518,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "3681b9f17e4a7b1d6f77aa2e21733328e641f263bc327bdfbde550e1b9f4d11d",
+      "content_hash": "20198ef95c2ee3b5abe802a4c0a2d516789b1e293ecaeb0d3ad1061a1e88ecc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T13:27:02.220Z"
+      "persisted_at": "2026-12-22T21:12:35.281Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -270923,8 +270933,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "82c4a4d5",
-      "content_hash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
+      "source_version": "0e60c324",
+      "content_hash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -271002,6 +271012,11 @@
           "number": 15086,
           "title": "build(rust): bump redshift-iam in /",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15507,
+          "title": "option to replace bytes invalid in the column's code page",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271009,7 +271024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T04:57:08.637Z",
+      "verified_at": "2026-12-22T21:12:24.340Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271077,10 +271092,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "f9edf33d",
-      "content_hash": "d1ca7064957cd6e716dc0616b2f45f8734b6af29aba2de455ae4057c3173456d",
+      "source_version": "0e60c324",
+      "content_hash": "9c5c2969d1900b614594fe15d6acf65754c81c502778fbcd173662f0cc5f403c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:41:56.325Z"
+      "persisted_at": "2026-12-22T21:12:25.866Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x",
@@ -271113,10 +271128,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "82c4a4d5",
-      "content_hash": "b8e215091ff946ed661a21a3999c28f774a40d988257496027751a04aaf93afb",
+      "source_version": "0e60c324",
+      "content_hash": "3c84540595c6df9fe6ebde39fa8b7d8afae4de01b2aad0f128dc9fc15e913680",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:57:10.024Z"
+      "persisted_at": "2026-12-22T21:12:26.274Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -293384,7 +293399,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+      "content_hash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md",
       "promoted_rules": [],
@@ -293393,7 +293408,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:06:25.000Z",
+      "verified_at": "2026-12-22T21:12:08.738Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293410,9 +293425,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
       "source_version": "hf-qwen-qwen3-embedding-0.6b",
-      "content_hash": "d122fb99504c2aec320252e0bc6435661610ee6efb57d3db51e5a0004bfdb5d3",
+      "content_hash": "3f4710bed795d586f62043472a85f007717787b8c2c7075c7e3d69caa74fd6b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:06:25.682Z"
+      "persisted_at": "2026-12-22T21:12:09.776Z"
     },
     "learn-github-laurent22-joplin": {
       "learning_id": "learn-github-laurent22-joplin",
@@ -293706,9 +293721,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
       "source_version": "HEAD",
-      "content_hash": "72b7581be032d76bc956b9a75b796484757d42a254605778bfd09a76600166ee",
+      "content_hash": "9913d8161616ffd4d238565c5c748e07b674b14758dd9a0205b8abd9726d96e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:06:44.109Z"
+      "persisted_at": "2026-12-22T21:12:30.112Z"
     },
     "candidate_directive-doc-update-security-threat-model": {
       "item_id": "candidate_directive-doc-update-security-threat-model",
@@ -559641,6 +559656,132 @@
       "content_hash": "0de4dc91fadea0556fed38b0bfd81cf9f86144f2666e1a4ec556bf4343f9dfd4",
       "domain_letter": "I",
       "persisted_at": "2026-12-22T20:57:26.752Z"
+    },
+    "rule-15505": {
+      "learning_id": "rule-15505",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15505,
+      "title": "add the divert header to the virtual services deployed with the istio d",
+      "source_url": "https://github.com/okteto/okteto",
+      "source_version": "7b7ca9fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:12:19.689Z"
+    },
+    "candidate_directive-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d": {
+      "item_id": "candidate_directive-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9FNF-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d.md",
+      "title": "add the divert header to the virtual services deployed with the istio d",
+      "repository": "okteto/okteto",
+      "source_version": "7b7ca9fa",
+      "content_hash": "8fc44e241bfda2270c2d6901a8d3d306973c36fab04e6552005109f443f17dbc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T21:12:20.861Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-okteto-okteto-technical-construction-intelligence-okteto-okteto-core-invariants.md",
+      "title": "Technical Construction Intelligence: okteto/okteto Core Invariants",
+      "repository": "okteto/okteto",
+      "source_version": "7b7ca9fa",
+      "content_hash": "151824fb8b3b37f36fe3020c4668582bac37da547567ce6909a13ed9dfcd15d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T21:12:21.337Z"
+    },
+    "rule-15506": {
+      "learning_id": "rule-15506",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15506,
+      "title": "read the environment once under a guard",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "109286dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:12:22.021Z"
+    },
+    "candidate_directive-read-the-environment-once-under-a-guard": {
+      "item_id": "candidate_directive-read-the-environment-once-under-a-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9HDE-read-the-environment-once-under-a-guard.md",
+      "title": "read the environment once under a guard",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "109286dc",
+      "content_hash": "6421fdd99b368f68de013a10c9fdae2abfb7328d4d18e7d7cdbf3aba8ac997cc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T21:12:23.092Z"
+    },
+    "rule-15507": {
+      "learning_id": "rule-15507",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15507,
+      "title": "option to replace bytes invalid in the column's code page",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "0e60c324",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:12:24.340Z"
+    },
+    "candidate_directive-option-to-replace-bytes-invalid-in-the-column-s-code-page": {
+      "item_id": "candidate_directive-option-to-replace-bytes-invalid-in-the-column-s-code-page",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9J64-option-to-replace-bytes-invalid-in-the-column-s-code-page.md",
+      "title": "option to replace bytes invalid in the column's code page",
+      "repository": "sfu-db/connector-x",
+      "source_version": "0e60c324",
+      "content_hash": "0f8d527c4102739bca34c5833511318ae34fc892c20e6faebfad6ba30d0f30a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T21:12:25.422Z"
+    },
+    "candidate_directive-divert-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d": {
+      "item_id": "candidate_directive-divert-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9OJ3-divert-add-the-divert-header-to-the-virtual-services-deployed-with-the-istio-d.md",
+      "title": "divert): add the divert header to the virtual services deployed with the istio d",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d58064cf9628c3ddd34640c1f447465fff5ee9006ccd6b2f3efc14a95a45c1fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T21:12:32.368Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-okteto-okteto-learnings-technical-construction-intelligence-okteto-okteto-learni.md",
+      "title": "Technical Construction Intelligence: okteto-okteto-learnings Core Invariants",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61e6318ac6a4081134bdb956fb67bd77302da75ff53eeea96f65432fda319faf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T21:12:32.835Z"
+    },
+    "candidate_directive-generators-read-the-environment-once-under-a-guard": {
+      "item_id": "candidate_directive-generators-read-the-environment-once-under-a-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9Q42-generators-read-the-environment-once-under-a-guard.md",
+      "title": "generators): read the environment once under a guard",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09d312482d70b220e731e6ebba664447e9512596de35c34e93635e538b37efba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T21:12:34.419Z"
     }
   },
   "ai-builder-brain": {

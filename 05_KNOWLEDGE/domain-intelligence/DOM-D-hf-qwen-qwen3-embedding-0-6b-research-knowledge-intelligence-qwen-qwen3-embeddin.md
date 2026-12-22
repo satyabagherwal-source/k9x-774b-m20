@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
   "source_version": "hf-qwen-qwen3-embedding-0.6b",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:06:25.681Z",
+  "timestamp": "2026-12-22T21:12:09.775Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-qwen-qwen3-embedding-0-6b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) (Revision: `hf-qwen-qw`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:06:25.681Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T21:12:09.775Z`  
 > **Learning ID**: `learn-huggingface-qwen-qwen3-embedding-0-6b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:06:24.400Z  
+> **Harvest Timestamp**: 2026-12-22T21:12:07.946Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4842288 downloads | 1327 likes
+- **Stars / Engagement**: 4619594 downloads | 1332 likes
 
 ---
 

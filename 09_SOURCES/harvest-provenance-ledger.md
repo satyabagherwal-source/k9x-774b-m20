@@ -21137,3 +21137,7 @@ Every entry in this ledger must capture:
 | `learn-github-keyboardkit-keyboardkit` | `https://github.com/KeyboardKit/KeyboardKit` | `29865c8b` | Multi-dimensional audit evidence | 2026-12-22T20:43:53.430Z |
 | `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-22T20:57:07.493Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `6b80a2cd` | Multi-dimensional audit evidence | 2026-12-22T20:57:17.099Z |
+| `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-22T21:12:09.222Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `7b7ca9fa` | Multi-dimensional audit evidence | 2026-12-22T21:12:20.260Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `109286dc` | Multi-dimensional audit evidence | 2026-12-22T21:12:22.501Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `0e60c324` | Multi-dimensional audit evidence | 2026-12-22T21:12:24.899Z |

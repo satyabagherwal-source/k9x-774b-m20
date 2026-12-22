@@ -21104,3 +21104,7 @@
 | `CYCLE-20261222-8U6O` | `2026-12-22T20:43:53.424Z` | `KeyboardKit/KeyboardKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15503` | Yes (`25ee424d...`) |
 | `CYCLE-20261222-PUVZ` | `2026-12-22T20:57:07.487Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`b47675ee...`) |
 | `CYCLE-20261222-Q2AU` | `2026-12-22T20:57:17.094Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15504` | Yes (`464ecd9c...`) |
+| `CYCLE-20261222-96O0` | `2026-12-22T21:12:09.216Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`d62dc1e6...`) |
+| `CYCLE-20261222-9F6K` | `2026-12-22T21:12:20.252Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15505` | Yes (`7c0e118b...`) |
+| `CYCLE-20261222-9GWV` | `2026-12-22T21:12:22.495Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15506` | Yes (`faa03312...`) |
+| `CYCLE-20261222-9IRH` | `2026-12-22T21:12:24.893Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15507` | Yes (`261b8a18...`) |

@@ -3453,20 +3453,20 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "cc37f381",
+    "sourceVersion": "109286dc",
     "license": "MIT",
-    "contentHash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
-    "lastHarvestedAt": "2026-12-22T13:26:02.471Z",
+    "contentHash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
+    "lastHarvestedAt": "2026-12-22T21:12:22.501Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "e64d1d4b",
+    "sourceVersion": "7b7ca9fa",
     "license": "Apache-2.0",
-    "contentHash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
-    "lastHarvestedAt": "2026-12-19T06:31:29.610Z",
+    "contentHash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
+    "lastHarvestedAt": "2026-12-22T21:12:20.260Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "f9edf33d",
+    "sourceVersion": "0e60c324",
     "license": "MIT",
-    "contentHash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
-    "lastHarvestedAt": "2026-12-21T13:41:55.735Z",
+    "contentHash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
+    "lastHarvestedAt": "2026-12-22T21:12:24.899Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -11865,8 +11865,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceVersion": "hf-qwen-qwen3-embedding-0.6b",
     "license": "Open-Source",
-    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
-    "lastHarvestedAt": "2026-12-16T23:06:25.346Z",
+    "contentHash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
+    "lastHarvestedAt": "2026-12-22T21:12:09.222Z",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b"
   },
   "feder-cr-jobs_applier_ai_agent_aihawk": {

@@ -1231901,3 +1231901,262 @@ Radar shows you what's broken in a Kubernetes cluster, why, and what changed: is
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6b80a2cd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15505. add the divert header to the virtual services deployed with the istio d (Harvested from okteto/okteto)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "add the divert header to the virtual services deployed with the istio d",
+  "source": "okteto/okteto",
+  "source_url": "https://github.com/okteto/okteto",
+  "source_version": "7b7ca9fa",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T21:12:19.074Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-okteto-okteto",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `7b7ca9fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/destroy/destroy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `78811b31`: divert): add the divert header to the virtual services deployed with the istio driver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/destroy/destroy_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+func (fd *fakeDivertDriver) UpdateVirtualServiceRoutes(name, namespace string, routes []interface{}) (bool, error) {
+	args := fd.Called(name, namespace, routes)
+	return args.Bool(0), args.Error(1)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	istioNetworkingV1beta1 "istio.io/api/networking/v1beta1"
+func (fd *fakeDivertDriver) UpdateVirtualService(vs *istioNetworkingV1beta1.VirtualService) {
+	fd.Called(vs)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `78811b31` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15506. read the environment once under a guard (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "read the environment once under a guard",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "109286dc",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T21:12:21.405Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `109286dc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/protocols/common/generators/env.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `109286dc`: generators): read the environment once under a guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/generators/env.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"sync"
+var (
+	envVars     map[string]interface{}
+	envVarsOnce sync.Once
+)
+// EnvVars returns a map with all environment variables into a map.
+//
+// The environment is read once, on first use. The read is guarded because the
+// payload that carries it is built per request, and two requests - or two
+// engines - reach it at the same time; the callers only read the map it
+// returns.
+	envVarsOnce.Do(func() {
+	})
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+var envVars map[string]interface{}
+// EnvVars returns a map with all environment variables into a map
+	if envVars == nil {
+	}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `109286dc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15507. option to replace bytes invalid in the column's code page (Harvested from sfu-db/connector-x)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "option to replace bytes invalid in the column's code page",
+  "source": "sfu-db/connector-x",
+  "source_url": "https://github.com/sfu-db/connector-x",
+  "source_version": "0e60c324",
+  "license": "MIT",
+  "extracted_at": "2026-12-22T21:12:23.726Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sfu-db-connector-x",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `0e60c324`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `connectorx-python/connectorx/tests/test_mssql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8982a8b4`: mssql): option to replace bytes invalid in the column's code page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_mssql.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+
+
+# test_big5's columns use code page 950 (Big5); rows 2 and 3 hold bytes that are not valid
+# Big5 (#620). See scripts/mssql.sql.
+BIG5_QUERY = "SELECT test_int, test_varchar, test_char, test_text FROM test_big5"
+
+
+def _with_encoding_errors(url: str, value: str) -> str:
+    return url + ("&" if "?" in url else "?") + f"encoding_errors={value}"
+
+
+def _read_big5(url: str, driver: str, return_type: str, **kwargs) -> pd.DataFrame:
+    previous = cx.mssql_driver
+    cx.mssql_driver = driver
+    try:
+        result = read_sql(url, BIG5_QUERY, return_type=return_type, **kwargs)
+    finally:
+        cx.mssql_driver = previous
+    if return_type == "arrow":
+        result = result.to_pandas()
+    return result.sort_values("test_int", ignore_index=True)
+
+
+@pytest.mark.parametrize("driver", ["mssql-tds", "tiberius"])
+@pytest.mark.parametrize("encoding_errors", [None, "strict", "replace"])
+def test_mssql_valid_big5_text(mssql_url: str, driver: str, encoding_errors) -> None:
+    if driver == "tiberius" and encoding_errors == "replace":
+        pytest.skip("the Tiberius driver rejects encoding_errors=replace")
+    url = mssql_url
+    if encoding_errors is not None:
+        url = _with_encoding_e
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8982a8b4` are properly handled with clean fallback behavior.

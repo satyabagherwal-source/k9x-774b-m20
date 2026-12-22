@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T20:57:21.490Z",
-    "lastVerified": "2026-12-22T20:57:21.490Z",
+    "lastChecked": "2026-12-22T21:12:29.207Z",
+    "lastVerified": "2026-12-22T21:12:29.207Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -332,12 +332,12 @@
     "lastVerified": "2026-12-22T00:56:21.823Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T20:13:07.726Z",
-    "lastVerified": "2026-12-22T20:13:07.726Z",
+    "lastChecked": "2026-12-22T21:12:19.888Z",
+    "lastVerified": "2026-12-22T21:12:19.888Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -346,7 +346,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "645f5e0c"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2093,14 +2094,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T13:26:00.047Z",
-    "lastVerified": "2026-12-22T13:26:00.047Z",
+    "lastChecked": "2026-12-22T21:12:20.227Z",
+    "lastVerified": "2026-12-22T21:12:20.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
+    "contentHash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3525,22 +3526,21 @@
     "lastVerified": "2026-12-20T07:33:00.419Z"
   },
   "okteto-okteto": {
-    "name": "okteto",
+    "name": "okteto/okteto",
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T16:37:37.577Z",
-    "lastVerified": "2026-12-21T16:37:37.577Z",
+    "lastChecked": "2026-12-22T21:12:17.944Z",
+    "lastVerified": "2026-12-22T21:12:17.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
-    "contentHash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
+    "contentHash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e64d1d4b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
@@ -5409,14 +5409,14 @@
     "officialUrl": "https://github.com/sfu-db/connector-x",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T13:41:54.481Z",
-    "lastVerified": "2026-12-21T13:41:54.481Z",
+    "lastChecked": "2026-12-22T21:12:22.529Z",
+    "lastVerified": "2026-12-22T21:12:22.529Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 16,
+    "contentHash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9000,12 +9000,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "vercel-labs-agent-desktop": {
-    "name": "vercel-labs/agent-desktop",
+    "name": "agent-desktop",
     "officialUrl": "https://github.com/vercel-labs/agent-desktop",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T03:22:10.188Z",
-    "lastVerified": "2026-12-21T03:22:10.188Z",
+    "lastChecked": "2026-12-22T21:12:04.921Z",
+    "lastVerified": "2026-12-22T21:12:04.921Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vercel-labs-agent-desktop",
@@ -9014,7 +9014,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "433a9ca3"
   },
   "hf-black-forest-labs-flux-3-image-klein": {
     "name": "black-forest-labs/flux-3-image-klein",
@@ -12004,9 +12005,9 @@
   "apple-sample-food-truck": {
     "name": "sample-food-truck",
     "officialUrl": "https://github.com/apple/sample-food-truck",
-    "lastChecked": "2026-12-19T07:24:55.714Z",
+    "lastChecked": "2026-12-22T21:12:10.107Z",
     "revisionIdentifier": "3954a769",
-    "lastVerified": "2026-12-19T07:24:55.714Z"
+    "lastVerified": "2026-12-22T21:12:10.107Z"
   },
   "cypress-io-cypress": {
     "name": "cypress-io/cypress",
@@ -14196,12 +14197,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T23:06:24.400Z",
-    "lastVerified": "2026-12-16T23:06:24.400Z",
+    "lastChecked": "2026-12-22T21:12:07.946Z",
+    "lastVerified": "2026-12-22T21:12:07.946Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-    "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+    "contentHash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

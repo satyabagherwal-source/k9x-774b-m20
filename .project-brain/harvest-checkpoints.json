@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T20:57:17.111Z",
+  "last_updated": "2026-12-22T21:12:24.912Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "ff6af836730b59636ca3fd3fc3714db43645bdcadb93f64ef500bba946b1a59b",
-      "verified_at": "2026-12-22T13:26:02.484Z",
+      "content_hash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
+      "verified_at": "2026-12-22T21:12:22.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T13:26:02.484Z"
+      "last_updated": "2026-12-22T21:12:22.512Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "bbd60f6119622032244be7b4f7240920f3d3f7a611ac67f3eeeac71b0dde0e4a",
-      "verified_at": "2026-12-19T06:31:29.620Z",
+      "content_hash": "7c0e118be4b964368c613e9b798244e293f76e4f56a63170646faaa8d170a7a0",
+      "verified_at": "2026-12-22T21:12:20.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:31:29.620Z"
+      "last_updated": "2026-12-22T21:12:20.275Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
-      "verified_at": "2026-12-21T13:41:55.748Z",
+      "content_hash": "261b8a188a4ae2ffd7dfb42bce01514511fae488b008a6f15753b6635338b76b",
+      "verified_at": "2026-12-22T21:12:24.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:41:55.748Z"
+      "last_updated": "2026-12-22T21:12:24.911Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -17856,14 +17856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-embedding-0-6b",
-      "content_hash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
-      "verified_at": "2026-12-16T23:06:25.361Z",
+      "content_hash": "d62dc1e66f42447f851bf3990af996646aaa573a6a9dc8d3163b943b1fa1d3ba",
+      "verified_at": "2026-12-22T21:12:09.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:06:25.361Z"
+      "last_updated": "2026-12-22T21:12:09.234Z"
     },
     "feder-cr/Jobs_Applier_AI_Agent_AIHawk": {
       "repository": "feder-cr/Jobs_Applier_AI_Agent_AIHawk",

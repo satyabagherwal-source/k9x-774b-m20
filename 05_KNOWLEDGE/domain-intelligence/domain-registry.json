@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T20:57:29.601Z",
-  "total_records": 4643,
+  "last_updated": "2026-12-22T21:12:34.881Z",
+  "total_records": 4645,
   "domains": {
     "A": {
       "total": 57,
@@ -2581,7 +2581,7 @@
       ]
     },
     "H": {
-      "total": 1262,
+      "total": 1264,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3844,7 +3844,9 @@
         "DOM-H-6397D1C0",
         "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear",
         "DOM-H-46D08F25",
-        "DOM-H-7DAF5825"
+        "DOM-H-7DAF5825",
+        "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants"
       ]
     },
     "I": {
@@ -17992,8 +17994,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "a17a26b8d7b252dd9e07e4ed05e0ea924b23d863ed2a1eed9a59284fe7995ce3",
-      "created_at": "2026-12-22T13:26:03.550Z"
+      "content_hash": "a29b4d1a8f29dc6aaf0430a34d7d6b2102792805ebce0b780b45aeee337a1d01",
+      "created_at": "2026-12-22T21:12:23.555Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22541,8 +22543,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "8f2e9d9f4c905f0b6858b0f56f656f7fdf7a3415fff5a072c3c9bfe3c5da7b7b",
-      "created_at": "2026-12-22T13:27:00.296Z"
+      "content_hash": "ecb2e79362bf7d4e7de6c8f3fa605391272958e4734ac69dad4e16fb875a5179",
+      "created_at": "2026-12-22T21:12:34.881Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -25182,8 +25184,8 @@
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "d1ca7064957cd6e716dc0616b2f45f8734b6af29aba2de455ae4057c3173456d",
-      "created_at": "2026-12-21T13:41:56.325Z"
+      "content_hash": "9c5c2969d1900b614594fe15d6acf65754c81c502778fbcd173662f0cc5f403c",
+      "created_at": "2026-12-22T21:12:25.866Z"
     },
     "DOM-D-9A5A6C46": {
       "record_id": "DOM-D-9A5A6C46",
@@ -28887,8 +28889,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-Embedding-0.6B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-research-knowledge-intelligence-qwen-qwen3-embeddin.md",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
-      "content_hash": "d122fb99504c2aec320252e0bc6435661610ee6efb57d3db51e5a0004bfdb5d3",
-      "created_at": "2026-12-16T23:06:25.682Z"
+      "content_hash": "3f4710bed795d586f62043472a85f007717787b8c2c7075c7e3d69caa74fd6b4",
+      "created_at": "2026-12-22T21:12:09.776Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-shardingsphere-core-invariants",
@@ -28923,8 +28925,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-embedding-0.6b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-embedding-0-6b-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-embedding-0.6b-learnings",
-      "content_hash": "72b7581be032d76bc956b9a75b796484757d42a254605778bfd09a76600166ee",
-      "created_at": "2026-12-16T23:06:44.109Z"
+      "content_hash": "9913d8161616ffd4d238565c5c748e07b674b14758dd9a0205b8abd9726d96e9",
+      "created_at": "2026-12-22T21:12:30.112Z"
     },
     "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rqlite-rqlite-core-invariants",
@@ -83989,6 +83991,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T18:49:20.398Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-okteto-okteto-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: okteto/okteto Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-okteto-okteto-technical-construction-intelligence-okteto-okteto-core-invariants.md",
+      "repository": "okteto/okteto",
+      "content_hash": "151824fb8b3b37f36fe3020c4668582bac37da547567ce6909a13ed9dfcd15d2",
+      "created_at": "2026-12-22T21:12:21.337Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: okteto-okteto-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-okteto-okteto-learnings-technical-construction-intelligence-okteto-okteto-learni.md",
+      "repository": "okteto-okteto-learnings",
+      "content_hash": "61e6318ac6a4081134bdb956fb67bd77302da75ff53eeea96f65432fda319faf",
+      "created_at": "2026-12-22T21:12:32.835Z"
     }
   }
 }
