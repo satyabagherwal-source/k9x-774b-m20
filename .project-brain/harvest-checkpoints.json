@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T19:59:50.901Z",
+  "last_updated": "2026-12-22T20:13:09.561Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
-      "verified_at": "2026-12-22T16:55:58.528Z",
+      "content_hash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
+      "verified_at": "2026-12-22T20:13:09.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:55:58.528Z"
+      "last_updated": "2026-12-22T20:13:09.560Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
-      "verified_at": "2026-12-19T07:40:05.473Z",
+      "content_hash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
+      "verified_at": "2026-12-22T20:12:54.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:40:05.473Z"
+      "last_updated": "2026-12-22T20:12:54.088Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -17766,14 +17766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "content_hash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
-      "verified_at": "2026-12-16T22:17:56.984Z",
+      "content_hash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
+      "verified_at": "2026-12-22T20:12:51.113Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:17:56.984Z"
+      "last_updated": "2026-12-22T20:12:51.113Z"
     },
     "kortix-ai/CompanyOS": {
       "repository": "kortix-ai/CompanyOS",

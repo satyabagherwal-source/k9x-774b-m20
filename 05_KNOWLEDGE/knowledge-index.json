@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T20:00:00.851Z",
+  "last_updated": "2026-12-22T20:13:18.443Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39786,
+  "total_items": 39790,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238886,8 +238886,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "e0e8e0b6",
-      "content_hash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
+      "source_version": "645f5e0c",
+      "content_hash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239720,6 +239720,11 @@
           "number": 15471,
           "title": "Give the v2 solver its own helpers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15499,
+          "title": "Withhold rule_mismatch beside a kind_mismatch in the v1 workbench",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239727,7 +239732,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:55:57.916Z",
+      "verified_at": "2026-12-22T20:13:09.120Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239781,10 +239786,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e0e8e0b6",
-      "content_hash": "4b1d3a6792bb249a46b8c8fc98db3c9c867d5f25c6cd217d4857df195b0fad70",
+      "source_version": "645f5e0c",
+      "content_hash": "557548ed4c92316964c6af11ef20fe04e913aaea07deedb2402d1cd729c8fb0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:56:00.400Z"
+      "persisted_at": "2026-12-22T20:13:10.835Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241414,9 +241419,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0a7ad3bbd5073368b6701adc6821004b90bcdb3bdef42d7cfd115b04cc9d057",
+      "content_hash": "9a5dd639970da3e1a0a8ae4aec969bf1c48207da657ef03619f1e6acda5f1508",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T14:44:04.068Z"
+      "persisted_at": "2026-12-22T20:13:18.443Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241990,10 +241995,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e0e8e0b6",
-      "content_hash": "8ed983b2383fcdf257cb3c96cf0651ea780dd2033cb1f37b200495ff75a9e0ab",
+      "source_version": "645f5e0c",
+      "content_hash": "d5397dbb04475c5a4941650d5a1ad03b9ae446c04852e02194cfcb4fc34a9712",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T16:55:59.593Z"
+      "persisted_at": "2026-12-22T20:13:10.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242015,9 +242020,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef5390bcc4bf570631056ad64036b3c4a6807024ea0582ad22cbe084a0bb183d",
+      "content_hash": "e8b08f30411c8e34d48b8799077e14d50d26164230c8f286fc65af59e02eb33f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:44:03.312Z"
+      "persisted_at": "2026-12-22T20:13:17.879Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -248837,8 +248842,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "ce325e7d",
-      "content_hash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
+      "source_version": "e3ad9308",
+      "content_hash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -248946,6 +248951,11 @@
           "number": 14925,
           "title": "Report peak backed bytes for generic.peak_memory_usage in GetProperties.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15498,
+          "title": "Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248953,7 +248963,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:40:05.030Z",
+      "verified_at": "2026-12-22T20:12:53.635Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249007,10 +249017,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "ce325e7d",
-      "content_hash": "4c20a29b2dbc8911ba43f4ced1d5092b982df2bd2a6476235e7715546afdbd43",
+      "source_version": "e3ad9308",
+      "content_hash": "2c4f40fff4493318fdcfa884c48b19ba15464c89cc04e5cc7bc62eb8fc42321a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:40:06.827Z"
+      "persisted_at": "2026-12-22T20:12:55.212Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -249162,9 +249172,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cb48f83a621ea8e7f31e70a8e105ef05ccbefdf860d896cb7abd149cb3dbee9",
+      "content_hash": "911f629eec078f1ecad858492fc6ddf980edd9722bf72b6da596cf0a2ca296a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:40:18.137Z"
+      "persisted_at": "2026-12-22T20:13:15.060Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -277099,7 +277109,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
+      "content_hash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "promoted_rules": [],
@@ -277108,7 +277118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T22:17:56.524Z",
+      "verified_at": "2026-12-22T20:12:50.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277125,9 +277135,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "a55d5a9e92ae0644f82306348281f322055e71c9c5995cf6d79302375348cfaf",
+      "content_hash": "3a5d2e127b90dc2be63b55ff836c84535523d912fc209dde3ab42b2eff35c05a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T22:17:57.452Z"
+      "persisted_at": "2026-12-22T20:12:51.492Z"
     },
     "learn-github-meilisearch-meilisearch": {
       "learning_id": "learn-github-meilisearch-meilisearch",
@@ -277261,9 +277271,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a94be0532688d3429666c5e6c7deff73453a128dcaaed4d98e2f5b02bbb4357d",
+      "content_hash": "62fea4e16c541edc6a306f707dd912f6b418555284d7d52cfc626d42e811e6ff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T22:18:09.021Z"
+      "persisted_at": "2026-12-22T20:13:15.758Z"
     },
     "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures": {
       "item_id": "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures",
@@ -347307,10 +347317,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "c50cc421",
-      "content_hash": "bc397f25c3a2c2ad6517041c9d5cb7bc57cbca8be5375efff03c2ea0b59c2d2d",
+      "source_version": "e3ad9308",
+      "content_hash": "fd9f4c1ff36eabb0009e6c951af678e16744fb3200029edd18ee947870237305",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:50:43.529Z"
+      "persisted_at": "2026-12-22T20:12:54.892Z"
     },
     "agent_contract-agent-contract-google-tcmalloc-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-google-tcmalloc-autonomous-specialist-persona",
@@ -347370,9 +347380,9 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "f584e4be9970ab4fbb20af34c52cd24a7648112ec9640844b52705c772d07de2",
+      "content_hash": "a931a9daac57749706e7064ef2c7e027fffdc5c636354d6237af1d62002cbc7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:50:53.099Z"
+      "persisted_at": "2026-12-22T20:13:14.758Z"
     },
     "agent_contract-agent-contract-google-tcmalloc-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-google-tcmalloc-learnings-autonomous-specialist-persona",
@@ -373745,10 +373755,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "e0e8e0b6",
-      "content_hash": "2a88008691b69f9935b8c488a3c47da6910644ee92e13c455b576dcf7d7841ee",
+      "source_version": "645f5e0c",
+      "content_hash": "273fd807c0ecd93540bc31478565a2fda3c66d5712816e94b16928376db3439a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T16:56:00.029Z"
+      "persisted_at": "2026-12-22T20:13:10.567Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -543918,9 +543928,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c17868661a63c4d365f3b0023e5a9f45022d97193e14732f3f6dd82af200170",
+      "content_hash": "a8796d9207d5682c80378e7237a6baa0b746afc521ee5b5840389f618afc4dce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T14:44:03.720Z"
+      "persisted_at": "2026-12-22T20:13:18.183Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -559400,6 +559410,58 @@
       "content_hash": "8bb1dcde55e3cea74f9fdefb2246a3ea927a59d24fc5140c77734acbe19789d4",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T19:59:59.949Z"
+    },
+    "rule-15498": {
+      "learning_id": "rule-15498",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15498,
+      "title": "Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "e3ad9308",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T20:12:53.635Z"
+    },
+    "candidate_directive-enable-1-rollout-for-tcmalloc_sonic_cfl_hugepage_occupancy_prioritization": {
+      "item_id": "candidate_directive-enable-1-rollout-for-tcmalloc_sonic_cfl_hugepage_occupancy_prioritization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5F76-enable-1-rollout-for-tcmalloc_sonic_cfl_hugepage_occupancy_prioritization.md",
+      "title": "Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "282b52fc7ca21c7d268f677f53960d54fe87ff98bbd3069035270325cb09cd06",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T20:13:14.419Z"
+    },
+    "rule-15499": {
+      "learning_id": "rule-15499",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15499,
+      "title": "Withhold rule_mismatch beside a kind_mismatch in the v1 workbench",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "645f5e0c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T20:13:09.120Z"
+    },
+    "candidate_directive-withhold-rule_mismatch-beside-a-kind_mismatch-in-the-v1-workbench": {
+      "item_id": "candidate_directive-withhold-rule_mismatch-beside-a-kind_mismatch-in-the-v1-workbench",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5HLT-withhold-rule_mismatch-beside-a-kind_mismatch-in-the-v1-workbench.md",
+      "title": "Withhold rule_mismatch beside a kind_mismatch in the v1 workbench",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e251d312c306bfc1c0076dd0c450c3d31a0279f9af15373cc88825ec3ece672b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T20:13:17.538Z"
     }
   },
   "ai-builder-brain": {

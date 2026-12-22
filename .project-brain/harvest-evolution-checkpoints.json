@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T20:00:01.207Z",
+  "last_updated": "2026-12-22T20:13:18.702Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -153,7 +153,7 @@
       "staged_for_review": 1
     },
     "google-tcmalloc-learnings.md": {
-      "processed_at": "2026-12-19T07:40:16.535Z",
+      "processed_at": "2026-12-22T20:13:13.906Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -508,7 +508,7 @@
       "staged_for_review": 0
     },
     "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md": {
-      "processed_at": "2026-12-16T22:18:08.477Z",
+      "processed_at": "2026-12-22T20:13:15.347Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-22T14:44:01.057Z",
+      "processed_at": "2026-12-22T20:13:16.108Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5223,7 +5223,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13005,
+  "total_dossiers_evaluated": 13008,
   "total_canonical_promoted": 1158,
-  "total_staged_for_review": 9640
+  "total_staged_for_review": 9642
 }

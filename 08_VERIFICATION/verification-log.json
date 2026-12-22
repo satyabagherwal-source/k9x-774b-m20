@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-4WKH",
-    "timestamp": "2026-12-20T06:09:41.345Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-L00R",
-    "timestamp": "2026-12-20T06:22:12.315Z",
-    "repository": "black-forest-labs/flux-3-image-klein-comfy",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-    "contentHash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-L1JZ",
-    "timestamp": "2026-12-20T06:22:14.303Z",
-    "repository": "transact-rs/sqlx",
-    "learningId": "learn-github-transact-rs-sqlx",
-    "contentHash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-LBAI",
     "timestamp": "2026-12-20T06:22:26.922Z",
     "repository": "apple/foundationdb",
@@ -7490,6 +7445,51 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "783e61c6d7c28cf607b3c60e061ab360d029e68e078abf82de36497affa8fc8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-4X7E",
+    "timestamp": "2026-12-22T20:12:51.098Z",
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+    "contentHash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-4ZI1",
+    "timestamp": "2026-12-22T20:12:54.073Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-5BFT",
+    "timestamp": "2026-12-22T20:13:09.545Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

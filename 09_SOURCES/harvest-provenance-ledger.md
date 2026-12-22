@@ -21126,3 +21126,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-22T19:59:36.841Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `b6c4bcdb` | Multi-dimensional audit evidence | 2026-12-22T19:59:40.811Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `a04c912a` | Multi-dimensional audit evidence | 2026-12-22T19:59:50.888Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-22T20:12:51.104Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `e3ad9308` | Multi-dimensional audit evidence | 2026-12-22T20:12:54.079Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `645f5e0c` | Multi-dimensional audit evidence | 2026-12-22T20:13:09.551Z |

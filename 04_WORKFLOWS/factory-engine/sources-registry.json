@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T19:59:55.282Z",
-    "lastVerified": "2026-12-22T19:59:55.283Z",
+    "lastChecked": "2026-12-22T20:13:13.638Z",
+    "lastVerified": "2026-12-22T20:13:13.638Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -331,22 +331,21 @@
     "lastVerified": "2026-12-22T00:56:21.823Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T19:08:13.439Z",
-    "lastVerified": "2026-12-22T19:08:13.439Z",
+    "lastChecked": "2026-12-22T20:13:07.726Z",
+    "lastVerified": "2026-12-22T20:13:07.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
+    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e0e8e0b6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1739,9 +1738,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-22T11:36:07.098Z",
+    "lastChecked": "2026-12-22T20:12:57.516Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-22T11:36:07.098Z"
+    "lastVerified": "2026-12-22T20:12:57.516Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3283,9 +3282,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-21T15:40:39.881Z",
+    "lastChecked": "2026-12-22T20:12:55.044Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-21T15:40:39.881Z"
+    "lastVerified": "2026-12-22T20:12:55.044Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -5144,9 +5143,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-21T12:29:13.634Z",
+    "lastChecked": "2026-12-22T20:12:59.794Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-21T12:29:13.634Z"
+    "lastVerified": "2026-12-22T20:12:59.794Z"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -8762,22 +8761,21 @@
     "lastVerified": "2026-12-21T06:42:22.578Z"
   },
   "google-tcmalloc": {
-    "name": "tcmalloc",
+    "name": "google/tcmalloc",
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-21T02:26:41.247Z",
-    "lastVerified": "2026-12-21T02:26:41.247Z",
+    "lastChecked": "2026-12-22T20:12:52.219Z",
+    "lastVerified": "2026-12-22T20:12:52.219Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
+    "contentHash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ce325e7d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-liquidai-lfm2.5-24b-a2b": {
     "name": "LiquidAI/LFM2.5-24B-A2B",
@@ -11877,9 +11875,9 @@
   "mikeroyal-apple-silicon-guide": {
     "name": "Apple-Silicon-Guide",
     "officialUrl": "https://github.com/mikeroyal/Apple-Silicon-Guide",
-    "lastChecked": "2026-12-19T06:31:20.840Z",
+    "lastChecked": "2026-12-22T20:12:52.472Z",
     "revisionIdentifier": "7e58c7d7",
-    "lastVerified": "2026-12-19T06:31:20.840Z"
+    "lastVerified": "2026-12-22T20:12:52.472Z"
   },
   "tanstack-query": {
     "name": "TanStack/query",
@@ -14117,12 +14115,12 @@
     "officialUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T22:17:55.778Z",
-    "lastVerified": "2026-12-16T22:17:55.778Z",
+    "lastChecked": "2026-12-22T20:12:50.086Z",
+    "lastVerified": "2026-12-22T20:12:50.086Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
+    "contentHash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

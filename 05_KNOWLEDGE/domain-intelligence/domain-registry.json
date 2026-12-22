@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T20:00:00.453Z",
+  "last_updated": "2026-12-22T20:13:17.879Z",
   "total_records": 4643,
   "domains": {
     "A": {
@@ -18406,8 +18406,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8ed983b2383fcdf257cb3c96cf0651ea780dd2033cb1f37b200495ff75a9e0ab",
-      "created_at": "2026-12-22T16:55:59.593Z"
+      "content_hash": "d5397dbb04475c5a4941650d5a1ad03b9ae446c04852e02194cfcb4fc34a9712",
+      "created_at": "2026-12-22T20:13:10.261Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18466,8 +18466,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "ef5390bcc4bf570631056ad64036b3c4a6807024ea0582ad22cbe084a0bb183d",
-      "created_at": "2026-12-22T14:44:03.312Z"
+      "content_hash": "e8b08f30411c8e34d48b8799077e14d50d26164230c8f286fc65af59e02eb33f",
+      "created_at": "2026-12-22T20:13:17.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -26360,8 +26360,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "content_hash": "a55d5a9e92ae0644f82306348281f322055e71c9c5995cf6d79302375348cfaf",
-      "created_at": "2026-12-16T22:17:57.452Z"
+      "content_hash": "3a5d2e127b90dc2be63b55ff836c84535523d912fc209dde3ab42b2eff35c05a",
+      "created_at": "2026-12-22T20:12:51.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin",
@@ -26369,8 +26369,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
-      "content_hash": "a94be0532688d3429666c5e6c7deff73453a128dcaaed4d98e2f5b02bbb4357d",
-      "created_at": "2026-12-16T22:18:09.021Z"
+      "content_hash": "62fea4e16c541edc6a306f707dd912f6b418555284d7d52cfc626d42e811e6ff",
+      "created_at": "2026-12-22T20:13:15.758Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants",
@@ -42054,8 +42054,8 @@
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "repository": "google/tcmalloc",
-      "content_hash": "bc397f25c3a2c2ad6517041c9d5cb7bc57cbca8be5375efff03c2ea0b59c2d2d",
-      "created_at": "2026-12-06T01:50:43.529Z"
+      "content_hash": "fd9f4c1ff36eabb0009e6c951af678e16744fb3200029edd18ee947870237305",
+      "created_at": "2026-12-22T20:12:54.892Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants",
@@ -42072,8 +42072,8 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-learnings-architecture-intelligence-google-tcmalloc-learnings-co.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "f584e4be9970ab4fbb20af34c52cd24a7648112ec9640844b52705c772d07de2",
-      "created_at": "2026-12-06T01:50:53.099Z"
+      "content_hash": "a931a9daac57749706e7064ef2c7e027fffdc5c636354d6237af1d62002cbc7a",
+      "created_at": "2026-12-22T20:13:14.758Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants",

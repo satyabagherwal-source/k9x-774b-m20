@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e0e8e0b6",
+    "sourceVersion": "645f5e0c",
     "license": "Apache-2.0",
-    "contentHash": "bf03c593f9dcd80f861cd6abdb068406f9d319fdfaeda8e29950b02d90e7d386",
-    "lastHarvestedAt": "2026-12-22T16:55:58.513Z",
+    "contentHash": "ff60eb38c76c652f6e6e1be3e46fde91f8712b6b82238f1d44275a337877e6d6",
+    "lastHarvestedAt": "2026-12-22T20:13:09.551Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "ce325e7d",
+    "sourceVersion": "e3ad9308",
     "license": "Apache-2.0",
-    "contentHash": "2f7b8e408a27fddee41ea82303109753fd0d41c60b129fbb7af2db402461ea23",
-    "lastHarvestedAt": "2026-12-19T07:40:05.463Z",
+    "contentHash": "0dd5ea163c71807cae47228fecfa71bc8e1359c057db66c2723dcce53649e152",
+    "lastHarvestedAt": "2026-12-22T20:12:54.079Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -11805,8 +11805,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
     "license": "Open-Source",
-    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
-    "lastHarvestedAt": "2026-12-16T22:17:56.964Z",
+    "contentHash": "b85102f6186ce9d7e15503ef41e1d42c25df313608fa04c1e986868479a21cbe",
+    "lastHarvestedAt": "2026-12-22T20:12:51.104Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf"
   },
   "kortix-ai-companyos": {

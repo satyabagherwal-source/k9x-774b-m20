@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `e0e8e0b6`  
+> **Source Version**: `645f5e0c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T16:55:56.091Z  
+> **Timestamp**: 2026-12-22T20:13:07.731Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T16:55:56.084Z  
+> **Harvest Timestamp**: 2026-12-22T20:13:07.726Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -572,591 +572,673 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0e8e0b6` (2026-12-22)
-**Commit Message**: Give the v2 solver its own helpers
+### Incident Patch 1: `645f5e0c` (2026-12-22)
+**Commit Message**: Withhold rule_mismatch beside a kind_mismatch in the v1 workbench
 
-v2 ran the reference solver's matrix, milestone, terminal, Nucleoid,
-pipeline-log and run-log helpers by import. It now holds copies of them
-in src/lib/. The copies differ from their sources in Prettier 3
-formatting and in one expression: the Nucleoid helper finds the
-executable from import.meta.dirname, since v2 is an ES module package
-without __dirname. v2's own files changed in their import paths only.
+In a training pair where an object gets kind_mismatch, no object gets
+rule_mismatch any more. Another object may disagree only because of
+that wrong kind, and the pair's findings are computed anew when the
+rules run with the kind corrected. rule_mismatch is reported only for a
+pair in which kinds were tried and none explains a tried object.
+state_mismatch and kind_mismatch are as they were.
 
-tsconfig.arc.json no longer extends the reference solver's settings. It
-spells out the same relaxed options for the four helpers that are not
-strict-clean, and tsconfig.json leaves those four to it. package.json
-declares what the copies import: string-width, wrap-ansi and the types
-of wrap-ansi, in versions the lockfile already held.
+The kinds that the rules compare kind with are now tried before the
+training objects' kinds; unknown and default still come last. The bound
+of 8 kinds therefore no longer cuts off a kind the rules act on when
+many objects have kinds of their own. expected and actual.kinds list
+the kinds in the order tried.
 
-With this, no file of ref, v1, v2 or v3 names a path inside another
-solver, apart from prose links in the READMEs. The solvers still share
-the puzzles, the instruction datasets with their loader, the grammar and
-the Nucleoid executable, and the dataset catalog still uses the
-reference solver's terminal and PDF writers.
+For the model only findings in tool answers change. The solver's
+instructions and the tool descriptions are as they were.
 
-Nothing behaves differently. Against a scripted stand-in for the model,
-the 30 puzzle datasets 
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gi7XbVxyC9evxTKaY
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +23/-23)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +8/-5)
 ```diff
-@@ -30,8 +30,9 @@ repair.
-   substitute a different puzzle, version or history entry.
- - Record the log's size and modification time, and the Git state of what
-   produced it (`git status --short` and `git log -1` for the selected solver,
--  its configuration, the shared helpers, the puzzle's dataset and the Nucleoid
--  runtime), so the report can say whether the code or data has changed since.
-+  its configuration, the shared dataset loader, the puzzle's dataset and the
-+  Nucleoid runtime), so the report can say whether the code or data has
-+  changed since.
- 
- ## Boundaries
- 
-@@ -87,9 +88,9 @@ repair.
- ## Log map
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
--last `stage` from the solver's run log before interpreting a result:
--`arc/v1/src/reporting/run-log.ts` in v1, `arc/v3/src/lib/run-log.ts` in v3,
--`arc/ref/src/lib/run-log.ts` in `ref` and v2.
-+last `stage` from the solver's own run log before interpreting a result:
-+`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`,
-+`arc/v2/` and `arc/v3/`.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
- Neither is a scored result. `completed` is not necessarily correct or even
-@@ -99,29 +100,28 @@ because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--`ref` and `v2` use `arc/ref/src/lib/pipeline-log.ts`, and `v3` its own copy
--in `arc/v3/src/lib/`. Inspect `train`
--for rules, canvas and `dataset` in training order. Check `current_attempt` if
--present, rejected `attempts` (including the final failure), and `executed`
--events for successes. Match phase, pair, attempt and instance names. Compare
--copy states, validations, exceptions and the retained `synthesized` pairs
--with the selected solver's `src/augmentation.ts`. The retained pairs also
--join `train.dataset` after synthesis. Look for `plugin_failed` in v2 for
--the exception before RPC translation.
-+`ref`, `v2` and `v3` each use the `src/lib/pipeline-log.ts` of their own
-+directory. Inspect `train` for rules, canvas and `dataset` in training order.
-+Check `current_attempt` if present, rejected `attempts` (including the final
-+failure), and `executed` events for successes. Match phase, pair, attempt and
-+instance names. Compare copy states, validations, exceptions and the retained
-+`synthesized` pairs with the selected solver's `src/augmentation.ts`. The
-+retained pairs also join `train.dataset` after synthesis. Look for
-+`plugin_failed` in v2 for the exception before RPC translation.
- 
- v3 runs its own copy of v2's pipeline: `arc/v3/src/flow.ts` with its
- `src/augmentation.ts` and `src/nucleoid.ts`. Read its log as a v2 log
--without `plugin_failed`. It
--asks each model step in an OpenCode session of its own, with the skill that
--`arc/v3/src/skills.ts` maps the step's operation to. A session that ends
--without a text answer, as after a tool call, shows as `invalid_json` for its
--operation.
-+without `plugin_failed`. It asks each model step in an OpenCode session of
-+its own, with the skill that `arc/v3/src/skills.ts` maps the step's
-+operation to. A session that ends without a text answer, as after a tool
-+call, shows as `invalid_json` for its operation.
- 
- Replay each input's objects together as in `arc/ref/src/object.ts` or the
--`src/nucleoid.ts` of v2 or v3. Check `test_input_matrix`, `test_instances` and
--`result_matrix` at the top level or per entry of `tests`. Recompute composition
--and scoring with `arc/ref/src/lib/Matrix.ts`. Top-level `difference` is the
--total across scored inputs when all are labelled. Omit agent-only checks.
-+`src/nucleoid.ts` of v2 or v3. Check `test_input_matrix`, `test_instances`
-+and `result_matrix` at the top level or per entry of `tests`. Recompute
-+composition and scoring with the solver's own `src/lib/Matrix.ts`. Top-level
-+`difference` is the total across scored inputs when all are labelled. Omit
-+agent-only checks.
- 
- ### Workbench
+@@ -225,11 +225,14 @@ Run every check that applies and record each result:
+   the strongest evidence of a root cause that needs no test answer. Re-run the
+   logged class, declarations and implementations offline, one program per
+   pair, to confirm the states. For each disagreeing object, `execute` also
+-  answers with `kind_mismatch`, whose `expected` lists the other kinds under
+-  which the rules give the state its cells measure, or with `rule_mismatch`,
+-  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
+-  or a wrong rule or object. Confirm either with the program the workbench
+-  ran: the canvas lines, the class, the pair's implementations,
++  tries the other kinds, the rules' before the objects'. It answers with
++  `kind_mismatch`, whose `expected` lists the kinds under which the rules give
++  the state its cells measure: a wrong label. Where none does, and no object
++  of the pair has `kind_mismatch`, it answers with `rule_mismatch`, whose
++  `actual.kinds` lists the kinds it tried: a wrong rule or object. Beside a
++  `kind_mismatch`, an object without a finding may disagree only because of
++  that label. Confirm either with the program the workbench ran: the canvas
++  lines, the class, the pair's implementations,
+   `<instance_name>.kind = "<kind>"`, the declarations and `Object[:]`. A pair
+   whose states differ in that order without the relabel gets neither, and so
+   does an object without a `kind`. "Kinds" in `arc/v1/README.md` has the
+```
+
+**File**: `arc/README.md` (modified, +2/-1)
+```diff
+@@ -3473,7 +3473,8 @@ milestones in `src/reporting/terminal/milestones.ts`. Checking the result
+ of `execute` can take further Nucleoid runs: for a training object whose
+ output state disagrees with its cells, `src/workbench/findings.ts` runs the
+ pair again with the object under [other kinds](v1/README.md#kinds), and the
+-answer lists the kinds that explain the object, or says that none does. See the
++answer lists the kinds that explain the object or, when no kind explains any
++object of the pair, says that none does. See the
+ [v1 workbench](v1/README.md#the-workbench) and
+ [v2 plugin flow](v2/README.md#control-flow) for the individual steps.
  
 ```
 
-**File**: `arc/README.md` (modified, +14/-3)
+**File**: `arc/v1/README.md` (modified, +28/-18)
 ```diff
-@@ -75,6 +75,17 @@ overrides the repository's `target/debug/nucleoid` executable.
- without solving a puzzle. `bun --no-env-file run dataset:pdf` rebuilds the
- catalog without calling a model.
+@@ -216,22 +216,27 @@ was given another kind. `state_mismatch` then says that the object's output
+ state is wrong, but not whether its label or the rule is. So when `execute`
+ has run the rules over a training pair, the workbench runs the pair again for
+ each object whose output state disagrees, with that object under each other
+-kind, and adds one finding for the object to the pair's checks:
++kind, and adds at most one finding for the object to the pair's checks:
  
-+Each solver holds all the code it runs. No file in `ref/`, `v1/`, `v2/` or
-+`v3/` imports from another solver's directory, and no TypeScript, lint or
-+format setting or package script of one names a path in another. v1's
-+`src/reporting/run-log.ts`, the helpers in `v2/src/lib/` and `v3/src/lib/`,
-+and v3's pipeline began as copies, so a change to one solver does not reach
-+the others. What the solvers share lies outside their directories: `data/`,
-+`dataset/` with its loader `dataset/dataset.ts`, `arc.ebnf`, `.env` and the
-+Nucleoid executable. The catalog `dataset/catalog.ts` is not a solver: it
-+uses the reference solver's terminal and PDF writers and runs through
-+`ref`'s `dataset:pdf` script.
+-| Code            | When                                        | `expected`                | `actual`                                         |
+-| --------------- | ------------------------------------------- | ------------------------- | ------------------------------------------------ |
+-| `kind_mismatch` | At least one other kind explains the object | The kinds that explain it | The kind the object has                          |
+-| `rule_mismatch` | Kinds were tried, and none explains it      | none                      | `{"kinds": […]}`: the kinds tried, its own first |
++| Code            | When                                                                    | `expected`                | `actual`                                         |
++| --------------- | ----------------------------------------------------------------------- | ------------------------- | ------------------------------------------------ |
++| `kind_mismatch` | At least one other kind explains the object                             | The kinds that explain it | The kind the object has                          |
++| `rule_mismatch` | Kinds were tried, none explains it, and the pair has no `kind_mismatch` | none                      | `{"kinds": […]}`: the kinds tried, its own first |
+ 
+ `kind_mismatch` points at the object's `kind`, with the `path` `train`, the
+ pair, `instances`, the object's index, `input_value`, `kind`. `rule_mismatch`
+-points at its `output_value`.
+-
+-- **The kinds tried** are, besides the object's own, every kind that a
+-  training object has in its input state, every kind that the rules compare
+-  `kind` with (`is`, `is not`, `==` or `!=`, then one word), `unknown` and
+-  `default`. Only plain words are tried, and each is written into the program
+-  as a quoted string.
++points at its `output_value`. Both list the kinds in the order tried.
 +
- ### Reference solver
- 
- The following terminal and pipeline notes describe the reference solver.
-@@ -3416,7 +3427,7 @@ config:
- ---
- flowchart TD
-     CLI(["ARC workspace · arc/package.json"])
--    CLI -->|puzzle ID| Log["ref/src/lib/run-log.ts<br/>v1: v1/src/reporting/run-log.ts<br/>v3: v3/src/lib/run-log.ts<br/>Archive the previous log and<br/>checkpoint progress at each step"]
-+    CLI -->|puzzle ID| Log["The solver's own run-log.ts<br/>ref/src/lib · v1/src/reporting<br/>v2/src/lib · v3/src/lib<br/>Archive the previous log and<br/>checkpoint progress at each step"]
-     Log -->|v1| V1["v1/arc.ts → v1/src/flow.ts<br/>Open an agent workbench"]
-     Log -->|v3| V3["v3/arc.ts → v3/src/app.ts<br/>Run v3/src/flow.ts in this process"]
-     Log -->|start or ref| Ref["ref/arc.ts → ref/src/flow.ts<br/>Call OpenRouter directly"]
-@@ -3451,8 +3462,8 @@ flowchart TD
-     class Error failed
- ```
- 
--`ref/src/flow.ts` and `v2/src/flow.ts` use `ref/src/lib/milestone.ts`
--for the terminal display and `ref/src/lib/pipeline-log.ts` for
-+`ref/src/flow.ts` and `v2/src/flow.ts` each use the `milestone.ts` of
-+their own `src/lib/` for the terminal display and its `pipeline-log.ts` for
- [run checkpoints](#run-logs-and-retries). They share two training retries
- across pairs and allow two retries of a failed rules execution per test input.
- In v1, `src/flow.ts` forwards conductor and
++While an object of a pair has `kind_mismatch`, no object of that pair gets
++`rule_mismatch`: another object may disagree only because of that wrong kind.
++The rules run again once the kind is corrected, and the pair's findings are
++then computed anew.
++
++- **The kinds tried** are, besides the object's own and in this order, every
++  kind that the rules compare `kind` with (`is`, `is not`, `==` or `!=`, then
++  one word), every kind that a training object has in its input state,
++  `unknown` and `default`. Only plain words are tried, and each is written
++  into the program as a quoted string.
+ - **A relabelled run** states the canvas, the class, every implementation of
+   the pair, `<instance_name>.kind = "<kind>"`, the rules and `Object[:]`. The
+   kind is assigned before the rules are stated, so the rules meet the object
+@@ -245,7 +250,9 @@ points at its `output_value`.
+   tried and never refuses the call. An object gets neither finding when its
+   input state holds no `kind` as a string, or when no kind could be tried.
+ - **The bound** is the first 8 disagreeing objects of a pair and 8 kinds for
+-  each: at most 65 runs after the pair's own.
++  each: at most 65 runs after the pair's own. The rules' kinds come first, so
++  one of them is left out only when the rules name more than 8 kinds besides
++  the object's own.
+ - **The findings belong to the pair's execution.** They stay with the pair's
+   other checks, in `execute`, `status` and a refused `submit`, until the pair
+   is executed again, its objects are replaced or the world model changes. New
+@@ -551,11 +558,14 @@ The batch runner and dataset PDF belong to the workspace, not to v1.
+   compares: place, size and count. A kind whose rules change only a color, or
+   anything else the cells are not measured for, is not told apart: such a
+   wrong label opens no check, and several kinds can explain one object. A
+-  relabel changes one object, so an object that disagrees only because
+-  another object of its pair has the wrong kind gets `rule_mismatch`, beside
+-  that object's `kind_mismatch`. A rule that reads `kind@first` does not see
+-  a relabel. A kind that the rules name only inside an expression, such as a
+-  list, is tried only when a training object has it.
++  relabel changes one object, so no kind explains an object that disagrees
++  only because another object of its pair has the wrong kind. Its
++  `rule_mismatch` is withheld while the other object has `kind_mismatch`, but
++  not when the other object agrees with its own cells and is therefore never
++  relabelled. Two objects whose wrong kinds explain them only together both
++  get `rule_mismatch`. 
 ```
 
-**File**: `arc/bun.lock` (modified, +3/-0)
+**File**: `arc/v1/src/workbench/findings.ts` (modified, +5/-4)
 ```diff
-@@ -59,12 +59,15 @@
-         "@opencode/plugin": "2.4.5",
-         "@opencode/sdk": "2.4.5",
-         "eventsource-parser": "^3.0.0",
-+        "string-width": "^4.2.3",
-         "tsx": "^4.20.0",
-+        "wrap-ansi": "^7.0.0",
-         "zod": "^4",
-       },
-       "devDependencies": {
-         "@eslint/js": "^9",
-         "@types/node": "^22",
-+        "@types/wrap-ansi": "^3.0.0",
-         "eslint": "^9",
-         "eslint-config-prettier": "^10.2.0",
-         "prettier": "^3",
+@@ -260,7 +260,8 @@ export async function relabelling(
+   const candidates: string[] = [
+     ...new Set([...kinds, "unknown", "default"]),
+   ].filter((kind: string) => word.test(kind));
+-  const findings: Finding[] = [];
++  const mislabelled: Finding[] = [];
++  const unexplained: Finding[] = [];
+   for (const { instance, index, kind: own } of disagreeing) {
+     const tried: string[] = [];
+     const explaining: string[] = [];
+@@ -285,21 +286,21 @@ export async function relabelling(
+       }
+     }
+     if (explaining.length > 0) {
+-      findings.push({
++      mislabelled.push({
+         code: "kind_mismatch",
+         path: [...path, "instances", index, "input_value", "kind"],
+         expected: explaining,
+         actual: own,
+       });
+     } else if (tried.length > 0) {
+-      findings.push({
++      unexplained.push({
+         code: "rule_mismatch",
+         path: [...path, "instances", index, "output_value"],
+         actual: { kinds: [own, ...tried] },
+       });
+     }
+   }
+-  return findings;
++  return mislabelled.length > 0 ? mislabelled : unexplained;
+ }
+ 
+ export function unseen(
 ```
 
-**File**: `arc/v2/README.md` (modified, +14/-9)
+**File**: `arc/v1/src/workbench/tools/modeling.ts` (modified, +1/-1)
 ```diff
-@@ -17,8 +17,12 @@ Set-Location .\arc
- bun --no-env-file install --frozen-lockfile
- ```
- 
--Paths below are relative to `arc/v2/`. The solver uses the matrix, milestone,
--terminal and Nucleoid helpers in `../ref/src/lib/`. `NUCLEOID_EXECUTABLE`
-+Paths below are relative to `arc/v2/`. v2 holds all the code it runs and
-+imports none from another solver: its matrix, milestone, terminal, Nucleoid
-+and run-log helpers are in `src/lib/`. They began as copies of the reference
-+solver's helpers, so a change to another solver no longer reaches v2. The
-+workspace still shares the puzzles, the instruction datasets with their
-+loader, the grammar and the Nucleoid executable. `NUCLEOID_EXECUTABLE`
- overrides the default `../../target/debug/nucleoid` executable.
- 
- Set `OPENROUTER_API_KEY` in the process environment or in the optional,
-@@ -113,9 +117,9 @@ in order with zero transparent. `FIT` crops the merged grid; `EXACT` retains
- its canvas. Placements exceeding 1,000 rows or columns are refused before
- padding.
- 
--`src/flow.ts` calls the milestones in `../ref/src/lib/milestone.ts` as
--results arrive, including grouped grids, implementations, states, usage,
--retries and comparisons.
-+`src/flow.ts` calls the milestones in `src/lib/milestone.ts` as results
-+arrive, including grouped grids, implementations, states, usage, retries and
-+comparisons.
- `src/usage.ts` observes the SDK's response stream without a second request.
- `opencode.json` pins OpenRouter's `qwen/qwen4-35b-a3b` to `coreweave/bf16` with
- the same sampling and JSON output settings as `ref`. The host uses a temporary
-@@ -134,7 +138,8 @@ annotated pairs. This is not a held-out benchmark.
- 
- ## Offline development
- 
--In `arc/v2/`, `bun --no-env-file run typecheck` checks the shared helpers and
--dataset loader under the reference solver's TypeScript settings, then v2
--under strict settings. `bun --no-env-file run lint` checks ESLint and
--Prettier. Neither command starts OpenCode or calls a model.
-+In `arc/v2/`, `bun --no-env-file run typecheck` checks the matrix, terminal,
-+milestone and Nucleoid helpers in `src/lib/` and the shared dataset loader
-+under the relaxed settings of `tsconfig.arc.json`, then the rest of v2 under
-+strict settings. `bun --no-env-file run lint` checks ESLint and Prettier.
-+Neither command starts OpenCode or calls a model.
-```
-
-**File**: `arc/v2/arc.ts` (modified, +2/-2)
-```diff
-@@ -3,8 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
- import { tmpdir } from "node:os";
- import { join } from "node:path";
- import { parseArgs } from "node:util";
--import * as milestone from "../ref/src/lib/milestone.ts";
--import { PipelineLog } from "../ref/src/lib/pipeline-log.ts";
-+import * as milestone from "./src/lib/milestone.ts";
-+import { PipelineLog } from "./src/lib/pipeline-log.ts";
- import { messageOf } from "./src/types.ts";
- 
- let log: PipelineLog | undefined;
-```
-
-**File**: `arc/v2/package.json` (modified, +3/-0)
-```diff
-@@ -17,12 +17,15 @@
-     "@opencode/plugin": "2.4.5",
-     "@opencode/sdk": "2.4.5",
-     "eventsource-parser": "^3.0.0",
-+    "string-width": "^4.2.3",
-     "tsx": "^4.20.0",
-+    "wrap-ansi": "^7.0.0",
-     "zod": "^4"
-   },
-   "devDependencies": {
-     "@eslint/js": "^9",
-     "@types/node": "^22",
-+    "@types/wrap-ansi": "^3.0.0",
-     "eslint": "^9",
-     "eslint-config-prettier": "^10.2.0",
-     "prettier": "^3",
-```
-
-**File**: `arc/v2/src/app.ts` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- import { join } from "node:path";
- import { OpenCode } from "@opencode/sdk";
- import * as z from "zod";
--import { PipelineLog } from "../../ref/src/lib/pipeline-log.ts";
-+import { PipelineLog } from "./lib/pipeline-log.ts";
- import config from "../opencode.json" with { type: "json" };
- import { compare, preview, usage, type Trace } from "./flow.ts";
- import { arc, arcPlugin, model } from "./plugin.ts";
-```
-
-**File**: `arc/v2/src/augmentation.ts` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--import * as Matrix from "../../ref/src/lib/Matrix.ts";
-+import * as Matrix from "./lib/Matrix.ts";
- import type { Draft, Grid, Instance, Pair, Rules } from "./types.ts";
- 
- export function copies(pair: Pair): Draft[] {
+@@ -385,7 +385,7 @@ export class ModelingTools extends Toolset {
+     const instances: readonly TrainingInstance[] = slot.instances ?? [];
+     slot.relabelling = await relabelling(
+       instances,
+-      [...progress.kinds(), ...comparedKinds(model.declarations)],
++      [...comparedKinds(model.declarations), ...progress.kinds()],
+       pathOf(slot),
+       (label?: Label) =>
+         relabelled(world, canvasOf(slot.input_matrix), model, instances, label),
 ```
 
 ---
 
-### Incident Patch 2: `4625f8cc` (2026-12-22)
-**Commit Message**: Give the v3 solver its own pipeline and helpers
+### Incident Patch 2: `a411a8f2` (2026-12-22)
+**Commit Message**: Tell a wrong kind from a wrong rule in the v1 workbench
 
-v3 ran v2's pipeline and the reference solver's helpers by import. It now
-holds copies of both: flow, queries, types, usage, augmentation and the
-Nucleoid runner in src/, and the matrix, milestone, terminal, Nucleoid,
-pipeline-log and run-log helpers in src/lib/. The copies differ from their
-sources in import paths, in Prettier 3 formatting, and in one expression:
-the Nucleoid helper finds the executable from import.meta.dirname, since
-v3 is an ES module package without __dirname.
+When execute leaves a training object's output state in disagreement
+with its output cells, the workbench now runs the pair again with that
+object under each other kind, assigned before the rules are stated, and
+adds one open check for the object. kind_mismatch lists the kinds under
+which the rules give the state its cells measure. rule_mismatch lists
+the kinds tried when none does. The kinds are those of the training
+objects, those the rules compare kind with, unknown and default, for at
+most 8 objects of a pair and 8 kinds each. A pair whose states depend on
+the order of its statements gets neither finding, and a relabelled run
+that Nucleoid refuses counts as not tried.
 
-tsconfig.arc.json no longer extends the reference solver's settings. It
-spells out the same relaxed options for the four helpers that are not
-strict-clean, and tsconfig.json leaves those four to it. package.json
-declares what the copies import: eventsource-parser, string-width,
-wrap-ansi and the types of wrap-ansi, in versions the lockfile already
-held. No file of v3 names a path inside ref, v1 or v2 any more, apart
-from prose in its README. It still reads the shared dataset loader,
-grammar, puzzles and executable.
+Once every training pair has its objects, a test object whose kind no
+training object has, and that is not unknown, opens unseen_kind.
 
-Nothing behaves differently. Against a scripted stand-in for the model,
-the 30 puzzle datasets and 26 runs that fail or recover gave, before a
+All three hold a submission back as the other open checks do, and the
+terminal shows them in the call's table of open checks. Steps 5 and 7
+of the solver's instructions say what they mean.
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +9/-7)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gi7XbVxyC9evxTKaY
+
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +14/-3)
 ```diff
-@@ -88,8 +88,8 @@ repair.
- 
- Check the `solver`, `puzzle_id`, `started_at`, `updated_at`, `status` and
- last `stage` from the solver's run log before interpreting a result:
--`arc/v1/src/reporting/run-log.ts` in v1, `arc/ref/src/lib/run-log.ts` in the
--others.
-+`arc/v1/src/reporting/run-log.ts` in v1, `arc/v3/src/lib/run-log.ts` in v3,
-+`arc/ref/src/lib/run-log.ts` in `ref` and v2.
- `running` is a checkpoint, possibly from a forced stop. `failed` has `error`
- and `exception`; inspect the earlier `events` too, not just the last error.
- Neither is a scored result. `completed` is not necessarily correct or even
-@@ -99,7 +99,8 @@ because a failed run could leave an older log in place.
- 
- ### Fixed pipeline
- 
--`ref`, `v2` and `v3` use `arc/ref/src/lib/pipeline-log.ts`. Inspect `train`
-+`ref` and `v2` use `arc/ref/src/lib/pipeline-log.ts`, and `v3` its own copy
-+in `arc/v3/src/lib/`. Inspect `train`
- for rules, canvas and `dataset` in training order. Check `current_attempt` if
- present, rejected `attempts` (including the final failure), and `executed`
- events for successes. Match phase, pair, attempt and instance names. Compare
-@@ -108,15 +109,16 @@ with the selected solver's `src/augmentation.ts`. The retained pairs also
- join `train.dataset` after synthesis. Look for `plugin_failed` in v2 for
- the exception before RPC translation.
- 
--v3 runs v2's pipeline: `arc/v2/src/flow.ts` with v2's `src/augmentation.ts`
--and `src/nucleoid.ts`. Read its log as a v2 log without `plugin_failed`. It
-+v3 runs its own copy of v2's pipeline: `arc/v3/src/flow.ts` with its
-+`src/augmentation.ts` and `src/nucleoid.ts`. Read its log as a v2 log
-+without `plugin_failed`. It
- asks each model step in an OpenCode session of its own, with the skill that
- `arc/v3/src/skills.ts` maps the step's operation to. A session that ends
- without a text answer, as after a tool call, shows as `invalid_json` for its
- operation.
- 
--Replay each input's objects together as in `arc/ref/src/object.ts` or
--`arc/v2/src/nucleoid.ts`. Check `test_input_matrix`, `test_instances` and
-+Replay each input's objects together as in `arc/ref/src/object.ts` or the
-+`src/nucleoid.ts` of v2 or v3. Check `test_input_matrix`, `test_instances` and
- `result_matrix` at the top level or per entry of `tests`. Recompute composition
- and scoring with `arc/ref/src/lib/Matrix.ts`. Top-level `difference` is the
- total across scored inputs when all are labelled. Omit agent-only checks.
+@@ -214,15 +214,26 @@ Run every check that applies and record each result:
+   `arc/v1/src/domain/matrix.ts` gives them. Current datasets keep pixels in
+   the matrices, not in object states. Only for a legacy model that declares
+   `grid`, compare it with the input mask cropped to its nonzero bounding box.
+-  The workbench does not check other properties such as color, kind and
+-  orientation.
++  The workbench does not check other properties such as color and
++  orientation. Of `kind` it checks that a test object has one that a training
++  object has, or `unknown`: the open check `unseen_kind` lists them in
++  `expected`.
+ - **Training replay.** Every training instance's rule-derived `output_value`
+   agrees with its actual `output_instance_matrix`: the position, size, volume
+   and colors. The workbench compares all but the colors, as open checks. A
+   disagreement means the world model mispredicts its own training data. This is
+   the strongest evidence of a root cause that needs no test answer. Re-run the
+   logged class, declarations and implementations offline, one program per
+-  pair, to confirm the states.
++  pair, to confirm the states. For each disagreeing object, `execute` also
++  answers with `kind_mismatch`, whose `expected` lists the other kinds under
++  which the rules give the state its cells measure, or with `rule_mismatch`,
++  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
++  or a wrong rule or object. Confirm either with the program the workbench
++  ran: the canvas lines, the class, the pair's implementations,
++  `<instance_name>.kind = "<kind>"`, the declarations and `Object[:]`. A pair
++  whose states differ in that order without the relabel gets neither, and so
++  does an object without a `kind`. "Kinds" in `arc/v1/README.md` has the
++  kinds tried and the limits.
+ - **Synthesis.** In v1, `variation` numbers a routine of
+   `workbench.synthesis.routines` in `arc/v1/arc.config.json`, and the copies equal
+   those that `vary` in `arc/v1/src/domain/synthesis.ts` makes from the pair's
 ```
 
-**File**: `arc/README.md` (modified, +6/-5)
+**File**: `arc/README.md` (modified, +5/-1)
 ```diff
-@@ -3416,9 +3416,9 @@ config:
- ---
- flowchart TD
-     CLI(["ARC workspace · arc/package.json"])
--    CLI -->|puzzle ID| Log["ref/src/lib/run-log.ts<br/>v1: v1/src/reporting/run-log.ts<br/>Archive the previous log and<br/>checkpoint progress at each step"]
-+    CLI -->|puzzle ID| Log["ref/src/lib/run-log.ts<br/>v1: v1/src/reporting/run-log.ts<br/>v3: v3/src/lib/run-log.ts<br/>Archive the previous log and<br/>checkpoint progress at each step"]
-     Log -->|v1| V1["v1/arc.ts → v1/src/flow.ts<br/>Open an agent workbench"]
--    Log -->|v3| V3["v3/arc.ts → v3/src/app.ts<br/>Run v2/src/flow.ts in this process"]
-+    Log -->|v3| V3["v3/arc.ts → v3/src/app.ts<br/>Run v3/src/flow.ts in this process"]
-     Log -->|start or ref| Ref["ref/arc.ts → ref/src/flow.ts<br/>Call OpenRouter directly"]
-     Log -->|v2| V2["v2/arc.ts → v2/src/app.ts<br/>Call arc4.solve in src/plugin.ts"]
-     CLI -->|v2 stdin: no log| V2
-@@ -3462,10 +3462,11 @@ milestones in `src/reporting/terminal/milestones.ts`. See the
+@@ -3469,7 +3469,11 @@ across pairs and allow two retries of a failed rules execution per test input.
+ In v1, `src/flow.ts` forwards conductor and
+ workbench events to `src/reporting/journal.ts`, which writes them through
+ v1's own `src/reporting/run-log.ts`, and turns display events into
+-milestones in `src/reporting/terminal/milestones.ts`. See the
++milestones in `src/reporting/terminal/milestones.ts`. Checking the result
++of `execute` can take further Nucleoid runs: for a training object whose
++output state disagrees with its cells, `src/workbench/findings.ts` runs the
++pair again with the object under [other kinds](v1/README.md#kinds), and the
++answer lists the kinds that explain the object, or says that none does. See the
  [v1 workbench](v1/README.md#the-workbench) and
  [v2 plugin flow](v2/README.md#control-flow) for the individual steps.
  
--v3 runs `v2/src/flow.ts` in its own process, with v2's retries, milestones
--and checkpoints. `v3/src/app.ts` asks each model step in a new OpenCode
-+v3 runs its own copy of v2's pipeline, `v3/src/flow.ts`, in the runner's
-+process, with the same retries and with the milestones and checkpoints of
-+its own `v3/src/lib/`. `v3/src/app.ts` asks each model step in a new OpenCode
- session: one message with the step's JSON document and the step's skill from
--`v3/skills/` attached. `v2/src/queries.ts` validates the answer. The plugin
-+`v3/skills/` attached. `v3/src/queries.ts` validates the answer. The plugin
- in `v3/src/skills.ts` refuses a second model request in a session, so a tool
- call or a cut-off answer is an error of its step. The
- [v3 pipeline](v3/README.md#pipeline) lists which function is a skill and
 ```
 
-**File**: `arc/bun.lock` (modified, +4/-0)
+**File**: `arc/v1/README.md` (modified, +66/-1)
 ```diff
-@@ -77,12 +77,16 @@
-       "dependencies": {
-         "@opencode/plugin": "2.4.5",
-         "@opencode/sdk": "2.4.5",
-+        "eventsource-parser": "^3.0.0",
-+        "string-width": "^4.2.3",
-         "tsx": "^4.20.0",
-+        "wrap-ansi": "^7.0.0",
-         "zod": "^4",
-       },
-       "devDependencies": {
-         "@eslint/js": "^9",
-         "@types/node": "^22",
-+        "@types/wrap-ansi": "^3.0.0",
-         "eslint": "^9",
-         "eslint-config-prettier": "^10.2.0",
-         "prettier": "^3",
-```
-
-**File**: `arc/v3/README.md` (modified, +33/-20)
-```diff
-@@ -48,9 +48,9 @@ stdin.
- A skill is a folder in `skills/` with a `SKILL.md` in the format that
- OpenCode loads: front matter with the folder's `name` and a `description`,
- then the instructions for the step. The files are written and edited by
--hand. `src/skills.ts` maps each operation of `../v2/src/queries.ts` to one:
-+hand. `src/skills.ts` maps each operation of `src/queries.ts` to one:
+@@ -189,6 +189,9 @@ stays listed until it is resolved.
+ | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
+ | A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
+ | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
++| A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
++| Some `kind` lets the rules give a training object the state its output cells measure                     | `rule_mismatch`                             | open |
++| A test object's `kind` is one that a training object has, or `unknown`                                   | `unseen_kind`                               | open |
+ | A test object's drawing is what its output state describes                                               | `drawing_mismatch`                          | open |
  
--| Reference function      | Operation in v2  | Skill                   |
-+| Reference function      | Operation        | Skill                   |
- | ----------------------- | ---------------- | ----------------------- |
- | `learning.induce`       | `induce`         | `learning-induce`       |
- | `learning.segment`      | `segment_train`  | `learning-segment`      |
-@@ -69,10 +69,14 @@ one JSON document and nothing else. No skill names a puzzle.
+ An object whose output state has `volume` `0` is not drawn: it needs no
+@@ -206,6 +209,59 @@ A submission is always refused while a step is missing: objects that are not
+ set, rules that have not run under the current world model, or a test object
+ without its drawing. Synthesis is never such a step.
  
- ## Pipeline
- 
--The steps run in the reference solver's order. The pipeline itself is v2's,
--by import: `../v2/src/flow.ts` with its queries, Nucleoid runner,
--augmentation and types, and the matrix, milestone, terminal and run-log
--helpers in `../ref/src/lib/`.
-+The steps run in the reference solver's order. v3 holds all the code it
-+runs and imports none from another solver: `src/flow.ts` with its queries,
-+Nucleoid runner, augmentation and types, and the matrix, milestone,
-+terminal, Nucleoid and run-log helpers in `src/lib/`. They began as copies
-+of [v2](../v2/README.md#control-flow)'s pipeline and of the reference
-+solver's helpers, so a change to another solver no longer reaches v3. The
-+workspace still shares the puzzles, the instruction datasets with their
-+loader `../dataset/dataset.ts`, the grammar and the Nucleoid executable.
- 
- | Reference function                              | Runs as                                                       | Produces                                                      |
- | ----------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-@@ -98,9 +102,10 @@ Nucleoid returns, so a training pair is synthesized no further when the state
- of a copy holds, for example, a height that is not a whole number. `ref`
- draws such copies before it validates them.
- 
--Retries are v2's. Training shares two retries across pairs, and each sends
--the rejected attempts along. Each test input gets two retries for a failed
--rules execution. A synthesized copy that fails is dropped without a retry.
-+Retries are as in v2. Training shares two retries across pairs, and each
-+sends the rejected attempts along. Each test input gets two retries for a
-+failed rules execution. A synthesized copy that fails is dropped without a
-+retry.
- An answer that is not JSON, or not of the shape its step asks for, fails its
- step: a training pair is tried again like any rejected attempt, a
- synthesized copy or pair is dropped, and induction or a test object ends the
-@@ -110,17 +115,18 @@ run.
- 
- `src/app.ts` starts one OpenCode host for the run, with a temporary home,
- the model definition in `opencode.json` and the plugin of `src/skills.ts`.
--It runs v2's `solve` in its own process and hands it `ask` for the model
--steps. For each step, `ask`
-+It runs `solve` from `src/flow.ts` in its own process and hands it `ask` for
-+the model steps. For each step, `ask`
- 
- 1. creates a session whose permissions deny every action, so that the model
-    is offered no tool;
- 2. sends one message, the step's JSON document, with the step's skill
-    attached;
- 3. waits until the session is idle, and returns the text of the answer.
- 
--No session sees another one. v2's `Queries` builds each document and
--validates each answer, so both are what v2 sends and accepts.
-+No session sees another one. `Queries` in `src/queries.ts` builds each
-+document and validates each answer as v2's does, so both are what v2 sends
-+and accepts.
- 
- The plugin `nuc.arc.v3` does three things:
- 
-@@ -146,9 +152,9 @@ send its ID as `prompt_cache_key`.
- The host blocks provider discovery requests before they reach the network
- and forwards only `/chat/completions` requests. Startup waits up to 30
- seconds for the plugin and the model. The solve has a one-hour timeout.
--`../v2/src/usage.ts` reads the usage from each response stream, and
--`../v2/src/flow.ts` calls the milestones in `../ref/src/lib/milestone.ts` as
--results arrive, so the terminal shows what a v2 run shows.
-+`src/usage.ts` reads the usage from each response stream, and `src/flow.ts`
-+calls the milestones in `src/lib/milestone.ts` as results arrive, so the
-+terminal shows what a v2 run shows.
- 
- A session request carries OpenCode's session headers beside v2's: the
- session's ID, the client name `sdk`, and OpenCode's `user-agent` in place of
-@@ -199,7 +205,7 @@ benchmark.
- 
- |                 | `ref`                                      | `v2`                                      | `v3`                                       |
- | --------------- |
-```
-
-**File**: `arc/v3/arc.ts` (modified, +3/-3)
-```diff
-@@ -3,9 +3,9 @@ import { mkdtemp, rm } from "node:fs/promises";
- import { tmpdir } from "node:os";
- import { join } from "node:path";
- import { parseArgs } from "node:util";
--import * as milestone from "../ref/src/lib/milestone.ts";
--import { PipelineLog } from "../ref/src/lib/pipeline-log.ts";
--import { messageOf } from "../v2/src/types.ts";
-+import * as milestone from "./src/lib/milestone.ts";
-+import { PipelineLog } from "./src/lib/pipeline-log.ts";
-+import { messageOf } from "./src/types.ts";
- 
- let log: PipelineLog | undefined;
- 
-```
-
-**File**: `arc/v3/package.json` (modified, +4/-0)
-```diff
-@@ -15,12 +15,16 @@
-   "dependencies": {
-     "@opencode/plugin": "2.4.5",
-     "@opencode/sdk": "2.4.5",
-+    "eventsource-parser": "^3.0.0",
-+    "string-width": "^4.2.3",
-     "tsx": "^4.20.0",
-+    "wrap-ansi": "^7.0.0",
-     "zod": "^4"
-   },
-   "devDependencies": {
-     "@eslint/js": "^9",
-     "@types/node": "^22",
-+    "@types/wrap-ansi": "^3.0.0",
-     "eslint": "^9",
-     "eslint-config-prettier": "^10.2.0",
-     "prettier": "^3",
-```
-
-**File**: `arc/v3/src/app.ts` (modified, +5/-5)
-```diff
-@@ -1,11 +1,11 @@
- import { Model } from "@opencode/plugin";
- import { OpenCode } from "@opencode/sdk";
- import * as z from "zod";
--import type { PipelineLog } from "../../ref/src/lib/pipeline-log.ts";
--import { compare, preview, solve, usage } from "../../v2/src/flow.ts";
--import type { Operation } from "../../v2/src/queries.ts";
--import { GridSchema, PuzzleSchema, type Problem } from "../../v2/src/types.ts";
--import { completions } from "../../v2/src/usage.ts";
-+import type { PipelineLog } from "./lib/pipeline-log.ts";
-+import { compare, preview, solve, usage } from "./flow.ts";
-+import type { Operation } from "./queries.ts";
-+import { GridSchema, PuzzleSchema, type Problem } from "./types.ts";
-+import { completions } from "./usage.ts";
- import config from "../opencode.json" with { type: "json" };
- import { plugin, skills } from "./skills.ts";
- 
-```
-
-**File**: `arc/v3/src/augmentation.ts` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+import * as Matrix from "./lib/Matrix.ts";
-+import type { Draft, Grid, Instance, Pair, Rules } from "./types.ts";
++#### Kinds
 +
-+export function copies(pair: Pair): Draft[] {
-+  const moved = (pair.instances ?? []).map((instance) => ({
-+    instance_name: `${instance.instance_name}s0`,
-+    matrix: Matrix.rotate_instance(
-+      Matrix.move_instance(instance.input_instance_matrix, 1, 1),
-+      90,
-+    ),
-+  }));
-+  const canvases = [pair.input_matrix, ...moved.map(({ matrix }) => matrix)];
-+  const height = Math.max(...canvases.map((matrix) => matrix.length));
-+  const width = Math.max(...canvases.map((matrix) => matrix[0].length));
-+  return moved.map(({ instance_name, matrix }) => ({
-+    instance_name,
-+    input_instance_matrix: Matrix.pad(matrix, height, width, 0, 0),
-+  }));
++A rule that a kind guards, `if $Object.kind is l6747:`, skips an object that
++was given another kind. `state_mismatch` then says that the object's output
++state is wrong, but not whether its label or the rule is. So when `execute`
++has run the rules over a training pair, the workbench runs the pair again for
++each object whose output state disagrees, with that object under each other
++kind, and adds one finding for the object to the pair's checks:
++
++| Code            | When                                        | `expected`                | `actual`                                         |
++| --------------- | ------------------------------------------- | ------------------------- | ------------------------------------------------ |
++| `kind_mismatch` | At least one other kind explains the object | The kinds that explain it | The kind the object has                          |
++| `rule_mismatch` | Kinds were tried, and none explains it      | none                      | `{"kinds": […]}`: the kinds tried, its own first |
++
++`kind_mismatch` points at the object's `kind`, with the `path` `train`, the
++pair, `instances`, the object's index, `input_value`, `kind`. `rule_mismatch`
++points at its `output_value`.
++
++- **The kinds tried** are, besides the object's own, every kind that a
++  training object has in its input state, every kind that the rules compare
++  `kind` with (`is`, `is not`, `==` or `!=`, then one word), `unknown` and
++  `default`. Only plain words are tried, and each is written into the program
++  as a quoted string.
++- **A relabelled run** states the canvas, the class, every implementation of
++  the pair, `<instance_name>.kind = "<kind>"`, the rules and `Object[:]`. The
++  kind is assigned before the rules are stated, so the rules meet the object
++  under it. The pair's own run states the rules first, so the workbench runs
++  the new order once without a relabel: when that gives other states than the
++  pair's own run did, the pair gets neither finding.
++- **A kind explains the object** when its run gives the object an output
++  state that agrees with its output cells in what `state_mismatch` compares,
++  and no other object of the pair that agreed before disagrees now.
++- **A run that Nucleoid refuses**, a rule that throws included, counts as not
++  tried and never refuses the call. An object gets neither finding when its
++  input state holds no `kind` as a string, or when no kind could be tried.
++- **The bound** is the first 8 disagreeing objects of a pair and 8 kinds for
++  each: at most 65 runs after the pair's own.
++- **The findings belong to the pair's execution.** They stay with the pair's
++  other checks, in `execute`, `status` and a refused `submit`, until the pair
++  is executed again, its objects are replaced or the world model changes. New
++  objects for another pair do not compute them again.
++
++`unseen_kind` needs no run. Once every training pair has its objects, a test
++object opens it when its input state holds a `kind`, as a string, that no
++training object's input state has and that is not `unknown`. Its `path` is
++`test`, `instances`, the object's index, `input_value`, `kind`. `expected`
++lists the training objects' kinds and then `unknown`, and `actual` is the
++object's kind. `instances` and `execute` list it for the test input, and so
++do `status` and a refused `submit`. It follows the training objects as they
++change.
++
++Synthesized copies get none of the three.
++
+ ### Synthesis
+ 
+ `
+```
+
+**File**: `arc/v1/agent/agents/solver.md` (modified, +2/-2)
+```diff
+@@ -50,7 +50,7 @@ Work from the whole to the parts.
+ 
+    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
+ 
+-5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
+ 
+ 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
+    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
+@@ -59,7 +59,7 @@ Work from the whole to the parts.
+ 
+    Do this for the training pairs before you predict. A submission does not wait for it: `remaining` marks these steps `optional`.
+ 
+-7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. A test object's `kind` is one that the training objects have, or `unknown`: `unseen_kind` lists them in `expected`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
+ 
+ 8. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
+ 
+```
+
+**File**: `arc/v1/src/nucleoid/world.ts` (modified, +30/-0)
+```diff
+@@ -14,6 +14,11 @@ export function canvasOf(matrix: ReadonlyGrid): Canvas {
+   return { width: matrix[0].length, height: matrix.length };
+ }
+ 
++export interface Label {
++  readonly instance_name: string;
++  readonly kind: string;
 +}
 +
-+export type Drawing = Instance & { output_instance_matrix: Grid };
+ /**
+  * The symbolic side of the world model: it composes Nucleoid programs from
+  * the class, its declarative rules and the instances' implementations, and
+@@ -65,6 +70,31 @@ export class World {
+       "invalid_object_states",
+     );
+   }
 +
-+export function validate({ output_instance_matrix, output_value }: Drawing) {
-+  const { x, y, width, height, volume } = Matrix.measure(
-+    output_instance_matrix,
++  async relabel(
++    canvas: Canvas,
++    class_declaration: string,
++    declarations: readonly string[],
++    implementations: readonly string[],
++    label?: Label,
++  ): Promise<ObjectState[]> {
++    return conform(
++      ObjectStatesSchema,
++      await this.runtime.run(
++        program(
++          canvas,
++          class_declaration,
++          ...implementations,
++          ...(label
++            ? [`${label.instance_name}.kind = ${JSON.stringify(label.kind)}`]
++            : []),
++          ...declarations,
++          "Object[:]",
++        ),
++      ),
++      "invalid_object_states",
++    );
++  }
+ }
+ 
+ function program(canvas: Canvas, ...statements: string[]): string {
+```
+
+**File**: `arc/v1/src/workbench/findings.ts` (modified, +132/-0)
+```diff
+@@ -1,3 +1,4 @@
++import { isDeepStrictEqual } from "node:util";
+ import type { JsonValue } from "../core/json.ts";
+ import { frame } from "../domain/canvas.ts";
+ import {
+@@ -15,6 +16,7 @@ import type {
+   TestInstance,
+   TrainingInstance,
+ } from "../domain/model.ts";
++import type { Label } from "../nucleoid/world.ts";
+ 
+ export type Path = readonly (string | number)[];
+ 
+@@ -36,6 +38,15 @@ const MEASURES = ["x", "y", "width", "height", "volume"] as const;
+ /** How many cells one finding lists before it only counts them. */
+ const cellLimit = 8;
+ 
++const relabelLimit = 8;
++
++const word = /^[A-Za-z_][A-Za-z0-9_]*$/;
++
++const comparedKind =
++  /\bkind(?:\s+is\b(?:\s+not\b)?|\s*[!=]=)\s*(?!not\b)(["']?)([A-Za-z_][A-Za-z0-9_]*)\1(?![\w.([])/g;
++
++type Relabel = (label?: Label) => Promise<readonly ObjectState[] | undefined>;
++
+ function sizeOf(matrix: ReadonlyGrid): { width: number; height: number } {
+   return { width: matrix[0]?.length ?? 0, height: matrix.length };
+ }
+@@ -191,6 +202,127 @@ export function replay(
+   );
+ }
+ 
++export function comparedKinds(declarations: readonly string[]): string[] {
++  return declarations.flatMap((declaration: string) =>
++    Array.from(declaration.matchAll(comparedKind), ([, , kind]) => kind),
 +  );
-+  const output_measurement = { x, y, width, height, volume };
-+  const validated = Object.entries(output_measurement).every(
-+    ([key, value]) => output_value[key] === value,
-+  );
-+  return { validated, output_measurement };
 +}
 +
-+export function compose(instances: Drawing[], rules: Rules): Pair {
-+  return {
-+    input_matrix: Matrix.merge(
-+      ...instances.map((item) => item.input_instance_matrix),
-+    ),
-+    output_matrix: Matrix.canvas(
-+      Matrix.merge(...instances.map((item) => item.output_instance_matrix)),
-+      rules.output_canvas,
-+    ),
-+    instances,
-+  };
++function explained(
++  instance: TrainingInstance,
++  states: readonly ObjectState[],
++): boolean {
++  const output_value: ObjectState | undefined = states.find(
++    ({ id }) => id === instance.instance_name,
++  );
++  return (
++    output_value !== undefined &&
++    replay([{ ...instance, output_value }], []).length === 0
++  );
 +}
++
++export async function relabelling(
++  instances: readonly TrainingInstance[],
++  kinds: readonly string[],
++  path: Path,
++  relabel: Relabel,
++): Promise<Finding[]> {
++  const agreed: boolean[] = instances.map(
++    (instance) => replay([instance], []).length === 0,
++  );
++  const disagreeing = instances
++    .flatMap((instance, index: number) => {
++      const { kind } = instance.input_value;
++      return !agreed[index] &&
++        typeof kind === "string" &&
++        word.test(instance.instance_name)
++        ? [{ instance, index, kind }]
++        : [];
++    })
++    .slice(0, relabelLimit);
++  if (disagreeing.length === 0) {
++    return [];
++  }
++
++  const unlabelled = await relabel();
++  if (
++    unlabelled?.length !== instances.length ||
++    !instances.every(({ instance_name, output_value }) =>
++      isDeepStrictEqual(
++        unlabelled.find(({ id }) => id === instance_name),
++        output_value,
++      ),
++    )
++  ) {
++    return [];
++  }
++
++  const candidates: string[] = [
++    ...new Set([...kinds, "unknown", "default"]),
++  ].filter((kind: string) => word.test(kind));
++  const findings: Finding[] = [];
++  for (const { instance, index, kind: own } of disagreeing) {
++    const tried: string[] = [];
++    const explaining: string[] = [];
++    for (const kind of candidates
++      .filter((candidate: string) => candidate !== own)
++      .slice(0, relabelLimit)) {
++      const states = await relabel({
++        instance_name: instance.instance_name,
++        kind,
++      });
++      if (!states) {
++        continue;
++      }
++      tried.push(kind);
++      if (
++        instances.every(
++          (other, at: number) =>
++            (at !== index && !agreed[at]) || explained(other, states),
++        )
++      ) {
++        explaining.push(kind);
++      }
++    }
++    if (explaining.length > 0) {
++      findings.push({
++        code: "kind_mismatch",
++        path: [...path, "instances", index, "input_value", "kind"],
++        expected: explaining,
++        actual: own,
++      });
++    } else if (tried.length > 0) {
++      findings.push({
++        code: "rule_mismatch",
++        path: [...path, "instances", index, "output_value"],
++        actual: { kinds: [own, ...tried] },
++      });
++    }
++  }
++  return findings;
++}
++
++export function unseen(
++  instances: readonly TestInstance[],
++  kinds: readonly string[],
++  path: Path,
++): Finding[] {
++  const expected: string[] = [...new Set([...kinds, "unknown"])];
++  return instances.flatMap(
++    ({ input_value: { kind } }, index: number): Finding[] =>
++      typeof kind === "string" && !expected.includes(kind)
++        ? [
++            {
++              code: "unseen_kind",
++              path: [...path, "instances", index, "input_value", "kind"],
++              expected,
++              actual: kind,
++            },
++          ]
++        : [],
++  );
++}
++
+ /**
+  * The output objects of a training pair, composed as a prediction is, laid
+  * over each other on the input's canvas and framed as the output canvas
+```
+
+**File**: `arc/v1/src/workbench/nucleoid.ts` (modified, +24/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import { NucleoidError } from "../core/errors.ts";
+ import { InvalidDataError } from "../core/validation.ts";
+ import type { ObjectState, WorldModel } from "../domain/model.ts";
+-import type { Canvas, World } from "../nucleoid/world.ts";
++import type { Canvas, Label, World } from "../nucleoid/world.ts";
+ import type { Finding, Path } from "./findings.ts";
+ import { Rejection } from "./tool.ts";
+ 
+@@ -83,3 +83,26 @@ export async function apply(
+   }
+   return objects;
+ }
++
++export async function relabelled(
++  world: World,
++  canvas: Canvas,
++  { class_declaration, declarations }: WorldModel,
++  instances: readonly Named[],
++  label?: Label,
++): Promise<ObjectState[] | undefined> {
++  try {
++    return await world.relabel(
++      canvas,
++      class_declaration,
++      declarations,
++      instances.map(({ implementation }) => implementation),
++      label,
++    );
++  } catch (error) {
++    if (error instanceof NucleoidError || error instanceof InvalidDataError) {
++      return undefined;
++    }
++    throw error;
++  }
++}
+```
+
+**File**: `arc/v1/src/workbench/progress.ts` (modified, +21/-1)
+```diff
+@@ -14,6 +14,7 @@ import {
+   misdrawn,
+   replay,
+   uncovered,
++  unseen,
+   type Finding,
+   type Path,
+ } from "./findings.ts";
+@@ -83,6 +84,7 @@ export interface PairSlot extends Steps {
+   readonly pair: number;
+   readonly output_matrix: Grid;
+   instances: TrainingInstance[] | undefined;
++  relabelling: readonly Finding[];
+ }
+ 
+ /** The objects of the test input. */
+@@ -165,6 +167,7 @@ export class Progress {
+       input_matrix: input,
+       output_matrix: output,
+       instances: undefined,
++      relabelling: [],
+       encodedAt: undefined,
+       executedAt: undefined,
+     }));
+@@ -352,6 +355,18 @@ export class Progress {
+     };
+   }
+ 
++  kinds(): string[] {
++    return [
++      ...new Set(
++        this.train.flatMap(({ instances }) =>
++          (instances ?? []).flatMap(({ input_value: { kind } }) =>
++            typeof kind === "string" ? [kind] : [],
++          ),
++        ),
++      ),
++    ];
++  }
++
+   /** Every open check: where the work so far departs from the puzzle. */
+   findings(): Finding[] {
+     return this.slots().flatMap((slot: Slot) => this.findingsOf(slot));
+@@ -386,11 +401,16 @@ export class Progress {
+               path,
+             )
+           : []),
+-        ...(executed ? replay(slot.instances, path) : []),
++        ...(executed
++          ? [...replay(slot.instances, path), ...slot.relabelling]
++          : []),
+       ];
+     }
+     return [
+       ...coverage,
++      ...(this.train.every(({ instances }) => instances !== undefined)
++        ? unseen(slot.instances, this.kinds(), path)
++        : []),
+       ...(executed
+         ? slot.instances.flatMap((instance: TestInstance) =>
+             misdrawn(instance, [...path, instance.instance_name]),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1185,13 +1267,13 @@ the 30 puzzle datasets and 26 runs that fail or recover gave, before a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Give the v2 solver its own helpers
+## X. Withhold rule_mismatch beside a kind_mismatch in the v1 workbench
 
 **RULE**:
 When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0e8e0b6`: Give the v2 solver its own helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `645f5e0c`: Withhold rule_mismatch beside a kind_mismatch in the v1 workbench. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
@@ -1199,49 +1281,25 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  its configuration, the shared dataset loader, the puzzle's dataset and the
-  Nucleoid runtime), so the report can say whether the code or data has
-  changed since.
-last `stage` from the solver's own run log before interpreting a result:
-`src/reporting/run-log.ts` in `arc/v1/`, `src/lib/run-log.ts` in `arc/ref/`,
-`arc/v2/` and `arc/v3/`.
-`ref`, `v2` and `v3` each use the `src/lib/pipeline-log.ts` of their own
-directory. Inspect `train` for rules, canvas and `dataset` in training order.
-Check `current_attempt` if present, rejected `attempts` (including the final
-failure), and `executed` events for successes. Match phase, pair, attempt and
-instance names. Compare copy states, validations, exceptions and the retained
-`synthesized` pairs with the selected solver's `src/augmentation.ts`. The
-retained pairs also join `train.dataset` after synthesis. Look for
-`plugin_failed` in v2 for the exception before RPC translation.
-without `plugin_failed`. It asks each model step in an OpenCode session of
-its own, with the skill that `arc/v3/src/skills.ts` maps the step's
-operation to. A session that ends without a text answer, as after a tool
-call, shows as `invalid_json` for its operation.
-`src/
+  tries the other kinds, the rules' before the objects'. It answers with
+  `kind_mismatch`, whose `expected` lists the kinds under which the rules give
+  the state its cells measure: a wrong label. Where none does, and no object
+  of the pair has `kind_mismatch`, it answers with `rule_mismatch`, whose
+  `actual.kinds` lists the kinds it tried: a wrong rule or object. Beside a
+  `kind_mismatch`, an object without a finding may disagree only because of
+  that label. Confirm either with the program the workbench ran: the canvas
+  lines, the class, the pair's implementations,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  its configuration, the shared helpers, the puzzle's dataset and the Nucleoid
-  runtime), so the report can say whether the code or data has changed since.
-last `stage` from the solver's run log before interpreting a result:
-`arc/v1/src/reporting/run-log.ts` in v1, `arc/v3/src/lib/run-log.ts` in v3,
-`arc/ref/src/lib/run-log.ts` in `ref` and v2.
-`ref` and `v2` use `arc/ref/src/lib/pipeline-log.ts`, and `v3` its own copy
-in `arc/v3/src/lib/`. Inspect `train`
-for rules, canvas and `dataset` in training order. Check `current_attempt` if
-present, rejected `attempts` (including the final failure), and `executed`
-events for successes. Match phase, pair, attempt and instance names. Compare
-copy states, validations, exceptions and the retained `synthesized` pairs
-with the selected solver's `src/augmentation.ts`. The retained pairs also
-join `train.dataset` after synthesis. Look for `plugin_failed` in v2 for
-the exception before RPC translation.
-without `plugin_failed`. It
-asks each model step in an OpenCode session of its own, with the skill that
-`arc/v3/src/skills.ts` maps the step's operation to. A session that ends
-without a text answer, as after a tool call, shows as `invalid_json` for
+  answers with `kind_mismatch`, whose `expected` lists the other kinds under
+  which the rules give the state its cells measure, or with `rule_mismatch`,
+  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
+  or a wrong rule or object. Confirm either with the program the workbench
+  ran: the canvas lines, the class, the pair's implementations,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0e8e0b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `645f5e0c` are properly handled with clean fallback behavior.

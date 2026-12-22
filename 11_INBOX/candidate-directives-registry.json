@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T19:59:59.949Z",
+  "last_updated": "2026-12-22T20:13:17.538Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180578,6 +180578,46 @@
       "source_repo": "slatedb-slatedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-244AC7-flush-final-wal-replay-memtable-after-wr.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-5F76",
+      "directive_title": "Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5F76-enable-1-rollout-for-tcmalloc_sonic_cfl_hugepage_occupancy_prioritization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5HLT",
+      "directive_title": "Withhold rule_mismatch beside a kind_mismatch in the v1 workbench",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5HLT-withhold-rule_mismatch-beside-a-kind_mismatch-in-the-v1-workbench.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-026CA1",
+      "directive_title": "Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-026CA1-enable-1-rollout-for-tcmalloc-sonic-cfl-.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-F184AD",
+      "directive_title": "Withhold rule_mismatch beside a kind_mismatch in the v1 workbench",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F184AD-withhold-rule-mismatch-beside-a-kind-mis.md",
       "staged_date": "2026-12-22"
     }
   ]

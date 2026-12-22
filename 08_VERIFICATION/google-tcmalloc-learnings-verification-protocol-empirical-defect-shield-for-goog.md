@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T07:40:17.190Z",
+  "timestamp": "2026-12-22T20:13:14.237Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-tcmalloc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-tcmalloc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T07:40:17.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T20:13:14.237Z`  
 > **Learning ID**: `LEARN-EVO-google-tcmalloc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
-> **Source Version**: `ce325e7d`  
+> **Source Version**: `e3ad9308`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T07:40:03.416Z  
+> **Timestamp**: 2026-12-22T20:12:52.224Z  
 > **Learning ID**: `learn-github-google-tcmalloc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:40:03.404Z  
+> **Harvest Timestamp**: 2026-12-22T20:12:52.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5427 stars
+- **Stars / Engagement**: 5430 stars
 
 ---
 
@@ -1273,13 +1273,11 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2032** (2026-12-17): **Report peak backed bytes for generic.peak_memory_usage in GetProperties.**
-  *Symptoms*: Report peak backed bytes for generic.peak_memory_usage in GetProperties.  MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2032/checks?check_run_id=154094860331) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+- **Issue #2050** (2026-12-22): **Add holdback experiment for subreleasing unbacked hugepages.**
+  *Symptoms*: Add holdback experiment for subreleasing unbacked hugepages. 
 
-- **Issue #2031** (2026-12-17): **Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`.**
-  *Symptoms*: Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. 
+- **Issue #2049** (2026-12-22): **Remove release_stale_pages opt-out wiring and make stale-page release unconditional.**
+  *Symptoms*: Remove release_stale_pages opt-out wiring and make stale-page release unconditional. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1296,89 +1294,248 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce325e7d` (2026-12-17)
-**Commit Message**: Report peak backed bytes for generic.peak_memory_usage in GetProperties.
+### Incident Patch 1: `e3ad9308` (2026-12-22)
+**Commit Message**: Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.
 
-MallocExtension::GetNumericProperty("generic.peak_memory_usage") reports peak backed bytes, while MallocExtension::GetProperties() still returned sampled application bytes. Returning peak backed bytes in both APIs makes generic.peak_memory_usage consistent and includes allocator fragmentation alongside application demand.
-PiperOrigin-RevId: 1047412446
+PiperOrigin-RevId: 1050888614
 
-**File**: `tcmalloc/tcmalloc.cc` (modified, +1/-1)
+**File**: `tcmalloc/experiment_config.h` (modified, +1/-1)
 ```diff
-@@ -472,7 +472,7 @@ extern "C" void MallocExtension_Internal_GetProperties(
-   (*result)["generic.bytes_in_use_by_app"].value = bytes_in_use_by_app;
-   (*result)["generic.heap_size"].value = HeapSizeBytes(stats.pageheap);
-   (*result)["generic.peak_memory_usage"].value =
--      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
-+      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
-   (*result)["generic.realized_fragmentation"].value = static_cast<uint64_t>(
-       100. * safe_div(stats.peak_stats.backed_bytes -
-                           stats.peak_stats.sampled_application_bytes,
+@@ -63,7 +63,7 @@ struct ExperimentConfig {
+ inline constexpr ExperimentConfig experiments[] = {
+     // go/keep-sorted start
+     {Experiment::TCMALLOC_PGHO_EXPERIMENT, "TCMALLOC_PGHO_EXPERIMENT"},
+-    {Experiment::TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION, "TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION"},
++    {Experiment::TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION, "TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_DEMAND_CYCLE_60S, "TCMALLOC_SONIC_DEMAND_CYCLE_60S", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
+     {Experiment::TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE, "TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED, "TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
 ```
 
-**File**: `tcmalloc/testing/malloc_extension_test.cc` (modified, +39/-0)
+---
+
+### Incident Patch 2: `12a39901` (2026-12-22)
+**Commit Message**: Remove release_stale_pages opt-out wiring and make stale-page release unconditional.
+
+PiperOrigin-RevId: 1050869631
+
+**File**: `docs/stats.md` (modified, +0/-1)
 ```diff
-@@ -22,6 +22,7 @@
- #include <new>
- #include <optional>
- #include <utility>
-+#include <vector>
+@@ -973,7 +973,6 @@ PARAMETER background_process_sleep_interval_ns 1000000000
+ PARAMETER tcmalloc_cpu_cache_touched 16
+ PARAMETER max_tcmalloc_cpu_cache_touched 31
+ PARAMETER tcmalloc_enable_unfiltered_collapse 0
+-PARAMETER tcmalloc_release_stale_pages 0
+ PARAMETER tcmalloc_cfl_hugepage_occupancy_prioritization 0
+ ```
  
- #include "gmock/gmock.h"
- #include "gtest/gtest.h"
-@@ -176,6 +177,44 @@ TEST(MallocExtension, Properties) {
-   }
+```
+
+**File**: `tcmalloc/BUILD` (modified, +0/-9)
+```diff
+@@ -429,15 +429,6 @@ cc_library(
+     alwayslink = 1,
+ )
+ 
+-cc_library(
+-    name = "want_disable_release_stale_pages",
+-    srcs = ["want_disable_release_stale_pages.cc"],
+-    copts = ["-g0"] + TCMALLOC_DEFAULT_COPTS,
+-    visibility = ["//visibility:public"],
+-    deps = ["@com_google_absl//absl/base:core_headers"],
+-    alwayslink = 1,
+-)
+-
+ # Add a dep to this if you want your binary to enable NUMA awareness by
+ # default.
+ cc_library(
+```
+
+**File**: `tcmalloc/CMakeLists.txt` (modified, +0/-14)
+```diff
+@@ -444,20 +444,6 @@ tcmalloc_cc_library(
+     "absl::core_headers"
+ )
+ 
+-tcmalloc_cc_library(
+-  NAME
+-    tcmalloc_want_disable_release_stale_pages
+-  ALIAS
+-    tcmalloc::want_disable_release_stale_pages
+-  ALWAYSLINK
+-  SRCS
+-    "want_disable_release_stale_pages.cc"
+-  COPTS
+-    "-g0"
+-  DEPS
+-    "absl::core_headers"
+-)
+-
+ tcmalloc_cc_library(
+   NAME
+     tcmalloc_want_numa_aware
+```
+
+**File**: `tcmalloc/global_stats.cc` (modified, +0/-7)
+```diff
+@@ -726,10 +726,6 @@ void DumpStats(Printer& out, int level) {
+                        EnableUnfilteredCollapse::kEnabled
+                    ? 1
+                    : 0);
+-    out.printf("PARAMETER tcmalloc_release_stale_pages %d\n",
+-               Parameters::release_stale_pages() == ReleaseStalePages::kEnabled
+-                   ? 1
+-                   : 0);
+     out.printf("PARAMETER tcmalloc_reobserve_hugepage_backed %d\n",
+                Parameters::reobserve_hugepage_backed() ==
+                        ReobserveHugepageBacked::kEnabled
+@@ -1020,9 +1016,6 @@ void DumpStatsInPbtxt(Printer& out, int level) {
+                    Parameters::enable_unfiltered_collapse() ==
+                        EnableUnfilteredCollapse::kEnabled);
+ 
+-  region.PrintBool(
+-      "tcmalloc_release_stale_pages",
+-      Parameters::release_stale_pages() == ReleaseStalePages::kEnabled);
+   region.PrintBool("tcmalloc_reobserve_hugepage_backed",
+                    Parameters::reobserve_hugepage_backed() ==
+                        ReobserveHugepageBacked::kEnabled);
+```
+
+**File**: `tcmalloc/huge_page_aware_allocator.h` (modified, +2/-5)
+```diff
+@@ -1036,8 +1036,6 @@ inline void HugePageAwareAllocator<Forwarder>::TreatHugepageTrackers(
+     Residency* residency) {
+   const EnableUnfilteredCollapse enable_unfiltered_collapse =
+       forwarder_.enable_unfiltered_collapse();
+-  const ReleaseStalePages release_stale_pages =
+-      forwarder_.release_stale_pages();
+   const PreserveDonatedOnCollapse preserve_donated_on_collapse =
+       forwarder_.preserve_donated_on_collapse();
+   const CollapseReleasedHugePages collapse_released =
+@@ -1046,9 +1044,8 @@ inline void HugePageAwareAllocator<Forwarder>::TreatHugepageTrackers(
+       forwarder_.reobserve_hugepage_backed();
+   PageHeapSpinLockHolder l;
+   filler_.TreatHugepageTrackers(
+-      enable_collapse, enable_unfiltered_collapse, release_stale_pages,
+-      preserve_donated_on_collapse, collapse_released,
+-      reobserve_hugepage_backed, pageflags, residency);
++      enable_collapse, enable_unfiltered_collapse, preserve_donated_on_collapse,
++      collapse_released, reobserve_hugepage_backed, pageflags, residency);
+   DrainFreedTrackers();
  }
  
-+TEST(MallocExtension, PeakMemoryUsageMatchesNumericProperty) {
-+  if (kSanitizerPresent) {
-+    GTEST_SKIP() << "Running under sanitizers";
-+  }
-+
-+  // Disable profile sampling so subsequent allocations raise peak backed bytes
-+  // without proportionally increasing sampled application bytes.
-+  ScopedParameter<MallocExtension::GetProfileSamplingInterval,
-+                  MallocExtension::SetProfileSamplingInterval>
-+      disable_sampling(0);
-+
-+  constexpr size_t kChunkSize = 256 << 10;
-+  constexpr size_t kNumChunks = 128;
-+  std::vector<void*> allocs;
-+  allocs.reserve(kNumChunks);
-+  for (size_t i = 0; i < kNumChunks; ++i) {
-+    void* volatile ptr = ::operator new(kChunkSize);
-+    allocs.push_back(static_cast<void*>(ptr));
-+  }
-+
-+  const std::optional<size_t> before =
-+      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
-+  const auto properties = MallocExtension::GetProperties();
-+  const std::optional<size_t> after =
-+      MallocExtension::GetNumericProperty("generic.peak_memory_usage");
-+
-+  for (void* ptr : allocs) {
-+    sized_delete(ptr, kChunkSize);
-+  }
-+
-+  ASSERT_NE(before, std::nullopt);
-+  ASSERT_NE(after, std::nullopt);
-+  ASSERT_THAT(properties,
-+              testing::Contains(testing::Key("generic.peak_memory_usage")));
-+  EXPECT_GE(properties.at("generic.peak_memory_usage").value, *before);
-+  EXPECT_LE(properties.at("generic.peak_memory_usage").value, *after);
-+}
-+
- // Test that when we resize the slab repeatedly, the metadata metric is
- // positive.
- TEST(MallocExtension, DynamicSlabMallocMetadata) {
+```
+
+**File**: `tcmalloc/huge_page_aware_allocator_fuzz.cc` (modified, +5/-23)
+```diff
+@@ -554,17 +554,6 @@ struct SetFillerPreferReleasedOverDonated {
+   }
+ };
+ 
+-struct SetEnableReleaseStalePages {
+-  bool value;
+-
+-  void Perform(State& state) const;
+-
+-  template <typename Sink>
+-  friend void AbslStringify(Sink& sink, const SetEnableReleaseStalePages& s) {
+-    absl::Format(&sink, "SetEnableReleaseStalePages{.value=%v}", s.value);
+-  }
+-};
+-
+ struct SetCollapseReleasedHugepages {
+   bool value;
+ 
+@@ -707,11 +696,11 @@ using ParamOp = std::variant<
+     SetHugeRegionAdaptiveRelease, SetAllocateSucceeds, SetBackAllocations,
+     SetBackSizeThresholdBytes, ReentrantSubprogram, SetEnableUnfilteredCollapse,
+     SetReleaseMaxFillerPages, SetPreferBackedFillerPages,
+-    SetFillerPreferReleasedOverDonated, SetEnableReleaseStalePages,
+-    SetCollapseReleasedHugepages, SetMadvNoHugepageHugeRegions,
+-    SetReobserveHugepageBacked, UpdateBitmaps, SetUsageLimitPressure,
+-    SetMinFreePagesToBreakDenseHugepage, SetMinFreePagesToBreakSparseHugepage,
+-    SetSubreleaseOrderByAllocationTime, SetRoundEnormousAllocsToHugepage>;
++    SetFillerPreferReleasedOverDonated, SetCollapseReleasedHugepages,
++    SetMadvNoHugepageHugeRegions, SetReobserveHugepageBacked, UpdateBitmaps,
++    SetUsageLimitPressure, SetMinFreePagesToBreakDenseHugepage,
++    SetMinFreePagesToBreakSparseHugepage, SetSubreleaseOrderByAllocationTime,
++    SetRoundEnormousAllocsToHugepage>;
+ 
+ template <typename Sink>
+ void AbslStringify(Sink& sink, const ParamOp& p) {
+@@ -1389,11 +1378,6 @@ void SetFillerPreferReleasedOverDonated::Perform(State& state) const {
+             : PreferReleasedOverDonated::kDisabled);
+ }
+ 
+-void SetEnableReleaseStalePages::Perform(State& state) const {
+-  state.allocator.forwarder().release_stale_pages.set(
+-      value ? ReleaseStalePages::kEnabled : ReleaseStalePages::kDisabled);
+-}
+-
+ void SetCollapseReleasedHugepages::Perform(State& state) const {
+   state.allocator.forwarder().collapse_released_hugepages.set(
+       value ? CollapseReleasedHugePages::kEnabled
+@@ -1591,8 +1575,6 @@ fuzztest::Domain<ChangeParam> GetChangeParamDomain(int depth) {
+       fuzztest::Map(
+           [](SetFillerPreferReleasedOverDonated s) { return ChangeParam{s}; },
+           fuzztest::Arbitrary<SetFillerPreferReleasedOverDonated>()),
+-      fuzztest::Map([](SetEnableReleaseStalePages s) { return ChangeParam{s}; },
+-                    fuzztest::Arbitrary<SetEnableReleaseStalePages>()),
+       fuzztest::Map(
+           [](SetCollapseReleasedHugepages s) { return ChangeParam{s}; },
+           fuzztest::Arbitrary<SetCollapseReleasedHugepages>()),
+```
+
+**File**: `tcmalloc/huge_page_aware_allocator_test.cc` (modified, +0/-3)
+```diff
+@@ -1851,9 +1851,6 @@ TEST_P(HugePageAwareAllocatorTest, StressCollapse) {
+       allocator_->forwarder().enable_unfiltered_collapse.set(
+           absl::Bernoulli(rng, 0.5) ? EnableUnfilteredCollapse::kEnabled
+                                     : EnableUnfilteredCollapse::kDisabled);
+-      allocator_->forwarder().release_stale_pages.set(
+-          absl::Bernoulli(rng, 0.5) ? ReleaseStalePages::kEnabled
+-                                    : ReleaseStalePages::kDisabled);
+       allocator_->forwarder().preserve_donated_on_collapse.set(
+           absl::Bernoulli(rng, 0.5) ? PreserveDonatedOnCollapse::kEnabled
+                                     : PreserveDonatedOnCollapse::kDisabled);
+```
+
+**File**: `tcmalloc/huge_page_filler.h` (modified, +1/-3)
+```diff
+@@ -707,7 +707,6 @@ class HugePageFiller {
+   void TreatHugepageTrackers(
+       EnableCollapse enable_collapse,
+       EnableUnfilteredCollapse enable_unfiltered_collapse,
+-      ReleaseStalePages release_stale_pages,
+       PreserveDonatedOnCollapse preserve_donated_on_collapse,
+       CollapseReleasedHugePages collapse_released,
+       ReobserveHugepageBacked reobserve_hugepage_backed,
+@@ -1820,7 +1819,6 @@ template <class TrackerType>
+ inline void HugePageFiller<TrackerType>::TreatHugepageTrackers(
+     EnableCollapse enable_collapse,
+     EnableUnfilteredCollapse enable_unfiltered_collapse,
+-    ReleaseStalePages release_stale_pages,
+     PreserveDonatedOnCollapse preserve_donated_on_collapse,
+     CollapseReleasedHugePages collapse_released,
+     ReobserveHugepageBacked reobserve_hugepage_backed, PageFlagsBase* pageflags,
+@@ -1836,7 +1834,7 @@ inline void HugePageFiller<TrackerType>::TreatHugepageTrackers(
+   HugePageUnbackedTrackerTreatment<TrackerType> unbacked_tracker_treatment(
+       clock_, pageflags, residency, collapse_, *this, enable_collapse,
+       subrelease_unbacked_mode_, enable_unfiltered_collapse,
+-      release_stale_pages, preserve_donated_on_collapse, collapse_released,
++      preserve_donated_on_collapse, collapse_released,
+       reobserve_hugepage_backed);
+ 
+   // Collect up to kTotalTrackersToScan trackers from our lists.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2032** (2026-12-17): Report peak backed bytes for generic.peak_memory_usage in GetProperties. (@copybara-service[bot])
-- **PR #2031** (2026-12-17): Enable 1% rollout for `TCMALLOC_SONIC_ENABLE_UNFILTERED_COLLAPSE`. (@copybara-service[bot])
-- **PR #2030** (2026-12-17): Enable SONIC experiment for unfiltered hugepage collapse. (@copybara-service[bot])
-- **PR #2027** (2026-12-16): Delete .github/CODEOWNERS. (@copybara-service[bot])
-- **PR #2026** (2026-12-16): Convert TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED into a holdback. (@copybara-service[bot])
-- **PR #2023** (2026-12-16): Skip ShrinkToUsageLimit when memory limits are unchanged. (@copybara-service[bot])
+- **PR #2050** (2026-12-22): Add holdback experiment for subreleasing unbacked hugepages. (@copybara-service[bot])
+- **PR #2049** (2026-12-22): Remove release_stale_pages opt-out wiring and make stale-page release unconditional. (@copybara-service[bot])
+- **PR #2047** (2026-12-22): Remove unused use_all_buckets_for_few_object_spans_in_cfl declaration. (@copybara-service[bot])
+- **PR #2046** (2026-12-22): Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION. (@copybara-service[bot])
+- **PR #2045** (closed): No public description (@copybara-service[bot])
+- **PR #2044** (2026-12-21): Wire CentralFreeList hugepage occupancy prioritization experiment. (@copybara-service[bot])
 
 ---
 
@@ -1398,31 +1555,31 @@ PiperOrigin-RevId: 1047412446
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Report peak backed bytes for generic.peak_memory_usage in GetProperties.
+## X. Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.
 
 **RULE**:
-When implementing operations in `tcmalloc/tcmalloc.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/experiment_config.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce325e7d`: Report peak backed bytes for generic.peak_memory_usage in GetProperties.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3ad9308`: Enable 1% rollout for TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/tcmalloc.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/experiment_config.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      static_cast<uint64_t>(stats.peak_stats.backed_bytes);
+    {Experiment::TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION, "TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      static_cast<uint64_t>(stats.peak_stats.sampled_application_bytes);
+    {Experiment::TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION, "TCMALLOC_SONIC_CFL_HUGEPAGE_OCCUPANCY_PRIORITIZATION"},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce325e7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3ad9308` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

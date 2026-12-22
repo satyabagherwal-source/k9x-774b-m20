@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T14:44:02.647Z",
+  "timestamp": "2026-12-22T20:13:17.346Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T14:44:02.647Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T20:13:17.346Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `4f276180`  
+> **Source Version**: `645f5e0c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T14:43:49.265Z  
+> **Timestamp**: 2026-12-22T20:13:07.731Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:43:49.258Z  
+> **Harvest Timestamp**: 2026-12-22T20:13:07.726Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -600,244 +600,673 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b22c49a4` (2026-12-22)
-**Commit Message**: Let /arc-loop run its paid attempts without asking for approval
+### Incident Patch 1: `645f5e0c` (2026-12-22)
+**Commit Message**: Withhold rule_mismatch beside a kind_mismatch in the v1 workbench
 
-A user's `/arc-loop <version> <puzzle-id>` invocation now authorizes the
-paid attempts of its own loop in advance. Neither the loop nor the
-`/arc-code` worker it launches asks before one, and the worker makes no
-paid run of its own: the loop's next attempt is the paid run of its fix.
+In a training pair where an object gets kind_mismatch, no object gets
+rule_mismatch any more. Another object may disagree only because of
+that wrong kind, and the pair's findings are computed anew when the
+rules run with the kind corrected. rule_mismatch is reported only for a
+pair in which kinds were tried and none explains a tried object.
+state_mismatch and kind_mismatch are as they were.
 
-`/arc-code` and `/arc-debug` on their own still ask right before each paid
-run, and `/arc-purposal` keeps its one run. No solver code changed and no
-paid run was made.
+The kinds that the rules compare kind with are now tried before the
+training objects' kinds; unknown and default still come last. The bound
+of 8 kinds therefore no longer cuts off a kind the rules act on when
+many objects have kinds of their own. expected and actual.kinds list
+the kinds in the order tried.
+
+For the model only findings in tool answers change. The solver's
+instructions and the tool descriptions are as they were.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gi7XbVxyC9evxTKaY
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +8/-5)
 ```diff
-@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
- | File | Policy |
- | --- | --- |
- | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
--| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
-+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
- | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
- | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
+@@ -225,11 +225,14 @@ Run every check that applies and record each result:
+   the strongest evidence of a root cause that needs no test answer. Re-run the
+   logged class, declarations and implementations offline, one program per
+   pair, to confirm the states. For each disagreeing object, `execute` also
+-  answers with `kind_mismatch`, whose `expected` lists the other kinds under
+-  which the rules give the state its cells measure, or with `rule_mismatch`,
+-  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
+-  or a wrong rule or object. Confirm either with the program the workbench
+-  ran: the canvas lines, the class, the pair's implementations,
++  tries the other kinds, the rules' before the objects'. It answers with
++  `kind_mismatch`, whose `expected` lists the kinds under which the rules give
++  the state its cells measure: a wrong label. Where none does, and no object
++  of the pair has `kind_mismatch`, it answers with `rule_mismatch`, whose
++  `actual.kinds` lists the kinds it tried: a wrong rule or object. Beside a
++  `kind_mismatch`, an object without a finding may disagree only because of
++  that label. Confirm either with the program the workbench ran: the canvas
++  lines, the class, the pair's implementations,
+   `<instance_name>.kind = "<kind>"`, the declarations and `Object[:]`. A pair
+   whose states differ in that order without the relabel gets neither, and so
+   does an object without a `kind`. "Kinds" in `arc/v1/README.md` has the
 ```
 
-**File**: `.claude/agents/arc-code.agent.md` (modified, +15/-7)
+**File**: `arc/README.md` (modified, +2/-1)
 ```diff
-@@ -205,13 +205,21 @@ the confirmed plan, once. Any repeat or change requires fresh confirmation.
- Never rerun for a better score. Use expected test grids only for scoring,
- never to change code, instructions or datasets.
+@@ -3473,7 +3473,8 @@ milestones in `src/reporting/terminal/milestones.ts`. Checking the result
+ of `execute` can take further Nucleoid runs: for a training object whose
+ output state disagrees with its cells, `src/workbench/findings.ts` runs the
+ pair again with the object under [other kinds](v1/README.md#kinds), and the
+-answer lists the kinds that explain the object, or says that none does. See the
++answer lists the kinds that explain the object or, when no kind explains any
++object of the pair, says that none does. See the
+ [v1 workbench](v1/README.md#the-workbench) and
+ [v2 plugin flow](v2/README.md#control-flow) for the individual steps.
  
--Only the confirmed solver run may use provider authentication already
--configured in its environment. Agents must never inspect, request or print
--credentials. Prevent all `.env` reads: disable Bun's automatic loading with
--`--no-env-file` and point `DOTENV_CONFIG_PATH` at a nonexistent scratch path
--for `arc/ref/arc.ts` and `arc/v1/arc.ts`. Use a scratch copy without any
--environment files for `arc/v2/arc.ts`, which loads the workspace file
--directly. If the solver cannot authenticate this way, stop.
-+The one exception is `/arc-loop`. The user's invocation of it authorizes the
-+paid attempts of its loop in advance, under the
-+[skill's rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval),
-+and nobody asks before one. When that loop launched you, ask for no
-+confirmation and hand none back. Check your change offline and make no paid
-+run of your own: the loop's next attempt is the paid run of your fix.
+```
+
+**File**: `arc/v1/README.md` (modified, +28/-18)
+```diff
+@@ -216,22 +216,27 @@ was given another kind. `state_mismatch` then says that the object's output
+ state is wrong, but not whether its label or the rule is. So when `execute`
+ has run the rules over a training pair, the workbench runs the pair again for
+ each object whose output state disagrees, with that object under each other
+-kind, and adds one finding for the object to the pair's checks:
++kind, and adds at most one finding for the object to the pair's checks:
+ 
+-| Code            | When                                        | `expected`                | `actual`                                         |
+-| --------------- | ------------------------------------------- | ------------------------- | ------------------------------------------------ |
+-| `kind_mismatch` | At least one other kind explains the object | The kinds that explain it | The kind the object has                          |
+-| `rule_mismatch` | Kinds were tried, and none explains it      | none                      | `{"kinds": […]}`: the kinds tried, its own first |
++| Code            | When                                                                    | `expected`                | `actual`                                         |
++| --------------- | ----------------------------------------------------------------------- | ------------------------- | ------------------------------------------------ |
++| `kind_mismatch` | At least one other kind explains the object                             | The kinds that explain it | The kind the object has                          |
++| `rule_mismatch` | Kinds were tried, none explains it, and the pair has no `kind_mismatch` | none                      | `{"kinds": […]}`: the kinds tried, its own first |
+ 
+ `kind_mismatch` points at the object's `kind`, with the `path` `train`, the
+ pair, `instances`, the object's index, `input_value`, `kind`. `rule_mismatch`
+-points at its `output_value`.
+-
+-- **The kinds tried** are, besides the object's own, every kind that a
+-  training object has in its input state, every kind that the rules compare
+-  `kind` with (`is`, `is not`, `==` or `!=`, then one word), `unknown` and
+-  `default`. Only plain words are tried, and each is written into the program
+-  as a quoted string.
++points at its `output_value`. Both list the kinds in the order tried.
 +
-+Only a confirmed solver run, or an attempt that `/arc-loop` authorizes, may
-+use provider authentication already configured in its environment. Agents
-+must never inspect, request or print credentials. Prevent all `.env` reads:
-+disable Bun's automatic loading with `--no-env-file` and point
-+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
-+`arc/v1/arc.ts`. Use a scratch copy without any environment files for
-+`arc/v2/arc.ts`, which loads the workspace file directly. If the solver
-+cannot authenticate this way, stop.
- 
- ## Keep in step
- 
-```
-
-**File**: `.claude/agents/arc-loop.agent.md` (modified, +7/-4)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: arc-loop
--description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. Each paid attempt needs separate confirmation.
-+description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
- include-custom-instructions: true
- ---
- 
-@@ -18,9 +18,12 @@ the [ARC instructions](../rules/arc.instructions.md) and the
-   or raw run log to a worker or solver.
- - Delegate each solver change to [arc-code](arc-code.agent.md). You do not
-   edit the solver, datasets, scoring or configuration, commit or push.
--- Ask immediately before **each** paid run. If you cannot ask or launch the
--  worker, hand the next step and archive location back to the caller. Do
--  not bypass either step or treat a previous approval as permission.
-+- Ask for no approval before a paid attempt: the user's invocation
-+  [authorizes them in advance](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval).
-+  Say what is about to run, run it once, and stay inside that authorization:
-+  this version and puzzle, one run for each new fix, and never a loop you
-+  started on your own. If you cannot launch the worker, hand the next step
-+  and archive location back to the caller.
- - Keep each attempt's evidence, including failures before the solver starts.
-   Report the version, puzzle ID, attempt outcomes and paths, diagnoses, local
-   fix commits and stopping reason. Only a scored exact match is solved.
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +10/-3)
-```diff
-@@ -47,8 +47,12 @@ model and commits its progress, but never pushes it.
- Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
- diagnose a failed `ref`, `v1` or `v2` run, have `/arc-code` fix a general solver
- problem, and retry until an exact match or a blocker. Both arguments are
--required. Each paid run needs its own confirmation. This is not a proposal
--run and never retries a scored `/arc-purposal` candidate.
-+required. Its paid runs need no human approval: the user's invocation
-+authorizes the loop's attempts in advance, under the
-+[skill's authorization rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval),
-+so neither the loop nor the `/arc-code` worker it launches asks before one.
-+This is not a proposal run and never retries a scored `/arc-purposal`
-+candidate.
- 
- `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
- reading: its class declaration, declarations and output canvas, and each
-@@ -179,7 +183,10 @@ failed hard criterion rejects it, under the
- Do not read or expose credentials, make paid LLM calls without authorization,
- or alter provider/model settings merely to manufacture a passing result. An
- `/arc-purposal` invocation authorizes its one `bun start <puzzle-id>` run and
--nothing more.
-+nothing more. An `/arc-loop` invocation authorizes the paid attempts of its
-+own loop, on its one solver and puzzle, without further human approval, and
-+nothing more. `/arc-code` and `/arc-debug` on their own still ask the user
-+right before each paid run.
- 
- ## Grouped, side-by-side terminal output
- 
-```
-
-**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
-```diff
-@@ -19,7 +19,8 @@ profile is not already your system prompt, delegate this request to the
-   [control-flow diagram](../../agents/arc-code.agent.md#control-flow-diagram).
- - Check the change offline. The user must explicitly confirm
-   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
--  immediately before it starts.
-+  immediately before it starts. When `/arc-loop` launched you, ask for no
-+  confirmation: its invocation authorizes the loop's own paid attempts.
- - Add no automated tests, and never read `.env` files or credentials.
- - Commit the progress in local commits that hold only your own changes, and
-   never push, under the profile's
-```
-
-**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +38/-15)
-```diff
-@@ -1,13 +1,12 @@
- ---
- name: arc-loop
--description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID.
-+description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID. Its paid attempts run without asking for approval.
- argument-hint: "<ref|v1|v2> <puzzle-id>"
- ---
- 
- Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
--ask for confirmation and launch `arc-code`. Follow the
--[agent profile](../../agents/arc-loop.agent.md) and the
--[ARC instructions](../../rules/arc.instructions.md).
-+launch `arc-code`. Follow the [agent profile](../../agents/arc-loop.agent.md)
-+and the [ARC instructions](../../rules/arc.instructions.md).
- 
- ## Select exactly one run
- 
-@@ -29,8 +28,31 @@ Copy the selected solver's existing log there as `previous.log.json`, if
- present, before any attempt. Verify its ID, solver, provenance and freshness;
- never count an older log as a new attempt. Diagnose a relevant failed run
- first. A current exact match needs no retry. Without a usable log, collect
--one baseline attempt under the confirmation rule below. Never rerun a scored
--`/arc-purposal` candidate or use this loop to select NUC outcomes.
-+one baseline attempt as [One attempt](#one-attempt) describes. Never rerun a
-+scored `/arc-purposal` candidate or use this loop to select NUC outcomes.
++While an object of a pair has `kind_mismatch`, no object of that pair gets
++`rule_mismatch`: another object may disagree only because of that wrong kind.
++The rules run again once the kind is corrected, and the pair's findings are
++then computed anew.
 +
-+## Paid attempts need no approval
-+
-+The user's `/arc-loop <version> <puzzle-id>` request authorizes this
-+invocation's paid attempts in advance. Never ask for approval before one, and
-+never pause to wait for it. This is the one exception to
-+[Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
-+
-+- **Covered:** the numbered attempts of this invocation on the selected
-+  version and puzzle, each run once through `run-attempt.ps1`: a baseline
-+  when no usable log exists, then one attempt after each new fix commit.
-+- **The worker:** the `arc-code` worker asks nobody either and hands no
-+  confirmation question back. It checks its fix offline, and the next
-+  attempt is the paid run of that fix, so each solver revision runs once.
-+- **Not covered:** another puzzle or version, a batch such as
-+  `run-puzzles.ps1`, the ARC Benchmark workflow, a second run of an unchanged
-+  solver, a scored `/arc-purposal` candidate, and any change of provider,
-+  model or sampling. Those keep their own rules.
-+- **Only the user gives it.** Never start a loop on your own to obtain it. A
-+  user stop ends it at once, also between attempts.
-+- **Keep it visible.** Right before each attempt, say in one line what is
-+  about to run: the version, adapter, actual model, puzzle and attempt
-+  number. Report what each attempt cost, as far as its log records it.
- 
- ## Diagnose and fix
- 
-@@ -47,8 +69,9 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
-    [`/arc-code`](../arc-code/SKILL.md) worker the selected solver, the
-    training evidence and the smallest general behavior to fix. Require
-    offline checks and a local commit. No puzzle-specific branches, answer
--   lookups, dataset edits, model/provider switches, scoring changes, relaxed
--   checks or paid runs by the worker.
-+   lookups, dataset edits, model/provider switches, scoring changes or
-+   relaxed checks. The worker makes no paid run and asks for none: the next
-+   attempt is the paid run of its fix.
- 3. Record the cause, evidence and fix commit beside the failed attempt.
-    Verify the worker's handoff and that the next run includes the change.
-    Do not retry an unchanged solver for a better score. Stop on a missing
-@@ -67,11 +90,11 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
-    If setup fails before the helper starts, keep the setup output and a
-    failed `attempt.json` with the cause and a null solver exit code in that
-    attempt's directory. Stop without reporting a solver result.
--2. Follow [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run)
--   immediately before launching. Name the version, adapter, actual model,
--   puzzle, attempt number, one-run scope and potential cost. One run can
--   make many billable calls. A slash command, earlier approval or general
--   permission is not confirmation. Without explicit approval, pause offline.
-+2. Do not ask for approval: the invocation
-+   [authorizes the attempt](#paid-attempts-need-no-approval). Right before
-+   launching, say in one line what is about to run: the version, adapter,
-+   actual model, puzzle and attempt number. One run can make many billable
-+   calls.
- 3. From the **scratch** `arc/` run exactly once:
- 
-    ```powershell
-@@ -88,5 +111,5 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
-    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
-    an execution error. A miss
++- **The kinds tried** are, besides the object's own and in this order, every
++  kind that the rules compare `kind` with (`is`, `is not`, `==` or `!=`, then
++  one word), every kind that a training object has in its input state,
++  `unknown` and `default`. Only plain words are tried, and each is written
++  into the program as a quoted string.
+ - **A relabelled run** states the canvas, the class, every implementation of
+   the pair, `<instance_name>.kind = "<kind>"`, the rules and `Object[:]`. The
+   kind is assigned before the rules are stated, so the rules meet the object
+@@ -245,7 +250,9 @@ points at its `output_value`.
+   tried and never refuses the call. An object gets neither finding when its
+   input state holds no `kind` as a string, or when no kind could be tried.
+ - **The bound** is the first 8 disagreeing objects of a pair and 8 kinds for
+-  each: at most 65 runs after the pair's own.
++  each: at most 65 runs after the pair's own. The rules' kinds come first, so
++  one of them is left out only when the rules name more than 8 kinds besides
++  the object's own.
+ - **The findings belong to the pair's execution.** They stay with the pair's
+   other checks, in `execute`, `status` and a refused `submit`, until the pair
+   is executed again, its objects are replaced or the world model changes. New
+@@ -551,11 +558,14 @@ The batch runner and dataset PDF belong to the workspace, not to v1.
+   compares: place, size and count. A kind whose rules change only a color, or
+   anything else the cells are not measured for, is not told apart: such a
+   wrong label opens no check, and several kinds can explain one object. A
+-  relabel changes one object, so an object that disagrees only because
+-  another object of its pair has the wrong kind gets `rule_mismatch`, beside
+-  that object's `kind_mismatch`. A rule that reads `kind@first` does not see
+-  a relabel. A kind that the rules name only inside an expression, such as a
+-  list, is tried only when a training object has it.
++  relabel changes one object, so no kind explains an object that disagrees
++  only because another object of its pair has the wrong kind. Its
++  `rule_mismatch` is withheld while the other object has `kind_mismatch`, but
++  not when the other object agrees with its own cells and is therefore never
++  relabelled. Two objects whose wrong kinds explain them only together both
++  get `rule_mismatch`. 
 ```
 
-**File**: `arc/README.md` (modified, +5/-4)
+**File**: `arc/v1/src/workbench/findings.ts` (modified, +5/-4)
 ```diff
-@@ -50,10 +50,11 @@ and annotated examples. Never use expected answers to guide a retry.
- `/arc-loop ref 0d3d703e`, for example, investigates a failed run and asks
- `/arc-code` for a general fix supported by training data or an operational
- error. Both the solver (`ref`, `v1` or `v2`) and the training puzzle ID are
--required. Each paid attempt needs separate confirmation. `run-attempt.ps1`
--runs once in scratch and saves `attempt.json`, stdout, stderr and any fresh
--solver log in a new `attempt-<n>` directory outside Git. The loop stops on
--a confirmed exact match or a blocker, not on exit code alone.
-+required. The invocation authorizes its paid attempts in advance, so the loop
-+runs them without asking for approval. `run-attempt.ps1` runs once in scratch
-+and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
-+`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
-+match or a blocker, not on exit code alone.
+@@ -260,7 +260,8 @@ export async function relabelling(
+   const candidates: string[] = [
+     ...new Set([...kinds, "unknown", "default"]),
+   ].filter((kind: string) => word.test(kind));
+-  const findings: Finding[] = [];
++  const mislabelled: Finding[] = [];
++  const unexplained: Finding[] = [];
+   for (const { instance, index, kind: own } of disagreeing) {
+     const tried: string[] = [];
+     const explaining: string[] = [];
+@@ -285,21 +286,21 @@ export async function relabelling(
+       }
+     }
+     if (explaining.length > 0) {
+-      findings.push({
++      mislabelled.push({
+         code: "kind_mismatch",
+         path: [...path, "instances", index, "input_value", "kind"],
+         expected: explaining,
+         actual: own,
+       });
+     } else if (tried.length > 0) {
+-      findings.push({
++      unexplained.push({
+         code: "rule_mismatch",
+         path: [...path, "instances", index, "output_value"],
+         actual: { kinds: [own, ...tried] },
+       });
+     }
+   }
+-  return findings;
++  return mislabelled.length > 0 ? mislabelled : unexplained;
+ }
  
- ## Development
+ export function unseen(
+```
+
+**File**: `arc/v1/src/workbench/tools/modeling.ts` (modified, +1/-1)
+```diff
+@@ -385,7 +385,7 @@ export class ModelingTools extends Toolset {
+     const instances: readonly TrainingInstance[] = slot.instances ?? [];
+     slot.relabelling = await relabelling(
+       instances,
+-      [...progress.kinds(), ...comparedKinds(model.declarations)],
++      [...comparedKinds(model.declarations), ...progress.kinds()],
+       pathOf(slot),
+       (label?: Label) =>
+         relabelled(world, canvasOf(slot.input_matrix), model, instances, label),
+```
+
+---
+
+### Incident Patch 2: `a411a8f2` (2026-12-22)
+**Commit Message**: Tell a wrong kind from a wrong rule in the v1 workbench
+
+When execute leaves a training object's output state in disagreement
+with its output cells, the workbench now runs the pair again with that
+object under each other kind, assigned before the rules are stated, and
+adds one open check for the object. kind_mismatch lists the kinds under
+which the rules give the state its cells measure. rule_mismatch lists
+the kinds tried when none does. The kinds are those of the training
+objects, those the rules compare kind with, unknown and default, for at
+most 8 objects of a pair and 8 kinds each. A pair whose states depend on
+the order of its statements gets neither finding, and a relabelled run
+that Nucleoid refuses counts as not tried.
+
+Once every training pair has its objects, a test object whose kind no
+training object has, and that is not unknown, opens unseen_kind.
+
+All three hold a submission back as the other open checks do, and the
+terminal shows them in the call's table of open checks. Steps 5 and 7
+of the solver's instructions say what they mean.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gi7XbVxyC9evxTKaY
+
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +14/-3)
+```diff
+@@ -214,15 +214,26 @@ Run every check that applies and record each result:
+   `arc/v1/src/domain/matrix.ts` gives them. Current datasets keep pixels in
+   the matrices, not in object states. Only for a legacy model that declares
+   `grid`, compare it with the input mask cropped to its nonzero bounding box.
+-  The workbench does not check other properties such as color, kind and
+-  orientation.
++  The workbench does not check other properties such as color and
++  orientation. Of `kind` it checks that a test object has one that a training
++  object has, or `unknown`: the open check `unseen_kind` lists them in
++  `expected`.
+ - **Training replay.** Every training instance's rule-derived `output_value`
+   agrees with its actual `output_instance_matrix`: the position, size, volume
+   and colors. The workbench compares all but the colors, as open checks. A
+   disagreement means the world model mispredicts its own training data. This is
+   the strongest evidence of a root cause that needs no test answer. Re-run the
+   logged class, declarations and implementations offline, one program per
+-  pair, to confirm the states.
++  pair, to confirm the states. For each disagreeing object, `execute` also
++  answers with `kind_mismatch`, whose `expected` lists the other kinds under
++  which the rules give the state its cells measure, or with `rule_mismatch`,
++  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
++  or a wrong rule or object. Confirm either with the program the workbench
++  ran: the canvas lines, the class, the pair's implementations,
++  `<instance_name>.kind = "<kind>"`, the declarations and `Object[:]`. A pair
++  whose states differ in that order without the relabel gets neither, and so
++  does an object without a `kind`. "Kinds" in `arc/v1/README.md` has the
++  kinds tried and the limits.
+ - **Synthesis.** In v1, `variation` numbers a routine of
+   `workbench.synthesis.routines` in `arc/v1/arc.config.json`, and the copies equal
+   those that `vary` in `arc/v1/src/domain/synthesis.ts` makes from the pair's
+```
+
+**File**: `arc/README.md` (modified, +5/-1)
+```diff
+@@ -3469,7 +3469,11 @@ across pairs and allow two retries of a failed rules execution per test input.
+ In v1, `src/flow.ts` forwards conductor and
+ workbench events to `src/reporting/journal.ts`, which writes them through
+ v1's own `src/reporting/run-log.ts`, and turns display events into
+-milestones in `src/reporting/terminal/milestones.ts`. See the
++milestones in `src/reporting/terminal/milestones.ts`. Checking the result
++of `execute` can take further Nucleoid runs: for a training object whose
++output state disagrees with its cells, `src/workbench/findings.ts` runs the
++pair again with the object under [other kinds](v1/README.md#kinds), and the
++answer lists the kinds that explain the object, or says that none does. See the
+ [v1 workbench](v1/README.md#the-workbench) and
+ [v2 plugin flow](v2/README.md#control-flow) for the individual steps.
  
+```
+
+**File**: `arc/v1/README.md` (modified, +66/-1)
+```diff
+@@ -189,6 +189,9 @@ stays listed until it is resolved.
+ | Every nonzero cell of an input belongs to an object                                                      | `uncovered_cells`                           | open |
+ | A training pair's output objects compose to the pair's output                                            | `output_mismatch`                           | open |
+ | A training object's output state is what its output cells measure                                        | `state_mismatch`                            | open |
++| A training object has a `kind` under which the rules give the state its output cells measure             | `kind_mismatch`                             | open |
++| Some `kind` lets the rules give a training object the state its output cells measure                     | `rule_mismatch`                             | open |
++| A test object's `kind` is one that a training object has, or `unknown`                                   | `unseen_kind`                               | open |
+ | A test object's drawing is what its output state describes                                               | `drawing_mismatch`                          | open |
+ 
+ An object whose output state has `volume` `0` is not drawn: it needs no
+@@ -206,6 +209,59 @@ A submission is always refused while a step is missing: objects that are not
+ set, rules that have not run under the current world model, or a test object
+ without its drawing. Synthesis is never such a step.
+ 
++#### Kinds
++
++A rule that a kind guards, `if $Object.kind is l6747:`, skips an object that
++was given another kind. `state_mismatch` then says that the object's output
++state is wrong, but not whether its label or the rule is. So when `execute`
++has run the rules over a training pair, the workbench runs the pair again for
++each object whose output state disagrees, with that object under each other
++kind, and adds one finding for the object to the pair's checks:
++
++| Code            | When                                        | `expected`                | `actual`                                         |
++| --------------- | ------------------------------------------- | ------------------------- | ------------------------------------------------ |
++| `kind_mismatch` | At least one other kind explains the object | The kinds that explain it | The kind the object has                          |
++| `rule_mismatch` | Kinds were tried, and none explains it      | none                      | `{"kinds": […]}`: the kinds tried, its own first |
++
++`kind_mismatch` points at the object's `kind`, with the `path` `train`, the
++pair, `instances`, the object's index, `input_value`, `kind`. `rule_mismatch`
++points at its `output_value`.
++
++- **The kinds tried** are, besides the object's own, every kind that a
++  training object has in its input state, every kind that the rules compare
++  `kind` with (`is`, `is not`, `==` or `!=`, then one word), `unknown` and
++  `default`. Only plain words are tried, and each is written into the program
++  as a quoted string.
++- **A relabelled run** states the canvas, the class, every implementation of
++  the pair, `<instance_name>.kind = "<kind>"`, the rules and `Object[:]`. The
++  kind is assigned before the rules are stated, so the rules meet the object
++  under it. The pair's own run states the rules first, so the workbench runs
++  the new order once without a relabel: when that gives other states than the
++  pair's own run did, the pair gets neither finding.
++- **A kind explains the object** when its run gives the object an output
++  state that agrees with its output cells in what `state_mismatch` compares,
++  and no other object of the pair that agreed before disagrees now.
++- **A run that Nucleoid refuses**, a rule that throws included, counts as not
++  tried and never refuses the call. An object gets neither finding when its
++  input state holds no `kind` as a string, or when no kind could be tried.
++- **The bound** is the first 8 disagreeing objects of a pair and 8 kinds for
++  each: at most 65 runs after the pair's own.
++- **The findings belong to the pair's execution.** They stay with the pair's
++  other checks, in `execute`, `status` and a refused `submit`, until the pair
++  is executed again, its objects are replaced or the world model changes. New
++  objects for another pair do not compute them again.
++
++`unseen_kind` needs no run. Once every training pair has its objects, a test
++object opens it when its input state holds a `kind`, as a string, that no
++training object's input state has and that is not `unknown`. Its `path` is
++`test`, `instances`, the object's index, `input_value`, `kind`. `expected`
++lists the training objects' kinds and then `unknown`, and `actual` is the
++object's kind. `instances` and `execute` list it for the test input, and so
++do `status` and a refused `submit`. It follows the training objects as they
++change.
++
++Synthesized copies get none of the three.
++
+ ### Synthesis
+ 
+ `
+```
+
+**File**: `arc/v1/agent/agents/solver.md` (modified, +2/-2)
+```diff
+@@ -50,7 +50,7 @@ Work from the whole to the parts.
+ 
+    Every nonzero cell of the input belongs to an object. What an implementation says about place and size must be what the object's input cells measure: `x` and `y` are the column and row of the top-left cell of its bounding box, counted from 0, `width` and `height` are that box's size, and `volume` counts the cells.
+ 
+-5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
++5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. For an output state that disagrees, the workbench also tries the object under the other kinds: `kind_mismatch` lists in `expected` the kinds under which the rules give the state its cells measure, so the object's `kind` is what to change; `rule_mismatch` says that no kind does, so the rules or the rest of the object are. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
+ 
+ 6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
+    - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
+@@ -59,7 +59,7 @@ Work from the whole to the parts.
+ 
+    Do this for the training pairs before you predict. A submission does not wait for it: `remaining` marks these steps `optional`.
+ 
+-7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. A test object's `kind` is one that the training objects have, or `unknown`: `unseen_kind` lists them in `expected`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
+ 
+ 8. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
+ 
+```
+
+**File**: `arc/v1/src/nucleoid/world.ts` (modified, +30/-0)
+```diff
+@@ -14,6 +14,11 @@ export function canvasOf(matrix: ReadonlyGrid): Canvas {
+   return { width: matrix[0].length, height: matrix.length };
+ }
+ 
++export interface Label {
++  readonly instance_name: string;
++  readonly kind: string;
++}
++
+ /**
+  * The symbolic side of the world model: it composes Nucleoid programs from
+  * the class, its declarative rules and the instances' implementations, and
+@@ -65,6 +70,31 @@ export class World {
+       "invalid_object_states",
+     );
+   }
++
++  async relabel(
++    canvas: Canvas,
++    class_declaration: string,
++    declarations: readonly string[],
++    implementations: readonly string[],
++    label?: Label,
++  ): Promise<ObjectState[]> {
++    return conform(
++      ObjectStatesSchema,
++      await this.runtime.run(
++        program(
++          canvas,
++          class_declaration,
++          ...implementations,
++          ...(label
++            ? [`${label.instance_name}.kind = ${JSON.stringify(label.kind)}`]
++            : []),
++          ...declarations,
++          "Object[:]",
++        ),
++      ),
++      "invalid_object_states",
++    );
++  }
+ }
+ 
+ function program(canvas: Canvas, ...statements: string[]): string {
+```
+
+**File**: `arc/v1/src/workbench/findings.ts` (modified, +132/-0)
+```diff
+@@ -1,3 +1,4 @@
++import { isDeepStrictEqual } from "node:util";
+ import type { JsonValue } from "../core/json.ts";
+ import { frame } from "../domain/canvas.ts";
+ import {
+@@ -15,6 +16,7 @@ import type {
+   TestInstance,
+   TrainingInstance,
+ } from "../domain/model.ts";
++import type { Label } from "../nucleoid/world.ts";
+ 
+ export type Path = readonly (string | number)[];
+ 
+@@ -36,6 +38,15 @@ const MEASURES = ["x", "y", "width", "height", "volume"] as const;
+ /** How many cells one finding lists before it only counts them. */
+ const cellLimit = 8;
+ 
++const relabelLimit = 8;
++
++const word = /^[A-Za-z_][A-Za-z0-9_]*$/;
++
++const comparedKind =
++  /\bkind(?:\s+is\b(?:\s+not\b)?|\s*[!=]=)\s*(?!not\b)(["']?)([A-Za-z_][A-Za-z0-9_]*)\1(?![\w.([])/g;
++
++type Relabel = (label?: Label) => Promise<readonly ObjectState[] | undefined>;
++
+ function sizeOf(matrix: ReadonlyGrid): { width: number; height: number } {
+   return { width: matrix[0]?.length ?? 0, height: matrix.length };
+ }
+@@ -191,6 +202,127 @@ export function replay(
+   );
+ }
+ 
++export function comparedKinds(declarations: readonly string[]): string[] {
++  return declarations.flatMap((declaration: string) =>
++    Array.from(declaration.matchAll(comparedKind), ([, , kind]) => kind),
++  );
++}
++
++function explained(
++  instance: TrainingInstance,
++  states: readonly ObjectState[],
++): boolean {
++  const output_value: ObjectState | undefined = states.find(
++    ({ id }) => id === instance.instance_name,
++  );
++  return (
++    output_value !== undefined &&
++    replay([{ ...instance, output_value }], []).length === 0
++  );
++}
++
++export async function relabelling(
++  instances: readonly TrainingInstance[],
++  kinds: readonly string[],
++  path: Path,
++  relabel: Relabel,
++): Promise<Finding[]> {
++  const agreed: boolean[] = instances.map(
++    (instance) => replay([instance], []).length === 0,
++  );
++  const disagreeing = instances
++    .flatMap((instance, index: number) => {
++      const { kind } = instance.input_value;
++      return !agreed[index] &&
++        typeof kind === "string" &&
++        word.test(instance.instance_name)
++        ? [{ instance, index, kind }]
++        : [];
++    })
++    .slice(0, relabelLimit);
++  if (disagreeing.length === 0) {
++    return [];
++  }
++
++  const unlabelled = await relabel();
++  if (
++    unlabelled?.length !== instances.length ||
++    !instances.every(({ instance_name, output_value }) =>
++      isDeepStrictEqual(
++        unlabelled.find(({ id }) => id === instance_name),
++        output_value,
++      ),
++    )
++  ) {
++    return [];
++  }
++
++  const candidates: string[] = [
++    ...new Set([...kinds, "unknown", "default"]),
++  ].filter((kind: string) => word.test(kind));
++  const findings: Finding[] = [];
++  for (const { instance, index, kind: own } of disagreeing) {
++    const tried: string[] = [];
++    const explaining: string[] = [];
++    for (const kind of candidates
++      .filter((candidate: string) => candidate !== own)
++      .slice(0, relabelLimit)) {
++      const states = await relabel({
++        instance_name: instance.instance_name,
++        kind,
++      });
++      if (!states) {
++        continue;
++      }
++      tried.push(kind);
++      if (
++        instances.every(
++          (other, at: number) =>
++            (at !== index && !agreed[at]) || explained(other, states),
++        )
++      ) {
++        explaining.push(kind);
++      }
++    }
++    if (explaining.length > 0) {
++      findings.push({
++        code: "kind_mismatch",
++        path: [...path, "instances", index, "input_value", "kind"],
++        expected: explaining,
++        actual: own,
++      });
++    } else if (tried.length > 0) {
++      findings.push({
++        code: "rule_mismatch",
++        path: [...path, "instances", index, "output_value"],
++        actual: { kinds: [own, ...tried] },
++      });
++    }
++  }
++  return findings;
++}
++
++export function unseen(
++  instances: readonly TestInstance[],
++  kinds: readonly string[],
++  path: Path,
++): Finding[] {
++  const expected: string[] = [...new Set([...kinds, "unknown"])];
++  return instances.flatMap(
++    ({ input_value: { kind } }, index: number): Finding[] =>
++      typeof kind === "string" && !expected.includes(kind)
++        ? [
++            {
++              code: "unseen_kind",
++              path: [...path, "instances", index, "input_value", "kind"],
++              expected,
++              actual: kind,
++            },
++          ]
++        : [],
++  );
++}
++
+ /**
+  * The output objects of a training pair, composed as a prediction is, laid
+  * over each other on the input's canvas and framed as the output canvas
+```
+
+**File**: `arc/v1/src/workbench/nucleoid.ts` (modified, +24/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import { NucleoidError } from "../core/errors.ts";
+ import { InvalidDataError } from "../core/validation.ts";
+ import type { ObjectState, WorldModel } from "../domain/model.ts";
+-import type { Canvas, World } from "../nucleoid/world.ts";
++import type { Canvas, Label, World } from "../nucleoid/world.ts";
+ import type { Finding, Path } from "./findings.ts";
+ import { Rejection } from "./tool.ts";
+ 
+@@ -83,3 +83,26 @@ export async function apply(
+   }
+   return objects;
+ }
++
++export async function relabelled(
++  world: World,
++  canvas: Canvas,
++  { class_declaration, declarations }: WorldModel,
++  instances: readonly Named[],
++  label?: Label,
++): Promise<ObjectState[] | undefined> {
++  try {
++    return await world.relabel(
++      canvas,
++      class_declaration,
++      declarations,
++      instances.map(({ implementation }) => implementation),
++      label,
++    );
++  } catch (error) {
++    if (error instanceof NucleoidError || error instanceof InvalidDataError) {
++      return undefined;
++    }
++    throw error;
++  }
++}
+```
+
+**File**: `arc/v1/src/workbench/progress.ts` (modified, +21/-1)
+```diff
+@@ -14,6 +14,7 @@ import {
+   misdrawn,
+   replay,
+   uncovered,
++  unseen,
+   type Finding,
+   type Path,
+ } from "./findings.ts";
+@@ -83,6 +84,7 @@ export interface PairSlot extends Steps {
+   readonly pair: number;
+   readonly output_matrix: Grid;
+   instances: TrainingInstance[] | undefined;
++  relabelling: readonly Finding[];
+ }
+ 
+ /** The objects of the test input. */
+@@ -165,6 +167,7 @@ export class Progress {
+       input_matrix: input,
+       output_matrix: output,
+       instances: undefined,
++      relabelling: [],
+       encodedAt: undefined,
+       executedAt: undefined,
+     }));
+@@ -352,6 +355,18 @@ export class Progress {
+     };
+   }
+ 
++  kinds(): string[] {
++    return [
++      ...new Set(
++        this.train.flatMap(({ instances }) =>
++          (instances ?? []).flatMap(({ input_value: { kind } }) =>
++            typeof kind === "string" ? [kind] : [],
++          ),
++        ),
++      ),
++    ];
++  }
++
+   /** Every open check: where the work so far departs from the puzzle. */
+   findings(): Finding[] {
+     return this.slots().flatMap((slot: Slot) => this.findingsOf(slot));
+@@ -386,11 +401,16 @@ export class Progress {
+               path,
+             )
+           : []),
+-        ...(executed ? replay(slot.instances, path) : []),
++        ...(executed
++          ? [...replay(slot.instances, path), ...slot.relabelling]
++          : []),
+       ];
+     }
+     return [
+       ...coverage,
++      ...(this.train.every(({ instances }) => instances !== undefined)
++        ? unseen(slot.instances, this.kinds(), path)
++        : []),
+       ...(executed
+         ? slot.instances.flatMap((instance: TestInstance) =>
+             misdrawn(instance, [...path, instance.instance_name]),
 ```
 
 #### Recent Merged Pull Requests:
@@ -866,31 +1295,42 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Let /arc-loop run its paid attempts without asking for approval
+## X. Withhold rule_mismatch beside a kind_mismatch in the v1 workbench
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b22c49a4`: Let /arc-loop run its paid attempts without asking for approval. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `645f5e0c`: Withhold rule_mismatch beside a kind_mismatch in the v1 workbench. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+  tries the other kinds, the rules' before the objects'. It answers with
+  `kind_mismatch`, whose `expected` lists the kinds under which the rules give
+  the state its cells measure: a wrong label. Where none does, and no object
+  of the pair has `kind_mismatch`, it answers with `rule_mismatch`, whose
+  `actual.kinds` lists the kinds it tried: a wrong rule or object. Beside a
+  `kind_mismatch`, an object without a finding may disagree only because of
+  that label. Confirm either with the program the workbench ran: the canvas
+  lines, the class, the pair's implementations,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
+  answers with `kind_mismatch`, whose `expected` lists the other kinds under
+  which the rules give the state its cells measure, or with `rule_mismatch`,
+  whose `actual.kinds` lists the kinds it tried when none does: a wrong label,
+  or a wrong rule or object. Confirm either with the program the workbench
+  ran: the canvas lines, the class, the pair's implementations,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b22c49a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `645f5e0c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
