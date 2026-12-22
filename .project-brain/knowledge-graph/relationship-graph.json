@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T02:13:11.712Z",
+  "updated_at": "2026-12-22T03:53:07.482Z",
   "statistics": {
-    "total_nodes": 1156,
+    "total_nodes": 1158,
     "total_edges": 400,
     "domain_distribution": {
       "D": 554,
       "M": 1,
-      "H": 304,
+      "H": 306,
       "J": 41,
       "K": 104,
       "L": 34,
@@ -25760,6 +25760,50 @@
       ],
       "created_at": "2026-12-22T02:13:11.712Z",
       "updated_at": "2026-12-22T02:13:11.712Z"
+    },
+    "DOM-H-EFB0E580": {
+      "id": "DOM-H-EFB0E580",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Double-Application of Refusal LoRA on RCO Pre-Baked Weights (BUG-RCO-01)",
+      "summary": "The RCO weight surgery removes the refusal vector $v$ by projecting $W' = W - v v^T W$. When the standalone LoRA is reapplied, it re-subtrac -> If an adapter is permanently compiled/baked into tensor storage, the system must enforce mutually exclusive configuration guards preventing ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T03:51:45.600Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-22T03:52:19.814Z",
+      "updated_at": "2026-12-22T03:52:19.814Z"
+    },
+    "DOM-H-E2671ABE": {
+      "id": "DOM-H-E2671ABE",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Incomplete Multi-Shard Download Resulting in `SIGBUS` During MMAP (BUG-SHARD-02)",
+      "summary": "Memory mapping (`mmap`) succeeds on a truncated sparse file because the OS creates virtual address reservations without populating pages. Wh -> Never map files into virtual memory without upfront physical byte-length verification matching strict header declarations or cryptographic c",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T03:51:45.600Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-22T03:53:07.481Z",
+      "updated_at": "2026-12-22T03:53:07.481Z"
     }
   },
   "edges": [

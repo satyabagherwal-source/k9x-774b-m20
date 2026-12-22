@@ -4,22 +4,22 @@
 {
   "source_repository": "nezhahq/nezha",
   "source_url": "https://github.com/nezhahq/nezha",
-  "source_version": "ccec717c",
+  "source_version": "3bd7853e",
   "license": "WTFPL",
-  "timestamp": "2026-12-20T12:03:11.071Z",
+  "timestamp": "2026-12-22T03:50:01.639Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nezhahq-nezha",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `ccec717c`).  
-> **License**: WTFPL | **Timestamp**: `2026-12-20T12:03:11.071Z`  
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `3bd7853e`).  
+> **License**: WTFPL | **Timestamp**: `2026-12-22T03:50:01.639Z`  
 > **Learning ID**: `learn-github-nezhahq-nezha`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nezhahq/nezha` (Commit: `ccec717c`)
+- **Target Repository**: `nezhahq/nezha` (Commit: `3bd7853e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:03:06.175Z  
+> **Harvest Timestamp**: 2026-12-22T03:49:59.058Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10462 stars
+- **Stars / Engagement**: 10463 stars
 
 ---
 
@@ -1105,314 +1105,640 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7dde84b1` (2026-12-20)
-**Commit Message**: fix(user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成转移的用户
+### Incident Patch 1: `3bd7853e` (2026-12-21)
+**Commit Message**: feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (#1273)
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/cron.go` (modified, +3/-1)
+**File**: `cmd/dashboard/controller/alertrule.go` (modified, +35/-9)
 ```diff
-@@ -107,7 +107,9 @@ func createCron(c *gin.Context) (uint64, error) {
- 		}
- 	}
+@@ -6,7 +6,6 @@ import (
+ 	"time"
  
--	if err = singleton.DB.Create(&cr).Error; err != nil {
-+	if err = singleton.WithResourceOwner(cr.UserID, func() error {
-+		return singleton.DB.Create(&cr).Error
-+	}); err != nil {
- 		// Registration is provisional until persistence succeeds.
- 		if cr.CronJobID != 0 {
- 			singleton.CronShared.Remove(cr.CronJobID)
-```
-
-**File**: `pkg/i18n/template.pot` (modified, +5/-0)
-```diff
-@@ -678,6 +678,11 @@ msgstr ""
- msgid "Down"
- msgstr ""
+ 	"github.com/gin-gonic/gin"
+-	"github.com/jinzhu/copier"
+ 	"gorm.io/gorm"
  
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr ""
-```
-
-**File**: `pkg/i18n/translations/de_DE/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -683,6 +683,11 @@ msgstr "Niedere Verfügbarkeit"
- msgid "Down"
- msgstr "Unten"
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr "benutzer-id nicht angegeben"
-```
-
-**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -681,6 +681,11 @@ msgstr "Low Availability"
- msgid "Down"
- msgstr "Down"
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr "user id not specified"
-```
-
-**File**: `pkg/i18n/translations/es_ES/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -685,6 +685,11 @@ msgstr "Baja disponibilidad"
- msgid "Down"
- msgstr "Fallo"
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr "id de usuario no especificado"
-```
-
-**File**: `pkg/i18n/translations/fr_FR/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -674,6 +674,11 @@ msgstr ""
- msgid "Down"
- msgstr ""
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr ""
-```
-
-**File**: `pkg/i18n/translations/gl_ES/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -674,6 +674,11 @@ msgstr ""
- msgid "Down"
- msgstr ""
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr ""
-```
-
-**File**: `pkg/i18n/translations/id_ID/LC_MESSAGES/nezha.po` (modified, +5/-0)
-```diff
-@@ -675,6 +675,11 @@ msgstr ""
- msgid "Down"
- msgstr ""
- 
-+#: service/singleton/user.go
-+#, go-format
-+msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
-+msgstr ""
-+
- #: service/singleton/user.go:132
- msgid "user id not specified"
- msgstr ""
-```
-
----
-
-### Incident Patch 2: `37bb497e` (2026-12-20)
-**Commit Message**: fix(alert): restore the configured monthly billing day after short months / 短月后恢复原流量账单日
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `model/alert_resource_budget_test.go` (modified, +2/-4)
-```diff
-@@ -15,20 +15,18 @@ func TestAlertDurationRejectsUnboundedHistory(t *testing.T) {
- 	require.Equal(t, 86400, duration)
+ 	"github.com/nezhahq/nezha/model"
+@@ -24,14 +23,7 @@ import (
+ // @Success 200 {object} model.CommonResponse[[]model.AlertRule]
+ // @Router /alert-rule [get]
+ func listAlertRule(c *gin.Context) ([]*model.AlertRule, error) {
+-	singleton.AlertsLock.RLock()
+-	defer singleton.AlertsLock.RUnlock()
+-
+-	var ar []*model.AlertRule
+-	if err := copier.Copy(&ar, &singleton.Alerts); err != nil {
+-		return nil, err
+-	}
+-	return ar, nil
++	return singleton.CopyAlertRules(), nil
  }
  
--func TestCalendarCycleBoundsPreserveSequentialMonthNormalization(t *testing.T) {
-+func TestDayWeekAndYearBoundsPreserveSequentialNormalization(t *testing.T) {
- 	starts := []time.Time{time.Date(2000, 1, 31, 0, 0, 0, 0, time.UTC), time.Date(2000, 2, 29, 0, 0, 0, 0, time.UTC), time.Date(2020, 3, 1, 0, 0, 0, 0, time.UTC)}
- 	now := time.Date(2025, 9, 13, 12, 0, 0, 0, time.UTC)
- 	for _, start := range starts {
--		for _, unit := range []string{"day", "week", "month", "year"} {
-+		for _, unit := range []string{"day", "week", "year"} {
- 			rule := Rule{Type: "transfer_in_cycle", CycleStart: &start, CycleInterval: 1, CycleUnit: unit}
- 			step := func(at time.Time) time.Time {
- 				switch unit {
- 				case "day":
- 					return at.AddDate(0, 0, 1)
- 				case "week":
- 					return at.AddDate(0, 0, 7)
--				case "month":
--					return at.AddDate(0, 1, 0)
- 				default:
- 					return at.AddDate(1, 0, 0)
+ // Add Alert Rule
+@@ -214,6 +206,9 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
+ 			}
+ 
+ 			if !rule.IsTransferDurationRule() {
++				if len(rule.CycleAdjustments) > 0 {
++					return singleton.Localizer.ErrorT("unsupported rule type")
++				}
+ 				if rule.Duration < 3 {
+ 					return singleton.Localizer.ErrorT("duration need to be at least 3")
  				}
+@@ -239,6 +234,9 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
+ 				if rule.CycleStart.After(time.Now()) {
+ 					return singleton.Localizer.ErrorT("cycle_start is a future value")
+ 				}
++				if err := validateCycleAdjustments(c, r.GetUserID(), rule); err != nil {
++					return err
++				}
+ 			}
+ 		}
+ 	} else {
+@@ -263,3 +261,31 @@ func validateRule(c *gin.Context, r *model.AlertRule) error {
+ 
+ 	return nil
+ }
++
++func validateCycleAdjustments(c *gin.Context, owner uint64, rule *model.Rule) error {
++	if len(rule.CycleAdjustments) == 0 {
++		return nil
++	}
++	start := rule.GetTransferDurationStart()
++	for id, adjustment := range rule.CycleAdjustments {
++		if adjustment.Bytes == 0 || (!adjustment.PeriodStart.IsZero() && adjustment.PeriodStart.Before(start)) {
++			delete(rule.CycleAdjustments, id)
++			continue
++		}
++		if adjustment.Bytes < -model.MaxCycleAdjustmentBytes || adjustment.Bytes > model.MaxCycleAdjustmentBytes || adjustment.PeriodStart.After(start) {
++			return singleton.Localizer.ErrorT("invalid rule thresholds")
++		}
++		server, ok := singleton.ServerShared.Get(id)
++		if !ok || server == nil || !server.HasPermission(c) ||
++			(server.GetUserID() != owner && (model.OwnerIsAdminLookup == nil || !model.OwnerIsAdminLookup(owner))) {
++			return singleton.Localizer.ErrorT("permission denied")
++		}
++		if rule.Ignore[id] != (rule.Cover == model.RuleCoverIgnoreAll) {
++			delete(rule.CycleAdjustments, id)
++			continue
++		}
++		adjustment.PeriodStart = start
++		rule.CycleAdjustments[id] = adjustment
++	}
++	return nil
++}
 ```
 
-**File**: `model/monthly_transfer_test.go` (added, +62/-0)
+**File**: `cmd/dashboard/controller/cycle_adjustment_test.go` (added, +126/-0)
 ```diff
-@@ -0,0 +1,62 @@
-+package model
+@@ -0,0 +1,126 @@
++package controller
 +
 +import (
 +	"testing"
 +	"time"
 +
 +	"github.com/stretchr/testify/require"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+func TestMonthlyTransferBoundsRestoreBillingDay(t *testing.T) {
-+	zone := time.FixedZone("billing", 8*3600)
-+	at := func(date string) time.Time {
-+		day, err := time.ParseInLocation("2006-01-02", date, zone)
-+		require.NoError(t, err)
-+		return day.Add(3*time.Hour + 10*time.Minute + 24*time.Second + 42*time.Nanosecond)
++func TestCycleAdjustmentValidationAndPersistence(t *testing.T) {
++	setupAlertRuleFanoutFixture(t)
++	viewer := &model.User{Common: model.Common{ID: 1}, Role: model.RoleAdmin}
++	c := newAlertRuleCtxWithPAT(t, viewer, nil, nil)
++	start := time.Now().UTC().Truncate(time.Second).Add(-10 * time.Minute)
++	rule := &model.Rule{Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "day", CycleInterval: 1, Max: 900, CycleAdjustments: map[uint64]model.CycleAdjustment{1: {Bytes: -200}, 2: {Bytes: 0}}}
++	alert := &model.AlertRule{Common: model.Common{UserID: 1}, Name: "billing", Rules: []*model.Rule{rule}}
++	require.NoError(t, validateRule(c, alert))
++	require.Len(t, rule.CycleAdjustments, 1)
++	require.True(t, rule.CycleAdjustments[1].PeriodStart.Equal(start))
++	require.NoError(t, singleton.DB.Create(alert).Error)
++	var stored model.AlertRule
++	require.NoError(t, singleton.DB.First(&stored, alert.ID).Error)
++	require.Equal(t, int64(-200), stored.Rules[0].CycleAdjustments[1].Bytes)
++	require.True(t, stored.Rules[0].CycleAdjustments[1].PeriodStart.Equal(start))
++	for _, invalid := range []model.CycleAdjustment{{Bytes: model.MaxCycleAdjustmentBytes + 1}, {Bytes: -model.MaxCycleAdjustmentBytes - 1}, {Bytes: 1, PeriodStart: start.Add(time.Hour)}} {
++		rule.CycleAdjustments[1] = invalid
++		require.Error(t, validateRule(c, alert))
 +	}
++	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 1, PeriodStart: start.Add(-time.Hour)}
++	previous := singleton.Alerts
++	t.Cleanup(func() { singleton.Alerts = previous })
++	singleton.Alerts = []*model.AlertRule{nil, alert, &stored}
++	rule.NextTransferAt = map[uint64]time.Time{1: start.Add(time.Hour)}
++	rule.LastCycleStatus = map[uint64]bool{1: true}
++	listed, err := listAlertRule(c)
++	require.NoError(t, err)
++	require.Len(t, listed, 2)
++	require.Nil(t, listed[0].Rules[0].NextTransferAt)
++	require.Nil(t, listed[0].Rules[0].LastCycleStatus)
++	require.True(t, rule.LastCycleStatus[1])
++	require.Equal(t, int64(-200), listed[1].Rules[0].CycleAdjustments[1].Bytes)
++	delete(listed[1].Rules[0].CycleAdjustments, 1)
++	require.Len(t, stored.Rules[0].CycleAdjustments, 1)
++	require.Empty(t, listed[0].Rules[0].CycleAdjustments)
++	require.Len(t, rule.CycleAdjustments, 1)
++	require.NoError(t, validateRule(c, alert))
++	require.Empty(t, rule.CycleAdjustments)
++	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 5}
++	rule.Ignore = map[uint64]bool{1: true}
++	require.NoError(t, validateRule(c, alert))
++	require.Empty(t, rule.CycleAdjustments)
++	rule.Ignore = nil
++	rule.CycleAdjustments[99] = model.CycleAdjustment{Bytes: 5}
++	require.Error(t, validateRule(c, alert))
++	delete(rule.CycleAdjustments, 99)
++	rule.CycleAdjustments[1] = model.CycleAdjustment{Bytes: 5}
++	rule.Type = "cpu"
++	rule.Duration = 6
++	require.Error(t, validateRule(c, alert))
++}
++
++func TestCycleAdjustmentScopeChangesPersistOnlyCoveredServers(t *testing.T) {
++	setupAlertRuleFanoutFixture(t)
++	viewer := &model.User{Common: model.Common{ID: 1}, Role: model.RoleAdmin}
++	c := newAlertRuleCtxWithPAT(t, viewer, nil, nil)
++	start := time.Now().UTC().Truncate(time.Second).Add(-10 * time.Minute)
 +	for _, tc := range []struct {
-+		start, now, from, to string
-+		interval             uint64
++		name   string
++		cover  uint64
++		ignore map[uint64]bool
 +	}{
-+		{"2026-01-29", "2026-03-30", "2026-03-29", "2026-04-29", 1},
-+		{"2025-01-29", "2025-02-28", "2025-02-28", "2025-03-29", 1},
-+		{"2024-01-31", "2024-02-29", "2024-02-29", "2024-03-31", 1},
-+		{"2024-01-31", "2024-04-30", "2024-04-30", "2024-05-31", 1},
-+		{"2023-12-31", "2024-03-31", "2024-02-29", "2024-04-30", 2},
-+		{"2023-12-31", "2024-08-31", "2024-08-31", "2024-10-31", 2},
-+		{"2024-02-29", "2028-02-28", "2027-02-28", "2028-02-29", 12},
-+		{"2000-01-28", "2024-02-29", "2024-02-28", "2024-03-28", 1},
-+		{"2000-01-30", "1999-12-31", "2000-01-30", "2000-02-29", 1},
++		{"exclude server", model.RuleCoverAll, map[uint64]bool{1: true, 2: false}},
++		{"select only server", model.RuleCoverIgnoreAll, map[uint64]bool{1: false, 2: true}},
 +	} {
-+		t.Run(tc.start+"_"+tc.now, func(t *testing.T) {
-+			start := at(tc.start)
-+			rule := Rule{Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "Month", CycleInterval: tc.interval}
-+			from, to := rule.transferDurationBounds(at(tc.now).UTC())
-+			require.Equal(t, at(tc.from), from)
-+			require.Equal(t, at(tc.to), to)
-+			before, until := rule.transferDurationBounds(to.Add(-time.Nanosecond))
-+			require.Equal(t, from, before)
-+			require.Equal(t, to, until)
-+			next, after := rule.transferDurationBounds(to)
-+			require.Equal(t, to, next)
-+			require.True(t, after.After(next))
-+			require.Equal(t, at(tc.start), start)
++		t.Run(tc.name, func(t *testing.T) {
++			rule := &model.Rule{
++				Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "day", CycleInterval: 1, Max: 900,
++				CycleAdjustments: map[uint64]model.CycleAdjustment{
++					1: {Bytes: model.MaxCycleAdjustmentBytes}, 2: {Bytes: -model.MaxCycleAdjustmentBytes},
++				},
++			}
++			alert := &model.AlertRule{Common: model.Common{UserID: 1}, Name: "billing", Rules: []*model.Rule{rule}}
++			require.NoError(t, validateRule(c, alert))
++			require.NoError(t, singleton.DB.Create(alert).Error)
++			rule.Cover, rule.Ignore = tc.cover, tc.ignore
++			require.NoError(t, validateRule(c, alert))
++			require.NoError(t, singleton.DB.Save(alert).Error)
++			var stored model.AlertRule
++			require.NoError(t, singleton.DB.First(&stored, alert.ID).Error)
++			require.Equal(t, map[uint64]model.CycleAdjustment{
++				2: {Bytes: -model.MaxCycleAdjustmentBytes, PeriodStart: start},
++			}, stored.Rules[0].CycleAdjustments)
++			stored.Rules[0].Cover = model.RuleCoverIgnoreAll
++			stored.Rules[0].Ignore = nil
++			require.NoError(t, validateRule(c, &stored))
++			require.Empty(t, stored.Rules[0].CycleAdjustments)
++			stored.Rules[0].Cover = model.RuleCoverAll
++			require.NoError(t, validateRule(c, &stored))
++			require.Empty(t, stored.Rules[0].CycleAdjustments, "reselecting a server must not restore its old adjustment")
 +		})
 +	}
 +}
 +
-+func TestMonthlyTransferIntervalLimits(t *testing.T) {
-+	start := time.Date(2020, 1, 31, 0, 0, 0, 0, time.UTC)
-+	rule := Rule{Type: "transfer_in_cycle", CycleStart: &start, CycleUnit: "month"}
-+	for _, invalid := range []uint64{0, MaxAlertRuleCycleInterval + 1} {
-+		rule.CycleInterval = invalid
-+		from, to := rule.transferDurationBounds(start)
-+		require.Zero(t, from)
-+		require.Zero(t, to)
-+	}
-+	rule.CycleInterval = MaxAlertRuleCycleInterval
-+	from, to := rule.transferDurationBounds(start)
-+	require.Equal(t, start, from)
-+	require.Equal(t, int(MaxAlertRuleCycleInterval), 12*(to.Year()-from.Year())+int(to.Month()-from.Month()))
-+	require.True(t, to.Day() >= 28)
-+}
++func TestExcludedCycleAdjustmentsStill
 ```
 
-**File**: `model/rule.go` (modified, +25/-20)
+**File**: `cmd/dashboard/controller/permissions.go` (modified, +3/-0)
 ```diff
-@@ -343,38 +343,43 @@ func (u *Rule) transferDurationBounds(now time.Time) (time.Time, time.Time) {
- 	start := *u.CycleStart
- 	var end time.Time
- 	switch strings.ToLower(u.CycleUnit) {
--	case "year", "month":
-+	case "month":
-+		// Calculate each boundary from the original billing day. A short
-+		// month clamps only that boundary, never the rest of the schedule.
- 		interval := int64(u.CycleInterval)
--		years := strings.EqualFold(u.CycleUnit, "year")
--		advance := func(at time.Time, count int64) time.Time {
--			if years {
--				return at.AddDate(int(count*interval), 0, 0)
-+		localNow := now.In(start.Location())
-+		elapsed := 12*int64(localNow.Year()-start.Year()) + int64(localNow.Month()-start.Month())
-+		boundary := func(cycle int64) time.Time {
-+			if cycle == 0 {
-+				return start
- 			}
--			return at.AddDate(0, int(count*interval), 0)
-+			// Day zero of the next month is the last day of this month.
-+			last := time.Date(start.Year(), start.Month()+time.Month(cycle*interval)+1, 0, 0, 0, 0, 0, time.UTC)
-+			return time.Date(last.Year(), last.Month(), min(start.Day(), last.Day()), start.Hour(), start.Minute(), start.Second(), start.Nanosecond(), start.Location())
+@@ -525,6 +525,9 @@ func enforcePATServiceDispatchScope(c *gin.Context, svc *model.Service) error {
+ 	if svc == nil {
+ 		return nil
+ 	}
++	if len(svc.ServerGroupIDs) > 0 && patHasServerWhitelist(c) {
++		return singleton.Localizer.ErrorT("permission denied")
++	}
+ 	return assertPATCoverFanoutWithinWhitelist(c, svc.GetUserID(), serviceCoverMode(svc.Cover), skipServersToDenyList(svc.SkipServers))
+ }
+ 
+```
+
+**File**: `cmd/dashboard/controller/server.go` (modified, +1/-0)
+```diff
+@@ -215,6 +215,7 @@ func batchDeleteServer(c *gin.Context) (any, error) {
+ 	// transferID-guarded delete inside OnServersDeleted is the
+ 	// authoritative protection against that race; the ordering here is
+ 	// belt and braces.
++	singleton.InvalidateServiceGroups()
+ 	singleton.ServerTransferShared.OnServersDeleted(deleted)
+ 	singleton.ServerShared.Delete(deleted)
+ 	singleton.DeleteServerSnapshots(deleted)
+```
+
+**File**: `cmd/dashboard/controller/server_group.go` (modified, +45/-8)
+```diff
+@@ -76,13 +76,7 @@ func listServerGroup(c *gin.Context) ([]*model.ServerGroupResponseItem, error) {
+ // must not keep the server in its former owner's group. Same rule as
+ // cronCanSendToServer.
+ func serverGroupMembershipInForce(row *model.ServerGroupServer, server *model.Server) bool {
+-	if server == nil {
+-		return false
+-	}
+-	if row.UserID == server.GetUserID() {
+-		return true
+-	}
+-	return model.OwnerIsAdminLookup != nil && model.OwnerIsAdminLookup(row.UserID)
++	return row.InForce(server)
+ }
+ 
+ // New server group
+@@ -139,6 +133,7 @@ func createServerGroup(c *gin.Context) (uint64, error) {
+ 		return 0, newGormError("%v", err)
+ 	}
+ 
++	singleton.InvalidateServiceGroups()
+ 	return sg.ID, nil
+ }
+ 
+@@ -177,6 +172,9 @@ func updateServerGroup(c *gin.Context) (any, error) {
+ 		return nil, singleton.Localizer.ErrorT("permission denied")
+ 	}
+ 
++	// Save can recreate a group deleted between First and Save.
++	serviceWriteMu.Lock()
++	defer serviceWriteMu.Unlock()
+ 	var sgDB model.ServerGroup
+ 	if err := singleton.DB.First(&sgDB, id).Error; err != nil {
+ 		return nil, missingResourceError(c, singleton.Localizer.ErrorT("group id %d does not exist", id))
+@@ -219,6 +217,7 @@ func updateServerGroup(c *gin.Context) (any, error) {
+ 		return nil, newGormError("%v", err)
+ 	}
+ 
++	singleton.InvalidateServiceGroups()
+ 	return nil, nil
+ }
+ 
+@@ -239,6 +238,8 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
+ 		return nil, err
+ 	}
+ 
++	serviceWriteMu.Lock()
++	defer serviceWriteMu.Unlock()
+ 	var sg []model.ServerGroup
+ 	if err := singleton.DB.Where("id in (?)", sgs).Find(&sg).Error; err != nil {
+ 		return nil, err
+@@ -255,6 +256,7 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
+ 	}
+ 
+ 	// Only the caller's rows: see deletableRowIDs.
++	var serviceGroups map[uint64][]uint64
+ 	err := singleton.DB.Transaction(func(tx *gorm.DB) error {
+ 		deleted, err := deletableRowIDs(tx, c, &model.ServerGroup{}, sgs)
+ 		if err != nil || len(deleted) == 0 {
+@@ -266,16 +268,51 @@ func batchDeleteServerGroup(c *gin.Context) (any, error) {
+ 		if err := tx.Unscoped().Delete(&model.ServerGroupServer{}, "server_group_id in (?)", deleted).Error; err != nil {
+ 			return err
+ 		}
+-		return nil
++		serviceGroups, err = removeDeletedServiceGroups(tx, c, deleted)
++		return err
+ 	})
+ 
+ 	if err != nil {
+ 		return nil, newGormError("%v", err)
+ 	}
+ 
++	singleton.InvalidateServiceGroups()
++	if len(serviceGroups) != 0 {
++		singleton.ServiceSentinelShared.UpdateServerGroups(serviceGroups)
++	}
+ 	return nil, nil
+ }
+ 
++// Only rewrite the group selection. In particular, losing the last group
++// must leave a service with no targets unless it has explicit servers.
++func removeDeletedServiceGroups(tx *gorm.DB, c *gin.Context, deleted []uint64) (map[uint64][]uint64, error) {
++	query := tx.Session(&gorm.Session{SkipHooks: true}).Select("id", "server_group_ids").
++		Where("server_group_ids IS NOT NULL AND server_group_ids <> '[]'")
++	if !callerIsAdmin(c) {
++		query = query.Where("user_id = ?", getUid(c))
++	}
++	var services []model.Service
++	if err := query.Find(&services).Error; err != nil {
++		return nil, err
++	}
++	removed := make(map[uint64]bool, len(deleted))
++	for _, id := range deleted {
++		removed[id] = true
++	}
++	changed := make(map[uint64][]uint64)
++	for _, service := range services {
++		remaining := slices.DeleteFunc(service.ServerGroupIDs, func(id uint64) bool { return removed[id] })
++		if len(remaining) == len(service.ServerGroupIDs) {
++			continue
 +		}
-+		cycle := max(int64(0), elapsed/interval)
-+		if cycle > 0 && boundary(cycle).After(now) {
-+			cycle--
++		if err := tx.Model(&service).Select("ServerGroupIDs").UpdateColumns(model.Service{ServerGroupIDs: remaining}).Error; err != nil {
++			return nil, err
++		}
++		changed[service.ID] = remaining
++	}
++	return changed, nil
++}
++
+ // serversUsableByCaller reports whether every ID in ids is a server the
+ // caller may put into a group: any existing server for an administrator,
+ // only their own servers otherwise. Unknown and foreign IDs give the same
+```
+
+**File**: `cmd/dashboard/controller/server_group_visibility_test.go` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ func setupServerGroupVisibilityFixture(t *testing.T) {
+ 	require.NoError(t, err)
+ 	sqlDB, err := db.DB()
+ 	require.NoError(t, err)
+-	require.NoError(t, db.AutoMigrate(&model.Server{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.User{}))
++	require.NoError(t, db.AutoMigrate(&model.Server{}, &model.ServerGroup{}, &model.ServerGroupServer{}, &model.User{}, &model.Service{}))
+ 
+ 	singleton.DB = db
+ 	singleton.Loc = time.UTC
+```
+
+**File**: `cmd/dashboard/controller/service.go` (modified, +40/-17)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"slices"
+ 	"strconv"
+ 	"strings"
++	"sync"
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
+@@ -421,14 +422,8 @@ func listServerServices(c *gin.Context) ([]*model.ServiceInfos, error) {
+ 	}
+ 
+ 	for _, service := range services {
+-		if service.Cover == model.ServiceCoverAll {
+-			if service.SkipServers[serverID] {
+-				continue
+-			}
+-		} else {
+-			if !service.SkipServers[serverID] {
+-				continue
+-			}
++		if !singleton.ServiceCoversServer(service, serverID) {
++			continue
  		}
--		// Preserve sequential AddDate normalization (Jan 31 -> Mar 3), then
--		// jump directly. A full Gregorian month orbit is at most 4800 steps.
--		for phase := 0; start.Day() > 28 && phase < 4800; phase++ {
--			end = advance(start, 1)
-+		return boundary(cycle), boundary(cycle + 1)
-+	case "year":
-+		interval := int64(u.CycleInterval)
-+		// Retain sequential AddDate normalization for annual leap days.
-+		for phase := 0; start.Month() == time.February && start.Day() == 29 && phase < 400; phase++ {
-+			end = start.AddDate(int(interval), 0, 0)
- 			if now.Before(end) {
- 				return start, end
+ 
+ 		historyResult, ok := historyResults[service.ID]
+@@ -511,14 +506,8 @@ func queryServerServicesFromDB(ctx context.Context, serverID uint64, serverName
+ 
+ 	var result []*model.ServiceInfos
+ 	for _, service := range services {
+-		if service.Cover == model.ServiceCoverAll {
+-			if service.SkipServers[serverID] {
+-				continue
+-			}
+-		} else {
+-			if !service.SkipServers[serverID] {
+-				continue
+-			}
++		if !singleton.ServiceCoversServer(service, serverID) {
++			continue
+ 		}
+ 
+ 		records, ok := grouped[service.ID]
+@@ -573,7 +562,7 @@ func listServerWithServices(c *gin.Context) ([]uint64, error) {
  			}
- 			start = end
- 		}
--		localNow := now.In(start.Location())
--		elapsed := int64(localNow.Year() - start.Year())
--		if !years {
--			elapsed = elapsed*12 + int64(localNow.Month()-start.Month())
--		}
-+		elapsed := int64(now.In(start.Location()).Year() - start.Year())
- 		cycles := max(int64(0), elapsed/interval)
--		candidate := advance(start, cycles)
--		// Never move a configured cycle start backwards for an earlier observation.
-+		candidate := start.AddDate(int(cycles*interval), 0, 0)
- 		if cycles > 0 && candidate.After(now) {
--			cycles--
--			candidate = advance(start, cycles)
-+			candidate = start.AddDate(int((cycles-1)*interval), 0, 0)
- 		}
- 		start = candidate
--		end = advance(start, 1)
-+		end = start.AddDate(int(interval), 0, 0)
- 	case "week", "day":
- 		interval := int64(u.CycleInterval)
- 		if strings.EqualFold(u.CycleUnit, "week") {
+ 		} else {
+ 			// 只包含指定的服务器
+-			for serverID, enabled := range service.SkipServers {
++			for serverID, enabled := range singleton.ServiceSelectedServers(service) {
+ 				if enabled {
+ 					serverIDSet[serverID] = true
+ 				}
+@@ -595,6 +584,10 @@ func listServerWithServices(c *gin.Context) ([]uint64, error) {
+ 	return ret, nil
+ }
+ 
++// Keep group validation, persistence and publication together. A group deletion
++// must not race a service edit that has already validated the old selection.
++var serviceWriteMu sync.Mutex
++
+ // Create service
+ // @Summary Create service
+ // @Security BearerAuth
+@@ -633,6 +626,7 @@ func createService(c *gin.Context) (uint64, error) {
+ 	m.Target = strings.TrimSpace(mf.Target)
+ 	m.Type = mf.Type
+ 	m.SkipServers = mf.SkipServers
++	m.ServerGroupIDs = mf.ServerGroupIDs
+ 	m.Cover = mf.Cover
+ 	m.DisplayIndex = mf.DisplayIndex
+ 	m.Notify = mf.Notify
+@@ -652,6 +646,8 @@ func createService(c *gin.Context) (uint64, error) {
+ 		return 0, err
+ 	}
+ 	normalizeServiceReferences(&m)
++	serviceWriteMu.Lock()
++	defer serviceWriteMu.Unlock()
+ 	if err := validateServers(c, &m); err != nil {
+ 		return 0, err
+ 	}
+@@ -704,6 +700,8 @@ func updateService(c *gin.Context) (any, error) {
+ 		return nil, singleton.Localizer.ErrorT("permission denied")
+ 	}
+ 
++	serviceWriteMu.Lock()
++	defer serviceWriteMu.Unlock()
+ 	var m model.Service
+ 	if err := singleton.DB.First(&m, id).Error; err != nil {
+ 		return nil, missingResourceError(c, singleton.Localizer.ErrorT("service id %d does not exist", id))
+@@ -719,6 +717,10 @@ func updateService(c *gin.Context) (any, error) {
+ 	m.Target = strings.TrimSpace(mf.Target)
+ 	m.Type = mf.Type
+ 	m.SkipServers = mf.SkipServers
++	// Older clients omit group IDs. An explicit empty array clears the selection.
++	if mf.ServerGroupIDs != nil || mf.Cover != model.ServiceCoverIgnoreAll {
++		m.ServerGroupIDs = mf.ServerGroupIDs
++	}
+ 	m.Cover = mf.Cover
+ 	m.DisplayIndex = mf.DisplayIndex
+ 	m.Notify = mf.Notify
+@@ -771,6 +773,8 @@ func batchDeleteService(c *gin.Context) (any, error) {
+ 		return nil, err
+ 	}
+ 
++	serviceWriteMu.Lock()
++	defer serviceWriteMu.Unlock()
+ 	if !singleton.ServiceSentinelShared.CheckPermission(c, slices.Values(ids)) {
+ 		return nil, singleton.Localizer.ErrorT("permission denied")
+ 	}
+@@ -806,6 +810,25 @@ func batchDeleteService(c *gin.Context) (any, error) {
+ }
+ 
+ func validateServers(c *gin.Context, ss *model.Service) error {
++	if len(ss.ServerGroupIDs) > 0 {
++		if ss.Cover != model.ServiceCoverIgnoreAll || patHasServerWhitelist(c) {
++			return singleton.Localizer.ErrorT("permission denied")
++		}
++		slices.Sort(ss.ServerGroupIDs)
++		ss.ServerGroupIDs = slices.Compact(ss.ServerGroupIDs)
++		// Restrict references to groups controlled by the service owner. A member
++		// must never be able to expand an administrator's service by editing a group.
++		if len(ss.ServerGroupIDs) > 256 || ss.ServerGroupIDs[0] == 0 {
++			return singleton.Localizer.ErrorT("have invalid server id")
++		}
++		var count int64
++		if err := singleton.DB.Model(&model.ServerGroup{}).Where("user_id = ? AND id IN ?", ss.GetUserID(), ss.ServerGroupIDs).Count(&count).Error; err != nil {
++			return newGormError("%v", err)
++		}
++		if count != int64(len(ss.ServerGroupIDs)) {
++			return singleton.Localizer.ErrorT("permission denied")
++		}
++	}
+ 	if err := checkServiceSkipServerPermission(c, ss.Cover, ss.SkipServers, ss.GetUserID()); err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `cmd/dashboard/controller/service_groups_test.go` (added, +249/-0)
+```diff
+@@ -0,0 +1,249 @@
++package controller
++
++import (
++	"strconv"
++	"sync"
++	"testing"
++
++	"github.com/gin-gonic/gin"
++	"github.com/stretchr/testify/require"
++
++	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/service/singleton"
++)
++
++func setupServiceGroupRequests(t *testing.T) func(any, uint64) *gin.Context {
++	t.Helper()
++	setupCoverPATFixture(t)
++	singleton.InvalidateServiceGroups()
++	t.Cleanup(singleton.InvalidateServiceGroups)
++	db := singleton.DB
++	require.NoError(t, db.AutoMigrate(&model.ServerGroup{}, &model.ServerGroupServer{}))
++	for _, id := range []uint64{1, 2} {
++		require.NoError(t, db.Create(&model.Server{Common: model.Common{ID: id, UserID: 100}, UUID: strconv.FormatUint(id, 10)}).Error)
++	}
++	viewer := &model.User{Common: model.Common{ID: 100}, Role: model.RoleMember}
++	return func(body any, id uint64) *gin.Context {
++		c := newAlertRuleCtxWithPAT(t, viewer, nil, body)
++		c.Params = gin.Params{{Key: "id", Value: strconv.FormatUint(id, 10)}}
++		return c
++	}
++}
++
++func TestServiceGroupsFollowCommittedMembership(t *testing.T) {
++	request := setupServiceGroupRequests(t)
++	db := singleton.DB
++	viewer := &model.User{Common: model.Common{ID: 100}, Role: model.RoleMember}
++	groupID, err := createServerGroup(request(model.ServerGroupForm{Name: "west", Servers: []uint64{1, 2}}, 0))
++	require.NoError(t, err)
++	form := model.ServiceForm{Name: "latency", Target: "example.invalid:80", Type: model.TaskTypeTCPPing, Duration: 60, Cover: model.ServiceCoverIgnoreAll, SkipServers: map[uint64]bool{1: true}, ServerGroupIDs: []uint64{groupID, groupID}, DisplayIndex: -2}
++	serviceID, err := createService(request(form, 0))
++	require.NoError(t, err)
++	var stored model.Service
++	require.NoError(t, db.First(&stored, serviceID).Error)
++	require.Equal(t, []uint64{groupID}, stored.ServerGroupIDs)
++	require.Equal(t, map[uint64]bool{1: true}, stored.SkipServers)
++	service, ok := singleton.ServiceSentinelShared.Get(serviceID)
++	require.True(t, ok)
++	require.Equal(t, map[uint64]bool{1: true, 2: true}, singleton.ServiceSelectedServers(service))
++	require.Equal(t, -2, singleton.ServiceSentinelShared.CopyStats()[serviceID].DisplayIndex)
++	// An older client can change the weight without dropping the groups.
++	form.ServerGroupIDs = nil
++	form.DisplayIndex = 9
++	_, err = updateService(request(form, serviceID))
++	require.NoError(t, err)
++	service, ok = singleton.ServiceSentinelShared.Get(serviceID)
++	require.True(t, ok)
++	require.Equal(t, []uint64{groupID}, service.ServerGroupIDs)
++	require.Equal(t, 9, singleton.ServiceSentinelShared.CopyStats()[serviceID].DisplayIndex)
++	require.True(t, singleton.ServiceCoversServer(service, 2))
++	require.False(t, singleton.ServiceCoversServer(service, 3))
++	server, _ := singleton.ServerShared.Get(2)
++	server.SetUserID(101)
++	require.False(t, singleton.ServiceCoversServer(service, 2))
++	server.SetUserID(100)
++	require.True(t, singleton.ServiceCoversServer(service, 2))
++	var readers sync.WaitGroup
++	for range 4 {
++		readers.Go(func() {
++			for range 50 {
++				if !singleton.ServiceSelectedServers(service)[1] || !singleton.ServiceCoversServer(service, 1) {
++					t.Error("explicit server disappeared")
++				}
++			}
++		})
++	}
++	_, err = updateServerGroup(request(model.ServerGroupForm{Name: "west"}, groupID))
++	readers.Wait()
++	require.NoError(t, err)
++	require.False(t, singleton.ServiceCoversServer(service, 2))
++	require.Equal(t, map[uint64]bool{1: true}, singleton.ServiceSelectedServers(service))
++	_, err = updateServerGroup(request(model.ServerGroupForm{Name: "west", Servers: []uint64{2}}, groupID))
++	require.NoError(t, err)
++	require.True(t, singleton.ServiceCoversServer(service, 2))
++	require.Equal(t, map[uint64]bool{1: true}, service.SkipServers)
++	limited := newAlertRuleCtxWithPAT(t, viewer, newLimitedCronPAT(4), nil)
++	require.False(t, service.HasPermission(limited))
++	clone := *service
++	require.Error(t, validateServers(limited, &clone))
++	clone.Cover = model.ServiceCoverAll
++	require.Error(t, validateServers(request(nil, 0), &clone))
++	clone.Cover = model.ServiceCoverIgnoreAll
++	clone.UserID = 101
++	require.Error(t, validateServers(request(nil, 0), &clone))
++	require.False(t, singleton.ServiceCoversServer(&clone, 2))
++	_, err = batchDeleteServerGroup(request([]uint64{groupID}, 0))
++	require.NoError(t, err)
++	require.False(t, singleton.ServiceCoversServer(service, 2))
++	require.Error(t, validateServers(request(nil, 0), &stored))
++	require.Equal(t, map[uint64]bool{1: true}, singleton.ServiceSelectedServers(service))
++	require.Equal(t, []uint64{groupID}, service.ServerGroupIDs, "published snapshots must not be mutated")
++	var cleared model.Service
++	require.NoError(t, db.First(&cleared, serviceID).Error)
++	require.Empty(t, cleared.ServerGroupIDs)
++	require.Equal(t, map[uint64]bool{1: true}, cleared.SkipServers)
++	current, ok := singleton.ServiceSentinelShared.Get(serviceID)
++	require.True(t, ok)
++	require.Empty(t, current.ServerGroupIDs)
++	require.True(t, singleton.ServiceCoversServer(c
+```
+
+---
+
+### Incident Patch 2: `84028c1b` (2026-12-20)
+**Commit Message**: chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (#1272)
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `service/singleton/frontend-templates.yaml` (modified, +3/-3)
+```diff
+@@ -8,10 +8,10 @@
+   is_official: true
+ - path: "user-dist"
+   name: "Official"
+-  repository: "https://github.com/naiba-forks/nezha-dash-v2"
++  repository: "https://github.com/hamster1963/nezha-dash-v2"
+   author: "hamster1963"
+-  version: "v2.7.2"
+-  sha256: "b20217c830f3e3da85fd479422aef238bf67090d8b3b99e095d5f958b0431f07"
++  version: "v2.7.1"
++  sha256: "e9672b3efceda0edcddb6354e38e5bf90f047a7e3a46cecb15ce0f5522cede67"
+   is_official: true
+ - path: "nezha-pixel-dist"
+   name: "Nezha-Pixel"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1273** (2026-12-21): feat: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新 (@naiba)
+- **PR #1272** (2026-12-20): chore(frontend): bundle upstream Nezha Dash v2.7.1 / 恢复使用默认主题上游正式版 (@naiba)
 - **PR #1271** (2026-12-17): build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (@dependabot[bot])
 - **PR #1270** (2026-12-17): build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (@dependabot[bot])
 - **PR #1269** (2026-12-17): Translations update from Hosted Weblate (@weblate)
 - **PR #1267** (2026-12-13): fix(service): show only ping monitors in server latency history / 服务器延时图仅显示 Ping 监控 (@Manoj7ar)
-- **PR #1265** (2026-12-06): fix(rpc): split agent task queues by kind and make their capacities configurable / 按任务类型拆分 Agent 任务队列并支持配置容量 (@AkkiaS7)
-- **PR #1264** (2026-12-06): test(rpc): wait for the stalled relay to park instead of a single snapshot / 测试(rpc)：等待卡住的 relay 进入阻塞，不再只取样一次 (@AkkiaS7)
 
 ---
 
@@ -1432,33 +1758,65 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成
+## X. add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/cron.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7dde84b1`: user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成转移的用户. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bd7853e`: add dynamic service groups, traffic adjustments and HTTPS certificate reloads / 支持动态分组监控、流量校准和证书热更新. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/cron.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err = singleton.WithResourceOwner(cr.UserID, func() error {
-		return singleton.DB.Create(&cr).Error
-	}); err != nil {
+	return singleton.CopyAlertRules(), nil
+				if len(rule.CycleAdjustments) > 0 {
+					return singleton.Localizer.ErrorT("unsupported rule type")
+				}
+				if err := validateCycleAdjustments(c, r.GetUserID(), rule); err != nil {
+					return err
+				}
+
+func validateCycleAdjustments(c *gin.Context, owner uint64, rule *model.Rule) error {
+	if len(rule.CycleAdjustments) == 0 {
+		return nil
+	}
+	start := rule.GetTransferDurationStart()
+	for id, adjustment := range rule.CycleAdjustments {
+		if adjustment.Bytes == 0 || (!adjustment.PeriodStart.IsZero() && adjustment.PeriodStart.Before(start)) {
+			delete(rule.CycleAdjustments, id)
+			continue
+		}
+		if adjustment.Bytes < -model.MaxCycleAdjustmentBytes || adjustment.Bytes > model.MaxCycleAdjustmentBytes || adjustment.PeriodStart.After(start) {
+			return singleton.Localizer.ErrorT("invalid rule thresholds")
+		}
+		server, ok := singleton.ServerShared.Get(id)
+		if !ok || server == nil || !server.HasPermission(c) ||
+			(server.GetUserID() != owner && (model.OwnerIsAdminLookup == nil || !model.OwnerIsAdminLookup(owner))) {
+			return singleton.Localizer.ErrorT("permission denied")
+		}
+		if rule.Ignore[id] != (rule.Cover == model.RuleCoverIgnoreAll) 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if err = singleton.DB.Create(&cr).Error; err != nil {
+	"github.com/jinzhu/copier"
+	singleton.AlertsLock.RLock()
+	defer singleton.AlertsLock.RUnlock()
+
+	var ar []*model.AlertRule
+	if err := copier.Copy(&ar, &singleton.Alerts); err != nil {
+		return nil, err
+	}
+	return ar, nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7dde84b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bd7853e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

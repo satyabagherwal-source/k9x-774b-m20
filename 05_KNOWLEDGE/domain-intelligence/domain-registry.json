@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T03:37:19.318Z",
-  "total_records": 4589,
+  "last_updated": "2026-12-22T03:53:12.418Z",
+  "total_records": 4593,
   "domains": {
     "A": {
       "total": 55,
@@ -2555,7 +2555,7 @@
       ]
     },
     "H": {
-      "total": 1241,
+      "total": 1245,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3797,7 +3797,11 @@
         "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants",
         "DOM-H-E6178272",
         "domain_intelligence-technical-construction-intelligence-architect-architect-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-architect-architect-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor",
+        "DOM-H-EFB0E580",
+        "DOM-H-E2671ABE",
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen"
       ]
     },
     "I": {
@@ -10798,10 +10802,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "1fcde2460d9200ff3620a239752179cc02a2d68736f906481c081bf426ef06b7",
-      "created_at": "2026-12-21T21:26:07.708Z"
+      "content_hash": "dc02c8a803fad425d4d3d1422fb441c907fefa30ca4937b16392b987aa6a1898",
+      "created_at": "2026-12-22T03:50:14.554Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -34996,8 +35000,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "4ad1463b05cf630eea80a77a975789422334ec21a59e348cff3bad3479d54157",
-      "created_at": "2026-12-20T12:03:11.354Z"
+      "content_hash": "9dd37a884a6f4179ed00941d3296ae80e414e35b59ff41d401bc7585b90b9ccc",
+      "created_at": "2026-12-22T03:50:02.177Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -35005,8 +35009,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "26567cb65843e2e7921d15adb86a790a503d4a583c9a69f72f332bc60dd989ab",
-      "created_at": "2026-12-20T12:03:24.556Z"
+      "content_hash": "f6c2af4331531a0afb501fbde365823b5940bdaab552522bb25c60ecf4c88eaa",
+      "created_at": "2026-12-22T03:51:44.758Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",
@@ -38091,8 +38095,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "0943d7df360e1c1aa0a5812427d1ba80721a9756078d79df732cb826bb779c06",
-      "created_at": "2026-12-18T17:22:00.892Z"
+      "content_hash": "7b6ad5fc8ba558950a204025d280e52f58209f93c7e6e6f49efdf9960200f7e9",
+      "created_at": "2026-12-22T03:50:07.295Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -38109,8 +38113,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "979116355f8ccd9978a2c44f2c4c4ece080db43bce49f5ca67816d2eef55d78a",
-      "created_at": "2026-12-18T17:22:06.852Z"
+      "content_hash": "271e16c7e3af1437fa3b665be17e40677d63e0f55a7e4018043bb643876b4b7e",
+      "created_at": "2026-12-22T03:53:12.418Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",
@@ -82891,6 +82895,92 @@
       "repository": "architect-architect-learnings",
       "content_hash": "cee324b1a59d4a9ab65b304cfb6ebffb6ddfe7b155ae76d87d6e8b3219a28559",
       "created_at": "2026-12-22T02:40:56.233Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-technical-constru.md",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "content_hash": "32d5398b3c485405e17e5d0d23795c3d7521e1fb0cf097d40230e791072b0ff5",
+      "created_at": "2026-12-22T03:51:38.623Z"
+    },
+    "DOM-H-EFB0E580": {
+      "record_id": "DOM-H-EFB0E580",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Double-Application of Refusal LoRA on RCO Pre-Baked Weights (BUG-RCO-01)",
+      "content": "If an adapter is permanently compiled/baked into tensor storage, the system must enforce mutually exclusive configuration guards preventing the adapter file from being registered at runtime.",
+      "content_hash": "994c62b162656746d7588c5bd5eb392768f46bb6fdd1487d6223c176e197ddfb",
+      "summary": "The RCO weight surgery removes the refusal vector $v$ by projecting $W' = W - v v^T W$. When the standalone LoRA is reapplied, it re-subtrac -> If an adapter is permanently compiled/baked into tensor storage, the system must enforce mutually exclusive configuration guards preventing ",
+      "provenance": {
+        "source_uri": "project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T03:51:45.600Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`: *\"All six builds have the edit baked in. Download the seven matching shards for one build and open the first shard. **Do not load the standalone LoRA again.***\""
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T03:52:19.734Z"
+    },
+    "DOM-H-E2671ABE": {
+      "record_id": "DOM-H-E2671ABE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Incomplete Multi-Shard Download Resulting in `SIGBUS` During MMAP (BUG-SHARD-02)",
+      "content": "Never map files into virtual memory without upfront physical byte-length verification matching strict header declarations or cryptographic checksum manifests.",
+      "content_hash": "0d51362071ace19adb757cc006092bd19cb037673f6619686a259245044c1fc5",
+      "summary": "Memory mapping (`mmap`) succeeds on a truncated sparse file because the OS creates virtual address reservations without populating pages. Wh -> Never map files into virtual memory without upfront physical byte-length verification matching strict header declarations or cryptographic c",
+      "provenance": {
+        "source_uri": "project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T03:51:45.600Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Presence of high total file count and size specifications: `Download the seven matching shards for one build... SHA-256 checksums ./SHA256S`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T03:53:07.394Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-learnings-technic.md",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "content_hash": "c6910e5be5712383898e2841d52de37e4eec83f40cd0db12c262ffddafd27a8e",
+      "created_at": "2026-12-22T03:53:09.239Z"
     }
   }
 }

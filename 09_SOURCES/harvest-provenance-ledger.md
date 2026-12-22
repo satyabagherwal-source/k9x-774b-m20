@@ -20946,3 +20946,9 @@ Every entry in this ledger must capture:
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `665bd7c1` | Multi-dimensional audit evidence | 2026-12-22T03:21:44.154Z |
 | `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-22T03:37:02.986Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `a6a38404` | Multi-dimensional audit evidence | 2026-12-22T03:37:09.598Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `3bd7853e` | Multi-dimensional audit evidence | 2026-12-22T03:50:01.194Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `c4f9a6d8` | Multi-dimensional audit evidence | 2026-12-22T03:50:06.408Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `ef744746` | Multi-dimensional audit evidence | 2026-12-22T03:50:13.700Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-22T03:51:37.874Z |
+| `learn-dom-h-efb0e580` | `project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | 2026-12-22T03:52:19.819Z |
+| `learn-dom-h-e2671abe` | `project://hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | 2026-12-22T03:53:07.487Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "49f9fd02",
+  "source_version": "ef744746",
   "license": "MIT",
-  "timestamp": "2026-12-20T20:48:10.400Z",
+  "timestamp": "2026-12-22T03:50:14.144Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `49f9fd02`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T20:48:10.400Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `ef744746`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T03:50:14.144Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `49f9fd02`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `ef744746`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T20:48:08.077Z  
+> **Harvest Timestamp**: 2026-12-22T03:50:11.661Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25636 stars
+- **Stars / Engagement**: 25644 stars
 
 ---
 
@@ -1444,11 +1444,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14022** (2026-12-20): **core/vtab: let the rows of a function in FROM wait for IO**
-  *Symptoms*: ## TLDR  On main, a function in FROM that a dialect supplies cannot read a table while it produces its rows. This PR lets each item it returns be either a row or "wait for this IO first". Nothing on main returns such an item yet. In the PostgreSQL type system rewrite (#13887), `pg_get_sequence_data` does.  ## Background  A dialect can supply a function for the FROM clause (`DialectTableFunc`). The function returns `TableFuncRows`, an iterator of rows. The engine reads the iterator through a cursor in `core/vtab.rs`.  The engine does IO by returning to its caller. The caller runs the IO and resumes the statement.  ## Problem  An item of `TableFuncRows` is a finished row, `Result<Vec<Value>>`. A function that must read a table to make its rows cannot hand the IO to the engine.  ## Solution  - An item of `TableFuncRows` is `Result<IOResult<Vec<Value>>>`: a row, or IO to wait for. - A function in FROM gets its own cursor kind, `VirtualTableCursorInner::Function`. When an item is IO, the cursor returns the IO to the engine. When the statement resumes, the cursor continues the same iterator and does not call the function again.  Every implementation of `DialectTableFunc` must wrap its rows in `IOResult::Done`. Main has one, `MockSeries` of the test dialect in `tests/integration/dialect.rs`.  This PR is split out of #13887 so that #13887 changes less of core. No SQL behaviour changes.  ## Results  - New unit test `function_scan_goes_on_with_its_rows_after_a_wait_for_io` in `core/vta
+- **Issue #14081** (2026-12-21): **postgres: serve pg_largeobject_metadata from a stored table**
+  *Symptoms*: This pull request is stacked on #14080 (`claude/pg-stored-catalog-pg-foreign-data-wrapper`). It is the top of a stack of 13 pull requests that each convert one catalog. Its diff shows only the commit for `pg_largeobject_metadata`.  ## Background  The PostgreSQL frontend serves some catalogs, such as `pg_namespace` and `pg_policy`, from the list `CATALOG_TABLES`. Each catalog of the list is a stored table with an overlay that adds the built-in rows of the binary. The definition of the table comes from the generated catalog of PostgreSQL 18 in `turso_pg_catalog`. Other catalogs are empty placeholders: virtual tables with a hand-written `CREATE TABLE` that never return a row.  ## Problem  `pg_largeobject_metadata` was an empty placeholder. Its hand-written definition had nullable `INTEGER` columns where PostgreSQL has `oid` columns that are `NOT NULL`. Thus `pg_attribute` showed `integer` and `attnotnull = f` for `oid` and `lomowner`, where PostgreSQL shows `oid` and `t`.  ## Solution  `pg_largeobject_metadata` is now a catalog of `CATALOG_TABLES`, and the placeholder is gone. The catalog has no built-in rows, and no statement writes it, because the frontend has no large objects. Queries on it still return no rows. `pg_attribute` now lists its columns with the types and the not-null flags of PostgreSQL.  The type of `lomacl` in `pg_attribute` is now `text`. PostgreSQL has `aclitem[]`, and the placeholder had `text[]`. Thus `lomacl @> lomacl`, `lomacl <@ lomacl` and `lomacl && lo
 
-- **Issue #14021** (2026-12-20): **core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE**
-  *Symptoms*: ## TLDR  On main, a RIGHT or FULL JOIN returns too few rows when its WHERE compares with a `UNION ALL` subquery. This PR fixes it.  ```sql CREATE TABLE l1(x INTEGER); CREATE TABLE r1(x INTEGER); INSERT INTO l1 VALUES (3); INSERT INTO r1 VALUES (1), (2); SELECT r1.x FROM l1 FULL JOIN r1 ON false WHERE r1.x = (SELECT 2 UNION ALL SELECT 1); -- sqlite3: 2     main: no rows     this PR: 2 ```  ## Background  A RIGHT or FULL JOIN has a second loop for the rows of the right table that matched no left row. That loop evaluates its own copy of each WHERE subquery. `assign_new_subquery_output` tells the copy where to write its result (its destination).  ## Problem  A `UNION ALL` subquery has one destination for each of its SELECTs. `assign_new_subquery_output` changed only one of them. For a scalar or EXISTS subquery, the other SELECTs wrote their rows where the first evaluation of the subquery reads them. The second loop then saw no rows from the subquery, and the join returned too few rows.  I found this while I worked on the PostgreSQL type system rewrite (#13887). The example above uses only the SQLite dialect.  ## Solution  Change the destination of every SELECT of the subquery, with the existing function `set_select_plan_destination`.  ## Results  New test file `right-full-join-compound-where-subquery.sqltest`. On main, without the fix:  ``` FAIL full-join-copied-scalar-subquery-is-a-union-all             expected: 2        actual: (no rows) FAIL right-join-copied-scalar-subquery-
+- **Issue #14080** (2026-12-21): **postgres: serve pg_foreign_data_wrapper from a stored table**
+  *Symptoms*: This pull request is stacked on #14079 (`pg_transform`): its base is the branch of that pull request, and it shows only its own commit.  ## Background  The PostgreSQL frontend serves some catalogs of `pg_catalog` from a stored table with an overlay (`CATALOG_TABLES` in `postgres/frontend/catalog_table.rs`). The stored table has the columns and the indexes that PostgreSQL gives the catalog, from the generated types of `turso_pg_catalog`. The overlay returns the built-in rows of the binary and the rows of the stored table. `pg_namespace`, `pg_policy` and nine other catalogs work this way.  Other catalogs are empty virtual tables (`EmptyPgCatalogTable`) with a hand-written `CREATE TABLE` text. `pg_foreign_data_wrapper` was one of them.  ## Problem  The hand-written table of `pg_foreign_data_wrapper` did not have the columns that PostgreSQL declares: the `oid` columns were `INTEGER`, `fdwacl` was `TEXT[]`, and no column was `NOT NULL`. `pg_attribute` showed these wrong types:  ```sql SELECT attname, format_type(atttypid, atttypmod), attnotnull FROM pg_attribute WHERE attrelid = 'pg_catalog.pg_foreign_data_wrapper'::regclass; ```  This query returned `oid|integer|f` for the first column, where PostgreSQL returns `oid|oid|t`.  ## Solution  `pg_foreign_data_wrapper` is now a catalog of `CATALOG_TABLES`. Its `EmptyPgCatalogTable` registration and its hand-written line in `BUILTIN_CATALOGS` are gone. The catalog has a stored table with the columns and the two unique indexes of Postgre
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,173 +1465,105 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8fd84a31` (2026-12-20)
-**Commit Message**: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio
+### Incident Patch 1: `d845a861` (2026-12-21)
+**Commit Message**: postgres: give the columns of pg_subscription their built-in attacl
 
-## TLDR
+pg_dump reads the rows of pg_init_privs for columns. When the relation of
+such a row is in pg_class, it compares attacl of each column with the
+row, and writes a REVOKE when they differ. pg_subscription is the only
+catalog with such rows, and it is in pg_class now. Its columns had a
+NULL attacl, so the dump of an empty database had REVOKE statements that
+the dump of PostgreSQL does not have.
 
-On main, a RIGHT or FULL JOIN returns too few rows when its WHERE
-compares with a `UNION ALL` subquery. This PR fixes it.
+Give each column of a built-in catalog the attacl of its row in
+pg_init_privs, as PostgreSQL does.
 
-```sql
-CREATE TABLE l1(x INTEGER);
-CREATE TABLE r1(x INTEGER);
-INSERT INTO l1 VALUES (3);
-INSERT INTO r1 VALUES (1), (2);
-SELECT r1.x FROM l1 FULL JOIN r1 ON false
-WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
--- sqlite3: 2     main: no rows     this PR: 2
-```
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_019cgs5aMqvVH2jub2rweVJg
 
-## Background
-
-A RIGHT or FULL JOIN has a second loop for the rows of the right table
-that matched no left row. That loop evaluates its own copy of each WHERE
-subquery. `assign_new_subquery_output` tells the copy where to write its
-result (its destination).
-
-## Problem
-
-A `UNION ALL` subquery has one destination for each of its SELECTs.
-`assign_new_subquery_output` changed only one of them. For a scalar or
-EXISTS subquery, the other SELECTs wrote their rows where the first
-evaluation of the subquery reads them. The second loop then saw no rows
-from the subquery, and the join returned too few rows.
-
-I found this while I worked on the PostgreSQL type system rewrite
-(#13887). The example above uses o
-
-**File**: `core/translate/main_loop/close.rs` (modified, +2/-3)
+**File**: `postgres/conformance/pg-sqltests/catalog.sqltest` (modified, +11/-0)
 ```diff
-@@ -877,9 +877,8 @@ fn assign_new_subquery_output(
-             )
-         }
-     };
--    *plan
--        .select_query_destination_mut()
--        .expect("a subquery must have a query destination") = destination;
-+    // A compound subquery has one destination for each SELECT. Change all of them.
-+    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
-     subquery.query_type = query_type.clone();
-     query_type
+@@ -3616,6 +3616,8 @@ expect {
+ # and a row in pg_class. No statement writes it, so it has no rows. The
+ # test leaves out subskiplsn, which is pg_lsn in PostgreSQL and text in the
+ # stored table.
++# pg_dump compares attacl of each column with its row in pg_init_privs:
++# each column but subconninfo has the privilege that initdb gives PUBLIC.
+ test pg-subscription-has-the-columns-of-postgres {
+     SELECT oid, subname, subfailover FROM pg_subscription;
+     SELECT count(*) FROM pg_catalog.pg_subscription WHERE subfailover;
+@@ -3625,6 +3627,13 @@ test pg-subscription-has-the-columns-of-postgres {
+       AND a.attname <> 'subskiplsn'
+     ORDER BY a.attnum;
+     SELECT oid, relkind, relisshared FROM pg_class WHERE relname = 'pg_subscription';
++    SELECT count(a.attacl), count(*) FROM pg_attribute a
++    LEFT JOIN pg_init_privs p ON p.objoid = a.attrelid
++      AND p.classoid = 'pg_class'::regclass AND p.objsubid = a.attnum
++    WHERE a.attrelid = 'pg_catalog.pg_subscription'::regclass AND a.attnum > 0
++      AND a.attacl::text IS NOT DISTINCT FROM p.initprivs::text;
++    SELECT attacl FROM pg_attribute
++    WHERE attrelid = 'pg_catalog.pg_subscription'::regclass AND attname = 'subname';
  }
-```
-
-**File**: `sqlite/conformance/sqlite-sqltests/right-full-join-compound-where-subquery.sqltest` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+@database :memory:
-+
-+# The loop for the unmatched rows of a RIGHT or FULL JOIN evaluates its own copy
-+# of each WHERE subquery. In these cases the subquery is a UNION ALL.
-+
-+test full-join-copied-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l1(x INTEGER);
-+    CREATE TABLE r1(x INTEGER);
-+    INSERT INTO l1 VALUES (3);
-+    INSERT INTO r1 VALUES (1), (2);
-+    SELECT r1.x FROM l1 FULL JOIN r1 ON false
-+    WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
-+}
-+expect {
-+    2
-+}
-+
-+test right-join-copied-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l2(x INTEGER);
-+    CREATE TABLE r2(x INTEGER);
-+    INSERT INTO r2 VALUES (1), (2);
-+    SELECT r2.x FROM l2 RIGHT JOIN r2 ON false
-+    WHERE r2.x = (SELECT 2 UNION ALL SELECT 1);
-+}
-+expect {
-+    2
-+}
-+
-+test full-join-copied-correlated-scalar-subquery-is-a-union-all {
-+    CREATE TABLE l3(x INTEGER);
-+    CREATE TABLE r3(x INTEGER);
-+    CREATE TABLE n3(v INTEGER);
-+    INSERT INTO l3 VALUES (3);
-+    INSERT INTO r3 VALUES (1), (2), (5);
-+    INSERT INTO n3 VALUES (2);
-+    SELECT r3.x FROM l3 FULL JOIN r3 ON false
-+    WHERE r3.x = (SELECT v FROM n3 WHERE v = r3.x UNION ALL SELECT 1)
-+    ORDER BY 1;
-+}
-+expect {
-+    1
-+    2
-+}
-+
-+test full-join-copied-exists-subquery-is-a-union-all {
-+    CREATE TABLE l4(x INTEGER);
-+    CREATE TABLE r4(x INTEGER);
-+    CREATE TABLE n4(v INTEGER);
-+    INSERT INTO l4 VALUES (3);
-+    INSERT INTO r4 VALUES (1), (2);
-+    INSERT INTO n4 VALUES (2);
-+    SELECT l4.x, r4.x FROM l4 FULL JOIN r4 ON false
-+    WHERE EXISTS (SELECT 1 FROM n4 UNION ALL SELECT 1 FROM l4 WHERE x = 99)
-+    ORDER BY 1, 2;
-+}
-+expect {
-+    |1
-+    |2
-+    3|
-+}
-+
-+test right-join-copied-in-subquery-is-a-union-all {
-+    CREATE TABLE l5(x INTEGER);
-+    CREATE TABLE r5(x INTEGER);
-+    INSERT INTO r5 VALUES (1), (2), (7);
-+    SELECT r5.x FROM l5 RIGHT JOIN r5 ON false
-+    WHERE r5.x IN (SELECT 2 UNION ALL SELECT 7)
-+    ORDER BY 1;
-+}
-+expect {
-+    2
-+    7
-+}
-```
-
----
-
-### Incident Patch 2: `ac8af29f` (2026-12-20)
-**Commit Message**: postgres/frontend: fix the translation headers of the typer files
-
-pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
-nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
-+// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
-+
- //! The checks that PostgreSQL makes on a function's declared types when it creates the
- //! function (catalog/pg_proc.c).
+ expect {
+     0
+@@ -3646,6 +3655,8 @@ expect {
+     17|subpublications|text[]|t
+     18|suborigin|text|f
+     6100|r|t
++    17|18
++    {=r/postgres}
+ }
  
+ # A "char" column of a catalog that has a stored table compares with a
 ```
 
-**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+**File**: `postgres/frontend/catalog.rs` (modified, +22/-1)
 ```diff
-@@ -1,4 +1,4 @@
--// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
-+// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
+@@ -2825,13 +2825,34 @@ fn simple_attribute_row(
+         Value::from_i64(0),
+         Value::from_i64(0),
+         Value::Null,
+-        Value::Null,
++        // pg_dump compares attacl with the row of the column in
++        // pg_init_privs, and writes a REVOKE when they differ.
++        builtin_column_acl(oid, position).map_or(Value::Null, Value::build_text),
+         Value::Null,
+         Value::Null,
+         Value::Null,
+     ]
+ }
  
- //! The typer and the typing state of one statement.
- //!
++/// The `attacl` that PostgreSQL gives the column at `position` of the
++/// built-in catalog `oid` at initdb, as text. None for a column without one.
++fn builtin_column_acl(oid: i64, position: usize) -> Option<String> {
++    let key = (oid, PG_CLASS_OID, position as i64 + 1);
++    let privs = &turso_pg_catalog::PG_INIT_PRIVS;
++    let found = privs
++        .binary_search_by_key(&key, |row| {
++            (
++                i64::from(row.objoid),
++                i64::from(row.classoid),
++                i64::from(row.objsubid),
++            )
++        })
++        .ok()?;
++    let mut acl = String::new();
++    turso_pg_catalog::push_array(privs[found].initprivs, &mut acl);
++    Some(acl)
++}
++
+ /// The type modifier of a column, which is -1 when the type has none.
+ fn attribute_typmod(column: &turso_core::schema::Column) -> i64 {
+     let parameters: Option<Vec<i64>> = column
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14022** (2026-12-20): core/vtab: let the rows of a function in FROM wait for IO (@jussisaurio)
-- **PR #14021** (2026-12-20): core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE (@jussisaurio)
-- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
-- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
-- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
-- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
+- **PR #14081** (2026-12-21): postgres: serve pg_largeobject_metadata from a stored table (@pedrocarlo)
+- **PR #14080** (2026-12-21): postgres: serve pg_foreign_data_wrapper from a stored table (@pedrocarlo)
+- **PR #14079** (2026-12-21): postgres: serve pg_transform from a stored table (@pedrocarlo)
+- **PR #14078** (2026-12-21): postgres: serve pg_user_mapping from a stored table (@pedrocarlo)
+- **PR #14077** (2026-12-21): postgres: serve pg_trigger from a stored table (@pedrocarlo)
+- **PR #14076** (2026-12-21): postgres: serve pg_statistic_ext from a stored table (@pedrocarlo)
 
 ---
 
@@ -1651,34 +1583,41 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHER
+## X. postgres: give the columns of pg_subscription their built-in attacl
 
 **RULE**:
-When implementing operations in `core/translate/main_loop/close.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/conformance/pg-sqltests/catalog.sqltest`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8fd84a31`: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d845a861`: postgres: give the columns of pg_subscription their built-in attacl. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/main_loop/close.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/conformance/pg-sqltests/catalog.sqltest`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // A compound subquery has one destination for each SELECT. Change all of them.
-    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
+# pg_dump compares attacl of each column with its row in pg_init_privs:
+# each column but subconninfo has the privilege that initdb gives PUBLIC.
+    SELECT count(a.attacl), count(*) FROM pg_attribute a
+    LEFT JOIN pg_init_privs p ON p.objoid = a.attrelid
+      AND p.classoid = 'pg_class'::regclass AND p.objsubid = a.attnum
+    WHERE a.attrelid = 'pg_catalog.pg_subscription'::regclass AND a.attnum > 0
+      AND a.attacl::text IS NOT DISTINCT FROM p.initprivs::text;
+    SELECT attacl FROM pg_attribute
+    WHERE attrelid = 'pg_catalog.pg_subscription'::regclass AND attname = 'subname';
+    17|18
+    {=r/postgres}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    *plan
-        .select_query_destination_mut()
-        .expect("a subquery must have a query destination") = destination;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8fd84a31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d845a861` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

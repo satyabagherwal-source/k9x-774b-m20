@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-22T02:54:57.099Z",
+  "updated_at": "2026-12-22T03:53:11.064Z",
   "stats": {
-    "total_discovered": 21601,
-    "approved_pending_harvest": 20551,
+    "total_discovered": 21604,
+    "approved_pending_harvest": 20554,
     "harvested_count": 0,
     "rejected_count": 1050,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20484,
+      "COMMUNITY_AND_EXPERT": 20487,
       "OFFICIAL_DOCUMENTATION": 663,
       "STANDARDS_AND_SPECIFICATIONS": 253,
       "ENGINEERING_BLOGS": 12,
@@ -467903,6 +467903,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
         "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-3D5486F03773": {
+      "id": "SRC-3D5486F03773",
+      "url": "https://github.com/naiba-forks/nezha-dash-v2",
+      "title": "https://github.com/naiba-forks/nezha-dash-v2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T03:51:43.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-2E7119591583": {
+      "id": "SRC-2E7119591583",
+      "url": "https://github.com/hamster1963/nezha-dash-v2",
+      "title": "https://github.com/hamster1963/nezha-dash-v2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T03:51:43.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
+        "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-88D00B44858F": {
+      "id": "SRC-88D00B44858F",
+      "url": "https://claude.ai/code/session_017xSuvpTjdv6PpURgFjxugh",
+      "title": "https://claude.ai/code/session_017xSuvpTjdv6PpURgFjxugh",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-22T03:53:11.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
+        "fileName": "joreilly-confetti-learnings.md"
       }
     }
   }

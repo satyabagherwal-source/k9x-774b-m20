@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T03:37:19.763Z",
+  "last_updated": "2026-12-22T03:53:12.937Z",
   "total_verified_learnings": 9382,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39456,
+  "total_items": 39473,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "6fedf4f5",
-      "content_hash": "1fcde2460d9200ff3620a239752179cc02a2d68736f906481c081bf426ef06b7",
+      "source_version": "ef744746",
+      "content_hash": "dc02c8a803fad425d4d3d1422fb441c907fefa30ca4937b16392b987aa6a1898",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T21:26:07.708Z"
+      "persisted_at": "2026-12-22T03:50:14.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "6fedf4f5",
-      "content_hash": "9dd45a074ba71f3d8d4bc95f44e8a7573534e81c89a1a39b35f520059897cef2",
+      "source_version": "ef744746",
+      "content_hash": "28888c1a04b671f32ec6547394af502d3cb4d7f750b82f1ca715040718028387",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T21:26:08.046Z"
+      "persisted_at": "2026-12-22T03:50:14.992Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214507,13 +214507,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "6fedf4f5",
-      "content_hash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "ef744746",
+      "content_hash": "93faf56bb627a90ccd887c5f522bc3bd313ec86bc6e0cd0128c4f31be0bedad4",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214764,6 +214764,11 @@
           "number": 15336,
           "title": "Merge 'differential-fuzzer: accept subquery overflow gap' from Jordan McQueen",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15385,
+          "title": "give the columns of pg_subscription their built-in attacl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214771,7 +214776,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T21:26:06.609Z",
+      "verified_at": "2026-12-22T03:50:13.073Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275989,8 +275994,8 @@
       "slug": "joreilly-confetti",
       "platform": "github",
       "source_url": "https://github.com/joreilly/Confetti",
-      "source_version": "c4d3c80a",
-      "content_hash": "7a887a7f8c95b0d34825074902ade417742d5bf0aedf83c2ab0b1397b71f89d9",
+      "source_version": "c4f9a6d8",
+      "content_hash": "8eed8ddffa2e8f4bc92b691015eaecdf860ca248ae6741dd04fa40b20368e59e",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "promoted_rules": [
@@ -276028,6 +276033,11 @@
           "number": 14815,
           "title": "Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15384,
+          "title": "release builds fall back on a card the player can't draw; app updates li",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276035,7 +276045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T17:21:59.879Z",
+      "verified_at": "2026-12-22T03:50:05.823Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276089,10 +276099,10 @@
       "relative_path": "08_VERIFICATION/joreilly-confetti-verification-protocol-empirical-defect-shield-for-joreilly-con.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/Confetti",
       "repository": "joreilly/Confetti",
-      "source_version": "c4d3c80a",
-      "content_hash": "2a30bbb51f48e24f42b1ff6b06d369402128718dddb7c15fed603e13e2407e34",
+      "source_version": "c4f9a6d8",
+      "content_hash": "9442aa5112cee2dce3a0bc97cd169b580b2545470c48f8eee835ff1e937e74b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T17:22:01.233Z"
+      "persisted_at": "2026-12-22T03:50:07.761Z"
     },
     "rule-8720": {
       "learning_id": "rule-8720",
@@ -276152,9 +276162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-confetti-learnings",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "202b40fd22a11368faf509266717a22a0fa70fef55a2ff3d18e87ce51d14b33d",
+      "content_hash": "02fbf371cf8513198d302da9ceebba5d62edf28a683566b817565fe581211085",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T17:22:07.135Z"
+      "persisted_at": "2026-12-22T03:53:12.937Z"
     },
     "candidate_directive-listpack-update-size-before-shrinking-allocation": {
       "item_id": "candidate_directive-listpack-update-size-before-shrinking-allocation",
@@ -317749,8 +317759,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "ccec717c",
-      "content_hash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
+      "source_version": "3bd7853e",
+      "content_hash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -317813,6 +317823,11 @@
           "number": 15137,
           "title": "block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15383,
+          "title": "add dynamic service groups, traffic adjustments and HTTPS certificate reloads /",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -317820,7 +317835,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T12:03:10.389Z",
+      "verified_at": "2026-12-22T03:50:00.673Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317862,10 +317877,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "repository": "nezhahq/nezha",
-      "source_version": "ccec717c",
-      "content_hash": "4ad1463b05cf630eea80a77a975789422334ec21a59e348cff3bad3479d54157",
+      "source_version": "3bd7853e",
+      "content_hash": "9dd37a884a6f4179ed00941d3296ae80e414e35b59ff41d401bc7585b90b9ccc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:03:11.354Z"
+      "persisted_at": "2026-12-22T03:50:02.177Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha",
@@ -317874,10 +317889,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "ccec717c",
-      "content_hash": "50f81869f0aa311ba77ce3667f9b692a95b1c2d1faf42383f8e360edcd633785",
+      "source_version": "3bd7853e",
+      "content_hash": "684c7442bab42541bfd0b0d166b0f922e9549198ad6e31b26f191ddf889671c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:03:11.825Z"
+      "persisted_at": "2026-12-22T03:50:02.696Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -317899,9 +317914,9 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "26567cb65843e2e7921d15adb86a790a503d4a583c9a69f72f332bc60dd989ab",
+      "content_hash": "f6c2af4331531a0afb501fbde365823b5940bdaab552522bb25c60ecf4c88eaa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:03:24.556Z"
+      "persisted_at": "2026-12-22T03:51:44.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings",
@@ -317911,9 +317926,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2d8632c4ffcb7d1923796e5cf11c6290d16f404f0f379cc7ffb4c42425135e8",
+      "content_hash": "4fa7879c7bdbc0c9f3eb3b2512ed2ac75706d81d29b0afddd73a0c3ed121a6e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:03:24.861Z"
+      "persisted_at": "2026-12-22T03:51:45.211Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -328731,10 +328746,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "repository": "joreilly/Confetti",
-      "source_version": "c4d3c80a",
-      "content_hash": "0943d7df360e1c1aa0a5812427d1ba80721a9756078d79df732cb826bb779c06",
+      "source_version": "c4f9a6d8",
+      "content_hash": "7b6ad5fc8ba558950a204025d280e52f58209f93c7e6e6f49efdf9960200f7e9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T17:22:00.892Z"
+      "persisted_at": "2026-12-22T03:50:07.295Z"
     },
     "rule-9557": {
       "learning_id": "rule-9557",
@@ -328832,9 +328847,9 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "979116355f8ccd9978a2c44f2c4c4ece080db43bce49f5ca67816d2eef55d78a",
+      "content_hash": "271e16c7e3af1437fa3b665be17e40677d63e0f55a7e4018043bb643876b4b7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T17:22:06.852Z"
+      "persisted_at": "2026-12-22T03:53:12.418Z"
     },
     "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table": {
       "item_id": "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table",
@@ -515431,16 +515446,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
-      "content_hash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
+      "content_hash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15386,
+          "title": "Pre-Baked Tensor Orthogonalization Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15387,
+          "title": "Multi-Shard Deterministic Sequence & Header Verification",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:13:40.150Z",
+      "verified_at": "2026-12-22T03:51:37.310Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -554515,6 +554541,220 @@
       "content_hash": "bbfa5a9ddb9443a60296c8e68bf5aa7c597565997ab5e1921603d34bb901c030",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T03:21:50.028Z"
+    },
+    "rule-15383": {
+      "learning_id": "rule-15383",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15383,
+      "title": "add dynamic service groups, traffic adjustments and HTTPS certificate reloads /",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "3bd7853e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T03:50:00.673Z"
+    },
+    "candidate_directive-add-dynamic-service-groups-traffic-adjustments-and-https-certificate-reloads": {
+      "item_id": "candidate_directive-add-dynamic-service-groups-traffic-adjustments-and-https-certificate-reloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-37AU-add-dynamic-service-groups-traffic-adjustments-and-https-certificate-reloads.md",
+      "title": "add dynamic service groups, traffic adjustments and HTTPS certificate reloads /",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93b23b2e6c965518bac5d65986455c73179d228ebab987d4f57e6853ad691e83",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T03:51:44.312Z"
+    },
+    "rule-15384": {
+      "learning_id": "rule-15384",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15384,
+      "title": "release builds fall back on a card the player can't draw; app updates li",
+      "source_url": "https://github.com/joreilly/Confetti",
+      "source_version": "c4f9a6d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T03:50:05.823Z"
+    },
+    "candidate_directive-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li": {
+      "item_id": "candidate_directive-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-143H-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li.md",
+      "title": "release builds fall back on a card the player can't draw; app updates li",
+      "repository": "joreilly/Confetti",
+      "source_version": "c4f9a6d8",
+      "content_hash": "2792fe5bbbad52e095e611ec65b83221b0878d85f6c169094fe7f6bf7036302f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T03:50:06.847Z"
+    },
+    "rule-15385": {
+      "learning_id": "rule-15385",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15385,
+      "title": "give the columns of pg_subscription their built-in attacl",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "ef744746",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T03:50:13.073Z"
+    },
+    "candidate_directive-give-the-columns-of-pg_subscription-their-built-in-attacl": {
+      "item_id": "candidate_directive-give-the-columns-of-pg_subscription-their-built-in-attacl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-19Q8-give-the-columns-of-pg_subscription-their-built-in-attacl.md",
+      "title": "give the columns of pg_subscription their built-in attacl",
+      "repository": "tursodatabase/turso",
+      "source_version": "ef744746",
+      "content_hash": "0fc03b43549887deb23da90a974aea9ed60d0aef69bc28817545cec2a546c1cf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:50:14.145Z"
+    },
+    "rule-15386": {
+      "learning_id": "rule-15386",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15386,
+      "title": "Pre-Baked Tensor Orthogonalization Guard",
+      "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T03:51:37.310Z"
+    },
+    "rule-15387": {
+      "learning_id": "rule-15387",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15387,
+      "title": "Multi-Shard Deterministic Sequence & Header Verification",
+      "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T03:51:37.310Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-technical-constru.md",
+      "title": "Technical Construction Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF Core Invariants",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+      "content_hash": "32d5398b3c485405e17e5d0d23795c3d7521e1fb0cf097d40230e791072b0ff5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:51:38.623Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-atomicchat-deepseek-v4-1-flash-1214": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-atomicchat-deepseek-v4-1-flash-1214",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-adr-subsystem-bou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+      "content_hash": "da437c8a2e9f9bebe2d9241e218d3ef1f20421f789b01947950d9e29d8ff5240",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:51:39.044Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-deepseek-v4-1-flash": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-deepseek-v4-1-flash",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-verification-prot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+      "content_hash": "46253b7117a2a196550204bedf50c9e1746e48de65a7b289208e19c0ce7d1eba",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T03:51:39.422Z"
+    },
+    "candidate_directive-pre-baked-tensor-orthogonalization-guard": {
+      "item_id": "candidate_directive-pre-baked-tensor-orthogonalization-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4ZZV-pre-baked-tensor-orthogonalization-guard.md",
+      "title": "Pre-Baked Tensor Orthogonalization Guard",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ca8f31bb848f030ed451f15ccf2344df53d171afb2e61161cb41c95db8c4d43",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:53:08.156Z"
+    },
+    "candidate_directive-multi-shard-deterministic-sequence-header-verification": {
+      "item_id": "candidate_directive-multi-shard-deterministic-sequence-header-verification",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4ZZV-multi-shard-deterministic-sequence-header-verification.md",
+      "title": "Multi-Shard Deterministic Sequence & Header Verification",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "331d72f6fd7a2fa4187e87a59a2c4e5249a83c0ef73793a1d6c4fd7b4be86a9f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T03:53:08.678Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncen",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-learnings-technic.md",
+      "title": "Technical Construction Intelligence: hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6910e5be5712383898e2841d52de37e4eec83f40cd0db12c262ffddafd27a8e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:53:09.239Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-atomicchat-deepseek-v4-1-flash-1": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-atomicchat-deepseek-v4-1-flash-1",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-learnings-adr-sub.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "89505af55bed0839a774bfbef47608c4d993ae7f4396ceacf9fd831cf7571fac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T03:53:09.697Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-deepseek-v4-1-fl": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-deepseek-v4-1-fl",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf-learnings-verific.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eec346dbfe25ed5ac64145b9204ca04ea1615653bd574e8af3d893c285c662b9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T03:53:10.146Z"
+    },
+    "candidate_directive-livery-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li": {
+      "item_id": "candidate_directive-livery-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-52WO-livery-release-builds-fall-back-on-a-card-the-player-can-t-draw-app-updates-li.md",
+      "title": "Livery: release builds fall back on a card the player can't draw; app updates li",
+      "repository": "joreilly-confetti-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4035c5c6e77faec51e2485cbfeaeaa6e232cfdf511edbcdcbea31190482a5e32",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T03:53:11.929Z"
     }
   },
   "ai-builder-brain": {

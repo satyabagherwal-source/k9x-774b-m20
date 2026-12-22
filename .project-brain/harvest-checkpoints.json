@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T03:37:09.611Z",
+  "last_updated": "2026-12-22T03:51:37.885Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
-      "verified_at": "2026-12-20T12:03:10.750Z",
+      "content_hash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
+      "verified_at": "2026-12-22T03:50:01.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:03:10.750Z"
+      "last_updated": "2026-12-22T03:50:01.205Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "686b4308e1b73b355bc02fcdd9e4f92c360aeae07466dbff6795f3b1d9fedc49",
-      "verified_at": "2026-12-21T21:26:06.997Z",
+      "content_hash": "93faf56bb627a90ccd887c5f522bc3bd313ec86bc6e0cd0128c4f31be0bedad4",
+      "verified_at": "2026-12-22T03:50:13.711Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:26:06.997Z"
+      "last_updated": "2026-12-22T03:50:13.711Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -13371,14 +13371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-confetti",
-      "content_hash": "7a887a7f8c95b0d34825074902ade417742d5bf0aedf83c2ab0b1397b71f89d9",
-      "verified_at": "2026-12-18T17:22:00.247Z",
+      "content_hash": "8eed8ddffa2e8f4bc92b691015eaecdf860ca248ae6741dd04fa40b20368e59e",
+      "verified_at": "2026-12-22T03:50:06.419Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T17:22:00.247Z"
+      "last_updated": "2026-12-22T03:50:06.419Z"
     },
     "m0ntydad0n/pseo-engine-oss": {
       "repository": "m0ntydad0n/pseo-engine-oss",
@@ -22611,14 +22611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
-      "content_hash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
-      "verified_at": "2026-12-16T07:13:40.532Z",
+      "content_hash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
+      "verified_at": "2026-12-22T03:51:37.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:13:40.532Z"
+      "last_updated": "2026-12-22T03:51:37.884Z"
     },
     "fishaudio/realtime1-mini-thinker": {
       "repository": "fishaudio/realtime1-mini-thinker",

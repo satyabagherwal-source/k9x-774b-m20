@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "ccec717c",
+    "sourceVersion": "3bd7853e",
     "license": "WTFPL",
-    "contentHash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
-    "lastHarvestedAt": "2026-12-20T12:03:10.742Z",
+    "contentHash": "a0e80307392581fdf1526ef2a56c0fe143da9dc6e6dfa84e1bd056aa2f6e853a",
+    "lastHarvestedAt": "2026-12-22T03:50:01.194Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "49f9fd02",
+    "sourceVersion": "ef744746",
     "license": "MIT",
-    "contentHash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
-    "lastHarvestedAt": "2026-12-20T20:48:10.045Z",
+    "contentHash": "93faf56bb627a90ccd887c5f522bc3bd313ec86bc6e0cd0128c4f31be0bedad4",
+    "lastHarvestedAt": "2026-12-22T03:50:13.700Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -8883,10 +8883,10 @@
     "repository": "joreilly/Confetti",
     "platform": "github",
     "sourceUrl": "https://github.com/joreilly/Confetti",
-    "sourceVersion": "c4d3c80a",
+    "sourceVersion": "c4f9a6d8",
     "license": "Apache-2.0",
-    "contentHash": "7a887a7f8c95b0d34825074902ade417742d5bf0aedf83c2ab0b1397b71f89d9",
-    "lastHarvestedAt": "2026-12-18T17:22:00.238Z",
+    "contentHash": "8eed8ddffa2e8f4bc92b691015eaecdf860ca248ae6741dd04fa40b20368e59e",
+    "lastHarvestedAt": "2026-12-22T03:50:06.408Z",
     "learningId": "learn-github-joreilly-confetti"
   },
   "m0ntydad0n-pseo-engine-oss": {
@@ -14935,8 +14935,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
-    "lastHarvestedAt": "2026-12-16T07:13:40.523Z",
+    "contentHash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
+    "lastHarvestedAt": "2026-12-22T03:51:37.874Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf"
   },
   "hf-fishaudio-realtime1-mini-thinker": {

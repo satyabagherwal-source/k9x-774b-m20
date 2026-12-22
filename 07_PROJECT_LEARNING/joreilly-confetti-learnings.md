@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
-> **Source Version**: `c4d3c80a`  
+> **Source Version**: `c4f9a6d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T17:21:58.558Z  
+> **Timestamp**: 2026-12-22T03:50:04.360Z  
 > **Learning ID**: `learn-github-joreilly-confetti`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T17:21:58.553Z  
+> **Harvest Timestamp**: 2026-12-22T03:50:04.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -367,392 +367,496 @@ fun LocalDateTime.Companion.nowAtTimeZone(timeZone: TimeZone) =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6debadb3` (2026-12-16)
-**Commit Message**: Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sign the templates channel (#2128)
+### Incident Patch 1: `bf100804` (2026-12-19)
+**Commit Message**: Livery: release builds fall back on a card the player can't draw; app updates lift the crash guard (#2178)
 
-* Fold the sduiDebug variant into the phone app, behind Remote Config
+* TV conference picker: fit the columns to the window, grow cards with their names
 
-Every androidApp variant now links :livery:android and loads sduiModule.
-Firebase Remote Config's livery_enabled decides at launch whether Livery
-draws: with no value the app draws its own composables and never builds
-Livery; true turns it on, then each series' sdui_<series> arm applies.
-The Wear app's sduiDebug keeps Livery on by default (enabledByDefault).
+The picker laid conferences out in a fixed three-column grid of fixed 120dp cards. In a
+narrow window (the activity render publishes at phone width) each card had ~75dp for its
+name, so names were cut to a few letters and the dates under them were clipped.
 
-Only debug builds refresh catalogs from the unsigned livery-templates
-branch; release builds draw the catalogs bundled into the APK.
+Use an adaptive grid (cards at least 260dp: still three across a 960dp TV), let a card grow
+past 120dp for a name that wraps, and allow three lines. Add TV and narrow-window previews
+with sample conferences.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_017xSuvoJg9kMnM3fUA4iTVo
+Claude-Session: https://claude.ai/code/session_017xSuvpTjdv6PpURgFjxugh
 
-* Fold the Wear sduiDebug variant in; one livery_enabled switch, no per-conference arms
+* TV: draw the display's session cards with Livery, behind livery_enabled
 
-Wear: every variant links Livery and loads wearSduiModule. The manifest
-declares Livery's widget services disabled; at launch
-LiveryWidgetComponents enables them and disables the app's own when
-livery_enabled is on (and the reverse), so the picker offers each widget
-once. Its tests move from testSduiDebug 
+tvApp now depends on :livery:android like the phone and Wear apps. The hallway display's
+"now" session and the room display's "next" session go through a TvComponents slot: the
+TV's own lines by default, or, once Remote Config's livery_enabled is true, a
+confetti/session@1 slot asking for the series' device=tv design, then its own session
+d
 
-**File**: `.github/workflows/android_wear_jvm.yml` (modified, +6/-11)
+**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt` (modified, +16/-0)
 ```diff
-@@ -44,7 +44,7 @@ jobs:
-         cache-read-only: ${{ github.ref != 'refs/heads/main' }}
- 
-     - name: Wear Unit Tests
--      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :wearApp:testSduiDebugUnitTest :livery:android:testDebugUnitTest
-+      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :livery:android:testDebugUnitTest
- 
-     # Diagnostics for the intermittent "Gradle Test Executor 1 finished with non-zero exit value 1"
-     # crash, which happens before any test reports a result and so leaves nothing in the log.
-@@ -71,17 +71,12 @@ jobs:
-         if-no-files-found: ignore
- 
-     - name: Build
--      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug :tvApp:assembleDebug
-+      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug
- 
--    # :livery builds on its own like any library; sduiDebug is the one app variant that includes it.
--    # A separate invocation: three apps' dex merges in one build ran the runner's 4 GB heap out.
--    - name: Build sduiDebug
--      run: ./gradlew :livery:android:assembleDebug :androidApp:assembleSduiDebug
--
--    # The Wear app's sduiDebug: its Livery slots draw each conference's Wear variants. On its own,
--    # for the same reason.
--    - name: Build Wear sduiDebug
--      run: ./gradlew :wearApp:assembleSduiDebug
-+    # A separate invocation: three apps' dex merges and packaging in one build (the phone and
-+    # Wear apps now carry Livery) ran the runner's 4 GB heap out.
-+    - name: Build TV
-+      run: ./gradlew :tvApp:assembleDebug
- 
-   # Launch the app on an emulator and run the Maestro flow shared with the iOS app
-   maestro:
-```
-
-**File**: `.github/workflows/livery-templates.yml` (modified, +22/-3)
-```diff
-@@ -5,7 +5,10 @@ name: Livery templates
- #
- #   https://raw.githubusercontent.com/<owner>/<repo>/livery-templates/catalogs/<series>/manifest.json
- #
--# which the sduiDebug build fetches (and prefers over the copy bundled into the APK). A weekly run
-+# which the apps fetch (and prefer over the copy bundled into the APK). On main each manifest is
-+# signed with the LIVERY_SIGNING_KEY secret (manifest.sig.json) and checked against the public key
-+# release builds trust, livery/android/signing/confetti.pub; release builds refuse anything else,
-+# debug builds also take unsigned channels. A weekly run
- # republishes, because a catalog's manifest expires (catalog.json `expiresInDays`) and an expired
- # download falls back to the bundled copy.
- 
-@@ -61,14 +64,30 @@ jobs:
-         run: ./gradlew :livery:contracts:jvmTest :livery:catalog:test
- 
-       # The :livery module with the bundled catalogs: each conference's designs (the base where
--      # it has none), per-conference arms, and the native arm never building Livery.
-+      # it has none), the livery_enabled switch, and the native arm never building Livery.
-       - name: Livery slots
-         run: ./gradlew :livery:android:testDebugUnitTest
- 
-       # `livery build --inspect` per series. The serial is the build time (Livery's default), so it
-       # only grows, and the weekly republish's fresh expiry is a newer catalog to installed apps.
-+      # Off pull requests, signed with LIVERY_SIGNING_KEY (`./gradlew :livery:catalog:liveryKeygen`'s
-+      # .key) and verified against the committed public key, so a channel release builds would
-+      # refuse is never published. Without the secret the channel is unsigned: debug builds only.
-       - name: Build channels
--        run: ./gradlew :livery:catalog:buildLiveryChannels
-+        env:
-+          LIVERY_SIGNING_KEY: ${{ github.event_name != 'pull_request' && secrets.LIVERY_SIGNING_KEY || '' }}
-+        run: |
-+          if [ -n "$LIVERY_SIGNING_KEY" ]; then
-+            key="$RUNNER_TEMP/livery-signing.key"
-+            (umask 077 && printf '%s' "$LIVERY_SIGNING_KEY" > "$key")
-+            ./gradlew :livery:catalog:buildLiveryChannels :livery:catalog:verifyLiveryChannels -Plivery.signingKey="$key"
-+            rm -f "$key"
-+          else
-+            if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
-+              echo "::warning::LIVERY_SIGNING_KEY isn't set: the channels are unsigned, so release builds won't take them."
-+            fi
-+            ./gradlew :livery:catalog:buildLiveryChannels
-+          fi
- 
-       # Every design's previews, published beside the channels for the README and reviewers.
-       - name: Render previews
-```
-
-**File**: `.gitignore` (modified, +3/-0)
-```diff
-@@ -46,3 +46,6 @@ livery/catalog/catalogs/*/catalog.json
- livery/catalog/catalogs/*/contracts/
- livery/catalog/catalogs/*/designs/
- livery/catalog/renders/
-+
-+# Livery catalog signing keys: the private half is a CI secret only (livery/android/README.md).
-+*.key
-```
-
-**File**: `androidApp/build.gradle.kts` (modified, +5/-16)
-```diff
-@@ -128,14 +128,6 @@ android {
-         getByName("debug") {
-             signingConfig = signingConfigs.getByName("confetti")
-         }
--        // Server-driven UI: debug plus the :livery module (Livery templates per conference, with
--        // Confetti's own composables as the fallback). The only variant that includes Livery. Same
--        // applicationId as debug: google-services.json has no client for a suffixed one.
--        create("sduiDebug") {
--            initWith(getByName("debug"))
--            versionNameSuffix = "-sdui"
--            matchingFallbacks += listOf("debug")
--        }
+@@ -13,6 +13,7 @@ import dev.johnoreilly.confetti.ui.livery.LiveryEvents
+ import dev.johnoreilly.confetti.ui.livery.LiveryComponents
+ import dev.johnoreilly.confetti.ui.livery.LiveryStyling
+ import ee.schimke.livery.client.AnalyticsSink
++import ee.schimke.livery.compose.CardFailurePolicy
+ import ee.schimke.livery.client.AndroidBundled
+ import ee.schimke.livery.client.Clock
+ import ee.schimke.livery.client.FileBlobStore
+@@ -207,6 +208,8 @@ fun confettiLiveryStyling(
+     appImages: suspend (key: String, widthPx: Int, heightPx: Int) -> ByteString? = { _, _, _ -> null },
+     /** Where a series' downloaded catalog is kept (its manifest, and `blobs/`); null: the app's own stores. */
+     storeDir: ((series: String) -> File)? = null,
++    /** What a card does when its player can't draw it: see [cardFailurePolicy]. */
++    failurePolicy: CardFailurePolicy = cardFailurePolicy(),
+ ): LiveryStyling {
+     val capabilities = LiveryStyling.inApp(shaders)
+     val app = context.applicationContext
+@@ -228,6 +231,9 @@ fun confettiLiveryStyling(
+             clock = clock,
+             targets = listOf(capabilities) + extraTargets,
+             bundled = AndroidBundled.fromAssets(app, "livery/$series")?.devDelayed(),
++            // A template the crash guard kept off after it took the app down draws again once the
++            // app updates (a fix may be in it), as well as when the catalog changes it.
++            appVersion = appVersion(app).toString(),
+         )
      }
- 
-     packaging {
-@@ -181,6 +173,10 @@ dependencies {
- 
-     implementation(projects.common.car)
-     implementation(projects.shared)
-+    // Livery (server-driven conference designs). Whether it draws is Remote Config's call at
-+    // launch (livery_enabled, off by default): otherwise the app draws its own composables and
-+    // never builds Livery. See livery/android/README.md.
-+    implementation(projects.livery.android)
- 
-     implementation(libs.compose.ui)
-     implementation(libs.compose.ui.tooling)
-@@ -237,13 +233,10 @@ dependencies {
-     testImplementation(libs.roborazzi.rule)
-     testImplementation(libs.coil.test)
-     // SpeakerPhotoLoadingTest: Coil's ktor3 fetcher uses HttpClient(), whose engine must be OkHttp
--    // in every variant (sduiDebug's :livery pulls rc-player-compose, which must not add CIO).
-+    // in every variant (:livery pulls rc-player-compose, which must not add CIO).
-     testImplementation(platform(libs.ktor.bom))
-     testImplementation(libs.ktor.client.okhttp)
-     debugImplementation(libs.compose.ui.manifest)
--    "sduiDebugImplementation"(libs.compose.ui.manifest)
--    // Livery, only in the sduiDebug build type: no other variant ships it.
--    "sduiDebugImplementation"(project(":livery:android"))
- 
-     screenshotTestImplementation(libs.androidx.compose.ui.tooling)
+     return LiveryStyling(
+@@ -254,9 +260,19 @@ fun confettiLiveryStyling(
+         },
+         refresh = refresh,
+         capabilities = capabilities,
++        failurePolicy = failurePolicy,
+     )
  }
-@@ -256,10 +249,6 @@ baselineProfile {
- // The plugin's profiling builds copy release's signing config, whose keystore isn't checked in.
- // They're only installed on the generator's emulator, so sign them with the committed key.
- androidComponents {
--    // AGP creates unit tests only for the test build type (debug); sduiDebug's run too.
--    beforeVariants(selector().withBuildType("sduiDebug")) { variant ->
--        variant.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
--    }
-     onVariants(selector().withBuildType("nonMinifiedRelease")) {
-         it.signingConfig.setConfig(android.signingConfigs.getByName("confetti"))
-     }
+ 
++/**
++ * What a card does when its player reports it can't draw its document (past its operation budget,
++ * a value it can't use). Release: [CardFailurePolicy.Fallback], so the slot draws Confetti's own
++ * composable rather than crashing the app; debug: [CardFailurePolicy.Warning], so a broken design
++ * shows itself to whoever tests it. Either way Livery reports one `livery_error` per template.
++ */
++fun cardFailurePolicy(debug: Boolean = BuildConfig.DEBUG): CardFailurePolicy =
++    if (debug) CardFailurePolicy.Warning() else CardFailurePolicy.Fallback
++
+ /**
+  * What this build accepts from the templates channel. Release: only manifests signed by the
+  * Livery templates workflow's key (`livery/android/signing/<key id>.pub`, whose private half is the
 ```
 
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +14/-6)
+**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/ui/livery/LiverySlots.kt` (modified, +7/-0)
 ```diff
-@@ -10,20 +10,19 @@ import com.google.firebase.crashlytics.crashlytics
- import com.google.firebase.crashlytics.setCustomKeys
- import dev.johnoreilly.confetti.di.appModule
- import dev.johnoreilly.confetti.di.initKoin
-+import dev.johnoreilly.confetti.livery.ConfettiLiveryDevOptions
-+import dev.johnoreilly.confetti.sdui.sduiModule
- import dev.johnoreilly.confetti.work.SessionNotificationSender
- import dev.johnoreilly.confetti.work.setupDailyRefresh
-+import kotlin.time.Duration
- import kotlinx.coroutines.launch
- import org.koin.android.ext.android.get
- import org.koin.android.ext.koin.androidContext
- import org.koin.android.ext.koin.androidLogger
- import org.koin.androidx.workmanager.koin.workManagerFactory
- import org.koin.core.context.GlobalContext
--import org.koin.core.module.Module
+@@ -49,6 +49,7 @@ import ee.schimke.livery.client.PlanResult
+ import ee.schimke.livery.client.SlotPlanner
+ import ee.schimke.livery.client.TemplateQuery
+ import ee.schimke.livery.client.TemplateRepository
++import ee.schimke.livery.compose.CardFailurePolicy
+ import ee.schimke.livery.compose.LiveryHost
+ import ee.schimke.livery.compose.LiveryResources
+ import ee.schimke.livery.compose.LiverySlot
+@@ -100,6 +101,11 @@ class LiveryStyling(
+      * only there.
+      */
+     val deviceFacts: Map<String, String> = emptyMap(),
++    /**
++     * What a card does when its player can't draw its document ([CardFailurePolicy]): the app's
++     * builds pick it ([cardFailurePolicy]); [CardFailurePolicy.Crash], Livery's default, elsewhere.
++     */
++    val failurePolicy: CardFailurePolicy = CardFailurePolicy.Crash,
+ ) {
+     val catalogs: Map<String, SeriesCatalog> = catalogs.mapValues { (series, repo) -> SeriesCatalog(series, repo) }
  
--open class ConfettiApplication : Application() {
--
--    /** Koin modules a build variant adds after the app's own, to override its bindings. */
--    protected open val variantModules: List<Module> get() = emptyList()
-+class ConfettiApplication : Application() {
- 
-     override fun onCreate() {
-         super.onCreate()
-@@ -47,7 +46,9 @@ open class ConfettiApplication : Application() {
-                 androidLogger()
-                 androidContext(this@ConfettiApplication)
-                 modules(appModule)
--                modules(variantModules)
-+                // After the app's own: rebinds ConferenceComponents to the sdui experiment's,
-+                // which draws Livery only where Remote Config turns it on.
-+                modules(sduiModule)
- 
-                 workManagerFactory()
-             }
-@@ -59,5 +60,12 @@ open class ConfettiApplication : Application() {
-         ProcessLifecycleOwner.get().lifecycleScope.launch {
-             get<SessionNotificationSender>().updateSchedule()
-         }
-+
-+        // Developer option: slow Livery's background loading, so frames that wait on it are visible.
-+        ProcessLifecycleOwner.get().lifecycleScope.launch {
-+            get<AppSettings>().slowLiveryLoadingFlow.collect { slow ->
-+                ConfettiLiveryDevOptions.backgroundDelay = if (slow) ConfettiLiveryDevOptions.SLOW else Duration.ZERO
-+            }
-+        }
+@@ -632,6 +638,7 @@ private fun rememberHost(styling: LiveryStyling, catalog: LiveryStyling.SeriesCa
+             clock = styling.clock,
+             images = catalog.imageResolver,
+             resources = catalog.resources,
++            failurePolicy = styling.failurePolicy,
+         )
      }
  }
 ```
 
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/MainActivity.kt` (modified, +30/-1)
+**File**: `livery/android/src/test/kotlin/dev/johnoreilly/confetti/livery/CardFailurePolicyTest.kt` (added, +41/-0)
 ```diff
-@@ -23,7 +23,10 @@ import dev.johnoreilly.confetti.decompose.DefaultAppComponent
- import dev.johnoreilly.confetti.decompose.ThemeBrand
- import dev.johnoreilly.confetti.decompose.UserEditableSettings
- import dev.johnoreilly.confetti.ui.App
-+import dev.johnoreilly.confetti.ui.components.ConferenceComponents
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.launch
-+import kotlinx.coroutines.withTimeoutOrNull
- import org.koin.android.ext.android.inject
- 
- class MainActivity : ComponentActivity() {
-@@ -60,8 +63,31 @@ class MainActivity : ComponentActivity() {
-                 appComponent
-             } ?: return
- 
-+        // The splash screen stays until the first screen can draw complete: past initializing, and
-+        // for a conference, its components prepared (Livery's designs chosen and readied), for at
-+        // most SPLASH_PREPARE_MS so a slow disk never holds the app back. Past that, the conference
-+        // draws Confetti's own components until the next launch.
-+        val components: ConferenceComponents by inject()
-+        var prepared = false
-+        var preparing: Job? = null
-         splashScreen.setKeepOnScreenCondition {
--            appComponent.stack.value.active.instance is AppComponent.Child.Initializing
-+            val child = appComponent.stack.value.active.instance
-+            if (child is AppComponent.Child.Initializing) return@setKeepOnScreenCondition true
-+            if (preparing == null) {
-+                preparing = lifecycleScope.launch {
-+                    if (child is AppComponent.Child.Conference) {
-+                        val conference = child.component.conference
-+                        val ready = withTimeoutOrNull(SPLASH_PREPARE_MS) {
-+                            runCatching { components.prepare(conference) }
+@@ -0,0 +1,41 @@
++package dev.johnoreilly.confetti.livery
++
++import androidx.test.core.app.ApplicationProvider
++import dev.johnoreilly.confetti.analytics.AnalyticsEvent
++import dev.johnoreilly.confetti.analytics.AnalyticsLogger
++import ee.schimke.livery.compose.CardFailurePolicy
++import okhttp3.OkHttpClient
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.annotation.Config
++
++/** What a Livery card does in each build when its player can't draw it. */
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [35])
++class CardFailurePolicyTest {
++    private val analytics = object : AnalyticsLogger {
++        override fun logEvent(event: AnalyticsEvent) = Unit
++    }
++
++    /** Release: the slot draws Confetti's own composable, never a crash. */
++    @Test fun releaseFallsBackToTheAppsOwnCard() {
++        assertEquals(CardFailurePolicy.Fallback, cardFailurePolicy(debug = false))
++    }
++
++    /** Debug: the broken design shows a warning in its place, for whoever is testing it. */
++    @Test fun debugShowsAWarning() {
++        assertTrue(cardFailurePolicy(debug = true) is CardFailurePolicy.Warning)
++    }
++
++    /** The app's styling carries the policy to every slot's host. */
++    @Test fun theAppsStylingCarriesThePolicy() {
++        val styling = confettiLiveryStyling(
++            ApplicationProvider.getApplicationContext(), liveryHttpClient(OkHttpClient()), analytics,
++            refresh = false, failurePolicy = CardFailurePolicy.Fallback,
++        )
++        assertEquals(CardFailurePolicy.Fallback, styling.failurePolicy)
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `01ee5c9c` (2026-12-20)
+**Commit Message**: UI: move card and title outer padding to host screens for both native and Livery (#2186)
+
+Keep all cards (both native and Livery templates) filling their slot edge-to-edge so the host owns form-factor-appropriate outer spacing once across livery_enabled=true and livery_enabled=false.
+
+Where padding moved from/to:
+- Session & break cards: removed horizontal=16dp, vertical=6dp from BreakSessionItemView and added it as an external wrapper around components.SessionCard in SessionListView, BookmarksView, and SearchView (replacing HorizontalDivider between cards). Updated TalkSessionItemView (livery_enabled=false) to a rounded card (RoundedCornerShape(12dp), surfaceContainerLow) filling its slot identically to breaks and Livery session designs.
+- Speaker cards: removed padding(8dp) from SpeakerGridItem (livery_enabled=false) and padding(4dp) from SpeakerCardSlot (livery_enabled=true), moving outer gutter (16dp) and item spacing (8dp) to LazyVerticalGrid in SpeakerGridView.
+- Conference header: added vertical=8dp alongside horizontal=16dp on SessionListView's header wrapper Box (matching Promo).
+- Top bar title: removed horizontal=8dp from NativeComponents.TopBarTitle and added it around 
+
+**File**: `livery/android/src/main/kotlin/dev/johnoreilly/confetti/ui/livery/ConferenceSlots.kt` (modified, +1/-2)
+```diff
+@@ -355,8 +355,7 @@ fun SpeakerCardSlot(
+         identity = speaker.id,
+         // A card made for this speaker, where the catalog has one (a design tagged speaker=<id>).
+         specific = listOf(mapOf(ConferenceSeries.SPEAKER_TAG to speaker.id)),
+-        // Apart, as Confetti's own cards are (each a Card with 8dp around it): the designs fill their cell.
+-        modifier = Modifier.fillMaxWidth().padding(4.dp),
++        modifier = Modifier.fillMaxWidth(),
+         actions = mapOf(SpeakerContract.open to { _ -> onOpen() }),
+         fallback = fallback,
+     )
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/HomeScaffold.kt` (modified, +3/-1)
+```diff
+@@ -63,7 +63,9 @@ fun HomeScaffold(
+             CenterAlignedTopAppBar(
+                 title = {
+                     if (titleContent != null) {
+-                        ProvideTextStyle(LocalTextStyle.current.copy(fontSize = titleFontSize), titleContent)
++                        Box(modifier = Modifier.padding(horizontal = 8.dp)) {
++                            ProvideTextStyle(LocalTextStyle.current.copy(fontSize = titleFontSize), titleContent)
 +                        }
-+                        // Not ready in time: one look for the whole launch (Confetti's own) rather
-+                        // than the agenda changing font and then cards as the designs arrive.
-+                        if (ready == null) components.notPreparedInTime(conference)
-+                    }
-+                    prepared = true
-+                }
-+            }
-+            !prepared
-         }
+                     } else {
+                         Text(
+                             modifier = Modifier
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/bookmarks/BookmarksView.kt` (modified, +19/-20)
+```diff
+@@ -3,16 +3,17 @@
+ package dev.johnoreilly.confetti.ui.bookmarks
  
-         setContent {
-@@ -71,6 +97,9 @@ class MainActivity : ComponentActivity() {
+ import androidx.compose.foundation.ExperimentalFoundationApi
++import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.PaddingValues
++import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.itemsIndexed
+ import androidx.compose.foundation.pager.HorizontalPager
+ import androidx.compose.foundation.pager.PagerState
+ import androidx.compose.foundation.pager.rememberPagerState
+ import androidx.compose.material.icons.Icons
+ import androidx.compose.material.icons.filled.AccessTime
+-import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.PrimaryTabRow
+ import androidx.compose.material3.Tab
+@@ -23,6 +24,7 @@ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
+ import confetti.shared.generated.resources.Res
+ import confetti.shared.generated.resources.bookmarks_past
+ import confetti.shared.generated.resources.bookmarks_upcoming
+@@ -188,26 +190,23 @@ private fun BookmarksHorizontalPager(
+                         components.SectionHeader(conference, dateTime.time.toString(), Icons.Filled.AccessTime)
+                     }
+ 
+-                    itemsIndexed(sessions) { index, session ->
+-                        components.SessionCard(
+-                            SessionCardModel(
+-                                conference = conference,
+-                                session = session,
+-                                now = null,
+-                                isBookmarked = bookmarks.contains(session.id),
+-                                isLoggedIn = isLoggedIn,
+-                                trackColor = null,
+-                                tags = session.listTags(),
+-                                sessionSelected = navigateToSession,
+-                                addBookmark = addBookmark,
+-                                removeBookmark = removeBookmark,
+-                                onNavigateToSignIn = onSignIn,
++                    itemsIndexed(sessions) { _, session ->
++                        Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
++                            components.SessionCard(
++                                SessionCardModel(
++                                    conference = conference,
++                                    session = session,
++                                    now = null,
++                                    isBookmarked = bookmarks.contains(session.id),
++                                    isLoggedIn = isLoggedIn,
++                                    trackColor = null,
++                                    tags = session.listTags(),
++                                    sessionSelected = navigateToSession,
++                                    addBookmark = addBookmark,
++                                    removeBookmark = removeBookmark,
++                                    onNavigateToSignIn = onSignIn,
++                                )
+                             )
+-                        )
+-                        val isCurrentBreak = session.isBreak() || session.isService()
+-                        val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
+-                        if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
+-                            HorizontalDivider()
+                         }
+                     }
+                 }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/components/ConferenceComponents.kt` (modified, +1/-1)
+```diff
+@@ -202,7 +202,7 @@ open class NativeComponents : ConferenceComponents {
+ 
+     @Composable
+     override fun TopBarTitle(conference: String, title: String) =
+-        Text(modifier = Modifier.padding(horizontal = 8.dp), maxLines = 2, textAlign = TextAlign.Center, text = title)
++        Text(maxLines = 2, textAlign = TextAlign.Center, text = title)
+ 
+     @Composable
+     override fun SpeakerHeader(header: SpeakerHeaderModel) =
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/search/SearchView.kt` (modified, +17/-20)
+```diff
+@@ -203,27 +203,24 @@ private fun LazyListScope.sessionItems(
+             components.SectionHeader(conference, stringResource(Res.string.sessions), Icons.Filled.Event)
+         }
+     }
+-    itemsIndexed(sessions) { index, session ->
+-        components.SessionCard(
+-            SessionCardModel(
+-                conference = conference,
+-                session = session,
+-                now = null,
+-                isBookmarked = bookmarks.contains(session.id),
+-                isLoggedIn = isLoggedIn,
+-                trackColor = null,
+-                tags = session.listTags(),
+-                sessionSelected = navigateToSession,
+-                addBookmark = addBookmark,
+-                removeBookmark = removeBookmark,
+-                onNavigateToSignIn = onSignIn,
+-                speakerSelected = navigateToSpeaker,
++    itemsIndexed(sessions) { _, session ->
++        Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
++            components.SessionCard(
++                SessionCardModel(
++                    conference = conference,
++                    session = session,
++                    now = null,
++                    isBookmarked = bookmarks.contains(session.id),
++                    isLoggedIn = isLoggedIn,
++                    trackColor = null,
++                    tags = session.listTags(),
++                    sessionSelected = navigateToSession,
++                    addBookmark = addBookmark,
++                    removeBookmark = removeBookmark,
++                    onNavigateToSignIn = onSignIn,
++                    speakerSelected = navigateToSpeaker,
++                )
+             )
+-        )
+-        val isCurrentBreak = session.isBreak() || session.isService()
+-        val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
+-        if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
+-            HorizontalDivider()
+         }
      }
  }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionDetailsViewShared.kt` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@ fun SessionDetailViewShared(
  
-+/** The longest the splash screen waits for a conference's components to be ready. */
-+private const val SPLASH_PREPARE_MS = 1_000L
-+
- @Composable
- private fun shouldUseDarkTheme(
-     darkThemeConfig: DarkThemeConfig?,
+                     // A promotion under the talk: feedback, the next workshop...
+                     if (components.hasPromo(SESSION_FOOTER, conference)) {
+-                        components.Promo(SESSION_FOOTER, conference, Modifier.fillMaxWidth())
++                        components.Promo(SESSION_FOOTER, conference, Modifier.fillMaxWidth().padding(bottom = 16.dp))
+                     }
+                 }
+ 
 ```
 
-**File**: `androidApp/src/sduiDebug/AndroidManifest.xml` (removed, +0/-9)
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionItemView.kt` (modified, +7/-3)
 ```diff
-@@ -1,9 +0,0 @@
--<?xml version="1.0" encoding="utf-8"?>
--<manifest xmlns:android="http://schemas.android.com/apk/res/android"
--    xmlns:tools="http://schemas.android.com/tools">
--
--    <!-- The sduiDebug build's application adds the sdui Koin module (see SduiConfettiApplication). -->
--    <application
--        android:name=".SduiConfettiApplication"
--        tools:replace="android:name" />
--</manifest>
+@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Coffee
+ import androidx.compose.material.icons.filled.Info
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.ListItem
++import androidx.compose.material3.ListItemDefaults
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+@@ -34,6 +35,7 @@ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.text.font.FontWeight
+ import org.jetbrains.compose.ui.tooling.preview.Preview
+@@ -97,9 +99,7 @@ private fun BreakSessionItemView(
+     }
+ 
+     Surface(
+-        modifier = modifier
+-            .fillMaxWidth()
+-            .padding(horizontal = 16.dp, vertical = 6.dp),
++        modifier = modifier.fillMaxWidth(),
+         shape = RoundedCornerShape(12.dp),
+         color = MaterialTheme.colorScheme.surfaceContainerLow,
+     ) {
+@@ -168,7 +168,11 @@ private fun TalkSessionItemView(
+     ListItem(
+         modifier = Modifier
+             .fillMaxWidth()
++            .clip(RoundedCornerShape(12.dp))
+             .clickable(onClick = { sessionSelected(session.id) }),
++        colors = ListItemDefaults.colors(
++            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
++        ),
+         headlineContent = {
+             Text(
+                 text = session.title,
 ```
 
-**File**: `androidApp/src/sduiDebug/java/dev/johnoreilly/confetti/SduiConfettiApplication.kt` (removed, +0/-8)
+**File**: `shared/src/commonMain/kotlin/dev/johnoreilly/confetti/ui/sessions/SessionListView.kt` (modified, +4/-7)
 ```diff
-@@ -1,8 +0,0 @@
--package dev.johnoreilly.confetti
--
--import dev.johnoreilly.confetti.sdui.sduiModule
--
--/** The sdui build's application: Confetti, with the sdui module's bindings over the app's own. */
--class SduiConfettiApplication : ConfettiApplication() {
--    override val variantModules get() = listOf(sduiModule)
--}
+@@ -160,7 +160,7 @@ fun SessionListView(
+                                     // lazy list skips a first item with no height, so the agenda
+                                     // would keep the next one at the top and open scrolled past
+                                     // the header once it draws.
+-                                    Box(modifier = Modifier.heightIn(min = 1.dp).padding(horizontal = 16.dp)) {
++                                    Box(modifier = Modifier.heightIn(min = 1.dp).padding(horizontal = 16.dp, vertical = 8.dp)) {
+                                         components.ConferenceHeader(uiState)
+                                     }
+                                 }
+@@ -178,7 +178,7 @@ fun SessionListView(
+                                     components.SectionHeader(uiState.conference, startTime, ConfettiIcons.AccessTime)
+                                 }
+ 
+-                                itemsIndexed(sessions) { index, session ->
++                                itemsIndexed(sessions) { _, session ->
+                                     val card = SessionCardModel(
+                                         conference = uiState.conference,
+                                         session = session,
+@@ -193,11 +193,8 @@ fun SessionListView(
+                                         onNavigateToSignIn = onNavigateToSignIn,
+                                         speakerSelected = speakerSelected,
+                                     )
+-                                    components.SessionCard(card)
+-                                    val isCurrentBreak = session.isBreak() || session.isService()
+-                                    val isNextBreak = index < sessions.lastIndex && (sessions[index + 1].isBreak() || sessions[index + 1].isService())
+-                                    if (index < sessions.lastIndex && !isCurrentBreak && !isNextBreak) {
+-                                        HorizontalDivider()
++                                    Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
++                                        components.SessionCard(card)
+                                     }
+                                 }
+                             }
 ```
 
 ---
 
-### Incident Patch 2: `877bd76e` (2026-12-18)
-**Commit Message**: Add agent rule: fix Livery card layouts in templates, flag app changes (#2146)
+### Incident Patch 3: `0bfbb0ea` (2026-12-20)
+**Commit Message**: Return 404 for avatars of unknown speakers instead of crashing
 
-A design fix ships to every installed app through the catalog channel;
-an app change only reaches updated clients. Agents should aim for
-template-only fixes and call out any app code they had to change.
+Stale speaker ids from before a re-import, and crawlers requesting the literal
+${conf}/${id} template, made readSpeaker throw an NPE and the avatar endpoint
+answer 500, which is most of the graphql service's Error Reporting noise.
 
-
-Claude-Session: https://claude.ai/code/session_017xSuvp8BeWRWVRDqgd8etS
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `AGENTS.md` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+# Agent rules for Confetti
-+
-+## Livery cards: fix layouts in the templates, not the app
-+
-+Livery (Remote Compose) cards are server-driven: a fix in a design ships through the catalog
-+channel to every installed app, while a change to app code only reaches people once they update.
-+So when a Livery card looks wrong (cut text, a gap, wrong sizing, colours, alignment):
-+
-+- **Aim for a template-only fix.** Change the design in `livery/catalog/` (or `livery/wear-designs/`
-+  for Wear), so older clients get it too.
-+- **Flag any app change.** If the fix needs app code (the slots and host in `livery/android/`,
-+  the screens in `shared/` or `androidApp/` around a slot, or a contract's fields in
-+  `livery/contracts/`), say so plainly in the summary and the pull request description: what had
-+  to change in the app, why a template couldn't do it, and what older clients will still show.
-+  Don't bundle it silently with a template fix.
-+- **Keep contracts compatible.** Older clients bind the published contracts: don't change a field,
-+  its default or its examples in a way the Livery review reports as breaking.
-+- **Check the review's pictures.** The Livery review comment draws each changed design with its
-+  contract's examples; look at the long example before calling a layout fixed.
-+
-+Changes to native (non-Livery) UI are ordinary app changes and need no flag.
-```
-
-**File**: `CLAUDE.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+@AGENTS.md
-```
-
----
-
-### Incident Patch 3: `d679283e` (2026-12-16)
-**Commit Message**: Trust the Livery templates signing key in release builds (#2138)
-
-Release builds only download new designs signed by this key; without it they stay on the bundled catalogs.
-
-
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01XcDRQmXT8LMnckPLnD9n48
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `livery/android/signing/confetti.pub` (added, +1/-0)
+**File**: `backend/datastore/src/jvmMain/kotlin/dev/johnoreilly/confetti/backend/datastore/DataStore.kt` (modified, +3/-2)
 ```diff
-@@ -0,0 +1 @@
-+q4tqwcXBW1Gy9NXBvF1Bn0Rxh+DVQozKE4TXoDnXQXc=
+@@ -756,9 +756,10 @@ class DataStore {
+         }
+     }
+ 
+-    fun readSpeaker(conf: String, id: String): DSpeaker {
++    /** Null when the conference has no speaker with this id, e.g. a stale id from before a re-import. */
++    fun readSpeaker(conf: String, id: String): DSpeaker? {
+         return datastore.get(keyFactory.setKind(KIND_SPEAKER).addAncestor(PathElement.of(KIND_CONF, conf)).newKey(id))
+-            .toSpeaker()
++            ?.toSpeaker()
+     }
+ 
+     fun removeBookmarks(uid: String?) {
+```
+
+**File**: `backend/service-graphql/src/main/kotlin/dev/johnoreilly/confetti/backend/graphql/DataStoreDataSource.kt` (modified, +5/-1)
+```diff
+@@ -110,7 +110,11 @@ class DataStoreDataSource(private val conf: String, private val uid: String? = n
+     }
+ 
+     override fun speaker(id: String): Speaker {
+-        return datastore.readSpeaker(conf, id).toSpeaker()
++        return speakerOrNull(id) ?: throw NoSuchElementException("No speaker '$id' in conference '$conf'")
++    }
++
++    fun speakerOrNull(id: String): Speaker? {
++        return datastore.readSpeaker(conf, id)?.toSpeaker()
+     }
+ 
+     override fun deleteUserData() {
+```
+
+**File**: `backend/service-graphql/src/main/kotlin/dev/johnoreilly/confetti/backend/resize/AvatarFetcher.kt` (modified, +2/-1)
+```diff
+@@ -35,7 +35,8 @@ class AvatarFetcher(
+     suspend fun resize(conference: String, speakerId: String, size: AvatarSize): ServerResponse {
+         val dataSource = DataStoreDataSource(conference)
+ 
+-        val speaker = dataSource.speaker(speakerId)
++        // Old speaker ids (from before a re-import) and crawlers guessing URLs are a 404, not a crash.
++        val speaker = dataSource.speakerOrNull(speakerId) ?: return notFound().buildAndAwait()
+         val url = speaker.photoUrl ?: return notFound().buildAndAwait()
+ 
+         return client.get().uri(URI.create(url)).exchangeToMono { response ->
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2162** (2026-12-18): CI: skip workflows a Livery-only PR can't affect (@joreilly)
-- **PR #2159** (2026-12-18): Wear: give Livery list cards the list's scroll transformation (@yschimke)
-- **PR #2158** (2026-12-18): Bump rc-players to 4.15.0 (@yschimke)
-- **PR #2157** (2026-12-18): Session cards: show long titles and every speaker in full (@yschimke)
-- **PR #2155** (2026-12-18): Bump Maestro CLI in CI to 2.14.0 (@joreilly)
-- **PR #2153** (2026-12-18): Bump Livery to 0.36.0 (Remote Compose alpha26, Glance Wear alpha25) (@yschimke)
+- **PR #2189** (2026-12-21): Replace the Koog agent with an on-device ML Kit agent on Android (@joreilly)
+- **PR #2186** (2026-12-20): UI: move card and title outer padding to host screens (@yschimke)
+- **PR #2185** (closed): perf: refresh phone and Wear baseline profiles (@github-actions[bot])
+- **PR #2184** (2026-12-20): Maestro: tap Retry if the conference list fails to load on CI (@joreilly)
+- **PR #2183** (2026-12-20): Return 404 for avatars of unknown speakers instead of crashing (@joreilly)
+- **PR #2180** (2026-12-20): perf: add mobile and Wear baseline profiles and weekly refresh workflow (@yschimke)
 
 ---
 
@@ -772,43 +876,43 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sig
+## X. Livery: release builds fall back on a card the player can't draw; app updates li
 
 **RULE**:
-When implementing operations in `.github/workflows/android_wear_jvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6debadb3`: Fold sduiDebug into the phone and Wear apps behind one Remote Config switch; sign the templates channel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf100804`: Livery: release builds fall back on a card the player can't draw; app updates lift the crash guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android_wear_jvm.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `livery/android/src/main/kotlin/dev/johnoreilly/confetti/livery/ConfettiLivery.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :livery:android:testDebugUnitTest
-      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug
-    # A separate invocation: three apps' dex merges and packaging in one build (the phone and
-    # Wear apps now carry Livery) ran the runner's 4 GB heap out.
-    - name: Build TV
-      run: ./gradlew :tvApp:assembleDebug
+import ee.schimke.livery.compose.CardFailurePolicy
+    /** What a card does when its player can't draw it: see [cardFailurePolicy]. */
+    failurePolicy: CardFailurePolicy = cardFailurePolicy(),
+            // A template the crash guard kept off after it took the app down draws again once the
+            // app updates (a fix may be in it), as well as when the catalog changes it.
+            appVersion = appVersion(app).toString(),
+        failurePolicy = failurePolicy,
+/**
+ * What a card does when its player reports it can't draw its document (past its operation budget,
+ * a value it can't use). Release: [CardFailurePolicy.Fallback], so the slot draws Confetti's own
+ * composable rather than crashing the app; debug: [CardFailurePolicy.Warning], so a broken design
+ * shows itself to whoever tests it. Either way Livery reports one `livery_error` per template.
+ */
+fun cardFailurePolicy(debug: Boolean = BuildConfig.DEBUG): CardFailurePolicy =
+    if (debug) CardFailurePolicy.Warning() else CardFailurePolicy.Fallback
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      run: ./gradlew :androidApp:testDebugUnitTest :wearApp:testDebugUnitTest :tvApp:testDebugUnitTest :wearApp:testSduiDebugUnitTest :livery:android:testDebugUnitTest
-      run: ./gradlew :androidApp:assembleDebug :wearApp:assembleDebug :tvApp:assembleDebug
-    # :livery builds on its own like any library; sduiDebug is the one app variant that includes it.
-    # A separate invocation: three apps' dex merges in one build ran the runner's 4 GB heap out.
-    - name: Build sduiDebug
-      run: ./gradlew :livery:android:assembleDebug :androidApp:assembleSduiDebug
-
-    # The Wear app's sduiDebug: its Livery slots draw each conference's Wear variants. On its own,
-    # for the same reason.
-    - name: Build Wear sduiDebug
-      run: ./gradlew :wearApp:assembleSduiDebug
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6debadb3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf100804` are properly handled with clean fallback behavior.
