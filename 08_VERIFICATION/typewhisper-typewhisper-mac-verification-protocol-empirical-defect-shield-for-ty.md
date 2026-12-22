@@ -4,22 +4,22 @@
 {
   "source_repository": "TypeWhisper/typewhisper-mac",
   "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-  "source_version": "57030785",
+  "source_version": "521a433c",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-19T07:40:12.234Z",
+  "timestamp": "2026-12-22T21:25:10.155Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typewhisper-typewhisper-mac",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `57030785`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-19T07:40:12.234Z`  
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `521a433c`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-22T21:25:10.155Z`  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `57030785`)
+- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `521a433c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:40:09.769Z  
+> **Harvest Timestamp**: 2026-12-22T21:25:07.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1992 stars
+- **Stars / Engagement**: 2000 stars
 
 ---
 
@@ -1560,6 +1560,9 @@ struct CloudFolderSyncResult: Equatable, Sendable {
     /// Set when applied remote changes must be republished by another sync, even though the
     /// package did not change since this one.
     let requiresFollowUpSync: Bool
+    /// When the first operation held back for its date can take part, even though the package
+    /// did not change since this sync.
+    let heldBackUntil: Date?
 }
 
 struct CloudFolderSyncDiagnostic: Equatable, Sendable {
@@ -1751,11 +1754,7 @@ struct CloudFolderSyncOperation: Codable, Equatable, Sendable {
             kind: .delete,
             updatedAt: deletedAt,
             deletedAt: deletedAt,
-            dictionary: nil,
-            snippet: nil,
-            historyPayloadVersion: collection == .history ? 1 : nil,
-            historyGeneration: nil,
-            historyCompone
+            dictionary
 ```
 
 ### Core Architecture Module: `TypeWhisper/ViewModels/SetupWizardEngineRecommendation.swift`
@@ -2044,855 +2043,1079 @@ enum SetupWizardEngineLimitation: Equatable, Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31cbbcf0` (2026-12-16)
-**Commit Message**: (bug) Let a Recorder stop wait for a start that is still running (#2209)
+### Incident Patch 1: `212a155c` (2026-12-21)
+**Commit Message**: (bug) Transcribe the whole recording when Gemini Live ends on provisional text (#2236)
 
-* (bug) Let a Recorder stop wait for a start that is still running
+* (chore) Add the 1.9.0 release notes and start the 1.9.1 development line
 
-AudioRecorderService.startRecording and stopCapture both run off the main
-actor. A stop that came while the start waited for its capture (the
-system audio stream, or a test override) reset finalOutputURL, micTempURL
-and the other recording fields from another thread while the start was
-still writing them. The test host crashed when it released the service
-(EXC_BREAKPOINT in swift_unknownObjectRelease, destroying a URL? in
-deinit): testManualStopDuringCalendarStartupPersistsMetadata crashed in
-run 19 and run 74 of two local 200-run loops, and once in CI on #2201.
+Adds the stable 1.9.0 notes, compared with 1.8.3. Stable 1.9.0 is tagged
+on the Release Candidate 1 commit 682bef9d, whose Mac App Store build is
+in App Review, so the notes match RC1 apart from the Polar line in Fixes
+and the compatibility section.
 
-A first-in, first-out async lock now lets a start and a stop run one at a
-time. The stop releases it once the recording's fields are reset, before
-the speech classification, so a following recording does not wait for it.
+Moves main and the App Store edition to 1.9.1, keeps only the changes
+merged after RC1 in the unreleased notes, points the README and the
+release readiness guide at 1.9.0, and notes in the support matrix that
+the HTTP API always requires its token.
 
-* (bug) Wait in the start and stop test until the stop queues behind the start
+* (bug) Keep the whole dictation with Gemini Transcribe 1 instead of its first seconds
 
-The test slept 200 ms and checked that the stop had not finished. If the
-stop task had not run yet, the test passed without a stop waiting on the
-lock. The service now reports how many c
+Gemini 1.1.9 found no live model for gemini-transcribe-1, whose live model
+is named gemini-transcribe-live-1, and did not tell the host that this
+model has no live session. The host inserted its batch preview as the
+transcript, which ends with the last answered preview.
 
-**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +57/-0)
+Gemini 1.1.10 pairs live models under both naming schemes, makes
+Transcribe 1 the default without a stored model, lets a model without a
+live model get the whole recording tra
+
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift` (modified, +39/-65)
 ```diff
-@@ -710,6 +710,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-     private(set) var systemAudioStartDate: Date?
-     private let systemAudioDiagnosticsLock = OSAllocatedUnfairLock(initialState: SystemAudioCaptureDiagnostics())
+@@ -1335,7 +1335,6 @@ protocol GeminiLiveWebSocket: Sendable {
+     func resume()
+     func send(_ message: URLSessionWebSocketTask.Message) async throws
+     func receive() async throws -> URLSessionWebSocketTask.Message
+-    func ping() async throws
+     func close(code: URLSessionWebSocketTask.CloseCode)
+ }
  
-+    /// Lets a start and a stop change the fields below one at a time.
-+    private let lifecycleLock = RecorderLifecycleLock()
-+    /// How many starts or stops wait for the one that is running. Tests use it to
-+    /// see a stop queue up behind a start.
-+    var lifecycleWaiterCount: Int { lifecycleLock.waiterCount }
-     private var micTempURL: URL?
-     private var systemTempURL: URL?
-     private var finalOutputURL: URL?
-@@ -901,6 +906,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-             throw RecorderError.noSourceEnabled
-         }
- 
-+        // A stop that arrives while the capture starts waits for the start, so
-+        // both never write the recording's fields from two threads at once.
-+        await lifecycleLock.lock()
-+        defer { lifecycleLock.unlock() }
-+
-         self.micEnabled = micEnabled
-         self.systemAudioEnabled = systemAudioEnabled
-         self.outputFormat = format
-@@ -1003,6 +1013,11 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-     }
- 
-     func stopCapture(includeTranscriptionSamples: Bool = false) async -> StoppedRecording {
-+        // Waits for a start that is still running. Released once the recording's
-+        // fields are reset, so the speech classification below does not hold up
-+        // the next recording.
-+        await lifecycleLock.lock()
-+
-         // Stop timer
-         durationTimer?.invalidate()
-         durationTimer = nil
-@@ -1072,6 +1087,7 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-             self.micLevel = 0
-             self.systemLevel = 0
-         }
-+        lifecycleLock.unlock()
- 
-         // Classified after the reset above, on copies of the tracks: the
-         // classifier takes about a second for five minutes of audio, and
-@@ -2580,6 +2596,47 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+@@ -1354,38 +1353,12 @@ private final class GeminiURLSessionWebSocket: GeminiLiveWebSocket, @unchecked S
+     func resume() { socket.resume() }
+     func send(_ message: URLSessionWebSocketTask.Message) async throws { try await socket.send(message) }
+     func receive() async throws -> URLSessionWebSocketTask.Message { try await socket.receive() }
+-    func ping() async throws {
+-        try await GeminiWebSocketPing.send { socket.sendPing(pongReceiveHandler: $0) }
+-    }
+     func close(code: URLSessionWebSocketTask.CloseCode) {
+         socket.cancel(with: code, reason: nil)
+         session.invalidateAndCancel()
      }
  }
  
-+// MARK: - Recorder Lifecycle Lock
-+
-+/// A first-in, first-out lock for async code. Unlike a plain lock it can be
-+/// held across an `await`, such as a capture that is still starting.
-+private final class RecorderLifecycleLock: Sendable {
-+    private struct State {
-+        var isLocked = false
-+        var waiters: [CheckedContinuation<Void, Never>] = []
-+    }
-+
-+    private let state = OSAllocatedUnfairLock(initialState: State())
-+
-+    var waiterCount: Int { state.withLock { $0.waiters.count } }
-+
-+    func lock() async {
-+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-+            let acquired = state.withLock { state -> Bool in
-+                guard state.isLocked else {
-+                    state.isLocked = true
-+                    return true
-+                }
-+                state.waiters.append(continuation)
-+                return false
-+            }
-+            if acquired { continuation.resume() }
-+        }
-+    }
-+
-+    func unlock() {
-+        let next = state.withLock { state -> CheckedContinuation<Void, Never>? in
-+            guard !state.waiters.isEmpty else {
-+                state.isLocked = false
-+                return nil
-+            }
-+            // The next waiter takes the lock over directly.
-+            return state.waiters.removeFirst()
-+        }
-+        next?.resume()
-+    }
-+}
-+
- // MARK: - System Level Setter (breaks Sendable capture chain for Swift 6)
+-enum GeminiWebSocketPing {
+-    /// URLSession can call the pong handler more than once, for example with an
+-    /// error once the socket is cancelled. Resuming a checked continuation twice
+-    /// traps the whole app, so only the first call counts.
+-    static func send(_ sendPing: (@escaping @Sendable (Error?) -> Void) -> Void) async throws {
+-        let completed = OSAllocatedUnfairLock(initialState: false)
+-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+-            sendPing { error in
+-                let isFirstCall = completed.withLock { completed in
+-                    defer { completed = true }
+-                    return !completed
+-                }
+-                guard isFirstCall else { return }
+-                if let error {
+-                    continuation.resume(throwing: error)
+-                } else {
+-                    continuation.resume()
+-                }
+-            }
+-        }
+-    }
+-}
+-
+ struct GeminiLiveConfiguration: Equatable, Sendable {
+     let apiKey: String
+     let modelId: String
+@@ -1396,6 +1369,12 @@ struct GeminiLiveConfiguration: Equatable, Sendable {
  
- private final class SystemLevelSetter: @unchecked Sendable {
-```
-
-**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +41/-0)
-```diff
-@@ -2731,6 +2731,47 @@ final class AudioRecorderViewModelTests: XCTestCase {
-         XCTAssertNil(recording.transcript)
-     }
- 
-+    /// A stop that came while the capture was starting changed the recording's
-+    /// fields from another thread, which could crash when the service was released.
-+    func testAStopWaitsForTheStartThatIsStillRunning() async throws {
-+        let recorderService = AudioRecorderService()
-+        recorderService.recordingsDirectoryOverride = makeTemporaryDirectory()
-+        let startGate = RecorderStartGate()
-+        recorderService.startRecordingOverride = { _, _, _, outputURL, _ in
-+            await startGate.wait(outputURL: outputURL)
-+        }
-+        recorderService.stopRecordingOverride = { $0 }
-+
-+        let startTask = Task {
-+            try await recorderService.startRecording(micEnabled: true, systemAudioEnabled: false, format: .wav)
-+        }
-+        var startReachedCapture = await startGate.hasStarted()
-+        for _ in 0..<1000 where !startReachedCapture {
-+            try await Task.sleep(for: .milliseconds(10))
-+            startReachedCapture = await startGate.hasStarted()
-+        }
-+        XCTAssertTrue(startReachedCapture, "The start reached the capture")
-+
-+        let stopFinished = OSAllocatedUnfairLock(initialState: false)
-+        let stopTask = Task {
-+            let stoppedRecording = await recorderService.stopCapture()
-+            stopFinished.withLock { $0 = true }
-+            return stoppedRecording
-+        }
-+        var stopQueued = recorderService.lifecycleWaiterCount == 1
-+        for _ in 0..<1000 where !stopQueued && !stopFinished.withLock({ $0 }) {
-+            try await Task.sleep(for: .milliseconds(10))
-+            stopQueued = recorderService.lifecycleWaiterCount == 1
-+        }
-+        XCTAssertTrue(stopQueued, "The stop queues up behind the start")
-+        XCTAssertFalse(stopFinished.withLock { $0 }, "The stop waits while the capture starts")
-+
-+        await startGate.resume()
-+        let startedURL = try await startTask.value
-+        let stoppedRecording = await stopTask.value
-+        XCTAssertEqual(stoppedRecording.finalOutputURL, startedURL)
-+    }
-+
-     func testAStopDuringStartupReportsNoSession() async throws {
-         try preserveStandardDefaults()
-         let recorderService = AudioRecorderService()
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -1,5 +1,6 @@
- # Unreleased
- 
-+- Recorder: A stop while the Recorder is still starting a recording, for example when you click Stop right after Start, no longer risks a crash. The stop and the start changed the same recording details at the same time. The stop now waits until the capture has started and then ends it.
- - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
- - Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
- - Recorder: With Premium, the calendar button of a recording links it to a calendar event afterwards, also when you recorded it by hand, and changes or removes the event when automatic matching picked the wrong one. It lists the events of the recording's day, those during the recording first, so of two meetings back to back the one the recording mostly falls into is on top. The meeting's title then appears below the recording's name, and its Markdown and automations get the meeting's details as if it had been recorded for that event. With Live Sync, its Obsidian note follows. The audio file keeps its name.
-```
-
----
-
-### Incident Patch 2: `80eaea9f` (2026-12-16)
-**Commit Message**: (bug) Show the stop warning as soon as you hang up a call without a calendar event (#2202)
-
-* (bug) Show the stop warning as soon as you hang up a call without a calendar event
-
-Ad-hoc recordings waited 90 seconds without meeting audio before the
-15-second stop warning, so the Recorder kept recording for almost two
-minutes after a hang-up, and room sound from that time reached the
-transcript (#1777).
-
-When the meeting audio stops within 5 seconds of the call app's last
-microphone use, the policy now treats the gap as a hang-up and shows the
-warning at once. Until the warning is dismissed, only the microphone
-counts as the call coming back, so a chat ping, the call-ended tone or one
-second of microphone followed by speaker sound leaves it in place. A gap
-after a mute keeps the 90 seconds.
-
-NativeCallEndFilter tracks each process that ran the microphone and the
-speaker together while it runs either of them. When it stops both within
-5 seconds of its last microphone use and no process of the app uses the
-microphone, the app's sound stops counting until the app uses the
-microphone again or a minute has passed. New Teams' call-ended tone, played
-from a helper process for about 11 second
-
-**File**: `TypeWhisper/Models/CalendarMeetingAutomationModels.swift` (modified, +62/-0)
-```diff
-@@ -503,6 +503,68 @@ struct AdHocMeetingSessionTracker: Sendable {
-     }
- }
- 
-+/// Finds the end of a native call at the process level (#1777). New Teams plays its
-+/// call-ended tone from a helper process for about 11 seconds after the process that
-+/// carried the call stopped the microphone and the speaker. Without this filter the
-+/// tone counts as the call, so the hang-up looks like a mute and waits through the
-+/// ad-hoc grace.
+ /// Keeps one unused connection ready. A consumed session is never reused: its
+ /// server-side transcript must not become context for the next dictation.
 +///
-+/// A call process is one that ran the microphone and the speaker together. It stays
-+/// tracked while it runs either of them. When it stops both within the policy's
-+/// hang-up window after its last microphone use, and no process of the app uses the
-+/// microphone, the app's call has ended: sound from any of its processes then does not
-+/// count as meeting audio until the app uses the microphone again. A process that
-+/// muted long before its audio stopped does not end the call.
-+struct NativeCallEndFilter: Sendable {
-+    /// Longer than the call-ended tone and the stop warning. Starts need the microphone
-+    /// or the camera, so the filter mostly matters for auto-stop; the limit keeps a
-+    /// listen-only call in the same app, joined right after, from staying filtered.
-+    static let endedCallLifetime: TimeInterval = 60
-+
-+    private struct CallProcess: Sendable {
-+        let provider: MeetingProvider
-+        var lastInputAt: Date
-+    }
-+
-+    private var callProcesses: [pid_t: CallProcess] = [:]
-+    private var endedCalls: [MeetingProvider: Date] = [:]
-+
-+    mutating func activeProcesses(
-+        in processes: [MeetingAudioProcess],
-+        now: Date,
-+        provider: (String) -> MeetingProvider?
-+    ) -> [MeetingAudioProcess] {
-+        let active = processes.filter { $0.isRunningInput || $0.isRunningOutput }
-+        var inputProviders = Set<MeetingProvider>()
-+        for process in active {
-+            guard let appProvider = provider(process.bundleIdentifier) else { continue }
-+            if process.isRunningInput { inputProviders.insert(appProvider) }
-+            if var call = callProcesses[process.processID] {
-+                if process.isRunningInput { call.lastInputAt = now }
-+                callProcesses[process.processID] = call
-+            } else if process.isRunningInput && process.isRunningOutput {
-+                callProcesses[process.processID] = CallProcess(provider: appProvider, lastInputAt: now)
-+            }
-+        }
-+        let activeIDs = Set(active.map(\.processID))
-+        for (processID, call) in callProcesses where !activeIDs.contains(processID) {
-+            callProcesses[processID] = nil
-+            if !inputProviders.contains(call.provider),
-+               now.timeIntervalSince(call.lastInputAt) <= CalendarMeetingAutomationPolicy.autoStopHangUpInputWindow {
-+                endedCalls[call.provider] = now
-+            }
-+        }
-+        endedCalls = endedCalls.filter {
-+            !inputProviders.contains($0.key) && now.timeIntervalSince($0.value) < Self.endedCallLifetime
-+        }
-+        guard !endedCalls.isEmpty else { return active }
-+        return active.filter { process in
-+            guard let appProvider = provider(process.bundleIdentifier) else { return true }
-+            return endedCalls[appProvider] == nil
-+        }
-+    }
-+}
-+
- struct MeetingCameraActivitySnapshot: Equatable, Sendable {
-     let capturedAt: Date
-     let availability: MeetingActivityAvailability
-```
-
-**File**: `TypeWhisper/Resources/Localizable.xcstrings` (modified, +6/-6)
-```diff
-@@ -73706,37 +73706,37 @@
-         "ru" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Если звонка нет в календаре, обратный отсчёт начинается через 90 секунд тишины. Так короткие паузы не прерывают запись."
-+            "value" : "Если звонка нет в календаре, обратный отсчёт начинается сразу, когда приложение для звонков одновременно отключает микрофон и звук звонка, например когда вы завершаете звонок или пропадает связь. Отсчёт исчезнет, когда приложение для звонков снова будет использовать микрофон несколько секунд. Если микрофон уже был выключен, например если вы отключили его во время звонка, отсчёт начинается через 90 секунд тишины. Так короткие паузы не прерывают запись."
-           }
-         },
-         "de" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Bei Anrufen ohne Kalendertermin beginnt der Stopp-Countdown erst nach 90 Sekunden ohne Meeting-Audio. Kurze Unterbrechungen beenden die Aufnahme dadurch nicht."
-+            "value" : "Bei Anrufen ohne Kalendertermin beginnt der Stopp-Countdown sofort, wenn die Anruf-App Mikrofon und Anruf-Audio gleichzeitig beendet, etwa beim Auflegen oder bei einem Verbindungsabbruch. Nutzt die Anruf-App das Mikrofon wieder einige Sekunden lang, verschwindet der Countdown. War das Mikrofon schon aus, etwa nach dem Stummschalten, beginnt der Countdown erst nach 90 Sekunden ohne Meeting-Audio. Kurze Unterbrechungen beenden die Aufnahme dadurch nicht."
-           }
-         },
-         "en" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Calls without a calendar event allow 90 seconds without meeting audio before the stop countdown begins, so brief interruptions do not end the recording."
-+            "value" : "For calls without a calendar event, the stop countdown begins at once when the call app stops the microphone and the call audio together, as when you hang up or the connection drops. It goes away once the call app uses the microphone again for a few seconds. If the microphone was already off, for example because you muted it, the countdown waits for 90 seconds without meeting audio, so brief interruptions do not end the recording."
-           }
-         },
-         "es" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "En las llamadas sin evento en el calendario se permiten 90 segundos sin audio de la reunión antes de que empiece la cuenta atrás para detener la grabación, así las interrupciones breves no la terminan."
-+            "value" : "En las llamadas sin evento en el calendario, la cuenta atrás para detener la grabación empieza de inmediato cuando la app de llamadas detiene a la vez el micrófono y el audio de la llamada, como al colgar o si se corta la conexión. Desaparece cuando la app de llamadas vuelve a usar el micrófono durante unos segundos. Si el micrófono ya estaba apagado, por ejemplo después de silenciarlo, la cuenta atrás empieza tras 90 segundos sin audio de la reunión, así las interrupciones breves no terminan la grabación."
-           }
-         },
-         "ja" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "カレンダーにない通話では、ミーティング音声が90秒間使用されなくなってから停止カウントダウンが始まるため、短い中断で録音が終了することはありません。"
-+            "value" : "カレンダーにない通話では、通話を終えたときや接続が切れたときなど、通話アプリがマイクと通話音声を同時に停止すると、停止カウントダウンがすぐに始まります。通話アプリが再び数秒間マイクを使うと、カウントダウンは消えます。ミュートなどでマイクがすでにオフだった場合は、ミーティング音声が90秒間途切れてからカウントダウンが始まるため、短い中断で録音が終了することはありません。"
-           }
-         },
-         "zh-Hans" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "对于没有日历事件的通话，连续 90 秒未检测到会议音频活动后，才会开始停止录音的倒计时，避免短暂中断导致录音结束。"
-+            "value" : "对于没有日历事件的通话，如果通话应用同时停止麦克风和通话音频（例如挂断或连接中断时），停止录音的倒计时会立即开始；通话应用重新使用麦克风几秒后，倒计时会消失。如果麦克风此前已关闭（例如静音后），则连续 90 秒没有会议音频后才会开始倒计时，避免短暂中断导致录音结束。"
-           }
-         }
-       }
-```
-
-**File**: `TypeWhisper/Services/CalendarMeetingAutomationController.swift` (modified, +8/-3)
-```diff
-@@ -184,6 +184,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
-     private var policy = CalendarMeetingAutomationPolicy()
-     private var currentOccurrences: [CalendarMeetingOccurrence] = []
-     private var adHocMeetings = AdHocMeetingSessionTracker()
-+    private var nativeCallEnds = NativeCallEndFilter()
-     private var allOccurrences: [CalendarMeetingOccurrence] {
-         currentOccurrences + adHocMeetings.occurrences
++/// Gemini closes a session with code 1008, without a `goAway`, when the client
++/// sends nothing after setup. Its documentation names 120 seconds, but both
++/// transcription Live models closed idle sessions after 60 seconds, and
++/// WebSocket pings did not delay that. So the ready connection is closed after
++/// `standbyLifetime` instead of kept alive, and the next dictation connects anew.
+ actor GeminiLiveSessionPool {
+     typealias Factory = @Sendable (GeminiLiveConfiguration) async throws -> GeminiLiveTranscriptionSession
+     private struct Standby {
+@@ -1404,14 +1383,12 @@ actor GeminiLiveSessionPool {
      }
-@@ -693,6 +694,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
-         eventProvider = nil
-         browserResolver = nil
-         latestActivitySnapshot = nil
-+        nativeCallEnds = NativeCallEndFilter()
-         adHocMeetings = AdHocMeetingSessionTracker()
-         calendarAutoStopTrackingActive = false
-         currentOccurrences = []
-@@ -1271,6 +1273,7 @@ final class CalendarMeetingAutomationController: ObservableObject {
-         audioCollector = nil
-         browserResolver = nil
-         latestActivitySnapshot = nil
-+        nativeCallEnds = NativeCallEndFilter()
-         if let collectorToStop {
-             await collectorToStop.stopCollecting()
+ 
+     private let factory: Factory
+-    private let idleTimeout: Duration
+-    private let pingInterval: Duration
++    private let standbyLifetime: Duration
+     private var standby: Standby?
+     private var stopped = false
+ 
+     init(
+-        idleTimeout: Duration = .seconds(300),
+-        pingInterval: Duration = .seconds(15),
++        standbyLifetime: Duration = .seconds(45),
+         factory: @escaping Factory = { configuration in
+             try await GeminiLiveTranscriptionSession.connect(
+                 apiKey: configuration.apiKey, modelId: configuration.modelId,
+@@ -1421,8 +1398,7 @@ actor GeminiLiveSessionPool {
          }
-@@ -1345,9 +1348,11 @@ final class CalendarMeetingAutomationController: ObservableObject {
-         var signals: [CalendarMeetingJoinSignal] = []
-         var detectedActivities: [DetectedMeetingActivity] = []
-         var activeBrowserResolutionFailed = false
--        let activeProcesses = snapshot.processes.filter {
--            $0.isRunningInput || $0.isRunningOutput
--        }
-+        let activeProcesses = nativeCallEnds.activeProcesses(
-+            in: snapshot.processes,
-+            now: snapshot.capturedAt,
-+            provider: NativeMeetingAudioProcessRegistry.provider(for:)
-+        )
-         for process in activeProcesses {
-             guard let provider = nativeProvider(for: process.bundleIdentifier) else { continue }
-             appendNativeSignals(process: process, provider: provider, to: &signals)
+     ) {
+         self.factory = factory
+-        self.idleTimeout = idleTimeout
+-        self.pingInterval = pingInterval
++        self.standbyLifetime = standbyLifetime
+     }
+ 
+     func checkout(
+@@ -1486,15 +1462,14 @@ actor GeminiLiveSessionPool {
+         if standby?.configuration == configuration { return }
+         if let standby { Self.discard(standby) }
+         let factory = factory
+-        let idleTimeout = idleTimeout
+-        let pingInterval = pingInterval
++        let standbyLifetime = standbyLifetime
+         standby = Standby(configuration: configuration, task: Task {
+             let session = try await factory(configuration)
+             guard !Task.isCancelled else {
+                 await session.cancel()
+                 throw CancellationError()
+             }
+-            await session.prepareStandby(idleTimeout: idleTimeout, pingInterval: pingInterval)
++            await session.prepareStandby(lifetime: standbyLifetime)
+             return session
+         })
+     }
+@@ -1542,8 +1517,9 @@ actor GeminiLiveTranscriptionSession: LiveTranscriptionSession {
+     private var receiveTask: Task<Void, Never>?
+     private var finishTask: Task<PluginTranscriptionResult, Error>?
+     private var expiryTask: Task<Void, Never>?
+-    private var keepAliveTask: Task<Void, Never>?
+-    private var idleDeadline: ContinuousClock.Instant?
++    private var standbyDeadline: ContinuousClock.Instant?
++   
 ```
 
-**File**: `TypeWhisper/Services/CalendarMeetingAutomationPolicy.swift` (modified, +30/-4)
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveProviderTests.swift` (modified, +108/-4)
 ```diff
-@@ -170,6 +170,13 @@ enum CalendarMeetingAutomationEffect: Equatable, Sendable {
- 
- struct CalendarMeetingAutomationPolicy: Sendable {
-     private static let autoStopSignalReturnDwell: TimeInterval = 3
-+    /// Ad-hoc calls have no calendar event, so an audio gap after a mute waits this
-+    /// long before the stop warning: a muted call whose audio pauses goes on.
-+    private static let adHocAutoStopIdleGrace: TimeInterval = 90
-+    /// Meeting audio that stops this soon after the call app last used the microphone
-+    /// is a hang-up, not a mute (#1777). An ad-hoc recording then shows the stop warning
-+    /// at once, as a calendar recording does.
-+    static let autoStopHangUpInputWindow: TimeInterval = 5
- 
-     private struct DwellState: Equatable, Sendable {
-         let identity: CalendarMeetingCanonicalLink
-@@ -197,6 +204,11 @@ struct CalendarMeetingAutomationPolicy: Sendable {
-         var missingSince: Date?
-         var stopDeadline: Date?
-         var signalReturnSince: Date?
-+        var lastInputAt: Date?
-+        /// The audio gap began right after the call app's last microphone use. Until the
-+        /// warning is dismissed, speaker sound alone (a chat ping, the call-ended tone)
-+        /// does not count as the call coming back; only the microphone does.
-+        var hungUp = false
-         var stickyVeto = false
-         var stopRequested = false
-         var hasObservedSignal = false
-@@ -373,7 +385,7 @@ struct CalendarMeetingAutomationPolicy: Sendable {
-                 occurrenceDigest: occurrenceDigest,
-                 identity: identity,
-                 autoStopArmed: autoStopArmed && configuration.autoStopEnabled,
--                idleGrace: occurrence(for: occurrenceDigest)?.isAdHoc == true ? 90 : 0,
-+                idleGrace: occurrence(for: occurrenceDigest)?.isAdHoc == true ? Self.adHocAutoStopIdleGrace : 0,
-                 missingSince: nil,
-                 stopDeadline: nil,
-                 signalReturnSince: nil,
-@@ -895,11 +907,14 @@ struct CalendarMeetingAutomationPolicy: Sendable {
-             return
+@@ -83,6 +83,90 @@ final class GeminiLiveProviderTests: XCTestCase {
          }
+     }
  
--        let signalPresent = signals.contains {
-+        let matchingSignals = signals.filter {
-             $0.occurrenceDigest == recording.occurrenceDigest
-                 && $0.meetingIdentity == recording.identity
-                 && $0.countsForAutoStop
-         }
-+        let inputRunning = matchingSignals.contains(where: \.isRunningInput)
-+        if inputRunning { recording.lastInputAt = now }
-+        let signalPresent = recording.hungUp ? inputRunning : !matchingSignals.isEmpty
-         if signalPresent {
-             recording.hasObservedSignal = true
-             guard recording.stopDeadline != nil else {
-@@ -924,6 +939,7 @@ struct CalendarMeetingAutomationPolicy: Sendable {
-             recording.missingSince = nil
-             recording.stopDeadline = nil
-             recording.signalReturnSince = nil
-+            recording.hungUp = false
-             activeRecording = recording
-             return
-         }
-@@ -936,10 +952,20 @@ struct CalendarMeetingAutomationPolicy: Sendable {
-         }
- 
-         if recording.stopDeadline == nil {
--            if recording.missingSince == nil { recording.missingSince = now }
-+            if recording.missingSince == nil {
-+                recording.missingSince = now
-+                // A call app stops the microphone and the meeting audio together when the
-+                // call ends. Only a gap that follows an earlier mute waits through the grace.
-+                if recording.idleGrace > 0,
-+                   let lastInputAt = recording.lastInputAt,
-+                   now.timeIntervalSince(lastInputAt) <= Self.autoStopHangUpInputWindow {
-+                    recording.hungUp = true
++    /// Gemini closes a session 60 s after setup without client input, and pings
++    /// do not count. A dictation within the 45-second standby uses the ready
++    /// connection. After a longer pause it must not land on a connection Gemini
++    /// closed: the ready connection closes itself first, and the next dictation
++    /// connects anew. Both finish live.
++    func testDictationAfterAPauseStaysLive() async throws {
++        let environment = ProcessInfo.processInfo.environment
++        guard environment["TYPEWHISPER_GEMINI_LIVE_TEST"] == "1",
++              let apiKey = environment["TYPEWHISPER_GEMINI_LIVE_API_KEY"], !apiKey.isEmpty,
++              let firstPath = environment["TYPEWHISPER_GEMINI_LIVE_FIRST_WAV"],
++              let secondPath = environment["TYPEWHISPER_GEMINI_LIVE_SECOND_WAV"],
++              let pauseSeconds = environment["TYPEWHISPER_GEMINI_LIVE_PAUSE_SECONDS"].flatMap(Double.init) else {
++            throw XCTSkip("Opt-in Gemini pause test requires an API key, two WAV fixtures and a pause in seconds.")
++        }
++        // The pool tests cover the limit itself with a controlled clock.
++        guard !(43.0..<47.0).contains(pauseSeconds) else {
++            throw XCTSkip("Choose a pause at least 2 seconds away from the 45-second standby limit.")
++        }
++        let fixtures = try [firstPath, secondPath].map(Self.samples)
++        let liveModelId = environment["TYPEWHISPER_GEMINI_LIVE_MODEL"] ?? "gemini-transcribe-live-1"
++        let sockets = OSAllocatedUnfairLock(initialState: [GeminiRecordingWebSocket]())
++        let pool = GeminiLiveSessionPool { configuration in
++            let socket = try GeminiRecordingWebSocket(apiKey: configuration.apiKey)
++            sockets.withLock { $0.append(socket) }
++            return try await GeminiLiveTranscriptionSession.connect(
++                apiKey: configuration.apiKey, modelId: configuration.modelId, mode: configuration.mode,
++                languageCodes: configuration.languageCodes, customVocabulary: configuration.customVocabulary,
++                socket: socket
++            )
++        }
++        let configuration = GeminiLiveConfiguration(
++            apiKey: apiKey, modelId: liveModelId, mode: .verbatim,
++            languageCodes: ["en-US"], customVocabulary: ["TypeWhisper"]
++        )
++        let standbyExpires = pauseSeconds >= 45
++        do {
++            for index in fixtures.indices {
++                if index == 1 {
++                    let deadline = ContinuousClock.now.advanced(by: .seconds(10))
++                    while !sockets.withLock({ $0.count > 1 && $0[1].setupComplete }), ContinuousClock.now < deadline {
++                        try await Task.sleep(for: .milliseconds(25))
++                    }
++                    guard sockets.withLock({ $0.count == 2 && $0[1].setupComplete }) else {
++                        XCTFail("The next connection was not ready within 10 seconds")
++                        break
++                    }
++                    // The pause counts from the ready connection, whose lifetime starts now.
++                    try await Task.sleep(for: .seconds(pauseSeconds))
++                    let standby = sockets.withLock { $0[1] }
++                    XCTAssertNil(standby.closedByServer, "Gemini must not close the standby first")
++                    if standbyExpires {
++                        XCTAssertNotNil(standby.closedByClientAfter, "The standby closes itself")
++                    } else {
++                        XCTAssertNil(standby.closedByClientAfter, "The standby is still ready")
++                    }
 +                }
-+            }
-             activeRecording = recording
-+            let idleGrace = recording.hungUp ? 0 : recording.idleGrace
-             guard let missingSince = recording.missingSince,
--                  now.timeIntervalSince(missingSince) >= recording.idleGrace else { return }
-+                  now.timeIntervalSince(missingSince) >= idleGrace else { return }
-             let deadline = now.addingTimeInterval(15)
-             recording.stopDeadline = deadline
-             activeRecording = recording
++                let connectStart = ContinuousClock.now
++                let session = try await pool.checkout(configuration: configuration, onProgress: { _ in true })
++                let connectDuration = connectStart.duration(to: .now)
++                // Counted before finish(), which already opens the connection after this one.
++                let socketsAfterCheckout = sockets.withLock { $0.count }
++                let samples = fixtures[index] + [Float](repeating: 0, count: 16_000)
++                for offset in stride(from: 0, to: samples.count, by: 1_600) {
++                    try await session.appendAudio(samples: Array(samples[offset..<min(offset + 1_600, samples.count)]))
++                    try await Task.sleep(for: .milliseconds(100))
++                }
++                let finishStart = ContinuousClock.now
++                let result = try await session.finish()
++                let finishDuration = finishStart.duration(to: .now)
++                let standbyState = sockets.withLock { $0.count > 1 ? $0[1].closeDescription : "none" }
++                print("[Gemini live pause] model=\(liveModelId) pause=\(pauseSeconds)s dictation=\(index + 1) connect=\(connectDuration) finish=\(finishDuration) sockets=\(sockets.withLock { $0.count }) standby=\(stand
 ```
 
-**File**: `TypeWhisperTests/CalendarMeetingAutomationPolicyTests.swift` (modified, +204/-1)
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveSessionPoolTests.swift` (modified, +50/-11)
 ```diff
-@@ -1447,7 +1447,8 @@ extension CalendarMeetingAutomationPolicyTests {
- 
-     func testAdHocAutoStopWaitsThroughShortGapsAndKeepsContinueVeto() {
-         let now = Date(timeIntervalSince1970: 2_000_000_000)
--        let (occurrence, signal) = detectedSession(at: now)
-+        // Muted: only the call app's speaker runs, so a gap is not a hang-up.
-+        let (occurrence, signal) = detectedSession(at: now, input: false, output: true)
-         let handle = CalendarMeetingRecordingHandle(id: UUID(), outputURL: URL(fileURLWithPath: "/tmp/ad-hoc.wav"))
-         var policy = CalendarMeetingAutomationPolicy()
-         _ = policy.reduce(.configure(adHocConfiguration(), occurrences: [occurrence], now: now))
-@@ -1467,6 +1468,208 @@ extension CalendarMeetingAutomationPolicyTests {
-         XCTAssertFalse(policy.reduce(.timeAdvanced(now.addingTimeInterval(300))).contains(.stopRecording(handle)))
+@@ -58,14 +58,12 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
+         }
      }
  
-+    /// An ad-hoc Teams call recorded from `now`, with microphone and speaker running at 60 s.
-+    private func recordedAdHocCall(at now: Date) -> (
-+        policy: CalendarMeetingAutomationPolicy,
-+        handle: CalendarMeetingRecordingHandle,
-+        live: CalendarMeetingJoinSignal,
-+        speakerOnly: CalendarMeetingJoinSignal
-+    ) {
-+        let (occurrence, live) = detectedSession(at: now, provider: .teams, input: true, output: true)
-+        let speakerOnly = CalendarMeetingJoinSignal(
-+            occurrenceDigest: occurrence.id, meetingIdentity: live.meetingIdentity,
-+            quality: .nativeProvider, isRunningInput: false, isRunningOutput: true
-+        )
-+        let handle = CalendarMeetingRecordingHandle(id: UUID(), outputURL: URL(fileURLWithPath: "/tmp/ad-hoc-call.wav"))
-+        var policy = CalendarMeetingAutomationPolicy()
-+        _ = policy.reduce(.configure(adHocConfiguration(), occurrences: [occurrence], now: now))
-+        _ = policy.reduce(.activity([live], now: now))
-+        _ = policy.reduce(.recordingStarted(handle: handle, occurrenceDigest: occurrence.id,
-+            identity: live.meetingIdentity, autoStopArmed: true, now: now))
-+        _ = policy.reduce(.activity([live], now: now.addingTimeInterval(60)))
-+        return (policy, handle, live, speakerOnly)
-+    }
-+
-+    func testAdHocAutoStopWarnsAsSoonAsTheCallIsHungUp() {
-+        let now = Date(timeIntervalSince1970: 2_000_000_000)
-+        var call = recordedAdHocCall(at: now)
-+        // Hanging up stops the microphone and, a moment later, the speaker.
-+        XCTAssertTrue(call.policy.reduce(.activity([call.speakerOnly], now: now.addingTimeInterval(61))).isEmpty)
-+        XCTAssertEqual(call.policy.reduce(.activity([], now: now.addingTimeInterval(62))), [
-+            .showStopCountdown(call.handle, deadline: now.addingTimeInterval(77))
-+        ])
-+        XCTAssertTrue(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(76.9))).isEmpty)
-+        XCTAssertEqual(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(77))), [.stopRecording(call.handle)])
-+    }
-+
-+    func testAdHocHangUpNeedsTheAudioToStopWithinFiveSecondsOfTheMicrophone() {
-+        let now = Date(timeIntervalSince1970: 2_000_000_000)
-+        var hungUp = recordedAdHocCall(at: now)
-+        _ = hungUp.policy.reduce(.activity([hungUp.speakerOnly], now: now.addingTimeInterval(60.5)))
-+        XCTAssertEqual(hungUp.policy.reduce(.activity([], now: now.addingTimeInterval(64.9))), [
-+            .showStopCountdown(hungUp.handle, deadline: now.addingTimeInterval(64.9).addingTimeInterval(15))
-+        ])
-+
-+        // The speaker outlasts the microphone by more than five seconds: a mute, so the grace applies.
-+        var muted = recordedAdHocCall(at: now)
-+        _ = muted.policy.reduce(.activity([muted.speakerOnly], now: now.addingTimeInterval(60.5)))
-+        XCTAssertTrue(muted.policy.reduce(.activity([], now: now.addingTimeInterval(65.1))).isEmpty)
-+        XCTAssertTrue(muted.policy.reduce(.timeAdvanced(now.addingTimeInterval(155))).isEmpty)
-+        XCTAssertEqual(muted.policy.reduce(.timeAdvanced(now.addingTimeInterval(156))), [
-+            .showStopCountdown(muted.handle, deadline: now.addingTimeInterval(171))
-+        ])
-+    }
-+
-+    func testAdHocAutoStopKeepsGraceWhenTheMicrophoneWasReleasedLongBeforeTheAudioGap() {
-+        let now = Date(timeIntervalSince1970: 2_000_000_000)
-+        var call = recordedAdHocCall(at: now)
-+        _ = call.policy.reduce(.activity([call.speakerOnly], now: now.addingTimeInterval(61)))
-+        XCTAssertTrue(call.policy.reduce(.activity([], now: now.addingTimeInterval(90))).isEmpty)
-+        XCTAssertTrue(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(179))).isEmpty)
-+        XCTAssertEqual(call.policy.reduce(.timeAdvanced(now.addingTimeInterval(180))), [
-+            .showStopCountdown(call.handle, deadline: now.addingTimeInterval(195))
-+        ])
-+    }
-+
-+    func testAdHocStopWarningIgnoresSpeakerOnlySoundAfterAHangUp() {
-+        let now = Date(timeIntervalSince1970: 2_000_000_000)
-+       
-```
-
-**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +2/-5)
-```diff
-@@ -27622,11 +27622,8 @@ extension TypeWhisperIntegrationTests {
-             await controller.testingActivity(MeetingActivitySnapshot(capturedAt: now,
-                 availability: .available, processes: []))
-         }
--        if adHoc {
--            XCTAssertNil(countdown.presentation)
--            now = now.addingTimeInterval(90)
--            await controller.testingAdvanceTime()
--        }
-+        // The call's microphone and audio stopped together, as on a hang-up, so an ad-hoc
-+        // call shows the stop warning at once instead of after 90 seconds (#1777).
-         if !showsIndicator {
-             XCTAssertNil(countdown.presentation)
-             XCTAssertEqual(notifications.autoStopAttempts, 0)
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -1,6 +1,7 @@
- # Unreleased
+-    func testStandbyPingsButStillExpiresAndReconnects() async throws {
++    func testStandbyExpiresAndTheNextDictationReconnects() async throws {
+         let factory = GeminiTestSessionFactory()
+-        let pool = GeminiLiveSessionPool(
+-            idleTimeout: .milliseconds(100), pingInterval: .milliseconds(10), factory: factory.connect
+-        )
++        let pool = GeminiLiveSessionPool(standbyLifetime: .milliseconds(100), factory: factory.connect)
+         await pool.prewarm(configuration: configuration())
+         try await waitUntil { factory.sockets.first?.isClosed == true }
+-        XCTAssertGreaterThan(factory.sockets[0].pingCount, 0)
++        XCTAssertEqual(factory.sockets[0].sentMessages.count, 1, "The standby sends only its setup")
+         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
+         XCTAssertEqual(factory.sockets.count, 2)
+         XCTAssertTrue(session === factory.sessions[1])
+@@ -78,7 +76,7 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
+         let factory = GeminiTestSessionFactory(now: clock.now)
+         let pool = GeminiLiveSessionPool(factory: factory.connect)
+         await pool.prewarm(configuration: configuration())
+-        try await waitUntil { factory.sessions.count == 1 }
++        try await waitForStandby(in: factory)
+         clock.advance(by: .seconds(61))
  
- - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
-+- Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
- - Recorder: With Premium, the calendar button of a recording links it to a calendar event afterwards, also when you recorded it by hand, and changes or removes the event when automatic matching picked the wrong one. It lists the events of the recording's day, those during the recording first, so of two meetings back to back the one the recording mostly falls into is on top. The meeting's title then appears below the recording's name, and its Markdown and automations get the meeting's details as if it had been recorded for that event. With Live Sync, its Obsidian note follows. The audio file keeps its name.
- - Recorder: After speaker detection, the transcript beside the recording (`.txt`) and the Markdown of a calendar recording (`.transcript.md`) show who said what, one paragraph per turn with the speaker's name and start time, such as `[0:12] Anna: …`. When you name, merge or confirm speakers in History, or detect them again, TypeWhisper writes both files again. Names a voice profile only suggested stay out. Obsidian 1.5.0 (requires TypeWhisper 1.9.0): with Live Sync on, such a change also updates the note exported for the recording, which kept the old names before. Plugin SDK: the new `recorderTranscriptUpdated` event tells plugins about the change.
- - Recorder: With speaker detection on, typing, a cough, mouse clicks or other sounds your microphone picks up in a call no longer count as you talking. Only the level of the microphone decided, so such a sound took the other person's words at that moment and gave them to you. TypeWhisper now also checks the microphone with the sound classifier built into macOS and counts only the parts where you speak. With the call on loudspeakers, it first takes the other person's voice out of the microphone. A word said while coughing or laughing is then left to speaker detection. Recordings made before this version keep their earlier split, also after a new transcription.
-```
-
-**File**: `docs/specs/2026-08-02-premium-calendar-meeting-automation-design.md` (modified, +1/-1)
-```diff
-@@ -71,7 +71,7 @@ Meeting-tab queries use a separate operation queue with at most two concurrent `
+         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
+@@ -89,12 +87,40 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
+         await pool.shutdown()
+     }
  
- Ad-hoc native calls require five seconds of attributed microphone activity; browser calls require twenty seconds plus exactly one recognized meeting identity across open tabs. Both then use the cancellable five-second start countdown. Reminder mode publishes a detected-call notification and waits for the explicit Start action. Output-only activity and generic camera presence cannot start an ad-hoc recording. FaceTime's shared telephony services remain calendar-only.
- 
--A matching selected calendar event takes precedence, including its declined/suppressed state; ad-hoc detection does not bypass it. Detected sessions have ephemeral IDs, use a provider-based filename, and never export fabricated calendar metadata. A ninety-second gap permits a new session; shorter gaps preserve cancellation and recorded-session state. Active recordings retain their session until stopped. Auto-stop waits through ninety seconds without matching activity before showing the existing fifteen-second warning.
-+A matching selected calendar event takes precedence, including its declined/suppressed state; ad-hoc detection does not bypass it. Detected sessions have ephemeral IDs, use a provider-based filename, and never export fabricated calendar metadata. A ninety-second gap permits a new session; shorter gaps preserve cancellation and recorded-session state. Active recordings retain their session until stopped. Auto-stop waits through ninety seconds without matching activity before showing the existing fifteen-second warning, unless the gap is a hang-up (#1777): if the call app used the microphone within five seconds before the meeting audio ended, the warning shows at once, as it does for calendar recordings. Until that warning is dismissed, speaker-only sound from the call app (a chat ping, the call-ended tone) does not count as the call coming back; only the microphone returning for the three-second dwell dismisses it, as after a reconnect or an audio-device switch. A gap that follows a mute, where the call app had released the microphone earlier, keeps the ninety seconds. For native call apps, calendar recordings included, a process that ran the microphone and the speaker together and stops both within five seconds of its last microphone use ends the app's call when no other process of the app uses the microphone. Sound from any of the app's processes then stops counting until the app uses the microphone again or a minute has passed, so New Teams' call-ended tone, played from a helper process for about eleven seconds, does not delay the warning.
- 
- CoreAudio attributes browser audio to the browser process, not to an individual tab. A unique meeting tab plus microphone activity is still a heuristic: an unrelated microphone-using tab can be misattributed. The feature remains opt-in, supports Reminder mode, and refuses ambiguous meeting identities. Browser automation denial/timeouts detach auto-stop without stopping the recording.
- 
-```
-
----
-
-### Incident Patch 3: `b43a4a42` (2026-12-17)
-**Commit Message**: (bug) Write a transcript made again in History into the recording's files and its Obsidian note (#2221)
-
-* (bug) Write a transcript made again in History into the recording's files and its Obsidian note
-
-A Recorder recording transcribed again in History only changed the History
-record. The receipt, .txt, meeting Markdown/JSON and word timestamps beside
-the recording kept the earlier text, so speakers detected afterwards were
-refused as belonging to another text and never reached the files or plugins.
-
-A promoted History version of a Recorder record now becomes the recording's
-completion through the Recorder's own completion writer, goes out as
-recorderTranscriptReady, and later speakers follow through the existing
-refresh path.
-
-* Refresh records without speakers in the test's History subscription, as the app does
-
-Since #2218 the app also writes the files of a record without speakers,
-once its speakers are not being detected, so an edit reaches them.
-makeRecordingWithHistoryRecord now subscribes the same way.
-
-* Remove older word timestamps in the same transaction as the new transcript
-
-A failed removal after the writes left the previous transcript's word
-times beside the new text
-
-**File**: `TypeWhisper/App/ServiceContainer.swift` (modified, +5/-0)
-```diff
-@@ -537,6 +537,11 @@ final class ServiceContainer: ObservableObject {
-         audioRecorderViewModel.addingRecorderSpeakers = { [speakerCoordinator] payload, waits in
-             await speakerCoordinator.addingSpeakers(to: payload, waitsForDetection: waits)
-         }
-+        // A transcript made again in History becomes the recording's own, so that
-+        // the speakers detected for it reach its files too.
-+        historyService.onTranscriptionVersionPromoted = { [weak audioRecorderViewModel] record in
-+            audioRecorderViewModel?.useHistoryTranscript(of: record)
++    /// Gemini closes an idle session 60 s after setup. The standby ends after
++    /// its 45-second lifetime, and with a longer lifetime the connection-age
++    /// rule still ends it 55 s after connecting.
++    func testStandbyIsClaimedOnlyBeforeItsWindowEnds() async throws {
++        let cases: [(lifetime: Duration?, age: Duration, usesStandby: Bool)] = [
++            (nil, .seconds(44), true), (nil, .seconds(46), false),
++            (.seconds(90), .seconds(54), true), (.seconds(90), .seconds(56), false),
++        ]
++        for (lifetime, age, usesStandby) in cases {
++            let clock = GeminiTestClock()
++            let factory = GeminiTestSessionFactory(now: clock.now)
++            let pool = lifetime.map { GeminiLiveSessionPool(standbyLifetime: $0, factory: factory.connect) }
++                ?? GeminiLiveSessionPool(factory: factory.connect)
++            await pool.prewarm(configuration: configuration())
++            try await waitForStandby(in: factory)
++            clock.advance(by: age)
++
++            let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
++
++            let label = "lifetime \(lifetime.map { "\($0)" } ?? "default"), age \(age)"
++            XCTAssertEqual(session === factory.sessions[0], usesStandby, label)
++            XCTAssertEqual(factory.sockets.count, usesStandby ? 1 : 2, label)
++            XCTAssertEqual(factory.sockets[0].isClosed, !usesStandby, label)
++            await session.cancel()
++            await pool.shutdown()
 +        }
-         // Text edited in History, and speakers named, merged, confirmed or detected
-         // again, reach the files beside the recording and plugins that keep a copy
-         // of its transcript. Speakers being detected write the files once they are done.
-```
-
-**File**: `TypeWhisper/Services/HistoryService.swift` (modified, +4/-0)
-```diff
-@@ -217,6 +217,9 @@ final class HistoryService: ObservableObject {
-     var onSpeakerNamesWillChange: ((TranscriptionRecord) throws -> Void)?
-     /// A pending detector must finish before a version replaces the text it captured.
-     var isSpeakerDetectionActive: ((UUID) -> Bool)?
-+    /// Called with the record once a saved transcription version became its text, before
-+    /// its change is sent, so a Recorder recording's files get that text first.
-+    var onTranscriptionVersionPromoted: (@MainActor (TranscriptionRecord) -> Void)?
++    }
++
+     func testRecentStandbyStillUsesWarmConnection() async throws {
+         let clock = GeminiTestClock()
+         let factory = GeminiTestSessionFactory(now: clock.now)
+         let pool = GeminiLiveSessionPool(factory: factory.connect)
+         await pool.prewarm(configuration: configuration())
+-        try await waitUntil { factory.sessions.count == 1 }
++        try await waitForStandby(in: factory)
+         clock.advance(by: .seconds(30))
  
-     /// Incremented by `clearAll()`. Records captured before a clear but added afterwards, such
-     /// as dictations persisted after insertion, pass the generation they were captured in.
-@@ -2170,6 +2173,7 @@ final class HistoryService: ObservableObject {
-             throw error
-         }
-         refreshRecentRecords()
-+        onTranscriptionVersionPromoted?(record)
-         changes.send(.upserted([record.id]))
+         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
+@@ -125,11 +151,9 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
+         await session.cancel()
      }
  
+-    func testClaimedConnectionSurvivesFormerIdleDeadline() async throws {
++    func testClaimedConnectionSurvivesTheStandbyDeadline() async throws {
+         let factory = GeminiTestSessionFactory()
+-        let pool = GeminiLiveSessionPool(
+-            idleTimeout: .milliseconds(100), pingInterval: .milliseconds(10), factory: factory.connect
+-        )
++        let pool = GeminiLiveSessionPool(standbyLifetime: .milliseconds(100), factory: factory.connect)
+         await pool.prewarm(configuration: configuration())
+         let session = try await pool.checkout(configuration: configuration(), onProgress: { _ in true })
+         try await Task.sleep(for: .milliseconds(150))
+@@ -238,6 +262,21 @@ final class GeminiLiveSessionPoolTests: XCTestCase {
+     }
+ }
+ 
++/// The factory returns the session before the pool sets its closing time. A test
++/// clock may only advance after that, or the closing time moves with it.
++private func waitForStandby(in factory: GeminiTestSessionFactory) async throws {
++    try await waitUntil { factory.sessions.count == 1 }
++    let sess
 ```
 
-**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +208/-35)
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiLiveTranscriptionTests.swift` (modified, +57/-16)
 ```diff
-@@ -2245,21 +2245,26 @@ final class AudioRecorderViewModel: ObservableObject {
+@@ -49,16 +49,66 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
+         }
+     }
  
-     /// The audio file of the recording with this ID, found through the ID files beside
-     /// the recordings. The recording named `title` is read first. Returns nil when no
--    /// folder holds the recording any more. Reads files, so call it off the main actor.
-+    /// folder holds the recording any more; with `allowsMissingAudio`, a recording whose
-+    /// audio is gone but whose files are still there counts too. Reads files, so call it
-+    /// off the main actor.
-     nonisolated static func audioURL(
-         ofRecordingID recordingID: UUID,
-         title: String? = nil,
--        in directories: [URL]
-+        in directories: [URL],
-+        allowsMissingAudio: Bool = false
-     ) -> URL? {
-+        var withoutAudio: URL?
-         for directory in directories {
-             let audioURLs = identifiedAudioURLs(in: directory)
-             let isTitled = { (url: URL) in title == url.deletingPathExtension().lastPathComponent }
-             for audioURL in audioURLs.filter(isTitled) + audioURLs.filter({ !isTitled($0) })
-             where self.recordingID(ofAudio: audioURL) == recordingID {
-                 if let existingURL = existingAudioURL(audioURL) { return existingURL }
-+                if withoutAudio == nil { withoutAudio = audioURL }
+-    func testTimeoutReturnsCommittedAndInterimText() async throws {
++    func testTimeoutReturnsFinalText() async throws {
+         let session = try await makeSession(socket: GeminiTestWebSocket())
+         try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
+-        try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"world"}}}"#))
++        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"world"}}}"#))
+ 
+         let result = try await session.finish()
+ 
+         XCTAssertEqual(result.text, "Hello world")
+     }
+ 
++    func testOnlyInterimTextForTheEndFailsSoTheWholeRecordingIsTranscribed() async throws {
++        for connectionDrops in [false, true] {
++            let socket = GeminiTestWebSocket()
++            let session = try await makeSession(socket: socket, clock: connectionDrops ? GeminiTestClock() : nil)
++            try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
++            try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"world"}}}"#))
++            if connectionDrops {
++                socket.close(code: .abnormalClosure)
++            }
++
++            do {
++                _ = try await finishWithWatchdog(session)
++                XCTFail("Interim text for the end must not become the transcript (connection drops: \(connectionDrops))")
++            } catch is PluginTranscriptionError {
++                XCTAssertTrue(socket.isClosed)
++            }
++        }
++    }
++
++    func testGoAwayDuringDictationTranscribesTheWholeRecordingUnlessTheEndSettled() async throws {
++        for connectionCloses in [false, true] {
++            let socket = GeminiTestWebSocket()
++            let session = try await makeSession(socket: socket, clock: connectionCloses ? GeminiTestClock() : nil)
++            let claimed = await session.claim(onProgress: { _ in true }, onFinished: {})
++            XCTAssertTrue(claimed)
++            try await session.handle(.string(#"{"goAway":{"timeLeft":"5s"}}"#))
++            XCTAssertFalse(socket.isClosed, "A dictation keeps its connection after goAway")
++            try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Hello"}}}"#))
++            if connectionCloses {
++                socket.close(code: .abnormalClosure)
++            }
++
++            do {
++                _ = try await finishWithWatchdog(session)
++                XCTFail("Text that may stop short must not become the transcript (connection closes: \(connectionCloses))")
++            } catch is PluginTranscriptionError {
++                XCTAssertTrue(socket.isClosed)
++            }
++        }
++
++        let socket = GeminiTestWebSocket()
++        let session = try await makeImmediateCompletionSession(socket: socket)
++        let claimed = await session.claim(onProgress: { _ in true }, onFinished: {})
++        XCTAssertTrue(claimed)
++        try await session.handle(.string(#"{"goAway":{"timeLeft":"5s"}}"#))
++        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"Complete"},"turnComplete":true}}"#))
++        let result = try await finishWithWatchdog(session)
++        XCTAssertEqual(result.text, "Complete")
++    }
++
+     func testTurnCompleteReceivedBeforeReleaseEndsWait() async throws {
+         let socket = GeminiTestWebSocket()
+         let session = try await makeImmediateCompletionSession(socket: socket)
+@@ -583,13 +633,13 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
+     func testTranscriptExtensionStopsAtMaximumFinishTime() async throws {
+         let socket = GeminiTestWebSocket()
+         let session = try await makeSession(socket: socket, maximumFinishTime: .milliseconds(900))
+-        try await session.handle(.string(#"{"serverContent":{"interimInputTranscription":{"text":"word"}}}"#))
++        try await session.handle(.string(#"{"serverContent":{"inputTranscription":{"text":"word"}}}"#))
+         let feeder = Task {
+             var text = "word"
+             while !Task.isCancelled {
+                 try await Task.sleep(for: .milliseconds(100))
+                 text += " word"
+-                socket.enqueue("{\"serverContent\":{\"interimInputTranscription\":{\"text\":\"\(text)\"}}}")
++                socket.enqueue("{\"serverContent\":{\"inputTranscription\":{\"text\":\"\(text)\"}}}")
              }
          }
--        return nil
-+        return allowsMissingAudio ? withoutAudio : nil
+         defer { feeder.cancel() }
+@@ -603,11 +653,11 @@ final class GeminiLiveTranscriptionTests: XCTestCase {
+         XCTAssertLessThan(elapsed, .milliseconds(1_200))
      }
  
-     /// The IDs of the recordings whose audio file the folders hold. Reads files, so call
-@@ -2664,7 +2669,6 @@ final class AudioRecorderViewModel: ObservableObject {
-         guard try isRegularRecorderAutomationFile(audioURL) else {
-             throw CocoaError(.fileReadNoSuchFile, userInfo: [NSFilePathErrorKey: audioURL.path])
-         }
--        let receiptURL = transcriptReadyURL(for: audioURL)
-         let identity = try recordingIdentity(for: audioURL, newID: recordingID)
-         // The header holds the length; the samples are not read.
-         let duration = (try? AVAudioFile(forReading: audioURL)).map {
-@@ -2680,10 +2684,23 @@ final class AudioRecorderViewModel: ObservableObject {
-             durationSeconds: duration.isFinite && duration > 0 ? duration : nil,
-             calendarEvent: calendarEvent?.recorderCalendarEvent
-         )
--        var writes = [RecordingFileWrite(url: txtURL, data: Data(text.utf8))]
-+        try writeCompletion(payload, calendarEvent: calendarEvent, timestamps: timestamps, besideAudio: audioURL)
-+        return payload
-+    }
-+
-+    /// Writes the files of a completion beside the recording, all or none: `.txt`,
-+    /// the meeting's document and Markdown, the word timestamps, the ID and the
-+    /// receipt. Without `timestamps` an older file is removed.
-+    private func writeCompletion(
-+        _ payload: RecorderTranscriptReadyPayload,
-+        calendarEvent: CalendarMeetingTranscriptMetadata?,
-+        timestamps: Data?,
-+        besideAudio audioURL: URL
-+    ) throws {
-+        var writes = [RecordingFileWrite(url: transcriptURL(for: audioURL), data: Data(payload.text.utf8))]
-         if let calendarEvent {
-             writes += try transcriptDocumentWrites(
--                text: text,
-+                text: payload.text,
-                 calendarEvent: calendarEvent,
-                 for: audioURL
-             )
-@@ -2692,14 +2709,12 @@ final class AudioRecorderViewModel: ObservableObject {
-         if let timestamps {
-             writes.append(RecordingFileWrite(url: timestampsURL, data: timestamps))
-         }
-+        let identity = RecordingIdentity(recordingID: payload.recordingID)
-         writes.append(RecordingFileWrite(url: recordingIdentityURL(for: audioURL), data: try JSONEncoder().encode(identity)))
--        writes.append(RecordingFileWrite(url: receiptURL, data: try JSONEncoder().encode(payload)))
--        try writeRecordingFilesTransactionally(writes)
--        if timestamps == nil {
--            try? FileManager.default.removeItem(at: timestampsURL)
--        }
-+        writes.append(RecordingFileWrite(url: transcriptReadyURL(for: audioURL), data: try JSONEncoder().encode(payload)))
-+        // Older word timestamps go with the same writes, so they never stay beside a new text.
-+        try writeRecordingFilesTransactionally(writes, removing: timestamps == nil ? [timestampsURL] : [])
-         clearTranscriptionFailure(for: audioURL)
--        return payload
-     }
- 
-     private func transcriptReadyURL(for audioURL: URL) -> URL {
-@@ -2949,37 +2964,119 @@ final class AudioRecorderViewModel: ObservableObject {
-     /// Recordings whose completion waits for speaker detection, with how many wait;
-     /// `announce` writes their speakers into the files before the completion goes out.
-     private var recordingsAwaitingSpeakers: [UUID: Int] = [:]
--    /// Recordings whose files get their speakers again, with the file name of each and
--    /// whether the change is announced also when no file changed.
--    privat
+-    func testReceiveFailureReturnsAvailableText() async throws {
++    func testReceiveFailureReturnsAvailableFinalText() async throws {
+         let socket = GeminiTestWebSocket()
+         let session = try await makeSession(socket: socket, clock:
 ```
 
-**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +278/-0)
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/Tests/GeminiWebSocketPingTests.swift` (removed, +0/-39)
 ```diff
-@@ -859,6 +859,284 @@ final class AudioRecorderViewModelTests: XCTestCase {
-         XCTAssertEqual(updates.last?.calendarEvent?.title, "Weekly sync")
-     }
- 
-+    /// A recorded recording without speakers, with its History record holding the
-+    /// speakers of its text, wired as the app wires them.
-+    private func makeRecordingWithHistoryRecord(
-+        _ text: String = "Hello. Hi."
-+    ) async throws -> (viewModel: AudioRecorderViewModel, history: HistoryService, record: TranscriptionRecord, completion: RecorderTranscriptReadyPayload) {
-+        try preserveStandardDefaults()
-+        setupPluginManager(groqBehavior: .success(text))
-+        let modelManager = ModelManagerService()
-+        modelManager.selectProvider("groq")
-+        let viewModel = makeFinalTranscriptionViewModel(defaults: try makeDefaults(), modelManager: modelManager)
-+        var completions: [RecorderTranscriptReadyPayload] = []
-+        EventBus.shared.emissionObserverForTesting = { event in
-+            if case .recorderTranscriptReady(let payload) = event { completions.append(payload) }
-+        }
-+        let sessionID = try await viewModel.apiStartRecording(micEnabled: true, systemAudioEnabled: false)
-+        _ = try viewModel.apiStopRecording()
-+        _ = try await waitForRecorderSession(viewModel, id: sessionID, status: .completed)
-+        try await waitUntil("the completion is emitted") { completions.count == 1 }
-+        let completion = try XCTUnwrap(completions.first)
-+
-+        let history = HistoryService(appSupportDirectory: makeTemporaryDirectory(), eventEmitter: { _ in })
-+        let recordID = UUID()
-+        XCTAssertTrue(history.addSpeakerRecord(
-+            id: recordID,
-+            text: text,
-+            title: URL(fileURLWithPath: completion.audioFilePath).deletingPathExtension().lastPathComponent,
-+            source: .recorder,
-+            durationSeconds: 2,
-+            language: "en",
-+            engineUsed: "groq",
-+            timedText: [],
-+            granularity: .segment,
-+            recorderRecordingID: completion.recordingID,
-+            transcript: SpeakerTranscript(source: .localDiarizer, segments: [
-+                SpeakerTranscriptSegment(text: "Hello.", start: 0, end: 1, speakerID: "S1"),
-+                SpeakerTranscriptSegment(text: "Hi.", start: 1, end: 2, speakerID: "S2"),
-+            ])
-+        ))
-+        // As ServiceContainer wires them, with the real check that speakers belong to the text.
-+        viewModel.addingRecorderSpeakers = { [history] payload, _ in
-+            RecorderSpeakerSnapshot.adding(try? history.record(forRecorderRecordingID: payload.recordingID), to: payload)
-+        }
-+        history.onTranscriptionVersionPromoted = { [weak viewModel] in viewModel?.useHistoryTranscript(of: $0) }
-+        let subscription = history.changes.sink { [history, weak viewModel] change in
-+            guard case .upserted(let ids) = change else { return }
-+            for id in ids {
-+                guard let record = history.record(withID: id), record.source == .recorder,
-+                      let recordingID = record.recorderRecordingID,
-+                      record.speakerTranscriptState != .pending,
-+                      record.speakerTranscriptState == .ready || record.audioFileName != nil
-+                        || record.recorderAudioAvailable else { continue }
-+                viewModel?.refreshSpeakerTranscriptFiles(ofRecordingID: recordingID, title: record.appName)
-+            }
-+        }
-+        addTeardownBlock { subscription.cancel() }
-+        EventBus.shared.emissionObserverForTesting = nil
-+        return (viewModel, history, try XCTUnwrap(history.record(withID: recordID)), completion)
-+    }
-+
-+    private func promote(_ rawText: String, words: [TranscriptionWord] = [], in record: TranscriptionRecord, of history: HistoryService) throws {
-+        var version = HistoryTranscriptionVersion(
-+            rawText: rawText, finalText: rawText, engineID: "other-engine", modelID: "other-model", modelName: "Other Model"
-+        )
-+        if !words.isEmpty { version.speakerWordsData = try JSONEncoder().encode(words) }
-+        try history.appendTranscriptionVersion(version, to: record, expected: .capture(record))
-+        try history.promoteTranscriptionVersion(version.id, in: record)
-+    }
-+
-+    /// A calendar recording transcribed again in History gets the new text in its
-+    /// receipt, transcript files and word timestamps, and plugins get it as a new
-+    /// completion. The speakers detected for it afterwards reach the files and plugins,
-+    /// also after the meeting changes.
-+    func testTranscriptMadeAgainInHistoryBecomesTheRecordingsOwnWithItsSpeakers() async throws {
-+        let (viewModel, history, record, completion) = try await makeRecordingWithHistoryRecord()
-+        let audioURL = URL(fileURLWithPath: completion.audioFilePath)
-+        let documentURL = audioURL.deletingPathExtension().appendingPathExtension("transcript.j
+@@ -1,39 +0,0 @@
+-import Foundation
+-import XCTest
+-@testable import GeminiPlugin
+-
+-final class GeminiWebSocketPingTests: XCTestCase {
+-    func testPongHandlerCalledAgainAfterSuccessIsIgnored() async throws {
+-        try await GeminiWebSocketPing.send { pongReceiveHandler in
+-            pongReceiveHandler(nil)
+-            pongReceiveHandler(URLError(.cancelled))
+-        }
+-    }
+-
+-    func testPongHandlerCalledAgainAfterFailureKeepsFirstError() async {
+-        do {
+-            try await GeminiWebSocketPing.send { pongReceiveHandler in
+-                pongReceiveHandler(URLError(.networkConnectionLost))
+-                pongReceiveHandler(URLError(.cancelled))
+-            }
+-            XCTFail("Expected the first ping error")
+-        } catch {
+-            XCTAssertEqual((error as? URLError)?.code, .networkConnectionLost)
+-        }
+-    }
+-
+-    func testConcurrentPongHandlerCallsResumeOnce() async {
+-        for _ in 0..<100 {
+-            do {
+-                try await GeminiWebSocketPing.send { pongReceiveHandler in
+-                    DispatchQueue.concurrentPerform(iterations: 4) { _ in
+-                        pongReceiveHandler(URLError(.cancelled))
+-                    }
+-                }
+-                XCTFail("Expected the ping to fail")
+-            } catch {
+-                XCTAssertEqual((error as? URLError)?.code, .cancelled)
+-            }
+-        }
+-    }
+-}
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/GeminiPlugin/manifest.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+     "id": "com.typewhisper.gemini",
+     "name": "Gemini",
+-    "version": "1.1.10",
++    "version": "1.1.11",
+     "minHostVersion": "1.8.0",
+     "sdkCompatibilityVersion": "v1",
+     "minOSVersion": "14.0",
 ```
 
 **File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -8,6 +8,7 @@
  - Plugins: When a plugin update needs a restart, the plugin's page now shows **Restart Now** next to "Restart TypeWhisper to finish updating.", so you no longer quit and reopen TypeWhisper yourself. One restart finishes every plugin update that is waiting, and Settings opens again on Discover plugins. If TypeWhisper is still recording, transcribing or downloading a plugin, Restart Now asks first. **Update All and Restart** asks the same way when such work started while its downloads ran. When some of its updates fail, its message now offers **Restart Now** to finish the others.
  - Recorder: In the meeting picker of a recording, choosing an event or **Remove Meeting** now closes the picker. It used to stay open with the checkmark on the old meeting, so it looked as if nothing had happened, although the change was saved. **Remove Meeting** is now red and highlighted on hover like the events above it, instead of grey as if it were turned off.
  - Recorder: A transcript you edit in History now also changes the transcript beside the recording (`.txt`), the Markdown of a calendar recording (`.transcript.md`) and, with Live Sync, its Obsidian note. Before, only History had the edit. Text you edit before the speakers are detected now also appears in the transcript by speaker, which showed the transcribed text before. Plugins get the edited text with `recorderTranscriptUpdated`. (#2211)
-+- Recorder: A Recorder recording transcribed again in History now gets that transcript in its own files and in plugins such as Obsidian. Before, only History had the new text: the transcript files beside the recording kept the earlier one, and speakers detected afterwards for the new text never reached those files or the Obsidian note, also not after changing the recording's meeting. The new text now replaces the transcript beside the recording, keeps its meeting, and goes to plugins as a new transcript, the same way as transcribing the recording again in the Recorder; speakers detected for it follow.
- - Recorder: A stop while the Recorder is still starting a recording, for example when you click Stop right after Start, no longer risks a crash. The stop and the start changed the same recording details at the same time. The stop now waits until the capture has started and then ends it.
- - Microphone access: When macOS asks for the microphone on its own as TypeWhisper starts, as macOS 27.3 does after a new install, allowing it now shows as granted. Setup, Home and Settings kept showing "Needs Access" or "Microphone access required" until TypeWhisper was restarted, and dictations stopped with "Microphone permission required." TypeWhisper now asks macOS itself when one of these views appears or a dictation finds no access. If you already answered, macOS replies at once without asking again; if not, its prompt appears there, as it did after clicking Grant Access. (#2057)
- - Recorder: With auto-stop on, a call without a calendar event now shows the stop warning as soon as you hang up, as a calendar meeting does. Before, the Recorder waited 90 seconds without meeting audio and then ran the 15-second warning, so it kept recording for almost two minutes after the call, and room sound from that time could end up in the transcript as invented text. The warning now shows at once when the call app stops the microphone and the call audio together. A chat ping or the call-ended tone does not cancel it; the microphone coming back for three seconds, as after a reconnect, does. If the microphone was already off, for example because you muted it, a pause in the call audio still waits 90 seconds. The call-ended tone that new Teams plays for about 11 seconds after you leave a call no longer counts as the call, in calendar meetings too.
++- Gemini 1.1.11: When Gemini's live model has sent only provisional text for the end of a dictation, because its final text did not arrive or the connection dropped, TypeWhisper now transcribes the whole recording again instead of inserting the provisional text, whose words can still change. The same happens when Gemini announces during a dictation that it will end the connection, unless it has finished transcribing the end of the recording. After the up to 5 seconds TypeWhisper waits for the final text, this takes about 2 to 3 seconds more for a 25-second dictation. TypeWhisper for iOS already does this.
+ - Recorder: A Recorder recording transcribed again in History now gets that transcript in its own files and in plugins such as Obsidian. Before, only History had the new text: the transcript files beside the recording kept the earlier one, and speakers detected afterwards for the new text never reached those files or the Obsidian note, also not after changing the recording's meeting. The new text now replaces the transcript beside the recording, keeps its meeting, and goes to plugins as a new transcript, the same way as transcribing the recording again in the Recorder; speakers detected for it follow.
+ - Gemini 1.1.10: Dictations with Gemini Transcribe 1 no longer keep only their first words. The plugin knew no live model for Transcribe 1, so TypeWhisper previewed it by sending the last seconds of the recording to Gemini every few seconds and then inserted that preview as the transcript. The preview covers the audio only up to its last answer, so in our tests a 12-second dictation came back with its first three seconds. Transcribe 1 now shows the text while you speak through Gemini Transcribe Live 1, as Gemini 3.5 Transcribe does through its live model. A Gemini model without a live model gets the whole recording transcribed after you stop. Transcribe 1 is the default for new setups, and a model you picked before stays selected. Recordings whose compressed audio is under 14 MB, about half an hour, now go to Gemini with the request instead of being uploaded first, so in our tests a 25-second recording came back after 2 to 3 seconds instead of 5 to 6. Longer recordings are still uploaded, and the plugin deletes the file afterwards without making you wait. Stopping a dictation while a preview was still on its way could also make TypeWhisper quit unexpectedly; the plugin no longer starts a request for a preview that was already cancelled. The model list loads again when it is more than a day old, while TypeWhisper runs and when the plugin settings open, so new Gemini models appear without pressing Refresh.
+ - WhisperKit 1.3.2: Dictionary terms no longer add several seconds to every dictation. On an M1 Pro, test dictations with 30 terms took 8.9 seconds instead of 17.3. A dictation of up to 30 seconds is now transcribed without the terms first and a second time only when its words come close to a term, so a dictation that contains one still takes longer. (#2230)
+```
+
+---
+
+### Incident Patch 2: `cac5d05a` (2026-12-22)
+**Commit Message**: (bug) Stop a plugin request in a cancelled task from ending TypeWhisper (#2235)
+
+* (chore) Add the 1.9.0 release notes and start the 1.9.1 development line
+
+Adds the stable 1.9.0 notes, compared with 1.8.3. Stable 1.9.0 is tagged
+on the Release Candidate 1 commit 682bef9d, whose Mac App Store build is
+in App Review, so the notes match RC1 apart from the Polar line in Fixes
+and the compatibility section.
+
+Moves main and the App Store edition to 1.9.1, keeps only the changes
+merged after RC1 in the unreleased notes, points the README and the
+release readiness guide at 1.9.0, and notes in the support matrix that
+the HTTP API always requires its token.
+
+* (bug) Stop a plugin request in a cancelled task from ending TypeWhisper
+
+PluginHTTPClient reset the request's session in its cancellation handler.
+In a task that is already cancelled, that handler runs before the request
+exists, so the request was created on an invalidated URLSession, which
+raises an exception and aborts the app.
+
+A shared session taken out of use is now invalidated only after its last
+request ends, and dedicated sessions are left to dataWithRetries.
+
+* Run the cancelled long-upload test on its own session
+
+* Say that
+
+**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDK/HostServices.swift` (modified, +75/-26)
+```diff
+@@ -260,6 +260,14 @@ public enum PluginHTTPClient {
+         lock.withLock { _jitterFraction }
+     }
+     nonisolated(unsafe) private static var sharedSession: (any PluginHTTPClientSession)?
++    /// Requests that took a shared session and have not ended, by session. A shared
++    /// session taken out of use stays valid until its last request ends: a request
++    /// created on an invalidated `URLSession` raises an Objective-C exception, which
++    /// ends the app.
++    nonisolated(unsafe) private static var sharedSessionRequestCounts: [ObjectIdentifier: Int] = [:]
++    /// Shared sessions taken out of use that still have requests, invalidated when
++    /// the last one ends.
++    nonisolated(unsafe) private static var retiredSharedSessions: [ObjectIdentifier: any PluginHTTPClientSession] = [:]
+     nonisolated(unsafe) private static var sessionFactory: (URLSessionConfiguration) -> any PluginHTTPClientSession = {
+         URLSession(configuration: $0)
+     }
+@@ -395,13 +403,13 @@ public enum PluginHTTPClient {
+     }
+ 
+     public static func resetSharedSession(reason: String? = nil) {
+-        let session = lock.withLock {
+-            let existing = sharedSession
++        let idleSession = lock.withLock { () -> (any PluginHTTPClientSession)? in
++            guard let existing = sharedSession else { return nil }
+             sharedSession = nil
+-            return existing
++            return retireLocked(existing)
+         }
+ 
+-        session?.finishTasksAndInvalidate()
++        idleSession?.finishTasksAndInvalidate()
+         if let reason {
+             logger.info("Reset shared plugin HTTP session: \(reason)")
+         } else {
+@@ -478,10 +486,12 @@ public enum PluginHTTPClient {
+         var unsentRestarts = 0
+ 
+         while true {
+-            let session = dedicatedConfiguration.map { sessionFactory($0) } ?? sharedOrCreateSession()
++            let session = dedicatedConfiguration.map { sessionFactory($0) } ?? takeSharedSession()
+             defer {
+                 if dedicatedConfiguration != nil {
+                     session.finishTasksAndInvalidate()
++                } else {
++                    endRequest(onSharedSession: session)
+                 }
+             }
+             let sessionDescription = dedicatedConfiguration.map {
+@@ -491,7 +501,11 @@ public enum PluginHTTPClient {
+             let start = ContinuousClock.now
+ 
+             do {
+-                let (data, response) = try await dataStartingFreshAfterCancellation(for: request, on: session)
++                let (data, response) = try await dataStartingFreshAfterCancellation(
++                    for: request,
++                    on: session,
++                    isShared: dedicatedConfiguration == nil
++                )
+                 let elapsed = ContinuousClock.now - start
+                 let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                 logger.info("\(method) \(url) -> \(status) (\(elapsed))")
+@@ -551,13 +565,13 @@ public enum PluginHTTPClient {
+                 try await sleeper(delay)
+             } catch {
+                 let elapsed = ContinuousClock.now - start
+-                // Another request's cancellation can invalidate the shared session
+-                // after this request borrowed it but before its task started. That
+-                // surfaces as `.cancelled` although this task was not cancelled.
+-                // `finishTasksAndInvalidate()` lets running tasks finish, so on a
+-                // session that is no longer the shared one, `.cancelled` means the
+-                // task was created after the invalidation and sent nothing; only
+-                // then is it safe to start over, even for a POST.
++                // A shared session is invalidated only after its last request ended,
++                // so another request's cancellation no longer invalidates it under
++                // this one. Kept as a guard: `finishTasksAndInvalidate()` lets running
++                // tasks finish, so `.cancelled` in a task that was not cancelled, from
++                // a session that is no longer the shared one, means the task was
++                // created after an invalidation and sent nothing. Only then is it safe
++                // to start over, even for a POST.
+                 if dedicatedConfiguration == nil,
+                    (error as? URLError)?.code == .cancelled,
+                    !Task.isCancelled,
+@@ -632,16 +646,22 @@ public enum PluginHTTPClient {
+     /// of a dictation, the final transcription started on that connection 28 ms later
+     /// and hung until its request timeout (#1532). The reset runs in the cancellation
+     /// handler, synchronously with `Task.cancel()`, so it lands before any request the
+-    /// caller starts next.
++    /// caller starts next. In a task that is already cancelled, the handler runs before
++    /// the request exists, so the session it takes out of use is invalidated only after
++    /// this request ends (#
+```
+
+**File**: `TypeWhisperPluginSDK/Tests/TypeWhisperPluginSDKTests/PluginHTTPClientTests.swift` (modified, +86/-1)
+```diff
+@@ -84,11 +84,81 @@ final class PluginHTTPClientTests: XCTestCase {
+         XCTAssertEqual(String(data: data, encoding: .utf8), "ok")
+         XCTAssertEqual(store.sessions.count, 2)
+         guard store.sessionCount == 2 else { return }
+-        XCTAssertTrue(store.sessions[0].didInvalidate)
+         XCTAssertEqual(store.sessions[0].requestedPaths, ["/preview"])
+         XCTAssertEqual(store.sessions[1].requestedPaths, ["/final"])
++        // The preview's session is invalidated once the preview has ended.
+         let previewResult = await preview.result
+         XCTAssertThrowsError(try previewResult.get())
++        XCTAssertTrue(store.sessions[0].didInvalidate)
++    }
++
++    func testRequestInACancelledTaskStartsBeforeItsSessionIsInvalidated() async throws {
++        let store = MockHTTPSessionStore()
++        PluginHTTPClient.configureForTesting { _ in
++            // What a URLSession answers for a task that is already cancelled.
++            store.makeSession(outcomes: [.failure(URLError(.cancelled))])
++        }
++
++        // A request started after the dictation's stop cancelled its preview task.
++        let request = Self.request(path: "/after-stop")
++        let cancelled = Task {
++            withUnsafeCurrentTask { $0?.cancel() }
++            _ = try await PluginHTTPClient.data(for: request)
++        }
++        let result = await cancelled.result
++
++        XCTAssertThrowsError(try result.get())
++        XCTAssertEqual(store.sessionCount, 1)
++        XCTAssertEqual(store.sessions[0].requestedPaths, ["/after-stop"])
++        XCTAssertFalse(store.sessions[0].startedAfterInvalidation)
++        XCTAssertTrue(store.sessions[0].didInvalidate)
++    }
++
++    func testDedicatedRequestInACancelledTaskStartsBeforeItsSessionIsInvalidated() async throws {
++        let store = MockHTTPSessionStore()
++        PluginHTTPClient.configureForTesting { configuration in
++            store.makeSession(outcomes: [.failure(URLError(.cancelled))], configuration: configuration)
++        }
++
++        let request = Self.request(path: "/long-after-stop")
++        let cancelled = Task {
++            withUnsafeCurrentTask { $0?.cancel() }
++            // Above the shared session's 600 s, so the request gets its own session.
++            _ = try await PluginHTTPClient.data(for: request, resourceTimeout: 1_650)
++        }
++        let result = await cancelled.result
++
++        XCTAssertThrowsError(try result.get())
++        XCTAssertEqual(store.sessionCount, 1)
++        XCTAssertEqual(store.configurations.map(\.timeoutIntervalForResource), [1_650])
++        XCTAssertFalse(store.sessions[0].startedAfterInvalidation)
++        XCTAssertTrue(store.sessions[0].didInvalidate)
++    }
++
++    func testResetWhileARequestRunsInvalidatesTheSessionWhenTheRequestEnds() async throws {
++        let store = MockHTTPSessionStore()
++        let invalidatedDuringRequest = LockedFlag()
++        PluginHTTPClient.configureForTesting { _ in
++            guard store.sessionCount == 0 else {
++                return store.makeSession(outcomes: [.success(Self.okResponse())])
++            }
++            return store.makeSession(
++                outcomes: [.success(Self.okResponse())],
++                beforeResponding: {
++                    PluginHTTPClient.resetSharedSession(reason: "macOS wake")
++                    invalidatedDuringRequest.value = store.sessions[0].didInvalidate
++                }
++            )
++        }
++
++        _ = try await PluginHTTPClient.data(for: Self.request(path: "/during-wake"))
++        _ = try await PluginHTTPClient.data(for: Self.request(path: "/after-wake"))
++
++        XCTAssertFalse(invalidatedDuringRequest.value)
++        XCTAssertEqual(store.sessionCount, 2)
++        XCTAssertTrue(store.sessions[0].didInvalidate)
++        XCTAssertEqual(store.sessions[1].requestedPaths, ["/after-wake"])
++        XCTAssertFalse(store.sessions[1].didInvalidate)
+     }
+ 
+     func testCompletedRequestsKeepTheSharedSession() async throws {
+@@ -977,6 +1047,8 @@ private final class MockHTTPSession: PluginHTTPClientSession, @unchecked Sendabl
+     private(set) var requestedPaths: [String] = []
+     private(set) var requestedRequests: [URLRequest] = []
+     private(set) var didInvalidate = false
++    /// A `URLSession` raises an Objective-C exception here, which ends the app.
++    private(set) var startedAfterInvalidation = false
+     private let hangsUntilCancelled: Bool
+     private let beforeResponding: (@Sendable () -> Void)?
+ 
+@@ -992,6 +1064,9 @@ private final class MockHTTPSession: PluginHTTPClientSession, @unchecked Sendabl
+ 
+     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+         let outcome = lock.withLock {
++            if didInvalidate {
++                startedAfterInvalidation = true
++            }
+             requestedRequests.append(request)
+             requestedPaths.append(request.url?.path ?? "")
+             if outcomes.count > 1 {
+@@ -1018,6 +1093,16 @@ private final class MockHTTPS
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -7,6 +7,7 @@
+ - Reson8 1.3.0 (requires TypeWhisper 1.8.3): A new Numbers setting writes numbers as digits, such as "25", as before, or as words, such as "twenty-five", with Rumble-2. To keep words, turn off "Normalize spoken numbers to digits", which the settings point out. Recordings and files go to Reson8 in parts of up to four hours instead of five minutes, so with Detect Speakers a speaker keeps one number for up to four hours. The default model is now Rumble-2, which Reson8 recommends, and custom models run on it too; Rumble-2 and Resonant-1 also appear as separate model choices. Pattern sets keep using Resonant-1. With "End dictation when you finish speaking" enabled, dictation may end a little sooner with Rumble-2.
+ - Cloud folder sync: Deleted dictionary entries, snippets and History entries no longer come back when a device joins the sync folder more than 90 days later. A Mac removed its deletes after 90 days, even while the folder still held an older copy of the entry from another device. It now keeps a delete until no copy is left, and removes its own outdated files after 90 days. A deleted History entry is now written to the folder once; the Mac used to write the same delete again on every second sync. An edit from a device whose clock runs ahead no longer beats every edit until that date; the Mac holds it back until then. When the folder has two versions of a snippet, one from an older client, the Mac keeps the newer text. Deletes from older versions now reach their snippets, and deletes from Windows also reach entries with words such as "Straße". If a newer version of TypeWhisper has changed the format of the sync folder, the Mac stops syncing and asks for an update instead of overwriting it. (#2247)
+ - Plugins: When a plugin update needs a restart, the plugin's page now shows **Restart Now** next to "Restart TypeWhisper to finish updating.", so you no longer quit and reopen TypeWhisper yourself. One restart finishes every plugin update that is waiting, and Settings opens again on Discover plugins. If TypeWhisper is still recording, transcribing or downloading a plugin, Restart Now asks first. **Update All and Restart** asks the same way when such work started while its downloads ran. When some of its updates fail, its message now offers **Restart Now** to finish the others.
++- Plugins: TypeWhisper no longer quits unexpectedly when a cloud plugin starts a request right after its work was cancelled, for example when a dictation stops while its live preview is still being transcribed. TypeWhisper closed the plugin's network session on the cancellation before the request had started on it, and macOS ends an app that starts a request on a closed session. In our tests this happened with Gemini 1.1.9, which deleted its uploaded audio after the stop had cancelled the preview. A session that TypeWhisper replaces after a cancelled request or after the Mac wakes now closes when its last request has ended.
+ - Recorder: In the meeting picker of a recording, choosing an event or **Remove Meeting** now closes the picker. It used to stay open with the checkmark on the old meeting, so it looked as if nothing had happened, although the change was saved. **Remove Meeting** is now red and highlighted on hover like the events above it, instead of grey as if it were turned off.
+ - Recorder: A transcript you edit in History now also changes the transcript beside the recording (`.txt`), the Markdown of a calendar recording (`.transcript.md`) and, with Live Sync, its Obsidian note. Before, only History had the edit. Text you edit before the speakers are detected now also appears in the transcript by speaker, which showed the transcribed text before. Plugins get the edited text with `recorderTranscriptUpdated`. (#2211)
+ - Gemini 1.1.11: When Gemini's live model has sent only provisional text for the end of a dictation, because its final text did not arrive or the connection dropped, TypeWhisper now transcribes the whole recording again instead of inserting the provisional text, whose words can still change. The same happens when Gemini announces during a dictation that it will end the connection, unless it has finished transcribing the end of the recording. After the up to 5 seconds TypeWhisper waits for the final text, this takes about 2 to 3 seconds more for a 25-second dictation. TypeWhisper for iOS already does this.
+```
+
+---
+
+### Incident Patch 3: `521a433c` (2026-12-22)
+**Commit Message**: (bug) Keep the ChatGPT login when the plugin is turned off during a renewal (#2283)
+
+* (bug) Keep the ChatGPT login when the plugin or its account changes during a request
+
+- Save a renewed refresh token even if the plugin was turned off meanwhile
+- Keep it when OpenAI refuses the plan during the renewal
+- Ignore a usage limit reported for the account used before
+- Number several workspaces of one account in the settings
+
+* Reject a ChatGPT reply with a damaged event
+
+* Share the ChatGPT login between instances of the plugin
+
+- A plugin turned off and on again knows about a renewal that still runs
+- A late renewal does not overwrite a newer login or bring back a deleted one
+
+* Keep a ChatGPT login that a failed save removed from the Keychain
+
+* Do not bring back a ChatGPT login that is gone from the Keychain
+
+Takes back c15823eb: after a failed save that also removed the item, the plugin
+cannot tell that case from an uninstall, which has to delete the login.
+
+* Keep a ChatGPT renewal from saving during an uninstall
+
+* Use the full text of a completed ChatGPT reply after a damaged event
+
+The last event repeats the whole text, so one unreadable event no longer rejects a reply that ar
+
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIChatGPTLogin.swift` (modified, +109/-42)
+```diff
+@@ -118,6 +118,15 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
+         var email: String?
+         /// Tells OpenAI which account signs in again. Removed on sign-out.
+         var idToken: String?
++        /// OpenAI does not name the workspace, so registrations of the same account are numbered.
++        /// Missing for the first one.
++        var number: Int?
++
++        /// What the settings call it.
++        var name: String? {
++            guard let email, let number else { return email }
++            return "\(email) #\(number)"
++        }
+     }
+ 
+     struct Credentials: Codable, Equatable, Sendable {
+@@ -174,8 +183,8 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
+         var stored = Stored()
+         var notice: Notice?
+         var refresh: Task<AccessToken, Error>?
+-        /// The Keychain did not take the last change. The host deletes an item before it writes the
+-        /// new one, so the Keychain may hold nothing now.
++        /// The Keychain does not have the last change yet, or did not take it. The host deletes an
++        /// item before it writes the new one, so the Keychain may hold nothing now.
+         var isUnsaved = false
+         var loginServer: OpenAILoopbackOAuthServer?
+         var isUsageLimitReached = false
+@@ -186,6 +195,10 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
+         }
+     }
+ 
++    /// One for every instance of the plugin: turning it off and on creates a new instance, while a
++    /// renewal the old one started may still run.
++    static let shared = OpenAIChatGPTAccount()
++
+     private let state = OSAllocatedUnfairLock(uncheckedState: State())
+     private let storageLock = NSLock()
+     private let now: @Sendable () -> Date
+@@ -195,29 +208,43 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
+     }
+ 
+     func activate(host: HostServices) {
+-        var stored = Stored()
+-        if let secret = host.loadSecret(key: Self.storageKey),
+-           let decoded = try? JSONDecoder().decode(Stored.self, from: Data(secret.utf8)) {
+-            stored = decoded
++        // A renewal goes on while the plugin is turned off. Until its result is saved, the Keychain
++        // holds a refresh token that is used up.
++        let isNewerThanSaved = state.withLockUnchecked { $0.refresh != nil || $0.isUnsaved }
++        // Waits for a save in progress, which deletes the item first.
++        let saved = storageLock.withLock { Self.savedLogin(in: host) }
++        let stored = state.withLockUnchecked { state in
++            state.host = host
++            // Without a saved login the plugin was uninstalled, or a failed save removed the login.
++            // Both look the same here, and a login the user deleted must not come back.
++            if saved == nil || !isNewerThanSaved {
++                state.stored = saved ?? Stored()
++                state.isUnsaved = false
++            }
++            state.isUsageLimitReached = false
++            return state.stored
+         }
+         // Set by every earlier login, so other launches do not wait for the Keychain.
+         if host.userDefault(forKey: Self.legacyExpiryKey) != nil {
+             removeLegacyLogin(from: host, isSignedIn: stored.credentials != nil)
+         }
+         let notice = (host.userDefault(forKey: Self.noticeKey) as? String).flatMap(Notice.init(rawValue:))
+-        state.withLockUnchecked {
+-            $0.host = host
+-            $0.stored = stored
+-            $0.notice = notice
+-        }
++        state.withLockUnchecked { $0.notice = notice }
++    }
++
++    private static func savedLogin(in host: HostServices) -> Stored? {
++        host.loadSecret(key: storageKey).flatMap { try? JSONDecoder().decode(Stored.self, from: Data($0.utf8)) }
+     }
+ 
+     func deactivate() {
+         saveAgainIfNeeded()
+-        let server = state.withLockUnchecked { state in
+-            state.host = nil
+-            defer { state.loginServer = nil }
+-            return state.loginServer
++        // Waits for a save in progress. Uninstalling the plugin deletes the login right after this.
++        let server = storageLock.withLock {
++            state.withLockUnchecked { state in
++                state.host = nil
++                defer { state.loginServer = nil }
++                return state.loginServer
++            }
+         }
+         if let server {
+             Task { await server.stop() }
+@@ -284,18 +311,29 @@ final class OpenAIChatGPTAccount: @unchecked Sendable {
+ 
+     /// Whether the last request ended at the plan's limit or at the one set for TypeWhisper.
+     var isUsageLimitReached: Bool {
+-        get { state.withLockUnchecked { $0.isUsageLimitReached } }
+-        set { state.withLockUnchecked { $0.isUsageLimitReached = newValue } }
++        state.withLockUnchecked { $0.isUsageLimitReached }
++    }
++
++    /// An answer that arrives after the user changed the account says nothing about the new one.
++    func setUsageLimitReached(_ isReached: Bool, for token: AccessTo
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIPlugin.swift` (modified, +9/-8)
+```diff
+@@ -1758,7 +1758,8 @@ final class OpenAIPlugin: NSObject,
+     fileprivate var _liveTranscriptionDelay: OpenAILiveTranscriptionDelay = .low
+     fileprivate var _authMode: OpenAIAuthMode = .apiKey
+     #if !APPSTORE
+-    let chatGPT = OpenAIChatGPTAccount()
++    /// Tests replace it, so that they do not share an account.
++    var chatGPT = OpenAIChatGPTAccount.shared
+     #endif
+     fileprivate var _reasoningEffort: OpenAIReasoningEffort = .medium
+     fileprivate var _llmTemperatureModeRaw: String = PluginLLMTemperatureMode.providerDefault.rawValue
+@@ -2950,10 +2951,10 @@ final class OpenAIPlugin: NSObject,
+                 throw OpenAIChatGPTReply.error(from: data, statusCode: response.statusCode)
+             }
+             let text = try OpenAIChatGPTReply.text(fromEventStream: data)
+-            chatGPT.isUsageLimitReached = false
++            chatGPT.setUsageLimitReached(false, for: token)
+             return text
+         } catch OpenAIChatGPTError.usageLimitReached {
+-            chatGPT.isUsageLimitReached = true
++            chatGPT.setUsageLimitReached(true, for: token)
+             throw OpenAIChatGPTError.usageLimitReached
+         } catch OpenAIChatGPTError.planUsageNotAllowed {
+             chatGPT.planUsageWasRefused(for: token)
+@@ -3573,8 +3574,8 @@ private struct OpenAISettingsView: View {
+                 signOutOfChatGPT()
+             }
+             .buttonStyle(.bordered)
+-            if let email = registration?.email {
+-                Text(email)
++            if let name = registration?.name {
++                Text(name)
+                     .font(.caption)
+                     .foregroundStyle(.secondary)
+                     .textSelection(.enabled)
+@@ -3595,7 +3596,7 @@ private struct OpenAISettingsView: View {
+             if !registrations.isEmpty {
+                 Menu(String(localized: "Other Account", bundle: bundle)) {
+                     ForEach(registrations.dropFirst(), id: \.clientID) { registration in
+-                        Button(registration.email ?? registration.clientID) {
++                        Button(registration.name ?? registration.clientID) {
+                             signInWithChatGPT(registration)
+                         }
+                     }
+@@ -3608,8 +3609,8 @@ private struct OpenAISettingsView: View {
+         }
+         .disabled(chatGPTActivity != nil)
+ 
+-        if let email = registrations.first?.email {
+-            Text("Last used: \(email)", bundle: bundle)
++        if let name = registrations.first?.name {
++            Text("Last used: \(name)", bundle: bundle)
+                 .font(.caption)
+                 .foregroundStyle(.secondary)
+         }
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIChatGPTLoginTests.swift` (modified, +218/-0)
+```diff
+@@ -87,6 +87,8 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
+         XCTAssertEqual(account.registrations.map(\.clientID), ["oaiapp_2", "oaiapp_1"])
+         XCTAssertEqual(account.activeRegistration?.clientID, "oaiapp_2")
+ 
++        XCTAssertEqual(account.registrations.map(\.name), ["two@example.com", "user+1@example.com"])
++
+         // The user picks the second account although the first one was chosen in TypeWhisper.
+         openAI.configure { $0.callbackClientID = .omitted }
+         do {
+@@ -303,6 +305,28 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
+         XCTAssertNil(host.userDefault(forKey: "oauthExpiresAt"))
+     }
+ 
++    func testWorkspacesOfOneAccountAreNumbered() async throws {
++        let openAI = FakeOpenAI()
++        let host = try Self.signedInHost(expiresIn: 3_600)
++        let account = OpenAIChatGPTAccount()
++        account.activate(host: host)
++
++        openAI.configure { $0.email = "user@example.com"; $0.clientID = "oaiapp_2" }
++        try await account.signIn(with: nil, openURL: openAI.browser)
++        openAI.configure { $0.clientID = "oaiapp_3" }
++        try await account.signIn(with: nil, openURL: openAI.browser)
++        XCTAssertEqual(account.registrations.map(\.name), ["user@example.com #3", "user@example.com #2", "user@example.com"])
++
++        // Signing in again changes the order, not the names.
++        for clientID in ["oaiapp_1", "oaiapp_2"] {
++            try await account.signIn(with: account.registrations.first { $0.clientID == clientID }, openURL: openAI.browser)
++        }
++        let restarted = OpenAIChatGPTAccount()
++        restarted.activate(host: host)
++        XCTAssertEqual(restarted.registrations.map(\.clientID), ["oaiapp_2", "oaiapp_1", "oaiapp_3"])
++        XCTAssertEqual(restarted.registrations.map(\.name), ["user@example.com #2", "user@example.com", "user@example.com #3"])
++    }
++
+     // MARK: Tokens
+ 
+     func testRequestsAtTheSameTimeShareOneRenewal() async throws {
+@@ -378,6 +402,187 @@ final class OpenAIChatGPTLoginTests: XCTestCase {
+         XCTAssertEqual(account.status, .signedOut)
+     }
+ 
++    func testARenewalIsSavedAfterThePluginWasTurnedOff() async throws {
++        let openAI = FakeOpenAI()
++        openAI.configure { $0.tokenDelay = .milliseconds(200) }
++        let host = try Self.signedInHost(expiresIn: -10)
++        let account = OpenAIChatGPTAccount()
++        account.activate(host: host)
++        let request = Task { try await account.accessToken() }
++        while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
++
++        account.deactivate()
++        _ = try await request.value
++        XCTAssertEqual(try Self.stored(in: host).credentials?.refreshToken, "refresh-1")
++
++        // A renewal that starts now could not be saved.
++        do {
++            _ = try await account.accessToken(replacing: .init(value: "access-1", clientID: "oaiapp_1"))
++            XCTFail("Expected no renewal while the plugin is turned off")
++        } catch OpenAIChatGPTError.notSignedIn {}
++        XCTAssertEqual(openAI.tokenRequests.count, 1)
++    }
++
++    func testTurningThePluginOffAndOnDuringARenewalKeepsTheNewestLogin() async throws {
++        XCTAssertTrue(OpenAIPlugin().chatGPT === OpenAIPlugin().chatGPT, "Every instance has to know about the renewal")
++
++        for signsOut in [false, true] {
++            let openAI = FakeOpenAI()
++            openAI.configure { $0.tokenDelay = .milliseconds(200) }
++            let host = try Self.signedInHost(expiresIn: -10)
++            let account = OpenAIChatGPTAccount()
++            account.activate(host: host)
++            let request = Task { try await account.accessToken() }
++            while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
++
++            account.deactivate()
++            account.activate(host: host)
++            if signsOut {
++                _ = try await account.signOut()
++            } else {
++                let token = try await account.accessToken()
++                XCTAssertEqual(token.value, "access-1")
++            }
++            _ = try await request.value
++            XCTAssertEqual(openAI.tokenRequests.count, 1)
++            XCTAssertEqual(try Self.stored(in: host).credentials?.refreshToken, signsOut ? nil : "refresh-1")
++        }
++    }
++
++    func testARenewalThatWasNotSavedIsKnownWhenThePluginIsTurnedOnAgain() async throws {
++        let openAI = FakeOpenAI()
++        openAI.configure { $0.tokenDelay = .milliseconds(200) }
++        let host = try Self.signedInHost(expiresIn: -10)
++        let account = OpenAIChatGPTAccount()
++        account.activate(host: host)
++        let request = Task { try await account.accessToken() }
++        while openAI.tokenRequests.isEmpty { try await Task.sleep(for: .milliseconds(5)) }
++
++        account.deactivate()
++        host.storeSecretError = CocoaError(.fileWriteUnknown)
++        _ = try await request.value
++        XCTAssertEqual(try Self.stored(in: h
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIPluginTests.swift` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ enum OpenAITestDates {
+ func makeOpenAIPlugin(at date: Date = OpenAITestDates.beforeLegacyShutdown) -> OpenAIPlugin {
+     let plugin = OpenAIPlugin()
+     plugin.currentDate = { date }
++    plugin.chatGPT = OpenAIChatGPTAccount()
+     return plugin
+ }
+ 
+```
+
+**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDKTesting/PluginTestSupport.swift` (modified, +3/-0)
+```diff
+@@ -67,6 +67,8 @@ public final class PluginTestHostServices: HostServices, HostModelLifecyclePolic
+     public var modelDownloadRefusal: String?
+     /// Set to simulate a Keychain that takes no changes.
+     public var storeSecretError: Error?
++    /// Runs before a change reaches the Keychain, to simulate one that takes its time.
++    public var willStoreSecret: (@Sendable () -> Void)?
+ 
+     public init(
+         defaults: [String: Any] = [:],
+@@ -115,6 +117,7 @@ public final class PluginTestHostServices: HostServices, HostModelLifecyclePolic
+     }
+ 
+     public func storeSecret(key: String, value: String) throws {
++        willStoreSecret?()
+         if let storeSecretError { throw storeSecretError }
+         lock.withLock {
+             state.secrets[key] = value
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2231** (closed): Feature/balanced rim plugin (@llenn-collab)
-- **PR #2227** (2026-12-18): (feature) Show live subtitles in your language for what other apps play (@SeoFood)
-- **PR #2226** (2026-12-16): (chore) Bump the bundler-minor-patch group with 24 updates (@dependabot[bot])
-- **PR #2225** (2026-12-16): (chore) Bump the actions-minor-patch group with 3 updates (@dependabot[bot])
-- **PR #2224** (2026-12-16): (bug) Require TypeWhisper 1.8.2 for Apple Speech 1.0.18 (@SeoFood)
-- **PR #2223** (2026-12-17): (bug) Date Recorder recordings by when they started, not when their file was written (@SeoFood)
+- **PR #2283** (2026-12-22): (bug) Keep the ChatGPT login when the plugin is turned off during a renewal (@SeoFood)
+- **PR #2281** (2026-12-22): (feature) Add a Get API Key button to the settings of cloud plugins (@SeoFood)
+- **PR #2280** (2026-12-22): (bug) Stop Gemini's Smart mode from repeating text after a spoken correction (@SeoFood)
+- **PR #2279** (2026-12-22): (feature) Connect ChatGPT with OpenAI's sign-in for open-source apps (@SeoFood)
+- **PR #2278** (2026-12-22): (bug) Keep the ChatGPT login waiting for OpenAI's redirect only (@SeoFood)
+- **PR #2277** (2026-12-22): (bug) Check plugin identifiers and quote the app path when installing the command line tool (@SeoFood)
 
 ---
 
@@ -2912,57 +3135,71 @@ times beside the new text
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Let a Recorder stop wait for a start that is still running
+## X. (bug) Transcribe the whole recording when Gemini Live ends on provisional text
 
 **RULE**:
-When implementing operations in `TypeWhisper/Services/AudioRecorderService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31cbbcf0`: (bug) Let a Recorder stop wait for a start that is still running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `212a155c`: (bug) Transcribe the whole recording when Gemini Live ends on provisional text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/AudioRecorderService.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisperPluginSDK/Plugins/GeminiPlugin/GeminiPlugin.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Lets a start and a stop change the fields below one at a time.
-    private let lifecycleLock = RecorderLifecycleLock()
-    /// How many starts or stops wait for the one that is running. Tests use it to
-    /// see a stop queue up behind a start.
-    var lifecycleWaiterCount: Int { lifecycleLock.waiterCount }
-        // A stop that arrives while the capture starts waits for the start, so
-        // both never write the recording's fields from two threads at once.
-        await lifecycleLock.lock()
-        defer { lifecycleLock.unlock() }
-
-        // Waits for a start that is still running. Released once the recording's
-        // fields are reset, so the speech classification below does not hold up
-        // the next recording.
-        await lifecycleLock.lock()
-
-        lifecycleLock.unlock()
-// MARK: - Recorder Lifecycle Lock
-
-/// A first-in, first-out lock for async code. Unlike a plain lock it can be
-/// held across an `await`, such as a capture that is still starting.
-private final class RecorderLifecycleLock: Sendable {
-    private struct State {
-        var isLocked = false
-        var waiters: [CheckedContinuation<Void, Never>] = []
-    }
-
-    private let state = OS
+///
+/// Gemini closes a session with code 1008, without a `goAway`, when the client
+/// sends nothing after setup. Its documentation names 120 seconds, but both
+/// transcription Live models closed idle sessions after 60 seconds, and
+/// WebSocket pings did not delay that. So the ready connection is closed after
+/// `standbyLifetime` instead of kept alive, and the next dictation connects anew.
+    private let standbyLifetime: Duration
+        standbyLifetime: Duration = .seconds(45),
+        self.standbyLifetime = standbyLifetime
+        let standbyLifetime = standbyLifetime
+            await session.prepareStandby(lifetime: standbyLifetime)
+    private var standbyDeadline: ContinuousClock.Instant?
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    func ping() async throws
+    func ping() async throws {
+        try await GeminiWebSocketPing.send { socket.sendPing(pongReceiveHandler: $0) }
+    }
+enum GeminiWebSocketPing {
+    /// URLSession can call the pong handler more than once, for example with an
+    /// error once the socket is cancelled. Resuming a checked continuation twice
+    /// traps the whole app, so only the first call counts.
+    static func send(_ sendPing: (@escaping @Sendable (Error?) -> Void) -> Void) async throws {
+        let completed = OSAllocatedUnfairLock(initialState: false)
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            sendPing { error in
+                let isFirstCall = completed.withLock { completed in
+                    defer { completed = true }
+                    return !completed
+                }
+                guard isFirstCall else { return }
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume()
+                }
+            }
+        }
+    }
+}
+
+    private let idleTimeout: Duration
+    private let pingInterval: Dur
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31cbbcf0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `212a155c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

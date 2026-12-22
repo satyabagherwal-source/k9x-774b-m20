@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T21:12:35.281Z",
+  "last_updated": "2026-12-22T21:25:22.612Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39812,
+  "total_items": 39819,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229142,8 +229142,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "385835b6",
-      "content_hash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
+      "source_version": "3dc82c45",
+      "content_hash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -229321,6 +229321,11 @@
           "number": 15394,
           "title": "Update module github.com/envoyproxy/protoc-gen-validate to v1.3.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15510,
+          "title": "detection and verification of new GitHub App tokens (ghs_)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229328,7 +229333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:48:32.259Z",
+      "verified_at": "2026-12-22T21:25:13.449Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229370,10 +229375,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "385835b6",
-      "content_hash": "d9de2eca93e1fffe1900fb1afee70ebb608cee60071344b0361958c13dc3faf6",
+      "source_version": "3dc82c45",
+      "content_hash": "7741afd61bf22b2fab474305e5c981ac1940af930eda2042497d07f4d1f3f525",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T04:48:33.604Z"
+      "persisted_at": "2026-12-22T21:25:14.651Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -229382,10 +229387,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "385835b6",
-      "content_hash": "8afec3e13ac77bc8da4738c634dccecdd221796fa3e3749ada85d55863482433",
+      "source_version": "3dc82c45",
+      "content_hash": "704d922de5315f28cdca8d7d3e4ecc2bb783cf85917e4038c9664e260b71261e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:48:34.134Z"
+      "persisted_at": "2026-12-22T21:25:14.971Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -287306,8 +287311,8 @@
       "slug": "typewhisper-typewhisper-mac",
       "platform": "github",
       "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-      "source_version": "57030785",
-      "content_hash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
+      "source_version": "521a433c",
+      "content_hash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
       "dossier_path": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
       "promoted_rules": [
@@ -287360,6 +287365,11 @@
           "number": 14926,
           "title": "(bug) Let a Recorder stop wait for a start that is still running",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15508,
+          "title": "(bug) Transcribe the whole recording when Gemini Live ends on provisional text",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287367,7 +287377,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:40:11.337Z",
+      "verified_at": "2026-12-22T21:25:09.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287409,10 +287419,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "57030785",
-      "content_hash": "c8667f6766e1ae9ddc34cd117265f14b0c4e3ad9f84cb2a30d4cbe19e7ff91ea",
+      "source_version": "521a433c",
+      "content_hash": "b3b14f933385d0a31562496646ec4766ee9873e1e77fe8c92fa420f9911cd524",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:40:12.626Z"
+      "persisted_at": "2026-12-22T21:25:10.598Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac",
@@ -287421,10 +287431,10 @@
       "relative_path": "12_DECISIONS/ADR-typewhisper-typewhisper-mac-adr-subsystem-boundary-modular-decoupling-in-typewhi.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in TypeWhisper/typewhisper-mac",
       "repository": "TypeWhisper/typewhisper-mac",
-      "source_version": "57030785",
-      "content_hash": "4911d6fe294fa645320a63e89f842f0e097ef22bf6f122d95f724a268b9fb262",
+      "source_version": "521a433c",
+      "content_hash": "e266384b89576a8d8666ece87b734843329b7f987721ea342986a04ccd0211f3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:40:13.072Z"
+      "persisted_at": "2026-12-22T21:25:11.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac",
@@ -287470,9 +287480,9 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "e578f7201be3eb1352c49c4303c27e563f0b358a18e9534dd73a5e3bd732e747",
+      "content_hash": "427b39a55164e431a53f6aa39f99214ef831fb0ce0f193d396c2b4c008ef1589",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:40:20.420Z"
+      "persisted_at": "2026-12-22T21:25:19.729Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-typewhisper-typewhisper-mac-learnin",
@@ -287482,9 +287492,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb102391dc9a562985468d83f87cefb4de40b2ec7fb6590df19ba7ece3014c72",
+      "content_hash": "871374736fae77cff7a3c0a15729ccae4ceb203fdca38e2019b82b06738f4eb8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T07:40:20.834Z"
+      "persisted_at": "2026-12-22T21:25:20.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typewhisper-typewhisper-mac-le",
@@ -287494,9 +287504,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typewhisper-typewhisper-mac-learnings",
       "repository": "typewhisper-typewhisper-mac-learnings",
       "source_version": "HEAD",
-      "content_hash": "fba719f85f8648a7d5214d328914d2f17d6c4534c0af6d753cd1bfffa917fb10",
+      "content_hash": "f532c5e4ad081c2e456abe961585c67b6ecef33c6160e47750179dca56b5620b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T07:40:21.154Z"
+      "persisted_at": "2026-12-22T21:25:20.312Z"
     },
     "rule-8839": {
       "learning_id": "rule-8839",
@@ -298584,7 +298594,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
+      "content_hash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "promoted_rules": [],
@@ -298593,7 +298603,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:18:17.405Z",
+      "verified_at": "2026-12-22T21:25:01.162Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298610,9 +298620,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "repository": "moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "e631e8beb3838425b723093c1f73a2e657264ea90b59575ac2b765b8f05e1692",
+      "content_hash": "506b3c7d84572ad5a070909d1778142769aa77d039c6864dcef5ca9c7f28dfdd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:18:18.189Z"
+      "persisted_at": "2026-12-22T21:25:01.971Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -298622,9 +298632,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "451be7de48405f9cf5cc0a6e46f9de6f1639c6b640f3dea52205d6b45f0be5b0",
+      "content_hash": "87c0dc7eed5e5e35ed26da5dd73e27eec230c6ebda03195d1f9ed712d1909b1d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T23:18:34.026Z"
+      "persisted_at": "2026-12-22T21:25:18.438Z"
     },
     "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses": {
       "item_id": "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses",
@@ -307038,8 +307048,8 @@
       "slug": "dragonflyoss-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflyoss/dragonfly",
-      "source_version": "4a5cc4e5",
-      "content_hash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
+      "source_version": "c63e197e",
+      "content_hash": "c0b760c490f8adc518129e8583f9205cf9ca015acd786df15cba1e1936cd2be3",
       "dossier_path": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "promoted_rules": [
@@ -307087,6 +307097,11 @@
           "number": 14232,
           "title": "apply redis TLS config in manager cache and job queue",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15509,
+          "title": "bump d7y.io/api/v2 from 2.3.17 to 2.3.18",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -307094,7 +307109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:33:55.279Z",
+      "verified_at": "2026-12-22T21:25:11.513Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307136,10 +307151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "4a5cc4e5",
-      "content_hash": "e133a4a573a54c13fd7fbddc498bd4fd25b996e0c1252585853f9c0b34cd569f",
+      "source_version": "c63e197e",
+      "content_hash": "6538f8245f6a7e78f41203df187d9dc64e4d9113749e6e3c26e2c3ecf9bacec8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T21:33:56.358Z"
+      "persisted_at": "2026-12-22T21:25:12.789Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly",
@@ -307243,9 +307258,9 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "82dd335d4856201a0eabe0f3d07f865f23b065e07dd33ecadb3e50c327283ea0",
+      "content_hash": "e51e9552345177223dc8ff73cc80489b4a104f7c0c18b11e645316ccc24b9467",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T21:34:08.058Z"
+      "persisted_at": "2026-12-22T21:25:22.294Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin",
@@ -307255,9 +307270,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss-dragonfly-learnings",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "960af682770c67311797bb35a821c37ced0d7f03f5c4b0a90b2ae644c44d48eb",
+      "content_hash": "75a02135ca5d4f566631d0e474d5d33f8fb7eaf4cabdea184f1f3c781e2f3122",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:34:08.337Z"
+      "persisted_at": "2026-12-22T21:25:22.612Z"
     },
     "learn-huggingface-supersoniclabs-julia-1": {
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
@@ -559782,6 +559797,96 @@
       "content_hash": "09d312482d70b220e731e6ebba664447e9512596de35c34e93635e538b37efba",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T21:12:34.419Z"
+    },
+    "rule-15508": {
+      "learning_id": "rule-15508",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15508,
+      "title": "(bug) Transcribe the whole recording when Gemini Live ends on provisional text",
+      "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "source_version": "521a433c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:25:09.358Z"
+    },
+    "candidate_directive-bug-transcribe-the-whole-recording-when-gemini-live-ends-on-provisional-text": {
+      "item_id": "candidate_directive-bug-transcribe-the-whole-recording-when-gemini-live-ends-on-provisional-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4C0-bug-transcribe-the-whole-recording-when-gemini-live-ends-on-provisional-text.md",
+      "title": "(bug) Transcribe the whole recording when Gemini Live ends on provisional text",
+      "repository": "typewhisper-typewhisper-mac-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8499756073660dabd14e0c3f9395a09d623a7681f4070d417dbec2773334790",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T21:25:19.345Z"
+    },
+    "rule-15509": {
+      "learning_id": "rule-15509",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15509,
+      "title": "bump d7y.io/api/v2 from 2.3.17 to 2.3.18",
+      "source_url": "https://github.com/dragonflyoss/dragonfly",
+      "source_version": "c63e197e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:25:11.513Z"
+    },
+    "candidate_directive-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18": {
+      "item_id": "candidate_directive-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PYZI-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18.md",
+      "title": "bump d7y.io/api/v2 from 2.3.17 to 2.3.18",
+      "repository": "dragonflyoss/dragonfly",
+      "source_version": "c63e197e",
+      "content_hash": "f710bc31f487f0e01dd193ea5c1ec4cd381e7772bdb94fa8fbc1ea526c87d594",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T21:25:12.415Z"
+    },
+    "rule-15510": {
+      "learning_id": "rule-15510",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15510,
+      "title": "detection and verification of new GitHub App tokens (ghs_)",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "3dc82c45",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T21:25:13.449Z"
+    },
+    "candidate_directive-detection-and-verification-of-new-github-app-tokens-ghs_": {
+      "item_id": "candidate_directive-detection-and-verification-of-new-github-app-tokens-ghs_",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0FS-detection-and-verification-of-new-github-app-tokens-ghs_.md",
+      "title": "detection and verification of new GitHub App tokens (ghs_)",
+      "repository": "trufflesecurity/trufflehog",
+      "source_version": "3dc82c45",
+      "content_hash": "c7e917b6d64f863a25841be5f18b1006fd9d56b9433713b0d6e720a35149bade",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-22T21:25:14.297Z"
+    },
+    "candidate_directive-deps-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18": {
+      "item_id": "candidate_directive-deps-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q6BW-deps-bump-d7y-io-api-v2-from-2-3-17-to-2-3-18.md",
+      "title": "deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18",
+      "repository": "dragonflyoss-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94aea43e4b43c9463f577e7f7365098c5827bb0c198e7db769d91dc46aec3735",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T21:25:21.933Z"
     }
   },
   "ai-builder-brain": {

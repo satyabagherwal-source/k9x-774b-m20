@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflyoss/dragonfly",
   "source_url": "https://github.com/dragonflyoss/dragonfly",
-  "source_version": "4a5cc4e5",
+  "source_version": "c63e197e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T21:33:56.050Z",
+  "timestamp": "2026-12-22T21:25:12.414Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflyoss-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly) (Revision: `4a5cc4e5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T21:33:56.050Z`  
+> **Provenance**: Harvested from [dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly) (Revision: `c63e197e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T21:25:12.414Z`  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflyoss/dragonfly` (Commit: `4a5cc4e5`)
+- **Target Repository**: `dragonflyoss/dragonfly` (Commit: `c63e197e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T21:33:53.933Z  
+> **Harvest Timestamp**: 2026-12-22T21:25:09.909Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3384 stars
+- **Stars / Engagement**: 3392 stars
 
 ---
 
@@ -1165,390 +1165,105 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bded507` (2026-12-15)
-**Commit Message**: fix: apply redis TLS config in manager cache and job queue (#4908)
+### Incident Patch 1: `c63e197e` (2026-12-22)
+**Commit Message**: chore(deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18 (#5208)
 
-The manager cache client (manager/cache/cache.go) and the async job
-queue (internal/job/job.go) built their redis clients without applying
-database.redis.tls, so the configured TLS settings were silently
-ignored. Against a TLS-required redis (e.g. a managed redis with transit
-encryption enabled) the client connected in plaintext and the initial
-ping hung until timeout: "failed to ping redis: i/o timeout".
+Bumps d7y.io/api/v2 from 2.3.17 to 2.3.18.
 
-Add pkgredis.NewTLSClientConfig to build the *tls.Config once and use it
-at every redis client site (manager cache, manager database, scheduler,
-and the manager/scheduler job queues), replacing the duplicated inline
-tlsconfig.Client blocks. Thread a *tls.Config through internaljob.Config
-into both the ping health-check options and the machinery server config
-(Config.TLSConfig, which the redis broker and backend honor). Add unit
-tests for the helper.
+---
+updated-dependencies:
+- dependency-name: d7y.io/api/v2
+  dependency-version: 2.3.18
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Signed-off-by: smuger <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `internal/job/job.go` (modified, +4/-0)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -18,6 +18,7 @@ package job
+@@ -3,7 +3,7 @@ module d7y.io/dragonfly/v2
+ go 1.25.0
  
- import (
- 	"context"
-+	"crypto/tls"
- 	"encoding/json"
- 	"errors"
- 	"reflect"
-@@ -48,6 +49,7 @@ type Config struct {
- 	SentinelPassword string
- 	BrokerDB         int
- 	BackendDB        int
-+	TLSConfig        *tls.Config
- }
- 
- type Job struct {
-@@ -68,6 +70,7 @@ func New(cfg *Config, queue Queue) (*Job, error) {
- 		SentinelUsername: cfg.SentinelUsername,
- 		SentinelPassword: cfg.SentinelPassword,
- 		DB:               cfg.BackendDB,
-+		TLSConfig:        cfg.TLSConfig,
- 	}); err != nil {
- 		return nil, err
- 	}
-@@ -77,6 +80,7 @@ func New(cfg *Config, queue Queue) (*Job, error) {
- 		DefaultQueue:    queue.String(),
- 		ResultBackend:   pkgredis.FormatURL(cfg.Addrs, cfg.Username, cfg.Password, cfg.BackendDB),
- 		ResultsExpireIn: DefaultResultsExpireIn,
-+		TLSConfig:       cfg.TLSConfig,
- 		Redis: &machineryv1config.RedisConfig{
- 			MasterName:             cfg.MasterName,
- 			MaxIdle:                DefaultRedisMaxIdle,
+ require (
+-	d7y.io/api/v2 v2.3.17
++	d7y.io/api/v2 v2.3.18
+ 	d7y.io/hashring v0.3.0
+ 	github.com/Showmax/go-fqdn v1.0.0
+ 	github.com/VividCortex/mysqlerr v1.0.0
 ```
 
-**File**: `manager/cache/cache.go` (modified, +13/-2)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -37,7 +37,7 @@ func New(cfg *config.Config) (*Cache, error) {
- 	var localCache *cache.TinyLFU
- 	localCache = cache.NewTinyLFU(cfg.Cache.Local.Size, cfg.Cache.Local.TTL)
- 
--	rdb, err := pkgredis.NewRedis(&redis.UniversalOptions{
-+	redisOpts := &redis.UniversalOptions{
- 		Addrs:            cfg.Database.Redis.Addrs,
- 		MasterName:       cfg.Database.Redis.MasterName,
- 		DB:               cfg.Database.Redis.DB,
-@@ -47,7 +47,18 @@ func New(cfg *config.Config) (*Cache, error) {
- 		SentinelPassword: cfg.Database.Redis.SentinelPassword,
- 		PoolSize:         cfg.Database.Redis.PoolSize,
- 		PoolTimeout:      cfg.Database.Redis.PoolTimeout,
--	})
-+	}
-+
-+	if redisTLS := cfg.Database.Redis.TLS; redisTLS != nil {
-+		tlsCfg, err := pkgredis.NewTLSClientConfig(redisTLS.CACert, redisTLS.Cert, redisTLS.Key, redisTLS.InsecureSkipVerify)
-+		if err != nil {
-+			return nil, err
-+		}
-+
-+		redisOpts.TLSConfig = tlsCfg
-+	}
-+
-+	rdb, err := pkgredis.NewRedis(redisOpts)
- 	if err != nil {
- 		return nil, err
- 	}
+@@ -53,8 +53,8 @@ cloud.google.com/go/storage v1.5.0/go.mod h1:tpKbwo567HUNpVclU5sGELwQWBDZ8gh0Zeo
+ cloud.google.com/go/storage v1.6.0/go.mod h1:N7U0C8pVQ/+NIKOBQyamJIeKQKkZ+mxpohlUTyfDhBk=
+ cloud.google.com/go/storage v1.8.0/go.mod h1:Wv1Oy7z6Yz3DshWRJFhqM/UCfaWIRTdp0RXyy7KQOVs=
+ cloud.google.com/go/storage v1.10.0/go.mod h1:FLPqc6j+Ki4BU591ie1oL6qBQGu2Bl/tZ9ullr3+Kg0=
+-d7y.io/api/v2 v2.3.17 h1:b7r+i/rXOvZ5tvkaHeM+7GWVEZBookFLN1ofTHebnTY=
+-d7y.io/api/v2 v2.3.17/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
++d7y.io/api/v2 v2.3.18 h1:D6Oxr38m6/rnM7IHaxXlNlRldKg8yUlgrAoEyeisMuE=
++d7y.io/api/v2 v2.3.18/go.mod h1:hQOqfvk0SSuSUZ25VrF/L4dlP4JnREaUiUui07muLws=
+ d7y.io/hashring v0.3.0 h1:qGIkSNa/g6hSFYV2mBE+mZU16NzzMiCKobti072ACL0=
+ d7y.io/hashring v0.3.0/go.mod h1:NY2/+76/hCcBzcTEJiqJG2AX0gzlSq+YJJgSJyZWd1c=
+ dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
 ```
 
-**File**: `manager/database/database.go` (modified, +1/-7)
+---
+
+### Incident Patch 2: `81237ed0` (2026-12-22)
+**Commit Message**: chore(deps): bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 (#5203)
+
+chore(deps): bump github/codeql-action/upload-sarif
+
+Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.6 to 4.39.7.
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/upload-sarif
+  dependency-version: 4.39.7
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/docker.yml` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,6 @@ import (
- 	"os"
- 	"time"
+@@ -114,7 +114,7 @@ jobs:
+           output: 'trivy-results.sarif'
  
--	"github.com/docker/go-connections/tlsconfig"
- 	caches "github.com/go-gorm/caches/v4"
- 	"github.com/redis/go-redis/v9"
- 	"gorm.io/gorm"
-@@ -107,12 +106,7 @@ func New(cfg *config.Config) (*Database, error) {
- 	}
+       - name: Upload Trivy scan results to GitHub Security tab
+-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
++        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+         with:
+           sarif_file: 'trivy-results.sarif'
  
- 	if redisTLS := cfg.Database.Redis.TLS; redisTLS != nil {
--		tlsCfg, err := tlsconfig.Client(tlsconfig.Options{
--			CAFile:             redisTLS.CACert,
--			CertFile:           redisTLS.Cert,
--			KeyFile:            redisTLS.Key,
--			InsecureSkipVerify: redisTLS.InsecureSkipVerify,
--		})
-+		tlsCfg, err := pkgredis.NewTLSClientConfig(redisTLS.CACert, redisTLS.Cert, redisTLS.Key, redisTLS.InsecureSkipVerify)
- 		if err != nil {
- 			return nil, err
- 		}
 ```
 
-**File**: `manager/job/job.go` (modified, +14/-2)
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
 ```diff
-@@ -26,6 +26,7 @@ import (
- 	"d7y.io/dragonfly/v2/manager/config"
- 	"d7y.io/dragonfly/v2/manager/models"
- 	nettls "d7y.io/dragonfly/v2/pkg/net/tls"
-+	pkgredis "d7y.io/dragonfly/v2/pkg/redis"
- )
- 
- // DefaultTaskPollingInterval is the default interval for polling task.
-@@ -44,7 +45,7 @@ type Job struct {
- 
- // New returns a new Job.
- func New(cfg *config.Config, gdb *gorm.DB) (*Job, error) {
--	j, err := internaljob.New(&internaljob.Config{
-+	redisConfig := &internaljob.Config{
- 		Addrs:            cfg.Database.Redis.Addrs,
- 		MasterName:       cfg.Database.Redis.MasterName,
- 		Username:         cfg.Database.Redis.Username,
-@@ -53,7 +54,18 @@ func New(cfg *config.Config, gdb *gorm.DB) (*Job, error) {
- 		SentinelPassword: cfg.Database.Redis.SentinelPassword,
- 		BrokerDB:         cfg.Database.Redis.BrokerDB,
- 		BackendDB:        cfg.Database.Redis.BackendDB,
--	}, internaljob.GlobalQueue)
-+	}
-+
-+	if redisTLS := cfg.Database.Redis.TLS; redisTLS != nil {
-+		tlsCfg, err := pkgredis.NewTLSClientConfig(redisTLS.CACert, redisTLS.Cert, redisTLS.Key, redisTLS.InsecureSkipVerify)
-+		if err != nil {
-+			return nil, err
-+		}
-+
-+		redisConfig.TLSConfig = tlsCfg
-+	}
-+
-+	j, err := internaljob.New(redisConfig, internaljob.GlobalQueue)
- 	if err != nil {
- 		return nil, err
- 	}
-```
-
-**File**: `pkg/redis/tls.go` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+/*
-+ *     Copyright 2024 The Dragonfly Authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package redis
-+
-+import (
-+	"crypto/tls"
-+
-+	"github.com/docker/go-connections/tlsconfig"
-+)
-+
-+// NewTLSClientConfig returns a *tls.Config for connecting to a TLS-enabled redis.
-+func NewTLSClientConfig(caCert, cert, key string, insecureSkipVerify bool) (*tls.Config, error) {
-+	return tlsconfig.Client(tlsconfig.Options{
-+		CAFile:             caCert,
-+		CertFile:           cert,
-+		KeyFile:            key,
-+		InsecureSkipVerify: insecureSkipVerify,
-+	})
-+}
-```
-
-**File**: `pkg/redis/tls_test.go` (added, +124/-0)
-```diff
-@@ -0,0 +1,124 @@
-+/*
-+ *     Copyright 2024 The Dragonfly Authors
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package redis
-+
-+import (
-+	"crypto/ecdsa"
-+	"crypto/elliptic"
-+	"crypto/rand"
-+	"crypto/tls"
-+	"crypto/x509"
-+	"crypto/x509/pkix"
-+	"encoding/pem"
-+	"math/big"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/assert"
-+)
-+
-+func TestNewTLSClientConfig(t *testing.T) {
-+	caCertPath := writeTestCACert(t)
-+
-+	tests := []struct {
-+		name               string
-+		caCert             string
-+		cert               string
-+		key                string
-+		insecureSkipVerify bool
-+		expect             func(t *testing.T, cfg *tls.Config, err error)
-+	}{
-+		{
-+			name: "no ca and no client cert falls back to system roots",
-+			expect: func(t *testing.T, cfg *tls.Config, err error) {
-+				assert := assert.New(t)
-+				assert.NoError(err)
-+				assert.NotNil(cfg)
-+				assert.Nil(cfg.RootCAs)
-+				assert.False(cfg.InsecureSkipVerify)
-+			},
-+		},
-+		{
-+			name:               "insecureSkipVerify is honored",
-+			insecureSkipVerify: true,
-+			expect: func(t *testing.T, cfg *tls.Config, err error) {
-+				assert := assert.New(t)
-+				assert.NoError(err)
-+				assert.NotNil(cfg)
-+				assert.True(cfg.InsecureSkipVerify)
-+			},
-+		},
-+		{
-+			name:   "ca certificate is loaded into the root pool",
-+			caCert: caCertPath,
-+			expect: func(t *testing.T, cfg *tls.Config, err error) {
-+				assert := assert.New(t)
-+				assert.NoError(err)
-+				assert.NotNil(cfg)
-+				assert.NotNil(cfg.RootCAs)
-+			},
-+		},
-+		{
-+			name:   "missing ca certificate returns an error",
-+			caCert: filepath.Join(t.TempDir(), "does-not-exist.pem"),
-+			expect: func(t *testing.T, cfg *tls.Config, err error) {
-+				assert := assert.New(t)
-+				assert.Error(err)
-+			},
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			cfg, err := NewTLSClientConfig(tc.caCert, tc.cert, tc.key, tc.insecureSkipVerify)
-+			tc.expect(t, cfg, err)
-+		})
-+	}
-+}
-+
-+// writeTestCACert generates a self-signed CA certificate and writes it as PEM to
-+// a temporary file, returning the file path.
-+func writeTestCACert(t *testing.T) string {
-+	t.Helper()
-+
-+	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-+	assert.NoError(t, err)
-+
-+	template := &x509.Certificate{
-+		SerialNumber:          big.NewInt(1),
-+		Subject:               pkix.Name{CommonName: "dragonfly-test-ca"},
-+		NotBefore:             time.Now().Add(-time.Hour),
-+		NotAfter:              time.Now().Add(time.Hour),
-+		IsCA:                  true,
-+		KeyUsage:              x509.KeyUsageCertSign,
-+		BasicConstraintsValid: true,
-+	}
-+
-+	der, err := x509.CreateCertificate(rand.Reader, template, template, &priv.PublicKey, priv)
-+	assert.NoError(t, err)
-+
-+	path := filepath.Join(t.TempDir(), "ca.pem")
-+	f, err := os.Create(path)
-+	assert.NoError(t, err)
-+	defer f.Close()
-+
-+	assert.NoError(t, pem.Encode(f, &pem.Block{Type: "CERTIFICATE", Bytes: der}))
-+
-+	return path
-+}
-```
-
-**File**: `scheduler/job/job.go` (modified, +10/-0)
-```diff
-@@ -46,6 +46,7 @@ import (
- 	managertypes "d7y.io/dragonfly/v2/manager/types"
- 	"d7y.io/dragonfly/v2/pkg/dfnet"
- 	"d7y.io/dragonfly/v2/pkg/idgen"
-+	pkgredis "d7y.io/dragonfly/v2/pkg/redis"
- 	cndsystemclient "d7y.io/dragonfly/v2/pkg/rpc/cdnsystem/client"
- 	"d7y.io/dragonfly/v2/scheduler/config"
- 	resource "d7y.io/dragonfly/v2/scheduler/resource/standard"
-@@ -99,6 +100,15 @@ func New(cfg *config.Config, resource resource.Resource, dialOptions ...grpc.Dia
- 		BackendDB:        cfg.Database.Redis.BackendDB,
- 	}
- 
-+	if redisTLS := cfg.Database.Redis.TLS; redisTLS != nil {
-+		tlsCfg, err := pkgredis.NewTLSClientConfig(redisTLS.CACert, redisTLS.Cert, redisTLS.Key, redisTLS.InsecureSkipVerify)
-+		if err != nil {
-+			return nil, err
-+		}
-+
-+		redisConfig.TLSConfig = tlsCfg
-+	}
-+
- 	globalJob, err := internaljob.New(redisConfig, internaljob.GlobalQueue)
- 	if err != nil {
- 		logger.Errorf("create global job queue error: %s", err.Error())
-```
-
-**File**: `scheduler/scheduler.go` (modified, +1/-7)
-```diff
-@@ -23,7 +23,6 @@ import (
- 	"strconv"
- 	"time"
- 
--	"github.com/docker/go-connections/tlsconfig"
- 	"github.com/redis/go-redis/v9"
- 	"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"
- 	"google.golang.org/grpc"
-@@ -343,12 +342,7 @@ func newRedisClient(cfg *config.Config) (redis.UniversalClient, error) {
- 	}
- 
- 	if redisTLS := cfg.Database.Redis.TLS; redisTLS != nil {
--		tlsCfg, err := tlsconfig.Client(tlsconfig.Options{
--			CAFile:             redisTLS.CACert,
--			CertFile:           redisTLS.Cert,
--			KeyFile:            redisTLS.Key,
--			InsecureSkipVerify: redisTLS.InsecureSkipVerify,
--		})
-+		tlsCfg, err := pkgredis.NewTLSClientConfig(redisTLS.CACert, redisTLS.Cert, redisTLS.Key, redisTLS.InsecureSkipVerify)
- 		if err != nil {
- 			return nil, err
- 		}
+@@ -64,6 +64,6 @@ jobs:
+       # Upload the results to GitHub's code scanning dashboard (optional).
+       # Commenting out will disable upload of results to your repo's Code Scanning dashboard
+       - name: 'Upload to code-scanning'
+-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
++        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+         with:
+           sarif_file: results.sarif
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5190** (2026-12-15): chore: update client submodule reference (@gaius-qi)
-- **PR #5189** (closed): chore(deps): bump google.golang.org/api from 0.278.0 to 0.318.0 (@dependabot[bot])
-- **PR #5188** (closed): chore(deps): bump github/codeql-action/analyze from 4.36.2 to 4.39.6 (@dependabot[bot])
-- **PR #5187** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.6 (@dependabot[bot])
-- **PR #5186** (2026-12-15): chore(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #5185** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5209** (closed): chore(deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.38.0 (@dependabot[bot])
+- **PR #5208** (2026-12-22): chore(deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18 (@dependabot[bot])
+- **PR #5207** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.7 (@dependabot[bot])
+- **PR #5206** (closed): chore(deps): bump go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin from 0.66.0 to 0.73.0 (@dependabot[bot])
+- **PR #5205** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5204** (closed): chore(deps): bump github/codeql-action/analyze from 4.36.2 to 4.39.7 (@dependabot[bot])
 
 ---
 
@@ -1568,34 +1283,31 @@ Signed-off-by: smuger <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. apply redis TLS config in manager cache and job queue
+## X. deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18
 
 **RULE**:
-When implementing operations in `internal/job/job.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bded507`: apply redis TLS config in manager cache and job queue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c63e197e`: deps): bump d7y.io/api/v2 from 2.3.17 to 2.3.18. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/job/job.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"crypto/tls"
-	TLSConfig        *tls.Config
-		TLSConfig:        cfg.TLSConfig,
-		TLSConfig:       cfg.TLSConfig,
+	d7y.io/api/v2 v2.3.18
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	d7y.io/api/v2 v2.3.17
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bded507` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c63e197e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

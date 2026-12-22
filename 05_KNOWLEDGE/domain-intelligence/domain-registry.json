@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T21:12:34.881Z",
+  "last_updated": "2026-12-22T21:25:22.294Z",
   "total_records": 4645,
   "domains": {
     "A": {
@@ -15359,8 +15359,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "d9de2eca93e1fffe1900fb1afee70ebb608cee60071344b0361958c13dc3faf6",
-      "created_at": "2026-12-22T04:48:33.604Z"
+      "content_hash": "7741afd61bf22b2fab474305e5c981ac1940af930eda2042497d07f4d1f3f525",
+      "created_at": "2026-12-22T21:25:14.651Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -27893,8 +27893,8 @@
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "repository": "TypeWhisper/typewhisper-mac",
-      "content_hash": "c8667f6766e1ae9ddc34cd117265f14b0c4e3ad9f84cb2a30d4cbe19e7ff91ea",
-      "created_at": "2026-12-19T07:40:12.626Z"
+      "content_hash": "b3b14f933385d0a31562496646ec4766ee9873e1e77fe8c92fa420f9911cd524",
+      "created_at": "2026-12-22T21:25:10.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant",
@@ -27911,8 +27911,8 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-learnings-architecture-intelligence-typewhisper-type.md",
       "repository": "typewhisper-typewhisper-mac-learnings",
-      "content_hash": "e578f7201be3eb1352c49c4303c27e563f0b358a18e9534dd73a5e3bd732e747",
-      "created_at": "2026-12-19T07:40:20.420Z"
+      "content_hash": "427b39a55164e431a53f6aa39f99214ef831fb0ce0f193d396c2b4c008ef1589",
+      "created_at": "2026-12-22T21:25:19.729Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants",
@@ -30364,8 +30364,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "e631e8beb3838425b723093c1f73a2e657264ea90b59575ac2b765b8f05e1692",
-      "created_at": "2026-12-16T23:18:18.189Z"
+      "content_hash": "506b3c7d84572ad5a070909d1778142769aa77d039c6864dcef5ca9c7f28dfdd",
+      "created_at": "2026-12-22T21:25:01.971Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -30373,8 +30373,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "451be7de48405f9cf5cc0a6e46f9de6f1639c6b640f3dea52205d6b45f0be5b0",
-      "created_at": "2026-12-16T23:18:34.026Z"
+      "content_hash": "87c0dc7eed5e5e35ed26da5dd73e27eec230c6ebda03195d1f9ed712d1909b1d",
+      "created_at": "2026-12-22T21:25:18.438Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",
@@ -32165,8 +32165,8 @@
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "repository": "dragonflyoss/dragonfly",
-      "content_hash": "e133a4a573a54c13fd7fbddc498bd4fd25b996e0c1252585853f9c0b34cd569f",
-      "created_at": "2026-12-15T21:33:56.358Z"
+      "content_hash": "6538f8245f6a7e78f41203df187d9dc64e4d9113749e6e3c26e2c3ecf9bacec8",
+      "created_at": "2026-12-22T21:25:12.789Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant",
@@ -32174,8 +32174,8 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-learnings-content-information-intelligence-dragonflyoss-d.md",
       "repository": "dragonflyoss-dragonfly-learnings",
-      "content_hash": "82dd335d4856201a0eabe0f3d07f865f23b065e07dd33ecadb3e50c327283ea0",
-      "created_at": "2026-12-15T21:34:08.058Z"
+      "content_hash": "e51e9552345177223dc8ff73cc80489b4a104f7c0c18b11e645316ccc24b9467",
+      "created_at": "2026-12-22T21:25:22.294Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants",

@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "4a5cc4e5",
+    "sourceVersion": "c63e197e",
     "license": "Apache-2.0",
-    "contentHash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
-    "lastHarvestedAt": "2026-12-15T21:33:55.692Z",
+    "contentHash": "c0b760c490f8adc518129e8583f9205cf9ca015acd786df15cba1e1936cd2be3",
+    "lastHarvestedAt": "2026-12-22T21:25:11.999Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "385835b6",
+    "sourceVersion": "3dc82c45",
     "license": "AGPL-3.0",
-    "contentHash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
-    "lastHarvestedAt": "2026-12-22T04:48:32.727Z",
+    "contentHash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
+    "lastHarvestedAt": "2026-12-22T21:25:13.911Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "57030785",
+    "sourceVersion": "521a433c",
     "license": "GPL-3.0",
-    "contentHash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
-    "lastHarvestedAt": "2026-12-19T07:40:11.771Z",
+    "contentHash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
+    "lastHarvestedAt": "2026-12-22T21:25:09.763Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {
@@ -11895,8 +11895,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "sourceVersion": "hf-moonshotai-kimi-k3.1-pro",
     "license": "Open-Source",
-    "contentHash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
-    "lastHarvestedAt": "2026-12-16T23:18:17.844Z",
+    "contentHash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
+    "lastHarvestedAt": "2026-12-22T21:25:01.574Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {

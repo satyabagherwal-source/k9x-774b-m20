@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
   "source_version": "hf-moonshotai-kimi-k3.1-pro",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:18:18.188Z",
+  "timestamp": "2026-12-22T21:25:01.971Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-moonshotai-kimi-k3-1-pro",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) (Revision: `hf-moonsho`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:18:18.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T21:25:01.971Z`  
 > **Learning ID**: `learn-huggingface-moonshotai-kimi-k3-1-pro`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:18:16.813Z  
+> **Harvest Timestamp**: 2026-12-22T21:25:00.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 171146 downloads | 2308 likes
+- **Stars / Engagement**: 191884 downloads | 2538 likes
 
 ---
 

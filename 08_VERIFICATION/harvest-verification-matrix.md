@@ -21108,3 +21108,7 @@
 | `CYCLE-20261222-9F6K` | `2026-12-22T21:12:20.252Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15505` | Yes (`7c0e118b...`) |
 | `CYCLE-20261222-9GWV` | `2026-12-22T21:12:22.495Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15506` | Yes (`faa03312...`) |
 | `CYCLE-20261222-9IRH` | `2026-12-22T21:12:24.893Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15507` | Yes (`261b8a18...`) |
+| `CYCLE-20261222-PQM7` | `2026-12-22T21:25:01.567Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`d85c870e...`) |
+| `CYCLE-20261222-PWXO` | `2026-12-22T21:25:09.756Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15508` | Yes (`72c5cdd7...`) |
+| `CYCLE-20261222-PYNS` | `2026-12-22T21:25:11.992Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15509` | Yes (`c0b760c4...`) |
+| `CYCLE-20261222-Q04W` | `2026-12-22T21:25:13.904Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15510` | Yes (`f81ecbde...`) |

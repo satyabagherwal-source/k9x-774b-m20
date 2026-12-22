@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T21:12:24.912Z",
+  "last_updated": "2026-12-22T21:25:13.921Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5391,14 +5391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflyoss-dragonfly",
-      "content_hash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
-      "verified_at": "2026-12-15T21:33:55.701Z",
+      "content_hash": "c0b760c490f8adc518129e8583f9205cf9ca015acd786df15cba1e1936cd2be3",
+      "verified_at": "2026-12-22T21:25:12.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:33:55.701Z"
+      "last_updated": "2026-12-22T21:25:12.011Z"
     },
     "sigstore/cosign": {
       "repository": "sigstore/cosign",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "a39b3d33a895f05e96d7918a971e70b4d0539616c8a621a270cd9b73ec8992a6",
-      "verified_at": "2026-12-22T04:48:32.738Z",
+      "content_hash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
+      "verified_at": "2026-12-22T21:25:13.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:48:32.738Z"
+      "last_updated": "2026-12-22T21:25:13.920Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "4471e06f3164a005052cd32c93b5df5542bcf16473032eda223bd44b90467aae",
-      "verified_at": "2026-12-19T07:40:11.781Z",
+      "content_hash": "72c5cdd76976419e46645d16cbb857418bc79f6d15c879341ce4db2bd35f3c7d",
+      "verified_at": "2026-12-22T21:25:09.773Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:40:11.781Z"
+      "last_updated": "2026-12-22T21:25:09.773Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",
@@ -17901,14 +17901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonshotai-kimi-k3-1-pro",
-      "content_hash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
-      "verified_at": "2026-12-16T23:18:17.854Z",
+      "content_hash": "d85c870ecc2737f62c997da89e420dbb11101c8b4358707e9a85870c0a04c1fe",
+      "verified_at": "2026-12-22T21:25:01.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:18:17.854Z"
+      "last_updated": "2026-12-22T21:25:01.584Z"
     },
     "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF": {
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",

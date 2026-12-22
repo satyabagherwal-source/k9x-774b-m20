@@ -21141,3 +21141,7 @@ Every entry in this ledger must capture:
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `7b7ca9fa` | Multi-dimensional audit evidence | 2026-12-22T21:12:20.260Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `109286dc` | Multi-dimensional audit evidence | 2026-12-22T21:12:22.501Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `0e60c324` | Multi-dimensional audit evidence | 2026-12-22T21:12:24.899Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-22T21:25:01.574Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `521a433c` | Multi-dimensional audit evidence | 2026-12-22T21:25:09.763Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `c63e197e` | Multi-dimensional audit evidence | 2026-12-22T21:25:11.999Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `3dc82c45` | Multi-dimensional audit evidence | 2026-12-22T21:25:13.911Z |
