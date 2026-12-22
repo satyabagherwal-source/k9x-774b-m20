@@ -20965,3 +20965,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-58831ad2` | `project://projectdiscovery-nuclei` | `8850e878` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md` | 2026-12-22T04:34:58.587Z |
 | `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-22T04:48:21.096Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `385835b6` | Multi-dimensional audit evidence | 2026-12-22T04:48:32.727Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-22T04:59:32.886Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `3ed4bc65` | Multi-dimensional audit evidence | 2026-12-22T04:59:35.517Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `ab50890b` | Multi-dimensional audit evidence | 2026-12-22T04:59:44.325Z |

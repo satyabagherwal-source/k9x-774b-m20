@@ -4,22 +4,22 @@
 {
   "source_repository": "yvgude/lean-ctx",
   "source_url": "https://github.com/yvgude/lean-ctx",
-  "source_version": "a774921b",
+  "source_version": "3ed4bc65",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T13:27:09.304Z",
+  "timestamp": "2026-12-22T04:59:36.064Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yvgude-lean-ctx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `a774921b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T13:27:09.304Z`  
+> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `3ed4bc65`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:59:36.064Z`  
 > **Learning ID**: `learn-github-yvgude-lean-ctx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yvgude/lean-ctx` (Commit: `a774921b`)
+- **Target Repository**: `yvgude/lean-ctx` (Commit: `3ed4bc65`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T13:27:07.347Z  
+> **Harvest Timestamp**: 2026-12-22T04:59:34.587Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3994 stars
+- **Stars / Engagement**: 3995 stars
 
 ---
 
@@ -2457,80 +2457,78 @@ pub(crate) fn build(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a774921b` (2026-12-19)
-**Commit Message**: Merge pull request #2346 from yvgude/release/3.12.25
+### Incident Patch 1: `3ed4bc65` (2026-12-21)
+**Commit Message**: Merge pull request #2349 from yvgude/release/3.12.26
 
-chore(release): 3.12.25
+chore(release): 3.12.26
 
-**File**: `CHANGELOG.md` (modified, +16/-0)
+**File**: `CHANGELOG.md` (modified, +29/-0)
 ```diff
-@@ -6,6 +6,22 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+@@ -6,6 +6,35 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
  
  ## [Unreleased]
  
-+## [3.12.25] — 2026-12-19
++## [3.12.26] — 2026-12-21
 +
-+### Added
++### Fixed
 +
-+- **Semantic search can boost a markdown page's frontmatter `title` and
-+  `description`.** `[search] title_boost_bm25` (env
-+  `LEAN_CTX_SEARCH_TITLE_BOOST_BM25`) adds `weight × BM25 score of the query
-+  terms in title + description` to the best chunk of each matching page;
-+  `[search] title_boost_dense` (env `LEAN_CTX_SEARCH_TITLE_BOOST_DENSE`) lifts
-+  that chunk to `weight × cosine(query, title + description)` when this is
-+  higher. `title_boost_dense` defaults to `1.0` (measured on a 166-query
-+  knowledge-page set: three more rank-1 answers, none lost in any category);
-+  `title_boost_bm25` defaults to `0`, because every BM25 weight tried moved
-+  cross-language questions off rank 1. The BM25 index format changes (chunker
-+  version 7), so existing indexes rebuild once.
++- **`ctx_search` names the large files it skipped also when the search index
++  is warm (#2347, reported by @tr3lane).** With a warm trigram index the file
++  list came from the index, whose walk dropped files over 512 KB before they
++  were seen, so a search that could only have matched in such a file answered
++  "0 matches" without the "large files skipped" note the cold walk gives. The
++  index now remembers oversized files (stat only, never read) and hands those
++  the `include` filter admits to the same read loop, which skips and names
++  them like the walk path; the narrowed scope counts them. An oversized file
++  enters the index signature by path only, so adding or removing one, or one
++  shrinking below the cap, invalidates the index, while a large log that keeps
++  growing does not force a rebuild on every write.
++- **pi-lean-ctx gives a resumed Pi session back its lean-ctx tools (#2348,
++  reported by @raphaelbahat).** Pi restores a resumed session's tools from
++  the loadout recorded in its transcript. A transcript that had lost every
++  lean-ctx tool (for example across a Pi upgrade) resumed without any `ctx_*`
++  tool and, with `routeShell`, without a shell; `/reload` did not help. When
++  a session with a recorded loadout starts and none of the extension's own
++  tools (local and bridged) is active, they are re-activated before the
++  builtin suppression decides, and the number Pi actually re-activated is
++  reported in Pi's UI. Fresh sessions, such as subagents with their own
++  allowlist (#2327), and loadouts that keep some lean-ctx tools are unchanged.
++  Turning off every lean-ctx tool in Pi's tool selector now lasts until the
++  next resume or `/reload`; use `disableTools` (or
++  `LEAN_CTX_PI_DISABLE_TOOLS`) to drop tools for good.
 +
- ## [3.12.24] — 2026-12-18
+ ## [3.12.25] — 2026-12-19
  
  ### Added
 ```
 
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +122/-101)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +73/-73)
 ```diff
 @@ -338,11 +338,11 @@
     "size": 1033
    },
    {
--   "blob": "3dc4b899358c8c6201e62345e56524727c0855c0",
-+   "blob": "0e3f5b67a46682a1225dbe420f2c81216db0b3b5",
+-   "blob": "0e3f5b67a46682a1225dbe420f2c81216db0b3b5",
++   "blob": "1e946cfc046e0c29aef8d76466c8e9a6032de276",
     "mode": "100644",
     "path": "CHANGELOG.md",
--   "sha256": "22908c567d39756124490040d830c6bbebe98b2b033a2b77eef0a11ad731f881",
--   "size": 1405953
-+   "sha256": "d2b54e5b10fd002d6a1b19cdbbe38b386156b6bd9ce8e93b6410bd89e768a15f",
-+   "size": 1406776
+-   "sha256": "d2b54e5b10fd002d6a1b19cdbbe38b386156b6bd9ce8e93b6410bd89e768a15f",
+-   "size": 1406776
++   "sha256": "0ddff7f314443e947260a162e8c5277b3de7253864700515ee87e14846c49cc8",
++   "size": 1408576
    },
    {
     "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
-@@ -443,11 +443,11 @@
-    "size": 525
-   },
-   {
--   "blob": "a94049af4ca19e5d44af4f90dace287818018c73",
-+   "blob": "287e71a424315d7bd6401dfb1eb18695e3175656",
-    "mode": "100644",
-    "path": "PUBLISH_MANIFEST.toml",
--   "sha256": "41368541d4e3806f9934e0afb376c0ceb8c8e376627686ddadf2aa28cf812fc3",
--   "size": 367208
-+   "sha256": "a36b30600c401ecff456204f4a6eb3a3ed5310a4218d80521d8b25dcd72a8745",
-+   "size": 367502
-   },
-   {
-    "blob": "58725d8dad38291c288002337bb31a63380568a7",
 @@ -457,10 +457,10 @@
     "size": 38653
    },
    {
--   "blob": "e8c85b1e411ff8ee10b7967d5cec8994d8f7f073",
-+   "blob": "262582bf8d0c31b5a341f5f414e2c9d745415ed3",
+-   "blob": "262582bf8d0c31b5a341f5f414e2c9d745415ed3",
++   "blob": "70238a0c740088feca79e0e80f68ec207266101e",
     "mode": "100644",
     "path": "SBOM.cdx.json",
--   "sha256": "d7f1b4aa8c92d44d237d0476c3d0d0628732a3fb0eedf8cec825f38fde3938bd",
-+   "sha256": "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0",
+-   "sha256": "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0",
++   "sha256": "056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17",
     "size": 691635
    },
    {
@@ -2538,12 +2536,12 @@ chore(release): 3.12.25
     "size": 32430
    },
    {
--   "blob": "a4bca486b7f45cd171c70fe0fb954629b8c3c144",
-+   "blob": "b854db2bac0e9d631aa4345b1e11f1936a3bb175",
+-   "blob": "b854db2bac0e9d631aa4345b1e11f1936a3bb175",
++   "blob": "a081898d79c06bd9bea5b114ee1813a91ce0e408",
     "mode": "100644",
     "path": "THIRD_PARTY_NOTICES",
--   "sha256": "d4bb2f380f342735ee6c296c227e1b68245d5f2551501e43505f7cb82f51e19d",
-+   "sha256": "b40f269ee5e7117bb2ded6321704b46df5674b3b3335e995ae0e2924dab559df",
+-   "sha256": "b40f269ee5e7117bb2ded6321704b46df5674b3b3335e995ae0e2924dab559df",
++   "sha256": "4a9e5fdcfe3d6085d0bfb6c97fa08f8558cb1bd162180c754bfdb7aae33a6de3",
     "size": 333772
    },
    {
@@ -2551,64 +2549,34 @@ chore(release): 3.12.25
     "size": 533613
    },
    {
--   "blob": "8bb41b3d5bdf3feaab6b17483225059feafd4601",
-+   "blob": "fc0c33f61802261c65af02ac6ac0861f0946f7be",
+-   "blob": "fc0c33f61802261c65af02ac6ac0861f0946f7be",
++   "blob": "9f057298800f3a846499f2ff7d373e295fc38cda",
     "mode": "100644",
     "path": "aur/lean-ctx/.SRCINFO",
--   "sha256": "7e466dade6f04eca24f5d7d7ba83a3950e569a78c240ca724c08d81f569e2b1a",
-+   "sha256": "bd659b2304364a4a6cd8d0396cffd691d67233b541f52d6717e7372874741227",
+-   "sha256": "bd659b2304364a4a6cd8d0396cffd691d67233b541f52d6717e7372874741227",
++   "sha256": "fe1f5f1bfefc29ba91ea10d6669d649e29e7e0cbda6c2496f246fbb448dae33b",
     "size": 597
    },
    {
--   "blob": "9c2d0743262cf814bd27f895dc2ad9dece1ea0e8",
-+   "blob": "11dfdf38e24e02440b5b4b11b8294fc509b6fd87",
+-   "blob": "11dfdf38e24e02440b5b4b11b8294fc509b6fd87",
++   "blob": "5ba5a1c99b412ba8dd2b9d325cf0caa40cf6f8ca",
     "mode": "100644",
     "path": "aur/lean-ctx/PKGBUILD",
--   "sha256": "c0abd2becc9102e1ab504f66f35d351644fbef6860793e8e2dd489b876cfc724",
-+   "sha256": "3b92e47af2a912c561eb74588704854cd18417d76d4cb3ed420a1c19eb871dfd",
+-   "sha256": "3b92e47af2a912c561eb74588704854cd18417d76d4cb3ed420a1c19eb871dfd",
++   "sha256": "1e1c7496403af1c001c86bb69c2c9e6833f7baa8af53f8aa030366243da139bd",
     "size": 2097
    },
    {
-@@ -534,11 +534,11 @@
-    "size": 6789
-   },
-   {
--   "blob": "5744d94987ad0547c337afe47a75642bcea8132b",
-+   "blob": "785bc8e14ade46516fd1166f1be9f31288eb838c",
-    "mode": "100644",
-    "path": "ci/gitlab-ci.yml",
--   "sha256": "94ad48a85c64b86ab84018152ca314b8382916d78975ae24878421da942904e5",
--   "size": 125927
-+   "sha256": "29932983445c94ab5199850583421e7726779e93c11b20b40fad4893f84b1f63",
-+   "size": 126493
-   },
-   {
-    "blob": "c6ef4056419c0f6b1cdb5ebada145fafc5d64dcf",
-@@ -3306,11 +3306,11 @@
-    "size": 8683
-   },
-   {
--   "blob": "609c533d0c65e20ca7dc3f7fe053fafe4b44a1d3",
-+   "blob": "139abb16a9f0cfed020eec555d4d7bf6a682a9b3",
-    "mode": "100644",
-    "path": "docs/reference/generated/config-keys.md",
--   "sha256": "cee9c161c4f1d08aafbfbe594b0cada328a242ce129fcc5a05ca1a6cd65e7cfb",
--   "size": 80745
-+   "sha256": "4a8f2fb21c380ee470cf3c6244ced9679677192aef818060e2bb03fcdb2cb115",
-+   "size": 81519
-   },
-   {
-    "blob": "e13f846428672699c0599c3951fce4ad25fbe648",
 @@ -3369,10 +3369,10 @@
     "size": 2414
    },
    {
--   "blob": "42ac1ed311586209d1583d08223bcb56fc3129dd",
-+   "blob": "b6bb4e738ac728d85ebb51e71485c03cff0bf4b6",
+-   "blob": "b6bb4e738ac728d85ebb51e71485c03cff0bf4b6",
++   "blob": "2c7c81143b519f9389678b4dd411a83c81188d27",
     "mode": "100644",
     "path": "docs/reference/sdk-surface.md",
--   "sha256": "8e824faa483e02d2a7296654c4082732927f9a6cab9b915d9de45cbc708cd3c3",
-+   "sha256": "789b7a058a84c158c6e710e1562146815c7911b4d20ed64651a70ca47a496199",
+-   "sha256": "789b7a058a84c158c6e710e1562146815c7911b4d20ed64651a70ca47a496199",
++   "sha256": "11db54670e107a6e1e366ead1df4ac88dde074154d64504003496aba3e058907",
     "size": 3724
    },
    {
@@ -2616,21 +2584,21 @@ chore(release): 3.12.25
     "size": 193663
    },
    {
--   "blob": "db44b05ed71156a0766d4a3727fafee0a5b0aa7e",
-+   "blob": "99d2174b9454fadd78a142aff07d36e16b159a69",
+-   "blob": "99d2174b9454fadd78a142aff07d36e16b159a69",
++   "blob": "a6d60b5e487973730c9e7b83d222a8395e88ad69",
     "mode": "100644",
     "path": "legal/third-party-assets.toml",
--   "sha256": "67d9869b8f856d235401c785dd5d388cab60b00466da3dc36a583c9436ab8240",
-+   "sha256": "61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf",
+-   "sha256": "61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf",
++   "sha256": "7394c30c08c39b8381d0b49427b19eb2e1622f8e5286b47002b05aec2a0a94dd",
     "size": 5871
    },
    {
--   "blob": "d6be0b6419967fc3ba39fec2bf9a0f6b10532dbf",
-+   "blob": "5cd1327aa1bb0cf43659bfcb1e77a474f012d735",
+-   "blob": "5cd1327aa1bb0cf43659bfcb1e77a474f012d735",
++   "blob": "134779e88626d921ebf2154e6d59f6707c4a3f43",
     "mode": "100644",
     "path": "legal/third-party-notices-approval.toml",
--   "sha256": "bad63425cb33cc263e5194cddc0a96796db11917d28b9e731c194e37de3b9001",
-+   "sha256": "ec2db06cb824defb87574204c85b1c2f46b2f8778cb40e00cb0998805fcb55a8",
+-   "sha256": "ec2db06cb824defb87574204c85b1c2f46b2f8778cb40e00cb0998805fcb55a8",
++   "sha256": "cb73fe536881a07a8c66372981ca3cc5d1549156129d80f2dec3d1eb7c94f1ad",
     "size": 560
    },
    {
@@ -2638,25 +2606,53 @@ chore(release): 3.12.25
     "size": 606
    },
    {
--   "blob": "9761c779ab94ec20da2671744bc70d27575f8ee8",
-+   "blob": "b1ef32229d33d6c04311af99010c34c22b6f6523",
+-   "blob": "b1ef32229d33d6c04311af99010c34c22b6f6523",
++   "blob": "a61f179f98744b9bbba55f5cb02113954b5f79e1",
     "mode": "100644",
-    "path": "packages/l
-```
-
-**File**: `PUBLISH_MANIFEST.toml` (modified, +4/-0)
-```diff
-@@ -899,6 +899,10 @@ new_paths = [
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/rankings.rs",
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/rankings_tests.rs",
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/perf_tests.rs",
-+  # Semantic search title/description boost for markdown pages (own work, Apache-2.0).
-+  "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/title_boost.rs",
-+  "rust/src/core/bm25_index/page_fields.rs",
-+  "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/title_boost_tests.rs",
-   # 3.12.24 LOC split: #2343 input binding and #2344 redirect tests in their own files (own work, Apache-2.0).
-   "rust/src/core/embeddings/input_binding.rs",
-   "rust/src/shell_hook/redirect_tests.rs",
+    "path": "packages/lean-ctx-bin/package.json",
+-   "sha256": "a1e9fcc1e64265f105a86ccefd3789302e6f84a7d0810d80ae760fcea73c044c",
++   "sha256": "2b995c70322782856c4efd3cf3a06c7dfd6ff082c9de5115102832f159276017",
+    "size": 977
+   },
+   {
+@@ -4503,11 +4503,11 @@
+    "size": 1747
+   },
+   {
+-   "blob": "53c2e13e332bee920ec7ccccc7ee0644c5be6fac",
++   "blob": "bd48704515e769e3e47af01b4ec383047af4ab32",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/config.ts",
+-   "sha256": "74d97af8574b12e8fb029b6dd2dfd69dc18f43aa190993049d0a855d7dde95e0",
+-   "size": 17707
++   "sha256": "ff323c74b9cab091652a255c486e68cf6a1ef3560b95dec899dfd4db12b4639f",
++   "size": 19359
+   },
+   {
+    "blob": "470b6812b336d7f3e609548feef2ce02dca7722a",
+@@ -4538,11 +4538,11 @@
+    "size": 8363
+   },
+   {
+-   "blob": "49e0a8c3a47788b9799e50889fa21335a541618f",
++   "blob": "42f8fe3dfd1eb275d0b423216f77e4d2b17d5449",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/index.ts",
+-   "sha256": "6180c2bf5dbc01af32da0b437096bb46cfa7eaaac7c32597d1d164400a78001b",
+-   "size": 53218
++   "sha256": "97888100d44e850f95dc77e016e0105c87330f226894adc385d69cc985595806",
++   "size": 54960
+   },
+   {
+    "blob": "23be1ae57a55b49a81086214facb0920535051b6",
+@@ -4559,10 +4559,10 @@
+    "size": 25633
+   },
+   {
+-   "blob": "3944f0fd73caed71019b5a2d4d7dd2a213c103c1",
++   "blob": "5c48aff0ebb2dc675451de085a574a5e936d1cfb",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/mcp-cache.ts"
 ```
 
 **File**: `SBOM.cdx.json` (modified, +8/-8)
@@ -2665,8 +2661,8 @@ chore(release): 3.12.25
          "registry+https://github.com/rust-lang/crates.io-index#zip@9.0.5",
          "registry+https://github.com/rust-lang/crates.io-index#zstd@0.14.3"
        ],
--      "ref": "path+file://./rust#lean-ctx-engine@3.12.24"
-+      "ref": "path+file://./rust#lean-ctx-engine@3.12.25"
+-      "ref": "path+file://./rust#lean-ctx-engine@3.12.25"
++      "ref": "path+file://./rust#lean-ctx-engine@3.12.26"
      },
      {
        "dependsOn": [
@@ -2674,18 +2670,18 @@ chore(release): 3.12.25
    ],
    "metadata": {
      "component": {
--      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.24",
-+      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25",
+-      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25",
++      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.26",
        "components": [
          {
--          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.24 bin-target-0",
-+          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25 bin-target-0",
+-          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25 bin-target-0",
++          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.26 bin-target-0",
            "name": "lean_ctx",
--          "purl": "pkg:cargo/lean-ctx-engine@3.12.24?download_url=file://.#src/lib.rs",
-+          "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.#src/lib.rs",
+-          "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.#src/lib.rs",
++          "purl": "pkg:cargo/lean-ctx-engine@3.12.26?download_url=file://.#src/lib.rs",
            "type": "library",
--          "version": "3.12.24"
-+          "version": "3.12.25"
+-          "version": "3.12.25"
++          "version": "3.12.26"
          }
        ],
        "description": "LeanCTX | OSS library: the open-source runtime for the Context Gateway for AI agents behind the lean-ctx CLI, MCP server and proxy integrations.",
@@ -2693,12 +2689,12 @@ chore(release): 3.12.25
          }
        ],
        "name": "lean-ctx-engine",
--      "purl": "pkg:cargo/lean-ctx-engine@3.12.24?download_url=file://.",
-+      "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.",
+-      "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.",
++      "purl": "pkg:cargo/lean-ctx-engine@3.12.26?download_url=file://.",
        "scope": "required",
        "type": "library",
--      "version": "3.12.24"
-+      "version": "3.12.25"
+-      "version": "3.12.25"
++      "version": "3.12.26"
      },
      "properties": [
        {
@@ -2706,8 +2702,8 @@ chore(release): 3.12.25
        },
        {
          "name": "leanctx:cargo-lock-sha256",
--        "value": "809be318fa169f70b7d222ba92e60f442667b4922fefb2d09396525744160315"
-+        "value": "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
+-        "value": "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
++        "value": "981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee"
        }
      ],
      "tools": [
@@ -2719,21 +2715,21 @@ chore(release): 3.12.25
  Schema: leanctx.third-party-notices/v1
  Status: GENERATED AND APPROVED
  Content-Digest-Scope: SHA-256 of this file with the Content-Digest value zeroed
--Content-Digest: sha256:97de87f6f57aab678b91e2ac4da64fa0113d251305a5c7acd135e2d395c29523
-+Content-Digest: sha256:16da0b55edf841b50cb3357885c18098897e6968cd10579a5496b1051a42c282
+-Content-Digest: sha256:16da0b55edf841b50cb3357885c18098897e6968cd10579a5496b1051a42c282
++Content-Digest: sha256:cca88c0148a1eaa3b8213d9b5c919494a3c7fa58b405d0bc97d8c30e70688536
  Source inventory: rust/Cargo.lock + cargo metadata --locked --offline --all-features + SBOM.cdx.json + legal/third-party-assets.toml + packages/pi-lean-ctx/package-lock.json
  Generation command: cargo metadata --locked --offline --all-features --manifest-path rust/Cargo.toml --format-version 1
  Approval contract: legal/third-party-notices-approval.toml binds approved_content_sha256 to this file's exact SHA-256
--Cargo.lock SHA-256: 809be318fa169f70b7d222ba92e60f442667b4922fefb2d09396525744160315
-+Cargo.lock SHA-256: 1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f
+-Cargo.lock SHA-256: 1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f
++Cargo.lock SHA-256: 981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee
  Cargo metadata inventory SHA-256: 261992e61db006b3b4665f4dcf76ebc3d7dc7b38e16b85422b9dfdcb9b9ab18d
--SBOM.cdx.json SHA-256: d7f1b4aa8c92d44d237d0476c3d0d0628732a3fb0eedf8cec825f38fde3938bd
-+SBOM.cdx.json SHA-256: 2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0
+-SBOM.cdx.json SHA-256: 2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0
++SBOM.cdx.json SHA-256: 056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17
  SBOM components: 561
--Asset manifest SHA-256: 67d9869b8f856d235401c785dd5d388cab60b00466da3dc36a583c9436ab8240
--npm package-lock.json SHA-256: 2a0b7f87e2285993a050304ace2e80c799162e9f40a77c0797d818ef78e21556
-+Asset manifest SHA-256: 61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf
-+npm package-lock.json SHA-256: fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7
+-Asset manifest SHA-256: 61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf
+-npm package-lock.json SHA-256: fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7
++Asset manifest SHA-256: 7394c30c08c39b8381d0b49427b19eb2e1622f8e5286b47002b05aec2a0a94dd
++npm package-lock.json SHA-256: 598615e47e23c8e9678812ca07bc965e4dad5893b3979472ba2ee79856259a39
  Bundled MCP SDK: @modelcontextprotocol/sdk 1.32.1 (sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==)
  Cargo graph packages: 628
  Third-party Cargo packages: 601
@@ -2744,8 +2740,8 @@ chore(release): 3.12.25
 @@ -1,6 +1,6 @@
  pkgbase = lean-ctx
  	pkgdesc = LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths.
--	pkgver = 3.12.23
-+	pkgver = 3.12.24
+-	pkgver = 3.12.24
++	pkgver = 3.12.25
  	pkgrel = 1
  	url = https://leanctx.com
  	arch = x86_64
@@ -2753,10 +2749,10 @@ chore(release): 3.12.25
  	makedepends = gcc
  	depends = gcc-libs
  	depends = onnxruntime
--	source = lean-ctx-3.12.23.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.23/lean-ctx-3.12.23-source.tar.gz
--	sha256sums = dac292ec511bc33bbe46455de3b1366076d11af9f13785bd5154678e65dcd498
-+	source = lean-ctx-3.12.24.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz
-+	sha256sums = 11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a
+-	source = lean-ctx-3.12.24.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz
+-	sha256sums = 11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a
++	source = lean-ctx-3.12.25.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.25/lean-ctx-3.12.25-source.tar.gz
++	sha256sums = da3c2af3331775256901b2141698a8666bdc50fff237ac16c9f857044b7a5107
  
  pkgname = lean-ctx
 ```
@@ -2766,8 +2762,8 @@ chore(release): 3.12.25
 @@ -1,6 +1,6 @@
  # Maintainer: Yves Gugger <yves@pounce.ch>
  pkgname=lean-ctx
--pkgver=3.12.23
-+pkgver=3.12.24
+-pkgver=3.12.24
++pkgver=3.12.25
  pkgrel=1
  pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
  arch=('x86_64' 'aarch64')
@@ -2775,110 +2771,121 @@ chore(release): 3.12.25
  # resolver finds it — no manual install, no runtime download.
  depends=('gcc-libs' 'onnxruntime')
  source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
--sha256sums=('dac292ec511bc33bbe46455de3b1366076d11af9f13785bd5154678e65dcd498')
-+sha256sums=('11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a')
+-sha256sums=('11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a')
++sha256sums=('da3c2af3331775256901b2141698a8666bdc50fff237ac16c9f857044b7a5107')
  
  prepare() {
    cd "$pkgname-$pkgver/rust"
 ```
 
-**File**: `ci/gitlab-ci.yml` (modified, +8/-0)
+**File**: `docs/reference/sdk-surface.md` (modified, +1/-1)
 ```diff
-@@ -261,6 +261,14 @@ lint:
-     # (`new_paths`); blocking, Python only, under a second. The full export
-     # audit stays in v4-provenance (main, schedules).
-     - python3 -I scripts/derivations.py write-publish-manifest --check
-+    # Engine <-> SDK coupling, including the SHA-256 of every evidence report
-+    # and wire file the SDK compatibility matrix pins; blocking, Python only,
-+    # under a second. Before this ran here, only GitHub CI and preflight ran
-+    # it, and none of them hashed the reports: the Atlas -> Hive -> Cloud
-+    # rename sweeps rewrote the 3.12.0 report in place unnoticed.
-+    - python3 -I scripts/check-sdk-engine-coupling.py
-+    - python3 -m unittest tests/delivery/test_sdk_engine_coupling.py
-+    - (cd sdk && python3 -m unittest tests.test_agent_tools_evidence)
-     # Agent rules turned into checks (p5 !747; diff against
-     # $CI_MERGE_REQUEST_DIFF_BASE_SHA, a few seconds). Guarded until !747 lands.
-     - if test -f scripts/check-agent-rules.sh; then bash scripts/check-agent-rules.sh; fi
+@@ -36,7 +36,7 @@ checkout does not make it Apache-licensed or change existing agreements.
+ 
+ The latest published SDK is 1.3.0 (PyPI `thinkery-leanctx-sdk`, Engine 3.12.2
+ companion wheels). The source in `sdk/` is the unreleased 1.4.0 candidate,
+-paired with Engine 3.12.25. Use the tagged compatibility contract of the artifact
++paired with Engine 3.12.26. Use the tagged compatibility contract of the artifact
+ you install; aligning `main` with an Engine version does not, by itself, publish
+ updated packages to any registry.
+ 
+```
+
+**File**: `legal/third-party-assets.toml` (modified, +3/-3)
+```diff
+@@ -4,11 +4,11 @@ authority = "THIRD_PARTY_NOTICES"
+ 
+ [inputs]
+ cargo_lock = "rust/Cargo.lock"
+-cargo_lock_sha256 = "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
++cargo_lock_sha256 = "981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee"
+ sbom = "SBOM.cdx.json"
+-sbom_sha256 = "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0"
++sbom_sha256 = "056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17"
+ npm_lock = "packages/pi-lean-ctx/package-lock.json"
+-npm_lock_sha256 = "fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7"
++npm_lock_sha256 = "598615e47e23c8e9678812ca07bc965e4dad5893b3979472ba2ee79856259a39"
+ 
+ [license_texts]
+ mit = """
 ```
 
 ---
 
-### Incident Patch 2: `bcba0837` (2026-12-19)
-**Commit Message**: chore(release): 3.12.25
+### Incident Patch 2: `de3e6ce2` (2026-12-21)
+**Commit Message**: chore(release): 3.12.26
 
-Exported from private source 8f7dfaed5a685705bf53d43d5893de82aa5fc91c (release/3.12.25).
+Exported from private source 592725e5c21cfe1e8374db26082956fc200fac13 (release/3.12.26).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +16/-0)
+**File**: `CHANGELOG.md` (modified, +29/-0)
 ```diff
-@@ -6,6 +6,22 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+@@ -6,6 +6,35 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
  
  ## [Unreleased]
  
-+## [3.12.25] — 2026-12-19
++## [3.12.26] — 2026-12-21
 +
-+### Added
++### Fixed
 +
-+- **Semantic search can boost a markdown page's frontmatter `title` and
-+  `description`.** `[search] title_boost_bm25` (env
-+  `LEAN_CTX_SEARCH_TITLE_BOOST_BM25`) adds `weight × BM25 score of the query
-+  terms in title + description` to the best chunk of each matching page;
-+  `[search] title_boost_dense` (env `LEAN_CTX_SEARCH_TITLE_BOOST_DENSE`) lifts
-+  that chunk to `weight × cosine(query, title + description)` when this is
-+  higher. `title_boost_dense` defaults to `1.0` (measured on a 166-query
-+  knowledge-page set: three more rank-1 answers, none lost in any category);
-+  `title_boost_bm25` defaults to `0`, because every BM25 weight tried moved
-+  cross-language questions off rank 1. The BM25 index format changes (chunker
-+  version 7), so existing indexes rebuild once.
++- **`ctx_search` names the large files it skipped also when the search index
++  is warm (#2347, reported by @tr3lane).** With a warm trigram index the file
++  list came from the index, whose walk dropped files over 512 KB before they
++  were seen, so a search that could only have matched in such a file answered
++  "0 matches" without the "large files skipped" note the cold walk gives. The
++  index now remembers oversized files (stat only, never read) and hands those
++  the `include` filter admits to the same read loop, which skips and names
++  them like the walk path; the narrowed scope counts them. An oversized file
++  enters the index signature by path only, so adding or removing one, or one
++  shrinking below the cap, invalidates the index, while a large log that keeps
++  growing does not force a rebuild on every write.
++- **pi-lean-ctx gives a resumed Pi session back its lean-ctx tools (#2348,
++  reported by @raphaelbahat).** Pi restores a resumed session's tools from
++  the loadout recorded in its transcript. A transcript that had lost every
++  lean-ctx tool (for example across a Pi upgrade) resumed without any `ctx_*`
++  tool and, with `routeShell`, without a shell; `/reload` did not help. When
++  a session with a recorded loadout starts and none of the extension's own
++  tools (local and bridged) is active, they are re-activated before the
++  builtin suppression decides, and the number Pi actually re-activated is
++  reported in Pi's UI. Fresh sessions, such as subagents with their own
++  allowlist (#2327), and loadouts that keep some lean-ctx tools are unchanged.
++  Turning off every lean-ctx tool in Pi's tool selector now lasts until the
++  next resume or `/reload`; use `disableTools` (or
++  `LEAN_CTX_PI_DISABLE_TOOLS`) to drop tools for good.
 +
- ## [3.12.24] — 2026-12-18
+ ## [3.12.25] — 2026-12-19
  
  ### Added
 ```
 
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +122/-101)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +73/-73)
 ```diff
 @@ -338,11 +338,11 @@
     "size": 1033
    },
    {
--   "blob": "3dc4b899358c8c6201e62345e56524727c0855c0",
-+   "blob": "0e3f5b67a46682a1225dbe420f2c81216db0b3b5",
+-   "blob": "0e3f5b67a46682a1225dbe420f2c81216db0b3b5",
++   "blob": "1e946cfc046e0c29aef8d76466c8e9a6032de276",
     "mode": "100644",
     "path": "CHANGELOG.md",
--   "sha256": "22908c567d39756124490040d830c6bbebe98b2b033a2b77eef0a11ad731f881",
--   "size": 1405953
-+   "sha256": "d2b54e5b10fd002d6a1b19cdbbe38b386156b6bd9ce8e93b6410bd89e768a15f",
-+   "size": 1406776
+-   "sha256": "d2b54e5b10fd002d6a1b19cdbbe38b386156b6bd9ce8e93b6410bd89e768a15f",
+-   "size": 1406776
++   "sha256": "0ddff7f314443e947260a162e8c5277b3de7253864700515ee87e14846c49cc8",
++   "size": 1408576
    },
    {
     "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
-@@ -443,11 +443,11 @@
-    "size": 525
-   },
-   {
--   "blob": "a94049af4ca19e5d44af4f90dace287818018c73",
-+   "blob": "287e71a424315d7bd6401dfb1eb18695e3175656",
-    "mode": "100644",
-    "path": "PUBLISH_MANIFEST.toml",
--   "sha256": "41368541d4e3806f9934e0afb376c0ceb8c8e376627686ddadf2aa28cf812fc3",
--   "size": 367208
-+   "sha256": "a36b30600c401ecff456204f4a6eb3a3ed5310a4218d80521d8b25dcd72a8745",
-+   "size": 367502
-   },
-   {
-    "blob": "58725d8dad38291c288002337bb31a63380568a7",
 @@ -457,10 +457,10 @@
     "size": 38653
    },
    {
--   "blob": "e8c85b1e411ff8ee10b7967d5cec8994d8f7f073",
-+   "blob": "262582bf8d0c31b5a341f5f414e2c9d745415ed3",
+-   "blob": "262582bf8d0c31b5a341f5f414e2c9d745415ed3",
++   "blob": "70238a0c740088feca79e0e80f68ec207266101e",
     "mode": "100644",
     "path": "SBOM.cdx.json",
--   "sha256": "d7f1b4aa8c92d44d237d0476c3d0d0628732a3fb0eedf8cec825f38fde3938bd",
-+   "sha256": "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0",
+-   "sha256": "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0",
++   "sha256": "056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17",
     "size": 691635
    },
    {
@@ -2886,12 +2893,12 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
     "size": 32430
    },
    {
--   "blob": "a4bca486b7f45cd171c70fe0fb954629b8c3c144",
-+   "blob": "b854db2bac0e9d631aa4345b1e11f1936a3bb175",
+-   "blob": "b854db2bac0e9d631aa4345b1e11f1936a3bb175",
++   "blob": "a081898d79c06bd9bea5b114ee1813a91ce0e408",
     "mode": "100644",
     "path": "THIRD_PARTY_NOTICES",
--   "sha256": "d4bb2f380f342735ee6c296c227e1b68245d5f2551501e43505f7cb82f51e19d",
-+   "sha256": "b40f269ee5e7117bb2ded6321704b46df5674b3b3335e995ae0e2924dab559df",
+-   "sha256": "b40f269ee5e7117bb2ded6321704b46df5674b3b3335e995ae0e2924dab559df",
++   "sha256": "4a9e5fdcfe3d6085d0bfb6c97fa08f8558cb1bd162180c754bfdb7aae33a6de3",
     "size": 333772
    },
    {
@@ -2899,64 +2906,34 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
     "size": 533613
    },
    {
--   "blob": "8bb41b3d5bdf3feaab6b17483225059feafd4601",
-+   "blob": "fc0c33f61802261c65af02ac6ac0861f0946f7be",
+-   "blob": "fc0c33f61802261c65af02ac6ac0861f0946f7be",
++   "blob": "9f057298800f3a846499f2ff7d373e295fc38cda",
     "mode": "100644",
     "path": "aur/lean-ctx/.SRCINFO",
--   "sha256": "7e466dade6f04eca24f5d7d7ba83a3950e569a78c240ca724c08d81f569e2b1a",
-+   "sha256": "bd659b2304364a4a6cd8d0396cffd691d67233b541f52d6717e7372874741227",
+-   "sha256": "bd659b2304364a4a6cd8d0396cffd691d67233b541f52d6717e7372874741227",
++   "sha256": "fe1f5f1bfefc29ba91ea10d6669d649e29e7e0cbda6c2496f246fbb448dae33b",
     "size": 597
    },
    {
--   "blob": "9c2d0743262cf814bd27f895dc2ad9dece1ea0e8",
-+   "blob": "11dfdf38e24e02440b5b4b11b8294fc509b6fd87",
+-   "blob": "11dfdf38e24e02440b5b4b11b8294fc509b6fd87",
++   "blob": "5ba5a1c99b412ba8dd2b9d325cf0caa40cf6f8ca",
     "mode": "100644",
     "path": "aur/lean-ctx/PKGBUILD",
--   "sha256": "c0abd2becc9102e1ab504f66f35d351644fbef6860793e8e2dd489b876cfc724",
-+   "sha256": "3b92e47af2a912c561eb74588704854cd18417d76d4cb3ed420a1c19eb871dfd",
+-   "sha256": "3b92e47af2a912c561eb74588704854cd18417d76d4cb3ed420a1c19eb871dfd",
++   "sha256": "1e1c7496403af1c001c86bb69c2c9e6833f7baa8af53f8aa030366243da139bd",
     "size": 2097
    },
    {
-@@ -534,11 +534,11 @@
-    "size": 6789
-   },
-   {
--   "blob": "5744d94987ad0547c337afe47a75642bcea8132b",
-+   "blob": "785bc8e14ade46516fd1166f1be9f31288eb838c",
-    "mode": "100644",
-    "path": "ci/gitlab-ci.yml",
--   "sha256": "94ad48a85c64b86ab84018152ca314b8382916d78975ae24878421da942904e5",
--   "size": 125927
-+   "sha256": "29932983445c94ab5199850583421e7726779e93c11b20b40fad4893f84b1f63",
-+   "size": 126493
-   },
-   {
-    "blob": "c6ef4056419c0f6b1cdb5ebada145fafc5d64dcf",
-@@ -3306,11 +3306,11 @@
-    "size": 8683
-   },
-   {
--   "blob": "609c533d0c65e20ca7dc3f7fe053fafe4b44a1d3",
-+   "blob": "139abb16a9f0cfed020eec555d4d7bf6a682a9b3",
-    "mode": "100644",
-    "path": "docs/reference/generated/config-keys.md",
--   "sha256": "cee9c161c4f1d08aafbfbe594b0cada328a242ce129fcc5a05ca1a6cd65e7cfb",
--   "size": 80745
-+   "sha256": "4a8f2fb21c380ee470cf3c6244ced9679677192aef818060e2bb03fcdb2cb115",
-+   "size": 81519
-   },
-   {
-    "blob": "e13f846428672699c0599c3951fce4ad25fbe648",
 @@ -3369,10 +3369,10 @@
     "size": 2414
    },
    {
--   "blob": "42ac1ed311586209d1583d08223bcb56fc3129dd",
-+   "blob": "b6bb4e738ac728d85ebb51e71485c03cff0bf4b6",
+-   "blob": "b6bb4e738ac728d85ebb51e71485c03cff0bf4b6",
++   "blob": "2c7c81143b519f9389678b4dd411a83c81188d27",
     "mode": "100644",
     "path": "docs/reference/sdk-surface.md",
--   "sha256": "8e824faa483e02d2a7296654c4082732927f9a6cab9b915d9de45cbc708cd3c3",
-+   "sha256": "789b7a058a84c158c6e710e1562146815c7911b4d20ed64651a70ca47a496199",
+-   "sha256": "789b7a058a84c158c6e710e1562146815c7911b4d20ed64651a70ca47a496199",
++   "sha256": "11db54670e107a6e1e366ead1df4ac88dde074154d64504003496aba3e058907",
     "size": 3724
    },
    {
@@ -2964,21 +2941,21 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
     "size": 193663
    },
    {
--   "blob": "db44b05ed71156a0766d4a3727fafee0a5b0aa7e",
-+   "blob": "99d2174b9454fadd78a142aff07d36e16b159a69",
+-   "blob": "99d2174b9454fadd78a142aff07d36e16b159a69",
++   "blob": "a6d60b5e487973730c9e7b83d222a8395e88ad69",
     "mode": "100644",
     "path": "legal/third-party-assets.toml",
--   "sha256": "67d9869b8f856d235401c785dd5d388cab60b00466da3dc36a583c9436ab8240",
-+   "sha256": "61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf",
+-   "sha256": "61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf",
++   "sha256": "7394c30c08c39b8381d0b49427b19eb2e1622f8e5286b47002b05aec2a0a94dd",
     "size": 5871
    },
    {
--   "blob": "d6be0b6419967fc3ba39fec2bf9a0f6b10532dbf",
-+   "blob": "5cd1327aa1bb0cf43659bfcb1e77a474f012d735",
+-   "blob": "5cd1327aa1bb0cf43659bfcb1e77a474f012d735",
++   "blob": "134779e88626d921ebf2154e6d59f6707c4a3f43",
     "mode": "100644",
     "path": "legal/third-party-notices-approval.toml",
--   "sha256": "bad63425cb33cc263e5194cddc0a96796db11917d28b9e731c194e37de3b9001",
-+   "sha256": "ec2db06cb824defb87574204c85b1c2f46b2f8778cb40e00cb0998805fcb55a8",
+-   "sha256": "ec2db06cb824defb87574204c85b1c2f46b2f8778cb40e00cb0998805fcb55a8",
++   "sha256": "cb73fe536881a07a8c66372981ca3cc5d1549156129d80f2dec3d1eb7c94f1ad",
     "size": 560
    },
    {
@@ -2986,25 +2963,53 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
     "size": 606
    },
    {
--   "blob": "9761c779ab94ec20da2671744bc70d27575f8ee8",
-+   "blob": "b1ef32229d33d6c04311af99010c34c22b6f6523",
+-   "blob": "b1ef32229d33d6c04311af99010c34c22b6f6523",
++   "blob": "a61f179f98744b9bbba55f5cb02113954b5f79e1",
     "mode": "100644",
-    "path": "packages/l
-```
-
-**File**: `PUBLISH_MANIFEST.toml` (modified, +4/-0)
-```diff
-@@ -899,6 +899,10 @@ new_paths = [
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/rankings.rs",
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/rankings_tests.rs",
-   "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/perf_tests.rs",
-+  # Semantic search title/description boost for markdown pages (own work, Apache-2.0).
-+  "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/title_boost.rs",
-+  "rust/src/core/bm25_index/page_fields.rs",
-+  "rust/crates/lean-ctx-server/src/tools/ctx_semantic_search/title_boost_tests.rs",
-   # 3.12.24 LOC split: #2343 input binding and #2344 redirect tests in their own files (own work, Apache-2.0).
-   "rust/src/core/embeddings/input_binding.rs",
-   "rust/src/shell_hook/redirect_tests.rs",
+    "path": "packages/lean-ctx-bin/package.json",
+-   "sha256": "a1e9fcc1e64265f105a86ccefd3789302e6f84a7d0810d80ae760fcea73c044c",
++   "sha256": "2b995c70322782856c4efd3cf3a06c7dfd6ff082c9de5115102832f159276017",
+    "size": 977
+   },
+   {
+@@ -4503,11 +4503,11 @@
+    "size": 1747
+   },
+   {
+-   "blob": "53c2e13e332bee920ec7ccccc7ee0644c5be6fac",
++   "blob": "bd48704515e769e3e47af01b4ec383047af4ab32",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/config.ts",
+-   "sha256": "74d97af8574b12e8fb029b6dd2dfd69dc18f43aa190993049d0a855d7dde95e0",
+-   "size": 17707
++   "sha256": "ff323c74b9cab091652a255c486e68cf6a1ef3560b95dec899dfd4db12b4639f",
++   "size": 19359
+   },
+   {
+    "blob": "470b6812b336d7f3e609548feef2ce02dca7722a",
+@@ -4538,11 +4538,11 @@
+    "size": 8363
+   },
+   {
+-   "blob": "49e0a8c3a47788b9799e50889fa21335a541618f",
++   "blob": "42f8fe3dfd1eb275d0b423216f77e4d2b17d5449",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/index.ts",
+-   "sha256": "6180c2bf5dbc01af32da0b437096bb46cfa7eaaac7c32597d1d164400a78001b",
+-   "size": 53218
++   "sha256": "97888100d44e850f95dc77e016e0105c87330f226894adc385d69cc985595806",
++   "size": 54960
+   },
+   {
+    "blob": "23be1ae57a55b49a81086214facb0920535051b6",
+@@ -4559,10 +4559,10 @@
+    "size": 25633
+   },
+   {
+-   "blob": "3944f0fd73caed71019b5a2d4d7dd2a213c103c1",
++   "blob": "5c48aff0ebb2dc675451de085a574a5e936d1cfb",
+    "mode": "100644",
+    "path": "packages/pi-lean-ctx/extensions/mcp-cache.ts"
 ```
 
 **File**: `SBOM.cdx.json` (modified, +8/-8)
@@ -3013,8 +3018,8 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
          "registry+https://github.com/rust-lang/crates.io-index#zip@9.0.5",
          "registry+https://github.com/rust-lang/crates.io-index#zstd@0.14.3"
        ],
--      "ref": "path+file://./rust#lean-ctx-engine@3.12.24"
-+      "ref": "path+file://./rust#lean-ctx-engine@3.12.25"
+-      "ref": "path+file://./rust#lean-ctx-engine@3.12.25"
++      "ref": "path+file://./rust#lean-ctx-engine@3.12.26"
      },
      {
        "dependsOn": [
@@ -3022,18 +3027,18 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
    ],
    "metadata": {
      "component": {
--      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.24",
-+      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25",
+-      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25",
++      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.26",
        "components": [
          {
--          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.24 bin-target-0",
-+          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25 bin-target-0",
+-          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.25 bin-target-0",
++          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.26 bin-target-0",
            "name": "lean_ctx",
--          "purl": "pkg:cargo/lean-ctx-engine@3.12.24?download_url=file://.#src/lib.rs",
-+          "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.#src/lib.rs",
+-          "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.#src/lib.rs",
++          "purl": "pkg:cargo/lean-ctx-engine@3.12.26?download_url=file://.#src/lib.rs",
            "type": "library",
--          "version": "3.12.24"
-+          "version": "3.12.25"
+-          "version": "3.12.25"
++          "version": "3.12.26"
          }
        ],
        "description": "LeanCTX | OSS library: the open-source runtime for the Context Gateway for AI agents behind the lean-ctx CLI, MCP server and proxy integrations.",
@@ -3041,12 +3046,12 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
          }
        ],
        "name": "lean-ctx-engine",
--      "purl": "pkg:cargo/lean-ctx-engine@3.12.24?download_url=file://.",
-+      "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.",
+-      "purl": "pkg:cargo/lean-ctx-engine@3.12.25?download_url=file://.",
++      "purl": "pkg:cargo/lean-ctx-engine@3.12.26?download_url=file://.",
        "scope": "required",
        "type": "library",
--      "version": "3.12.24"
-+      "version": "3.12.25"
+-      "version": "3.12.25"
++      "version": "3.12.26"
      },
      "properties": [
        {
@@ -3054,8 +3059,8 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
        },
        {
          "name": "leanctx:cargo-lock-sha256",
--        "value": "809be318fa169f70b7d222ba92e60f442667b4922fefb2d09396525744160315"
-+        "value": "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
+-        "value": "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
++        "value": "981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee"
        }
      ],
      "tools": [
@@ -3067,21 +3072,21 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
  Schema: leanctx.third-party-notices/v1
  Status: GENERATED AND APPROVED
  Content-Digest-Scope: SHA-256 of this file with the Content-Digest value zeroed
--Content-Digest: sha256:97de87f6f57aab678b91e2ac4da64fa0113d251305a5c7acd135e2d395c29523
-+Content-Digest: sha256:16da0b55edf841b50cb3357885c18098897e6968cd10579a5496b1051a42c282
+-Content-Digest: sha256:16da0b55edf841b50cb3357885c18098897e6968cd10579a5496b1051a42c282
++Content-Digest: sha256:cca88c0148a1eaa3b8213d9b5c919494a3c7fa58b405d0bc97d8c30e70688536
  Source inventory: rust/Cargo.lock + cargo metadata --locked --offline --all-features + SBOM.cdx.json + legal/third-party-assets.toml + packages/pi-lean-ctx/package-lock.json
  Generation command: cargo metadata --locked --offline --all-features --manifest-path rust/Cargo.toml --format-version 1
  Approval contract: legal/third-party-notices-approval.toml binds approved_content_sha256 to this file's exact SHA-256
--Cargo.lock SHA-256: 809be318fa169f70b7d222ba92e60f442667b4922fefb2d09396525744160315
-+Cargo.lock SHA-256: 1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f
+-Cargo.lock SHA-256: 1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f
++Cargo.lock SHA-256: 981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee
  Cargo metadata inventory SHA-256: 261992e61db006b3b4665f4dcf76ebc3d7dc7b38e16b85422b9dfdcb9b9ab18d
--SBOM.cdx.json SHA-256: d7f1b4aa8c92d44d237d0476c3d0d0628732a3fb0eedf8cec825f38fde3938bd
-+SBOM.cdx.json SHA-256: 2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0
+-SBOM.cdx.json SHA-256: 2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0
++SBOM.cdx.json SHA-256: 056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17
  SBOM components: 561
--Asset manifest SHA-256: 67d9869b8f856d235401c785dd5d388cab60b00466da3dc36a583c9436ab8240
--npm package-lock.json SHA-256: 2a0b7f87e2285993a050304ace2e80c799162e9f40a77c0797d818ef78e21556
-+Asset manifest SHA-256: 61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf
-+npm package-lock.json SHA-256: fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7
+-Asset manifest SHA-256: 61995bc4691729690c628059f6ca0e1eb16c58bd9b94f6fde3cfeb1bd62bcfaf
+-npm package-lock.json SHA-256: fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7
++Asset manifest SHA-256: 7394c30c08c39b8381d0b49427b19eb2e1622f8e5286b47002b05aec2a0a94dd
++npm package-lock.json SHA-256: 598615e47e23c8e9678812ca07bc965e4dad5893b3979472ba2ee79856259a39
  Bundled MCP SDK: @modelcontextprotocol/sdk 1.32.1 (sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==)
  Cargo graph packages: 628
  Third-party Cargo packages: 601
@@ -3092,8 +3097,8 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  pkgbase = lean-ctx
  	pkgdesc = LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths.
--	pkgver = 3.12.23
-+	pkgver = 3.12.24
+-	pkgver = 3.12.24
++	pkgver = 3.12.25
  	pkgrel = 1
  	url = https://leanctx.com
  	arch = x86_64
@@ -3101,10 +3106,10 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
  	makedepends = gcc
  	depends = gcc-libs
  	depends = onnxruntime
--	source = lean-ctx-3.12.23.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.23/lean-ctx-3.12.23-source.tar.gz
--	sha256sums = dac292ec511bc33bbe46455de3b1366076d11af9f13785bd5154678e65dcd498
-+	source = lean-ctx-3.12.24.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz
-+	sha256sums = 11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a
+-	source = lean-ctx-3.12.24.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz
+-	sha256sums = 11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a
++	source = lean-ctx-3.12.25.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.25/lean-ctx-3.12.25-source.tar.gz
++	sha256sums = da3c2af3331775256901b2141698a8666bdc50fff237ac16c9f857044b7a5107
  
  pkgname = lean-ctx
 ```
@@ -3114,8 +3119,8 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  # Maintainer: Yves Gugger <yves@pounce.ch>
  pkgname=lean-ctx
--pkgver=3.12.23
-+pkgver=3.12.24
+-pkgver=3.12.24
++pkgver=3.12.25
  pkgrel=1
  pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
  arch=('x86_64' 'aarch64')
@@ -3123,39 +3128,52 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
  # resolver finds it — no manual install, no runtime download.
  depends=('gcc-libs' 'onnxruntime')
  source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
--sha256sums=('dac292ec511bc33bbe46455de3b1366076d11af9f13785bd5154678e65dcd498')
-+sha256sums=('11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a')
+-sha256sums=('11816a6b8f1f5411766f7cce2d18f4609f45329d862189696e8159d14e4e4d0a')
++sha256sums=('da3c2af3331775256901b2141698a8666bdc50fff237ac16c9f857044b7a5107')
  
  prepare() {
    cd "$pkgname-$pkgver/rust"
 ```
 
-**File**: `ci/gitlab-ci.yml` (modified, +8/-0)
+**File**: `docs/reference/sdk-surface.md` (modified, +1/-1)
 ```diff
-@@ -261,6 +261,14 @@ lint:
-     # (`new_paths`); blocking, Python only, under a second. The full export
-     # audit stays in v4-provenance (main, schedules).
-     - python3 -I scripts/derivations.py write-publish-manifest --check
-+    # Engine <-> SDK coupling, including the SHA-256 of every evidence report
-+    # and wire file the SDK compatibility matrix pins; blocking, Python only,
-+    # under a second. Before this ran here, only GitHub CI and preflight ran
-+    # it, and none of them hashed the reports: the Atlas -> Hive -> Cloud
-+    # rename sweeps rewrote the 3.12.0 report in place unnoticed.
-+    - python3 -I scripts/check-sdk-engine-coupling.py
-+    - python3 -m unittest tests/delivery/test_sdk_engine_coupling.py
-+    - (cd sdk && python3 -m unittest tests.test_agent_tools_evidence)
-     # Agent rules turned into checks (p5 !747; diff against
-     # $CI_MERGE_REQUEST_DIFF_BASE_SHA, a few seconds). Guarded until !747 lands.
-     - if test -f scripts/check-agent-rules.sh; then bash scripts/check-agent-rules.sh; fi
+@@ -36,7 +36,7 @@ checkout does not make it Apache-licensed or change existing agreements.
+ 
+ The latest published SDK is 1.3.0 (PyPI `thinkery-leanctx-sdk`, Engine 3.12.2
+ companion wheels). The source in `sdk/` is the unreleased 1.4.0 candidate,
+-paired with Engine 3.12.25. Use the tagged compatibility contract of the artifact
++paired with Engine 3.12.26. Use the tagged compatibility contract of the artifact
+ you install; aligning `main` with an Engine version does not, by itself, publish
+ updated packages to any registry.
+ 
+```
+
+**File**: `legal/third-party-assets.toml` (modified, +3/-3)
+```diff
+@@ -4,11 +4,11 @@ authority = "THIRD_PARTY_NOTICES"
+ 
+ [inputs]
+ cargo_lock = "rust/Cargo.lock"
+-cargo_lock_sha256 = "1fc53bc21bd20abb4ae86d3b433b597a41ed0b14ffa5b95635e37cb6ae8ac58f"
++cargo_lock_sha256 = "981536e69563bb0ae93dfd8028d4ca7a2f23133494286c812d86c7cf4fdcc7ee"
+ sbom = "SBOM.cdx.json"
+-sbom_sha256 = "2bc8ddb92f79f9da63d07f02e9075377febb0aa18201d42ecc14b4993f0dd6d0"
++sbom_sha256 = "056f3cc9f56afb4026387ae812b081ba8094b17da6852775cae2909c4d42fb17"
+ npm_lock = "packages/pi-lean-ctx/package-lock.json"
+-npm_lock_sha256 = "fe4ef01945167e7420314efcc7d8a8319241df0c90f6143ac74e24619eaf0ef7"
++npm_lock_sha256 = "598615e47e23c8e9678812ca07bc965e4dad5893b3979472ba2ee79856259a39"
+ 
+ [license_texts]
+ mit = """
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2349** (2026-12-21): chore(release): 3.12.26 (@yvgude)
 - **PR #2346** (2026-12-19): chore(release): 3.12.25 (@yvgude)
 - **PR #2345** (2026-12-18): chore(release): 3.12.24 (@yvgude)
 - **PR #2342** (2026-12-17): chore(release): 3.12.23 (@yvgude)
 - **PR #2341** (closed): chore(deps-dev): bump vite from 6.4.5 to 6.4.6 in /packages/pi-lean-ctx (@dependabot[bot])
 - **PR #2340** (2026-12-17): chore(release): 3.12.22 (@yvgude)
-- **PR #2338** (closed): chore(deps-dev): bump vite from 8.3.5 to 8.4.4 in /cookbook (@dependabot[bot])
 
 ---
 
@@ -3181,7 +3199,7 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a774921b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ed4bc65`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3189,22 +3207,26 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [3.12.25] — 2026-12-19
+## [3.12.26] — 2026-12-21
 
-### Added
+### Fixed
 
-- **Semantic search can boost a markdown page's frontmatter `title` and
-  `description`.** `[search] title_boost_bm25` (env
-  `LEAN_CTX_SEARCH_TITLE_BOOST_BM25`) adds `weight × BM25 score of the query
-  terms in title + description` to the best chunk of each matching page;
-  `[search] title_boost_dense` (env `LEAN_CTX_SEARCH_TITLE_BOOST_DENSE`) lifts
-  that chunk to `weight × cosine(query, title + description)` when this is
-  higher. `title_boost_dense` defaults to `1.0` (measured on a 166-query
-  knowledge-page set: three more rank-1 answers, none lost in any category);
-  `title_boost_bm25` defaults to `0`, because every BM25 weight tried moved
-  cross-language questions off rank 1. The BM25 index format changes (chunker
-  version 7), so existing indexes rebuild once.
-
+- **`ctx_search` names the large files it skipped also when the search index
+  is warm (#2347, reported by @tr3lane).** With a warm trigram index the file
+  list came from the index, whose walk dropped files over 512 KB before they
+  were seen, so a search that could only have matched in such a file answered
+  "0 matches" without the "large files skipped" note the cold walk gives. The
+  index now remembers oversized files (stat only, never read) and hands those
+  the `include` filter admits to the same read loop, which skips and names
+  them like the walk path; the narrowed scope counts them. An oversized file
+  enters the index signature by path only, so adding or removing one, or one
+  shrinking below the cap, invalidates the index, while a large log that keeps
+  growing does not force a rebuild on every write.
+- **pi-lean-ctx gives a resumed Pi session back its lean-ctx tools (#2348,
+  reported by @raphaelbahat).** Pi restores a resumed session's tools from
+  the loadout recorded in its transcript. A transcript that had lost every
+  lean-ctx tool (for example across a Pi upgrade) resumed without any `ctx_*`
+  tool and, with `routeShell`, wit
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3214,7 +3236,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a774921b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ed4bc65` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

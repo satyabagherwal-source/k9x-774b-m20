@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "3acfb66c",
+    "sourceVersion": "ab50890b",
     "license": "Apache-2.0",
-    "contentHash": "a73da356e5a48567cf22fa8b5b7d63c8ad640364b00560b03f44cfa725121876",
-    "lastHarvestedAt": "2026-12-18T17:40:20.541Z",
+    "contentHash": "c3876aa1021fafd4d2b1be68f877f6a0931e2fc06da304788bebd3ded50040df",
+    "lastHarvestedAt": "2026-12-22T04:59:44.325Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "a774921b",
+    "sourceVersion": "3ed4bc65",
     "license": "Apache-2.0",
-    "contentHash": "8d57431147b6cf507b5fd9712b5405f44d9e86f8689c3036e3b69c245d1235a6",
-    "lastHarvestedAt": "2026-12-20T13:27:08.608Z",
+    "contentHash": "f62b085a8e5cae4ff55ffcc03ec3fb2c8d0d42a9f12d34ba0c08b7f44e2725de",
+    "lastHarvestedAt": "2026-12-22T04:59:35.517Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "f2963a466640eca3b86a0938eff97cfc4bbc12e630ec0e90e5787da4494a723d",
-    "lastHarvestedAt": "2026-12-16T08:16:24.172Z",
+    "contentHash": "9eceb328cdab3d764d8762bc328e47c6a371a9aa6e617bb643df463cf369d7a6",
+    "lastHarvestedAt": "2026-12-22T04:59:32.886Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {

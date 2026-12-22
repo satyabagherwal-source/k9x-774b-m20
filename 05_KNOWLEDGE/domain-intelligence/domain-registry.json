@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T04:48:43.954Z",
+  "last_updated": "2026-12-22T04:59:52.621Z",
   "total_records": 4596,
   "domains": {
     "A": {
@@ -12628,8 +12628,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "7b86469794d38c51d14be187f579e31a8b22994fa5ac4f56cc5e707704b5cd0a",
-      "created_at": "2026-12-17T13:34:22.779Z"
+      "content_hash": "345a4dbff86fbc9f171363e6d90e77c56d1faf02cafa1d701c2e0b6032e89a91",
+      "created_at": "2026-12-22T04:59:45.087Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12697,8 +12697,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "4f13b214fc8f3e2e021acbca9e4f0dbb4a73f9fc50e349379c802780abb07497",
-      "created_at": "2026-12-17T13:34:27.936Z"
+      "content_hash": "d69f5dc29e57c1abeeb1c9cfe1db6f860b511d9f06d0df120fa401f5c4303f9f",
+      "created_at": "2026-12-22T04:59:52.621Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -30630,8 +30630,8 @@
       "title": "Research & Knowledge Intelligence: InternScience/Sage-A1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-research-knowledge-intelligence-internscience-sage-a1.md",
       "repository": "InternScience/Sage-A1.5",
-      "content_hash": "91ef296469dc827ff4a2bc80b5cc72dc2b899de82f1e7301e8144a4a6745e411",
-      "created_at": "2026-12-08T05:22:34.496Z"
+      "content_hash": "7ff2479c6f81f3cf00305697ec3c253a9b983abb3c44a0bf5ae41e9d06e6fc0c",
+      "created_at": "2026-12-22T04:59:33.265Z"
     },
     "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stakater-reloader-core-invariants",
@@ -30699,8 +30699,8 @@
       "title": "Research & Knowledge Intelligence: hf-internscience-sage-a1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internscience-sage-a1-5-learnings-research-knowledge-intelligence-hf-internsc.md",
       "repository": "hf-internscience-sage-a1.5-learnings",
-      "content_hash": "d7a8d5cfae20095e673647f7475ef9202dd8ad6fd09d37801869d84d34d04a4d",
-      "created_at": "2026-12-08T05:22:49.689Z"
+      "content_hash": "83eff99b3c34526191df3bea8d0463cfb4c428cd792deccf73640671d339f5c1",
+      "created_at": "2026-12-22T04:59:50.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-14b-core-invariants",
@@ -43026,8 +43026,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "fdf62ed9777a55c490ea4e6758b0c0e6b80ff79329710e6fc5ae0e732b85382e",
-      "created_at": "2026-12-20T13:27:09.732Z"
+      "content_hash": "5302af15bf75ce578af1bfe11a76c80827fb5067720848d6b48ad7e073d0c5fb",
+      "created_at": "2026-12-22T04:59:36.450Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -43035,8 +43035,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "1f06a734e022ff95d455f0007291a8fd6e499ee2063f1ca6ca4b6df990d8ff08",
-      "created_at": "2026-12-20T13:27:30.678Z"
+      "content_hash": "0d4a6e3b1870eb1d46cfcbfd332448b9ff46fb9ee88cfe8e91df3aec4a5fce2d",
+      "created_at": "2026-12-22T04:59:49.968Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

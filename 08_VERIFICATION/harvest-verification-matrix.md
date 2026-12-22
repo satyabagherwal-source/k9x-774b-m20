@@ -20932,3 +20932,6 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T04:34:58.587Z` | `projectdiscovery-nuclei` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-58831AD2` [Domain H] | Yes (`1e057a4b...`) |
 | `CYCLE-20261222-409N` | `2026-12-22T04:48:21.083Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`f8e2190c...`) |
 | `CYCLE-20261222-498X` | `2026-12-22T04:48:32.721Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15394` | Yes (`a39b3d33...`) |
+| `CYCLE-20261222-IEMJ` | `2026-12-22T04:59:32.875Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | Yes (`9eceb328...`) |
+| `CYCLE-20261222-IGNM` | `2026-12-22T04:59:35.506Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`f62b085a...`) |
+| `CYCLE-20261222-INGH` | `2026-12-22T04:59:44.321Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15395` | Yes (`c3876aa1...`) |
