@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T03:51:37.885Z",
+  "last_updated": "2026-12-22T04:08:31.675Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "e68f0bec352e3f82a9fb28a7572e2a637dc31631d1fc42673a3cd1947e753e91",
-      "verified_at": "2026-12-19T20:29:40.388Z",
+      "content_hash": "908fc267cdac8be9cfaae863f015219e5f59f0c48fd1c78a6b88cc1ae2485732",
+      "verified_at": "2026-12-22T04:08:31.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:29:40.388Z"
+      "last_updated": "2026-12-22T04:08:31.674Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "54070750eb109d44d7a696a0cf37857a11de918cdb4ea09b9242409fe33caff2",
-      "verified_at": "2026-12-16T07:13:43.279Z",
+      "content_hash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
+      "verified_at": "2026-12-22T04:08:21.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:13:43.279Z"
+      "last_updated": "2026-12-22T04:08:21.473Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",

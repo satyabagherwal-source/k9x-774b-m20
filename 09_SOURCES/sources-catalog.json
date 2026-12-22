@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "4ee94f32",
+    "sourceVersion": "d2fb586d",
     "license": "Apache-2.0",
-    "contentHash": "e68f0bec352e3f82a9fb28a7572e2a637dc31631d1fc42673a3cd1947e753e91",
-    "lastHarvestedAt": "2026-12-19T20:29:40.376Z",
+    "contentHash": "908fc267cdac8be9cfaae863f015219e5f59f0c48fd1c78a6b88cc1ae2485732",
+    "lastHarvestedAt": "2026-12-22T04:08:31.663Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -10415,8 +10415,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
     "license": "Open-Source",
-    "contentHash": "54070750eb109d44d7a696a0cf37857a11de918cdb4ea09b9242409fe33caff2",
-    "lastHarvestedAt": "2026-12-16T07:13:43.270Z",
+    "contentHash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
+    "lastHarvestedAt": "2026-12-22T04:08:21.461Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16"
   },
   "mrjackwills-oxker": {

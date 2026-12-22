@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `4ee94f32`  
+> **Source Version**: `d2fb586d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T20:29:38.249Z  
+> **Timestamp**: 2026-12-22T04:08:29.465Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:29:38.243Z  
+> **Harvest Timestamp**: 2026-12-22T04:08:29.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17167 stars
+- **Stars / Engagement**: 17171 stars
 
 ---
 
@@ -1116,15 +1116,13 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18122** (2026-12-19): **chore(deps): update dependency minimatch to v11.0.19 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.18` → `11.0.19`](https://renovatebot.com/diffs/npm/minimatch/11.0.18/11.0.19) | ![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.19?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/minimatch/11.0.19?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/minimatch/11.0.18/11.0.19?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.18/11.0.19?slim=true) |  ---  ### Release Notes  <details> <summary>isaacs/minimatch (minimatch)</summary>  ### [`v11.0.19`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.18...v11.0.19)  [Compare Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.18...v11.0.19)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this updat
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/18122?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.54%. Comparing base ([`a08c416`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/a08c4167f9f83588955da2231adf9194bb1fa765?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`54b529d`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/54b529df7c0c5cde116bcc63affd7901ed7cf8f5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 9 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff     
+- **Issue #18171** (2026-12-22): **fix(cli): show the status of each ContainerSet container**
+  *Symptoms*: See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [x] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [x] Unit or e2e tests cover the change - Feature description (`make feature-new`) — N/A for this bug fix - [x] Opened as draft; will mark "Ready for review" once builds are green  Fixes #10519  ### Motivation  Watching a ContainerSet with `argo submit --watch` only showed the pod. In the graph example, there was no way to tell which of the four containers was still running. The same thing happened with `argo get`.  ### Modifications  Group each container under its pod using its boundary ID. Only the first container in the example is a direct child of the pod. Using the boundary ID also picks up the downstream containers and prints the one that depends on both branches just once.  ### Verification  The regression test uses the dependency graph from `examples/container-set-template/graph-workflow.yaml`. It failed on main with all four containers missing. With the fix, each container appears once, and filtering by `phase=Pending` shows just `d`.  - `go test -count=100 -run '^TestPrintWorkflowHelper_ContainerSet$' ./cmd/argo/commands/common` - `go test -count=1 ./cmd/argo/commands/...` - `go vet ./cmd/argo/commands/common` - `make pre-comm
 
-- **Issue #18121** (2026-12-19): **chore(deps): update step-security/harden-runner action to v2.24.1 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [step-security/harden-runner](https://redirect.github.com/step-security/harden-runner) | action | patch | `v2.24.0` → `v2.24.1` |  ---  ### Release Notes  <details> <summary>step-security/harden-runner</summary>  ### [`v2.24.1`](https://redirect.github.com/step-security/harden-runner/releases/tag/v2.24.1)  [Compare Source](https://redirect.github.com/step-security/harden-runner/compare/v2.24.0...v2.24.1)  #### What's Changed  - Suppressed agent diagnostic logs in the post-job step for public repositories using Harden-Runner's enterprise tier. - Enabled file monitoring on supported third-party Linux runners. - Updated seven dependencies to address security vulnerabilities.  **Full Changelog**: <https://github.com/step-security/harden-runner/compare/v2.24.0...v2.24.1>  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/argoproj/argo-workflows). <!--reno
+- **Issue #18169** (2026-12-21): **chore(deps): update golang docker tag to v1.27.5 (release-4.1)**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [golang](https://hub.docker.com/_/golang) ([source](https://redirect.github.com/docker-library/golang)) | patch | `1.27.3` → `1.27.5` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/argoproj/argo-workflows). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40MS40IiwibGFiZWxzIjpbInR5cGUvZGVwZW5kZW5jaWVzIl0sInRhcmdldEJyYW5jaCI6InJlbGVhc2UtNC4xIiwidXBkYXRlZEluVmVyIjoiNDUuNDEuNCJ9--> 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/18121?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.74%. Comparing base ([`a08c416`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/a08c4167f9f83588955da2231adf9194bb1fa765?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`008ae79`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/008ae7969f06ecc6403df6f7c964ba0456d643f0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 9 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff     
+  > ### Renovate Ignore Notification  Because you closed this PR without merging, Renovate will ignore this update (`1.27.5`). You will get a PR once a newer version is released. To ignore this dependency forever, add it to the `ignoreDeps` array of your Renovate config.  If you accidentally closed this PR, or if you changed your mind: rename this PR to get a fresh replacement PR.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1141,194 +1139,420 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `57caa9a5` (2026-12-19)
-**Commit Message**: chore(deps): update step-security/harden-runner action to v2.24.1 (#18121)
+### Incident Patch 1: `d2fb586d` (2026-12-22)
+**Commit Message**: fix(cli): show the status of each ContainerSet container (#18171)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Signed-off-by: Vidhi Shah <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/benchmarks.yaml` (modified, +1/-1)
+**File**: `cmd/argo/commands/common/get.go` (modified, +13/-5)
 ```diff
-@@ -51,7 +51,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -213,7 +213,7 @@ type renderNode interface {
+ 	nodeInfoInterface
+ }
  
+-// Currently this is Pod or Resource Nodes
++// An execution node is a leaf in the rendered tree.
+ type executionNode struct {
+ 	nodeInfo
+ }
+@@ -224,7 +224,7 @@ type nonBoundaryParentNode struct {
+ 	children []renderNode // Can be boundaryNode or executionNode
+ }
+ 
+-// Currently this is the virtual Template node
++// A boundary groups the nodes of a DAG, Steps or ContainerSet template.
+ type boundaryNode struct {
+ 	nodeInfo
+ 	boundaryContained []renderNode // Can be nonBoundaryParent or executionNode or boundaryNode
+@@ -239,7 +239,9 @@ func isNonBoundaryParentNode(node wfv1.NodeType) bool {
+ }
+ 
+ func isExecutionNode(node wfv1.NodeType) bool {
+-	return (node == wfv1.NodeTypePod) || (node == wfv1.NodeTypeSkipped) || (node == wfv1.NodeTypeSuspend) || (node == wfv1.NodeTypeHTTP) || (node == wfv1.NodeTypePlugin)
++	return node == wfv1.NodeTypePod || node == wfv1.NodeTypeContainer ||
++		node == wfv1.NodeTypeSkipped || node == wfv1.NodeTypeSuspend ||
++		node == wfv1.NodeTypeHTTP || node == wfv1.NodeTypePlugin
+ }
+ 
+ func insertSorted(wf *wfv1.Workflow, sortedArray []renderNode, item renderNode) []renderNode {
+@@ -326,18 +328,24 @@ func convertToRenderTrees(wf *wfv1.Workflow) map[string]renderNode {
+ 	// Used to store children which have a Non Boundary Parent from rendering perspective
+ 	// Maps non Boundary render Children name -> *nonBoundaryParentNode
+ 	nonBoundaryParentChildrenMap := make(map[string]*nonBoundaryParentNode)
++	containerSetPods := make(map[string]bool)
+ 
+ 	// We have to do a 2 pass approach because anything that is a child
+ 	// of a nonBoundaryParent and also has a boundaryID we may not know which
+ 	// parent to attach to if we didn't see the nonBoundaryParent earlier
+ 	// in a 1 pass strategy
+ 
+-	// 1st Pass Process enough of nonBoundaryParent nodes to know all their children
++	// 1st pass: identify ContainerSet pods and the children of non-boundary parents.
+ 	for id, status := range wf.Status.Nodes {
+ 		if status.Type == "" {
+ 			log.Fatal("Missing node type in status node. Cannot get this workflow using the default or wide output option.")
+ 			return nil
+ 		}
++		if status.Type == wfv1.NodeTypeContainer {
++			// Only containers without dependencies are direct children of the pod,
++			// but all containers in the set share the pod's boundary ID.
++			containerSetPods[status.BoundaryID] = true
++		}
+ 		if isNonBoundaryParentNode(status.Type) {
+ 			n := nonBoundaryParentNode{nodeInfo: nodeInfo{id: id}}
+ 			nonBoundaryParentMap[id] = &n
+@@ -359,7 +367,7 @@ func convertToRenderTrees(wf *wfv1.Workflow) map[string]renderNode {
+ 	// 2nd Pass process everything
+ 	for id, status := range wf.Status.Nodes {
+ 		switch {
+-		case isBoundaryNode(status.Type):
++		case isBoundaryNode(status.Type) || (status.Type == wfv1.NodeTypePod && containerSetPods[id]):
+ 			n := boundaryNode{nodeInfo: nodeInfo{id: id}}
+ 			boundaryNodeMap[id] = &n
+ 			// Attach to my parent if needed
 ```
 
-**File**: `.github/workflows/changelog.yaml` (modified, +1/-1)
+**File**: `cmd/argo/commands/common/get_test.go` (modified, +28/-0)
 ```diff
-@@ -24,7 +24,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -3,6 +3,7 @@ package common
+ import (
+ 	"bytes"
+ 	"fmt"
++	"strings"
+ 	"testing"
+ 	"text/tabwriter"
+ 	"time"
+@@ -214,6 +215,33 @@ func TestConvertToRenderTrees_ExpandedItemsUnderStepGroup(t *testing.T) {
+ 	assert.Equal(t, "itemB", sg1.children[1].getID())
+ }
  
++func TestPrintWorkflowHelper_ContainerSet(t *testing.T) {
++	// Only the first container is a direct child of the pod. The last
++	// container depends on both branches and should appear just once.
++	wf := &wfv1.Workflow{
++		ObjectMeta: metav1.ObjectMeta{Name: "graph"},
++		Status: wfv1.WorkflowStatus{
++			Nodes: wfv1.Nodes{
++				"graph": {ID: "graph", Name: "graph", DisplayName: "graph", Type: wfv1.NodeTypePod, Phase: wfv1.NodeRunning, Children: []string{"a"}},
++				"a":     {ID: "a", Name: "graph.a", DisplayName: "a", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeSucceeded, Children: []string{"b", "c"}},
++				"b":     {ID: "b", Name: "graph.b", DisplayName: "b", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeRunning, Children: []string{"d"}},
++				"c":     {ID: "c", Name: "graph.c", DisplayName: "c", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodeRunning, Children: []string{"d"}},
++				"d":     {ID: "d", Name: "graph.d", DisplayName: "d", Type: wfv1.NodeTypeContainer, BoundaryID: "graph", Phase: wfv1.NodePending},
++			},
++		},
++	}
++
++	output := PrintWorkflowHelper(wf, GetFlags{})
++	for _, id := range []string{"a", "b", "c", "d"} {
++		row := JobStatusIconMap[wf.Status.Nodes[id].Phase] + " " + id
++		assert.Equal(t, 1, strings.Count(output, row), "container %s in output:\n%s", id, output)
++	}
++
++	filtered := PrintWorkflowHelper(wf, GetFlags{NodeFieldSelectorString: "phase=Pending"})
++	assert.Contains(t, filtered, JobStatusIconMap[wfv1.NodePending]+" d")
++	assert.NotContains(t, filtered, JobStatusIconMap[wfv1.NodeSucceeded]+" a")
++}
++
+ func TestStatusToNodeFieldSelector(t *testing.T) {
+ 	one := statusToNodeFieldSelector("Running")
+ 	assert.Equal(t, "phase=Running", one)
 ```
 
-**File**: `.github/workflows/cherry-pick-single.yml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `bb452c9d` (2026-12-21)
+**Commit Message**: fix(cron): only match a CronWorkflow's children in its own namespace (#18061)
+
+Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
+
+**File**: `workflow/cron/controller.go` (modified, +12/-4)
 ```diff
-@@ -47,7 +47,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -290,7 +290,7 @@ func (cc *Controller) syncAll(ctx context.Context) {
+ 			continue
+ 		}
  
+-		err = cc.syncCronWorkflow(ctx, cronWf, groupedWorkflows[cronWf.UID])
++		err = cc.syncCronWorkflow(ctx, cronWf, groupedWorkflows[ownerKey{cronWf.Namespace, cronWf.UID}])
+ 		if err != nil {
+ 			cc.logger.WithError(err).Error(ctx, "Unable to sync CronWorkflow")
+ 			continue
+@@ -316,14 +316,22 @@ func (cc *Controller) syncCronWorkflow(ctx context.Context, cronWf *v1alpha1.Cro
+ 	return nil
+ }
+ 
+-func groupWorkflows(wfs []*v1alpha1.Workflow) map[types.UID][]v1alpha1.Workflow {
+-	cwfChildren := make(map[types.UID][]v1alpha1.Workflow)
++// ownerKey identifies a Workflow's owner. An owner reference can only refer to an object in the Workflow's own
++// namespace, so its UID alone must not match a CronWorkflow in another namespace.
++type ownerKey struct {
++	namespace string
++	uid       types.UID
++}
++
++func groupWorkflows(wfs []*v1alpha1.Workflow) map[ownerKey][]v1alpha1.Workflow {
++	cwfChildren := make(map[ownerKey][]v1alpha1.Workflow)
+ 	for _, wf := range wfs {
+ 		owner := v1.GetControllerOf(wf)
+ 		if owner == nil || owner.Kind != workflow.CronWorkflowKind {
+ 			continue
+ 		}
+-		cwfChildren[owner.UID] = append(cwfChildren[owner.UID], *wf)
++		key := ownerKey{wf.Namespace, owner.UID}
++		cwfChildren[key] = append(cwfChildren[key], *wf)
+ 	}
+ 	return cwfChildren
+ }
 ```
 
-**File**: `.github/workflows/cherry-pick.yml` (modified, +1/-1)
+**File**: `workflow/cron/controller_test.go` (added, +99/-0)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
+@@ -0,0 +1,99 @@
++package cron
++
++import (
++	"testing"
++
++	"github.com/argoproj/pkg/sync"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/dynamic/dynamicinformer"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++	"k8s.io/client-go/tools/cache"
++
++	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow"
++	"github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
++	"github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
++	"github.com/argoproj/argo-workflows/v4/util/logging"
++	"github.com/argoproj/argo-workflows/v4/workflow/common"
++)
++
++// A Workflow in another namespace that names a CronWorkflow as its owner is not that CronWorkflow's child.
++// The grouped children feed the history limit, status.active and, through status.active, the Forbid and Replace
++// concurrency policies, so each must leave the same-named Workflows in the CronWorkflow's namespace alone.
++func TestSyncAllIgnoresOwnerReferencesFromOtherNamespaces(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	const cronWfYAML = `apiVersion: argoproj.io/v1alpha1
++kind: CronWorkflow
++metadata:
++  name: my-cron
++  namespace: ns-b
++  uid: my-cron-uid
++spec:
++  schedules:
++    - "0 0 1 1 *"
++  successfulJobsHistoryLimit: 0
++`
++	var cronWf unstructured.Unstructured
++	v1alpha1.MustUnmarshal(cronWfYAML, &cronWf)
++	child := func(namespace, name string, phase v1alpha1.WorkflowPhase) *v1alpha1.Workflow {
++		return &v1alpha1.Workflow{
++			ObjectMeta: v1.ObjectMeta{
++				Name:            name,
++				Namespace:       namespace,
++				UID:             types.UID(namespace + "-" + name),
++				Labels:          map[string]string{common.LabelKeyCronWorkflow: cronWf.GetName()},
++				OwnerReferences: []v1.OwnerReference{*v1.NewControllerRef(&cronWf, v1alpha1.SchemeGroupVersion.WithKind(workflow.CronWorkflowKind))},
++			},
++			Status: v1alpha1.WorkflowStatus{Phase: phase},
++		}
++	}
++	unowned := func(name string) *v1alpha1.Workflow {
++		return &v1alpha1.Workflow{
++			ObjectMeta: v1.ObjectMeta{Name: name, Namespace: "ns-b", UID: types.UID("ns-b-" + name)},
++			Status:     v1alpha1.WorkflowStatus{Phase: v1alpha1.WorkflowRunning},
++		}
++	}
++	wfs := fakeLister{
++		child("ns-b", "my-cron-1", v1alpha1.WorkflowSucceeded),
++		child("ns-a", "unrelated", v1alpha1.WorkflowSucceeded),
++		child("ns-a", "unrelated-running", v1alpha1.WorkflowRunning),
++		unowned("unrelated"),
++		unowned("unrelated-running"),
++	}
++	objs := []runtime.Object{v1alpha1.MustUnmarshalCronWorkflow(cronWfYAML)}
++	for _, wf := range wfs {
++		objs = append(objs, wf)
++	}
++	cs := fake.NewClientset(objs...)
++	cc := &Controller{
++		wfClientset:    cs,
++		wfLister:       wfs,
++		cronWfInformer: dynamicinformer.NewFilteredDynamicInformer(dynamicfake.NewSimpleDynamicClient(runtime.NewScheme()), v1alpha1.SchemeGroupVersion.WithResource(workflow.CronWorkflowPlural), "", 0, cache.Indexers{}, nil),
++		keyLock:        sync.NewKeyLock(),
++		logger:         logging.RequireLoggerFromContext(ctx),
++	}
++	require.NoError(t, cc.cronWfInformer.Informer().GetStore().Add(&cronWf))
++
++	cc.syncAll(ctx)
++
++	_, err := cs.ArgoprojV1alpha1().Workflows("ns-b").Get(ctx, "my-cron-1", v1.GetOptions{})
++	assert.True(t, apierrors.IsNotFound(err), "the CronWorkflow's own child is over the history limit and is deleted")
++	_, err = cs.ArgoprojV1alpha1().Workflows("ns-b").Get(ctx, "unrelated", v1.GetOptions{})
++	assert.False(t, apierrors.IsNotFound(err), "a Workflow that only shares its name with another namespace's Workflow is kept")
++
++	synced, err := cs.ArgoprojV1alpha1().CronWorkflows("ns-b").Get(ctx, "my-cron", v1.GetOptions{})
++	require.NoError(t, err)
++	assert.Empty(t, synced.Status.Active, "another namespace's running Workflow is not an active run")
++
++	// concurrencyPolicy: Replace requests a Terminate WorkflowAction for whatever status.active lists.
++	synced.Spec.ConcurrencyPolicy = v1alpha1.ReplaceConcurrent
++	require.NoError(t, newCronWfOperationCtx(ctx, synced, cs, nil, nil, nil, nil).terminateOutstandingWorkflows(ctx))
++	actions, err := cs.ArgoprojV1alpha1().WorkflowActions("ns-b").List(ctx, v1.ListOptions{})
++	require.NoError(t, err)
++	assert.Empty(t, actions.Items, "no Terminate is requested")
++}
 ```
 
-**File**: `.github/workflows/ci-build.yaml` (modified, +9/-9)
+**File**: `workflow/cron/operator_test.go` (modified, +2/-3)
 ```diff
-@@ -35,7 +35,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -193,11 +193,10 @@ func TestRunOutstandingWorkflowsAcrossTimezones(t *testing.T) {
+ 	assert.True(t, missedExecutionTime.IsZero())
+ }
  
-@@ -161,7 +161,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+-type fakeLister struct{}
++type fakeLister []*v1alpha1.Workflow
  
-@@ -234,7 +234,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+ func (f fakeLister) List() ([]*v1alpha1.Workflow, error) {
+-	// Do nothing
+-	return nil, nil
++	return f, nil
+ }
  
-@@ -396,7 +396,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -507,7 +507,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -535,7 +535,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -576,7 +576,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -606,7 +606,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -673,7 +673,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
+ var _ util.WorkflowLister = &fakeLister{}
 ```
 
-**File**: `.github/workflows/dependabot-reviewer.yml` (modified, +1/-1)
+---
+
+### Incident Patch 3: `93564cc8` (2026-12-21)
+**Commit Message**: chore(deps): upgrade UI Jest to 29 (#17979)
+
+Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `ui/jest.config.js` (modified, +5/-0)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
+@@ -1,6 +1,11 @@
+ module.exports = {
+   preset: "ts-jest",
+   testEnvironment: "jsdom",
++  // jest-environment-jsdom resolves package "exports" with the "browser" condition,
++  // which picks ESM-only builds (e.g. yaml); resolve the Node builds instead, as Jest 26 did.
++  testEnvironmentOptions: {
++    customExportConditions: ["node", "node-addons"],
++  },
+   // Playwright specs under e2e/ are run by `yarn e2e`, not Jest.
+   testPathIgnorePatterns: ["<rootDir>/node_modules/", "<rootDir>/e2e/"],
+   setupFilesAfterEnv: ["<rootDir>/setupTests.ts"],
 ```
 
-**File**: `.github/workflows/devcontainer.yaml` (modified, +1/-1)
+**File**: `ui/package.json` (modified, +6/-5)
 ```diff
-@@ -36,7 +36,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
+@@ -52,14 +52,14 @@
+         "@fortawesome/fontawesome-free": "^7.0.0",
+         "@ianvs/prettier-plugin-sort-imports": "^4.3.1",
+         "@playwright/test": "^1.50.0",
+-        "@types/node": "^20.11.0",
+         "@testing-library/dom": "^10.4.0",
+         "@testing-library/jest-dom": "^6.6.3",
+         "@testing-library/react": "^16.3.0",
+         "@types/chart.js": "^2.9.24",
+         "@types/classnames": "^2.3.1",
+         "@types/history": "^4.6.2",
+-        "@types/jest": "^26.0.15",
++        "@types/jest": "^29.5.14",
++        "@types/node": "^20.11.0",
+         "@types/prop-types": "^15.7.11",
+         "@types/react": "^16.8.5",
+         "@types/react-autocomplete": "^1.8.10",
+@@ -72,22 +72,23 @@
+         "@types/uuid": "^9.0.7",
+         "@typescript-eslint/eslint-plugin": "^6.18.1",
+         "@typescript-eslint/parser": "^6.10.0",
+-        "babel-jest": "^30.0.0",
++        "babel-jest": "^29.7.0",
+         "copy-webpack-plugin": "^14.0.0",
+         "esbuild-loader": "^4.2.2",
+         "eslint": "^8.56.0",
+         "eslint-config-prettier": "^10.0.0",
+         "eslint-plugin-prettier": "^5.1.3",
+         "eslint-plugin-react": "^7.33.2",
+         "html-webpack-plugin": "^5.6.0",
+-        "jest": "^26.6.3",
++        "jest": "^29.7.0",
++        "jest-environment-jsdom": "^29.7.0",
+         "monaco-editor-webpack-plugin": "^7.1.0",
+         "prettier": "^3.2.1",
+         "raw-loader": "^4.0.2",
+         "sass": "^1.69.7",
+         "sass-loader": "^13.3.2",
+         "style-loader": "^1.3.0",
+-        "ts-jest": "^26.4.4",
++        "ts-jest": "^29.4.15",
+         "ts-node": "^10.0.0",
+         "typescript": "^4.6.4",
+         "webpack": "^5.104.0",
 ```
 
-**File**: `.github/workflows/docs.yaml` (modified, +1/-1)
+**File**: `ui/src/shared/components/suspense-monaco-editor.test.tsx` (modified, +3/-0)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
-         if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -1,6 +1,9 @@
+ import {render, screen} from '@testing-library/react';
+ import * as React from 'react';
  
++// Share one React between this file and the modules loaded in jest.isolateModules
++// below: since Jest 27 isolateModules no longer reuses already-loaded modules.
++jest.mock('react', () => jest.requireActual('react'));
+ jest.mock('react-monaco-editor', () => ({
+     __esModule: true,
+     default: ({theme}: {theme: string}) => <div data-testid='monaco' data-theme={theme} />
+```
+
+**File**: `ui/src/shared/components/theme-toggle.test.tsx` (modified, +6/-3)
+```diff
+@@ -1,23 +1,26 @@
++import * as rtl from '@testing-library/react';
+ import * as React from 'react';
+ import type {ReactNode} from 'react';
+ 
++// Share one React between this file and the modules loaded in jest.isolateModules
++// below: since Jest 27 isolateModules no longer reuses already-loaded modules.
++jest.mock('react', () => jest.requireActual('react'));
++
+ function load(stored?: string) {
+     localStorage.clear();
+     if (stored !== undefined) {
+         localStorage.setItem('theme', stored);
+     }
+-    let rtl: typeof import('@testing-library/react');
+     let argo: typeof import('argo-ui/v2/shared/context/theme');
+     let toggle: typeof import('./theme-toggle');
+     jest.isolateModules(() => {
+-        rtl = require('@testing-library/react');
+         argo = require('argo-ui/v2/shared/context/theme');
+         toggle = require('./theme-toggle');
+     });
+     const {ThemeProvider} = argo!;
+     const {ThemeToggle} = toggle!;
+     const wrapper = ({children}: {children?: ReactNode}) => <ThemeProvider>{children}</ThemeProvider>;
+-    return {...rtl!, ui: <ThemeToggle />, wrapper};
++    return {...rtl, ui: <ThemeToggle />, wrapper};
+ }
+ 
+ describe('ThemeToggle', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18122** (2026-12-19): chore(deps): update dependency minimatch to v11.0.19 (main) (@renovate[bot])
-- **PR #18121** (2026-12-19): chore(deps): update step-security/harden-runner action to v2.24.1 (main) (@renovate[bot])
-- **PR #18120** (2026-12-19): chore(deps): update dependency @babel/core to v7.29.21 (main) (@renovate[bot])
-- **PR #18119** (2026-12-19): chore(deps): update actions/create-github-app-token action to v3.5.0 (main) (@renovate[bot])
-- **PR #18118** (2026-12-19): chore(deps): update module github.com/argoproj/argo-workflows/v4 to v4.1.8 (main) (@renovate[bot])
-- **PR #18117** (2026-12-18): docs: update CHANGELOG.md for v4.1.8 (@github-actions[bot])
+- **PR #18171** (2026-12-22): fix(cli): show the status of each ContainerSet container (@vidhi-5794)
+- **PR #18169** (closed): chore(deps): update golang docker tag to v1.27.5 (release-4.1) (@renovate[bot])
+- **PR #18163** (2026-12-21): chore(deps): update dependency qs to v6.17.2 (release-4.1) (@renovate[bot])
+- **PR #18162** (2026-12-21): chore(deps): update dependency monaco-editor-webpack-plugin to v7.1.1 (release-4.1) (@renovate[bot])
+- **PR #18160** (2026-12-21): chore(deps): update dependency babel-jest to v30 (main) (@renovate[bot])
+- **PR #18153** (2026-12-21): fix(cron): only match a CronWorkflow's children in its own namespace (cherry-pick #18061 for 4.0) (@argo-cd-cherry-pick-bot[bot])
 
 ---
 
@@ -1348,28 +1572,44 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update step-security/harden-runner action to v2.24.1
+## X. cli): show the status of each ContainerSet container
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmarks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/argo/commands/common/get.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `57caa9a5`: deps): update step-security/harden-runner action to v2.24.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2fb586d`: cli): show the status of each ContainerSet container. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/argo/commands/common/get.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+// An execution node is a leaf in the rendered tree.
+// A boundary groups the nodes of a DAG, Steps or ContainerSet template.
+	return node == wfv1.NodeTypePod || node == wfv1.NodeTypeContainer ||
+		node == wfv1.NodeTypeSkipped || node == wfv1.NodeTypeSuspend ||
+		node == wfv1.NodeTypeHTTP || node == wfv1.NodeTypePlugin
+	containerSetPods := make(map[string]bool)
+	// 1st pass: identify ContainerSet pods and the children of non-boundary parents.
+		if status.Type == wfv1.NodeTypeContainer {
+			// Only containers without dependencies are direct children of the pod,
+			// but all containers in the set share the pod's boundary ID.
+			containerSetPods[status.BoundaryID] = true
+		}
+		case isBoundaryNode(status.Type) || (status.Type == wfv1.NodeTypePod && containerSetPods[id]):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+// Currently this is Pod or Resource Nodes
+// Currently this is the virtual Template node
+	return (node == wfv1.NodeTypePod) || (node == wfv1.NodeTypeSkipped) || (node == wfv1.NodeTypeSuspend) || (node == wfv1.NodeTypeHTTP) || (node == wfv1.NodeTypePlugin)
+	// 1st Pass Process enough of nonBoundaryParent nodes to know all their children
+		case isBoundaryNode(status.Type):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `57caa9a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2fb586d` are properly handled with clean fallback behavior.

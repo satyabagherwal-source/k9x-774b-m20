@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-7IFA",
-    "timestamp": "2026-12-19T16:11:54.502Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "2c24048d127d6c6cb6c70bf97e2ab66726ef3196a04d37f1c538c3cc658b8052",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-OLUK",
-    "timestamp": "2026-12-19T16:25:12.092Z",
-    "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-    "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
-    "contentHash": "84c128567682949e3fa51d0cdcbdc1e1655b1c22e518fdc1908509d5f9d41f79",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ONTU",
     "timestamp": "2026-12-19T16:25:14.658Z",
     "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -7492,6 +7462,36 @@
     "contentHash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OKP2",
+    "timestamp": "2026-12-22T04:08:21.446Z",
+    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+    "contentHash": "2fba83de5165dcca786ee34210349455e5a1e042f2bf45354c96c025ff1e9a64",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-OSKP",
+    "timestamp": "2026-12-22T04:08:31.657Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "908fc267cdac8be9cfaae863f015219e5f59f0c48fd1c78a6b88cc1ae2485732",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
