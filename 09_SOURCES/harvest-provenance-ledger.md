@@ -21027,3 +21027,9 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `af2bb4d4` | Multi-dimensional audit evidence | 2026-12-22T10:26:17.380Z |
 | `learn-dom-d-2c143b92` | `project://hf-nvidia-qwen4-35b-a3b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | 2026-12-22T10:26:59.104Z |
 | `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-22T10:42:39.656Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `77d683d7` | Multi-dimensional audit evidence | 2026-12-22T11:10:06.955Z |
+| `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `0f7fedaa` | Multi-dimensional audit evidence | 2026-12-22T11:13:42.153Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-22T11:14:02.414Z |
+| `learn-dom-b-a1c0cb42` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-22T11:14:54.310Z |
+| `learn-dom-h-30c64580` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-22T11:15:54.223Z |
+| `learn-dom-h-6397d1c0` | `project://hf-prithivmlmods-gender-classifier-mini` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | 2026-12-22T11:17:13.898Z |

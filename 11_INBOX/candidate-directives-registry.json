@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T10:42:55.022Z",
+  "last_updated": "2026-12-22T11:17:26.018Z",
   "directives": [
     {
       "id": "CD-001",
@@ -87363,14 +87363,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-73IU",
+      "id": "CD-0DC1",
       "directive_title": "Empirical Invariant Guard in AgentAssistant.js",
       "source_repo": "lioensky-vcptoolbox-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-73IU-empirical-invariant-guard-in-agentassistant-js.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0DC1-empirical-invariant-guard-in-agentassistant-js.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-22",
       "domain_letter": "D"
     },
     {
@@ -179301,6 +179301,59 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6819BE-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-YF57",
+      "directive_title": "Environment Isolation Invariant for Host VCS Invocations",
+      "source_repo": "patrickdevivo-askgit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YF57-environment-isolation-invariant-for-host-vcs-invocations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-002 (Security and Authentication Boundary Invariant): Opposing directive on 'disable': candidate prescribes action ('always disable') while canonical Rule CANON-002 forbids it ('never disable'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-002 (Security and Authentication Boundary Invariant)",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-YF57",
+      "directive_title": "Subprocess Pipe Asynchronous Stderr Drain Rule",
+      "source_repo": "patrickdevivo-askgit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YF57-subprocess-pipe-asynchronous-stderr-drain-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YF58",
+      "directive_title": "Database Dynamic Query Virtualization Barrier Rule",
+      "source_repo": "patrickdevivo-askgit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YF58-database-dynamic-query-virtualization-barrier-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-04PS",
+      "directive_title": "Unicode and Schema Integrity in Model Label Serializations",
+      "source_repo": "hf-prithivmlmods-gender-classifier-mini-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-04PS-unicode-and-schema-integrity-in-model-label-serializations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-532DF0",
+      "directive_title": "Empirical Invariant Guard in AgentAssistant.js",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-532DF0-empirical-invariant-guard-in-agentassist.md",
       "staged_date": "2026-12-22"
     }
   ]

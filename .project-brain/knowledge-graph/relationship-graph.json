@@ -2,27 +2,27 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T10:26:59.098Z",
+  "updated_at": "2026-12-22T11:17:13.891Z",
   "statistics": {
-    "total_nodes": 1167,
-    "total_edges": 405,
+    "total_nodes": 1170,
+    "total_edges": 406,
     "domain_distribution": {
       "D": 558,
       "M": 1,
-      "H": 309,
+      "H": 311,
       "J": 41,
       "K": 105,
       "L": 34,
       "G": 1,
       "F": 74,
-      "B": 15,
+      "B": 16,
       "E": 3,
       "I": 24,
       "C": 1,
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 392,
+      "CONSTRAINED_BY_ARCHITECTURE": 393,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -26007,6 +26007,73 @@
       ],
       "created_at": "2026-12-22T10:26:59.097Z",
       "updated_at": "2026-12-22T10:26:59.097Z"
+    },
+    "DOM-B-A1C0CB42": {
+      "id": "DOM-B-A1C0CB42",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unbundled SQLite Extension Undefined Symbol Collision (BUG-ASKGIT-01)",
+      "summary": "The extension relied on `sqlite3_limit`, which was either omitted or had hidden symbol visibility in the host binary (`sqlite3`) distributed -> Do not distribute analytical tools as dynamic shared-library extensions (`.so` / `.dylib`) targeting host database binaries. Bundle the SQL ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T11:14:07.459Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-22T11:14:54.303Z",
+      "updated_at": "2026-12-22T11:14:54.303Z"
+    },
+    "DOM-H-30C64580": {
+      "id": "DOM-H-30C64580",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Subprocess Pipe Deadlock Under Heavy Stderr Emissions (BUG-ASKGIT-02)",
+      "summary": "Spawning `Child` with `Stdio::piped()` on both standard channels without concurrent consumption of both streams causes a FIFO pipe deadlock  -> Any time a subprocess is launched with piped standard streams, all streams must be drained concurrently via asynchronous threads or non-bloc",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://patrickdevivo-askgit/patrickdevivo-askgit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T11:14:07.459Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (patrickdevivo-askgit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-22T11:15:54.216Z",
+      "updated_at": "2026-12-22T11:15:54.216Z"
+    },
+    "DOM-H-6397D1C0": {
+      "id": "DOM-H-6397D1C0",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Cross-Device Tensor Execution Failure in README Consumer Pipeline (BUG-SIGLIP-01)",
+      "summary": "`AutoImageProcessor` defaults to creating CPU tensors (`torch.Tensor`). If an engineer initializes or loads `model` on an accelerated device -> All sample code, model cards, and test harnesses MUST systematically bind inputs to `model.device` to guarantee portability across CPU and G",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-prithivmlmods-gender-classifier-mini/hf-prithivmlmods-gender-classifier-mini-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T11:15:57.592Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-prithivmlmods-gender-classifier-mini)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "I"
+      ],
+      "created_at": "2026-12-22T11:17:13.890Z",
+      "updated_at": "2026-12-22T11:17:13.890Z"
     }
   },
   "edges": [
@@ -30059,6 +30126,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-2C143B92 [D] with Domain M",
       "created_at": "2026-12-22T10:26:59.098Z"
+    },
+    {
+      "id": "EDGE-98BA9E795B36",
+      "sourceId": "DOM-H-6397D1C0",
+      "targetId": "NODE-I-domain-bridge-i",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-6397D1C0 [H] with Domain I",
+      "created_at": "2026-12-22T11:17:13.891Z"
     }
   ]
 }

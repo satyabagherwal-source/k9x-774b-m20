@@ -20994,3 +20994,9 @@
 | `CYCLE-20261222-6LJX` | `2026-12-22T10:26:17.373Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15434` | Yes (`72b97043...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T10:26:59.104Z` | `hf-nvidia-qwen4-35b-a3b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2C143B92` [Domain D] | Yes (`ec73702c...`) |
 | `CYCLE-20261222-RNH8` | `2026-12-22T10:42:39.644Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`d5784ddf...`) |
+| `CYCLE-20261222-QYJO` | `2026-12-22T11:10:06.948Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11504` | Yes (`bb71ded0...`) |
+| `CYCLE-20261222-VKLE` | `2026-12-22T11:13:42.146Z` | `patrickdevivo/askgit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15435, Rule null, Rule 15436` | Yes (`379ff9c9...`) |
+| `CYCLE-20261222-W087` | `2026-12-22T11:14:02.407Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15437, Rule 15438` | Yes (`1efc6a6e...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:14:54.310Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-A1C0CB42` [Domain B] | Yes (`c45ae37c...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:15:54.223Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-30C64580` [Domain H] | Yes (`482d7fc9...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:17:13.898Z` | `hf-prithivmlmods-gender-classifier-mini` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6397D1C0` [Domain H] | Yes (`fbaa46ca...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T16:24:50.495Z",
+  "timestamp": "2026-12-22T11:17:25.766Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lioensky-vcptoolbox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lioensky-vcptoolbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T16:24:50.495Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T11:17:25.766Z`  
 > **Learning ID**: `LEARN-EVO-lioensky-vcptoolbox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky-vcptoolbox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `76181568`  
+> **Source Version**: `77d683d7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T16:24:43.209Z  
+> **Timestamp**: 2026-12-22T11:10:05.308Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T16:24:43.203Z  
+> **Harvest Timestamp**: 2026-12-22T11:10:05.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2484 stars
+- **Stars / Engagement**: 2489 stars
 
 ---
 
@@ -1813,11 +1813,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #727** (2026-12-13): **feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时**
-  *Symptoms*: ## 背景  `BilibiliFetch` 批量高清抽帧时，插件可能需要 30 多秒才返回首个结果。服务端给它 60 秒执行时间，但桥接客户端此前只拿到命令清单，无法区分正在执行的同步插件和等待受理的异步任务，容易提前报超时并重复调用。  ## 改动  - 在 `get_vcp_manifests` 的 `data.plugins[]` 中带上 `pluginType`。 - 插件声明了正整数时限时，额外返回 `communication.timeout`（毫秒），只投影这一项。客户端可据此为同步任务预留结果回传时间。 - 保留现有调用格式、服务端计时和异步回执流程。旧客户端可继续按原有字段读取清单。  ## 验证  `node --test tests/vcpToolBridge.test.js`：3 项通过，覆盖清单时限导出、旧调用格式和跨节点调用边界。
+- **Issue #756** (2026-12-22): **feat(VMP): 新增通用模型供应商扩展底座与官方 SIWC ChatGPT 订阅插件（默认禁用）**
+  *Symptoms*: ## 概述  本 PR 为 VCPToolBox 新增一对**默认禁用**、**零外部 npm 依赖**、**零 VCPChat 前端改动**的可选扩展插件：  - **`VMP`（VMP 模型供应商管理）**：厂商中立的模型供应商扩展底座，负责目录增量分发、请求级严格绑定、启停状态持久化、模型显隐开关与后台管理面板入口。 - **`VMPChatGPT`（VMP ChatGPT 订阅）**：基于 OpenAI 官方 **Sign in with ChatGPT (SIWC)** 协议实现的订阅供应商插件，支持将个人授权的 ChatGPT 套餐模型以 `vmp/chatgpt-plan/<model>` 形式直接接入 VCPChat 原生模型选择器。  ## 为什么需要这个 PR  - **保留原生渠道，按需扩展**：现有 API 渠道（New API / 官方 API 等）链路保持不变；仅前缀为 `vmp/` 的请求经由扩展绑定执行，故障时显式报错，绝不静默回退到付费 API 渠道。 - **零侵入默认体验**：两款插件均以 `plugin-manifest.json.block` **默认禁用**提供。未启用插件的用户零行为变化、左侧导航零额外入口；启用 `VMP` 后才会在 **「工具 & 插件」** 下挂载「VMP 模型供应商管理」入口。 - **官方 SIWC 授权，非逆向反代**：使用标准 OAuth 2.0 + PKCE 流程（浏览器跳转 `https://auth.openai.com` 由用户亲自确认），直连官方 `https://api.openai.com/v1/models` 与 `https://api.openai.com/v1/responses`，仅面向本地个人实例使用。  ## 关于风险与合入的说明  我们理解涉及 ChatGPT 订阅接入的功能可能让维护者担心账号风控或用户误解（例如用户因使用不当导致封号而归咎于 VCP 官方）。因此本 PR 做了以下克制处理：  - 默认以 `.block` 禁用提供，不会自动开启或影响任何未主动启用的用户； - 在插件 README 中明确标注官方 SIWC 边界、个人本地用途限制以及「与 OpenAI / VCP 官方无隶属关系」。  如维护者评估存在合规或风控顾虑，完全理解并接受直接拒绝本 PR。  ## 主要改动  - **新增 `modules/modelProvider/`**：宿主无关的供应商注册表、目录协调、选择策略、请求级绑定与错误模型。 - **新增 `Plugin/VMP/`**（默认 `plugin-manifest.json.block`）：通用供应商管理服务插件与 README。 - **新增 `Plugin/VMPChatGPT/`**（默认 `plugin-manifest.json.block`，`dependencies: {}`）：   - Node 原生 `crypto` AES-256-GCM 原子加密凭据存储（`accounts.vmp.enc`，损坏时 fail-closed 不覆盖）；   - 动态 OIDC Discovery + Node 原生 RS256/ES256 JWKS ID Token 验签；   - 异步环境变量 / Windows 系统代理探测（60s 缓存，复用宿主 `undici` `ProxyAgent`）；   - 支持按模型配置默认 `reasoning_effort` 或「展开后缀」生成 `-low
 
-- **Issue #726** (2026-12-13): **Feat/warped atlas replay**
-  *Symptoms*: # feat(WarpedFieldAtlas): 双曲场图新增检索回放接口，共现边附带来源，片段显示标题，可只看日记  本 PR 在双曲场图插件上新增一个检索回放接口：用正式知识库真实执行一次查询，把这次查询在 Tag 场和 Chunk 场上的过程记录带回，供 VCPChat 的场图窗口逐步重放。同时为场图补充三项显示数据：共现边的贡献来源、片段标题、只看日记的视图。不带新参数时，原有接口的返回保持不变；普通检索的结果和返回字段也保持不变。  对应的界面在 VCPChat 的 PR「双曲场图新增检索回放，并改进图上交互」。  分支：`CI-IISATO:feat/warped-atlas-replay`。  ---  ## 新增内容  ### 一、检索回放接口  双曲场图目前可以浏览两张场图、查看单个节点。本 PR 让它还能看到一次检索是怎么走的：哪些 Tag 被点亮、能量传给了谁、为什么停下；片段如何从粗筛名单经过精算、召回、重排，成为最后那几条命中。  过程记录来自检索内核本身，不是事后重算：  1. **Tag 场**：保留下来的能量转移记录；每一轮各个门槛各拦下多少（低于点火阈值、动量耗尽、电流太小、状态数上限）；每一轮在途能量。 2. **Chunk 场**：粗筛名单；每个候选在精算阶段的结果（已算出距离、被半径界跳过、被距离界跳过、向量不可用）；已算出的距离。 3. **底图坐标**：插件子进程按本次记录涉及的节点，给出它们在两张场图上的位置和片段标题。  `POST /replay` 的约定：  - 请求体 `{ text, folder }`：一行查询文字（最多 500 字）和一本日记的名称。 - 只读，不写知识库；一次只执行一条；75 秒超时；客户端断开即中止。 - 查询向量由插件调用知识库已配置的嵌入接口取得，每次回放一次调用。 - 核对 Chunk 场快照时使用向量空间签名（`EmbeddingModelSig`，原生按它为 `.vcpwc` 命名），未配置时使用 `WhitelistEmbeddingModel`。 - 插件配置了 `WARPED_ATLAS_LIBRARY`（场图指向库副本）时返回 409，避免场图和检索用的不是同一份数据。 - 原生模块未更新、拿不到完整记录时返回 409，不用对照分支的结果顶替。  `GET /diaries` 返回库里的日记本名称，供界面选择。  ### 二、共现边的贡献来源  VCPChat 场图侧栏选中一条共现边时，有一栏“贡献来源”，读取接口返回的 `sources` 字段。本 PR 从 RiverMemo 训练产物的 `provenanceView.edges` 中，为每条有向边取贡献最大的两个日记文件，随节点详情的出边和入边一起返回。只使用产物里已有的方向性贡献记录，不按文字推断；产物里没有这一项时返回空列表。  ### 三、片段标题  片段节点原先以文件名作名称，日记文件名多以时间戳开头。本 PR 去掉文件名开头的时间戳；剩下只有序号或为空时，取正文第一句；都取不到时仍用文件名。  ### 四、只看日记  思维簇（名称以“簇”结尾的日记本）不参与日记检索。各接口新增可选参数 `scope=diary`，去掉只属于思维簇的节点，其余节点重新排布，距离仍按完整场计算。`/status` 和 `/field` 的返回多一项 `clusterNodes`，供界面决定是否显示切换。  另：`cli.js --ui` 的静态资源名单补上 `metric-slice.mjs`，命令行
+- **Issue #754** (2026-12-22): **fix(AgentAssistant): 规范化异步委托心流心跳的 [系统提示:] 前缀**
+  *Symptoms*: ## 背景 `VCPChat` 心流锁（`Flowlockmodules/flowlock-integration.js` 的 `normalizeFlowlockHeartbeatPrompt`，提交 `cfa5883b`）要求所有 Flowlock 心跳消息（包括自定义 `NextPrompt`）统一以 `[系统提示:]` 开头，避免后端将心跳误识别为普通 `user` 发言。  后端 `AgentAssistant` 异步委托（提交 `6c24fa4b` 接入心流锁内核后）直接推送了 `flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT`，当模型输出自定义 `NextPrompt`（或配置了无前缀的 `DELEGATION_HEARTBEAT_PROMPT`）时，漏掉了同样的 `[系统提示:]` 前缀规范化。  ## 改动 - `Plugin/AgentAssistant/flowlockProtocol.js`：新增并导出 `FLOWLOCK_SYSTEM_PROMPT_PREFIX` 与 `normalizeFlowlockHeartbeatPrompt`（逻辑与前端 `flowlock-integration.js` 保持一致：已有 `[系统提示:]` 前缀时不重复添加，否则补齐；保持 `parseFlowlockDirectives` 返回的 `nextPrompt` 原文语义不变）。 - `Plugin/AgentAssistant/AgentAssistant.js`：异步委托推进下一轮前统一经 `normalizeFlowlockHeartbeatPrompt` 规范化，同时复用于 `state.nextHeartbeatPromptPreview` 与 `messagesForVCP.push`，保证预览与实际发送一致；原文件 CRLF 换行保持不变。 - `tests/agentAssistantFlowlockProtocol.test.js`：补充 `normalizeFlowlockHeartbeatPrompt` 单元测试。  ## 验证 - `node --check` 逐文件通过：   - `Plugin/AgentAssistant/flowlockProtocol.js`   - `Plugin/AgentAssistant/AgentAssistant.js`   - `tests/agentAssistantFlowlockProtocol.test.js` - `node --test tests/agentAssistantFlowlockProtocol.test.js`：**17/17 通过**。 - `git diff --stat`：仅 3 个文件，`40 insertions(+), 3 deletions(-)`。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1834,379 +1834,548 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76181568` (2026-12-13)
-**Commit Message**: Merge pull request #727 from miaotouy/codex/vcp-bridge-plugin-timeout
+### Incident Patch 1: `7a712a84` (2026-12-22)
+**Commit Message**: Merge pull request #754 from InSciTech/fix/agent-assistant-heartbeat-prefix
 
-feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时
+fix(AgentAssistant): 规范化异步委托心流心跳的 [系统提示:] 前缀
 
-**File**: `Plugin/VCPToolBridge/README.md` (modified, +2/-0)
+**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +4/-2)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -13,6 +13,7 @@ const {
+ } = require('../../modules/reasoningContentAdapter.js');
+ const {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives
+ } = require('./flowlockProtocol.js');
  
- 连接分布式 WebSocket 后发送 `get_vcp_manifests`，从 `data.plugins` 获取开放的本地插件和命令。清单与执行共用插件名、显示名过滤规则，指向其他节点的调用由分布式路由处理。
+@@ -1163,8 +1164,9 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 Math.max(0, remainingTimeout - 10000)
+             );
  
-+清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
++            const nextHeartbeatPrompt = normalizeFlowlockHeartbeatPrompt(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
+             state.lastHeartbeatDelaySeconds = Math.round(actualDelayMs / 1000);
+-            state.nextHeartbeatPromptPreview = truncateText(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
++            state.nextHeartbeatPromptPreview = truncateText(nextHeartbeatPrompt);
+             state.updatedAt = Date.now();
+ 
+             if (actualDelayMs > 0) {
+@@ -1178,7 +1180,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+ 
+             messagesForVCP.push({
+                 role: 'user',
+-                content: flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT
++                content: nextHeartbeatPrompt
+             });
+ 
+             state.currentRound++;
+```
+
+**File**: `Plugin/AgentAssistant/flowlockProtocol.js` (modified, +15/-0)
+```diff
+@@ -1,6 +1,7 @@
+ 'use strict';
+ 
+ const DEFAULT_HEARTBEAT_DELAY_SECONDS = 2;
++const FLOWLOCK_SYSTEM_PROMPT_PREFIX = '[系统提示:]';
+ 
+ const PROTECTED_REGION_MARKERS = [
+     {
+@@ -182,9 +183,23 @@ function parseFlowlockDirectives(text) {
+     };
+ }
+ 
++/**
++ * 规范化心跳提示词。若内容已经以 [系统提示:] 开头则保持不变，
++ * 否则补充前缀，避免后端将 Flowlock 心跳识别为普通 user 发言。
++ */
++function normalizeFlowlockHeartbeatPrompt(prompt) {
++    const normalized = typeof prompt === 'string' ? prompt.trim() : '';
++    if (/^\[系统提示:\]/.test(normalized)) {
++        return normalized;
++    }
++    return `${FLOWLOCK_SYSTEM_PROMPT_PREFIX}${normalized ? ` ${normalized}` : ''}`;
++}
 +
- 分布式 `get_vcp_manifests` 的响应 `data.features` 含 `functionCall` 时，客户端可通过 `execute_vcp_tool` 发送 `data: {"requestId":"r1","call":{"name":"SciCalculator","arguments":{"expression":"sqrt(81)"}}}`。`call` 复用 HumanTool 的单次 JSON 调用格式，包括单条 `tool_calls`。桥继续使用分布式连接和 `vcp_tool_result` 回执。旧格式 `data: {"requestId":"r1","toolName":"SciCalculator","toolArgs":{"expression":"sqrt(81)"}}` 仍可使用；同一请求只能选一种格式。HumanTool 的独立 HTTP 监听和授权设置只适用于其 HTTP 入口。
- 
- 每次调用带独立的 `requestId`。异步插件先返回 `taskId`，后续进度和最终结果由桥接器发回原连接。若多个在途任务返回相同的 `taskId`，桥接器向相关请求报告冲突，并丢弃无法区分的回调。
+ module.exports = {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    FLOWLOCK_SYSTEM_PROMPT_PREFIX,
+     maskProtectedProtocolRegions,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives,
+     stripProtocolDirectives
+ };
+\ No newline at end of file
 ```
 
-**File**: `Plugin/VCPToolBridge/index.js` (modified, +3/-0)
+**File**: `tests/agentAssistantFlowlockProtocol.test.js` (modified, +21/-1)
 ```diff
-@@ -210,12 +210,15 @@ class VCPToolBridge {
-         const exportablePlugins = [];
-         for (const [name, plugin] of pluginManager.plugins.entries()) {
-             if (this.canExport(name, plugin)) {
-+                const timeout = plugin.communication?.timeout;
-                 exportablePlugins.push({
-                     name: plugin.name,
-                     ...(plugin.agentCallable === false ? { agentCallable: false } : {}),
-                     displayName: plugin.displayName || plugin.name,
-                     description: plugin.description || "",
-                     version: plugin.version || "1.0.0",
-+                    pluginType: plugin.pluginType,
-+                    ...(Number.isSafeInteger(timeout) && timeout > 0 ? { communication: { timeout } } : {}),
-                     capabilities: {
-                         invocationCommands: plugin.capabilities.invocationCommands,
-                         ...(name === 'VCPContextBridge' && pluginManager.getServiceModule?.(name)?.listMacros
-```
-
-**File**: `tests/vcpToolBridge.test.js` (modified, +15/-0)
-```diff
-@@ -50,6 +50,21 @@ const manifest = (name, description) => ({
-     capabilities: { invocationCommands: [{ command: 'Read', description }] }
- });
+@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
+ const test = require('node:test');
+ const {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives,
+     stripProtocolDirectives
+ } = require('../Plugin/AgentAssistant/flowlockProtocol.js');
+@@ -229,4 +230,23 @@ test('未闭合 VCP 结果块保护到回复结尾以适配流式截断', () =>
  
-+test('manifest exports plugin type and only the declared positive timeout from communication', async () => {
-+    const sync = { ...manifest('Snapshot', 'snapshot'), pluginType: 'synchronous',
-+        communication: { protocol: 'stdio', timeout: 90000 } };
-+    const asyncPlugin = { ...manifest('Render', 'render'), pluginType: 'asynchronous',
-+        communication: { protocol: 'stdio', timeout: 0 } };
-+    const plugins = new Map([[sync.name, sync], [asyncPlugin.name, asyncPlugin]]);
-+    let reply;
-+    const instance = Object.create(bridge);
-+    instance.wss = { sendMessageToClient: (_, packet) => { reply = packet.data; } };
-+    await instance.handleGetManifests('dist-fixture', { data: { requestId: 'list' } }, { plugins });
-+    assert.deepEqual(reply.plugins.map(({ pluginType, communication }) => [pluginType, communication]), [
-+        ['synchronous', { timeout: 90000 }], ['asynchronous', undefined]
-+    ]);
+     assert.equal(parsed.action, 'continue');
+     assert.equal(parsed.isFlowlockProtocol, false);
+-});
+\ No newline at end of file
 +});
 +
- test('bridge only executes exported local plugins; ambiguous task ids settle both callers without sharing results', async () => {
-     const replies = [], executed = [];
-     const pm = new EventEmitter();
++test('normalizeFlowlockHeartbeatPrompt 对齐前端补齐系统提示前缀且不重复添加', () => {
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('检查第一阶段结果并继续。'),
++        '[系统提示:] 检查第一阶段结果并继续。'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('  [系统提示:]心流锁仍在运行  '),
++        '[系统提示:]心流锁仍在运行'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('   '),
++        '[系统提示:]'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt(null),
++        '[系统提示:]'
++    );
++});
 ```
 
 ---
 
-### Incident Patch 2: `dc12888b` (2026-12-13)
-**Commit Message**: fix(WarpedFieldAtlas): 回放按向量空间签名核对片段场快照
+### Incident Patch 2: `cef155f0` (2026-12-22)
+**Commit Message**: fix(AgentAssistant): 规范化异步委托心流心跳的 [系统提示:] 前缀
 
-片段场快照按 EmbeddingModelSig 命名；WhitelistEmbeddingModel 带服务商前缀
-（例如 google/…）而签名不带时，回放一直返回 409。改为先用签名、未配置时退回模型名。
-
-**File**: `Plugin/WarpedFieldAtlas/lib/replayService.js` (modified, +2/-1)
+**File**: `Plugin/AgentAssistant/AgentAssistant.js` (modified, +4/-2)
 ```diff
-@@ -103,7 +103,8 @@ async function runLiveReplay({ text, folder }, { kb, getDiaries, getContext, sig
-     result.queryRadius = response.warpedRiver?.diagnostics?.chunkRouting?.queryRadius
-         ?? response.diagnostics?.warpedChunks?.queryRadius;
-     const context = await getContext({
--        folder, tagIds, chunkIds, model: kb.config.model, vector, queryRadius: result.queryRadius,
-+        // 片段场快照按向量空间签名（EmbeddingModelSig）命名，不是请求嵌入时用的模型名；两者可以不同（例如模型名带服务商前缀）。
-+        folder, tagIds, chunkIds, model: kb.config.modelSig || kb.config.model, vector, queryRadius: result.queryRadius,
-         artifactSig: observation?.artifactSig,
-         observed: (response.warpedTopK ?? []).filter(row => Number.isFinite(row.warpedDistance))
-             .map(row => [row.chunkId ?? row.id, row.warpedDistance]),
+@@ -13,6 +13,7 @@ const {
+ } = require('../../modules/reasoningContentAdapter.js');
+ const {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives
+ } = require('./flowlockProtocol.js');
+ 
+@@ -1163,8 +1164,9 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+                 Math.max(0, remainingTimeout - 10000)
+             );
+ 
++            const nextHeartbeatPrompt = normalizeFlowlockHeartbeatPrompt(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
+             state.lastHeartbeatDelaySeconds = Math.round(actualDelayMs / 1000);
+-            state.nextHeartbeatPromptPreview = truncateText(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
++            state.nextHeartbeatPromptPreview = truncateText(nextHeartbeatPrompt);
+             state.updatedAt = Date.now();
+ 
+             if (actualDelayMs > 0) {
+@@ -1178,7 +1180,7 @@ async function executeDelegation(delegationId, agentConfig, taskPromptContent, t
+ 
+             messagesForVCP.push({
+                 role: 'user',
+-                content: flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT
++                content: nextHeartbeatPrompt
+             });
+ 
+             state.currentRound++;
 ```
 
-**File**: `Plugin/WarpedFieldAtlas/replayService.test.js` (modified, +4/-2)
+**File**: `Plugin/AgentAssistant/flowlockProtocol.js` (modified, +15/-0)
 ```diff
-@@ -31,7 +31,7 @@ function fixture() {
-     const deps = {
-         signal: new AbortController().signal,
-         kb: {
--            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'index-model', dimension: 2 },
-+            config: { apiUrl: 'http://127.0.0.1:9/', apiKey: 'private-key', model: 'provider/index-model', modelSig: 'index-model', dimension: 2 },
-             async executeLightMemoQuery(query, options) {
-                 assert.equal(query.text, input.text);
-                 assert.deepEqual(query.vector, Float32Array.of(1, 2));
-@@ -48,14 +48,16 @@ function fixture() {
-             assert.equal(url, 'http://127.0.0.1:9/v1/embeddings');
-             assert.equal(options.signal, deps.signal);
-             assert.equal(options.redirect, 'error');
--            assert.equal(JSON.parse(options.body).model, 'index-model');
-+            assert.equal(JSON.parse(options.body).model, 'provider/index-model');
-             assert.deepEqual(JSON.parse(options.body).input, [input.text]);
-             return Response.json({ data: [{ embedding: [1, 2] }] });
-         },
-         async getContext(request) {
-             assert.deepEqual(request.chunkIds, [123, 124]);
-             assert.deepEqual(request.tagIds, [5]);
-             assert.equal(request.artifactSig, 'asset-1');
-+            // 快照按向量空间签名比对，不按请求用的模型名。
-+            assert.equal(request.model, 'index-model');
-             return {
-                 fields: { tag: { maxRadius: 3, points: [[0, 1, 5]] },
-                     chunk: { maxRadius: 3, points: [[0, 1, 123], [1, 2, 124]] } },
-```
-
----
-
-### Incident Patch 3: `8b328fe8` (2026-12-13)
-**Commit Message**: Merge pull request #718 from Zz1Kai/fix/onering-whitespace-backtracking
-
-fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主线程
-
-**File**: `Plugin/ContextFoldingV2/ContextFoldingV2.js` (modified, +4/-2)
-```diff
-@@ -16,7 +16,7 @@ const FOLDING_REGEX = /\[VCP上下文语义折叠-本层摘要:([\s\S]+?)\]/;
- const ACTIVATION_PLACEHOLDER = '{{ContextFoldingV2}}';
- const ACTIVATION_PLACEHOLDER_BRACKET = '[[ContextFoldingV2]]';
+@@ -1,6 +1,7 @@
+ 'use strict';
  
--const ONERING_TAIL_REGEX = /\s*\[OneRing通知:[\s\S]*?\]\s*$/g;
-+const ONERING_NOTICE_PREFIX = '[OneRing通知:';
- const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
+ const DEFAULT_HEARTBEAT_DELAY_SECONDS = 2;
++const FLOWLOCK_SYSTEM_PROMPT_PREFIX = '[系统提示:]';
  
- class ContextFoldingV2 {
-@@ -690,7 +690,9 @@ class ContextFoldingV2 {
-      */
-     _sanitizeOneRingMarkers(text) {
-         if (typeof text !== 'string') return text;
--        return text.replace(ONERING_TAIL_REGEX, '').trim();
-+        const trimmed = text.trim();
-+        const start = trimmed.endsWith(']') ? trimmed.indexOf(ONERING_NOTICE_PREFIX) : -1;
-+        return start < 0 ? trimmed : trimmed.slice(0, start).trimEnd();
-     }
+ const PROTECTED_REGION_MARKERS = [
+     {
+@@ -182,9 +183,23 @@ function parseFlowlockDirectives(text) {
+     };
+ }
  
-     /**
-```
-
-**File**: `Plugin/OneRing/OneRingDB.js` (modified, +13/-1)
-```diff
-@@ -10,6 +10,12 @@ try { Database = require('better-sqlite3'); } catch (e) {console.error('[OneRing
- const DB_DIR = path.join(__dirname, 'data');
- const dbCache = new Map(); // agentName -> db instance
- 
-+// 只处理 OneRing 持久化副本，不改客户端原文、时间戳绑定或工具参数。
-+const MAX_NORMAL_WHITESPACE = 4095;
-+function compactAssistantWhitespace(content) {
-+    if (typeof content !== 'string' || content.length <= MAX_NORMAL_WHITESPACE) return content;
-+    return content.replace(/\s+/g, run => run.length > MAX_NORMAL_WHITESPACE ? '\n' : run);
-+}
- function getDb(agentName, projectBasePath) {
-     if (dbCache.has(agentName)) return dbCache.get(agentName);
-     if (!Database) throw new Error('better-sqlite3 unavailable');
-@@ -90,7 +96,8 @@ function insertMessage(agentName, { role, senderName, frontendSource, content, t
-     const result = db.prepare(
-         `INSERT INTO messages (agentName, role, senderName, frontendSource, content, timestamp, postContextHash)
-          VALUES (?, ?, ?, ?, ?, ?, ?)`
--    ).run(agentName, role, senderName || null, frontendSource || null, content, timestamp, postContextHash || null);
-+    ).run(agentName, role, senderName || null, frontendSource || null,
-+        role === 'assistant' ? compactAssistantWhitespace(content) : content, timestamp, postContextHash || null);
- 
-     pruneAgentMessages(agentName, maxRecords, projectBasePath);
-     return result;
-@@ -107,6 +114,11 @@ function updateMessageContent(id, content) {
- 
- function updateMessageById(agentName, id, content, projectBasePath) {
-     const db = getDb(agentName, projectBasePath);
-+    const compact = compactAssistantWhitespace(content);
-+    if (compact !== content) {
-+        const row = db.prepare('SELECT role FROM messages WHERE agentName=? AND id=?').get(agentName, id);
-+        if (row?.role === 'assistant') content = compact;
++/**
++ * 规范化心跳提示词。若内容已经以 [系统提示:] 开头则保持不变，
++ * 否则补充前缀，避免后端将 Flowlock 心跳识别为普通 user 发言。
++ */
++function normalizeFlowlockHeartbeatPrompt(prompt) {
++    const normalized = typeof prompt === 'string' ? prompt.trim() : '';
++    if (/^\[系统提示:\]/.test(normalized)) {
++        return normalized;
 +    }
-     return db.prepare(`UPDATE messages SET content=? WHERE agentName=? AND id=?`).run(content, agentName, id);
- }
- 
-```
-
-**File**: `Plugin/OneRing/OneRingFuzzy.js` (modified, +15/-4)
-```diff
-@@ -7,6 +7,7 @@ const crypto = require('crypto');
- 
- // 需要在比对前剥离的标记（尾部 OneRing 标记、系统通知栏）
- // 群聊头 [xxx的发言]: 是真实上下文正文的一部分，必须参与 DB/snapshot/exact hash，不能在 normalize 中剥离。
-+// 仅保留旧公开常量以兼容外部调用；内部使用下方单向扫描，不对消息执行此正则。
- const ONERING_TAIL_REGEX = /(?:\s*\[OneRing通知:[^\]]*\]\s*)+$/;
- const SYSTEM_NOTICE_REGEX = /\[系统通知\][\s\S]*?\[系统通知结束\]/g;
- const GROUPCHAT_HEAD_REGEX = /^\s*\[[^\]]{1,30}的发言\]\s*[:：]\s*/;
-@@ -29,6 +30,18 @@ function stripVcpMultimodalInfoForHash(text) {
-     return text.replace(VCP_MULTIMODAL_INFO_REGEX, '');
- }
- 
-+// 输入已折叠并 trim。每次只搜索上一个 ] 之后的片段；标记内容允许包含 [。
-+function stripOneRingTail(text) {
-+    let end = text.length;
-+    while (end > 1 && text.charCodeAt(end - 1) === 93) {
-+        const left = text.lastIndexOf(']', end - 2) + 1;
-+        const offset = text.slice(left, end - 1).indexOf('[OneRing通知:');
-+        if (offset < 0) break;
-+        end = left + offset;
-+        if (end > 0 && text.charCodeAt(end - 1) === 32) end--;
-+    }
-+    return text.slice(0, end);
++    return `${FLOWLOCK_SYSTEM_PROMPT_PREFIX}${normalized ? ` ${normalized}` : ''}`;
 +}
- /**
-  * 归一化：只剥离 OneRing/服务端临时标记，保留真实上下文内容用于比对。
-  * 群聊头 [xxx的发言]: 是 AI 实际看到的正文，也是区分说话者的关键信息，不能剥离。
-@@ -39,10 +52,8 @@ function normalize(text) {
-     let t = text;
-     t = t.replace(SYSTEM_NOTICE_REGEX, '');
-     t = stripVcpMultimodalInfoForHash(t);
--    t = t.replace(ONERING_TAIL_REGEX, '');
--    // 折叠多余空白
--    t = t.replace(/\s+/g, ' ').trim();
--    return t;
-+    // 先折叠空白，再按尾标边界扫描；不改变归一化哈希的文本语义。
-+    return stripOneRingTail(t.replace(/\s+/g, ' ').trim());
- }
- 
- function normalizedHashFromKey(normalizedText) {
-```
-
-**File**: `Plugin/OneRing/OneRingSnapshot.js` (modified, +2/-2)
-```diff
-@@ -183,10 +183,10 @@ function applySnapshotEdits(agentName, frontendSource, postBlocks, projectBasePa
-     if (!alignment.reliable) return result;
- 
-     const conn = db.getDb(agentName, projectBasePath);
--    const updateStmt = conn.prepare('UPDATE messages SET content=? WHERE agentName=? AND id=?');
 +
-     const tx = conn.transaction((edits) => {
-         for (const edit of edits) {
--            updateStmt.run(edit.text, agentName, edit.dbId);
-+            db.updateMessageById(agentName, edit.dbId, edit.text, projectBasePath);
-         }
+ module.exports = {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    FLOWLOCK_SYSTEM_PROMPT_PREFIX,
+     maskProtectedProtocolRegions,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives,
+     stripProtocolDirectives
+ };
+\ No newline at end of file
+```
+
+**File**: `tests/agentAssistantFlowlockProtocol.test.js` (modified, +21/-1)
+```diff
+@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
+ const test = require('node:test');
+ const {
+     DEFAULT_HEARTBEAT_DELAY_SECONDS,
++    normalizeFlowlockHeartbeatPrompt,
+     parseFlowlockDirectives,
+     stripProtocolDirectives
+ } = require('../Plugin/AgentAssistant/flowlockProtocol.js');
+@@ -229,4 +230,23 @@ test('未闭合 VCP 结果块保护到回复结尾以适配流式截断', () =>
+ 
+     assert.equal(parsed.action, 'continue');
+     assert.equal(parsed.isFlowlockProtocol, false);
+-});
+\ No newline at end of file
++});
++
++test('normalizeFlowlockHeartbeatPrompt 对齐前端补齐系统提示前缀且不重复添加', () => {
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('检查第一阶段结果并继续。'),
++        '[系统提示:] 检查第一阶段结果并继续。'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('  [系统提示:]心流锁仍在运行  '),
++        '[系统提示:]心流锁仍在运行'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt('   '),
++        '[系统提示:]'
++    );
++    assert.equal(
++        normalizeFlowlockHeartbeatPrompt(null),
++        '[系统提示:]'
++    );
++});
+```
+
+---
+
+### Incident Patch 3: `e067635e` (2026-12-21)
+**Commit Message**: feat(vcpLoop): 工程首页方向卡与压缩存档附页
+
+话题有 ProjectForge 主工作时，VCPChat 随请求带上它的首页和未完成待办（vcpchatExtensions.projectHome）。
+
+- 方向卡：每次发给模型前，在出站副本最后一条用户消息末尾附约 1 千字的目标、已定要求、已否定、当前工作和未完成项。原消息和历史不动，只影响发出的内容；首轮和工具循环的每一轮都附。
+- 存档附页：断点压缩的存档写好后，原样附上首页各节和未完成待办，压缩后不丢原定目标和欠着的事。
+- 后端只用请求带来的内容，不读本机文件；请求里没有首页时不生效。开关 ProjectHomeCard、ProjectHomeCheckpoint，默认开启。
+
+**File**: `config.env.example` (modified, +8/-0)
+```diff
+@@ -956,6 +956,14 @@ LoopCompactionTimeoutMs=300000
+ # 日志、存档和接续记录的目录。留空 = DebugLog/loop-compaction。
+ LoopCompactionDir=
+ 
++# --- 工程首页（长任务的目标和未完成事项）---
++# 话题有 ProjectForge 主工作时，VCPChat 随请求带上它的首页和未完成待办（vcpchatExtensions.projectHome，UpdateHome 写入）。
++# 请求里没有首页时两项都不生效；后端只用请求带来的内容，不读本机文件。
++# 方向卡：每次发给模型前，在出站副本最后一条用户消息末尾附约 1 千字的目标、已定要求、已否定、当前工作和未完成项。
++ProjectHomeCard=true
++# 存档附页：断点压缩的存档后面原样附上首页各节和未完成待办，压缩后不丢原定目标和欠着的事。
++ProjectHomeCheckpoint=true
++
+ # --- 上下文裁剪服务端总开关 ---
+ # 默认关闭：即使客户端携带 contextTokenLimit，也原样保留消息，不执行位置裁剪或 Jev 打分。
+ # 设为 true 后才按客户端预算启用裁剪；JevContextPrune 仅控制是否使用智能排序。
+```
+
+**File**: `modules/chatCompletionHandler.js` (modified, +7/-2)
+```diff
+@@ -11,6 +11,7 @@ const { resolveNativeVcpTools } = require('./nativeToolDebug.js');
+ 
+ const { createHandoffGate } = require('./vcpLoop/handoffGate.js');
+ const { createLoopCompaction, consumeLoopCompactionPrompt, gateBusyAt } = require('./vcpLoop/breakpointCompaction.js');
++const { createProjectHome } = require('./vcpLoop/projectHome.js');
+ const fs = require('fs').promises;
+ const path = require('path');
+ const http = require('http');
+@@ -928,8 +929,11 @@ class ChatCompletionHandler {
+ 
+     // 先消费原始顶层系统提示词的压缩指令，再记录客户端历史；展开出的内容不能改变压缩配置。
+     const loopCompactionPrompt = consumeLoopCompactionPrompt(originalBody.messages);
++    // 话题主工作的首页（VCPChat 随请求带来）：出站附方向卡，压缩存档附首页。
++    const projectHome = createProjectHome(vcpchatExtensions?.projectHome);
+     const loopCompaction = createLoopCompaction({
+       model: originalBody.model, requestId: id, chat: vcpchatExtensions?.loopCompaction, prompt: loopCompactionPrompt,
++      checkpointAppendix: projectHome?.checkpointAppendix,
      });
+     loopCompaction?.noteRequestIn(originalBody.messages);
  
+@@ -1502,7 +1506,8 @@ class ChatCompletionHandler {
+       throwIfRequestAborted();
+       await writeDebugLog('LogOutputAfterProcessing', finalUpstreamBody);
+ 
+-      let firstAiAPIResponse = await fetchUpstreamWithUsage(
++      const sendUpstream = projectHome?.wrapFetch(fetchUpstreamWithUsage) || fetchUpstreamWithUsage;
++      let firstAiAPIResponse = await sendUpstream(
+         `${apiUrl}/v1/chat/completions`,
+         {
+           method: 'POST',
+@@ -1655,7 +1660,7 @@ class ChatCompletionHandler {
+         })(),
+         forceShowVCP,
+         _refreshRagBlocksIfNeeded,
+-        fetchWithRetry: fetchUpstreamWithUsage,
++        fetchWithRetry: sendUpstream,
+         timelineTrace,
+         isToolResultError,
+         formatToolResult,
 ```
 
-**File**: `Plugin/OneRing/OneRingTimelineCommon.js` (modified, +1/-1)
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +5/-2)
 ```diff
-@@ -21,7 +21,7 @@ function findClientRawHashMatchVariant(text, sentHash) {
-     const targetHash = normalizeClientSentHash(sentHash);
-     if (!targetHash) return null;
+@@ -542,7 +542,8 @@ function cutAtAnchor(messages, anchor) {
+     return textAfter ? { reason: 'anchor_inline' } : { work, B: at + 1 };
+ }
  
--    const trimEndWhitespaceText = rawText.replace(/[\s\u00a0\u3000]+$/u, '');
-+    const trimEndWhitespaceText = rawText.trimEnd();
-     const trailingWhitespaceSuffixes = [
-         ' ',
-         '  ',
+-function createLoopCompaction({ env = process.env, model = null, requestId, chat = null, prompt = null,
++// checkpointAppendix：附在每份成功存档后面的原文（例如话题主工作的首页，见 projectHome.js），压缩后不丢。
++function createLoopCompaction({ env = process.env, model = null, requestId, chat = null, prompt = null, checkpointAppendix = '',
+     write = line => writeLine(line, env), now = Date.now, fetch: fetchCheckpoint = globalThis.fetch } = {}) {
+     const config = parseConfig(env, chat, prompt);
+     if (config.mode === 'off') return null;
+@@ -615,7 +616,9 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             if (output.result === 'success' || !retryable(output.result)) break;
+         }
+         const elapsedMs = now() - startedAt;
+-        const { result, content, usage } = output;
++        const { result, usage } = output;
++        const content = result === 'success' && checkpointAppendix && typeof output.content === 'string'
++            ? `${output.content.trimEnd()}\n\n${checkpointAppendix}` : output.content;
+         const { prompt, cached, completion } = usageFields(usage);
+         const success = result === 'success';
+         let saved = false;
 ```
 
-**File**: `tests/oneRingWhitespace.test.js` (added, +99/-0)
+**File**: `modules/vcpLoop/projectHome.js` (added, +150/-0)
 ```diff
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,150 @@
 +'use strict';
++// 长任务的工程首页：话题有主工作时，VCPChat 把它的首页和未完成待办随请求带来（vcpchatExtensions.projectHome，
++// 由 ProjectForge 的 UpdateHome 写入）。这里只用请求里带来的内容，不读任何本机文件，后端和 VCPChat 可以不在同一台机器上。
++//   方向卡：每次发给模型前，在出站副本最后一条用户消息末尾附一张约 1 千字的方向卡（目标、已定要求、已否定、当前工作、未完成项）。
++//     原消息和历史不动，只影响这一次发出的内容。
++//   存档附页：断点压缩的存档写好后，原样附上首页各节和未完成待办，压缩后不会丢掉原定的目标和欠着的事。
++// 开关 ProjectHomeCard / ProjectHomeCheckpoint（true/false，默认 true）；请求里没有首页时两者都不生效。
 +
-+const test = require('node:test');
++const CARD_CHARS = 1200;
++const CHECKPOINT_CHARS = 6000;
++const MAX_HOME_CHARS = 20000;
++const MAX_TODOS = 200;
++const CARD_HEAD = '[系统附加：工程首页方向卡，不是用户的话]';
++const CHECKPOINT_HEAD = '### 工程首页（后端原样附上，以它为准）';
++
++function enabled(env, key) {
++    const value = String(env[key] ?? 'true').trim().toLowerCase();
++    return !['false', 'off', '0', 'no'].includes(value);
++}
++
++/** 只接受形状正确的首页；字段缺失或超长时截断或丢弃，不影响请求。 */
++function normalizeHome(raw) {
++    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
++    const content = typeof raw.content === 'string' ? raw.content.slice(0, MAX_HOME_CHARS) : '';
++    if (!content.trim()) return null;
++    const text = value => (typeof value === 'string' ? value : value == null ? '' : String(value)).slice(0, 300);
++    const todos = (Array.isArray(raw.todos) ? raw.todos : []).slice(0, MAX_TODOS)
++        .filter(todo => todo && typeof todo === 'object' && text(todo.title).trim())
++        .map(todo => ({ seq: text(todo.seq), title: text(todo.title), status: text(todo.status), note: text(todo.note) }));
++    return { projectId: text(raw.projectId), name: text(raw.name), content, todos };
++}
++
++/** 按二级标题切节（三级标题留在节里），返回 [{ title, body }]。 */
++function sections(doc) {
++    const out = [];
++    let current = null;
++    for (const line of String(doc || '').split(/\r?\n/)) {
++        const heading = /^##\s+(.+?)\s*$/.exec(line);
++        if (heading) {
++            current = { title: heading[1], body: [] };
++            out.push(current);
++        } else if (current) current.body.push(line);
++    }
++    return out.map(section => ({ title: section.title, body: section.body.join('\n').trim() }));
++}
++
++function pick(doc, pattern) {
++    return sections(doc).filter(section => pattern.test(section.title));
++}
++
++function todoLine(todo) {
++    const note = todo.note ? `（${todo.note.replace(/\s+/g, ' ').slice(0, 80)}）` : '';
++    return `${todo.seq}. [${todo.status}] ${todo.title}${note}`;
++}
++
++function clip(text, limit) {
++    const chars = Array.from(text);
++    return chars.length <= limit ? text : chars.slice(0, limit).join('') + '…（全文见首页）';
++}
++
++function projectLabel(home) {
++    return `${home.projectId}${home.name ? `「${home.name}」` : ''}`;
++}
++
++/** 方向卡：每节限长，已否定和未完成项排在前面，免得被长目标挤掉。 */
++function directionCard(home) {
++    if (!home) return '';
++    const flat = (text, limit) => clip(String(text || '').replace(/\n{2,}/g, '\n').trim(), limit);
++    const body = pattern => pick(home.content, pattern).map(section => section.body).filter(Boolean).join('\n');
++    const goal = body(/目标/);
++    const decided = body(/已定要求|要求/);
++    const current = body(/当前工作|当前阶段|当前/);
++    const pending = pick(home.content, /尚未处理|待办|暂缓/).map(section => `【${section.title}】${section.body}`).join('\n');
++    const asked = body(/待用户回应|待回应/);
++    const rejected = body(/否定/);
++    const parts = [
++        `${CARD_HEAD} 本话题的主工作 ${projectLabel(home)}（ProjectForge GetProject 可看全文，UpdateHome 可改）`,
++        goal && `目标：${flat(goal, 150)}`,
++        decided && `已定要求（用户明确改口前一直有效）：${flat(decided, 220)}`,
++        rejected && `已否定（不要再用）：${flat(rejected, 150)}`,
++        current && `当前工作：${flat(current, 180)}`,
++        pending && flat(pending, 200),
++        home.todos.length ? `未完成 todo：\n${flat(home.todos.map(todoLine).join('\n'), 260)}` : '',
++        asked && `还在等用户回应（这轮仍没答就接着问）：${flat(asked, 150)}`,
++        '用户新的话：先想清楚它改了什么、没改什么，没提到的仍然有效；放弃、暂缓、缩小范围都要明说。',
++    ].filter(Boolean);
++    return clip(parts.join('\n'), CARD_CHARS);
++}
++
++/** 存档附页：首页各节原样附上，加未完成待办。 */
++function checkpointBlock(home) {
++    if (!home) return '';
++    const kept = pick(home.content, /目标|要求|当前|路线|阶段|尚未|待办|暂缓|回应|否定/)
++        .map(section => `#### ${section.title}\n${section.body}`).join('\n\n');
++    const parts = [
++        CHECKPOINT_HEAD,
++        `本话题的主工作 ${projectLabel(home)}（ProjectForge GetProject 可看全文，有实质变化时 UpdateHome 更新）`,
++        kept,
++        home.todos.length ? `#### 未完成 todo\n${home.todos.map(todoLine).join('\n')}` : '',
++    ].filter(Boolean);
++    return clip(parts.join('\n\n'), CHECKPOINT_CHARS);
++}
++
++function appendToLastUser(messages, card) {
++    const index = messages.findLastIndex(message => message?.role === 'user');
++    if (index < 0) return null;
++    const message = messages[index];
++    const tail = `\n\n${card}`;
++    let content;
++    if (typeof message.content === 'string') content = message.content + tail;
++    else if (Array.isArray(message.content)) content = [...message.content, { type: 'text', text: tail }];
++    else return null;
++    const copy = messages.sli
+```
+
+**File**: `tests/projectHome.test.js` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++'use strict';
++// 工程首页：VCPChat 随请求带来的首页做出站方向卡和压缩存档附页。
++
 +const assert = require('node:assert/strict');
 +const fs = require('node:fs');
 +const os = require('node:os');
 +const path = require('node:path');
-+const crypto = require('node:crypto');
-+const fuzzy = require('../Plugin/OneRing/OneRingFuzzy');
-+const snapshot = require('../Plugin/OneRing/OneRingSnapshot');
-+const db = require('../Plugin/OneRing/OneRingDB');
-+const timeline = require('../Plugin/OneRing/OneRingTimelineCommon');
++const test = require('node:test');
++const { createProjectHome, normalizeHome, CARD_HEAD, CHECKPOINT_HEAD } = require('../modules/vcpLoop/projectHome');
++const { createLoopCompaction } = require('../modules/vcpLoop/breakpointCompaction');
 +
-+test('normalized text and snapshot hashes retain notice boundaries', () => {
-+    const fixtures = [
-+        [null, ''],
-+        [' \t群聊  正文 \n', '群聊 正文'],
-+        ['[AgentA的发言]:  正文', '[AgentA的发言]: 正文'],
-+        ['正文 [OneRing通知:a] \n [OneRing通知:b]  ', '正文'],
-+        ['正文[OneRing通知:含[左括号]', '正文'],
-+        ['正文[OneRing通知:外[OneRing通知:内]', '正文'],
-+        ['正文[OneRing通知:a] 后文', '正文[OneRing通知:a] 后文'],
-+        ['正文[OneRing通知:a] 后文[OneRing通知:b]', '正文[OneRing通知:a] 后文'],
-+        ['正文[OneRing通知:未结束', '正文[OneRing通知:未结束'],
-+        ['正文 [普通] [OneRing通知:]', '正文 [普通]'],
-+        ['[OneRing通知:a]', ''],
-+        ['] [OneRing通知:b]', ']'],
-+        ['甲[系统通知]隐藏[系统通知结束]乙', '甲乙'],
-+        ['甲<VCP_MULTIMODAL_INFO>服务器已处理多模态数据</VCP_MULTIMODAL_INFO>乙', '甲乙'],
-+        ['甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙',
-+            '甲<VCP_MULTIMODAL_INFO>普通示例</VCP_MULTIMODAL_INFO>乙']
-+    ];
-+    for (const [input, expected] of fixtures) {
-+        assert.equal(fuzzy.normalize(input), expected);
-+        assert.equal(snapshot.contentHash(input), crypto.createHash('sha256').update(expected).digest('hex'));
-+    }
++const HOME = {
++    projectId: 'p1', name: '登录页重构',
++    content: [
++        '# 登录页重构', '## 目标', '拆分表单组件并补齐校验。', '## 已定要求', '- 不改登录接口',
++        '## 当前工作', '- 拆分表单组件', '## 尚未处理', '- 窄窗布局', '## 待用户回应', '- 记住密码是否保留',
++        '## 已否定', '- 整页重写', '## 备注', '不进方向卡的节',
++    ].join('\n'),
++    todos: [{ seq: 2, title: '补充输入校验', status: 'doing', note: '先写测试' }],
++};
++
++test('没有首页或首页为空时不生效，形状不对的字段被丢弃', () => {
++    assert.equal(createProjectHome(undefined), null);
++    assert.equal(createProjectHome({ projectId: 'p1', content: '  ' }), null);
++    assert.equal(createProjectHome('文字'), null);
++    const home = normalizeHome({ ...HOME, content: 'x'.repeat(30000), todos: [{ title: '' }, null, { title: 'a', seq: 1 }] });
++    assert.equal(home.content.length, 20000);
++    assert.deepEqual(home.todos.map(todo => todo.title), ['a']);
 +});
 +
-+test('raw timestamp binding keeps internal whitespace and tolerates trailing whitespace', () => {
-+    const raw = '甲\n  \n 乙';
-+    const hash = crypto.createHash('sha256').update(raw).digest('hex');
-+    assert.equal(timeline.findClientRawHashMatchVariant(raw, hash).variant, 'raw');
-+    assert.equal(timeline.findClientRawHashMatchVariant(raw + '\u3000\u00a0\n', hash).variant, 'trim-end-whitespace');
-+    assert.equal(timeline.findClientRawHashMatchVariant('甲 乙', hash), null);
++test('方向卡附在出站副本最后一条用户消息末尾，原请求体和非对话请求不动', async () => {
++    const ph = createProjectHome(HOME, {});
++    const sent = [];
++    const fetchUpstream = async (url, options) => { sent.push({ url, body: options.body }); return 'ok'; };
++    const wrapped = ph.wrapFetch(fetchUpstream);
++    const original = { model: 'm', messages: [{ role: 'user', content: '第一句' }, { role: 'assistant', content: '好' },
++        { role: 'user', content: [{ type: 'text', text: '继续' }] }] };
++    const serialized = JSON.stringify(original);
++    assert.equal(await wrapped('http://gw/v1/chat/completions', { method: 'POST', body: serialized }), 'ok');
++    const body = JSON.parse(sent[0].body);
++    assert.equal(body.messages[0].content, '第一句');
++    const tail = body.messages[2].content.at(-1).text;
++    assert.match(tail, new RegExp(CARD_HEAD.replace(/[[\]]/g, '\\$&')));
++    assert.match(tail, /p1「登录页重构」/);
++    assert.match(tail, /目标：拆分表单组件/);
++    assert.match(tail, /已定要求.*不改登录接口/s);
++    assert.match(tail, /已否定.*整页重写/s);
++    assert.match(tail, /2\. \[doing\] 补充输入校验（先写测试）/);
++    assert.match(tail, /还在等用户回应.*记住密码/s);
++    assert.doesNotMatch(tail, /不进方向卡的节/);
++    assert.ok(Array.from(tail).length <= 1200 + 20);
++    assert.equal(serialized, JSON.stringify(original), '原请求体不变');
++    await wrapped('http://gw/v1/embeddings', { body: serialized });
++    assert.equal(sent[1].body, serialized);
 +});
 +
-+test('temporary SQLite: only assistant records compact runs >=4096 on insert and update', t => {
-+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-whitespace-'));
-+    t.after(() => {
-+        db.closeAll();
-+        fs.rmSync(root, { recursive: true, force: true });
++test('开关关掉时不附方向卡、不给存档附页', () => {
++    const ph = createProjectHome(HOME, { ProjectHomeCard: 'false', ProjectHomeCheckpoint: 'off' });
++    const fetchUpstream = () => {};
++    assert.equal(ph.wrapFetch(fetchUpstream), fetchUpstream);
++    assert.equal(ph.checkpointAppendix, '');
++});
++
++test('压缩存档成功后原样附上首页各节和未完成待办', async () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vcp-projecthome-'));
++    const rows = [];
++    const checkpoint = '<context_checkpoint>\n### 1. 目标\n- 继续\n</context_checkpoint>';
++    const sse = 'data: ' + JSON.stringify({ choices: [{ index: 0, delta: { content: checkpoint }, finish_reason: null }] }) + '\n\n'
++        + 'data: ' + JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'stop' }], usage: { prompt_tokens: 1000, completion_tokens: 50 } }) + '\n\n'
++        + 'data: [DONE]\n\n';
++    const loop = createLoopCompaction({
++        env: { LoopCompaction: 'request', LoopCompactionHardLine: '15000', LoopCompactionDir: path.join(root, 'loop-compaction') },
++        model: 'm', requestId: 'req1', write: row => rows.push(row),
++        fetch: async () => new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } }),
++        checkpointAppendix: createProjectHome(HOME, {}).checkpointAppendix,
 +    });
-+    const agent = 'WhitespaceFixture';
-+    const conn = db.getDb(agent, root);
-+    const read = id => conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(id);
-+    const timestamp = '2026-12-12 00:00:00';
-+    const short = '甲' + ' '.repeat(4095) + '乙';
-+    const long = '甲' + ' '.repeat(4096) + '乙' + '\n\t'.repeat(2500) + '丙';
-+    const cleaned = '甲\n乙\n丙';
-+    for (const role of ['user', 'assistant']) {
-+        const expected = role === 'assistant' ? cleaned : long;
-+        const id = db.insertMessage(agent, {
-+            role, frontendSource: 'fixture', content: long, timestamp
-+        }, root).lastInsertRowid;
-+        assert.equal(read(id).content, expected);
-+        assert.equal(snapshot.contentHash(read(id).content), snapshot.contentHash(long));
-+        db.updateMessageById(agent, id, short, root);
-+        assert.equal(read(id).content, short);
-+        db.updateMessageById(agent, id, long, root);
-+        assert.deepEqual(read(id), { content: expected, timestamp });
-+    }
-+});
-+test('snapshot edits use the same persistence policy without timestamp drift', t => {
-+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'onering-snapshot-'));
-+    t.after(() => {
-+        db.closeAll();
-+        fs.rmSync(root, { recursive: true, force: true });
-+    });
-+    const agent = 'SnapshotFixture';
-+    const source = 'fixture';
-+    const conn = db.getDb(agent, root);
-+    const blocks = ['问题一', '回答一', '问题二', '回答二'].map((text, index) => ({
-+        role: index % 2 ? 'assistant' : 'user', index, text
-+    }));
-+    for (const block of blocks) {
-+        db.insertMessage(agent, {
-+            role: block.role, frontendSource: source, content: block.text,
-+            timestamp: `2026-12-12 00:00:0${block.index}`
-+        }, root);
-+    }
-+    const saved = snapshot.saveSnapshotFromDb(agent, source, blocks, root);
-+    assert.equal(saved.mappedCount, 4);
-+    blocks[1].text = '编辑' + ' '.repeat(4096) + '后';
-+    const edit = snapshot.applySnapshotEdits(agent, source, blocks, root);
-+    assert.equal(edit.reliable, true);
-+    assert.equal(edit.editedCount, 1);
-+    const row = conn.prepare('SELECT content,timestamp FROM messages WHERE id=?').get(edit.editedDbIds[0]);
-+    assert.deepEqual(row, { content: '编辑\n后', timestamp: '2026-12-12 00:00:01' });
-+});
-\ No newline at end of file
++    loop.bindUpstream({ apiUrl: 'http://gw', apiKey: 'k', signal: new AbortController().signal });
++    const body = { model: 'm', stream: true, messages: [{ role: 'system', content: 's' }, { role: 'user', content: '请读这些文件' }] };
++    loop.noteRequestIn(body.messages);
++    loop.noteSent({ round: 1, sentCount: 2, loopCount: 2, body })('m');
++    loop.noteUsage({ prompt_tokens: 16000, completion_tokens: 100 });
++    loop.atBreakpoint({ kind: 'tool', gateBusy: false });
++    for (let i = 0; i < 200 && !rows.some(row => row.type === 'checkpoint'); i++) await new Promise(r => setTimeout(r, 5));
++    const saved = fs.readFileSync(path.join(root, 'loop-compaction', 'checkpoints', 'req1-1.md'), 'utf8');
++    assert.match(saved, /<\/context_checkpoint>\s+### 工程首页/);
++    assert.ok(saved.includes(CHECKPOINT_HEAD));
++    assert.match(saved, /#### 已否定\n- 整页重写/);
++    assert.match(saved, /#### 未完成 todo\n2\. \[doing\] 补充输入校验/);
++    assert.doesNotMatch(saved, /不进方向卡的节/);
++    fs.rmSync(root, { recursive
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
-- **PR #726** (2026-12-13): Feat/warped atlas replay (@CI-IISATO)
-- **PR #725** (2026-12-13): fix(ImageProcessor): 修复信任库迁移后实时多模态转写缺少上游配置 (@miaotouy)
-- **PR #724** (2026-12-13): feat(plugin): 增加 VCPContextBridge，向外部客户端提供原生上下文预处理 (@miaotouy)
-- **PR #723** (2026-12-13): fix(distributed): 同名工具按发起聊天的连接选择说明和执行节点 (@miaotouy)
-- **PR #722** (2026-12-13): feat(admin): 工具调用详情显示实际执行的分布式节点和版本 (@miaotouy)
+- **PR #756** (2026-12-22): feat(VMP): 新增通用模型供应商扩展底座与官方 SIWC ChatGPT 订阅插件（默认禁用） (@atmyrx)
+- **PR #754** (2026-12-22): fix(AgentAssistant): 规范化异步委托心流心跳的 [系统提示:] 前缀 (@InSciTech)
+- **PR #753** (2026-12-21): feat(vcpLoop): 工程首页方向卡与压缩存档附页 (@CI-IISATO)
+- **PR #752** (2026-12-21): feat: 交付 RiverMemo V6 与 RiverFix 发布链路 (@lioensky)
+- **PR #751** (2026-12-21): Add HealthVietnam plugin: zero-auth clinical calculators & public health MCP bridge (@pluginmd)
+- **PR #750** (2026-12-21): docs(Agent): 升级 Kerr 提示词对齐 ProjectForge V5 并移除硬编码盘符路径 (@infinite-vector)
 
 ---
 
@@ -2226,32 +2395,35 @@ fix(onering): 修复超长连续空白触发尾标正则平方级回溯卡死主
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Empirical Invariant Guard in AgentAssistant.js
 
 **RULE**:
-When implementing operations in `Plugin/VCPToolBridge/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76181568`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7a712a84`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/VCPToolBridge/README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-清单中的 `pluginType` 标明执行类型。插件声明了正整数超时时间时，清单会带上 `communication.timeout`（毫秒）。同步插件执行结束才返回结果，客户端可按该时限预留回传时间；异步插件的首次回执和后续执行可分别计时。
-
+    normalizeFlowlockHeartbeatPrompt,
+            const nextHeartbeatPrompt = normalizeFlowlockHeartbeatPrompt(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
+            state.nextHeartbeatPromptPreview = truncateText(nextHeartbeatPrompt);
+                content: nextHeartbeatPrompt
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            state.nextHeartbeatPromptPreview = truncateText(flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT);
+                content: flowlock.nextPrompt || DELEGATION_HEARTBEAT_PROMPT
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76181568` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7a712a84` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

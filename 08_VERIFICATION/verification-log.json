@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-TUIE",
-    "timestamp": "2026-12-19T21:09:12.758Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-9F4F",
-    "timestamp": "2026-12-19T21:21:19.311Z",
-    "repository": "mudler/locate-anything.cpp-gguf",
-    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-    "contentHash": "8ebc0ca0f2826d4515b3a312e361af026065970dfce56ac9717a4f1533aca9c1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-9G65",
-    "timestamp": "2026-12-19T21:21:20.669Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-9KXM",
     "timestamp": "2026-12-19T21:21:26.842Z",
     "repository": "react/react-native",
@@ -7492,6 +7447,51 @@
     "contentHash": "d5784ddf32b39b6a1ab7e218f70b0625c8e58e337549e482331b5b670b06bcd2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-QYJO",
+    "timestamp": "2026-12-22T11:10:06.948Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "bb71ded05687087de77de275a25a6afa60c68b9ffda5e1692674c76fcd221f6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VKLE",
+    "timestamp": "2026-12-22T11:13:42.146Z",
+    "repository": "patrickdevivo/askgit",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "379ff9c9d749dfa021bcf53b76fd46efd6fcce9d7cc4dbcc9c14489b5a3ab07f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-W087",
+    "timestamp": "2026-12-22T11:14:02.407Z",
+    "repository": "prithivMLmods/Gender-Classifier-Mini",
+    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
+    "contentHash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

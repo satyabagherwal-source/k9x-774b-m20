@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T10:42:55.712Z",
+  "last_updated": "2026-12-22T11:17:27.089Z",
   "total_verified_learnings": 9385,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39608,
+  "total_items": 39623,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227529,8 +227529,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "3649b7a1",
-      "content_hash": "2b5f019e3ec8fead48f94012f24b8707f09793abbc089f0521e6f01c1180c77e",
+      "source_version": "77d683d7",
+      "content_hash": "bb71ded05687087de77de275a25a6afa60c68b9ffda5e1692674c76fcd221f6f",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -227622,7 +227622,7 @@
         {
           "number": 11504,
           "title": "Empirical Invariant Guard in AgentAssistant.js",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11616,
@@ -227690,7 +227690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T03:50:20.824Z",
+      "verified_at": "2026-12-22T11:10:06.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227744,10 +227744,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "3649b7a1",
-      "content_hash": "9e5d61e85fb6680df9ccb3e6b1ba910335e64f24e2eb19f1674f908cafe15d26",
+      "source_version": "77d683d7",
+      "content_hash": "a5dbad59af02213a1a5a306a3f3f9804bddec5c093aace8163d0104ea0d7155d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:50:22.276Z"
+      "persisted_at": "2026-12-22T11:10:08.415Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -266198,9 +266198,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4be494e76d7763a53132e65735e16783fe7d8813d492f531981117652505170",
+      "content_hash": "516a395dcb93f75c0b025540c262368ac7dbb2f2ad89c73a3d506c83f38cd2ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:50:30.397Z"
+      "persisted_at": "2026-12-22T11:17:27.089Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -308999,16 +308999,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
       "source_version": "hf-prithivmlmods-gender-classifier-mini",
-      "content_hash": "5ba9121bf22e5dc1c41d505565f8b85269f1995cff90cc0118bcd2be0980b1fe",
+      "content_hash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
       "dossier_path": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15437,
+          "title": "Robust Device, Batch, and Channel Invariant Preprocessing for Vision Inference",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15438,
+          "title": "Unicode and Schema Integrity in Model Label Serializations",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:52:23.378Z",
+      "verified_at": "2026-12-22T11:14:01.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314956,10 +314967,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "76181568",
-      "content_hash": "c71f93ce0db02c6ae26d474928bf4afdbce9ef48152faa9b02672170b7066093",
+      "source_version": "77d683d7",
+      "content_hash": "cbc332545f2c665961025ddac887462fd92ce3a15bf024e37d45a7967315708f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T16:24:45.405Z"
+      "persisted_at": "2026-12-22T11:10:07.980Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -314969,9 +314980,9 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "09ca8cb04172ebc3fcb55ddec7cc702e85b3b898659a944e8b233636f859ede1",
+      "content_hash": "cc67bf7387e8c5dbc046e28e1dd644edf4959f4ee81b81c7511e92103ea43040",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T16:24:51.057Z"
+      "persisted_at": "2026-12-22T11:17:26.584Z"
     },
     "rule-9254": {
       "learning_id": "rule-9254",
@@ -408405,25 +408416,25 @@
       "rule_number": 11504,
       "title": "Empirical Invariant Guard in AgentAssistant.js",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "9de9efee",
+      "source_version": "77d683d7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T04:01:35.208Z"
+      "verified_at": "2026-12-22T11:10:06.437Z"
     },
     "candidate_directive-empirical-invariant-guard-in-agentassistant-js": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-agentassistant-js",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-73IU-empirical-invariant-guard-in-agentassistant-js.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0DC1-empirical-invariant-guard-in-agentassistant-js.md",
       "title": "Empirical Invariant Guard in AgentAssistant.js",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "19a0e6972e984eebc85b19993baa44a28875aa000bedfaf564ccae836c56bf5a",
+      "content_hash": "1735c1c447463c685c7587a52699d66f11f7a94a9454fd6708ba6a3c5eb1fbed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T04:01:40.762Z"
+      "persisted_at": "2026-12-22T11:17:26.018Z"
     },
     "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants",
@@ -547094,14 +547105,29 @@
       "slug": "patrickdevivo-askgit",
       "platform": "github",
       "source_url": "https://github.com/patrickdevivo/askgit",
-      "source_version": "0e47026c",
-      "content_hash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+      "source_version": "0f7fedaa",
+      "content_hash": "379ff9c9d749dfa021bcf53b76fd46efd6fcce9d7cc4dbcc9c14489b5a3ab07f",
       "dossier_path": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
       "promoted_rules": [
         {
+          "number": null,
+          "title": "Environment Isolation Invariant for Host VCS Invocations",
+          "status": "WITHHELD_REJECT"
+        },
+        {
           "number": 15165,
           "title": "update module github.com/go-git/go-git/v5 to v5.11.0 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15435,
+          "title": "Subprocess Pipe Asynchronous Stderr Drain Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15436,
+          "title": "Database Dynamic Query Virtualization Barrier Rule",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -547110,7 +547136,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T19:09:03.827Z",
+      "verified_at": "2026-12-22T11:13:41.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -547164,10 +547190,10 @@
       "relative_path": "08_VERIFICATION/patrickdevivo-askgit-verification-protocol-empirical-defect-shield-for-patrickde.md",
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo/askgit",
       "repository": "patrickdevivo/askgit",
-      "source_version": "0e47026c",
-      "content_hash": "7edcacc234105ca92777dd5346da8364c22b5e67fdd52aec3718b71e6d0aa2ce",
+      "source_version": "0f7fedaa",
+      "content_hash": "fea25d6b64d3c794026e0288815e0712f8d8ed5ae361f5ed26914d481ed1a7bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:09:06.054Z"
+      "persisted_at": "2026-12-22T11:13:44.769Z"
     },
     "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security": {
       "item_id": "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security",
@@ -547201,9 +547227,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo-askgit-learnings",
       "repository": "patrickdevivo-askgit-learnings",
       "source_version": "HEAD",
-      "content_hash": "b51125602650a3ead427c1d13e9507ce7514a2b42b92c044a73eb04c6bddd53a",
+      "content_hash": "05febf3b81a586690fd8d622898da2d94ffcef3fdd682200d2b321b7742c7e9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:09:16.821Z"
+      "persisted_at": "2026-12-22T11:15:57.149Z"
     },
     "rule-15166": {
       "learning_id": "rule-15166",
@@ -556761,6 +556787,194 @@
       "content_hash": "3ef20368cd309a04835d4068780086451bdb2b15231c7a6dcde11e40ca5d4d3b",
       "domain_letter": "D",
       "persisted_at": "2026-12-22T10:26:59.906Z"
+    },
+    "rule-15435": {
+      "learning_id": "rule-15435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15435,
+      "title": "Subprocess Pipe Asynchronous Stderr Drain Rule",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "0f7fedaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T11:13:41.638Z"
+    },
+    "rule-15436": {
+      "learning_id": "rule-15436",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15436,
+      "title": "Database Dynamic Query Virtualization Barrier Rule",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "0f7fedaa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T11:13:41.638Z"
+    },
+    "candidate_directive-subprocess-pipe-asynchronous-stderr-drain-rule": {
+      "item_id": "candidate_directive-subprocess-pipe-asynchronous-stderr-drain-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YF57-subprocess-pipe-asynchronous-stderr-drain-rule.md",
+      "title": "Subprocess Pipe Asynchronous Stderr Drain Rule",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87677f42f695fcded9f3f3f17f52febca9b1bac9b88d343942be656e5ce7486e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T11:15:55.054Z"
+    },
+    "candidate_directive-environment-isolation-invariant-for-host-vcs-invocations": {
+      "item_id": "candidate_directive-environment-isolation-invariant-for-host-vcs-invocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YF57-environment-isolation-invariant-for-host-vcs-invocations.md",
+      "title": "Environment Isolation Invariant for Host VCS Invocations",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "488bd5d9097ac688f274e61c64532bcf447bdeac9dfaf1e25efde65626aa01d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T11:15:55.596Z"
+    },
+    "candidate_directive-database-dynamic-query-virtualization-barrier-rule": {
+      "item_id": "candidate_directive-database-dynamic-query-virtualization-barrier-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YF58-database-dynamic-query-virtualization-barrier-rule.md",
+      "title": "Database Dynamic Query Virtualization Barrier Rule",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9149680cf0c2adb756314a71304fc8f86917e6a99d2d0f5f5c6b3765edfead97",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T11:15:56.138Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-patrickdevivo-askgit-technical-construction-intelligence-patrickdevivo-askgit-co.md",
+      "title": "Technical Construction Intelligence: patrickdevivo/askgit Core Invariants",
+      "repository": "patrickdevivo/askgit",
+      "source_version": "0f7fedaa",
+      "content_hash": "e50772b0275249b7f63280a9d7326bad82e3c589c00a0e7b0e5e9a6e70959576",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T11:13:44.348Z"
+    },
+    "rule-15437": {
+      "learning_id": "rule-15437",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15437,
+      "title": "Robust Device, Batch, and Channel Invariant Preprocessing for Vision Inference",
+      "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
+      "source_version": "hf-prithivmlmods-gender-classifier-mini",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T11:14:01.900Z"
+    },
+    "rule-15438": {
+      "learning_id": "rule-15438",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15438,
+      "title": "Unicode and Schema Integrity in Model Label Serializations",
+      "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
+      "source_version": "hf-prithivmlmods-gender-classifier-mini",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T11:14:01.900Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-prithivmlmods-gender-classifier-mini-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-prithivmlmods-gender-classifier-mini-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-prithivmlmods-gender-classifier-mini-technical-construction-intelligence-prit.md",
+      "title": "Technical Construction Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
+      "repository": "prithivMLmods/Gender-Classifier-Mini",
+      "source_version": "hf-prithivmlmods-gender-classifier-mini",
+      "content_hash": "754a90aac6b003c5ae8cc7301f1a96c58986932aef634e190bf4b3a1c8bc02be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T11:14:03.339Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-prithivmlmods-gender-classifie": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prithivmlmods-gender-classifie",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-prithivmlmods-gender-classifier-mini-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for prithivMLmods/Gender-Classifier-Mini",
+      "repository": "prithivMLmods/Gender-Classifier-Mini",
+      "source_version": "hf-prithivmlmods-gender-classifier-mini",
+      "content_hash": "2c02837c9cb191a509b403129305574dc5507c1132cb653cb43afe93b71f1e7c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T11:14:03.859Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-patrickdevivo-askgit-learnings-technical-construction-intelligence-patrickdevivo.md",
+      "title": "Technical Construction Intelligence: patrickdevivo-askgit-learnings Core Invariants",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ab14a53e73a4b77a239b37d913f167cc1ded058bde8aacf695ddc07f02d3303",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T11:15:56.677Z"
+    },
+    "candidate_directive-robust-device-batch-and-channel-invariant-preprocessing-for-vision-inference": {
+      "item_id": "candidate_directive-robust-device-batch-and-channel-invariant-preprocessing-for-vision-inference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-04PS-robust-device-batch-and-channel-invariant-preprocessing-for-vision-inference.md",
+      "title": "Robust Device, Batch, and Channel Invariant Preprocessing for Vision Inference",
+      "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c720e72a10a5f854b6e5359c80fa9d9159421688fdc64d0047166419f30053f2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T11:17:14.849Z"
+    },
+    "candidate_directive-unicode-and-schema-integrity-in-model-label-serializations": {
+      "item_id": "candidate_directive-unicode-and-schema-integrity-in-model-label-serializations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-04PS-unicode-and-schema-integrity-in-model-label-serializations.md",
+      "title": "Unicode and Schema Integrity in Model Label Serializations",
+      "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d8a5b95910599b04ff728978cf3bf78504b5da69fcead8fdfe19a8777ef752d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T11:17:15.424Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-prithivmlmods-gender-classifier-mini-learnings-technical-construction-intelli.md",
+      "title": "Technical Construction Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
+      "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2dadd0b6d067c1a6e3429c14c67a63eb70fa98697e1e98232022d4b089860cf7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T11:17:16.002Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-prithivmlmods-gender-classi": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-prithivmlmods-gender-classi",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-prithivmlmods-gender-classifier-mini-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-prithivmlmods-gender-classifier-mini-learnings",
+      "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcb62f48ef805325c712c98053ce1eb117a394d2eed9e3685410d931e7a4af51",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T11:17:16.517Z"
     }
   },
   "ai-builder-brain": {
