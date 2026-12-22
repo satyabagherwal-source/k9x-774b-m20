@@ -20895,3 +20895,8 @@
 | `CYCLE-20261222-F6CE` | `2026-12-22T01:41:04.862Z` | `Comfy-Org/MOSS-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-moss-image-learnings.md` | Yes (`d1760a23...`) |
 | `CYCLE-20261222-FEPZ` | `2026-12-22T01:41:15.719Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15374` | Yes (`52e42eaf...`) |
 | `CYCLE-20261222-Z5XS` | `2026-12-22T01:56:37.456Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`48b80f69...`) |
+| `CYCLE-20261222-J9S4` | `2026-12-22T02:12:15.556Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`1a76dc69...`) |
+| `CYCLE-20261222-JFQ8` | `2026-12-22T02:12:23.264Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15375` | Yes (`bc9eeeec...`) |
+| `CYCLE-20261222-JI80` | `2026-12-22T02:12:26.496Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15376` | Yes (`1e67228a...`) |
+| `CYCLE-20261222-JLUB` | `2026-12-22T02:12:31.187Z` | `qdrant/qdrant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15377` | Yes (`a5e8ed6a...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T02:13:11.718Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E6178272` [Domain H] | Yes (`eb175fbc...`) |

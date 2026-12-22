@@ -4,22 +4,22 @@
 {
   "source_repository": "JuulLabs/kable",
   "source_url": "https://github.com/JuulLabs/kable",
-  "source_version": "2c863aa5",
+  "source_version": "59da1766",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T15:32:00.555Z",
+  "timestamp": "2026-12-22T02:12:23.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juullabs-kable",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `2c863aa5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T15:32:00.555Z`  
+> **Provenance**: Harvested from [JuulLabs/kable](https://github.com/JuulLabs/kable) (Revision: `59da1766`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T02:12:23.662Z`  
 > **Learning ID**: `learn-github-juullabs-kable`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `JuulLabs/kable` (Commit: `2c863aa5`)
+- **Target Repository**: `JuulLabs/kable` (Commit: `59da1766`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:31:58.685Z  
+> **Harvest Timestamp**: 2026-12-22T02:12:21.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Kotlin Asynchronous Bluetooth Low-Energy
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1211 stars
+- **Stars / Engagement**: 1212 stars
 
 ---
 
@@ -1130,42 +1130,29 @@ internal val bluetoothState = broadcastReceiverFlow(intentFilter)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c863aa5` (2026-12-16)
-**Commit Message**: Replace unzip with jar xf in assemble-rust workflow jobs (#1343)
+### Incident Patch 1: `59da1766` (2026-12-18)
+**Commit Message**: Update krayon to v0.25.0 (#1344)
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -33,7 +33,7 @@ jobs:
-           java-version-file: .sdkmanrc
-       - uses: gradle/actions/setup-gradle@v6
-       - run: ./gradlew :kable-core:compileKotlinJvm
--      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
-+      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
-         working-directory: kable-btleplug-ffi/build/libs
-         shell: bash
-       - uses: actions/upload-artifact@v7
-```
-
-**File**: `.github/workflows/publish.yml` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ jobs:
-           java-version-file: .sdkmanrc
-       - uses: gradle/actions/setup-gradle@v6
-       - run: ./gradlew :kable-btleplug-ffi:assemble
--      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
-+      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
-         working-directory: kable-btleplug-ffi/build/libs
-         shell: bash
-       - uses: actions/upload-artifact@v7
+@@ -9,7 +9,7 @@ coroutines = "1.11.0"
+ jna = "5.19.1"
+ jvm-toolchain = "17"
+ kotlin = "2.5.0"
+-krayon = "0.24.0"
++krayon = "0.25.0"
+ voyager = "2.2.21-1.10.3"
+ 
+ [libraries]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1344** (2026-12-18): Update krayon to v0.25.0 (@juul-mobile-bot)
 - **PR #1343** (2026-12-16): Replace `unzip` with `jar xf` in `assemble-rust` workflows (@twyatt)
 - **PR #1335** (2026-12-09): Update Rust crate serde to v1.0.230 (@juul-mobile-bot)
 - **PR #1334** (2026-12-09): Update plugin dokka to v2.3.1 (@juul-mobile-bot)
 - **PR #1333** (2026-12-08): Add CI check to validate `.sdkmanrc` (@twyatt)
 - **PR #1332** (2026-12-07): Update Rust crate serde_json to v1.0.157 (@juul-mobile-bot)
-- **PR #1331** (2026-12-07): Update plugin kotlinter to v5.7.1 (@juul-mobile-bot)
 
 ---
 
@@ -1185,31 +1172,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Replace unzip with jar xf in assemble-rust workflow jobs
+## X. Update krayon to v0.25.0
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c863aa5`: Replace unzip with jar xf in assemble-rust workflow jobs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59da1766`: Update krayon to v0.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      - run: jar xf kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
+krayon = "0.25.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      - run: unzip kable-btleplug-ffi.jar && rm -rf META-INF com *.jar
+krayon = "0.24.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c863aa5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59da1766` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

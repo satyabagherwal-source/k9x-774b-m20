@@ -4,24 +4,24 @@
 {
   "source_repository": "qdrant/qdrant",
   "source_url": "https://github.com/qdrant/qdrant",
-  "source_version": "f3b7a4fb",
+  "source_version": "59dc45d1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T17:41:56.178Z",
+  "timestamp": "2026-12-22T02:12:31.584Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-qdrant-qdrant",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `f3b7a4fb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:41:56.178Z`  
+> **Provenance**: Harvested from [qdrant/qdrant](https://github.com/qdrant/qdrant) (Revision: `59dc45d1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T02:12:31.584Z`  
 > **Learning ID**: `learn-github-qdrant-qdrant`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from qdrant/qdrant:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/qdrant-qdrant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/qdrant/qdrant](https://github.com/qdrant/qdrant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:41:53.524Z  
+> **Harvest Timestamp**: 2026-12-22T02:12:29.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 36049 stars
+- **Stars / Engagement**: 36130 stars
 
 ---
 
@@ -53,7 +53,11 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `lib/collection/src/collection/state_management.rs`
 ```
+#[cfg(test)]
+mod tests;
+
 use std::collections::HashSet;
+use std::num::NonZeroU32;
 
 use ahash::AHashMap;
 use common::ambient::AmbientFutureExt;
@@ -65,12 +69,14 @@ use crate::collection::Collection;
 use crate::collection::payload_index_schema::PayloadIndexSchema;
 use crate::collection_state::{ShardInfo, State};
 use crate::config::{CollectionConfigInternal, CollectionParams};
+use crate::operations::cluster_ops::ReshardingDirection;
 use crate::operations::types::{CollectionError, CollectionResult};
 use crate::shards::replica_set::ShardReplicaSet;
 use crate::shards::resharding::ReshardState;
 use crate::shards::shard::{PeerId, ShardId};
 use crate::shards::shard_holder::ShardTransferChange;
 use crate::shards::shard_holder::shard_mapping::ShardKeyMapping;
+use crate::shards::shard_trait::WaitUntil;
 use crate::shards::transfer::ShardTransfer;
 
 impl Collection {
@@ -103,20 +109,65 @@ impl Collection {
         // Used to detect which named vectors have changed after applying new config
         let old_collection_config = self.collection_config.read().await.params.clone();
 
-        // Apply config first — this updates the collection-level vector definitions
+        // Apply config first so that any replica created by apply_shard_info uses the target schema.
         let new_config = config.clone();
+
+        // A higher shard_number is persisted in `apply_shard_info`, once the new shards exist
+        let target_shard_number = config.params.shard_number;
+        let mut config = config;
+        config.params.shard_number = old_collection_config.shard_number.min(target_shard_number);
+
         self.apply_config(config).await?;
         self.apply_shard_transfers(transfers, this_peer_id, abort_transfer)
             .await?;
+        self.mark_receivers_of_missed_abort(resharding.as_ref(), &shards)
+            .await?;
         self.apply_reshard_state(resharding).await?;
-        self.apply_shard_info(shards, shards_key_mapping).await?;
+        self.apply_shard_info(shards, shards_key_mapping, target_shard_number)
+            .await?;
         self.apply_payload_index_schema(payload_index_schema)
             .await?;
         // Reconcile named vectors at the segment level to match the new config.
         // This ensures segments have the correct vector storages after a Raft snapshot.
         self.apply_vector_name_schema(old_collection_config, &new_config)
             .await?;
+        // The snapshot may have ended transfers or a resharding that blocked a marked shard
+        self.trigger_marker_cleanup();
         Ok(())
+    }
+
+    /// Mark receivers of a scale-down that consensus aborted while this peer was behind
+    ///
+    /// The regular abort marks them, but a Raft snapshot skips it.
+    async fn mark_receivers_of_missed_abort(
+        &self,
+        new_resharding: Option<&ReshardState>,
+        new_shards: &AHashMap<ShardId, ShardInfo>,
+    ) -> CollectionResult<()> {
+        let shard_holder = self.shards_holder.read().await;
+        let Some(old) = shard_holder.resharding_state() else {
+            return Ok(());
+        };
+        // A scale-down restarted with the same uuid restarts at an earlier stage or with another
+        // key, its abort still left copies
+        if old.direction != ReshardingDirection::Down
+            || new_resharding.is_some_and(|new| new.continues(&old))
+        {
+            return Ok(());
+        }
+        // The leaving shard is gone if the scale-down finished
+        if !new_shards.contains_key(&old.shard_id) {
+            return Ok(());
+        }
+
+        log::info!(
+            "Marking shards of collection {} for cleanup, consensus aborted resharding {} while this peer was behind",
+            self.id,
+            old.uuid,
+        );
+        shard_holder
+            .mark_receivers(old.shard_key.as_ref(), old.shard_id)
+            .await
     }
 
     async fn apply_shard_transfers(
@@ -240,56 +291,7 @@ impl Collection {
 
             // Destructure `new_config`, to ensure we compare all config fields. Compiler would
             // complain, if new field is added to `CollectionConfig` struct, but not destructured
-            // explicitly. We have to explicitly compare config fields, because we want to compare
-            // `wal_config` and `strict_mode_config` independently of other fields.
-            let CollectionConfigInternal {
-                params,
-                hnsw_config,
-                optimizer_config,
-                wal_config,
-                quantization_config,
-                strict_mode_config,
-                uuid: _,
-                metadata,
-                created_at: _,
-            } = &new_config;
-
-            let is_core_config_updated = params != &config.params
-                || hnsw_config != &config.hnsw_config
-                || optimizer_config != &config.optimizer_config
-                || quantization_config != &config.quantization_config;
-
-            let is_metadata_updated = metadata != &config.metadata;
-
-            let is_wal_config_updated = wal_config != &config.wal_config;
-            let is_strict_mode_config_updated = strict_mode_config != &config.strict_mode_config;
-
-            let is_config_updated = is_uuid_assigned
-                || is_core_config_updated
-                || is_wal_config_updated
-                || is_strict_mode_config_updated
-                || is_metadata_updated;
-
-            if !is_config_updated {
-                return Ok(());
-            }
-
-            if is_wal_config_updated {
-                log::warn!(
-                    "WAL config of collection {} updated when applying Raft snapshot, \
-                     but updated WAL config will only be applied on Qdrant restart",
-                    self.id,
-                );
-            }
-
-            // Save before updating config in memory. If saving fails, the in-memory config
-            // must stay unchanged, so retrying the same state applies and saves it again,
-            // instead of seeing no changes.
-            new_config.save(&self.path)?;
-            *config = new_config;
-
-            // We need to recreate optimizers, if "core" config was updated
-            recreate_
+            // explicitly. We
 ```
 
 ### Core Architecture Module: `lib/collection/src/collection_manager/segments_searcher/rescore.rs`
@@ -369,6 +371,86 @@ impl SegmentsSearcher {
 
         Ok(top)
     }
+}
+
+```
+
+### Core Architecture Module: `lib/collection/src/collection_manager/segments_searcher/shard_rescore.rs`
+```
+//! Rescoring of quantized search results once per shard, after merging the segments: the
+//! shard side of [`SegmentSearch::Candidates`]. Which segments return candidates, and how
+//! many, is decided in `search_plan`.
+//!
+//! 1. The shard merges the candidates of all segments, dropping outdated versions, and keeps
+//!    the best `oversampling * limit` by quantized score. Quantized scores of different
+//!    segments are compared here: they all approximate the same original score, as within
+//!    one segment.
+//! 2. Each kept candidate is rescored with its original vector, in the segment that found it
+//!    ([`ReadSegmentEntry::rescore_at`]), one blocking task per segment for all requests.
+//!    A segment reads payload and vectors for its best `limit` rescored points only.
+//! 3. The rescored candidates are merged with the final results of the other segments.
+//!
+//! [`SegmentSearch::Candidates`]: super::search_plan::SegmentSearch::Candidates
+//! [`ReadSegmentEntry::rescore_at`]: segment::entry::entry_point::ReadSegmentEntry::rescore_at
+
+use std::time::Duration;
+
+use segment::data_types::query_context::SegmentQueryContext;
+use segment::data_types::vectors::QueryVector;
+use segment::types::{PointAtOffset, ScoredPoint};
+use shard::search::{BatchSearchParams, CoreSearchRequestBatch};
+
+use super::BatchOffset;
+use crate::collection_manager::holders::segment_holder::LockedSegment;
+use crate::operations::types::{CollectionError, CollectionResult};
+
+/// Candidates of one request to rescore in one segment.
+pub(super) struct RescoreJob {
+    pub batch_id: BatchOffset,
+    pub points: Vec<PointAtOffset>,
+}
+
+/// Rescores candidates in the segment that found them, with the original vectors, and reads
+/// their payload and vectors as the request asks.
+///
+/// Returns the rescored points of each job, best first. A candidate the segment no longer
+/// holds as it found it is left out.
+pub(super) fn rescore_in_segment(
+    segment: LockedSegment,
+    request: &CoreSearchRequestBatch,
+    jobs: Vec<RescoreJob>,
+    segment_query_context: &SegmentQueryContext,
+    timeout: Duration,
+) -> CollectionResult<Vec<(BatchOffset, Vec<ScoredPoint>)>> {
+    if segment_query_context.is_stopped() {
+        return Err(CollectionError::cancelled(
+            "Rescoring in segment was cancelled",
+        ));
+    }
+
+    let locked_segment = segment.get();
+    let Some(read_segment) = locked_segment.try_read_for(timeout) else {
+        return Err(CollectionError::timeout(timeout, "rescore"));
+    };
+
+    jobs.into_iter()
+        .map(|RescoreJob { batch_id, points }| {
+            let search = &request.searches[batch_id];
+            let params = BatchSearchParams::from(search);
+            let query_vector = QueryVector::from(search.query.clone());
+            let rescored = read_segment.rescore_at(
+                params.vector_name,
+                &query_vector,
+                &points,
+                // The segment has no more points than that in the final results
+                search.limit + search.offset,
+                &params.with_payload,
+                &params.with_vector,
+                segment_query_context,
+            )?;
+            Ok((batch_id, rescored))
+        })
+        .collect()
 }
 
 ```
@@ -625,14 +707,15 @@ use super::update_tracker::UpdateTracker;
 use crate::collection_manager::optimizers::TrackerLog;
 use crate::common::adaptive_handle::AdaptiveSearchHandle;
 use crate::common::memory_reporter::CollectionMemoryReport;
-use crate::operations::OperationWithClockTag;
 use crate::operations::point_ops::WriteOrdering;
 use crate::operations::types::{
     CollectionError, CollectionInfo, CollectionResult, CountResult, OptimizersStatus,
     PointRequestInternal, UpdateResult,
 };
 use crate::operations::universal_query::shard_query::{ShardQueryRequest, ShardQueryResponse};
+use crate::operations::{CollectionUpdateOperations, OperationWithClockTag};
 use crate::shards::local_shard::LocalShard;
+use crate::shards::local_shard::shard_ops::{SubmitOutcome, await_update_result};
 use crate::shards::shard_trait::{ShardOperation, WaitUntil};
 use crate::shards::telemetry::LocalShardTelemetry;
 use crate::wal_ack_pin::{WalAckPinGuard, WalAckPins};
@@ -648,6 +731,14 @@ const MAX_BATCH_OPS: usize = 10_000;
 
 /// Number of times to retry transferring updates batch
 const BATCH_RETRIES: usize = MAX_RETRY_COUNT;
+
+/// Largest batch at the end of the WAL that is transferred while holding `update_lock`.
+/// A larger one is transferred without the lock first, so writes to the shard are only blocked
+/// for the few operations that arrive meanwhile.
+pub(crate) const MAX_LOCKED_TAIL_OPS: usize = 64;
+
+/// Maximum number of times the end of the WAL is transferred without `update_lock`.
+pub(crate) const MAX_UNLOCKED_TAIL_ROUNDS: usize = 4;
 
 /// QueueProxyShard shard
 ///
@@ -796,6 +887,21 @@ impl QueueProxyShard {
         self.inner_unchecked().transfer_all_missed_updates().await
     }
 
+    /// Submit an update to `wrapped_shard` without waiting for it to complete
+    ///
+    /// The result can be awaited with [`await_update_result`] after releasing outer locks.
+    ///
+    /// # Cancel safety
+    ///
+    /// This method is cancel safe.
+    pub async fn submit_update(
+        &self,
+        operation: OperationWithClockTag,
+        wait: WaitUntil,
+    ) -> CollectionResult<SubmitOutcome> {
+        self.inner_unchecked().submit_update(operation, wait).await
+    }
+
     pub async fn on_optimizer_config_update(&self) -> CollectionResult<()> {
         self.inner_unchecked()
             .wrapped_shard
@@ -811,43 +917,7 @@ impl QueueProxyShard {
 
     pub fn trigger_optimizers(&self) {
         self.inner_unchecked().wrapped_shard.trigger_optimizers();
-    }
-
-    pub async fn get_telemetry_data(
-        &self,
-        detail: TelemetryDetail,
-        timeout: Duration,
-    ) -> CollectionResult<LocalShardTelemetry> {
-        self.inner_unchecked()
-            .wrapped_shard
-            .get_telemetry_data(detail, timeout)
-            .await
-    }
-
-    pub async fn get_optimization_status(
-        &self,
-        timeout: Duration,
-    ) -> CollectionResult<OptimizersStatus> {
-        self.inner_unchecked()
-            .wrapped_shard
-            .get_optimization_status(timeout)
-            .await
-    }
-
-    pub async fn get_size_stats(&self, timeout: Duration) -> CollectionResult<SizeStats> {
-        self.inner_unchecked()
-            .wrapped_shard
-            .get_size_stats(timeout)
-            .await
-    }
-
-    pub fn update_tracker(&self) -> &UpdateTracker {
-        self.inner_unchecked().wrapped_shard.update_tracker()
-    }
-
-    pub fn optimizers_log(&self) -> Arc<ParkingMutex<TrackerLog>> {
-        self.inner_unchecked().wrapped_shard.optimizers_log()
-   
+    
 ```
 
 ### Core Architecture Module: `lib/collection/src/shards/replica_set/replica_set_state.rs`
@@ -1665,32 +1735,20 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `lib/collection/src/update_workers/internal_update_result.rs`
-```
-use segment::types::SeqNumberType;
-
-use crate::operations::types::UpdateStatus;
-
-/// Structure used to talk between update worker and update API handler
-#[derive(Debug, Clone, Copy)]
-pub struct InternalUpdateResult {
-    pub op_num: SeqNumberType,
-    pub status: UpdateStatus,
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12104** (2026-12-14): **Binary-quantized ANN search returns unscaled BQ scores outside the cosine [-1, 1] domain (rescore=false), and the #11257 Manhattan ranking inversion still reproduces in 1.20.0**
-  *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior With binary quantization enabled and `quantization.rescore=false`, an ANN search on a `Cosine` collection returns the **raw binary-dot score** instead of a cosine similarity. For 4-dimensional ±1 vectors the reported score reaches `4.0` — well outside the cosine value domain `[-1, 1]` that the metric contract (and every other code path, including `rescore=true` and plain search) returns.  Observed on one collection (`distance=Cosine`, `BinaryQuantization(always_ram=true)`, rows `[±1,±1,±1,±1]`, query `[1,1,1,1]`):  | path | returned (id, score) | |---|---| | ANN, `rescore=false` | `[(0, **4.0**), (1, 0.0), (2, 0.0), (3, 0.0)]` | | ANN, `rescore=true` | `[(0, 1.0), (1, 0.0), (2, 0.0), (3, 0.0)]` | | plain search / exact | `[(0, 1.0), (1, 0.0), (2, 0.0), (3, 0.0)]` |  `4.0` is the Hamming-space dot product of the ±1 binarized vectors (dimension 4, identical signs), not a cosine similarity. Any client that interprets scores per the collection metric — score thresholds, `score_threshold` filtering, score fusion, or cross-collection comparisons — misbehaves when it receives `4.0` for a cosine metric.  Additionally, the **Manhattan** variant reported in `#11257` (closed) still reproduces exactly as described on `1.20.0`: with `rescore=false`, the self point (true Manhattan distance 0) is returned with the **largest** score `4.0` while other points return `0.0` — i.e. the discrete BQ distance le
+- **Issue #12128** (2026-12-21): **Exact facet on a sharded collection drops remote shards' counts for values outside their top `limit`**
+  *Symptoms*: ## Current Behavior  On a collection whose shards sit on several nodes, an exact facet request with a `limit` can return the wrong top values. Each remote node cuts its exact counts down to the request's `limit` before the node handling the request adds the shards' counts together. A value that is frequent across all shards, but not in any single remote shard's top `limit`, loses those shards' counts. The approximate facet (`"exact": false`) gets the same data right, because it oversamples the per-shard limit.  Setup: three nodes with one shard each. I used custom sharding so the data layout is deterministic. Each shard holds 2 points with `city: "Paris"` and 3 points with a city of its own (Amsterdam, Berlin, Copenhagen). So Paris has 6 points in all and each other city has 3. Output of the script below on `qdrant/qdrant:v1.20.3`, the same on every node:  ``` points with city=Paris (count API): 6 node :16331  approximate, limit 1: {"Paris":6} node :16331  exact,       limit 1: {"Amsterdam":3} node :16331  exact,       limit 2: {"Paris":6,"Amsterdam":3} node :16332  approximate, limit 1: {"Paris":6} node :16332  exact,       limit 1: {"Amsterdam":3} node :16332  exact,       limit 2: {"Paris":6,"Amsterdam":3} node :16333  approximate, limit 1: {"Paris":6} node :16333  exact,       limit 1: {"Amsterdam":3} node :16333  exact,       limit 2: {"Paris":6,"Amsterdam":3} ```  It is not specific to custom sharding, and it happens with the default limit. I used automatic sharding (3 
 
-- **Issue #12094** (2026-12-14): **Cosine search returns score 0 for a large positively scaled query**
-  *Symptoms*: <!--- Provide a general summary of the issue in the Title above -->  ## Current Behavior <!--- Tell us what happens instead of the expected behavior -->  ## Steps to Reproduce ```python from qdrant_client import QdrantClient, models  client = QdrantClient(url="http://localhost:6333") collection = "cosine_extreme_query_repro"  client.recreate_collection(     collection_name=collection,     vectors_config=models.VectorParams(         size=4,         distance=models.Distance.COSINE,     ), )  base = [     0.2739233672618866,     -0.46042656898498535,     -0.9180529713630676,     -0.9669447541236877, ]  client.upsert(     collection_name=collection,     points=[         models.PointStruct(id=i, vector=base)         for i in range(3)     ], )  ordinary = client.query_points(     collection_name=collection,     query=base,     limit=3,     params=models.SearchParams(exact=True), ).points  scaled_query = [9.669447541236878e24 * value for value in base]  scaled = client.query_points(     collection_name=collection,     query=scaled_query,     limit=3,     params=models.SearchParams(exact=True), ).points  print([(p.id, p.score) for p in ordinary]) # Expected/observed in the affected build: # Approximately [(0, 1.0), (1, 1.0), (2, 1.0)]  print([(p.id, p.score) for p in scaled]) # Actual: # Scores collapse to 0. ```  ## Expected Behavior Because cosine similarity is scale-invariant for positive query scaling, the scaled query should produce approximately the same scores as the ordinary 
+- **Issue #12126** (2026-12-16): **Guard for protection against SIGSEGV**
+  *Symptoms*: If `writable` is set to `false` when calling `write/write_batch`, a SIGSEGV will be triggered. A guard has been added by analogy for `append`
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/qdrant/qdrant/pull/12126?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><strong
+  > Thanks — the guard is right. We'll take it from here: we'll adjust the test to use a non-empty file so it fails without the guard (with a zero-length file the write is already rejected as out of bounds).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1707,106 +1765,791 @@ pub struct InternalUpdateResult {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3b7a4fb` (2026-12-15)
-**Commit Message**: Bump version to 1.20.4 (#12142)
+### Incident Patch 1: `2bbc1677` (2026-12-18)
+**Commit Message**: fix(collection): keep collection config intact during snapshot vector schema reconciliation (#11774)
 
-**File**: `Cargo.lock` (modified, +2/-2)
+* fix(collection): avoid mutating collection config during snapshot vector schema reconciliation
+
+Signed-off-by: bc15575202581 <[REDACTED_EMAIL]>
+
+* [AI] Reconcile Raft snapshot vector schema from actual local shard segments
+
+Inspect each local shard's actual segment vector configs against the target
+schema instead of relying solely on old_collection_params vs target_config.
+This ensures retrying apply_state with the same Raft snapshot after a
+partial shard failure or crash still detects and repairs every divergent
+shard, while avoiding redundant updates on already-converged shards.
+
+Includes a 2-shard partial-failure retry regression test.
+
+Signed-off-by: ApacheWang <[REDACTED_EMAIL]>
+
+* Revert "[AI] Reconcile Raft snapshot vector schema from actual local shard segments"
+
+This reverts commit 484cd5c2a721ebddd65e264adfa6208a6beb8f51.
+
+* Trim snapshot vector schema tests to the config-intact regression test
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: bc15575202581 <[REDACTED_EMAIL]>
+Signed-off-by: ApacheWang <[REDACTED_EMAIL]>
+Co-authored-by: Tim V
+
+**File**: `lib/collection/src/collection/state_management.rs` (modified, +26/-9)
 ```diff
-@@ -496,7 +496,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+@@ -1,3 +1,6 @@
++#[cfg(test)]
++mod tests;
++
+ use std::collections::HashSet;
+ use std::num::NonZeroU32;
  
- [[package]]
- name = "api"
--version = "1.20.3"
-+version = "1.20.4"
- dependencies = [
-  "ahash",
-  "chrono",
-@@ -6207,7 +6207,7 @@ dependencies = [
+@@ -18,6 +21,7 @@ use crate::shards::resharding::ReshardState;
+ use crate::shards::shard::{PeerId, ShardId};
+ use crate::shards::shard_holder::ShardTransferChange;
+ use crate::shards::shard_holder::shard_mapping::ShardKeyMapping;
++use crate::shards::shard_trait::WaitUntil;
+ use crate::shards::transfer::ShardTransfer;
  
- [[package]]
- name = "qdrant"
--version = "1.20.3"
-+version = "1.20.4"
- dependencies = [
-  "actix-cors",
-  "actix-files",
+ impl Collection {
+@@ -50,7 +54,7 @@ impl Collection {
+         // Used to detect which named vectors have changed after applying new config
+         let old_collection_config = self.collection_config.read().await.params.clone();
+ 
+-        // Apply config first — this updates the collection-level vector definitions
++        // Apply config first so that any replica created by apply_shard_info uses the target schema.
+         let new_config = config.clone();
+ 
+         // A higher shard_number is persisted in `apply_shard_info`, once the new shards exist
+@@ -501,18 +505,31 @@ impl Collection {
+             }
+         }
+ 
+-        // Delete first (includes changed vectors), then create
+-        for vector_name in to_delete {
+-            self.delete_named_vector(vector_name).await?;
++        if to_delete.is_empty() && to_create.is_empty() {
++            return Ok(());
+         }
+ 
+-        for (vector_name, config) in to_create {
+-            self.create_named_vector(vector_name, config)
+-                .unmeasured(reason("Internal operation"))
+-                .await?;
++        // The collection config already contains the target schema. Apply the changes only to
++        // shards, deleting old storages before creating replacements for the same names.
++        let update_result = async {
++            for vector_name in to_delete {
++                self.delete_named_vector_on_shards(vector_name, WaitUntil::Segment)
++                    .await?;
++            }
++
++            for (vector_name, config) in to_create {
++                self.create_named_vector_on_shards(vector_name, config, WaitUntil::Segment)
++                    .unmeasured(reason("Raft snapshot vector schema reconciliation"))
++                    .await?;
++            }
++
++            Ok(())
+         }
++        .await;
+ 
+-        Ok(())
++        // Refresh optimizers after segment updates, including when only some shards succeeded.
++        self.recreate_optimizers_background();
++        update_result
+     }
+ 
+     /// Truncate unapplied WAL records for all local shards in the collection.
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `lib/collection/src/collection/state_management/tests.rs` (added, +101/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "qdrant"
--version = "1.20.3"
-+version = "1.20.4"
- description = "Qdrant - Vector Search engine"
- authors = [
-     "Andrey Vasnetsov <andrey@vasnetsov.com>",
+@@ -0,0 +1,101 @@
++use std::collections::{BTreeMap, HashSet};
++use std::path::Path;
++use std::pin::pin;
++use std::sync::Arc;
++
++use ahash::AHashMap;
++use common::ambient;
++use common::budget::ResourceBudget;
++use segment::types::Distance;
++use tempfile::TempDir;
++
++use crate::collection::Collection;
++use crate::config::CollectionConfigInternal;
++use crate::operations::shared_storage_config::SharedStorageConfig;
++use crate::operations::types::VectorsConfig;
++use crate::operations::vector_params_builder::VectorParamsBuilder;
++use crate::shards::channel_service::ChannelService;
++use crate::shards::collection_shard_distribution::CollectionShardDistribution;
++use crate::shards::replica_set::ShardReplicaSet;
++use crate::shards::replica_set::replica_set_state::ReplicaState;
++use crate::shards::shard::{PeerId, ShardId};
++use crate::tests::fixtures::create_collection_config;
++
++const PEER_ID: PeerId = 1;
++const SHARD_ID: ShardId = 0;
++
++async fn collection_fixture(path: &Path, mut config: CollectionConfigInternal) -> Collection {
++    // Only schema operations should change the segments in these tests.
++    config.optimizer_config.max_optimization_threads = Some(0);
++    config.optimizer_config.flush_interval_sec = 30;
++
++    let collection = Collection::new(
++        "snapshot-vector-schema".to_owned(),
++        PEER_ID,
++        path,
++        &path.join("snapshots"),
++        &config,
++        Arc::new(SharedStorageConfig::default()),
++        CollectionShardDistribution {
++            shards: AHashMap::from_iter([(SHARD_ID, HashSet::from([PEER_ID]))]),
++        },
++        None,
++        ChannelService::default(),
++        Arc::new(|_, _, _| {}),
++        Arc::new(|_| {}),
++        Arc::new(|_, _| {}),
++        None,
++        None,
++        ResourceBudget::default(),
++        None,
++    )
++    .await
++    .unwrap();
++    collection
++        .set_shard_replica_state(SHARD_ID, PEER_ID, ReplicaState::Active, None)
++        .await
++        .unwrap();
++    collection
++}
++
++async fn local_replica(collection: &Collection) -> Arc<ShardReplicaSet> {
++    let holder = collection.shards_holder().read_owned().await;
++    Arc::clone(holder.get_shard(SHARD_ID).unwrap())
++}
++
++#[tokio::test]
++async fn snapshot_vector_schema_keeps_the_only_vector_config_during_reconciliation() {
++    let _scope = ambient::async_test_guard();
++    let dir = TempDir::new().unwrap();
++    let mut initial = create_collection_config();
++    initial.params.vectors = VectorsConfig::Multi(BTreeMap::from([(
++        "v1".to_owned(),
++        VectorParamsBuilder::new(4, Distance::Dot).build(),
++    )]));
++    let collection = collection_fixture(dir.path(), initial).await;
++    let mut target = collection.config().await;
++    let old_params = target.params.clone();
++    target.params.vectors = VectorsConfig::Multi(BTreeMap::from([(
++        "v1".to_owned(),
++        VectorParamsBuilder::new(8, Distance::Cosine).build(),
++    )]));
++    collection.apply_config(target.clone()).await.unwrap();
++
++    // Hold the local shard lock so that the first delete operation cannot finish.
++    // Poll through the synchronous part of reconciliation before reading the config.
++    let replica = local_replica(&collection).await;
++    let local_guard = replica.lock_local_for_test().await;
++    let mut reconcile = pin!(tokio::task::unconstrained(
++        collection.apply_vector_name_schema(old_params, &target),
++    ));
++    assert!(futures::poll!(reconcile.as_mut()).is_pending());
++    let config_during_reconciliation = collection.config().await;
++    let persisted_during_reconciliation = CollectionConfigInternal::load(dir.path()).unwrap();
++    drop(local_guard);
++
++    reconcile.await.unwrap();
++    collection.stop_gracefully().await;
++
++    assert_eq!(config_during_reconciliation, target);
++    assert_eq!(persisted_during_reconciliation, target);
++}
 ```
 
-**File**: `lib/api/Cargo.toml` (modified, +1/-1)
+**File**: `lib/collection/src/collection/vector_name_schema.rs` (modified, +35/-19)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "api"
--version = "1.20.3"
-+version = "1.20.4"
- authors = [
-     "Andrey Vasnetsov <andrey@vasnetsov.com>",
-     "Qdrant Team <info@qdrant.tech>",
-```
-
-**File**: `lib/common/common/src/defaults.rs` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ use semver::Version;
- use crate::cpu;
+@@ -32,15 +32,8 @@ impl Collection {
+             })
+             .await?;
  
- /// Current Qdrant version string
--pub const QDRANT_VERSION_STRING: &str = "1.20.3";
-+pub const QDRANT_VERSION_STRING: &str = "1.20.4";
+-        let operation = CollectionUpdateOperations::VectorNameOperation(
+-            VectorNameOperations::CreateVectorName(CreateVectorName {
+-                vector_name,
+-                config,
+-            }),
+-        );
+-
+         let update_result = self
+-            .update_all_local(operation, WaitUntil::from(false), true)
++            .create_named_vector_on_shards(vector_name, config, WaitUntil::Wal)
+             .await;
  
- /// Current Qdrant semver version
- pub static QDRANT_VERSION: LazyLock<Version> =
+         // Refresh shard optimizers so the cached `SegmentOptimizerConfig` picks up the
+@@ -70,22 +63,13 @@ impl Collection {
+         })
+         .await?;
+ 
+-        let operation = CollectionUpdateOperations::VectorNameOperation(
+-            VectorNameOperations::DeleteVectorName(DeleteVectorName { vector_name }),
+-        );
+-
+         // Wait until segments have the change, not until it is visible. Visible also waits for
+         // deferred points, which only optimization makes visible. Until the optimizers are
+         // refreshed below, they still expect the deleted vector, so they cancel every optimization
+         // of a segment that lost it. With deferred points in such a segment, this would wait
+         // forever and block consensus.
+-        self.update_all_local(
+-            operation,
+-            WaitUntil::Segment,
+-            true, // Delete even in dead shards
+-        )
+-        .unmeasured(reason("Schema changes aren't measured"))
+-        .await?;
++        self.delete_named_vector_on_shards(vector_name, WaitUntil::Segment)
++            .await?;
+ 
+         // Refresh shard optimizers so the cached `SegmentOptimizerConfig` drops the
+         // removed vector. Without this, optimization keeps allocating storage for it
+@@ -98,6 +82,38 @@ impl Collection {
+         Ok(())
+     }
+ 
++    pub(super) async fn create_named_vector_on_shards(
++        &self,
++        vector_name: VectorNameBuf,
++        config: VectorNameConfig,
++        wait: WaitUntil,
++    ) -> CollectionResult<()> {
++        let operation = CollectionUpdateOperations::VectorNameOperation(
++            VectorNameOperations::CreateVectorName(CreateVectorName {
++                vector_name,
++                config,
++            }),
++        );
++
++        self.update_all_local(operation, wait, true).await?;
++        Ok(())
++    }
++
++    pub(super) async fn delete_named_vector_on_shards(
++        &self,
++        vector_name: VectorNameBuf,
++        wait: WaitUntil,
++    ) -> CollectionResult<()> {
++        let operation = CollectionUpdateOperations::VectorNameOperation(
++            VectorNameOperations::DeleteVectorName(DeleteVectorName { vector_name }),
++        );
++
++        self.update_all_local(operation, wait, true) // Delete even in dead shards
++            .unmeasured(reason("Schema changes aren't measured"))
++            .await?;
++        Ok(())
++    }
++
+     /// Apply a mutation to collection params and persist.
+     ///
+     /// Returns `true` if the mutation changed the params.
 ```
 
 ---
 
-### Incident Patch 2: `4aac068b` (2026-12-11)
-**Commit Message**: ci: unpack protoc with 7-Zip on Windows (#12075)
+### Incident Patch 2: `be2ce7a0` (2026-12-18)
+**Commit Message**: [AI] Build with PiPNN instead of healing an old graph (#12222)
 
-The windows-2025-vs2026 runner image 20261207.335 ships Git 2.56.1.windows.2,
-whose Git Bash no longer has `unzip`. On a protoc cache miss, setup-protoc
-then fails with `unzip: command not found`. Every Windows image ships 7-Zip,
-so use it there and keep `unzip` on Linux and macOS.
+* [AI] Build with PiPNN instead of healing an old graph that lacks or lost many points
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Healing an old graph inserts the points it lacks with HNSW and replaces its
+links to the points missing in the new segment. A PiPNN build of the whole
+segment takes about as long as 0.2 HNSW insertions per point, so healing loses
+once the old graph lacks about a fifth of the points, or lost about a tenth.
 
-**File**: `.github/actions/setup-protoc/action.yaml` (modified, +7/-1)
+`select` now creates the method that builds from scratch first (PiPNN where it
+applies, HNSW otherwise), and heals the old graph only where that is at least
+as fast: over HNSW always, over PiPNN when healing seeds payload blocks from
+the old links, or when lacking + 2 x missing <= 0.2 x points.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* [AI] Heal for payload blocks only if the old graph holds at least half of the points
+
+Healing seeds payload blocks only from the points the old graph holds, so it
+saves less on them the fewer it holds: with 10 to 20 tenants, healing broke
+even with PiPNN at 45 to 60% coverage. Below 50% coverage, the main-graph
+cost model decides.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---
+
+**File**: `lib/segment/src/index/hnsw_index/hnsw/build/graph_builder.rs` (modified, +135/-29)
 ```diff
-@@ -38,7 +38,13 @@ runs:
-         curl -fsSL --retry 3 --retry-delay 2 -o "$zip" "$url"
+@@ -1,6 +1,7 @@
+ use std::sync::atomic::AtomicU64;
  
-         mkdir -p "$install_dir"
--        unzip -q -o "$zip" -d "$install_dir"
-+        # Windows runner images from 20261207 no longer have `unzip` in Git Bash,
-+        # but every Windows image ships 7-Zip.
-+        if [ "$RUNNER_OS" = "Windows" ]; then
-+          7z x -y -bd -o"$install_dir" "$zip" > /dev/null
-+        else
-+          unzip -q -o "$zip" -d "$install_dir"
-+        fi
-         rm -f "$zip"
+ use common::types::PointOffsetType;
++use log::debug;
+ use rand::Rng;
  
-         chmod +x "$install_dir/bin/"* 2>/dev/null || true
+ use super::block_budget::retain_within_budget;
+@@ -22,7 +23,7 @@ use crate::index::hnsw_index::gpu::gpu_devices_manager::LockedGpuDevice;
+ use crate::index::hnsw_index::graph_algorithm::MainGraphAlgorithm;
+ use crate::index::hnsw_index::graph_layers_builder::GraphLayersBuilder;
+ use crate::index::hnsw_index::hnsw::SINGLE_THREADED_HNSW_BUILD_THRESHOLD;
+-use crate::index::hnsw_index::hnsw::old_index::OldIndex;
++use crate::index::hnsw_index::hnsw::old_index::{OldIndex, payload_links_reusable};
+ #[cfg(feature = "gpu")]
+ use crate::vector_storage::VectorStorageRead as _;
+ 
+@@ -60,7 +61,8 @@ pub(super) trait GraphBuilderMethod {
+ 
+ /// What `select` decides with.
+ pub(super) struct GraphBuildOptions<'a> {
+-    /// The graph of an older segment that `OldIndexCandidate::evaluate` found worth healing.
++    /// The graph of an older segment that `OldIndexCandidate::evaluate` found fit for healing.
++    /// `select` may still build from scratch, see its rule 3.
+     pub old_index: Option<&'a OldIndex<'a>>,
+     pub gpu_device: Option<&'a LockedGpuDevice<'a>>,
+     /// Payload indexes whose blocks will be linked: the indexed fields with HNSW enabled, none
+@@ -74,6 +76,107 @@ pub(super) struct GraphBuildOptions<'a> {
+     pub main_graph: MainGraphAlgorithm,
+ }
+ 
++/// About how many HNSW insertions replacing the links to one point missing in the new index
++/// takes, see [`FromScratchMethod::worth_healing`]. It grows with the share of the old graph
++/// that is missing, as the searches for replacements cross more missing points: measured at 0.8
++/// to 2 with 5% missing, and 1.7 to 2.4 with 15 to 20%. With 2, a graph holding every point of
++/// the new index is healed while it lost at most a tenth as many: healing broke even with PiPNN
++/// at 6 to 14%.
++const MISSING_POINT_INSERTIONS: f64 = 2.0;
++
++/// A PiPNN build takes about as long as this many HNSW insertions per point of the segment:
++/// healing an old graph that lacks this share of the points takes as long as a PiPNN build.
++/// Measured on 100,000 to 1,000,000 points of 25 to 2048 dimensions, with original, int8 and
++/// 4-bit TurboQuant vectors, healing broke even at 14 to 29% of the points lacking. With 0.2,
++/// every measured build that healing did faster heals, and PiPNN builds the rest, up to 3 times
++/// faster with half of the points lacking.
++const PIPNN_INSERTIONS_PER_POINT: f64 = 0.2;
++
++/// The least share of the points of the new index an old graph must hold for healing to be
++/// picked over PiPNN because it starts the payload blocks from the old links, see
++/// [`FromScratchMethod::worth_healing`]. Healing seeds only the points the old graph holds, so
++/// it saves less on the blocks the fewer it holds: with 10 to 20 tenants, healing broke even
++/// with PiPNN at 45 to 60% coverage.
++const MIN_PAYLOAD_SEEDING_COVERAGE: f64 = 0.5;
++
++/// How `select` builds the graph from scratch, without the old one: PiPNN if `main_graph` asks
++/// for it and it applies, see [`PipnnBuilder::new`], HNSW if not. Points keep their levels from
++/// the old graph.
++enum FromScratchMethod<'a> {
++    Hnsw(HnswBuilder<'a>),
++    Pipnn(PipnnBuilder<'a>),
++}
++
++impl<'a> FromScratchMethod<'a> {
++    fn new(local: LocalBuilder<'a>, main_graph: MainGraphAlgorithm) -> Self {
++        match main_graph {
++            MainGraphAlgorithm::Pipnn(settings) => match PipnnBuilder::new(local, settings) {
++                Ok(builder) => Self::Pipnn(builder),
++                Err(local) => Self::Hnsw(HnswBuilder(*local)),
++            },
++            MainGraphAlgorithm::Hnsw => Self::Hnsw(HnswBuilder(local)),
++        }
++    }
++
++    /// Whether to heal `old` instead. Over HNSW always: healing inserts only the points the old
++    /// graph lacks, HNSW all of them.
++    ///
++    /// Over PiPNN, if healing takes at most as long, counted in HNSW insertions: one for each
++    /// point the old graph lacks, and [`MISSING_POINT_INSERTIONS`] for each of its points missing
++    /// in the new index, against [`PIPNN_INSERTIONS_PER_POINT`] for each point. Also when
++    /// healing starts the payload blocks of the `payload_indexes` fields from the links of `old`,
++    /// which it does where the payload links keep their size, and `old` holds at least
++    /// [`MIN_PAYLOAD_SEEDING_COVERAGE`] of the points: PiPNN builds the blocks from scratch, and
++    /// they can take longer than the main graph. With one tenant field, healing a graph holding
++    /// half of the points was already about as fast as PiPNN, and twice as fast at 80%.
++    fn worth_healing(&self, old: &OldIndex<'_>, payload_indexes: usize) -> bool {
++        let local = match self {
++            Self::Hnsw(_) => return true,
++            Self::Pipnn(builder) => &builder.local,
++        };
++        let points = local.points.len();
++        if payload_indexes > 0
++            && payload_links_reusable(local.ctx.
+```
+
+**File**: `lib/segment/src/index/hnsw_index/hnsw/old_index.rs` (modified, +13/-0)
+```diff
+@@ -50,6 +50,8 @@ pub(in crate::index::hnsw_index) struct OldIndex<'a> {
+     pub new_to_old: Vec<Option<PointOffsetType>>,
+     /// Count of points of the new index found in the old graph.
+     reused_points: usize,
++    /// Count of points of the old graph missing in the new index: deleted, or updated since.
++    missing_points: usize,
+ }
+ 
+ impl<'a> OldIndexCandidate<'a> {
+@@ -236,6 +238,7 @@ impl<'a> OldIndexCandidate<'a> {
+             old_to_new: self.old_to_new,
+             new_to_old,
+             reused_points: self.valid_points,
++            missing_points: self.missing_points,
+         }
+     }
+ }
+@@ -250,6 +253,16 @@ impl OldIndex<'_> {
+         self.reused_points as f64 / point_count as f64
+     }
+ 
++    /// Count of points of the new index found in the old graph.
++    pub fn reused_points(&self) -> usize {
++        self.reused_points
++    }
++
++    /// Count of points of the old graph missing in the new index: deleted, or updated since.
++    pub fn missing_points(&self) -> usize {
++        self.missing_points
++    }
++
+     /// Read the links of the old graph into the page cache, the first time it is called. Call it
+     /// before reading them in random order, as healing and seeding blocks do. Taking the levels
+     /// of points does not need it. A graph `evaluate` had to reopen is cold; a graph that was
+```
+
+**File**: `lib/segment/src/index/hnsw_index/tests/test_pipnn_build.rs` (modified, +86/-17)
+```diff
+@@ -419,10 +419,14 @@ fn deleted_points_unlinked() {
+     }
+ }
+ 
+-/// A PiPNN graph is healed like any other: after deleting a fifth of the points, the next
+-/// build heals it instead of building a new one, and keeps its recall.
+-#[test]
+-fn heals_a_pipnn_graph() {
++/// A PiPNN graph is healed like any other, if it lost few points: after deleting a twentieth of
++/// the points, the next build heals it instead of building a new one, and keeps its recall.
++/// After deleting a fifth, it builds a new one with PiPNN: replacing the links to that many
++/// points takes longer.
++#[rstest]
++#[case::a_twentieth_deleted(20, true)]
++#[case::a_fifth_deleted(5, false)]
++fn heals_a_pipnn_graph_that_lost_few_points(#[case] delete_every: usize, #[case] heals: bool) {
+     let _scope = ambient::test_guard();
+     let dir = Builder::new().prefix("segment_dir").tempdir().unwrap();
+     let mut segment = make_segment(dir.path(), Distance::Cosine, 42);
+@@ -432,29 +436,94 @@ fn heals_a_pipnn_graph() {
+     assert_eq!(method_of(&main_graph, POINTS), Method::Pipnn);
+     let pipnn_recall = recall(&pipnn, 7);
+ 
+-    for id in (0..POINTS as u64).step_by(5) {
++    for id in (0..POINTS as u64).step_by(delete_every) {
+         segment
+             .delete_point(POINTS as SeqNumberType, id.into())
+             .unwrap();
+     }
+     let old_indices = [Arc::new(AtomicRefCell::new(VectorIndexEnum::Hnsw(pipnn)))];
+-    let healed_dir = Builder::new().prefix("healed_dir").tempdir().unwrap();
+-    // PiPNN would apply, but healing wins
+-    let (healed, progress) =
+-        build_index_from(&segment, healed_dir.path(), ANY_SIZE, 4, 1, &old_indices);
+-    let migrate = find_progress(&progress, "migrate").expect("migrate progress");
+-    assert!(
+-        migrate.started_at.is_some(),
+-        "the old graph wasn't healed: {progress:?}"
+-    );
++    let next_dir = Builder::new().prefix("next_dir").tempdir().unwrap();
++    let (next, progress) =
++        build_index_from(&segment, next_dir.path(), ANY_SIZE, 4, 1, &old_indices);
++    let remaining = POINTS - POINTS.div_ceil(delete_every);
++    assert_eq!(healed(&progress, remaining), heals, "{progress:?}");
+ 
+-    let healed_recall = recall(&healed, 7);
++    let next_recall = recall(&next, 7);
+     assert!(
+-        healed_recall >= pipnn_recall - 0.05,
+-        "healed recall {healed_recall}, PiPNN {pipnn_recall}",
++        next_recall >= pipnn_recall - 0.05,
++        "recall {next_recall} after the next build, PiPNN {pipnn_recall}",
+     );
+ }
+ 
++/// After a merge, an old graph is healed only if it holds most of the points: healing one that
++/// lacks many of them takes longer than building a new one with PiPNN. Unless healing starts
++/// the payload blocks from its links, which PiPNN builds from scratch, and the old graph holds
++/// at least half of the points: below that, seeding saves too little.
++#[rstest]
++#[case::half_of_the_points(POINTS / 2, false, false)]
++#[case::almost_all_points(POINTS - POINTS / 20, false, true)]
++#[case::most_points_with_payload_blocks(POINTS * 3 / 5, true, true)]
++#[case::a_quarter_of_the_points_with_payload_blocks(POINTS / 4, true, false)]
++fn heals_only_an_old_graph_holding_most_points(
++    #[case] old_points: usize,
++    #[case] payload_blocks: bool,
++    #[case] heals: bool,
++) {
++    let _scope = ambient::test_guard();
++    // The first points of the new segment, as an indexed segment it was merged from
++    let old_dir = Builder::new().prefix("old_segment_dir").tempdir().unwrap();
++    let mut old_segment = make_segment_of(old_dir.path(), Distance::Cosine, 42, old_points);
++    if payload_blocks {
++        index_colors(&mut old_segment, old_points);
++    }
++    let old_hnsw_dir = Builder::new().prefix("old_hnsw_dir").tempdir().unwrap();
++    let (old_index, _) = build_index(&old_segment, old_hnsw_dir.path(), ANY_SIZE, 4, 1);
++    let old_indices = [Arc::new(AtomicRefCell::new(VectorIndexEnum::Hnsw(
++        old_index,
++    )))];
++
++    let dir = Builder::new().prefix("segment_dir").tempdir().unwrap();
++    let mut segment = make_segment(dir.path(), Distance::Cosine, 42);
++    if payload_blocks {
++        index_colors(&mut segment, POINTS);
++    }
++    let hnsw_dir = Builder::new().prefix("hnsw_dir").tempdir().unwrap();
++    let (index, progress) =
++        build_index_from(&segment, hnsw_dir.path(), ANY_SIZE, 4, 1, &old_indices);
++
++    assert_eq!(healed(&progress, POINTS), heals, "{progress:?}");
++    assert!(recall(&index, 7) >= 0.9);
++}
++
++/// Whether a build of `points` points healed an old graph, from its progress: healing counts
++/// the points it heals, and a build that doesn't heal drops the phase unused. Otherwise, PiPNN
++/// built the main graph.
++fn healed(progress: &ProgressTree, points: usize) -> bool {
++    let migrate = find_progress(progress, "migrate").expect("migrate progress");
++    let healed = migrate.total.is_some();
++    if !healed {
++        let main_graph = find_progress(progress, "main_graph").expect("main graph progress");
++   
+```
+
+---
+
+### Incident Patch 3: `dcbff1bd` (2026-12-21)
+**Commit Message**: [AI] fix(quantization): widen NEON u16 horizontal reductions in XOR-popcnt kernels (#12259)
+
+**File**: `lib/quantization/cpp/neon.c` (modified, +25/-25)
+```diff
+@@ -68,7 +68,7 @@ EXPORT uint32_t impl_xor_popcnt_neon_uint64(
+         query_ptr += 8;
+         vector_ptr += 8;
+     }
+-    return (uint32_t)vaddv_u16(result);
++    return (uint32_t)vaddlv_u16(result);
+ }
+ 
+ EXPORT uint32_t impl_xor_popcnt_scalar8_neon_uint128(
+@@ -108,14 +108,14 @@ EXPORT uint32_t impl_xor_popcnt_scalar8_neon_uint128(
+         q_ptr += 128;
+     }
+ 
+-    uint32_t r1 = vaddvq_u16(result1);
+-    uint32_t r2 = vaddvq_u16(result2);
+-    uint32_t r3 = vaddvq_u16(result3);
+-    uint32_t r4 = vaddvq_u16(result4);
+-    uint32_t r5 = vaddvq_u16(result5);
+-    uint32_t r6 = vaddvq_u16(result6);
+-    uint32_t r7 = vaddvq_u16(result7);
+-    uint32_t r8 = vaddvq_u16(result8);
++    uint32_t r1 = vaddlvq_u16(result1);
++    uint32_t r2 = vaddlvq_u16(result2);
++    uint32_t r3 = vaddlvq_u16(result3);
++    uint32_t r4 = vaddlvq_u16(result4);
++    uint32_t r5 = vaddlvq_u16(result5);
++    uint32_t r6 = vaddlvq_u16(result6);
++    uint32_t r7 = vaddlvq_u16(result7);
++    uint32_t r8 = vaddlvq_u16(result8);
+ 
+     return r1 + (r2 << 1) + (r3 << 2) + (r4 << 3) + (r5 << 4) + (r6 << 5) + (r7 << 6) + (r8 << 7);
+ }
+@@ -145,10 +145,10 @@ EXPORT uint32_t impl_xor_popcnt_scalar4_neon_uint128(
+         q_ptr += 64;
+     }
+ 
+-    uint32_t r1 = vaddvq_u16(result1);
+-    uint32_t r2 = vaddvq_u16(result2);
+-    uint32_t r3 = vaddvq_u16(result3);
+-    uint32_t r4 = vaddvq_u16(result4);
++    uint32_t r1 = vaddlvq_u16(result1);
++    uint32_t r2 = vaddlvq_u16(result2);
++    uint32_t r3 = vaddlvq_u16(result3);
++    uint32_t r4 = vaddlvq_u16(result4);
+     return r1 + (r2 << 1) + (r3 << 2) + (r4 << 3);
+ }
+ 
+@@ -315,14 +315,14 @@ EXPORT uint32_t impl_xor_popcnt_scalar8_neon_u8(
+         dr8 += __builtin_popcount(x8);
+     }
+ 
+-    uint32_t r1 = vaddv_u16(result1) + dr1;
+-    uint32_t r2 = vaddv_u16(result2) + dr2;
+-    uint32_t r3 = vaddv_u16(result3) + dr3;
+-    uint32_t r4 = vaddv_u16(result4) + dr4;
+-    uint32_t r5 = vaddv_u16(result5) + dr5;
+-    uint32_t r6 = vaddv_u16(result6) + dr6;
+-    uint32_t r7 = vaddv_u16(result7) + dr7;
+-    uint32_t r8 = vaddv_u16(result8) + dr8;
++    uint32_t r1 = vaddlv_u16(result1) + dr1;
++    uint32_t r2 = vaddlv_u16(result2) + dr2;
++    uint32_t r3 = vaddlv_u16(result3) + dr3;
++    uint32_t r4 = vaddlv_u16(result4) + dr4;
++    uint32_t r5 = vaddlv_u16(result5) + dr5;
++    uint32_t r6 = vaddlv_u16(result6) + dr6;
++    uint32_t r7 = vaddlv_u16(result7) + dr7;
++    uint32_t r8 = vaddlv_u16(result8) + dr8;
+ 
+     return r1 + (r2 << 1) + (r3 << 2) + (r4 << 3) + (r5 << 4) + (r6 << 5) + (r7 << 6) + (r8 << 7);
+ }
+@@ -417,10 +417,10 @@ EXPORT uint32_t impl_xor_popcnt_scalar4_neon_u8(
+         dr4 += __builtin_popcount(x4);
+     }
+ 
+-    uint32_t r1 = vaddv_u16(result1) + dr1;
+-    uint32_t r2 = vaddv_u16(result2) + dr2;
+-    uint32_t r3 = vaddv_u16(result3) + dr3;
+-    uint32_t r4 = vaddv_u16(result4) + dr4;
++    uint32_t r1 = vaddlv_u16(result1) + dr1;
++    uint32_t r2 = vaddlv_u16(result2) + dr2;
++    uint32_t r3 = vaddlv_u16(result3) + dr3;
++    uint32_t r4 = vaddlv_u16(result4) + dr4;
+     return r1 + (r2 << 1) + (r3 << 2) + (r4 << 3);
+ }
+ 
+```
+
+**File**: `lib/quantization/src/encoded_vectors_binary.rs` (modified, +125/-0)
+```diff
+@@ -1485,4 +1485,129 @@ mod tests {
+     fn test_encode_matches_reference_u128() {
+         check_matches_reference::<u128>();
+     }
++
++    fn reference_xor_popcnt_scalar_u128(
++        vector: &[u128],
++        query: &[u128],
++        query_bits_count: usize,
++    ) -> usize {
++        let mut result = 0usize;
++        for (&b1, b2_chunk) in vector.iter().zip(query.chunks_exact(query_bits_count)) {
++            for (i, &b2) in b2_chunk.iter().enumerate() {
++                result += ((b1 ^ b2).count_ones() as usize) << i;
++            }
++        }
++        result
++    }
++
++    fn reference_xor_popcnt_scalar_u8(
++        vector: &[u8],
++        query: &[u8],
++        query_bits_count: usize,
++    ) -> usize {
++        let mut result = 0usize;
++        for (&b1, b2_chunk) in vector.iter().zip(query.chunks_exact(query_bits_count)) {
++            for (i, &b2) in b2_chunk.iter().enumerate() {
++                result += ((b1 ^ b2).count_ones() as usize) << i;
++            }
++        }
++        result
++    }
++
++    #[test]
++    fn test_xor_popcnt_scalar_long_vectors_u128() {
++        let mut rng = StdRng::seed_from_u64(42);
++        // 512 words = 65,536 bits: the threshold where 16-bit horizontal reduction wraps.
++        for count in [511, 512, 1024] {
++            for query_bits_count in [4, 8] {
++                let zeros = vec![0u128; count];
++                let ones = vec![u128::MAX; count * query_bits_count];
++                let expected = reference_xor_popcnt_scalar_u128(&zeros, &ones, query_bits_count);
++                let actual = u128::xor_popcnt_scalar(&zeros, &ones, query_bits_count);
++                assert_eq!(
++                    actual, expected,
++                    "all-ones mismatch for u128 count={count}, bits={query_bits_count}",
++                );
++
++                for trial in 0..8 {
++                    let vector: Vec<u128> = (0..count).map(|_| rng.random::<u128>()).collect();
++                    let query: Vec<u128> = (0..count * query_bits_count)
++                        .map(|_| rng.random::<u128>())
++                        .collect();
++                    let expected =
++                        reference_xor_popcnt_scalar_u128(&vector, &query, query_bits_count);
++                    let actual = u128::xor_popcnt_scalar(&vector, &query, query_bits_count);
++                    assert_eq!(
++                        actual, expected,
++                        "random mismatch for u128 count={count}, bits={query_bits_count}, trial={trial}",
++                    );
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn test_xor_popcnt_scalar_long_vectors_u8() {
++        let mut rng = StdRng::seed_from_u64(42);
++        // 8,192 bytes = 65,536 bits: the threshold where 16-bit horizontal reduction wraps.
++        // 8,195 also exercises the non-multiple-of-8 scalar tail alongside the wrap.
++        for count in [8176, 8192, 8195, 16384] {
++            for query_bits_count in [4, 8] {
++                let zeros = vec![0u8; count];
++                let ones = vec![u8::MAX; count * query_bits_count];
++                let expected = reference_xor_popcnt_scalar_u8(&zeros, &ones, query_bits_count);
++                let actual = u8::xor_popcnt_scalar(&zeros, &ones, query_bits_count);
++                assert_eq!(
++                    actual, expected,
++                    "all-ones mismatch for u8 count={count}, bits={query_bits_count}",
++                );
++
++                for trial in 0..4 {
++                    let vector: Vec<u8> = (0..count).map(|_| rng.random::<u8>()).collect();
++                    let query: Vec<u8> = (0..count * query_bits_count)
++                        .map(|_| rng.random::<u8>())
++                        .collect();
++                    let expected =
++                        reference_xor_popcnt_scalar_u8(&vector, &query, query_bits_count);
++                    let actual = u8::xor_popcnt_scalar(&vector, &query, query_bits_count);
++                    assert_eq!(
++                        actual, expected,
++                        "random mismatch for u8 count={count}, bits={query_bits_count}, trial={trial}",
++                    );
++                }
++            }
++        }
++    }
++
++    #[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
++    #[test]
++    fn test_impl_xor_popcnt_neon_uint64_long_vectors() {
++        if !std::arch::is_aarch64_feature_detected!("neon") {
++            return;
++        }
++        let mut rng = StdRng::seed_from_u64(42);
++        // 1,024 8-byte words = 65,536 bits.
++        for count in [1023usize, 1024, 2048] {
++            let bytes = count * 8;
++            let zeros = vec![0u8; bytes];
++            let ones = vec![u8::MAX; bytes];
++            let expected = (bytes * 8) as u32;
++            let actual =
++                unsafe { impl_xor_popcnt_neon_uint64(ones.as_ptr(), zeros.as_ptr(), count as u32) };
++            assert_eq!(
++                actual, expected,
++                "all-ones misma
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12153** (closed): segment: handle same-field exact-match dependencies in cardinality estimation (@hamza-gouda1)
-- **PR #12150** (closed): Don't send body with 304 Not Modified response (@swalendzik)
-- **PR #12149** (2026-12-15): Don't wait for deferred points when indexing new shard key shards (@timvisee)
-- **PR #12143** (2026-12-15): Bump dev version to 1.20.5-dev (@timvisee)
-- **PR #12142** (2026-12-15): Bump version to 1.20.4 (@timvisee)
-- **PR #12140** (closed): Don't wait for deferred points when deleting a named vector (@generall)
+- **PR #12290** (2026-12-21): Bump edge packages (Python + Rust + FFI) to 0.10.0 (@generall)
+- **PR #12281** (2026-12-21): Bump dev version to 1.21.1-dev (@timvisee)
+- **PR #12280** (2026-12-21): Bump version to 1.21.0 (@timvisee)
+- **PR #12278** (closed): Bump filelock from 4.1.0 to 4.3.0 in /tests (@dependabot[bot])
+- **PR #12274** (2026-12-21): Report shard history in telemetry only, rename REST schema to ShardGeneration (@generall)
+- **PR #12273** (closed): Document RescoringStrategy variants in the enum doc, like other REST enums (@generall)
 
 ---
 
@@ -1826,33 +2569,64 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 1.20.4
+## X. collection): keep collection config intact during snapshot vector schema reconci
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/collection/src/collection/state_management.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in qdrant/qdrant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3b7a4fb`: Bump version to 1.20.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bbc1677`: collection): keep collection config intact during snapshot vector schema reconciliation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/collection/src/collection/state_management.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.20.4"
-version = "1.20.4"
+#[cfg(test)]
+mod tests;
+
+use crate::shards::shard_trait::WaitUntil;
+        // Apply config first so that any replica created by apply_shard_info uses the target schema.
+        if to_delete.is_empty() && to_create.is_empty() {
+            return Ok(());
+        // The collection config already contains the target schema. Apply the changes only to
+        // shards, deleting old storages before creating replacements for the same names.
+        let update_result = async {
+            for vector_name in to_delete {
+                self.delete_named_vector_on_shards(vector_name, WaitUntil::Segment)
+                    .await?;
+            }
+
+            for (vector_name, config) in to_create {
+                self.create_named_vector_on_shards(vector_name, config, WaitUntil::Segment)
+                    .unmeasured(reason("Raft snapshot vector schema reconciliation"))
+                    .await?;
+            }
+
+            Ok(())
+        .await;
+        // Refresh optimizers after segment updates, including when only some shards succeeded.
+        self.recreate_optimizers_background();
+        update_result
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.20.3"
-version = "1.20.3"
+        // Apply config first — this updates the collection-level vector definitions
+        // Delete first (includes changed vectors), then create
+        for vector_name in to_delete {
+            self.delete_named_vector(vector_name).await?;
+        for (vector_name, config) in to_create {
+            self.create_named_vector(vector_name, config)
+                .unmeasured(reason("Internal operation"))
+                .await?;
+        Ok(())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3b7a4fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bbc1677` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

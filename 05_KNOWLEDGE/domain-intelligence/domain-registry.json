@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T01:56:53.959Z",
-  "total_records": 4586,
+  "last_updated": "2026-12-22T02:13:14.654Z",
+  "total_records": 4587,
   "domains": {
     "A": {
       "total": 55,
@@ -2555,7 +2555,7 @@
       ]
     },
     "H": {
-      "total": 1238,
+      "total": 1239,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3794,7 +3794,8 @@
         "DOM-H-8711D572",
         "domain_intelligence-technical-construction-intelligence-faker-js-faker-core-invariants",
         "domain_intelligence-technical-construction-intelligence-faker-js-faker-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-bee-san-ciphey-core-invariants",
+        "DOM-H-E6178272"
       ]
     },
     "I": {
@@ -11856,8 +11857,8 @@
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "repository": "qdrant/qdrant",
-      "content_hash": "302fcb6115d1c410772803bc8159db18b740e116f3e87f26c8aff7940ee92d9d",
-      "created_at": "2026-12-15T17:41:56.686Z"
+      "content_hash": "bd3e00d7ee1e9216f4fca0924ba5ee5d1185d97f96c3c8a03fa06ffcaff6bee3",
+      "created_at": "2026-12-22T02:12:31.944Z"
     },
     "DOM-D-C9A75DC2": {
       "record_id": "DOM-D-C9A75DC2",
@@ -25985,8 +25986,8 @@
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "repository": "JuulLabs/kable",
-      "content_hash": "4ff4964fab28d214d8806ce2200a795426810c63e9c6ddb51c0f07eb44a1b196",
-      "created_at": "2026-12-18T15:32:00.917Z"
+      "content_hash": "817a819c28fd68cb4d04b90edac14a344558f5eb3e100074c083dcb8b229800b",
+      "created_at": "2026-12-22T02:12:24.032Z"
     },
     "DOM-F-4F38FEA1": {
       "record_id": "DOM-F-4F38FEA1",
@@ -26045,8 +26046,8 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-learnings-architecture-intelligence-juullabs-kable-learnings-core.md",
       "repository": "juullabs-kable-learnings",
-      "content_hash": "54b02235f2b8b17bcae0acf7ba6988949058ab285b23d46c6cf5db14588e5f0a",
-      "created_at": "2026-12-18T15:32:16.317Z"
+      "content_hash": "bc07117bdefb1c33afd3d4defe39f057103ff67b1f8f4dd4d6ea4ef6abb1de43",
+      "created_at": "2026-12-22T02:12:38.108Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-core-invariants",
@@ -30218,8 +30219,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-research-knowledge-intell.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "content_hash": "43c32541b68d03be930d3f2a5bdd16fa0127cd59959595ddcf241cd1a82fa4e6",
-      "created_at": "2026-12-16T05:44:33.141Z"
+      "content_hash": "5be5aaa7af314e86968647d02bae89bca2d03b30acb13c30c19126a6ffaa74c8",
+      "created_at": "2026-12-22T02:12:15.953Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b",
@@ -30227,8 +30228,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-learnings-research-knowle.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
-      "content_hash": "d237ac77fd4287ac060a995f0c471de45f37301a00489b61656ac4d3cf3accbb",
-      "created_at": "2026-12-16T05:44:52.579Z"
+      "content_hash": "2fd3349527f1bf17ecbdc85eaf514357dcef35d51f8fbc2bf476aa08728a99a6",
+      "created_at": "2026-12-22T02:12:35.844Z"
     },
     "DOM-H-1449F81D": {
       "record_id": "DOM-H-1449F81D",
@@ -46094,8 +46095,8 @@
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "repository": "Checkmarx/kics",
-      "content_hash": "bb4fe64835c9fb133c9329806f0489a107b7a0c20cdb1cdb68088f09fec39de8",
-      "created_at": "2026-12-05T11:33:54.848Z"
+      "content_hash": "ad8050b141bd63d40a13f60e76eb3694f2e8be5bc7a8ba204804eb2aae944a49",
+      "created_at": "2026-12-22T02:12:27.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-checkmarx-kics-learnings-core-invariants",
@@ -46103,8 +46104,8 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-learnings-research-knowledge-intelligence-checkmarx-kics-learning.md",
       "repository": "checkmarx-kics-learnings",
-      "content_hash": "7f52b5b8a9f4185f499a4a7bcfade91b7ca2c283da10b1c5371a7bb5685161a9",
-      "created_at": "2026-12-05T11:34:31.726Z"
+      "content_hash": "6c78fdab680e85cfeb3c4906216b7faed918cb6e48cdda10c4a40dccf2b1971c",
+      "created_at": "2026-12-22T02:13:14.654Z"
     },
     "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xcodesorg-xcodesapp-core-invariants",
@@ -82828,6 +82829,48 @@
       "repository": "bee-san/Ciphey",
       "content_hash": "886a51ce00aa020048b83e904c97a5710a095bef8be191269d357d0fc41ff524",
       "created_at": "2026-12-22T01:25:45.631Z"
+    },
+    "DOM-H-E6178272": {
+      "record_id": "DOM-H-E6178272",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "parser): update dockerfile parser arg and env resolution",
+      "content": "When implementing operations in `.dockerignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "eb175fbc5fa5e1b282867a6a55750c3e7c303898e06cb3032030fddfa94987fc",
+      "summary": "Prevents defects observed in production commit `535abc54`: parser): update dockerfile parser arg and env resolution. Unvalidated execution p -> When implementing operations in `.dockerignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/con",
+      "provenance": {
+        "source_uri": "project://checkmarx-kics/checkmarx-kics-learnings.md",
+        "source_version": "535abc54",
+        "observed_at": "2026-12-22T02:12:24.649Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (checkmarx-kics)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of checkmarx-kics"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T02:13:11.644Z"
     }
   }
 }

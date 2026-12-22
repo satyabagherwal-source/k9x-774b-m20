@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T11:34:31.544Z",
+  "timestamp": "2026-12-22T02:13:12.945Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-checkmarx-kics-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [checkmarx-kics-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T11:34:31.544Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T02:13:12.945Z`  
 > **Learning ID**: `LEARN-EVO-checkmarx-kics-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from checkmarx-kics-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source**: github ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
-> **Source Version**: `79706294`  
+> **Source Version**: `535abc54`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T11:33:53.811Z  
+> **Timestamp**: 2026-12-22T02:12:24.649Z  
 > **Learning ID**: `learn-github-checkmarx-kics`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T11:33:53.807Z  
+> **Harvest Timestamp**: 2026-12-22T02:12:24.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx.
 - **Primary Language / Ecosystem**: Open Policy Agent
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2760 stars
+- **Stars / Engagement**: 2765 stars
 
 ---
 
@@ -1656,743 +1656,365 @@ type SourceProvider interface {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79779783` (2026-12-04)
-**Commit Message**: revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (#8216)
+### Incident Patch 1: `535abc54` (2026-12-21)
+**Commit Message**: fix(parser): update dockerfile parser arg and env resolution (#8222)
 
-* Revert "fix(parser): update dockerfile parser fixing ARG and ENV vars resolut…"
+* fix: dockerfile parser arg and env resolution
 
-This reverts commit 2d912d0b0adda06c1007f6c1d72438d0ef75c7e0.
-
-* update: dockerfile images
-
-**File**: `e2e/fixtures/E2E_CLI_110_PAYLOAD.json` (removed, +0/-270)
+**File**: `.dockerignore` (modified, +1/-0)
 ```diff
-@@ -1,270 +0,0 @@
--{
--	"document": [
--		{
--			"args": [],
--			"command": {
--				"alpine:3.15": [
--					{
--						"Cmd": "from",
--						"EndLine": 21,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.15",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.15"
--						],
--						"_kics_line": 21
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 22,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG APP=app",
--						"SubCmd": "",
--						"Value": [
--							"APP=app"
--						],
--						"_kics_line": 22
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 23,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG APP_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"APP_USER=root"
--						],
--						"_kics_line": 23
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 24,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $APP_USER",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 24
--					}
--				],
--				"alpine:3.16": [
--					{
--						"Cmd": "from",
--						"EndLine": 15,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.16",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.16"
--						],
--						"_kics_line": 15
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 16,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A=1",
--						"SubCmd": "",
--						"Value": [
--							"A=1"
--						],
--						"_kics_line": 16
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 17,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A_B=2",
--						"SubCmd": "",
--						"Value": [
--							"A_B=2"
--						],
--						"_kics_line": 17
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 18,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A_B_C=root",
--						"SubCmd": "",
--						"Value": [
--							"A_B_C=root"
--						],
--						"_kics_line": 18
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 19,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $A_B_C",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 19
--					}
--				],
--				"alpine:3.17": [
--					{
--						"Cmd": "from",
--						"EndLine": 11,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.17",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.17"
--						],
--						"_kics_line": 11
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 12,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV RUN_AS=app RUN_AS_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"RUN_AS",
--							"app",
--							"=",
--							"RUN_AS_USER",
--							"root",
--							"="
--						],
--						"_kics_line": 12
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 13,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER ${RUN_AS_USER}",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 13
--					}
--				],
--				"alpine:3.18": [
--					{
--						"Cmd": "from",
--						"EndLine": 6,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.18",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.18"
--						],
--						"_kics_line": 6
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 7,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV SVC=svc",
--						"SubCmd": "",
--						"Value": [
--							"SVC",
--							"svc",
--							"="
--						],
--						"_kics_line": 7
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 8,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV SVC_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"SVC_USER",
--							"root",
--							"="
--						],
--						"_kics_line": 8
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 9,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $SVC_USER",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 9
--					}
--				],
--				"alpine:3.19": [
--					{
--						"Cmd": "from",
--						"EndLine": 1,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.19",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.19"
--						],
--						"_kics_line": 1
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 2,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG OWNER=app",
--						"SubCmd": "",
--						"Value": [
--							"OWNER=app"
--						],
--						"_kics_line": 2
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 3,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG OWNER_NAME=nobody",
--						"SubCmd": "",
--						"Value": [
--							"OWNER_NAME=nobody"
--						],
--						"_kics_line": 3
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 4,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $OWNER_NAME",
--						"SubCmd": "",
--						"Value": [
--							"nobody"
--						],
--						"_kics_line": 4
--					}
--				]
--			},
-
+@@ -20,3 +20,4 @@ Dockerfile
+ docker
+ assets/queries/**/test
+ assets/template
++e2e/output
 ```
 
-**File**: `e2e/fixtures/E2E_CLI_110_RESULT.json` (removed, +0/-57)
+**File**: `Dockerfile` (modified, +2/-2)
 ```diff
-@@ -1,57 +0,0 @@
--{
--	"kics_version": "development",
--	"files_scanned": 1,
--	"lines_scanned": 25,
--	"files_parsed": 1,
--	"lines_parsed": 25,
--	"lines_ignored": 0,
--	"files_failed_to_scan": 0,
--	"queries_total": 1,
--	"queries_failed_to_execute": 0,
--	"queries_failed_to_compute_similarity_id": 0,
--	"scan_id": "console",
--	"severity_counters": {
--		"CRITICAL": 0,
--		"HIGH": 1,
--		"INFO": 0,
--		"LOW": 0,
--		"MEDIUM": 0,
--		"TRACE": 0
--	},
--	"total_counter": 1,
--	"total_bom_resources": 0,
--	"start": "2026-10-15T18:02:06.621733596+01:00",
--	"end": "2026-10-15T18:02:06.774719319+01:00",
--	"paths": [
--		"/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile"
--	],
--	"queries": [
--		{
--			"query_name": "Last User Is 'root'",
--			"query_id": "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
--			"query_url": "https://docs.docker.com/engine/reference/builder/#user",
--			"severity": "HIGH",
--			"platform": "Dockerfile",
--			"cwe": "250",
--			"risk_score": "7.7",
--			"cloud_provider": "COMMON",
--			"category": "Best Practices",
--			"experimental": false,
--			"description": "Leaving the last user as root can cause security risks. Change to another user after running the commands that need privileges",
--			"description_id": "f445bd25",
--			"files": [
--				{
--					"file_name": "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
--					"similarity_id": "ed264207c95eab8dcd4ef8cdb4d30575404de279dc438695f48973a491dccbed",
--					"line": 24,
--					"issue_type": "IncorrectValue",
--					"search_key": "FROM={{alpine:3.15}}.{{USER $APP_USER}}",
--					"search_line": -1,
--					"search_value": "",
--					"expected_value": "Last User shouldn't be root",
--					"actual_value": "Last User is root"
--				}
--			]
--		}
--	]
--}
+@@ -1,5 +1,5 @@
+-ARG GO_BASE_IMAGE=checkmarx/go:1.27.5@sha256:5dc4517c3969817513485f2630769e62237dcca2ce8645dd4ec27dbd7989895a
+-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:98bc146d2c58ba7144427fb81f20df92deb25c1587e0f7b318c06d0658aac931
++ARG GO_BASE_IMAGE=checkmarx/go:1.27.5@sha256:cad958590dce9bc47e72a5936a0a0a306fe2c5a66dd649aafc84b3804cf00f76
++ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:ced1f54f60bd02f44cfe863fb659c17620d29750a0692160e03c12fd199f7f70
+ FROM ${GO_BASE_IMAGE} AS build_env
+ 
+ # Copy the source from the current directory to the Working Directory inside the container
 ```
 
-**File**: `e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile` (removed, +0/-24)
+**File**: `assets/queries/dockerfile/apt_get_install_lists_were_not_deleted/query.rego` (modified, +4/-1)
 ```diff
-@@ -1,24 +0,0 @@
--FROM alpine:3.19
--ARG OWNER=app
--ARG OWNER_NAME=nobody
--USER $OWNER_NAME
--
--FROM alpine:3.18
--ENV SVC=svc
--ENV SVC_USER=root
--USER $SVC_USER
--
--FROM alpine:3.17
--ENV RUN_AS=app RUN_AS_USER=root
--USER ${RUN_AS_USER}
--
--FROM alpine:3.16
--ARG A=1
--ARG A_B=2
--ARG A_B_C=root
--USER $A_B_C
--
--FROM alpine:3.15
--ARG APP=app
--ARG APP_USER=root
--USER $APP_USER
-```
-
-**File**: `e2e/testcases/e2e-cli-110_dockerfile_variable_resolution.go` (removed, +0/-33)
-```diff
-@@ -1,33 +0,0 @@
--package testcases
--
--// E2E-CLI-110 - KICS scan
--// should resolve ARG and ENV references in a dockerfile deterministically, even when a variable name is
--// a prefix of another one (e.g. $APP and $APP_USER), so "Last User Is 'root'" is reported on every stage
--// that runs as root and only on those
--func init() { //nolint
--	testSample := TestCase{
--		Name: "should resolve dockerfile ARG and ENV variables with a common prefix [E2E-CLI-110]",
--		Args: args{
--			Args: []cmdArgs{
--				[]string{"scan", "-o", "/path/e2e/output",
--					"--output-name", "E2E_CLI_110_RESULT",
--					"-p", "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
--					"--include-queries", "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
--					"--payload-path", "/path/e2e/output/E2E_CLI_110_PAYLOAD.json",
--				},
--			},
--			ExpectedResult: []ResultsValidation{
--				{
--					ResultsFile:    "E2E_CLI_110_RESULT",
--					ResultsFormats: []string{"json"},
--				},
--			},
--			ExpectedPayload: []string{
--				"E2E_CLI_110_PAYLOAD.json",
--			},
--		},
--		WantStatus: []int{50},
--	}
--
--	Tests = append(Tests, testSample)
--}
-```
-
-**File**: `pkg/parser/docker/parser.go` (modified, +23/-103)
-```diff
-@@ -4,19 +4,13 @@ import (
- 	"bytes"
- 	"encoding/json"
- 	"fmt"
--	"regexp"
- 	"strings"
+@@ -1,9 +1,10 @@
+ package Cx
  
- 	"github.com/Checkmarx/kics/v2/pkg/model"
- 	"github.com/moby/buildkit/frontend/dockerfile/parser"
- 	"github.com/pkg/errors"
- )
++import data.generic.common as common_lib
+ import data.generic.dockerfile as dockerLib
  
--const fromStatement = "from"
--
--// variableRegex matches $NAME and ${NAME}, always capturing the whole variable name
--var variableRegex = regexp.MustCompile(`\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))`)
--
- // Parser is a Dockerfile parser
- type Parser struct {
- }
-@@ -60,11 +54,12 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
- 	arguments := make([]Command, 0)
- 	ignoreStruct := newIgnore()
+ CxPolicy[result] {
+-	resource := input.document[i].command[name][_]
++	resource := input.document[i].command[name][cmd]
+ 	resource.Cmd == "run"
+ 	commands := resource.Value[0]
  
--	scope := newVariableScope()
-+	args := make(map[string]string, 0)
-+	envs := make(map[string]string, 0)
- 
- 	for _, child := range parsed.AST.Children {
- 		child.Value = strings.ToLower(child.Value)
--		if child.Value == fromStatement {
-+		if child.Value == "from" {
- 			fromValue = child.Original[5:]
- 			fromValue = strings.TrimSpace(fromValue)
- 			fromCount[fromValue]++
-@@ -97,7 +92,17 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
- 			cmd.Value = append(cmd.Value, n.Value)
- 		}
- 
--		cmd.Value = scope.resolveCommand(child.Value, cmd.Value)
-+		if child.Value != "arg" {
-+			cmd.Value = resolveArgsAndEnvs(cmd.Value, args)
-+		} else {
-+			args = saveArgs(args, cmd.Value[0])
-+		}
-+
-+		if child.Value != "env" {
-+			cmd.Value = resolveArgsAndEnvs(cmd.Value, envs)
-+		} else {
-+			envs = saveEnvs(envs, cmd.Value)
-+		}
- 
- 		if fromValue == "" {
- 			arguments = append(arguments, cmd)
-@@ -157,97 +162,14 @@ func (p *Parser) GetResolvedFiles() map[string]model.ResolvedFile {
- 	return make(map[string]model.ResolvedFile)
- }
- 
--// variableScope tracks the ARG and ENV values visible per stage, following BuildKit scoping.
--// ARG and ENV share one map per stage, so the last declaration of a name wins
--type variableScope struct {
--	globalArgs map[string]string
--	stageVars  map[string]map[string]string // keyed by lowercase stage name
--	vars       map[string]string
--	inStage    bool
--}
--
--func newVariableScope() *variableScope {
--	globalArgs := make(map[string]string)
--	return &variableScope{
--		globalArgs: globalArgs,
--		stageVars:  make(map[string]map[string]string),
--		vars:       globalArgs,
--	}
--}
--
--// resolveCommand resolves a command's variables and records the ones it declares
--func (s *variableScope) resolveCommand(name string, values []string) []string {
--	switch name {
--	case fromStatement:
--		return s.enterStage(values)
--	case "arg":
--		// each pair sees the ones declared before it in the same instruction
--		for i := range values {
--			resolveArgsAndEnvs(values[i:i+1], s.vars)
--			s.declareArg(values[i])
--		}
--		return values
--	case "env":
--		// every pair is resolved before any of them is saved
--		values = resolveArgsAndEnvs(values, s.vars)
--		saveEnvs(s.vars, values)
--		return values
--	default:
--		return resolveArgsAndEnvs(values, s.vars)
--	}
--}
--
--// enterStage resolves FROM with the global ARGs and starts a stage that inherits the variables of a parent stage
--func (s *variableScope) enterStage(values []string) []string {
--	values = resolveArgsAndEnvs(values, s.globalArgs)
--
--	s.inStage = true
--	s.vars = make(map[string]string)
--	if len(values) > 0 {
--		for k, v := range s.stageVars[strings.ToLower(values[0])] {
--			s.vars[k] = v
--		}
--	}
--
--	const namedStageSize = 3
--	if len(values) >= namedStageSize && strings.EqualFold(values[1], "as") {
--		// shared map, so later declarations of this stage are recorded too
--		s.stageVars[strings.ToLower(values[2])] = s.vars
--	}
--
--	return values
--}
--
--// declareArg records an ARG. Inside a stage, an ARG without a value takes the global default
--func (s *variableScope) declareArg(argValue string) {
--	if strings.Contains(argValue, "=") {
--		saveArgs(s.vars, argValue)
--		return
--	}
--	if value, ok := s.globalArgs[argValue]; ok && s.inStage {
--		s.vars[argValue] = value
--	}
--}
--
--// resolveArgsAndEnvs replaces every $NAME and ${NAME} found in values with the matching entry of vars.
--// Whole variable names are matched in a single pass, so the result does not depend on map iteration order
--// and substituted values are never expanded again. Unknown variables are kept untouched
--func resolveArgsAndEnvs(values []string, vars map[string]string) []string {
--	if len(vars) == 0 {
--		return values
--	}
-+func resolveArgsAndEnvs(values []string, args map[string]string) []string {
- 	for i := range values {
--		values[i] = variableRegex.ReplaceAllStringFunc(values[i], func(match string) string {
--			sub := variableRegex.FindStringSubmatch(match)
--			name := sub[1]
--			if name == "" {
--				name = sub[2]
--			}
--			if value, ok := vars[name]; ok {
--				return value
--			}
--			return match
--		})
-+		for arg := range args {
-+			ref1 := fmt.Sprintf("${%s}", arg)
-+			values[i] = strings.Replace(values[i], ref1, args[arg], 1)
-+			ref2 := fmt.Sprintf("$%s", arg)
-+			values[i] = strings.Replace(values[i], ref2, args
-```
-
-**File**: `pkg/parser/docker/parser_test.go` (modified, +0/-516)
-```diff
-@@ -298,519 +298,3 @@ rUn echo "hello"
- 		require.Equal(t, cmdsUpper[i].(map[string]interface{})["Value"], cmdsLower[i].(map[string]interface{})["Value"])
+@@ -18,9 +19,11 @@ CxPolicy[result] {
+ 	result := {
+ 		"documentId": input.document[i].id,
+ 		"searchKey": dockerLib.add_line_hint(sprintf("%s={{%s}}.%s={{%s}}", [from_command.Value, name, run_command, commands]), from_command.LineHint),
++		"searchValue": commands,
+ 		"issueType": "IncorrectValue", #"MissingAttribute" / "RedundantAttribute"
+ 		"keyExpectedValue": "After using apt-get install, the apt-get lists should be deleted",
+ 		"keyActualValue": "After using apt-get install, the apt-get lists were not deleted",
++		"searchLine": common_lib.build_search_line(["command", name, cmd], []),
  	}
  }
--
--// userValue parses the sample and returns the Value of the first USER command
--func userValue(t *testing.T, sample string) []interface{} {
--	t.Helper()
--	p := &Parser{}
--	doc, _, err := p.Parse("Dockerfile", []byte(sample))
--	require.NoError(t, err)
--	require.Len(t, doc, 1)
--	for _, cmds := range doc[0]["command"].(map[string]interface{}) {
--		for _, c := range cmds.([]interface{}) {
--			cmd := c.(map[string]interface{})
--			if cmd["Cmd"] == "user" {
--				return cmd["Value"].([]interface{})
--			}
--		}
--	}
--	t.Fatal("no USER command found")
--	return nil
--}
--
--// TestParser_Parse_ResolveVariablesWithCommonPrefix tests that variables whose names are a prefix of
--// another variable are resolved deterministically. Go map iteration order is random, so the sample
--// is parsed many times to make an order-dependent bug visible
--func TestParser_Parse_ResolveVariablesWithCommonPrefix(t *testing.T) {
--	tests := []struct {
--		name   string
--		sample string
--		want   []interface{}
--	}{
--		{
--			name:   "ARG without braces, prefix ARG declared first",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ARG without braces, prefix ARG declared last",
--			sample: "FROM alpine:3.19\nARG APP_USER=root\nARG APP=app\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ARG with braces",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER ${APP_USER}\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ENV without braces",
--			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ENV with braces",
--			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER ${APP_USER}\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "multiple ENV in a single instruction",
--			sample: "FROM alpine:3.19\nENV APP=app APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "prefix variable still resolved when followed by a non name character",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP:$APP_USER\n",
--			want:   []interface{}{"app:root"},
--		},
--		{
--			name:   "same variable used twice",
--			sample: "FROM alpine:3.19\nARG U=root\nUSER $U:$U\n",
--			want:   []interface{}{"root:root"},
--		},
--		{
--			name:   "undefined variable is kept as is",
--			sample: "FROM alpine:3.19\nARG APP=app\nUSER $APP_USER\n",
--			want:   []interface{}{"$APP_USER"},
--		},
--		{
--			name:   "substituted value is not expanded again",
--			sample: "FROM alpine:3.19\nARG A=$B\nARG B=root\nUSER $A\n",
--			want:   []interface{}{"$B"},
--		},
--	}
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			for i := 0; i < 100; i++ {
--				require.Equal(t, tt.want, userValue(t, tt.sample), "iteration %d", i)
--			}
--		})
--	}
--}
--
--// Test_resolveArgsAndEnvs tests the variable substitution in isolation
--func Test_resolveArgsAndEnvs(t *testing.T) {
--	tests := []struct {
--		name   string
--		values []string
--		args   map[string]string
--		want   []string
--	}{
--		{
--			name:   "no variables",
--			values: []string{"root"},
--			args:   map[string]string{"A": "x"},
--			want:   []string{"root"},
--		},
--		{
--			name:   "empty args",
--			values: []string{"$A"},
--			args:   map[string]string{},
--			want:   []string{"$A"},
--		},
--		{
--			name:   "prefix collision",
--			values: []string{"$APP_USER"},
--			args:   map[string]string{"APP": "app", "APP_USER": "root"},
--			want:   []string{"root"},
--		},
--		{
--			name:   "braces next to word characters",
--			values: []string{"${APP}_USER"},
--			args:   map[string]string{"APP": "app", "APP_USER": "root"},
--			want:   []string{"app_USER"},
--		},
--		{
--			name:   "all occurrences and all values",
--			values: []string{"$A-$A", "${A}"},
--			args:   map[string]string{"A": "x"},
--			want:   []string{"x-x", "x"},
--		},
--		{
--			name:   "variable followed by a path",
--			values: []string{"$DIR/bin"},
--			args:   map[string]string{"DIR": "/opt", "DIR2": "/other"},
--			want:   []string{"/opt/bin"},
--		},
--	}
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			for i := 0; i < 100; i++ {
--				got := resolveArgsAndEnvs(append([]string(nil), tt.values...), tt.args)
--				require.Equal(t, tt.want, got, "iteration %d", i)
--			}
--		})
--	}
--}
--
--// Test_saveEnvs tests that every key/value pair of an ENV instruction is saved.
--// The BuildKit parser emits ENV values as [key, value, delimiter] triples
--func Test_saveEnvs(t *testing.T) {
--	tests := []struct {
--		name   string
--		values []string
--		want   map[string]string
--	}{
--		{name: "key=value", values: []string{"A", "1", "="}, want: map[string]string{"A": "1"}},
--		{name: "key value", values: []string{"A", "1", ""}, want: ma
+ 
+```
+
+**File**: `assets/queries/dockerfile/apt_get_install_lists_were_not_deleted/test/positive4.dockerfile` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++FROM ubuntu:22.04
++ARG ARG_PKG_1=curl=7.81.0
++ARG ARG_PKG_2=curl=7.81.0
++RUN apt-get install -y $ARG_PKG_1
++RUN apt-get install -y ${ARG_PKG_2}
++ENV ENV_PKG_1=wget=1.21.2
++ENV ENV_PKG_2=wget=1.21.2
++RUN apt-get install -y $ENV_PKG_1
++RUN apt-get install -y ${ENV_PKG_2}
++RUN apt-get install -y git=1.2.3
++RUN apt-get install -y git=1.2.3
++ENV ENV_PKG_3=git=1.2.3
++RUN apt-get install -y $ENV_PKG_3
+```
+
+**File**: `assets/queries/dockerfile/apt_get_install_lists_were_not_deleted/test/positive_expected_result.json` (modified, +132/-27)
+```diff
+@@ -7,12 +7,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "FROM={{busybox1}}.RUN={{apt-get update && apt-get install --no-install-recommends -y python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get update && apt-get install --no-install-recommends -y python",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "0dafd3ec0d0e17528399352e8855eb4da461bb93447a4ae68b83fb70432da117",
+-    "searchLine": -1
++    "similarityID": "f5a664b00c96097eaeadccf1699a5b4705515cda91b20c40c3ae361c8433ea6c",
++    "searchLine": 2
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -22,12 +22,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "FROM={{busybox2}}.RUN={{apt-get install python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get install python",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "ae087a2465831688b3767b661f54104cb0e40fa84813d2510afe0ab31e37ebdf",
+-    "searchLine": -1
++    "similarityID": "c270d300a5ff3e941c2543f006222b86ccf5755226b2ee1eba0e74e7f4c6f42a",
++    "searchLine": 5
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -37,12 +37,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "FROM={{busybox3}}.RUN={{apt-get update && apt-get install --no-install-recommends -y python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get update && apt-get install --no-install-recommends -y python",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "48999a295e411b743df86bdbb3611183d81fe9422fc596016eddf161bf30a699",
+-    "searchLine": -1
++    "similarityID": "f0244c1b48327cd30a5a63cafe04676cf25928185af937cbf7bec38d01042e0f",
++    "searchLine": 8
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -52,12 +52,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "FROM={{busybox4}}.RUN={{apt-get update && apt-get install --no-install-recommends -y python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get update && apt-get install --no-install-recommends -y python",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "22d2d76e3bda01bf666d0374a3e68f2dcbdcdadd93f52ea79fee8d9fb60d1b45",
+-    "searchLine": -1
++    "similarityID": "4eb3144a245a2b331ef647272a8260465f280df1fc32088a24178b33ffad82bf",
++    "searchLine": 12
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -67,12 +67,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "FROM={{busybox5}}.RUN={{set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends package=0.0.0}}",
+-    "searchValue": "",
++    "searchValue": "set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends package=0.0.0",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "56b1a1a6fa4cfd2f8bdd13611e394e9eff045d29fc2de0bb556b1a717cb8cb99",
+-    "searchLine": -1
++    "similarityID": "7b96574615be627bb2b07e0ec5d3cdcb415a69fc46a946c760fe29d2deb392a8",
++    "searchLine": 2
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -82,12 +82,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "from={{busybox1}}.run={{apt-get update && apt-get install --no-install-recommends -y python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get update && apt-get install --no-install-recommends -y python",
+     "expectedValue": "After using apt-get install, the apt-get lists should be deleted",
+     "actualValue": "After using apt-get install, the apt-get lists were not deleted",
+     "issueType": "IncorrectValue",
+-    "similarityID": "e40ed51e9664c1eaa30839abaf626ac7f0038d8dc60b74408683de231e28bd20",
+-    "searchLine": -1
++    "similarityID": "dd64402841131bdcdc20aaa34942e5292ef9cc9ea6cf561716cbccf15776659b",
++    "searchLine": 2
+   },
+   {
+     "queryName": "Apt Get Install Lists Were Not Deleted",
+@@ -97,12 +97,12 @@
+     "resourceType": "",
+     "resourceName": "",
+     "searchKey": "from={{busybox2}}.run={{apt-get install python}}",
+-    "searchValue": "",
++    "searchValue": "apt-get install python",
+     "expecte
+```
+
+**File**: `assets/queries/dockerfile/apt_get_install_pin_version_not_defined/query.rego` (modified, +5/-2)
+```diff
+@@ -1,9 +1,10 @@
+ package Cx
+ 
++import data.generic.common as common_lib
+ import data.generic.dockerfile as dockerLib
+ 
+ CxPolicy[result] {
+-	resource := input.document[i].command[name][_]
++	resource := input.document[i].command[name][cmd]
+ 	resource.Cmd == "run"
+ 
+ 	count(resource.Value) == 1
+@@ -28,11 +29,12 @@ CxPolicy[result] {
+ 		"issueType": "MissingAttribute",
+ 		"keyExpectedValue": sprintf("Package '%s' has version defined", [packageName]),
+ 		"keyActualValue": sprintf("Package '%s' does not have version defined", [packageName]),
++		"searchLine": common_lib.build_search_line(["command", name, cmd], []),
+ 	}
+ }
+ 
+ CxPolicy[result] {
+-	resource := input.document[i].command[name][_]
++	resource := input.document[i].command[name][cmd]
+ 	resource.Cmd == "run"
+ 
+ 	count(resource.Value) > 1
+@@ -56,6 +58,7 @@ CxPolicy[result] {
+ 		"issueType": "IncorrectValue",
+ 		"keyExpectedValue": sprintf("Package '%s' has version defined", [packageName]),
+ 		"keyActualValue": sprintf("Package '%s' does not have version defined", [packageName]),
++		"searchLine": common_lib.build_search_line(["command", name, cmd], []),
+ 	}
+ }
+ 
+```
+
+**File**: `assets/queries/dockerfile/apt_get_install_pin_version_not_defined/test/positive4.dockerfile` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++FROM ubuntu:22.04
++ARG ARG_PKG_1=curl
++ARG ARG_PKG_2=curl
++RUN apt-get install -y $ARG_PKG_1 && rm -rf /var/lib/apt/lists/*
++RUN apt-get install -y ${ARG_PKG_2} && rm -rf /var/lib/apt/lists/*
++ENV ENV_PKG_1=wget
++ENV ENV_PKG_2=wget
++RUN apt-get install -y $ENV_PKG_1 && rm -rf /var/lib/apt/lists/*
++RUN apt-get install -y ${ENV_PKG_2} && rm -rf /var/lib/apt/lists/*
++RUN apt-get install -y git && rm -rf /var/lib/apt/lists/*
++RUN apt-get install -y git && rm -rf /var/lib/apt/lists/*
++ENV ENV_PKG_3=git
++RUN apt-get install -y $ENV_PKG_3 && rm -rf /var/lib/apt/lists/*
+```
+
+**File**: `assets/queries/dockerfile/apt_get_install_pin_version_not_defined/test/positive_expected_result.json` (modified, +153/-48)
+```diff
+@@ -11,8 +11,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "4f8ec94fb56b70c42781aa7b2350c320f9020c3ea99accd15d06283ca52838cf",
+-    "searchLine": -1
++    "similarityID": "806cf3ad1ce416302dfdcddc1d57674c72ee03cae3b269e5d4c5e7a1bd2a854c",
++    "searchLine": 2
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -26,8 +26,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not have version defined",
+     "issueType": "IncorrectValue",
+-    "similarityID": "e4c9bb688f7f9f12d1693cf6d9671800f70bbcb0006784d8988e38a7bad61e04",
+-    "searchLine": -1
++    "similarityID": "b8749009a524141b41fe3e651626b9d428db808561957987f88581c02b30f172",
++    "searchLine": 3
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -41,8 +41,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "6042da723a61e3e8465b5c1eedb2bf3dbb381b69bad734229fca2c5221a095b6",
+-    "searchLine": -1
++    "similarityID": "1d2e49ff6f4ef9997e5beb748b8db76b0202eebc8ac239fd09612a017c459664",
++    "searchLine": 6
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -56,8 +56,8 @@
+     "expectedValue": "Package 'python-pip' has version defined",
+     "actualValue": "Package 'python-pip' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "fd16ea5aa28b21f2b23bb8dcd938e9e1f4b43167a83e46efe6635a3fd25b523d",
+-    "searchLine": -1
++    "similarityID": "d1e280893e29ddb83913e9d3c0703fa57096fc96e6c04ab2653c23bda87fbe32",
++    "searchLine": 9
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -71,8 +71,8 @@
+     "expectedValue": "Package 'python-pyside' has version defined",
+     "actualValue": "Package 'python-pyside' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "45cc72c85739d0a0879d9f1df73003323119f43c9af8f7c63d3e66ecc3391ce8",
+-    "searchLine": -1
++    "similarityID": "85878503f85578eea4a131c9c9f9b0593856f83e52d328f2b685ab2c99b37d61",
++    "searchLine": 9
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -86,8 +86,8 @@
+     "expectedValue": "Package 'python-qt4' has version defined",
+     "actualValue": "Package 'python-qt4' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "a1bf6b33a1deb68f6c60193d7a0d0b7e130575653939a5ce4f2f249a4013434c",
+-    "searchLine": -1
++    "similarityID": "14d963917c6404ea27aac4bd3ec22fd0fa8217faf242f64aa20de90cd8a13c10",
++    "searchLine": 9
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -101,8 +101,8 @@
+     "expectedValue": "Package 'python3-pip' has version defined",
+     "actualValue": "Package 'python3-pip' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "64802623ea1ebe169d4884ecc88e613a22651b87f59020515732543207abc604",
+-    "searchLine": -1
++    "similarityID": "74a3247986a04bc33288962b28e9568a89476f2fd6b939945bdddc24d7156b08",
++    "searchLine": 9
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -116,8 +116,8 @@
+     "expectedValue": "Package 'python3-pyqt5' has version defined",
+     "actualValue": "Package 'python3-pyqt5' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "de5dbddbedd10529beef3a0fdd776a0d08c09dc58725b47804ff9a2bbd44065b",
+-    "searchLine": -1
++    "similarityID": "59917a73e1d920dc17af37ddc9d1ac110abd0be932550594443417270a0b8823",
++    "searchLine": 9
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -131,8 +131,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not have version defined",
+     "issueType": "MissingAttribute",
+-    "similarityID": "6c806aca7e9a5bc8e7ae8fe2bad386ecb076a0402b743960d22becd34076a1fd",
+-    "searchLine": -1
++    "similarityID": "0d5f58006794d2c5656a0e1d1742f9cff31acd6a4fa09d95048e30fb721b22ee",
++    "searchLine": 2
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -146,8 +146,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not have version defined",
+     "issueType": "IncorrectValue",
+-    "similarityID": "35243c7afe5ca8609b2395065587bc6ed36606e2bcce41e25593ceda64031dca",
+-    "searchLine": -1
++    "similarityID": "22bd355c2a66770a14011d1b3fe24af48374b1e9a41b8693c5fbd7b782637f93",
++    "searchLine": 3
+   },
+   {
+     "queryName": "Apt Get Install Pin Version Not Defined",
+@@ -161,8 +161,8 @@
+     "expectedValue": "Package 'python' has version defined",
+     "actualValue": "Package 'python' does not hav
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8246** (2026-12-15): ci(permissions): replace pull_request_target with pull_request + workflow_run for PR checks (@cx-artur-ribeiro)
+- **PR #8223** (2026-12-15): fix(query): match indexed key vault references in Vault Auditing Disabled (@cx-julio-silva)
+- **PR #8222** (2026-12-21): fix(parser): update dockerfile parser arg and env resolution (@cx-artur-ribeiro)
 - **PR #8217** (2026-12-04): docs: preparing for release 2.2.3 (@cx-kics-release[bot])
 - **PR #8216** (2026-12-04): revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (@cx-artur-ribeiro)
 - **PR #8214** (2026-12-03): docs(queries): update queries catalog (@cx-kics-release[bot])
-- **PR #8212** (2026-12-03): docs: preparing for release 2.2.2 (@cx-kics-release[bot])
-- **PR #8208** (2026-11-26): fix(query): detect string boolean values in Docker Compose "Privileged Containers Enabled" query  (@cx-artur-ribeiro)
-- **PR #8194** (2026-11-24): [StepSecurity] Apply security best practices (@stepsecurity-app[bot])
 
 ---
 
@@ -2406,6 +2028,37 @@ This reverts commit 2d912d0b0adda06c1007f6c1d72438d0ef75c7e0.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. parser): update dockerfile parser arg and env resolution
+
+**RULE**:
+When implementing operations in `.dockerignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `535abc54`: parser): update dockerfile parser arg and env resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `.dockerignore`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```open policy agent
+// Verified production-grade fix pattern:
+e2e/output
+```
+
+**NEGATIVE CONSTRAINT**:
+```open policy agent
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `535abc54` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

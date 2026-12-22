@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T01:56:54.358Z",
+  "last_updated": "2026-12-22T02:13:15.013Z",
   "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39431,
+  "total_items": 39438,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114542,10 +114542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "repository": "qdrant/qdrant",
-      "source_version": "f3b7a4fb",
-      "content_hash": "302fcb6115d1c410772803bc8159db18b740e116f3e87f26c8aff7940ee92d9d",
+      "source_version": "59dc45d1",
+      "content_hash": "bd3e00d7ee1e9216f4fca0924ba5ee5d1185d97f96c3c8a03fa06ffcaff6bee3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T17:41:56.686Z"
+      "persisted_at": "2026-12-22T02:12:31.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-qdrant-qdrant",
@@ -114554,10 +114554,10 @@
       "relative_path": "08_VERIFICATION/qdrant-qdrant-verification-protocol-empirical-defect-shield-for-qdrant-qdrant.md",
       "title": "Verification Protocol: Empirical Defect Shield for qdrant/qdrant",
       "repository": "qdrant/qdrant",
-      "source_version": "f3b7a4fb",
-      "content_hash": "08b66ac745831db4edfb2a4a197d3da672058c649efddefd579517e94014f67b",
+      "source_version": "59dc45d1",
+      "content_hash": "576753d654cf31af66b64bfcb948912828de55d0e16a43d4ee555454e5e05d26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T17:41:57.347Z"
+      "persisted_at": "2026-12-22T02:12:32.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-pro-rl-learnings-core-in",
@@ -274613,8 +274613,8 @@
       "slug": "juullabs-kable",
       "platform": "github",
       "source_url": "https://github.com/JuulLabs/kable",
-      "source_version": "2c863aa5",
-      "content_hash": "527bf011034fee18251f36ef65f2e3714ddf4fda99b26772842c65725dbfc4ce",
+      "source_version": "59da1766",
+      "content_hash": "bc9eeeec21ebe4f242debdf9f7f3cef3bcc1050560a946c63e1ca87a739024a6",
       "dossier_path": "07_PROJECT_LEARNING/juullabs-kable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juullabs-kable-learnings.md",
       "promoted_rules": [
@@ -274662,6 +274662,11 @@
           "number": 14805,
           "title": "Replace unzip with jar xf in assemble-rust workflow jobs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15375,
+          "title": "Update krayon to v0.25.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274669,7 +274674,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T15:31:59.828Z",
+      "verified_at": "2026-12-22T02:12:22.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274711,10 +274716,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juullabs-kable-architecture-intelligence-juullabs-kable-core-invariants.md",
       "title": "Architecture Intelligence: JuulLabs/kable Core Invariants",
       "repository": "JuulLabs/kable",
-      "source_version": "2c863aa5",
-      "content_hash": "4ff4964fab28d214d8806ce2200a795426810c63e9c6ddb51c0f07eb44a1b196",
+      "source_version": "59da1766",
+      "content_hash": "817a819c28fd68cb4d04b90edac14a344558f5eb3e100074c083dcb8b229800b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T15:32:00.917Z"
+      "persisted_at": "2026-12-22T02:12:24.032Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable",
@@ -274723,10 +274728,10 @@
       "relative_path": "08_VERIFICATION/juullabs-kable-verification-protocol-empirical-defect-shield-for-juullabs-kable.md",
       "title": "Verification Protocol: Empirical Defect Shield for JuulLabs/kable",
       "repository": "JuulLabs/kable",
-      "source_version": "2c863aa5",
-      "content_hash": "66c7ee3defc5c0682d1111de75f8412f365b11106a926b5d5b95af62c90c8299",
+      "source_version": "59da1766",
+      "content_hash": "565ac49ad1e9713e4e25f579e04c8aa1ef8ac2bba3ebb35903c291d436ebdc04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T15:32:01.265Z"
+      "persisted_at": "2026-12-22T02:12:24.352Z"
     },
     "rule-8709": {
       "learning_id": "rule-8709",
@@ -274786,9 +274791,9 @@
       "title": "Architecture Intelligence: juullabs-kable-learnings Core Invariants",
       "repository": "juullabs-kable-learnings",
       "source_version": "HEAD",
-      "content_hash": "54b02235f2b8b17bcae0acf7ba6988949058ab285b23d46c6cf5db14588e5f0a",
+      "content_hash": "bc07117bdefb1c33afd3d4defe39f057103ff67b1f8f4dd4d6ea4ef6abb1de43",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T15:32:16.317Z"
+      "persisted_at": "2026-12-22T02:12:38.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-juullabs-kable-learnings",
@@ -274798,9 +274803,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juullabs-kable-learnings",
       "repository": "juullabs-kable-learnings",
       "source_version": "HEAD",
-      "content_hash": "f65081ed42c95ab0618de0bb9d7a1b76be3416747bb44f28e12f39f185e3d298",
+      "content_hash": "a55635aa53f54ce44619776ae3307c3150033cdd25172d755018de659e083851",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T15:32:16.576Z"
+      "persisted_at": "2026-12-22T02:12:38.425Z"
     },
     "candidate_directive-deps-bump-golang-org-x-crypto-v0-58-0-v0-59-0": {
       "item_id": "candidate_directive-deps-bump-golang-org-x-crypto-v0-58-0-v0-59-0",
@@ -277890,8 +277895,8 @@
       "slug": "qdrant-qdrant",
       "platform": "github",
       "source_url": "https://github.com/qdrant/qdrant",
-      "source_version": "f3b7a4fb",
-      "content_hash": "1e7d34a856f920fd5d54992c1a37d97fa50d43a370afe68d1ca8d47249be0cb4",
+      "source_version": "59dc45d1",
+      "content_hash": "a5e8ed6a9e3d211739d596aa4a77906fa6a3989823f20448e616b1f5c458512c",
       "dossier_path": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
       "promoted_rules": [
@@ -277914,6 +277919,11 @@
           "number": 14203,
           "title": "Bump version to 1.20.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15377,
+          "title": "keep collection config intact during snapshot vector schema reconci",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277921,7 +277931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T17:41:55.181Z",
+      "verified_at": "2026-12-22T02:12:30.735Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297771,7 +297781,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "4b8fde04eee20fa7700397a26f8405ba46a63d59905aa984d6546c4eff8ea6a4",
+      "content_hash": "1a76dc69f675b9fa72d441cf5507f0e700931f60c55aaa5245e179df2e5187c4",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -297780,7 +297790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:44:32.269Z",
+      "verified_at": "2026-12-22T02:12:15.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297797,9 +297807,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "43c32541b68d03be930d3f2a5bdd16fa0127cd59959595ddcf241cd1a82fa4e6",
+      "content_hash": "5be5aaa7af314e86968647d02bae89bca2d03b30acb13c30c19126a6ffaa74c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:44:33.141Z"
+      "persisted_at": "2026-12-22T02:12:15.953Z"
     },
     "rule-8980": {
       "learning_id": "rule-8980",
@@ -297847,9 +297857,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "d237ac77fd4287ac060a995f0c471de45f37301a00489b61656ac4d3cf3accbb",
+      "content_hash": "2fd3349527f1bf17ecbdc85eaf514357dcef35d51f8fbc2bf476aa08728a99a6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T05:44:52.579Z"
+      "persisted_at": "2026-12-22T02:12:35.844Z"
     },
     "learn-huggingface-mistralai-timestral-209m": {
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
@@ -367025,8 +367035,8 @@
       "slug": "checkmarx-kics",
       "platform": "github",
       "source_url": "https://github.com/Checkmarx/kics",
-      "source_version": "65ff306a",
-      "content_hash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
+      "source_version": "535abc54",
+      "content_hash": "1e67228adc2158590af98c6c1f6bba0e3dc6105f9cd1f19c7c502b7e902c684c",
       "dossier_path": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "promoted_rules": [
@@ -367059,6 +367069,11 @@
           "number": 14325,
           "title": "new script to fill positive_expected_result and fixing minibug on simil",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15376,
+          "title": "update dockerfile parser arg and env resolution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -367066,7 +367081,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:56:54.329Z",
+      "verified_at": "2026-12-22T02:12:26.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -367108,10 +367123,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-checkmarx-kics-research-knowledge-intelligence-checkmarx-kics-core-invariants.md",
       "title": "Research & Knowledge Intelligence: Checkmarx/kics Core Invariants",
       "repository": "Checkmarx/kics",
-      "source_version": "79706294",
-      "content_hash": "bb4fe64835c9fb133c9329806f0489a107b7a0c20cdb1cdb68088f09fec39de8",
+      "source_version": "535abc54",
+      "content_hash": "ad8050b141bd63d40a13f60e76eb3694f2e8be5bc7a8ba204804eb2aae944a49",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:33:54.848Z"
+      "persisted_at": "2026-12-22T02:12:27.229Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics",
@@ -367120,10 +367135,10 @@
       "relative_path": "08_VERIFICATION/checkmarx-kics-verification-protocol-empirical-defect-shield-for-checkmarx-kics.md",
       "title": "Verification Protocol: Empirical Defect Shield for Checkmarx/kics",
       "repository": "Checkmarx/kics",
-      "source_version": "65ff306a",
-      "content_hash": "f3a17918f07065d000a615efd5e0bd9f5ab31d632dbade7f17936c8d2d76cce5",
+      "source_version": "535abc54",
+      "content_hash": "c0d39e2cdcd727f6b8a77c1e575e6a37fdc57db289756d8c9da456724dfd142a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:56:55.677Z"
+      "persisted_at": "2026-12-22T02:12:27.543Z"
     },
     "candidate_directive-update-readme-md": {
       "item_id": "candidate_directive-update-readme-md",
@@ -367145,9 +367160,9 @@
       "title": "Research & Knowledge Intelligence: checkmarx-kics-learnings Core Invariants",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f52b5b8a9f4185f499a4a7bcfade91b7ca2c283da10b1c5371a7bb5685161a9",
+      "content_hash": "6c78fdab680e85cfeb3c4906216b7faed918cb6e48cdda10c4a40dccf2b1971c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:34:31.726Z"
+      "persisted_at": "2026-12-22T02:13:14.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-checkmarx-kics-learnings",
@@ -367157,9 +367172,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for checkmarx-kics-learnings",
       "repository": "checkmarx-kics-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ef7f81aba7d4fa3d0ff94a2a3c9d9bfa4de386893b80ed343c1b26311fbec6a",
+      "content_hash": "ffa61f7025726804e1d9c6fff86bcbd891eefc3f819b40abf374dba7c8a560b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:36:50.098Z"
+      "persisted_at": "2026-12-22T02:13:15.013Z"
     },
     "rule-10440": {
       "learning_id": "rule-10440",
@@ -554138,6 +554153,96 @@
       "content_hash": "c01caf9dd134fea6f80c44654420d3f37d17c07e8bc04388f24c7c2ed42e158f",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T01:41:35.893Z"
+    },
+    "rule-15375": {
+      "learning_id": "rule-15375",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15375,
+      "title": "Update krayon to v0.25.0",
+      "source_url": "https://github.com/JuulLabs/kable",
+      "source_version": "59da1766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T02:12:22.805Z"
+    },
+    "candidate_directive-update-krayon-to-v0-25-0": {
+      "item_id": "candidate_directive-update-krayon-to-v0-25-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JQWM-update-krayon-to-v0-25-0.md",
+      "title": "Update krayon to v0.25.0",
+      "repository": "juullabs-kable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5acce4e23be36aa5f94cca43dcf6efdc910bb3483b97318be1ba819fdb4ce18c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T02:12:37.750Z"
+    },
+    "rule-15376": {
+      "learning_id": "rule-15376",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15376,
+      "title": "update dockerfile parser arg and env resolution",
+      "source_url": "https://github.com/Checkmarx/kics",
+      "source_version": "535abc54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T02:12:26.058Z"
+    },
+    "candidate_directive-update-dockerfile-parser-arg-and-env-resolution": {
+      "item_id": "candidate_directive-update-dockerfile-parser-arg-and-env-resolution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JIIP-update-dockerfile-parser-arg-and-env-resolution.md",
+      "title": "update dockerfile parser arg and env resolution",
+      "repository": "Checkmarx/kics",
+      "source_version": "535abc54",
+      "content_hash": "2e5c09fd7b608659d29e4622c379d62ba0e44700ab95e6beed9967ac8c79fc86",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:12:26.882Z"
+    },
+    "rule-15377": {
+      "learning_id": "rule-15377",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15377,
+      "title": "keep collection config intact during snapshot vector schema reconci",
+      "source_url": "https://github.com/qdrant/qdrant",
+      "source_version": "59dc45d1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T02:12:30.735Z"
+    },
+    "candidate_directive-keep-collection-config-intact-during-snapshot-vector-schema-reconci": {
+      "item_id": "candidate_directive-keep-collection-config-intact-during-snapshot-vector-schema-reconci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JM5C-keep-collection-config-intact-during-snapshot-vector-schema-reconci.md",
+      "title": "keep collection config intact during snapshot vector schema reconci",
+      "repository": "qdrant/qdrant",
+      "source_version": "59dc45d1",
+      "content_hash": "648ce0ef838618d5c471a9d5831655226a1c3e76c161fc7484c3e38ec1f7ed07",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-22T02:12:31.585Z"
+    },
+    "candidate_directive-parser-update-dockerfile-parser-arg-and-env-resolution": {
+      "item_id": "candidate_directive-parser-update-dockerfile-parser-arg-and-env-resolution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KI86-parser-update-dockerfile-parser-arg-and-env-resolution.md",
+      "title": "parser): update dockerfile parser arg and env resolution",
+      "repository": "checkmarx-kics-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e15a85ebc8b6ff42cfdce91f5f40fb5546a30f1887658451de13968e054e7cfc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T02:13:13.159Z"
     }
   },
   "ai-builder-brain": {

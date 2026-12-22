@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T23:31:30.383Z",
+  "updated_at": "2026-12-22T02:13:11.712Z",
   "statistics": {
-    "total_nodes": 1155,
-    "total_edges": 399,
+    "total_nodes": 1156,
+    "total_edges": 400,
     "domain_distribution": {
       "D": 554,
       "M": 1,
-      "H": 303,
+      "H": 304,
       "J": 41,
       "K": 104,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 386,
+      "CONSTRAINED_BY_ARCHITECTURE": 387,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25737,6 +25737,29 @@
       ],
       "created_at": "2026-12-21T23:31:30.383Z",
       "updated_at": "2026-12-21T23:31:30.383Z"
+    },
+    "DOM-H-E6178272": {
+      "id": "DOM-H-E6178272",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "parser): update dockerfile parser arg and env resolution",
+      "summary": "Prevents defects observed in production commit `535abc54`: parser): update dockerfile parser arg and env resolution. Unvalidated execution p -> When implementing operations in `.dockerignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/con",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://checkmarx-kics/checkmarx-kics-learnings.md",
+        "source_version": "535abc54",
+        "observed_at": "2026-12-22T02:12:24.649Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (checkmarx-kics)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-22T02:13:11.712Z",
+      "updated_at": "2026-12-22T02:13:11.712Z"
     }
   },
   "edges": [
@@ -29729,6 +29752,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-969D98A4 [L] with Domain K",
       "created_at": "2026-12-21T19:16:14.961Z"
+    },
+    {
+      "id": "EDGE-8FD0C632DD64",
+      "sourceId": "DOM-H-E6178272",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-E6178272 [H] with Domain G",
+      "created_at": "2026-12-22T02:13:11.712Z"
     }
   ]
 }

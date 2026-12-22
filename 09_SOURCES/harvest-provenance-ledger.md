@@ -20928,3 +20928,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-moss-image` | `https://huggingface.co/Comfy-Org/MOSS-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T01:41:04.879Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `80d41e00` | Multi-dimensional audit evidence | 2026-12-22T01:41:15.726Z |
 | `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-22T01:56:37.472Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T02:12:15.563Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `59da1766` | Multi-dimensional audit evidence | 2026-12-22T02:12:23.269Z |
+| `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `535abc54` | Multi-dimensional audit evidence | 2026-12-22T02:12:26.503Z |
+| `learn-github-qdrant-qdrant` | `https://github.com/qdrant/qdrant` | `59dc45d1` | Multi-dimensional audit evidence | 2026-12-22T02:12:31.194Z |
+| `learn-dom-h-e6178272` | `project://checkmarx-kics` | `535abc54` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-22T02:13:11.718Z |

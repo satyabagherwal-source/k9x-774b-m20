@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T01:56:37.485Z",
+  "last_updated": "2026-12-22T02:12:31.204Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8376,14 +8376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-checkmarx-kics",
-      "content_hash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
-      "verified_at": "2026-12-16T05:56:54.698Z",
+      "content_hash": "1e67228adc2158590af98c6c1f6bba0e3dc6105f9cd1f19c7c502b7e902c684c",
+      "verified_at": "2026-12-22T02:12:26.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:56:54.698Z"
+      "last_updated": "2026-12-22T02:12:26.512Z"
     },
     "olric-data/olric": {
       "repository": "olric-data/olric",
@@ -10131,14 +10131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-qdrant-qdrant",
-      "content_hash": "1e7d34a856f920fd5d54992c1a37d97fa50d43a370afe68d1ca8d47249be0cb4",
-      "verified_at": "2026-12-15T17:41:55.707Z",
+      "content_hash": "a5e8ed6a9e3d211739d596aa4a77906fa6a3989823f20448e616b1f5c458512c",
+      "verified_at": "2026-12-22T02:12:31.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T17:41:55.707Z"
+      "last_updated": "2026-12-22T02:12:31.203Z"
     },
     "vuetifyjs/vuetify": {
       "repository": "vuetifyjs/vuetify",
@@ -12441,14 +12441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "4b8fde04eee20fa7700397a26f8405ba46a63d59905aa984d6546c4eff8ea6a4",
-      "verified_at": "2026-12-16T05:44:32.709Z",
+      "content_hash": "1a76dc69f675b9fa72d441cf5507f0e700931f60c55aaa5245e179df2e5187c4",
+      "verified_at": "2026-12-22T02:12:15.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:44:32.709Z"
+      "last_updated": "2026-12-22T02:12:15.573Z"
     },
     "SvenTiigi/WhatsNewKit": {
       "repository": "SvenTiigi/WhatsNewKit",
@@ -13206,14 +13206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "527bf011034fee18251f36ef65f2e3714ddf4fda99b26772842c65725dbfc4ce",
-      "verified_at": "2026-12-18T15:32:00.197Z",
+      "content_hash": "bc9eeeec21ebe4f242debdf9f7f3cef3bcc1050560a946c63e1ca87a739024a6",
+      "verified_at": "2026-12-22T02:12:23.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:32:00.197Z"
+      "last_updated": "2026-12-22T02:12:23.279Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
