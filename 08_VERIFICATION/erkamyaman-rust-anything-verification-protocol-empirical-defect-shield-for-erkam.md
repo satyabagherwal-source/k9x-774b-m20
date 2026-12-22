@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "8b704046",
+  "source_version": "b6bc1c31",
   "license": "MIT",
-  "timestamp": "2026-12-21T04:33:45.383Z",
+  "timestamp": "2026-12-22T22:28:09.994Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `8b704046`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T04:33:45.383Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `b6bc1c31`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T22:28:09.994Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/rust-anything` (Commit: `8b704046`)
+- **Target Repository**: `erkamyaman/rust-anything` (Commit: `b6bc1c31`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:33:42.797Z  
+> **Harvest Timestamp**: 2026-12-22T22:28:07.197Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17766 stars
+- **Stars / Engagement**: 18056 stars
 
 ---
 
@@ -1951,232 +1951,773 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24533bec` (2026-12-20)
-**Commit Message**: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies (#2754)
+### Incident Patch 1: `f5ccb589` (2026-12-21)
+**Commit Message**: fix(obligations): link error paths whose message is a template literal (#2806)
 
-Co-authored-by: iQuantum <[REDACTED_EMAIL]>
+* test(obligations): pin evidence links for template-literal error messages (#2803)
+
+* fix(obligations): link error paths whose message is a template literal (#2803)
+
+Read a template literal as its fixed parts and link a failure that starts with the first, ends with the last and holds the others in order. A template links only with 3 or more fixed characters at one end, and loses to any other error path of the registry that could have written the same failure.
+
+* fix(obligations): read template whitespace as the ledger does and refuse `/` in `${}`
+
+The ledger collapses each whitespace run of a statement to one space, so a template written over two lines never fit its own message. The message is now squashed the same way before it is matched. A brace inside a comment or regex in `${}` closed the hole early; an expression holding `/` is no longer read.
+
+* fix(obligations): match template whitespace loosely instead of squashing the message
+
+Squashing the recorded message broke an empty `${}` (`bad  end`), left a template without `${}` as an exact literal, and let a collapsed rival miss its own failure. A s
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -69,6 +69,7 @@
- - Go `diff` treats nil and empty string-keyed maps as equal while reports keep the recorded values. A struct field whose JSON tag name is invalid falls back to the Go field name, and a field tagged `omitzero` keeps its type in Go. Test capture records a nil map as `null` again instead of dropping the call. (#2681)
- - Python: `record` leaves out an input whose recorded line would be over 64 MiB (`RUST_ANYTHING_CASE_MAX_BYTES`) and lists it as dropped, so `record` fails unless `--allow-dropped` accepts it. Before this, a width or precision argument of `2147483647` wrote a 2 GB case into `cases.jsonl` (`humanize`'s `intcomma`; 671 inputs gave a 12.9 GB recording), and every `diff` and `gate` replayed it (#2751).
- - Python: a type alias inside a module-level block (`if TYPE_CHECKING:`, `try:`) is read like one at the top level. Before this, a parameter annotated with it got values of any type: `humanize`'s `ordinal`, typed with `NumberOrString` under `if TYPE_CHECKING:`, recorded 79 `None` arguments in 140 cases, and 13 calls reached its suffixes. Now 131 of its 140 arguments are a `str` or a `float`, and 47 calls reach them (#2756).
-+- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
- - The MCP server refuses a request line over 32 MiB with `-32600` instead of holding it whole, and refuses a `tools/call` with `-32000` while 32 calls are already running. Before this, a client could make the server buffer a line of any length and start one thread per call without limit. A line that is not UTF-8 is a parse error, not the end of the server.
- - The HTTP effect sink reads at most 256 KiB of request line and headers together, and the same for the trailers after a chunked body. A longer head is answered `431 Request Header Fields Too Large`, and a chunk size line or trailer section past the limit is answered `400`. Before this, a client could grow the sink's memory without bound through headers alone, while the body was already capped at 16 MiB. The number of chunks is not limited.
- - `diff`, `fuzz` and `gate` no longer tell a TypeScript/JavaScript or Python port where the recorded answers or the result file are, and refuse a result their own driver did not write. Before this, a port written to cheat could read the answers, or write its own passing result, and pass `gate` without computing anything. The other languages still hand the port's process a file with the answers, and `canary` catches a port that returns them.
-```
-
-**File**: `directory/skills/rust-anything/SKILL.md` (modified, +2/-1)
-```diff
-@@ -343,7 +343,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
- `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
- and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
- `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
--whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-+whose original result is an int beyond `i64`, or whose int argument the port refuses with an
-+`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
- If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
- Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
- the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
-```
-
-**File**: `directory/skills/rust-anything/languages/python.md` (modified, +4/-3)
-```diff
-@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
-   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
-   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
-   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
--  `args` or `actual`. It explains every mismatch of that function whose original result holds an
--  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
--  draws; a mismatch whose result fits in `i64` still fails.
-+  `args` or `actual`. It explains mismatches of that function when the original result holds an
-+  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
-+  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
-+  parameters, so a port that takes `i64` reports the difference until this line accepts it.
- - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
- - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
-   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
-```
-
-**File**: `plugin/skills/rust-anything/SKILL.md` (modified, +2/-1)
-```diff
-@@ -357,7 +357,8 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
- `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
- and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
- `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
--whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-+whose original result is an int beyond `i64`, or whose int argument the port refuses with an
-+`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
- If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
- Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
- the port gives. Show the user the list and ask whether the port should follow. If yes, `record`,
-```
-
-**File**: `plugin/skills/rust-anything/languages/python.md` (modified, +4/-3)
-```diff
-@@ -29,9 +29,10 @@ a string. Only a plain parameter name as an operand or call argument counts: `(x
-   `crate::pynum::Num` (`true_div`, `modulo`, `max`, `min`), not `f64` or `serde_json::Value`.
-   When the user decides `i64` is enough for the real inputs, one line in `known-diffs.jsonl` says
-   so for the whole function: `{"fn": "add", "when": "int-beyond-i64", "reason": "..."}`, with no
--  `args` or `actual`. It explains every mismatch of that function whose original result holds an
--  int outside `i64` (a `{"$int": "..."}` that does not fit), including the ones `gate`'s `held-out`
--  draws; a mismatch whose result fits in `i64` still fails.
-+  `args` or `actual`. It explains mismatches of that function when the original result holds an
-+  int outside `i64` (a `{"$int": "..."}` that does not fit), or when an argument does and the port
-+  refuses it with an `OverflowError`. `record` adds these argument values for typed `int`
-+  parameters, so a port that takes `i64` reports the difference until this line accepts it.
- - **Strings**: `len`, indexes and slices count code points: use `chars()`, never byte offsets.
- - **Collections**: `dict` keeps insertion order (`indexmap` where order reaches output). Tuples,
-   sets, bytes and dicts with non-string keys cross as `$tuple`, `$set`, `$bytes` and `$dict`
-```
-
-**File**: `src/selftest.rs` (modified, +2/-0)
-```diff
-@@ -292,6 +292,8 @@ const PY_ORIGINAL: &str = r#"def shout(text: str) -> str:
+@@ -2,6 +2,7 @@
  
+ ## Unreleased
  
- def grade(score: int) -> str:
-+    if not -(2**63) <= score < 2**63:
-+        raise OverflowError("score must fit in 64 bits")
-     if score < 0:
-         raise ValueError("score must not be negative")
-     if score > 300000 and score % 9973 == 7608:
++- `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
+ - `gate` checks a port translated by hand and proven with `app replay` (#2804). On a folder with no `rust-anything.json` whose repository has recorded cases in `rust/app-cases` and the port's crate at `rust/` (gate on `rust/` or on the repository), it runs fmt, clippy, cargo test, unsafe, lockfile, `ported` (stubs anywhere in `src/`) and `tests`, then `app replay` of every recorded case against the port's build, and `obligations --check` when the repository keeps obligations under `rust/` (open items fail the gate). The build comes from the new `gate --build <command>` (MCP: `build`), else from the last full `app replay --build` that passed, which `app replay` now saves in `rust/.rust-anything/app-replay-build.json`; with neither the check fails and names `--build`. A repository with app cases and no crate at `rust/` is told to use `app replay`, not `bridge`.
+ - `js-compat`: the regex engine (`jsre`) supports the `u` flag: `\p{...}` and `\P{...}` (General_Category, Script, Script_Extensions and the binary properties, Unicode 17 as in Node 24), `\u{...}`, surrogate pairs read as one character, Unicode case folding with `i`, V8's `u`-mode syntax errors, and `lastIndex`, `split`, `replace` and `matchAll` stepping over a whole pair. Only the `v` flag is still refused (#2788).
+ - `js-compat`: a failing scan with a lazy or bounded loop before a literal, such as `/\{[^}]*?scale:/` on text without `scale:`, no longer tries every start: the engine skips to the literal every match needs, and a loop gives back only to where the next unit is. The issue's four patterns went from 14,106, 567, 188 and 189 ms to under 1 ms each (#2790).
 ```
 
-**File**: `tests/fuzz.rs` (modified, +2/-5)
+**File**: `DECISIONS.md` (modified, +2/-1)
 ```diff
-@@ -796,6 +796,8 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
-          today = date.today().isoformat()\n    \
-          return f\"{utc}@{t1}/{t2}|{dt_utc}|{dt_naive}|{today}#{n}\"\n\n\n\
-          def roll(low: int, high: int) -> int:\n    \
-+         if not all(-(2**63) <= n < 2**63 for n in (low, high)):\n        \
-+         raise OverflowError('a range fits in 64 bits')\n    \
-          if low < 0 or high < low or high > 1_000_000:\n        \
-          return 0\n    \
-          span = high - low + 1\n    \
-@@ -836,11 +838,6 @@ fn pinned_clock_and_random_numbers_are_recorded_and_matched_by_a_python_port() {
-     );
-     let helper = rust_anything::pin::set(&dir, true).unwrap();
-     assert_eq!(helper, Some(dir.join(rust_anything::pin::HELPER)));
--    std::fs::write(
--        dir.join(rust_anything::recording::KNOWN_DIFFS),
--        "{\"fn\":\"roll\",\"when\":\"int-beyond-i64\",\"reason\":\"i64 is enough for a range\"}\n",
--    )
--    .unwrap();
-     let first = record(&dir, 20);
-     assert_eq!(first.pinned, Some(rust_anything::pin::Pin::default()));
-     let cases = std::fs::read_to_string(dir.join(harness::CASES)).unwrap();
+@@ -142,7 +142,7 @@ Choices made so far, with reasons. Each one can be revisited.
+ | O18 | A link is made only when the rule can show that the case reached the obligation; in doubt the entry is `uncovered`, with the case and the reason in its note. What competes for a case is judged broadly, what links is judged strictly, and two obligations that share a name are never told apart. | The dangerous direction is a false "covered", since `lift` will be let through on it. An `uncovered` too many costs one binding. |
+ | O19 | A CLI case is read, and only then credits a command, a flag or a variable it sets, when all four hold: it records exit code 0; it has no help or version spelling (`--help`, `-h`, `--version`, `-V`), even a declared one; every option before `--` is a declared spelling for its command; and, when commands are declared, its first argument is a declared command or alias, followed by a declared subcommand when it has any. One function decides (`read_case`), refusal first. Positionals are never linked, and a token that follows an option is not counted as a flag. A case is not read either when an option is written after a plain word while the command declares a positional that takes the rest of the line (`nargs=argparse.REMAINDER`, `"..."`, or a `nargs` that is not read), or after an option declared that way: the parser hands those tokens to the positional or the option, not to the flag. In Python, a case that names a command does not credit an option declared outside every command when the command belongs to another file or declares the same spelling itself: argparse, click and typer hand an option written after the command to the subcommand. | Three fixes that listed forms were each beaten by the next form (`-h`, then a declared `--version`, then `-fh` and argparse's `--hel`), and cases argparse rejected with exit 2 passed their arguments without running anything. The exit code is to a CLI what 2xx is to a route (O20). Counting such cases and documenting it was rejected: a port that ignores a flag would pass. |
+ | O20 | A route is linked by a request answered 2xx that fits it strictly (method, case, trailing slash, segment by segment) and fits no other route broadly (case and trailing slash ignored; relative, wildcard and unreadable routes count as competitors). A route with a parameter is not linked while a route site is unread. `env:PORT` is linked by the HTTP cases when the `http` configuration gives the port neither as `http.port` nor as `{port}` in `run`. | A 404 proves no route, express ignores case and the trailing slash by default, and a route the ledger did not read may be the one that answered. |
+-| O21 | An error path is linked when a recorded error's message equals the single plain literal thrown and, where the case records a type, the type equals the thrown one. Never because some error was recorded, never between two throws of the same type and text, never for a literal with an escape. | The recorded error can come from a callee; equality on type and text is the least that points at one `throw`. |
++| O21 | An error path is linked when a recorded error's message equals the single plain literal thrown and, where the case records a type, the type equals the thrown one. Never because some error was recorded, never between two throws of the same type and text, never for a literal with an escape. A template literal (`` `Config ${file}: unknown key` ``) is read as its fixed text: the message starts with the first part, ends with the last and holds the others in order. The ledger keeps the statement with each run of whitespace made one space, so a space of a template's fixed text matches one whitespace character or more of the message (a line break of the source, two spaces around an empty `${}`), and a plain literal of another path competes the same loose way; an expression in `${}` that holds a `/` (a comment, a regex or a division) is not read. It links only when its first or last part has at least three characters other than spaces (a template with less fixed text never links, but still competes for the failures it could write), and a template with `${}` does not link while any other error path of the registry, of any owner, could have written the same failure (without `${}` it is a literal, and only its owner's paths compete). | The recorded error can come from a callee; equality on type and text is the least that points at one `throw`. |
+ | O22 | An export is linked through its bridge manifest and the unit's `cases.jsonl`: a function by its calls, a method only when the recorded results align with the calls, a constructor never on its own, and what the bridge keeps in the original never. A case without a result is not a call. | The manifest is what says which file a recorded case belongs to; a kept export has no Rust side for `diff` to compare. |
+ | O23 | `rust/obligations-bindings.toml` (`[[bind]]` with `obligation`, `cases`, `reason`) states what no rule can show and gives `declared`
 ```
 
----
-
-### Incident Patch 2: `0e1c1aa5` (2026-12-20)
-**Commit Message**: Merge pull request #2759 from rjaysolamo/fix/cancel-wire-lock-wait
-
-**File**: `src/front_door.rs` (modified, +49/-2)
+**File**: `src/obligations/evidence/unit.rs` (modified, +247/-27)
 ```diff
-@@ -197,8 +197,24 @@ impl WireLock {
-             .write(true)
-             .open(&path)
-             .with_context(|| format!("opening {}", path.display()))?;
--        file.lock()
--            .with_context(|| format!("locking {}", path.display()))?;
-+        loop {
-+            if crate::mcp::cancelled() {
-+                bail!("the wait for the wire lock was stopped: the call was cancelled");
-+            }
-+            match file.try_lock() {
-+                Ok(()) => {
-+                    if crate::mcp::cancelled() {
-+                        let _ = file.unlock();
-+                        bail!("the wait for the wire lock was stopped: the call was cancelled");
-+                    }
-+                    break;
-+                }
-+                Err(std::fs::TryLockError::WouldBlock) => {
-+                    std::thread::sleep(std::time::Duration::from_millis(50));
-+                }
-+                Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
-+            }
-+        }
-         Ok(Self(file))
+@@ -9,13 +9,17 @@
+ //! built with a simple literal as its only argument" (`throw new T('msg')`, `throw T('msg')`,
+ //! `raise T("msg")`), and the recorded failure must carry exactly that message (equality, never
+ //! inclusion), with the same type when the case notes it (`{"name","message"}` or
+-//! `"Type: message"`). A computed message, a template, an escape, a second argument or a
+-//! truncated statement cannot be read: the path stays without a case. There is no "the owner's
++//! `"Type: message"`). A template literal is read as its fixed text: the failure must start with
++//! the first part, end with the last and hold the others in order, and any other error path of the
++//! registry that could have written the same failure keeps it from linking. A computed message, an
++//! escape, a second argument or a truncated statement cannot be read: the path stays without a
++//! case. There is no "the owner's
+ //! only path" rule: a path without a readable message is never bound alone.
+ 
+ use std::cell::RefCell;
+ use std::collections::{BTreeMap, BTreeSet};
+ 
++use regex::Regex;
+ use serde_json::{Value, json};
+ 
+ use crate::bridge::Manifest;
+@@ -29,17 +33,46 @@ use super::{Verdict, cite, file_of};
+ /// Maximum length, in characters, of the statement quoted in a candidate.
+ const CANDIDATE_STATEMENT: usize = 80;
+ 
++/// Fewest characters other than spaces in a template's longest fixed part: `${a}: ${b}` would
++/// match any message that holds a colon. A template links only when its first or last part has
++/// as many: `${name} is not ${kind}` fits Node's own `cb is not a function`.
++const TEMPLATE_FIXED: usize = 3;
++
++/// The characters of a fixed part other than spaces.
++fn fixed_chars(part: &str) -> usize {
++    part.chars().filter(|c| !c.is_whitespace()).count()
++}
++
+ /// What is read from a statement that throws.
+ #[derive(Clone, Debug, PartialEq, Eq)]
+ pub(super) enum Thrown {
+     /// An error of this type, built with this literal as its only argument.
+     Simple { ty: String, message: String },
++    /// An error of this type, built with a template literal as its only argument: the fixed text
++    /// before, between and after its `${}`, one part for a template without `${}`.
++    Template { ty: String, parts: Vec<String> },
+     /// A form the rule does not read, with the reason.
+     Unreadable(&'static str),
+ }
+ 
+-/// Reads `throw new T('msg')`, `throw T('msg')` or `raise T("msg")`, a final `;` allowed.
+-/// Everything else is unreadable: an escape, a template, an f-string, an unclosed quote, a
++/// The messages a template can write: its first part starts the message, its last ends it and the
++/// others come in order between, each `${}` standing for any text. The ledger keeps a statement
++/// with each run of whitespace made one space, so a space of a part stands for one whitespace
++/// character or more: a line break of the source, or two spaces around an empty `${}`. `None` only
++/// past the regex size limit.
++fn pattern(parts: &[String]) -> Option<Regex> {
++    let part = |p: &String| {
++        p.split(' ')
++            .map(regex::escape)
++            .collect::<Vec<_>>()
++            .join(r"\s+")
++    };
++    let body = parts.iter().map(part).collect::<Vec<_>>().join("(?s:.*)");
++    Regex::new(&format!("^(?:{body})$")).ok()
++}
++
++/// Reads `throw new T('msg')`, `throw T('msg')`, `raise T("msg")` or a template literal in their
++/// place, a final `;` allowed. Everything else is unreadable: an escape, an f-string, an unclosed quote, a
+ /// concatenation, another argument (Python would make `str(e)` of a tuple), a `from`.
+ pub(super) fn thrown(statement: &str) -> Thrown {
+     let s = statement.trim();
+@@ -67,7 +100,7 @@ pub(super) fn thrown(statement: &str) -> Thrown {
+     let args = args.trim_start();
+     let quote = match args.chars().next() {
+         Some(q @ ('\'' | '"')) => q,
+-        Some('`') => return Thrown::Unreadable("a template literal"),
++        Some('`') => return template(ty, &args[1..]),
+         _ => return Thrown::Unreadable("a message that is not a plain string literal"),
+     };
+     if args.starts_with(&quote.to_string().repeat(3)) {
+@@ -84,9 +117,7 @@ pub(super) fn thrown(statement: &str) -> Thrown {
+     if message.is_empty() {
+         return Thrown::Unreadable("an empty message");
+     }
+-    let tail = body[close + 1..].trim();
+-    let tail = tail.strip_suffix(';').map_or(tail, str::trim_end);
+-    if tail != ")" {
++    if !closes_call(&body[close + 1..]) {
+         return Thrown::Unreadable("more than a single message literal in the call");
+     }
+     Thrown::Simple {
+@@ -95,6 +126,74 @@ pub(super) fn thrown(statement: &str) -> Thrown {
      }
  }
-@@ -2079,6 +2095,37 @@ mod tests {
-         assert!(blocked, "the lift did not wait");
-     }
  
-+    #[test]
-+    fn a_cancelled_call_stops_waiting_for_the_wire_lock() {
-+        let repo = crate::app::temp_dir("wire-lock-cancel").unwrap();
-+        let first = WireLock::take(&repo).unwrap();
-+        let waiter = {
-+            let repo = repo.clone();
-+            std::thread::spawn(move || {
-+                let call = crate::mcp::as_call();
-+                let cancel = call.canceller();
-+                std::thread::spawn(move || {
-+                    std::thread::sleep(std::time::Duration::from_millis(200));
-+                    cancel();
-+                });
-+                let taken = WireLock::take(&repo).map(|_| ());
-+                drop(call);
-+                taken
-+            })
-+        };
-+        let (done_tx, done_rx) = std::sync::mpsc::channel();
-+        std::thread::spawn(move || done_tx.send(waiter.join().unwrap()).unwrap());
-+        let taken = done_rx
-+            .recv_timeout(std::time::Duration::from_secs(5))
-+            .expect("the cancelled call still waits for the wire lock");
-+        assert!(
-+            taken.unwrap_err().to_string().contains("cancelled"),
-+            "a cancelled call does not go on with the wire lock"
-+        );
-+        drop(first);
-+        std::fs::remove_dir_all(&repo).unwrap();
-+    }
++/// Is `tail`, what follows the message, only the call's `)` and a final `;`?
++fn closes_call(tail: &str) -> bool {
++    let tail = tail.trim();
++    tail.strip_suffix(';').map_or(tail, str::trim_end) == ")"
++}
 +
-     #[test]
-     fn wires_running_at_once_all_land() {
-         let units = ["u0-rs", "u1-rs", "u2-rs", "u3-rs", "u4-rs", "u5-rs"];
++/// Reads the template literal whose text starts `body`, after its opening backtick. An expression
++/// in 
+```
+
+**File**: `tests/obligations_evidence.rs` (modified, +413/-10)
+```diff
+@@ -558,9 +558,10 @@ fn a_lone_error_path_without_a_literal_is_never_linked_by_a_failure_of_its_owner
+     assert!(note.contains("bind a case"), "{note}");
+ }
+ 
+-/// A function `load` whose only raise reads its message from elsewhere, with a case that fails.
++/// A template with enough fixed text is linked by its anchored pattern; a concatenation is not
++/// read at all.
+ #[test]
+-fn a_statement_whose_message_is_not_a_plain_literal_is_not_linked() {
++fn a_template_with_enough_fixed_text_is_linked_and_a_concatenation_is_not_read() {
+     let root = repo("errors", "unit-error-unreadable");
+     put(
+         &root,
+@@ -588,17 +589,419 @@ fn a_statement_whose_message_is_not_a_plain_literal_is_not_linked() {
+         ],
+     );
+     let (ledger, ev) = read(&root);
+-    let mut checked = 0;
+-    for o in ledger
++    let template = id_with(&ledger, "bad ${n}");
++    assert_matched(&ev, &template, "error-message", &["unit:rust/load-port:1"]);
++    let concatenation = id_with(&ledger, "'too' + 'big'");
++    let note = assert_uncovered(&ev, &concatenation).note.clone().unwrap();
++    assert!(note.contains("bind a case"), "{note}");
++}
++
++#[test]
++fn a_template_whose_fixed_parts_bracket_the_recorded_message_links_the_path() {
++    let root = repo("errors", "template-issue");
++    put(
++        &root,
++        "src/msg.ts",
++        "export function load(file: string, badKey: string): number {\n\
++         \x20 throw new Error(`Config ${file}: unknown key ${JSON.stringify(badKey)}. Use ignoreRules and ignorePaths.`)\n\
++         }\n",
++    );
++    unit_crate(
++        &root,
++        "msg-port",
++        "src/msg.ts",
++        vec![export_fn("load", "src/msg.ts", 1)],
++        vec![],
++        vec![],
++        &[
++            r#"{"fn":"load","args":["[CWD]/.unslop-anything/config.json","ignoreRule"],"error":"Config [CWD]/.unslop-anything/config.json: unknown key \"ignoreRule\". Use ignoreRules and ignorePaths."}"#,
++        ],
++    );
++    let (ledger, ev) = read(&root);
++    let id = id_with(&ledger, "src/msg.ts#load:throw");
++    assert_matched(&ev, &id, "error-message", &["unit:rust/msg-port:1"]);
++}
++
++#[test]
++fn a_template_is_anchored_so_extra_text_around_the_message_does_not_link_the_path() {
++    let root = repo("errors", "template-anchored");
++    put(
++        &root,
++        "src/msg.ts",
++        "export function load(file: string, badKey: string): number {\n\
++         \x20 throw new Error(`Config ${file}: unknown key ${JSON.stringify(badKey)}. Use ignoreRules and ignorePaths.`)\n\
++         }\n",
++    );
++    unit_crate(
++        &root,
++        "msg-port",
++        "src/msg.ts",
++        vec![export_fn("load", "src/msg.ts", 1)],
++        vec![],
++        vec![],
++        &[
++            r#"{"fn":"load","args":["[CWD]/.unslop-anything/config.json","ignoreRule"],"error":"before Config [CWD]/.unslop-anything/config.json: unknown key \"ignoreRule\". Use ignoreRules and ignorePaths. after"}"#,
++        ],
++    );
++    let (ledger, ev) = read(&root);
++    let id = id_with(&ledger, "src/msg.ts#load:throw");
++    assert_note(&ev, &id, "matches this template");
++}
++
++#[test]
++fn a_template_whose_type_the_failure_does_not_carry_is_not_linked() {
++    let root = repo("errors", "template-type");
++    put(
++        &root,
++        "src/code.ts",
++        "export function code(n: number): number {\n\
++         \x20 throw new RangeError(`bad code ${n} for input`)\n\
++         }\n",
++    );
++    unit_crate(
++        &root,
++        "code-port",
++        "src/code.ts",
++        vec![export_fn("code", "src/code.ts", 1)],
++        vec![],
++        vec![],
++        &[
++            r#"{"fn":"code","args":[-1],"error":{"name":"TypeError","message":"bad code -1 for input"}}"#,
++        ],
++    );
++    let (ledger, ev) = read(&root);
++    let id = id_with(&ledger, "src/code.ts#code:throw");
++    assert_note(&ev, &id, "and this type (`RangeError`)");
++}
++
++#[test]
++fn a_template_with_too_little_fixed_text_is_not_linked() {
++    let root = repo("errors", "template-thin");
++    put(
++        &root,
++        "src/pair.ts",
++        "export function pair(a: number, b: number): number {\n\
++         \x20 throw new Error(`${a}: ${b}`)\n\
++         }\n",
++    );
++    unit_crate(
++        &root,
++        "pair-port",
++        "src/pair.ts",
++        vec![export_fn("pair", "src/pair.ts", 1)],
++        vec![],
++        vec![],
++        &[r#"{"fn":"pair","args":[1,2],"error":"1: 2"}"#],
++    );
++    let (ledger, ev) = read(&root);
++    let id = id_with(&ledger, "src/pair.ts#pair:throw");
++    assert_note(&ev, &id, "too little fixed text");
++}
++
++/// The ledger keeps the statement with its whitespace collapsed, while the message keeps the
++/// template's line break.
++#[test]
++fn a_template_written_over_two_lines_links_the_message_with_its_line_break() {
++    let root = repo("errors", "template-newline");
++    put(
++        &root,
++        "src/lines.ts",
++        "export function lines(n: number): number {\n\
++         \x20 throw new Error
 ```
 
 ---
 
-### Incident Patch 3: `231df19d` (2026-12-20)
-**Commit Message**: website: link the comparison and migration guides from the home page
+### Incident Patch 2: `62821f3a` (2026-12-22)
+**Commit Message**: fix(c): read declarators in parentheses (#2843)
 
-**File**: `website/components/landing/Home.tsx` (modified, +10/-0)
+* fix(c): read declarators in parentheses
+
+A function returning a function pointer, or named in parentheses, was exported under its whole declarator and the crate did not compile. A parameter written int (*p) lost its pointer. Fixes #2842
+
+* fix(c): refuse an unnamed function-type parameter
+
+* Read an attributed name in parentheses as a name, not a function type
+
+* Skip only the attributes that cannot change a parameter's type
+
+* fix(c): match attribute names, not their spelling
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -288,6 +288,16 @@ export default function Home({ hero, install, locale = 'en' }: { hero: React.Rea
-           <p className="vs-more">
-             <a href={L('/verify')}>{m.vsLink}</a>
-           </p>
-+          {locale === 'en' && (
-+            <p className="vs-more">
-+              Coming from <a href="/docs/compare/pyo3">PyO3</a>, <a href="/docs/compare/napi-rs">napi-rs</a>,{' '}
-+              <a href="/docs/compare/trycmd-snapbox">trycmd</a>, <a href="/docs/compare/hurl">Hurl</a> or{' '}
-+              <a href="/docs/compare/goreplay">GoReplay</a>? See <a href="/docs/compare/overview">how they compare</a>, or
-+              start a migration from <a href="/docs/migrate/python-to-rust">Python</a>,{' '}
-+              <a href="/docs/migrate/typescript-to-rust">TypeScript</a> or <a href="/docs/migrate/go-to-rust">Go</a>,{' '}
-+              <a href="/docs/migrate/incremental-rewrite">one piece at a time</a>.
-+            </p>
-+          )}
-         </div>
-       </section>
+@@ -5,6 +5,7 @@
+ - `analyze` no longer counts a top-level `return` in a CommonJS file (`.cjs`, or `.js` outside a `"type": "module"` package) as a parse error. It is still one in `.mjs` and ES module files.
+ - Python: a number compared with a character's code point (`ord(c) < 32`, or `ucs < 32` after `ucs = ord(c)`) gives `record`, `held-out` and `fuzz` the characters around it instead of texts of that length. Before this, wcwidth's `wcwidth` recorded no case returning `-1` (a control character), so no port was compared there (#2768).
+ - Python: `bridge` and `analyze` follow a call into another module of the project (`from ._constants import resolve_terminal`, `from . import _constants`, `from pkg._constants import ...`): a function that reaches the environment or other state that way stays in Python and names the chain (#2772).
++- C: a declarator in parentheses is read as what it declares. `int (*pick(int which))(int)` stays in C with "returns a function pointer", `int (*row(int a))[3]` is listed as kept, and `int (f)(int a)` is bridged as `f`; the first and last used to give a crate that does not compile. A parameter written `int (*p)` or `const char (*s)` crosses as the pointer it is, not as an `int` or a `char` (#2842).
+ - `analyze --sarif` exports sampled risks as repository-relative SARIF 2.1.0 migration advisories for code scanning, without source snippets or recorded values (#2783).
+ - C: a function with an old-style (K&R) parameter list, `int f(a, b) int a; char b; { ... }`, stays in C with the reason. Its parameters used to be dropped, so the port took none while C callers still passed them (#2844).
+ - `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
+```
+
+**File**: `docs/types.md` (modified, +2/-1)
+```diff
+@@ -220,7 +220,8 @@ Pointers depend on the parameter next to them:
+ - A struct passed by value whose fields are all scalars becomes a `#[repr(C)]` struct in the port.
  
+ Any other pointer, array or function pointer parameter is refused ("ownership must be designed"),
+-and so are any other returned pointer ("who frees it must be designed") and variadic functions.
++and so are any other returned pointer ("who frees it must be designed"), a returned function
++pointer or pointer to an array, and variadic functions.
+ 
+ ## Java
+ 
+```
+
+**File**: `src/lang/c.rs` (modified, +175/-37)
+```diff
+@@ -442,20 +442,62 @@ fn declared(node: Node, base: &str, source: &str) -> (String, Option<String>) {
+                 name = Some(text(n, source).to_string());
+                 current = None;
+             }
+-            "array_declarator" => {
++            "array_declarator" | "abstract_array_declarator" => {
+                 ty.push_str("[]");
+                 current = n.child_by_field_name("declarator");
+             }
+             "function_declarator" => {
+                 ty.push_str("(fn)");
+                 current = n.child_by_field_name("declarator");
+             }
+-            _ => current = n.child_by_field_name("declarator"),
++            // `int (*)(int)` and `int (int)`.
++            "abstract_function_declarator" => {
++                current = n.child_by_field_name("declarator");
++                if current.is_some() || !names_one_word(n, source) {
++                    ty.push_str("(fn)");
++                }
++            }
++            // `int (*p)` is `int *p`.
++            _ => current = inner_declarator(n),
+         }
+     }
+     (ty, name)
+ }
+ 
++/// Whether an abstract function declarator is `(n)`: one bare name. `int (n)` declares an `n`, and
++/// the grammar cannot tell it from a function that takes an `n`.
++fn names_one_word(decl: Node, source: &str) -> bool {
++    let params: Vec<Node> = decl
++        .child_by_field_name("parameters")
++        .map(named_children)
++        .unwrap_or_default()
++        .into_iter()
++        .filter(|p| p.kind() != "comment")
++        .collect();
++    let [only] = params.as_slice() else {
++        return false;
++    };
++    let mut parts = named_children(*only);
++    // `(__attribute__((unused)) n)` and `(n [[maybe_unused]])` still name one word.
++    parts.retain(|p| {
++        !matches!(p.kind(), "attribute_specifier" | "attribute_declaration")
++            || !keeps_type(text(*p, source))
++    });
++    parts.len() == 1 && parts[0].kind() == "type_identifier"
++}
++
++/// Whether no attribute in `__attribute__((unused))` or `[[gnu::unused]]` can change the type it
++/// is on. One that is not known here may (`vector_size`, `mode`).
++fn keeps_type(attributes: &str) -> bool {
++    let mut names = attributes
++        .split(|c: char| !(c.is_alphanumeric() || c == '_'))
++        .map(|name| name.trim_matches('_'))
++        .filter(|name| !matches!(*name, "" | "attribute" | "gnu" | "clang"))
++        .peekable();
++    names.peek().is_some()
++        && names.all(|name| matches!(name, "unused" | "maybe_unused" | "deprecated"))
++}
++
+ /// The text of a declaration's type specifiers and qualifiers (`const unsigned long`).
+ fn base_type(node: Node, source: &str) -> String {
+     let mut parts = Vec::new();
+@@ -1576,6 +1618,19 @@ fn first_non_comment(node: Node<'_>) -> Option<Node<'_>> {
+         .find(|child| child.kind() != "comment")
+ }
+ 
++/// The declarator inside `decl`. The grammar names it by a field, except in parentheses
++/// (`(*p)`, `(__cdecl f)`: the last child) and before an attribute (`f [[deprecated]]`: the first).
++fn inner_declarator(decl: Node<'_>) -> Option<Node<'_>> {
++    match decl.kind() {
++        "parenthesized_declarator" | "abstract_parenthesized_declarator" => {
++            let children = named_children(decl);
++            children.into_iter().rfind(|c| c.kind() != "comment")
++        }
++        "attributed_declarator" => first_non_comment(decl),
++        _ => decl.child_by_field_name("declarator"),
++    }
++}
++
+ /// The bound name and, for a function, the declarator that owns its parameters.
+ fn binding(mut decl: Node<'_>) -> Option<(Node<'_>, Option<Node<'_>>)> {
+     let mut function = None;
+@@ -1586,11 +1641,7 @@ fn binding(mut decl: Node<'_>) -> Option<(Node<'_>, Option<Node<'_>>)> {
+             "pointer_declarator" | "array_declarator" => function = None,
+             _ => {}
+         }
+-        decl = if decl.kind() == "parenthesized_declarator" {
+-            first_non_comment(decl)?
+-        } else {
+-            decl.child_by_field_name("declarator")?
+-        };
++        decl = inner_declarator(decl)?;
+     }
+ }
+ 
+@@ -1790,6 +1841,24 @@ fn collect_function_definitions<'t>(
+ const CONDITIONAL: &str =
+     "defined inside an `#if`/`#ifdef` block: it may not be compiled into the recorded library";
+ 
++/// The return type of the function `function` declares inside `declarator`, whose wrappers say
++/// what it returns, and why a pointer to a function or an array cannot cross.
++fn returned(declarator: Node, function: Node, base: &str) -> (String, Option<String>) {
++    let mut ret = base.to_string();
++    let mut blocker = None;
++    let mut current = Some(declarator);
++    while let Some(n) = current.filter(|n| n.id() != function.id()) {
++        match n.kind() {
++            "pointer_declarator" => ret.push('*'),
++            "function_declarator" => blocker = Some("returns a function pointer".to_string()),
++            "array_declarator" => blocker = Some("returns a pointer to an array".to_string()),
++            _ => {}
++ 
+```
+
+---
+
+### Incident Patch 3: `57ffa097` (2026-12-22)
+**Commit Message**: fix(python): keep functions taking module Enum or class instances in Python (#2860)
+
+* fix(python): keep functions taking module Enum or class instances in Python
+
+* fix(python): exempt dataclass parameters and handle shadowed intermediate aliases
+
+---------
+
+Co-authored-by: Kam <[REDACTED_EMAIL]>
+
+**File**: `src/lang/python.rs` (modified, +97/-17)
+```diff
+@@ -3081,19 +3081,29 @@ pub fn exports_in(
+     let (loggers, definition_reads) = definition_effects(root, source);
+     let mut functions = Vec::new();
+     let mut classes = Vec::new();
+-    let class_names: Vec<String> = named_children(root)
+-        .into_iter()
+-        .filter_map(|item| {
+-            let (_, definition) = unwrap_decorated(item, source);
+-            (definition.kind() == "class_definition")
+-                .then(|| {
+-                    definition
+-                        .child_by_field_name("name")
+-                        .map(|n| text(n, source).to_string())
+-                })
+-                .flatten()
+-        })
+-        .collect();
++    let mut class_names = Vec::new();
++    let mut opaque_class_names = Vec::new();
++    for item in named_children(root) {
++        let (decorators, definition) = unwrap_decorated(item, source);
++        if definition.kind() != "class_definition" {
++            continue;
++        }
++        let Some(name) = definition.child_by_field_name("name") else {
++            continue;
++        };
++        let name = text(name, source).to_string();
++        let dataclass = decorators.iter().any(|decorator| {
++            let base = decorator.split('(').next().unwrap_or(decorator).trim();
++            base == "dataclass" || base.ends_with(".dataclass")
++        });
++        let typed_dict = definition
++            .child_by_field_name("superclasses")
++            .is_some_and(|bases| text(bases, source).contains("TypedDict"));
++        if !dataclass && !typed_dict {
++            opaque_class_names.push(name.clone());
++        }
++        class_names.push(name);
++    }
+     let overloads = overload_stubs(root, source, &primary_bindings(&aliases));
+     for item in named_children(root) {
+         let (decorators, definition) = unwrap_decorated(item, source);
+@@ -3144,13 +3154,29 @@ pub fn exports_in(
+                 }
+                 // The wire mapping can erase tuple members or introduce the dialect
+                 // name `string`. Inspect only type positions in the original annotation.
++                let type_params = type_parameter_names(definition, source);
++                if f.blocker.is_none()
++                    && !opaque_class_names.is_empty()
++                    && let Some(class) = named_parameter_class(
++                        definition,
++                        source,
++                        &opaque_class_names,
++                        &type_aliases,
++                        &type_params,
++                    )
++                {
++                    f.blocker = Some(format!(
++                        "takes an instance of `{class}`, which would cross as plain data, not as the class"
++                    ));
++                }
+                 if f.blocker.is_none()
+                     && !class_names.is_empty()
+                     && let Some(hint) = definition.child_by_field_name("return_type")
+                     && let Some(class) = named_class(
+                         text(hint, source),
+                         &class_names,
+-                        &without_type_parameter_aliases(definition, source, &type_aliases),
++                        &type_aliases,
++                        &type_params,
+                     )
+                 {
+                     f.blocker = Some(format!(
+@@ -5472,11 +5498,49 @@ fn public_attribute_writes(body: Node, source: &str, method: &str, out: &mut Vec
+     visit(body, source, method, out);
+ }
+ 
+-/// The first class of this unit that a return hint names, if any.
+-fn named_class(hint: &str, classes: &[String], aliases: &[super::TypeAlias]) -> Option<String> {
++fn mask_type_parameters(hint: &str, type_params: &BTreeSet<String>) -> String {
++    if type_params.is_empty() {
++        return hint.to_string();
++    }
++    let mut out = String::with_capacity(hint.len());
++    let mut copied = 0;
++    let mut words = hint.char_indices().peekable();
++    while let Some((start, ch)) = words.next() {
++        if !(ch.is_alphabetic() || ch == '_') {
++            continue;
++        }
++        let mut end = start + ch.len_utf8();
++        while let Some(&(at, next)) = words.peek() {
++            if !(next.is_alphanumeric() || next == '_') {
++                break;
++            }
++            words.next();
++            end = at + next.len_utf8();
++        }
++        let dotted = hint[..start].ends_with('.') || hint[end..].starts_with('.');
++        if !dotted && type_params.contains(&hint[start..end]) {
++            out.push_str(&hint[copied..start]);
++            out.push('\0');
++            copied = end;
++        }
++    }
++    out.push_str(&hint[copied..]);
++    out
++}
++
++/// The first class of this unit that a type hint names, if any.
++fn named_class(
++    hint: &str,
++    classes: &[String],
++    aliases: &[super::TypeAlias],
++    type_params: &BTreeSet<String>,
++) -> Option<String> {
+     // Hide Literal values and Annotated metadata, but retain quoted forward references.
+     let protect = |hint: &
+```
+
+**File**: `tests/audit2_python.rs` (modified, +125/-1)
+```diff
+@@ -89,10 +89,64 @@ fn a_factory_that_returns_the_units_class_stays_in_python() {
+     );
+ }
+ 
++#[test]
++fn a_function_that_takes_the_units_enum_stays_in_python() {
++    let functions = functions(
++        "from enum import Enum\n\nclass Color(Enum):\n    RED = 'red'\n\ndef label(color: Color) -> str:\n    return color.value\n",
++    );
++    let label = functions
++        .iter()
++        .find(|f| f.name == "label")
++        .expect("label is exported");
++    assert_eq!(
++        label.blocker.as_deref(),
++        Some("takes an instance of `Color`, which would cross as plain data, not as the class")
++    );
++}
++
++#[test]
++fn a_function_that_takes_the_units_plain_class_stays_in_python() {
++    let functions = functions(
++        "class User:\n    def __init__(self, name: str):\n        self.name = name\n\ndef label(user: User) -> str:\n    return user.name\n",
++    );
++    let label = functions
++        .iter()
++        .find(|f| f.name == "label")
++        .expect("label is exported");
++    assert_eq!(
++        label.blocker.as_deref(),
++        Some("takes an instance of `User`, which would cross as plain data, not as the class")
++    );
++}
++
++#[test]
++fn a_function_that_takes_the_units_dataclass_can_cross() {
++    let functions = functions(
++        "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    name: str\n\ndef label(user: User) -> str:\n    return user.name\n",
++    );
++    let label = functions
++        .iter()
++        .find(|f| f.name == "label")
++        .expect("label is exported");
++    assert_eq!(label.blocker, None);
++}
++
++#[test]
++fn json_serializable_parameter_types_still_cross() {
++    let functions = functions(
++        "def summarize(count: int, name: str, items: list[int], labels: dict[str, str]) -> str:\n    return name\n",
++    );
++    let summarize = functions
++        .iter()
++        .find(|f| f.name == "summarize")
++        .expect("summarize is exported");
++    assert_eq!(summarize.blocker, None);
++}
++
+ #[test]
+ fn a_literal_string_hint_is_not_a_class_instance() {
+     let functions = functions(
+-        "from typing import Literal\n\nclass User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef label() -> Literal[\"User\"]:\n    return \"User\"\n",
++        "from typing import Literal\n\nclass User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef label(tag: Literal[\"User\"]) -> Literal[\"User\"]:\n    return tag\n",
+     );
+     let label = functions
+         .iter()
+@@ -101,6 +155,76 @@ fn a_literal_string_hint_is_not_a_class_instance() {
+     assert_eq!(label.blocker, None);
+ }
+ 
++#[test]
++fn type_parameter_shadowing_module_class_is_not_blocked() {
++    let functions = functions(
++        "class User:\n    def __init__(self, name: str):\n        self._name = name\n\ndef identity[User](value: User) -> User:\n    return value\n",
++    );
++    let identity = functions
++        .iter()
++        .find(|f| f.name == "identity")
++        .expect("identity is exported");
++    assert_eq!(identity.blocker, None);
++}
++
++#[test]
++fn alias_to_module_class_still_blocks_when_type_parameter_shares_name() {
++    let functions = functions(
++        "class User:\n    def __init__(self, name: str):\n        self._name = name\n\ntype UserAlias = User\n\ndef consume[User](value: UserAlias) -> int:\n    return 1\n\ndef create[User]() -> UserAlias:\n    return User('a')\n",
++    );
++    let consume = functions
++        .iter()
++        .find(|f| f.name == "consume")
++        .expect("consume is exported");
++    assert_eq!(
++        consume.blocker.as_deref(),
++        Some("takes an instance of `User`, which would cross as plain data, not as the class")
++    );
++    let create = functions
++        .iter()
++        .find(|f| f.name == "create")
++        .expect("create is exported");
++    assert_eq!(
++        create.blocker.as_deref(),
++        Some("returns an instance of `User`, which would cross as plain data, not as the class")
++    );
++}
++
++#[test]
++fn a_type_parameter_does_not_shadow_inside_a_module_alias() {
++    let functions = functions(
++        "class User:\n    pass\n\ntype A = User\ntype B = A\n\ndef label[A](value: B) -> str:\n    return str(value)\n",
++    );
++    let label = functions
++        .iter()
++        .find(|f| f.name == "label")
++        .expect("label is exported");
++    assert_eq!(
++        label.blocker.as_deref(),
++        Some("takes an instance of `User`, which would cross as plain data, not as the class")
++    );
++}
++
++#[test]
++fn a_returned_dataclass_stays_and_a_typed_dict_argument_crosses() {
++    let functions = functions(
++        "from dataclasses import dataclass\nfrom typing import TypedDict\n\n@dataclass\nclass User:\n    name: str\n\nclass Row(TypedDict):\n    name: str\n\ndef make(name: str) -> User:\n    return User(name)\n\ndef label(row: Row) -> str:\n    return row['name']\n",
++    );
++    let blocker = |name: &str| {
++        functions
++            .iter()
++            .find(|f| f.name == name
+```
+
+**File**: `tests/unobserved_effects.rs` (modified, +30/-0)
+```diff
+@@ -66,6 +66,36 @@ fn assert_split(lang: Lang, file: &str, source: &str, pure: &str, kept: &[(&str,
+     }
+ }
+ 
++#[test]
++fn python_keeps_module_class_parameters_and_bridges_json_parameters() {
++    let (exports, kept) = bridge_one(
++        Lang::Python,
++        "values.py",
++        "from enum import Enum\n\n\
++         class Color(Enum):\n    RED = 'red'\n\n\
++         class User:\n    pass\n\n\
++         def enum_label(color: Color) -> str:\n    return color.value\n\n\
++         def class_label(user: User) -> str:\n    return str(user)\n\n\
++         def json_values(count: int, name: str, items: list[int], labels: dict[str, str]) -> str:\n    return name\n",
++    );
++    let functions: Vec<_> = exports
++        .into_iter()
++        .filter(|export| !export.starts_with("class "))
++        .collect();
++    assert_eq!(functions, ["json_values"], "kept {kept:?}");
++    for (name, class) in [("enum_label", "Color"), ("class_label", "User")] {
++        assert!(
++            kept.iter().any(|reason| {
++                reason.starts_with(&format!("{name}: "))
++                    && reason.contains(&format!(
++                        "takes an instance of `{class}`, which would cross as plain data, not as the class"
++                    ))
++            }),
++            "{name}: {kept:?}"
++        );
++    }
++}
++
+ #[test]
+ fn typescript_bridges_mutators_and_printers_and_keeps_what_it_cannot_see() {
+     // `record` keeps the arguments after the call and what a call printed to standard output
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2784** (2026-12-20): Add migration and comparison guides, and explain Pro better (@erkamyaman)
-- **PR #2767** (closed): fix(python): keep a member of a container enum as the member (@AyhamJo7)
-- **PR #2766** (2026-12-20): fix(python): record container enum members as members, not bare containers (@XiaoBinGan)
-- **PR #2765** (2026-12-20): Fix the review findings on drift, app handoff, dumped files and the status commands (@erkamyaman)
-- **PR #2764** (2026-12-20): fix(python): read every store form when binding module functions (@AyhamJo7)
-- **PR #2761** (2026-12-20): fix(http): validate response transfer encodings (@rjaysolamo)
+- **PR #2881** (closed): fix(php): treat iterable as a plain type so iterable functions can bridge (@XiaoBinGan)
+- **PR #2860** (2026-12-22): fix(python): keep functions taking module Enum or class instances in Python (@leninworld)
+- **PR #2859** (2026-12-22): fix(gate): exempt from the runtime check the values an included file holds that the original's source spells out (@Jackzigen)
+- **PR #2856** (2026-12-22): Keep a C function with hidden visibility in C, and do not record a failed lookup (@bhesaniaaarish)
+- **PR #2855** (2026-12-22): Bridge a Go function whose name is not ASCII, and keep such a C function in C (@bhesaniaaarish)
+- **PR #2854** (2026-12-22): Keep a function whose parameters become one Rust name in the original (@bhesaniaaarish)
 
 ---
 
@@ -2196,13 +2737,13 @@ Co-authored-by: iQuantum <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Accept numbers beyond 64 bits in the self-test sample and the clock test, sync t
+## X. obligations): link error paths whose message is a template literal
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24533bec`: Accept numbers beyond 64 bits in the self-test sample and the clock test, sync the guide copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5ccb589`: obligations): link error paths whose message is a template literal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2210,7 +2751,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A call that was cancelled while it waited for another `app wire` or `app lift` stops waiting, and does not go on once the lock is free (#2759).
+- `obligations --evidence` links an error path whose message is a template literal to a failing case whose message starts with its first fixed part, ends with its last and holds the others in order. It used to leave every such path uncovered with "the message is a template literal: bind a case". A template with no fixed text of three characters at either end, or one that another error path of the registry could have written, still stays uncovered (#2803).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2220,7 +2761,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24533bec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5ccb589` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

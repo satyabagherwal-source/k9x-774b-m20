@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T22:11:38.235Z",
-  "total_cycles_completed": 19827,
-  "total_learnings_persisted": 19827,
-  "total_rules_promoted": 16774,
+  "last_updated": "2026-12-22T22:28:21.858Z",
+  "total_cycles_completed": 19830,
+  "total_learnings_persisted": 19830,
+  "total_rules_promoted": 16776,
   "history": [
-    {
-      "timestamp": "2026-12-22T02:40:47.204Z",
-      "repository": "architect/architect",
-      "learningId": "learn-github-architect-architect",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T02:54:42.300Z",
-      "repository": "reflection/Beam-1.0-501B-A23B",
-      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T02:54:49.205Z",
-      "repository": "mikepenz/multiplatform-markdown-renderer",
-      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T03:05:57.590Z",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T22:11:38.235Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:28:06.028Z",
+      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:28:09.442Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T22:28:21.858Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

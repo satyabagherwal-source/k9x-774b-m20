@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "f6ea8c2d",
+    "sourceVersion": "f026da0c",
     "license": "MIT",
-    "contentHash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
-    "lastHarvestedAt": "2026-12-21T15:03:22.570Z",
+    "contentHash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
+    "lastHarvestedAt": "2026-12-22T22:28:21.849Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -11945,8 +11945,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceVersion": "hf-nvidia-nvidia-nemotronlabs-re-use",
     "license": "Open-Source",
-    "contentHash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
-    "lastHarvestedAt": "2026-12-17T00:16:11.532Z",
+    "contentHash": "9f5d0d38b55c17843d11fa56ae0b8d3f054d317719065d2f95b90e102152616f",
+    "lastHarvestedAt": "2026-12-22T22:28:06.020Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use"
   },
   "hf-ricursiveai-ripple-65b-preview": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "8b704046",
+    "sourceVersion": "b6bc1c31",
     "license": "MIT",
-    "contentHash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
-    "lastHarvestedAt": "2026-12-21T04:33:44.934Z",
+    "contentHash": "7bb1b2c3311ff3ac13040fd4e140fa55c3c55b402874240c3621359c5407f314",
+    "lastHarvestedAt": "2026-12-22T22:28:09.433Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

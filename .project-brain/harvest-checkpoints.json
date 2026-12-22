@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T22:11:38.240Z",
+  "last_updated": "2026-12-22T22:28:21.863Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
-      "verified_at": "2026-12-21T15:03:22.583Z",
+      "content_hash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
+      "verified_at": "2026-12-22T22:28:21.862Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:03:22.583Z"
+      "last_updated": "2026-12-22T22:28:21.862Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -17976,14 +17976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
-      "verified_at": "2026-12-17T00:16:11.545Z",
+      "content_hash": "9f5d0d38b55c17843d11fa56ae0b8d3f054d317719065d2f95b90e102152616f",
+      "verified_at": "2026-12-22T22:28:06.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:16:11.545Z"
+      "last_updated": "2026-12-22T22:28:06.032Z"
     },
     "ricursiveAI/Ripple-65B-Preview": {
       "repository": "ricursiveAI/Ripple-65B-Preview",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
-      "verified_at": "2026-12-21T04:33:44.946Z",
+      "content_hash": "7bb1b2c3311ff3ac13040fd4e140fa55c3c55b402874240c3621359c5407f314",
+      "verified_at": "2026-12-22T22:28:09.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:33:44.946Z"
+      "last_updated": "2026-12-22T22:28:09.445Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

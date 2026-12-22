@@ -21154,3 +21154,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-22T22:11:19.939Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `0e710ff5` | Multi-dimensional audit evidence | 2026-12-22T22:11:31.708Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d949889a` | Multi-dimensional audit evidence | 2026-12-22T22:11:38.227Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T22:28:06.020Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `b6bc1c31` | Multi-dimensional audit evidence | 2026-12-22T22:28:09.433Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `f026da0c` | Multi-dimensional audit evidence | 2026-12-22T22:28:21.849Z |

@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-22T21:25:13.681Z",
-    "lastVerified": "2026-12-22T21:25:13.681Z",
+    "lastChecked": "2026-12-22T22:28:16.995Z",
+    "lastVerified": "2026-12-22T22:28:16.995Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T22:11:43.402Z",
-    "lastVerified": "2026-12-22T22:11:43.402Z",
+    "lastChecked": "2026-12-22T22:28:26.196Z",
+    "lastVerified": "2026-12-22T22:28:26.196Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2514,9 +2514,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-22T14:59:47.029Z",
+    "lastChecked": "2026-12-22T22:28:12.232Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-22T14:59:47.029Z"
+    "lastVerified": "2026-12-22T22:28:12.232Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3884,9 +3884,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-21T17:47:51.488Z",
+    "lastChecked": "2026-12-22T22:28:09.972Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-21T17:47:51.488Z"
+    "lastVerified": "2026-12-22T22:28:09.972Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -5723,14 +5723,14 @@
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T15:03:20.022Z",
-    "lastVerified": "2026-12-21T15:03:20.022Z",
+    "lastChecked": "2026-12-22T22:28:19.572Z",
+    "lastVerified": "2026-12-22T22:28:19.572Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "7faa66db59af66501405716dada8f4f942690e2cf13229c54606b9911da1047b",
+    "contentHash": "f02b3c9862130078149bd419a96dcf045a31566ac855bab9e7d0166e94760603",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9188,14 +9188,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T04:33:42.797Z",
-    "lastVerified": "2026-12-21T04:33:42.797Z",
+    "lastChecked": "2026-12-22T22:28:07.197Z",
+    "lastVerified": "2026-12-22T22:28:07.197Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "d9801b7f81d27601ce63fcf5a59b14fe4c4e4fb97be9fba3f528489d5eb0a278",
+    "contentHash": "7bb1b2c3311ff3ac13040fd4e140fa55c3c55b402874240c3621359c5407f314",
     "promotedRulesCount": 1,
-    "recentFixesCount": 19,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12123,9 +12123,9 @@
   "signerlabs-klee": {
     "name": "Klee",
     "officialUrl": "https://github.com/signerlabs/Klee",
-    "lastChecked": "2026-12-19T08:55:19.265Z",
+    "lastChecked": "2026-12-22T22:28:07.206Z",
     "revisionIdentifier": "8a8ecf52",
-    "lastVerified": "2026-12-19T08:55:19.265Z"
+    "lastVerified": "2026-12-22T22:28:07.206Z"
   },
   "testing-library-dom-testing-library": {
     "name": "dom-testing-library",
@@ -14279,13 +14279,13 @@
     "officialUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T00:14:15.147Z",
-    "lastVerified": "2026-12-17T00:14:15.147Z",
+    "lastChecked": "2026-12-22T22:28:04.712Z",
+    "lastVerified": "2026-12-22T22:28:04.712Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-    "contentHash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
-    "promotedRulesCount": 3,
+    "contentHash": "9f5d0d38b55c17843d11fa56ae0b8d3f054d317719065d2f95b90e102152616f",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

@@ -21121,3 +21121,6 @@
 | `CYCLE-20261222-DAF0` | `2026-12-22T22:11:19.932Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`d0ab854b...`) |
 | `CYCLE-20261222-DJHX` | `2026-12-22T22:11:31.701Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15515` | Yes (`1e5d39fd...`) |
 | `CYCLE-20261222-DOIW` | `2026-12-22T22:11:38.216Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15516` | Yes (`63fe4c1b...`) |
+| `CYCLE-20261222-YUPQ` | `2026-12-22T22:28:06.014Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`9f5d0d38...`) |
+| `CYCLE-20261222-YXCJ` | `2026-12-22T22:28:09.427Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15517` | Yes (`7bb1b2c3...`) |
+| `CYCLE-20261222-Z6XF` | `2026-12-22T22:28:21.843Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15518` | Yes (`f02b3c98...`) |
