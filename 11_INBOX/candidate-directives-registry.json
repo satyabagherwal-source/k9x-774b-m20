@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T00:56:31.627Z",
+  "last_updated": "2026-12-22T01:09:43.508Z",
   "directives": [
     {
       "id": "CD-001",
@@ -177874,6 +177874,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CF29ED-zilencer-fix-500-for-test-notifications-.md",
       "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-AQUE",
+      "directive_title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
+      "source_repo": "facebook-docusaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AQUE-chore-require-node-js-26-15-1-cve-2026-143945.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ASO7",
+      "directive_title": "Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Stor",
+      "source_repo": "prof18-feed-flow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ASO7-run-the-macos-testflight-job-on-macos-26-until-compose-1-13-1-fixes-the-app-stor.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-AK8G",
+      "directive_title": "Add support for Claude Opus 5.6 & Sonnet 5.6",
+      "source_repo": "run-llama/llama_index",
+      "source_commit": "84453fa8",
+      "staged_file": "11_INBOX/candidate-directives/CD-AK8G-add-support-for-claude-opus-5-6-sonnet-5-6.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3A2341",
+      "directive_title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "facebook-docusaurus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3A2341-chore-require-node-js-26-15-1-cve-2026-1.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-6E43E4",
+      "directive_title": "Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Stor",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prof18-feed-flow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E43E4-run-the-macos-testflight-job-on-macos-26.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-AUOH",
+      "directive_title": "anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6",
+      "source_repo": "run-llama-llama_index-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AUOH-anthropic-add-support-for-claude-opus-5-6-sonnet-5-6.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
     }
   ]
 }

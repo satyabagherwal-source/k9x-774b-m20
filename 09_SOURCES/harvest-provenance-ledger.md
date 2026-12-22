@@ -20917,3 +20917,6 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `c4485214` | Multi-dimensional audit evidence | 2026-12-22T00:41:13.540Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `0c7f8f47` | Multi-dimensional audit evidence | 2026-12-22T00:41:25.579Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d9b01204` | Multi-dimensional audit evidence | 2026-12-22T00:41:29.150Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `3f427e74` | Multi-dimensional audit evidence | 2026-12-22T01:09:21.043Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `53ba2f9a` | Multi-dimensional audit evidence | 2026-12-22T01:09:21.803Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `84453fa8` | Multi-dimensional audit evidence | 2026-12-22T01:09:29.523Z |

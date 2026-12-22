@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T00:56:32.073Z",
+  "last_updated": "2026-12-22T01:09:43.917Z",
   "total_records": 4585,
   "domains": {
     "A": {
@@ -21583,8 +21583,8 @@
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "repository": "run-llama/llama_index",
-      "content_hash": "cc4123c3891d67121cd716d0a8bec55ee61be9b0321da3810b98d0b7e76ad773",
-      "created_at": "2026-12-18T04:03:59.804Z"
+      "content_hash": "2cf5a12900dd826b507c79d05cb37e788ab9dfc9883299a594bebe9e5d584a3c",
+      "created_at": "2026-12-22T01:09:30.408Z"
     },
     "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants",
@@ -25765,8 +25765,8 @@
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "a88a2048198ee4f3e85f011d411dc594941d171b92b3b921681af2f8b0793925",
-      "created_at": "2026-12-18T14:13:40.127Z"
+      "content_hash": "7246769694fc23e83c46d8d8022359ffb08b0ef24b2a3f277ad046212a96e603",
+      "created_at": "2026-12-22T01:09:22.759Z"
     },
     "DOM-H-78B796D1": {
       "record_id": "DOM-H-78B796D1",
@@ -25808,8 +25808,8 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-learnings-technical-construction-intelligence-prof18-feed-flow-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "5c19c2e574738e173983a56e273c3e283f49078ca69edddaa6461e79135c943a",
-      "created_at": "2026-12-18T14:13:59.322Z"
+      "content_hash": "e4a6b1741d8c9c29c1ed4527fc254d3208b18a7237569ef648f30f70b26a66e6",
+      "created_at": "2026-12-22T01:09:41.374Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants",
@@ -30109,8 +30109,8 @@
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "repository": "meta/docusaurus",
-      "content_hash": "7ae8ba27799f16b3c41c0702474b419ad15e63ca46ad8304534d90e1ec038c93",
-      "created_at": "2026-12-16T04:53:43.844Z"
+      "content_hash": "4fed857e5c4dcb9ce1552f7d1c8fd54d4e461b7e8be7a68a35b7d768059ed69e",
+      "created_at": "2026-12-22T01:09:22.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant",
@@ -30118,8 +30118,8 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-learnings-technical-construction-intelligence-facebook-docus.md",
       "repository": "facebook-docusaurus-learnings",
-      "content_hash": "f838f02092562a6f01660672ce8b202ba445c29fc02e1380f191ee6c46c1c52b",
-      "created_at": "2026-12-16T04:53:54.528Z"
+      "content_hash": "494a49ab244f36f9a21692169af0965c549556f5fb977b814cf58acef93453b0",
+      "created_at": "2026-12-22T01:09:39.049Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants",
@@ -54267,8 +54267,8 @@
       "title": "Technical Construction Intelligence: run-llama-llama_index-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-learnings-technical-construction-intelligence-run-llama-ll.md",
       "repository": "run-llama-llama_index-learnings",
-      "content_hash": "1cc5ed75acd3feade1e948c292ec3314aee84577b7a3d81410641eebe9c8bbbe",
-      "created_at": "2026-12-03T03:33:14.350Z"
+      "content_hash": "afa64790db534d2426a7402785c79a89d6a2c551f64f6e11a4fcba16107411cd",
+      "created_at": "2026-12-22T01:09:43.917Z"
     },
     "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T00:56:32.469Z",
+  "last_updated": "2026-12-22T01:09:44.351Z",
   "total_verified_learnings": 9381,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39414,
+  "total_items": 39420,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -257445,8 +257445,8 @@
       "slug": "run-llama-llama_index",
       "platform": "github",
       "source_url": "https://github.com/run-llama/llama_index",
-      "source_version": "7735c135",
-      "content_hash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
+      "source_version": "84453fa8",
+      "content_hash": "7ba3a7da2420d7a234310976acfb75a279b2d58037f90a9d9e3e6e1933eda821",
       "dossier_path": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "promoted_rules": [
@@ -257474,6 +257474,11 @@
           "number": "EXISTING",
           "title": "lock file maintenance",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15370,
+          "title": "Add support for Claude Opus 5.6 & Sonnet 5.6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257481,7 +257486,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T04:03:58.750Z",
+      "verified_at": "2026-12-22T01:09:28.966Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257523,10 +257528,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "repository": "run-llama/llama_index",
-      "source_version": "7735c135",
-      "content_hash": "cc4123c3891d67121cd716d0a8bec55ee61be9b0321da3810b98d0b7e76ad773",
+      "source_version": "84453fa8",
+      "content_hash": "2cf5a12900dd826b507c79d05cb37e788ab9dfc9883299a594bebe9e5d584a3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T04:03:59.804Z"
+      "persisted_at": "2026-12-22T01:09:30.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index",
@@ -257535,10 +257540,10 @@
       "relative_path": "08_VERIFICATION/run-llama-llama_index-verification-protocol-empirical-defect-shield-for-run-llam.md",
       "title": "Verification Protocol: Empirical Defect Shield for run-llama/llama_index",
       "repository": "run-llama/llama_index",
-      "source_version": "50047554",
-      "content_hash": "742c144a66fbd325a1c66dc15ab686257776b6b2974e23f68ed7dbd9de239fbc",
+      "source_version": "84453fa8",
+      "content_hash": "4c5d944b14c29346c6661243fa70b4f266131e7c71936d950ff6e07736c7c198",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:24:01.861Z"
+      "persisted_at": "2026-12-22T01:09:30.835Z"
     },
     "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8": {
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
@@ -273742,10 +273747,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "a609219a",
-      "content_hash": "a88a2048198ee4f3e85f011d411dc594941d171b92b3b921681af2f8b0793925",
+      "source_version": "53ba2f9a",
+      "content_hash": "7246769694fc23e83c46d8d8022359ffb08b0ef24b2a3f277ad046212a96e603",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T14:13:40.127Z"
+      "persisted_at": "2026-12-22T01:09:22.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow",
@@ -273754,10 +273759,10 @@
       "relative_path": "08_VERIFICATION/prof18-feed-flow-verification-protocol-empirical-defect-shield-for-prof18-feed-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for prof18/feed-flow",
       "repository": "prof18/feed-flow",
-      "source_version": "a609219a",
-      "content_hash": "f51e08a7d3ddc461ee8793c53cf4197a537e02a5e3829ebd2e26c6af96dc8ed4",
+      "source_version": "53ba2f9a",
+      "content_hash": "9bea6c0ac3a92262ec10f098cccde596e7e49b16d1772bf4f68f84c1f66b6182",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T14:13:40.623Z"
+      "persisted_at": "2026-12-22T01:09:23.287Z"
     },
     "rule-8696": {
       "learning_id": "rule-8696",
@@ -273845,9 +273850,9 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c19c2e574738e173983a56e273c3e283f49078ca69edddaa6461e79135c943a",
+      "content_hash": "e4a6b1741d8c9c29c1ed4527fc254d3208b18a7237569ef648f30f70b26a66e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T14:13:59.322Z"
+      "persisted_at": "2026-12-22T01:09:41.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings",
@@ -273857,9 +273862,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "21f55fef0cfb6e0dd0e801416c2a6ee74b9a2cf8741d65785b35311da0fc95e6",
+      "content_hash": "02832726434ddc38f147e11917d2646db56605dd2305d052c49c86a446ff28ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T14:13:59.766Z"
+      "persisted_at": "2026-12-22T01:09:41.804Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -297159,8 +297164,8 @@
       "slug": "facebook-docusaurus",
       "platform": "github",
       "source_url": "https://github.com/facebook/docusaurus",
-      "source_version": "30c5a951",
-      "content_hash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
+      "source_version": "3f427e74",
+      "content_hash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
       "dossier_path": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "promoted_rules": [
@@ -297188,6 +297193,11 @@
           "number": 14314,
           "title": "report invalid Markdown link and image URLs instead of crashing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15368,
+          "title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -297195,7 +297205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:53:42.712Z",
+      "verified_at": "2026-12-22T01:09:20.492Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297274,9 +297284,9 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "f838f02092562a6f01660672ce8b202ba445c29fc02e1380f191ee6c46c1c52b",
+      "content_hash": "494a49ab244f36f9a21692169af0965c549556f5fb977b814cf58acef93453b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:53:54.528Z"
+      "persisted_at": "2026-12-22T01:09:39.049Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings",
@@ -297286,9 +297296,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-docusaurus-learnings",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5854e79ff34ac3b1edcd824960b3ec401f0f2c19494dab8720470fcd41466e1c",
+      "content_hash": "28608338fa357d0d2c7e4d380c4ac66e4ae627b0d24a3413de1248ada4662ff2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:53:54.802Z"
+      "persisted_at": "2026-12-22T01:09:39.496Z"
     },
     "rule-8973": {
       "learning_id": "rule-8973",
@@ -410124,9 +410134,9 @@
       "title": "Technical Construction Intelligence: run-llama-llama_index-learnings Core Invariants",
       "repository": "run-llama-llama_index-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cc5ed75acd3feade1e948c292ec3314aee84577b7a3d81410641eebe9c8bbbe",
+      "content_hash": "afa64790db534d2426a7402785c79a89d6a2c551f64f6e11a4fcba16107411cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:33:14.350Z"
+      "persisted_at": "2026-12-22T01:09:43.917Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index-learning",
@@ -410136,9 +410146,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for run-llama-llama_index-learnings",
       "repository": "run-llama-llama_index-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffe27d392ec9ecaac762f29013a47a54ab9d613011ecd21408bc7994720e19b8",
+      "content_hash": "09229ffd5550d9e98551df683fdc8f2c783381df90500d6c7a7529f4e569b513",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:33:14.658Z"
+      "persisted_at": "2026-12-22T01:09:44.351Z"
     },
     "rule-11554": {
       "learning_id": "rule-11554",
@@ -553887,6 +553897,82 @@
       "content_hash": "3cc23154e9543345f958ec5343c68ea125811329da33105c31c9291cdac2edd6",
       "domain_letter": "G",
       "persisted_at": "2026-12-22T00:41:39.959Z"
+    },
+    "rule-15368": {
+      "learning_id": "rule-15368",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15368,
+      "title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
+      "source_url": "https://github.com/facebook/docusaurus",
+      "source_version": "3f427e74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T01:09:20.492Z"
+    },
+    "candidate_directive-chore-require-node-js-26-15-1-cve-2026-143945": {
+      "item_id": "candidate_directive-chore-require-node-js-26-15-1-cve-2026-143945",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AQUE-chore-require-node-js-26-15-1-cve-2026-143945.md",
+      "title": "chore!: require Node.js 26.15.1 (CVE-2026-143945)",
+      "repository": "facebook-docusaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12f5ab4bcc8c061d4c3d9088b708adcf65155b49e7514b96e13949a1c777c6b3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T01:09:38.537Z"
+    },
+    "candidate_directive-run-the-macos-testflight-job-on-macos-26-until-compose-1-13-1-fixes-the-app-stor": {
+      "item_id": "candidate_directive-run-the-macos-testflight-job-on-macos-26-until-compose-1-13-1-fixes-the-app-stor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ASO7-run-the-macos-testflight-job-on-macos-26-until-compose-1-13-1-fixes-the-app-stor.md",
+      "title": "Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Stor",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1886e4eabbda404edf947947382c14f18e32942124d6abb8332484e326780e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T01:09:40.904Z"
+    },
+    "rule-15370": {
+      "learning_id": "rule-15370",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15370,
+      "title": "Add support for Claude Opus 5.6 & Sonnet 5.6",
+      "source_url": "https://github.com/run-llama/llama_index",
+      "source_version": "84453fa8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T01:09:28.966Z"
+    },
+    "candidate_directive-add-support-for-claude-opus-5-6-sonnet-5-6": {
+      "item_id": "candidate_directive-add-support-for-claude-opus-5-6-sonnet-5-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AK8G-add-support-for-claude-opus-5-6-sonnet-5-6.md",
+      "title": "Add support for Claude Opus 5.6 & Sonnet 5.6",
+      "repository": "run-llama/llama_index",
+      "source_version": "84453fa8",
+      "content_hash": "c6a6c603312e341c0cb553855f9aa952f7475495a8db78b74484974be9c5e2ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T01:09:29.969Z"
+    },
+    "candidate_directive-anthropic-add-support-for-claude-opus-5-6-sonnet-5-6": {
+      "item_id": "candidate_directive-anthropic-add-support-for-claude-opus-5-6-sonnet-5-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AUOH-anthropic-add-support-for-claude-opus-5-6-sonnet-5-6.md",
+      "title": "anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6",
+      "repository": "run-llama-llama_index-learnings",
+      "source_version": "HEAD",
+      "content_hash": "305acfc012434fd51957defab9f5edcc3f626b790c3145b0e0920ffe7f15035a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T01:09:43.508Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T14:13:58.612Z",
+  "timestamp": "2026-12-22T01:09:40.721Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T14:13:58.612Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:09:40.721Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `a609219a`  
+> **Source Version**: `53ba2f9a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T14:13:37.385Z  
+> **Timestamp**: 2026-12-22T01:09:19.693Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T14:13:37.380Z  
+> **Harvest Timestamp**: 2026-12-22T01:09:19.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1432 stars
+- **Stars / Engagement**: 1439 stars
 
 ---
 
@@ -631,256 +631,57 @@ fun PreviewTheme(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e3ee9ff` (2026-12-16)
-**Commit Message**: Fail in debug builds when the main thread takes the cloud sync lock
+### Incident Patch 1: `00138ec2` (2026-12-19)
+**Commit Message**: Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Store pkg
 
-**File**: `AGENTS.md` (modified, +1/-0)
+**File**: `.github/workflows/macos-testflight-release.yml` (modified, +4/-6)
 ```diff
-@@ -165,6 +165,7 @@ For Miniflux/GReader sync failures, compare FeedFlow's exact requests and header
- - Write comments only where the code is not self-explanatory, not on every function or class.
- - If you touch or create any business logic, ensure it's thoroughly tested with unit tests.
- - Put try/catch only at the top caller or the bottom callers, not around every function.
-+- A function that can block on a lock or on I/O must be `suspend` and switch to `dispatcherProvider.io` itself, rather than leaving that to its caller. In debug builds, `SettingsRepository` throws when the cloud sync lock is taken on the main thread.
- - Prefer keeping data classes and other simple model types at the bottom of a file, or in a dedicated model file when they are shared by multiple classes.
- - Android app modules use AGP 9's built-in Kotlin support; do not re-add `org.jetbrains.kotlin.android`. Android and Desktop app version values come from the `com.feedflow.versioning` convention plugin.
- - Detekt is on Detekt 2 (`dev.detekt`, ktlint via `detekt-rules-ktlint-wrapper`). Bump `io.nlopez.compose.rules:detekt` only to a release whose dependency matrix matches the repo's Detekt and Kotlin versions. `config/detekt/detekt.yml` holds only overrides on top of the defaults (`buildUponDefaultConfig`); add a rule there only to change it.
+@@ -38,7 +38,10 @@ on:
+ 
+ jobs:
+   deploy:
+-    runs-on: xcode-27
++    # TODO: move back to xcode-27 with Xcode 27.1 (like the other macOS jobs) once
++    # Compose Multiplatform 1.13.1 is out: 1.13.0 drops product-def.plist from the
++    # App Store pkg and App Store Connect rejects it (CMP-11207).
++    runs-on: macos-26
+     timeout-minutes: 60
+     outputs:
+       release_path: ${{ steps.path_variables.outputs.release_path }}
+@@ -47,11 +50,6 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
+-      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
+-      - uses: maxim-lobanov/setup-xcode@v1
+-        with:
+-          xcode-version: '27.1'
+-
+       - name: Setup environment
+         uses: ./.github/actions/setup-gradle
+         with:
 ```
 
-**File**: `shared/src/androidMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.android.kt` (added, +5/-0)
+**File**: `docs/CI.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+package com.prof18.feedflow.shared.utils
-+
-+import android.os.Looper
-+
-+internal actual fun isMainThread(): Boolean = Looper.myLooper() == Looper.getMainLooper()
-```
-
-**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/data/SettingsRepository.kt` (modified, +26/-12)
-```diff
-@@ -25,6 +25,7 @@ import kotlin.uuid.Uuid
+@@ -15,7 +15,7 @@ PR runs cancel when a newer push arrives. macOS runners are the scarce, slow res
  
- class SettingsRepository(
-     private val settings: Settings,
-+    private val isMainThread: (() -> Boolean)? = null,
- ) {
-     private var articleOpenMode: ArticleOpenMode? = null
-     private var saveItemContentOnOpenEnabled: Boolean? = null
-@@ -36,24 +37,28 @@ class SettingsRepository(
-     fun setLargeScreenSidebarVisible(value: Boolean) =
-         settings.set(SettingsFields.LARGE_SCREEN_SIDEBAR_VISIBLE.name, value)
+ A Linux job that fails in "Setup environment" with `429 Too Many Requests` hit Maven Central's rate limit after a Gradle cache miss, not a code problem: rerun it.
  
--    internal fun cloudSyncSession(): String = syncUploadLock.withLock {
-+    internal fun cloudSyncSession(): String = withSyncUploadLock { readCloudSyncSession() }
-+
-+    private fun readCloudSyncSession(): String =
-         settings.getStringOrNull(SettingsFields.CLOUD_SYNC_SESSION.name) ?: Uuid.random().toString().also {
-             settings[SettingsFields.CLOUD_SYNC_SESSION.name] = it
-         }
--    }
+-Every macOS job (`checks`, the iOS build and release jobs, and both macOS desktop release jobs) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
++The macOS TestFlight job temporarily runs on `macos-26` with its default Xcode, until Compose Multiplatform 1.13.1 fixes the App Store pkg build (CMP-11207). Every other macOS job (`checks`, the iOS build and release jobs, and the macOS desktop release job) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
  
--    internal fun rotateCloudSyncSession() = syncUploadLock.withLock {
-+    internal fun rotateCloudSyncSession() = withSyncUploadLock {
-         val session = Uuid.random().toString()
-         settings[SettingsFields.CLOUD_SYNC_SESSION.name] = session
-         cloudSessionMutableState.value = session
-     }
+ ## iOS
  
--    internal fun <T> withCloudSession(block: () -> T): T = syncUploadLock.withLock(block)
-+    internal fun <T> withCloudSession(block: () -> T): T = withSyncUploadLock(block = block)
- 
--    private val cloudSessionMutableState = MutableStateFlow(cloudSyncSession())
-+    // The constructor may run on the main thread at startup, before any other caller can reach this instance.
-+    private val cloudSessionMutableState =
-+        MutableStateFlow(withSyncUploadLock(allowMainThread = true) { readCloudSyncSession() })
-     internal val cloudSyncSessionState = cloudSessionMutableState.asStateFlow()
- 
--    private val isSyncUploadRequiredMutableFlow = MutableStateFlow(getIsSyncUploadRequired())
-+    private val isSyncUploadRequiredMutableFlow =
-+        MutableStateFlow(withSyncUploadLock(allowMainThread = true) { readIsSyncUploadRequired() })
-     val isSyncUploadRequired: StateFlow<Boolean> = isSyncUploadRequiredMutableFlow.asStateFlow()
- 
-     private val syncPeriodMutableFlow = MutableStateFlow(getSyncPeriod())
-@@ -224,12 +229,13 @@ class SettingsRepository(
-         settings[SettingsFields.PREFETCH_ARTICLE_CONTENT.name] = value
-     }
- 
--    internal fun getIsSyncUploadRequired(): Boolean = syncUploadLock.withLock {
-+    internal fun getIsSyncUploadRequired(): Boolean = withSyncUploadLock { readIsSyncUploadRequired() }
-+
-+    private fun readIsSyncUploadRequired(): Boolean =
-         settings.getBoolean(SettingsFields.IS_SYNC_UPLOAD_REQUIRED.name, false) ||
-             settings.hasKey(SettingsFields.SYNC_UPLOAD_GENERATION.name)
--    }
- 
--    internal fun setIsSyncUploadRequired(value: Boolean): Unit = syncUploadLock.withLock {
-+    internal fun setIsSyncUploadRequired(value: Boolean): Unit = withSyncUploadLock {
-         if (value) {
-             settings[SettingsFields.SYNC_UPLOAD_GENERATION.name] = Uuid.random().toString()
-         }
-@@ -238,13 +244,13 @@ class SettingsRepository(
-         isSyncUploadRequiredMutableFlow.value = value
-     }
- 
--    internal fun captureSyncUploadGeneration(): String? = syncUploadLock.withLock {
-+    internal fun captureSyncUploadGeneration(): String? = withSyncUploadLock {
-         settings.getStringOrNull(SettingsFields.SYNC_UPLOAD_GENERATION.name)
-     }
- 
--    internal fun acknowledgeSyncUpload(generation: String?): Boolean = syncUploadLock.withLock {
-+    internal fun acknowledgeSyncUpload(generation: String?): Boolean = withSyncUploadLock {
-         if (settings.getStringOrNull(SettingsFields.SYNC_UPLOAD_GENERATION.name) != generation) {
--            return@withLock false
-+            return@withSyncUploadLock false
-         }
-         // Keep the generation until the legacy flag is cleared, so interrupted acknowledgment stays pending.
-         settings[SettingsFields.IS_SYNC_UPLOAD_REQUIRED.name] = false
-@@ -253,6 +259,14 @@ class SettingsRepository(
-         true
-     }
- 
-+    // Cloud sync holds this lock during database writes, so a main-thread caller can freeze the app.
-+    private fun <T> withSyncUploadLock(allowMainThread: Boolean = false, block: () -> T): T {
-+        check(allowMainThread || isMainThread?.invoke() != true) {
-+            "The cloud sync lock was taken on the main thread: switch to dispatcherProvider.io first"
-+        }
-+        return syncUploadLock.withLock(block)
-+    }
-+
-     fun getReaderModeFontSize(): Int =
-         settings.getInt(SettingsFields.READER_MODE_FONT_SIZE.name, ReaderModeDefaults.FONT_SIZE)
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/di/Koin.kt` (modified, +3/-0)
-```diff
-@@ -96,6 +96,7 @@ import com.prof18.feedflow.shared.presentation.ReviewViewModel
- import com.prof18.feedflow.shared.presentation.SearchViewModel
- import com.prof18.feedflow.shared.presentation.SyncAndStorageSettingsViewModel
- import com.prof18.feedflow.shared.utils.UserFeedbackReporter
-+import com.prof18.feedflow.shared.utils.isMainThread
- import io.ktor.client.HttpClient
- import io.ktor.client.plugins.HttpTimeout
- import io.ktor.client.plugins.defaultRequest
-@@ -378,6 +379,7 @@ private fun getCoreModule(appConfig: AppConfig) = module {
-     single {
-         SettingsRepository(
-             settings = get(),
-+            isMainThread = if (appConfig.appEnvironment.isDebug()) ::isMainThread else null,
-         )
-     }
- 
-@@ -747,6 +749,7 @@ private fun getCoreModule(appConfig: AppConfig) = module {
-             appEnvironment = appConfig.appEnvironment,
-             settings = get(),
-             readerContentFormat = readerContentFormat,
-+            dispatcherProvider = get(),
-         )
-     }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/e2e/E2eSeedRunner.kt` (modified, +6/-3)
-```diff
-@@ -22,6 +22,7 @@ import com.prof18.feedflow.core.model.SwipeDirection
- import com.prof18.feedflow.core.model.SyncAccounts
- import com.prof18.feedflow.core.model.ThemeMode
- import com.prof18.feedflow.core.utils.AppEnvironment
-+import com.prof18.feedflow.core.utils.DispatcherProvider
- import com.prof18.feedflow.database.DatabaseHelper
- import com.prof18.feedflow.feedsync.dropbox.DropboxSettings
- import com.prof18.feedflow.feedsync.googledrive.GoogleDriveSettings
-@@ -38,6 +39,7 @@ import com.prof18.feedflow.shared.domain.feedsync.FeedSyncRepository
- import com.prof18.feedflow.shared.domain.model.SyncPeriod
- import com.prof18.klead.KleadOutput
- import com.russhwolf.settings.Settings
-+import kotlinx.coroutines.withContext
- 
- class E2eSeedRunner internal constructor(
-     private val databaseHelper: DatabaseHelper,
-@@ -55,6 +57,7 @@ class E2eSeedRunner internal constructor(
-     private val appEnvironment: AppEnvironment,
-     private val settings: Settings,
-     private val readerContentFormat: KleadOutput,
-+    private val dispatcherProvider: DispatcherProvider,
- ) {
-     suspend fun reset() {
-         databaseHelper.deleteAllE2eData()
-@@ -138,7 +141,7 @@ class E2eSeedRunner internal constructor(
-         }
-     }
- 
--    private fun applyBaseSettings() {
-+    private suspend fun applyBaseSettings() {
-         settingsRepository.clearFavouriteBrowserId()
-         settingsRepository.clearArticleBrowserId()
-         settingsRepository.setMarkFeedAsReadWhenScrolling(true)
-@@ -147,7 +150,7 @@ class E2eSeedRunner internal constructor(
-         settingsRepository.setArticleOpenMode(ArticleOpenMode.FULL_ARTICLE)
-         settingsRepository.setSaveItemContentOnOpen(false)
-         settingsRepository.setPrefetchArticleContent(false)
--        settingsRepository.setIsSyncUploadRequired(false)
-+        withContext(dispatcherProvider.io) { settingsRepository.setIsSyncUploadRequired(false) }
-         settingsRepository.setReaderModeFontSize(SettingsRepository.DEFAULT_READER_MODE_FONT_SIZE)
-         settingsRepository.setReaderModeLineHeight(ReaderModeDefaults.LINE_HEIGHT)
-         settingsRepository.setReaderModeTitleFontSize(ReaderModeDefaults.TITLE_FONT_SIZE)
-@@ -495,7 +498,7 @@ class E2eSeedRunner internal constructor(
- 
-     private suspend fun applySyncUploadRequiredSettings(account: E2eSeedAccount) {
-         applyMockLinkedAccount(account)
--        settingsRepository.setIsSyncUploadRequired(true)
-+        withContext(dispatcherProvider.io) { settingsRepository.setIsSyncUploadRequired(true) }
-     }
- 
-     private suspend fun applyMockLinkedAccount(account: E2eSeedAccount) {
-```
-
-**File**: `shared/src/commonMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.kt` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+package com.prof18.feedflow.shared.utils
-+
-+internal expect fun isMainThread(): Boolean
-```
-
-**File**: `shared/src/commonTest/kotlin/com/prof18/feedflow/shared/test/koin/TestModules.kt` (modified, +3/-0)
-```diff
-@@ -13,6 +13,7 @@ import com.prof18.feedflow.database.DatabaseHelper
- import com.prof18.feedflow.feedsync.database.data.SyncedDatabaseHelper
- import com.prof18.feedflow.feedsync.database.di.FEED_SYNC_SCOPE_NAME
- import com.prof18.feedflow.feedsync.database.di.SYNC_DB_DRIVER
-+import com.prof18.feedflow.shared.data.SettingsRepository
- import com.prof18.feedflow.shared.di.getAllModulesModules
- import com.prof18.feedflow.shared.domain.BackgroundSyncScheduler
- import com.prof18.feedflow.shared.domain.HtmlRetriever
-@@ -89,6 +90,8 @@ object TestModules {
-             scoped<SqlDriver>(named(SYNC_DB_DRIVER)) { createInMemorySyncDriver() }
-         }
-         single<Settings> { MapSettings() }
-+        // Tests run on the platform main thread, and the test dispatcher runs io work there too.
-+        single { SettingsRepository(settings = get()) }
-         factory<DispatcherProvider> { TestDispatcherProvider }
-         single<FeedSyncWorker> {
-             object : FeedSyncWorker {
-```
-
-**File**: `shared/src/iosMain/kotlin/com/prof18/feedflow/shared/utils/MainThread.ios.kt` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+package com.prof18.feedflow.shared.utils
-+
-+import platform.Foundation.NSThread
-+
-+internal actual fun isMainThread(): Boolean = NSThread.isMainThread
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1833** (2026-12-22): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1829** (2026-12-20): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1823** (2026-12-18): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1819** (2026-12-18): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1816** (2026-12-17): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1812** (2026-12-17): Update dependency Collections to v1.7.8 (@renovate[bot])
-- **PR #1811** (2026-12-16): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1810** (2026-12-16): Check stored feed logos after the refresh so an unresponsive logo host no longer delays it (@prof18)
-- **PR #1809** (2026-12-16): Keep the main thread from waiting for cloud sync database writes (@prof18)
 
 ---
 
@@ -900,31 +701,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fail in debug builds when the main thread takes the cloud sync lock
+## X. Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Stor
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macos-testflight-release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e3ee9ff`: Fail in debug builds when the main thread takes the cloud sync lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00138ec2`: Run the macOS TestFlight job on macos-26 until Compose 1.13.1 fixes the App Store pkg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macos-testflight-release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- A function that can block on a lock or on I/O must be `suspend` and switch to `dispatcherProvider.io` itself, rather than leaving that to its caller. In debug builds, `SettingsRepository` throws when the cloud sync lock is taken on the main thread.
+    # TODO: move back to xcode-27 with Xcode 27.1 (like the other macOS jobs) once
+    # Compose Multiplatform 1.13.1 is out: 1.13.0 drops product-def.plist from the
+    # App Store pkg and App Store Connect rejects it (CMP-11207).
+    runs-on: macos-26
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    runs-on: xcode-27
+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.1'
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e3ee9ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00138ec2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

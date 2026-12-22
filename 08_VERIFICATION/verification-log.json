@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-CXK9",
-    "timestamp": "2026-12-19T12:32:10.473Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "047df0abb939775229d1eb469058107b34e2eac63713ad5cbe042d6a9591fccd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-1NCO",
-    "timestamp": "2026-12-19T12:51:23.640Z",
-    "repository": "meta-llama/Llama-2-7b-chat-hf",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-    "contentHash": "ddb7bb1136b44d9f45f544523b1e46d0502baeeeb93f2fc7b7a8fa7bb96b5fe6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-1PGB",
-    "timestamp": "2026-12-19T12:51:26.363Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "511689f161997ffbdf86d06e14c444f9ae785b2aec74cab90d596ec75174a5a8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-1TXL",
     "timestamp": "2026-12-19T12:51:32.169Z",
     "repository": "makecindy/cindy",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "ee6f1dc48b50ad11e1b24ec619719c90707d935d7dd1a48a5b638dd0bc007665",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-ADCD",
+    "timestamp": "2026-12-22T01:09:21.037Z",
+    "repository": "meta/docusaurus",
+    "learningId": "learn-github-meta-docusaurus",
+    "contentHash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-ADXH",
+    "timestamp": "2026-12-22T01:09:21.797Z",
+    "repository": "prof18/feed-flow",
+    "learningId": "learn-github-prof18-feed-flow",
+    "contentHash": "9c4f27dde51b019bf72dabe12ea962d631b7d477159e42138ee2d0612ff378ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-AJVX",
+    "timestamp": "2026-12-22T01:09:29.517Z",
+    "repository": "run-llama/llama_index",
+    "learningId": "learn-github-run-llama-llama_index",
+    "contentHash": "7ba3a7da2420d7a234310976acfb75a279b2d58037f90a9d9e3e6e1933eda821",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

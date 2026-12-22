@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T04:53:54.046Z",
+  "timestamp": "2026-12-22T01:09:38.348Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-docusaurus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-docusaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T04:53:54.046Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T01:09:38.348Z`  
 > **Learning ID**: `LEARN-EVO-facebook-docusaurus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source**: github ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
-> **Source Version**: `30c5a951`  
+> **Source Version**: `3f427e74`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:53:41.402Z  
+> **Timestamp**: 2026-12-22T01:09:19.029Z  
 > **Learning ID**: `learn-github-meta-docusaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:53:41.397Z  
+> **Harvest Timestamp**: 2026-12-22T01:09:18.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66917 stars
+- **Stars / Engagement**: 66977 stars
 
 ---
 
@@ -1086,714 +1086,486 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `defa1782` (2026-12-10)
-**Commit Message**: fix(mdx-loader): report invalid Markdown link and image URLs instead of crashing (#13251)
+### Incident Patch 1: `676d0e12` (2026-12-18)
+**Commit Message**: chore!: require Node.js 26.15.1 (CVE-2026-143945) (#13330)
 
-* fix(mdx-loader): don't crash on invalid URLs in Markdown links and images
+Node.js 26.15.1 fixes a critical memory corruption in JSON.parse() on
+malformed input, affecting all 26.x releases up to 26.15.0.
 
-GFM autolink literals can produce URLs that `URL.parse()` rejects, for example
-when CJK text or a full-width colon follows a domain. `parseLocalURLPath()`
-threw on them and crashed the build. Such URLs always have a protocol or host,
-so they're now treated as non-local and rendered as regular links.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Fixes #8641
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test(mdx-loader): cover invalid URLs in resolveMarkdownLinks
-
-Docs and blog run this plugin on every link, so it's another place that
-crashed on invalid URLs.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(mdx-loader): report invalid Markdown link and image URLs through hooks
-
-Instead of silently rendering invalid URLs, report them like empty URLs:
-through `onBrokenMarkdownLinks` (warns by default) and
-`onBrokenMarkdownImages` (throws by default), with the file and position.
-
-GFM autolink literals are plain text turned into links, so invalid ones
-render as-is like on GitHub, without being reported.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_E
-
-**File**: `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts` (modified, +10/-0)
+**File**: `.github/workflows/tests-e2e.yml` (modified, +1/-1)
 ```diff
-@@ -135,6 +135,16 @@ describe('resolveMarkdownLinks remark plugin', () => {
-     `);
-   });
- 
-+  it('skips invalid URL', async () => {
-+    /* language=markdown */
-+    const content = `[link](http://www.example.com：/README.md)`;
-+    const result = await process(content);
-+    expect(result).toMatchInlineSnapshot(`
-+      "[link](http://www.example.com：/README.md)
-+      "
-+    `);
-+  });
-+
-   it('keeps regular Markdown unmodified', async () => {
-     /* language=markdown */
-     const content = `# Title
+@@ -90,7 +90,7 @@ jobs:
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        node: ['26.13', '26']
++        node: ['26.15.1', '26']
+     steps:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
-**File**: `packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/index.test.ts` (modified, +26/-0)
+**File**: `.github/workflows/tests-windows.yml` (modified, +1/-1)
 ```diff
-@@ -91,6 +91,7 @@ describe('transformImage plugin', () => {
-       doesNotExistRelative: `![img](./doesNotExist.png)`,
-       doesNotExistSiteAlias: `![img](@site/doesNotExist.png)`,
-       urlEmpty: `![img]()`,
-+      urlInvalid: `![img](http://www.example.com：/img.png)`,
-     };
- 
-     describe('throws', () => {
-@@ -125,6 +126,14 @@ describe('transformImage plugin', () => {
-           To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
-         `);
-       });
-+
-+      it('if image url invalid', async () => {
-+        await expect(processContent(fixtures.urlInvalid)).rejects
-+          .toThrowErrorMatchingInlineSnapshot(`
-+          [Error: Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
-+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownImages\` option, or apply the \`pathname://\` protocol to the broken image URLs.]
-+        `);
-+      });
-     });
- 
-     describe('warns', () => {
-@@ -199,6 +208,23 @@ describe('transformImage plugin', () => {
-           ]
-         `);
-       });
-+
-+      it('if image url invalid', async () => {
-+        using warn = vi.spyOn(console, 'warn');
-+        const result = await processWarn(fixtures.urlInvalid);
-+        expect(result).toMatchInlineSnapshot(`
-+          "![img](http://www.example.com：/img.png)
-+          "
-+        `);
-+        expect(warn).toHaveBeenCalledTimes(1);
-+        expect(warn.mock.calls).toMatchInlineSnapshot(`
-+          [
-+            [
-+              "[WARNING] Markdown image with invalid URL \`http://www.example.com：/img.png\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformImage/__tests__/__fixtures__/docs/myFile.mdx" (1:1).",
-+            ],
-+          ]
-+        `);
-+      });
-     });
- 
-     describe('function form', () => {
+@@ -29,7 +29,7 @@ jobs:
+     runs-on: windows-8-core
+     strategy:
+       matrix:
+-        node: ['26.13', '26']
++        node: ['26.15.1', '26']
+     steps:
+       - name: Support longpaths
+         run: git config --system core.longpaths true
 ```
 
-**File**: `packages/docusaurus-mdx-loader/src/remark/transformImage/index.ts` (modified, +9/-2)
+**File**: `.github/workflows/tests.yml` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ import {
-   findAsyncSequential,
-   createAssetRequest,
-   parseURLOrPath,
-+  canParseURLOrPath,
-   parseLocalURLPath,
- } from '@docusaurus/utils';
- import {imageSizeFromFile} from 'image-size/fromFile';
-@@ -56,7 +57,13 @@ function asFunction(
-         : '';
-     return ({sourceFilePath, url: imageUrl, node}) => {
-       const relativePath = toMessageRelativeFilePath(sourceFilePath);
--      if (imageUrl) {
-+      if (!canParseURLOrPath(imageUrl)) {
-+        logger.report(
-+          onBrokenMarkdownImages,
-+        )`Markdown image with invalid URL code=${imageUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
-+          node,
-+        )}.${extraHelp}`;
-+      } else if (imageUrl) {
-         logger.report(
-           onBrokenMarkdownImages,
-         )`Markdown image with URL code=${imageUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
-@@ -195,7 +202,7 @@ async function getLocalImageAbsolutePath(
- async function processImageNode(target: Target, context: Context) {
-   const [node] = target;
- 
--  if (!node.url) {
-+  if (!node.url || !canParseURLOrPath(node.url)) {
-     node.url =
-       context.onBrokenMarkdownImages({
-         url: node.url,
+@@ -29,7 +29,7 @@ jobs:
+     runs-on: ubuntu-latest
+     strategy:
+       matrix:
+-        node: ['26.13', '26']
++        node: ['26.15.1', '26']
+     steps:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
-**File**: `packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/index.test.ts` (modified, +61/-0)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -9,9 +9,11 @@ import {describe, expect, it, vi} from 'vitest';
- import * as path from 'node:path';
- import {remark} from 'remark';
- import mdx from 'remark-mdx';
-+import gfm from 'remark-gfm';
- import {read} from 'to-vfile';
- import plugin, {type PluginOptions} from '..';
- import transformImage from '../../transformImage';
-+import type {OnBrokenMarkdownLinksFunction} from '@docusaurus/types';
- 
- const siteDir = path.join(__dirname, `__fixtures__`);
- 
-@@ -107,9 +109,42 @@ describe('transformLinks plugin', () => {
-     );
-   });
- 
-+  describe('with invalid URLs and GFM', () => {
-+    async function getReportedURLs(content: string, format: 'md' | 'mdx') {
-+      const onBrokenMarkdownLinks = vi.fn<OnBrokenMarkdownLinksFunction>();
-+      await remark()
-+        .use(format === 'mdx' ? [mdx] : [])
-+        .use(gfm)
-+        .use(plugin, {siteDir, staticDirs, onBrokenMarkdownLinks})
-+        .process({value: content, path: `${siteDir}/docs/myFile.${format}`});
-+      return onBrokenMarkdownLinks.mock.calls.map(([params]) => params.url);
-+    }
-+
-+    it.each(['md', 'mdx'] as const)(
-+      'reports Markdown links and GFM autolink literals in %s',
-+      async (format) => {
-+        const content = `www.example.com下开启控制台，然后写入Cookie：
-+
-+See http://www.example.com：literal and [link](http://www.example.com：link)`;
-+        await expect(getReportedURLs(content, format)).resolves.toEqual([
-+          'http://www.example.com下开启控制台，然后写入Cookie：',
-+          'http://www.example.com：literal',
-+          'http://www.example.com：link',
-+        ]);
-+      },
-+    );
-+
-+    it('reports CommonMark autolinks in md', async () => {
-+      await expect(
-+        getReportedURLs(`<http://www.example.com：autolink>`, 'md'),
-+      ).resolves.toEqual(['http://www.example.com：autolink']);
-+    });
-+  });
-+
-   describe('onBrokenMarkdownLinks', () => {
-     const fixtures = {
-       urlEmpty: `[empty]()`,
-+      urlInvalid: `[link](http://www.example.com：)`,
-       fileDoesNotExistSiteAlias: `[file](@site/file.zip)`,
-       directoryWithDotSiteAlias: `[dir](@site/dotted-directory.whatever)`,
-     };
-@@ -123,6 +158,15 @@ describe('transformLinks plugin', () => {
-         `);
-       });
- 
-+      it('if url is invalid', async () => {
-+        await expect(processContent(fixtures.urlInvalid)).rejects
-+          .toThrowErrorMatchingInlineSnapshot(`
-+          [Error: Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
-+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.
-+          To ignore this error, use the \`siteConfig.markdown.hooks.onBrokenMarkdownLinks\` option, or apply the \`pathname://\` protocol to the broken link URLs.]
-+        `);
-+      });
-+
-       it('if file with site alias does not exist', async () => {
-         await expect(processContent(fixtures.fileDoesNotExistSiteAlias)).rejects
-           .toThrowErrorMatchingInlineSnapshot(`
-@@ -161,6 +205,23 @@ describe('transformLinks plugin', () => {
-         `);
-       });
- 
-+      it('if url is invalid', async () => {
-+        using warn = vi.spyOn(console, 'warn');
-+        const result = await processWarn(fixtures.urlInvalid);
-+        expect(result).toMatchInlineSnapshot(
-+          `"[link](http://www.example.com：)"`,
-+        );
-+        expect(warn).toHaveBeenCalledTimes(1);
-+        expect(warn.mock.calls).toMatchInlineSnapshot(`
-+          [
-+            [
-+              "[WARNING] Markdown link with invalid URL \`http://www.example.com：\` found in source file "packages/docusaurus-mdx-loader/src/remark/transformLinks/__tests__/__fixtures__/docs/myFile.mdx" (1:1).
-+          If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit \`[label](url)\` link.",
-+            ],
-+          ]
-+        `);
-+      });
-+
-       it('if file with site alias does not exist', async () => {
-         using warn = vi.spyOn(console, 'warn');
-         const result = await processWarn(fixtures.fileDoesNotExistSiteAlias);
+@@ -143,7 +143,7 @@
+   },
+   "packageManager": "pnpm@12.26.0",
+   "engines": {
+-    "node": ">=26.13",
++    "node": ">=26.15.1",
+     "pnpm": ">=12.26.0"
+   },
+   "changelog": {
 ```
 
-**File**: `packages/docusaurus-mdx-loader/src/remark/transformLinks/index.ts` (modified, +10/-2)
+**File**: `packages/create-docusaurus/package.json` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ import {
-   findAsyncSequential,
-   createAssetRequest,
-   parseURLOrPath,
-+  canParseURLOrPath,
-   parseLocalURLPath,
- } from '@docusaurus/utils';
- import logger from '@docusaurus/logger';
-@@ -58,7 +59,14 @@ function asFunction(
- 
-     return ({sourceFilePath, url: linkUrl, node}) => {
-       const relativePath = toMessageRelativeFilePath(sourceFilePath);
--      if (linkUrl) {
-+      if (!canParseURLOrPath(linkUrl)) {
-+        logger.report(
-+          onBrokenMarkdownLinks,
-+        )`Markdown link with invalid URL code=${linkUrl} found in source file path=${relativePath}${formatNodePositionExtraMessage(
-+          node,
-+        )}.
-+If it comes from plain text, note that GFM autolinks extend until the next whitespace: add a space after the URL or use an explicit code=${'[label](url)'} link.${extraHelp}`;
-+      } else if (linkUrl) {
-         logger.report(
-           onBrokenMarkdownLinks,
-         )`Markdown link with URL code=${linkUrl} in source file path=${relativePath}${formatNodePositionExtraMessage(
-@@ -207,7 +215,7 @@ async function getLocalFileAbsolutePath(
- 
- async function processLinkNode(target: Target, context: Context) {
-   const [node] = target;
--  if (!node.url) {
-+  if (!node.url || !canParseURLOrPath(node.url)) {
-     node.url =
-       context.onBrokenMarkdownLinks({
-         url: node.url,
-```
-
-**File**: `packages/docusaurus-utils/src/__tests__/urlUtils.test.ts` (modified, +7/-0)
-```diff
-@@ -298,6 +298,13 @@ describe('parseLocalURLPath', () => {
-     expect(parseLocalURLPath('https://u:p@example:80/xyz?qs#hash')).toBeNull();
-   });
- 
-+  it('returns null for invalid URLs', () => {
-+    expect(parseLocalURLPath('http://www.example.com：')).toBeNull();
-+    expect(
-+      parseLocalURLPath('http://www.example.com下开启控制台，然后写入Cookie：'),
-+    ).toBeNull();
-+  });
-+
-   it('parses pathname', () => {
-     expect(parseLocalURLPath('/pathname')).toEqual({
-       pathname: '/pathname',
-```
-
-**File**: `packages/docusaurus-utils/src/index.ts` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ export {
-   parseURLPath,
-   parseLocalURLPath,
-   parseURLOrPath,
-+  canParseURLOrPath,
-   toURLPath,
-   serializeURLPath,
-   hasSSHProtocol,
-```
-
-**File**: `packages/docusaurus-utils/src/urlUtils.ts` (modified, +8/-1)
-```diff
-@@ -172,6 +172,10 @@ export function parseURLOrPath(str: string, base?: string | URL): URL {
-   throw new Error(`Can't parse URL ${str}${base ? ` with base ${base}` : ''}`);
- }
- 
-+export function canParseURLOrPath(str: string): boolean {
-+  return URL.canParse(str, 'https://example.com');
-+}
-+
- export type URLPath = {pathname: string; search?: string; hash?: string};
- 
- export function toURLPath(url: URL): URLPath {
-@@ -229,10 +233,13 @@ export function parseLocalURLPath(urlPath: string): URLPath | null {
-   // Workaround because URL("") requires a protocol
-   const unspecifiedProtocol = 'unspecified:';
- 
--  const url = parseURLOrPath(urlPath, `${unspecifiedProtocol}//`);
-+  // Only URLs with a protocol or host can fail to parse, so they're not local
-+  // See https://github.com/meta/docusaurus/issues/8641
-+  const url = URL.parse(urlPath, `${unspecifiedProtocol}//`);
-   // Ignore links with specified protocol / host
-   // (usually fully qualified links starting with https://)
-   if (
-+    !url ||
-     url.protocol !== unspecifiedProtocol ||
-     url.host !== '' ||
-     url.username !== '' ||
-```
-
----
-
-### Incident Patch 2: `a81a1815` (2026-12-10)
-**Commit Message**: fix(core): don't crash the CLI when the update notifier can't find Yarn (#13263)
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `packages/docusaurus/src/commands/utils/updateNotifier.ts` (modified, +12/-2)
-```diff
-@@ -120,9 +120,9 @@ async function getYarnVersion(): Promise<number | undefined> {
-     return undefined;
+@@ -34,6 +34,6 @@
+     "@types/cross-spawn": "catalog:dev"
+   },
+   "engines": {
+-    "node": ">=26.13"
++    "node": ">=26.15.1"
    }
- 
--  const yarnVersionResult = await x('yarn', ['--version']);
-+  const yarnVersionOutput = await getYarnVersionOutput();
-   const majorVersion = parseInt(
--    yarnVersionResult.stdout?.trim().split('.')[0] ?? '',
-+    yarnVersionOutput?.trim().split('.')[0] ?? '',
-     10,
-   );
-   if (!Number.isNaN(majorVersion)) {
-@@ -131,3 +131,13 @@ async function getYarnVersion(): Promise<number | undefined> {
- 
-   return undefined;
  }
-+
-+async function getYarnVersionOutput(): Promise<string | undefined> {
-+  try {
-+    const yarnVersionResult = await x('yarn', ['--version']);
-+    return yarnVersionResult.stdout;
-+  } catch {
-+    // Yarn can be missing, even with a yarn.lock file
-+    return undefined;
-+  }
-+}
-```
-
----
-
-### Incident Patch 3: `d77c0e76` (2026-12-14)
-**Commit Message**: chore(deps): bump @types/react from 19.3.0 to 19.3.3, fix the react-types group lint (#13289)
-
-* chore(deps): bump @types/react
-
-Bumps the react-types group with 1 update: [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react).
-
-
-Updates `@types/react` from 19.3.0 to 19.3.3
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react)
-
----
-updated-dependencies:
-- dependency-name: "@types/react"
-  dependency-version: 19.3.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: react-types
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-* refactor: apply lint autofix
-
-* chore(lint): only compare the major versions of the react-types group
-
-DefinitelyTyped publishes @types/react and @types/react-dom separately:
-their patch versions differ, so the exact version check can't pass.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Claud
-
-**File**: `.agents/skills/dependencies/SKILL.md` (modified, +2/-2)
-```diff
-@@ -52,12 +52,12 @@ Two checks enforce it:
- Some packages must always be upgraded together. They are declared as `groups` in `.github/dependabot.yml`:
- 
- - Dependabot upgrades them atomically in a single PR, instead of opening broken intermediate PRs.
--- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` group, see `admin/scripts/lintCatalogs.js`).
-+- `pnpm lint:catalogs` fails if their catalog versions differ (only their major versions for the `babel` and `react-types` groups, see `admin/scripts/lintCatalogs.js`).
- 
- Packages belong to a group when, for example:
- 
- - One package pins an exact version of the other (`@svgr/webpack` pins `@svgr/core` and `@svgr/plugin-*`).
--- One package has a peer dependency on the exact same version of the other (`@types/react-dom` and `@types/react`).
-+- One package has a peer dependency on a matching version of the other (`@types/react-dom` needs the same `@types/react` minor version).
- - The packages check at runtime that their versions match (`react` and `react-dom`).
- - Mixing versions duplicates a singleton package (`react-router` and `react-router-dom`).
- - The packages are released in lockstep and mixing versions breaks typechecking (`typescript-eslint`).
-```
-
-**File**: `.github/dependabot.yml` (modified, +2/-1)
-```diff
-@@ -56,7 +56,8 @@ updates:
-         patterns:
-           - 'react'
-           - 'react-dom'
--      # @types/react-dom has a peer dependency on the same @types/react version
-+      # @types/react-dom has a peer dependency on the same @types/react minor
-+      # Their patch versions differ: DefinitelyTyped publishes them separately
-       react-types:
-         patterns:
-           - '@types/react'
-```
-
-**File**: `admin/scripts/lintCatalogs.js` (modified, +2/-1)
-```diff
-@@ -26,7 +26,8 @@ const RuntimeDependencyTypes = [
- const AllDependencyTypes = [...RuntimeDependencyTypes, 'devDependencies'];
- 
- // Babel only publishes the packages that changed: their versions differ
--const SameMajorVersionDependencyGroups = ['babel'];
-+// DefinitelyTyped publishes each @types package on its own: their patches differ
-+const SameMajorVersionDependencyGroups = ['babel', 'react-types'];
- 
- async function main() {
-   const monorepo = await loadMonorepo();
-```
-
-**File**: `admin/template-dependency-trees/dependencies.txt` (modified, +9/-9)
-```diff
-@@ -774,7 +774,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
- │ │ │ │ │ │ └── vfile@6.0.3 [deduped]
- │ │ │ │ │ ├── @types/history@4.7.11
- │ │ │ │ │ ├── @types/mdast@4.0.4 [deduped]
--│ │ │ │ │ ├─┬ @types/react@19.3.0
-+│ │ │ │ │ ├─┬ @types/react@19.3.3
- │ │ │ │ │ │ └── csstype@3.2.3
- │ │ │ │ │ ├── commander@15.1.0
- │ │ │ │ │ ├─┬ joi@18.3.2
-@@ -1435,14 +1435,14 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
- │ │ ├── vfile@6.0.3 [deduped]
- │ │ └── webpack@5.111.0 [deduped]
- │ ├─┬ react-loadable@npm:@docusaurus/react-loadable@6.0.0
--│ │ ├── @types/react@19.3.0 [deduped]
-+│ │ ├── @types/react@19.3.3 [deduped]
- │ │ └── react@19.3.1 peer
- │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
- │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
- │ ├── @docusaurus/utils-validation@link:../../../docusaurus-utils-validation [deduped]
- │ ├─┬ @mdx-js/react@3.1.1
- │ │ ├── @types/mdx@2.0.14
--│ │ ├── @types/react@19.3.0 peer [deduped]
-+│ │ ├── @types/react@19.3.3 peer [deduped]
- │ │ └── react@19.3.1 peer
- │ ├── @rspack/core@2.3.0 [deduped]
- │ ├── @rspack/dev-server@2.2.2 [deduped]
-@@ -1555,18 +1555,18 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
- │ │ │ ├── @docusaurus/types@link:../../../docusaurus-types [deduped]
- │ │ │ ├── react-helmet-async@npm:@slorber/react-helmet-async@1.3.0 [deduped]
- │ │ │ ├── @types/history@4.7.11
--│ │ │ ├── @types/react@19.3.0 [deduped]
-+│ │ │ ├── @types/react@19.3.3 [deduped]
- │ │ │ ├─┬ @types/react-dom@19.3.0
--│ │ │ │ └── @types/react@19.3.0 peer [deduped]
-+│ │ │ │ └── @types/react@19.3.3 peer [deduped]
- │ │ │ ├─┬ @types/react-router-config@5.0.11
- │ │ │ │ ├── @types/history@4.7.11
--│ │ │ │ ├── @types/react@19.3.0 [deduped]
-+│ │ │ │ ├── @types/react@19.3.3 [deduped]
- │ │ │ │ └─┬ @types/react-router@5.1.20
- │ │ │ │   ├── @types/history@4.7.11
--│ │ │ │   └── @types/react@19.3.0 [deduped]
-+│ │ │ │   └── @types/react@19.3.3 [deduped]
- │ │ │ ├─┬ @types/react-router-dom@5.3.3
- │ │ │ │ ├── @types/history@4.7.11
--│ │ │ │ ├── @types/react@19.3.0 [deduped]
-+│ │ │ │ ├── @types/react@19.3.3 [deduped]
- │ │ │ │ └── @types/react-router@5.1.20 [deduped]
- │ │ │ ├── react@19.3.1
- │ │ │ └── react-dom@19.3.1 [deduped]
-@@ -1576,7 +1576,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
- │ │ │ ├── @docusaurus/utils@link:../../../docusaurus-utils [deduped]
- │ │ │ ├── @docusaurus/utils-common@link:../../../docusaurus-utils-common [deduped]
- │ │ │ ├── @types/history@4.7.11
--│ │ │ ├── @types/react@19.3.0 [deduped]
-+│ │ │ ├── @types/react@19.3.3 [deduped]
- │ │ │ ├── @types/react-router-config@5.0.11 [deduped]
- │ │ │ ├── clsx@2.1.1
- │ │ │ ├── parse-numeric-range@1.3.0
-```
-
-**File**: `admin/template-dependency-trees/devDependencies.txt` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ docusaurus-classic-typescript-template@4.0.0 packages/create-docusaurus/template
- ├── @docusaurus/types@link:../../../docusaurus-types
- ├─┬ @types/node@26.6.1
- │ └── undici-types@8.9.0
--├─┬ @types/react@19.3.0
-+├─┬ @types/react@19.3.3
- │ └── csstype@3.2.3
- └─┬ typescript@7.0.2
-   ├── @typescript/typescript-aix-ppc64@7.0.2
 ```
 
 **File**: `packages/create-docusaurus/templates/classic-typescript/package.json` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@
-     "@docusaurus/tsconfig": "workspace:*",
-     "@docusaurus/types": "workspace:*",
-     "@types/node": "^26.6.1",
--    "@types/react": "^19.3.0",
-+    "@types/react": "^19.3.3",
-     "typescript": "~7.0.2"
-   },
-   "browserslist": [
+@@ -35,6 +35,6 @@
+     "baseline widely available"
+   ],
+   "engines": {
+-    "node": ">=26.13"
++    "node": ">=26.15.1"
+   }
+ }
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +40/-40)
+**File**: `packages/create-docusaurus/templates/classic/package.json` (modified, +1/-1)
 ```diff
-@@ -268,8 +268,8 @@ catalogs:
-       specifier: ^4.0.4
-       version: 4.0.4
-     '@types/react':
--      specifier: ^19.3.0
--      version: 19.3.0
-+      specifier: ^19.3.3
-+      version: 19.3.3
-     '@types/react-dom':
-       specifier: ^19.3.0
-       version: 19.3.0
-@@ -825,7 +825,7 @@ importers:
-         version: 7.0.1(@testing-library/dom@10.4.1)(vitest@5.1.2(@types/node@26.6.1)(jsdom@30.1.3)(vite@8.2.4(@types/node@26.6.1)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
-       '@testing-library/react':
-         specifier: catalog:dev
--        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-       '@types/lodash':
-         specifier: catalog:dev
-         version: 4.17.25
-@@ -837,7 +837,7 @@ importers:
-         version: 2.4.9
-       '@types/react':
-         specifier: 'catalog:'
--        version: 19.3.0
-+        version: 19.3.3
-       '@types/semver':
-         specifier: catalog:dev
-         version: 7.8.0
-@@ -1065,7 +1065,7 @@ importers:
-         version: link:../../../docusaurus-preset-classic
-       '@mdx-js/react':
-         specifier: ^3.1.1
--        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
-+        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
-       clsx:
-         specifier: ^2.1.1
-         version: 2.1.1
-@@ -1096,7 +1096,7 @@ importers:
-         version: link:../../../docusaurus-preset-classic
-       '@mdx-js/react':
-         specifier: ^3.1.1
--        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
-+        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
-       clsx:
-         specifier: ^2.1.1
-         version: 2.1.1
-@@ -1123,8 +1123,8 @@ importers:
-         specifier: ^26.6.1
-         version: 26.6.1
-       '@types/react':
--        specifier: ^19.3.0
--        version: 19.3.0
-+        specifier: ^19.3.3
-+        version: 19.3.3
-       typescript:
-         specifier: ~7.0.2
-         version: 7.0.2
-@@ -1160,7 +1160,7 @@ importers:
-         version: link:../docusaurus-utils-validation
-       '@mdx-js/react':
-         specifier: 'catalog:'
--        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
-+        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
-       '@rspack/core':
-         specifier: 'catalog:'
-         version: 2.3.0
-@@ -1263,7 +1263,7 @@ importers:
-         version: 4.7.11
-       '@types/react-dom':
-         specifier: 'catalog:'
--        version: 19.3.0(@types/react@19.3.0)
-+        version: 19.3.0(@types/react@19.3.3)
-       '@types/react-router-config':
-         specifier: 'catalog:'
-         version: 5.0.11
-@@ -1542,7 +1542,7 @@ importers:
-         version: 4.0.4
-       '@types/react-dom':
-         specifier: 'catalog:'
--        version: 19.3.0(@types/react@19.3.0)
-+        version: 19.3.0(@types/react@19.3.3)
-       '@types/unist':
-         specifier: catalog:dev
-         version: 3.0.3
-@@ -1581,10 +1581,10 @@ importers:
-         version: 4.7.11
-       '@types/react':
-         specifier: 'catalog:'
--        version: 19.3.0
-+        version: 19.3.3
-       '@types/react-dom':
-         specifier: 'catalog:'
--        version: 19.3.0(@types/react@19.3.0)
-+        version: 19.3.0(@types/react@19.3.3)
-       '@types/react-router-config':
-         specifier: 'catalog:'
-         version: 5.0.11
-@@ -2063,7 +2063,7 @@ importers:
-         version: link:../docusaurus-module-type-aliases
-       '@types/react-dom':
-         specifier: 'catalog:'
--        version: 19.3.0(@types/react@19.3.0)
-+        version: 19.3.0(@types/react@19.3.3)
+@@ -30,6 +30,6 @@
+     "baseline widely available"
+   ],
+   "engines": {
+-    "node": ">=26.13"
++    "node": ">=26.15.1"
+   }
+ }
+```
+
+**File**: `packages/create-docusaurus/templates/shared/docs/intro.mdx` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new
  
-   packages/docusaurus-plugin-rsdoctor:
+ ### What you'll need
+ 
+-- [Node.js](https://nodejs.org/en/download/) version 26.13 or above:
++- [Node.js](https://nodejs.org/en/download/) version 26.15.1 or above:
+   - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+ 
+ ## Generate a new site
+```
+
+---
+
+### Incident Patch 2: `0d9c8342` (2026-12-21)
+**Commit Message**: chore(website): fix MDX type errors outside mdx-code-block fences (#13353)
+
+* chore(website): fix MDX type errors outside mdx-code-block fences
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore(website): move the MDX partial Props typedef to a stacked PR
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore(website): type the props of the MDX partial example
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore(website): reword the oxfmt comment of the MDX partial example
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `admin/test-bad-package/README.mdx` (modified, +1/-0)
+```diff
+@@ -9,6 +9,7 @@ See related issue https://github.com/meta/docusaurus/issues/9027
+ ---
+ 
+ import {version as ReactVersion} from 'react';
++// @ts-expect-error: react-dom@16 has no types
+ import {version as ReactDOMVersion} from 'react-dom';
+ 
+ export function TestComponent() {
+```
+
+**File**: `website/_dogfooding/_pages tests/import-attributes/_JsxTests.jsx` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ export default function JsxTests() {
+         name="MDX"
+         language="mdx"
+         value={mdxText}
+-        expected='<MdxFixture name="world" />'
++        expected="<mark>Hello world</mark>"
+       />
+       <TextImportTest
+         name="YAML"
+```
+
+**File**: `website/_dogfooding/_pages tests/import-attributes/_TsxTests.tsx` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ export default function TsxTests(): React.JSX.Element {
+         name="MDX"
+         language="mdx"
+         value={mdxText}
+-        expected='<MdxFixture name="world" />'
++        expected="<mark>Hello world</mark>"
+       />
+       <TextImportTest
+         name="YAML"
+```
+
+**File**: `website/_dogfooding/_pages tests/import-attributes/_fixtures/mdx-fixture.mdx` (modified, +1/-1)
+```diff
+@@ -1,3 +1,3 @@
+ # MDX fixture
+ 
+-<MdxFixture name="world" />
++<mark>Hello world</mark>
+```
+
+**File**: `website/_dogfooding/_pages tests/import-attributes/index.mdx` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ import txtText from './_fixtures/txt-fixture.txt' with {type: 'text'};
+   name="MDX"
+   language="mdx"
+   value={mdxText}
+-  expected='<MdxFixture name="world" />'
++  expected="<mark>Hello world</mark>"
+ />
+ <TextImportTest
+   name="YAML"
+```
+
+**File**: `website/_dogfooding/_pages tests/tabs-tests.mdx` (modified, +4/-12)
+```diff
+@@ -48,20 +48,12 @@ When clicking tabs above, they should stay under cursor and we should adjust the
+ 
+ ## Tabs with wrappers
+ 
+-export function Local(props) {
+-  return (
+-    <TabItem value="local" {...props}>
+-      Local content
+-    </TabItem>
+-  );
++export function Local() {
++  return <TabItem value="local">Local content</TabItem>;
+ }
+ 
+-export function PaaS(props) {
+-  return (
+-    <TabItem value="paas" {...props}>
+-      PaaS content
+-    </TabItem>
+-  );
++export function PaaS() {
++  return <TabItem value="paas">PaaS content</TabItem>;
+ }
+ 
+ export function InstallationTabs() {
+```
+
+**File**: `website/docs/guides/markdown-features/_markdown-partial-example.mdx` (modified, +5/-0)
+```diff
+@@ -1,3 +1,8 @@
++export {};
++// We need an ESM export {} above, otherwise oxfmt/Prettier reformats our JSDoc comment, will be fixed in https://github.com/prettier/prettier/pull/18533
++// TODO remove export {} when this PR is merged
++/** @typedef {{name: string}} Props */
++
+ <span>Hello {props.name}</span>
+ 
+ This is text some content from `_markdown-partial-example.md`.
+```
+
+---
+
+### Incident Patch 3: `21214887` (2026-12-21)
+**Commit Message**: fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0 (#13350)
+
+* fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0
+
+Knip now detects the imports of "declare module" blocks: it found the
+missing dependency, and the ignores for this limitation are useless.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(theme-mermaid): type the validateThemeConfig input as UserThemeConfig
+
+DeepPartial resolved to any before utility-types was a dependency, which
+hid this mismatch in the tests.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `knip.config.ts` (modified, +4/-21)
+```diff
+@@ -131,16 +131,9 @@ const config: KnipConfig = ({
+       ],
+     },
+     'packages/docusaurus-module-type-aliases': {
+-      // Knip doesn't detect imports in "declare module" blocks
+-      ignoreDependencies: [/.*/],
+-    },
+-    'packages/docusaurus-plugin-content-blog': {
+-      // Knip doesn't detect imports in "declare module" blocks
+-      ignoreDependencies: ['utility-types'],
+-    },
+-    'packages/docusaurus-plugin-content-docs': {
+-      // Knip doesn't detect imports in "declare module" blocks
+-      ignoreDependencies: ['@types/react-router-config'],
++      // Used by the re-exported react-router-dom types, needed by Yarn PnP
++      // See https://github.com/facebook/docusaurus/pull/7521
++      ignoreDependencies: ['@types/history'],
+     },
+     'packages/docusaurus-plugin-debug': themePackageConfig(),
+     // Client modules are resolved through getClientModules()
+@@ -161,22 +154,14 @@ const config: KnipConfig = ({
+     },
+     'packages/docusaurus-theme-classic': themePackageConfig({
+       entry: ['src/nprogress.ts!', 'src/prism-include-languages.ts!'],
+-      ignoreDependencies: [
+-        // Knip doesn't detect imports in "declare module" blocks
+-        '@docusaurus/mdx-loader',
+-        'utility-types',
+-      ],
+     }),
+     'packages/docusaurus-theme-live-codeblock': themePackageConfig(),
+     'packages/docusaurus-theme-mermaid': themePackageConfig(),
+     'packages/docusaurus-types': {
+       // All types are public: this package has no exports field
+       entry: ['src/*.d.ts!'],
+     },
+-    'packages/docusaurus-theme-search-algolia': themePackageConfig({
+-      // Knip doesn't detect imports in "declare module" blocks
+-      ignoreDependencies: ['utility-types'],
+-    }),
++    'packages/docusaurus-theme-search-algolia': themePackageConfig(),
+     website: {
+       entry: [
+         'docusaurus.config*.{js,ts}!',
+@@ -204,8 +189,6 @@ const config: KnipConfig = ({
+         // Plugins and themes referenced by short name in docusaurus.config.ts
+         '@docusaurus/plugin-rsdoctor',
+         '@docusaurus/theme-mermaid',
+-        // Netlify build plugin, see netlify.toml
+-        'netlify-plugin-cache',
+         // Used by theme components ejected in CI, see testSwizzleThemeClassic.mjs
+         '@docusaurus/utils-common',
+         '@types/prismjs',
+```
+
+**File**: `packages/docusaurus-theme-mermaid/package.json` (modified, +2/-1)
+```diff
+@@ -39,7 +39,8 @@
+     "@docusaurus/types": "workspace:*",
+     "@docusaurus/utils-validation": "workspace:*",
+     "mermaid": "catalog:",
+-    "tslib": "catalog:"
++    "tslib": "catalog:",
++    "utility-types": "catalog:"
+   },
+   "peerDependencies": {
+     "react": "catalog:",
+```
+
+**File**: `packages/docusaurus-theme-mermaid/src/validateThemeConfig.ts` (modified, +2/-2)
+```diff
+@@ -6,7 +6,7 @@
+  */
+ 
+ import {Joi} from '@docusaurus/utils-validation';
+-import type {ThemeConfig} from '@docusaurus/theme-mermaid';
++import type {ThemeConfig, UserThemeConfig} from '@docusaurus/theme-mermaid';
+ import type {ThemeConfigValidationContext} from '@docusaurus/types';
+ 
+ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
+@@ -32,6 +32,6 @@ export const Schema = Joi.object<ThemeConfig>({
+ export function validateThemeConfig({
+   validate,
+   themeConfig,
+-}: ThemeConfigValidationContext<ThemeConfig>): ThemeConfig {
++}: ThemeConfigValidationContext<UserThemeConfig, ThemeConfig>): ThemeConfig {
+   return validate(Schema, themeConfig);
+ }
+```
+
+**File**: `pnpm-lock.yaml` (modified, +263/-241)
+```diff
+@@ -731,8 +731,8 @@ catalogs:
+       specifier: ^31.1.0
+       version: 31.1.0
+     knip:
+-      specifier: ^6.36.0
+-      version: 6.37.0
++      specifier: ^6.56.0
++      version: 6.56.0
+     lerna-changelog:
+       specifier: ^2.2.0
+       version: 2.2.0
+@@ -906,7 +906,7 @@ importers:
+         version: 31.1.0
+       knip:
+         specifier: catalog:dev
+-        version: 6.37.0
++        version: 6.56.0
+       lerna-changelog:
+         specifier: catalog:dev
+         version: 2.2.0(supports-color@7.2.0)
+@@ -2081,7 +2081,7 @@ importers:
+         version: 2.0.0(@rspack/core@2.3.0)(@types/node@26.6.1)
+       '@rsdoctor/webpack-plugin':
+         specifier: 'catalog:'
+-        version: 1.6.3(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
++        version: 1.6.3(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(@rspack/core@2.3.0)(supports-color@10.2.2)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.30)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5))
+       react:
+         specifier: 'catalog:'
+         version: 19.3.1
+@@ -2536,6 +2536,9 @@ importers:
+       tslib:
+         specifier: 'catalog:'
+         version: 2.8.1
++      utility-types:
++        specifier: 'catalog:'
++        version: 3.11.0
+ 
+   packages/docusaurus-theme-search-algolia:
      dependencies:
-@@ -2349,7 +2349,7 @@ importers:
-         version: link:../docusaurus-utils-validation
-       '@mdx-js/react':
-         specifier: 'catalog:'
--        version: 3.1.1(@types/react@19.3.0)(react@19.3.1)
-+        version: 3.1.1(@types/react@19.3.3)(react@19.3.1)
-       clsx:
-         specifier: 'catalog:'
-         version: 2.1.1
-@@ -2422,7 +2422,7 @@ importers:
-         version: 4.7.11
-       '@types/react':
-         specifier: 'catalog:'
--        version: 19.3.0
-+        version: 19.3.3
-       '@types/react-router-config':
-         specifier: 'catalog:'
-         version: 5.0.11
-@@ -2544,7 +2544,7 @@ importers:
-         version: 1.19.10(@algolia/client-search@5.57.0)(algoliasearch@5.57.0)(search-insights@2.17.3)
-       '@docsearch/react':
-         specifier: 'catalog:'
--        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.0)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
-+        version: 4.7.0(@algolia/client-search@5.57.0)(@types/react@19.3.3)(algoliasearch@5.57.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(search-insights@2.17.3)
-       '@docusaurus/core':
-         specifier: workspace:*
-         version: link:../docusaurus
-@@ -2605,7 +2605,7 @@ importers:
+@@ -4113,24 +4116,24 @@ packages:
+       sharp:
+         optional: true
+ 
+-  '@emnapi/core@1.11.2':
+-    resolution: {integrity: sha512-TC8MkTuZUtcTSiFeuC0ksCh9QIJ5+F21MvZ4Wn4ORfYaFJ/0dsiudv5tVkejgwZlwQ39jL9WWDe2lz8x0WglOA==}
+-
+   '@emnapi/core@1.11.3':
+     resolution: {integrity: sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF/z4/tIl3wo13Sqm28fRyfIsKZD+NZ8mM5RoKkpW/rBcuoSZSg==}
+ 
+-  '@emnapi/runtime@1.11.2':
+-    resolution: {integrity: sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==}
++  '@emnapi/core@2.0.0-beta.3':
++    resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
+ 
+   '@emnapi/runtime@1.11.3':
+     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+ 
+-  '@emnapi/wasi-threads@1.2.2':
+-    resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
++  '@emnapi/runtime@2.0.0-beta.3':
++    resolution: {integrity: sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ==}
+ 
+   '@emnapi/wasi-threads@1.2.3':
+     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
+ 
++  '@emnapi/wasi-threads@2.2.0':
++    resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
++
+   '@epic-web/invariant@1.0.0':
+     resolution: {integrity: sha512-lrTPqgvfFQtR/eY/qkIzp98OGdNJu0m5ji3q/nJI8v3SXkRKEnWiOxMmbvcSoAIzv/cGiuvRy57k4suKQSAdwA==}
+ 
+@@ -4594,12 +4597,12 @@ packages:
+       '@emnapi/core': ^1.7.1
+       '@emnapi/runtime': ^1.7.1
+ 
+-  '@napi-rs/wasm-runtime@1.2.3':
+-    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
++  '@napi-rs/wasm-runtime@1.2.7':
++    resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
+     engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+     peerDependencies:
+-      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
+-      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
++      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
++      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
+ 
+   '@noble/hashes@1.4.0':
+     resolution: {integrity: sha512-V1JJ1WTRUqHHrOSh597hURcMqVKVGL/ea3kv0gSnEdsEZ0/+VyPghM1lMNGc00z7CIQorSvbKpuJkxvuHbvdbg==}
+@@ -4625,234 +4628,234 @@ packages:
+     engines: {node: '>=10'}
+     deprecated: This functionality has been moved to @npmcli/fs
+ 
+-  '@oxc-parser/binding-android-arm-eabi@0.150.0':
+-    resolution: {integrity: sha512-oQef2Zu4Prz1KLKznz3HqZzU9uVoA5PMoDZuuLmqms7hKmKSAPzlaMnLllJq3t+rgKmfJJ2siPrpZfFrW06btw==}
++  '@oxc-parser/binding-android-arm-eabi@0.162.0':
++    resolution: {integrity: sha512-zQPzW27l3cG4C35bgQRErvfJnpeeO3A0Aj8raXQMH7619SS+Wjlg+m3hB2QQXGPrGP+ea3ZyAI9YLwXcwP3aBA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+ 
+-  '@oxc-parser/binding-android-arm64@0.150.0':
+-    resolution: {integrity: sha512-B6ofpoFiAUwIZ0MJ2IgHPvZK8FAtL4qzSZRwOkAKIfxEobE1mQC8nDdiFZj7pUaJiVUVCsfkMsBJKedzO8rZvA==}
++  '@oxc-parser/binding-android-arm64@0.162.0':
++    resolution: {integrity: sha512-SPy8pD3va+FvmXuyBv/KDN/KJ/5lx4OsVeR29WocSgoasXTnMNNEs/6Qga+kbmjLiI+PxJE+4tsc6f1/eI4NBg==}
+     engines: {node: ^20.19
 ```
 
 **File**: `pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -49,7 +49,7 @@ catalog:
-   '@swc/html': ^1.16.2
-   '@types/history': ^4.7.11
-   '@types/mdast': ^4.0.4
--  '@types/react': ^19.3.0
-+  '@types/react': ^19.3.3
-   '@types/react-dom': ^19.3.0
-   '@types/react-router-config': ^5.0.11
-   '@types/react-router-dom': ^5.3.3
+@@ -208,7 +208,7 @@ catalogs:
+     jest-serializer-ansi-escapes: ^5.0.0
+     jest-serializer-react-helmet-async: ^1.0.21
+     jsdom: ^31.1.0
+-    knip: ^6.36.0
++    knip: ^6.56.0
+     lerna-changelog: ^2.2.0
+     lint-staged: ^17.7.0
+     npm-run-all2: ^9.0.3
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13294** (2026-12-15): chore(deps): bump @testing-library/dom from 10.4.1 to 10.4.2 (@dependabot[bot])
-- **PR #13293** (2026-12-15): chore(deps): bump react-live from 5.0.0 to 5.0.1 (@dependabot[bot])
-- **PR #13292** (2026-12-15): chore(deps): bump @swc/html from 1.16.2 to 1.16.30 (@dependabot[bot])
-- **PR #13291** (2026-12-15): chore(deps): bump eslint-config-prettier from 10.1.8 to 10.1.9 (@dependabot[bot])
-- **PR #13290** (2026-12-15): chore(deps): bump lint-staged from 17.5.0 to 17.7.0 (@dependabot[bot])
-- **PR #13289** (2026-12-14): chore(deps): bump @types/react from 19.3.0 to 19.3.3, fix the react-types group lint (@slorber)
+- **PR #13359** (2026-12-21): refactor(theme-search-algolia): remove the unused `extraAskAiProps.canHandleAskAi` of `useAlgoliaAskAi()` (@slorber)
+- **PR #13357** (2026-12-21): refactor(theme-search-algolia): remove the dead SearchBar keyboard input code (@slorber)
+- **PR #13356** (2026-12-21): fix(theme-search-algolia): drop the custom Ask AI validation error message (@slorber)
+- **PR #13353** (2026-12-21): chore(website): fix MDX type errors outside mdx-code-block fences (@slorber)
+- **PR #13350** (2026-12-21): fix(theme-mermaid): add missing utility-types dependency, bump knip to 6.56.0 (@slorber)
+- **PR #13349** (2026-12-18): break(theme-search-algolia): remove the unused `currentPlaceholder` of `useAlgoliaAskAi()` (@slorber)
 
 ---
 
@@ -1813,40 +1585,31 @@ Co-authored-by: Claud
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mdx-loader): report invalid Markdown link and image URLs instead of crashing
+## X. chore!: require Node.js 26.15.1 (CVE-2026-143945)
 
 **RULE**:
-When implementing operations in `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/tests-e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `defa1782`: mdx-loader): report invalid Markdown link and image URLs instead of crashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `676d0e12`: chore!: require Node.js 26.15.1 (CVE-2026-143945). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-mdx-loader/src/remark/resolveMarkdownLinks/__tests__/index.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tests-e2e.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('skips invalid URL', async () => {
-    /* language=markdown */
-    const content = `[link](http://www.example.com：/README.md)`;
-    const result = await process(content);
-    expect(result).toMatchInlineSnapshot(`
-      "[link](http://www.example.com：/README.md)
-      "
-    `);
-  });
-
+        node: ['26.15.1', '26']
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        node: ['26.13', '26']
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `defa1782` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `676d0e12` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

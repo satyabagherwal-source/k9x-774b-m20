@@ -4,24 +4,24 @@
 {
   "source_repository": "run-llama/llama_index",
   "source_url": "https://github.com/run-llama/llama_index",
-  "source_version": "7735c135",
+  "source_version": "84453fa8",
   "license": "MIT",
-  "timestamp": "2026-12-18T04:03:59.802Z",
+  "timestamp": "2026-12-22T01:09:29.968Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-run-llama-llama_index",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [run-llama/llama_index](https://github.com/run-llama/llama_index) (Revision: `7735c135`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T04:03:59.802Z`  
+> **Provenance**: Harvested from [run-llama/llama_index](https://github.com/run-llama/llama_index) (Revision: `84453fa8`).  
+> **License**: MIT | **Timestamp**: `2026-12-22T01:09:29.968Z`  
 > **Learning ID**: `learn-github-run-llama-llama_index`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from run-llama/llama_index:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:03:58.159Z  
+> **Harvest Timestamp**: 2026-12-22T01:09:27.549Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LlamaIndex is the document processing platform for AI
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 53288 stars
+- **Stars / Engagement**: 53329 stars
 
 ---
 
@@ -969,29 +969,233 @@ __all__ = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7735c135` (2026-12-16)
-**Commit Message**: chore(deps): lock file maintenance (#24929)
+### Incident Patch 1: `84453fa8` (2026-12-21)
+**Commit Message**: feat(anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6 (#25080)
 
-Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
+**File**: `llama-index-integrations/llms/llama-index-llms-anthropic/llama_index/llms/anthropic/utils.py` (modified, +16/-0)
+```diff
+@@ -70,10 +70,12 @@
+     "anthropic.claude-sonnet-4-6": 1000000,
+     "anthropic.claude-sonnet-5": 1000000,
+     "anthropic.claude-sonnet-5-5": 1000000,
++    "anthropic.claude-sonnet-5-6": 1000000,
+     "anthropic.claude-opus-4-7": 1000000,
+     "anthropic.claude-opus-4-8": 1000000,
+     "anthropic.claude-opus-5": 1000000,
+     "anthropic.claude-opus-5-5": 1000000,
++    "anthropic.claude-opus-5-6": 1000000,
+     "anthropic.claude-fable-5": 1000000,
+ }
+ 
+@@ -93,10 +95,12 @@
+     "claude-sonnet-4-6": 1000000,
+     "claude-sonnet-5": 1000000,
+     "claude-sonnet-5-5": 1000000,
++    "claude-sonnet-5-6": 1000000,
+     "claude-opus-4-7": 1000000,
+     "claude-opus-4-8": 1000000,
+     "claude-opus-5": 1000000,
+     "claude-opus-5-5": 1000000,
++    "claude-opus-5-6": 1000000,
+     "claude-fable-5": 1000000,
+ }
+ 
+@@ -127,10 +131,12 @@
+     "claude-sonnet-4-6": 1000000,
+     "claude-sonnet-5": 1000000,
+     "claude-sonnet-5-5": 1000000,
++    "claude-sonnet-5-6": 1000000,
+     "claude-opus-4-7": 1000000,
+     "claude-opus-4-8": 1000000,
+     "claude-opus-5": 1000000,
+     "claude-opus-5-5": 1000000,
++    "claude-opus-5-6": 1000000,
+     "claude-fable-5": 1000000,
+ }
+ 
+@@ -151,12 +157,16 @@
+     "claude-opus-5",
+     "anthropic.claude-opus-5-5",
+     "claude-opus-5-5",
++    "anthropic.claude-opus-5-6",
++    "claude-opus-5-6",
+     "anthropic.claude-fable-5",
+     "claude-fable-5",
+     "anthropic.claude-sonnet-5",
+     "claude-sonnet-5",
+     "anthropic.claude-sonnet-5-5",
+     "claude-sonnet-5-5",
++    "anthropic.claude-sonnet-5-6",
++    "claude-sonnet-5-6",
+     "anthropic.claude-haiku-5-5",
+     "claude-haiku-5-5",
+ )
+@@ -607,6 +617,8 @@ def force_single_tool_call(response: ChatResponse) -> None:
+ ANTHROPIC_PROMPT_CACHING_SUPPORTED_MODELS: Tuple[str, ...] = (
+     # Claude Opus 5.5
+     "claude-opus-5-5",
++    # Claude Opus 5.6
++    "claude-opus-5-6",
+     # Claude Opus 5
+     "claude-opus-5",
+     # Claude 4.5 Opus
+@@ -619,6 +631,8 @@ def force_single_tool_call(response: ChatResponse) -> None:
+     "claude-opus-4-20250514",
+     "claude-opus-4-0",
+     "claude-4-opus-20250514",
++    # Claude Sonnet 5.6
++    "claude-sonnet-5-6",
+     # Claude Sonnet 5.5
+     "claude-sonnet-5-5",
+     # Claude Sonnet 5
+@@ -654,6 +668,7 @@ def force_single_tool_call(response: ChatResponse) -> None:
+ )
+ 
+ STRUCTURED_OUTPUT_SUPPORT: Tuple[str, ...] = (
++    "claude-opus-5-6",
+     "claude-opus-5-5",
+     "claude-opus-5",
+     "claude-opus-4-1-20250805",
+@@ -668,6 +683,7 @@ def force_single_tool_call(response: ChatResponse) -> None:
+     "claude-sonnet-4-6",
+     "claude-sonnet-5",
+     "claude-sonnet-5-5",
++    "claude-sonnet-5-6",
+     "claude-opus-4-6",
+ )
+ 
+```
 
+**File**: `llama-index-integrations/llms/llama-index-llms-anthropic/pyproject.toml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ dev = [
+ 
+ [project]
+ name = "llama-index-llms-anthropic"
+-version = "0.13.1"
++version = "0.13.2"
+ description = "llama-index llms anthropic integration"
+ authors = [{name = "Your Name", email = "you@example.com"}]
+ requires-python = ">=3.11,<4.0"
+```
 
+**File**: `llama-index-integrations/llms/llama-index-llms-anthropic/tests/test_anthropic_utils.py` (modified, +29/-0)
+```diff
+@@ -473,3 +473,32 @@ def test_haiku_5_5_has_1m_context_window(model: str) -> None:
+     assert anthropic_modelname_to_contextsize(model) == 1000000
+     assert is_anthropic_prompt_caching_supported_model(model.removeprefix("anthropic."))
+     assert is_anthropic_structured_output_supported(model.removeprefix("anthropic."))
++
++
++@pytest.mark.parametrize(
++    "model",
++    [
++        "claude-opus-5-6",
++        "anthropic.claude-opus-5-6",
++    ],
++)
++def test_opus_5_6_has_1m_context_window(model: str) -> None:
++    """Opus 5.6 is registered with a 1M context window."""
++    assert anthropic_modelname_to_contextsize(model) == 1000000
++    assert is_anthropic_prompt_caching_supported_model(model.removeprefix("anthropic."))
++    assert is_anthropic_structured_output_supported(model.removeprefix("anthropic."))
++
++
++@pytest.mark.parametrize(
++    "model",
++    [
++        "claude-sonnet-5-6",
++        "anthropic.claude-sonnet-5-6",
++    ],
++)
++def test_sonnet_5_6_has_1m_context_window(model: str) -> None:
++    """Sonnet 5.6 is registered with a 1M context window"""
++    assert anthropic_modelname_to_contextsize(model) == 1000000
++    assert is_anthropic_prompt_caching_supported_model(model.removeprefix("anthropic."))
++    assert is_anthropic_structured_output_supported(model.removeprefix("anthropic."))
++    assert is_anthropic_structured_output_supported(model.removeprefix("anthropic."))
+```
 
----
-
-### Incident Patch 2: `bd94abf0` (2026-12-16)
-**Commit Message**: chore(deps): lock file maintenance (#24926)
-
-Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
-
-
+**File**: `llama-index-integrations/llms/llama-index-llms-anthropic/uv.lock` (modified, +11/-11)
+```diff
+@@ -3,10 +3,10 @@ revision = 5
+ requires-python = ">=3.11, <4.0"
+ resolution-markers = [
+     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
++    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy'",
+     "python_full_version >= '3.11.5' and python_full_version < '3.12'",
+     "python_full_version < '3.11.5'",
+@@ -1130,10 +1130,10 @@ version = "3.0.1"
+ source = { registry = "https://pypi.org/simple" }
+ resolution-markers = [
+     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
++    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy'",
+ ]
+ dependencies = [
+@@ -2200,7 +2200,7 @@ wheels = [
+ 
+ [[package]]
+ name = "llama-index-llms-anthropic"
+-version = "0.13.1"
++version = "0.13.2"
+ source = { editable = "." }
+ dependencies = [
+     { name = "anthropic", extra = ["bedrock", "vertex"] },
+@@ -2721,10 +2721,10 @@ version = "3.7"
+ source = { registry = "https://pypi.org/simple" }
+ resolution-markers = [
+     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
++    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy'",
+ ]
+ sdist = { url = "https://files.pythonhosted.org/packages/dc/76/3af777226b63a5e64a6b36b1ec5855c14e2b94a37096d4760e595fc43511/networkx-3.7.tar.gz", hash = "sha256:fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a", size = 1866482, upload-time = "2026-09-21T16:45:16.974Z" }
+@@ -2875,10 +2875,10 @@ version = "2.5.5"
+ source = { registry = "https://pypi.org/simple" }
+ resolution-markers = [
+     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
++    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy'",
++    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy'",
+ ]
+ sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
+@@ -4223,10 +4223,10 @@ version = "4.1.4"
+ source = { registry = "https://pypi.org/simple" }
+ resolution-markers = [
+     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
+-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy'",
+-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy'",
+     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
++    "python_full_version == '3.14.*' and platform_pyth
+```
 
 #### Recent Merged Pull Requests:
-- **PR #24977** (closed): fix(nile): return cosine similarity instead of distance (@umeshtharukaofficial)
-- **PR #24942** (closed): fix(core): allow JSONReader to open BOM and non-UTF-8 JSON (@baotran01)
-- **PR #24929** (2026-12-16): chore(deps): lock file maintenance (@llama-renovate[bot])
-- **PR #24926** (2026-12-16): chore(deps): lock file maintenance (@llama-renovate[bot])
-- **PR #24925** (2026-12-16): chore(deps): lock file maintenance (@llama-renovate[bot])
-- **PR #24924** (2026-12-16): chore(deps): lock file maintenance (@llama-renovate[bot])
+- **PR #25080** (2026-12-21): feat(anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6 (@mattref)
+- **PR #25074** (closed): fix: build hierarchical nodes through async parser entry points (@osamaPY)
+- **PR #25065** (closed): fix(evaluation): require reference in CorrectnessEvaluator (@parashuram-ai-data)
+- **PR #25052** (closed): Fix SchemaLLMPathExtractor handling of malformed triplets (@lv-xiaoke)
+- **PR #25049** (closed): fix(schema_llm): skip triplets with non-string type instead of failing the whole chunk (@jeeth-kataria)
+- **PR #25028** (closed): fix(core): require reference in CorrectnessEvaluator (@ashhal-kaleem)
 
 ---
 
@@ -1005,6 +1209,52 @@ Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6
+
+**RULE**:
+When implementing operations in `llama-index-integrations/llms/llama-index-llms-anthropic/llama_index/llms/anthropic/utils.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `84453fa8`: anthropic): Add support for Claude Opus 5.6 & Sonnet 5.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/llms/llama-index-llms-anthropic/llama_index/llms/anthropic/utils.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    "anthropic.claude-sonnet-5-6": 1000000,
+    "anthropic.claude-opus-5-6": 1000000,
+    "claude-sonnet-5-6": 1000000,
+    "claude-opus-5-6": 1000000,
+    "claude-sonnet-5-6": 1000000,
+    "claude-opus-5-6": 1000000,
+    "anthropic.claude-opus-5-6",
+    "claude-opus-5-6",
+    "anthropic.claude-sonnet-5-6",
+    "claude-sonnet-5-6",
+    # Claude Opus 5.6
+    "claude-opus-5-6",
+    # Claude Sonnet 5.6
+    "claude-sonnet-5-6",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `84453fa8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

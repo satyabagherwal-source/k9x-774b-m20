@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T00:41:29.159Z",
+  "last_updated": "2026-12-22T01:09:29.534Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
-      "verified_at": "2026-12-18T04:03:59.271Z",
+      "content_hash": "7ba3a7da2420d7a234310976acfb75a279b2d58037f90a9d9e3e6e1933eda821",
+      "verified_at": "2026-12-22T01:09:29.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:03:59.271Z"
+      "last_updated": "2026-12-22T01:09:29.533Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
-      "verified_at": "2026-12-18T14:13:39.279Z",
+      "content_hash": "9c4f27dde51b019bf72dabe12ea962d631b7d477159e42138ee2d0612ff378ac",
+      "verified_at": "2026-12-22T01:09:21.814Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T14:13:39.279Z"
+      "last_updated": "2026-12-22T01:09:21.814Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
-      "verified_at": "2026-12-16T04:53:43.096Z",
+      "content_hash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
+      "verified_at": "2026-12-22T01:09:21.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:53:43.096Z"
+      "last_updated": "2026-12-22T01:09:21.054Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",

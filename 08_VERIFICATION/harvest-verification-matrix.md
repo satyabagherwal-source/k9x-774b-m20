@@ -20884,3 +20884,6 @@
 | `CYCLE-20261222-A79A` | `2026-12-22T00:41:13.534Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15366` | Yes (`cf149602...`) |
 | `CYCLE-20261222-AGJP` | `2026-12-22T00:41:25.573Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`cbdce122...`) |
 | `CYCLE-20261222-AJAV` | `2026-12-22T00:41:29.143Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15367` | Yes (`ee6f1dc4...`) |
+| `CYCLE-20261222-ADCD` | `2026-12-22T01:09:21.037Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15368` | Yes (`9a1a20d9...`) |
+| `CYCLE-20261222-ADXH` | `2026-12-22T01:09:21.797Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15369` | Yes (`9c4f27dd...`) |
+| `CYCLE-20261222-AJVX` | `2026-12-22T01:09:29.517Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15370` | Yes (`7ba3a7da...`) |

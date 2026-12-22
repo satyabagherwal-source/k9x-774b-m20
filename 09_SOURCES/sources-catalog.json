@@ -2143,10 +2143,10 @@
     "repository": "meta/docusaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/docusaurus",
-    "sourceVersion": "30c5a951",
+    "sourceVersion": "3f427e74",
     "license": "MIT",
-    "contentHash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
-    "lastHarvestedAt": "2026-12-16T04:53:43.087Z",
+    "contentHash": "9a1a20d98c59e210e1fb7436426a41019bc77548f7fdcfa9931605c827d69eb4",
+    "lastHarvestedAt": "2026-12-22T01:09:21.043Z",
     "learningId": "learn-github-meta-docusaurus"
   },
   "tabbyml-tabby": {
@@ -6553,10 +6553,10 @@
     "repository": "run-llama/llama_index",
     "platform": "github",
     "sourceUrl": "https://github.com/run-llama/llama_index",
-    "sourceVersion": "7735c135",
+    "sourceVersion": "84453fa8",
     "license": "MIT",
-    "contentHash": "7b7968ec31278d424e5d0723be3917ee3d4df17dde69b9f1dece70e4cb817674",
-    "lastHarvestedAt": "2026-12-18T04:03:59.248Z",
+    "contentHash": "7ba3a7da2420d7a234310976acfb75a279b2d58037f90a9d9e3e6e1933eda821",
+    "lastHarvestedAt": "2026-12-22T01:09:29.523Z",
     "learningId": "learn-github-run-llama-llama_index"
   },
   "vercel-labs-opensrc": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "a609219a",
+    "sourceVersion": "53ba2f9a",
     "license": "Apache-2.0",
-    "contentHash": "761d5d70d0cf4ccf4a4930814c7f8626d19e92eee296837b82ac596df32dd627",
-    "lastHarvestedAt": "2026-12-18T14:13:39.268Z",
+    "contentHash": "9c4f27dde51b019bf72dabe12ea962d631b7d477159e42138ee2d0612ff378ac",
+    "lastHarvestedAt": "2026-12-22T01:09:21.803Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {
