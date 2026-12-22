@@ -21067,3 +21067,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-5d578361` | `project://hf-comfy-org-comfy-tatami` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md` | 2026-12-22T15:00:39.221Z |
 | `learn-huggingface-liquidai-lfm3-audio-2b` | `https://huggingface.co/LiquidAI/LFM3-Audio-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T15:14:43.020Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `6cb726f2` | Multi-dimensional audit evidence | 2026-12-22T15:14:55.165Z |
+| `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-22T15:25:52.155Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `5b146744` | Multi-dimensional audit evidence | 2026-12-22T15:25:54.710Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `998f6ac4` | Multi-dimensional audit evidence | 2026-12-22T15:26:04.116Z |

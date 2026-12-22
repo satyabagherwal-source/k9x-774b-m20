@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T21:43:18.534Z",
+  "timestamp": "2026-12-22T15:26:08.899Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T21:43:18.534Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T15:26:08.899Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `75582d9e`  
+> **Source Version**: `5b146744`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T21:43:07.777Z  
+> **Timestamp**: 2026-12-22T15:25:53.103Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T21:43:07.541Z  
+> **Harvest Timestamp**: 2026-12-22T15:25:53.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5508 stars
+- **Stars / Engagement**: 5513 stars
 
 ---
 
@@ -62,1297 +62,2191 @@ PROVENANCE_END -->
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/acpError.ts`
+### Core Architecture Module: `scripts/check-no-claude-in-core.py`
 ```
-/**
- * Failure text for a tool's ACP request. The daemon keeps the JSON-RPC
- * `message` generic and puts the reason in `data`, so a bare rethrow reaches
- * the model as "Internal error" with the reason dropped.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module scope,
- * so importing it from a test would connect to stdio.
- */
+#!/usr/bin/env python3
+"""Fail if core mentions Claude outside the allowlist (epic #5308, "zero Claude in core").
 
-import * as acp from "@agentclientprotocol/sdk";
+Claude support moves to the Claude plugin. Once it has, `claude`, `claudeCode`
+and `CLAUDE_` must not reappear in the core trees below. The match is
+case-insensitive, so it also catches `Claude` in prose.
 
-function reason(err: acp.RequestError): string {
-  const data = err.data;
-  if (typeof data === "string" && data.trim()) return data.trim();
-  if (typeof data !== "string" && data != null) return JSON.stringify(data);
-  // Without usable data only the code distinguishes one refusal from another.
-  return `${err.message} (code ${err.code})`;
+Scanned: tracked files under src/, web/src/, docker/ and acp-worker/.
+
+Allowlist (the only places Claude may stay):
+  - src/migrations/                  immutable migrations rewrite persisted Claude data
+  - src/telemetry/sanitize.rs        model-family bucket for Anthropic model names
+  - CHANGELOG.md                     outside the scanned trees, listed for completeness
+
+CI wires this in disabled form until the removal work (C25 to C29) has landed on
+integration/claude-removal; see .github/workflows/ci.yml.
+
+Usage:
+    python3 scripts/check-no-claude-in-core.py [--self-test]
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+SCANNED = ("src/", "web/src/", "docker/", "acp-worker/")
+
+ALLOWLIST = (
+    "src/migrations/",
+    "src/telemetry/sanitize.rs",
+    "CHANGELOG.md",
+)
+
+PATTERN = re.compile(r"claude", re.IGNORECASE)
+
+
+def is_scanned(path):
+    return path.startswith(SCANNED) and not path.startswith(ALLOWLIST)
+
+
+def find_hits(path, text):
+    return [
+        (path, number, line.strip())
+        for number, line in enumerate(text.splitlines(), 1)
+        if PATTERN.search(line)
+    ]
+
+
+def tracked_files():
+    out = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, check=True
+    ).stdout
+    return [p for p in out.decode().split("\0") if p]
+
+
+def self_test():
+    cases = [
+        ("src/agents.rs", True),
+        ("web/src/App.tsx", True),
+        ("docker/Dockerfile", True),
+        ("acp-worker/adapters/package.json", True),
+        ("src/migrations/v012_acp_rename.rs", False),
+        ("src/telemetry/sanitize.rs", False),
+        ("src/telemetry/mod.rs", True),
+        ("CHANGELOG.md", False),
+        ("docs/claude.md", False),
+        ("tests/e2e/harness.rs", False),
+    ]
+    for path, expected in cases:
+        assert is_scanned(path) == expected, path
+
+    for line in ("let c = claudeCode;", "env CLAUDE_CONFIG_DIR", "Claude Code", "claude"):
+        assert find_hits("f", line), line
+    assert not find_hits("f", "let agent = codex;")
+    assert find_hits("f", "a\nb claude\nc") == [("f", 2, "b claude")]
+    print("self-test ok")
+
+
+def main():
+    if "--self-test" in sys.argv[1:]:
+        self_test()
+        return 0
+
+    hits = []
+    for path in tracked_files():
+        if not is_scanned(path):
+            continue
+        try:
+            text = (REPO_ROOT / path).read_text(encoding="utf-8", errors="replace")
+        except FileNotFoundError:
+            continue
+        hits.extend(find_hits(path, text))
+
+    for path, number, line in hits:
+        print(f"{path}:{number}: {line}")
+    if hits:
+        print(f"\n{len(hits)} Claude reference(s) in core outside the allowlist", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+```
+
+### Core Architecture Module: `src/acp/acp_client/connection/command_loop.rs`
+```
+//! The between-prompt command loop over an established session, including
+//! the driven conversation reset.
+
+use crate::acp::state::{Event, TurnIdentity};
+use agent_client_protocol::v1::schema::{
+    CancelNotification, McpServer, NewSessionRequest, NewSessionResponse, SessionConfigId,
+    SessionConfigOption, SessionConfigValueId, SessionId, SetSessionConfigOptionRequest,
+};
+use agent_client_protocol::v1::ConnectionTo;
+use agent_client_protocol::Agent;
+use std::collections::VecDeque;
+use std::path::PathBuf;
+use std::sync::atomic::Ordering;
+use std::sync::Arc;
+use tokio::sync::{mpsc, oneshot};
+use tracing::{debug, info, warn};
+
+use super::notifications::{now_ms, Shared};
+use crate::acp::acp_client::between_prompt::{
+    between_prompt_stop_reason, BETWEEN_PROMPT_IDLE_CHECK_INTERVAL,
+};
+use crate::acp::acp_client::commands::{ClientCmd, ModeConfirmation, PromptInput};
+use crate::acp::acp_client::config_options::{
+    config_option_failure_event, config_options_event, dispatch_set_config_option,
+    dispatch_set_mode, mode_config_id, model_config_values, model_option, modes_available_event,
+    thought_level_config_id, ConfigOptionDispatchPurpose, SessionChannels,
+};
+use crate::acp::acp_client::control::DaemonControlClient;
+use crate::acp::acp_client::control::{control_outcome_reason, prompt_outcome_to_response};
+use crate::acp::acp_client::delete::handle_delete_session_cmd;
+use crate::acp::acp_client::errors::acp_internal_error;
+use crate::acp::acp_client::errors::AcpError;
+use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
+use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
+use crate::acp::acp_client::reset::{
+    await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
+};
+use crate::acp::acp_client::session_identity::{ordered_session_request, SessionRequestError};
+use crate::acp::acp_client::turns::CancelOutcome;
+use crate::acp::aoe_meta::Primitive;
+
+pub(super) struct Session {
+    pub(super) connection: ConnectionTo<Agent>,
+    pub(super) shared: Arc<Shared>,
+    pub(super) control: Option<Arc<DaemonControlClient>>,
+    /// Mirrors the ingress's committed identity, refreshed each iteration so
+    /// a reset's swap cannot be missed.
+    pub(super) acp_session_id: SessionId,
+    /// The id came from storage rather than this agent, so a prompt
+    /// rejection may mean the agent dropped it (#3560).
+    pub(super) session_from_storage: bool,
+    pub(super) channels: SessionChannels,
+    pub(super) steering_capable: bool,
+    pub(super) close_capable: bool,
+    pub(super) source_profile: Option<String>,
+    pub(super) default_effort: Option<String>,
+    pub(super) default_model_config: std::collections::BTreeMap<String, String>,
+    pub(super) default_mode: Option<String>,
+    pub(super) default_model: Option<String>,
+    pub(super) agent_cwd: PathBuf,
+    /// Capability-filtered servers, forwarded again by a driven reset.
+    pub(super) mcp_servers: Vec<McpServer>,
+    pub(super) cmd_rx: mpsc::Receiver<ClientCmd>,
+    pub(super) lifecycle_rx: mpsc::Receiver<LifecycleEnvelope>,
+    /// Steers the adapter handed back unconsumed, run as ordinary turns.
+    /// Kept here rather than re-sent on the bounded channel this task drains.
+    pub(super) pending_prompts: VecDeque<PromptInput>,
+    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
+    /// second restart still sees what has not run.
+    pub(super) carried_prompts: CarriedPrompts,
 }
 
-/** Wrap `err` with the request `method` and its reason, keeping `err` as the cause. */
-export function acpFailure(method: string, err: unknown): Error {
-  const detail =
-    err instanceof acp.RequestError
-      ? reason(err)
-      : err instanceof Error
-        ? err.message
-        : String(err);
-  return new Error(`${method} failed: ${detail}`, { cause: err });
+/// A named cancel whose control write failed: the turn is still live, so the
+/// caller is told the worker is not ready, never that the turn is gone.
+pub(super) fn control_write_failed(error: &agent_client_protocol::Error) -> AcpError {
+    warn!(target: "acp.protocol", %error, "named session/cancel was not written to the runner");
+    AcpError::NotRunning
 }
 
+impl Session {
+    pub(super) async fn send_cancel(&self) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(false).await
+    }
+
+    /// A cancel naming a turn must not report `Requested` for a frame the
+    /// runner never got, so its failed control write is an error. An
+    /// unconditional cancel ignores it.
+    pub(super) async fn send_cancel_for(
+        &self,
+        expect: Option<TurnIdentity>,
+    ) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(expect.is_some()).await
+    }
+
+    async fn send_cancel_checked(&self, strict: bool) -> Result<(), agent_client_protocol::Error> {
+        #[cfg(test)]
+        let _gate = self.shared.cancel_send_gate.read().await;
+        match self.control.as_ref() {
+            Some(control) => match control.cancel().await {
+                Err(e) if strict => Err(acp_internal_error(e.to_string())),
+                _ => Ok(()),
+            },
+            None => self
+                .connection
+                .send_notification(CancelNotification::new(self.acp_session_id.clone())),
+        }
+    }
+
+    /// A subagent session only honours `session/cancel` when it announced the
+    /// capability; the root turn is unaffected either way.
+    pub(super) async fn cancel_child(&self, session_id: String) -> bool {
+        let child = SessionId::from(session_id.clone());
+        if !self
+            .shared
+            .ingress
+            .child_route(&child)
+            .is_some_and(|route| route.cancel_capable)
+        {
+            return false;
+        }
+        match self.control.as_ref() {
+            Some(control) => control.cancel_session(session_id).await,
+            None => self
+                .connection
+                .send_notification(CancelNotification::new(child))
+                .is_ok(),
+        }
+    }
+
+    pub(super) fn dispatch_config_option(
+        &mut self,
+        config_id: String,
+        value: String,
+        remember: bool,
+    ) {
+        // A reset re-applies `default_model`, so it follows the live pick.
+        if self
+            .channels
+            .model_option
+            .as_ref()
+            .is_some_and(|option| option.id == config_id)
+        {
+            self.default_model = Some(value.clone());
+        }
+        if remember {
+            self.default_model_config
+                .insert(config_id.clone(), value.clone());
+        }
+        dispatch_set_config_option(
+            &self.connection,
+            &self.acp_session_id,
+            config_id,
+            value,
+            ConfigOptionDispatchPurpose::Generic,
+            self.shared.event_tx.clone(),
+            None,
+        );
+    }
+
+    pub(super) fn dispatch_mode(
+        &self,
+        mode_id: String,
+        while_prompting: bool,
+        confirmed: Option<ModeConfirmation>,
+    ) {
+        dispatch_set_mode(
+            &self.connection,
+            &self.acp_session_id,
+            mode_id,
+            &self.channels,
+            self.shared.event_tx.clone(),
+            while_prompting,
+            confirmed,
+        );
+    }
+
+    pub(super) async fn run(mut self) -> Result<(), agent_client_protocol::Error> {
+        // Only polled while parked between prompts, so the per-prompt
+        // watchdog stays the sole idle authority during a turn and this emit
+        // is serialized with every command.
+        let mut idle_tick = tokio::time::interval(BETWEEN_PROMPT_IDLE_CHECK_INTERVAL);
+        idle_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        let shared = self.shared.clone();
+        let mut completion = shared.adopted_completion_tx.subscribe();
+        loop {
+            self.acp_session_id =
+                self.shared.ingress.current().ok_or_else(|| {
+                    acp_internal_error("native session is not established".into())
+                })?;
+            let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
+            // Carried and fallback prompts go first. They wait while an adopted turn is
+            // outstanding, since sending now would supersede it; new prompts queue behind them.
+            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
+                None
+            } else {
+                self.carried_prompts
+                    .pop_front()
+                    .or_else(|| self.pending_prompts.pop_front())
+            };
+            let cmd = match queued {
+                Some(prompt) => Some(ClientCmd::Prompt(prompt)),
+                None => tokio::select! {
+                    biased;
+                    outcome = async {
+                        completion.wait_for(Option::is_some).await.expect("shared owns the completion sender").clone().unwrap()
+                    } => {
+                        let finished = self.finish_adopted_turn(outcome).await;
+                        shared.adopted_completion_tx.send_replace(None);
+                        shared.runner_completion_pending.store(false, Ordering::Release);
+                        shared.local_prompt_settled.notify_waiters();
+                        if finished? {
+                            break;
+                        }
+                        continue;
+                    }
+                    cmd = self.cmd_rx.recv() => cmd,
+                    _ = async {
+                        match cancel_deadline {
+                            Some(deadline) => tokio::time::sleep_until(deadline).await,
+                            None => std::future::pending().await,
+                        }
+                    } => {
+                        let owner = shared.turns.current();
+                        if shared.prompt_in_flight.swap(false, Ordering::Relaxed)
+                            && shared.terminal_claim.claim()
+                        {
+                            self.stand_down_idle_completion();
+                            *shared.cancel_deadline.lock().unwrap() = None;
+                            shared.publish_terminal(owner, "agent_unresponsive".into(), vec![]).await;
+                            break;
+   
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/aoeMeta.ts`
+### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
 ```
-/**
- * `_meta.aoe` v3 for outgoing updates, see
- * docs/development/internals/acp-primitive-contract.md. Its own module so it
- * is testable without connecting to stdio.
- */
+//! Classifies agent updates into the turn-level facts the watchdogs act on.
 
-/** The idempotency key makes a re-sent tool call a no-op in core. */
-export function toolCallMeta(toolCallId: string, label: string) {
-  return {
-    aoe: {
-      v: 3,
-      key: `tool-call:${toolCallId}`,
-      tool_presentation: { label },
+use crate::acp::agent_profiles;
+use crate::acp::aoe_meta::{Handled, Primitive};
+use crate::acp::state::Event;
+use agent_client_protocol::v1::schema::{
+    CompactionStatus, ContentBlock, SessionUpdate, ToolCallContent, ToolCallStatus,
+};
+use tokio::sync::mpsc;
+use tracing::trace;
+
+use super::raw_input::wakeup_event_from_raw;
+use super::update_events::{is_compact_completion, is_compact_failure, is_compact_start};
+
+#[derive(Debug, Clone)]
+pub(crate) enum LifecycleSignal {
+    /// Transcript progress that resets the silent-orphan timer.
+    Progress,
+    /// A tool call started or moved to `InProgress`. `is_background_task`
+    /// carries the SDK `run_in_background` flag from `raw_input`.
+    ToolStarted {
+        id: String,
+        is_background_task: bool,
     },
-  };
+    /// A tool call reached `Completed` or `Failed`. `off_protocol_work` is
+    /// only detected on successful completions.
+    ToolCompleted {
+        id: String,
+        succeeded: bool,
+        off_protocol_work: Option<OffProtocolWorkKind>,
+    },
+    /// Cost-populated `UsageUpdate`, the adapter's end-of-turn accounting
+    /// marker. Not progress.
+    TerminalUsage,
+    /// `ScheduleWakeup` registered an absolute wake time.
+    WakeupPending {
+        at: crate::time::Timestamp,
+    },
+    /// Validated traffic from a subagent session: liveness only, so it keeps
+    /// any end-of-turn accounting already seen.
+    SubagentActivity,
+    CompactionStarted,
+    CompactionCompleted,
+    /// The adapter emits this after the turn's own terminal on a cancel, so
+    /// it must never read as the start of new work.
+    CompactionFailed,
 }
 
+/// `None` for ambient updates (mode, commands, usage without cost) that must
+/// not reset the watchdog timer.
+pub(super) fn classify_lifecycle_signal(update: &SessionUpdate) -> Option<LifecycleSignal> {
+    match update {
+        SessionUpdate::UsageUpdate(u) if u.cost.is_some() => Some(LifecycleSignal::TerminalUsage),
+        SessionUpdate::AgentMessageChunk(chunk) => {
+            // Completion is checked before start so marker drift cannot
+            // misroute an end as a fresh start.
+            if let ContentBlock::Text(t) = &chunk.content {
+                if is_compact_completion(&t.text) {
+                    return Some(LifecycleSignal::CompactionCompleted);
+                }
+                if is_compact_failure(&t.text) {
+                    return Some(LifecycleSignal::CompactionFailed);
+                }
+                if is_compact_start(&t.text) {
+                    return Some(LifecycleSignal::CompactionStarted);
+                }
+            }
+            Some(LifecycleSignal::Progress)
+        }
+        SessionUpdate::CompactionUpdate(u) => Some(match u.status {
+            CompactionStatus::InProgress => LifecycleSignal::CompactionStarted,
+            CompactionStatus::Completed => LifecycleSignal::CompactionCompleted,
+            CompactionStatus::Failed | CompactionStatus::Cancelled => {
+                LifecycleSignal::CompactionFailed
+            }
+            // Custom and future statuses (`paused`) keep the compaction open.
+            _ => LifecycleSignal::Progress,
+        }),
+        SessionUpdate::AgentThoughtChunk(_)
+        | SessionUpdate::Plan(_)
+        | SessionUpdate::CompactionSummaryChunk(_) => Some(LifecycleSignal::Progress),
+        SessionUpdate::ToolCall(tc) => {
+            let id = tc.tool_call_id.0.to_string();
+            // Replay reports a final status on the initial call (#5206); a
+            // `ToolStarted` here would never be closed.
+            Some(match tc.status {
+                ToolCallStatus::Completed => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: true,
+                    off_protocol_work: detect_off_protocol_work_completed(&tc.content),
+                },
+                ToolCallStatus::Failed => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: false,
+                    off_protocol_work: None,
+                },
+                _ => LifecycleSignal::ToolStarted {
+                    id,
+                    is_background_task: tc
+                        .raw_input
+                        .as_ref()
+                        .and_then(|v| v.get("run_in_background"))
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false),
+                },
+            })
+        }
+        SessionUpdate::ToolCallUpdate(update) => {
+            let id = update.tool_call_id.0.to_string();
+            Some(match update.fields.status {
+                // Failed content can echo a marker, so only completions count.
+                Some(ToolCallStatus::Completed) => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: true,
+                    off_protocol_work: detect_off_protocol_work_completed(
+                        update.fields.content.as_deref().unwrap_or_default(),
+                    ),
+                },
+                Some(ToolCallStatus::Failed) => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: false,
+                    off_protocol_work: None,
+                },
+                // `InProgress` never carries `raw_input`; the watchdog ORs
+                // the flag with the original `ToolCall`'s.
+                Some(ToolCallStatus::InProgress) => LifecycleSignal::ToolStarted {
+                    id,
+                    is_background_task: false,
+                },
+                _ => LifecycleSignal::Progress,
+            })
+        }
+        _ => None,
+    }
+}
+
+/// Work the agent keeps doing after its visible tool call completes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum OffProtocolWorkKind {
+    /// SDK `Agent` tool with `isAsync: true`.
+    AsyncAgent,
+    /// SDK `Bash` with `run_in_background: true`.
+    BackgroundCommand,
+    /// SDK `ScheduleWakeup`; survives `TerminalUsage` because a wake outlasts
+    /// the turn's accounting frame.
+    ScheduledWakeup,
+    /// `/compact`; bounded by the turn and dropped on `TerminalUsage`.
+    Compaction,
+}
+
+/// Ensures exactly one path publishes each turn's terminal event. Epochs allow
+/// a later turn to be claimed without letting an older path clear its state.
+pub(crate) struct TerminalClaim {
+    state: std::sync::Mutex<TerminalState>,
+}
+
+struct TerminalState {
+    epoch: u64,
+    claimed: bool,
+    failed: bool,
+}
+
+impl TerminalClaim {
+    pub(crate) fn new() -> Self {
+        Self {
+            state: std::sync::Mutex::new(TerminalState {
+                epoch: 1,
+                claimed: false,
+                failed: false,
+            }),
+        }
+    }
+
+    pub(super) fn begin_turn(&self) {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        state.epoch += 1;
+        state.claimed = false;
+        state.failed = false;
+    }
+
+    /// Ambiguous output cannot mint another main terminal for a failed operation.
+    pub(super) fn begin_unowned_turn(&self) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.failed {
+            return false;
+        }
+        state.epoch += 1;
+        state.claimed = false;
+        true
+    }
+
+    pub(super) fn begin_remote_after_failure(&self) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if !state.failed {
+            return false;
+        }
+        state.epoch += 1;
+        state.claimed = false;
+        state.failed = false;
+        true
+    }
+
+    pub(super) fn clear_failed_outcome(&self) {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .failed = false;
+    }
+
+    pub(super) fn failed(&self) -> bool {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .failed
+    }
+
+    /// `false` when another path already published this turn's terminal.
+    pub(super) fn claim(&self) -> bool {
+        self.claim_outcome(false)
+    }
+
+    pub(super) fn claim_failed(&self) -> bool {
+        self.claim_outcome(true)
+    }
+
+    fn claim_outcome(&self, failed: bool) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.claimed {
+            return false;
+        }
+        state.claimed = true;
+        state.failed = failed;
+        true
+    }
+
+    pub(super) fn claimed(&self) -> bool {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .claimed
+    }
+
+    pub(super) fn current_turn(&self) -> u64 {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .epoch
+    }
+
+    /// Closures only enqueue reserved events; neither closure may await or reenter this claim.
+    pub(super) fn claim_and_publish(
+        &self,
+        epoch: u64,
+        eligible: impl FnOnce() -> bool,
+        publish: impl FnOnce(),
+    ) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.epoch != epoch || state.claimed || !eligible() {
+            return false;
+        }
+        state.claimed = true;
+        publish();
+        true
+    }
+}
+
+/// A signal tagged with the prompt epoch current when its notification
+/// arrived, so the prompt loop can discard signals from an earlier prompt.
+#[derive(Debug, Clone)]
+pub(crate) struct LifecycleEnvelope {
+    pub epoch: u64,
+    pub signal: LifecycleSignal,
+}
+
+/// Forward signals only while their prompt-loop consumer is active. Between
+/// prompts nothing drains the channel, so an awaited send would block every
+/// later notification.
+pub(super) async fn forward_lifecycle_signals(
+    prompt_active: bool,
+    tx: &mpsc::Sender<LifecycleEnvelope>,
+    epoch: u64,
+    lifecycle: Option<LifecycleSignal>,
+    wakeup: Optio
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/editTool.ts`
+### Core Architecture Module: `src/acp/runner_lifecycle.rs`
 ```
-/**
- * Exact-text replacement for the `Edit` tool.
- *
- * The adapter exposes Read, Write and Bash, so changing one line of an
- * existing file means rewriting the whole file through Write. A model that
- * only has whole-file writes edits less and burns its budget re-emitting
- * files it does not mean to change; an exact replacement keeps the change
- * proportional to the edit.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! Per-session ownership of a structured-view runner.
 
-/** A refused replacement: the caller turns this into the tool's error. */
-export class EditError extends Error {}
+use crate::time::Timestamp;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+use tokio_util::sync::CancellationToken;
 
-/** The edited file and how many occurrences changed. */
-export interface EditResult {
-  content: string;
-  replacements: number;
+/// Registry generation and kernel birth identity of one runner.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct RunnerIdentity {
+    pub pid: u32,
+    pub generation: u64,
+    pub birth_fingerprint: Option<crate::process::ProcessBirthFingerprint>,
 }
 
-/**
- * Replace `oldString` with `newString` in `content`.
- *
- * `oldString` must occur exactly once unless `replaceAll` is set, so a
- * replacement cannot silently land in the wrong place. An empty `oldString`
- * is refused: it would insert text between every character.
- */
-export function applyEdit(
-  content: string,
-  oldString: string,
-  newString: string,
-  replaceAll = false,
-): EditResult {
-  if (oldString === "") {
-    throw new EditError("old_string must not be empty");
-  }
-  if (oldString === newString) {
-    throw new EditError("old_string and new_string are identical");
-  }
-
-  if (replaceAll) {
-    const occurrences = countOccurrences(content, oldString);
-    if (occurrences === 0) {
-      throw new EditError("old_string was not found in the file");
+impl RunnerIdentity {
+    pub fn unattested(pid: u32, generation: u64) -> Self {
+        Self {
+            pid,
+            generation,
+            birth_fingerprint: None,
+        }
     }
-    return {
-      content: content.split(oldString).join(newString),
-      replacements: occurrences,
-    };
-  }
 
-  // Every start position counts here, so `aa` in `aaa` is ambiguous even
-  // though the two matches overlap.
-  const starts = countStarts(content, oldString);
-  if (starts === 0) {
-    throw new EditError("old_string was not found in the file");
-  }
-  if (starts > 1) {
-    throw new EditError(
-      `old_string occurs ${starts} times; add more surrounding text or set replace_all`,
-    );
-  }
-  return { content: content.replace(oldString, () => newString), replacements: 1 };
+    pub fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
+        Self {
+            pid: record.pid,
+            generation: record.generation,
+            birth_fingerprint: record
+                .runner_identity
+                .as_ref()
+                .map(crate::process::process_birth_fingerprint),
+        }
+    }
+
+    pub fn owns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
+        self.pid == record.pid
+            && self.generation == record.generation
+            && self.birth_fingerprint
+                == record
+                    .runner_identity
+                    .as_ref()
+                    .map(crate::process::process_birth_fingerprint)
+    }
+    pub fn disowns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
+        !self.matches_record(record.pid, record.generation)
+            || self
+                .birth_fingerprint
+                .zip(
+                    record
+                        .runner_identity
+                        .as_ref()
+                        .map(crate::process::process_birth_fingerprint),
+                )
+                .is_some_and(|(expected, current)| expected != current)
+    }
+
+    /// Legacy zero generations do not establish destructive authority.
+    pub fn matches_record(&self, pid: u32, generation: u64) -> bool {
+        self.pid == pid
+            && (self.generation == 0 || generation == 0 || self.generation == generation)
+    }
 }
 
-/** Matches `split`/`join`, so the `replace_all` count matches what it writes. */
-function countOccurrences(haystack: string, needle: string): number {
-  let count = 0;
-  let index = haystack.indexOf(needle);
-  while (index !== -1) {
-    count += 1;
-    index = haystack.indexOf(needle, index + needle.length);
-  }
-  return count;
+/// Frozen authority for native processes outside the runner's process group.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(tag = "state", rename_all = "snake_case")]
+pub enum PrimeOwnership {
+    #[default]
+    Unresolved,
+    NotPrime,
+    Owned {
+        runtime: Box<crate::process::prime::PrimeRuntime>,
+    },
 }
 
-/** Counts every start position, including overlapping matches. */
-function countStarts(haystack: string, needle: string): number {
-  let count = 0;
-  let index = haystack.indexOf(needle);
-  while (index !== -1) {
-    count += 1;
-    index = haystack.indexOf(needle, index + 1);
-  }
-  return count;
+impl PrimeOwnership {
+    pub(crate) fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
+        match &record.prime_runtime {
+            Some(runtime) => Self::Owned {
+                runtime: Box::new(runtime.clone()),
+            },
+            None if record.agent_key != "prime-agent" => Self::NotPrime,
+            None => Self::Unresolved,
+        }
+    }
+
+    pub(crate) fn ensure_stopped(&self) -> anyhow::Result<()> {
+        match self {
+            Self::NotPrime => Ok(()),
+            Self::Owned { runtime } => runtime.verify_stopped(),
+            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
+        }
+    }
+
+    pub(crate) fn retire(&self) -> anyhow::Result<()> {
+        match self {
+            Self::NotPrime => Ok(()),
+            Self::Owned { runtime } => runtime.cleanup(),
+            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
+        }
+    }
 }
 
+/// Which code path is bringing a worker up.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ResumeKind {
+    Attach,
+    /// A spawn for a session with a stored ACP session id.
+    Spawn,
+    /// A spawn for a session that has no stored ACP session id yet.
+    SpawnFirst,
+}
+
+impl ResumeKind {
+    /// The spawn kind for a session: a first start until it has a stored ACP session id.
+    pub fn spawn(has_stored_acp_session_id: bool) -> Self {
+        if has_stored_acp_session_id {
+            Self::Spawn
+        } else {
+            Self::SpawnFirst
+        }
+    }
+}
+
+/// When the current start was admitted, and whether it is a session's first.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WorkerStart {
+    pub first_start: bool,
+    pub started_at: Timestamp,
+}
+
+fn report_exit(
+    status: std::io::Result<std::process::ExitStatus>,
+    exited: &tokio::sync::watch::Sender<Option<String>>,
+) {
+    let _ = exited.send(Some(match status {
+        Ok(status) => status.to_string(),
+        Err(error) => format!("wait failed: {error}"),
+    }));
+}
+
+/// Authority token for one epoch of one session.
+#[derive(Debug, Clone)]
+pub struct Lease {
+    session_id: String,
+    epoch: u64,
+    construction: Arc<Construction>,
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct StopCompletion {
+    pub(crate) reason: Option<String>,
+    pub(crate) initiator: Option<String>,
+    pub(crate) done: bool,
+    pub(crate) terminal: StopTerminal,
+}
+
+/// Who publishes a stop's closing `Stopped`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StopTerminal {
+    Publish,
+    /// A restart carries the pending prompts to its replacement worker, which
+    /// ends the turn. A later real stop takes this over.
+    Handoff,
+    /// Already published by whoever dropped the carried prompts.
+    Published,
+}
+
+struct Construction {
+    id: uuid::Uuid,
+    cancellation: CancellationToken,
+    retirement_authorized: std::sync::atomic::AtomicBool,
+    runner: Mutex<Option<RunnerIdentity>>,
+    scopes: Mutex<Vec<crate::process::worker_registry::ScopeOwnership>>,
+    admission: Mutex<Option<crate::acp::supervisor::LaunchAdmission>>,
+    prime: Mutex<PrimeOwnership>,
+    cancelled_before_birth: std::sync::atomic::AtomicBool,
+    adapter_route: Mutex<Option<Arc<AdapterRetirementRoute>>>,
+    adapter_delete_handled: std::sync::atomic::AtomicBool,
+    stop_completion: Mutex<Option<StopCompletion>>,
+    /// Prompts a restart hands to this launch's session.
+    carried_prompts: Mutex<Option<crate::acp::acp_client::CarriedPrompts>>,
+    retirement: crate::acp::supervisor::RetirementResources,
+    previous_runner: Mutex<Option<RunnerIdentity>>,
+    retire_previous: std::sync::atomic::AtomicBool,
+    spawn_attestor:
+        Mutex<Option<tokio::sync::mpsc::UnboundedSender<tokio::sync::oneshot::Sender<bool>>>>,
+    /// Wall-clock ms of admission, refreshed on install so a slow start
+    /// does not read as idle; atomic only so tests can backdate it.
+    idle_baseline_ms: std::sync::atomic::AtomicI64,
+    /// Prompts admitted to this epoch; an idle stop observed before one is void.
+    admissions: std::sync::atomic::AtomicU64,
+    /// Admitted prompts whose publication has not settled yet.
+    unsettled_admissions: std::sync::atomic::AtomicU64,
+    /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
+    defers_rate_limit_rejection: std::sync::atomic::AtomicBool,
+}
+
+impl Default for Construction {
+    fn default() -> Self {
+        Self {
+            id: uuid::Uuid::new_v4(),
+            cancellation: CancellationToken::new(),
+            retirement_authorized: std::sync::atomic::AtomicBool::new(true),
+            runner: Mutex::default(),
+            scopes: Mutex::default(),
+            admission: Mutex::default(),
+            prime: Mutex::default(),
+            cancelled_before_birth: std::sync::atomic::AtomicBool::new(false),
+            adapter_route: Mutex::default(),
+            adapter_delete_handled: std::sync::atomic::AtomicBool::new(false),
+            stop_completion: Mutex::default(),
+            carried_prompts: Mutex::default(),
+            retirement: crate::acp::supervisor::RetirementResources::default(),
+            previous_runner: Mutex::default(),
+            retire_previous: std::sync::atomic::AtomicBool::new(false),
+            spawn_attestor: Mutex::default(),
+            idle_baseline_ms: std::sync::atomic::AtomicI64::new(
+                crate::time::Timestamp::now().as_millis(),
+            ),
+            admissions: std::sync::atomic::AtomicU64::new(0),
+            unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
+            defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
+        }
+    }
+}
+
+impl std::fmt::Debug for Construction {
+    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        fmt.debug_struct("Construction").finish_non_exhaustive()
+    }
+}
+
+impl PartialEq for Lease {
+    fn eq(&self, other: &Self) -> bool {
+        self.session_id == other.session_id
+            && self.epoch == other.epoch
+            && self.producer_id() == other.producer_id()
+    }
+}
+
+impl Eq for Lease {}
+pub(crate) struct AdapterRetirementRoute {
+    pub(crate) client: Arc<crate::acp::acp_client::AcpClient>,
+    pub(crate) identity: RunnerIdentity,
+    pub(crate) acp_id: String,
+    pub(crate) adapter: String,
+    pub(crate) gate: tokio::sync::Mutex<()>,
+    pub(crate) retired: std::sync::atomic::AtomicBool,
+}
+
+/// Holds an admission unsettled until its prompt's publication ends.
+pub struct AdmissionGuard(Arc<Construction>);
+
+impl Drop for AdmissionGuard {
+    fn drop(&mut self) {
+        self.0
+            .unsettled_admissions
+            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+    }
+}
+
+impl Lease {
+    /// When this epoch was admitted or last became running, in ms since the Unix epoch.
+    pub fn idle_baseline_ms(&self) -> i64 {
+        self.construction
+            .idle_baseline_ms
+            .load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    pub fn admissions(&self) -> u64 {
+        self.construction
+            .admissions
+            .load(std::sync::atomic::Ordering::Acquire)
+    }
+
+    /// Whether an admitted prompt is still being published. Read after
+    /// [`Self::admissions`]: an admission that count missed fails a stop
+    /// observed with it, and one it saw is either settled or reported here.
+    pub fn has_unsettled_admission(&self) -> bool {
+      
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/fileQueue.ts`
+### Core Architecture Module: `src/acp/state.rs`
 ```
-/**
- * Serialization for tools that read-modify-write a file.
- *
- * `Edit` reads a whole file and writes it back, so two mutations that
- * interleave can lose the earlier write. Per-path keys cannot cover mapped
- * sandbox paths (two spellings resolving to one host file) or a path whose
- * identity changes when a write creates it, so `Write` and `Edit` share one
- * queue instead.
- */
+//! `AcpState`: the structured view session state, folded from `Event`s by a single writer.
 
-/** The tail of the mutation queue; each task waits for the previous one. */
-let tail: Promise<unknown> = Promise.resolve();
+use crate::daemon::PromptAttachmentRef;
+use crate::session::Status;
+use crate::time::Timestamp;
+use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
-/** Run `task` after every earlier mutation has settled. */
-export async function serializeMutation<T>(task: () => Promise<T>): Promise<T> {
-  const current = tail.then(task);
-  tail = current.catch(() => undefined);
-  return current;
+use super::approvals::{Approval, ApprovalDecision, Nonce};
+use super::elicitations::{Elicitation, ElicitationAnswer, ElicitationOutcome};
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct AcpSessionId(pub String);
+
+/// Which backend agent is running this session.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct AgentName(pub String);
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlanStep {
+    pub id: String,
+    pub title: String,
+    pub detail: Option<String>,
+    pub status: PlanStepStatus,
 }
 
-/** Stop a queued file operation whose turn is already cancelled. */
-export function throwIfAborted(signal: AbortSignal): void {
-  if (signal.aborted) throw new Error("the turn was cancelled");
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PlanStepStatus {
+    Pending,
+    InProgress,
+    Done,
+    Cancelled,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Plan {
+    pub plan_id: String,
+    pub version: u32,
+    pub steps: Vec<PlanStep>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Todo {
+    pub id: String,
+    pub text: String,
+    pub completed: bool,
+}
+
+/// Ends an `args_preview` that was cut at the ingest cap.
+pub(crate) const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ToolCall {
+    pub id: String,
+    pub name: String,
+    /// ACP `ToolKind`, lowercased.
+    #[serde(default)]
+    pub kind: String,
+    /// Capped at 16 KB at ingest, control chars stripped.
+    pub args_preview: String,
+    /// The `prompt` argument in full, set only when `args_preview` was cut.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
+    pub started_at: Timestamp,
+    /// The sub-agent `Task` call this call runs under, from `_meta.claudeCode.parentToolUseId`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_tool_call_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub memory_recall: Option<MemoryRecall>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tool_presentation: Option<ToolPresentation>,
+    /// File diffs attached via ACP `ToolCallContent::Diff`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub diffs: Vec<DiffPreview>,
+}
+
+/// Structured payload for a `memory_recall` tool call.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct MemoryRecall {
+    pub mode: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub paths: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub synthesized_text: Option<String>,
+}
+
+/// A tool card header, from `_meta.aoe.tool_presentation` or the agent profile.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ToolPresentation {
+    /// An icon name; clients fall back to a default icon for one they do not know.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub chips: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<crate::acp::aoe_meta::ToolRole>,
+    /// Input arguments the card leaves out of its input block.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub omit_args: Vec<String>,
+    /// Built by AoE rather than sent by the agent, so it never replaces the agent's own.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub synthesized: bool,
+}
+
+impl ToolPresentation {
+    /// `incoming` over `prev`, except that a synthesized header never replaces an agent's own.
+    pub fn merged(incoming: Option<&Self>, prev: Option<&Self>) -> Option<Self> {
+        match (incoming, prev) {
+            (Some(new), Some(old)) if new.synthesized && !old.synthesized => Some(old.clone()),
+            (new, old) => new.or(old).cloned(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DiffPreview {
+    pub path: String,
+    pub old_text: Option<String>,
+    pub new_text: Option<String>,
+    pub created_at: Timestamp,
+}
+
+/// One renderable block of a tool call's completion, bridged from ACP `ToolCallContent`.
+/// Binary `data` fields carry base64.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum ToolOutputBlock {
+    Text {
+        text: String,
+    },
+    Image {
+        mime_type: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        uri: Option<String>,
+    },
+    Audio {
+        mime_type: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+    },
+    ResourceLink {
+        uri: String,
+        name: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+    },
+    Resource {
+        uri: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        text: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+    },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ThinkingSignal {
+    pub started_at: Timestamp,
+}
+
+pub use aoe_daemon_client::RateLimitInfo;
+/// Maximum length of a standalone quota notice.
+pub(super) const AGENT_TEXT_MAX_CHARS: usize = 200;
+
+/// Recognize a provider quota notice without interpreting its reset time.
+pub fn rate_limit_from_agent_text(text: &str) -> Option<RateLimitInfo> {
+    let text = text.trim();
+    if text.is_empty() || text.contains('\n') || text.chars().count() > AGENT_TEXT_MAX_CHARS {
+        return None;
+    }
+    let lower = text.to_lowercase().replace('\u{2019}', "'");
+    let clause = lower
+        .split(['·', '∙', '|'])
+        .next()
+        .unwrap_or_default()
+        .trim();
+    const WINDOWS: [&str; 8] = [
+        "5-hour",
+        "five-hour",
+        "session",
+        "daily",
+        "weekly",
+        "monthly",
+        "usage",
+        "opus",
+    ];
+    let named_window = clause
+        .strip_prefix("you've hit your")
+        .and_then(|rest| rest.strip_suffix("limit"))
+        .is_some_and(|name| name.split_whitespace().all(|word| WINDOWS.contains(&word)));
+    let matched = named_window
+        || matches!(
+            clause,
+            "usage limit reached" | "claude usage limit reached" | "claude ai usage limit reached"
+        );
+    matched.then(|| RateLimitInfo {
+        status: text.to_string(),
+        resets_at: None,
+        kind: "rate_limit".into(),
+    })
+}
+
+/// A live advisory the agent pushed outside the turn flow (approaching a rate
+/// limit, a model fallback), per the ACP session-notices extension. Each
+/// surface derives its own tone from the raw `severity` string.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SessionNotice {
+    /// Minted from the event seq, so a client keys its local dismissal on it.
+    pub id: String,
+    pub severity: String,
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+}
+
+/// Key of the notice a `neutral_boot` fallback posts; it lasts as long as the degraded session.
+pub const PROXY_DEGRADED_NOTICE_KEY: &str = "proxy-degraded";
+
+/// Key of the notice that reports installing aoe's pinned adapter at a Session start.
+pub const ADAPTER_SETUP_NOTICE_KEY: &str = "adapter-setup";
+
+/// A keyed notice keeps one id across updates; others are minted from the seq.
+pub fn notice_id(key: Option<&str>, seq: u64) -> String {
+    match key {
+        Some(key) => format!("notice-{key}"),
+        None => format!("notice-{seq}"),
+    }
+}
+
+/// Snapshot of the most recent ACP agent handoff.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AgentSwitchInfo {
+    pub from: String,
+    pub to: String,
+    pub reason: String,
+    pub switched_at: Timestamp,
+}
+
+/// The agent's last-reported context-window usage and cumulative cost.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SessionUsage {
+    pub used: u64,
+    pub size: u64,
+    #[serde(default)]
+    pub cost: Option<UsageCost>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UsageCost {
+    pub amount: f64,
+    /// ISO 4217 code.
+    pub currency: String,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SessionMode {
+    #[default]
+    Default,
+    Plan,
+    AcceptEdits,
+    BypassPermissions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ModeInfo {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub description: Option<String>,
+}
+
+/// Title of the tool call the adapter opens for `/compact`; newer adapters emit
+/// it instead of the `Compacting...` text chunk.
+const COMPACT_TOOL_NAME: &str = "Compact conversation";
+
+/// Agent-to-client notification carrying the agent's own auth identity.
+pub const AUTH_STATUS_UPDATE_METHOD: &str = "_auth/status_update";
+
+/// Which auth identity the agent process resolved for itself. An interim
+/// `_meta` extension, so an unrecognised kind still renders from `label`
+/// rather than dropping the whole report.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AuthStatusKind {
+    Account,
+    ApiKey,
+    Gateway,
+    External,
+    /// The agent knows it is logge
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/history.ts`
+### Core Architecture Module: `src/cli/hooks.rs`
 ```
-/**
- * Turn history for the model across ACP prompts.
- *
- * The ACP loop streams tool calls and their results to the client, but only
- * the assistant's text was kept in `session.messages`, so the next prompt
- * carried no record of what the session read, ran, or edited. A follow-up
- * then re-explored the repository from scratch. These helpers build the
- * assistant and tool messages that keep that record valid for the provider.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! `aoe hooks` subcommands: record your approval for AoE to write agent hooks
+//! into each agent's own config, and show what that approval covers.
+//!
+//! The approval is the same install-wide flag the TUI dialog writes.
+//! `--trust-hooks` is a different surface: per-repository trust for hooks the
+//! repo declares itself.
 
-/** One tool call the model asked for during a turn. */
-export interface RecordedToolCall {
-  toolCallId: string;
-  toolName: string;
-  input: unknown;
-  /** True when the SDK rejected the call's arguments against the schema. */
-  invalid?: boolean;
+use anyhow::Result;
+use clap::Subcommand;
+
+use crate::session::{
+    host_hook_agent, host_hook_declared_agent, host_hook_disclosure, update_app_state, Config,
+    HostHookDisclosure,
+};
+
+#[derive(Subcommand)]
+pub enum HooksCommands {
+    /// Show whether AoE may write agent hooks, and what they resolve for a profile
+    Status,
+    /// Let AoE write agent hooks for every agent, on every profile
+    Approve,
 }
 
-/** One tool result, paired with the call it answers. */
-export interface RecordedToolResult {
-  toolCallId: string;
-  toolName: string;
-  output: unknown;
-  failed: boolean;
-}
-
-/**
- * One streamed event of a turn, tagged with the SDK step that produced it.
- * A step is one model call: its text and the calls that call made.
- */
-export type TurnEvent =
-  | { kind: "text"; step: number; text: string }
-  | { kind: "call"; step: number; call: RecordedToolCall }
-  | { kind: "result"; step: number; result: RecordedToolResult };
-
-export interface AssistantHistoryPart {
-  type: "text" | "tool-call";
-  text?: string;
-  toolCallId?: string;
-  toolName?: string;
-  input?: unknown;
-}
-
-export interface ToolHistoryPart {
-  type: "tool-result";
-  toolCallId: string;
-  toolName: string;
-  output: { type: "json" | "error-text"; value: unknown };
-}
-
-/**
- * A single tool result or input string larger than this is replaced by a
- * preview. Every stored result is resent on each prompt, so a few large Reads
- * would otherwise carry the session past the model's context window.
- */
-export const MAX_TOOL_OUTPUT_CHARS = 4000;
-
-/** How many of the most recent tool steps keep their full output. */
-export const TOOL_STEPS_KEPT = 8;
-
-/**
- * Assistant message carrying the turn's reply text and the calls it made.
- * Returns null when the turn produced neither, since a provider rejects an
- * assistant message with empty content.
- */
-export function assistantMessage(
-  text: string,
-  calls: RecordedToolCall[],
-): { role: "assistant"; content: AssistantHistoryPart[] } | null {
-  const content: AssistantHistoryPart[] = [];
-  if (text) content.push({ type: "text", text });
-  for (const call of calls) {
-    content.push({
-      type: "tool-call",
-      toolCallId: call.toolCallId,
-      toolName: call.toolName,
-      input: boundInput(call.input),
-    });
-  }
-  return content.length ? { role: "assistant", content } : null;
-}
-
-/** A message this module adds to the conversation. */
-export type HistoryMessage =
-  | { role: "assistant"; content: AssistantHistoryPart[] }
-  | { role: "tool"; content: ToolHistoryPart[] };
-
-/**
- * Assistant and tool messages for one turn, one pair per tool step, so the
- * next prompt keeps the order in which the turn read, ran and concluded.
- *
- * A step is one assistant message (its text and the calls it made) followed
- * by the tool message answering those calls. A call that a cut-off turn never
- * answered, or whose input failed the tool's schema, is dropped along with
- * its result: a provider rejects an unanswered call, and replaying an
- * unvalidated input would feed the model a call that never ran.
- */
-export function turnMessages(events: TurnEvent[]): HistoryMessage[] {
-  const steps = new Map<
-    number,
-    {
-      text: string;
-      calls: RecordedToolCall[];
-      results: RecordedToolResult[];
+#[tracing::instrument(target = "cli.hooks", skip_all, fields(profile = %profile))]
+pub fn run(profile: &str, command: HooksCommands) -> Result<()> {
+    match command {
+        HooksCommands::Status => print_status(profile),
+        HooksCommands::Approve => approve(profile),
     }
-  >();
-  for (const event of events) {
-    let step = steps.get(event.step);
-    if (!step) {
-      step = { text: "", calls: [], results: [] };
-      steps.set(event.step, step);
-    }
-    if (event.kind === "text") step.text += event.text;
-    else if (event.kind === "call") step.calls.push(event.call);
-    else step.results.push(event.result);
-  }
-
-  const messages: HistoryMessage[] = [];
-  for (const step of steps.values()) {
-    const answered = new Set(step.results.map((result) => result.toolCallId));
-    const calls = step.calls.filter(
-      (call) => answered.has(call.toolCallId) && isReplayable(call),
-    );
-    const asked = new Set(calls.map((call) => call.toolCallId));
-    const assistant = assistantMessage(step.text, calls);
-    if (assistant) messages.push(assistant);
-    const tool = toolMessage(
-      step.results.filter((result) => asked.has(result.toolCallId)),
-    );
-    if (tool) messages.push(tool);
-  }
-  return messages;
 }
 
-/**
- * A tool call is worth replaying only when its input reached the tool. The
- * SDK reports a schema failure as a `tool-error` whose input is the raw
- * argument text, or marks the call `invalid`; every tool here takes an object.
- */
-function isReplayable(call: RecordedToolCall): boolean {
-  const input: unknown = call.input;
-  return (
-    call.invalid !== true &&
-    typeof input === "object" &&
-    input !== null &&
-    !Array.isArray(input)
-  );
+/// A corrupt `state.toml` is an error here rather than a silent "not approved",
+/// which would point the user at an approve that cannot succeed either.
+fn approved() -> Result<bool> {
+    Ok(Config::load()?.app_state.has_acknowledged_agent_hooks)
 }
 
-/**
- * Tool message answering each recorded call. Every assistant tool call needs
- * a result before the next prompt, or the provider rejects the history.
- */
-export function toolMessage(
-  results: RecordedToolResult[],
-): { role: "tool"; content: ToolHistoryPart[] } | null {
-  if (!results.length) return null;
-  return {
-    role: "tool",
-    content: results.map((result) => ({
-      type: "tool-result",
-      toolCallId: result.toolCallId,
-      toolName: result.toolName,
-      output: result.failed
-        ? { type: "error-text", value: clip(String(result.output)) }
-        : { type: "json", value: bound(result.output) },
-    })),
-  };
-}
-
-/** A stored message, whichever module built it. */
-export interface StoredMessage {
-  role: string;
-  content: unknown;
-}
-
-/**
- * Replace the output of every tool result older than the last `keepLast`
- * tool steps with a short note, and compact the matching old tool-call
- * inputs, so a long session keeps a bounded context.
- * Returns a new array; the caller replaces its own list.
- */
-export function elideOldToolOutput<T extends StoredMessage>(
-  messages: T[],
-  keepLast = TOOL_STEPS_KEPT,
-): T[] {
-  const toolIndexes: number[] = [];
-  messages.forEach((message, index) => {
-    if (message.role === "tool") toolIndexes.push(index);
-  });
-  const keep = new Set(toolIndexes.slice(-keepLast));
-  const elideCallAssistants = new Set<number>();
-  for (const toolIndex of toolIndexes) {
-    if (keep.has(toolIndex)) continue;
-    for (let i = toolIndex - 1; i >= 0; i -= 1) {
-      if (messages[i].role === "assistant") {
-        elideCallAssistants.add(i);
-        break;
-      }
-      if (messages[i].role === "tool") break;
-    }
-  }
-  return messages.map((message, index) => {
-    if (message.role === "tool") {
-      if (keep.has(index)) return message;
-      return {
-        ...message,
-        content: (message.content as ToolHistoryPart[]).map((part) => ({
-          ...part,
-          output:
-            part.output.type === "error-text"
-              ? { type: "error-text" as const, value: "[elided]" }
-              : { type: "json" as const, value: { elided: "[elided]" } },
-        })),
-      };
-    }
-    if (message.role === "assistant" && elideCallAssistants.has(index)) {
-      if (!Array.isArray(message.content)) return message;
-      const parts = message.content as AssistantHistoryPart[];
-      if (!parts.some((part) => part.type === "tool-call")) return message;
-      return {
-        ...message,
-        content: parts.map((part) =>
-          part.type === "tool-call"
-            ? { ...part, input: elideInput(part.input) }
-            : part,
-        ),
-      };
-    }
-    return message;
-  });
-}
-
-/** Keep a string under the cap by cutting it at the cap and marking the cut. */
-function clip(text: string): string {
-  return text.length <= MAX_TOOL_OUTPUT_CHARS
-    ? text
-    : `${text.slice(0, MAX_TOOL_OUTPUT_CHARS)} [truncated]`;
-}
-
-/** Replace a large value by a preview, so one result cannot flood the context. */
-function bound(value: unknown): unknown {
-  const text = typeof value === "string" ? value : (JSON.stringify(value) ?? "");
-  if (text.length <= MAX_TOOL_OUTPUT_CHARS) return value;
-  return {
-    elided: "[truncated]",
-    chars: text.length,
-    preview: text.slice(0, 1000),
-  };
-}
-
-/** Keep a large string field under the cap, preserving the other fields. */
-function boundInput(value: unknown): unknown {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
-  let changed = false;
-  const out: Record<string, unknown> = {};
-  for (const [key, item] of Object.entries(value)) {
-    if (typeof item === "string" && item.length > MAX_TOOL_OUTPUT_CHARS) {
-      changed = true;
-      out[key] = clip(item);
+fn print_status(profile: &str) -> Result<()> {
+    if approved()? {
+        println!("Agent hooks: approved for this installation");
     } else {
-      out[key] = item;
+        println!("Agent hooks: not approved");
+        println!("  Run `aoe hooks approve`, answer the `aoe serve` prompt, or click Allow");
+        println!("  in the TUI or web dashboard when a launch asks.");
     }
-  }
-  return changed ? out : value;
+    print_disclosure(profile);
+    Ok(())
 }
 
-/** Replace an old tool-call input, keeping any path for context. */
-function elideInput(value: unknown): unknown {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return { elided: "[elided]" };
-  }
-  const path = (value as { path?: unknown }).path;
-  return typeof path === "string"
-    ? { path, elided: "[elided]" }
-    : { elided: "[elided]" };
-}
-
-```
-
-### Core Architecture Module: `acp-worker/aoe-agent/src/index.ts`
-```
-#!/usr/bin/env node
-/**
- * aoe-agent: ACP server wrapping Vercel AI SDK 7.
- *
- * One Node process per structured-view session. Accepts ACP requests from aoe
- * (the Rust ACP client) on stdin/stdout, drives a Vercel AI SDK loop
- * against the user's chosen provider, and streams structured events
- * back as ACP `session/update` notifications.
- *
- * Tools are stubs that delegate back to aoe via ACP `fs/*` and
- * `terminal/*` requests. aoe owns the disk; aoe-agent only orchestrates
- * the model.
- *
- * Lifecycle: stdin closes -> exit 0. SIGTERM -> graceful shutdown.
- */
-
-import * as acp from "@agentclientprotocol/sdk";
-import * as path from "node:path";
-import { Readable, Writable } from "node:stream";
-import {
-  streamText,
-  tool,
-  stepCountIs,
-  type ModelMessage,
-  type FinishReason,
-  type StoppedBy,
-} from "ai";
-import { z } from "zod";
-import { appendHistory, createTranscript, loadTranscript } from "./transcript.ts";
-import { toolCallMeta } from "./aoeMeta.ts";
-import { classifyKind } from "./toolKind.ts";
-import { acpFailure } from "./acpError.ts";
-import { createAgentStream } from "./transport.ts";
-import { DEFAULT_MODEL, pickModel } from "./model.ts";
-import { shellInvocation } from "./shell.ts";
-import { budgetExhausted, cutoffNotice, maxSteps } from "./stepBudget.ts";
-import { EditError, applyEdit, type EditResult } from "./editTool.ts";
-import {
-  discoverSkills,
-  readSkill,
-  readUnderRoots,
-  skillRoots,
-  type SkillEntry,
-} from "./skills.ts";
-import {
-  elideOldToolOutput,
-  turnMessages,
-  type StoredMessage,
-  type TurnEvent,
-} from "./history.ts";
-import { serializeMutation, throwIfAborted } from "./fileQueue.ts";
-
-interface SessionState {
-  pendingPrompt: AbortController | null;
-  modelId: string;
-  /** Conversation history accumulated across turns within this session. */
-  messages: ModelMessage[];
-  /** Skills found at session start, keyed by their frontmatter name. */
-  skills: Map<string, SkillEntry>;
-  /** The skills catalog as a system prompt, or `null` when there are none. */
-  instructions: string | null;
-  /** The directories `Skill` searches, so `Read` can reach their files. */
-  skillDirs: string[];
-}
-
-// ponytail: one Node process serves exactly one ACP connection, so a
-// module-level session map is equivalent to the old per-connection instance
-// state; no need to thread state through the connect handler.
-const sessions = new Map<string, SessionState>();
-
-async function handlePrompt(
-  params: acp.PromptRequest,
-  client: acp.AgentContext,
-): Promise<acp.PromptResponse> {
-  const session = sessions.get(params.sessionId);
-  if (!session) {
-    throw new Error(`Session ${params.sessionId} not found`);
-  }
-
-  session.pendingPrompt?.abort();
-  session.pendingPrompt = new AbortController();
-  const abortSignal = session.pendingPrompt.signal;
-
-  const userText = params.prompt
-    .filter((c): c is acp.TextContent & { type: "text" } => c.type === "text")
-    .map((c) => c.text)
-    .join("\n");
-
-  const userMessage: StoredMessage = { role: "user", content: userText };
-  session.messages.push(userMessage as unknown as ModelMessage);
-
-  const tools = buildTools(params.sessionId, client, session, abortSignal);
-  const committed: StoredMessage[] = [];
-  let turnPersisted = false;
-  const persistTurn = async () => {
-    if (turnPersisted) return;
-    turnPersisted = true;
-    const artifactDir = process.env.AOE_ARTIFACT_DIR;
-    if (!artifactDir) return;
-    try {
-      const records = committed.length
-        ? [userMessage, ...committed]
-        : [{ ...userMessage, complete: true }];
-      await appendHistory(
-        artifactDir,
-        params.sessionId,
-        records as unknown as ModelMessage[],
-      );
-    } catch (err) {
-      process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
+fn approve(profile: &str) -> Result<()> {
+    // Always disclose, even on a repeat run, so the output can be used to
+    // review what the standing approval covers for another profile.
+    print_disclosure(profile);
+    if approved()? {
+        println!();
+        println!("Agent hooks already approved for this installation");
+        return Ok(());
     }
-  };
+    update_app_state(|state| {
+        state.has_acknowledged_agent_hooks = true;
+    })?;
+    println!();
+    println!("✓ Agent hooks approved for this installation");
+    Ok(())
+}
 
-  try {
-    const model = pickModel(session.modelId);
-    const stepBudget = maxSteps();
-    const result = streamText({
-      model,
-      // A system message is not a valid entry in `messages`, so the catalog
-      // goes here.
-      instructions: session.instructions ?? undefined,
-      messages: session.messages,
-      tools,
-      // Model steps allowed in one user turn, so the agent can compose
-      // many Read/Write/Bash rounds before returning. Set with
-      // AOE_AGENT_MAX_STEPS; see stepBudget.ts.
-      stopWhen: stepCountIs(stepBudget),
-      abortSignal,
-    });
+/// Built-in, custom and plugin-declared agents, once each.
+fn tool_names<'a>(
+    config: &'a crate::session::config::Config,
+    declared_tools: &'a [String],
+) -> Vec<&'a str> {
+    let mut names = crate::agents::agent_names();
+    names.extend(config.session.custom_agents.keys().map(String::as_str));
+    names.extend(declared_tools.iter().map(String::as_str));
+    names.sort_unstable();
+    names.dedup();
+    names
+}
 
-    const update = (update: Record<string, unknown>) =>
-      client.notify("session/update", { sessionId: params.sessionId, update });
+/// Whether any agent this profile can launch would get hooks written.
+fn installs_hooks(profile: &str) -> bool {
+    let profile = crate::session::config::effective_profile(profile);
+    let config = crate::session::config::profile_config::resolve_config_or_warn(&profile);
+    let declared_tools =
+        crate::plugin::agent_integration::hook_declaring_tools(&crate::plugin::registry());
+    collect_disclosures(&config, tool_names(&config, &declared_tools))
+        .0
+        .iter()
+        .any(|(_, disclosure)| !disclosure.settings_paths.is_empty())
+}
 
-    let finishReason: FinishReason | undefined;
-    let stoppedBy: StoppedBy | undefined;
-    const turnEvents: TurnEvent[] = [];
-    // The SDK names each model call's boundary, so a step's calls stay with
-    // the step that made them instead of leaking into the next one.
-    let step = 0;
-    let historyCommitted = false;
-    const commitHistory = () => {
-      if (historyCommitted) return;
-      historyCommitted = true;
-      // Keep the turn's tool calls and their results in the history, so a
-      // follow-up prompt builds on what this session read, ran and edited
-      // instead of re-exploring the repository. One message pair per tool
-      // step keeps the order the turn took them in. A cancelled or failed
-      // turn still keeps the calls and results it completed; unanswered
-      // calls are dropped.
-      for (const message of turnMessages(turnEvents)) {
-        session.messages.push(message as unknown as ModelMessage);
-        committed.push(message as unknown as StoredMessage);
-      }
-      session.messages = elideOldToolOutput(
-        session.messages as unknown as StoredMessage[],
-      ) as unknown as ModelMessage[];
-    };
+/// How long the `aoe serve` question waits before starting without an answer.
+const PROMPT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
 
-    try {
-      for await (const part of result.fullStream) {
-        if (abortSignal.aborted) break;
-        switch (part.type) {
-          case "start-step": {
-            step += 1;
-            break;
-          }
-          case "text-delta": {
-            const delta =
-              (part as { text?: string }).text ??
-              (part as { textDelta?: string }).textDelta ??
-              "";
-            if (!delta) break;
-            turnEvents.push({ kind: "text", step, text: delta });
-            await update({
-              sessionUpdate: "agent_message_chunk",
-              content: { type: "text", text: delta },
-            });
-            break;
-          }
-          case "tool-call": {
-            const name = part.toolName;
-            turnEvents.push({
-              kind: "call",
-              step,
-              call: {
-                toolCallId: part.toolCallId,
-                toolName: name,
-                input: part.input,
-                invalid:
-                  (part as { invalid?: boolean }).invalid === true
-                    ? true
-                    : undefined,
-              },
-            });
-            await update({
-              sessionUpdate: "tool_call",
-              toolCallId: part.toolCallId,
-              title: name,
-              kind: classifyKind(name),
-              status: "pending",
-              rawInput: part.input as Record<string, unknown>,
-              _meta: toolCallMeta(part.toolCallId, name),
-            });
-            break;
-          }
-          case "tool-result":
-          case "tool-error": {
-            const failed = part.type === "tool-error";
-            turnEvents.push({
-              kind: "result",
-              step,
-              result: {
-                toolCallId: part.toolCallId,
-                toolName: part.toolName,
-                output: part.type === "tool-error" ? part.error : part.output,
-                failed,
-              },
-            });
-            await update({
-              sessionUpdate: "tool_call_update",
-              toolCallId: part.toolCallId,
-              status: failed ? "failed" : "completed",
-              rawOutput: failed
-                ? { error: String(part.error) }
-                : serialiseToolOutput(part.output),
-            });
-            break;
-          }
-          case "finish": {
-            finishReason = part.finishReason;
-            stoppedBy = part.stoppedBy;
-            break;
-          }
-          case "error": {
-            const err = (part as { error: unknown }).error;
-            throw err instanceof Error ? err : new Error(String(err));
-          }
-          default:
+/// Asks once in an interactive `aoe serve`, so a dashboard launch never stops on
+/// unapproved hooks, and returns whether the user accepted. Enter accepts; end of input
+/// or no answer within 30 seconds declines, and the web can still approve later.
+/// It asks only when stdin is a terminal this process holds the foreground of, where a
+/// read can't stop it with SIGTTIN, and the question goes to stderr, which must be a
+/// terminal too, so `> log` can't hide it. An unreadable config skips the question rather
+/// than stopping `aoe serve`. The caller records an approval after startup migrations,
+/// which may still have to move legacy app state.
+pub fn offer_approval(profile: &str) -> Result<bool> {
+    use std::io::{IsTerminal, Write};
+    if !std::io::stdin().is_terminal()
+        || !std::io::stderr().is_terminal()
+        || !crate::process::stdin_terminal_is_foreground()
+        || approved().unwrap_or(true)
+        || !installs_hooks(profile)
+    {
+        return Ok(false);
+    }
+    eprint!(
+        "Let aoe add agent hooks to your agents' settings so it can tell when a session \
+         needs you? (`aoe hooks status` lists the files) [Y/n] "
+    );
+    std::io::stderr().flush()?;
+    let answer = await_answer(
+        crate::process::stdin_readable_within,
+        crate::process::read_stdin_chunk,
+        PROMPT_TIMEOUT,
+    )?;
+    match answer {
+        Answer::EndOfInput => eprintln!(),
+        Answer::TimedOut => {
+            eprintln!();
+            eprintln!(
+                "No answer after {} seconds, so aoe starts without agent hooks for now. \
+                 Run `aoe hooks approve` to allow them.",
+                PROMPT_TIMEOUT.as_secs()
+            );
+        }
+        Answer::Accepted | Answer::Declined => {}
+    }
+    Ok(answer == Answer::Accepted)
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Answer {
+    Accepted,
+    Declined,
+    EndOfInput,
+    TimedOut,
+}
+
+/// Reads the answer one chunk at a time, each only once `readable` reports input, and all
+/// within one `timeout`. A line the terminal hands over unfinished (a character, then
+/// Ctrl-D) can't hold `aoe serve` past the timeout, and no read is left pending to take
+/// keystrokes meant for whatever runs there next.
+fn await_answer(
+    mut readable: impl FnMut(std::time::Duration) -> std::io::Result<bool>,
+    mut read_chunk: impl FnMut() -> std::io::Result<Vec<u8>>,
+    timeout: std::time::Duration,
+) -> Result<Answer> {
+    let deadline = std::time::Instant::now() + timeout;
+    let mut line = Vec::new();
+    loop {
+        let left = deadline.saturating_duration_since(std::time::Instant::now());
+        if !readable(left)? {
+            return Ok(Answer::TimedOut);
+        }
+        let chunk = read_chunk()?;
+        if chunk.is_empty() && line.is_empty() {
+            return Ok(Answer::EndOfInput);
+        }
+        line.extend_from_slice(&chunk);
+        if chunk.is_empty() || line.contains(&b'\n') {
             break;
         }
-      }
-    } finally {
-      // A later stream error must not drop the tool calls that already ran,
-      // and a failed or cancelled turn must reach the transcript before the
-      // next load, or a resume loses that turn's context.
-      commitHistory();
-      await persistTurn();
     }
-
-    if (abortSignal.aborted) {
-      return { stopReason: "cancelled" };
-    }
-
-    session.pendingPrompt = null;
-    // A budget stop after tool work means the model never answered, whether
-    // or not it streamed a preamble first. Say so instead of reporting a
-    // normal end, so the client can tell the user the turn was cut off
-    // (#6772).
-    if (budgetExhausted(finishReason, stoppedBy)) {
-      await update({
-        sessionUpdate: "agent_message_chunk",
-        content: { type: "text", text: cutoffNotice(stepBudget) },
-      }).catch(() => undefined);
-      return { stopReason: "max_turn_requests" };
-    }
-    return { stopReason: "end_turn" };
-  } catch (err) {
-    await persistTurn();
-    session.pendingPrompt = null;
-    if (abortSignal.aborted) {
-      return { stopReason: "cancelled" };
-    }
-    const message = err instanceof Error ? err.message : String(err);
-    await client
-      .notify("session/update", {
-        sessionId: params.sessionId,
-        update: {
-          sessionUpdate: "agent_message_chunk",
-          content: { type: "text", text: `\n[aoe-agent error] ${message}\n` },
+    let line = String::from_utf8_lossy(&line);
+    let line = line.lines().next().unwrap_or_default();
+    Ok(
+        if matches!(line.trim().to_ascii_lowercase().as_str(), "" | "y" | "yes") {
+            Answer::Accepted
+        } else {
+            Answer::Declined
         },
-      })
-      .catch(() => undefined);
-    throw err;
-  }
+    )
 }
 
-/**
- * Issue one ACP request, naming the method and the daemon's reason on
- * failure. Throwing keeps the tool result an 
+/// The disclosure of every tool that installs hooks or declares a trust file, and
+/// the tools that resolved to no agent. A configured tool that resolves to no agent
+/// is kept by name: the user cannot otherwise tell "no extra agent" from "an agent I
+/// could not name".
+fn collect_disclosures<'a>(
+    config: &crate::session::config::Config,
+    tool_names: Vec<&'a str>,
+) -> (Vec<(&'a str, HostHookDisclosure)>, Vec<&'a str>) {
+    let agent_hooks = config.session.agent_hooks;
+    let mut unresolved: Vec<&str> = Vec::new();
+    let disclosures = tool_names
+        .into_iter()
+        .filter_map(|tool_name| {
+            let command = config.session.launch_command_for(tool_name);
+            let describe = |agent: &crate::agents::AgentDef| {
+                let mut disclosure = host_hook_disclosure(tool_name, agent, config);
+                if !crate::agents::hook_install_required(agent, agent_hooks) {
+                    disclosure.settings_paths.clear();
+                    disclosure.extra_settings_paths.clear();
+                    disclosure.hook_commands.clear();
+                }
+                Some(disclosure)
+            };
+            let disclosure = match host_hook_declared_agent(tool_name, &command, &config.session) {
+                Some(declared) => declared.with_definition(describe).flatten(),
+                None => {
+                    let Some(agent) = host_hook_agent(tool_name, &command, &config.session) else {
+                        unresolved.push(tool_name);
+                        return None;
+                    };
+                    describe(agent)
+                }
+            }?;
+            (!disclosure.settings_paths.is_empty() || !disclosure.trust_paths.is_empty())
+                .then_some((tool_name, disclosure))
+        })
+        .collect();
+    (disclosures, unresolved)
+}
+
+/// Print the files and hook commands this profile resolves, for every tool it
+/// installs hooks for. The printed caveat is the bound on that list.
+fn print_disclosure(profile: &str) {
+    let profile = crate::session::config::effective_profile(profile);
+    let config = crate::session::config::profile_config::resolve_config_or_warn(&profile);
+    let declared_tools =
+        crate::plugin::agent_integration::hook_declaring_tools(&crate::plugin::registry());
+    let (disclosures, unresolved) =
+        collect_disclosures(&config, tool_names(&config, &declared_tools));
+
+    let reports_status = disclosures
+        .iter()
+        .any(|(_, disclosure)| disclosure.reports_status);
+    let hooks_installed = disclosures
+        .iter()
+        .any(|(_, disclosure)| !disclosure.settings_paths.is_empty());
+    if !hooks_installed {
+        println!("No agent under this profile installs hooks, so there is nothing to");
+        println!("approve.");
+    } else if reports_status {
+        println!("AoE installs agent hooks into each agent's own config. Some hooks");
+        println!("detect session status (running/waiting/idle); the identity hooks");
+        println!("record the conversation id native resume needs.");
+    } else {
+        println!("No hook that detects session status survives this profile, so AoE");
+        println!("installs only the identity hooks native resume needs.");
+    }
+    println!();
+    println!("Profile: {profile}");
+    println!();
+    println!("Files AoE 
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
+### Core Architecture Module: `src/cli/runtime_read/render.rs`
 ```
-/**
- * Provider selection for `AOE_AGENT_MODEL`.
- *
- * `openai-compatible:<vendor>/<model>` addresses an OpenAI-compatible
- * gateway: the part after the prefix is the request's `model`, unchanged.
- * Every other id keeps the mapping it had before extraction (bare
- * `claude-`/`gpt-`/`gemini-` prefixes, `anthropic:`/`openai:`/`google:`
- * tags, and Anthropic for anything unrecognised), so no existing id starts
- * routing somewhere new.
- */
+use std::borrow::Cow;
+use std::collections::HashMap;
+use std::fmt::Write as _;
+use std::path::Path;
 
-import { anthropic } from "@ai-sdk/anthropic";
-import { google } from "@ai-sdk/google";
-import { openai } from "@ai-sdk/openai";
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-
-export const DEFAULT_MODEL = "claude-opus-4-7";
-
-/** `AOE_AGENT_MODEL` prefix that selects an OpenAI-compatible gateway. */
-export const GATEWAY_PREFIX = "openai-compatible:";
-
-/** Otari is the gateway AoE ships a default for; `OTARI_BASE_URL` overrides it. */
-export const DEFAULT_GATEWAY_BASE_URL = "https://api.otari.ai/api/v1";
-
-export type ModelRoute = {
-  provider: "anthropic" | "openai" | "google" | "openai-compatible";
-  modelId: string;
+use aoe_daemon_client::runtime_read::{
+    ProfileRead, ProjectRead, ProjectScope, SessionRead, SnapshotData, WireState, WireStatus,
 };
+use serde::Serialize;
 
-type Env = Record<string, string | undefined>;
+use crate::cli::terminal_text;
 
-const PREFIXED_PROVIDERS = [
-  { bare: "claude-", tag: "anthropic:", provider: "anthropic" },
-  { bare: "gpt-", tag: "openai:", provider: "openai" },
-  { bare: "gemini-", tag: "google:", provider: "google" },
-] as const;
+use super::endpoint::{selected_profile_source, ProfileSource};
+use super::validation::{component_healthy, freshness_observed, profile_component_healthy};
+use super::{ReadFailure, ScopedCommand};
+use crate::cli::group::GroupListArgs;
+use crate::cli::list::{self, ListArgs, SessionJson, StateFilter, WorkspaceRepoJson, WorktreeJson};
+use crate::cli::project::{ProjectListArgs, ScopeFilter};
+use crate::cli::session::ShowArgs;
+use crate::cli::status::{self, VERBOSE_GROUPS};
 
-export function resolveModelRoute(modelId: string): ModelRoute {
-  if (modelId.startsWith(GATEWAY_PREFIX)) {
-    const gatewayModelId = modelId.slice(GATEWAY_PREFIX.length);
-    if (!gatewayModelId) {
-      throw new Error(
-        `AOE_AGENT_MODEL=${GATEWAY_PREFIX} needs a gateway model id, ` +
-          `for example ${GATEWAY_PREFIX}anthropic/claude-fable-5`,
-      );
-    }
-    return { provider: "openai-compatible", modelId: gatewayModelId };
-  }
-  for (const { bare, tag, provider } of PREFIXED_PROVIDERS) {
-    if (modelId.startsWith(tag)) {
-      return { provider, modelId: modelId.slice(tag.length) };
-    }
-    if (modelId.startsWith(bare)) {
-      return { provider, modelId };
-    }
-  }
-  return { provider: "anthropic", modelId };
+/// One rendered read: the text the command prints, and whether it printed the
+/// human session table, which is the only place the update notice belongs.
+#[derive(Debug)]
+pub(crate) struct Projection {
+    pub stdout: String,
+    pub session_table: bool,
+    pub stderr: Option<String>,
+    pub exit: i32,
 }
 
-/** A gateway endpoint and the key that authenticates it. */
-export type Gateway = {
-  baseUrl: string;
-  apiKey: string | undefined;
-  /** The variable a missing key is reported against. */
-  keyVar: string;
-};
-
-function trimmed(value: string | undefined): string | undefined {
-  return value?.trim() || undefined;
+impl Projection {
+    fn text(stdout: String) -> Self {
+        Self {
+            stdout,
+            session_table: false,
+            stderr: None,
+            exit: 0,
+        }
+    }
 }
 
-/**
- * The gateway this host configured, endpoint and key from the same pair. A pair
- * counts only when its key is set, which is the rule `aoe setup` detects by: an
- * `OTARI_BASE_URL` beside a complete OpenAI pair belongs to the pair, not to
- * Otari. With no key at all, the Otari endpoint stays whatever `OTARI_BASE_URL`
- * says and the missing key is reported.
- */
-export function gateway(env: Env = process.env): Gateway {
-  const otariBase = trimmed(env.OTARI_BASE_URL)?.replace(/\/+$/, "");
-  const otariKey = trimmed(env.OTARI_API_KEY);
-  if (otariKey) {
-    return {
-      baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-      apiKey: otariKey,
-      keyVar: "OTARI_API_KEY",
+pub(crate) fn evaluate(
+    command: &ScopedCommand<'_>,
+    snapshot: &SnapshotData,
+    source: &super::endpoint::ReadRequestSource,
+    local_home: Option<&Path>,
+) -> Result<Projection, ReadFailure> {
+    match command {
+        ScopedCommand::List(args) => render_list(args, snapshot, source, local_home.is_some()),
+        ScopedCommand::Status(args) => render_status(args, snapshot, source, local_home),
+        ScopedCommand::Show(args) => render_show(args, snapshot, source),
+        ScopedCommand::ListTrash => render_trash(snapshot, source).map(Projection::text),
+        ScopedCommand::GroupList(args) => {
+            render_groups(args, snapshot, source).map(Projection::text)
+        }
+        ScopedCommand::Profile => render_profiles(snapshot).map(Projection::text),
+        ScopedCommand::ProjectList(args) => {
+            render_projects(args, snapshot, source).map(Projection::text)
+        }
+    }
+}
+
+fn selected_profile<'a>(
+    snapshot: &'a SnapshotData,
+    source: &'a super::endpoint::ReadRequestSource,
+) -> Result<(&'a str, &'a ProfileRead), ReadFailure> {
+    let selected = match selected_profile_source(source) {
+        ProfileSource::Explicit(value) => value,
+        ProfileSource::Environment(value) => value.to_str().ok_or_else(|| {
+            // Match clap's invalid-environment-profile exit status.
+            ReadFailure::exit(2, "error: AGENT_OF_EMPIRES_PROFILE must be valid UTF-8\n")
+        })?,
+        ProfileSource::Default => match snapshot.default_profile.as_deref() {
+            Some(value) => value,
+            // A resolved but absent default is a user-state refusal.
+            None => match &snapshot.resolved_default_profile {
+                Some(name) => {
+                    crate::session::validate_profile_name(name).map_err(|error| {
+                        ReadFailure::exit(
+                            1,
+                            format!("Error: {}\n", terminal_text(&error.to_string())),
+                        )
+                    })?;
+                    return Err(profile_absent("default_missing", name));
+                }
+                // Nothing was resolved, because resolving would have created
+                // the profile this read has to stay out of.
+                None => return Err(ReadFailure::post("default_missing")),
+            },
+        },
     };
-  }
-  const openaiBase = trimmed(env.OPENAI_BASE_URL)?.replace(/\/+$/, "");
-  const openaiKey = trimmed(env.OPENAI_API_KEY);
-  if (openaiBase && openaiKey) {
-    return {
-      baseUrl: openaiBase,
-      apiKey: openaiKey,
-      keyVar: "OPENAI_API_KEY",
-    };
-  }
-  return {
-    baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-    apiKey: undefined,
-    keyVar: "OTARI_API_KEY",
-  };
+    crate::session::validate_profile_name(selected).map_err(|error| {
+        ReadFailure::exit(1, format!("Error: {}\n", terminal_text(&error.to_string())))
+    })?;
+    snapshot
+        .profiles
+        .iter()
+        .find(|profile| {
+            profile.name == selected || profile.aliases.iter().any(|alias| alias == selected)
+        })
+        .map(|profile| (selected, profile))
+        .ok_or_else(|| profile_absent("profile_missing", selected))
 }
 
-/** Gateway endpoint alone, for messages. */
-export function gatewayBaseUrl(env: Env = process.env): string {
-  return gateway(env).baseUrl;
+/// Preserve the local CLI's profile-creation guidance and exit status.
+fn profile_absent(code: &'static str, name: &str) -> ReadFailure {
+    let name = terminal_text(name);
+    ReadFailure::refuse(
+        code,
+        1,
+        format!(
+            "Error: Profile '{name}' does not exist. Create it with: aoe profile create {name}\n"
+        ),
+    )
 }
 
-export function pickModel(modelId: string, env: Env = process.env) {
-  const route = resolveModelRoute(modelId);
-  switch (route.provider) {
-    case "anthropic":
-      return anthropic(route.modelId);
-    case "openai":
-      return openai(route.modelId);
-    case "google":
-      return google(route.modelId);
-    case "openai-compatible": {
-      const { baseUrl, apiKey, keyVar } = gateway(env);
-      if (!apiKey) {
-        process.stderr.write(
-          `[aoe-agent] ${keyVar} is not set; requests to ${baseUrl} will be unauthenticated\n`,
-        );
-      }
-      return createOpenAICompatible({
-        name: "openai-compatible",
-        baseURL: baseUrl,
-        apiKey,
-      })(route.modelId);
+/// Preserve the local resolver's sorted ambiguity candidates.
+fn ambiguous_prefix(identifier: &str, candidates: &[&SessionRead]) -> ReadFailure {
+    let mut lines: Vec<String> = candidates
+        .iter()
+        .map(|session| format!("  {} ({})", session.id, terminal_text(&session.title)))
+        .collect();
+    lines.sort();
+    ReadFailure::refuse(
+        "session_ambiguous",
+        1,
+        format!(
+            "Error: Ambiguous session identifier {identifier:?} matches {} sessions:\n{}\n\
+             Use a longer prefix or the full ID.\n",
+            candidates.len(),
+            lines.join("\n")
+        ),
+    )
+}
+
+fn render_list(
+    args: &ListArgs,
+    snapshot: &SnapshotData,
+    source: &super::endpoint::ReadRequestSource,
+    local_peer: bool,
+) -> Result<Projection, ReadFailure> {
+    let state = args.state;
+    if args.all {
+        if !component_healthy(&snapshot.health.global_enumeration) {
+            return Err(unreadable("The profile registry"));
+        }
+        // Local empty-inventory output precedes JSON formatting.
+        if !snapshot.profiles.iter().any(|profile| profile.listed) {
+            return Ok(Projection::text("No profiles found.\n".into()));
+        }
+        let mut stderr = String::new();
+        if args.json {
+            let systemd_active = local_peer && list::systemd_scopes_active();
+            let mut rows = Vec::new();
+            for profile in snapshot.profiles.iter().filter(|profile| profile.listed) {
+                if !profile_sessions_healthy(profile) {
+                    let _ = writeln!(
+                        stderr,
+                        "warning: profile '{}': unavailable for this listing",
+                        terminal_text(&profile.name)
+                    );
+                    continue;
+                }
+                for session in sessions_for_profile(snapshot, &profile.name)
+                    .filter(|session| matches_state(session.state, state))
+                {
+                    rows.push(session_json(session, &profile.name, systemd_active)?);
+                }
+            }
+            let incomplete = !stderr.is_empty();
+            if incomplete {
+                stderr.push_str("Error: the listing is incomplete\n");
+            }
+            return Ok(Projection {
+                stdout: json_lines(&rows)?,
+                session_table: false,
+                stderr: incomplete.then_some(stderr),
+                exit: i32::from(incomplete),
+            });
+        }
+        let show_state = state == StateFilter::All;
+        let mut output = String::new();
+        let mut total = 0usize;
+        for profile in snapshot.profiles.iter().filter(|profile| profile.listed) {
+            if !profile_sessions_healthy(profile) {
+                let _ = writeln!(
+                    stderr,
+                    "warning: profile '{}': unavailable for this listing",
+                    terminal_text(&profile.name)
+                );
+                continue;
+            }
+            let sessions: Vec<&SessionRead> = sessions_for_profile(snapshot, &profile.name)
+                .filter(|session| matches_state(session.state, state))
+                .collect();
+            // Empty profiles have no banner.
+            if sessions.is_empty() {
+                continue;
+            }
+            output.push_str(&format!(
+                "\n═══ Profile: {} ═══\n\n",
+                terminal_text(&profile.name)
+            ));
+            output.push_str(&list::table_header(show_state));
+            for (session, depth) in tree_order(&sessions) {
+                output.push_str(&list::table_row(
+                    &list::table_title(&terminal_text(&session.title), depth),
+                    &terminal_text(&session.group_path),
+                    &terminal_text(&session.project_path),
+                    show_state.then(|| session.state.as_str()),
+                    &session.id,
+                ));
+            }
+            output.push_str(&format!("({} sessions)\n", sessions.len()));
+            total += sessions.len();
+        }
+        output.push_str(&format!(
+            "\n═══════════════════════════════════════\nTotal: {total} sessions across {} profiles\n",
+            snapshot.profiles.iter().filter(|profile| profile.listed).count()
+        ));
+        return Ok(Projection {
+            stdout: output,
+            session_table: false,
+            stderr: (!stderr.is_empty()).then_some(stderr),
+            exit: 0,
+        });
     }
-  }
-}
+
+    let (profile_name, profile) = selected_profile(snapshot, source)?;
+    let sessions: Vec<&SessionRead> = sessions_for_profile(snapshot, &profile.name)
+        .filter(|session| matches_state(session.state, state))
+        .collect();
+    require_selected_profile_health(snapshot, profile, profile_name)?;
+
+    if args.json {
+        let systemd_active = local_peer && list::systemd_scopes_active();
+        let rows: Vec<SessionJson> = sessions
+            .iter()
+            .map(|session| session_json(session, profile_name, systemd_active))
+            .collect::<Result<_, _>>()?;
+        return json_lines(&rows).map(Projection::text);
+    }
+    if sessions.is_empty() {
+        let profile_name = terminal_text(profile_name);
+        return Ok(Projection::text(format!(
+            "No sessions found in profile '{profile_name}'.\n"
+        )));
+    }
+    let show_state = state == StateFilter::All;
+    let mut output = format!("Profile: {}\n\n", terminal_text(profile_name));
+    output.push_str(&list::table_header(show_state));
+    for (sessi
+```
+
+### Core Architecture Module: `src/core.rs`
+```
+//! Everything the `server`, `tui` and `cli` modules of the root crate build on.
+//!
+//! The manifest is `aoe-core/Cargo.toml`; nothing here may use the root crate.
+
+#![deny(rustdoc::private_intra_doc_links)]
+#![deny(rustdoc::broken_intra_doc_links)]
+
+pub mod acp;
+pub mod agents;
+pub mod build_info;
+pub mod containers;
+pub mod daemon;
+pub mod events;
+pub mod file_watch;
+pub mod git;
+pub mod github;
+pub mod hooks;
+pub mod json_probe;
+pub mod logging;
+pub mod mcp_oauth;
+pub mod migrations;
+pub mod plugin;
+pub mod process;
+pub mod runtime_work;
+pub mod session;
+pub mod sound;
+pub mod status_hooks;
+pub mod task_util;
+pub mod telemetry;
+pub mod terminal;
+/// Machine-state dump a test prints when it panics.
+#[cfg(any(test, debug_assertions))]
+pub mod test_diag;
+/// Shared exclusion for the participating server/session environment guards.
+#[cfg(any(test, debug_assertions))]
+pub mod test_env_lock;
+#[doc(hidden)]
+pub mod test_mode;
+#[doc(hidden)]
+pub mod test_require;
+pub mod theme;
+pub use aoe_daemon_client::time;
+pub mod tips;
+pub mod tmux;
+pub mod update;
+pub mod util;
+pub mod yaml;
 
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/shell.ts`
+### Core Architecture Module: `src/daemon/lifecycle.rs`
 ```
-/**
- * ACP `terminal/create` takes a program plus argv and runs it without a shell,
- * so a model-written script such as `pwd && ls -la` needs an explicit shell.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module scope.
- */
+use std::fs::File;
+use std::os::fd::AsFd;
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+use std::time::{Duration, Instant};
 
-const SHELL = "/bin/sh";
+use anyhow::{Context, Result};
+use fs2::FileExt;
 
-/** The `terminal/create` payload: a program and the argv it runs with. */
-export interface ShellInvocation {
-  command: string;
-  args: string[];
+pub struct Transaction(File);
+
+#[derive(Debug, thiserror::Error)]
+#[error("Daemon lifecycle is busy; retry after the current transition finishes")]
+pub struct TransactionBusy;
+
+pub struct Lifetime {
+    _file: File,
 }
 
-/**
- * With no `args`, `command` is a shell line: it runs verbatim under `sh -c`,
- * so the shell syntax the model wrote survives.
- *
- * With `args`, even an empty array, `command` is the program: program and argv
- * go to ACP unchanged, so a path with spaces or quotes stays one executable and
- * no shell can reinterpret it as a builtin or alias.
- */
-export function shellInvocation(
-  command: string,
-  args?: readonly string[],
-): ShellInvocation {
-  if (args === undefined) {
-    return { command: SHELL, args: ["-c", command] };
-  }
-  return { command, args: [...args] };
+fn lock_path(name: &str) -> Result<std::path::PathBuf> {
+    let socket = super::host_transport::local_socket_path()?;
+    let parent = socket.parent().context("Daemon socket has no directory")?;
+    super::host_transport::prepare_runtime_directory(parent)?;
+    Ok(parent.join(name))
 }
 
-```
-
-### Core Architecture Module: `acp-worker/aoe-agent/src/skills.ts`
-```
-/**
- * Agent Skills discovery for the bundled adapter.
- *
- * `Read` reaches the session worktree only, because AoE scopes its ACP `fs/*`
- * requests there, and skills live under `~/.agents/skills`. So the adapter
- * reads them itself from disk and hands the model a catalog plus a `Skill`
- * tool. Kept free of ACP so the logic is testable on its own.
- */
-
-import * as fs from "node:fs";
-import * as os from "node:os";
-import * as path from "node:path";
-
-/** Reject a `SKILL.md` larger than this before parsing, as AoE does. */
-export const MAX_SKILL_MD_BYTES = 1024 * 1024;
-
-/** The `Skill` tool returns at most this much of a skill's body. */
-export const MAX_INSTRUCTIONS_BYTES = 64 * 1024;
-
-/** One discoverable skill: its frontmatter identity and its `SKILL.md`. */
-export interface SkillEntry {
-  name: string;
-  description: string;
-  /** Absolute path of the `SKILL.md` file. */
-  path: string;
-  /** The root this skill was discovered under, for containment checks. */
-  root: string;
-}
-
-/** The roots to scan: `$AOE_AGENT_SKILLS_DIR` split on `:`, else `~/.agents/skills`. */
-export function skillRoots(env: NodeJS.ProcessEnv): string[] {
-  const configured = env.AOE_AGENT_SKILLS_DIR;
-  if (configured !== undefined) {
-    const roots = configured
-      .split(":")
-      .map((root) => root.trim())
-      .filter((root) => root.length > 0);
-    if (roots.length > 0) return roots;
-  }
-  return [path.join(os.homedir(), ".agents", "skills")];
-}
-
-/**
- * Find the skills in `roots`: each child directory's `SKILL.md`, listed under
- * its frontmatter `name` rather than its directory name. A missing root, an
- * unreadable or oversized file, or a file without a usable frontmatter `name`
- * is skipped, never thrown.
- */
-export function discoverSkills(roots: string[]): SkillEntry[] {
-  const found: SkillEntry[] = [];
-  for (const root of roots) {
-    let children: fs.Dirent[];
-    try {
-      children = fs.readdirSync(root, { withFileTypes: true });
-    } catch {
-      continue;
-    }
-    for (const child of children) {
-      if (child.name.startsWith(".") || !child.isDirectory()) continue;
-      const file = path.join(root, child.name, "SKILL.md");
-      const content = readContained(file, root);
-      if (content === null) continue;
-      const parsed = parseFrontmatter(content);
-      if (!parsed || parsed.name.length === 0) continue;
-      found.push({
-        name: parsed.name,
-        description: parsed.description,
-        path: file,
-        root: path.resolve(root),
-      });
-    }
-  }
-  return found;
-}
-
-/**
- * The skill's instructions: the document body, without the frontmatter block.
- * The raw file is returned when the frontmatter cannot be split, a long body is
- * cut at `MAX_INSTRUCTIONS_BYTES` with a trailing note, and `null` means the
- * file could not be read.
- */
-export function readSkill(entry: SkillEntry): string | null {
-  const content = readContained(entry.path, entry.root);
-  if (content === null) return null;
-  const body = splitFrontmatter(content)?.body ?? content;
-  if (Buffer.byteLength(body, "utf8") <= MAX_INSTRUCTIONS_BYTES) return body;
-  const bytes = Buffer.from(body, "utf8");
-  // Back up over a continuation byte so no character is cut in half.
-  let end = MAX_INSTRUCTIONS_BYTES;
-  while (end > 0 && (bytes[end] & 0xc0) === 0x80) end -= 1;
-  const kept = bytes.subarray(0, end).toString("utf8");
-  return `${kept}\n\n[instructions truncated at ${MAX_INSTRUCTIONS_BYTES} bytes]`;
-}
-
-/**
- * Read a file that lives under one of `roots`, or `null` when it is outside
- * them or unreadable. The ACP `fs/*` requests are scoped to the session
- * worktree, so a skill's own `references/` files are reachable only this way.
- */
-export function readUnderRoots(roots: string[], file: string): string | null {
-  const target = path.resolve(file);
-  let realTarget: string;
-  try {
-    realTarget = fs.realpathSync(target);
-  } catch {
-    return null;
-  }
-  for (const root of roots) {
-    let realRoot: string;
-    try {
-      realRoot = fs.realpathSync(path.resolve(root));
-    } catch {
-      continue;
-    }
-    const relative = path.relative(realRoot, realTarget);
-    if (
-      relative.length > 0 &&
-      !relative.startsWith("..") &&
-      !path.isAbsolute(relative)
-    ) {
-      return readCapped(realTarget);
-    }
-  }
-  return null;
-}
-
-/** Read `file` only when its resolved target is inside `root`. */
-function readContained(file: string, root: string): string | null {
-  return readUnderRoots([root], file);
-}
-
-interface Frontmatter {
-  name: string;
-  description: string;
-}
-
-/**
- * Split `SKILL.md` into its frontmatter and its body. The opening `---` must be
- * on line 1 and a closing `---` line must follow; a byte order mark and CRLF
- * endings are tolerated.
- */
-function splitFrontmatter(
-  content: string,
-): { frontmatter: string; body: string } | null {
-  const text = content.startsWith("\uFEFF") ? content.slice(1) : content;
-  // CRLF files otherwise leave a `\r` on every value.
-  const lines = text.replaceAll("\r\n", "\n").split("\n");
-  if (lines.length === 0 || lines[0].trimEnd() !== "---") return null;
-  for (let i = 1; i < lines.length; i += 1) {
-    if (lines[i].trimEnd() !== "---") continue;
-    return {
-      frontmatter: lines.slice(1, i).join("\n"),
-      body: lines.slice(i + 1).join("\n"),
-    };
-  }
-  return null;
-}
-
-/**
- * Read the top-level `name` and `description` scalars without a YAML parser.
- * Quoted values lose their quotes, a plain value joins its continuation lines
- * with spaces, block scalars keep their lines, and unknown keys are ignored.
- */
-function parseFrontmatter(content: string): Frontmatter | null {
-  const split = splitFrontmatter(content);
-  if (!split) return null;
-  const lines = split.frontmatter.split("\n");
-  const values = new Map<string, string>();
-  for (let i = 0; i < lines.length; i += 1) {
-    const match = /^([A-Za-z0-9_-]+)[ \t]*:(.*)$/.exec(lines[i]);
-    if (!match) continue;
-    const key = match[1];
-    // Only the two scalars the catalog needs; a nested block is not a value.
-    if (key !== "name" && key !== "description") continue;
-    const raw: string[] = [match[2]];
-    const blockScalar = /^[>|]/.test(match[2].trim());
-    while (i + 1 < lines.length) {
-      const next = lines[i + 1];
-      const indented = /^[ \t]+\S/.test(next);
-      if (indented || (blockScalar && next.trim().length === 0)) {
-        raw.push(lines[(i += 1)]);
-        continue;
-      }
-      break;
-    }
-    const value = parseScalar(raw);
-    if (value !== null && !values.has(key)) values.set(key, value);
-  }
-  const name = values.get("name") ?? "";
-  return { name, description: values.get("description") ?? "" };
-}
-
-/**
- * One scalar from a `key:` remainder plus its indented continuation lines.
- * Returns `null` when the value is absent.
- */
-function parseScalar(raw: string[]): string | null {
-  const first = raw[0].trim();
-  if (first.startsWith('"') || first.startsWith("'")) {
-    const quote = first[0];
-    const joined = [first.slice(1), ...raw.slice(1).map((line) => line.trim())].join(
-      " ",
+fn open_lock(name: &str) -> Result<File> {
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .mode(0o600)
+        .custom_flags(nix::libc::O_NOFOLLOW)
+        .open(lock_path(name)?)?;
+    let meta = file.metadata()?;
+    anyhow::ensure!(
+        meta.is_file()
+            && meta.uid() == nix::unistd::geteuid().as_raw()
+            && meta.mode() & 0o777 == 0o600
+            && meta.nlink() == 1,
+        "Unsafe daemon lock file"
     );
-    const inner = unquote(joined, quote);
-    return quote === '"' ? unescapeDouble(inner) : inner.replaceAll("''", "'");
-  }
-  // A block scalar (`>` folded, `|` literal, optionally chomped) keeps every
-  // line: a description written over several lines is one value.
-  if (first.startsWith(">") || first.startsWith("|")) {
-    const folded = first.startsWith(">");
-    const lines = raw.slice(1).map((line) => line.trim());
-    let start = 0;
-    let end = lines.length;
-    while (start < end && lines[start].length === 0) start += 1;
-    while (end > start && lines[end - 1].length === 0) end -= 1;
-    const trimmed = lines.slice(start, end);
-    const text = folded
-      ? trimmed
-          .reduce<string[]>((kept, line) => {
-            if (line.length > 0) kept.push(line);
-            else if (kept.length > 0) kept[kept.length - 1] += "\n";
-            return kept;
-          }, [])
-          .join(" ")
-      : trimmed.join("\n");
-    return text.trim().length === 0 ? null : text.trim();
-  }
-  // A plain value joins its continuation lines with spaces.
-  const parts: string[] = [];
-  for (const line of raw) {
-    const text = line.trim();
-    if (text.length === 0 || text.startsWith("#")) continue;
-    const value = stripComment(text);
-    if (value.length > 0) parts.push(value);
-  }
-  return parts.length === 0 ? null : parts.join(" ");
+    Ok(file)
 }
 
-/** Drop a trailing ` # comment` from a plain YAML value; a quoted one keeps it. */
-function stripComment(value: string): string {
-  const index = value.search(/[ \t]#/);
-  return index === -1 ? value : value.slice(0, index).trimEnd();
-}
-
-/** The text before the closing quote, honoring backslash escapes when `"`. */
-function unquote(value: string, quote: string): string {
-  for (let i = 0; i < value.length; i += 1) {
-    if (quote === '"' && value[i] === "\\") {
-      i += 1;
-      continue;
+impl Transaction {
+    /// Daemon mutations must not wait here: the transition may be waiting for
+    /// that same daemon to exit.
+    pub fn try_acquire() -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        match file.try_lock_exclusive() {
+            Ok(()) => Ok(Self(file)),
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                Err(TransactionBusy.into())
+            }
+            Err(error) => Err(error.into()),
+        }
     }
-    if (value[i] === quote) {
-      // A doubled single quote is an escaped quote, not the closing one.
-      if (quote === "'" && value[i + 1] === "'") {
-        i += 1;
-        continue;
-      }
-      return value.slice(0, i);
+
+    /// Bound synchronous TUI actions so lifecycle transitions cannot freeze the UI.
+    pub(crate) fn acquire_blocking_for(wait: Duration) -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        let deadline = Instant::now() + wait;
+        loop {
+            match file.try_lock_exclusive() {
+                Ok(()) => return Ok(Self(file)),
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    anyhow::ensure!(
+                        Instant::now() < deadline,
+                        "the aoe serve daemon is starting, restarting or stopping and holds the \
+                         daemon lifecycle lock; retry this command in a moment"
+                    );
+                    std::thread::sleep(Duration::from_millis(25));
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
     }
-  }
-  return value.trimEnd();
+
+    pub async fn acquire() -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        let deadline = Instant::now() + Duration::from_secs(60);
+        loop {
+            match file.try_lock_exclusive() {
+                Ok(()) => return Ok(Self(file)),
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    anyhow::ensure!(
+                        Instant::now() < deadline,
+                        "Daemon lifecycle transaction timed out"
+                    );
+                    tokio::time::sleep(Duration::from_millis(25)).await;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
+    }
+
+    pub fn receive() -> Result<Self> {
+        let file = File::from(std::io::stdin().as_fd().try_clone_to_owned()?);
+        let expected = open_lock("transaction.lock")?.metadata()?;
+        let received = file.metadata()?;
+        anyhow::ensure!(
+            received.dev() == expected.dev() && received.ino() == expected.ino(),
+            "Missing daemon transaction handoff"
+        );
+        file.try_lock_exclusive()
+            .context("Invalid daemon transaction handoff")?;
+        crate::process::detach_daemon_stdin()?;
+        Ok(Self(file))
+    }
+
+    pub fn handoff(&self) -> Result<std::process::Stdio> {
+        Ok(self.0.try_clone()?.into())
+    }
+
+    pub fn lifetime(&self) -> Result<Lifetime> {
+        self.try_lifetime()?
+            .context("A daemon already owns this namespace")
+    }
+
+    pub fn try_lifetime(&self) -> Result<Option<Lifetime>> {
+        let file = open_lock("lifetime.lock")?;
+        match file.try_lock_exclusive() {
+            Ok(()) => Ok(Some(Lifetime { _file: file })),
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => Ok(None),
+            Err(error) => Err(error.into()),
+        }
+    }
 }
 
-/** Decode `\\n`, `\\t`, `\\"` and `\\\\` in one pass, so `\\\\n` stays a
- * backslash and an `n`. */
-function unescapeDouble(value: string): string {
-  return value.replace(/\\([\\"nt])/g, (_match, char: string) => {
-    if (char === "n") return "\n";
-    if (char === "t") return "\t";
-    return char;
-  });
-}
-
-/**
- * Read a regular UTF-8 file, or `null` when it is missing, not a plain file
- * (a symlink to a device or pipe must not be read) or over the byte cap. The
- * read is bounded, so a file that grows cannot exceed the cap.
- */
-function readCapped(file: string): string | null {
-  let fd: number;
-  try {
-    // Non-blocking, so opening a FIFO cannot stall discovery.
-    fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK);
-  } catch {
-    return null;
-  }
-  try
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/stepBudget.ts`
+### Core Architecture Module: `src/hooks/codex.rs`
 ```
-/**
- * Per-turn step budget for the `streamText` tool loop.
- *
- * `AOE_AGENT_MAX_STEPS` sets how many model steps one user turn may take
- * before the loop stops. The default is 64: at the old hardcoded 16, a turn
- * that needed more than about 31 tool calls ended right after a tool result,
- * with no assistant reply (#6772).
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! Codex hooks: `hooks.json` installs gated on `config.toml`, and the legacy
+//! `config.toml` hook tables that migrations still rewrite.
 
-import type { FinishReason, StoppedBy } from "ai";
+use std::path::{Path, PathBuf};
 
-/** Step budget used when `AOE_AGENT_MAX_STEPS` is unset or invalid. */
-export const DEFAULT_MAX_STEPS = 64;
+use anyhow::{Context, Result};
+use toml_edit::{DocumentMut, Item, TableLike};
 
-/** The environment variable that sets the per-turn step budget. */
-export const MAX_STEPS_ENV = "AOE_AGENT_MAX_STEPS";
+use crate::agents::ResolvedHookEvent;
 
-type Env = Record<string, string | undefined>;
+use super::command::{hook_command, is_aoe_hook_command};
+use super::config_io::{
+    log_installed, log_removed, log_unchanged, with_config_lock_policy, SymlinkPolicy,
+};
+use super::json_settings::install_hooks_without_owner_check;
+use super::HookInstallTarget;
 
-/**
- * The step budget from `AOE_AGENT_MAX_STEPS`: a positive integer, or the
- * default when the variable is unset or blank. An invalid value also gets
- * the default, reported through `onInvalid` so a typo does not silently
- * shrink or grow the budget.
- */
-export function maxSteps(
-  env: Env = process.env,
-  onInvalid: (value: string) => void = (value) =>
-    process.stderr.write(
-      `[aoe-agent] ${MAX_STEPS_ENV}=${JSON.stringify(value)} is not a positive integer; using ${DEFAULT_MAX_STEPS}\n`,
-    ),
-): number {
-  const raw = env[MAX_STEPS_ENV]?.trim();
-  if (!raw) return DEFAULT_MAX_STEPS;
-  const parsed = /^\d+$/.test(raw) ? Number(raw) : NaN;
-  if (!Number.isSafeInteger(parsed) || parsed < 1) {
-    onInvalid(raw);
-    return DEFAULT_MAX_STEPS;
-  }
-  return parsed;
+pub(super) const CODEX_HOOK_EVENT_NAMES: &[&str] = &[
+    "SessionStart",
+    "UserPromptSubmit",
+    "PreToolUse",
+    "PermissionRequest",
+    "PostToolUse",
+    "Stop",
+    "PreCompact",
+    "PostCompact",
+];
+
+/// The `config.toml` beside `hooks_path` that turns Codex's own hooks off, or
+/// `None` when the feature is on or the file is absent. Read exactly the way
+/// [`install_codex_json_hooks`] reads it, so the disclosure and the
+/// installer cannot disagree about the same file. Silent, unlike the install
+/// path: a query and a skip want different log lines.
+pub(crate) fn codex_hooks_disabled_at(hooks_path: &Path) -> Option<PathBuf> {
+    let config_path = hooks_path.with_file_name("config.toml");
+    let config = read_codex_config(&config_path, SymlinkPolicy::Follow).ok()?;
+    codex_hooks_feature_is_disabled(&config, &config_path).then_some(config_path)
 }
 
-/**
- * Notice appended to a turn the step budget cut off. It reads as a closing
- * remark, so it fits a turn that streamed no text and one that streamed a
- * preamble before its last tool call.
- */
-export function cutoffNotice(stepBudget: number): string {
-  return `\n[aoe-agent] stopped after ${stepBudget} steps; the turn was cut off before a final reply. Set ${MAX_STEPS_ENV} to a larger value to allow more steps.\n`;
+/// Install Codex JSON hooks unless the adjacent `config.toml` disables them,
+/// reporting whether AoE hooks are present afterwards.
+///
+/// Empty events remove AoE hooks regardless. A disabled `hooks` feature removes
+/// them too rather than leaving the last install behind: Codex will not run
+/// them, so anything AoE wrote is dead weight in the user's file. Both cases
+/// report `false`, which is what tells the caller no identity publisher is
+/// live. Sandbox config must be absent or safely readable without following
+/// links; an unreadable config aborts.
+pub(crate) fn install_codex_json_hooks(
+    hooks_path: &Path,
+    events: impl AsRef<[ResolvedHookEvent]>,
+    target: HookInstallTarget,
+) -> Result<bool> {
+    let events = events.as_ref();
+    if events.is_empty() {
+        super::install_hooks(hooks_path, events, target)?;
+        return Ok(false);
+    }
+
+    let config_path = hooks_path.with_file_name("config.toml");
+    let config = match target {
+        HookInstallTarget::Host => read_codex_config(&config_path, SymlinkPolicy::Follow)?,
+        HookInstallTarget::Sandbox => match std::fs::symlink_metadata(&config_path) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => DocumentMut::new(),
+            Err(error) => return Err(error).context("Inspecting sandbox Codex config"),
+            Ok(_) => {
+                // `Never` maps unsafe entries to absence; that must not read as opted in.
+                let content = SymlinkPolicy::Never.read(&config_path)?.with_context(|| {
+                    format!(
+                        "Cannot safely read sandbox Codex config {}",
+                        config_path.display()
+                    )
+                })?;
+                content
+                    .parse::<DocumentMut>()
+                    .with_context(|| format!("Failed to parse {}", config_path.display()))?
+            }
+        },
+    };
+    if codex_hooks_feature_is_disabled(&config, &config_path) {
+        super::install_hooks(hooks_path, &[], target)?;
+        return Ok(false);
+    }
+    // Codex stops running an approved hook whose text changes.
+    install_hooks_without_owner_check(hooks_path, events, target)?;
+    Ok(true)
 }
 
-/**
- * Whether a turn ended because the step budget ran out mid-work: the last
- * model call asked for more tool calls (`tool-calls`), and a `stopWhen`
- * condition, not the model, ended the loop. A turn that reaches the same
- * count and finishes on its own is not cut off.
- */
-export function budgetExhausted(
-  finishReason: FinishReason | undefined,
-  stoppedBy: StoppedBy | undefined,
-): boolean {
-  return finishReason === "tool-calls" && stoppedBy === "stop-condition";
+/// Read `[hooks.state]` (Codex's hook trust records) under the config lock.
+pub(crate) fn snapshot_codex_hooks_state(config_path: &Path) -> Result<Option<Item>> {
+    if !config_path.exists() {
+        return Ok(None);
+    }
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        Ok(config
+            .get("hooks")
+            .and_then(Item::as_table_like)
+            .and_then(|hooks| hooks.get("state"))
+            .cloned())
+    })
 }
 
+/// Overwrite `[hooks.state]` with a snapshot taken by [`snapshot_codex_hooks_state`].
+pub(crate) fn restore_codex_hooks_state(config_path: &Path, state: Item) -> Result<()> {
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        ensure_codex_hooks_table(&mut config)?.insert("state", state);
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)
+    })
+}
+
+/// Rewrite AoE's `config.toml` hook tables, seeding `[hooks.state]` from
+/// `preserved_state` only when the file has none. Unchanged content is not rewritten.
+pub(crate) fn install_codex_hooks_with_preserved_state(
+    config_path: &Path,
+    events: impl AsRef<[ResolvedHookEvent]>,
+    preserved_state: Option<Item>,
+    target: HookInstallTarget,
+) -> Result<()> {
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        if codex_hooks_feature_is_disabled(&config, config_path) {
+            return Ok(());
+        }
+        let before = config.to_string();
+
+        if let Some(state) = preserved_state {
+            let hooks = ensure_codex_hooks_table(&mut config)?;
+            if !hooks.contains_key("state") {
+                hooks.insert("state", state);
+            }
+        }
+        remove_codex_aoe_hooks(&mut config)?;
+        let hooks = ensure_codex_hooks_table(&mut config)?;
+        for event in events.as_ref() {
+            if let Some(status) = event.status {
+                ensure_codex_event_array(hooks, &event.name)?.push(codex_matcher_group(
+                    event,
+                    &hook_command(status.as_str(), target),
+                ));
+            }
+        }
+
+        if config.to_string() == before {
+            log_unchanged(config_path);
+            return Ok(());
+        }
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)?;
+        log_installed(config_path);
+        Ok(())
+    })
+}
+
+/// Remove AoE agent hooks from Codex's `config.toml`.
+pub fn uninstall_codex_hooks(config_path: &Path) -> Result<bool> {
+    if !config_path.exists() {
+        return Ok(false);
+    }
+    let modified = with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        if !remove_codex_aoe_hooks(&mut config)? {
+            return Ok(false);
+        }
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)?;
+        Ok(true)
+    })?;
+    if modified {
+        log_removed(config_path);
+    }
+    Ok(modified)
+}
+
+pub(super) fn with_codex_config_lock<T>(
+    config_path: &Path,
+    policy: SymlinkPolicy,
+    f: impl FnOnce() -> Result<T>,
+) -> Result<T> {
+    with_config_lock_policy(&policy.lock_path(config_path)?, "toml.lock", policy, f)
+}
+
+pub(super) fn write_codex_config(
+    config_path: &Path,
+    config: &DocumentMut,
+    policy: SymlinkPolicy,
+) -> Result<()> {
+    policy.write(config_path, config.to_string().as_bytes())
+}
+
+pub(super) fn read_codex_config(config_path: &Path, policy: SymlinkPolicy) -> Result<DocumentMut> {
+    match policy.read(config_path)? {
+        Some(content) => content
+            .parse::<DocumentMut>()
+            .with_context(|| format!("Failed to parse {}", config_path.display())),
+        None => Ok(DocumentMut::new()),
+    }
+}
+
+fn ensure_codex_hooks_table(config: &mut DocumentMut) -> Result<&mut toml_edit::Table> {
+    let not_table = || anyhow::anyhow!("Codex hooks key is not a TOML table");
+    let hooks = config
+        .as_table_mut()
+        .entry("hooks")
+        .or_insert_with(|| Item::Table(toml_edit::Table::new()));
+    if !hooks.is_table() {
+        match std::mem::take(hooks).into_table() {
+            Ok(table) => *hooks = Item::Table(table),
+            Err(old) => {
+                *hooks = old;
+                return Err(not_table());
+            }
+        }
+    }
+    hooks.as_table_mut().ok_or_else(not_table)
+}
+
+fn ensure_codex_event_array<'a>(
+    hooks: &'a mut toml_edit::Table,
+    event_name: &str,
+) -> Result<&'a mut toml_edit::ArrayOfTables> {
+    let not_array =
+        || anyhow::anyhow!("Codex hooks.{event_name} is not an array of matcher groups");
+    let item = hooks
+        .entry(event_name)
+        .or_insert_with(|| Item::ArrayOfTables(toml_edit::ArrayOfTables::new()));
+    if !item.is_array_of_tables() {
+        if item.as_array().is_some_and(|arr| arr.is_empty()) {
+            *item = Item::ArrayOfTables(toml_edit::ArrayOfTables::new());
+        } else {
+            match std::mem::take(item).into_array_of_tables() {
+                Ok(array) => *item = Item::ArrayOfTables(array),
+                Err(old) => {
+                    *item = old;
+                    return Err(not_array());
+                }
+            }
+        }
+    }
+    item.as_array_of_tables_mut().ok_or_else(not_array)
+}
+
+fn codex_matcher_group(event: &ResolvedHookEvent, command: &str) -> toml_edit::Table {
+    let mut group = toml_edit::Table::new();
+    if let Some(matcher) = &event.matcher {
+        group.insert("matcher", toml_edit::value(matcher.as_str()));
+    }
+    let mut handler = toml_edit::Table::new();
+    handler.insert("type", toml_edit::value("command"));
+    handler.insert("command", toml_edit::value(command));
+    let mut handlers = toml_edit::ArrayOfTables::new();
+    handlers.push(handler);
+    group.insert("hooks", Item::ArrayOfTables(handlers));
+    group
+}
+
+/// For each handler in a matcher group's `hooks` (table or inline form),
+/// whether its command is AoE's.
+pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
+    let Some(hooks) = group.get("hooks") else {
+        return Vec::new();
+    };
+    if let Some(handlers) = 
 ```
 
 
@@ -1361,13 +2255,14 @@ export function budgetExhausted(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7516** (2026-12-20): **Voice mode sends words the user had not finished after a suspend**
-  *Symptoms*: ### What happened?  In `VoiceMode.tsx`, `heard` keeps provisional words after a suspend. If recognition then ends without a new result, `onend` promotes them to final and auto-send, on by default, submits them. Expected: only words the engine finalized are sent.  Also: a queued command removed before its POST returns is lost, so the panel waits forever.  Add a test for each. Follow-up to #6874.  ### aoe version and OS  main, any. Found by source inspection.  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6874 - feat(web): add a hands-free voice mode to structured sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details> 
+- **Issue #7804** (2026-12-22): **ci: Supply Chain fails on RUSTSEC-2026-0706 (git2 0.21.0), blocking the merge queue**
+  *Symptoms*: The merge queue ejects every PR with "failed checks". The `Supply Chain` job (cargo-deny) fails on `git2 0.21.0` with the new advisory RUSTSEC-2026-0706 ("Potential undefined behavior when calling DiffBinaryFile::data()", severity `unsound`, https://rustsec.org/advisories/RUSTSEC-2026-0706).  Seen on merge_group runs for #7794 (run 51034274438), #7791 (51034698666) and #7792 (51035054588), and on #7779 at head 7aabc96. This is not a flake: it fails on every PR until `deny.toml` handles the advisory or `git2` moves to a fixed version.  Next step: check whether a fixed `git2` exists and whether `DiffBinaryFile::data()` is called anywhere in this repo. If it is not called, add a reasoned ignore for RUSTSEC-2026-0706 in `deny.toml`; otherwise bump `git2`.  Also in the log: `pin-project-lite 0.2.17` is flagged as yanked (a warning only), and the action prints `override toolchain '1.100.1-x86_64-unknown-linux-musl' is not installed` before it continues.  Filed by the review desk orchestrator (Claude) for Seluj78. 
 
-- **Issue #7503** (2026-12-20): **aoe worktree cleanup --force removes the checkouts of live multi-repo sessions**
-  *Symptoms*: ### What happened?  In a repository that a multi-repo session uses, `aoe worktree cleanup` lists that session's checkout under "Orphaned Worktrees (worktree exists but no session)". With `--force`, answering `y` removes it, uncommitted changes included. The session stays and has lost that repository. Commits and the branch remain.  Cause: a multi-repo session's `project_path` is the workspace directory, and its checkouts are one level below. `find_orphaned_worktrees` (`src/session/orphans.rs`) collects only `project_path`, and the recheck in `remove_confirmed_worktrees` (`src/cli/worktree.rs`) asks whether `project_path` is inside the checkout, not the reverse. Neither reads `workspace_info`.  Expected: every checkout in `workspace_info.repos` counts as used, in both places.  ### aoe version and OS  main, any OS. Found by source inspection, not reproduced.  ### AI usage  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+- **Issue #7751** (2026-12-21): **fix(server): bind the Ensure outcome and target to the same launch generation**
+  *Symptoms*: `/ensure` can pair a failed-resume outcome from one launch with a target response built from a later launch of the same session.  `agent_target_response` (src/server/api/sessions/ensure.rs) reloads the row by id and checks the reloaded row's generation, not the generation that produced the outcome. If another lifecycle operation replaces the row after the launch completes, the response carries the earlier outcome (prior session id) next to the successor's target. This predates #7660; that PR only makes the recovery command come from the launched instance, not the reloaded row.  Expected: bind the outcome and the target to the same adopted generation, or return the superseded result.  Raised by CodeRabbit on #7660. Part of #5308. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#4942 - fix(session): refuse unattested managed resumes [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
+  > Fixed by #7660 (b0ef81ce on main): `/ensure` now passes the generation its launch adopted and refuses a response whose target has moved to a later one.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1384,1077 +2279,856 @@ export function budgetExhausted(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f682c35c` (2026-12-20)
-**Commit Message**: fix(session): recover restored tmux name collisions (#7459)
+### Incident Patch 1: `aaaef1af` (2026-12-22)
+**Commit Message**: fix(web): recover suspended sessions without page events (#7749)
 
-* fix(session): recover restored tmux name collisions
+* fix(web): recover suspended sessions without page events
 
-Refs #7458
+Add a wall-clock liveness watchdog to the sessions poll loop and status stream so an iOS PWA resume recovers even when visibilitychange, pageshow, or online never fires. Also stop the client logger from dropping in-flight entries, bound flush hangs, and flush on visible.
 
-* fix(session): refuse busy or vanished restored shells
+* fix(web): gate watchdog redial on visibility, drop Promise.withResolvers in logger
 
-* fix(session): recover lost move-aside receipts
+Only redial from the liveness watchdog when the page is visible so a
+throttled hidden tab does not churn a healthy socket each tick and so a
+foreground resume can still replace an unproven CONNECTING dial.
 
-Keep the planned tmux name visible and accept replay only for the
-same observed shell. Preserve existing overlays and shell-backed rows.
+Replace Promise.withResolvers in the client-log flush deadline with a
+plain Promise so older iOS PWA targets that lack the method do not lose
+the batch after it leaves the queue.
 
-* test: quote restored shell child cleanup on macOS
+* fix(web): keep the sessions watchdog idle while the page is hidden
 
-* fix(recovery): verify restored-shell admission and fixtures
+A throttled background tab fires the liveness watchdog about once a minute
+with a wall-clock gap over SUSPEND_GAP_MS, and the forced retry aborted the
+read in flight and restarted the poll each time. Gate the watchdog on
+visibility and drop the force flag; t
 
-- Bind ready panes to their observed tmux server and refuse ambiguous row IDs.
-- Use a deterministic shell fixture and assert refusal against the exact session.
-
-* fix(recovery): harden restored-shell receipts
-
-Reject ambiguous ownership and publish the refreshed pane projection before acknowledging a move.
-
-* fix(recovery): guard the restored-shell destination
-
-* fix(recovery): account for live threads during shell admission
-
-* fix(recovery): expose required APIs across the core crate
-
-* fix(recovery): refuse shells with session jobs or command-error hooks
-
-* fix(session): resume automatically after preserving an idle restored shell
-
-* fix(tmux): inspect restored panes without firing display hooks
-
-* 
-
-**File**: `aoe-daemon-client/src/error.rs` (modified, +5/-0)
+**File**: `web/src/hooks/__tests__/useSessionsPolling.test.tsx` (modified, +74/-0)
 ```diff
-@@ -48,6 +48,7 @@ pub enum ApiErrorCode {
-     /// A structured session's worker did not come up, or was lost.
-     WorkerNotReady,
-     LaunchIndeterminate,
-+    RestoredShellCollision,
-     ManagedResumeRefused(ManagedResumeCause),
-     StartFailed,
-     SandboxLoginRequired,
-@@ -212,6 +213,7 @@ impl ApiErrorCode {
-             Self::ResumeFailed => "resume_failed",
-             Self::WorkerNotReady => "worker_not_ready",
-             Self::LaunchIndeterminate => "launch_indeterminate",
-+            Self::RestoredShellCollision => "restored_shell_collision",
-             Self::ManagedResumeRefused(_) => "managed_resume_refused",
-             Self::SandboxLoginRequired => "sandbox_login_required",
-             Self::SandboxLoginUnsupported => "sandbox_login_unsupported",
-@@ -332,6 +334,7 @@ impl ApiErrorCode {
-             | Self::PinNamespaceBusy
-             | Self::ResumeFailed
-             | Self::LaunchIndeterminate
-+            | Self::RestoredShellCollision
-             | Self::ManagedResumeRefused(_)
-             | Self::SandboxMigrationDeferred
-             | Self::PurgeFailed
-@@ -514,6 +517,7 @@ impl ApiErrorCode {
-             b"resume_failed" => Self::ResumeFailed,
-             b"worker_not_ready" => Self::WorkerNotReady,
-             b"launch_indeterminate" => Self::LaunchIndeterminate,
-+            b"restored_shell_collision" => Self::RestoredShellCollision,
-             b"managed_resume_refused" => Self::ManagedResumeRefused(managed_resume_cause(headers)),
-             b"no_revive" => Self::NoRevive,
-             b"creation_trust_changed" => Self::CreationTrustChanged,
-@@ -949,6 +953,7 @@ mod tests {
-             WorkerNotReady,
-             ManagedResumeRefused(ManagedResumeCause::ExecutionContextUnattested),
-             LaunchIndeterminate,
-+            RestoredShellCollision,
-             NoRevive,
-             CreationTrustChanged,
-             CreationCancelled,
-```
-
-**File**: `aoe-daemon-client/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -202,6 +202,8 @@ fn daemon_status_message(status: StatusCode, code: Option<ApiErrorCode>, body: &
-             "Agent hook paths have not been approved; run `aoe hooks approve` on the Daemon host before launching".into(),
-         Some(ApiErrorCode::LaunchIndeterminate) =>
-             "Launch or readiness could not be verified. Check canonical state before retrying.".into(),
-+        Some(ApiErrorCode::RestoredShellCollision) =>
-+            "AoE cannot safely move the existing tmux pane. Inspect it before choosing Restart, which can discard work.".into(),
-         Some(ApiErrorCode::SmartRenameSkipped) => {
-             "Auto-name is unavailable for this session; check its repository and tool configuration"
-                 .into()
-```
-
-**File**: `docs/api.md` (modified, +15/-0)
-```diff
-@@ -1466,6 +1466,7 @@ Before delivery, the HTTP endpoint removes bracketed-paste delimiters and remain
- | `404` | `{"error": "not_found"}` | No session with that id |
- | `409` | `{"error": "session_not_running"}` | Session exists but the tmux pane is gone |
- | `409` | `{"error": "resume_failed", "message": "...", "resume_session_id": "..."}` | Auto-revive tried to resume a stored conversation, but the pane exited during the probe. The ID and failure marker are preserved in this call; the next default revival can start fresh. |
-+| `409` | `{"error": "restored_shell_collision", "message": "..."}` | Automatic recovery could not safely free the managed tmux name. No input was sent. |
- | `409` | `{"error": "session_transient", "status": "..."}` | Session is mid-lifecycle and cannot accept input yet |
- | `409` | `{"error": "input_line_busy", "message": "..."}` | Claude Code's or Antigravity CLI's input box held text a person typed and had not sent for the whole 3 s wait, so nothing was typed. See below. |
- | `409` | `{"error": "agent_blocked", "message": "..."}` | The agent's plugin integration declares a blocked marker and its screen matched one, so nothing was typed. Answer the dialog in the terminal, then send the prompt. |
-@@ -1510,6 +1511,20 @@ curl -sS -X POST \
-   "http://localhost:8080/api/sessions/abc123/send"
- ```
- 
-+### Restored shells on Start, Ensure Agent and Send
+@@ -420,6 +420,80 @@ describe("useSessions polling", () => {
+     expect(ids(result)).toEqual(["fresh"]);
+     expect(isServerDown()).toBe(false);
+   });
 +
-+With tmux 3.4 or later, the Daemon can rename a detached session whose only
-+pane has a shell in the foreground, then continue normal conversation resume
-+and readiness checks. The shell keeps its process, background jobs and scrollback.
-+Send with `revive: false` does not request recovery.
++  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(1);
 +
-+Sandboxed sessions are excluded. An idle host shell cannot prove that the
-+agent inside a running container exited. Launching again could start a second
-+agent in the same container.
++    vi.setSystemTime(Date.now() + 6000);
++    await settle(1000);
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++  });
 +
-+On `409` with `aoe-error-code: restored_shell_collision`, ask the user to
-+inspect the pane before choosing Restart. Never restart automatically.
++  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
++    const intervalSpy = vi.spyOn(globalThis, "setInterval");
++    vi.mocked(fetchSessions)
++      .mockResolvedValueOnce(envelope(["initial"], 1n))
++      .mockImplementationOnce(() => new Promise(() => {}))
++      .mockResolvedValue(envelope(["fresh"], 3n));
++    const { result } = renderHook(() => useSessions());
++    await settle();
++    await settle(GAP);
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
++    expect(watchdog).toBeTypeOf("function");
 +
- ## GET /api/sessions/{id}/output
- 
- Snapshot of the session's tmux pane. Use this after `send` to read
-```
-
-**File**: `docs/guides/live-mode.md` (modified, +9/-0)
-```diff
-@@ -37,6 +37,15 @@ that same agent without restarting it. The status bar shows **Pinned**:
- the preview and input stay on that one pane, even in a split window.
- Agent clipboard writes are not forwarded until you leave pinned Live Send.
- 
-+If tmux restores a shell in place of the agent, **Open**, **Start**, and
-+**Send** can recover automatically on tmux 3.4 or later. When the shell owns
-+the foreground of the only pane and no client is attached, AoE can rename
-+the tmux session and resume the agent. Background helpers keep running.
-+[Sandboxed sessions are excluded](../api.md#restored-shells-on-start-ensure-agent-and-send).
-+Find the preserved shell with `tmux list-sessions` on the
-+same socket under `restored-shell-<server-pid>-<shell-pid>`. If AoE refuses,
-+inspect the pane before choosing **Restart**. Restart can discard work in it.
++    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
++    act(() => {
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++      document.dispatchEvent(new Event("visibilitychange"));
++      vi.setSystemTime(Date.now() + 60_000);
++      watchdog?.();
++      watchdog?.();
++    });
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(false);
++    expect(isServerDown()).toBe(false);
 +
- Mouse input is forwarded when the pane on screen is a full-screen app that asked for it, so clicks, drags, and the wheel reach tools like lazygit and yazi, and an agent that tracks the pointer receives hover motion. Hold `Shift` to bypass forwarding and use AoE's own selection and copy.
- 
- Links in the preview are underlined, and a plain click opens one in your browser, ahead of that forwarding, whenever the preview is on screen. Both a marked-up hyperlink and a bare URL count. Only web links open unless you allow more with [`preview_link_prefixes`](configuration.md#session): with `vscode://file/` allowed, a marked-up hyperlink to `vscode://file/<absolute path>` (optionally `:line` or `:line:column`) opens that file in VS Code. Resting the pointer on one shows its target in the status bar, which is worth a glance: a link's visible text is chosen by whatever is running in the pane. AoE also passes the link to your terminal, so hovering highlights it and your terminal's own gesture still works (and emulators that claim shifted clicks, such as WezTerm and iTerm2, take those before AoE sees them).
-```
-
-**File**: `src/process/linux.rs` (modified, +34/-6)
-```diff
-@@ -2575,8 +2575,7 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
-                 use std::os::unix::fs::MetadataExt as _;
-                 let owner = entry.metadata().ok().map(|metadata| metadata.uid());
-                 if foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
--                    // Unreadable stat (hidepid): getpgid needs no /proc access. State is
--                    // unknown, so a member counts as executing.
-+                    // With hidepid, conservatively count members whose state is unknown.
-                     if u32::try_from(unsafe { libc::getpgid(pid as i32) }).ok() == Some(group) {
-                         return Ok(true);
-                     }
-@@ -2585,16 +2584,28 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
-                 return Err(error).context("runner group census unavailable");
-             }
-         };
--        let mut fields = stat_fields(&bytes[..size])?;
--        let state = fields.next().context("missing process state")?;
--        let process_group = parse_process_group(fields.nth(1).context("missing process group")?)?;
--        if process_group == Some(group) && state != "Z" {
-+        if stat_group_executing(&bytes[..size], group)? {
-             return Ok(true);
-         }
-     }
-     Ok(false)
- }
- 
-+fn stat_group_executing(stat: &[u8], group: u32) -> anyhow::Result<bool> {
-+    let mut fields = stat_fields(stat)?;
-+    let state = fields.next().context("missing process state")?;
-+    let pgid = fields.nth(1).context("missing process group")?;
-+    if parse_process_group(pgid)? != Some(group) {
-+        return Ok(false);
++    act(() => {
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++      document.dispatchEvent(new Event("visibilitychange"));
++    });
++    expect(fetchSessions).toHaveBeenCalledTimes(3);
++    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(true);
++    await settle();
++    expect(ids(result)).toEqual(["fresh"]);
++    intervalSpy.mockRestore();
++  });
++
++  it("watchdog retries when the poll loop goes silent for >10s while visible", async () => {
++    const intervalSpy = vi.spyOn(globalThis, "setInterval");
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
++    expect(watchdog).toBeTypeOf("function");
++    vi.clearAllTimers();
++    const start = Date.now();
++    for (let second = 1; second <= 11; second++) {
++      vi.setSystemTime(start + second * 1000);
++      act(() => watchdog?.());
 +    }
-+    if state != "Z" {
-+        return Ok(true);
-+    }
-+    // /proc lists thread-group leaders. The leader can exit before its threads.
-+    let threads: u32 = fields.nth(14).context("missing thread count")?.parse()?;
-+    Ok(threads > 1)
-+}
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    intervalSpy.mockRestore();
++  });
 +
- pub(super) fn launched_process_matches(
-     pid: u32,
-     entry: &str,
-@@ -3136,6 +3147,12 @@ pub(super) fn boot_id() -> Option<String> {
-         .filter(|s| !s.is_empty())
- }
++  it("watchdog does not double-poll during normal 3s polling", async () => {
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(1);
++    await settle(9000);
++    expect(fetchSessions).toHaveBeenCalledTimes(4);
++  });
+ });
  
-+pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
-+    let stat = fs::read(format!("/proc/{pid}/stat"))?;
-+    let sid = stat_fields(&stat)?.nth(3).context("missing session ID")?;
-+    Ok(parse_process_group(sid)? == Some(pid) && stat_foreground_group(&stat)? == Some(pid))
-+}
-+
- pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-     let stat = match fs::read(format!("/proc/{pane_pid}/stat")) {
-         Ok(stat) => stat,
-@@ -3396,6 +3413,17 @@ mod tests {
-         assert!(stat_executing(b"7 aoe").is_err());
-     }
- 
-+    #[test]
-+    fn process_group_counts_threads_behind_a_zombie_leader() {
-+        for (threads, executing) in [(1, false), (2, true)] {
-+            let stat = format!("7 (leader) Z 1 7 6 0 -1 0 0 0 0 0 0 0 0 0 0 0 {threads}");
-+            assert_eq!(stat_group_executing(stat.as_bytes(), 7).unwrap(), executing);
-+            assert!(!stat_group_executing(stat.as_bytes(), 6).unwrap());
-+        }
-+        assert!(stat_group_executing(b"7 (leader) Z 1 7 6", 7).is_err());
-+        assert!(stat_group_executing(b"8 (job) T 7 8 7", 8).unwrap());
-+    }
-+
-     #[test]
-     fn process_group_field_tolerates_a_process_mid_exit() {
-         assert_eq!(parse_process_group("-1").unwrap(), None);
+ describe("canonical session receipts", () => {
 ```
 
-**File**: `src/process/macos.rs` (modified, +5/-0)
+**File**: `web/src/hooks/domEvents.ts` (modified, +3/-0)
 ```diff
-@@ -2212,6 +2212,11 @@ pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
-     Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
- }
+@@ -2,6 +2,9 @@
+ export const RESUME_DIAL_GRACE_MS = 2000;
+ // A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
+ export const RESUME_HIDDEN_MIN_MS = 5000;
++// A timer that fires after this wall-clock gap means the page was suspended.
++export const SUSPEND_GAP_MS = 5000;
++export const LIVENESS_INTERVAL_MS = 1000;
  
-+pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
-+    let shell = nix::unistd::Pid::from_raw(pid as i32);
-+    Ok(foreground_group_leader(pid)? == Some(pid) && nix::unistd::getsid(Some(shell))? == shell)
-+}
-+
- pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-     let Some(info) = process_membership(pane_pid)? else {
-         return Ok(None);
+ /** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
+ export function hiddenLongEnough(hiddenAt: number): boolean {
 ```
 
-**File**: `src/process/mod.rs` (modified, +14/-1)
+**File**: `web/src/hooks/useSessionStatusStream.test.ts` (modified, +36/-0)
 ```diff
-@@ -2860,7 +2860,7 @@ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
- 
- /// Read the controlling terminal's foreground group ID, which is its leader's PID.
- /// A group can outlive its leader; callers needing a live process must verify it.
--pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+pub fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-     #[cfg(any(target_os = "linux", target_os = "macos"))]
-     {
-         platform::foreground_group_leader(pane_pid)
-@@ -2872,6 +2872,19 @@ pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u3
-     }
- }
- 
-+/// Check that the shell leads both the session and the terminal's foreground group.
-+pub fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    {
-+        platform::shell_leads_foreground_session(pid)
-+    }
-+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-+    {
-+        let _ = pid;
-+        Ok(false)
-+    }
-+}
+@@ -183,4 +183,40 @@ describe("useSessionStatusStream", () => {
+     expect(first.close).toHaveBeenCalled();
+     expect(FakeSocket.all).toHaveLength(2);
+   });
 +
- /// Read Linux's executable file identity, independent of the process's birth.
- /// On macOS the birth identity already changes across exec.
- pub(crate) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
-```
-
-**File**: `src/server/api/sessions/ensure.rs` (modified, +95/-12)
-```diff
-@@ -191,6 +191,56 @@ pub async fn ensure_tool(
-     )
- }
- 
-+#[derive(Debug, thiserror::Error)]
-+#[error("AoE could not safely move the shell occupying the agent pane. Inspect it first. Use Restart only if you intend to replace it.")]
-+pub(super) struct RestoredShellCollision;
++  it("redials on a wall-clock gap without a visibilitychange event", () => {
++    const { handlers } = mount();
++    const first = FakeSocket.all[0]!;
++    act(() => first.onopen?.());
 +
-+fn unique_shell_row_identity(state: &AppState, row: &Instance) -> anyhow::Result<bool> {
-+    let short = crate::util::truncate_id(&row.id, 8);
-+    let loaded = crate::server::reload::load_all_profiles(&state.file_watch)?;
-+    let mut matches = loaded
-+        .instances
-+        .iter()
-+        .filter(|peer| crate::util::truncate_id(&peer.id, 8) == short);
-+    Ok(matches
-+        .next()
-+        .is_some_and(|peer| peer.id == row.id && peer.source_profile == row.source_profile)
-+        && matches.next().is_none())
-+}
++    vi.setSystemTime(Date.now() + 6_000);
++    act(() => void vi.advanceTimersByTime(1_000));
 +
-+/// Called under the session title and lifecycle locks, before reserving a launch.
-+pub(super) fn move_restored_shell_aside(
-+    row: &Instance,
-+    state: &AppState,
-+    pane: &crate::daemon::LegacyToolObservation,
-+) -> anyhow::Result<bool> {
-+    if row.is_structured()
-+        || row.is_sandboxed()
-+        || row.terminal_handoff.is_some()
-+        || row.unproven_native_birth_generation.is_some()
-+        || !row.terminal_launch_resolves_command()
-+        || row.expects_shell()
-+        || !row.launches_agent_itself()
-+    {
-+        return Ok(false);
-+    }
-+    let name = crate::tmux::unique_agent_session_name(&row.id)?
-+        .ok_or(crate::session::LaunchIndeterminateCause::OwnershipUnproven)?;
-+    let Some(shell) =
-+        crate::tmux::utils::RestoredShell::observe(&name).map_err(|_| RestoredShellCollision)?
-+    else {
-+        return Ok(false);
-+    };
-+    anyhow::ensure!(
-+        shell.observation() == pane && unique_shell_row_identity(state, row)?,
-+        RestoredShellCollision
-+    );
-+    shell
-+        .move_aside(&name, &shell.destination())
-+        .map_err(|_| RestoredShellCollision)?;
-+    Ok(true)
-+}
++    expect(first.close).toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(handlers.onResync).not.toHaveBeenCalled();
 +
- pub async fn ensure_session(
-     State(state): State<Arc<AppState>>,
-     Path(id): Path<String>,
-@@ -210,7 +260,7 @@ pub async fn ensure_session(
- }
- 
- pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<String>> {
--    agent_pane_in(instance, true, |name, _, _| name.to_owned())
-+    agent_pane_in(instance, None, true, |name, _, _| name.to_owned())
- }
- 
- /// Like [`ready_agent_session`] but never trusts a hook status file: an agent
-@@ -219,33 +269,57 @@ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<
- pub(crate) fn ready_agent_session_for_automatic_input(
-     instance: &Instance,
- ) -> anyhow::Result<Option<String>> {
--    agent_pane_in(instance, false, |name, _, _| name.to_owned())
-+    agent_pane_in(instance, None, false, |name, _, _| name.to_owned())
- }
- 
- /// [`ready_agent_session_for_automatic_input`], as the `#{pane_id}` the check
- /// saw, so a later capture and send address that pane and no other.
- pub(crate) fn ready_agent_pane_for_automatic_input(
-     instance: &Instance,
- ) -> anyhow::Result<Option<String>> {
--    agent_pane_in(instance, false, |_, pane, _| pane.pane_id.clone())
-+    agent_pane_in(instance, None, false, |_, pane, _| pane.pane_id.clone())
-+}
++    act(() => void vi.advanceTimersByTime(1_000));
++    expect(FakeSocket.all).toHaveLength(2);
++  });
 +
-+pub(super) fn captured_agent_ready(
-+    instance: &Instance,
-+    pane: &crate::daemon::LegacyToolObservation,
-+    trust_hook_status: bool,
-+) -> anyhow::Result<bool> {
-+    Ok(agent_pane_in(instance, Some(pane), trust_hook_status, |_, _, _| ())?.is_some())
- }
- 
- fn agent_pane_in<T>(
-     instance: &Instance,
-+    expected: Option<&crate::daemon::LegacyToolObservation>,
-     trust_hook_status: bool,
-     ready: impl FnOnce(&str, &crate::tmux::PaneMetadata, bool) -> T,
- ) -> anyhow::Result<Option<T>> {
-     anyhow::ensure!(
-         instance.terminal_handoff.is_none(),
-         crate::session::LaunchIndeterminateCause::OwnershipUnproven
-     );
--    let panes = crate::tmux::batch_pane_metadata()?;
--    let Some((name, pane)) =
--        crate::tmux::agent_pane_metadata_in(&panes, &instance.id, &instance.title)?
--    else {
-+    let Some(name) = crate::tmux::unique_agent_session_name(&instance.id)? else {
-         return Ok(None);
-     };
--    if !instance.pane_is_ready(pane, trust_hook_status)? {
-+    let deadline = crate::tmux::TmuxCommandDeadline::new();
-+    let pane = match expected {
-+        Some(target) => {
-+            crate::tmux::agent_pane_metadata_on_server(&name, &target.server, &deadline)?
-+        }
-+        None => crate::tmux::agent_pane_metadata_by_name(&name, &deadline)?,
-+    };
-+    let Some(pane) = pane else {
-+        return Ok(None);
-+    };
-+    if crate::tmux::SessionKind::of(&name, pane.session_kind.as_deref())
-+        != Some(crate::tmux::SessionKind::Agent)
-+        || expected.is_some_and(|target| {
-+            pane.session_id != target.identity.session_id
-+                || pane.pane_id != target.identity.pane_id
-+                || pane.pane_pid != target.identity.pane_pid
-+        })
-+        || !instance.pan
-```
-
----
-
-### Incident Patch 2: `0221d23f` (2026-12-20)
-**Commit Message**: fix(plugins): let a plugin page's web links open the browser (#7557)
-
-* fix(plugins): let a plugin page's web links open the browser
-
-Safari does not carry a click over a MessagePort, so `openUrl` from a plugin
-page was blocked there and the dashboard showed a toast. A page whose plugin
-declares `browser_open` now gets `allow-popups` and
-`allow-popups-to-escape-sandbox`, in its frame and its policy, and
-`webLinks: true` in `context`, so a plain link is the user's own click.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(plugin-api): open a session in a new tab with a page's own link
-
-Safari always blocks the tab `openSession` opens with `newTab`.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): open a plugin page anew when its link permission changes
-
-An approved update can add or drop `browser_open` while the page is open,
-and a frame's sandbox applies only to its next document. The error bar test's
-mocked page gets the `capabilities` list the Daemon always sends.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): close a plugin page's session menu when its frame goes
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(web): let an
-
-**File**: `.github/workflows/tests.yml` (modified, +9/-7)
-```diff
-@@ -781,22 +781,24 @@ jobs:
-       - name: Validate coverage matrix
-         working-directory: web
-         run: node tests/validate-coverage-matrix.mjs
--      # The Playwright browser cache (~150MB chromium) is keyed on the
--      # web/package-lock.json hash so it invalidates when @playwright/test
--      # bumps. --with-deps is omitted: the ubuntu-latest runner image
--      # already ships the apt packages Chromium needs.
-+      # Keyed on the web/package-lock.json hash so it invalidates when
-+      # @playwright/test bumps. Firefox and WebKit run plugin-page-links.spec.ts
-+      # only; their apt packages are not in the cache, Chromium's are in the image.
-       - name: Cache Playwright browsers
-         id: playwright-cache
-         uses: actions/cache@v6.1.0
-         with:
-           path: ~/.cache/ms-playwright
--          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
-+          key: playwright-engines-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
-           restore-keys: |
--            playwright-${{ runner.os }}-
-+            playwright-engines-${{ runner.os }}-
-       - name: Install Playwright browsers
-         if: steps.playwright-cache.outputs.cache-hit != 'true'
-         working-directory: web
--        run: npx playwright install chromium
-+        run: npx playwright install chromium firefox webkit
-+      - name: Install Firefox and WebKit system packages
-+        working-directory: web
-+        run: npx playwright install-deps firefox webkit
-       - name: Run Playwright (mocked) with coverage
-         working-directory: web
-         env:
-```
-
-**File**: `docs/adr/0005-plugin-pages-for-the-session-board.md` (modified, +3/-2)
-```diff
-@@ -6,13 +6,14 @@ Issue #3446 settled on a plugin-first Board, and the read-only `kanban-lite` pro
- 
- ## Loading and confinement
- 
--- The frame is `sandbox="allow-scripts allow-downloads"` and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms`, `allow-popups` or `allow-top-navigation`, so it cannot submit, open windows or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
-+- The frame is `sandbox="allow-scripts allow-downloads"`, with `browser_open` also the popup tokens below, and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms` or `allow-top-navigation`, so it cannot submit or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
- - The bundle is not loaded through `srcdoc`: a `srcdoc` document inherits the dashboard policy, whose `script-src 'self'` would refuse the bundle's inline script, and a policy inside the frame cannot lift an inherited one. Instead the Daemon serves the bundle at a dedicated authenticated route and the iframe's `src` points there, so the response carries its own policy. The frame request is initiated by the dashboard and is same-site, so cookie authentication applies; with device binding on, the dashboard first mints a short-lived ticket through a bound request, delivered as an `HttpOnly` cookie scoped to the page URL and accepted in place of the binding only on that page's GET for the still-live session that minted it (#4460). With token sign-in and no passphrase the cookie is the frame's only credential and a browser can drop it, so that ticket goes in the frame's address instead: it works once, for 60 seconds, for that page's GET, and gives no API access. Whoever reads the address before the frame loads can fetch the bundle's HTML once, which holds no user data. A page frame's 401 is itself framable, so the dashboard can say that the page could not sign in.
- - That route's policy is `sandbox allow-scripts allow-downloads; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'`, with the frame-denying headers relaxed to same-origin on this route only. The `sandbox` directive is the isolation that holds on a direct visit: an authenticated user opening the bundle URL in a tab gets an opaque-origin document, not a dashboard-origin one, since `frame-ancestors` and the iframe attribute say nothing about top-level loads. As a second layer the route refuses any query string but that ticket and any request whose `Sec-Fetch-Dest` is present and not `iframe`; the header is absent outside secure contexts (plain HTTP by LAN IP), where the `sandbox` alone holds. `'unsafe-inline'` is deliberate: the bundle is the only content of an opaque-origin document that can load nothing else, so a nonce or hash would add serve-time work without narrowing anything. The policy blocks every other subresource load, fetch and connection, including the GitHub image hosts and `ws:`/`wss:` the dashboard policy permits. The host replaces a script tag whose src is `/plugin-page-bridge.js` with the script body, so the opaque document does not fetch it. The policy stays the one above.
- - The bridge host accepts the page's handshake only from the iframe it created (`event.source`; the opaque origin serialises as `null`, so `event.origin` is useless) and only when it echoes that opening's nonce, which the host puts in the frame URL's fragment. It then talks to the page only over the `MessagePort` the handshake transfers, since a frame's window survives navigation and cannot identify a document. For each request it validates the envelope version and schema, resolves plugin identity from that frame, checks the declared capability, and only then acts. Messages from another window and malformed envelopes are dropped; a well-formed request that fails its params, capability or mode check gets a typed error.
- - Sandbox and policy cover subresources, fetches, connections, forms, popups and navigation of other contexts. They do not fully cover the frame navigating itself: `navigate-to` was withdrawn from CSP; the dashboard's `frame-src 'self'` blocks cross-origin navigations the frame initiates in current Chromium and Firefox, but this ADR does not verify every engine or version, so a page leaving with bridge data in a URL stays a residual channel. It is accepted and bounded by the trust model: pages exist only for installed 
-```
-
-**File**: `docs/guides/web-dashboard.md` (modified, +1/-1)
-```diff
-@@ -275,7 +275,7 @@ The server also sets `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
- 
- A page that declares `split_view` starts at full size, and a session it opens shows in a pane below it. Close the pane to give the page its full size back. From 1024px wide, a button in the pane's header moves the session beside the page and back, and the browser remembers the choice for each page; from 768px to 1023px the session is always below. In a narrower window the page opens the session itself instead. Drag the divider, or focus it and use the arrow keys, to resize the panes.
- 
--A plugin page is framed with `sandbox="allow-scripts allow-downloads"` and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
-+A plugin page is framed with `sandbox="allow-scripts allow-downloads"`, plus the tokens for [web links](../plugin-api.md#web-links) when its plugin declares `browser_open`, and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
- 
- ### DNS rebinding
- 
-```
-
-**File**: `docs/plugin-api.md` (modified, +16/-6)
-```diff
-@@ -409,7 +409,7 @@ Capabilities gate plugin resource access and host interactions. They are prompte
- | `clipboard.read` | Reading the clipboard. |
- | `clipboard.write` | Writing the clipboard. |
- | `notifications` | Showing messages in the dashboard and the TUI with `ui.notify`, and sending them to the user's devices as [push notifications](#phone-notifications). |
--| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
-+| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [web links](#web-links) and [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
- | `composer.read` | Reading a click-scoped snapshot of the active ACP composer draft from a `composer-action`. |
- | `composer.write` | Publishing a host-validated draft edit from a `composer-action` UI-state payload. |
- | `acp.capabilities.read` | Discovering available agents and their advertised models/modes via `acp.capabilities.get` (`api_version >= 9`). |
-@@ -1142,9 +1142,9 @@ entry = "dist/board.html"
- 
- A page `id` uses only letters, digits, `-` and `_`, and is unique among the plugin's pages. `entry` follows the [screenshot path rules](#screenshots) with an `.html` extension and must resolve inside the plugin directory. A plugin may declare several pages.
- 
--The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
-+The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`, plus the [link tokens](#web-links) with `browser_open`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
- 
--The dashboard opens a page at `/plugins/{id}/{page_id}`, from its TopBar button (with the `status-bar` badges, collapsed into a "+N" popover when the header is too narrow), its row under Search in the sidebar when `placement = "sidebar"` (in the TopBar instead while the sidebar is hidden), its row in the session drawer on a phone, or the command palette, in an iframe with `sandbox="allow-scripts allow-downloads"` and nothing else. A sidebar page opens inside the session layout with the sidebar and no Back button, and a header page takes the full width with Back. While an on
-```
-
-**File**: `src/server/api/plugins.rs` (modified, +37/-9)
-```diff
-@@ -5,6 +5,7 @@
- //! requires read-write mode AND an elevated session when login is enabled,
- //! mirroring the requires-elevation settings fields.
- 
-+use std::borrow::Cow;
- use std::collections::HashMap;
- use std::path::PathBuf;
- use std::sync::Mutex;
-@@ -201,6 +202,23 @@ const PLUGIN_PAGE_CSP: &str = "sandbox allow-scripts allow-downloads; default-sr
-     media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; \
-     frame-ancestors 'self'";
- 
-+/// Lets a link the user clicks open a normal tab. The dashboard gives its iframe the same tokens.
-+const PLUGIN_PAGE_LINK_TOKENS: &str = "allow-popups allow-popups-to-escape-sandbox";
++  it("does not redial a healthy socket while the page is hidden", () => {
++    const { handlers } = mount();
++    const first = FakeSocket.all[0]!;
++    act(() => first.onopen?.());
 +
-+fn plugin_page_csp(opens_links: bool) -> Cow<'static, str> {
-+    if !opens_links {
-+        return Cow::Borrowed(PLUGIN_PAGE_CSP);
-+    }
-+    Cow::Owned(PLUGIN_PAGE_CSP.replacen(';', &format!(" {PLUGIN_PAGE_LINK_TOKENS};"), 1))
-+}
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    vi.setSystemTime(Date.now() + 6_000);
++    act(() => void vi.advanceTimersByTime(1_000));
 +
-+fn declares_browser_open(manifest: &aoe_plugin_api::PluginManifest) -> bool {
-+    manifest
-+        .capabilities
-+        .iter()
-+        .any(|capability| capability.as_str() == "browser_open")
-+}
++    expect(first.close).not.toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(1);
 +
- const BRIDGE_SCRIPT_PATH: &str = "/plugin-page-bridge.js";
- 
- /// Chrome blocks an opaque frame from fetching the dashboard host, so a page that
-@@ -438,6 +456,7 @@ pub async fn serve_plugin_page(
-     ) else {
-         return StatusCode::NOT_FOUND.into_response();
-     };
-+    let csp = plugin_page_csp(declares_browser_open(&plugin.manifest));
-     let resolved = tokio::task::spawn_blocking(move || {
-         resolve_plugin_file(&dir, &rel, aoe_plugin_api::page_entry_path_ok)
-     })
-@@ -448,7 +467,7 @@ pub async fn serve_plugin_page(
-     match tokio::fs::read(&path).await {
-         Ok(mut bytes) => {
-             inline_page_bridge(&mut bytes);
--            plugin_page_response_with(bytes, PLUGIN_PAGE_CSP)
-+            plugin_page_response_with(bytes, &csp)
-         }
-         Err(_) => StatusCode::NOT_FOUND.into_response(),
-     }
-@@ -685,13 +704,8 @@ fn annotate_entry_plugin_names(body: &mut serde_json::Value) {
-             .map(|p| p.manifest.name.as_str())
-             .filter(|name| !name.is_empty())
-             .unwrap_or(id);
--        let links_openable = plugin.is_some_and(|p| {
--            p.active()
--                && p.manifest
--                    .capabilities
--                    .iter()
--                    .any(|capability| capability.as_str() == "browser_open")
--        });
-+        let links_openable =
-+            plugin.is_some_and(|p| p.active() && declares_browser_open(&p.manifest));
-         entry["plugin_name"] = json!(name);
-         entry["links_openable"] = json!(links_openable);
-     }
-@@ -2616,7 +2630,13 @@ mod tests {
-             .route(
-                 "/page",
-                 axum::routing::get(|| async {
--                    plugin_page_response_with(b"<p>hi</p>".to_vec(), PLUGIN_PAGE_CSP)
-+                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(false))
-+                }),
-+            )
-+            .route(
-+                "/page-with-links",
-+                axum::routing::get(|| async {
-+                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(true))
-                 }),
-             )
-             .route("/other", axum::routing::get(|| async { "ok" }))
-@@ -2631,6 +2651,14 @@ mod tests {
-                  connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'",
-                 "SAMEORIGIN",
-             ),
-+            (
-+                "/page-with-links",
-+                "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox; \
-+                 default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; \
-+                 img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; \
-+                 base-uri 'none'; frame-ancestors 'self'",
-+                "SAMEORIGIN",
-+            ),
-             ("/other", crate::server::access::CSP, "DENY"),
-         ];
-         for (path, csp, frame_options) in cases {
-```
-
-**File**: `web/playwright.config.ts` (modified, +8/-0)
-```diff
-@@ -30,5 +30,13 @@ export default defineConfig({
-       name: "chromium",
-       use: { browserName: "chromium" },
-     },
-+    // Opening a tab from a sandboxed frame is up to the engine. Elsewhere, set PLAYWRIGHT_ALL_ENGINES=1.
-+    ...(process.env.CI || process.env.PLAYWRIGHT_ALL_ENGINES
-+      ? (["firefox", "webkit"] as const).map((browserName) => ({
-+          name: browserName,
-+          use: { browserName },
-+          testMatch: "**/plugin-page-links.spec.ts",
-+        }))
-+      : []),
-   ],
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    expect(first.close).toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(handlers.onResync).not.toHaveBeenCalled();
++  });
  });
 ```
 
-**File**: `web/src/components/plugin/PluginPageView.tsx` (modified, +29/-13)
+**File**: `web/src/hooks/useSessionStatusStream.ts` (modified, +14/-1)
 ```diff
-@@ -98,13 +98,20 @@ function navigateToSession(id: string) {
-   requestOpenSession(id, `/session/${encodeURIComponent(id)}`);
- }
+@@ -5,7 +5,7 @@ import type { StatusSoundEvent } from "../lib/statusSounds";
+ import { useServerDown } from "../lib/connectionState";
+ import { retryDelayMs } from "../lib/wsBackoff";
+ import { acpSocketProtocols } from "./acpSession/useAcpConnection";
+-import { hiddenLongEnough, listen } from "./domEvents";
++import { hiddenLongEnough, listen, LIVENESS_INTERVAL_MS, SUSPEND_GAP_MS } from "./domEvents";
+ import { useLatestRef } from "./useLatestRef";
+ import { useSnapshotStore } from "./useSnapshotStore";
  
-+const SANDBOX = "allow-scripts allow-downloads";
-+
-+/** Lets a link the user clicks open a normal tab; the Daemon's page policy repeats both lists. `openUrl` cannot do
-+ *  that in WebKit, which does not carry a click over a MessagePort. */
-+const LINK_TOKENS = "allow-popups allow-popups-to-escape-sandbox";
-+
- interface PageContext {
-   readOnly: boolean;
-   cityhall: boolean;
-   pageUpdated: boolean;
-   pluginId: string;
-   pageId: string;
-   link: string | null;
-+  webLinks: boolean;
- }
+@@ -50,6 +50,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+     let timer: ReturnType<typeof setTimeout> | undefined;
+     let attempt = 0;
+     let stopped = false;
++    let lastTick = Date.now();
  
- /** The `context` push: sent after `ready`, and again when `readOnly`, `cityhall` or `pageUpdated` changes. */
-@@ -207,6 +214,7 @@ export function PluginPageView({
- }: Props) {
-   const pages = usePluginPages();
-   const page = pages?.find((p) => p.plugin_id === pluginId && p.id === pageId);
-+  const opensLinks = page?.capabilities.includes("browser_open") ?? false;
-   const link = page?.deep_link && isDeepLinkValue(rawLink) ? rawLink : null;
-   const linkRef = useRef(link);
-   const [attempt, setAttempt] = useState(0);
-@@ -219,6 +227,8 @@ export function PluginPageView({
-     nonce: string;
-     /** The page's revision when the ticket was asked for; its frame shows this one or a newer one. */
-     revision?: string | null;
-+    /** Whether its links open by themselves: a sandbox applies only to the next document. */
-+    webLinks: boolean;
-     refused?: boolean;
-   } | null>(null);
-   const [lost, setLost] = useState(false);
-@@ -241,10 +251,14 @@ export function PluginPageView({
-   const [besidePref, toggleBeside] = usePersistedFlag(`aoe-plugin-page-split-beside:${pluginId}/${pageId}`, false);
-   const side: SplitSide = roomForBeside && besidePref ? "beside" : "below";
-   const ticket = page && minted?.url === page.url && minted.attempt === attempt ? minted : null;
-+  const webLinks = ticket?.webLinks ?? false;
-+  // A withdrawn permission ends with its document; a new one waits for the page's own reload.
-+  if (webLinks && !opensLinks) setAttempt(attempt + 1);
-   const loaded = !!ticket && loadedNonce === ticket.nonce;
-   const revision = page?.revision;
-   // Without a revision the file could not be read, or the Daemon is an older one.
--  const pageUpdated = !!ticket?.revision && !!revision && ticket.revision !== revision;
-+  const newFile = !!ticket?.revision && !!revision && ticket.revision !== revision;
-+  const pageUpdated = newFile || (!!ticket && opensLinks && !webLinks);
-   // The split lives inside the framed page; an error in its place takes the session pane with it.
-   const framed = !lost && !stalled && !(pages !== null && !page) && ticket?.src !== null && !ticket?.refused;
-   const framing = framed && !!ticket?.src;
-@@ -299,8 +313,9 @@ export function PluginPageView({
-         pluginId,
-         pageId,
-         link: linkRef.current,
-+        webLinks,
-       }),
--    [readOnly, cityhall, pageUpdated, pluginId, pageId],
-+    [readOnly, cityhall, pageUpdated, pluginId, pageId, webLinks],
-   );
-   // A second link while the page is open arrives here instead of remounting it.
-   useEffect(() => {
-@@ -355,33 +370,33 @@ export function PluginPageView({
-     loads.current = 0;
-     closePort(port);
-     setTabs(null);
-+    menuResolve.current?.(null);
-+    setMenuRequest(null);
-   }, []);
- 
--  const revisionRef = useRef(revision);
-+  const installed = useRef({ revision, webLinks: opensLinks });
-   useEffect(() => {
--    revisionRef.current = revision;
--  }, [revision]);
-+    installed.current = { revision, webLinks: opensLinks };
-+  }, [revision, opensLinks]);
-   const reloadRef = useRef<(channel: MessagePort) => Promise<void>>(() => Promise.resolve());
-   useEffect(() => {
-     reloadRef.current = async (channel) => {
-       const src = pageUrl && (await mintPluginPageTicket(pageUrl));
-       if (!src) throw new BridgeRefusal("failed", "The page could not be opened again.");
-       if (port.current !== channel) return;
--      menuResolve.current?.(null);
--      setMenuRequest(null);
-       nonce.current = newNonce();
--      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
-+      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision, webLinks: opensLinks });
+     const connect = () => {
+       timer = undefined;
+@@ -121,6 +122,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+       markClosed();
+       clearTimeout(timer);
+       attempt = 0;
++      lastTick = Date.now();
+       connect();
      };
--  }, [pageUrl, attempt, revision]);
-+  }, [pageUrl, attempt, revision, opensLinks]);
-   // The frame load authenticates with this ticket, so mint before rendering it.
-   useEffect(() => {
-     if (!pageUrl) return;
-     let cancelled = false;
--    const revision = revisionRef.current;
-+    const asked = installed.current;
-     void mintPluginPageTicket(pageUrl).then((src) => {
-       if (cancelled) return;
-       nonce.current = newNonce();
--      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
-+      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, ...asked });
-     });
+     redialRef.current = redial;
+@@ -158,13 +160,24 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+     // A page back from the bfcache can show a pageshow or an online without a visibilitychange, so both
+     // reach the same resume decision.
+     const stopNetwork = listen(resume, [window, "pageshow"], [window, "online"]);
++    // A resumed page may skip every page event, so a skipped interval also means the page was suspended.
++    const watchdog = setInterval(() => {
++      const now = Date.now();
++      const gap = now - lastTick;
++      lastTick = now;
++      if (gap <= SUSPEND_GAP_MS) return;
++      if (document.visibilityState !== "visible") return;
++      hiddenAt = 0;
++      redial();
++    }, LIVENESS_INTERVAL_MS);
+ 
+     connect();
      return () => {
-       cancelled = true;
-@@ -474,13 +489,14 @
+       stopped = true;
+       stopVisibility();
+       stopPagehide();
+       stopNetwork();
++      clearInterval(watchdog);
+       clearTimeout(timer);
+       ws?.close();
+     };
 ```
 
-**File**: `web/src/components/plugin/__tests__/PluginPageView.test.tsx` (modified, +37/-0)
+**File**: `web/src/hooks/useSessions.ts` (modified, +23/-4)
 ```diff
-@@ -388,6 +388,7 @@ describe("PluginPageView", () => {
-         pageId: "board",
-         bridgeVersion: 1,
-         link: null,
-+        webLinks: false,
-         inputBridge: true,
-         headerTabs: true,
-         inlineMedia: true,
-@@ -541,6 +542,42 @@ describe("PluginPageView", () => {
-     expect(pushes(channel.port, "context").map((c) => c.pageUpdated)).toEqual([false]);
-   });
+@@ -24,7 +24,7 @@ import {
+   wasAuthRejected,
+ } from "../lib/connectionState";
+ import { reportError } from "../lib/logger";
+-import { listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
++import { LIVENESS_INTERVAL_MS, listen, RESUME_DIAL_GRACE_MS, SUSPEND_GAP_MS } from "./domEvents";
+ import {
+   applyViewPatch,
+   DEFAULT_SIDEBAR_VIEW,
+@@ -39,6 +39,7 @@ import {
  
-+  it("opens the page anew when an update drops its link permission, and offers a new one for its next reload", async () => {
-+    const granted = { ...board, capabilities: [...board.capabilities, "browser_open"] };
-+    const frameNow = async () => (await screen.findByTestId("plugin-page-frame")) as HTMLIFrameElement;
-+    const popups = (f: HTMLIFrameElement) => f.getAttribute("sandbox")!.includes("allow-popups");
-+    h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
-+    h.renderSessionMenu.mockReturnValue(<div data-testid="host-menu" />);
-+    h.pages = [board];
-+    const { frame, port, request, rerender, unmount } = await readyFrame();
-+    h.pages = [granted];
-+    rerender(<Host />);
-+    expect(await frameNow()).toBe(frame);
-+    expect(popups(frame)).toBe(false);
-+    expect(pushes(port, "context").map((c) => [c.pageUpdated, c.webLinks])).toEqual([
-+      [false, false],
-+      [true, false],
-+    ]);
-+    await request({ aoeBridge: 1, id: "n", method: "reload" });
-+    expect(await frameNow()).not.toBe(frame);
-+    expect(popups(await frameNow())).toBe(true);
-+    unmount();
+ const POLL_INTERVAL = 3000;
+ const POLL_DEADLINE_MS = 15000;
++const POLL_STALL_MS = 10000;
+ 
+ const keepIfSame = (next: string[]) => (prev: string[]) => (sameList(prev, next) ? prev : next);
+ const keepIfSameOrder = (next: GroupOrder) => (prev: GroupOrder) => {
+@@ -464,12 +465,14 @@ export function useSessions() {
+     let controller: AbortController | undefined;
+     let refreshQueued = false;
+     let lastReadStartedAt = 0;
++    let nextPollAt = 0;
+     const scheduleNext = () => {
+       controller = undefined;
+       if (refreshQueued) {
+         refreshQueued = false;
+         void readList(false);
+       } else {
++        nextPollAt = Date.now() + POLL_INTERVAL;
+         timer = setTimeout(() => void readList(true), POLL_INTERVAL);
+       }
+     };
+@@ -518,7 +521,7 @@ export function useSessions() {
+     // A suspended page's timers may not fire on return, so any return always redials and restarts the poll loop.
+     // A burst of resume events is deduped by when the last read actually started.
+     const onResume = (event: string) => {
+-      logLifecycle(event);
++      logLifecycle(`${event} ${document.visibilityState}`);
+       if (document.visibilityState !== "visible") return;
+       // A read in flight across a network change may be hanging, so online always redials.
+       if (event !== "online" && Date.now() - lastReadStartedAt < RESUME_DIAL_GRACE_MS) {
+@@ -530,21 +533,37 @@ export function useSessions() {
+     };
+     const onVisibility = () => {
+       if (document.visibilityState === "hidden") {
+-        logLifecycle("visibility hidden");
++        logLifecycle(`visibility ${document.visibilityState}`);
+         return;
+       }
+-      onResume("visibility visible");
++      onResume("visibility");
+     };
+     const onPageshow = () => onResume("pageshow");
+     const onOnline = () => onResume("online");
+     const stopVisibility = listen(onVisibility, [document, "visibilitychange"]);
+     const stopPageshow = listen(onPageshow, [window, "pageshow"]);
+     const stopOnline = listen(onOnline, [window, "online"]);
++    // Recovery must not depend on page events while visible: a skipped interval means the page was suspended, and a
++    // visible page with no read started for POLL_STALL_MS has a dead poll loop. A hidden page redials on its return.
++    let lastTick = Date.now();
++    const watchdog = setInterval(() => {
++      const now = Date.now();
++      const gap = now - lastTick;
++      lastTick = now;
++      if (document.visibilityState !== "visible") return;
++      if (
++        gap > SUSPEND_GAP_MS ||
++        (controller === undefined && now > nextPollAt && now - lastReadStartedAt > POLL_STALL_MS)
++      ) {
++        onResume("watchdog");
++      }
++    }, LIVENESS_INTERVAL_MS);
+     void readList(true);
+     return () => {
+       stopOnline();
+       stopVisibility();
+       stopPageshow();
++      clearInterval(watchdog);
+       refreshList.current = null;
+       retryList.current = null;
+       clearTimeout(timer);
+```
+
+**File**: `web/src/lib/logger.test.ts` (modified, +43/-0)
+```diff
+@@ -79,4 +79,47 @@ describe("logger", () => {
+       }),
+     ]);
+   });
 +
-+    h.mint.mockClear();
-+    const open = await readyFrame();
-+    await open.request({ aoeBridge: 1, id: "m", method: "session.contextMenu", params: { id: "s", x: 0, y: 0 } });
-+    await screen.findByTestId("host-menu");
-+    h.pages = [board];
-+    open.rerender(<Host />);
-+    const next = await frameNow();
-+    expect(next).not.toBe(open.frame);
-+    expect(next.src).not.toBe(open.frame.src);
-+    expect(popups(next)).toBe(false);
-+    expect(h.mint).toHaveBeenCalledTimes(2);
-+    expect(open.port.close).toHaveBeenCalled();
-+    expect(screen.queryByTestId("host-menu")).toBeNull();
++  it("keeps entries enqueued while a flush is in flight and sends them on the next flush", async () => {
++    const { reportError } = await freshLogger();
++    const first = Promise.withResolvers<Response>();
++    fetchMock.mockImplementationOnce(() => first.promise).mockResolvedValue(new Response("ok"));
++    reportError(new Error("first"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++
++    reportError(new Error("second"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++
++    first.resolve(new Response("ok"));
++    await vi.advanceTimersByTimeAsync(0);
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(2);
++    expect(entries(1).map((entry) => entry.message)).toEqual(["second"]);
 +  });
 +
-   it("archives and trashes the target session, replying null or failed", async () => {
-     h.pages = [{ ...board, capabilities: ["session.read", "session.write"] }];
-     h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
++  it("aborts a hung flush so later entries deliver", async () => {
++    const { reportError } = await freshLogger();
++    let signal: AbortSignal | undefined;
++    fetchMock.mockImplementationOnce((_url: string, init: RequestInit) => {
++      const requestSignal = init.signal!;
++      signal = requestSignal;
++      return new Promise((_resolve, reject) => {
++        requestSignal.addEventListener("abort", () => reject(new Error("aborted")));
++      });
++    });
++    reportError(new Error("hung"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++    expect(signal?.aborted).toBe(false);
++
++    await vi.advanceTimersByTimeAsync(5000);
++    expect(signal?.aborted).toBe(true);
++
++    reportError(new Error("after"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(2);
++    expect(entries(1).map((entry) => entry.message)).toEqual(["after"]);
++  });
+ });
+```
+
+**File**: `web/src/lib/logger.ts` (modified, +25/-8)
+```diff
+@@ -1,4 +1,4 @@
+-// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
++// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, visible, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
+ 
+ export type ClientLogLevel = "error" | "warn" | "info" | "debug";
+ 
+@@ -19,6 +19,7 @@ const ENDPOINT = "/api/client-log";
+ const RATE_CAP = 10;
+ const RATE_REFILL_PER_SEC = 10;
+ const FLUSH_INTERVAL_MS = 2000;
++const FLUSH_TIMEOUT_MS = 5000;
+ const MAX_BATCH = 20;
+ const MAX_BATCH_BYTES = 48 * 1024;
+ 
+@@ -69,7 +70,6 @@ function normalizeError(err: unknown): { message: string; stack?: string } {
+ }
+ 
+ function enqueue(entry: ClientLogEntry): void {
+-  if (isReporting) return;
+   if (!tryConsumeToken()) {
+     dropped += 1;
+     return;
+@@ -84,6 +84,7 @@ async function flush(viaBeacon: boolean): Promise<void> {
+   if (queue.length === 0 && dropped === 0) return;
+   if (isReporting) return;
+   isReporting = true;
++  let timeout: ReturnType<typeof setTimeout> | undefined;
+   try {
+     const batch = queue;
+     queue = [];
+@@ -108,16 +109,30 @@ async function flush(viaBeacon: boolean): Promise<void> {
+       navigator.sendBeacon(ENDPOINT, blob);
+       return;
+     }
+-    await fetch(ENDPOINT, {
+-      method: "POST",
+-      headers: { "content-type": "application/json" },
+-      body: json,
+-      keepalive: true,
+-      credentials: "include",
++    const controller = new AbortController();
++    let rejectDeadline: (reason: Error) => void = () => {};
++    const deadline = new Promise<never>((_, reject) => {
++      rejectDeadline = reject;
+     });
++    timeout = setTimeout(() => {
++      controller.abort();
++      rejectDeadline(new Error("log flush timeout"));
++    }, FLUSH_TIMEOUT_MS);
++    await Promise.race([
++      fetch(ENDPOINT, {
++        method: "POST",
++        headers: { "content-type": "application/json" },
++        body: json,
++        keepalive: true,
++        credentials: "include",
++        signal: controller.signal,
++      }),
++      deadline,
++    ]);
+   } catch {
+     // Drop the batch on failure; don't recurse into the logger.
+   } finally {
++    clearTimeout(timeout);
+     isReporting = false;
+   }
+ }
+@@ -169,6 +184,8 @@ export function installClientLogger(): void {
+   document.addEventListener("visibilitychange", () => {
+     if (document.visibilityState === "hidden") {
+       void flush(true);
++    } else if (document.visibilityState === "visible") {
++      void flush(false);
+     }
+   });
+ 
 ```
 
 ---
 
-### Incident Patch 3: `30bb94a5` (2026-12-20)
-**Commit Message**: fix(worktree): keep checkouts with uncommitted changes in worktree cleanup (#7556)
+### Incident Patch 2: `98c15708` (2026-12-22)
+**Commit Message**: fix(tmux): keep an approval reply from reaching another session (#7809)
 
-* fix(worktree): keep checkouts with uncommitted changes in worktree cleanup
+* fix(tmux): keep an approval reply from reaching another session
 
-`aoe worktree cleanup --force` deleted orphaned checkouts with uncommitted
-changes, and the list did not say so. The list now marks them, and after the
-prompt each checkout is read again and kept if it has changes or cannot be
-read.
-Cleanup prints the git command that removes it.
+The reply went to a bare pane id. A new tmux server starts its pane ids
+over, so if the server was replaced between finding the pane and sending
+the keys, they were typed into another session. Send it like every other
+input: one tmux command checks the server, session and pane, then types.
 
-Interrupted purges are still removed: a half-deleted checkout always looks
-changed.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(tmux): accept a delivered key when a tmux hook prints
 
-* fix(worktree): never treat a session with an unfinished attach as orphaned
+An `after-send-keys` hook's output comes back before aoe's
+acknowledgement, so a delivered approval key counted as failed and the
+later keys were not sent. Also stop both test servers when the test
+panics.
 
-Its row names the old path, where no checkout is left. The Attach
-reservation already protects it, so this only guards against a later
-change that loses the reservation.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(worktree): keep a checkout that cleanup listed as kept
-
-If its changes were committed while the prompt waited, the second check found
-it clean and cleanup deleted it, though the confirmed count left it out.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTE
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `docs/cli/reference.md` (modified, +1/-1)
+**File**: `src/tmux/session.rs` (modified, +101/-34)
 ```diff
-@@ -1454,7 +1454,7 @@ Cleanup orphaned worktrees
- 
- ###### **Options:**
- 
--* `-f`, `--force` — Actually remove worktrees (default is dry-run)
-+* `-f`, `--force` — Actually remove worktrees (default is dry-run), except those with uncommitted changes
- 
- 
- 
-```
-
-**File**: `docs/guides/worktrees.md` (modified, +2/-0)
-```diff
-@@ -94,6 +94,8 @@ After `git worktree add`, a checkout with a `.gitmodules` file gets `git submodu
- Deleting a session prompts to remove an AoE-managed worktree, or pass
- `--delete-worktree`. Manual worktrees and non-worktree sessions are left alone.
- 
-+`aoe worktree cleanup --force` removes checkouts no session uses. It keeps one with uncommitted changes, or whose changes cannot be read, and prints the git command that removes it. Ignored files do not count as changes.
-+
- ### Trashing relocates the worktree
- 
- Trashing a managed worktree session moves its checkout into a sibling `.aoe-trash/<session-id>` holding directory via `git worktree move`. If relocation fails, the session remains in the trash and its recorded path is unchanged. The default branch checkout is protected as described below. A worktree that another session also uses stays where it is.
-```
-
-**File**: `src/cli/worktree.rs` (modified, +71/-17)
-```diff
-@@ -5,6 +5,7 @@ use clap::Subcommand;
- use std::collections::HashSet;
- use std::path::PathBuf;
- 
-+use crate::git::cleanup::may_have_uncommitted_changes;
- use crate::git::{GitWorktree, WorktreeEntry};
- use crate::session::deletion::{scan_paths_in_use, PathsInUse};
- use crate::session::orphans::{
-@@ -26,7 +27,7 @@ pub enum WorktreeCommands {
- 
-     /// Cleanup orphaned worktrees
-     Cleanup {
--        /// Actually remove worktrees (default is dry-run)
-+        /// Actually remove worktrees (default is dry-run), except those with uncommitted changes
-         #[arg(short = 'f', long = "force")]
-         force: bool,
-     },
-@@ -186,11 +187,14 @@ pub(crate) fn purging_paths(orphans: &[WorktreeEntry]) -> HashSet<PathBuf> {
- 
- /// Removes the listed orphaned worktrees and returns how many were removed. An abandoned purge is
- /// removed only while it is still marked and its claim held: recovery may since have kept it for
--/// a session to adopt.
-+/// a session to adopt. Any other checkout with uncommitted changes, now or when listed (`changed`),
-+/// is kept; an interrupted purge always looks changed, and its session was already deleted on
-+/// request.
- pub(crate) fn remove_orphaned_worktrees(
-     git_wt: &GitWorktree,
-     orphans: &[WorktreeEntry],
-     purging: &HashSet<PathBuf>,
-+    changed: &HashSet<PathBuf>,
- ) -> usize {
-     let mut removed = 0;
-     for wt in orphans {
-@@ -206,6 +210,15 @@ pub(crate) fn remove_orphaned_worktrees(
-         } else if GitWorktree::is_purging(&wt.path) {
-             eprintln!("✗ Skipped {}: its purge is in progress", wt.path.display());
-             continue;
-+        } else if changed.contains(&wt.path) || may_have_uncommitted_changes(&wt.path) {
-+            // Git needs the second --force because AoE locks its worktrees.
-+            eprintln!(
-+                "✗ Kept {}: it had uncommitted changes, or could not be read. To remove it anyway:\n    git -C {} worktree remove --force --force {}",
-+                wt.path.display(),
-+                shell_words::quote(&git_wt.repo_path.to_string_lossy()),
-+                shell_words::quote(&wt.path.to_string_lossy()),
-+            );
-+            continue;
-         } else {
-             None
-         };
-@@ -235,6 +248,7 @@ pub(crate) fn remove_confirmed_worktrees(
-     git_wt: &GitWorktree,
-     orphans: &[WorktreeEntry],
-     purging: &HashSet<PathBuf>,
-+    changed: &HashSet<PathBuf>,
- ) -> Result<usize> {
-     let _transition = crate::session::StorageTransition::acquire()?;
-     let storages = crate::session::list_profiles()?
-@@ -257,7 +271,7 @@ pub(crate) fn remove_confirmed_worktrees(
-         for wt in &kept {
-             eprintln!("✗ Skipped {}: a session now uses it", wt.path.display());
-         }
--        Ok(remove_orphaned_worktrees(git_wt, &free, purging))
-+        Ok(remove_orphaned_worktrees(git_wt, &free, purging, changed))
-     })?
- }
- 
-@@ -296,6 +310,12 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
-         }
-     }
-     let purging = purging_paths(&orphaned_worktrees);
-+    let changed: HashSet<PathBuf> = orphaned_worktrees
-+        .iter()
-+        .filter(|wt| !purging.contains(&wt.path) && may_have_uncommitted_changes(&wt.path))
-+        .map(|wt| wt.path.clone())
-+        .collect();
-+    let removable = orphaned_worktrees.len() - changed.len();
- 
-     if !protected_worktrees.is_empty() {
-         println!("Skipped (default-branch checkouts, never removed):\n");
-@@ -330,6 +350,9 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
-             let branch = wt.branch.as_ref().unwrap_or(&unknown);
-             println!("  • {}", wt.path.display());
-             println!("    Branch: {}", branch);
-+            if changed.contains(&wt.path) {
-+                println!("    Uncommitted changes: kept");
-+            }
-         }
-         println!();
-     }
-@@ -339,18 +362,15 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
-         println!();
-         println!("What would be cleaned up:");
-         println!("  - {} orphaned sessions", orphaned_sessions.len());
--        println!("  - {} orphaned worktrees", orphaned_worktrees.len());
-+        println!("  - {removable} orphaned worktrees");
-         return checked;
+@@ -2003,9 +2003,7 @@ impl Session {
+     /// input path: raw bytes from the browser (printables, CSI sequences,
+     /// control bytes) all ride the same encoding.
+     pub fn send_raw_bytes(&self, bytes: &[u8]) -> Result<()> {
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        InputPane::Resolved(&target).send_raw_bytes(bytes)
++        InputPane::Observed(&self.observe_live_pane()?).send_raw_bytes(bytes)
      }
  
-     use std::io::{self, Write};
+     /// Paste `text` into the session's first pane through tmux's own paste
+@@ -2017,9 +2015,7 @@ impl Session {
+     ///
+     /// tmux translates LF to CR by default.
+     pub fn paste_text(&self, text: &str) -> Result<()> {
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        InputPane::Resolved(&target).paste(text)
++        InputPane::Observed(&self.observe_live_pane()?).paste(text)
+     }
  
-     print!("\nProceed with cleanup? This will:\n");
-     println!("  - Remove {} sessions from aoe", orphaned_sessions.len());
--    println!(
--        "  - Delete {} worktree directories",
--        orphaned_worktrees.len()
--    );
-+    println!("  - Delete {removable} worktree directories");
-     print!("(y/N): ");
-     io::stdout().flush()?;
+     pub fn get_pane_pid(&self) -> Option<u32> {
+@@ -2039,7 +2035,7 @@ impl Session {
+     }
  
-@@ -376,7 +396,8 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
-         let main_repo = GitWorktree::find_main_repo(&current_dir)?;
-         let git_wt = GitWorktree::new(main_repo)?;
+     /// Send literal text to the session's first window pane, followed by Enter.
+-    /// Short single-line text is delivered via `send-keys -l`; multi-line or
++    /// Short single-line text is delivered via `send-keys`; multi-line or
+     /// long payloads route through `paste-buffer -p` (bracketed paste) so the
+     /// receiving agent ingests the whole block as a paste rather than
+     /// submitting per line.
+@@ -2057,9 +2053,7 @@ impl Session {
+             bail!("Session does not exist: {}", self.name);
+         }
  
--        removed_count += remove_confirmed_worktrees(&git_wt, &orphaned_worktrees, &purging)?;
-+        removed_count +=
-+       
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        Self::send_keys_to(InputPane::Resolved(&target), text, enter_delay_ms, || {})
++        Self::send_keys_to_observed_pane(&self.observe_live_pane()?, text, enter_delay_ms, || {})
+     }
+ 
+     /// Send text and Enter to the selected physical pane, not a later replacement.
+@@ -2088,6 +2082,14 @@ impl Session {
+         super::utils::observe_input_pane(&self.name, pane, &crate::tmux::TmuxCommandDeadline::new())
+     }
+ 
++    /// The live pane with its session, process and server: another server can reuse a bare
++    /// pane id for another session, so input must not address one.
++    fn observe_live_pane(&self) -> Result<crate::session::LegacyToolObservation> {
++        let deadline = crate::tmux::TmuxCommandDeadline::new();
++        let pane = self.live_pane_target_with_deadline(&deadline)?;
++        super::utils::observe_input_pane(&self.name, &pane, &deadline)
++    }
++
+     pub fn send_keys_to_observed_pane(
+         receipt: &crate::session::LegacyToolObservation,
+         text: &str,
+@@ -2317,26 +2319,25 @@ impl Session {
+             "if-shell", "-t", &target, "-F", &condition, &effect, refused,
+         ]);
+         let output = deadline.run(&mut command)?;
+-        if foreground.is_some() {
+-            anyhow::ensure!(
+-                output.status.success()
+-                    && String::from_utf8_lossy(&output.stdout)
+-                        .lines()
+-                        .any(|line| line.trim() == "aoe-input-accepted"),
+-                "The confirmed agent process changed before input could be delivered"
+-            );
++        let stdout = String::from_utf8_lossy(&output.stdout);
++        // The user's tmux hooks can print to the same output.
++        let answered = |answer: &str| {
++            output.status.success() && stdout.lines().any(|line| line.trim() == answer)
++        };
++        if answered("aoe-input-accepted") {
+             return Ok(());
+         }
+-        if output.status.success() && output.stdout == b"aoe-input-refused\n" {
++        anyhow::ensure!(
++            foreground.is_none(),
++            "The confirmed agent process changed before input could be delivered"
++        );
++        if answered("aoe-input-refused") {
+             return Err(InputTargetChanged.into());
+         }
+-        anyhow::ensure!(
+-            output.status.success() && output.stdout == b"aoe-input-accepted\n",
+-            "terminal input was not acknowledged: {}{}",
+-            String::from_utf8_lossy(&output.stdout),
++        bail!(
++            "terminal input was not acknowledged: {stdout}{}",
+             String::from_utf8_lossy(&output.stderr)
+-        );
+-        Ok(())
++        )
+     }
+ 
+     /// Send exactly these tokens, with no implicit Enter, to answer an agent's own
+@@ -2346,16 +2347,14 @@ impl Session {
+             bail!("Session does not exist: {}", self.name);
+         }
+ 
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
++        let receipt = self.observe_live_pane()?;
++        #[cfg(test)]
++        crate::tmux::test_helpers::after_input_check(&receipt.identity.pane_id);
++        let input = InputPane::Observed(&receipt);
+         for token in tokens {
+             match token {
+-                crate::agents::KeyToken::Literal(tex
 ```
 
-**File**: `src/git/cleanup.rs` (modified, +14/-8)
+**File**: `web/scripts/check-env-isolation.mjs` (modified, +1/-0)
 ```diff
-@@ -196,26 +196,32 @@ pub fn is_not_a_worktree_error(error: &str) -> bool {
- /// the caller treats this as "no list available" and falls back to the bare
- /// stderr.
- pub fn list_dirty_files(worktree_path: &Path) -> Vec<String> {
--    let Ok(repo) = open_repo_at(worktree_path) else {
--        return Vec::new();
--    };
-+    dirty_files(worktree_path).unwrap_or_default()
-+}
-+
-+/// Whether `worktree_path` has modified, staged or untracked files. A checkout that cannot be read
-+/// counts as changed.
-+pub fn may_have_uncommitted_changes(worktree_path: &Path) -> bool {
-+    dirty_files(worktree_path).map_or(true, |files| !files.is_empty())
-+}
-+
-+fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
-+    let repo = open_repo_at(worktree_path)?;
+@@ -94,6 +94,7 @@ const TEST_BINARY_READS = new Set([
+   "AOE_TEST_PANE_QUERY_LOCALE_CHILD",
+   "AOE_TEST_PIPE_SOCKET_CHILD",
+   "AOE_TEST_READY_UNKNOWN_CHILD",
++  "AOE_TEST_REPLY_AFTER_SERVER_SWAP_CHILD",
+   "AOE_TEST_TMUX_EMPTY_CHILD",
+   "AOE_TEST_TMUX_ABSENCE_CHILD",
+   "AOE_TEST_TMUX_KILL_CHILD",
+```
+
+---
+
+### Incident Patch 3: `4576f62d` (2026-12-22)
+**Commit Message**: fix(deps): upgrade git2 to 0.22 (#7807)
+
+Clears RUSTSEC-2026-0706. libgit2 2.0 refreshes stale index entries during
+status and workdir diffs; both scans opt out, so they still never take
+index.lock. Branch names that are not UTF-8 are errors now and stay skipped.
+
+Fixes #7804
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +4/-5)
+```diff
+@@ -1937,14 +1937,13 @@ dependencies = [
  
+ [[package]]
+ name = "git2"
+-version = "0.21.0"
++version = "0.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
++checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
+ dependencies = [
+  "bitflags 2.13.2",
+  "libc",
+  "libgit2-sys",
+- "log",
+  "openssl-sys",
+ ]
+ 
+@@ -2749,9 +2748,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+ [[package]]
+ name = "libgit2-sys"
+-version = "0.18.8+1.9.7"
++version = "0.19.0+2.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f7c568b25d7489bc3fb2988ed69ab111d2944d2f5fec3d5c987fe545ea97b50"
++checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
+ dependencies = [
+  "cc",
+  "libc",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ rattles = "0.3"
+ regex = "1.10"
+ 
+ # Git operations
+-git2 = "0.21"
++git2 = "0.22"
+ 
+ # Diff computation
+ similar = "3.1"
+```
+
+**File**: `aoe-core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ regex-automata = { version = "0.4", default-features = false, features = ["nfa",
+ tokio-stream = { version = "0.1", default-features = false, features = ["sync"] }
+ 
+ # Git operations
+-git2 = "0.21"
++git2 = "0.22"
+ 
+ # Diff computation
+ similar = "3.1"
+```
+
+**File**: `docs/installation.md` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ cd agent-of-empires && cargo build --release
+ 
+ Add `--features web` for the dashboard, which requires Node and npm. The default-enabled `vendored` feature selects OpenSSL and SQLite vendoring.
+ 
+-For system libraries, install `pkg-config` and compatible libgit2, OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
++For system libraries, install `pkg-config`, libgit2 2.0.x, and OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
+ 
+ ```bash
+ LIBGIT2_NO_VENDOR=1 cargo build --release --no-default-features --features default-plugins
+```
+
+**File**: `src/git/cleanup.rs` (modified, +3/-1)
+```diff
+@@ -211,7 +211,9 @@ fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
      let mut opts = git2::StatusOptions::new();
      opts.include_untracked(true)
          .recurse_untracked_dirs(true)
-         .include_ignored(false);
+-        .include_ignored(false);
++        .include_ignored(false)
++        // A check must not take `index.lock` from an agent's git.
++        .update_index(false);
  
--    let Ok(statuses) = repo.statuses(Some(&mut opts)) else {
--        return Vec::new();
--    };
-+    let statuses = repo.statuses(Some(&mut opts))?;
+     let statuses = repo.statuses(Some(&mut opts))?;
  
-     let mut out = Vec::new();
-     for entry in statuses.iter() {
-         let path = entry.path().unwrap_or("<unreadable path>").to_string();
-         let label = describe_status(entry.status());
-         out.push(format!("{} {}", label, path));
-     }
--    out
-+    Ok(out)
- }
- 
- fn describe_status(status: git2::Status) -> &'static str {
-@@ -334,7 +340,7 @@ pub fn is_submodule_blocker(error: &str) -> bool {
- /// The target is resolved against the worktree, since aoe rewrites every
- /// managed worktree's pointer to a relative path in `create_worktree` and git
- /// itself writes one under `worktree.useRelativePaths`.
--pub(crate) fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
-+pub fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
-     let contents = std::fs::read_to_string(worktree_path.join(".git")).ok()?;
-     let raw = contents
-         .lines()
 ```
 
-**File**: `src/session/orphans.rs` (modified, +4/-1)
+**File**: `src/git/diff.rs` (modified, +53/-3)
 ```diff
-@@ -35,7 +35,10 @@ pub(super) fn purge_aside_path(inst: &Instance) -> Option<PathBuf> {
- /// A row is orphaned once its checkout is gone and no lifecycle operation, such as a purge that
- /// may restore it, has it reserved.
- pub fn is_orphaned_session(inst: &Instance, now: crate::time::Timestamp) -> bool {
--    if inst.has_fresh_lifecycle_reservation(now) || inst.has_pending_trash() {
-+    if inst.has_fresh_lifecycle_reservation(now)
-+        || inst.has_pending_trash()
-+        || inst.pending_attach_move.is_some()
-+    {
-         return false;
+@@ -143,6 +143,8 @@ fn scan_changed_files(
+     let mut opts = git2::DiffOptions::new();
+     opts.include_untracked(true);
+     opts.recurse_untracked_dirs(true);
++    // Clients poll this next to a working agent, whose git needs `index.lock`.
++    opts.update_index(false);
+ 
+     // Base tree to working directory through the index, as `git diff <base>` does.
+     let diff = repo.diff_tree_to_workdir_with_index(Some(&base_tree), Some(&mut opts))?;
+@@ -742,7 +744,7 @@ pub fn list_branches(repo_path: &Path) -> Result<Vec<String>> {
+     // Local branches
+     for branch in repo.branches(Some(git2::BranchType::Local))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             branches.push(name.to_string());
+         }
      }
-     if inst.worktree_info.is_some() {
+@@ -781,7 +783,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
+ 
+     for branch in repo.branches(Some(git2::BranchType::Local))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             locals.insert(name.to_string());
+             entries.push(BranchEntry {
+                 name: name.to_string(),
+@@ -792,7 +794,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
+ 
+     for branch in repo.branches(Some(git2::BranchType::Remote))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             // Strip the leading "<remote>/" segment. `HEAD` symbolic
+             // refs ("origin/HEAD") are skipped; they're not a real
+             // branch the user can base off.
+@@ -1101,6 +1103,54 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn change_scans_leave_a_stale_index_untouched() {
++        let (dir, repo) = setup_test_repo();
++        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(100);
++        let file = fs::File::options()
++            .write(true)
++            .open(dir.path().join("test.txt"))
++            .unwrap();
++        file.set_modified(old).unwrap();
++        let index = || fs::read(repo.path().join("index")).unwrap();
++        let before = index();
++
++        assert!(compute_changed_files_against(dir.path(), DiffBase::Head)
++            .unwrap()
++            .is_empty());
++        assert!(!crate::git::cleanup::may_have_uncommitted_changes(
++            dir.path()
++        ));
++        assert!(index() == before);
++
++        // The entry was stale: a scan that may write refreshes it.
++        let mut opts = git2::StatusOptions::new();
++        repo.statuses(Some(opts.update_index(true))).unwrap();
++        assert!(index() != before);
++    }
++
++    #[test]
++    fn branch_listings_skip_a_name_that_is_not_utf8() {
++        let (dir, repo) = setup_test_repo();
++        let head = repo.head().unwrap().peel_to_commit().unwrap();
++        repo.branch("good", &head, false).unwrap();
++        // Packed, since some filesystems refuse such a file name.
++        let mut packed = Vec::new();
++        for prefix in ["refs/heads/", "refs/remotes/origin/"] {
++            packed.extend_from_slice(format!("{} {prefix}", head.id()).as_bytes());
++            packed.extend_from_slice(b"bad-\xff\n");
++        }
++        fs::write(repo.path().join("packed-refs"), packed).unwrap();
++        assert!(repo
++            .branches(None)
++            .unwrap()
++            .any(|b| b.unwrap().0.name().is_err()));
++
++        assert!(list_branches(dir.path()).unwrap().contains(&"good".into()));
++        let entries = list_branches_with_remotes(dir.path()).unwrap();
++        assert!(entries.iter().any(|b| b.name == "good"));
++    }
++
+     #[test]
+     fn uncommitted_changes_on_an_unborn_branch_are_the_whole_tree() {
+         let dir = TempDir::new().unwrap();
+```
+
+**File**: `src/git/worktree/branch.rs` (modified, +4/-4)
+```diff
+@@ -42,7 +42,7 @@ struct Candidate {
+ fn collect_default_branch_candidates(repo: &git2::Repository) -> Vec<Candidate> {
+     let remote_names: Vec<String> = repo
+         .remotes()
+-        .map(|rs| rs.iter().flatten().flatten().map(String::from).collect())
++        .map(|rs| rs.iter().flatten().map(String::from).collect())
+         .unwrap_or_default();
+ 
+     let mut wanted: Vec<(String, Option<String>, bool)> = Vec::new();
+@@ -103,7 +103,7 @@ impl GitWorktree {
+         let repo = open_repo_at(&self.repo_path).ok()?;
+         let remotes = repo.remotes().ok()?;
+         let mut best: Option<(String, i64)> = None;
+-        for remote in remotes.iter().flatten().flatten() {
++        for remote in remotes.iter().flatten() {
+             let Some(t) = repo
+                 .find_branch(&format!("{remote}/{branch_name}"), git2::BranchType::Remote)
+                 .ok()
+@@ -144,7 +144,7 @@ impl GitWorktree {
+         if repo.is_bare() {
+             names.extend(symbolic_branch("HEAD", "refs/heads/"));
+         }
+-        for remote in repo.remotes()?.iter().flatten().flatten() {
++        for remote in repo.remotes()?.iter().flatten() {
+             names.extend(symbolic_branch(
+                 &format!("refs/remotes/{remote}/HEAD"),
+                 &format!("refs/remotes/{remote}/"),
+@@ -177,7 +177,7 @@ impl GitWorktree {
+ 
+         if candidates.is_empty() {
+             if let Some(Ok((branch, _))) = repo.branches(Some(git2::BranchType::Local))?.next() {
+-                if let Ok(Some(name)) = branch.name() {
++                if let Ok(name) = branch.name() {
+                     return Ok(DefaultBranchInfo {
+                         name: name.to_string(),
+                         remote: None,
+```
+
+**File**: `src/git/worktree/create.rs` (modified, +1/-3)
+```diff
+@@ -526,9 +526,7 @@ impl GitWorktree {
+             .is_some_and(|branches| {
+                 branches.filter_map(|b| b.ok()).any(|(b, _)| {
+                     b.name()
+-                        .ok()
+-                        .flatten()
+-                        .is_some_and(|name| name.ends_with(&suffix) || name == branch)
++                        .is_ok_and(|name| name.ends_with(&suffix) || name == branch)
+                 })
+             });
+         if has_remote {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7601** (2026-12-20): feat(plugins): let a plugin page write to the clipboard in Chrome (@njbrake)
-- **PR #7600** (2026-12-20): perf(plugins): let the browser keep a plugin page and ask before each use (@njbrake)
-- **PR #7578** (2026-12-20): fix(web): say connector instead of ACP adapter on the page (@njbrake)
-- **PR #7577** (2026-12-20): feat(serve): transcribe speech with ElevenLabs and xAI (@njbrake)
-- **PR #7576** (2026-12-20): docs(plugin-api): say when the host mints a preassigned session id (@klubrake)
-- **PR #7574** (2026-12-20): refactor(server): decouple cli session selection (@jerome-benoit)
+- **PR #7820** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@njbrake)
+- **PR #7817** (2026-12-22): ci(release): build the ARM Linux binary with thin LTO (@njbrake)
+- **PR #7809** (2026-12-22): fix(tmux): keep an approval reply from reaching another session (@njbrake)
+- **PR #7808** (closed): feat(work-sources): add core work-source feed for plugins (@athal7)
+- **PR #7807** (2026-12-22): fix(deps): upgrade git2 to 0.22 (@njbrake)
+- **PR #7793** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.omp (@njbrake)
 
 ---
 
@@ -2474,25 +3148,48 @@ Co-authored-by: Claude Opus 5.5 <[REDACTE
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. session): recover restored tmux name collisions
+## X. web): recover suspended sessions without page events
 
 **RULE**:
-When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/hooks/__tests__/useSessionsPolling.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f682c35c`: session): recover restored tmux name collisions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aaaef1af`: web): recover suspended sessions without page events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/hooks/__tests__/useSessionsPolling.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    RestoredShellCollision,
-            Self::RestoredShellCollision => "restored_shell_collision",
-            | Self::RestoredShellCollision
-            b"restored_shell_collision" => Self::RestoredShellCollision,
-            RestoredShellCollision,
+
+  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
+    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
+    renderHook(() => useSessions());
+    await settle();
+    expect(fetchSessions).toHaveBeenCalledTimes(1);
+
+    vi.setSystemTime(Date.now() + 6000);
+    await settle(1000);
+    expect(fetchSessions).toHaveBeenCalledTimes(2);
+  });
+
+  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
+    const intervalSpy = vi.spyOn(globalThis, "setInterval");
+    vi.mocked(fetchSessions)
+      .mockResolvedValueOnce(envelope(["initial"], 1n))
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue(envelope(["fresh"], 3n));
+    const { result } = renderHook(() => useSessions());
+    await settle();
+    await settle(GAP);
+    expect(fetchSessions).toHaveBeenCalledTimes(2);
+    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
+    expect(watchdog).toBeTypeOf("function");
+
+    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
+    act(() => {
+      Object.definePr
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2502,7 +3199,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f682c35c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aaaef1af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

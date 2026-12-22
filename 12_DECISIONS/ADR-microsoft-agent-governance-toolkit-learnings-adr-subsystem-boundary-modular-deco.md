@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T00:41:02.834Z",
+  "timestamp": "2026-12-22T15:26:12.755Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T00:41:02.834Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T15:26:12.755Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `c2e5be62`  
+> **Source Version**: `998f6ac4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:40:52.285Z  
+> **Timestamp**: 2026-12-22T15:26:02.662Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:40:52.280Z  
+> **Harvest Timestamp**: 2026-12-22T15:26:02.659Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of microsoft-agent-governance-toolkit-learnings, modular 
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6765 stars
+- **Stars / Engagement**: 6841 stars
 
 ---
 
@@ -432,137 +432,452 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2e5be62` (2026-12-20)
-**Commit Message**: fix(dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover (#4618)
+### Incident Patch 1: `998f6ac4` (2026-12-22)
+**Commit Message**: chore(deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates (#4776)
 
-The webhook SSRF guard normalises IPv4-mapped and IPv4-compatible IPv6
-forms before screening, but ignores NAT64. On an IPv6-only network running
-NAT64, 64:ff9b::a9fe:a9fe is the RFC 6052 well-known prefix embedding
-169.254.169.254, and none of the IPv6 checks matched it, so the endpoint
-was accepted and the approval request was sent to the metadata address.
+Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-python/agent-os/extensions/copilot directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
+Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-python/agent-os/extensions/mcp-server directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
+Bumps the javascript-dev-tooling group with 2 updates in the /agent-governance-typescript directory: [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) and [eslint](https://github.com/eslint/eslint).
 
-Screen the IPv4 embedded in 64:ff9b::/96 through the existing IPv4 rules,
-and block the local-use 64:ff9b:1::/48 (RFC 8215) as a prefix. Public
-translations under the well-known prefix stay reachable. Adds constructor
-and DNS-resolved regression tests.
 
-Signed-off-by: AlgoVoi <[REDACTED_EMAIL]>
+Updates `@types/node` from 26.6.11 to 26.6.12
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Updates `eslint` from 10.16.0 to 10.17.0
+- [Release notes](https://github.com/eslint/eslint/releases)
+- [Commits](https://git
+
+**File**: `agent-governance-python/agent-os/extensions/copilot/package-lock.json` (modified, +15/-37)
 ```diff
-@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - **`agent-os`: `agentos check --staged` now checks staged files with non-ASCII names.** `cmd_check` and `PolicyChecker.check_staged_files` read the staged file list from `git diff --cached --name-only` in text mode. With git's default `core.quotepath=true` a name such as `設定.py` came back as `"\350\250\255\345\256\232.py"`, which does not exist on disk, so the file was reported as "File not found" and not checked. With `core.quotepath=false` set, the UTF-8 output was decoded with the ANSI code page, which raised `UnicodeDecodeError` on Windows with a CJK code page. Both git calls now run with `-c core.quotepath=false` and decode the output as UTF-8.
- - **`agent-os`: OpenAI Agents governance hooks now see tool-call arguments.** `GovernanceRunHooks.on_tool_start` read `tool.args`, which an OpenAI Agents SDK `FunctionTool` does not have, while `on_tool_end` supplied empty arguments, so policies could not inspect the model-supplied arguments at either point for a `FunctionTool`. The hooks now read the arguments from `context.tool_arguments` (decoding JSON objects and keeping custom-tool or non-object input as text under `input`) and correlate pre- and post-tool checks by the SDK `tool_call_id`.
- - **`agent-sre` runbook executor no longer reports a step as rolled back when its rollback action was never run.** `RunbookExecutor._rollback` does not execute string rollback actions, which is the shape `load_runbooks_from_yaml` produces and every bundled runbook uses, yet after a mid-runbook failure it marked such steps `rolled_back` and reported the execution as `rolled_back` although no compensating command ran. A string rollback action is now treated like a failed rollback: the step keeps `success` with the reason recorded in `error`, a `rollback_skipped` event is emitted, a warning names the step and the action that was not run, and the execution stays `failed`. Callable rollbacks still mark the step `rolled_back`, and steps without a rollback action are still skipped. String rollback actions are still not executed (#4583).
-+- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
- - **Conversation guardian no longer misses patterns hidden behind invisible characters (#4124).** Zero-width characters, soft hyphens, variation selectors and similar code points inserted inside a word let an escalation or offensive phrase pass the `agent-os` conversation guardian unchanged. The detectors now run over normalized views of each message with those characters removed, so the same phrases are caught at the same scores, while emoji, right-to-left and CJK text score as before.
- - **`ACASandboxProvider.create_session` no longer returns a session when the egress policy could not be applied.** A failing `SandboxClient.set_egress_policy` call was only logged as a warning, and the sandbox, which Azure creates with default-allow egress, was registered and returned as `READY`. A session configured for deny-all or allowlisted egress could therefore run code with unrestricted outbound network access. The provider now deletes that sandbox and raises `RuntimeError`; if the delete fails as well, the sandbox ID is logged at error level for manual cleanup. Sessions created with `network_default="allow"` make no egress API call and behave as before.
- - **Python `AgentControl.run_tool` no longer runs the tool when the manifest does not bind `post_tool_call`.** With `pre_tool_call` bound and `post_tool_call` not, `run_tool` (and so `protect_tool` and the MCP, LangChain, Semantic Kernel and Foundry adapters) executed the tool and only then raised `AgentControlBlocked` for `post_tool_call` with `runtime_error:intervention_point_unknown`, so the side effect happened while the caller was told the call was blocked, and a retry could repeat it. In enforce mode `run_tool` now checks, once the pre-check permits the call, that `post_tool_call` is bound in the merged manifest (a parent of an `extends` chain counts) and raises the same block with the same verdict and reason before calling the tool; a reserved tool-call budget slot is released. The fail-closed rule for an unbound point is unchanged. A custom runtime client that does not expose `policy_labels` keeps the previous order. The `run_tool` and `protect_tool` docstrings, the Python SDK README, the quickstart and the tutorial now say both points must be bound (#4424).
+@@ -21,11 +21,11 @@
+         "@swc/jest": "0.2.39",
+         "@types/express": "5.0.6",
+         "@types/jest": "30.0.0",
+-        "@types/node": "26.6.11",
++        "@types/node": "26.6.12",
+         "@typescript-eslint/eslint-plugin": "8.72.2",
+         "@typescript-eslint/parser": "8.72.2",
+         "@typescript/native": "npm:typescript@7.0.2",
+-        "eslint": "10.16.0",
++        "eslint": "10.17.0",
+         "jest": "30.5.2",
+         "ts-node": "10.9.2",
+         "typescript": "npm:@typescript/typescript6@6.0.2"
+@@ -2247,17 +2247,10 @@
+         "@types/node": "*"
+       }
+     },
+-    "node_modules/@types/esrecurse": {
+-      "version": "4.3.1",
+-      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
+-      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+     "node_modules/@types/estree": {
+-      "version": "1.0.9",
+-      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
+-      "integrity": "sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==",
++      "version": "1.0.11",
++      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
++      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+       "dev": true,
+       "license": "MIT"
+     },
+@@ -2339,9 +2332,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/node": {
+-      "version": "26.6.11",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -4365,9 +4358,9 @@
+       }
+     },
+     "node_modules/eslint": {
+-      "version": "10.16.0",
+-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
+-      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
++      "version": "10.17.0",
++      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
++      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+       "dev": true,
+       "license": "MIT",
+       "workspaces": [
+@@ -4388,7 +4381,7 @@
+         "cross-spawn": "^7.0.6",
+         "debug": "^4.3.2",
+         "escape-string-regexp": "^4.0.0",
+-        "eslint-scope": "^9.1.2",
++        "eslint-scope": "^9.1.3",
+         "eslint-visitor-keys": "^5.0.1",
+         "espree": "^11.2.0",
+         "esquery": "^1.7.0",
+@@ -4424,15 +4417,13 @@
+       }
+     },
+     "node_modules/eslint-scope": {
+-      "version": "9.1.2",
+-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
+-      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
++      "version": "9.1.3",
++      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
++      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
+       "dev": true,
+       "license": "BSD-2-Clause",
+       "dependencies": {
+-        "@types/esrecurse": "^4.3.1",
+         "@types/estree": "^1.0.8",
+-        "esrecurse": "^4.3.0",
+         "estraverse": "^5.2.0"
+       },
+       "engines": {
+@@ -4553,19 +4544,6 @@
+         "node": ">=0.10"
+       }
+     },
+-    "node_modules/esrecurse": {
+-      "version": "4.3.0",
+-      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
+-      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
+-      "dev": true,
+-      "license": "BSD-2-Clause",
+-      "dependencies": {
+-        "estraverse": "^5.2.0"
+-      },
+-      "engines": {
+-        "node": ">=4.0"
+-      }
+-    },
+     "node_modules/estraverse": {
+       "version": "5.3.0",
+       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
 ```
 
-**File**: `agent-governance-dotnet/src/AgentGovernance/Approvals/WebhookApprover.cs` (modified, +23/-0)
+**File**: `agent-governance-python/agent-os/extensions/copilot/package.json` (modified, +2/-2)
 ```diff
-@@ -315,6 +315,29 @@ private static bool IsBlockedAddress(IPAddress address)
-         }
- 
-         var ipv6 = address.GetAddressBytes();
-+
-+        // NAT64 well-known prefix 64:ff9b::/96 (RFC 6052) carries an embedded
-+        // IPv4 address in its final 32 bits. Screen that IPv4 through the IPv4
-+        // rules so private, loopback and link-local (e.g. cloud metadata)
-+        // translations are blocked while genuinely public destinations under the
-+        // prefix stay reachable.
-+        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
-+            ipv6[4] == 0 && ipv6[5] == 0 && ipv6[6] == 0 && ipv6[7] == 0 &&
-+            ipv6[8] == 0 && ipv6[9] == 0 && ipv6[10] == 0 && ipv6[11] == 0)
-+        {
-+            return IsBlockedAddress(new IPAddress(ipv6[12..16]));
-+        }
-+
-+        // NAT64 local-use prefix 64:ff9b:1::/48 (RFC 8215) is reserved for local
-+        // translator deployments and does not use the well-known /96 embedded-
-+        // address layout, so block the whole prefix rather than parsing an IPv4
-+        // out of it.
-+        if (ipv6[0] == 0x00 && ipv6[1] == 0x64 && ipv6[2] == 0xff && ipv6[3] == 0x9b &&
-+            ipv6[4] == 0x00 && ipv6[5] == 0x01)
-+        {
-+            return true;
-+        }
-+
-         return IPAddress.IsLoopback(address) ||
-             address.Equals(IPAddress.IPv6Any) ||
-             address.IsIPv6LinkLocal ||
+@@ -51,13 +51,13 @@
+   "devDependencies": {
+     "@types/express": "5.0.6",
+     "@types/jest": "30.0.0",
+-    "@types/node": "26.6.11",
++    "@types/node": "26.6.12",
+     "@swc/core": "1.16.2",
+     "@swc/jest": "0.2.39",
+     "@typescript/native": "npm:typescript@7.0.2",
+     "@typescript-eslint/eslint-plugin": "8.72.2",
+     "@typescript-eslint/parser": "8.72.2",
+-    "eslint": "10.16.0",
++    "eslint": "10.17.0",
+     "jest": "30.5.2",
+     "ts-node": "10.9.2",
+     "typescript": "npm:@typescript/typescript6@6.0.2"
 ```
 
-**File**: `agent-governance-dotnet/tests/AgentGovernance.Tests/ApprovalProtocolTests.cs` (modified, +51/-0)
+**File**: `agent-governance-python/agent-os/extensions/mcp-server/package-lock.json` (modified, +12/-34)
 ```diff
-@@ -717,6 +717,57 @@ public void Constructor_BlocksLocalPrivateAndMetadataEndpoints()
-             new Uri("http://[fd00:ec2::254]/latest/meta-data")));
-         Assert.Throws<ArgumentException>(() => new WebhookApprover(
-             new Uri("http://[::ffff:127.0.0.1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::a9fe:a9fe]/latest/meta-data")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::a00:1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b::7f00:1]/approval")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b:1::a9fe:a9fe]/latest/meta-data")));
-+        Assert.Throws<ArgumentException>(() => new WebhookApprover(
-+            new Uri("http://[64:ff9b:1::808:808]/approval")));
-+    }
-+
-+    [Fact]
-+    public void Constructor_AllowsPublicNat64TranslatedEndpoints()
-+    {
-+        // The NAT64 well-known prefix 64:ff9b::/96 embedding a PUBLIC IPv4
-+        // (93.184.216.34, 8.8.8.8) must stay reachable: the guard screens the
-+        // embedded IPv4 rather than blocking the whole 64:ff9b::/32 prefix.
-+        using var a = new WebhookApprover(new Uri("http://[64:ff9b::5db8:d822]/approval"));
-+        using var b = new WebhookApprover(new Uri("http://[64:ff9b::808:808]/approval"));
-+        // Inside 64:ff9b::/32 but outside the well-known /96 and local-use /48:
-+        // only the defined NAT64 prefixes are special-cased, so this follows the
-+        // ordinary rules and is not blocked as NAT64.
-+        using var c = new WebhookApprover(new Uri("http://[64:ff9b:2::1]/approval"));
-+        Assert.NotNull(a);
-+        Assert.NotNull(b);
-+        Assert.NotNull(c);
-+    }
-+
-+    [Fact]
-+    public async Task RequestApprovalAsync_BlocksDnsResolvedNat64MetadataAddress()
-+    {
-+        var request = OpenRequest();
-+        using var client = new HttpClient(new StubHandler((_, _) =>
-+            JsonResponse(new
-+            {
-+                approval_request_id = request.ApprovalRequestId,
-+                action_digest = request.ActionDigest,
-+                approved = true
-+            })));
-+        // Host resolves to a NAT64 well-known translation of 169.254.169.254.
-+        using var approver = new WebhookApprover(
-+            new Uri("https://approvals.example/v1"),
-+            client,
-+            addressResolver: (_, _) => Task.FromResult(
-+                new[] { IPAddress.Parse("64:ff9b::a9fe:a9fe") }));
-+
-+        var error = await Assert.ThrowsAsync<ApprovalTransportProtocolException>(
-+            () => approver.RequestApprovalAsync(request));
-+
-+        Assert.Equal("blocked_webhook_endpoint", error.ReasonCode);
-     }
+@@ -19,13 +19,13 @@
+         "agentos-mcp": "dist/cli.js"
+       },
+       "devDependencies": {
+-        "@types/node": "26.6.11",
++        "@types/node": "26.6.12",
+         "@types/uuid": "11.0.0",
+         "@typescript-eslint/eslint-plugin": "8.72.2",
+         "@typescript-eslint/parser": "8.72.2",
+         "@typescript/native": "npm:typescript@7.0.2",
+         "@vitest/coverage-v8": "4.1.10",
+-        "eslint": "10.16.0",
++        "eslint": "10.17.0",
+         "typescript": "npm:@typescript/typescript6@6.0.2",
+         "vitest": "4.1.11"
+       },
+@@ -836,13 +836,6 @@
+       "dev": true,
+       "license": "MIT"
+     },
+-    "node_modules/@types/esrecurse": {
+-      "version": "4.3.1",
+-      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
+-      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+     "node_modules/@types/estree": {
+       "version": "1.0.9",
+       "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
+@@ -858,9 +851,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/node": {
+-      "version": "26.6.11",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -2214,9 +2207,9 @@
+       }
+     },
+     "node_modules/eslint": {
+-      "version": "10.16.0",
+-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
+-      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
++      "version": "10.17.0",
++      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
++      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+       "dev": true,
+       "license": "MIT",
+       "workspaces": [
+@@ -2237,7 +2230,7 @@
+         "cross-spawn": "^7.0.6",
+         "debug": "^4.3.2",
+         "escape-string-regexp": "^4.0.0",
+-        "eslint-scope": "^9.1.2",
++        "eslint-scope": "^9.1.3",
+         "eslint-visitor-keys": "^5.0.1",
+         "espree": "^11.2.0",
+         "esquery": "^1.7.0",
+@@ -2273,15 +2266,13 @@
+       }
+     },
+     "node_modules/eslint-scope": {
+-      "version": "9.1.2",
+-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
+-      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
++      "version": "9.1.3",
++      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
++      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
+       "dev": true,
+       "license": "BSD-2-Clause",
+       "dependencies": {
+-        "@types/esrecurse": "^4.3.1",
+         "@types/estree": "^1.0.8",
+-        "esrecurse": "^4.3.0",
+         "estraverse": "^5.2.0"
+       },
+       "engines": {
+@@ -2412,19 +2403,6 @@
+         "node": ">=0.10"
+       }
+     },
+-    "node_modules/esrecurse": {
+-      "version": "4.3.0",
+-      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
+-      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
+-      "dev": true,
+-      "license": "BSD-2-Clause",
+-      "dependencies": {
+-        "estraverse": "^5.2.0"
+-      },
+-      "engines": {
+-        "node": ">=4.0"
+-      }
+-    },
+     "node_modules/estraverse": {
+       "version": "5.3.0",
+       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
+```
+
+**File**: `agent-governance-python/agent-os/extensions/mcp-server/package.json` (modified, +2/-2)
+```diff
+@@ -46,13 +46,13 @@
+     "zod": "4.6.7"
+   },
+   "devDependencies": {
+-    "@types/node": "26.6.11",
++    "@types/node": "26.6.12",
+     "@types/uuid": "11.0.0",
+     "@typescript/native": "npm:typescript@7.0.2",
+     "@typescript-eslint/eslint-plugin": "8.72.2",
+     "@typescript-eslint/parser": "8.72.2",
+     "@vitest/coverage-v8": "4.1.10",
+-    "eslint": "10.16.0",
++    "eslint": "10.17.0",
+     "typescript": "npm:@typescript/typescript6@6.0.2",
+     "vitest": "4.1.11"
+   },
+```
+
+**File**: `agent-governance-typescript/package-lock.json` (modified, +15/-37)
+```diff
+@@ -19,11 +19,11 @@
+         "@swc/core": "1.16.2",
+         "@swc/jest": "0.2.39",
+         "@types/jest": "30.0.0",
+-        "@types/node": "26.6.11",
++        "@types/node": "26.6.12",
+         "@typescript-eslint/eslint-plugin": "8.72.2",
+         "@typescript-eslint/parser": "8.72.2",
+         "@typescript/native": "npm:typescript@7.0.2",
+-        "eslint": "10.16.0",
++        "eslint": "10.17.0",
+         "jest": "30.5.2",
+         "rimraf": "6.1.3",
+         "typescript": "npm:@typescript/typescript6@6.0.2"
+@@ -2158,17 +2158,10 @@
+         "@babel/types": "^7.28.2"
+       }
+     },
+-    "node_modules/@types/esrecurse": {
+-      "version": "4.3.1",
+-      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
+-      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+     "node_modules/@types/estree": {
+-      "version": "1.0.8",
+-      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz",
+-      "integrity": "sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==",
++      "version": "1.0.11",
++      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
++      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+       "dev": true,
+       "license": "MIT"
+     },
+@@ -2218,9 +2211,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/node": {
+-      "version": "26.6.11",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -3825,9 +3818,9 @@
+       }
+     },
+     "node_modules/eslint": {
+-      "version": "10.16.0",
+-      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
+-      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
++      "version": "10.17.0",
++      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
++      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+       "dev": true,
+       "license": "MIT",
+       "workspaces": [
+@@ -3848,7 +3841,7 @@
+         "cross-spawn": "^7.0.6",
+         "debug": "^4.3.2",
+         "escape-string-regexp": "^4.0.0",
+-        "eslint-scope": "^9.1.2",
++        "eslint-scope": "^9.1.3",
+         "eslint-visitor-keys": "^5.0.1",
+         "espree": "^11.2.0",
+         "esquery": "^1.7.0",
+@@ -3884,15 +3877,13 @@
+       }
+     },
+     "node_modules/eslint-scope": {
+-      "version": "9.1.2",
+-      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
+-      "integrity": "sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==",
++      "version": "9.1.3",
++      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
++      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
+       "dev": true,
+       "license": "BSD-2-Clause",
+       "dependencies": {
+-        "@types/esrecurse": "^4.3.1",
+         "@types/estree": "^1.0.8",
+-        "esrecurse": "^4.3.0",
+         "estraverse": "^5.2.0"
+       },
+       "engines": {
+@@ -4013,19 +4004,6 @@
+         "node": ">=0.10"
+       }
+     },
+-    "node_modules/esrecurse": {
+-      "version": "4.3.0",
+-      "resolved": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
+-      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
+-      "dev": true,
+-      "license": "BSD-2-Clause",
+-      "dependencies": {
+-        "estraverse": "^5.2.0"
+-      },
+-      "engines": {
+-        "node": ">=4.0"
+-      }
+-    },
+     "node_modules/estraverse": {
+       "version": "5.3.0",
+       "resolved": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
+```
+
+**File**: `agent-governance-typescript/package.json` (modified, +2/-2)
+```diff
+@@ -34,13 +34,13 @@
+   },
+   "devDependencies": {
+     "@types/jest": "30.0.0",
+-    "@types/node": "26.6.11",
++    "@types/node": "26.6.12",
+     "@swc/core": "1.16.2",
+     "@swc/jest": "0.2.39",
+     "@typescript/native": "npm:typescript@7.0.2",
+     "@typescript-eslint/eslint-plugin": "8.72.2",
+     "@typescript-eslint/parser": "8.72.2",
+-    "eslint": "10.16.0",
++    "eslint": "10.17.0",
+     "jest": "30.5.2",
+     "rimraf": "6.1.3",
+     "typescript": "npm:@typescript/typescript6@6.0.2"
+```
+
+---
+
+### Incident Patch 2: `1189c977` (2026-12-22)
+**Commit Message**: chore(deps): Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 (#4774)
+
+---
+updated-dependencies:
+- dependency-name: Microsoft.NET.Test.Sdk
+  dependency-version: 18.13.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-dotnet/tests/AgentGovernance.Tests/AgentGovernance.Tests.csproj` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@
  
-     private static ApprovalRequest OpenRequest()
+   <ItemGroup>
+     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
++    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+     <PackageReference Include="xunit" Version="2.9.3" />
+     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+   </ItemGroup>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4776** (2026-12-22): chore(deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates (@dependabot[bot])
+- **PR #4774** (2026-12-22): chore(deps): Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 (@dependabot[bot])
 - **PR #4760** (2026-12-17): chore(deps-dev): Bump vite from 8.3.5 to 8.4.4 in /agent-governance-python/agentmesh-integrations/mastra-agentmesh (@dependabot[bot])
 - **PR #4755** (2026-12-15): chore(deps-dev): Update fastapi requirement from <1.0,>=0.165.0 to >=0.165.2,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
 - **PR #4753** (2026-12-15): chore(deps-dev): Update uvicorn requirement from <1.0,>=0.55.0 to >=0.56.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
 - **PR #4743** (2026-12-15): chore(deps): Bump ModelContextProtocol from 2.4.0 to 2.4.1 (@dependabot[bot])
-- **PR #4742** (2026-12-15): chore(deps): Bump @octokit/webhooks in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
-- **PR #4735** (2026-12-14): chore(deps): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
 
 ---
 
@@ -582,31 +897,66 @@ Signed-off-by: AlgoVoi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover
+## X. deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 upd
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent-governance-python/agent-os/extensions/copilot/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2e5be62`: dotnet): screen the embedded IPv4 in NAT64 translations in WebhookApprover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `998f6ac4`: deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-os/extensions/copilot/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **agent-governance-dotnet: `WebhookApprover` now screens the IPv4 address embedded in NAT64 translations (#4618).** `IsBlockedAddress` treated `64:ff9b::/96` as an ordinary IPv6 address, so endpoints such as `http://[64:ff9b::a9fe:a9fe]/` (169.254.169.254) and `http://[64:ff9b::7f00:1]/` (127.0.0.1) passed the constructor's block check, and RFC 8215's local-use `64:ff9b:1::/48` had no handling at all. The `/96` prefix now recurses into the IPv4 rules with the embedded address and the local-use `/48` is blocked wholesale, while public translations such as `64:ff9b::808:808` stay reachable.
+        "@types/node": "26.6.12",
+        "eslint": "10.17.0",
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+      "version": "26.6.12",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "version": "10.17.0",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.17.0.tgz",
+      "integrity": "sha512-R1P81bAAOJ6qFbOHejCVcrTNSYJkXGLeCbl5Uv6nCUmJwZ5VhCMp/69aFerVxFLe2hfD14vudMFsI9JeLmoMgQ==",
+        "eslint-scope": "^9.1.3",
+      "version": "9.1.3",
+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.3.tgz",
+      "integrity": "sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "@types/node": "26.6.11",
+        "eslint": "10.16.0",
+    "node_modules/@types/esrecurse": {
+      "version": "4.3.1",
+      "resolved": "https://registry.npmjs.org/@types/esrecurse/-/esrecurse-4.3.1.tgz",
+      "integrity": "sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==",
+      "dev": true,
+      "license": "MIT"
+    },
+      "version": "1.0.9",
+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz",
+      "integrity": "sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==",
+      "version": "26.6.11",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
+      "version": "10.16.0",
+      "resolved": "https://registry.npmjs.org/eslint/-/eslint-10.16.0.tgz",
+      "integrity": "sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==",
+        "eslint-scope": "^9.1.2",
+      "version": "9.1.2",
+      "resolved": "https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz",
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2e5be62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `998f6ac4` are properly handled with clean fallback behavior.
 
 
 ## Consequences

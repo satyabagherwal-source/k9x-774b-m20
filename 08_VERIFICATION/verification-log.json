@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-XL70",
-    "timestamp": "2026-12-20T00:00:05.004Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "601c3d9e9de59f0b7d45043cdf5b048c168c78e4107c424ae26150cff64ba444",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-XQLF",
-    "timestamp": "2026-12-20T00:00:12.003Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-EJRQ",
-    "timestamp": "2026-12-20T00:13:16.310Z",
-    "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-    "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
-    "contentHash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-VMMT",
     "timestamp": "2026-12-20T00:26:33.173Z",
     "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "moby/buildkit",
     "learningId": "learn-github-moby-buildkit",
     "contentHash": "9c09d1a534621f36fdc8177d27280013bb94bc08cd286bd7b811be321bbadb2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VUZB",
+    "timestamp": "2026-12-22T15:25:52.151Z",
+    "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+    "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+    "contentHash": "871eedcac1274ecd136fc60d3fac48a689cdedb4ebaa051cffd326d4df771172",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-VWYA",
+    "timestamp": "2026-12-22T15:25:54.706Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "e3a55ed615c170b67767644e08e845c0cf15b42903808b6286eac29cdb12542f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-W47K",
+    "timestamp": "2026-12-22T15:26:04.112Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "9cf2988ccd9d5a2fb5de1f09c9c0d1f92b87ba3ba8f677a606e8e51f7162c01c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T15:15:04.340Z",
+  "last_updated": "2026-12-22T15:26:14.475Z",
   "total_records": 4633,
   "domains": {
     "A": {
@@ -17964,8 +17964,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "57e84fee67bcf48a62dde1c8322ae5c319de22299e8912f6b2cd752948a196c2",
-      "created_at": "2026-12-19T04:02:25.969Z"
+      "content_hash": "40ae0214741d4530339887f160a181ea325668d763ad02dec526fd862f4f4b2d",
+      "created_at": "2026-12-22T15:25:55.415Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -17991,8 +17991,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "02afddcb49cb1d01915132b148047d58296653e286b7bfce02513f228ae918ee",
-      "created_at": "2026-12-19T04:02:42.826Z"
+      "content_hash": "a40a78aa473534807ec32c6009c6312adbf68c50a18b05655ad4339b93a27552",
+      "created_at": "2026-12-22T15:26:09.449Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -27776,8 +27776,8 @@
       "title": "Research & Knowledge Intelligence: OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-research-knowledge-inte.md",
       "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "content_hash": "1ffd90e6d4f6e0e313e7419637817cf367a12d42cf9abbf68ee21b3ec1059565",
-      "created_at": "2026-12-16T18:41:39.164Z"
+      "content_hash": "7065c4435a076b94640f3dd6eac88aa2e3c6b6b2037b02dea50545d2f1687b97",
+      "created_at": "2026-12-22T15:25:52.516Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-core-invariants",
@@ -40729,8 +40729,8 @@
       "title": "Research & Knowledge Intelligence: hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings-research-know.md",
       "repository": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings",
-      "content_hash": "d1da8288a2e4561a0e8136da00a09e786592561373b8dc66982cc681b50f4d91",
-      "created_at": "2026-12-16T18:42:46.072Z"
+      "content_hash": "722fa72288522a6f461189d0686649e88b8fb970067c739f9fab2f436e163b80",
+      "created_at": "2026-12-22T15:26:14.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -53361,8 +53361,8 @@
       "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "dc79b39059ea40128be1f276e8594f9d629004283a46777f472e75ee38cd9177",
-      "created_at": "2026-12-10T07:12:49.071Z"
+      "content_hash": "5e4c6c25acf6b35ccf3f6178c78903dd5baf7fa6cef6a8f01c3804526262e0dd",
+      "created_at": "2026-12-22T15:26:04.846Z"
     },
     "DOM-F-FF6C8BD3": {
       "record_id": "DOM-F-FF6C8BD3",
@@ -56380,8 +56380,8 @@
       "title": "Technical Construction Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-learnings-technical-construction-intelligence.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "26e01f1b9b368b5cf1040e813f9d31a29cbeb0755f09f51cfdf7fc0d657bd98d",
-      "created_at": "2026-12-03T01:28:33.852Z"
+      "content_hash": "7fb2a29fcc025fb90571f734d754ced080d2a345fb5791fa8f095b019ff6409d",
+      "created_at": "2026-12-22T15:26:13.181Z"
     },
     "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T04:02:42.322Z",
+  "timestamp": "2026-12-22T15:26:08.899Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T04:02:42.322Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T15:26:08.899Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires-agent-of-empires-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `c53df8e8`  
+> **Source Version**: `5b146744`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T04:02:23.550Z  
+> **Timestamp**: 2026-12-22T15:25:53.103Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:02:23.544Z  
+> **Harvest Timestamp**: 2026-12-22T15:25:53.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5510 stars
+- **Stars / Engagement**: 5513 stars
 
 ---
 
@@ -65,1297 +65,2191 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/acpError.ts`
+### Core Architecture Module: `scripts/check-no-claude-in-core.py`
 ```
-/**
- * Failure text for a tool's ACP request. The daemon keeps the JSON-RPC
- * `message` generic and puts the reason in `data`, so a bare rethrow reaches
- * the model as "Internal error" with the reason dropped.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module scope,
- * so importing it from a test would connect to stdio.
- */
+#!/usr/bin/env python3
+"""Fail if core mentions Claude outside the allowlist (epic #5308, "zero Claude in core").
 
-import * as acp from "@agentclientprotocol/sdk";
+Claude support moves to the Claude plugin. Once it has, `claude`, `claudeCode`
+and `CLAUDE_` must not reappear in the core trees below. The match is
+case-insensitive, so it also catches `Claude` in prose.
 
-function reason(err: acp.RequestError): string {
-  const data = err.data;
-  if (typeof data === "string" && data.trim()) return data.trim();
-  if (typeof data !== "string" && data != null) return JSON.stringify(data);
-  // Without usable data only the code distinguishes one refusal from another.
-  return `${err.message} (code ${err.code})`;
+Scanned: tracked files under src/, web/src/, docker/ and acp-worker/.
+
+Allowlist (the only places Claude may stay):
+  - src/migrations/                  immutable migrations rewrite persisted Claude data
+  - src/telemetry/sanitize.rs        model-family bucket for Anthropic model names
+  - CHANGELOG.md                     outside the scanned trees, listed for completeness
+
+CI wires this in disabled form until the removal work (C25 to C29) has landed on
+integration/claude-removal; see .github/workflows/ci.yml.
+
+Usage:
+    python3 scripts/check-no-claude-in-core.py [--self-test]
+"""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+SCANNED = ("src/", "web/src/", "docker/", "acp-worker/")
+
+ALLOWLIST = (
+    "src/migrations/",
+    "src/telemetry/sanitize.rs",
+    "CHANGELOG.md",
+)
+
+PATTERN = re.compile(r"claude", re.IGNORECASE)
+
+
+def is_scanned(path):
+    return path.startswith(SCANNED) and not path.startswith(ALLOWLIST)
+
+
+def find_hits(path, text):
+    return [
+        (path, number, line.strip())
+        for number, line in enumerate(text.splitlines(), 1)
+        if PATTERN.search(line)
+    ]
+
+
+def tracked_files():
+    out = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, check=True
+    ).stdout
+    return [p for p in out.decode().split("\0") if p]
+
+
+def self_test():
+    cases = [
+        ("src/agents.rs", True),
+        ("web/src/App.tsx", True),
+        ("docker/Dockerfile", True),
+        ("acp-worker/adapters/package.json", True),
+        ("src/migrations/v012_acp_rename.rs", False),
+        ("src/telemetry/sanitize.rs", False),
+        ("src/telemetry/mod.rs", True),
+        ("CHANGELOG.md", False),
+        ("docs/claude.md", False),
+        ("tests/e2e/harness.rs", False),
+    ]
+    for path, expected in cases:
+        assert is_scanned(path) == expected, path
+
+    for line in ("let c = claudeCode;", "env CLAUDE_CONFIG_DIR", "Claude Code", "claude"):
+        assert find_hits("f", line), line
+    assert not find_hits("f", "let agent = codex;")
+    assert find_hits("f", "a\nb claude\nc") == [("f", 2, "b claude")]
+    print("self-test ok")
+
+
+def main():
+    if "--self-test" in sys.argv[1:]:
+        self_test()
+        return 0
+
+    hits = []
+    for path in tracked_files():
+        if not is_scanned(path):
+            continue
+        try:
+            text = (REPO_ROOT / path).read_text(encoding="utf-8", errors="replace")
+        except FileNotFoundError:
+            continue
+        hits.extend(find_hits(path, text))
+
+    for path, number, line in hits:
+        print(f"{path}:{number}: {line}")
+    if hits:
+        print(f"\n{len(hits)} Claude reference(s) in core outside the allowlist", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+```
+
+### Core Architecture Module: `src/acp/acp_client/connection/command_loop.rs`
+```
+//! The between-prompt command loop over an established session, including
+//! the driven conversation reset.
+
+use crate::acp::state::{Event, TurnIdentity};
+use agent_client_protocol::v1::schema::{
+    CancelNotification, McpServer, NewSessionRequest, NewSessionResponse, SessionConfigId,
+    SessionConfigOption, SessionConfigValueId, SessionId, SetSessionConfigOptionRequest,
+};
+use agent_client_protocol::v1::ConnectionTo;
+use agent_client_protocol::Agent;
+use std::collections::VecDeque;
+use std::path::PathBuf;
+use std::sync::atomic::Ordering;
+use std::sync::Arc;
+use tokio::sync::{mpsc, oneshot};
+use tracing::{debug, info, warn};
+
+use super::notifications::{now_ms, Shared};
+use crate::acp::acp_client::between_prompt::{
+    between_prompt_stop_reason, BETWEEN_PROMPT_IDLE_CHECK_INTERVAL,
+};
+use crate::acp::acp_client::commands::{ClientCmd, ModeConfirmation, PromptInput};
+use crate::acp::acp_client::config_options::{
+    config_option_failure_event, config_options_event, dispatch_set_config_option,
+    dispatch_set_mode, mode_config_id, model_config_values, model_option, modes_available_event,
+    thought_level_config_id, ConfigOptionDispatchPurpose, SessionChannels,
+};
+use crate::acp::acp_client::control::DaemonControlClient;
+use crate::acp::acp_client::control::{control_outcome_reason, prompt_outcome_to_response};
+use crate::acp::acp_client::delete::handle_delete_session_cmd;
+use crate::acp::acp_client::errors::acp_internal_error;
+use crate::acp::acp_client::errors::AcpError;
+use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
+use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
+use crate::acp::acp_client::reset::{
+    await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
+};
+use crate::acp::acp_client::session_identity::{ordered_session_request, SessionRequestError};
+use crate::acp::acp_client::turns::CancelOutcome;
+use crate::acp::aoe_meta::Primitive;
+
+pub(super) struct Session {
+    pub(super) connection: ConnectionTo<Agent>,
+    pub(super) shared: Arc<Shared>,
+    pub(super) control: Option<Arc<DaemonControlClient>>,
+    /// Mirrors the ingress's committed identity, refreshed each iteration so
+    /// a reset's swap cannot be missed.
+    pub(super) acp_session_id: SessionId,
+    /// The id came from storage rather than this agent, so a prompt
+    /// rejection may mean the agent dropped it (#3560).
+    pub(super) session_from_storage: bool,
+    pub(super) channels: SessionChannels,
+    pub(super) steering_capable: bool,
+    pub(super) close_capable: bool,
+    pub(super) source_profile: Option<String>,
+    pub(super) default_effort: Option<String>,
+    pub(super) default_model_config: std::collections::BTreeMap<String, String>,
+    pub(super) default_mode: Option<String>,
+    pub(super) default_model: Option<String>,
+    pub(super) agent_cwd: PathBuf,
+    /// Capability-filtered servers, forwarded again by a driven reset.
+    pub(super) mcp_servers: Vec<McpServer>,
+    pub(super) cmd_rx: mpsc::Receiver<ClientCmd>,
+    pub(super) lifecycle_rx: mpsc::Receiver<LifecycleEnvelope>,
+    /// Steers the adapter handed back unconsumed, run as ordinary turns.
+    /// Kept here rather than re-sent on the bounded channel this task drains.
+    pub(super) pending_prompts: VecDeque<PromptInput>,
+    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
+    /// second restart still sees what has not run.
+    pub(super) carried_prompts: CarriedPrompts,
 }
 
-/** Wrap `err` with the request `method` and its reason, keeping `err` as the cause. */
-export function acpFailure(method: string, err: unknown): Error {
-  const detail =
-    err instanceof acp.RequestError
-      ? reason(err)
-      : err instanceof Error
-        ? err.message
-        : String(err);
-  return new Error(`${method} failed: ${detail}`, { cause: err });
+/// A named cancel whose control write failed: the turn is still live, so the
+/// caller is told the worker is not ready, never that the turn is gone.
+pub(super) fn control_write_failed(error: &agent_client_protocol::Error) -> AcpError {
+    warn!(target: "acp.protocol", %error, "named session/cancel was not written to the runner");
+    AcpError::NotRunning
 }
 
+impl Session {
+    pub(super) async fn send_cancel(&self) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(false).await
+    }
+
+    /// A cancel naming a turn must not report `Requested` for a frame the
+    /// runner never got, so its failed control write is an error. An
+    /// unconditional cancel ignores it.
+    pub(super) async fn send_cancel_for(
+        &self,
+        expect: Option<TurnIdentity>,
+    ) -> Result<(), agent_client_protocol::Error> {
+        self.send_cancel_checked(expect.is_some()).await
+    }
+
+    async fn send_cancel_checked(&self, strict: bool) -> Result<(), agent_client_protocol::Error> {
+        #[cfg(test)]
+        let _gate = self.shared.cancel_send_gate.read().await;
+        match self.control.as_ref() {
+            Some(control) => match control.cancel().await {
+                Err(e) if strict => Err(acp_internal_error(e.to_string())),
+                _ => Ok(()),
+            },
+            None => self
+                .connection
+                .send_notification(CancelNotification::new(self.acp_session_id.clone())),
+        }
+    }
+
+    /// A subagent session only honours `session/cancel` when it announced the
+    /// capability; the root turn is unaffected either way.
+    pub(super) async fn cancel_child(&self, session_id: String) -> bool {
+        let child = SessionId::from(session_id.clone());
+        if !self
+            .shared
+            .ingress
+            .child_route(&child)
+            .is_some_and(|route| route.cancel_capable)
+        {
+            return false;
+        }
+        match self.control.as_ref() {
+            Some(control) => control.cancel_session(session_id).await,
+            None => self
+                .connection
+                .send_notification(CancelNotification::new(child))
+                .is_ok(),
+        }
+    }
+
+    pub(super) fn dispatch_config_option(
+        &mut self,
+        config_id: String,
+        value: String,
+        remember: bool,
+    ) {
+        // A reset re-applies `default_model`, so it follows the live pick.
+        if self
+            .channels
+            .model_option
+            .as_ref()
+            .is_some_and(|option| option.id == config_id)
+        {
+            self.default_model = Some(value.clone());
+        }
+        if remember {
+            self.default_model_config
+                .insert(config_id.clone(), value.clone());
+        }
+        dispatch_set_config_option(
+            &self.connection,
+            &self.acp_session_id,
+            config_id,
+            value,
+            ConfigOptionDispatchPurpose::Generic,
+            self.shared.event_tx.clone(),
+            None,
+        );
+    }
+
+    pub(super) fn dispatch_mode(
+        &self,
+        mode_id: String,
+        while_prompting: bool,
+        confirmed: Option<ModeConfirmation>,
+    ) {
+        dispatch_set_mode(
+            &self.connection,
+            &self.acp_session_id,
+            mode_id,
+            &self.channels,
+            self.shared.event_tx.clone(),
+            while_prompting,
+            confirmed,
+        );
+    }
+
+    pub(super) async fn run(mut self) -> Result<(), agent_client_protocol::Error> {
+        // Only polled while parked between prompts, so the per-prompt
+        // watchdog stays the sole idle authority during a turn and this emit
+        // is serialized with every command.
+        let mut idle_tick = tokio::time::interval(BETWEEN_PROMPT_IDLE_CHECK_INTERVAL);
+        idle_tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+        let shared = self.shared.clone();
+        let mut completion = shared.adopted_completion_tx.subscribe();
+        loop {
+            self.acp_session_id =
+                self.shared.ingress.current().ok_or_else(|| {
+                    acp_internal_error("native session is not established".into())
+                })?;
+            let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
+            // Carried and fallback prompts go first. They wait while an adopted turn is
+            // outstanding, since sending now would supersede it; new prompts queue behind them.
+            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
+                None
+            } else {
+                self.carried_prompts
+                    .pop_front()
+                    .or_else(|| self.pending_prompts.pop_front())
+            };
+            let cmd = match queued {
+                Some(prompt) => Some(ClientCmd::Prompt(prompt)),
+                None => tokio::select! {
+                    biased;
+                    outcome = async {
+                        completion.wait_for(Option::is_some).await.expect("shared owns the completion sender").clone().unwrap()
+                    } => {
+                        let finished = self.finish_adopted_turn(outcome).await;
+                        shared.adopted_completion_tx.send_replace(None);
+                        shared.runner_completion_pending.store(false, Ordering::Release);
+                        shared.local_prompt_settled.notify_waiters();
+                        if finished? {
+                            break;
+                        }
+                        continue;
+                    }
+                    cmd = self.cmd_rx.recv() => cmd,
+                    _ = async {
+                        match cancel_deadline {
+                            Some(deadline) => tokio::time::sleep_until(deadline).await,
+                            None => std::future::pending().await,
+                        }
+                    } => {
+                        let owner = shared.turns.current();
+                        if shared.prompt_in_flight.swap(false, Ordering::Relaxed)
+                            && shared.terminal_claim.claim()
+                        {
+                            self.stand_down_idle_completion();
+                            *shared.cancel_deadline.lock().unwrap() = None;
+                            shared.publish_terminal(owner, "agent_unresponsive".into(), vec![]).await;
+                            break;
+   
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/aoeMeta.ts`
+### Core Architecture Module: `src/acp/acp_client/lifecycle.rs`
 ```
-/**
- * `_meta.aoe` v3 for outgoing updates, see
- * docs/development/internals/acp-primitive-contract.md. Its own module so it
- * is testable without connecting to stdio.
- */
+//! Classifies agent updates into the turn-level facts the watchdogs act on.
 
-/** The idempotency key makes a re-sent tool call a no-op in core. */
-export function toolCallMeta(toolCallId: string, label: string) {
-  return {
-    aoe: {
-      v: 3,
-      key: `tool-call:${toolCallId}`,
-      tool_presentation: { label },
+use crate::acp::agent_profiles;
+use crate::acp::aoe_meta::{Handled, Primitive};
+use crate::acp::state::Event;
+use agent_client_protocol::v1::schema::{
+    CompactionStatus, ContentBlock, SessionUpdate, ToolCallContent, ToolCallStatus,
+};
+use tokio::sync::mpsc;
+use tracing::trace;
+
+use super::raw_input::wakeup_event_from_raw;
+use super::update_events::{is_compact_completion, is_compact_failure, is_compact_start};
+
+#[derive(Debug, Clone)]
+pub(crate) enum LifecycleSignal {
+    /// Transcript progress that resets the silent-orphan timer.
+    Progress,
+    /// A tool call started or moved to `InProgress`. `is_background_task`
+    /// carries the SDK `run_in_background` flag from `raw_input`.
+    ToolStarted {
+        id: String,
+        is_background_task: bool,
     },
-  };
+    /// A tool call reached `Completed` or `Failed`. `off_protocol_work` is
+    /// only detected on successful completions.
+    ToolCompleted {
+        id: String,
+        succeeded: bool,
+        off_protocol_work: Option<OffProtocolWorkKind>,
+    },
+    /// Cost-populated `UsageUpdate`, the adapter's end-of-turn accounting
+    /// marker. Not progress.
+    TerminalUsage,
+    /// `ScheduleWakeup` registered an absolute wake time.
+    WakeupPending {
+        at: crate::time::Timestamp,
+    },
+    /// Validated traffic from a subagent session: liveness only, so it keeps
+    /// any end-of-turn accounting already seen.
+    SubagentActivity,
+    CompactionStarted,
+    CompactionCompleted,
+    /// The adapter emits this after the turn's own terminal on a cancel, so
+    /// it must never read as the start of new work.
+    CompactionFailed,
 }
 
+/// `None` for ambient updates (mode, commands, usage without cost) that must
+/// not reset the watchdog timer.
+pub(super) fn classify_lifecycle_signal(update: &SessionUpdate) -> Option<LifecycleSignal> {
+    match update {
+        SessionUpdate::UsageUpdate(u) if u.cost.is_some() => Some(LifecycleSignal::TerminalUsage),
+        SessionUpdate::AgentMessageChunk(chunk) => {
+            // Completion is checked before start so marker drift cannot
+            // misroute an end as a fresh start.
+            if let ContentBlock::Text(t) = &chunk.content {
+                if is_compact_completion(&t.text) {
+                    return Some(LifecycleSignal::CompactionCompleted);
+                }
+                if is_compact_failure(&t.text) {
+                    return Some(LifecycleSignal::CompactionFailed);
+                }
+                if is_compact_start(&t.text) {
+                    return Some(LifecycleSignal::CompactionStarted);
+                }
+            }
+            Some(LifecycleSignal::Progress)
+        }
+        SessionUpdate::CompactionUpdate(u) => Some(match u.status {
+            CompactionStatus::InProgress => LifecycleSignal::CompactionStarted,
+            CompactionStatus::Completed => LifecycleSignal::CompactionCompleted,
+            CompactionStatus::Failed | CompactionStatus::Cancelled => {
+                LifecycleSignal::CompactionFailed
+            }
+            // Custom and future statuses (`paused`) keep the compaction open.
+            _ => LifecycleSignal::Progress,
+        }),
+        SessionUpdate::AgentThoughtChunk(_)
+        | SessionUpdate::Plan(_)
+        | SessionUpdate::CompactionSummaryChunk(_) => Some(LifecycleSignal::Progress),
+        SessionUpdate::ToolCall(tc) => {
+            let id = tc.tool_call_id.0.to_string();
+            // Replay reports a final status on the initial call (#5206); a
+            // `ToolStarted` here would never be closed.
+            Some(match tc.status {
+                ToolCallStatus::Completed => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: true,
+                    off_protocol_work: detect_off_protocol_work_completed(&tc.content),
+                },
+                ToolCallStatus::Failed => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: false,
+                    off_protocol_work: None,
+                },
+                _ => LifecycleSignal::ToolStarted {
+                    id,
+                    is_background_task: tc
+                        .raw_input
+                        .as_ref()
+                        .and_then(|v| v.get("run_in_background"))
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false),
+                },
+            })
+        }
+        SessionUpdate::ToolCallUpdate(update) => {
+            let id = update.tool_call_id.0.to_string();
+            Some(match update.fields.status {
+                // Failed content can echo a marker, so only completions count.
+                Some(ToolCallStatus::Completed) => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: true,
+                    off_protocol_work: detect_off_protocol_work_completed(
+                        update.fields.content.as_deref().unwrap_or_default(),
+                    ),
+                },
+                Some(ToolCallStatus::Failed) => LifecycleSignal::ToolCompleted {
+                    id,
+                    succeeded: false,
+                    off_protocol_work: None,
+                },
+                // `InProgress` never carries `raw_input`; the watchdog ORs
+                // the flag with the original `ToolCall`'s.
+                Some(ToolCallStatus::InProgress) => LifecycleSignal::ToolStarted {
+                    id,
+                    is_background_task: false,
+                },
+                _ => LifecycleSignal::Progress,
+            })
+        }
+        _ => None,
+    }
+}
+
+/// Work the agent keeps doing after its visible tool call completes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum OffProtocolWorkKind {
+    /// SDK `Agent` tool with `isAsync: true`.
+    AsyncAgent,
+    /// SDK `Bash` with `run_in_background: true`.
+    BackgroundCommand,
+    /// SDK `ScheduleWakeup`; survives `TerminalUsage` because a wake outlasts
+    /// the turn's accounting frame.
+    ScheduledWakeup,
+    /// `/compact`; bounded by the turn and dropped on `TerminalUsage`.
+    Compaction,
+}
+
+/// Ensures exactly one path publishes each turn's terminal event. Epochs allow
+/// a later turn to be claimed without letting an older path clear its state.
+pub(crate) struct TerminalClaim {
+    state: std::sync::Mutex<TerminalState>,
+}
+
+struct TerminalState {
+    epoch: u64,
+    claimed: bool,
+    failed: bool,
+}
+
+impl TerminalClaim {
+    pub(crate) fn new() -> Self {
+        Self {
+            state: std::sync::Mutex::new(TerminalState {
+                epoch: 1,
+                claimed: false,
+                failed: false,
+            }),
+        }
+    }
+
+    pub(super) fn begin_turn(&self) {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        state.epoch += 1;
+        state.claimed = false;
+        state.failed = false;
+    }
+
+    /// Ambiguous output cannot mint another main terminal for a failed operation.
+    pub(super) fn begin_unowned_turn(&self) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.failed {
+            return false;
+        }
+        state.epoch += 1;
+        state.claimed = false;
+        true
+    }
+
+    pub(super) fn begin_remote_after_failure(&self) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if !state.failed {
+            return false;
+        }
+        state.epoch += 1;
+        state.claimed = false;
+        state.failed = false;
+        true
+    }
+
+    pub(super) fn clear_failed_outcome(&self) {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .failed = false;
+    }
+
+    pub(super) fn failed(&self) -> bool {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .failed
+    }
+
+    /// `false` when another path already published this turn's terminal.
+    pub(super) fn claim(&self) -> bool {
+        self.claim_outcome(false)
+    }
+
+    pub(super) fn claim_failed(&self) -> bool {
+        self.claim_outcome(true)
+    }
+
+    fn claim_outcome(&self, failed: bool) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.claimed {
+            return false;
+        }
+        state.claimed = true;
+        state.failed = failed;
+        true
+    }
+
+    pub(super) fn claimed(&self) -> bool {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .claimed
+    }
+
+    pub(super) fn current_turn(&self) -> u64 {
+        self.state
+            .lock()
+            .expect("terminal claim mutex poisoned")
+            .epoch
+    }
+
+    /// Closures only enqueue reserved events; neither closure may await or reenter this claim.
+    pub(super) fn claim_and_publish(
+        &self,
+        epoch: u64,
+        eligible: impl FnOnce() -> bool,
+        publish: impl FnOnce(),
+    ) -> bool {
+        let mut state = self.state.lock().expect("terminal claim mutex poisoned");
+        if state.epoch != epoch || state.claimed || !eligible() {
+            return false;
+        }
+        state.claimed = true;
+        publish();
+        true
+    }
+}
+
+/// A signal tagged with the prompt epoch current when its notification
+/// arrived, so the prompt loop can discard signals from an earlier prompt.
+#[derive(Debug, Clone)]
+pub(crate) struct LifecycleEnvelope {
+    pub epoch: u64,
+    pub signal: LifecycleSignal,
+}
+
+/// Forward signals only while their prompt-loop consumer is active. Between
+/// prompts nothing drains the channel, so an awaited send would block every
+/// later notification.
+pub(super) async fn forward_lifecycle_signals(
+    prompt_active: bool,
+    tx: &mpsc::Sender<LifecycleEnvelope>,
+    epoch: u64,
+    lifecycle: Option<LifecycleSignal>,
+    wakeup: Optio
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/editTool.ts`
+### Core Architecture Module: `src/acp/runner_lifecycle.rs`
 ```
-/**
- * Exact-text replacement for the `Edit` tool.
- *
- * The adapter exposes Read, Write and Bash, so changing one line of an
- * existing file means rewriting the whole file through Write. A model that
- * only has whole-file writes edits less and burns its budget re-emitting
- * files it does not mean to change; an exact replacement keeps the change
- * proportional to the edit.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! Per-session ownership of a structured-view runner.
 
-/** A refused replacement: the caller turns this into the tool's error. */
-export class EditError extends Error {}
+use crate::time::Timestamp;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+use tokio_util::sync::CancellationToken;
 
-/** The edited file and how many occurrences changed. */
-export interface EditResult {
-  content: string;
-  replacements: number;
+/// Registry generation and kernel birth identity of one runner.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct RunnerIdentity {
+    pub pid: u32,
+    pub generation: u64,
+    pub birth_fingerprint: Option<crate::process::ProcessBirthFingerprint>,
 }
 
-/**
- * Replace `oldString` with `newString` in `content`.
- *
- * `oldString` must occur exactly once unless `replaceAll` is set, so a
- * replacement cannot silently land in the wrong place. An empty `oldString`
- * is refused: it would insert text between every character.
- */
-export function applyEdit(
-  content: string,
-  oldString: string,
-  newString: string,
-  replaceAll = false,
-): EditResult {
-  if (oldString === "") {
-    throw new EditError("old_string must not be empty");
-  }
-  if (oldString === newString) {
-    throw new EditError("old_string and new_string are identical");
-  }
-
-  if (replaceAll) {
-    const occurrences = countOccurrences(content, oldString);
-    if (occurrences === 0) {
-      throw new EditError("old_string was not found in the file");
+impl RunnerIdentity {
+    pub fn unattested(pid: u32, generation: u64) -> Self {
+        Self {
+            pid,
+            generation,
+            birth_fingerprint: None,
+        }
     }
-    return {
-      content: content.split(oldString).join(newString),
-      replacements: occurrences,
-    };
-  }
 
-  // Every start position counts here, so `aa` in `aaa` is ambiguous even
-  // though the two matches overlap.
-  const starts = countStarts(content, oldString);
-  if (starts === 0) {
-    throw new EditError("old_string was not found in the file");
-  }
-  if (starts > 1) {
-    throw new EditError(
-      `old_string occurs ${starts} times; add more surrounding text or set replace_all`,
-    );
-  }
-  return { content: content.replace(oldString, () => newString), replacements: 1 };
+    pub fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
+        Self {
+            pid: record.pid,
+            generation: record.generation,
+            birth_fingerprint: record
+                .runner_identity
+                .as_ref()
+                .map(crate::process::process_birth_fingerprint),
+        }
+    }
+
+    pub fn owns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
+        self.pid == record.pid
+            && self.generation == record.generation
+            && self.birth_fingerprint
+                == record
+                    .runner_identity
+                    .as_ref()
+                    .map(crate::process::process_birth_fingerprint)
+    }
+    pub fn disowns_record(&self, record: &crate::process::worker_registry::WorkerRecord) -> bool {
+        !self.matches_record(record.pid, record.generation)
+            || self
+                .birth_fingerprint
+                .zip(
+                    record
+                        .runner_identity
+                        .as_ref()
+                        .map(crate::process::process_birth_fingerprint),
+                )
+                .is_some_and(|(expected, current)| expected != current)
+    }
+
+    /// Legacy zero generations do not establish destructive authority.
+    pub fn matches_record(&self, pid: u32, generation: u64) -> bool {
+        self.pid == pid
+            && (self.generation == 0 || generation == 0 || self.generation == generation)
+    }
 }
 
-/** Matches `split`/`join`, so the `replace_all` count matches what it writes. */
-function countOccurrences(haystack: string, needle: string): number {
-  let count = 0;
-  let index = haystack.indexOf(needle);
-  while (index !== -1) {
-    count += 1;
-    index = haystack.indexOf(needle, index + needle.length);
-  }
-  return count;
+/// Frozen authority for native processes outside the runner's process group.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(tag = "state", rename_all = "snake_case")]
+pub enum PrimeOwnership {
+    #[default]
+    Unresolved,
+    NotPrime,
+    Owned {
+        runtime: Box<crate::process::prime::PrimeRuntime>,
+    },
 }
 
-/** Counts every start position, including overlapping matches. */
-function countStarts(haystack: string, needle: string): number {
-  let count = 0;
-  let index = haystack.indexOf(needle);
-  while (index !== -1) {
-    count += 1;
-    index = haystack.indexOf(needle, index + 1);
-  }
-  return count;
+impl PrimeOwnership {
+    pub(crate) fn from_record(record: &crate::process::worker_registry::WorkerRecord) -> Self {
+        match &record.prime_runtime {
+            Some(runtime) => Self::Owned {
+                runtime: Box::new(runtime.clone()),
+            },
+            None if record.agent_key != "prime-agent" => Self::NotPrime,
+            None => Self::Unresolved,
+        }
+    }
+
+    pub(crate) fn ensure_stopped(&self) -> anyhow::Result<()> {
+        match self {
+            Self::NotPrime => Ok(()),
+            Self::Owned { runtime } => runtime.verify_stopped(),
+            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
+        }
+    }
+
+    pub(crate) fn retire(&self) -> anyhow::Result<()> {
+        match self {
+            Self::NotPrime => Ok(()),
+            Self::Owned { runtime } => runtime.cleanup(),
+            Self::Unresolved => anyhow::bail!("Native runner ownership is unresolved"),
+        }
+    }
 }
 
+/// Which code path is bringing a worker up.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ResumeKind {
+    Attach,
+    /// A spawn for a session with a stored ACP session id.
+    Spawn,
+    /// A spawn for a session that has no stored ACP session id yet.
+    SpawnFirst,
+}
+
+impl ResumeKind {
+    /// The spawn kind for a session: a first start until it has a stored ACP session id.
+    pub fn spawn(has_stored_acp_session_id: bool) -> Self {
+        if has_stored_acp_session_id {
+            Self::Spawn
+        } else {
+            Self::SpawnFirst
+        }
+    }
+}
+
+/// When the current start was admitted, and whether it is a session's first.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WorkerStart {
+    pub first_start: bool,
+    pub started_at: Timestamp,
+}
+
+fn report_exit(
+    status: std::io::Result<std::process::ExitStatus>,
+    exited: &tokio::sync::watch::Sender<Option<String>>,
+) {
+    let _ = exited.send(Some(match status {
+        Ok(status) => status.to_string(),
+        Err(error) => format!("wait failed: {error}"),
+    }));
+}
+
+/// Authority token for one epoch of one session.
+#[derive(Debug, Clone)]
+pub struct Lease {
+    session_id: String,
+    epoch: u64,
+    construction: Arc<Construction>,
+}
+
+#[derive(Debug, Clone)]
+pub(crate) struct StopCompletion {
+    pub(crate) reason: Option<String>,
+    pub(crate) initiator: Option<String>,
+    pub(crate) done: bool,
+    pub(crate) terminal: StopTerminal,
+}
+
+/// Who publishes a stop's closing `Stopped`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StopTerminal {
+    Publish,
+    /// A restart carries the pending prompts to its replacement worker, which
+    /// ends the turn. A later real stop takes this over.
+    Handoff,
+    /// Already published by whoever dropped the carried prompts.
+    Published,
+}
+
+struct Construction {
+    id: uuid::Uuid,
+    cancellation: CancellationToken,
+    retirement_authorized: std::sync::atomic::AtomicBool,
+    runner: Mutex<Option<RunnerIdentity>>,
+    scopes: Mutex<Vec<crate::process::worker_registry::ScopeOwnership>>,
+    admission: Mutex<Option<crate::acp::supervisor::LaunchAdmission>>,
+    prime: Mutex<PrimeOwnership>,
+    cancelled_before_birth: std::sync::atomic::AtomicBool,
+    adapter_route: Mutex<Option<Arc<AdapterRetirementRoute>>>,
+    adapter_delete_handled: std::sync::atomic::AtomicBool,
+    stop_completion: Mutex<Option<StopCompletion>>,
+    /// Prompts a restart hands to this launch's session.
+    carried_prompts: Mutex<Option<crate::acp::acp_client::CarriedPrompts>>,
+    retirement: crate::acp::supervisor::RetirementResources,
+    previous_runner: Mutex<Option<RunnerIdentity>>,
+    retire_previous: std::sync::atomic::AtomicBool,
+    spawn_attestor:
+        Mutex<Option<tokio::sync::mpsc::UnboundedSender<tokio::sync::oneshot::Sender<bool>>>>,
+    /// Wall-clock ms of admission, refreshed on install so a slow start
+    /// does not read as idle; atomic only so tests can backdate it.
+    idle_baseline_ms: std::sync::atomic::AtomicI64,
+    /// Prompts admitted to this epoch; an idle stop observed before one is void.
+    admissions: std::sync::atomic::AtomicU64,
+    /// Admitted prompts whose publication has not settled yet.
+    unsettled_admissions: std::sync::atomic::AtomicU64,
+    /// A rate limit rejecting this launch belongs to its caller, which reads it from the error.
+    defers_rate_limit_rejection: std::sync::atomic::AtomicBool,
+}
+
+impl Default for Construction {
+    fn default() -> Self {
+        Self {
+            id: uuid::Uuid::new_v4(),
+            cancellation: CancellationToken::new(),
+            retirement_authorized: std::sync::atomic::AtomicBool::new(true),
+            runner: Mutex::default(),
+            scopes: Mutex::default(),
+            admission: Mutex::default(),
+            prime: Mutex::default(),
+            cancelled_before_birth: std::sync::atomic::AtomicBool::new(false),
+            adapter_route: Mutex::default(),
+            adapter_delete_handled: std::sync::atomic::AtomicBool::new(false),
+            stop_completion: Mutex::default(),
+            carried_prompts: Mutex::default(),
+            retirement: crate::acp::supervisor::RetirementResources::default(),
+            previous_runner: Mutex::default(),
+            retire_previous: std::sync::atomic::AtomicBool::new(false),
+            spawn_attestor: Mutex::default(),
+            idle_baseline_ms: std::sync::atomic::AtomicI64::new(
+                crate::time::Timestamp::now().as_millis(),
+            ),
+            admissions: std::sync::atomic::AtomicU64::new(0),
+            unsettled_admissions: std::sync::atomic::AtomicU64::new(0),
+            defers_rate_limit_rejection: std::sync::atomic::AtomicBool::new(false),
+        }
+    }
+}
+
+impl std::fmt::Debug for Construction {
+    fn fmt(&self, fmt: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        fmt.debug_struct("Construction").finish_non_exhaustive()
+    }
+}
+
+impl PartialEq for Lease {
+    fn eq(&self, other: &Self) -> bool {
+        self.session_id == other.session_id
+            && self.epoch == other.epoch
+            && self.producer_id() == other.producer_id()
+    }
+}
+
+impl Eq for Lease {}
+pub(crate) struct AdapterRetirementRoute {
+    pub(crate) client: Arc<crate::acp::acp_client::AcpClient>,
+    pub(crate) identity: RunnerIdentity,
+    pub(crate) acp_id: String,
+    pub(crate) adapter: String,
+    pub(crate) gate: tokio::sync::Mutex<()>,
+    pub(crate) retired: std::sync::atomic::AtomicBool,
+}
+
+/// Holds an admission unsettled until its prompt's publication ends.
+pub struct AdmissionGuard(Arc<Construction>);
+
+impl Drop for AdmissionGuard {
+    fn drop(&mut self) {
+        self.0
+            .unsettled_admissions
+            .fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+    }
+}
+
+impl Lease {
+    /// When this epoch was admitted or last became running, in ms since the Unix epoch.
+    pub fn idle_baseline_ms(&self) -> i64 {
+        self.construction
+            .idle_baseline_ms
+            .load(std::sync::atomic::Ordering::Relaxed)
+    }
+
+    pub fn admissions(&self) -> u64 {
+        self.construction
+            .admissions
+            .load(std::sync::atomic::Ordering::Acquire)
+    }
+
+    /// Whether an admitted prompt is still being published. Read after
+    /// [`Self::admissions`]: an admission that count missed fails a stop
+    /// observed with it, and one it saw is either settled or reported here.
+    pub fn has_unsettled_admission(&self) -> bool {
+      
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/fileQueue.ts`
+### Core Architecture Module: `src/acp/state.rs`
 ```
-/**
- * Serialization for tools that read-modify-write a file.
- *
- * `Edit` reads a whole file and writes it back, so two mutations that
- * interleave can lose the earlier write. Per-path keys cannot cover mapped
- * sandbox paths (two spellings resolving to one host file) or a path whose
- * identity changes when a write creates it, so `Write` and `Edit` share one
- * queue instead.
- */
+//! `AcpState`: the structured view session state, folded from `Event`s by a single writer.
 
-/** The tail of the mutation queue; each task waits for the previous one. */
-let tail: Promise<unknown> = Promise.resolve();
+use crate::daemon::PromptAttachmentRef;
+use crate::session::Status;
+use crate::time::Timestamp;
+use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
-/** Run `task` after every earlier mutation has settled. */
-export async function serializeMutation<T>(task: () => Promise<T>): Promise<T> {
-  const current = tail.then(task);
-  tail = current.catch(() => undefined);
-  return current;
+use super::approvals::{Approval, ApprovalDecision, Nonce};
+use super::elicitations::{Elicitation, ElicitationAnswer, ElicitationOutcome};
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct AcpSessionId(pub String);
+
+/// Which backend agent is running this session.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct AgentName(pub String);
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlanStep {
+    pub id: String,
+    pub title: String,
+    pub detail: Option<String>,
+    pub status: PlanStepStatus,
 }
 
-/** Stop a queued file operation whose turn is already cancelled. */
-export function throwIfAborted(signal: AbortSignal): void {
-  if (signal.aborted) throw new Error("the turn was cancelled");
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PlanStepStatus {
+    Pending,
+    InProgress,
+    Done,
+    Cancelled,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Plan {
+    pub plan_id: String,
+    pub version: u32,
+    pub steps: Vec<PlanStep>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Todo {
+    pub id: String,
+    pub text: String,
+    pub completed: bool,
+}
+
+/// Ends an `args_preview` that was cut at the ingest cap.
+pub(crate) const ARGS_CUT_MARKER: &str = "\u{2026}[truncated]";
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ToolCall {
+    pub id: String,
+    pub name: String,
+    /// ACP `ToolKind`, lowercased.
+    #[serde(default)]
+    pub kind: String,
+    /// Capped at 16 KB at ingest, control chars stripped.
+    pub args_preview: String,
+    /// The `prompt` argument in full, set only when `args_preview` was cut.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prompt: Option<String>,
+    pub started_at: Timestamp,
+    /// The sub-agent `Task` call this call runs under, from `_meta.claudeCode.parentToolUseId`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_tool_call_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub memory_recall: Option<MemoryRecall>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tool_presentation: Option<ToolPresentation>,
+    /// File diffs attached via ACP `ToolCallContent::Diff`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub diffs: Vec<DiffPreview>,
+}
+
+/// Structured payload for a `memory_recall` tool call.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct MemoryRecall {
+    pub mode: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub paths: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub synthesized_text: Option<String>,
+}
+
+/// A tool card header, from `_meta.aoe.tool_presentation` or the agent profile.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ToolPresentation {
+    /// An icon name; clients fall back to a default icon for one they do not know.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub chips: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<crate::acp::aoe_meta::ToolRole>,
+    /// Input arguments the card leaves out of its input block.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub omit_args: Vec<String>,
+    /// Built by AoE rather than sent by the agent, so it never replaces the agent's own.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub synthesized: bool,
+}
+
+impl ToolPresentation {
+    /// `incoming` over `prev`, except that a synthesized header never replaces an agent's own.
+    pub fn merged(incoming: Option<&Self>, prev: Option<&Self>) -> Option<Self> {
+        match (incoming, prev) {
+            (Some(new), Some(old)) if new.synthesized && !old.synthesized => Some(old.clone()),
+            (new, old) => new.or(old).cloned(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DiffPreview {
+    pub path: String,
+    pub old_text: Option<String>,
+    pub new_text: Option<String>,
+    pub created_at: Timestamp,
+}
+
+/// One renderable block of a tool call's completion, bridged from ACP `ToolCallContent`.
+/// Binary `data` fields carry base64.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum ToolOutputBlock {
+    Text {
+        text: String,
+    },
+    Image {
+        mime_type: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        uri: Option<String>,
+    },
+    Audio {
+        mime_type: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+    },
+    ResourceLink {
+        uri: String,
+        name: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+    },
+    Resource {
+        uri: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        text: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        data: Option<String>,
+    },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ThinkingSignal {
+    pub started_at: Timestamp,
+}
+
+pub use aoe_daemon_client::RateLimitInfo;
+/// Maximum length of a standalone quota notice.
+pub(super) const AGENT_TEXT_MAX_CHARS: usize = 200;
+
+/// Recognize a provider quota notice without interpreting its reset time.
+pub fn rate_limit_from_agent_text(text: &str) -> Option<RateLimitInfo> {
+    let text = text.trim();
+    if text.is_empty() || text.contains('\n') || text.chars().count() > AGENT_TEXT_MAX_CHARS {
+        return None;
+    }
+    let lower = text.to_lowercase().replace('\u{2019}', "'");
+    let clause = lower
+        .split(['·', '∙', '|'])
+        .next()
+        .unwrap_or_default()
+        .trim();
+    const WINDOWS: [&str; 8] = [
+        "5-hour",
+        "five-hour",
+        "session",
+        "daily",
+        "weekly",
+        "monthly",
+        "usage",
+        "opus",
+    ];
+    let named_window = clause
+        .strip_prefix("you've hit your")
+        .and_then(|rest| rest.strip_suffix("limit"))
+        .is_some_and(|name| name.split_whitespace().all(|word| WINDOWS.contains(&word)));
+    let matched = named_window
+        || matches!(
+            clause,
+            "usage limit reached" | "claude usage limit reached" | "claude ai usage limit reached"
+        );
+    matched.then(|| RateLimitInfo {
+        status: text.to_string(),
+        resets_at: None,
+        kind: "rate_limit".into(),
+    })
+}
+
+/// A live advisory the agent pushed outside the turn flow (approaching a rate
+/// limit, a model fallback), per the ACP session-notices extension. Each
+/// surface derives its own tone from the raw `severity` string.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SessionNotice {
+    /// Minted from the event seq, so a client keys its local dismissal on it.
+    pub id: String,
+    pub severity: String,
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+}
+
+/// Key of the notice a `neutral_boot` fallback posts; it lasts as long as the degraded session.
+pub const PROXY_DEGRADED_NOTICE_KEY: &str = "proxy-degraded";
+
+/// Key of the notice that reports installing aoe's pinned adapter at a Session start.
+pub const ADAPTER_SETUP_NOTICE_KEY: &str = "adapter-setup";
+
+/// A keyed notice keeps one id across updates; others are minted from the seq.
+pub fn notice_id(key: Option<&str>, seq: u64) -> String {
+    match key {
+        Some(key) => format!("notice-{key}"),
+        None => format!("notice-{seq}"),
+    }
+}
+
+/// Snapshot of the most recent ACP agent handoff.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AgentSwitchInfo {
+    pub from: String,
+    pub to: String,
+    pub reason: String,
+    pub switched_at: Timestamp,
+}
+
+/// The agent's last-reported context-window usage and cumulative cost.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SessionUsage {
+    pub used: u64,
+    pub size: u64,
+    #[serde(default)]
+    pub cost: Option<UsageCost>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UsageCost {
+    pub amount: f64,
+    /// ISO 4217 code.
+    pub currency: String,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SessionMode {
+    #[default]
+    Default,
+    Plan,
+    AcceptEdits,
+    BypassPermissions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ModeInfo {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub description: Option<String>,
+}
+
+/// Title of the tool call the adapter opens for `/compact`; newer adapters emit
+/// it instead of the `Compacting...` text chunk.
+const COMPACT_TOOL_NAME: &str = "Compact conversation";
+
+/// Agent-to-client notification carrying the agent's own auth identity.
+pub const AUTH_STATUS_UPDATE_METHOD: &str = "_auth/status_update";
+
+/// Which auth identity the agent process resolved for itself. An interim
+/// `_meta` extension, so an unrecognised kind still renders from `label`
+/// rather than dropping the whole report.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AuthStatusKind {
+    Account,
+    ApiKey,
+    Gateway,
+    External,
+    /// The agent knows it is logge
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/history.ts`
+### Core Architecture Module: `src/cli/hooks.rs`
 ```
-/**
- * Turn history for the model across ACP prompts.
- *
- * The ACP loop streams tool calls and their results to the client, but only
- * the assistant's text was kept in `session.messages`, so the next prompt
- * carried no record of what the session read, ran, or edited. A follow-up
- * then re-explored the repository from scratch. These helpers build the
- * assistant and tool messages that keep that record valid for the provider.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! `aoe hooks` subcommands: record your approval for AoE to write agent hooks
+//! into each agent's own config, and show what that approval covers.
+//!
+//! The approval is the same install-wide flag the TUI dialog writes.
+//! `--trust-hooks` is a different surface: per-repository trust for hooks the
+//! repo declares itself.
 
-/** One tool call the model asked for during a turn. */
-export interface RecordedToolCall {
-  toolCallId: string;
-  toolName: string;
-  input: unknown;
-  /** True when the SDK rejected the call's arguments against the schema. */
-  invalid?: boolean;
+use anyhow::Result;
+use clap::Subcommand;
+
+use crate::session::{
+    host_hook_agent, host_hook_declared_agent, host_hook_disclosure, update_app_state, Config,
+    HostHookDisclosure,
+};
+
+#[derive(Subcommand)]
+pub enum HooksCommands {
+    /// Show whether AoE may write agent hooks, and what they resolve for a profile
+    Status,
+    /// Let AoE write agent hooks for every agent, on every profile
+    Approve,
 }
 
-/** One tool result, paired with the call it answers. */
-export interface RecordedToolResult {
-  toolCallId: string;
-  toolName: string;
-  output: unknown;
-  failed: boolean;
-}
-
-/**
- * One streamed event of a turn, tagged with the SDK step that produced it.
- * A step is one model call: its text and the calls that call made.
- */
-export type TurnEvent =
-  | { kind: "text"; step: number; text: string }
-  | { kind: "call"; step: number; call: RecordedToolCall }
-  | { kind: "result"; step: number; result: RecordedToolResult };
-
-export interface AssistantHistoryPart {
-  type: "text" | "tool-call";
-  text?: string;
-  toolCallId?: string;
-  toolName?: string;
-  input?: unknown;
-}
-
-export interface ToolHistoryPart {
-  type: "tool-result";
-  toolCallId: string;
-  toolName: string;
-  output: { type: "json" | "error-text"; value: unknown };
-}
-
-/**
- * A single tool result or input string larger than this is replaced by a
- * preview. Every stored result is resent on each prompt, so a few large Reads
- * would otherwise carry the session past the model's context window.
- */
-export const MAX_TOOL_OUTPUT_CHARS = 4000;
-
-/** How many of the most recent tool steps keep their full output. */
-export const TOOL_STEPS_KEPT = 8;
-
-/**
- * Assistant message carrying the turn's reply text and the calls it made.
- * Returns null when the turn produced neither, since a provider rejects an
- * assistant message with empty content.
- */
-export function assistantMessage(
-  text: string,
-  calls: RecordedToolCall[],
-): { role: "assistant"; content: AssistantHistoryPart[] } | null {
-  const content: AssistantHistoryPart[] = [];
-  if (text) content.push({ type: "text", text });
-  for (const call of calls) {
-    content.push({
-      type: "tool-call",
-      toolCallId: call.toolCallId,
-      toolName: call.toolName,
-      input: boundInput(call.input),
-    });
-  }
-  return content.length ? { role: "assistant", content } : null;
-}
-
-/** A message this module adds to the conversation. */
-export type HistoryMessage =
-  | { role: "assistant"; content: AssistantHistoryPart[] }
-  | { role: "tool"; content: ToolHistoryPart[] };
-
-/**
- * Assistant and tool messages for one turn, one pair per tool step, so the
- * next prompt keeps the order in which the turn read, ran and concluded.
- *
- * A step is one assistant message (its text and the calls it made) followed
- * by the tool message answering those calls. A call that a cut-off turn never
- * answered, or whose input failed the tool's schema, is dropped along with
- * its result: a provider rejects an unanswered call, and replaying an
- * unvalidated input would feed the model a call that never ran.
- */
-export function turnMessages(events: TurnEvent[]): HistoryMessage[] {
-  const steps = new Map<
-    number,
-    {
-      text: string;
-      calls: RecordedToolCall[];
-      results: RecordedToolResult[];
+#[tracing::instrument(target = "cli.hooks", skip_all, fields(profile = %profile))]
+pub fn run(profile: &str, command: HooksCommands) -> Result<()> {
+    match command {
+        HooksCommands::Status => print_status(profile),
+        HooksCommands::Approve => approve(profile),
     }
-  >();
-  for (const event of events) {
-    let step = steps.get(event.step);
-    if (!step) {
-      step = { text: "", calls: [], results: [] };
-      steps.set(event.step, step);
-    }
-    if (event.kind === "text") step.text += event.text;
-    else if (event.kind === "call") step.calls.push(event.call);
-    else step.results.push(event.result);
-  }
-
-  const messages: HistoryMessage[] = [];
-  for (const step of steps.values()) {
-    const answered = new Set(step.results.map((result) => result.toolCallId));
-    const calls = step.calls.filter(
-      (call) => answered.has(call.toolCallId) && isReplayable(call),
-    );
-    const asked = new Set(calls.map((call) => call.toolCallId));
-    const assistant = assistantMessage(step.text, calls);
-    if (assistant) messages.push(assistant);
-    const tool = toolMessage(
-      step.results.filter((result) => asked.has(result.toolCallId)),
-    );
-    if (tool) messages.push(tool);
-  }
-  return messages;
 }
 
-/**
- * A tool call is worth replaying only when its input reached the tool. The
- * SDK reports a schema failure as a `tool-error` whose input is the raw
- * argument text, or marks the call `invalid`; every tool here takes an object.
- */
-function isReplayable(call: RecordedToolCall): boolean {
-  const input: unknown = call.input;
-  return (
-    call.invalid !== true &&
-    typeof input === "object" &&
-    input !== null &&
-    !Array.isArray(input)
-  );
+/// A corrupt `state.toml` is an error here rather than a silent "not approved",
+/// which would point the user at an approve that cannot succeed either.
+fn approved() -> Result<bool> {
+    Ok(Config::load()?.app_state.has_acknowledged_agent_hooks)
 }
 
-/**
- * Tool message answering each recorded call. Every assistant tool call needs
- * a result before the next prompt, or the provider rejects the history.
- */
-export function toolMessage(
-  results: RecordedToolResult[],
-): { role: "tool"; content: ToolHistoryPart[] } | null {
-  if (!results.length) return null;
-  return {
-    role: "tool",
-    content: results.map((result) => ({
-      type: "tool-result",
-      toolCallId: result.toolCallId,
-      toolName: result.toolName,
-      output: result.failed
-        ? { type: "error-text", value: clip(String(result.output)) }
-        : { type: "json", value: bound(result.output) },
-    })),
-  };
-}
-
-/** A stored message, whichever module built it. */
-export interface StoredMessage {
-  role: string;
-  content: unknown;
-}
-
-/**
- * Replace the output of every tool result older than the last `keepLast`
- * tool steps with a short note, and compact the matching old tool-call
- * inputs, so a long session keeps a bounded context.
- * Returns a new array; the caller replaces its own list.
- */
-export function elideOldToolOutput<T extends StoredMessage>(
-  messages: T[],
-  keepLast = TOOL_STEPS_KEPT,
-): T[] {
-  const toolIndexes: number[] = [];
-  messages.forEach((message, index) => {
-    if (message.role === "tool") toolIndexes.push(index);
-  });
-  const keep = new Set(toolIndexes.slice(-keepLast));
-  const elideCallAssistants = new Set<number>();
-  for (const toolIndex of toolIndexes) {
-    if (keep.has(toolIndex)) continue;
-    for (let i = toolIndex - 1; i >= 0; i -= 1) {
-      if (messages[i].role === "assistant") {
-        elideCallAssistants.add(i);
-        break;
-      }
-      if (messages[i].role === "tool") break;
-    }
-  }
-  return messages.map((message, index) => {
-    if (message.role === "tool") {
-      if (keep.has(index)) return message;
-      return {
-        ...message,
-        content: (message.content as ToolHistoryPart[]).map((part) => ({
-          ...part,
-          output:
-            part.output.type === "error-text"
-              ? { type: "error-text" as const, value: "[elided]" }
-              : { type: "json" as const, value: { elided: "[elided]" } },
-        })),
-      };
-    }
-    if (message.role === "assistant" && elideCallAssistants.has(index)) {
-      if (!Array.isArray(message.content)) return message;
-      const parts = message.content as AssistantHistoryPart[];
-      if (!parts.some((part) => part.type === "tool-call")) return message;
-      return {
-        ...message,
-        content: parts.map((part) =>
-          part.type === "tool-call"
-            ? { ...part, input: elideInput(part.input) }
-            : part,
-        ),
-      };
-    }
-    return message;
-  });
-}
-
-/** Keep a string under the cap by cutting it at the cap and marking the cut. */
-function clip(text: string): string {
-  return text.length <= MAX_TOOL_OUTPUT_CHARS
-    ? text
-    : `${text.slice(0, MAX_TOOL_OUTPUT_CHARS)} [truncated]`;
-}
-
-/** Replace a large value by a preview, so one result cannot flood the context. */
-function bound(value: unknown): unknown {
-  const text = typeof value === "string" ? value : (JSON.stringify(value) ?? "");
-  if (text.length <= MAX_TOOL_OUTPUT_CHARS) return value;
-  return {
-    elided: "[truncated]",
-    chars: text.length,
-    preview: text.slice(0, 1000),
-  };
-}
-
-/** Keep a large string field under the cap, preserving the other fields. */
-function boundInput(value: unknown): unknown {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return value;
-  let changed = false;
-  const out: Record<string, unknown> = {};
-  for (const [key, item] of Object.entries(value)) {
-    if (typeof item === "string" && item.length > MAX_TOOL_OUTPUT_CHARS) {
-      changed = true;
-      out[key] = clip(item);
+fn print_status(profile: &str) -> Result<()> {
+    if approved()? {
+        println!("Agent hooks: approved for this installation");
     } else {
-      out[key] = item;
+        println!("Agent hooks: not approved");
+        println!("  Run `aoe hooks approve`, answer the `aoe serve` prompt, or click Allow");
+        println!("  in the TUI or web dashboard when a launch asks.");
     }
-  }
-  return changed ? out : value;
+    print_disclosure(profile);
+    Ok(())
 }
 
-/** Replace an old tool-call input, keeping any path for context. */
-function elideInput(value: unknown): unknown {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    return { elided: "[elided]" };
-  }
-  const path = (value as { path?: unknown }).path;
-  return typeof path === "string"
-    ? { path, elided: "[elided]" }
-    : { elided: "[elided]" };
-}
-
-```
-
-### Core Architecture Module: `acp-worker/aoe-agent/src/index.ts`
-```
-#!/usr/bin/env node
-/**
- * aoe-agent: ACP server wrapping Vercel AI SDK 7.
- *
- * One Node process per structured-view session. Accepts ACP requests from aoe
- * (the Rust ACP client) on stdin/stdout, drives a Vercel AI SDK loop
- * against the user's chosen provider, and streams structured events
- * back as ACP `session/update` notifications.
- *
- * Tools are stubs that delegate back to aoe via ACP `fs/*` and
- * `terminal/*` requests. aoe owns the disk; aoe-agent only orchestrates
- * the model.
- *
- * Lifecycle: stdin closes -> exit 0. SIGTERM -> graceful shutdown.
- */
-
-import * as acp from "@agentclientprotocol/sdk";
-import * as path from "node:path";
-import { Readable, Writable } from "node:stream";
-import {
-  streamText,
-  tool,
-  stepCountIs,
-  type ModelMessage,
-  type FinishReason,
-  type StoppedBy,
-} from "ai";
-import { z } from "zod";
-import { appendHistory, createTranscript, loadTranscript } from "./transcript.ts";
-import { toolCallMeta } from "./aoeMeta.ts";
-import { classifyKind } from "./toolKind.ts";
-import { acpFailure } from "./acpError.ts";
-import { createAgentStream } from "./transport.ts";
-import { DEFAULT_MODEL, pickModel } from "./model.ts";
-import { shellInvocation } from "./shell.ts";
-import { budgetExhausted, cutoffNotice, maxSteps } from "./stepBudget.ts";
-import { EditError, applyEdit, type EditResult } from "./editTool.ts";
-import {
-  discoverSkills,
-  readSkill,
-  readUnderRoots,
-  skillRoots,
-  type SkillEntry,
-} from "./skills.ts";
-import {
-  elideOldToolOutput,
-  turnMessages,
-  type StoredMessage,
-  type TurnEvent,
-} from "./history.ts";
-import { serializeMutation, throwIfAborted } from "./fileQueue.ts";
-
-interface SessionState {
-  pendingPrompt: AbortController | null;
-  modelId: string;
-  /** Conversation history accumulated across turns within this session. */
-  messages: ModelMessage[];
-  /** Skills found at session start, keyed by their frontmatter name. */
-  skills: Map<string, SkillEntry>;
-  /** The skills catalog as a system prompt, or `null` when there are none. */
-  instructions: string | null;
-  /** The directories `Skill` searches, so `Read` can reach their files. */
-  skillDirs: string[];
-}
-
-// ponytail: one Node process serves exactly one ACP connection, so a
-// module-level session map is equivalent to the old per-connection instance
-// state; no need to thread state through the connect handler.
-const sessions = new Map<string, SessionState>();
-
-async function handlePrompt(
-  params: acp.PromptRequest,
-  client: acp.AgentContext,
-): Promise<acp.PromptResponse> {
-  const session = sessions.get(params.sessionId);
-  if (!session) {
-    throw new Error(`Session ${params.sessionId} not found`);
-  }
-
-  session.pendingPrompt?.abort();
-  session.pendingPrompt = new AbortController();
-  const abortSignal = session.pendingPrompt.signal;
-
-  const userText = params.prompt
-    .filter((c): c is acp.TextContent & { type: "text" } => c.type === "text")
-    .map((c) => c.text)
-    .join("\n");
-
-  const userMessage: StoredMessage = { role: "user", content: userText };
-  session.messages.push(userMessage as unknown as ModelMessage);
-
-  const tools = buildTools(params.sessionId, client, session, abortSignal);
-  const committed: StoredMessage[] = [];
-  let turnPersisted = false;
-  const persistTurn = async () => {
-    if (turnPersisted) return;
-    turnPersisted = true;
-    const artifactDir = process.env.AOE_ARTIFACT_DIR;
-    if (!artifactDir) return;
-    try {
-      const records = committed.length
-        ? [userMessage, ...committed]
-        : [{ ...userMessage, complete: true }];
-      await appendHistory(
-        artifactDir,
-        params.sessionId,
-        records as unknown as ModelMessage[],
-      );
-    } catch (err) {
-      process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
+fn approve(profile: &str) -> Result<()> {
+    // Always disclose, even on a repeat run, so the output can be used to
+    // review what the standing approval covers for another profile.
+    print_disclosure(profile);
+    if approved()? {
+        println!();
+        println!("Agent hooks already approved for this installation");
+        return Ok(());
     }
-  };
+    update_app_state(|state| {
+        state.has_acknowledged_agent_hooks = true;
+    })?;
+    println!();
+    println!("✓ Agent hooks approved for this installation");
+    Ok(())
+}
 
-  try {
-    const model = pickModel(session.modelId);
-    const stepBudget = maxSteps();
-    const result = streamText({
-      model,
-      // A system message is not a valid entry in `messages`, so the catalog
-      // goes here.
-      instructions: session.instructions ?? undefined,
-      messages: session.messages,
-      tools,
-      // Model steps allowed in one user turn, so the agent can compose
-      // many Read/Write/Bash rounds before returning. Set with
-      // AOE_AGENT_MAX_STEPS; see stepBudget.ts.
-      stopWhen: stepCountIs(stepBudget),
-      abortSignal,
-    });
+/// Built-in, custom and plugin-declared agents, once each.
+fn tool_names<'a>(
+    config: &'a crate::session::config::Config,
+    declared_tools: &'a [String],
+) -> Vec<&'a str> {
+    let mut names = crate::agents::agent_names();
+    names.extend(config.session.custom_agents.keys().map(String::as_str));
+    names.extend(declared_tools.iter().map(String::as_str));
+    names.sort_unstable();
+    names.dedup();
+    names
+}
 
-    const update = (update: Record<string, unknown>) =>
-      client.notify("session/update", { sessionId: params.sessionId, update });
+/// Whether any agent this profile can launch would get hooks written.
+fn installs_hooks(profile: &str) -> bool {
+    let profile = crate::session::config::effective_profile(profile);
+    let config = crate::session::config::profile_config::resolve_config_or_warn(&profile);
+    let declared_tools =
+        crate::plugin::agent_integration::hook_declaring_tools(&crate::plugin::registry());
+    collect_disclosures(&config, tool_names(&config, &declared_tools))
+        .0
+        .iter()
+        .any(|(_, disclosure)| !disclosure.settings_paths.is_empty())
+}
 
-    let finishReason: FinishReason | undefined;
-    let stoppedBy: StoppedBy | undefined;
-    const turnEvents: TurnEvent[] = [];
-    // The SDK names each model call's boundary, so a step's calls stay with
-    // the step that made them instead of leaking into the next one.
-    let step = 0;
-    let historyCommitted = false;
-    const commitHistory = () => {
-      if (historyCommitted) return;
-      historyCommitted = true;
-      // Keep the turn's tool calls and their results in the history, so a
-      // follow-up prompt builds on what this session read, ran and edited
-      // instead of re-exploring the repository. One message pair per tool
-      // step keeps the order the turn took them in. A cancelled or failed
-      // turn still keeps the calls and results it completed; unanswered
-      // calls are dropped.
-      for (const message of turnMessages(turnEvents)) {
-        session.messages.push(message as unknown as ModelMessage);
-        committed.push(message as unknown as StoredMessage);
-      }
-      session.messages = elideOldToolOutput(
-        session.messages as unknown as StoredMessage[],
-      ) as unknown as ModelMessage[];
-    };
+/// How long the `aoe serve` question waits before starting without an answer.
+const PROMPT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
 
-    try {
-      for await (const part of result.fullStream) {
-        if (abortSignal.aborted) break;
-        switch (part.type) {
-          case "start-step": {
-            step += 1;
-            break;
-          }
-          case "text-delta": {
-            const delta =
-              (part as { text?: string }).text ??
-              (part as { textDelta?: string }).textDelta ??
-              "";
-            if (!delta) break;
-            turnEvents.push({ kind: "text", step, text: delta });
-            await update({
-              sessionUpdate: "agent_message_chunk",
-              content: { type: "text", text: delta },
-            });
-            break;
-          }
-          case "tool-call": {
-            const name = part.toolName;
-            turnEvents.push({
-              kind: "call",
-              step,
-              call: {
-                toolCallId: part.toolCallId,
-                toolName: name,
-                input: part.input,
-                invalid:
-                  (part as { invalid?: boolean }).invalid === true
-                    ? true
-                    : undefined,
-              },
-            });
-            await update({
-              sessionUpdate: "tool_call",
-              toolCallId: part.toolCallId,
-              title: name,
-              kind: classifyKind(name),
-              status: "pending",
-              rawInput: part.input as Record<string, unknown>,
-              _meta: toolCallMeta(part.toolCallId, name),
-            });
-            break;
-          }
-          case "tool-result":
-          case "tool-error": {
-            const failed = part.type === "tool-error";
-            turnEvents.push({
-              kind: "result",
-              step,
-              result: {
-                toolCallId: part.toolCallId,
-                toolName: part.toolName,
-                output: part.type === "tool-error" ? part.error : part.output,
-                failed,
-              },
-            });
-            await update({
-              sessionUpdate: "tool_call_update",
-              toolCallId: part.toolCallId,
-              status: failed ? "failed" : "completed",
-              rawOutput: failed
-                ? { error: String(part.error) }
-                : serialiseToolOutput(part.output),
-            });
-            break;
-          }
-          case "finish": {
-            finishReason = part.finishReason;
-            stoppedBy = part.stoppedBy;
-            break;
-          }
-          case "error": {
-            const err = (part as { error: unknown }).error;
-            throw err instanceof Error ? err : new Error(String(err));
-          }
-          default:
+/// Asks once in an interactive `aoe serve`, so a dashboard launch never stops on
+/// unapproved hooks, and returns whether the user accepted. Enter accepts; end of input
+/// or no answer within 30 seconds declines, and the web can still approve later.
+/// It asks only when stdin is a terminal this process holds the foreground of, where a
+/// read can't stop it with SIGTTIN, and the question goes to stderr, which must be a
+/// terminal too, so `> log` can't hide it. An unreadable config skips the question rather
+/// than stopping `aoe serve`. The caller records an approval after startup migrations,
+/// which may still have to move legacy app state.
+pub fn offer_approval(profile: &str) -> Result<bool> {
+    use std::io::{IsTerminal, Write};
+    if !std::io::stdin().is_terminal()
+        || !std::io::stderr().is_terminal()
+        || !crate::process::stdin_terminal_is_foreground()
+        || approved().unwrap_or(true)
+        || !installs_hooks(profile)
+    {
+        return Ok(false);
+    }
+    eprint!(
+        "Let aoe add agent hooks to your agents' settings so it can tell when a session \
+         needs you? (`aoe hooks status` lists the files) [Y/n] "
+    );
+    std::io::stderr().flush()?;
+    let answer = await_answer(
+        crate::process::stdin_readable_within,
+        crate::process::read_stdin_chunk,
+        PROMPT_TIMEOUT,
+    )?;
+    match answer {
+        Answer::EndOfInput => eprintln!(),
+        Answer::TimedOut => {
+            eprintln!();
+            eprintln!(
+                "No answer after {} seconds, so aoe starts without agent hooks for now. \
+                 Run `aoe hooks approve` to allow them.",
+                PROMPT_TIMEOUT.as_secs()
+            );
+        }
+        Answer::Accepted | Answer::Declined => {}
+    }
+    Ok(answer == Answer::Accepted)
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Answer {
+    Accepted,
+    Declined,
+    EndOfInput,
+    TimedOut,
+}
+
+/// Reads the answer one chunk at a time, each only once `readable` reports input, and all
+/// within one `timeout`. A line the terminal hands over unfinished (a character, then
+/// Ctrl-D) can't hold `aoe serve` past the timeout, and no read is left pending to take
+/// keystrokes meant for whatever runs there next.
+fn await_answer(
+    mut readable: impl FnMut(std::time::Duration) -> std::io::Result<bool>,
+    mut read_chunk: impl FnMut() -> std::io::Result<Vec<u8>>,
+    timeout: std::time::Duration,
+) -> Result<Answer> {
+    let deadline = std::time::Instant::now() + timeout;
+    let mut line = Vec::new();
+    loop {
+        let left = deadline.saturating_duration_since(std::time::Instant::now());
+        if !readable(left)? {
+            return Ok(Answer::TimedOut);
+        }
+        let chunk = read_chunk()?;
+        if chunk.is_empty() && line.is_empty() {
+            return Ok(Answer::EndOfInput);
+        }
+        line.extend_from_slice(&chunk);
+        if chunk.is_empty() || line.contains(&b'\n') {
             break;
         }
-      }
-    } finally {
-      // A later stream error must not drop the tool calls that already ran,
-      // and a failed or cancelled turn must reach the transcript before the
-      // next load, or a resume loses that turn's context.
-      commitHistory();
-      await persistTurn();
     }
-
-    if (abortSignal.aborted) {
-      return { stopReason: "cancelled" };
-    }
-
-    session.pendingPrompt = null;
-    // A budget stop after tool work means the model never answered, whether
-    // or not it streamed a preamble first. Say so instead of reporting a
-    // normal end, so the client can tell the user the turn was cut off
-    // (#6772).
-    if (budgetExhausted(finishReason, stoppedBy)) {
-      await update({
-        sessionUpdate: "agent_message_chunk",
-        content: { type: "text", text: cutoffNotice(stepBudget) },
-      }).catch(() => undefined);
-      return { stopReason: "max_turn_requests" };
-    }
-    return { stopReason: "end_turn" };
-  } catch (err) {
-    await persistTurn();
-    session.pendingPrompt = null;
-    if (abortSignal.aborted) {
-      return { stopReason: "cancelled" };
-    }
-    const message = err instanceof Error ? err.message : String(err);
-    await client
-      .notify("session/update", {
-        sessionId: params.sessionId,
-        update: {
-          sessionUpdate: "agent_message_chunk",
-          content: { type: "text", text: `\n[aoe-agent error] ${message}\n` },
+    let line = String::from_utf8_lossy(&line);
+    let line = line.lines().next().unwrap_or_default();
+    Ok(
+        if matches!(line.trim().to_ascii_lowercase().as_str(), "" | "y" | "yes") {
+            Answer::Accepted
+        } else {
+            Answer::Declined
         },
-      })
-      .catch(() => undefined);
-    throw err;
-  }
+    )
 }
 
-/**
- * Issue one ACP request, naming the method and the daemon's reason on
- * failure. Throwing keeps the tool result an 
+/// The disclosure of every tool that installs hooks or declares a trust file, and
+/// the tools that resolved to no agent. A configured tool that resolves to no agent
+/// is kept by name: the user cannot otherwise tell "no extra agent" from "an agent I
+/// could not name".
+fn collect_disclosures<'a>(
+    config: &crate::session::config::Config,
+    tool_names: Vec<&'a str>,
+) -> (Vec<(&'a str, HostHookDisclosure)>, Vec<&'a str>) {
+    let agent_hooks = config.session.agent_hooks;
+    let mut unresolved: Vec<&str> = Vec::new();
+    let disclosures = tool_names
+        .into_iter()
+        .filter_map(|tool_name| {
+            let command = config.session.launch_command_for(tool_name);
+            let describe = |agent: &crate::agents::AgentDef| {
+                let mut disclosure = host_hook_disclosure(tool_name, agent, config);
+                if !crate::agents::hook_install_required(agent, agent_hooks) {
+                    disclosure.settings_paths.clear();
+                    disclosure.extra_settings_paths.clear();
+                    disclosure.hook_commands.clear();
+                }
+                Some(disclosure)
+            };
+            let disclosure = match host_hook_declared_agent(tool_name, &command, &config.session) {
+                Some(declared) => declared.with_definition(describe).flatten(),
+                None => {
+                    let Some(agent) = host_hook_agent(tool_name, &command, &config.session) else {
+                        unresolved.push(tool_name);
+                        return None;
+                    };
+                    describe(agent)
+                }
+            }?;
+            (!disclosure.settings_paths.is_empty() || !disclosure.trust_paths.is_empty())
+                .then_some((tool_name, disclosure))
+        })
+        .collect();
+    (disclosures, unresolved)
+}
+
+/// Print the files and hook commands this profile resolves, for every tool it
+/// installs hooks for. The printed caveat is the bound on that list.
+fn print_disclosure(profile: &str) {
+    let profile = crate::session::config::effective_profile(profile);
+    let config = crate::session::config::profile_config::resolve_config_or_warn(&profile);
+    let declared_tools =
+        crate::plugin::agent_integration::hook_declaring_tools(&crate::plugin::registry());
+    let (disclosures, unresolved) =
+        collect_disclosures(&config, tool_names(&config, &declared_tools));
+
+    let reports_status = disclosures
+        .iter()
+        .any(|(_, disclosure)| disclosure.reports_status);
+    let hooks_installed = disclosures
+        .iter()
+        .any(|(_, disclosure)| !disclosure.settings_paths.is_empty());
+    if !hooks_installed {
+        println!("No agent under this profile installs hooks, so there is nothing to");
+        println!("approve.");
+    } else if reports_status {
+        println!("AoE installs agent hooks into each agent's own config. Some hooks");
+        println!("detect session status (running/waiting/idle); the identity hooks");
+        println!("record the conversation id native resume needs.");
+    } else {
+        println!("No hook that detects session status survives this profile, so AoE");
+        println!("installs only the identity hooks native resume needs.");
+    }
+    println!();
+    println!("Profile: {profile}");
+    println!();
+    println!("Files AoE 
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
+### Core Architecture Module: `src/cli/runtime_read/render.rs`
 ```
-/**
- * Provider selection for `AOE_AGENT_MODEL`.
- *
- * `openai-compatible:<vendor>/<model>` addresses an OpenAI-compatible
- * gateway: the part after the prefix is the request's `model`, unchanged.
- * Every other id keeps the mapping it had before extraction (bare
- * `claude-`/`gpt-`/`gemini-` prefixes, `anthropic:`/`openai:`/`google:`
- * tags, and Anthropic for anything unrecognised), so no existing id starts
- * routing somewhere new.
- */
+use std::borrow::Cow;
+use std::collections::HashMap;
+use std::fmt::Write as _;
+use std::path::Path;
 
-import { anthropic } from "@ai-sdk/anthropic";
-import { google } from "@ai-sdk/google";
-import { openai } from "@ai-sdk/openai";
-import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-
-export const DEFAULT_MODEL = "claude-opus-4-7";
-
-/** `AOE_AGENT_MODEL` prefix that selects an OpenAI-compatible gateway. */
-export const GATEWAY_PREFIX = "openai-compatible:";
-
-/** Otari is the gateway AoE ships a default for; `OTARI_BASE_URL` overrides it. */
-export const DEFAULT_GATEWAY_BASE_URL = "https://api.otari.ai/api/v1";
-
-export type ModelRoute = {
-  provider: "anthropic" | "openai" | "google" | "openai-compatible";
-  modelId: string;
+use aoe_daemon_client::runtime_read::{
+    ProfileRead, ProjectRead, ProjectScope, SessionRead, SnapshotData, WireState, WireStatus,
 };
+use serde::Serialize;
 
-type Env = Record<string, string | undefined>;
+use crate::cli::terminal_text;
 
-const PREFIXED_PROVIDERS = [
-  { bare: "claude-", tag: "anthropic:", provider: "anthropic" },
-  { bare: "gpt-", tag: "openai:", provider: "openai" },
-  { bare: "gemini-", tag: "google:", provider: "google" },
-] as const;
+use super::endpoint::{selected_profile_source, ProfileSource};
+use super::validation::{component_healthy, freshness_observed, profile_component_healthy};
+use super::{ReadFailure, ScopedCommand};
+use crate::cli::group::GroupListArgs;
+use crate::cli::list::{self, ListArgs, SessionJson, StateFilter, WorkspaceRepoJson, WorktreeJson};
+use crate::cli::project::{ProjectListArgs, ScopeFilter};
+use crate::cli::session::ShowArgs;
+use crate::cli::status::{self, VERBOSE_GROUPS};
 
-export function resolveModelRoute(modelId: string): ModelRoute {
-  if (modelId.startsWith(GATEWAY_PREFIX)) {
-    const gatewayModelId = modelId.slice(GATEWAY_PREFIX.length);
-    if (!gatewayModelId) {
-      throw new Error(
-        `AOE_AGENT_MODEL=${GATEWAY_PREFIX} needs a gateway model id, ` +
-          `for example ${GATEWAY_PREFIX}anthropic/claude-fable-5`,
-      );
-    }
-    return { provider: "openai-compatible", modelId: gatewayModelId };
-  }
-  for (const { bare, tag, provider } of PREFIXED_PROVIDERS) {
-    if (modelId.startsWith(tag)) {
-      return { provider, modelId: modelId.slice(tag.length) };
-    }
-    if (modelId.startsWith(bare)) {
-      return { provider, modelId };
-    }
-  }
-  return { provider: "anthropic", modelId };
+/// One rendered read: the text the command prints, and whether it printed the
+/// human session table, which is the only place the update notice belongs.
+#[derive(Debug)]
+pub(crate) struct Projection {
+    pub stdout: String,
+    pub session_table: bool,
+    pub stderr: Option<String>,
+    pub exit: i32,
 }
 
-/** A gateway endpoint and the key that authenticates it. */
-export type Gateway = {
-  baseUrl: string;
-  apiKey: string | undefined;
-  /** The variable a missing key is reported against. */
-  keyVar: string;
-};
-
-function trimmed(value: string | undefined): string | undefined {
-  return value?.trim() || undefined;
+impl Projection {
+    fn text(stdout: String) -> Self {
+        Self {
+            stdout,
+            session_table: false,
+            stderr: None,
+            exit: 0,
+        }
+    }
 }
 
-/**
- * The gateway this host configured, endpoint and key from the same pair. A pair
- * counts only when its key is set, which is the rule `aoe setup` detects by: an
- * `OTARI_BASE_URL` beside a complete OpenAI pair belongs to the pair, not to
- * Otari. With no key at all, the Otari endpoint stays whatever `OTARI_BASE_URL`
- * says and the missing key is reported.
- */
-export function gateway(env: Env = process.env): Gateway {
-  const otariBase = trimmed(env.OTARI_BASE_URL)?.replace(/\/+$/, "");
-  const otariKey = trimmed(env.OTARI_API_KEY);
-  if (otariKey) {
-    return {
-      baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-      apiKey: otariKey,
-      keyVar: "OTARI_API_KEY",
+pub(crate) fn evaluate(
+    command: &ScopedCommand<'_>,
+    snapshot: &SnapshotData,
+    source: &super::endpoint::ReadRequestSource,
+    local_home: Option<&Path>,
+) -> Result<Projection, ReadFailure> {
+    match command {
+        ScopedCommand::List(args) => render_list(args, snapshot, source, local_home.is_some()),
+        ScopedCommand::Status(args) => render_status(args, snapshot, source, local_home),
+        ScopedCommand::Show(args) => render_show(args, snapshot, source),
+        ScopedCommand::ListTrash => render_trash(snapshot, source).map(Projection::text),
+        ScopedCommand::GroupList(args) => {
+            render_groups(args, snapshot, source).map(Projection::text)
+        }
+        ScopedCommand::Profile => render_profiles(snapshot).map(Projection::text),
+        ScopedCommand::ProjectList(args) => {
+            render_projects(args, snapshot, source).map(Projection::text)
+        }
+    }
+}
+
+fn selected_profile<'a>(
+    snapshot: &'a SnapshotData,
+    source: &'a super::endpoint::ReadRequestSource,
+) -> Result<(&'a str, &'a ProfileRead), ReadFailure> {
+    let selected = match selected_profile_source(source) {
+        ProfileSource::Explicit(value) => value,
+        ProfileSource::Environment(value) => value.to_str().ok_or_else(|| {
+            // Match clap's invalid-environment-profile exit status.
+            ReadFailure::exit(2, "error: AGENT_OF_EMPIRES_PROFILE must be valid UTF-8\n")
+        })?,
+        ProfileSource::Default => match snapshot.default_profile.as_deref() {
+            Some(value) => value,
+            // A resolved but absent default is a user-state refusal.
+            None => match &snapshot.resolved_default_profile {
+                Some(name) => {
+                    crate::session::validate_profile_name(name).map_err(|error| {
+                        ReadFailure::exit(
+                            1,
+                            format!("Error: {}\n", terminal_text(&error.to_string())),
+                        )
+                    })?;
+                    return Err(profile_absent("default_missing", name));
+                }
+                // Nothing was resolved, because resolving would have created
+                // the profile this read has to stay out of.
+                None => return Err(ReadFailure::post("default_missing")),
+            },
+        },
     };
-  }
-  const openaiBase = trimmed(env.OPENAI_BASE_URL)?.replace(/\/+$/, "");
-  const openaiKey = trimmed(env.OPENAI_API_KEY);
-  if (openaiBase && openaiKey) {
-    return {
-      baseUrl: openaiBase,
-      apiKey: openaiKey,
-      keyVar: "OPENAI_API_KEY",
-    };
-  }
-  return {
-    baseUrl: otariBase ?? DEFAULT_GATEWAY_BASE_URL,
-    apiKey: undefined,
-    keyVar: "OTARI_API_KEY",
-  };
+    crate::session::validate_profile_name(selected).map_err(|error| {
+        ReadFailure::exit(1, format!("Error: {}\n", terminal_text(&error.to_string())))
+    })?;
+    snapshot
+        .profiles
+        .iter()
+        .find(|profile| {
+            profile.name == selected || profile.aliases.iter().any(|alias| alias == selected)
+        })
+        .map(|profile| (selected, profile))
+        .ok_or_else(|| profile_absent("profile_missing", selected))
 }
 
-/** Gateway endpoint alone, for messages. */
-export function gatewayBaseUrl(env: Env = process.env): string {
-  return gateway(env).baseUrl;
+/// Preserve the local CLI's profile-creation guidance and exit status.
+fn profile_absent(code: &'static str, name: &str) -> ReadFailure {
+    let name = terminal_text(name);
+    ReadFailure::refuse(
+        code,
+        1,
+        format!(
+            "Error: Profile '{name}' does not exist. Create it with: aoe profile create {name}\n"
+        ),
+    )
 }
 
-export function pickModel(modelId: string, env: Env = process.env) {
-  const route = resolveModelRoute(modelId);
-  switch (route.provider) {
-    case "anthropic":
-      return anthropic(route.modelId);
-    case "openai":
-      return openai(route.modelId);
-    case "google":
-      return google(route.modelId);
-    case "openai-compatible": {
-      const { baseUrl, apiKey, keyVar } = gateway(env);
-      if (!apiKey) {
-        process.stderr.write(
-          `[aoe-agent] ${keyVar} is not set; requests to ${baseUrl} will be unauthenticated\n`,
-        );
-      }
-      return createOpenAICompatible({
-        name: "openai-compatible",
-        baseURL: baseUrl,
-        apiKey,
-      })(route.modelId);
+/// Preserve the local resolver's sorted ambiguity candidates.
+fn ambiguous_prefix(identifier: &str, candidates: &[&SessionRead]) -> ReadFailure {
+    let mut lines: Vec<String> = candidates
+        .iter()
+        .map(|session| format!("  {} ({})", session.id, terminal_text(&session.title)))
+        .collect();
+    lines.sort();
+    ReadFailure::refuse(
+        "session_ambiguous",
+        1,
+        format!(
+            "Error: Ambiguous session identifier {identifier:?} matches {} sessions:\n{}\n\
+             Use a longer prefix or the full ID.\n",
+            candidates.len(),
+            lines.join("\n")
+        ),
+    )
+}
+
+fn render_list(
+    args: &ListArgs,
+    snapshot: &SnapshotData,
+    source: &super::endpoint::ReadRequestSource,
+    local_peer: bool,
+) -> Result<Projection, ReadFailure> {
+    let state = args.state;
+    if args.all {
+        if !component_healthy(&snapshot.health.global_enumeration) {
+            return Err(unreadable("The profile registry"));
+        }
+        // Local empty-inventory output precedes JSON formatting.
+        if !snapshot.profiles.iter().any(|profile| profile.listed) {
+            return Ok(Projection::text("No profiles found.\n".into()));
+        }
+        let mut stderr = String::new();
+        if args.json {
+            let systemd_active = local_peer && list::systemd_scopes_active();
+            let mut rows = Vec::new();
+            for profile in snapshot.profiles.iter().filter(|profile| profile.listed) {
+                if !profile_sessions_healthy(profile) {
+                    let _ = writeln!(
+                        stderr,
+                        "warning: profile '{}': unavailable for this listing",
+                        terminal_text(&profile.name)
+                    );
+                    continue;
+                }
+                for session in sessions_for_profile(snapshot, &profile.name)
+                    .filter(|session| matches_state(session.state, state))
+                {
+                    rows.push(session_json(session, &profile.name, systemd_active)?);
+                }
+            }
+            let incomplete = !stderr.is_empty();
+            if incomplete {
+                stderr.push_str("Error: the listing is incomplete\n");
+            }
+            return Ok(Projection {
+                stdout: json_lines(&rows)?,
+                session_table: false,
+                stderr: incomplete.then_some(stderr),
+                exit: i32::from(incomplete),
+            });
+        }
+        let show_state = state == StateFilter::All;
+        let mut output = String::new();
+        let mut total = 0usize;
+        for profile in snapshot.profiles.iter().filter(|profile| profile.listed) {
+            if !profile_sessions_healthy(profile) {
+                let _ = writeln!(
+                    stderr,
+                    "warning: profile '{}': unavailable for this listing",
+                    terminal_text(&profile.name)
+                );
+                continue;
+            }
+            let sessions: Vec<&SessionRead> = sessions_for_profile(snapshot, &profile.name)
+                .filter(|session| matches_state(session.state, state))
+                .collect();
+            // Empty profiles have no banner.
+            if sessions.is_empty() {
+                continue;
+            }
+            output.push_str(&format!(
+                "\n═══ Profile: {} ═══\n\n",
+                terminal_text(&profile.name)
+            ));
+            output.push_str(&list::table_header(show_state));
+            for (session, depth) in tree_order(&sessions) {
+                output.push_str(&list::table_row(
+                    &list::table_title(&terminal_text(&session.title), depth),
+                    &terminal_text(&session.group_path),
+                    &terminal_text(&session.project_path),
+                    show_state.then(|| session.state.as_str()),
+                    &session.id,
+                ));
+            }
+            output.push_str(&format!("({} sessions)\n", sessions.len()));
+            total += sessions.len();
+        }
+        output.push_str(&format!(
+            "\n═══════════════════════════════════════\nTotal: {total} sessions across {} profiles\n",
+            snapshot.profiles.iter().filter(|profile| profile.listed).count()
+        ));
+        return Ok(Projection {
+            stdout: output,
+            session_table: false,
+            stderr: (!stderr.is_empty()).then_some(stderr),
+            exit: 0,
+        });
     }
-  }
-}
+
+    let (profile_name, profile) = selected_profile(snapshot, source)?;
+    let sessions: Vec<&SessionRead> = sessions_for_profile(snapshot, &profile.name)
+        .filter(|session| matches_state(session.state, state))
+        .collect();
+    require_selected_profile_health(snapshot, profile, profile_name)?;
+
+    if args.json {
+        let systemd_active = local_peer && list::systemd_scopes_active();
+        let rows: Vec<SessionJson> = sessions
+            .iter()
+            .map(|session| session_json(session, profile_name, systemd_active))
+            .collect::<Result<_, _>>()?;
+        return json_lines(&rows).map(Projection::text);
+    }
+    if sessions.is_empty() {
+        let profile_name = terminal_text(profile_name);
+        return Ok(Projection::text(format!(
+            "No sessions found in profile '{profile_name}'.\n"
+        )));
+    }
+    let show_state = state == StateFilter::All;
+    let mut output = format!("Profile: {}\n\n", terminal_text(profile_name));
+    output.push_str(&list::table_header(show_state));
+    for (sessi
+```
+
+### Core Architecture Module: `src/core.rs`
+```
+//! Everything the `server`, `tui` and `cli` modules of the root crate build on.
+//!
+//! The manifest is `aoe-core/Cargo.toml`; nothing here may use the root crate.
+
+#![deny(rustdoc::private_intra_doc_links)]
+#![deny(rustdoc::broken_intra_doc_links)]
+
+pub mod acp;
+pub mod agents;
+pub mod build_info;
+pub mod containers;
+pub mod daemon;
+pub mod events;
+pub mod file_watch;
+pub mod git;
+pub mod github;
+pub mod hooks;
+pub mod json_probe;
+pub mod logging;
+pub mod mcp_oauth;
+pub mod migrations;
+pub mod plugin;
+pub mod process;
+pub mod runtime_work;
+pub mod session;
+pub mod sound;
+pub mod status_hooks;
+pub mod task_util;
+pub mod telemetry;
+pub mod terminal;
+/// Machine-state dump a test prints when it panics.
+#[cfg(any(test, debug_assertions))]
+pub mod test_diag;
+/// Shared exclusion for the participating server/session environment guards.
+#[cfg(any(test, debug_assertions))]
+pub mod test_env_lock;
+#[doc(hidden)]
+pub mod test_mode;
+#[doc(hidden)]
+pub mod test_require;
+pub mod theme;
+pub use aoe_daemon_client::time;
+pub mod tips;
+pub mod tmux;
+pub mod update;
+pub mod util;
+pub mod yaml;
 
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/shell.ts`
+### Core Architecture Module: `src/daemon/lifecycle.rs`
 ```
-/**
- * ACP `terminal/create` takes a program plus argv and runs it without a shell,
- * so a model-written script such as `pwd && ls -la` needs an explicit shell.
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module scope.
- */
+use std::fs::File;
+use std::os::fd::AsFd;
+use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
+use std::time::{Duration, Instant};
 
-const SHELL = "/bin/sh";
+use anyhow::{Context, Result};
+use fs2::FileExt;
 
-/** The `terminal/create` payload: a program and the argv it runs with. */
-export interface ShellInvocation {
-  command: string;
-  args: string[];
+pub struct Transaction(File);
+
+#[derive(Debug, thiserror::Error)]
+#[error("Daemon lifecycle is busy; retry after the current transition finishes")]
+pub struct TransactionBusy;
+
+pub struct Lifetime {
+    _file: File,
 }
 
-/**
- * With no `args`, `command` is a shell line: it runs verbatim under `sh -c`,
- * so the shell syntax the model wrote survives.
- *
- * With `args`, even an empty array, `command` is the program: program and argv
- * go to ACP unchanged, so a path with spaces or quotes stays one executable and
- * no shell can reinterpret it as a builtin or alias.
- */
-export function shellInvocation(
-  command: string,
-  args?: readonly string[],
-): ShellInvocation {
-  if (args === undefined) {
-    return { command: SHELL, args: ["-c", command] };
-  }
-  return { command, args: [...args] };
+fn lock_path(name: &str) -> Result<std::path::PathBuf> {
+    let socket = super::host_transport::local_socket_path()?;
+    let parent = socket.parent().context("Daemon socket has no directory")?;
+    super::host_transport::prepare_runtime_directory(parent)?;
+    Ok(parent.join(name))
 }
 
-```
-
-### Core Architecture Module: `acp-worker/aoe-agent/src/skills.ts`
-```
-/**
- * Agent Skills discovery for the bundled adapter.
- *
- * `Read` reaches the session worktree only, because AoE scopes its ACP `fs/*`
- * requests there, and skills live under `~/.agents/skills`. So the adapter
- * reads them itself from disk and hands the model a catalog plus a `Skill`
- * tool. Kept free of ACP so the logic is testable on its own.
- */
-
-import * as fs from "node:fs";
-import * as os from "node:os";
-import * as path from "node:path";
-
-/** Reject a `SKILL.md` larger than this before parsing, as AoE does. */
-export const MAX_SKILL_MD_BYTES = 1024 * 1024;
-
-/** The `Skill` tool returns at most this much of a skill's body. */
-export const MAX_INSTRUCTIONS_BYTES = 64 * 1024;
-
-/** One discoverable skill: its frontmatter identity and its `SKILL.md`. */
-export interface SkillEntry {
-  name: string;
-  description: string;
-  /** Absolute path of the `SKILL.md` file. */
-  path: string;
-  /** The root this skill was discovered under, for containment checks. */
-  root: string;
-}
-
-/** The roots to scan: `$AOE_AGENT_SKILLS_DIR` split on `:`, else `~/.agents/skills`. */
-export function skillRoots(env: NodeJS.ProcessEnv): string[] {
-  const configured = env.AOE_AGENT_SKILLS_DIR;
-  if (configured !== undefined) {
-    const roots = configured
-      .split(":")
-      .map((root) => root.trim())
-      .filter((root) => root.length > 0);
-    if (roots.length > 0) return roots;
-  }
-  return [path.join(os.homedir(), ".agents", "skills")];
-}
-
-/**
- * Find the skills in `roots`: each child directory's `SKILL.md`, listed under
- * its frontmatter `name` rather than its directory name. A missing root, an
- * unreadable or oversized file, or a file without a usable frontmatter `name`
- * is skipped, never thrown.
- */
-export function discoverSkills(roots: string[]): SkillEntry[] {
-  const found: SkillEntry[] = [];
-  for (const root of roots) {
-    let children: fs.Dirent[];
-    try {
-      children = fs.readdirSync(root, { withFileTypes: true });
-    } catch {
-      continue;
-    }
-    for (const child of children) {
-      if (child.name.startsWith(".") || !child.isDirectory()) continue;
-      const file = path.join(root, child.name, "SKILL.md");
-      const content = readContained(file, root);
-      if (content === null) continue;
-      const parsed = parseFrontmatter(content);
-      if (!parsed || parsed.name.length === 0) continue;
-      found.push({
-        name: parsed.name,
-        description: parsed.description,
-        path: file,
-        root: path.resolve(root),
-      });
-    }
-  }
-  return found;
-}
-
-/**
- * The skill's instructions: the document body, without the frontmatter block.
- * The raw file is returned when the frontmatter cannot be split, a long body is
- * cut at `MAX_INSTRUCTIONS_BYTES` with a trailing note, and `null` means the
- * file could not be read.
- */
-export function readSkill(entry: SkillEntry): string | null {
-  const content = readContained(entry.path, entry.root);
-  if (content === null) return null;
-  const body = splitFrontmatter(content)?.body ?? content;
-  if (Buffer.byteLength(body, "utf8") <= MAX_INSTRUCTIONS_BYTES) return body;
-  const bytes = Buffer.from(body, "utf8");
-  // Back up over a continuation byte so no character is cut in half.
-  let end = MAX_INSTRUCTIONS_BYTES;
-  while (end > 0 && (bytes[end] & 0xc0) === 0x80) end -= 1;
-  const kept = bytes.subarray(0, end).toString("utf8");
-  return `${kept}\n\n[instructions truncated at ${MAX_INSTRUCTIONS_BYTES} bytes]`;
-}
-
-/**
- * Read a file that lives under one of `roots`, or `null` when it is outside
- * them or unreadable. The ACP `fs/*` requests are scoped to the session
- * worktree, so a skill's own `references/` files are reachable only this way.
- */
-export function readUnderRoots(roots: string[], file: string): string | null {
-  const target = path.resolve(file);
-  let realTarget: string;
-  try {
-    realTarget = fs.realpathSync(target);
-  } catch {
-    return null;
-  }
-  for (const root of roots) {
-    let realRoot: string;
-    try {
-      realRoot = fs.realpathSync(path.resolve(root));
-    } catch {
-      continue;
-    }
-    const relative = path.relative(realRoot, realTarget);
-    if (
-      relative.length > 0 &&
-      !relative.startsWith("..") &&
-      !path.isAbsolute(relative)
-    ) {
-      return readCapped(realTarget);
-    }
-  }
-  return null;
-}
-
-/** Read `file` only when its resolved target is inside `root`. */
-function readContained(file: string, root: string): string | null {
-  return readUnderRoots([root], file);
-}
-
-interface Frontmatter {
-  name: string;
-  description: string;
-}
-
-/**
- * Split `SKILL.md` into its frontmatter and its body. The opening `---` must be
- * on line 1 and a closing `---` line must follow; a byte order mark and CRLF
- * endings are tolerated.
- */
-function splitFrontmatter(
-  content: string,
-): { frontmatter: string; body: string } | null {
-  const text = content.startsWith("\uFEFF") ? content.slice(1) : content;
-  // CRLF files otherwise leave a `\r` on every value.
-  const lines = text.replaceAll("\r\n", "\n").split("\n");
-  if (lines.length === 0 || lines[0].trimEnd() !== "---") return null;
-  for (let i = 1; i < lines.length; i += 1) {
-    if (lines[i].trimEnd() !== "---") continue;
-    return {
-      frontmatter: lines.slice(1, i).join("\n"),
-      body: lines.slice(i + 1).join("\n"),
-    };
-  }
-  return null;
-}
-
-/**
- * Read the top-level `name` and `description` scalars without a YAML parser.
- * Quoted values lose their quotes, a plain value joins its continuation lines
- * with spaces, block scalars keep their lines, and unknown keys are ignored.
- */
-function parseFrontmatter(content: string): Frontmatter | null {
-  const split = splitFrontmatter(content);
-  if (!split) return null;
-  const lines = split.frontmatter.split("\n");
-  const values = new Map<string, string>();
-  for (let i = 0; i < lines.length; i += 1) {
-    const match = /^([A-Za-z0-9_-]+)[ \t]*:(.*)$/.exec(lines[i]);
-    if (!match) continue;
-    const key = match[1];
-    // Only the two scalars the catalog needs; a nested block is not a value.
-    if (key !== "name" && key !== "description") continue;
-    const raw: string[] = [match[2]];
-    const blockScalar = /^[>|]/.test(match[2].trim());
-    while (i + 1 < lines.length) {
-      const next = lines[i + 1];
-      const indented = /^[ \t]+\S/.test(next);
-      if (indented || (blockScalar && next.trim().length === 0)) {
-        raw.push(lines[(i += 1)]);
-        continue;
-      }
-      break;
-    }
-    const value = parseScalar(raw);
-    if (value !== null && !values.has(key)) values.set(key, value);
-  }
-  const name = values.get("name") ?? "";
-  return { name, description: values.get("description") ?? "" };
-}
-
-/**
- * One scalar from a `key:` remainder plus its indented continuation lines.
- * Returns `null` when the value is absent.
- */
-function parseScalar(raw: string[]): string | null {
-  const first = raw[0].trim();
-  if (first.startsWith('"') || first.startsWith("'")) {
-    const quote = first[0];
-    const joined = [first.slice(1), ...raw.slice(1).map((line) => line.trim())].join(
-      " ",
+fn open_lock(name: &str) -> Result<File> {
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .mode(0o600)
+        .custom_flags(nix::libc::O_NOFOLLOW)
+        .open(lock_path(name)?)?;
+    let meta = file.metadata()?;
+    anyhow::ensure!(
+        meta.is_file()
+            && meta.uid() == nix::unistd::geteuid().as_raw()
+            && meta.mode() & 0o777 == 0o600
+            && meta.nlink() == 1,
+        "Unsafe daemon lock file"
     );
-    const inner = unquote(joined, quote);
-    return quote === '"' ? unescapeDouble(inner) : inner.replaceAll("''", "'");
-  }
-  // A block scalar (`>` folded, `|` literal, optionally chomped) keeps every
-  // line: a description written over several lines is one value.
-  if (first.startsWith(">") || first.startsWith("|")) {
-    const folded = first.startsWith(">");
-    const lines = raw.slice(1).map((line) => line.trim());
-    let start = 0;
-    let end = lines.length;
-    while (start < end && lines[start].length === 0) start += 1;
-    while (end > start && lines[end - 1].length === 0) end -= 1;
-    const trimmed = lines.slice(start, end);
-    const text = folded
-      ? trimmed
-          .reduce<string[]>((kept, line) => {
-            if (line.length > 0) kept.push(line);
-            else if (kept.length > 0) kept[kept.length - 1] += "\n";
-            return kept;
-          }, [])
-          .join(" ")
-      : trimmed.join("\n");
-    return text.trim().length === 0 ? null : text.trim();
-  }
-  // A plain value joins its continuation lines with spaces.
-  const parts: string[] = [];
-  for (const line of raw) {
-    const text = line.trim();
-    if (text.length === 0 || text.startsWith("#")) continue;
-    const value = stripComment(text);
-    if (value.length > 0) parts.push(value);
-  }
-  return parts.length === 0 ? null : parts.join(" ");
+    Ok(file)
 }
 
-/** Drop a trailing ` # comment` from a plain YAML value; a quoted one keeps it. */
-function stripComment(value: string): string {
-  const index = value.search(/[ \t]#/);
-  return index === -1 ? value : value.slice(0, index).trimEnd();
-}
-
-/** The text before the closing quote, honoring backslash escapes when `"`. */
-function unquote(value: string, quote: string): string {
-  for (let i = 0; i < value.length; i += 1) {
-    if (quote === '"' && value[i] === "\\") {
-      i += 1;
-      continue;
+impl Transaction {
+    /// Daemon mutations must not wait here: the transition may be waiting for
+    /// that same daemon to exit.
+    pub fn try_acquire() -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        match file.try_lock_exclusive() {
+            Ok(()) => Ok(Self(file)),
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                Err(TransactionBusy.into())
+            }
+            Err(error) => Err(error.into()),
+        }
     }
-    if (value[i] === quote) {
-      // A doubled single quote is an escaped quote, not the closing one.
-      if (quote === "'" && value[i + 1] === "'") {
-        i += 1;
-        continue;
-      }
-      return value.slice(0, i);
+
+    /// Bound synchronous TUI actions so lifecycle transitions cannot freeze the UI.
+    pub(crate) fn acquire_blocking_for(wait: Duration) -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        let deadline = Instant::now() + wait;
+        loop {
+            match file.try_lock_exclusive() {
+                Ok(()) => return Ok(Self(file)),
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    anyhow::ensure!(
+                        Instant::now() < deadline,
+                        "the aoe serve daemon is starting, restarting or stopping and holds the \
+                         daemon lifecycle lock; retry this command in a moment"
+                    );
+                    std::thread::sleep(Duration::from_millis(25));
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
     }
-  }
-  return value.trimEnd();
+
+    pub async fn acquire() -> Result<Self> {
+        let file = open_lock("transaction.lock")?;
+        let deadline = Instant::now() + Duration::from_secs(60);
+        loop {
+            match file.try_lock_exclusive() {
+                Ok(()) => return Ok(Self(file)),
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    anyhow::ensure!(
+                        Instant::now() < deadline,
+                        "Daemon lifecycle transaction timed out"
+                    );
+                    tokio::time::sleep(Duration::from_millis(25)).await;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        }
+    }
+
+    pub fn receive() -> Result<Self> {
+        let file = File::from(std::io::stdin().as_fd().try_clone_to_owned()?);
+        let expected = open_lock("transaction.lock")?.metadata()?;
+        let received = file.metadata()?;
+        anyhow::ensure!(
+            received.dev() == expected.dev() && received.ino() == expected.ino(),
+            "Missing daemon transaction handoff"
+        );
+        file.try_lock_exclusive()
+            .context("Invalid daemon transaction handoff")?;
+        crate::process::detach_daemon_stdin()?;
+        Ok(Self(file))
+    }
+
+    pub fn handoff(&self) -> Result<std::process::Stdio> {
+        Ok(self.0.try_clone()?.into())
+    }
+
+    pub fn lifetime(&self) -> Result<Lifetime> {
+        self.try_lifetime()?
+            .context("A daemon already owns this namespace")
+    }
+
+    pub fn try_lifetime(&self) -> Result<Option<Lifetime>> {
+        let file = open_lock("lifetime.lock")?;
+        match file.try_lock_exclusive() {
+            Ok(()) => Ok(Some(Lifetime { _file: file })),
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => Ok(None),
+            Err(error) => Err(error.into()),
+        }
+    }
 }
 
-/** Decode `\\n`, `\\t`, `\\"` and `\\\\` in one pass, so `\\\\n` stays a
- * backslash and an `n`. */
-function unescapeDouble(value: string): string {
-  return value.replace(/\\([\\"nt])/g, (_match, char: string) => {
-    if (char === "n") return "\n";
-    if (char === "t") return "\t";
-    return char;
-  });
-}
-
-/**
- * Read a regular UTF-8 file, or `null` when it is missing, not a plain file
- * (a symlink to a device or pipe must not be read) or over the byte cap. The
- * read is bounded, so a file that grows cannot exceed the cap.
- */
-function readCapped(file: string): string | null {
-  let fd: number;
-  try {
-    // Non-blocking, so opening a FIFO cannot stall discovery.
-    fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK);
-  } catch {
-    return null;
-  }
-  try
 ```
 
-### Core Architecture Module: `acp-worker/aoe-agent/src/stepBudget.ts`
+### Core Architecture Module: `src/hooks/codex.rs`
 ```
-/**
- * Per-turn step budget for the `streamText` tool loop.
- *
- * `AOE_AGENT_MAX_STEPS` sets how many model steps one user turn may take
- * before the loop stops. The default is 64: at the old hardcoded 16, a turn
- * that needed more than about 31 tool calls ended right after a tool result,
- * with no assistant reply (#6772).
- *
- * Its own module so it is testable: `index.ts` calls `main()` at module
- * scope.
- */
+//! Codex hooks: `hooks.json` installs gated on `config.toml`, and the legacy
+//! `config.toml` hook tables that migrations still rewrite.
 
-import type { FinishReason, StoppedBy } from "ai";
+use std::path::{Path, PathBuf};
 
-/** Step budget used when `AOE_AGENT_MAX_STEPS` is unset or invalid. */
-export const DEFAULT_MAX_STEPS = 64;
+use anyhow::{Context, Result};
+use toml_edit::{DocumentMut, Item, TableLike};
 
-/** The environment variable that sets the per-turn step budget. */
-export const MAX_STEPS_ENV = "AOE_AGENT_MAX_STEPS";
+use crate::agents::ResolvedHookEvent;
 
-type Env = Record<string, string | undefined>;
+use super::command::{hook_command, is_aoe_hook_command};
+use super::config_io::{
+    log_installed, log_removed, log_unchanged, with_config_lock_policy, SymlinkPolicy,
+};
+use super::json_settings::install_hooks_without_owner_check;
+use super::HookInstallTarget;
 
-/**
- * The step budget from `AOE_AGENT_MAX_STEPS`: a positive integer, or the
- * default when the variable is unset or blank. An invalid value also gets
- * the default, reported through `onInvalid` so a typo does not silently
- * shrink or grow the budget.
- */
-export function maxSteps(
-  env: Env = process.env,
-  onInvalid: (value: string) => void = (value) =>
-    process.stderr.write(
-      `[aoe-agent] ${MAX_STEPS_ENV}=${JSON.stringify(value)} is not a positive integer; using ${DEFAULT_MAX_STEPS}\n`,
-    ),
-): number {
-  const raw = env[MAX_STEPS_ENV]?.trim();
-  if (!raw) return DEFAULT_MAX_STEPS;
-  const parsed = /^\d+$/.test(raw) ? Number(raw) : NaN;
-  if (!Number.isSafeInteger(parsed) || parsed < 1) {
-    onInvalid(raw);
-    return DEFAULT_MAX_STEPS;
-  }
-  return parsed;
+pub(super) const CODEX_HOOK_EVENT_NAMES: &[&str] = &[
+    "SessionStart",
+    "UserPromptSubmit",
+    "PreToolUse",
+    "PermissionRequest",
+    "PostToolUse",
+    "Stop",
+    "PreCompact",
+    "PostCompact",
+];
+
+/// The `config.toml` beside `hooks_path` that turns Codex's own hooks off, or
+/// `None` when the feature is on or the file is absent. Read exactly the way
+/// [`install_codex_json_hooks`] reads it, so the disclosure and the
+/// installer cannot disagree about the same file. Silent, unlike the install
+/// path: a query and a skip want different log lines.
+pub(crate) fn codex_hooks_disabled_at(hooks_path: &Path) -> Option<PathBuf> {
+    let config_path = hooks_path.with_file_name("config.toml");
+    let config = read_codex_config(&config_path, SymlinkPolicy::Follow).ok()?;
+    codex_hooks_feature_is_disabled(&config, &config_path).then_some(config_path)
 }
 
-/**
- * Notice appended to a turn the step budget cut off. It reads as a closing
- * remark, so it fits a turn that streamed no text and one that streamed a
- * preamble before its last tool call.
- */
-export function cutoffNotice(stepBudget: number): string {
-  return `\n[aoe-agent] stopped after ${stepBudget} steps; the turn was cut off before a final reply. Set ${MAX_STEPS_ENV} to a larger value to allow more steps.\n`;
+/// Install Codex JSON hooks unless the adjacent `config.toml` disables them,
+/// reporting whether AoE hooks are present afterwards.
+///
+/// Empty events remove AoE hooks regardless. A disabled `hooks` feature removes
+/// them too rather than leaving the last install behind: Codex will not run
+/// them, so anything AoE wrote is dead weight in the user's file. Both cases
+/// report `false`, which is what tells the caller no identity publisher is
+/// live. Sandbox config must be absent or safely readable without following
+/// links; an unreadable config aborts.
+pub(crate) fn install_codex_json_hooks(
+    hooks_path: &Path,
+    events: impl AsRef<[ResolvedHookEvent]>,
+    target: HookInstallTarget,
+) -> Result<bool> {
+    let events = events.as_ref();
+    if events.is_empty() {
+        super::install_hooks(hooks_path, events, target)?;
+        return Ok(false);
+    }
+
+    let config_path = hooks_path.with_file_name("config.toml");
+    let config = match target {
+        HookInstallTarget::Host => read_codex_config(&config_path, SymlinkPolicy::Follow)?,
+        HookInstallTarget::Sandbox => match std::fs::symlink_metadata(&config_path) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => DocumentMut::new(),
+            Err(error) => return Err(error).context("Inspecting sandbox Codex config"),
+            Ok(_) => {
+                // `Never` maps unsafe entries to absence; that must not read as opted in.
+                let content = SymlinkPolicy::Never.read(&config_path)?.with_context(|| {
+                    format!(
+                        "Cannot safely read sandbox Codex config {}",
+                        config_path.display()
+                    )
+                })?;
+                content
+                    .parse::<DocumentMut>()
+                    .with_context(|| format!("Failed to parse {}", config_path.display()))?
+            }
+        },
+    };
+    if codex_hooks_feature_is_disabled(&config, &config_path) {
+        super::install_hooks(hooks_path, &[], target)?;
+        return Ok(false);
+    }
+    // Codex stops running an approved hook whose text changes.
+    install_hooks_without_owner_check(hooks_path, events, target)?;
+    Ok(true)
 }
 
-/**
- * Whether a turn ended because the step budget ran out mid-work: the last
- * model call asked for more tool calls (`tool-calls`), and a `stopWhen`
- * condition, not the model, ended the loop. A turn that reaches the same
- * count and finishes on its own is not cut off.
- */
-export function budgetExhausted(
-  finishReason: FinishReason | undefined,
-  stoppedBy: StoppedBy | undefined,
-): boolean {
-  return finishReason === "tool-calls" && stoppedBy === "stop-condition";
+/// Read `[hooks.state]` (Codex's hook trust records) under the config lock.
+pub(crate) fn snapshot_codex_hooks_state(config_path: &Path) -> Result<Option<Item>> {
+    if !config_path.exists() {
+        return Ok(None);
+    }
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        Ok(config
+            .get("hooks")
+            .and_then(Item::as_table_like)
+            .and_then(|hooks| hooks.get("state"))
+            .cloned())
+    })
 }
 
+/// Overwrite `[hooks.state]` with a snapshot taken by [`snapshot_codex_hooks_state`].
+pub(crate) fn restore_codex_hooks_state(config_path: &Path, state: Item) -> Result<()> {
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        ensure_codex_hooks_table(&mut config)?.insert("state", state);
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)
+    })
+}
+
+/// Rewrite AoE's `config.toml` hook tables, seeding `[hooks.state]` from
+/// `preserved_state` only when the file has none. Unchanged content is not rewritten.
+pub(crate) fn install_codex_hooks_with_preserved_state(
+    config_path: &Path,
+    events: impl AsRef<[ResolvedHookEvent]>,
+    preserved_state: Option<Item>,
+    target: HookInstallTarget,
+) -> Result<()> {
+    with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        if codex_hooks_feature_is_disabled(&config, config_path) {
+            return Ok(());
+        }
+        let before = config.to_string();
+
+        if let Some(state) = preserved_state {
+            let hooks = ensure_codex_hooks_table(&mut config)?;
+            if !hooks.contains_key("state") {
+                hooks.insert("state", state);
+            }
+        }
+        remove_codex_aoe_hooks(&mut config)?;
+        let hooks = ensure_codex_hooks_table(&mut config)?;
+        for event in events.as_ref() {
+            if let Some(status) = event.status {
+                ensure_codex_event_array(hooks, &event.name)?.push(codex_matcher_group(
+                    event,
+                    &hook_command(status.as_str(), target),
+                ));
+            }
+        }
+
+        if config.to_string() == before {
+            log_unchanged(config_path);
+            return Ok(());
+        }
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)?;
+        log_installed(config_path);
+        Ok(())
+    })
+}
+
+/// Remove AoE agent hooks from Codex's `config.toml`.
+pub fn uninstall_codex_hooks(config_path: &Path) -> Result<bool> {
+    if !config_path.exists() {
+        return Ok(false);
+    }
+    let modified = with_codex_config_lock(config_path, SymlinkPolicy::Follow, || {
+        let mut config = read_codex_config(config_path, SymlinkPolicy::Follow)?;
+        if !remove_codex_aoe_hooks(&mut config)? {
+            return Ok(false);
+        }
+        write_codex_config(config_path, &config, SymlinkPolicy::Follow)?;
+        Ok(true)
+    })?;
+    if modified {
+        log_removed(config_path);
+    }
+    Ok(modified)
+}
+
+pub(super) fn with_codex_config_lock<T>(
+    config_path: &Path,
+    policy: SymlinkPolicy,
+    f: impl FnOnce() -> Result<T>,
+) -> Result<T> {
+    with_config_lock_policy(&policy.lock_path(config_path)?, "toml.lock", policy, f)
+}
+
+pub(super) fn write_codex_config(
+    config_path: &Path,
+    config: &DocumentMut,
+    policy: SymlinkPolicy,
+) -> Result<()> {
+    policy.write(config_path, config.to_string().as_bytes())
+}
+
+pub(super) fn read_codex_config(config_path: &Path, policy: SymlinkPolicy) -> Result<DocumentMut> {
+    match policy.read(config_path)? {
+        Some(content) => content
+            .parse::<DocumentMut>()
+            .with_context(|| format!("Failed to parse {}", config_path.display())),
+        None => Ok(DocumentMut::new()),
+    }
+}
+
+fn ensure_codex_hooks_table(config: &mut DocumentMut) -> Result<&mut toml_edit::Table> {
+    let not_table = || anyhow::anyhow!("Codex hooks key is not a TOML table");
+    let hooks = config
+        .as_table_mut()
+        .entry("hooks")
+        .or_insert_with(|| Item::Table(toml_edit::Table::new()));
+    if !hooks.is_table() {
+        match std::mem::take(hooks).into_table() {
+            Ok(table) => *hooks = Item::Table(table),
+            Err(old) => {
+                *hooks = old;
+                return Err(not_table());
+            }
+        }
+    }
+    hooks.as_table_mut().ok_or_else(not_table)
+}
+
+fn ensure_codex_event_array<'a>(
+    hooks: &'a mut toml_edit::Table,
+    event_name: &str,
+) -> Result<&'a mut toml_edit::ArrayOfTables> {
+    let not_array =
+        || anyhow::anyhow!("Codex hooks.{event_name} is not an array of matcher groups");
+    let item = hooks
+        .entry(event_name)
+        .or_insert_with(|| Item::ArrayOfTables(toml_edit::ArrayOfTables::new()));
+    if !item.is_array_of_tables() {
+        if item.as_array().is_some_and(|arr| arr.is_empty()) {
+            *item = Item::ArrayOfTables(toml_edit::ArrayOfTables::new());
+        } else {
+            match std::mem::take(item).into_array_of_tables() {
+                Ok(array) => *item = Item::ArrayOfTables(array),
+                Err(old) => {
+                    *item = old;
+                    return Err(not_array());
+                }
+            }
+        }
+    }
+    item.as_array_of_tables_mut().ok_or_else(not_array)
+}
+
+fn codex_matcher_group(event: &ResolvedHookEvent, command: &str) -> toml_edit::Table {
+    let mut group = toml_edit::Table::new();
+    if let Some(matcher) = &event.matcher {
+        group.insert("matcher", toml_edit::value(matcher.as_str()));
+    }
+    let mut handler = toml_edit::Table::new();
+    handler.insert("type", toml_edit::value("command"));
+    handler.insert("command", toml_edit::value(command));
+    let mut handlers = toml_edit::ArrayOfTables::new();
+    handlers.push(handler);
+    group.insert("hooks", Item::ArrayOfTables(handlers));
+    group
+}
+
+/// For each handler in a matcher group's `hooks` (table or inline form),
+/// whether its command is AoE's.
+pub(super) fn codex_group_aoe_flags(group: &dyn TableLike) -> Vec<bool> {
+    let Some(hooks) = group.get("hooks") else {
+        return Vec::new();
+    };
+    if let Some(handlers) = 
 ```
 
 
@@ -1364,16 +2258,14 @@ export function budgetExhausted(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7405** (2026-12-18): **Daemon child still inherits AOE_DAEMON_TOKEN, AOE_DAEMON_PASSPHRASE and AOE_CITYHALL_BUNDLE_TOKEN into spawned agents**
-  *Symptoms*: Raised in review of #7343: these secrets are inherited by spawned agents the same way `AOE_SERVE_PASSPHRASE` was. Decide per variable whether to strip it before the runtime starts.  Follow-up to #6463 / PR #7343.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#7343 - fix(serve): strip AOE_SERVE_PASSPHRASE from the daemon child environment (`#6463`) [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd
-  > Folded into #7403. All three variables get stripped: the Daemon needs `AOE_CITYHALL_BUNDLE_TOKEN` once at startup and never needs the other two.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+- **Issue #7804** (2026-12-22): **ci: Supply Chain fails on RUSTSEC-2026-0706 (git2 0.21.0), blocking the merge queue**
+  *Symptoms*: The merge queue ejects every PR with "failed checks". The `Supply Chain` job (cargo-deny) fails on `git2 0.21.0` with the new advisory RUSTSEC-2026-0706 ("Potential undefined behavior when calling DiffBinaryFile::data()", severity `unsound`, https://rustsec.org/advisories/RUSTSEC-2026-0706).  Seen on merge_group runs for #7794 (run 51034274438), #7791 (51034698666) and #7792 (51035054588), and on #7779 at head 7aabc96. This is not a flake: it fails on every PR until `deny.toml` handles the advisory or `git2` moves to a fixed version.  Next step: check whether a fixed `git2` exists and whether `DiffBinaryFile::data()` is called anywhere in this repo. If it is not called, add a reasoned ignore for RUSTSEC-2026-0706 in `deny.toml`; otherwise bump `git2`.  Also in the log: `pin-project-lite 0.2.17` is flagged as yanked (a warning only), and the action prints `override toolchain '1.100.1-x86_64-unknown-linux-musl' is not installed` before it continues.  Filed by the review desk orchestrator (Claude) for Seluj78. 
 
-- **Issue #7404** (2026-12-18): **Old tmux server keeps AOE_SERVE_PASSPHRASE until it restarts**
-  *Symptoms*: A tmux server started by a daemon from before #7343 holds `AOE_SERVE_PASSPHRASE` in its global environment, and new panes inherit it until the server restarts. Consider unsetting it in the tmux global environment on daemon start.  Follow-up to #6463 / PR #7343.
+- **Issue #7751** (2026-12-21): **fix(server): bind the Ensure outcome and target to the same launch generation**
+  *Symptoms*: `/ensure` can pair a failed-resume outcome from one launch with a target response built from a later launch of the same session.  `agent_target_response` (src/server/api/sessions/ensure.rs) reloads the row by id and checks the reloaded row's generation, not the generation that produced the outcome. If another lifecycle operation replaces the row after the launch completes, the response carries the earlier outcome (prior session id) next to the successor's target. This predates #7660; that PR only makes the recovery command come from the launched instance, not the reloaded row.  Expected: bind the outcome and the target to the same adopted generation, or return the superseded result.  Raised by CodeRabbit on #7660. Part of #5308. 
   **Post-Mortem & Fix Analysis**:
-  > Folded into #7403: one fix clears the Daemon's own environment and the tmux server's global environment for all four secrets.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#4942 - fix(session): refuse unattested managed resumes [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have feedb
+  > Fixed by #7660 (b0ef81ce on main): `/ensure` now passes the generation its launch adopted and refuses a response whose target has moved to a later one.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1390,1644 +2282,856 @@ export function budgetExhausted(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a65a96bb` (2026-12-18)
-**Commit Message**: fix(session): preserve terminal input ownership (#5083)
+### Incident Patch 1: `aaaef1af` (2026-12-22)
+**Commit Message**: fix(web): recover suspended sessions without page events (#7749)
 
-* fix(acp): reconcile operation failures with retained control
+* fix(web): recover suspended sessions without page events
 
-- Preserve ordered completion publication and supervisor-owned live recovery.
-- Block queued prompts until retained callbacks resolve.
-- Retain verified launch ownership and current main diagnostics.
+Add a wall-clock liveness watchdog to the sessions poll loop and status stream so an iOS PWA resume recovers even when visibilitychange, pageshow, or online never fires. Also stop the client logger from dropping in-flight entries, bound flush hangs, and flush on visible.
 
-* fix(session): reconcile evidence-bound native recovery
+* fix(web): gate watchdog redial on visibility, drop Promise.withResolvers in logger
 
-- Preserve physical input targeting and current-main lifecycle gates.
-- Keep same-server absence proofs and declared-agent permission responses fenced.
-- Migrate existing takeover, WebSocket and OMP fixtures to current contracts.
+Only redial from the liveness watchdog when the page is visible so a
+throttled hidden tab does not churn a healthy socket each tick and so a
+foreground resume can still replace an unproven CONNECTING dial.
 
-* fix(session): preserve revival across admission
+Replace Promise.withResolvers in the client-log flush deadline with a
+plain Promise so older iOS PWA targets that lack the method do not lose
+the batch after it leaves the queue.
 
-- Keep canonical executable tracking and upstream sandbox admission.
-- Resolve implicit revival hooks without replacing captured ownership.
-- Surface uncertain conversion restarts without discarding runtime state.
+* fix(web): keep the sessions watchdog idle while the page is hidden
 
-* fix(session): reconcile terminal handoff ownership
+A throttled background tab fires the liveness watchdog about once a minute
+with a wall-clock gap over SUSPEND_GAP_MS, and the forced retry aborted the
+read in flight and restarted the poll each time. Gate the watchdog on
+visibility and drop the force flag; t
 
-Preserve physical launch receipts while allowing a selector refusal
-to finish without adopting a pane.
-
-* fix(acp): preserve failure evidence across close
-
-Preserve rejected prompt recovery and hand delivered runner outcomes
-to the terminal publisher before allowing EO
-
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +3/-0)
+**File**: `web/src/hooks/__tests__/useSessionsPolling.test.tsx` (modified, +74/-0)
 ```diff
-@@ -1155,6 +1155,9 @@ pub struct TerminalTarget {
-     /// Foreground identity captured for an already-running, process-confirmed agent.
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub agent_pane_identity: Option<AgentPaneIdentity>,
-+    /// Physical pane confirmed by Ensure, independent of foreground recovery.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub input_pane: Option<crate::LegacyToolObservation>,
- }
- 
- #[derive(Serialize, Deserialize)]
-```
-
-**File**: `docs/guides/configuration.md` (modified, +1/-1)
-```diff
-@@ -496,7 +496,7 @@ vt_live = true
- 
- Detection for the per-option modes (`mouse`, `clipboard`) reads `~/.tmux.conf`, `$XDG_CONFIG_HOME/tmux/tmux.conf`, and `~/.config/tmux/tmux.conf`, looking for a `set` / `setw` of the option. It is deliberately conservative: an option reached via `source-file`, wrapped in `if-shell`, guarded by a false `%if`, or set from inside a key binding (`bind m set -g mouse`) is not detected, and aoe applies its own value. Set the mode to `"disabled"` if you keep yours in one of those places. `/etc/tmux.conf` is not consulted; it is not your file.
- | `socket_name` | unset | Private tmux server name (`tmux -L <name>`), separating AoE from hand-managed sessions. Leave unset to share the default server. Bare names only; `/` or `\` is ignored. Applied at the next AoE start. Global/profile only. |
--| `vt_live` | `true` | Render agent previews and the web dashboard's agent terminal from a persistent VT channel: `tmux pipe-pane` streams the pane into an in-process terminal grid, and on tmux 3.8 or newer keystrokes go back over the same socket (older tmux keeps `send-keys`). The paired host and container shells and every fallback keep tmux's rendered `capture-pane` snapshots to avoid prompt-paint races; there a raw observer retains OSC 52 clipboard forwarding and wakes the capture loop on pane output, without affecting rendering. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. Disabling this setting puts every surface on the slower `capture-pane` / `send-keys` path. Applies in place on the next TUI capture cycle. |
-+| `vt_live` | `true` | Stream agent terminal output through a persistent [VT channel](live-mode.md#the-vt-live-transport). Disabling it switches rendering to `capture-pane` snapshots; it does not change managed input delivery. Applies on the next TUI capture cycle and when a web terminal reconnects. |
- 
- ## systemd
- 
-```
-
-**File**: `docs/guides/live-mode.md` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ If the session's tmux window is split, by hand or by an agent that spawns a pane
- 
- ## The VT live transport
- 
--The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default: `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid, and on tmux 3.8 or newer your keystrokes travel back over the same socket (on older tmux that socket can crash the server when the agent has just exited, so keystrokes stay on `send-keys`). Compared to the polling path (`capture-pane` scrapes plus a `send-keys` fork per keystroke), echo and streaming output land with near-attach latency, agent clipboard writes (OSC 52) reach your clipboard, and a full-screen agent that brackets its repaints in synchronized output is shown only between brackets, never mid-redraw.
-+The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default. `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid instead of polling `capture-pane`. Agent clipboard writes (OSC 52) reach your clipboard, and synchronized output keeps partial repaints off screen. Managed terminal input uses separate tmux commands that check the original pane identity before delivering keys or paste.
- 
- The channel needs tmux 3.4 or newer. A pane that cannot arm one, a grid that could not be seeded or is catching up with a resize, an older tmux, or a non-Unix host falls back to polling automatically: everything still works, with more latency and no synchronized-output hold. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. The paired host and container shells always render from `capture-pane` snapshots, which avoids prompt-paint races. On Unix they arm a raw `pipe-pane` observer that wakes the capture loop on pane output and forwards OSC 52, so an idle shell is not captured repeatedly. If the observer cannot arm, dies, or the pane already has a `pipe-pane` of your own, or the window is split into several panes, they poll on a timer instead.
- 
-```
-
-**File**: `docs/guides/web/terminal.md` (modified, +3/-1)
-```diff
-@@ -8,7 +8,7 @@ For tmux-backed sessions the dashboard renders the agent's pane as a live termin
- 
- The agent pane is streamed the same way on desktop and on a phone. The server renders the pane and pushes its rows over a WebSocket; the dashboard draws them as real text, so scrolling, selection and zoom are the browser's own. There is no xterm.js and no PTY attach.
- 
--Where it can, the server renders from the [VT live transport](../live-mode.md#the-vt-live-transport): the pane's output streams through `tmux pipe-pane` into an in-process terminal grid, a frame is published the moment the grid changes, and on tmux 3.8 or newer keystrokes travel back over the same socket (older tmux keeps `send-keys`). Full-screen agents that bracket each repaint in synchronized output (Claude Code's fullscreen renderer, for example) are published only between brackets, so the page never paints a half-drawn screen. Only rows that changed are sent after the first frame. When the transport is unavailable (tmux older than 3.4, `[tmux] vt_live = false`, a split window, or a pane whose grid could not be seeded), the server falls back to `tmux capture-pane` snapshots on a 50 ms cadence (paired shells capture on pane output instead when their observer is armed) and delivers input with `tmux send-keys`. The fallback cannot withhold a half-drawn repaint. The terminal debug overlay shows which transport a session is using.
-+The server uses the [VT live transport](../live-mode.md#the-vt-live-transport) for output where available. It sends changed rows and withholds partial repaints from agents that use synchronized output. Otherwise it sends `tmux capture-pane` snapshots, which cannot withhold a partial repaint. In either mode, managed keystrokes and paste use tmux commands that check the pane identity. The terminal debug overlay shows which output transport is in use.
- 
- Scrolling up into history widens the window the server sends and surfaces a **Back to live** button; scrolling back to the bottom (or clicking it) returns to the live tail. The agent keeps running while you read.
- 
-@@ -51,6 +51,8 @@ For a sandboxed session, a **Host** / **Container** control on the dock's tab st
- 
- If the WebSocket drops (network blip, tunnel re-auth, daemon restart), the terminal reconnects on a fast-start retry ladder (200ms, 400ms, 800ms, 1.5s, 3s, 6s, 10s) so transient warm-up failures recover in well under five seconds. A **Reconnecting…** banner shows only once a drop outlasts two seconds, so a phone resuming from the background redials quietly, and not while the dashboard's Daemon unreachable banner already says so. Once the ladder is spent, **Connection lost** offers **Retry**; an exited agent shows **Agent exited** with **Restart** instead of looping.
- 
-+Keystrokes typed during a redial are not queued for the new pane.
+@@ -420,6 +420,80 @@ describe("useSessions polling", () => {
+     expect(ids(result)).toEqual(["fresh"]);
+     expect(isServerDown()).toBe(false);
+   });
 +
- ### Terminal WebSocket close codes
++  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(1);
++
++    vi.setSystemTime(Date.now() + 6000);
++    await settle(1000);
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++  });
++
++  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
++    const intervalSpy = vi.spyOn(globalThis, "setInterval");
++    vi.mocked(fetchSessions)
++      .mockResolvedValueOnce(envelope(["initial"], 1n))
++      .mockImplementationOnce(() => new Promise(() => {}))
++      .mockResolvedValue(envelope(["fresh"], 3n));
++    const { result } = renderHook(() => useSessions());
++    await settle();
++    await settle(GAP);
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
++    expect(watchdog).toBeTypeOf("function");
++
++    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
++    act(() => {
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++      document.dispatchEvent(new Event("visibilitychange"));
++      vi.setSystemTime(Date.now() + 60_000);
++      watchdog?.();
++      watchdog?.();
++    });
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(false);
++    expect(isServerDown()).toBe(false);
++
++    act(() => {
++      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++      document.dispatchEvent(new Event("visibilitychange"));
++    });
++    expect(fetchSessions).toHaveBeenCalledTimes(3);
++    expect(vi.mocked(fetchSessions).mock.calls[1]![0]!.aborted).toBe(true);
++    await settle();
++    expect(ids(result)).toEqual(["fresh"]);
++    intervalSpy.mockRestore();
++  });
++
++  it("watchdog retries when the poll loop goes silent for >10s while visible", async () => {
++    const intervalSpy = vi.spyOn(globalThis, "setInterval");
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
++    expect(watchdog).toBeTypeOf("function");
++    vi.clearAllTimers();
++    const start = Date.now();
++    for (let second = 1; second <= 11; second++) {
++      vi.setSystemTime(start + second * 1000);
++      act(() => watchdog?.());
++    }
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(2);
++    intervalSpy.mockRestore();
++  });
++
++  it("watchdog does not double-poll during normal 3s polling", async () => {
++    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
++    renderHook(() => useSessions());
++    await settle();
++    expect(fetchSessions).toHaveBeenCalledTimes(1);
++    await settle(9000);
++    expect(fetchSessions).toHaveBeenCalledTimes(4);
++  });
+ });
  
- When the browser fails to reach a working terminal, the disconnect banner shows the close code returned by the server:
+ describe("canonical session receipts", () => {
 ```
 
-**File**: `src/daemon/live.rs` (modified, +3/-0)
+**File**: `web/src/hooks/domEvents.ts` (modified, +3/-0)
 ```diff
-@@ -126,6 +126,9 @@ pub enum LiveServerMessage {
-         #[cfg_attr(feature = "typescript", ts(optional))]
-         owner: Option<LiveOwnerKind>,
-     },
-+    /// The Daemon could not confirm delivery of all bytes in an input frame.
-+    #[serde(rename = "input_unconfirmed")]
-+    InputUnconfirmed,
-     /// An OSC 52 copy from the pane, for the viewer's own clipboard.
-     #[serde(rename = "clipboard")]
-     Clipboard { text: String },
+@@ -2,6 +2,9 @@
+ export const RESUME_DIAL_GRACE_MS = 2000;
+ // A shorter hide leaves a socket intact, so replacing it would cost a resync and its pane claim.
+ export const RESUME_HIDDEN_MIN_MS = 5000;
++// A timer that fires after this wall-clock gap means the page was suspended.
++export const SUSPEND_GAP_MS = 5000;
++export const LIVENESS_INTERVAL_MS = 1000;
+ 
+ /** Whether a page hidden at `hiddenAt` (0 while visible) stayed hidden long enough to be suspended. */
+ export function hiddenLongEnough(hiddenAt: number): boolean {
 ```
 
-**File**: `src/server/api/sessions/ensure.rs` (modified, +19/-6)
+**File**: `web/src/hooks/useSessionStatusStream.test.ts` (modified, +36/-0)
 ```diff
-@@ -135,13 +135,14 @@ pub async fn ensure_tool(
-                 &state,
-                 instance,
-                 crate::session::AuxiliaryTarget::Tool { tool_name },
-+                tool.session_name().to_owned(),
-             )
-             .await
--            .map(|cursor| (tool, created, cursor, identity))
-+            .map(|(cursor, receipt)| (tool, created, cursor, identity, receipt))
-         }
-         Err(error) => Err(error),
+@@ -183,4 +183,40 @@ describe("useSessionStatusStream", () => {
+     expect(first.close).toHaveBeenCalled();
+     expect(FakeSocket.all).toHaveLength(2);
+   });
++
++  it("redials on a wall-clock gap without a visibilitychange event", () => {
++    const { handlers } = mount();
++    const first = FakeSocket.all[0]!;
++    act(() => first.onopen?.());
++
++    vi.setSystemTime(Date.now() + 6_000);
++    act(() => void vi.advanceTimersByTime(1_000));
++
++    expect(first.close).toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(handlers.onResync).not.toHaveBeenCalled();
++
++    act(() => void vi.advanceTimersByTime(1_000));
++    expect(FakeSocket.all).toHaveLength(2);
++  });
++
++  it("does not redial a healthy socket while the page is hidden", () => {
++    const { handlers } = mount();
++    const first = FakeSocket.all[0]!;
++    act(() => first.onopen?.());
++
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    vi.setSystemTime(Date.now() + 6_000);
++    act(() => void vi.advanceTimersByTime(1_000));
++
++    expect(first.close).not.toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(1);
++
++    Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
++    act(() => document.dispatchEvent(new Event("visibilitychange")));
++    expect(first.close).toHaveBeenCalled();
++    expect(FakeSocket.all).toHaveLength(2);
++    expect(handlers.onResync).not.toHaveBeenCalled();
++  });
+ });
+```
+
+**File**: `web/src/hooks/useSessionStatusStream.ts` (modified, +14/-1)
+```diff
+@@ -5,7 +5,7 @@ import type { StatusSoundEvent } from "../lib/statusSounds";
+ import { useServerDown } from "../lib/connectionState";
+ import { retryDelayMs } from "../lib/wsBackoff";
+ import { acpSocketProtocols } from "./acpSession/useAcpConnection";
+-import { hiddenLongEnough, listen } from "./domEvents";
++import { hiddenLongEnough, listen, LIVENESS_INTERVAL_MS, SUSPEND_GAP_MS } from "./domEvents";
+ import { useLatestRef } from "./useLatestRef";
+ import { useSnapshotStore } from "./useSnapshotStore";
+ 
+@@ -50,6 +50,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+     let timer: ReturnType<typeof setTimeout> | undefined;
+     let attempt = 0;
+     let stopped = false;
++    let lastTick = Date.now();
+ 
+     const connect = () => {
+       timer = undefined;
+@@ -121,6 +122,7 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+       markClosed();
+       clearTimeout(timer);
+       attempt = 0;
++      lastTick = Date.now();
+       connect();
      };
--    let (tool, created, cursor, (lifecycle_generation, profile)) = match result {
-+    let (tool, created, cursor, (lifecycle_generation, profile), receipt) = match result {
-         Ok(tool) => tool,
-         Err(error) => {
-             if let Some(response) = lifecycle_rejection(&state, &error) {
-@@ -185,6 +186,7 @@ pub async fn ensure_tool(
-             agent_process_confirmed: false,
-             agent_pane_id: None,
-             agent_pane_identity: None,
-+            input_pane: Some(receipt),
-         }),
-     )
- }
-@@ -335,7 +337,7 @@ pub(super) async fn agent_target_response(
-         );
-         anyhow::ensure!(!instance.is_structured(), AgentTargetUnavailable);
-         native.configuration(Some(&instance.source_profile))?;
--        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity) =
-+        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity, input_pane) =
-             agent_pane_in(&instance, true, |name, pane, confirmed| {
-                 let eligible = already_running && confirmed;
-                 let identity = if eligible && pane.pane_pid.is_some() {
-@@ -354,11 +356,16 @@ pub(super) async fn agent_target_response(
-                 } else {
-                     None
-                 };
-+                let input_pane = crate::tmux::Session::from_name(name)
-+                    .observe_input_pane(&pane.pane_id)
-+                    .ok()
-+                    .filter(|receipt| receipt.identity.pane_pid == pane.pane_pid);
-                 (
-                     name.to_owned(),
-                     confirmed,
-                     eligible.then(|| pane.pane_id.clone()),
-                     identity,
-+                    input_pane,
-                 )
-             })?
-             .ok_or(AgentTargetUnavailable)?;
-@@ -384,6 +391,7 @@ pub(super) async fn agent_target_response(
-                 agent_process_confirmed,
-                 agent_pane_id,
-                 agent_pane_identity,
-+                input_pane,
-             },
-             ownership,
-         ))
-@@ -526,6 +534,7 @@ pub async fn ensure_terminal(
-             index,
-             body.size.map(|size| (size.cols.get(), size.rows.get())),
-             &native,
-+            None,
-         )?;
-         Ok((terminal, created, instance))
-     })
-@@ -544,13 +553,14 @@ pub async fn ensure_terminal(
-                 &state,
-                 instance,
-                 crate::session::AuxiliaryTarget::Host { index },
-+                terminal.name().to_owned(),
-             )
-             .await
--            .map(|cursor| (terminal, created, cursor, identity))
-+            .map(|(cursor, receipt)| (terminal, created, cursor, identity, receipt))
-         }
-         Err(error) => Err(error),
+     redialRef.current = redial;
+@@ -158,13 +160,24 @@ export function useSessionStatusStream(handlers: SessionStatusStreamHandlers): S
+     // A page back from the bfcache can show a pageshow or an online without a visibilitychange, so both
+     // reach the same resume decision.
+     const stopNetwork = listen(resume, [window, "pageshow"], [window, "online"]);
++    // A resumed page may skip every page event, so a skipped interval also means the page was suspended.
++    const watchdog = setInterval(() => {
++      const now = Date.now();
++      const gap = now - lastTick;
++      lastTick = now;
++      if (gap <= SUSPEND_GAP_MS) return;
++      if (document.visibilityState !== "visible") return;
++      hiddenAt = 0;
++      redial();
++    }, LIVENESS_INTERVAL_MS);
+ 
+     connect();
+     return () => {
+       stopped = true;
+       stopVisibility();
+       stopPagehide();
+       stopNetwork();
++      clearInterval(watchdog);
+       clearTimeout(timer);
+       ws?.close();
      };
--    let (terminal, created, cursor, (lifecycle_generation, profile)) = match result {
-+    let (terminal, created, cursor, (lifecycle_generation, profile), receipt) = match result {
-         Ok(result) => result,
-         Err(error) => {
-             if let Some(response) = lifecycle_rejection(&state, &error) {
-@@ -583,6 +593,7 @@ pub async fn ensure_terminal(
-                 agent_process_confirmed: false,
-                 agent_pane_id: None,
-                 agent_pane_identity: None,
-+                input_pane: Some(receipt),
-             }),
-         ),
-     )
-@@ -626,7 +637,9 @@ pub async fn ensure_container_terminal(
-     let size = body.size.map(|size| (size.cols.get(), size.rows.get()));
-     drop(guard);
-     drop(namespace);
--    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size).await {
-+    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size, None)
-+        .await
-+    {
-         Ok((target, cursor)) => {
-             let status = if matches!(&target.status, crate::daemon::TerminalTargetStatus::Created) {
-                 StatusCode::CREATED
 ```
 
-**File**: `src/server/api/sessions/lifecycle.rs` (modified, +99/-5)
+**File**: `web/src/hooks/useSessions.ts` (modified, +23/-4)
 ```diff
-@@ -2489,6 +2489,7 @@ pub async fn start_session(
-                     None,
-                     RestartOrigin::Explicit,
-                     None,
-+                    None,
-                 ))
-                 .await;
-             }
-@@ -2575,6 +2576,7 @@ async fn explicit_restart(
-         expected_generation,
-         RestartOrigin::Explicit,
-         swap.as_ref().map(|(_, claim)| claim.clone()),
-+        None,
-     ))
-     .await;
-     if response.status().is_success() {
-@@ -3853,6 +3855,27 @@ pub(super) async fn prepare_agent_session(
-         None,
-         RestartOrigin::Explicit,
-         None,
-+        None,
-+    ))
-+    .await
-+}
-+
-+pub(super) async fn prepare_agent_session_for_send(
-+    state: Arc<AppState>,
-+    id: String,
-+    admission: Arc<super::send::SendAdmission>,
-+) -> axum::response::Response {
-+    Box::pin(prepare_agent_session_inner(
-+        state,
-+        id,
-+        Ok(None),
-+        None,
-+        AgentPreparation::Ensure,
-+        None,
-+        None,
-+        RestartOrigin::Explicit,
-+        None,
-+        Some(admission),
-     ))
-     .await
- }
-@@ -3951,6 +3974,7 @@ pub(super) async fn failover_account_swap_with(
-             generation,
-         },
-         Some(claim.clone()),
-+        None,
-     )
-     .await;
-     after_restart.await;
-@@ -4091,6 +4115,7 @@ pub(crate) async fn recovery_restart(
-         Some(expected_generation),
-         RestartOrigin::StartupRecovery,
-         None,
-+        None,
-     )
-     .await
- }
-@@ -4155,6 +4180,7 @@ async fn prepare_agent_session_inner(
-     expected_generation: Option<u64>,
-     restart_origin: RestartOrigin,
-     failover_claim: Option<Arc<FailoverClaim>>,
-+    send_admission: Option<Arc<super::send::SendAdmission>>,
- ) -> axum::response::Response {
-     let report_start = guarded_start.is_some();
-     let local_start_owner = guarded_start
-@@ -4422,6 +4448,7 @@ async fn prepare_agent_session_inner(
-     let explicit_restart = matches!(restart_origin, RestartOrigin::Explicit);
-     let worker_state = state.clone();
-     let worker_claim = failover_claim.clone();
-+    let worker_send = send_admission.clone();
-     let result = tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
-         use crate::session::SessionStore;
-         let profile = instance.source_profile.clone();
-@@ -4652,6 +4679,9 @@ async fn prepare_agent_session_inner(
-                     .into_iter()
-                     .find(|row| row.id == instance.id)
-                     .ok_or(LifecycleTargetError::Missing)?;
-+                if let Some(admission) = &worker_send {
-+                    admission.check(&native, &snapshot)?;
-+                }
-                 if expected_terminal_profile.is_some() {
-                     snapshot.ensure_startable()?;
-                     check_terminal_start_target(
-@@ -4694,6 +4724,13 @@ async fn prepare_agent_session_inner(
-                         Some(outcome)
-                     } else {
-                         Some(snapshot.capture_revival_target().and_then(|target| {
-+                            if let Some(admission) = &worker_send {
-+                                anyhow::ensure!(
-+                                    target.as_ref().map(|target| target.observation())
-+                                        == admission.pane.as_ref(),
-+                                    crate::session::LifecycleReservationError::Superseded
-+                                );
-+                            }
-                             if target.as_ref().is_some_and(|target| {
-                                 target.state != crate::tmux::utils::PaneProbe::Dead
-                             }) {
-@@ -4723,6 +4760,9 @@ async fn prepare_agent_session_inner(
-                 if worker_state.cityhall_mode && !row.is_structured() {
-                     return Err(LifecycleTargetError::CityHall.into());
-                 }
-+                if let Some(admission) = &worker_send {
-+                    admission.check(&native, row)?;
-+                }
-                 if let Some(body) = &worker_restart {
-                     restart_before = (!row.is_structured()).then(|| Box::new(row.clone()));
-                     row.source_profile.clone_from(&profile);
-@@ -4935,6 +4975,8 @@ async fn prepare_agent_session_inner(
-         .await;
-     let guard = lock.lock().await;
-     let mut restart_identity = None;
-+    let mut send_launch_pane = None;
-+    let final_send_admission = send_admission.clone();
-     let result = match hooked {
-         Ok(Ok(Some((reservation, mut started, native, hooks, conversation_carry)))) => {
-             tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
-@@ -4956,12 +4998,26 @@ async fn prepare_agent_session_inner(
-                     conversation_carry: conversation_carry.1,
-                 };
-                 let mut prior_session_id = None;
--                let outcome = if report_start {
-+                let finalized = if let Some(admission) = &final_send_admission {
-+                   
+@@ -24,7 +24,7 @@ import {
+   wasAuthRejected,
+ } from "../lib/connectionState";
+ import { reportError } from "../lib/logger";
+-import { listen, RESUME_DIAL_GRACE_MS } from "./domEvents";
++import { LIVENESS_INTERVAL_MS, listen, RESUME_DIAL_GRACE_MS, SUSPEND_GAP_MS } from "./domEvents";
+ import {
+   applyViewPatch,
+   DEFAULT_SIDEBAR_VIEW,
+@@ -39,6 +39,7 @@ import {
+ 
+ const POLL_INTERVAL = 3000;
+ const POLL_DEADLINE_MS = 15000;
++const POLL_STALL_MS = 10000;
+ 
+ const keepIfSame = (next: string[]) => (prev: string[]) => (sameList(prev, next) ? prev : next);
+ const keepIfSameOrder = (next: GroupOrder) => (prev: GroupOrder) => {
+@@ -464,12 +465,14 @@ export function useSessions() {
+     let controller: AbortController | undefined;
+     let refreshQueued = false;
+     let lastReadStartedAt = 0;
++    let nextPollAt = 0;
+     const scheduleNext = () => {
+       controller = undefined;
+       if (refreshQueued) {
+         refreshQueued = false;
+         void readList(false);
+       } else {
++        nextPollAt = Date.now() + POLL_INTERVAL;
+         timer = setTimeout(() => void readList(true), POLL_INTERVAL);
+       }
+     };
+@@ -518,7 +521,7 @@ export function useSessions() {
+     // A suspended page's timers may not fire on return, so any return always redials and restarts the poll loop.
+     // A burst of resume events is deduped by when the last read actually started.
+     const onResume = (event: string) => {
+-      logLifecycle(event);
++      logLifecycle(`${event} ${document.visibilityState}`);
+       if (document.visibilityState !== "visible") return;
+       // A read in flight across a network change may be hanging, so online always redials.
+       if (event !== "online" && Date.now() - lastReadStartedAt < RESUME_DIAL_GRACE_MS) {
+@@ -530,21 +533,37 @@ export function useSessions() {
+     };
+     const onVisibility = () => {
+       if (document.visibilityState === "hidden") {
+-        logLifecycle("visibility hidden");
++        logLifecycle(`visibility ${document.visibilityState}`);
+         return;
+       }
+-      onResume("visibility visible");
++      onResume("visibility");
+     };
+     const onPageshow = () => onResume("pageshow");
+     const onOnline = () => onResume("online");
+     const stopVisibility = listen(onVisibility, [document, "visibilitychange"]);
+     const stopPageshow = listen(onPageshow, [window, "pageshow"]);
+     const stopOnline = listen(onOnline, [window, "online"]);
++    // Recovery must not depend on page events while visible: a skipped interval means the page was suspended, and a
++    // visible page with no read started for POLL_STALL_MS has a dead poll loop. A hidden page redials on its return.
++    let lastTick = Date.now();
++    const watchdog = setInterval(() => {
++      const now = Date.now();
++      const gap = now - lastTick;
++      lastTick = now;
++      if (document.visibilityState !== "visible") return;
++      if (
++        gap > SUSPEND_GAP_MS ||
++        (controller === undefined && now > nextPollAt && now - lastReadStartedAt > POLL_STALL_MS)
++      ) {
++        onResume("watchdog");
++      }
++    }, LIVENESS_INTERVAL_MS);
+     void readList(true);
+     return () => {
+       stopOnline();
+       stopVisibility();
+       stopPageshow();
++      clearInterval(watchdog);
+       refreshList.current = null;
+       retryList.current = null;
+       clearTimeout(timer);
 ```
 
-**File**: `src/server/api/sessions/send.rs` (modified, +315/-47)
+**File**: `web/src/lib/logger.test.ts` (modified, +43/-0)
 ```diff
-@@ -48,11 +48,73 @@ pub(crate) struct TerminalSendError {
+@@ -79,4 +79,47 @@ describe("logger", () => {
+       }),
+     ]);
+   });
++
++  it("keeps entries enqueued while a flush is in flight and sends them on the next flush", async () => {
++    const { reportError } = await freshLogger();
++    const first = Promise.withResolvers<Response>();
++    fetchMock.mockImplementationOnce(() => first.promise).mockResolvedValue(new Response("ok"));
++    reportError(new Error("first"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++
++    reportError(new Error("second"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++
++    first.resolve(new Response("ok"));
++    await vi.advanceTimersByTimeAsync(0);
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(2);
++    expect(entries(1).map((entry) => entry.message)).toEqual(["second"]);
++  });
++
++  it("aborts a hung flush so later entries deliver", async () => {
++    const { reportError } = await freshLogger();
++    let signal: AbortSignal | undefined;
++    fetchMock.mockImplementationOnce((_url: string, init: RequestInit) => {
++      const requestSignal = init.signal!;
++      signal = requestSignal;
++      return new Promise((_resolve, reject) => {
++        requestSignal.addEventListener("abort", () => reject(new Error("aborted")));
++      });
++    });
++    reportError(new Error("hung"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(1);
++    expect(signal?.aborted).toBe(false);
++
++    await vi.advanceTimersByTimeAsync(5000);
++    expect(signal?.aborted).toBe(true);
++
++    reportError(new Error("after"));
++    await flush();
++    expect(fetchMock).toHaveBeenCalledTimes(2);
++    expect(entries(1).map((entry) => entry.message)).toEqual(["after"]);
++  });
+ });
+```
+
+**File**: `web/src/lib/logger.ts` (modified, +25/-8)
+```diff
+@@ -1,4 +1,4 @@
+-// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
++// Browser error capture relayed in batches to /api/client-log, token-bucket throttled, flushed on a timer, size, visible, hide, and pagehide (via sendBeacon). URLs are sanitized because they may carry `?token=`.
  
- /// Which pane a terminal send types into, and how long it waits there for a draft to clear.
- pub(crate) struct SendPane {
--    /// A pane the caller already checked (MCP's dialog check), addressed instead of the live one.
--    pub checked: Option<String>,
-+    pub checked: Option<CheckedSendPane>,
-     pub draft_wait: std::time::Duration,
+ export type ClientLogLevel = "error" | "warn" | "info" | "debug";
+ 
+@@ -19,6 +19,7 @@ const ENDPOINT = "/api/client-log";
+ const RATE_CAP = 10;
+ const RATE_REFILL_PER_SEC = 10;
+ const FLUSH_INTERVAL_MS = 2000;
++const FLUSH_TIMEOUT_MS = 5000;
+ const MAX_BATCH = 20;
+ const MAX_BATCH_BYTES = 48 * 1024;
+ 
+@@ -69,7 +70,6 @@ function normalizeError(err: unknown): { message: string; stack?: string } {
  }
  
-+#[derive(Debug)]
-+pub(crate) struct CheckedSendPane {
-+    id: String,
-+    created: crate::time::Timestamp,
-+    generation: u64,
-+    profile: String,
-+    profile_identity: Option<(u64, u64)>,
-+    physical: crate::session::LegacyToolObservation,
-+}
-+
-+impl CheckedSendPane {
-+    pub(crate) fn capture(
-+        instance: &Instance,
-+        session: &crate::tmux::Session,
-+        pane: &str,
-+    ) -> anyhow::Result<Self> {
-+        let profile_identity = crate::session::Storage::open_reference(&instance.source_profile)
-+            .and_then(|storage| storage.bound_profile_identity())
-+            .ok();
-+        Ok(Self {
-+            id: instance.id.clone(),
-+            created: instance.created_at,
-+            generation: instance.lifecycle_generation,
-+            profile: instance.source_profile.clone(),
-+            profile_identity,
-+            physical: session.observe_input_pane(pane)?,
-+        })
-+    }
-+
-+    #[cfg(test)]
-+    pub(crate) fn pane_id(&self) -> &str {
-+        &self.physical.identity.pane_id
-+    }
-+
-+    fn check(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        anyhow::ensure!(
-+            self.generation == row.lifecycle_generation,
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        self.check_scope(native, row)
-+    }
-+
-+    fn check_scope(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        use crate::session::SessionStore;
-+        anyhow::ensure!(
-+            self.id == row.id
-+                && self.created == row.created_at
-+                && self.profile == row.source_profile
-+                && self.profile_identity == Some(native.storage().bound_profile_identity()?),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        Ok(())
-+    }
-+}
-+
- impl SendPane {
-     /// The session's live pane, with [`INPUT_LINE_WAIT`] for a draft.
-     pub(crate) const LIVE: SendPane = SendPane {
-@@ -88,6 +150,103 @@ pub(crate) async fn send_terminal_message(
-     })
+ function enqueue(entry: ClientLogEntry): void {
+-  if (isReporting) return;
+   if (!tryConsumeToken()) {
+     dropped += 1;
+     return;
+@@ -84,6 +84,7 @@ async function flush(viaBeacon: boolean): Promise<void> {
+   if (queue.length === 0 && dropped === 0) return;
+   if (isReporting) return;
+   isReporting = true;
++  let timeout: ReturnType<typeof setTimeout> | undefined;
+   try {
+     const batch = queue;
+     queue = [];
+@@ -108,16 +109,30 @@ async function flush(viaBeacon: boolean): Promise<void> {
+       navigator.sendBeacon(ENDPOINT, blob);
+       return;
+     }
+-    await fetch(ENDPOINT, {
+-      method: "POST",
+-      headers: { "content-type": "application/json" },
+-      body: json,
+-      keepalive: true,
+-      credentials: "include",
++    const controller = new AbortController();
++    let rejectDeadline: (reason: Error) => void = () => {};
++    const deadline = new Promise<never>((_, reject) => {
++      rejectDeadline = reject;
+     });
++    timeout = setTimeout(() => {
++      controller.abort();
++      rejectDeadline(new Error("log flush timeout"));
++    }, FLUSH_TIMEOUT_MS);
++    await Promise.race([
++      fetch(ENDPOINT, {
++        method: "POST",
++        headers: { "content-type": "application/json" },
++        body: json,
++        keepalive: true,
++        credentials: "include",
++        signal: controller.signal,
++      }),
++      deadline,
++    ]);
+   } catch {
+     // Drop the batch on failure; don't recurse into the logger.
+   } finally {
++    clearTimeout(timeout);
+     isReporting = false;
+   }
  }
+@@ -169,6 +184,8 @@ export function installClientLogger(): void {
+   document.addEventListener("visibilitychange", () => {
+     if (document.visibilityState === "hidden") {
+       void flush(true);
++    } else if (document.visibilityState === "visible") {
++      void flush(false);
+     }
+   });
  
-+pub(super) struct SendAdmission {
-+    row: Instance,
-+    profile_identity: (u64, u64),
-+    pub(super) pane: Option<crate::session::LegacyToolObservation>,
-+    pub(super) live_pane: Option<crate::session::LegacyToolObservation>,
-+}
-+
-+impl SendAdmission {
-+    fn capture(row: Instance) -> anyhow::Result<Self> {
-+        let storage = crate::session::Storage::open_reference(&row.source_profile)?;
-+        let pane = row.capture_revival_target()?;
-+        let live_pane = if pane
-+            .as_ref()
-+            .is_some_and(|target| target.state == crate::tmux::utils::PaneProbe::Alive)
-+        {
-+            let session = row.tmux_session()?;
-+            let target =
-+                session.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
-+            Some(session.observe_input_pane(&target)?)
-+        } else {
-+            None
-+        };
-+        Ok(Self {
-+            profile_identity: storage.bound_profile_identity()?,
-+            pane: pane.map(|target| target.observation().clone()),
-+            live_pane,
-+            row,
-+        })
-+    }
-+
-+    pub(super) fn check(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        self.check_identity(native, row, self.row.lifecycle_generation)?;
-+        anyhow::ensure!(
-+            self.row.conversation_state().matches(row),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        self.check_launch_fields(row)
-+    }
-+
-+    fn check_launch_fields(&self, row: &Instance) -> anyhow::Result<()> {
-+        anyhow::ensure!(
-+            self.row.tool == row.tool
-+                && self.row.detect_as == row.detect_as
-+                && self.row.command == row.command
-+                && self.row.extra_args == row.extra_args
-+                && self.row.agent_provider == row.agent_provider
-+                && self.row.project_path == row.project_path
-+                && self.row.is_sandboxed() == row.is_sandboxed(),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        Ok(())
-+    }
-+
-+    pub(super) fn check_after_hooks(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+        generation: u64,
-+    ) -> anyhow::Result<()> {
-+        self.check_identi
 ```
 
 ---
 
-### Incident Patch 2: `fb45749c` (2026-12-18)
-**Commit Message**: fix(acp): stop setsid and group descendants on runner and terminal teardown (#7349)
+### Incident Patch 2: `98c15708` (2026-12-22)
+**Commit Message**: fix(tmux): keep an approval reply from reaching another session (#7809)
 
-* fix(process): stop setsid descendants on supervisor teardown
+* fix(tmux): keep an approval reply from reaching another session
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+The reply went to a bare pane id. A new tmux server starts its pane ids
+over, so if the server was replaced between finding the pane and sending
+the keys, they were typed into another session. Send it like every other
+input: one tmux command checks the server, session and pane, then types.
 
-* fix(acp): route supervisor stop through descendant-aware signalling
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* fix(tmux): accept a delivered key when a tmux hook prints
 
-* fix(acp): kill the terminal child's process group on teardown
+An `after-send-keys` hook's output comes back before aoe's
+acknowledgement, so a delivered approval key counted as failed and the
+later keys were not sent. Also stop both test servers when the test
+panics.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(acp): disarm terminal group kill guard after the leader is reaped
+---------
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(process): give up on descendants that outlive SIGKILL
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(process): release unused descendant handle reservation after capture
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(acp): bound runner waits and clean up failed escapee setup
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(acp): observe group survival over a window and pass pid path as argument
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): reap the terminal leader while draining its pipes
-
-Draining to EOF before wait() hangs when a pipe holder exits o
-
-**File**: `src/acp/runner_lifecycle.rs` (modified, +240/-15)
+**File**: `src/tmux/session.rs` (modified, +101/-34)
 ```diff
-@@ -884,6 +884,8 @@ pub enum StopDecision {
- /// Runtime process-group signalling and exit proof.
- pub trait ProcessControl: Send + Sync + 'static {
-     fn is_alive(&self, identity: RunnerIdentity) -> bool;
-+    /// Snapshots the runner's descendants before anything can reparent them.
-+    fn capture_stop(&self, _identity: RunnerIdentity) {}
-     fn terminate_group(&self, identity: RunnerIdentity);
-     fn kill_group(&self, identity: RunnerIdentity);
-     fn forget(&self, identity: RunnerIdentity);
-@@ -902,7 +904,7 @@ pub trait ProcessControl: Send + Sync + 'static {
+@@ -2003,9 +2003,7 @@ impl Session {
+     /// input path: raw bytes from the browser (printables, CSI sequences,
+     /// control bytes) all ride the same encoding.
+     pub fn send_raw_bytes(&self, bytes: &[u8]) -> Result<()> {
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        InputPane::Resolved(&target).send_raw_bytes(bytes)
++        InputPane::Observed(&self.observe_live_pane()?).send_raw_bytes(bytes)
+     }
  
- #[derive(Default)]
- pub struct SystemProcessControl {
--    guards: std::sync::Mutex<HashMap<RunnerIdentity, crate::process::RunnerProcessGuard>>,
-+    guards: std::sync::Mutex<HashMap<RunnerIdentity, Arc<crate::process::RunnerProcessGuard>>>,
- }
+     /// Paste `text` into the session's first pane through tmux's own paste
+@@ -2017,9 +2015,7 @@ impl Session {
+     ///
+     /// tmux translates LF to CR by default.
+     pub fn paste_text(&self, text: &str) -> Result<()> {
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        InputPane::Resolved(&target).paste(text)
++        InputPane::Observed(&self.observe_live_pane()?).paste(text)
+     }
  
- impl SystemProcessControl {
-@@ -911,17 +913,20 @@ impl SystemProcessControl {
-         identity: RunnerIdentity,
-         action: impl FnOnce(&crate::process::RunnerProcessGuard) -> anyhow::Result<T>,
-     ) -> anyhow::Result<T> {
--        let mut guards = self
--            .guards
--            .lock()
--            .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
--        if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
--            entry.insert(crate::process::RunnerProcessGuard::capture(
--                identity.pid,
--                identity.birth_fingerprint,
--            )?);
--        }
--        action(&guards[&identity])
-+        let guard = {
-+            let mut guards = self
-+                .guards
-+                .lock()
-+                .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
-+            if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
-+                entry.insert(Arc::new(crate::process::RunnerProcessGuard::capture(
-+                    identity.pid,
-+                    identity.birth_fingerprint,
-+                )?));
-+            }
-+            Arc::clone(&guards[&identity])
+     pub fn get_pane_pid(&self) -> Option<u32> {
+@@ -2039,7 +2035,7 @@ impl Session {
+     }
+ 
+     /// Send literal text to the session's first window pane, followed by Enter.
+-    /// Short single-line text is delivered via `send-keys -l`; multi-line or
++    /// Short single-line text is delivered via `send-keys`; multi-line or
+     /// long payloads route through `paste-buffer -p` (bracketed paste) so the
+     /// receiving agent ingests the whole block as a paste rather than
+     /// submitting per line.
+@@ -2057,9 +2053,7 @@ impl Session {
+             bail!("Session does not exist: {}", self.name);
+         }
+ 
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
+-        Self::send_keys_to(InputPane::Resolved(&target), text, enter_delay_ms, || {})
++        Self::send_keys_to_observed_pane(&self.observe_live_pane()?, text, enter_delay_ms, || {})
+     }
+ 
+     /// Send text and Enter to the selected physical pane, not a later replacement.
+@@ -2088,6 +2082,14 @@ impl Session {
+         super::utils::observe_input_pane(&self.name, pane, &crate::tmux::TmuxCommandDeadline::new())
+     }
+ 
++    /// The live pane with its session, process and server: another server can reuse a bare
++    /// pane id for another session, so input must not address one.
++    fn observe_live_pane(&self) -> Result<crate::session::LegacyToolObservation> {
++        let deadline = crate::tmux::TmuxCommandDeadline::new();
++        let pane = self.live_pane_target_with_deadline(&deadline)?;
++        super::utils::observe_input_pane(&self.name, &pane, &deadline)
++    }
++
+     pub fn send_keys_to_observed_pane(
+         receipt: &crate::session::LegacyToolObservation,
+         text: &str,
+@@ -2317,26 +2319,25 @@ impl Session {
+             "if-shell", "-t", &target, "-F", &condition, &effect, refused,
+         ]);
+         let output = deadline.run(&mut command)?;
+-        if foreground.is_some() {
+-            anyhow::ensure!(
+-                output.status.success()
+-                    && String::from_utf8_lossy(&output.stdout)
+-                        .lines()
+-                        .any(|line| line.trim() == "aoe-input-accepted"),
+-                "The confirmed agent process changed before input could be delivered"
+-            );
++        let stdout = String::from_utf8_lossy(&output.stdout);
++        // The user's tmux hooks can print to the same output.
++        let answered = |answer: &str| {
++            output.status.success() && stdout.lines().any(|line| line.trim() == answer)
 +        };
-+        action(&guard)
-     }
- }
- 
-@@ -930,18 +935,28 @@ impl ProcessControl for SystemProcessControl {
-         if identity.pid == 0 {
-             return false;
++        if answered("aoe-input-accepted") {
+             return Ok(());
          }
--        self.with_guard(identity, |guard| guard.executing())
-+        self.with_guard(identity, |guard| guard.stop_executing())
-             .unwrap_or(true)
-     }
- 
-+    fn capture_stop(&self, identity: RunnerIdentity) {
-+        if identity.pid == 0 {
-+            return;
-+        }
-+        let _ = self.with_guard(identity, |guard| {
-+            guard.capture_stop();
-+            Ok(())
-+        });
-+    }
-+
-     fn terminate_group(&self, identity: RunnerIdentity) {
--        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGTERM)) {
-+        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGTERM)) {
-             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
+-        if output.status.success() && output.stdout == b"aoe-input-refused\n" {
++        anyhow::ensure!(
++            foreground.is_none(),
++            "The confirmed agent process changed before input could be delivered"
++        );
++        if answered("aoe-input-refused") {
+             return Err(InputTargetChanged.into());
          }
-     }
- 
-     fn kill_group(&self, identity: RunnerIdentity) {
--        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGKILL)) {
-+        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGKILL)) {
-             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
-         }
-     }
-@@ -2070,6 +2085,216 @@ mod tests {
-         RunnerIdentity::unattested(pid, generation)
-     }
- 
-+    /// A runner shell with a `setsid` child running `setup` then blocking. Kills the child
-+    /// on drop only while its birth identity still matches.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    struct Escapee {
-+        runner: std::process::Child,
-+        child: u32,
-+        birth: crate::process::ProcessBirthIdentity,
-+        id: RunnerIdentity,
-+    }
-+
-+    /// Cleans up a half-started `Escapee` when setup panics before `Self` exists.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    struct SetupGuard {
-+        runner: Option<std::process::Child>,
-+        child: Option<u32>,
-+    }
-+
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    impl Drop for SetupGuard {
-+        fn drop(&mut self) {
-+            if let Some(runner) = &mut self.runner {
-+                let _ = runner.kill();
-+                let _ = runner.wait();
-+            }
-+            if let Some(child) = self.child {
-+                unsafe { libc::kill(child as i32, libc::SIGKILL) };
-+            }
-+        }
-+    }
-+
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    impl Escapee {
-+        fn spawn(setup: &str) -> Self {
-+            use std::io::{BufRead, BufReader};
-+            use std::os::unix::process::CommandExt;
-+            use std::process::{Command, Stdio};
-+            let mut guard = SetupGuard {
-+                runner: None,
-+                child: None,
-+            };
-+            let runner = Command::new("sh")
-+                .arg("-c")
-+                .a
-```
-
-**File**: `src/acp/supervisor/teardown.rs` (modified, +4/-0)
-```diff
-@@ -1077,6 +1077,9 @@ impl<S: BroadcastSink> Supervisor<S> {
-                 }
-                 drop(workers);
-                 worker_registry::clear_restart_marker(session_id);
-+                if let Some(identity) = identity {
-+                    self.process_control.capture_stop(identity);
-+                }
-                 retire_registered_clients(&self.lifecycle, &lease).await;
-                 let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
-                 self.settle_sweeping_if_owed(&lease, settlement).await;
-@@ -1144,6 +1147,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-                 drop(workers);
-                 worker_registry::clear_restart_marker(session_id);
-                 if let Some(lease) = lease {
-+                    self.process_control.capture_stop(identity);
-                     retire_registered_clients(&self.lifecycle, &lease).await;
-                     let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
-                     self.settle_sweeping_if_owed(&lease, settlement).await;
-```
-
-**File**: `src/acp/terminal_handler.rs` (modified, +152/-16)
-```diff
-@@ -5,6 +5,7 @@ use std::process::Stdio;
- use std::sync::Arc;
- 
- use thiserror::Error;
-+use tokio::io::AsyncReadExt;
- use tokio::process::Command;
- use tokio::sync::Mutex;
- use tracing::info;
-@@ -101,7 +102,7 @@ impl TerminalManager {
-             "terminal/create"
-         );
- 
--        let child = match sandbox {
-+        let mut child = match sandbox {
-             Some(s) => {
-                 let runtime = crate::containers::get_container_runtime();
-                 let binary = runtime.base.binary;
-@@ -112,6 +113,8 @@ impl TerminalManager {
-                     .stdout(Stdio::piped())
-                     .stderr(Stdio::piped())
-                     .kill_on_drop(true);
-+                #[cfg(unix)]
-+                cmd.process_group(0);
-                 for (k, v) in &env.inherit {
-                     cmd.env(k, v);
-                 }
-@@ -120,24 +123,49 @@ impl TerminalManager {
-                 }
-                 cmd.spawn()?
-             }
--            None => Command::new(command)
--                .args(&args)
--                .current_dir(&cwd)
--                .stdin(Stdio::null())
--                .stdout(Stdio::piped())
--                .stderr(Stdio::piped())
--                // Kill the child if the prompt task is dropped on a
--                // force-stop / cancel-escalation worker teardown.
--                .kill_on_drop(true)
--                .spawn()?,
-+            None => {
-+                let mut cmd = Command::new(command);
-+                cmd.args(&args)
-+                    .current_dir(&cwd)
-+                    .stdin(Stdio::null())
-+                    .stdout(Stdio::piped())
-+                    .stderr(Stdio::piped())
-+                    .kill_on_drop(true);
-+                #[cfg(unix)]
-+                cmd.process_group(0);
-+                cmd.spawn()?
-+            }
-         };
- 
--        // Drain stdout, stderr, and wait() concurrently; sequential reads deadlock on a full pipe.
--        let raw = child.wait_with_output().await?;
-+        // A dropped future (force-stop / cancel-escalation) must take the
-+        // child's descendants down too; `kill_on_drop` only reaches the child.
-+        let mut group = GroupKillGuard(child.id());
-+        let (mut stdout, mut stderr) = (Vec::new(), Vec::new());
-+        let (mut out_pipe, mut err_pipe) = (child.stdout.take(), child.stderr.take());
-+        // Drain both pipes concurrently; sequential reads deadlock on a full pipe.
-+        tokio::try_join!(
-+            async {
-+                match out_pipe.as_mut() {
-+                    Some(p) => p.read_to_end(&mut stdout).await.map(drop),
-+                    None => Ok(()),
-+                }
-+            },
-+            async {
-+                match err_pipe.as_mut() {
-+                    Some(p) => p.read_to_end(&mut stderr).await.map(drop),
-+                    None => Ok(()),
-+                }
-+            },
-+        )?;
-+        // An unreaped leader keeps its pgid reserved, so the guard stays safe until wait() returns.
-+        let status = child.wait().await;
-+        // Reaped: the pid may be recycled, so do not killpg it.
-+        group.disarm();
-+        let status = status?;
-         let output = TerminalOutput {
--            stdout: String::from_utf8_lossy(&raw.stdout).into_owned(),
--            stderr: String::from_utf8_lossy(&raw.stderr).into_owned(),
--            exit_code: raw.status.code(),
-+            stdout: String::from_utf8_lossy(&stdout).into_owned(),
-+            stderr: String::from_utf8_lossy(&stderr).into_owned(),
-+            exit_code: status.code(),
-         };
- 
-         self.inner.lock().await.outputs.insert(id.clone(), output);
-@@ -160,10 +188,118 @@ impl TerminalManager {
-     }
- }
- 
-+/// SIGKILLs the child's process group on drop unless disarmed.
-+struct GroupKillGuard(Option<u32>);
-+
-+impl GroupKillGuard {
-+    fn disarm(&mut self) {
-+        self.0 = None;
-+    }
-+}
-+
-+impl Drop for GroupKillGuard {
-+    fn drop(&mut self) {
-+        if let Some(pgid) = self.0 {
-+            crate::process::worker::kill_process_group(pgid);
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    /// Dropping `create_and_run` must kill the command's descendants, not
-+    /// only the command itself.
-+    #[tokio::test]
-+    async fn dropped_run_kills_descendants() {
-+        let _env = crate::session::test_support::EnvGuard::read_lock();
-+        let dir = tempfile::tempdir().unwrap();
-+        let pidfile = dir.path().join("pid");
-+        let script = r#"sleep 600 & echo $! > "$1"; wait"#.to_string();
-+        let mgr = TerminalManager::new();
-+        let cwd = dir.path().to_path_buf();
-+        let path = pidfile.display().to_string();
-+        let task = tokio::spawn(async move {
-+            mgr.create_and_run(
-+                "s-orphan",
-+                "sh",
-+                vec!["-c".into(), script, "sh".into(), path],
-+                cwd,
-+                None,
-+            )
-+            .await
-+        });
-+        
-```
-
-**File**: `src/process/mod.rs` (modified, +206/-1)
-```diff
-@@ -1747,8 +1747,24 @@ pub(crate) struct RunnerProcessGuard {
-     members: parking_lot::Mutex<RunnerMembers>,
-     #[cfg(target_os = "linux")]
-     group_anchor: Option<platform::ProcessHandle>,
-+    /// Descendants captured by the first supervisor stop signal; `None` until then.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    stop: parking_lot::Mutex<Option<StopState>>,
- }
- 
-+/// Descendants held across the TERM and KILL calls of one supervisor teardown.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+struct StopState {
-+    descendants: Vec<Descendant>,
-+    reservation: Option<HandleReservation<'static>>,
-+    term_sent: bool,
-+    killed_at: Option<Instant>,
-+}
-+
-+/// How long a captured descendant may outlive SIGKILL before teardown gives up on it.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+const DESCENDANT_KILL_GRACE: Duration = Duration::from_secs(5);
-+
- /// Upper bound on handles kept for escaped descendants.
- #[cfg(any(target_os = "linux", target_os = "macos"))]
- const MAX_DESCENDANT_HANDLES: usize = 256;
-@@ -1787,6 +1803,14 @@ impl<'a> HandleReservation<'a> {
-         });
-         Self { granted, pool }
-     }
-+
-+    /// Gives everything above `keep` back to the pool.
-+    fn shrink_to(&mut self, keep: usize) {
-+        let excess = self.granted.saturating_sub(keep);
-+        self.pool
-+            .fetch_sub(excess, std::sync::atomic::Ordering::SeqCst);
-+        self.granted -= excess;
-+    }
- }
- 
- #[cfg(any(target_os = "linux", target_os = "macos"))]
-@@ -1870,6 +1894,7 @@ impl RunnerProcessGuard {
-                 members: parking_lot::Mutex::new(RunnerMembers::default()),
-                 #[cfg(target_os = "linux")]
-                 group_anchor,
-+                stop: parking_lot::Mutex::new(None),
-             };
-             if !obsolete {
-                 #[cfg(target_os = "linux")]
-@@ -2001,6 +2026,116 @@ impl RunnerProcessGuard {
-         runner_group_executing(self.pid)
-     }
- 
-+    /// Whether the runner or a descendant captured by `signal_stop` still executes.
-+    pub(crate) fn stop_executing(&self) -> anyhow::Result<bool> {
-+        if self.executing()? {
-+            return Ok(true);
-+        }
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        if let Some(state) = self.stop.lock().as_mut() {
-+            let up = state
-+                .descendants
-+                .iter()
-+                .any(|descendant| !descendant.handle.physically_exited().unwrap_or(false));
-+            if up {
-+                if state
-+                    .killed_at
-+                    .is_none_or(|at| at.elapsed() < DESCENDANT_KILL_GRACE)
-+                {
-+                    return Ok(true);
-+                }
-+                let pids: Vec<u32> = state
-+                    .descendants
-+                    .iter()
-+                    .filter(|d| !d.handle.physically_exited().unwrap_or(false))
-+                    .map(|d| d.pid)
-+                    .collect();
-+                tracing::warn!(
-+                    target: "process.reap",
-+                    pid = self.pid,
-+                    descendants = ?pids,
-+                    "captured descendant outlived SIGKILL"
-+                );
-+            }
-+            // Keep the `Some` so a retry does not rescan.
-+            state.descendants.clear();
-+            state.reservation = None;
-+        }
-+        Ok(false)
-+    }
-+
-+    /// Snapshots the runner's descendants once; later calls and `signal_stop` reuse it.
-+    pub(crate) fn capture_stop(&self) {
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        {
-+            let mut stop = self.stop.lock();
-+            if stop.is_some() {
-+                return;
-+            }
-+            let mut reservation = HandleReservation::take(
-+                &RESERVED_HANDLES,
-+                MAX_DESCENDANT_HANDLES,
-+                platform::descriptor_budget(),
-+            );
-+            let (descendants, unproven) =
-+                discovery_or_incomplete(self.pid, self.capture_descendants(reservation.granted));
-+            if unproven {
-+                tracing::warn!(
-+                    target: "process.reap",
-+                    pid = self.pid,
-+                    "some descendants could not be captured; a setsid child may survive"
-+                );
-+            }
-+            reservation.shrink_to(descendants.len());
-+            *stop = Some(StopState {
-+                reservation: (!descendants.is_empty()).then_some(reservation),
-+                descendants,
-+                term_sent: false,
-+                killed_at: None,
-+            });
-+        }
-+    }
-+
-+    /// Signals the runner group and the descendants captured before the first signal, so a
-+    /// `setsid` child dies with its runner. The group error is returned after both paths ran.
-+    pub(crate) fn signal_stop(&self, signal: i32) -> anyhow::Result<()> {
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        {
-+      
-```
-
----
-
-### Incident Patch 3: `cd53e077` (2026-12-19)
-**Commit Message**: fix(daemon): replace serve.token and other secret files atomically as 0600 (#7342)
-
-* test(tui): pin the repo trust refusal for a skipped or unreviewable prompt
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(e2e): assert passphrase login leaves no secret in debug.log
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(runtime): pin owner-only creation, sandbox and diagnostics frames on the runtime stream
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(push): pin subscribe endpoint validation, owner checks and 0600 key files
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin the 429 lockout and 401 refusal of POST /api/login
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin the IP and session lockouts of POST /api/login/elevate
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin that an expired session or page ticket is not valid
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(auth): pin that a locked IP is refused even with a valid bearer
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(logging): pin owner-only mode on fresh and pre-existing log fil
-
-**File**: `src/daemon/access_token.rs` (modified, +45/-12)
-```diff
-@@ -119,7 +119,15 @@ impl TokenManager {
- 
-         // Persist to disk
-         if let Ok(app_dir) = crate::session::get_app_dir() {
--            write_secret_file(&app_dir.join("serve.token"), &new_token).await;
-+            let path = app_dir.join("serve.token");
-+            if let Err(error) = try_write_secret_file(&path, &new_token).await {
-+                tracing::warn!(target: "auth.token", path = %path.display(), %error, "failed to persist rotated token; removing the stale file");
-+                if let Err(error) = tokio::fs::remove_file(&path).await {
-+                    if error.kind() != std::io::ErrorKind::NotFound {
-+                        tracing::warn!(target: "auth.token", path = %path.display(), %error, "could not remove the stale token file");
-+                    }
-+                }
-+            }
-         }
- 
-         info!(
-@@ -201,17 +209,27 @@ pub(crate) async fn write_secret_file(path: &std::path::Path, contents: &str) {
- 
- #[cfg(unix)]
- async fn try_write_secret_file(path: &std::path::Path, contents: &str) -> std::io::Result<()> {
--    use tokio::io::AsyncWriteExt;
--    let mut file = tokio::fs::OpenOptions::new()
--        .write(true)
--        .create(true)
--        .truncate(true)
--        .mode(0o600)
--        .open(path)
--        .await?;
--    file.write_all(contents.as_bytes()).await?;
--    // write_all can return while the blocking write is still queued.
--    file.flush().await
-+    let (dir, name) = path
-+        .parent()
-+        .zip(path.file_name())
-+        .ok_or_else(|| std::io::Error::other("secret file path has no parent"))?;
-+    let (dir, name, bytes) = (
-+        dir.to_owned(),
-+        name.to_owned(),
-+        contents.as_bytes().to_vec(),
-+    );
-+    // A fresh 0600 inode keeps the new contents out of the old, looser file.
-+    tokio::task::spawn_blocking(move || {
-+        crate::session::replace_file_no_follow_as(
-+            &dir,
-+            std::path::Path::new(&name),
-+            &bytes,
-+            nix::sys::stat::Mode::from_bits_truncate(0o600),
+-        anyhow::ensure!(
+-            output.status.success() && output.stdout == b"aoe-input-accepted\n",
+-            "terminal input was not acknowledged: {}{}",
+-            String::from_utf8_lossy(&output.stdout),
++        bail!(
++            "terminal input was not acknowledged: {stdout}{}",
+             String::from_utf8_lossy(&output.stderr)
+-        );
+-        Ok(())
 +        )
-+    })
-+    .await
-+    .map_err(std::io::Error::other)?
-+    .map_err(|error| std::io::Error::other(format!("{error:#}")))
- }
- 
- #[cfg(not(unix))]
-@@ -345,6 +363,12 @@ mod tests {
-         assert_eq!(mgr.validate(&current).await, (true, false));
      }
  
-+    #[cfg(unix)]
-+    fn mode(path: &std::path::Path) -> u32 {
-+        use std::os::unix::fs::PermissionsExt;
-+        std::fs::metadata(path).unwrap().permissions().mode() & 0o777
-+    }
-+
-     #[tokio::test]
-     async fn load_or_generate_token_is_stable_across_restarts_but_rotates_when_idle() {
-         let dir = tempfile::tempdir().unwrap();
-@@ -354,20 +378,29 @@ mod tests {
-         // First start generates and persists a token.
-         let first = load_or_generate_token_at(&path, day).await;
-         assert!(is_valid_token_format(&first));
-+        #[cfg(unix)]
-+        assert_eq!(mode(&path), 0o600);
+     /// Send exactly these tokens, with no implicit Enter, to answer an agent's own
+@@ -2346,16 +2347,14 @@ impl Session {
+             bail!("Session does not exist: {}", self.name);
+         }
  
-         // Reuse refreshes last use, rather than retaining the creation timestamp.
-         let backdated = std::time::SystemTime::now() - std::time::Duration::from_secs(23 * 60 * 60);
-         std::fs::File::open(&path)
-             .unwrap()
-             .set_modified(backdated)
-             .unwrap();
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::PermissionsExt;
-+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
-+        }
-         let reused = load_or_generate_token_at(&path, day).await;
-         assert_eq!(
-             reused, first,
-             "a restart within the window must reuse the token"
-         );
-         let refreshed = std::fs::metadata(&path).unwrap().modified().unwrap();
-         assert!(refreshed > backdated, "reuse must refresh the mtime");
-+        #[cfg(unix)]
-+        assert_eq!(mode(&path), 0o600, "reuse must tighten a loosened file");
- 
-         // A zero window makes expiration independent of filesystem precision.
-         let rotated = load_or_generate_token_at(&path, std::time::Duration::ZERO).await;
+-        let target =
+-            self.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
++        let receipt = self.observe_live_pane()?;
++        #[cfg(test)]
++        crate::tmux::test_helpers::after_input_check(&receipt.identity.pane_id);
++        let input = InputPane::Observed(&receipt);
+         for token in tokens {
+             match token {
+-                crate::agents::KeyToken::Literal(tex
 ```
 
-**File**: `src/logging.rs` (modified, +22/-0)
+**File**: `web/scripts/check-env-isolation.mjs` (modified, +1/-0)
 ```diff
-@@ -1166,6 +1166,28 @@ mod tests {
+@@ -94,6 +94,7 @@ const TEST_BINARY_READS = new Set([
+   "AOE_TEST_PANE_QUERY_LOCALE_CHILD",
+   "AOE_TEST_PIPE_SOCKET_CHILD",
+   "AOE_TEST_READY_UNKNOWN_CHILD",
++  "AOE_TEST_REPLY_AFTER_SERVER_SWAP_CHILD",
+   "AOE_TEST_TMUX_EMPTY_CHILD",
+   "AOE_TEST_TMUX_ABSENCE_CHILD",
+   "AOE_TEST_TMUX_KILL_CHILD",
+```
+
+---
+
+### Incident Patch 3: `4576f62d` (2026-12-22)
+**Commit Message**: fix(deps): upgrade git2 to 0.22 (#7807)
+
+Clears RUSTSEC-2026-0706. libgit2 2.0 refreshes stale index entries during
+status and workdir diffs; both scans opt out, so they still never take
+index.lock. Branch names that are not UTF-8 are errors now and stay skipped.
+
+Fixes #7804
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +4/-5)
+```diff
+@@ -1937,14 +1937,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "git2"
+-version = "0.21.0"
++version = "0.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
++checksum = "c497be5cd0f0d090cea6eb2dfc4a241900a884379509ab78d7cca2a30f5b8150"
+ dependencies = [
+  "bitflags 2.13.2",
+  "libc",
+  "libgit2-sys",
+- "log",
+  "openssl-sys",
+ ]
+ 
+@@ -2749,9 +2748,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+ 
+ [[package]]
+ name = "libgit2-sys"
+-version = "0.18.8+1.9.7"
++version = "0.19.0+2.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f7c568b25d7489bc3fb2988ed69ab111d2944d2f5fec3d5c987fe545ea97b50"
++checksum = "0124c60fca92c1c21f68e342143c8f40e8731af94856c6bfde41ef0ee2de0750"
+ dependencies = [
+  "cc",
+  "libc",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ rattles = "0.3"
+ regex = "1.10"
+ 
+ # Git operations
+-git2 = "0.21"
++git2 = "0.22"
+ 
+ # Diff computation
+ similar = "3.1"
+```
+
+**File**: `aoe-core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -118,7 +118,7 @@ regex-automata = { version = "0.4", default-features = false, features = ["nfa",
+ tokio-stream = { version = "0.1", default-features = false, features = ["sync"] }
+ 
+ # Git operations
+-git2 = "0.21"
++git2 = "0.22"
+ 
+ # Diff computation
+ similar = "3.1"
+```
+
+**File**: `docs/installation.md` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ cd agent-of-empires && cargo build --release
+ 
+ Add `--features web` for the dashboard, which requires Node and npm. The default-enabled `vendored` feature selects OpenSSL and SQLite vendoring.
+ 
+-For system libraries, install `pkg-config` and compatible libgit2, OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
++For system libraries, install `pkg-config`, libgit2 2.0.x, and OpenSSL and SQLite development packages. SQLite must provide JSON functions. Then build with vendoring disabled and system libgit2 required:
+ 
+ ```bash
+ LIBGIT2_NO_VENDOR=1 cargo build --release --no-default-features --features default-plugins
+```
+
+**File**: `src/git/cleanup.rs` (modified, +3/-1)
+```diff
+@@ -211,7 +211,9 @@ fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
+     let mut opts = git2::StatusOptions::new();
+     opts.include_untracked(true)
+         .recurse_untracked_dirs(true)
+-        .include_ignored(false);
++        .include_ignored(false)
++        // A check must not take `index.lock` from an agent's git.
++        .update_index(false);
+ 
+     let statuses = repo.statuses(Some(&mut opts))?;
+ 
+```
+
+**File**: `src/git/diff.rs` (modified, +53/-3)
+```diff
+@@ -143,6 +143,8 @@ fn scan_changed_files(
+     let mut opts = git2::DiffOptions::new();
+     opts.include_untracked(true);
+     opts.recurse_untracked_dirs(true);
++    // Clients poll this next to a working agent, whose git needs `index.lock`.
++    opts.update_index(false);
+ 
+     // Base tree to working directory through the index, as `git diff <base>` does.
+     let diff = repo.diff_tree_to_workdir_with_index(Some(&base_tree), Some(&mut opts))?;
+@@ -742,7 +744,7 @@ pub fn list_branches(repo_path: &Path) -> Result<Vec<String>> {
+     // Local branches
+     for branch in repo.branches(Some(git2::BranchType::Local))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             branches.push(name.to_string());
          }
      }
+@@ -781,7 +783,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
  
-+    #[cfg(unix)]
+     for branch in repo.branches(Some(git2::BranchType::Local))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             locals.insert(name.to_string());
+             entries.push(BranchEntry {
+                 name: name.to_string(),
+@@ -792,7 +794,7 @@ pub fn list_branches_with_remotes(repo_path: &Path) -> Result<Vec<BranchEntry>>
+ 
+     for branch in repo.branches(Some(git2::BranchType::Remote))? {
+         let (branch, _) = branch?;
+-        if let Some(name) = branch.name()? {
++        if let Ok(name) = branch.name() {
+             // Strip the leading "<remote>/" segment. `HEAD` symbolic
+             // refs ("origin/HEAD") are skipped; they're not a real
+             // branch the user can base off.
+@@ -1101,6 +1103,54 @@ mod tests {
+         );
+     }
+ 
 +    #[test]
-+    fn log_file_is_owner_only_whether_fresh_or_pre_existing() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let tmp = tempfile::tempdir().unwrap();
-+        let policy = RotationPolicy {
-+            kind: RotationKind::Size,
-+            max_size_bytes: 1 << 30,
-+            keep_count: 2,
-+        };
-+        let fresh = tmp.path().join("fresh.log");
-+        let existing = tmp.path().join("existing.log");
-+        std::fs::write(&existing, b"old").unwrap();
-+        std::fs::set_permissions(&existing, std::fs::Permissions::from_mode(0o644)).unwrap();
++    fn change_scans_leave_a_stale_index_untouched() {
++        let (dir, repo) = setup_test_repo();
++        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(100);
++        let file = fs::File::options()
++            .write(true)
++            .open(dir.path().join("test.txt"))
++            .unwrap();
++        file.set_modified(old).unwrap();
++        let index = || fs::read(repo.path().join("index")).unwrap();
++        let before = index();
 +
-+        for path in [&fresh, &existing] {
-+            let _w = SizeRotatingWriter::new(path.clone(), policy).unwrap();
-+            let mode = std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
-+            assert_eq!(mode, 0o600, "{}", path.display());
++        assert!(compute_changed_files_against(dir.path(), DiffBase::Head)
++            .unwrap()
++            .is_empty());
++        assert!(!crate::git::cleanup::may_have_uncommitted_changes(
++            dir.path()
++        ));
++        assert!(index() == before);
++
++        // The entry was stale: a scan that may write refreshes it.
++        let mut opts = git2::StatusOptions::new();
++        repo.statuses(Some(opts.update_index(true))).unwrap();
++        assert!(index() != before);
++    }
++
++    #[test]
++    fn branch_listings_skip_a_name_that_is_not_utf8() {
++        let (dir, repo) = setup_test_repo();
++        let head = repo.head().unwrap().peel_to_commit().unwrap();
++        repo.branch("good", &head, false).unwrap();
++        // Packed, since some filesystems refuse such a file name.
++        let mut packed = Vec::new();
++        for prefix in ["refs/heads/", "refs/remotes/origin/"] {
++            packed.extend_from_slice(format!("{} {prefix}", head.id()).as_bytes());
++            packed.extend_from_slice(b"bad-\xff\n");
 +        }
++        fs::write(repo.path().join("packed-refs"), packed).unwrap();
++        assert!(repo
++            .branches(None)
++            .unwrap()
++            .any(|b| b.unwrap().0.name().is_err()));
++
++        assert!(list_branches(dir.path()).unwrap().contains(&"good".into()));
++        let entries = list_branches_with_remotes(dir.path()).unwrap();
++        assert!(entries.iter().any(|b| b.name == "good"));
 +    }
 +
      #[test]
-     fn redact_strips_secret_values_and_keeps_keys() {
-         let cases = [
+     fn uncommitted_changes_on_an_unborn_branch_are_the_whole_tree() {
+         let dir = TempDir::new().unwrap();
 ```
 
-**File**: `src/server/api/system.rs` (modified, +42/-0)
+**File**: `src/git/worktree/branch.rs` (modified, +4/-4)
 ```diff
-@@ -4815,4 +4815,46 @@ mod tests {
-         assert_eq!(body["error"], "not_found");
-         assert!(!profiles.join("fresh").exists());
-     }
-+
-+    #[cfg(unix)]
-+    async fn browse(
-+        state: &Arc<AppState>,
-+        path: &std::path::Path,
-+        limit: Option<usize>,
-+        show_hidden: bool,
-+    ) -> (StatusCode, serde_json::Value) {
-+        let query = BrowseQuery {
-+            path: path.to_string_lossy().into_owned(),
-+            limit,
-+            filter: None,
-+            show_hidden,
-+        };
-+        let response = browse_filesystem(State(state.clone()), axum::extract::Query(query))
-+            .await
-+            .into_response();
-+        let status = response.status();
-+        let body = to_bytes(response.into_body(), 1 << 20).await.unwrap();
-+        (status, serde_json::from_slice(&body).unwrap())
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn browse_filesystem_refuses_paths_that_resolve_outside_home() {
-+        let tmp = tempfile::TempDir::new().unwrap();
-+        let root = tmp.path().canonicalize().unwrap();
-+        let (home, outside) = (root.join("home"), root.join("outside"));
-+        std::fs::create_dir(&home).unwrap();
-+        std::fs::create_dir(&outside).unwrap();
-+        std::os::unix::fs::symlink(&outside, home.join("escape")).unwrap();
-+        let _home = crate::session::test_support::isolate_home(&home);
-+        let state = crate::server::test_support::build_test_app_state(Vec::new());
-+        for path in [outside, home.join("escape")] {
-+            let (status, body) = browse(&state, &path, None, false).await;
-+            assert_eq!(status, StatusCode::BAD_REQUEST, "{}", path.display());
-+            assert_eq!(body["message"], "Path is outside the home directory");
-+        }
-+        let (status, _) = browse(&state, &home, None, false).await;
-+        assert_eq!(status, StatusCode::OK);
-+    }
- }
-```
-
-**File**: `src/server/auth.rs` (modified, +48/-0)
-```diff
-@@ -1314,6 +1314,54 @@ mod tests {
+@@ -42,7 +42,7 @@ struct Candidate {
+ fn collect_default_branch_candidates(repo: &git2::Repository) -> Vec<Candidate> {
+     let remote_names: Vec<String> = repo
+         .remotes()
+-        .map(|rs| rs.iter().flatten().flatten().map(String::from).collect())
++        .map(|rs| rs.iter().flatten().map(String::from).collect())
+         .unwrap_or_default();
+ 
+     let mut wanted: Vec<(String, Option<String>, bool)> = Vec::new();
+@@ -103,7 +103,7 @@ impl GitWorktree {
+         let repo = open_repo_at(&self.repo_path).ok()?;
+         let remotes = repo.remotes().ok()?;
+         let mut best: Option<(String, i64)> = None;
+-        for remote in remotes.iter().flatten().flatten() {
++        for remote in remotes.iter().flatten() {
+             let Some(t) = repo
+                 .find_branch(&format!("{remote}/{branch_name}"), git2::BranchType::Remote)
+                 .ok()
+@@ -144,7 +144,7 @@ impl GitWorktree {
+         if repo.is_bare() {
+             names.extend(symbolic_branch("HEAD", "refs/heads/"));
          }
-     }
+-        for remote in repo.remotes()?.iter().flatten().flatten() {
++        for remote in repo.remotes()?.iter().flatten() {
+             names.extend(symbolic_branch(
+                 &format!("refs/remotes/{remote}/HEAD"),
+                 &format!("refs/remotes/{remote}/"),
+@@ -177,7 +177,7 @@ impl GitWorktree {
  
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn a_locked_ip_is_refused_even_with_a_valid_bearer() {
-+        use tower::ServiceExt;
-+
-+        let home = tempfile::tempdir().unwrap();
-+        let _home = crate::session::test_support::isolate_app_dir_at(home.path());
-+        let state = crate::server::test_support::build_test_app_state_with_policy_configured(
-+            Vec::new(),
-+            vec!["localhost".into()],
-+            Vec::new(),
-+            Some("secret-token".to_string()),
-+            |_| {},
-+        );
-+        let app = axum::Router::new()
-+            .route("/api/probe", axum::routing::get(|| async { "ok" }))
-+            .layer(axum::middleware::from_fn_with_state(
-+                state.clone(),
-+                auth_middleware,
-+            ));
-+        let get =
-+            || {
-+                let mut request = Request::builder()
-+                    .uri("/api/probe")
-+                    .header("host", "localhost")
-+                    .header("authorization", "Bearer secret-token")
-+                    .body(axum::body::Body::empty())
-+                    .unwrap();
-+                request.extensions_mut().insert(ConnectInfo(
-+                    super::super::peer::ConnectionPeer::Tcp("127.0.0.1:1234".parse().unwrap()),
-+                ));
-+                app.clone().oneshot(request)
-+            };
-+
-+        assert_eq!(get().await.unwrap().status(), StatusCode::OK);
-+        let ip = "127.0.0.1".parse().unwrap();
-+        let budget = super::super::rate_limit::AuthBudget::Token;
-+        state.rate_limiter.lock_for_test(ip, budget).await;
-+        let res = get().await.unwrap();
-+        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
-+        let secs: u64 = res.headers()["retry-after"]
-+            .to_str()
-+            .unwrap()
-+            .parse()
-+            .unwrap();
-+        assert!(secs > 0);
-+    }
-+
-     #[tokio::test]
-     #[serial_test::serial]
-     async fn middleware_stamps_the_principal_of_each_credential() {
+         if candidates.is_empty() {
+             if let Some(Ok((branch, _))) = repo.branches(Some(git2::BranchType::Local))?.next() {
+-                if let Ok(Some(name)) = branch.name() {
++                if let Ok(name) = branch.name() {
+                     return Ok(DefaultBranchInfo {
+                         name: name.to_string(),
+                         remote: None,
 ```
 
-**File**: `src/server/login.rs` (modified, +154/-0)
+**File**: `src/git/worktree/create.rs` (modified, +1/-3)
 ```diff
-@@ -1358,6 +1358,9 @@ pub fn extract_page_tickets(request: &axum::extract::Request) -> Vec<String> {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-+    use base64::Engine;
-+    use std::net::IpAddr;
- 
-     fn binding(byte: u8) -> Vec<u8> {
-         vec![byte; BINDING_SECRET_BYTES]
-@@ -1490,6 +1493,157 @@ mod tests {
-         assert!(!mgr.sessions.read().await.contains_key(&id));
-     }
- 
-+    const PEER_IP: [u8; 4] = [127, 0, 0, 1];
-+
-+    async fn post_json(
-+        state: &Arc<AppState>,
-+        path: &str,
-+        session: Option<(&str, &[u8])>,
-+        body: serde_json::Value,
-+    ) -> axum::response::Response {
-+        use tower::ServiceExt;
-+        let mut req = axum::http::Request::builder()
-+            .method("POST")
-+            .uri(path)
-+            .header("host", "localhost")
-+            .header("origin", "http://localhost")
-+            .header("content-type", "application/json");
-+        if let Some((id, secret)) = session {
-+            req = req
-+                .header("cookie", format!("aoe_session={id}"))
-+                .header("x-aoe-device-binding", URL_SAFE_NO_PAD.encode(secret));
-+        }
-+        let mut req = req.body(axum::body::Body::from(body.to_string())).unwrap();
-+        req.extensions_mut()
-+            .insert(ConnectInfo(crate::server::peer::ConnectionPeer::Tcp(
-+                SocketAddr::from((PEER_IP, 5555)),
-+            )));
-+        crate::server::test_support::build_router_for_test(state.clone())
-+            .oneshot(req)
-+            .await
-+            .unwrap()
-+    }
-+
-+    fn login_state() -> Arc<AppState> {
-+        crate::server::test_support::build_test_app_state_with_policy_configured(
-+            Vec::new(),
-+            vec!["localhost".to_string()],
-+            vec!["http://localhost".to_string()],
-+            None,
-+            |state| state.login_manager = Arc::new(LoginManager::new(Some("pw"))),
-+        )
-+    }
-+
-+    async fn error_code(res: axum::response::Response) -> String {
-+        let bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
-+            .await
-+            .unwrap();
-+        let json: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
-+        json["error"].as_str().unwrap().to_string()
-+    }
-+
-+    fn retry_after(res: &axum::response::Response) -> u64 {
-+        res.headers()["retry-after"]
-+            .to_str()
-+            .unwrap()
-+            .parse()
-+            .unwrap()
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn login_refuses_a_locked_ip_even_with_the_right_passphrase() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        use crate::server::rate_limit::AuthBudget;
-+        let state = login_state();
-+        let body = |pw: &str| {
-+            serde_json::json!({
-+                "passphrase": pw,
-+                "device_binding_secret": URL_SAFE_NO_PAD.encode(binding(1)),
-+            })
-+        };
-+
-+        let res = post_json(&state, "/api/login", None, body("wrong")).await;
-+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
-+        assert_eq!(error_code(res).await, "unauthorized");
-+
-+        let ip = IpAddr::from(PEER_IP);
-+        state
-+            .rate_limiter
-+            .lock_for_test(ip, AuthBudget::Passphrase)
-+            .await;
-+        let res = post_json(&state, "/api/login", None, body("pw")).await;
-+        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
-+        assert!(retry_after(&res) > 0);
-+        assert_eq!(error_code(res).await, "rate_limited");
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn elevate_refuses_a_locked_ip_or_session_even_with_the_right_passphrase() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        use crate::server::rate_limit::AuthBudget;
-+        let secret = binding(2);
-+        let elevate = |state: Arc<AppState>, id: String, pw: &'static str| {
-+            let secret = secret.clone();
-+            async move {
-+                let body = serde_json::json!({ "passphrase": pw });
-+                post_json(&state, "/api/login/elevate", Some((&id, &secret)), body).await
-+            }
-+        };
-+
-+        let state = login_state();
-+        let id = session(&state.login_manager, &secret).await;
-+        let res = elevate(state, id, "wrong").await;
-+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
-+        assert_eq!(error_code(res).await, "unauthorized");
-+
-+        for session_lock in [false, true] {
-+            let state = login_state();
-+            let id = session(&state.login_manager, &secret).await;
-+            if session_lock {
-+                for _ in 0..MAX_ELEVATION_FAILURES {
-+                    state.login_manager.record_elevation_failure(&id).await;
-+                }
-+            } else {
-+                let ip = IpAddr::from(PEER_IP);
-+                state
-+                    .rate_limiter
-+                  
-```
-
-**File**: `src/server/push.rs` (modified, +102/-0)
-```diff
-@@ -2293,4 +2293,106 @@ mod tests {
-             &inst
-         ));
-     }
-+
-+    fn push_test_state(dir: &Path) -> Arc<AppState> {
-+        let push = Arc::new(PushState::init(dir).unwrap());
-+        crate::server::test_support::build_test_app_state_configured(Vec::new(), |state| {
-+            state.push = Some(push);
-+            state.read_only = false;
-+        })
-+    }
-+
-+    async fn subscribe_as_first_owner(state: &Arc<AppState>, endpoint: &str) -> StatusCode {
-+        let body = SubscribeBody {
-+            endpoint: endpoint.into(),
-+            keys: SubscribeKeys {
-+                p256dh: "key".into(),
-+                auth: "auth".into(),
-+            },
-+        };
-+        let result = subscribe(
-+            State(state.clone()),
-+            super::super::peer::ConnectionPeer::Tcp("127.0.0.1:9".parse().unwrap()),
-+            Some(Extension(AuthenticatedTokenHash([1; 32]))),
-+            None,
-+            HeaderMap::new(),
-+            Ok(Json(body)),
-+        )
-+        .await;
-+        result.unwrap_or_else(|response| response.status())
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn subscribe_refuses_endpoints_that_are_not_public_https() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let tmp = tempfile::tempdir().unwrap();
-+        let state = push_test_state(tmp.path());
-+        for endpoint in [
-+            "http://push.example/x",
-+            "https://127.0.0.1/x",
-+            "https://[::1]/x",
-+        ] {
-+            let status = subscribe_as_first_owner(&state, endpoint).await;
-+            assert_eq!(status, StatusCode::BAD_REQUEST, "{endpoint}");
-+        }
-+        let accepted =
-+            subscribe_as_first_owner(&state, "https://fcm.googleapis.com/fcm/send/x").await;
-+        assert_eq!(accepted, StatusCode::NO_CONTENT);
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn another_owner_cannot_test_a_subscription() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let tmp = tempfile::tempdir().unwrap();
-+        let state = push_test_state(tmp.path());
-+        let endpoint = "https://fcm.googleapis.com/fcm/send/x";
-+        assert_eq!(
-+            subscribe_as_first_owner(&state, endpoint).await,
-+            StatusCode::NO_CONTENT
-+        );
-+        let stranger = || Some(Extension(AuthenticatedTokenHash([2; 32])));
-+        let body = || {
-+            Ok(Json(EndpointBody {
-+                endpoint: endpoint.into(),
-+            }))
-+        };
-+        let tested = test(State(state.clone()), stranger(), body()).await;
-+        assert_eq!(tested.err().unwrap().status(), StatusCode::FORBIDDEN);
-+        let push = state.push.as_ref().unwrap();
-+        assert!(push.store.get(endpoint).await.is_some());
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn vapid_key_and_subscription_store_are_written_owner_only() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let tmp = tempfile::tempdir().unwrap();
-+        let vapid = tmp.path().join("push.vapid.json");
-+        let subs = tmp.path().join("push.subscriptions.json");
-+        for stale in ["push.vapid.json.tmp", "push.subscriptions.json.tmp"] {
-+            let stale = tmp.path().join(stale);
-+            std::fs::write(&stale, "").unwrap();
-+            std::fs::set_permissions(&stale, std::fs::Permissions::from_mode(0o644)).unwrap();
-+        }
-+        VapidKeypair::load_or_generate(&vapid).unwrap();
-+        let store = SubscriptionStore::load_or_empty(subs.clone());
-+        let sub = Subscription {
-+            endpoint: "https://push.example/abc".into(),
-+            p256dh: "pk".into(),
-+            auth: "auth".into(),
-+            owner_token_hash: [1u8; 32],
-+            user_agent: "UA".into(),
-+            created_at: Timestamp::now(),
-+            generation: 0,
-+            origin: "http://localhost:8080".into(),
-+            client: None,
-+        };
-+        store.upsert(sub).await.unwrap();
-+        for path in [vapid, subs] {
-+            let mode = std::fs::metadata(&path).unwrap().permissions().mode();
-+            assert_eq!(mode & 0o777, 0o600, "{}", path.display());
-+        }
-+    }
- }
-```
-
-**File**: `src/server/runtime.rs` (modified, +136/-0)
-```diff
-@@ -1248,6 +1248,142 @@ mod tests {
-         }
-     }
- 
-+    #[cfg(unix)]
-+    async fn report_degraded(state: &Arc<AppState>, tag: &str) {
-+        *state.canonical_health.write().await = RuntimeHealth::Degraded {
-+            code: crate::daemon::ReloadFailureCode::ProfileData,
-+            profiles: vec![tag.into()],
-+        };
-+        *state.canonical_diagnostics.write().unwrap() = vec![crate::daemon::OwnerLoadDiagnostic {
-+            path: format!("/{tag}"),
-+            message: tag.into(),
-+        }];
-+        state
-+            .runtime
-+            .publish_creation_progress(vec![CreationProgress {
-+                session_id: "s".into(),
-+                request_key: None,
-+                title: tag.into(),
-+                profile: "test".into(),
-+                phase: crate::daemon::CreationPhase::CreateHooks,
-+                command: None,
-+                output: vec!["HOOK_SECRET".into()],
-+                cancelled: false,
-+            }]);
-+        state
-+            .runtime
-+            .sandbox_progress
-+            .send_replace(vec![crate::daemon::SandboxProgress {
-+                operation_id: tag.into(),
-+                session_id: "s".into(),
-+                profile: "test".into(),
-+                activity: tag.into(),
-+            }]);
-+        state.runtime.publish(state).await.unwrap();
-+    }
-+
-+    #[cfg(unix)]
-+    async fn next_runtime_frame(
-+        ws: &mut tokio_tungstenite::WebSocketStream<tokio::net::UnixStream>,
-+    ) -> RuntimeFrame {
-+        use futures_util::StreamExt;
-+        use tokio_tungstenite::tungstenite::Message as Wire;
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            loop {
-+                match ws.next().await {
-+                    Some(Ok(Wire::Text(text))) => {
-+                        return serde_json::from_str(text.as_str()).unwrap()
-+                    }
-+                    Some(Ok(_)) => {}
-+                    other => panic!("runtime stream ended: {other:?}"),
-+                }
-+            }
-+        })
-+        .await
-+        .expect("runtime frame before deadline")
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn runtime_ws_sends_progress_and_owner_diagnostics_only_to_the_local_owner() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let app = crate::session::get_app_dir()
-+            .unwrap()
-+            .canonicalize()
-+            .unwrap();
-+        for (n, owner) in [false, true].into_iter().enumerate() {
-+            let state = crate::server::test_support::build_test_app_state(Vec::new());
-+            report_degraded(&state, "initial").await;
-+            let mut router = axum::Router::new()
-+                .route("/api/runtime/ws", axum::routing::get(runtime_ws))
-+                .with_state(state.clone());
-+            if owner {
-+                router = router.layer(Extension(Principal::LocalPeer {
-+                    uid: nix::unistd::geteuid().as_raw(),
-+                }));
-+            }
-+            let socket = app.join(format!("daemon/rt{n}.sock"));
-+            let server =
-+                crate::server::test_support::serve_owner_router_for_test(&socket, router).await;
-+            let stream = tokio::net::UnixStream::connect(&socket).await.unwrap();
-+            let (mut ws, _) =
-+                tokio_tungstenite::client_async("ws://localhost/api/runtime/ws", stream)
-+                    .await
-+                    .unwrap();
-+            let mut seen = Vec::new();
-+            // Each round leaves a leaked watch frame ready beside the Snapshot, and select picks
-+            // at random, so a missing guard slips through all rounds with chance (1/4)^rounds.
-+            let tags = std::iter::once(None).chain(('a'..='h').map(|c| Some(c.to_string())));
-+            for tag in tags {
-+                if let Some(tag) = &tag {
-+                    report_degraded(&state, tag).await;
-+                }
-+                loop {
-+                    let frame = next_runtime_frame(&mut ws).await;
-+                    let barrier = matches!(frame, RuntimeFrame::Snapshot(_));
-+                    seen.push(frame);
-+                    if barrier {
-+                        break;
-+                    }
-+                }
-+            }
-+            // Initial owner frames carry "initial"; only a live update carries the last tag.
-+            let live = |seen: &[RuntimeFrame]| {
-+                let mut live = [false; 3];
-+                for frame in seen {
-+                    match frame {
-+                        RuntimeFrame::Creation(p) => live[0] |= p[0].title == "h",
-+                        RuntimeFrame::Sandbox { progress, .. } => {
-+                            live[1] |= progress[0].activity == "h"
-+                        }
-+                        RuntimeFrame::OwnerDiagnostics { diagnostics, .. } => {
-+                            live[2] |= diagnostics[0].message == "h"
-+                        }
-+
-```
-
-**File**: `src/server/startup.rs` (modified, +6/-0)
-```diff
-@@ -2220,6 +2220,12 @@ mod tests {
- 
-         sync_passphrase_file(&path, Some("hunter2")).await;
-         assert_eq!(std::fs::read_to_string(&path).unwrap(), "hunter2");
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::PermissionsExt;
-+            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
-+            assert_eq!(mode, 0o600);
-+        }
- 
-         sync_passphrase_file(&path, None).await;
-         assert!(!path.exists());
+@@ -526,9 +526,7 @@ impl GitWorktree {
+             .is_some_and(|branches| {
+                 branches.filter_map(|b| b.ok()).any(|(b, _)| {
+                     b.name()
+-                        .ok()
+-                        .flatten()
+-                        .is_some_and(|name| name.ends_with(&suffix) || name == branch)
++                        .is_ok_and(|name| name.ends_with(&suffix) || name == branch)
+                 })
+             });
+         if has_remote {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7444** (2026-12-19): ci: fetch Node and kache with curl (@njbrake)
-- **PR #7443** (2026-12-19): ci: leave checkout room for its own retry (@njbrake)
-- **PR #7442** (2026-12-19): ci: retry stalled git steps after 60 seconds (@njbrake)
-- **PR #7441** (2026-12-19): fix(status): match Claude's Bypass Permissions warning only while it is open (@njbrake)
-- **PR #7440** (2026-12-19): fix(status): report a dead pane as an error behind a viewer and in captures (@njbrake)
-- **PR #7437** (2026-12-19): fix(server): mark a session list that omits Sessions it couldn't read (@njbrake)
+- **PR #7820** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.desks (@njbrake)
+- **PR #7817** (2026-12-22): ci(release): build the ARM Linux binary with thin LTO (@njbrake)
+- **PR #7809** (2026-12-22): fix(tmux): keep an approval reply from reaching another session (@njbrake)
+- **PR #7808** (closed): feat(work-sources): add core work-source feed for plugins (@athal7)
+- **PR #7807** (2026-12-22): fix(deps): upgrade git2 to 0.22 (@njbrake)
+- **PR #7793** (2026-12-22): chore(plugins): pin featured plugin releases for agent-of-empires.omp (@njbrake)
 
 ---
 
@@ -3047,23 +3151,48 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. session): preserve terminal input ownership
+## X. web): recover suspended sessions without page events
 
 **RULE**:
-When implementing operations in `aoe-daemon-client/src/wire.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/hooks/__tests__/useSessionsPolling.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a65a96bb`: session): preserve terminal input ownership. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aaaef1af`: web): recover suspended sessions without page events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/wire.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/hooks/__tests__/useSessionsPolling.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Physical pane confirmed by Ensure, independent of foreground recovery.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub input_pane: Option<crate::LegacyToolObservation>,
+
+  it("watchdog retries after a wall-clock jump with no visibilitychange", async () => {
+    vi.mocked(fetchSessions).mockResolvedValue(envelope(["initial"], 1n));
+    renderHook(() => useSessions());
+    await settle();
+    expect(fetchSessions).toHaveBeenCalledTimes(1);
+
+    vi.setSystemTime(Date.now() + 6000);
+    await settle(1000);
+    expect(fetchSessions).toHaveBeenCalledTimes(2);
+  });
+
+  it("watchdog leaves a hidden page's in-flight read alone, and its return redials", async () => {
+    const intervalSpy = vi.spyOn(globalThis, "setInterval");
+    vi.mocked(fetchSessions)
+      .mockResolvedValueOnce(envelope(["initial"], 1n))
+      .mockImplementationOnce(() => new Promise(() => {}))
+      .mockResolvedValue(envelope(["fresh"], 3n));
+    const { result } = renderHook(() => useSessions());
+    await settle();
+    await settle(GAP);
+    expect(fetchSessions).toHaveBeenCalledTimes(2);
+    const watchdog = intervalSpy.mock.calls.find((call) => call[1] === 1000)?.[0] as (() => void) | undefined;
+    expect(watchdog).toBeTypeOf("function");
+
+    // A throttled background tab's ticks arrive a minute apart; neither may drop the read in flight.
+    act(() => {
+      Object.definePr
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3073,7 +3202,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a65a96bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aaaef1af` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

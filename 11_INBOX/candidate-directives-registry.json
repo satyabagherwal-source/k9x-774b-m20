@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T15:15:03.950Z",
+  "last_updated": "2026-12-22T15:26:14.040Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179788,6 +179788,59 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-608D03-daemon-reconcile-watcher-after-saved-sca.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-VX84",
+      "directive_title": "recover suspended sessions without page events",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "5b146744",
+      "staged_file": "11_INBOX/candidate-directives/CD-VX84-recover-suspended-sessions-without-page-events.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-W4GY",
+      "directive_title": "Bump the javascript-dev-tooling group across 3 directories with 2 upd",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "998f6ac4",
+      "staged_file": "11_INBOX/candidate-directives/CD-W4GY-bump-the-javascript-dev-tooling-group-across-3-directories-with-2-upd.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W80N",
+      "directive_title": "web): recover suspended sessions without page events",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W80N-web-recover-suspended-sessions-without-page-events.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WAZQ",
+      "directive_title": "deps-dev): Bump the javascript-dev-tooling group across 3 directories with 2 upd",
+      "source_repo": "microsoft-agent-governance-toolkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WAZQ-deps-dev-bump-the-javascript-dev-tooling-group-across-3-directories-with-2-upd.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7469C1",
+      "directive_title": "Forensic Learning Record (Deep Inspection): OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7469C1-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-22"
     }
   ]

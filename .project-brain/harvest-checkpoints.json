@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T15:14:55.174Z",
+  "last_updated": "2026-12-22T15:26:04.124Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "eb457eb8f66e20ca94915c156b7e44364fae5d45b723768424b78c388fb34c19",
-      "verified_at": "2026-12-21T00:40:54.025Z",
+      "content_hash": "9cf2988ccd9d5a2fb5de1f09c9c0d1f92b87ba3ba8f677a606e8e51f7162c01c",
+      "verified_at": "2026-12-22T15:26:04.123Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T00:40:54.025Z"
+      "last_updated": "2026-12-22T15:26:04.123Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "a3b904454e83c1aa0b76908d8fbf41acb1682132918a4af7767040e65cdb4462",
-      "verified_at": "2026-12-20T21:43:09.973Z",
+      "content_hash": "e3a55ed615c170b67767644e08e845c0cf15b42903808b6286eac29cdb12542f",
+      "verified_at": "2026-12-22T15:25:54.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T21:43:09.973Z"
+      "last_updated": "2026-12-22T15:25:54.718Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -17421,14 +17421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "content_hash": "1e084ec9a1422cfc50dfbf6df35cd6bd32d7b8aee1ff8b39e827337ec512e53d",
-      "verified_at": "2026-12-16T18:41:38.818Z",
+      "content_hash": "871eedcac1274ecd136fc60d3fac48a689cdedb4ebaa051cffd326d4df771172",
+      "verified_at": "2026-12-22T15:25:52.166Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:41:38.818Z"
+      "last_updated": "2026-12-22T15:25:52.166Z"
     },
     "LiquidAI/LFM3-1.7B-GGUF": {
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
