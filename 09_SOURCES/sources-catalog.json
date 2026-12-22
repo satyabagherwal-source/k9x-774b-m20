@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "cdf18bce",
+    "sourceVersion": "d1e31637",
     "license": "MIT",
-    "contentHash": "1696573420fbe7d41f67c4c63c055b3d284d330081bec4905064e747230ceb4c",
-    "lastHarvestedAt": "2026-12-22T01:25:44.672Z",
+    "contentHash": "d53e416f5bfb8ed57b007c8de8a7edaab810b793a698e08a7c9725d6085e41d0",
+    "lastHarvestedAt": "2026-12-22T17:46:14.668Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "f8beeed3",
+    "sourceVersion": "38bae289",
     "license": "MIT",
-    "contentHash": "bcbb8ce6734465b9c43c4e8718aa9eb663f425fa51c1f4cf03f0a4030411fec4",
-    "lastHarvestedAt": "2026-12-20T23:15:47.740Z",
+    "contentHash": "daa8d119c6497915a33ad3734bd9a10d3c59fff7d0df57c87929cbbb25c01e57",
+    "lastHarvestedAt": "2026-12-22T17:46:05.381Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "4ba1d3fde7d6f1f906f5fd51c1e8c7b6578dcf14d0e00e8f4d318f65c5956b2e",
-    "lastHarvestedAt": "2026-12-16T20:15:31.119Z",
+    "contentHash": "d0dc1e65acfa4d16d7799d6dd1366a3e1f9082ebe963079a41dfd98756fca94a",
+    "lastHarvestedAt": "2026-12-22T17:50:39.794Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {

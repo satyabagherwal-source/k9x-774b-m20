@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T17:28:02.675Z",
+  "last_updated": "2026-12-22T17:51:42.885Z",
   "total_verified_learnings": 9389,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39732,
+  "total_items": 39749,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244035,8 +244035,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "f8beeed3",
-      "content_hash": "bcbb8ce6734465b9c43c4e8718aa9eb663f425fa51c1f4cf03f0a4030411fec4",
+      "source_version": "38bae289",
+      "content_hash": "daa8d119c6497915a33ad3734bd9a10d3c59fff7d0df57c87929cbbb25c01e57",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -244159,6 +244159,11 @@
           "number": 15185,
           "title": "limit infinite loop checks to reachable backedge targets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15478,
+          "title": "preserve runtime bindings when erasing TypeScript declarations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244166,7 +244171,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T23:15:47.387Z",
+      "verified_at": "2026-12-22T17:46:04.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244220,10 +244225,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "f8beeed3",
-      "content_hash": "c6d679312aa2696d2ecd8ec791c927072119452a7fd53c57bbf2eac5d1334aac",
+      "source_version": "38bae289",
+      "content_hash": "35cd9539429a573b50543394e1d1c63038b4bc5497e9b4d206e23349ad70f42f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:15:48.753Z"
+      "persisted_at": "2026-12-22T17:46:06.812Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -244663,9 +244668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6deb2ba2e9af2793117c37a6dc1749c3ab2e1f9a61c08122b904e3a9f645b40",
+      "content_hash": "3d6d986ea937d063e8c3925130e91adc5d830ccc79d6acbe8e22226f5b2becd3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:15:59.320Z"
+      "persisted_at": "2026-12-22T17:51:32.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -262145,16 +262150,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "4ba1d3fde7d6f1f906f5fd51c1e8c7b6578dcf14d0e00e8f4d318f65c5956b2e",
+      "content_hash": "d0dc1e65acfa4d16d7799d6dd1366a3e1f9082ebe963079a41dfd98756fca94a",
       "dossier_path": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 15480,
+          "title": "Heterogeneous Mixed-Precision Sub-Layer Buffering Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15481,
+          "title": "Group-Limited Expert Routing Boundary Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15482,
+          "title": "Decoupled Rotary Key-Value Latent Compression Contract",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:15:30.768Z",
+      "verified_at": "2026-12-22T17:50:39.301Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276835,10 +276856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "f8beeed3",
-      "content_hash": "84bb12a0e74408027564e0b6e88216057bb57b9b5f4ecb7742975942df4cab16",
+      "source_version": "38bae289",
+      "content_hash": "3ef3e4a08f5bd0708016b63e6fd8b711cbf42ef9021ff83429ddc4c1ceb9fab0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:15:48.428Z"
+      "persisted_at": "2026-12-22T17:46:06.396Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -276848,9 +276869,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fc51f00682c9e32c1edafa08fc48d39bc6a78807ae1a1ae6a19665d53637a32",
+      "content_hash": "f264cf0846649bda3a8e4146f98df5c1e0af8de1bf7012f00b48b05df104dabc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:15:59.032Z"
+      "persisted_at": "2026-12-22T17:51:32.284Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -552618,8 +552639,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "cdf18bce",
-      "content_hash": "1696573420fbe7d41f67c4c63c055b3d284d330081bec4905064e747230ceb4c",
+      "source_version": "d1e31637",
+      "content_hash": "d53e416f5bfb8ed57b007c8de8a7edaab810b793a698e08a7c9725d6085e41d0",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -552632,6 +552653,11 @@
           "number": 15372,
           "title": "Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15479,
+          "title": "build(deps): bump actions/checkout from 4.4.0 to 7.0.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -552639,7 +552665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:25:44.177Z",
+      "verified_at": "2026-12-22T17:46:14.093Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -552681,10 +552707,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "2081d04d",
-      "content_hash": "c624eabbe7e407bfb1d59640fe7087bf6adbbfe99393a93bce07dc4764ee6c20",
+      "source_version": "d1e31637",
+      "content_hash": "c5ec1bba20d78a5edd03b3471b4be1f8c9272b942b6c041c067e6ba18132065e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:40:00.000Z"
+      "persisted_at": "2026-12-22T17:46:15.677Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -552693,10 +552719,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "cdf18bce",
-      "content_hash": "16da5f4bdd8d9298ed1fc7817f1fe009235dcd5d1fd3ec581d74b83dd31f280d",
+      "source_version": "d1e31637",
+      "content_hash": "33e224c35acc9f88fd3ca06fd36957d05321b66e5e9b42f57a025ab372fef5c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:25:46.115Z"
+      "persisted_at": "2026-12-22T17:46:16.092Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -552744,9 +552770,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8b505e4c34ec481128c7eb9c042d3b0208b394d0cbe25ccd73606ac08fc7587",
+      "content_hash": "92ae7f152a5bada94afbaa80550b80cfd538b0311eb0765ea6fc6a85f0e24438",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T18:40:13.688Z"
+      "persisted_at": "2026-12-22T17:51:42.434Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -552756,9 +552782,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e0bd80a79666f9af2ccf6f6695560e5f79f9be41f22f8e735a53a671e33715f",
+      "content_hash": "ab5b9b82aad1a268863e64893a73d401c322b9994361cd98233a1bcbe8f3838b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:40:13.956Z"
+      "persisted_at": "2026-12-22T17:51:42.885Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -558611,6 +558637,220 @@
       "content_hash": "bbe2cdb1dc1e2235769ae1f3a343439b16aee38c1912d6b839b53ff0a6f52939",
       "domain_letter": "H",
       "persisted_at": "2026-12-22T17:27:57.931Z"
+    },
+    "rule-15478": {
+      "learning_id": "rule-15478",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15478,
+      "title": "preserve runtime bindings when erasing TypeScript declarations",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "38bae289",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:46:04.861Z"
+    },
+    "candidate_directive-preserve-runtime-bindings-when-erasing-typescript-declarations": {
+      "item_id": "candidate_directive-preserve-runtime-bindings-when-erasing-typescript-declarations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W73I-preserve-runtime-bindings-when-erasing-typescript-declarations.md",
+      "title": "preserve runtime bindings when erasing TypeScript declarations",
+      "repository": "oxc-project/oxc",
+      "source_version": "38bae289",
+      "content_hash": "9e153b11ca772cb7aff64928e424edf43d09d0aa3e511b15bf1426ca05400b16",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T17:46:05.935Z"
+    },
+    "rule-15479": {
+      "learning_id": "rule-15479",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15479,
+      "title": "build(deps): bump actions/checkout from 4.4.0 to 7.0.1",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "d1e31637",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:46:14.093Z"
+    },
+    "candidate_directive-build-deps-bump-actions-checkout-from-4-4-0-to-7-0-1": {
+      "item_id": "candidate_directive-build-deps-bump-actions-checkout-from-4-4-0-to-7-0-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ECR-build-deps-bump-actions-checkout-from-4-4-0-to-7-0-1.md",
+      "title": "build(deps): bump actions/checkout from 4.4.0 to 7.0.1",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ac335760b7d0bf26e5286afc3f186dc984c5a90f6d7291f975e732d59967abb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:51:41.932Z"
+    },
+    "rule-15480": {
+      "learning_id": "rule-15480",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15480,
+      "title": "Heterogeneous Mixed-Precision Sub-Layer Buffering Rule",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:50:39.301Z"
+    },
+    "rule-15481": {
+      "learning_id": "rule-15481",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15481,
+      "title": "Group-Limited Expert Routing Boundary Invariant",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:50:39.301Z"
+    },
+    "rule-15482": {
+      "learning_id": "rule-15482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15482,
+      "title": "Decoupled Rotary Key-Value Latent Compression Contract",
+      "source_url": "https://huggingface.co/burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-22T17:50:39.301Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-burner22-numbat-quality-verification-intelligence-burner22-numbat-core-invari.md",
+      "title": "Quality & Verification Intelligence: burner22/numbat Core Invariants",
+      "repository": "burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "content_hash": "c294cb9c67985354e37d3d5ebb3037571a9861649b12770913d1389f3c45b919",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:50:40.878Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-burner22-numbat": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-burner22-numbat",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-burner22-numbat-adr-subsystem-boundary-modular-decoupling-in-burner22-numbat.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in burner22/numbat",
+      "repository": "burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "content_hash": "bb4cca6264c7688a627b2832a01705521a6e648e753e45be6fb28611182e31fb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:50:41.349Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-burner22-numbat": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-burner22-numbat",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-burner22-numbat-verification-protocol-empirical-defect-shield-for-burner22-nu.md",
+      "title": "Verification Protocol: Empirical Defect Shield for burner22/numbat",
+      "repository": "burner22/numbat",
+      "source_version": "hf-burner22-numbat",
+      "content_hash": "8e695866bfc0a86e966278d83716907659b5bb8d966b40edb98faaf37eb6d6a6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:50:41.709Z"
+    },
+    "candidate_directive-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations": {
+      "item_id": "candidate_directive-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36ID-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations.md",
+      "title": "semantic): preserve runtime bindings when erasing TypeScript declarations",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ceba14b2cffd78794bacd035ae7f23ec517c5107c9133a3a257536d0ad5f90b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-22T17:51:31.767Z"
+    },
+    "candidate_directive-heterogeneous-mixed-precision-sub-layer-buffering-rule": {
+      "item_id": "candidate_directive-heterogeneous-mixed-precision-sub-layer-buffering-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3873-heterogeneous-mixed-precision-sub-layer-buffering-rule.md",
+      "title": "Heterogeneous Mixed-Precision Sub-Layer Buffering Rule",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "188a71483f453d85d812b013f05e17333d298cccf78ec4399872009974339043",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:51:33.953Z"
+    },
+    "candidate_directive-group-limited-expert-routing-boundary-invariant": {
+      "item_id": "candidate_directive-group-limited-expert-routing-boundary-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3874-group-limited-expert-routing-boundary-invariant.md",
+      "title": "Group-Limited Expert Routing Boundary Invariant",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dded3ef3ebaf630dfcbb4bf0651b72ec12e149e049a5b1f2c6d15b82265154d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:51:34.463Z"
+    },
+    "candidate_directive-decoupled-rotary-key-value-latent-compression-contract": {
+      "item_id": "candidate_directive-decoupled-rotary-key-value-latent-compression-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3874-decoupled-rotary-key-value-latent-compression-contract.md",
+      "title": "Decoupled Rotary Key-Value Latent Compression Contract",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "170de82cf5581f4325be2357a7c7018c3a67916c0a535cf1a7b0e97f27eccbf0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-22T17:51:34.980Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-burner22-numbat-learnings-quality-verification-intelligence-hf-burner22-numba.md",
+      "title": "Quality & Verification Intelligence: hf-burner22-numbat-learnings Core Invariants",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43848c4ed41bbabc8b174fc6a6cd2aa745ab17a7d2b63527f934b39b8449a757",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:51:35.494Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-burner22-numbat-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-burner22-numbat-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-burner22-numbat-learnings-adr-subsystem-boundary-modular-decoupling-in-hf-bur.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-burner22-numbat-learnings",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6108526e10e08c5d9ba75b34a373fd99315926b966a25e5e0450443845d387c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:51:35.945Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-burner22-numbat-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-burner22-numbat-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-burner22-numbat-learnings-verification-protocol-empirical-defect-shield-for-h.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-burner22-numbat-learnings",
+      "repository": "hf-burner22-numbat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "856c25ec534a8c57dcf3eef6775117ea97c3f32fcc78dae8153888bd6ab80f58",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-22T17:51:36.352Z"
     }
   },
   "ai-builder-brain": {

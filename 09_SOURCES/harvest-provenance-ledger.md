@@ -21096,3 +21096,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-22T17:27:31.289Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5a2d3719` | Multi-dimensional audit evidence | 2026-12-22T17:27:36.674Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `a32e6920` | Multi-dimensional audit evidence | 2026-12-22T17:27:48.033Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `38bae289` | Multi-dimensional audit evidence | 2026-12-22T17:46:05.381Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `d1e31637` | Multi-dimensional audit evidence | 2026-12-22T17:46:14.668Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-22T17:50:39.794Z |
+| `learn-dom-h-7daf5825` | `project://oxc-project-oxc` | `38bae289` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | 2026-12-22T17:51:26.859Z |

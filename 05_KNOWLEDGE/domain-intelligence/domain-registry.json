@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T17:28:02.048Z",
-  "total_records": 4639,
+  "last_updated": "2026-12-22T17:51:42.434Z",
+  "total_records": 4642,
   "domains": {
     "A": {
       "total": 57,
@@ -2580,7 +2580,7 @@
       ]
     },
     "H": {
-      "total": 1261,
+      "total": 1262,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3842,7 +3842,8 @@
         "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-learnings-core-invarian",
         "DOM-H-6397D1C0",
         "domain_intelligence-technical-construction-intelligence-hf-prithivmlmods-gender-classifier-mini-lear",
-        "DOM-H-46D08F25"
+        "DOM-H-46D08F25",
+        "DOM-H-7DAF5825"
       ]
     },
     "I": {
@@ -4234,7 +4235,7 @@
       ]
     },
     "K": {
-      "total": 380,
+      "total": 382,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4615,7 +4616,9 @@
         "DOM-K-FCA7E28C",
         "DOM-K-A00A6CCC",
         "DOM-K-77496ED6",
-        "DOM-K-E3284F75"
+        "DOM-K-E3284F75",
+        "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants"
       ]
     },
     "L": {
@@ -26320,8 +26323,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "84bb12a0e74408027564e0b6e88216057bb57b9b5f4ecb7742975942df4cab16",
-      "created_at": "2026-12-20T23:15:48.428Z"
+      "content_hash": "3ef3e4a08f5bd0708016b63e6fd8b711cbf42ef9021ff83429ddc4c1ceb9fab0",
+      "created_at": "2026-12-22T17:46:06.396Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26329,8 +26332,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "3fc51f00682c9e32c1edafa08fc48d39bc6a78807ae1a1ae6a19665d53637a32",
-      "created_at": "2026-12-20T23:15:59.032Z"
+      "content_hash": "f264cf0846649bda3a8e4146f98df5c1e0af8de1bf7012f00b48b05df104dabc",
+      "created_at": "2026-12-22T17:51:32.284Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -82540,8 +82543,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "c624eabbe7e407bfb1d59640fe7087bf6adbbfe99393a93bce07dc4764ee6c20",
-      "created_at": "2026-12-21T18:40:00.000Z"
+      "content_hash": "c5ec1bba20d78a5edd03b3471b4be1f8c9272b942b6c041c067e6ba18132065e",
+      "created_at": "2026-12-22T17:46:15.677Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82549,8 +82552,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "e8b505e4c34ec481128c7eb9c042d3b0208b394d0cbe25ccd73606ac08fc7587",
-      "created_at": "2026-12-21T18:40:13.688Z"
+      "content_hash": "92ae7f152a5bada94afbaa80550b80cfd538b0311eb0765ea6fc6a85f0e24438",
+      "created_at": "2026-12-22T17:51:42.434Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",
@@ -83883,6 +83886,66 @@
       "repository": "veirt-weathr-learnings",
       "content_hash": "c56e1cf3e0983d099c2914dc89ea9c8251f936b740c1bb587f93d6d81abdfce9",
       "created_at": "2026-12-22T16:56:05.860Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-burner22-numbat-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: burner22/numbat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-burner22-numbat-quality-verification-intelligence-burner22-numbat-core-invari.md",
+      "repository": "burner22/numbat",
+      "content_hash": "c294cb9c67985354e37d3d5ebb3037571a9861649b12770913d1389f3c45b919",
+      "created_at": "2026-12-22T17:50:40.878Z"
+    },
+    "DOM-H-7DAF5825": {
+      "record_id": "DOM-H-7DAF5825",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "semantic): preserve runtime bindings when erasing TypeScript declarations",
+      "content": "When implementing operations in `crates/oxc_semantic/src/scoping.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "204aa958f675a5c005bdfdeb484f06f9555e1ae068ad93f0df31ca03bea17f4f",
+      "summary": "Prevents defects observed in production commit `6b6c2d14`: semantic): preserve runtime bindings when erasing TypeScript declarations. Unvali -> When implementing operations in `crates/oxc_semantic/src/scoping.rs`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "provenance": {
+        "source_uri": "project://oxc-project-oxc/oxc-project-oxc-learnings.md",
+        "source_version": "38bae289",
+        "observed_at": "2026-12-22T17:46:03.150Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oxc-project-oxc)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of oxc-project-oxc"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T17:51:26.768Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-burner22-numbat-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-burner22-numbat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-burner22-numbat-learnings-quality-verification-intelligence-hf-burner22-numba.md",
+      "repository": "hf-burner22-numbat-learnings",
+      "content_hash": "43848c4ed41bbabc8b174fc6a6cd2aa745ab17a7d2b63527f934b39b8449a757",
+      "created_at": "2026-12-22T17:51:35.494Z"
     }
   }
 }

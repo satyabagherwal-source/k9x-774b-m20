@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-22T15:00:39.213Z",
+  "updated_at": "2026-12-22T17:51:26.852Z",
   "statistics": {
-    "total_nodes": 1172,
-    "total_edges": 408,
+    "total_nodes": 1173,
+    "total_edges": 409,
     "domain_distribution": {
       "D": 559,
       "M": 1,
-      "H": 312,
+      "H": 313,
       "J": 41,
       "K": 105,
       "L": 34,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 394,
+      "CONSTRAINED_BY_ARCHITECTURE": 395,
       "VERIFIED_BY_TEST": 10,
       "STYLED_BY_DESIGN": 4
     }
@@ -26120,6 +26120,29 @@
       ],
       "created_at": "2026-12-22T15:00:39.213Z",
       "updated_at": "2026-12-22T15:00:39.213Z"
+    },
+    "DOM-H-7DAF5825": {
+      "id": "DOM-H-7DAF5825",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "semantic): preserve runtime bindings when erasing TypeScript declarations",
+      "summary": "Prevents defects observed in production commit `6b6c2d14`: semantic): preserve runtime bindings when erasing TypeScript declarations. Unvali -> When implementing operations in `crates/oxc_semantic/src/scoping.rs`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://oxc-project-oxc/oxc-project-oxc-learnings.md",
+        "source_version": "38bae289",
+        "observed_at": "2026-12-22T17:46:03.150Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oxc-project-oxc)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-22T17:51:26.851Z",
+      "updated_at": "2026-12-22T17:51:26.851Z"
     }
   },
   "edges": [
@@ -30202,6 +30225,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-5D578361 [D] with Domain M",
       "created_at": "2026-12-22T15:00:39.213Z"
+    },
+    {
+      "id": "EDGE-A7AEAB856033",
+      "sourceId": "DOM-H-7DAF5825",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-7DAF5825 [H] with Domain G",
+      "created_at": "2026-12-22T17:51:26.852Z"
     }
   ]
 }

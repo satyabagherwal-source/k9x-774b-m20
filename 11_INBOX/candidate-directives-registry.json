@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T17:28:01.480Z",
+  "last_updated": "2026-12-22T17:51:41.932Z",
   "directives": [
     {
       "id": "CD-001",
@@ -180173,6 +180173,79 @@
       "source_repo": "helixdb-helix-db",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-772887-the-two-nightly-failures-and-check-the-o.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-W73I",
+      "directive_title": "preserve runtime bindings when erasing TypeScript declarations",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "38bae289",
+      "staged_file": "11_INBOX/candidate-directives/CD-W73I-preserve-runtime-bindings-when-erasing-typescript-declarations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3ECR",
+      "directive_title": "build(deps): bump actions/checkout from 4.4.0 to 7.0.1",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3ECR-build-deps-bump-actions-checkout-from-4-4-0-to-7-0-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-36ID",
+      "directive_title": "semantic): preserve runtime bindings when erasing TypeScript declarations",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-36ID-semantic-preserve-runtime-bindings-when-erasing-typescript-declarations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-079898",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): burner22/numbat",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-burner22-numbat",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-079898-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-3873",
+      "directive_title": "Heterogeneous Mixed-Precision Sub-Layer Buffering Rule",
+      "source_repo": "hf-burner22-numbat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3873-heterogeneous-mixed-precision-sub-layer-buffering-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3874",
+      "directive_title": "Decoupled Rotary Key-Value Latent Compression Contract",
+      "source_repo": "hf-burner22-numbat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3874-decoupled-rotary-key-value-latent-compression-contract.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8EB2A6",
+      "directive_title": "build(deps): bump actions/checkout from 4.4.0 to 7.0.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bee-san-ciphey",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8EB2A6-build-deps-bump-actions-checkout-from-4-.md",
       "staged_date": "2026-12-22"
     }
   ]

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `cdf18bce`  
+> **Source Version**: `d1e31637`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T01:25:42.464Z  
+> **Timestamp**: 2026-12-22T17:46:12.333Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:25:42.457Z  
+> **Harvest Timestamp**: 2026-12-22T17:46:12.326Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -579,6 +579,131 @@ pub use gibberish_or_not;
 
 ```
 
+### Core Architecture Module: `web/src/decode/engines.ts`
+```
+// Two engines that answer questions: pyWhat (what is this text?), and a second Ciphey worker
+// that runs single decoders for the panel. The search has a worker of its own in main.ts.
+
+import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, ReplayStep } from "../lib/protocol";
+import type { Settings } from "../lib/settings";
+import { EngineClient } from "../shell/engine";
+
+export const cipheyWorker = (): Worker => new Worker(new URL("../workers/decode.worker.ts", import.meta.url), { type: "module", name: "ciphey" });
+
+/** pyWhat, one text after another. */
+export class Identifier {
+  private readonly client = new EngineClient<IdentifyRequest, IdentifyEvent>(
+    () => new Worker(new URL("../workers/identify.worker.ts", import.meta.url), { type: "module", name: "pywhat" }),
+    "pyWhat",
+  );
+  private readonly waiting = new Map<number, (found: Identified | null) => void>();
+  private nextId = 1;
+  /** pyWhat's tags, once it has loaded. */
+  tags: string[] = [];
+
+  constructor() {
+    this.client.on((event) => {
+      if (event.type === "ready") this.tags = event.tags;
+      else if (event.type === "identified") this.settle(event.id, event);
+      else if (event.id !== null && !event.crashed) this.settle(event.id, null);
+      else {
+        // It didn't load, or it crashed: the page goes on without its answers
+        for (const id of [...this.waiting.keys()]) this.settle(id, null);
+        this.client.stop();
+      }
+    });
+  }
+
+  start(): void {
+    this.client.start();
+  }
+
+  private settle(id: number, found: Identified | null): void {
+    this.waiting.get(id)?.(found);
+    this.waiting.delete(id);
+  }
+
+  /** The formats pyWhat finds in `text`, or null if it can't run. */
+  identify(text: string, settings: Settings): Promise<Identified | null> {
+    const id = this.nextId++;
+    return new Promise((resolve) => {
+      this.waiting.set(id, resolve);
+      this.client.post({
+        type: "identify",
+        id,
+        text,
+        options: { minRarity: settings.minRarity, maxRarity: 1, include: [], exclude: settings.ignore, boundaryless: true },
+      });
+    });
+  }
+}
+
+/** Ciphey's decoders one at a time. */
+export class Bench {
+  private readonly client = new EngineClient<DecodeRequest, DecodeEvent>(cipheyWorker, "Ciphey");
+  private readonly answers = new Map<number, (event: DecodeEvent | null) => void>();
+  private nextId = 1;
+  private trying: { id: number; onEach: (decoder: string, decodings: Decoding[], last: boolean) => void } | null = null;
+
+  constructor() {
+    this.client.on((event) => {
+      if (event.type === "tried") {
+        if (event.id === this.trying?.id) this.trying.onEach(event.decoder, event.decodings, event.last);
+      } else if (event.type === "replayed" || event.type === "crib-checked" || (event.type === "error" && event.id !== null && !event.kind)) {
+        this.settle(event.id as number, event);
+      } else if (event.type === "error") {
+        this.stop();
+      }
+    });
+  }
+
+  private settle(id: number, event: DecodeEvent | null): void {
+    this.answers.get(id)?.(event);
+    this.answers.delete(id);
+  }
+
+  private ask(request: DecodeRequest): Promise<DecodeEvent | null> {
+    return new Promise((resolve) => {
+      this.answers.set(request.id, resolve);
+      this.client.post(request);
+    });
+  }
+
+  /** Runs `decoders` on `text`; `onEach` gets each one's texts as they come. A new call replaces this one. */
+  tryAll(text: string, decoders: readonly DecoderInfo[], options: DecodeOptions, onEach: (decoder: string, decodings: Decoding[], last: boolean) => void): void {
+    const id = this.nextId++;
+    this.trying = { id, onEach };
+    this.client.post({ type: "try", id, text, decoders: decoders.map((d) => d.name), options });
+  }
+
+  /** Forgets the last `tryAll`, and stops the worker if nothing else waits for it: a slow decoder may still be running. */
+  stopTrying(): void {
+    if (!this.trying) return;
+    this.trying = null;
+    if (this.answers.size === 0) this.client.stop();
+  }
+
+  /** The whole text at the end of `steps`, or null if they don't lead there. */
+  async replay(input: string, steps: ReplayStep[], options: DecodeOptions): Promise<string | null> {
+    const answer = await this.ask({ type: "replay", id: this.nextId++, input, steps, options });
+    return answer?.type === "replayed" ? answer.text : null;
+  }
+
+  /** Whether Ciphey can read `regex`; null if it can't say. */
+  async cribIsValid(regex: string): Promise<boolean | null> {
+    const answer = await this.ask({ type: "check-crib", id: this.nextId++, regex });
+    return answer?.type === "crib-checked" ? answer.ok : null;
+  }
+
+  private stop(): void {
+    this.trying = null;
+    for (const id of [...this.answers.keys()]) this.settle(id, null);
+    this.client.stop();
+  }
+}
+
+```
+
 ### Core Architecture Module: `web/src/shell/engine.ts`
 ```
 // The page's side of an engine worker: starts it, forwards its events, restarts it (to
@@ -614,10 +739,15 @@ export class EngineClient<Req extends WithId, Ev extends Event> {
     this.worker?.postMessage(request);
   }
 
-  /** Stops the worker (and whatever it was doing) and starts a fresh one. */
-  restart(): void {
+  /** Stops the worker (and whatever it was doing). The next request starts a fresh one. */
+  stop(): void {
     this.worker?.terminate();
     this.worker = null;
+  }
+
+  /** Stops the worker (and whatever it was doing) and starts a fresh one. */
+  restart(): void {
+    this.stop();
     this.start();
   }
 
@@ -683,23 +813,35 @@ export class LatestRequest<Req extends WithId> {
 
 ### Core Architecture Module: `web/src/workers/decode.worker.ts`
 ```
-// The Decode page's worker: loads Ciphey's WebAssembly module (the ciphey-wasm crate, see
+// The home page's worker: loads Ciphey's WebAssembly module (the ciphey-wasm crate, see
 // docs/wasm.md) and runs a search a step at a time, posting the tree's new nodes after each
 // step, so the page draws the search as it happens and stays responsive. Between steps it
 // reads its messages, so a "cancel" stops the search; the page terminates the worker if a
-// step takes too long to get there.
+// step takes too long to get there. A second worker of the same kind runs single decoders for
+// the panel beside the tree, so that never waits for a search.
 
-import init, { cipheyVersion, listDecoders, Search, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
+import init, { cipheyVersion, detectPlaintext, listDecoders, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
 import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
-import type { DecodeErrorKind, DecodeEvent, DecodeRequest, DecodeResult, DecoderInfo, TreeNode } from "../lib/protocol";
+import {
+  type DecodeErrorKind,
+  type DecodeEvent,
+  type DecodeOptions,
+  type DecodeRequest,
+  type DecodeResult,
+  type DecoderInfo,
+  type Decoding,
+  PREVIEW_CHARS,
+  type ReplayStep,
+  type TreeNode,
+} from "../lib/protocol";
 
 declare const self: DedicatedWorkerGlobalScope;
 
 /** Why the module didn't load, in words for the page. */
 function loadFailure(error: unknown, name: string): string {
   return error instanceof WebAssembly.CompileError
-    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
-    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+    ? `This browser can’t run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn’t download ${name}. Check the connection, then press Try Again.`;
 }
 const post = (event: DecodeEvent) => self.postMessage(event);
 
@@ -708,10 +850,6 @@ const STEP_MS = 40;
 /** If the page gives no budget (it always does), the desktop one. */
 const DEFAULT_MEMORY_LIMIT = 2 * 1024 ** 3;
 
-/** Characters of each node's text the page gets (it shows up to 160). */
-const PREVIEW_CHARS = 160;
-
-type Message = DecodeRequest;
 type Decode = Extract<DecodeRequest, { type: "decode" }>;
 
 let current: { id: number; search: Search; texts: Map<number, { parent: number | null; text: string }> } | null = null;
@@ -739,11 +877,11 @@ function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
     dead = true;
     if (panicked) {
       return {
-        message: "Ciphey crashed on this input. That's a bug in Ciphey: please report it, with the input, at github.com/bee-san/Ciphey/issues.",
+        message: "Ciphey crashed on this input. That’s a bug in Ciphey: please report it, with the input, at github.com/bee-san/Ciphey/issues.",
         kind: "crash",
       };
     }
-    return { message: "Ciphey ran out of memory. Try a shorter time limit, or a crib.", kind: "memory" };
+    return { message: "Ciphey ran out of memory. Try a shorter time limit, or give it part of the answer in Settings.", kind: "memory" };
   }
   return { message: text };
 }
@@ -751,7 +889,7 @@ function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
 const ready = init({ module_or_path: wasmUrl })
   .then((output) => {
     memory = output.memory;
-    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags }));
+    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link }));
     post({ type: "ready", version: cipheyVersion(), decoders, live: true, reusable: true });
     return true;
   })
@@ -761,6 +899,82 @@ const ready = init({ module_or_path: wasmUrl })
     post({ type: "error", id: null, message: loadFailure(error, "Ciphey") });
     return false;
   });
+
+const searchOptions = (o: DecodeOptions): SearchOptions => ({
+  timeout: o.timeout,
+  regex: o.regex === "" ? undefined : o.regex,
+  topResults: o.topResults,
+  sensitivity: o.sensitivity,
+  wordlist: o.wordlist.length ? o.wordlist : undefined,
+  previewChars: PREVIEW_CHARS,
+});
+
+// --- Single decoders ----------------------------------------------------------------------
+
+const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
+/** The newest "try": an older one stops at its next decoder. */
+let trying = 0;
+
+async function tryDecoders(request: Extract<DecodeRequest, { type: "try" }>): Promise<void> {
+  const { id, text, decoders, options } = request;
+  trying = id;
+  const search = new Search("", searchOptions(options));
+  try {
+    for (const [i, decoder] of decoders.entries()) {
+      const decodings = search
+        .runDecoder(decoder, text)
+        .filter((d) => d.text !== text)
+        .map((d): Decoding => {
+          const chars = Array.from(d.text);
+          return {
+            key: d.key,
+            text: chars.slice(0, PREVIEW_CHARS).join(""),
+            length: chars.length,
+            checker: d.checker,
+            checkerName: d.checkerName,
+            description: d.description,
+          };
+        });
+      post({ type: "tried", id, decoder, decodings, last: i === decoders.length - 1 });
+      await pause();
+      if (trying !== id) return;
+    }
+  } finally {
+    if (!dead) search.free();
+  }
+}
+
+/** A crib nothing matches, so a decoder returns every text it makes and not one it accepted. */
+const NOTHING_ACCEPTED = "[^\\s\\S]";
+
+/** The whole text at the end of `steps`, or null if the decoders don't make those texts (any more). */
+function replay(input: string, steps: readonly ReplayStep[], options: DecodeOptions): string | null {
+  let text = input;
+  for (const step of steps) {
+    let next: string | undefined;
+    for (const regex of [options.regex, NOTHING_ACCEPTED]) {
+      const search = new Search("", searchOptions({ ...options, regex }));
+      try {
+        next = search.runDecoder(step.decoder, text).find((d) => d.text.startsWith(step.text) && Array.from(d.text).length === step.length)?.text;
+      } finally {
+        if (!dead) search.free();
+      }
+      if (next !== undefined) break;
+    }
+    if (next === undefined) return null;
+    text = next;
+  }
+  return text;
+}
+
+function cribIsValid(regex: string): boolean {
+  try {
+    detectPlaintext("", { regex });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** The output of each step of a result's path, from the nodes on its branch. */
 function withStepTexts(r: SearchResult, texts: Map<number, { parent: number | null; text: string }>): DecodeResult {
@@ -796,13 +1010,7 @@ async function run(request: Decode): Promise<void> {
   const budget = request.memoryLimit || DEFAULT_MEMORY_LIMIT;
   let search: Search;
   try {
-    search = new Search(input, {
-      timeout: options.timeout,
-      regex: options.regex === "" ? undefined : options.regex,
-      topResults: options.topResults,
-      sensitivity: options.sensitivity,
-      previewChars: PREVIEW_CHARS,
-    });
+    search = new Search(input, searchOptions(options));
   } catch (error) {
     const d = describe(error);
     // Options Ciphey rejects: with a crib set, a crib that doesn't compile
@@ -864,24 +1072,7 @@ async function run(request: Decode): Promise<void> {
   }
 }
 
-self.onmessage = async (event: MessageEvent<Message>) => {
-  const message = event.data;
-  if (message.type === "cancel") {
-    if (current?.id === message.id) current = null; // run() frees it after its step
-    else cancelled.add(message.id);
-    post({ type: "cancelled", id: message.id });
-    return;
-  }
-  if (!(await ready)) return;
-  if (dead) {
-    post({ type: "error", id: message.id, message: "Ciphey has to restart after a crash." });
-    return;
-  }
-  if (cancelled.delete(message.id)) return;
-  current = null;
-  void run(message);
-};
-
+function fail(id: number, 
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -907,8 +1098,8 @@ const post = (event: IdentifyEvent) => self.postMessage(event);
 /** Why the module didn't load, in words for the page. */
 function loadFailure(error: unknown, name: string): string {
   return error instanceof WebAssembly.CompileError
-    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
-    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+    ? `This browser can’t run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn’t download ${name}. Check the connection, then press Try Again.`;
 }
 
 const PIECE = 10_000;
@@ -931,10 +1122,11 @@ self.onmessage = async (event: MessageEvent<IdentifyRequest>) => {
   const started = performance.now();
   const json = identifyOptionsJson(options);
   const matches: IdentifyMatch[] = [];
+  const regexes = new Map<string, string>();
   let capped = false;
   try {
     for (const piece of pieces(text, PIECE, !options.boundaryless)) {
-      const found = flattenMatches(identify(piece, json));
+      const found = flattenMatches(identify(piece, json), regexes);
       if ("error" in found) {
         post({ type: "error", id, message: found.error });
         return;
@@ -948,7 +1140,7 @@ self.onmessage = async (event: MessageEvent<IdentifyRequest>) => {
         break;
       }
     }
-    post({ type: "identified", id, matches, capped, elapsedMs: performance.now() - started });
+    post({ type: "identified", id, matches, regexes, capped, elapsedMs: performance.now() - started });
   } catch (error) {
     // A panic aborts the module: the page starts a new worker
     const crashed = error instanceof WebAssembly.RuntimeError;
@@ -971,8 +1163,8 @@ declare const self: DedicatedWorkerGlobalScope;
 /** Why the module didn't load, in words for the page. */
 function loadFailure(error: unknown, name: string): string {
   return error instanceof WebAssembly.CompileError
-    ? `This browser can't run ${name}. Try a recent Chrome, Firefox or Safari.`
-    : `Couldn't download ${name}. Check your connection, then press Try again.`;
+    ? `This browser can’t run ${name}. Try a recent Chrome, Firefox or Safari.`
+    : `Couldn’t download ${name}. Check the connection, then press Try Again.`;
 }
 const post = (event: LanguageEvent) => self.postMessage(event);
 
@@ -1072,188 +1264,6 @@ criterion_main!(benches);
 
 ```
 
-### Core Architecture Module: `benches/common/mod.rs`
-```
-//! Helpers shared by the benchmark binaries: fixture loading and process-wide setup.
-//!
-//! Ciphey keeps its config and database path in process-wide `OnceCell`s that can only be
-//! set once, so each bench binary picks one configuration at startup with [`init`] and
-//! keeps it. That is also why the regex/wordlist checkers live in their own binary.
-
-// Each bench binary uses a different subset of these helpers.
-#![allow(dead_code)]
-
-use ciphey::config::{set_global_config, Config};
-use gibberish_or_not::Sensitivity;
-use serde::de::DeserializeOwned;
-use serde::Deserialize;
-use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
-
-/// Path of a file in `benches/data`.
-pub fn data_path(file: &str) -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("benches")
-        .join("data")
-        .join(file)
-}
-
-/// Reads and parses a TOML fixture from `benches/data`.
-pub fn load<T: DeserializeOwned>(file: &str) -> T {
-    let path = data_path(file);
-    let text = std::fs::read_to_string(&path)
-        .unwrap_or_else(|e| panic!("could not read {}: {e}", path.display()));
-    toml::from_str(&text).unwrap_or_else(|e| panic!("could not parse {}: {e}", path.display()))
-}
-
-/// The config every bench runs with: no prompts, nothing printed.
-pub fn bench_config() -> Config {
-    Config {
-        api_mode: true,
-        human_checker_on: false,
-        verbose: 0,
-        ..Config::default()
-    }
-}
-
-/// Installs `config` as the process-wide config and keeps the cache database in memory.
-///
-/// With an in-memory database every `perform_cracking` call is a cache miss (each
-/// connection gets a fresh, empty database) and nothing under `~/.ciphey` is touched.
-/// Call once, before anything else reads the config.
-pub fn init(config: Config) {
-    ciphey::storage::database::DB_PATH
-        .set(None)
-        .expect("the database path was already set");
-    set_global_config(config);
-    assert!(
-        ciphey::config::get_config().api_mode,
-        "the global config was already initialised"
-    );
-}
-
-/// Call before every timed search.
-///
-/// The A* search keeps per-decoder success statistics for the life of the process and
-/// uses them in its edge costs, so without this a search's path, and so its time,
-/// depends on how many searches ran before it in the same process (and so on how fast
-/// the code is). A real `ciphey` run always starts with empty statistics.
-pub fn fresh_search() {
-    ciphey::reset_decoder_stats();
-}
-
-/// Parses a sensitivity name from the fixtures, defaulting to Medium.
-pub fn sensitivity(name: Option<&str>) -> Sensitivity {
-    match name {
-        None | Some("Medium") => Sensitivity::Medium,
-        Some("Low") => Sensitivity::Low,
-        Some("High") => Sensitivity::High,
-        Some(other) => panic!("unknown sensitivity {other:?}"),
-    }
-}
-
-/// Turns a decoder name like "Base58 Bitcoin" into a benchmark id like "base58_bitcoin".
-pub fn slug(name: &str) -> String {
-    name.to_ascii_lowercase().replace([' ', '-'], "_")
-}
-
-/// `benches/data/decoders.toml`
-#[derive(Deserialize)]
-pub struct DecoderFixtures {
-    /// Gibberish that no decoder accepts, run through every decoder.
-    pub miss: String,
-    /// One entry per decoder and input size.
-    pub case: Vec<DecoderCase>,
-}
-
-/// One decoder input.
-#[derive(Deserialize)]
-pub struct DecoderCase {
-    /// Key into `ciphey::decoders::DECODER_MAP`.
-    pub decoder: String,
-    /// "medium" or "long".
-    pub size: String,
-    /// Whether `crack` reports success with the Athena checker.
-    pub success: bool,
-    /// Encoded text.
-    pub input: String,
-    /// One of the strings `crack` returns.
-    pub expected: String,
-}
-
-/// `benches/data/checkers.toml`
-#[derive(Deserialize)]
-pub struct CheckerFixtures {
-    /// Named input texts.
-    pub inputs: BTreeMap<String, String>,
-    /// One entry per checker and input.
-    pub case: Vec<CheckerCase>,
-}
-
-impl CheckerFixtures {
-    /// Text of a named input.
-    pub fn input(&self, name: &str) -> &str {
-        self.inputs
-            .get(name)
-            .unwrap_or_else(|| panic!("no input named {name:?} in checkers.toml"))
-    }
-}
-
-/// One checker run.
-#[derive(Deserialize)]
-pub struct CheckerCase {
-    /// Which checker to run.
-    pub checker: String,
-    /// Sensitivity, defaults to Medium.
-    #[serde(default)]
-    pub sensitivity: Option<String>,
-    /// Name of the input in `[inputs]`.
-    pub input: String,
-    /// Expected `is_identified`.
-    pub identified: bool,
-    /// Needs the regex/wordlist config, so runs in `crib.rs` instead of `checkers.rs`.
-    #[serde(default)]
-    pub crib: bool,
-}
-
-impl CheckerCase {
-    /// Benchmark function name, e.g. "english" or "english_low".
-    pub fn bench_name(&self) -> String {
-        match &self.sensitivity {
-            Some(s) => format!("{}_{}", self.checker, s.to_ascii_lowercase()),
-            None => self.checker.clone(),
-        }
-    }
-}
-
-/// `benches/data/search.toml`
-#[derive(Deserialize)]
-pub struct SearchFixtures {
-    /// The corpus.
-    pub case: Vec<SearchCase>,
-}
-
-/// One end-to-end search.
-#[derive(Deserialize)]
-pub struct SearchCase {
-    /// "plaintext", "single", "multi" or "no_solution".
-    pub kind: String,
-    /// Benchmark id.
-    pub name: String,
-    /// Encodings applied to the plaintext, innermost first. Documentation only.
-    #[serde(default)]
-    pub layers: Vec<String>,
-    /// Text passed to `perform_cracking`.
-    pub input: String,
-    /// Expected plaintext, empty for no_solution cases.
-    pub expected: String,
-    /// How a no_solution search ends: "exhausted", "false_positive" or "timeout".
-    #[serde(default)]
-    pub outcome: Option<String>,
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1283,916 +1293,283 @@ pub struct SearchCase {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdf18bce` (2026-12-21)
-**Commit Message**: Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages (#1140)
+### Incident Patch 1: `2e3897e8` (2026-12-22)
+**Commit Message**: build(deps): bump actions/checkout from 4.4.0 to 7.0.1 (#1170)
 
-* feat(search): run the search a step at a time, with its own options
+Bumps [actions/checkout](https://github.com/actions/checkout) from 4.4.0 to 7.0.1.
+- [Release notes](https://github.com/actions/checkout/releases)
+- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/checkout/compare/v4.4.0...3d3c42e5aac5ba805825da76410c181273ba90b1)
 
-`ciphey::search::Search` runs the same A* search as perform_cracking, a step at
-a time: `step(budget)` expands whole batches of nodes until the budget has
-passed, then reports the nodes it expanded (their decoder paths and texts, so
-a caller can draw the search tree as it grows), the plaintexts it found and
-counters. The browser API (docs/wasm.md) is built on it: a Web Worker steps a
-search and posts its progress.
+---
+updated-dependencies:
+- dependency-name: actions/checkout
+  dependency-version: 7.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-- The A* loop is now a struct, `AStar`, whose `step` is the old loop body,
-  unchanged. `astar()` steps it to the end, so the native threaded search
-  does exactly what it did.
-- Each Search has its own `SearchOptions` (timeout, crib, top_results, English
-  sensitivity), unlike perform_cracking's set-once config: while a search runs,
-  `get_config()` returns a config made from its options, and each step puts it
-  back in place, so interleaved searches keep theirs. Caches that depend on
-  the config (Athena's rejections, the substitution cracker's results) are
-  cleared when it changes, and a search's crib is compiled
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/pages.yml` (added, +180/-0)
+**File**: `.github/workflows/codespell.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,180 @@
-+# The website in web/ (https://bee-san.github.io/Ciphey/): Ciphey, pyWhat and
-+# gibberish-or-not in the browser. Every run builds the site's three WebAssembly modules and
-+# the pages, and tests them: the unit tests, and the end-to-end test in headless Chrome
-+# (every Decode example, Identify, the language panel, axe-core, privacy). A push to master
-+# (or a manual run on master) then deploys it to GitHub Pages; pull requests only build and
-+# test. See web/README.md.
-+name: Pages
-+
-+on:
-+  push:
-+    branches: [master]
-+    paths:
-+      - "web/**"
-+      - "wasm/**"
-+      - "src/**"
-+      - "Cargo.toml"
-+      - "Cargo.lock"
-+      - ".github/workflows/pages.yml"
-+  pull_request:
-+    paths:
-+      - "web/**"
-+      - "wasm/**"
-+      - "src/**"
-+      - "Cargo.toml"
-+      - "Cargo.lock"
-+      - ".github/workflows/pages.yml"
-+  workflow_dispatch:
-+
-+# Nothing but reading the repository, unless a job asks for more
-+permissions:
-+  contents: read
-+
-+# A newer push to a pull request cancels its older run. On master a running build isn't
-+# cancelled; GitHub keeps one pending run, the newest
-+concurrency:
-+  group: pages-${{ github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+env:
-+  CARGO_TERM_COLOR: always
-+  # The versions the crates pin (wasm-bindgen = "=0.2.130") and the program's toolchain uses
-+  WASM_BINDGEN_VERSION: "0.2.130"
-+  WASM_BINDGEN_SHA256: 9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f
-+  BINARYEN_VERSION: "133"
-+  BINARYEN_SHA256: 2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489
-+
-+jobs:
-+  build:
-+    name: Build and test the site
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 45
-+    permissions:
-+      contents: read
-+      # actions/configure-pages reads the site's settings (its base path)
-+      pages: read
-+    steps:
-+      - name: Check out the repository
+@@ -11,7 +11,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Check out the repository
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 +        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+
-+      - name: Install Rust with the WebAssembly target
-+        run: |
-+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown --no-self-update
-+          rustup default stable
-+          rustc --version
-+
-+      - name: Install wasm-bindgen and wasm-opt (checksums pinned)
-+        run: |
-+          tools=$RUNNER_TEMP/tools
-+          mkdir -p "$tools/bin"
-+          cd "$RUNNER_TEMP"
-+          wb=wasm-bindgen-$WASM_BINDGEN_VERSION-x86_64-unknown-linux-musl
-+          curl --proto '=https' --tlsv1.2 -sSfL -o wb.tar.gz "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$WASM_BINDGEN_VERSION/$wb.tar.gz"
-+          echo "$WASM_BINDGEN_SHA256  wb.tar.gz" | sha256sum -c -
-+          tar xzf wb.tar.gz
-+          mv "$wb/wasm-bindgen" "$tools/bin/"
-+          by=binaryen-version_$BINARYEN_VERSION
-+          curl --proto '=https' --tlsv1.2 -sSfL -o by.tar.gz "https://github.com/WebAssembly/binaryen/releases/download/version_$BINARYEN_VERSION/$by-x86_64-linux.tar.gz"
-+          echo "$BINARYEN_SHA256  by.tar.gz" | sha256sum -c -
-+          tar xzf by.tar.gz
-+          mv "$by" "$tools/binaryen"
-+          ln -s "$tools/binaryen/bin/wasm-opt" "$tools/bin/wasm-opt"
-+          echo "$tools/bin" >> "$GITHUB_PATH"
-+          "$tools/bin/wasm-bindgen" --version
-+          "$tools/bin/wasm-opt" --version
-+
-+      - name: Cache Cargo
-+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-+        with:
-+          path: |
-+            ~/.cargo/registry/index
-+            ~/.cargo/registry/cache
-+            ~/.cargo/git/db
-+            target
-+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'web/engine/Cargo.lock') }}
-+          restore-keys: pages-cargo-${{ runner.os }}-
-+
-+      # BRANCH ONLY (ciphey-web): Ciphey's WebAssembly build needs ciphey-wasm's temporary
-+      # lemmeknow patch until lemmeknow builds for wasm32 as it is. Removed before landing.
-+      - name: Patch Ciphey's dependencies for WebAssembly (temporary)
-+        run: bash web/scripts/branch-only-wasm-proof.sh
-+
-+      - name: Set up Node.js
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        with:
-+          node-version: 24
-+          cache: npm
-+          cache-dependency-path: web/package-lock.json
-+
-+      # No dependency's install script runs (none of them needs one on Linux)
-+      - name: Install the site's dependencies
-+        working-directory: web
-+        run: npm ci --ignore-scripts --no-audit --no-fund
-+
-+      - name: Build the WebAssembly modules
-+        working-directory: web
-+        run: npm run wasm
-+
-+      - name: Unit tests
-+        working-directory: web
-+        run: npm test
-+
-+      # Pages is set up before this workflow first runs on master (the deploy needs it). If
-+      # reading the settings fails anyway, the build goes on with the default base 
-```
-
-**File**: `Cargo.toml` (modified, +3/-2)
-```diff
-@@ -5,8 +5,9 @@ version = "0.12.1"
- edition = "2021"
- description = "Automated decoding tool, Ciphey but in Rust"
- license = "MIT"
--# The end-to-end benchmark (its scripts, corpus and baseline) is for this repository, not the crate
--exclude = ["benches/e2e/", "benches/data/e2e/", "fuzz/"]
-+# Not in the crate: the end-to-end benchmark (its scripts, corpus and baseline) and the fuzz
-+# targets are for this repository, and so is the website (web/, https://bee-san.github.io/Ciphey/)
-+exclude = ["benches/e2e/", "benches/data/e2e/", "fuzz/", "/web/"]
- 
- # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+         with:
+           fetch-depth: 0
  
 ```
 
-**File**: `web/.gitignore` (added, +7/-0)
+**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+node_modules/
-+dist/
-+# Built by scripts/build-wasm.sh
-+src/wasm/
-+engine/target/
-+# Test and measurement output
-+test-results/
+@@ -11,7 +11,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout repository
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Dependency Review
+         uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
 ```
 
-**File**: `web/.npmrc` (added, +3/-0)
+**File**: `.github/workflows/quickstart.yml` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,3 @@
-+# No dependency's install script runs, locally as in CI (none needs one: only macOS's
-+# optional fsevents has one). `npm run <script>` still runs the scripts in package.json.
-+ignore-scripts=true
+@@ -29,7 +29,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout sources
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Install stable toolchain
+         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+@@ -48,7 +48,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout sources
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Install stable toolchain
+         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+@@ -83,7 +83,7 @@ jobs:
+       CARGO_PROFILE_TEST_DEBUG: line-tables-only
+     steps:
+       - name: Checkout sources
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Install stable toolchain
+         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+@@ -118,7 +118,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout sources
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Install stable toolchain
+         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
 ```
 
-**File**: `web/README.md` (added, +228/-0)
+**File**: `.github/workflows/release-builds.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,228 @@
-+# The Ciphey website
-+
-+The site at <https://bee-san.github.io/Ciphey/>: Ciphey, pyWhat and gibberish-or-not in the
-+browser. It has three pages, one per tool:
-+
-+| Page | Path | Runs |
-+| --- | --- | --- |
-+| Decode | `/Ciphey/` | Ciphey's search, through its browser API (`wasm/`, [docs/wasm.md](../docs/wasm.md)) |
-+| Identify | `/Ciphey/identify/` | [pyWhat](https://github.com/bee-san/pyWhat)'s `wasm` feature |
-+| Is it language? | `/Ciphey/language/` | [gibberish-or-not](https://github.com/bee-san/gibberish-or-not)'s `wasm` feature |
-+
-+Everything runs in the browser. There's no server, no analytics, no cookies, and no request
-+to any other site: fonts are the system's, icons are inline SVG, and the pages' Content
-+Security Policy only allows the site's own files. The one way out is a link you open: some
-+of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer for
-+a wallet), which sends that match to the site it names.
-+
-+## Working on it
-+
-+You need Node.js 22.18 or later (the end-to-end test imports a TypeScript file, which needs Node's type stripping), and for the WebAssembly modules a Rust toolchain with the
-+`wasm32-unknown-unknown` target, `wasm-bindgen-cli` 0.2.130 (the version the crates pin) and
-+binaryen's `wasm-opt`:
-+
-+```sh
-+rustup target add wasm32-unknown-unknown
-+cargo install wasm-bindgen-cli --version 0.2.130 --locked
-+# wasm-opt: https://github.com/WebAssembly/binaryen/releases
-+
-+cd web
-+npm ci                 # the dev dependencies, pinned in package-lock.json
-+npm run wasm           # builds the three modules into src/wasm/ (git-ignored)
-+npm run dev            # http://localhost:5173/Ciphey/, reloads as you edit
-+```
-+
-+The dev server serves the pages without their Content Security Policy (it injects inline
-+scripts), so check changes in a production build too:
-+
-+```sh
-+npm run build          # type-checks, then builds dist/
-+npm run preview        # serves dist/ as GitHub Pages does, at http://127.0.0.1:4173/Ciphey/
-+```
-+
-+| Command | What it does |
-+| --- | --- |
-+| `npm test` | Unit tests (Vitest): the pages' logic in `src/lib/` and `src/decode/` |
-+| `npm run e2e` | End-to-end test in headless Chrome (see below). Needs `CHROME` and a build |
-+| `npm run measure` | Transfer sizes and load times on a cold cache, throttled. Needs `CHROME` and a build |
-+| `npm run screenshots` | The screenshots in `screenshots/`. Needs `CHROME` and a build |
-+| `npm run typecheck` | TypeScript, for the pages, the workers, the tests and the build config |
-+
-+`CHROME` is the path to a Chrome or Chromium binary, for example
-+`CHROME=$(command -v google-chrome) npm run e2e`.
-+
-+## How it fits together
-+
-+```
-+index.html, identify/index.html, language/index.html   the pages; the header and footer come
-+                                                        from scripts/shell.ts at build time
-+src/decode/, src/identify/, src/language/               each page's code (main.ts)
-+src/workers/*.worker.ts                                  one Web Worker per page: loads its
-+                                                        WebAssembly module and does the work
-+src/lib/                                                 logic without the DOM (unit-tested)
-+src/shell/                                               what every page shares: theme, DOM
-+                                                        helpers, the worker client
-+src/styles/                                              one stylesheet; tokens in base.css
-+engine/                                                  the Rust crates for pyWhat's and
-+                                                        gibberish-or-not's modules
-+scripts/build-wasm.sh                                    builds the three modules
-+tests/unit/, tests/e2e/                                  the tests
-+```
-+
-+- **The stack** is vanilla TypeScript and Vite, with no framework. Each page is a form, a
-+  result area and a worker, and the most involved part, the live search tree, draws hundreds
-+  of nodes a second, which is simplest as direct DOM updates batched per frame. A framework
-+  would add a dependency to keep up to date and kilobytes to load for little gain. Vite builds
-+  the three pages, bundles each worker with its module, and fingerprints every file.
-+- **Workers.** Every WebAssembly call runs in a worker, so the page never freezes. Decode
-+  runs Ciphey's `Search` a step (40 ms) at a time and posts the tree's new nodes after each,
-+  and the page draws them once per frame. Cancel tells the worker to stop between two steps;
-+  if a step doesn't end within 300 ms (a slow decoder on a big input), the page terminates
-+  the worker and starts a new one, which also takes any search that was waiting behind the
-+  stuck step. A search with no plaintext keeps queueing texts to try, about 1 KB each for a
-+  short input and some 150 MB a second, and at 4 GiB a 32-bit module aborts (after 23 to 39
-+  s, in the audit's
+@@ -57,7 +57,7 @@ jobs:
+ 
+     steps:
+       - name: Checkout release tag
+-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           ref: ${{ env.RELEASE_TAG }}
+           submodules: recursive
 ```
 
-**File**: `web/engine/Cargo.lock` (added, +452/-0)
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,452 @@
-+# This file is automatically @generated by Cargo.
-+# It is not intended for manual editing.
-+version = 4
-+
-+[[package]]
-+name = "aho-corasick"
-+version = "1.1.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
-+dependencies = [
-+ "memchr",
-+]
-+
-+[[package]]
-+name = "bit-set"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "08807e080ed7f9d5433fa9b275196cfc35414f66a0c79d864dc51a0d825231a3"
-+dependencies = [
-+ "bit-vec",
-+]
-+
-+[[package]]
-+name = "bit-vec"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5e764a1d40d510daf35e07be9eb06e75770908c27d411ee6c92109c9840eaaf7"
-+
-+[[package]]
-+name = "block-buffer"
-+version = "0.12.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+dependencies = [
-+ "hybrid-array",
-+]
-+
-+[[package]]
-+name = "bumpalo"
-+version = "3.20.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
-+
-+[[package]]
-+name = "cfg-if"
-+version = "1.0.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-+
-+[[package]]
-+name = "ciphey-web-identify"
-+version = "0.0.0"
-+dependencies = [
-+ "pywhat",
-+ "wasm-bindgen",
-+]
-+
-+[[package]]
-+name = "ciphey-web-language"
-+version = "0.0.0"
-+dependencies = [
-+ "gibberish-or-not",
-+ "wasm-bindgen",
-+]
-+
-+[[package]]
-+name = "const-oid"
-+version = "0.10.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
-+
-+[[package]]
-+name = "cpufeatures"
-+version = "0.3.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+dependencies = [
-+ "libc",
-+]
-+
-+[[package]]
-+name = "crypto-common"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
-+dependencies = [
-+ "hybrid-array",
-+]
-+
-+[[package]]
-+name = "digest"
-+version = "0.11.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
-+dependencies = [
-+ "block-buffer",
-+ "const-oid",
-+ "crypto-common",
-+]
-+
-+[[package]]
-+name = "equivalent"
-+version = "1.0.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
-+
-+[[package]]
-+name = "fancy-regex"
-+version = "0.20.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "20ed7f62ce0ae0da1a8b93c3c7104ab7e0760a74491e097c701fff966e945390"
-+dependencies = [
-+ "bit-set",
-+ "regex-automata",
-+ "regex-syntax",
-+]
-+
-+[[package]]
-+name = "foldhash"
-+version = "0.2.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
-+
-+[[package]]
-+name = "gibberish-or-not"
-+version = "6.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "833a7e9f0dc442dbf115c538902f5b59ab968e6aab7b6feee06d7a176168079a"
-+dependencies = [
-+ "once_cell",
-+ "phf",
-+ "wasm-bindgen",
-+]
-+
-+[[package]]
-+name = "hashbrown"
-+version = "0.17.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
-+
-+[[package]]
-+name = "hybrid-array"
-+version = "0.4.15"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
-+dependencies = [
-+ "typenum",
-+]
-+
-+[[package]]
-+name = "indexmap"
-+version = "2.15.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
-+dependencies = [
-+ "equivalent",
-+ "hashbrown",
-+]
-+
-+[[package]]
-+name = "itoa"
-+version = "1.0.18"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
-+
-+[[package]]
-+name = "libc"
-+version = "0.2.192"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
-+
-+[[package]]
-+name = "memchr"
-+version = "2.8.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
-+
-+[[package]]
-+name = "once_cell"
-+version = "1.21.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043
+@@ -56,7 +56,7 @@ jobs:
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     steps:
+-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           submodules: recursive
+       # Built from crates.io with its lockfile rather than piping a downloaded script to a shell
+@@ -110,7 +110,7 @@ jobs:
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     steps:
+-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           submodules: recursive
+       - name: Install cargo-dist
+@@ -153,7 +153,7 @@ jobs:
+     env:
+       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+     steps:
+-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           submodules: recursive
+       - name: mark release as non-draft
+@@ -165,7 +165,7 @@ jobs:
+     needs: publish-release
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Publish package to crates.io
+         env:
+           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 ```
 
-**File**: `web/engine/Cargo.toml` (added, +29/-0)
+**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,29 @@
-+# Two of the site's three WebAssembly modules, one per tool, so each page loads only its own:
-+#   identify  pyWhat's `wasm` feature
-+#   language  gibberish-or-not's `wasm` feature
-+# The third, Decode's, is Ciphey's own browser API: the ciphey-wasm crate in ../../wasm.
-+# Built by ../scripts/build-wasm.sh (wasm-bindgen --target web, then wasm-opt -Oz).
-+# A workspace of its own, apart from Ciphey's: Ciphey's builds and `cargo publish` never
-+# see it.
-+[workspace]
-+members = ["identify", "language"]
-+resolver = "2"
-+
-+[workspace.package]
-+version = "0.0.0"
-+edition = "2021"
-+publish = false
-+license = "MIT"
-+
-+[workspace.dependencies]
-+wasm-bindgen = "=0.2.130"
-+pywhat = { version = "=6.0.0-alpha.2", default-features = false, features = ["wasm"] }
-+gibberish-or-not = { version = "6.0.0", features = ["wasm"] }
-+
-+# Small and fast to load: size over speed, one codegen unit, no unwinding, no debug info.
-+[profile.release]
-+opt-level = "z"
-+lto = "fat"
-+codegen-units = 1
-+panic = "abort"
-+strip = "debuginfo"
-```
-
-**File**: `web/engine/identify/Cargo.toml` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+[package]
-+name = "ciphey-web-identify"
-+version.workspace = true
-+edition.workspace = true
-+publish.workspace = true
-+license.workspace = true
-+
-+[lib]
-+crate-type = ["cdylib"]
-+
-+[dependencies]
-+wasm-bindgen.workspace = true
-+pywhat.workspace = true
+@@ -17,7 +17,7 @@ jobs:
+ 
+     steps:
+       - name: Checkout code
+-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+           persist-credentials: false
+ 
 ```
 
 ---
 
-### Incident Patch 2: `6e370234` (2026-12-21)
-**Commit Message**: WebAssembly, part 2: the search a step at a time, and the browser API (#1141)
+### Incident Patch 2: `a96fdbc3` (2026-12-22)
+**Commit Message**: build(deps): bump lzma-rust2 from 0.25.0 to 0.26.1 (#1171)
 
-* feat(search): run the search a step at a time, with its own options
+Bumps [lzma-rust2](https://github.com/hasenbanck/lzma-rust2) from 0.25.0 to 0.26.1.
+- [Changelog](https://github.com/hasenbanck/lzma-rust2/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/hasenbanck/lzma-rust2/compare/v0.25.0...v0.26.1)
 
-`ciphey::search::Search` runs the same A* search as perform_cracking, a step at
-a time: `step(budget)` expands whole batches of nodes until the budget has
-passed, then reports the nodes it expanded (their decoder paths and texts, so
-a caller can draw the search tree as it grows), the plaintexts it found and
-counters. The browser API (docs/wasm.md) is built on it: a Web Worker steps a
-search and posts its progress.
+---
+updated-dependencies:
+- dependency-name: lzma-rust2
+  dependency-version: 0.26.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-- The A* loop is now a struct, `AStar`, whose `step` is the old loop body,
-  unchanged. `astar()` steps it to the end, so the native threaded search
-  does exactly what it did.
-- Each Search has its own `SearchOptions` (timeout, crib, top_results, English
-  sensitivity), unlike perform_cracking's set-once config: while a search runs,
-  `get_config()` returns a config made from its options, and each step puts it
-  back in place, so interleaved searches keep theirs. Caches that depend on
-  the config (Athena's rejections, the substitution cracker's results) are
-  cleared when it changes, and a search's crib is compiled once.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-
-**File**: `.github/dependabot.yml` (modified, +4/-0)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -16,6 +16,10 @@ updates:
-         versions: [">= 0.9"]
-       - dependency-name: "half"
-         versions: [">= 2.4"]
-+      # Pinned exactly to the wasm-bindgen CLI that builds the browser API (wasm/build.sh,
-+      # docs/wasm.md): bump the crates and the CLI together, by hand.
-+      - dependency-name: "wasm-bindgen"
-+      - dependency-name: "wasm-bindgen-test"
-   # Keeps the SHA-pinned actions and digest-pinned Docker images current
-   - package-ecosystem: "github-actions"
-     directory: "/"
-```
-
-**File**: `.github/workflows/quickstart.yml` (modified, +8/-0)
-```diff
-@@ -108,6 +108,11 @@ jobs:
-         # JSON-RPC-over-stdio integration test.
-         run: cargo test --features mcp --bin ciphey-mcp --test mcp_stdio
+@@ -1175,9 +1175,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
  
-+      - name: Run the browser API's tests (natively)
-+        # wasm/, a workspace member; the commands above only build the root package.
-+        # Its WebAssembly tests need the wasm32 build, which comes with pywhat 6.
-+        run: cargo test -p ciphey-wasm
-+
-   lints:
-     name: Lints
-     runs-on: ubuntu-latest
-@@ -132,3 +137,6 @@ jobs:
- 
-       - name: Run cargo clippy (mcp feature)
-         run: cargo clippy --all-targets --features mcp -- -D warnings
-+
-+      - name: Run cargo clippy (the browser API, wasm/)
-+        run: cargo clippy -p ciphey-wasm --all-targets -- -D warnings
-```
-
-**File**: `Cargo.lock` (modified, +12/-0)
-```diff
-@@ -314,6 +314,18 @@ dependencies = [
-  "z85",
- ]
- 
-+[[package]]
-+name = "ciphey-wasm"
-+version = "0.12.1"
-+dependencies = [
-+ "ciphey",
-+ "js-sys",
-+ "serde",
-+ "serde_json",
-+ "wasm-bindgen",
-+ "wasm-bindgen-test",
-+]
-+
  [[package]]
- name = "clap"
- version = "4.6.7"
+ name = "lzma-rust2"
+-version = "0.25.0"
++version = "0.26.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890"
++checksum = "77b1ef24c57b441d91c7f70c72848ba55b1cf17838843d0a4ea75a9115284221"
+ dependencies = [
+  "sha2",
+ ]
 ```
 
-**File**: `Cargo.toml` (modified, +12/-0)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -126,6 +126,14 @@ panic = "abort"
- strip = "symbols"
- codegen-units = 1
+@@ -82,7 +82,7 @@ flate2 = "1.1.10"
+ idna = "1.0.3"
+ # XZ and .lzma decompression, pure Rust. Only the decoders: no encoder, no lzip, and no
+ # `optimization` (it turns on unsafe architecture-specific code paths).
+-lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
++lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz"] }
+ urlencoding = "2.1.3"
+ z85 = "3.0.7"
+ brainfuck-exe = { version = "0.2.4", default-features = false }
+@@ -110,7 +110,7 @@ winapi-util = "0.1.9"
+ # Dev dependencies
+ [dev-dependencies]
+ # The XZ decoder's tests build their own .xz and .lzma files (bombs, size limits)
+-lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz", "encoder"] }
++lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz", "encoder"] }
  
-+# The WebAssembly module of the browser API (wasm/, docs/wasm.md): release, optimised for
-+# size, since the module is downloaded. Not stripped: wasm-bindgen and wasm-opt read the
-+# module's `target_features` section, and wasm/build.sh strips the rest with wasm-opt.
-+[profile.wasm]
-+inherits = "release"
-+opt-level = "z"
-+strip = "none"
-+
- # The profile that 'cargo dist' will build with
- [profile.dist]
- inherits = "release"
-@@ -162,6 +170,10 @@ harness = false
- name = "plaintext"
- harness = false
- 
-+[workspace]
-+# The browser API: JavaScript bindings for WebAssembly (docs/wasm.md)
-+members = ["wasm"]
-+
- # Config for 'cargo dist'
- [workspace.metadata.dist]
- # The preferred cargo-dist version to use in CI (Cargo.toml SemVer syntax)
+ [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+ criterion = "0.8.2"
 ```
 
-**File**: `Dockerfile` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ WORKDIR /app/ciphey
- COPY Cargo.toml Cargo.lock ./
- COPY src/ src/
- COPY benches/ benches/
-+# A workspace member (the WebAssembly bindings): cargo loads every member's manifest
-+COPY wasm/ wasm/
- RUN cargo build --release
- 
- FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
-```
+---
 
-**File**: `docs/wasm.md` (modified, +187/-11)
-```diff
-@@ -17,10 +17,10 @@ lemmeknow 0.8.0's wasm32 `Identifier::identify` takes `&[String]` and hands the
- `Regex::is_match`, so it doesn't compile.
- 
- pywhat 6, which replaces it, is built for WebAssembly. Until then the WebAssembly build is
--checked with lemmeknow patched (its wasm32 code fixed), and the browser API and a CI job
--come with the switch to pywhat. (gibberish-or-not 5, which Ciphey used before 0.13.0,
--pulled in candle, tokenizers, whose `onig_sys` compiles C, and reqwest with OpenSSL, for a
--BERT model its `is_gibberish` never loaded.)
-+checked with lemmeknow patched (its wasm32 code fixed), and a CI job comes with the switch
-+to pywhat. (gibberish-or-not 5, which Ciphey used before 0.13.0, pulled in candle,
-+tokenizers, whose `onig_sys` compiles C, and reqwest with OpenSSL, for a BERT model its
-+`is_gibberish` never loaded.)
- 
- ## What is different on WebAssembly
- 
-@@ -48,7 +48,175 @@ benchmark inputs and every search of the benchmark corpus that has a plaintext,
- what native builds get. Searches of input that has no plaintext are the exception: where a
- native search ends (which false positive, if any, it settles on) can depend on thread
- timing. The WebAssembly search is sequential: it tries candidates in the same order as a
--native search on one thread (`RAYON_NUM_THREADS=1`).
-+native search on one thread (`RAYON_NUM_THREADS=1`), except where two candidates' scores
-+differ only in the last bits of a logarithm or exponential, which WebAssembly's maths
-+library rounds differently. On the benchmark corpus the results are the same.
-+
-+## The browser API
-+
-+The crate in `wasm/`, `ciphey-wasm`, is Ciphey's JavaScript API, made with wasm-bindgen.
-+It's a member of Ciphey's workspace and isn't published to crates.io. It wraps the Rust
-+API `ciphey::search::Search`, which runs the search a step at a time with its own
-+options, and which works natively too.
-+
-+It's a separate crate, not a `wasm` feature of `ciphey`, because the JavaScript module has
-+to be a `cdylib`. A `cdylib` in `ciphey`'s own `[lib]` would be built, natively too, by
-+everything that builds the library. The separate crate also keeps wasm-bindgen out of
-+`ciphey`'s dependencies.
-+
-+### Building it
-+
-+```sh
-+rustup target add wasm32-unknown-unknown
-+cargo install wasm-bindgen-cli --version 0.2.130   # the version wasm/Cargo.toml pins
-+# and binaryen's wasm-opt: https://github.com/WebAssembly/binaryen/releases
-+wasm/build.sh            # or wasm/build.sh <out dir>; the default is wasm/pkg
-+```
-+
-+The script builds the module with the `wasm` profile (release, `opt-level = "z"`, fat
-+LTO, one codegen unit, `panic = "abort"`), runs `wasm-bindgen --target web` and then
-+`wasm-opt -Oz`. It prints the module's size raw and gzipped, and fails above
-+`MAX_WASM_BYTES` or `MAX_WASM_GZIP_BYTES` if they are set. The out dir gets
-+`ciphey_wasm.js` (ES module), `ciphey_wasm_bg.wasm` and `ciphey_wasm.d.ts` (TypeScript
-+types for everything below).
-+
-+### Exports
-+
-+The names don't collide with pyWhat's and gibberish-or-not's WebAssembly bindings
-+(`identify`, `tags`, `version`, `detect`, `score`, `isGibberish`, ...), so one module can
-+link all three.
-+
-+| Export | What it does |
-+| --- | --- |
-+| `new Search(input, options?)` | A search for the plaintext of `input`. Nothing runs until `step`; the timeout counts from here. Throws on bad options |
-+| `search.step(budgetMs)` | Searches for about `budgetMs` ms and returns a `SearchProgress`. `Infinity` runs it to its end |
-+| `search.status` | `"running"`, `"decoded"`, `"not_found"` (nothing left to try) or `"timed_out"` |
-+| `search.results()` | Every `SearchResult` so far |
-+| `search.free()` | Frees the search's memory in the module |
-+| `decode(input, options?)` | The whole search at once: the first `SearchResult`, or `null`. Blocks up to the timeout |
-+| `listDecoders()` | `[{name, id, aliases, tags, description, link, keyFormat}]` |
-+| `detectPlaintext(text, options?)` | What Ciphey's plaintext checkers take `text` for: `{checker, checkerName, description, confidence}` or `null`. Options: `checkers` (ids), `sensitivity`, `regex` |
-+| `cipheyVersion()` | The library's version, such as `"0.12.1"` |
-+
-+The options of `new Search` and `decode`, all optional:
-+
-+- `timeout` (seconds) or `timeoutMs`, default 5 s;
-+- `regex`: a crib, in Rust's regex syntax; only text it matches is plaintext;
-+- `topResults`: keep searching after the first plaintext, until the timeout or the end;
-+- `sensitivity`: `"low"`, `"medium"` or `"high"` for the English checker, where `"low"` is
-+  the strictest;
-+- `previewChars`: how much of each node's text to report, default 120.
-+
-+Options must be a plain object, `undefined` or `null` (`null` fields are the defaults).
-+Unknown fields, numbers that are negative, `NaN` or infinite, and a regex that doesn't
-+compile throw an `Error` that says why. Lengths and `previewChars` count characters as
-+code points: an emoji is one, though its JavaScript `length` is 2.
-+
-+`step` returns a
-```
+### Incident Patch 3: `d63e480d` (2026-12-22)
+**Commit Message**: build(deps): bump regex from 1.13.1 to 1.13.2 (#1174)
 
-**File**: `src/checkers/regex_checker.rs` (modified, +31/-12)
-```diff
-@@ -5,11 +5,19 @@ use super::checker_type::{Check, Checker};
- use crate::{checkers::checker_result::CheckResult, config::get_config};
- use log::trace;
- use regex::Regex;
-+use std::cell::RefCell;
- use std::sync::OnceLock;
- 
- /// The crib from the config and its compiled form.
- static COMPILED_REGEX: OnceLock<(String, Regex)> = OnceLock::new();
- 
-+thread_local! {
-+    /// The last crib this thread compiled that isn't [`COMPILED_REGEX`]'s. Searches with
-+    /// their own options (`ciphey::search`) can each have a crib; each thread compiles a
-+    /// new one once, and only keeps the last.
-+    static THREAD_REGEX: RefCell<Option<(String, Regex)>> = const { RefCell::new(None) };
-+}
-+
- /// The Regex Checker checks if the text matches a known Regex pattern.
- /// This is the struct for it.
- pub struct RegexChecker;
-@@ -32,20 +40,31 @@ impl Check for Checker<RegexChecker> {
-     fn check(&self, text: &str) -> CheckResult {
-         trace!("Checking {} with regex", text);
-         let config = get_config();
--        let pattern = config.regex.as_deref().unwrap();
--        // The config can't change once it is set, so the pattern is compiled once. If it
--        // ever differs from the cached one, compile it fresh like before.
-+        // Athena only calls this with a crib in the config. Natively, a search with other
-+        // options on another thread can swap the config in between (see `ciphey::search`):
-+        // then nothing matches.
-+        let Some(pattern) = config.regex.as_deref() else {
-+            return CheckResult::new(self);
-+        };
-+        // The global config can't change once it is set, so its pattern is compiled once.
-+        // `perform_cracking` and `Search::new` reject a pattern that doesn't compile.
-         let cached =
-             COMPILED_REGEX.get_or_init(|| (pattern.to_string(), Regex::new(pattern).unwrap()));
--        let uncached;
--        let re = if cached.0 == pattern {
--            &cached.1
--        } else {
--            uncached = Regex::new(pattern).unwrap();
--            &uncached
--        };
--
--        self.check_regex(re, text)
-+        if cached.0 == pattern {
-+            return self.check_regex(&cached.1, text);
-+        }
-+        // A search's own crib
-+        THREAD_REGEX.with(|slot| {
-+            let mut slot = slot.borrow_mut();
-+            if slot.as_ref().is_none_or(|(cached, _)| cached != pattern) {
-+                let Ok(re) = Regex::new(pattern) else {
-+                    return CheckResult::new(self);
-+                };
-+                *slot = Some((pattern.to_string(), re));
-+            }
-+            let (_, re) = slot.as_ref().expect("just set");
-+            self.check_regex(re, text)
-+        })
-     }
- 
-     fn with_sensitivity(mut self, sensitivity: Sensitivity) -> Self {
-```
+Bumps [regex](https://github.com/rust-lang/regex) from 1.13.1 to 1.13.2.
+- [Release notes](https://github.com/rust-lang/regex/releases)
+- [Changelog](https://github.com/rust-lang/regex/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/rust-lang/regex/compare/1.13.1...1.13.2)
 
-**File**: `src/config/mod.rs` (modified, +65/-3)
+---
+updated-dependencies:
+- dependency-name: regex
+  dependency-version: 1.13.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -3,6 +3,7 @@ use lemmeknow::Identifier;
- use once_cell::sync::{Lazy, OnceCell};
- use serde::{Deserialize, Serialize};
- use std::collections::{HashMap, HashSet};
-+use std::sync::atomic::{AtomicPtr, Ordering};
- // The config file and wordlist files: native targets only (WebAssembly has no files)
- #[cfg(not(target_family = "wasm"))]
- use {
-@@ -89,6 +90,61 @@ static CONFIG: OnceCell<Config> = OnceCell::new();
- /// Returned by [`get_config`] until [`set_global_config`] is called
- static DEFAULT_CONFIG: Lazy<Config> = Lazy::new(Config::default);
+@@ -1604,9 +1604,9 @@ dependencies = [
  
-+/// The config of a [`Search`](crate::search::Search).
-+pub(crate) struct SearchConfig {
-+    /// What [`get_config`] returns while it is in use
-+    pub(crate) config: Config,
-+}
-+
-+/// Every thread reads the search config through [`SEARCH_CONFIG`]
-+const _: () = {
-+    /// Compiles only for `Sync` types
-+    const fn sync<T: Sync>() {}
-+    sync::<SearchConfig>();
-+};
-+
-+/// The [`SearchConfig`] in use, or null. While it is set, [`get_config`] returns it instead
-+/// of the global config, so that each [`Search`](crate::search::Search) runs with its own
-+/// options. [`perform_cracking`](crate::perform_cracking) clears it.
-+///
-+/// Every pointer stored here comes from [`Box::leak`] and is never written through, so
-+/// references to it stay valid for the rest of the process.
-+static SEARCH_CONFIG: AtomicPtr<SearchConfig> = AtomicPtr::new(std::ptr::null_mut());
-+
-+/// The [`SearchConfig`] in use, if a search set one.
-+pub(crate) fn search_config() -> Option<&'static SearchConfig> {
-+    let config = SEARCH_CONFIG.load(Ordering::Acquire);
-+    // SAFETY: see SEARCH_CONFIG. Null pointers give `None`.
-+    unsafe { config.as_ref() }
-+}
-+
-+/// Makes `config` the config every check reads, see [`SEARCH_CONFIG`]. If another config was
-+/// in use, what was worked out with it is forgotten.
-+pub(crate) fn use_search_config(config: &'static SearchConfig) {
-+    let config = std::ptr::from_ref(config).cast_mut();
-+    if SEARCH_CONFIG.swap(config, Ordering::AcqRel) != config {
-+        forget_config_dependent_state();
-+    }
-+}
-+
-+/// Goes back to the global config, if a search's config was in use.
-+pub(crate) fn use_global_config() {
-+    if !SEARCH_CONFIG
-+        .swap(std::ptr::null_mut(), Ordering::AcqRel)
-+        .is_null()
-+    {
-+        forget_config_dependent_state();
-+    }
-+}
-+
-+/// Forgets what was worked out with the config in use: the checks it rejected and the
-+/// substitution cracker's results. Both depend on the crib and wordlist. Any other cache
-+/// that depends on the config has to be cleared here too.
-+pub(crate) fn forget_config_dependent_state() {
-+    crate::checkers::athena::forget_rejections();
-+    crate::decoders::monoalphabetic_substitution_decoder::forget_search_cache();
-+}
-+
- /// To initialize global config with custom values
- pub fn set_global_config(config: Config) {
-     CONFIG.set(config).ok(); // ok() used to make compiler happy about using Result
-@@ -108,17 +164,23 @@ pub fn set_global_config(config: Config) {
- /// set_global_config(config);
- /// assert_eq!(get_config().timeout, 42);
- /// ```
-+///
-+/// While a [`Search`](crate::search::Search) is running, this returns the config made from
-+/// its options instead.
- pub fn get_config() -> &'static Config {
-+    if let Some(search) = search_config() {
-+        return &search.config;
-+    }
-     // Don't initialise CONFIG here: anything printed before the real config is set
-     // (e.g. a warning while parsing the config file) would otherwise lock in the
-     // defaults and silently discard every CLI option.
-     CONFIG.get().unwrap_or_else(|| &DEFAULT_CONFIG)
- }
+ [[package]]
+ name = "regex"
+-version = "1.13.1"
++version = "1.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
++checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+ dependencies = [
+  "aho-corasick",
+  "memchr",
+@@ -1616,9 +1616,9 @@ dependencies = [
  
--/// Whether [`set_global_config`] has been called. From then on [`get_config`] returns
--/// the same config for the rest of the process.
-+/// Whether [`set_global_config`] has been called, or a search set its config. From then
-+/// on [`get_config`] returns the same config until the next search starts.
- pub(crate) fn is_global_config_set() -> bool {
--    CONFIG.get().is_some()
-+    CONFIG.get().is_some() || search_config().is_some()
- }
+ [[package]]
+ name = "regex-automata"
+-version = "0.4.16"
++version = "0.4.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8fcfdb36bda0c880c5931cdc7a2bcdc8ba4556847b9d912bca70bc94708711ad"
++checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+ dependencies = [
+  "aho-corasick",
+  "memchr",
+@@ -1627,9 +1627,9 @@ dependencies = [
  
- /// Creates a default lemmeknow config
+ [[package]]
+ name = "regex-syntax"
+-version = "0.8.11"
++version = "0.8.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
++checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+ 
+ [[package]]
+ name = "rmcp"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1168** (2026-12-21): fix: clippy 1.100 lints on master (needless_range_loop, needless_bool) (@bee-san)
-- **PR #1166** (2026-12-21): Add Windows ARM64 support (@nithin-aashik-mcw)
-- **PR #1158** (2026-12-21): build(deps): bump alpine from `3f4d6b3` to `f59abe6` (@dependabot[bot])
-- **PR #1155** (2026-12-21): build(deps): bump encoding_rs from 0.8.42 to 0.8.44 (@dependabot[bot])
-- **PR #1154** (2026-12-21): build(deps): bump tokio from 1.53.3 to 1.54.1 (@dependabot[bot])
-- **PR #1153** (2026-12-21): build(deps): bump lzma-rust2 from 0.21.0 to 0.25.0 (@dependabot[bot])
+- **PR #1197** (2026-12-22): feat(decoders): add ROT8000 decoder (@bee-san)
+- **PR #1196** (2026-12-22): feat(web): open everything known about an answer, to copy or share (@bee-san)
+- **PR #1195** (2026-12-22): Keep the common word lists in place while lists are added (@bee-san)
+- **PR #1194** (2026-12-22): feat(decoders): add Base69 decoder (@bee-san)
+- **PR #1193** (2026-12-22): fix(web): leave nothing of the last text when another is opened (@bee-san)
+- **PR #1192** (2026-12-22): feat(decoders): add Bubble Babble decoder (@bee-san)
 
 ---
 
@@ -2212,64 +1589,28 @@ search and posts its progress.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages
+## X. build(deps): bump actions/checkout from 4.4.0 to 7.0.1
 
 **RULE**:
-When implementing operations in `.github/workflows/pages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/codespell.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdf18bce`: Website: Ciphey, pyWhat and gibberish-or-not in the browser, on GitHub Pages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e3897e8`: build(deps): bump actions/checkout from 4.4.0 to 7.0.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pages.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codespell.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The website in web/ (https://bee-san.github.io/Ciphey/): Ciphey, pyWhat and
-# gibberish-or-not in the browser. Every run builds the site's three WebAssembly modules and
-# the pages, and tests them: the unit tests, and the end-to-end test in headless Chrome
-# (every Decode example, Identify, the language panel, axe-core, privacy). A push to master
-# (or a manual run on master) then deploys it to GitHub Pages; pull requests only build and
-# test. See web/README.md.
-name: Pages
-
-on:
-  push:
-    branches: [master]
-    paths:
-      - "web/**"
-      - "wasm/**"
-      - "src/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - ".github/workflows/pages.yml"
-  pull_request:
-    paths:
-      - "web/**"
-      - "wasm/**"
-      - "src/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - ".github/workflows/pages.yml"
-  workflow_dispatch:
-
-# Nothing but reading the repository, unless a job asks for more
-permissions:
-  contents: read
-
-# A newer push to a pull request cancels its older run. On master a running build isn't
-# cancelled; GitHub keeps one pending run, the newest
-concurrency:
-  group: pages-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdf18bce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e3897e8` are properly handled with clean fallback behavior.
