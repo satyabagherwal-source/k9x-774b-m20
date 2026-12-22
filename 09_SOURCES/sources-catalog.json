@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d660e394",
+    "sourceVersion": "4f276180",
     "license": "Apache-2.0",
-    "contentHash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
-    "lastHarvestedAt": "2026-12-22T13:26:08.377Z",
+    "contentHash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
+    "lastHarvestedAt": "2026-12-22T14:43:51.464Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "273317f9",
+    "sourceVersion": "29335cbe",
     "license": "Apache-2.0",
-    "contentHash": "93ea30468f97d7064af0b2d01d7621044875efb304bd03b2d195aa5fd132e789",
-    "lastHarvestedAt": "2026-12-19T01:10:01.630Z",
+    "contentHash": "ec115a4fc7be0a761b05b3d29d52bb6c68f7ea4ef88869709e883cd63a23d44e",
+    "lastHarvestedAt": "2026-12-22T14:43:43.390Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -11525,8 +11525,8 @@
     "sourceUrl": "https://huggingface.co/LiconStudio/Minimax-H3-VBVR",
     "sourceVersion": "hf-liconstudio-minimax-h3-vbvr",
     "license": "Open-Source",
-    "contentHash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
-    "lastHarvestedAt": "2026-12-16T18:01:09.054Z",
+    "contentHash": "c5406b3a688c1e37a8aea5e625771587f6e7cef90d533c7beecf1fb26695ce07",
+    "lastHarvestedAt": "2026-12-22T14:43:33.860Z",
     "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr"
   },
   "yuezhiai-jonex": {

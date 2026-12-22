@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T14:28:31.048Z",
+  "last_updated": "2026-12-22T14:43:51.478Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "479744f29026c4bdff5c9718f7da61f3fe6d570a699bff04057ce89602ca67f5",
-      "verified_at": "2026-12-22T13:26:08.389Z",
+      "content_hash": "326db49d806e472c6e4a44c961f6712c67ce00607792016ec36a044ff9560282",
+      "verified_at": "2026-12-22T14:43:51.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T13:26:08.389Z"
+      "last_updated": "2026-12-22T14:43:51.477Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "93ea30468f97d7064af0b2d01d7621044875efb304bd03b2d195aa5fd132e789",
-      "verified_at": "2026-12-19T01:10:01.642Z",
+      "content_hash": "ec115a4fc7be0a761b05b3d29d52bb6c68f7ea4ef88869709e883cd63a23d44e",
+      "verified_at": "2026-12-22T14:43:43.403Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:10:01.642Z"
+      "last_updated": "2026-12-22T14:43:43.403Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -17331,14 +17331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "content_hash": "e2bf8d82c82b2fc7b680fa4df43d2e235ec7e8fd96f97641b8506a857c5b1c94",
-      "verified_at": "2026-12-16T18:01:09.071Z",
+      "content_hash": "c5406b3a688c1e37a8aea5e625771587f6e7cef90d533c7beecf1fb26695ce07",
+      "verified_at": "2026-12-22T14:43:33.873Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:01:09.071Z"
+      "last_updated": "2026-12-22T14:43:33.873Z"
     },
     "yuezhiai/jonex": {
       "repository": "yuezhiai/jonex",

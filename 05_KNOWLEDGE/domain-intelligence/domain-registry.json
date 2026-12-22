@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T14:28:41.630Z",
+  "last_updated": "2026-12-22T14:44:03.312Z",
   "total_records": 4630,
   "domains": {
     "A": {
@@ -15239,8 +15239,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "af3ad295f05d5b88892b37556bba2154614476f8eb339d2b5120bbc79ee46aaa",
-      "created_at": "2026-12-19T01:10:02.600Z"
+      "content_hash": "4d476d2d18858684065adbb84c409db027aedcbdaa7cdf6fd8edc3a1faeb0442",
+      "created_at": "2026-12-22T14:43:44.389Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -15308,8 +15308,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "cfb8a1dfa0e1a2e51b4a2c66be8d94084b577ca155aeabfc4b978df3a22a2780",
-      "created_at": "2026-12-19T01:10:17.962Z"
+      "content_hash": "6fdc0a7f1039eb739cc6dd5ca5b6078d278f2b269ab105b006f583b65abfe5f1",
+      "created_at": "2026-12-22T14:43:59.846Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -18393,8 +18393,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "2a79061ed4c1b410b5f43d81107716ea95a01aa7f83a475cd24a552882aa95af",
-      "created_at": "2026-12-22T13:26:09.344Z"
+      "content_hash": "39242282078a20f3ce1b5ececead31c6c621e1e5e64de1cff144ff255bca55e9",
+      "created_at": "2026-12-22T14:43:52.456Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18453,8 +18453,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d3cb7610add8d90146d840f551e3f7742e332bfb44f9a255771482ddd315959f",
-      "created_at": "2026-12-20T14:32:55.163Z"
+      "content_hash": "ef5390bcc4bf570631056ad64036b3c4a6807024ea0582ad22cbe084a0bb183d",
+      "created_at": "2026-12-22T14:44:03.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25429,8 +25429,8 @@
       "title": "Research & Knowledge Intelligence: LiconStudio/Minimax-H3-VBVR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-research-knowledge-intelligence-liconstudio-minim.md",
       "repository": "LiconStudio/Minimax-H3-VBVR",
-      "content_hash": "e965372b9feb61ca312e9a7599c9610f59b1481b07ed78ddeb647b326ab2ded6",
-      "created_at": "2026-12-16T18:01:09.416Z"
+      "content_hash": "39c6acdd6a7181ec5bbec5cb38ddecfd22b7806e2a96969c83560792c98ffb58",
+      "created_at": "2026-12-22T14:43:34.408Z"
     },
     "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-alexpasmantier-television-core-invariants",
@@ -25498,8 +25498,8 @@
       "title": "Research & Knowledge Intelligence: hf-liconstudio-minimax-h3-vbvr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liconstudio-minimax-h3-vbvr-learnings-research-knowledge-intelligence-hf-lico.md",
       "repository": "hf-liconstudio-minimax-h3-vbvr-learnings",
-      "content_hash": "b345b7fb75ec82a383a2a75326f9c886ebce1486af8a190aa133b8ea088c9a68",
-      "created_at": "2026-12-16T18:01:34.237Z"
+      "content_hash": "cc499ac5c4f7697311f4b3a5155a65fa6af2bf2945a1f7196f809de21691841e",
+      "created_at": "2026-12-22T14:43:57.165Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-learnings-core-invariants",

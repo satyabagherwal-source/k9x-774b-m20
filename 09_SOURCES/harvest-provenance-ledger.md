@@ -21058,3 +21058,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf` | `https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | `hf-banyoha` | Multi-dimensional audit evidence | 2026-12-22T14:28:17.710Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `73675bb2` | Multi-dimensional audit evidence | 2026-12-22T14:28:19.539Z |
 | `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `1b09c1de` | Multi-dimensional audit evidence | 2026-12-22T14:28:30.899Z |
+| `learn-huggingface-liconstudio-minimax-h3-vbvr` | `https://huggingface.co/LiconStudio/Minimax-H3-VBVR` | `hf-liconst` | Multi-dimensional audit evidence | 2026-12-22T14:43:33.860Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `29335cbe` | Multi-dimensional audit evidence | 2026-12-22T14:43:43.390Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4f276180` | Multi-dimensional audit evidence | 2026-12-22T14:43:51.464Z |

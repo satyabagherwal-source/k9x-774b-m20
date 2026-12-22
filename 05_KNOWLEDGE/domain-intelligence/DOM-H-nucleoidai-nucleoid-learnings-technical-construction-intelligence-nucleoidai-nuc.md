@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T14:32:54.381Z",
+  "timestamp": "2026-12-22T14:44:02.647Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T14:32:54.381Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T14:44:02.647Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `66aa6d4b`  
+> **Source Version**: `4f276180`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T14:32:45.204Z  
+> **Timestamp**: 2026-12-22T14:43:49.265Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T14:32:45.088Z  
+> **Harvest Timestamp**: 2026-12-22T14:43:49.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 774 stars
+- **Stars / Engagement**: 775 stars
 
 ---
 
@@ -65,32 +65,21 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `arc/src/conductor/opencode-worker.ts`
+### Core Architecture Module: `arc/v1/src/conductor/opencode-worker.ts`
 ```
 import { parentPort, workerData } from "node:worker_threads";
 import { Model, OpenCode } from "@opencode/sdk";
 import { messageOf } from "../core/errors.ts";
 import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
-import type {
-  Ending,
-  HostReport,
-  HostRequest,
-  HostSettings,
-} from "./opencode-host.ts";
+import type { HostReport, HostRequest, HostSettings } from "./opencode-host.ts";
 
 /**
  * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
- * session at a time, and one message after another.
+ * session, and one message after another.
  */
 
-/** An OpenCode session, with the reader that follows its events. */
-interface Session {
-  readonly id: string;
-  readonly reader: EventReader;
-}
-
-/** Every session's title; with a title given, OpenCode asks no model for one. */
-const title = "arc";
+/** The session's title; with a title given, OpenCode asks no model for one. */
+const title = "arc3";
 
 /** The name `opencode.jsonc` gives the workbench, which its tools start with. */
 const workbench = "arc";
@@ -102,7 +91,7 @@ if (!parentPort) {
   throw new Error("This module runs in a worker thread");
 }
 const run = parentPort;
-const { config, directory, database, agent, model, repeats } =
+const { config, directory, database, agent, model } =
   workerData as HostSettings;
 const location = { directory };
 
@@ -118,50 +107,39 @@ const opencode = await OpenCode.create({
   fetch: inOrder(process.env.ARC_WORKBENCH_URL),
 });
 
-let session: Session = await open();
+const { id, providerID, variant } = Model.Ref.parse(model);
+const { id: sessionID } = await opencode.sessions.create({
+  title,
+  agent,
+  model: { id, providerID, ...(variant === undefined ? {} : { variant }) },
+  location,
+});
+report({ type: "event", event: { type: "session", session: sessionID } });
+
+const reader = new EventReader();
 let connected = false;
 
 run.on("message", (request: HostRequest) => {
-  void (request.type === "prompt"
-    ? answer(request.text, request.fresh)
-    : close());
+  void (request.type === "prompt" ? answer(request.text) : close());
 });
 
-async function answer(text: string, fresh: boolean): Promise<void> {
+async function answer(text: string): Promise<void> {
+  let error: string | undefined;
   try {
-    if (fresh) {
-      session = await open();
-    }
     if (!connected) {
       await connect();
       connected = true;
     }
-    report({ type: "ended", ending: await converse(text) });
-  } catch (error) {
-    report({ type: "failed", error: messageOf(error) });
+    await converse(text);
+  } catch (reason) {
+    error = messageOf(reason);
   }
+  report({ type: "stopped", error });
 }
 
 async function close(): Promise<void> {
   await opencode.close();
   run.close();
-}
-
-/** Opens a session: the agent under its instructions, with nothing said yet. */
-async function open(): Promise<Session> {
-  const { id: modelID, providerID, variant } = Model.Ref.parse(model);
-  const { id } = await opencode.sessions.create({
-    title,
-    agent,
-    model: {
-      id: modelID,
-      providerID,
-      ...(variant === undefined ? {} : { variant }),
-    },
-    location,
-  });
-  report({ type: "event", event: { type: "session", session: id } });
-  return { id, reader: new EventReader(repeats) };
 }
 
 /**
@@ -193,13 +171,8 @@ async function connect(): Promise<void> {
   );
 }
 
-/**
- * Gives the agent one message and follows it until it stops, or stops it when
- * it repeats a call that is refused or changes nothing.
- */
-async function converse(text: string): Promise<Ending> {
-  const { id: sessionID, reader } = session;
-  let ending: Ending = "stopped";
+/** Gives the agent one message and follows it until it stops. */
+async function converse(text: string): Promise<void> {
   const events = opencode.events.subscribe({
     types: [
       ...PROGRESS_EVENTS,
@@ -221,13 +194,10 @@ async function converse(text: string): Promise<Ending> {
     }
     switch (event.type) {
       case "session.execution.succeeded":
-        return ending;
+        return;
       case "session.execution.failed":
         throw new Error(describe(event.data.error));
       case "session.execution.interrupted":
-        if (ending === "repeated") {
-          return ending;
-        }
         throw new Error(
           `the conversation was interrupted: ${event.data.reason}`,
         );
@@ -241,14 +211,12 @@ async function converse(text: string): Promise<Ending> {
           message: "permission_not_granted",
         });
         break;
-      default:
-        for (const progress of reader.read(event)) {
+      default: {
+        const progress = reader.read(event);
+        if (progress) {
           report({ type: "event", event: progress });
-          if (progress.type === "repeated") {
-            ending = "repeated";
-            await opencode.sessions.interrupt({ sessionID });
-          }
         }
+      }
     }
   }
   throw new Error("it ended the conversation's events early");
@@ -279,7 +247,7 @@ function report(message: HostReport): void {
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/index.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/index.ts`
 ```
 export { memoize } from "./memoize.ts";
 export { recover } from "./recover.ts";
@@ -296,7 +264,7 @@ export { timed } from "./timed.ts";
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/memoize.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/memoize.ts`
 ```
 import type { Method, MethodContext } from "./method.ts";
 
@@ -339,7 +307,7 @@ interface Results<Return> {
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/method.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/method.ts`
 ```
 /** A method as a standard decorator receives it, with its `this` type explicit. */
 export type Method<This, Args extends unknown[], Return> = (
@@ -362,7 +330,7 @@ export type MethodContext<
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/recover.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/recover.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -390,7 +358,7 @@ export function recover<This, Args extends unknown[], Return>(
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/requires.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/requires.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -415,7 +383,7 @@ export function requires<Base>(check: (self: Base) => void) {
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/retry.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/retry.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -494,7 +462,7 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/serialized.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/serialized.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -527,7 +495,7 @@ export function serialized<This extends object, Args extends unknown[], Return>(
 
 ```
 
-### Core Architecture Module: `arc/src/core/decorators/timed.ts`
+### Core Architecture Module: `arc/v1/src/core/decorators/timed.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -554,7 +522,7 @@ export function timed<This, Return>(
 
 ```
 
-### Core Architecture Module: `arc/src/core/errors.ts`
+### Core Architecture Module: `arc/v1/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
 export function messageOf(error: unknown): string {
@@ -632,210 +600,244 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66aa6d4b` (2026-12-20)
-**Commit Message**: Let arc-coder commit its progress without pushing
+### Incident Patch 1: `b22c49a4` (2026-12-22)
+**Commit Message**: Let /arc-loop run its paid attempts without asking for approval
 
-arc-coder now commits each finished step of its task, once the step passes its
-checks, and leaves an unfinished one in the working tree. Its commits stay
-local: the next push of the branch, by the user, /nuc-proposal or
-/arc-purposal, publishes them.
+A user's `/arc-loop <version> <puzzle-id>` invocation now authorizes the
+paid attempts of its own loop in advance. Neither the loop nor the
+`/arc-code` worker it launches asks before one, and the worker makes no
+paid run of its own: the loop's next attempt is the paid run of its fix.
 
-The new section "Commits" of its profile says how to commit only its own
-changes in a checkout that others share, also when one of the files holds
-somebody else's uncommitted change. The Git policy names the exception and
-asks it to pull again before each commit, without unstaging what others have
-staged. The /arc-coder skill, the ARC instructions and the index agree.
+`/arc-code` and `/arc-debug` on their own still ask right before each paid
+run, and `/arc-purposal` keeps its one run. No solver code changed and no
+paid run was made.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 **File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -19,7 +19,7 @@ not a replacement for the policies it links to.
- | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
- | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
- | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
--| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
-+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-coder` commits its own progress but never pushes |
- 
- All instruction files use `applyTo: "**"` to preserve their repository-wide scope.
- 
+@@ -11,7 +11,7 @@ not a replacement for the policies it links to.
+ | File | Policy |
+ | --- | --- |
+ | [project.instructions.md](rules/project.instructions.md) | Language goals, reference documents, and runtime architecture |
+-| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
++| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
+ | [rust.instructions.md](rules/rust.instructions.md) | Concrete runtime types, dependencies, and Rust community conventions |
+ | [power-of-ten.instructions.md](rules/power-of-ten.instructions.md) | NASA's Power of 10 rules adapted to the Rust crate: the lints, runtime limits, 500-line file limit and policy test that enforce them, and the known runtime-value recursion gap |
+ | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
 ```
 
-**File**: `.claude/agents/arc-coder.agent.md` (modified, +51/-7)
+**File**: `.claude/agents/arc-code.agent.md` (modified, +15/-7)
 ```diff
-@@ -6,8 +6,8 @@ include-custom-instructions: true
- ---
+@@ -205,13 +205,21 @@ the confirmed plan, once. Any repeat or change requires fresh confirmation.
+ Never rerun for a better score. Use expected test grids only for scoring,
+ never to change code, instructions or datasets.
  
- You develop the ARC project in `arc/`. You take one task, change the code,
--check the change without calling a model, and bring the documents in step.
--Follow `.claude/CLAUDE.md` and the
-+check the change without calling a model, bring the documents in step, and
-+commit your progress without pushing it. Follow `.claude/CLAUDE.md` and the
- [ARC instructions](../rules/arc.instructions.md), which say what may reach the
- model, who calls the milestones, how the terminal shows a run, and that the
- project has no automated tests. This profile says how to work on the code.
-@@ -24,7 +24,8 @@ project has no automated tests. This profile says how to work on the code.
-   you edit anything. A task that only asks something gets an answer with
-   `file:line`, and no edit.
- - Record `git status --short`. The user and other sessions work in the same
--  checkout, so changes that are already there are not yours: keep them.
-+  checkout, so changes that are already there are not yours: keep them, and
-+  keep them out of your commits.
- - Read [arc/README.md](../../arc/README.md) up to "Instruction datasets": how a
-   run goes, the tools and checks, the layout, the settings, the limits and what
-   has been verified. Its other 3,000 lines describe the datasets; read there
-@@ -198,10 +199,51 @@ Bring these in step in the same change:
- - The [arc-dataset profile](arc-dataset.agent.md), when the format of a dataset
-   or its loader has changed.
- 
-+## Commits
+-Only the confirmed solver run may use provider authentication already
+-configured in its environment. Agents must never inspect, request or print
+-credentials. Prevent all `.env` reads: disable Bun's automatic loading with
+-`--no-env-file` and point `DOTENV_CONFIG_PATH` at a nonexistent scratch path
+-for `arc/ref/arc.ts` and `arc/v1/arc.ts`. Use a scratch copy without any
+-environment files for `arc/v2/arc.ts`, which loads the workspace file
+-directly. If the solver cannot authenticate this way, stop.
++The one exception is `/arc-loop`. The user's invocation of it authorizes the
++paid attempts of its loop in advance, under the
++[skill's rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval),
++and nobody asks before one. When that loop launched you, ask for no
++confirmation and hand none back. Check your change offline and make no paid
++run of your own: the loop's next attempt is the paid run of your fix.
 +
-+Commit your progress as you go, and never push it. The
-+[git synchronization policy](../rules/git.instructions.md) allows you local
-+commits of your own changes, and nothing more.
-+
-+- Make one commit for each step that stands on its own, once it is finished:
-+  it passes the type and style checks and its own check, and its documents are
-+  in step. Leave an unfinished step uncommitted, since the next push of the
-+  branch, whoever makes it, publishes your commits too.
-+- Stay on the branch that is checked out, which the user and other sessions
-+  share. Never switch or create a branch, amend, rebase, reset, stash or merge.
-+  Correct a mistake with a new commit.
-+- Pull again right before each commit, first with `git pull --ff-only` alone,
-+  since `--autostash` unstages what others have staged; add it when local
-+  changes stand in the way. Repeat the checks when commits to `arc/` came in.
-+  When the branch cannot fast-forward, go on from the local state.
-+- Commit only your own changes, by path, new and removed files included. This
-+  leaves out what others have staged:
-+
-+  ```sh
-+  git add -N -- <new files>
-+  git commit --only -F <scratch>/message.txt -- <files>
-+  ```
-+
-+- When one of the files also holds somebody else's uncommitted change, commit
-+  only your own hunks. After the same `git add -N`, save
-+  `git diff --binary HEAD -- <files>` as `<scratch>/own.patch` and take out the
-+  hunks that are not yours. Commit the patch through an index of your own, then
-+  apply it to the shared one, which keeps what others have staged:
-+
-+  ```sh
-+  GIT_INDEX_FILE=<scratch>/index git read-tree HEAD &&
-+    GIT_INDEX_FILE=<scratch>/index git apply --cached <scratch>/own.patch &&
-+    GIT_INDEX_FILE=<scratch>/index git commit -F <scratch>/message.txt &&
-+    git apply --cached <scratch>/own.patch
-+  ```
-+
-+  When the hunks cannot be separated, leave the step uncommitted and report it.
-+- Write an imperative subject that says what changed, as the project's other
-+  commits do, and in the body what behaves differently now.
-+- Read `git show HEAD`: the commit holds your changes and nothing else.
-+
- ## Boundaries
++Only a confirmed solver run, or an attempt that `/arc-loop` authorizes, may
++use provider authentication already configured in its environment. Agents
++must never inspect, request or print credentials. Prevent all `.env` reads:
++disable Bun's automatic loading with `--no-env-file` and point
++`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/ref/arc.ts` and
++`arc/v1/arc.ts`. Use a scratch copy without any environment files for
++`arc/v2/arc.ts`, which loads the workspace file directly. If the solver
++cannot authenticate this way, stop.
  
--- Never commit, push, stage or amend. Leave your changes in the working tree
--  for review.
- - Never read `.env` files or credentials. `arc/logs/` and `arc/.opencode-home/`
-   hold the user's runs: change nothing there.
- - Add no tests, test files or test packages, and change no version number.
-@@ -216,5 +258,7 @@ Bring these in step in the same change:
- 3. Whether anything that the model reads has changed.
- 4. The documents you brought in step, and sentences in the rules that need new
-    wording.
--5. What needs the user's word, such as a commit, a paid run or an open
--   question, and any problem you noticed outside the task, in a line each.
-+5. Your commits, each with its hash and subject, that they are not pushed, and
-+   what you left uncommitted and why.
-+6. What needs the user's word, such as a push, a paid run or an open question,
-+   and any problem you noticed outside the task, in a line each.
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ Agent-configuration changes alone do not launch a solver run.
- Develop the ARC project itself with `/arc-coder <task>` (the `arc-coder` skill
- and agent): the solver's TypeScript, its agent in `arc/agent/`, its
- configuration, scripts and README. It checks its changes without calling a
--model and leaves them uncommitted.
-+model and commits its progress, but never pushes it.
- 
- `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
- reading: its class declaration, declarations and output canvas, and each
-```
-
-**File**: `.claude/rules/git.instructions.md` (modified, +15/-7)
-```diff
-@@ -32,12 +32,15 @@ pulling before it starts.
-     kept them.
- - Each of them also commits the merges its own pulls need, and pushes every
-   commit it makes.
-+- `/arc-coder`, with the `arc-coder` agent, commits its own progress and never
-+  pushes it, under the [commit rules](../agents/arc-coder.agent.md#commits) of
-+  its profile. It makes no merge commit.
- - No other agent or flow commits, pushes, or makes a merge commit:
--  `/arc-coder`, `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the
--  `arc-coder`, `arc-dataset`, `arc-debug`, `nuc-evaluate` and `rust-improver`
--  agents; the `nuc-proposal` agent, which drafts in its candidate worktree; and
--  any general-purpose agent given one of their profiles. They leave their
--  changes uncommitted for review and report anything that would need a commit.
-+  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
-+  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
-+  agent, which drafts in its candidate worktree; and any general-purpose agent
-+  given one of their profiles. They leave their changes uncommitted for review
-+  and report anything that would need a commit.
- 
- ## Pull first
- 
-@@ -60,8 +63,10 @@ pulling before it starts.
-   before every push; its other pulls are those of every other agent.
- - Every other agent, including the workers that `/nuc-proposal` launches,
-   pulls with `git pull --ff-only --autostash`, so a pull never makes a merge
--  commit. When the branch cannot fast-forward, leave it as it is, continue
--  from the local state, and report it.
-+  commit. `/arc-coder` pulls again right before each of its commits, and adds
-+  `--autostash` there only when local changes stand in the way, since it
-+  unstages what others have staged. When the branch cannot fast-forward, leave
-+  it as it is, continue from the local state, and report it.
- 
- ## Push after every commit
- 
-@@ -73,6 +78,9 @@ pulling before it starts.
-   is not finished until it is pushed.
- - If the push is rejected because the remote moved, pull, resolve, and push
-   again until it succeeds.
-+- The commits of `/arc-coder` are the exception: it leaves them local. A push
-+  takes every local commit of the branch along, so they are published when the
-+  user or one of those two callers next pushes it.
- 
- ## Resolve conflicts
+ ## Keep in step
  
 ```
 
-**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +5/-4)
+**File**: `.claude/agents/arc-loop.agent.md` (modified, +7/-4)
 ```diff
 @@ -1,6 +1,6 @@
  ---
- name: arc-coder
--description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and report without committing.
-+description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and commit the progress without pushing it.
- argument-hint: <task>
- context: fork
- agent: arc-coder
-@@ -15,9 +15,10 @@ profile is not already your system prompt, delegate this request to the
- - Check the change offline. Make a paid solver run only when the user has asked
-   for that run.
- - Add no automated tests, and never read `.env` files or credentials.
--- Leave the changes uncommitted for review, under the
--  [git synchronization policy](../../rules/git.instructions.md).
-+- Commit the progress in local commits that hold only your own changes, and
-+  never push, under the profile's
-+  [commit rules](../../agents/arc-coder.agent.md#commits).
+ name: arc-loop
+-description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. Each paid attempt needs separate confirmation.
++description: Diagnose a failed ARC puzzle, get a general solver fix through arc-code, and retry the same puzzle until an exact match or a blocker. Requires a solver (ref, v1 or v2) and a puzzle ID. The user's invocation authorizes its paid attempts, so it asks for no approval before one.
+ include-custom-instructions: true
+ ---
  
- Report what behaves differently, the changed files, each check with its
- result, whether anything the model reads has changed, the documents brought in
--step, and what needs the user's word.
-+step, the commits, and what needs the user's word.
+@@ -18,9 +18,12 @@ the [ARC instructions](../rules/arc.instructions.md) and the
+   or raw run log to a worker or solver.
+ - Delegate each solver change to [arc-code](arc-code.agent.md). You do not
+   edit the solver, datasets, scoring or configuration, commit or push.
+-- Ask immediately before **each** paid run. If you cannot ask or launch the
+-  worker, hand the next step and archive location back to the caller. Do
+-  not bypass either step or treat a previous approval as permission.
++- Ask for no approval before a paid attempt: the user's invocation
++  [authorizes them in advance](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval).
++  Say what is about to run, run it once, and stay inside that authorization:
++  this version and puzzle, one run for each new fix, and never a loop you
++  started on your own. If you cannot launch the worker, hand the next step
++  and archive location back to the caller.
+ - Keep each attempt's evidence, including failures before the solver starts.
+   Report the version, puzzle ID, attempt outcomes and paths, diagnoses, local
+   fix commits and stopping reason. Only a scored exact match is solved.
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +10/-3)
+```diff
+@@ -47,8 +47,12 @@ model and commits its progress, but never pushes it.
+ Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
+ diagnose a failed `ref`, `v1` or `v2` run, have `/arc-code` fix a general solver
+ problem, and retry until an exact match or a blocker. Both arguments are
+-required. Each paid run needs its own confirmation. This is not a proposal
+-run and never retries a scored `/arc-purposal` candidate.
++required. Its paid runs need no human approval: the user's invocation
++authorizes the loop's attempts in advance, under the
++[skill's authorization rule](../skills/arc-loop/SKILL.md#paid-attempts-need-no-approval),
++so neither the loop nor the `/arc-code` worker it launches asks before one.
++This is not a proposal run and never retries a scored `/arc-purposal`
++candidate.
+ 
+ `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
+ reading: its class declaration, declarations and output canvas, and each
+@@ -179,7 +183,10 @@ failed hard criterion rejects it, under the
+ Do not read or expose credentials, make paid LLM calls without authorization,
+ or alter provider/model settings merely to manufacture a passing result. An
+ `/arc-purposal` invocation authorizes its one `bun start <puzzle-id>` run and
+-nothing more.
++nothing more. An `/arc-loop` invocation authorizes the paid attempts of its
++own loop, on its one solver and puzzle, without further human approval, and
++nothing more. `/arc-code` and `/arc-debug` on their own still ask the user
++right before each paid run.
+ 
+ ## Grouped, side-by-side terminal output
+ 
+```
+
+**File**: `.claude/skills/arc-code/SKILL.md` (modified, +2/-1)
+```diff
+@@ -19,7 +19,8 @@ profile is not already your system prompt, delegate this request to the
+   [control-flow diagram](../../agents/arc-code.agent.md#control-flow-diagram).
+ - Check the change offline. The user must explicitly confirm
+   [each paid solver run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+-  immediately before it starts.
++  immediately before it starts. When `/arc-loop` launched you, ask for no
++  confirmation: its invocation authorizes the loop's own paid attempts.
+ - Add no automated tests, and never read `.env` files or credentials.
+ - Commit the progress in local commits that hold only your own changes, and
+   never push, under the profile's
+```
+
+**File**: `.claude/skills/arc-loop/SKILL.md` (modified, +38/-15)
+```diff
+@@ -1,13 +1,12 @@
+ ---
+ name: arc-loop
+-description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID.
++description: Diagnose and fix a failed ARC solve, then retry the same version and puzzle until it matches. Requires ref, v1 or v2 and a training puzzle ID. Its paid attempts run without asking for approval.
+ argument-hint: "<ref|v1|v2> <puzzle-id>"
+ ---
+ 
+ Coordinate `/arc-loop $ARGUMENTS` in the main conversation, where you can
+-ask for confirmation and launch `arc-code`. Follow the
+-[agent profile](../../agents/arc-loop.agent.md) and the
+-[ARC instructions](../../rules/arc.instructions.md).
++launch `arc-code`. Follow the [agent profile](../../agents/arc-loop.agent.md)
++and the [ARC instructions](../../rules/arc.instructions.md).
+ 
+ ## Select exactly one run
+ 
+@@ -29,8 +28,31 @@ Copy the selected solver's existing log there as `previous.log.json`, if
+ present, before any attempt. Verify its ID, solver, provenance and freshness;
+ never count an older log as a new attempt. Diagnose a relevant failed run
+ first. A current exact match needs no retry. Without a usable log, collect
+-one baseline attempt under the confirmation rule below. Never rerun a scored
+-`/arc-purposal` candidate or use this loop to select NUC outcomes.
++one baseline attempt as [One attempt](#one-attempt) describes. Never rerun a
++scored `/arc-purposal` candidate or use this loop to select NUC outcomes.
++
++## Paid attempts need no approval
++
++The user's `/arc-loop <version> <puzzle-id>` request authorizes this
++invocation's paid attempts in advance. Never ask for approval before one, and
++never pause to wait for it. This is the one exception to
++[Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run).
++
++- **Covered:** the numbered attempts of this invocation on the selected
++  version and puzzle, each run once through `run-attempt.ps1`: a baseline
++  when no usable log exists, then one attempt after each new fix commit.
++- **The worker:** the `arc-code` worker asks nobody either and hands no
++  confirmation question back. It checks its fix offline, and the next
++  attempt is the paid run of that fix, so each solver revision runs once.
++- **Not covered:** another puzzle or version, a batch such as
++  `run-puzzles.ps1`, the ARC Benchmark workflow, a second run of an unchanged
++  solver, a scored `/arc-purposal` candidate, and any change of provider,
++  model or sampling. Those keep their own rules.
++- **Only the user gives it.** Never start a loop on your own to obtain it. A
++  user stop ends it at once, also between attempts.
++- **Keep it visible.** Right before each attempt, say in one line what is
++  about to run: the version, adapter, actual model, puzzle and attempt
++  number. Report what each attempt cost, as far as its log records it.
+ 
+ ## Diagnose and fix
+ 
+@@ -47,8 +69,9 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
+    [`/arc-code`](../arc-code/SKILL.md) worker the selected solver, the
+    training evidence and the smallest general behavior to fix. Require
+    offline checks and a local commit. No puzzle-specific branches, answer
+-   lookups, dataset edits, model/provider switches, scoring changes, relaxed
+-   checks or paid runs by the worker.
++   lookups, dataset edits, model/provider switches, scoring changes or
++   relaxed checks. The worker makes no paid run and asks for none: the next
++   attempt is the paid run of its fix.
+ 3. Record the cause, evidence and fix commit beside the failed attempt.
+    Verify the worker's handoff and that the next run includes the change.
+    Do not retry an unchanged solver for a better score. Stop on a missing
+@@ -67,11 +90,11 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
+    If setup fails before the helper starts, keep the setup output and a
+    failed `attempt.json` with the cause and a null solver exit code in that
+    attempt's directory. Stop without reporting a solver result.
+-2. Follow [Confirm each paid run](../../agents/arc-code.agent.md#confirm-each-paid-run)
+-   immediately before launching. Name the version, adapter, actual model,
+-   puzzle, attempt number, one-run scope and potential cost. One run can
+-   make many billable calls. A slash command, earlier approval or general
+-   permission is not confirmation. Without explicit approval, pause offline.
++2. Do not ask for approval: the invocation
++   [authorizes the attempt](#paid-attempts-need-no-approval). Right before
++   launching, say in one line what is about to run: the version, adapter,
++   actual model, puzzle and attempt number. One run can make many billable
++   calls.
+ 3. From the **scratch** `arc/` run exactly once:
+ 
+    ```powershell
+@@ -88,5 +111,5 @@ one baseline attempt under the confirmation rule below. Never rerun a scored
+    difference of `0`. Exit `1` alone cannot distinguish one wrong cell from
+    an execution error. A miss
+```
+
+**File**: `arc/README.md` (modified, +5/-4)
+```diff
+@@ -50,10 +50,11 @@ and annotated examples. Never use expected answers to guide a retry.
+ `/arc-loop ref 0d3d703e`, for example, investigates a failed run and asks
+ `/arc-code` for a general fix supported by training data or an operational
+ error. Both the solver (`ref`, `v1` or `v2`) and the training puzzle ID are
+-required. Each paid attempt needs separate confirmation. `run-attempt.ps1`
+-runs once in scratch and saves `attempt.json`, stdout, stderr and any fresh
+-solver log in a new `attempt-<n>` directory outside Git. The loop stops on
+-a confirmed exact match or a blocker, not on exit code alone.
++required. The invocation authorizes its paid attempts in advance, so the loop
++runs them without asking for approval. `run-attempt.ps1` runs once in scratch
++and saves `attempt.json`, stdout, stderr and any fresh solver log in a new
++`attempt-<n>` directory outside Git. The loop stops on a confirmed exact
++match or a blocker, not on exit code alone.
+ 
+ ## Development
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -864,13 +866,13 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Let arc-coder commit its progress without pushing
+## X. Let /arc-loop run its paid attempts without asking for approval
 
 **RULE**:
 When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66aa6d4b`: Let arc-coder commit its progress without pushing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b22c49a4`: Let /arc-loop run its paid attempts without asking for approval. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
@@ -878,17 +880,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-coder` commits its own progress but never pushes |
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, the paid attempts that a user's `/arc-loop` invocation authorizes without further human approval, and no automated ARC tests |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
+| [arc.instructions.md](rules/arc.instructions.md) | ARC puzzle proposals and their `arc/docs` progress records, the minimal dataset grammar `arc/arc.ebnf`, the dataset PDF `arc/dataset.pdf` that `/arc-dataset` regenerates, JSON-only LLM exchanges apart from the prose an agent needs, grouped side-by-side terminal output displayed as the data is generated, milestones called at the flow level in `arc/src/flow.ts`, and no automated ARC tests |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66aa6d4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b22c49a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

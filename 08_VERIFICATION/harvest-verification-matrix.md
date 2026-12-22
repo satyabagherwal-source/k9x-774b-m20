@@ -21025,3 +21025,6 @@
 | `CYCLE-20261222-TTIE` | `2026-12-22T14:28:17.702Z` | `banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md` | Yes (`d78eac27...`) |
 | `CYCLE-20261222-TUX8` | `2026-12-22T14:28:19.532Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15453` | Yes (`dfc4914b...`) |
 | `CYCLE-20261222-U3OS` | `2026-12-22T14:28:30.892Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md` | Yes (`1578890b...`) |
+| `CYCLE-20261222-DGF1` | `2026-12-22T14:43:33.853Z` | `LiconStudio/Minimax-H3-VBVR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liconstudio-minimax-h3-vbvr-learnings.md` | Yes (`c5406b3a...`) |
+| `CYCLE-20261222-DNRS` | `2026-12-22T14:43:43.384Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15454` | Yes (`ec115a4f...`) |
+| `CYCLE-20261222-DU02` | `2026-12-22T14:43:51.458Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15455` | Yes (`326db49d...`) |
