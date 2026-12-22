@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "34a53e09",
+    "sourceVersion": "70384ed8",
     "license": "NOASSERTION",
-    "contentHash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
-    "lastHarvestedAt": "2026-12-22T09:35:59.121Z",
+    "contentHash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
+    "lastHarvestedAt": "2026-12-22T18:48:44.646Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "bf196100",
+    "sourceVersion": "eb769f9e",
     "license": "NOASSERTION",
-    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
-    "lastHarvestedAt": "2026-12-21T00:40:46.301Z",
+    "contentHash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
+    "lastHarvestedAt": "2026-12-22T18:48:32.932Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -11715,8 +11715,8 @@
     "sourceUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceVersion": "hf-fusioncow-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
-    "lastHarvestedAt": "2026-12-16T21:11:47.075Z",
+    "contentHash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
+    "lastHarvestedAt": "2026-12-22T18:48:30.221Z",
     "learningId": "learn-huggingface-fusioncow-sulphur-3"
   },
   "hf-xiaomi-research-xiaomi-ocr-0": {

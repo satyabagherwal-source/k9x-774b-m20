@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-JAUW",
-    "timestamp": "2026-12-20T04:56:54.200Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-    "contentHash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-JIF3",
-    "timestamp": "2026-12-20T04:57:03.999Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-JMDH",
-    "timestamp": "2026-12-20T04:57:09.125Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-1C2F",
     "timestamp": "2026-12-20T05:10:55.575Z",
     "repository": "vllm-sr/d3",
@@ -7490,6 +7445,51 @@
     "repository": "kgateway-dev/kgateway",
     "learningId": "learn-github-kgateway-dev-kgateway",
     "contentHash": "d103047a919eaa8ed81f2e63329f9086f180980b936ba6b2aa456c55bc37c3e1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-4G7B",
+    "timestamp": "2026-12-22T18:48:30.215Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-4IAL",
+    "timestamp": "2026-12-22T18:48:32.925Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-4RC1",
+    "timestamp": "2026-12-22T18:48:44.641Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

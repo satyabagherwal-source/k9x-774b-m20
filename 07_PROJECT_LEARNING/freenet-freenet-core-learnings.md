@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `34a53e09`  
+> **Source Version**: `70384ed8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T09:35:57.314Z  
+> **Timestamp**: 2026-12-22T18:48:42.936Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T09:35:57.305Z  
+> **Harvest Timestamp**: 2026-12-22T18:48:42.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3148 stars
+- **Stars / Engagement**: 3147 stars
 
 ---
 
@@ -1738,11 +1738,16 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6899** (2026-12-22): **fix(ws): clean up closed client subscriptions and enforce 300s idle deadline**
-  *Symptoms*: ## Problem 1. Disconnected local WebSocket clients left their subscriptions registered until a later update send failed, logging an ERROR. 2. Client WebSocket connections with no incoming traffic (not even pong replies to 30s pings) could remain open indefinitely.  ## Solution - Remove disconnected client subscriptions in local mode on disconnect, and log closed client channels found during update notification at DEBUG instead of ERROR in both shared and local paths. - Enforce a 300-second idle deadline on client WebSocket connections, closing idle connections with close code 4401.  ## Testing - Local unit and WebSocket ping/idle tests passed on final commit `9cbcf9c8` (deterministic ping test).  ## Fixes Closes #6070 Closes #5922  [AI-assisted - Gemini]
+- **Issue #6904** (2026-12-22): **build: sync main to 0.2.180 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.180** (freenet 0.2.180, fdev 0.3.342).  release.yml ships the soaked commit plus a version bump on `release/v0.2.180`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR is a release version sync, `build: sync main to 0.2.180 after release`. It bumps `freenet` from 0.2.179 to 0.2.180 and `fdev` from 0.3.341 to 0.3.342. It also updates the matching `Cargo.lock` entries (root and `apps/freenet-ping`) and the `fdev` binstall `pkg-url` and path-dependency version strings.  - **Commit and PR title:** the `build:` prefix is valid conventional-commit form, and the subject is under 72 characters. - **Scope:** the change is a single logical one. - **Tests:** no source code or behavior changed, so there are no `fix:` regression or edge-case test requirements. No `#[ignore]` tests were added. - **Stdlib and `[patch.crates-io]`:** the PR doesn't touch either. - **Docs and rules:** no code changes invalidate `.claude/rules/` or `AGENTS.md`.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.cla
 
-- **Issue #6898** (2026-12-22): **fix(subscribe): scale subscription renewal capacity and prioritize expiring leases**
-  *Symptoms*: ## Problem Subscription renewal per 30s tick was capped at 10 contracts, which cannot keep up with clients holding up to 500 subscriptions. Unwanted or backing-off contracts could also consume renewal slots ahead of active leases about to expire.  ## Solution - Increase renewal capacity per 30s tick from 10 to 167 (derived from the 500-subscription client limit). - Prioritize soonest-expiring leases first, reserving every fourth slot for contracts that have already lost their lease. - Filter out banned, backing-off, and unwanted contracts before allocating renewal slots. - Add counters and WARN logging for leases that expire while still needed and renewals deferred to a later tick, exposed in router snapshots and telemetry.  ## Testing - `cargo clippy` clean on final commit `8c07809c`. - Partial library suite (1,922 passed, 0 failed) and renewal/lease simulations passed on final commit.  ## Fixes Closes #5564  [AI-assisted - Gemini]
+- **Issue #6903** (2026-12-22): **fix(get): fail fast with EmptyRing when no gateways are reachable**
+  *Symptoms*: Returns `ErrorKind::EmptyRing` ("not connected") instead of a false `NotFound` when a client GET runs with no connection and every configured gateway dial has failed since the GET began and since the node last had a connection (after at least 15s, with no dial in flight). Browser clients receive the "connecting" page with `no-store` and `Retry-After`.  Notes: - Redials are 30 to 90s apart, so the error can take roughly 90s plus dial time. - If the last connection drops just before a search ends, a real `NotFound` can be replaced with "not connected".  Part of #4166 (rerouting on peer reconnect and pre-routing telemetry remain open).  [AI-assisted - Gemini]
+  **Post-Mortem & Fix Analysis**:
+  > ### Review Summary - **HEAD SHA reviewed:** `c3cc4f58e4a020b3604ff8d4f4256693bffa7ea5` - **Risk tier:** Full - **Blind lenses run:**   - Initial round on `321dd878`: threads #4724, #4725, #4726, #4727, #4730 (`BLOCKING=0`), #4728 (Gemini, `BLOCKING=2`), #4729 (`BLOCKING=1`), all fixed in `3dad1530`   - Delta to `3dad1530`: threads #4786, #4787, #4788, #4789, #4790 (Gemini substituting for paused Codex), #4791 (`BLOCKING=0`)   - Delta to final head `c3cc4f58` (tests/comments only): threads #4831, #4832, #4839 (`BLOCKING=0`) - **Local tests:** 11,735 library tests, `isolated_node_regression`, gateway-outage simulation, fmt, and clippy passed on `3dad1530`; clippy and 26 related tests passed on `c3cc4f58`.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues; 2 info-level notes  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md **Files reviewed:** 15  I read the full diff. The PR description wasn't in the precomputed inputs, so I couldn't check it for the required sections.  #### Warnings None.  - **Regression coverage:** the `fix:` PR has tests for the specific bug. They cover fail-fast with fresh failures at two timings, and no early exit for a slow-to-connect node. Each case in that test lacks one part of the evidence. They also cover sub-op GETs not being cut short, exhaustion with no connection, NotFound being kept when connected or alone, and the lost-route wait ending early or being skipped. There is also a simulation e2e test and a unit test for the gap rule. - **Docs:** `.claude/rules/operations.md` is updated for the new behavior. - **Production code:** it adds no `.unwrap()`, no fire-and-forget spawns and no unjittered retry loop. The 500 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,1215 +1764,997 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34a53e09` (2026-12-22)
-**Commit Message**: fix(subscribe): scale subscription renewal capacity and prioritize expiring leases (#6898)
+### Incident Patch 1: `01039306` (2026-12-22)
+**Commit Message**: fix(get): fail fast with EmptyRing when no gateways are reachable (#6903)
 
-**File**: `.claude/rules/ring.md` (modified, +8/-0)
+**File**: `.claude/rules/operations.md` (modified, +10/-0)
 ```diff
-@@ -621,6 +621,14 @@ shared handle_peer_interests_hashes helper):
-     subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
-     requests that ended unregistered. The gauge should read 0; a persistent
-     non-zero value means a registration path bypassed admission.
-+  → subscription_leases_lapsed_total and subscription_renewals_deferred_total
-+    (router snapshot and OTLP, #5564) count leases that expired while a client
-+    or a strictly farther downstream still needed them, and eligible renewals a
-+    tick left for the next one. Rising together, the batch is too small: either
-+    the per-tick cap (Ring::MAX_RECOVERY_ATTEMPTS_PER_INTERVAL) is too low, or
-+    the event loop is congested and cut it (WARN "Notification channel"), in
-+    which case do NOT raise the cap. Lapses alone: renewals fail, find no other
-+    host, or the node is disconnected.
- ```
- 
- ### Cleanup Exemptions Must Be Bounded
+@@ -186,6 +186,16 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     rule closing the path to a silent single host: its other retries go to
+     peers whose paths to that host are closing too, and each answers
+     NotFound once its forward is cut.
++  → A client GET on a node with NO connection answers "not connected"
++    (`ErrorKind::EmptyRing`), never NotFound (#4166). It ends early only when
++    `bootstrap::ConnectionWatch::until_not_connected` resolves: no connection
++    of any kind, and a dial to EVERY configured gateway failed since both the
++    GET's start and the last connection, with no gateway dial running
++    (`OpManager::gateway_dials`, written by the event loop, cleared by any
++    established connection). Keep it failing open: a node that is only slow to
++    connect must go on retrying until one fresh round of dials has failed, so
++    an old failure, or a gateway in backoff, is not evidence. A node with no gateway but itself still answers NotFound,
++    and sub-op GETs are not cut short.
+   → Every router label carries its routing-dataset source (#5648): the
+     recorder passes its `AttemptOrigin` to the sink, and relay-observed
+     events (recorder relay labels, legacy relay `SuccessUntimed`,
 ```
 
-**File**: `.config/nextest.toml` (modified, +11/-3)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +14/-0)
 ```diff
-@@ -184,14 +184,22 @@ filter = "test(graceful_shutdown_on_sigterm_exits_zero)"
- retries = 0
- slow-timeout = { period = "300s", terminate-after = 2 }
+@@ -1454,6 +1454,13 @@ impl P2pConnManager {
+             }
+         }
  
--# #5176: three simulation tests run 138-147s on CI against the default 240s
-+# #4601 / #5564: 200 contracts on one node of a 9-node simulation, two seeds
-+# of ~450s virtual time each. The count must exceed the renewal cap (167) for
-+# the cap to be exercised. Measured ~90s wall-clock per seed on nova while it
-+# was also compiling.
-+[[profile.ci.overrides]]
-+filter = "test(test_subscription_renewal_load_stays_bounded)"
-+slow-timeout = { period = "300s", terminate-after = 2 }
++        // From here on the address is dialled, or a dial to it is already
++        // running, so its last failure is no longer news (#4166).
++        self.bridge
++            .op_manager
++            .gateway_dials
++            .record_started(peer_addr);
 +
-+# #5176: two simulation tests run 138-147s on CI against the default 240s
- # cap (~1.6x headroom, measured over nine runs). Their spread is 1-16%, so they
- # are stable rather than erratic — the risk is a systematically slower runner
--# breaching the cap for all of them at once, not intermittent flakiness. The
-+# breaching the cap for both of them at once, not intermittent flakiness. The
- # `Simulation` job runs on `merge_group` as well as `pull_request`, so a
- # breach stalls the whole merge queue, not just one PR.
- [[profile.ci.overrides]]
--filter = "test(test_subscription_renewal_load_stays_bounded) | test(test_connection_growth_plateau_diagnostic) | test(test_connection_growth_stall_regression)"
-+filter = "test(test_connection_growth_plateau_diagnostic) | test(test_connection_growth_stall_regression)"
- slow-timeout = { period = "150s", terminate-after = 2 }
+         // A UDP dial to an address with a native dial pending runs beside it
+         // (`EventListenerState::udp_beside_native`), and a later UDP dial
+         // joins the one already beside it.
+@@ -2305,6 +2312,10 @@ impl P2pConnManager {
+                     && !peer_addr.ip().is_unspecified()
+                 {
+                     state.peer_backoff.record_failure(peer_addr);
++                    self.bridge
++                        .op_manager
++                        .gateway_dials
++                        .record_failure(peer_addr);
+                 }
  
- # The post-update probation tests (#5232) spawn the real `freenet` binary and
+                 let pending_txs = state
+@@ -3000,6 +3011,9 @@ impl P2pConnManager {
+         origin_tx: Option<Transaction>,
+     ) -> anyhow::Result<()> {
+         let mut broadcast_ready: Option<bool> = None;
++        // The network is reachable, whoever this is: a client GET must not be
++        // told "not connected" on the strength of earlier failed dials (#4166).
++        self.bridge.op_manager.gateway_dials.reset();
+         let connection_manager = &self.bridge.op_manager.ring.connection_manager;
+         // For transient connections, we may not know the peer's identity yet - use connection's remote_addr
+         let peer_addr = peer_id
 ```
 
-**File**: `crates/core/src/node/network_status.rs` (modified, +2/-1)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +61/-0)
 ```diff
-@@ -836,7 +836,8 @@ pub enum ReconcileShadowSite {
-     /// by the recovery loop). **FLIPPED (keystone sub-task 3, #4642):** this site
-     /// no longer records a shadow — it DRIVES (`OpManager::reconcile_wants_renewal`
-     /// gates the renewal spawn). The counter is retained but its meaning shifted:
--    /// `comparisons` now counts renewal-gate decisions and `divergences`/`renew`
-+    /// `comparisons` now counts renewal-gate decisions, one per due contract per
-+    /// tick (before #5564, at most one batch per tick), and `divergences`/`renew`
-     /// count the times the STRICT-farther interest gate SUPPRESSED a renewal the
-     /// old ANY-downstream set would have done — the "renewal tracks active demand,
-     /// not cache size" ship-gate falsifier (design §5a / #3763), not a divergence.
-```
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +47/-19)
-```diff
-@@ -120,7 +120,7 @@ const CONNECTION_DROP_SHADOW_SCAN_CAP: usize = 1024;
- /// storm the #3763 firefight fought. The prompt path re-roots at most this many
- /// contracts per drop; the remainder are re-rooted by the ordinary ~30s renewal
- /// loop at ITS own rate cap (`MAX_RECOVERY_ATTEMPTS_PER_INTERVAL`), so a mass
--/// disconnect degrades to a bounded trickle instead of an O(contracts) burst.
-+/// disconnect degrades to bounded, spread-out batches instead of an O(contracts) burst.
- /// Kept below the renewal loop's per-tick cap: a drop is a spikier trigger than a
- /// scheduled tick, so its prompt burst is deliberately smaller. Per-contract
- /// backoff (`can_request_subscription`) and pending-dedup
-@@ -1650,9 +1650,9 @@ impl OpManager {
-                 .has_farther_downstream_subscriber(contract, my_location),
-             // Recent local GET/PUT access is REAL demand (invariant 3): a
-             // read-only / PUT-only contract (River UI container, web/UI
--            // containers) is emitted by `contracts_needing_renewal()` branch 3
--            // but has no subscription, so without this the P6 renewal gate would
--            // drop its lease and it would leave the update mesh.
-+            // containers) has no subscription, so without this the collapse
-+            // gate would tear it out of the update mesh. The renewal gate
-+            // (`reconcile_wants_renewal`) reads the same signal itself.
-             has_recent_local_client_access: self.ring.has_recent_local_client_access(contract),
-             state_present: self.ring.contract_state_present(contract),
-             is_subscribed: self.ring.is_subscribed(contract),
-@@ -1708,10 +1708,9 @@ impl OpManager {
-     ///
-     /// This is the first driver-backed reconcile decision: it no longer records a
-     /// shadow divergence, it DRIVES. Given a contract the renewal loop is about to
--    /// renew, it builds a FRESH [`reconcile::ReconcileInputs`] snapshot AT EMISSION
--    /// time (the TOCTOU revalidation guard — the decision is made from the live
--    /// maps at the instant the renewal would fire, never a stale earlier read) and
--    /// applies the controller's interest gate [`reconcile::wants_renewal`] =
-+    /// renew, it reads the demand signals from the live maps in the same tick that
-+    /// spawns the renewal (the TOCTOU revalidation guard) and
-+    /// applies the controller's interest gate [`reconcile::in_demand`] =
-     /// design §5a `contract_in_use`: renew iff a **local client**, a
-     /// **STRICTLY-farther** downstream subscriber (piece D: a downstream counts
-     /// only when strictly farther from the key, so two mutual co-hosts cannot renew
-@@ -1750,14 +1749,42 @@ impl OpManager {
-     /// `Unsubscribe` wire action when it is later flipped, since that path does not
-     /// pass through `can_request_subscription`.)
-     pub(crate) fn reconcile_wants_renewal(&self, contract: &ContractKey) -> bool {
--        let Some(inputs) = self.build_reconcile_inputs(contract) else {
--            // Distance-blind snapshot: never collapse a chain on a blind read.
-+        let Some(my_location) = self.ring.connection_manager.own_location().location() else {
-+            // Distance-blind: never collapse a chain on a blind read.
-             return true;
-         };
--        // The controller's interest gate (design §5a `contract_in_use`), computed
--        // from the fresh at-emission snapshot. This wrapper only supplies the
--        // snapshot; the decision lives in the pure reconcile core.
--        reconcile::wants_renewal(&inputs)
-+        // The controller's interest gate (design §5a `contract_in_use`). This
-+        // wrapper only supplies the three demand signals; the decision lives in
-+        // the pure reconcile core. It builds no `ReconcileInputs`: the other
-+        // fields play no part here and cost a redb read per contract, while the
-+        // renewal loop runs this for every due candidate (#5564).
-+        reconcile::in_demand(
-+            self.ring.has_client_subscriptions(contract),
-+            || self.ring.has_recent_local_client_access(contract),
-+            || self.has_farther_downstream_subscriber(contract, my_location),
-+        )
-+    }
-+
-+    /// Whether a lease that just expired was still needed (#5564): a local
-+    /// client or a strictly farther downstream subscriber depended on it. A
-+    /// lease held only by closer co-hosts is meant to lapse (that is how a
-+    /// chain collapses), so it does not count. Neither does recent local
-+    /// GET/PUT access alone: `contracts_needing_renewal` does not renew such a
-+    /// lease ahead of expiry, it re-subscribes the contract afterwards. (With a
-+    /// closer downstream as well it is renewed ahead, and its lapse goes
-+    /// uncounted.) A
-+    /// banned contract is never renewed, so its lease does not count either.
-+    pub(crate) fn lapsed_lease_was_needed(&self, contract: &ContractKey) -> bool {
-+        if self.ring.contract_ban_list.is_ba
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +580/-287)
-```diff
-@@ -606,24 +606,59 @@ pub(crate) enum OpManagerState<T> {
-     Detached,
+@@ -5904,6 +5904,67 @@ async fn a_newer_native_connection_replaces_the_held_one() {
+     assert_ne!(h.mgr.held_native[&addr].connection_id, first, "the newer");
  }
  
-+/// Due leases that go ahead of each contract without a lease in a renewal
-+/// tick's order. A due lease still delivers updates and loses them if it
-+/// waits, so most positions are for leases. A contract without one is already
-+/// missing updates, so it keeps every fourth position however many leases are
-+/// due.
-+const LEASED_RENEWALS_PER_LEASELESS: usize = 3;
++/// #4166: a failed dial to a configured gateway is recorded for client GETs, a
++/// failed native attempt (its UDP fallback follows) or one to another peer is
++/// not. A dial that starts clears it (one refused by the redial backoff did not
++/// start), and so does any established connection.
++#[tokio::test]
++async fn gateway_dial_outcomes_reach_the_not_connected_check() {
++    use crate::operations::connect::native::DialTransport;
++    let gw = PeerKeyLocation::new(key(), "203.0.113.234:6480".parse().unwrap());
++    let other = PeerKeyLocation::new(key(), "203.0.113.234:6481".parse().unwrap());
++    let configured = gw.clone();
++    let mut h = Harness::with_config("gateway-dials-4166", move |config| {
++        let location = crate::ring::Location::from_address(&configured.socket_addr().unwrap());
++        config
++            .gateways
++            .push(crate::node::InitPeerNode::new(configured, location));
++    })
++    .await;
++    let start = tokio::time::Instant::now();
++    let all_failed = |h: &Harness| {
++        let dials = &h.mgr.bridge.op_manager.gateway_dials;
++        dials.all_failed_since(start)
++    };
++    for (peer, transport, expected) in [
++        (&other, DialTransport::Udp, false),
++        (&gw, DialTransport::native_now(), false),
++        (&gw, DialTransport::Udp, true),
++    ] {
++        let _pending = pending_connect_peer_over(&mut h, peer.clone(), transport).await;
++        h.handshake_event(HandshakeEvent::OutboundFailed {
++            transaction: Transaction::new::<ConnectMsg>(),
++            peer: peer.clone(),
++            error: ConnectionError::Timeout,
++            transient: false,
++            transport,
++            native_outcome: None,
++            origin: crate::transport::NatAttemptOrigin::Gateway,
++        })
++        .await;
++        assert_eq!(all_failed(&h), expected, "{peer} over {transport:?}");
++    }
++    let gw_addr = gw.socket_addr().unwrap();
++    assert!(h.state.peer_backoff.is_in_backoff(gw_addr), "premise");
++    let _refused = pending_connect_peer_over(&mut h, gw.clone(), DialTransport::Udp).await;
++    assert!(
++        all_failed(&h),
++        "a dial refused by the backoff changes nothing"
++    );
++    h.state.peer_backoff.record_success(gw_addr);
++    let _redial = pending_connect_peer_over(&mut h, gw.clone(), DialTransport::Udp).await;
++    assert!(!all_failed(&h), "a running redial may still succeed");
++    h.mgr
++        .bridge
++        .op_manager
++        .gateway_dials
++        .record_failure(gw_addr);
++    assert!(all_failed(&h));
++    h.handshake_event(Arrival::OutboundUdp.event(&other, false))
++        .await;
++    assert!(!all_failed(&h), "a connection to anyone clears it");
++}
 +
-+// One renewal tick fits in the relay slots a neighbour gives one source. A
-+// module-level const, because an unused associated const is never evaluated.
-+const _: () = assert!(
-+    Ring::MAX_RECOVERY_ATTEMPTS_PER_INTERVAL < crate::operations::relay_admission::PER_SOURCE_CAP
-+);
+ /// Gate 16: only a native setup's own end is carried to its requesters. A
+ /// native dial that fails locally before any setup runs (here the handshake
+ /// channel is closed) and a UDP dial's failure both answer `Err(None)`.
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +14/-7)
+```diff
+@@ -351,6 +351,9 @@ pub(crate) struct OpManager {
+     /// Used by connection_maintenance to directly attempt gateway connections
+     /// when the node has zero ring connections (#3219).
+     pub configured_gateways: Arc<Vec<PeerKeyLocation>>,
++    /// When the last dial to each configured gateway failed; lets a client
++    /// GET say "not connected" instead of waiting out its retries (#4166).
++    pub(crate) gateway_dials: Arc<crate::operations::bootstrap::GatewayDials>,
+     /// Tracks contracts for which a self-healing GET has been triggered
+     /// (e.g., when an UPDATE broadcast fails due to missing contract parameters).
+     /// Maps contract instance ID to the timestamp (ms since epoch via GlobalSimulationTime)
+@@ -525,6 +528,7 @@ impl Clone for OpManager {
+             bootstrap_pacer: self.bootstrap_pacer.clone(),
+             blocked_addresses: self.blocked_addresses.clone(),
+             configured_gateways: self.configured_gateways.clone(),
++            gateway_dials: self.gateway_dials.clone(),
+             pending_contract_fetches: self.pending_contract_fetches.clone(),
+             // The SAME node, so the same identity. A fresh id here would make
+             // one node look like two to the delegate-interest hold map.
+@@ -1019,6 +1023,11 @@ impl OpManager {
+             "update_propagation_summary",
+             update_propagation_stats.clone().start_summary_task(),
+         );
++        let configured_gateways: Vec<PeerKeyLocation> = config
++            .gateways
++            .iter()
++            .map(|gw| gw.peer_key_location.clone())
++            .collect();
+         let bootstrap_pacer = Arc::new(Mutex::new(
+             crate::operations::connect::bootstrap::BootstrapPacer::new(
+                 ring.connection_manager.transient_ttl(),
+@@ -1100,13 +1109,11 @@ impl OpManager {
+                 .blocked_addresses
+                 .as_ref()
+                 .map(|a| Arc::new(a.clone())),
+-            configured_gateways: Arc::new(
+-                config
+-                    .gateways
+-                    .iter()
+-                    .map(|gw| gw.peer_key_location.clone())
+-                    .collect(),
+-            ),
++            gateway_dials: Arc::new(crate::operations::bootstrap::GatewayDials::new(
++                &configured_gateways,
++                config.key_pair.public(),
++            )),
++            configured_gateways: Arc::new(configured_gateways),
+             pending_contract_fetches,
+             node_identity,
+             active_relay_get_txs,
+```
+
+**File**: `crates/core/src/operations/bootstrap.rs` (modified, +235/-3)
+```diff
+@@ -10,10 +10,16 @@
+ //! selection core out of GET so PUT, UPDATE, and SUBSCRIBE reuse exactly the
+ //! same rule at their own decision points (#4365).
+ 
++use std::collections::HashMap;
+ use std::net::SocketAddr;
++use std::time::Duration;
 +
- /// Order one renewal tick's (already shuffled) candidates: at most
- /// `provisional_slots` provisional leases (#2524) first, then every ordinary
- /// candidate, then the remaining provisional ones. The loop spends its batch
- /// from the front, so provisional leases get priority without ever taking more
- /// than `provisional_slots` slots from ordinary renewals that need them; when
- /// there are too few ordinary candidates the rest fall to provisional ones.
--/// Order within each group is preserved.
++use parking_lot::Mutex;
++use tokio::time::Instant;
+ 
+ use crate::node::OpManager;
+ use crate::ring::PeerKeyLocation;
++use crate::transport::{TransportPublicKey, normalize_mapped_addr};
+ 
+ /// Pure selection core for the bootstrap gateway fallback (#4361).
+ ///
+@@ -84,9 +90,10 @@ pub(crate) fn select_bootstrap_gateway(
+ /// each attempt waits its full per-attempt timeout before advancing,
+ /// where the pre-fallback behavior failed instantly. The instant
+ /// failure was a false answer (a false "contract absent" for GET, a
+-/// false "success" for PUT), so slower but honest is preferred; a
+-/// distinct fail-fast "not bootstrapped / unreachable" client error is
+-/// #4166's scope.
++/// false "success" for PUT), so slower but honest is preferred. A client
++/// GET does not wait that out: it ends with a "not connected" error once
++/// [`ConnectionWatch::until_not_connected`] resolves (#4166). The other operations
++/// still do.
+ pub(crate) fn bootstrap_gateway_target(
+     op_manager: &OpManager,
+     is_excluded: impl Fn(SocketAddr) -> bool,
+@@ -99,10 +106,235 @@ pub(crate) fn bootstrap_gateway_target(
+     )
+ }
+ 
++/// The least time a client GET searches before it may be told the node is not
++/// connected (#4166), so that dials failing at once do not end it straight
++/// away.
++const NOT_CONNECTED_MIN_SEARCH: Duration = Duration::from_secs(15);
++
++/// How often [`ConnectionWatch::until_not_connected`] looks.
++const NOT_CONNECTED_POLL: Duration = Duration::from_millis(500);
++
++/// A longer gap than this between two looks means the watch did not see what
++/// happened meanwhile (a reply was being assembled), so the evidence is
++/// collected afresh. This does not notice a host that slept: `Instant` stands
++/// still during suspend on Linux. [`GatewayDials::reset`] on resume does that.
++const NOT_CONNECTED_MAX_GAP: Duration = Duration::from_secs(5);
++
++/// When the last dial to each configured gateway failed (#4166).
 +///
-+/// Ordinary candidates with a lease go soonest-expiring first (#5564), with
-+/// one candidate without a lease after every
-+/// [`LEASED_RENEWALS_PER_LEASELESS`]. Otherwise the shuffled order is kept, so
-+/// the same failing contracts do not always go first.
- fn order_renewal_candidates(
-     candidates: Vec<ContractKey>,
-     is_provisional: impl Fn(&ContractKey) -> bool,
-+    expires_at: impl Fn(&ContractKey) -> Option<Instant>,
-     provisional_slots: usize,
- ) -> Vec<ContractKey> {
-     let (provisional, ordinary): (Vec<_>, Vec<_>) =
-         candidates.into_iter().partition(|key| is_provisional(key));
-     let split = provisional_slots.min(provisional.len());
-     let mut ordered = Vec::with_capacity(provisional.len() + ordinary.len());
-     ordered.extend_from_slice(&provisional[..split]);
--    ordered.extend(ordinary);
++/// Written by the event loop, read by client GETs. Holds the configured
++/// gateways other than this node only, so it cannot grow.
++#[derive(Debug)]
++pub(crate) struct GatewayDials {
++    /// `None` while a dial is running, before the first one, and once any
++    /// connection has been made since the failure.
++    failed_at: Mutex<HashMap<SocketAddr, Option<Instant>>>,
++}
 +
-+    let mut leased = Vec::new();
-+    let mut leaseless = Vec::new();
-+    for key in ordinary {
-+        match expires_at(&key) {
-+            Some(at) => leased.push((at, key)),
-+            None => leaseless.push(key),
++impl GatewayDials {
++    /// `own_pub_key` leaves out this node's own entry, whatever address the
++    /// gateway list gives it.
++    pub(crate) fn new(
++        configured_gateways: &[PeerKeyLocation],
++        own_pub_key: &TransportPublicKey,
++    ) -> Self {
++        Self {
++            failed_at: Mutex::new(
++                configured_gateways
++                    .iter()
++                    .filter(|gw| gw.pub_key() != own_pub_key)
++                    .filter_map(|gw| gw.socket_addr())
++                    .map(|addr| (normalize_mapped_addr(addr), None))
++                    .collect(),
++            ),
 +        }
 +    }
-+    leased.sort_by_key(|(at, _)| *at); // stable: ties keep the shuffled order
-+    let mut leaseless = leaseless.into_iter();
-+    for group in leased.chunks(LEASED_RENEWALS_PER_LEASELESS) {
-+        ordered.extend(group.iter().map(|(_, key)| *key));
-+        if group.len() == LEASED_RENEWALS_PER_LEASELESS {
-+            ordered.extend(leaseless.next());
++
++    fn set(&self, addr: SocketAddr, failed_at: Option<Instant>) {
++        if let Some(entry) = self.failed_at.lock().get_mut(&normalize_mapped_addr(addr)) {
++            *entry = failed_at;
 +        }
 +    }
-+    ordered.extend(leaseless);
-     ordered.extend_from_slice(&provisional[split..]);
-     ordered
- }
-@@ -714,7 +749,7 @@ fn most_keyward_among(
- // (`renewal_shadow_actual` + `record_renewal_shadow`) were REMOVED when the
- // renewal site was flipped from record-only shadow to actually DRIVING the
- // controller's decision. The drive lives in `OpManager::reconcile_wants_renewal`
--// (built from a fresh at-emission snapshot) and is consulted inline in the
-+// (read fresh from the live maps) and is consulted inline in the
- // renewal loop; the RENEWAL reconcile counter now measures the flip's
- // interest-gate suppression rate rather than a shadow divergence.
++
++    /// A dial to `addr` started: it may succeed, so an earlier failure no
++    /// longer counts. Ignored unless `addr` is a configured gateway.
++    pub(crate) fn record_started(&self, addr: SocketAddr) {
++        self.set(addr, None);
++    }
++
++    /// A dial to `addr` failed. Ignored unless `addr` is a configured gateway.
++    pub(crate) fn record_failure(&self, addr: SocketAddr) {
++        self.set(addr, Some(Instant::now()));
++    }
++
++    /// Forget every failure. Called when any connection is established, to a
++    /// gateway or not (the network is reachable, so earlier failures say
++    /// nothing), and when the host resumes from suspend.
++    pub(crate) fn reset(&self) {
++        self.failed_at.lock().values_mut().for_each(|at| *at = None);
++    }
++
++    /// Whether a gateway other than this node is configured.
++    fn has_remote_gateway(&self) -> bool {
++        !self.failed_at.lock().is_empty()
++    }
++
++    /// Whether the last dial to every remote gateway (at least one) failed at
++    /// `since` or later, whenever it started, and none is being dialled now.
++    pub(crate) fn all_failed_since(&self, since: Instant) -> bool {
++        let failed_at = self.failed_at.lock();
++        !failed_at.is_empty()
++            && failed_at
++                .values()
++                .all(|at| at.is_some_and(|at| at >= since))
++    }
++}
++
++/// Whether this node has gateways to join through and currently no connection
++/// at all, in the ring or outside it (#4166). It says nothing about how long
++/// that has been so, nor whether it is about 
+```
+
+**File**: `crates/core/src/operations/get.rs` (modified, +2/-0)
+```diff
+@@ -7,6 +7,8 @@
+ // crates consume them.
  
-@@ -2401,6 +2436,10 @@ impl Ring {
-             snapshot.subscribe_unadmitted_overload_total = Some(overload);
-             snapshot.subscribe_unadmitted_cannot_host_total = Some(cannot_host);
-             snapshot.subscribe_unadmitted_evicted_total = Some(evicted);
-+            snapshot.subscription_leases_lapsed_total =
-+                Some(ring.subscription_leases_lapsed_total());
-+            snapshot.subscription_renewals_deferred_total =
-+                Some(ring.subscription_renewals_deferred_total());
-             // Local-client GET hit-rate (#4642 A3): served-locally vs routed to
-             // the network. Driven by the real serve/forward decision in the
-             // client GET handler, so it is read from the manager counters (not
-@@ -3110,15 +3149,42 @@ impl Ring {
+ mod first_hops_log;
++#[cfg(all(test, feature = "simulation_tests"))]
++mod not_connected_sim_e2e_tests;
+ pub(crate) mod op_ctx_task;
+ pub(crate) mod piped_code;
+ 
+```
+
+**File**: `crates/core/src/operations/get/not_connected_sim_e2e_tests.rs` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++//! End to end, on the simulated network: a client GET on a node that has lost
++//! its only gateway (#4166).
++//!
++//! The module name carries `sim_e2e_tests` so the simulation job's filter
++//! (`test(sim_e2e_tests)`) selects it.
++
++use std::time::Duration;
++
++use crate::node::testing_impl::{NodeLabel, ScheduledOperation, SimNetwork, SimOperation};
++use crate::ring::PeerConnectionBackoff;
++use crate::tracing::GetExhaustionReason;
++use crate::tracing::event_kind::{EventKind, GetEvent, GetTerminalOutcome};
++
++/// The time between scheduled GETs: longer than the whole retry budget of a
++/// GET (four 60 s attempts), so each GET ends before the next starts.
++const GET_INTERVAL: Duration = Duration::from_secs(250);
++
++/// While the gateway is up, a GET for a contract nobody has is NotFound. Once
++/// it has crashed and a redial fails, a GET ends as "not connected", before its
++/// first attempt has timed out. After the gateway recovers and the node
++/// rejoins, a GET is NotFound again: the failed dials are not remembered.
++#[test]
++fn client_get_reports_not_connected_only_while_the_gateway_is_down() {
++    const NAME: &str = "get-not-connected-4166";
++    const SEED: u64 = 0x4166_0001;
++    let rt = tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .build()
++        .unwrap();
++    let mut sim = rt.block_on(SimNetwork::new(NAME, 1, 1, 7, 3, 10, 1, SEED));
++    sim.use_mock_wasm = true;
++    sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
++    sim.with_controlled_op_interval(GET_INTERVAL);
++    // Production's backoff, whatever `FREENET_BACKOFF_BASE_SECS` CI sets.
++    sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
++
++    let gateway = NodeLabel::gateway(NAME, 0);
++    // A different absent contract each time, so the not-found backoff never
++    // answers.
++    let get = |seed: u8| {
++        ScheduledOperation::new(
++            NodeLabel::node(NAME, 1),
++            SimOperation::Get {
++                contract_id: *SimOperation::create_test_contract(seed).key().id(),
++                return_contract_code: false,
++                subscribe: false,
++            },
++        )
++    };
++    let ops = vec![
++        get(1),
++        ScheduledOperation::new(gateway.clone(), SimOperation::CrashNode),
++        // In flight when the node notices the gateway is gone.
++        get(2),
++        // Issued with the node already cut off.
++        get(3),
++        ScheduledOperation::new(gateway, SimOperation::RecoverNode),
++        // Rejoining may take most of this GET.
++        get(4),
++        get(5),
++    ];
++    let logs = sim.event_logs_handle();
++    let result = sim.run_controlled_simulation(
++        SEED,
++        ops,
++        Duration::from_secs(1800),
++        Duration::from_secs(60),
++    );
++    assert!(
++        result.turmoil_result.is_ok(),
++        "simulation must complete: {:?}",
++        result.turmoil_result.err()
++    );
++    assert!(result.crash_packets_dropped > 0, "premise: the crash bit");
++
++    let logs = rt.block_on(async { logs.lock().await.clone() });
++    let mut ended = Vec::new();
++    for seed in 1..=5u8 {
++        let wanted = *SimOperation::create_test_contract(seed).key().id();
++        let terminal: Vec<_> = logs
++            .iter()
++            .filter_map(|log| {
++                if let EventKind::Get(GetEvent::ClientTerminal {
++                    instance_id,
++                    outcome,
++                    exhaustion_reason,
++                    elapsed_ms,
++                    is_sub_op: false,
++                    ..
++                }) = &log.kind
++                    && *instance_id == wanted
++                {
++                    Some((*outcome, *exhaustion_reason, *elapsed_ms))
++                } else {
++                    None
++                }
++            })
++            .collect();
++        assert_eq!(terminal.len(), 1, "GET {seed} ends once: {terminal:?}");
++        ended.push(terminal[0]);
++    }
++    println!("outcome, reason, elapsed ms per GET: {ended:?}");
++    let not_connected = Some(GetExhaustionReason::NotConnected);
++    assert_eq!(ended[0].0, GetTerminalOutcome::NotFound, "{ended:?}");
++    assert_eq!(ended[1].1, not_connected, "{ended:?}");
++    assert_eq!(ended[2].1, not_connected, "{ended:?}");
++    // Ended by the failed redial. With one gateway, a GET that is not cut
++    // short runs out of peers to try after one 60 s attempt.
++    assert!(ended[2].2 < 55_000, "fails fast: {ended:?}");
++    // The node may or may not rejoin within GET 4; either answer is honest.
++    assert!(
++        ended[3].0 == GetTerminalOutcome::NotFound || ended[3].1 == not_connected,
++        "{ended:?}"
++    );
++    assert_eq!(ended[4].0, GetTerminalOutcome::NotFound, "{ended:?}");
++}
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +535/-9)
+```diff
+@@ -53,7 +53,7 @@ use crate::operations::op_ctx::{
+ };
+ use crate::operations::OpError;
+ use crate::operations::VisitedPeers;
+-use crate::operations::bootstrap::bootstrap_gateway_target;
++use crate::operations::bootstrap::{ConnectionWatch, bootstrap_gateway_target, has_no_connection};
+ use crate::operations::route_attempt::{
+     AttemptFailure, AttemptOrigin, LabelMode, RouteAttemptRecorder, is_existence_proof,
+     report_originator_route_outcome,
+@@ -610,6 +610,8 @@ async fn drive_client_get_inner(
+         pinned_only: false,
+         first_hops: Default::default(),
+         lost_route: LostRouteWait::for_client_get(),
++        connection_watch: Some(ConnectionWatch::start()),
++        not_connected: false,
+     };
+ 
+     let (loop_result, streaming_assembly) = drive_get_with_assembly_retry(
+@@ -963,6 +965,15 @@ async fn drive_client_get_inner(
+             Ok(DriverOutcome::Publish(host_result))
+         }
+         RetryLoopOutcome::Exhausted(cause) => {
++            // Not connected to anyone (#4166): do not answer NotFound. Either
++            // the driver gave up because the node is cut off, or the retries
++            // ran out (an attempt ends at once when its connection drops) with
++            // no connection left. `saw_not_found` cannot tell a peer's answer
++            // apart here: the loopback relay also answers NotFound when the
++            // connection it forwarded over is cut.
++            if driver.not_connected || has_no_connection(op_manager) {
++                return Ok(report_not_connected(op_manager, client_tx, &driver, &cause).await);
++            }
+             // Exhaustion after retry loop means every peer either responded
+             // NotFound or the operation could not be forwarded at all
+             // (e.g., isolated gateway with zero ring connections). Surface
+@@ -1044,6 +1055,47 @@ async fn drive_client_get_inner(
+     }
+ }
+ 
++/// End a client GET that found this node without any connection (#4166).
++///
++/// The client gets `ErrorKind::EmptyRing`, the error a request gets while the
++/// node has no ring connection; the HTTP gateway serves its "connecting" page
++/// for it. Nothing is recorded in the not-found backoff, and the telemetry
++/// outcome is `TimeoutExhausted`: a cut-off node's NotFounds may be its own
++/// loopback relay's, so they do not show the contract is absent.
++async fn report_not_connected(
++    op_manager: &OpManager,
++    client_tx: Transaction,
++    driver: &GetRetryDriver<'_>,
++    cause: &str,
++) -> DriverOutcome {
++    tracing::info!(
++        tx = %client_tx,
++        instance_id = %driver.instance_id,
++        gave_up_early = driver.not_connected,
++        %cause,
++        "GET client: this node is not connected to any peer or gateway; \
++         returning a not-connected error to client"
++    );
++    emit_get_terminal_event(
++        op_manager,
++        client_tx,
++        driver.instance_id,
++        None,
++        GetTerminalOutcome::TimeoutExhausted,
++        false,
++        client_tx.is_sub_operation(),
++        driver.requests_sent,
++        None,
++        None,
++        None,
++        None,
++        Some(crate::tracing::GetExhaustionReason::NotConnected),
++    )
++    .await;
++    crate::node::network_status::record_op_result(crate::node::network_status::OpType::Get, false);
++    DriverOutcome::Publish(Err(ErrorKind::EmptyRing.into()))
++}
++
+ // --- Retry-driver state and classification ---
+ 
+ /// A GET's retry fallback (`GetRetryDriver::advance`, once the driver's own
+@@ -1321,6 +1373,13 @@ struct GetRetryDriver<'a> {
+     /// connection, and the wait for them once the retries run out (#6637).
+     /// See [`GetRetryDriver::await_lost_route`].
+     lost_route: LostRouteWait,
++    /// Ends this GET with a "not connected" error, instead of letting it wait
++    /// out its retries, once this node is known to be cut off (#4166). `Some`
++    /// for client GETs only: a sub-op GET has no user waiting and its callers
++    /// know only NotFound.
++    connection_watch: Option<ConnectionWatch>,
++    /// Set when `connection_watch` ended the search.
++    not_connected: bool,
+ }
+ 
+ /// Terminal value for the GET driver.
+@@ -1780,6 +1839,17 @@ impl RetryDriver for GetRetryDriver<'_> {
          }
      }
  
--    /// Maximum renewal tasks spawned per tick.
-+    /// Ticks in which a lease that falls due can still be renewed in time: the
-+    /// ticks in the renewal window (120 s / 30 s = 4) less the last one, which
-+    /// is too close to expiry for the spawn jitter (up to 15 s) plus a slow
-+    /// attempt.
-+    const RENEWAL_TICKS_BEFORE_EXPIRY: usize = (hosting::SUBSCRIPTION_RENEWAL_INTERVAL.as_secs()
-+        / Self::SUBSCRIPTION_RECOVERY_INTERVAL.as_secs())
-+        as usize
-+        - 1;
-+
-+    /// Maximum renewal tasks spawned per tick (167).
-+    ///
-+    /// Sized so that the largest set of leases one client may hold
-+    /// (`MAX_SUBSCRIPTIONS_PER_CLIENT`, 500), all subscribed together and so
-+    /// all due together, is renewed before it expires if nothing else is due.
-+    /// Two suc
-```
-
-**File**: `crates/core/src/ring/hosting.rs` (modified, +44/-3)
-```diff
-@@ -1038,6 +1038,13 @@ pub(crate) struct HostingManager {
-     /// (`UnadmittedCause`), at most one per request. Monotonic per-node
-     /// scalars, visible in release builds.
-     subscribe_unadmitted: [AtomicU64; 3],
-+    /// Subscription leases that expired while something still depended on them
-+    /// (#5564). Until the contract is re-subscribed its upstream sends it no
-+    /// UPDATEs. Monotonic per-node scalar.
-+    subscription_leases_lapsed: AtomicU64,
-+    /// Eligible renewals a tick left for the next one because its batch or
-+    /// its channel headroom ran out (#5564). Monotonic per-node scalar.
-+    subscription_renewals_deferred: AtomicU64,
-     /// Local `UpdateNotification` delivery outcomes (#4681). PER-NODE, not
-     /// process-global: the simulation harness runs many nodes as tasks inside
-     /// ONE process, so a `static` counter here would report the aggregate
-@@ -1289,6 +1296,8 @@ impl HostingManager {
-             local_get_serves: AtomicU64::new(0),
-             local_get_forwards: AtomicU64::new(0),
-             subscribe_unadmitted: [const { AtomicU64::new(0) }; 3],
-+            subscription_leases_lapsed: AtomicU64::new(0),
-+            subscription_renewals_deferred: AtomicU64::new(0),
-             notifications_dropped_channel_full: AtomicU64::new(0),
-             notifications_dropped_channel_closed: AtomicU64::new(0),
-             notifications_no_local_subscriber: AtomicU64::new(0),
-@@ -2550,6 +2559,13 @@ impl HostingManager {
-             .unwrap_or(false)
-     }
- 
-+    /// When the contract's subscription lease expires, or `None` without one.
-+    pub(crate) fn subscription_expires_at(&self, contract: &ContractKey) -> Option<Instant> {
-+        self.active_subscriptions
-+            .get(contract)
-+            .map(|lease| lease.expires_at)
-+    }
-+
-     /// Get all contracts with active subscriptions.
-     pub fn get_subscribed_contracts(&self) -> Vec<ContractKey> {
-         let now = self.time_source.now();
-@@ -4008,6 +4024,31 @@ impl HostingManager {
-         std::array::from_fn(|i| self.subscribe_unadmitted[i].load(Ordering::Relaxed))
-     }
- 
-+    /// Add `count` leases that expired while still in demand (#5564) and
-+    /// return the new total.
-+    pub(crate) fn record_subscription_leases_lapsed(&self, count: u64) -> u64 {
-+        self.subscription_leases_lapsed
-+            .fetch_add(count, Ordering::Relaxed)
-+            + count
-+    }
-+
-+    /// Monotonic count of leases that expired while still in demand.
-+    pub(crate) fn subscription_leases_lapsed_total(&self) -> u64 {
-+        self.subscription_leases_lapsed.load(Ordering::Relaxed)
-+    }
-+
-+    /// Add `count` eligible renewals one tick left for the next (#5564).
-+    pub(crate) fn record_subscription_renewals_deferred(&self, count: u64) {
-+        self.subscription_renewals_deferred
-+            .fetch_add(count, Ordering::Relaxed);
-+    }
-+
-+    /// Monotonic count of eligible renewals left for a later tick. One left
-+    /// over by several ticks counts once per tick.
-+    pub(crate) fn subscription_renewals_deferred_total(&self) -> u64 {
-+        self.subscription_renewals_deferred.load(Ordering::Relaxed)
-+    }
-+
-     /// Monotonic count of local-client GETs served from local hosted state.
-     pub(crate) fn local_get_serves(&self) -> u64 {
-         self.local_get_serves.load(Ordering::Relaxed)
-@@ -7074,9 +7115,9 @@ mod tests {
-     }
- 
-     /// Verify that hosted contracts are included in renewal and the renewal
--    /// system handles scale (200 hosted contracts). The batch limit in
--    /// renew_subscriptions_task (MAX_RECOVERY_ATTEMPTS_PER_INTERVAL = 10)
--    /// prevents subscription storms by processing at most 10 per cycle.
-+    /// system handles scale (200 hosted contracts). Leaving them out of the set
-+    /// is what prevents subscription storms (#3763); the per-tick batch limit
-+    /// (`Ring::MAX_RECOVERY_ATTEMPTS_PER_INTERVAL`) only bounds the burst.
-     #[test]
-     fn test_hosted_contracts_not_renewed_at_scale() {
-         let manager = HostingManager::new(DEFAULT_HOSTING_BUDGET_BYTES);
-```
-
-**File**: `crates/core/src/ring/hosting/reconcile.rs` (modified, +23/-12)
-```diff
-@@ -28,8 +28,8 @@
- //!
- //! - **Renewal (driven).** The renewal loop (`Ring::recover_orphaned_subscriptions`)
- //!   gates its per-contract renewal spawn on `OpManager::reconcile_wants_renewal`,
--//!   which builds a FRESH [`ReconcileInputs`] snapshot at emission time and applies
--//!   the interest gate [`wants_renewal`] = design §5a `contract_in_use` (renew iff
-+//!   which reads the demand signals from the live maps and applies
-+//!   the interest gate [`in_demand`] = design §5a `contract_in_use` (renew iff
- //!   a local client OR a STRICTLY-farther downstream depends on this peer). When it
- //!   goes false the loop skips the spawn and the lease lapses — non-renewal IS the
- //!   collapse primitive (§5a).
-@@ -260,7 +260,7 @@ pub(crate) struct ReconcileInputs {
-     /// [`has_local_client`](Self::has_local_client) and
-     /// [`has_farther_downstream_subscriber`](Self::has_farther_downstream_subscriber)
-     /// this forms `contract_in_use`, the interest gate for renewal / collapse.
--    /// Without it, the FLIP's renewal gate ([`wants_renewal`]) drops a
-+    /// Without it, the FLIP's renewal gate ([`in_demand`]) drops a
-     /// read-only/PUT-only contract the builder still emits, its lease lapses, it
-     /// leaves the mesh, and later local reads serve stale.
-     pub has_recent_local_client_access: bool,
-@@ -452,12 +452,14 @@ impl ReconcileActionDivergence {
- /// web/UI containers — must stay renewed in the mesh and retained. This is the
- /// SINGLE predicate that drives both the collapse rule inside [`reconcile`]
- /// (teardown fires iff `!contract_in_use`) and the FLIP's renewal gate
--/// ([`wants_renewal`]) — "a peer keeps hosting exactly as long as it keeps
-+/// ([`in_demand`]) — "a peer keeps hosting exactly as long as it keeps
- /// renewing, and stops both together" (design §6).
- pub(crate) fn contract_in_use(inputs: &ReconcileInputs) -> bool {
--    inputs.has_local_client
--        || inputs.has_farther_downstream_subscriber
--        || inputs.has_recent_local_client_access
-+    in_demand(
-+        inputs.has_local_client,
-+        || inputs.has_recent_local_client_access,
-+        || inputs.has_farther_downstream_subscriber,
-+    )
- }
- 
- /// The FLIP's RENEWAL gate (keystone sub-task 3, #4642; design doc §5a): whether
-@@ -469,7 +471,7 @@ pub(crate) fn contract_in_use(inputs: &ReconcileInputs) -> bool {
- /// (reads/PUTs are permanent demand, invariant 3). When it goes false the renewal loop
- /// skips the spawn, the lease lapses, and the chain collapses inward — non-renewal
- /// IS the collapse primitive (§5a). Consumed by
--/// `OpManager::reconcile_wants_renewal`, which supplies the fresh snapshot.
-+/// `OpManager::reconcile_wants_renewal`, which supplies the signals (lazily, cheapest first).
- ///
- /// It is deliberately NOT the reconcile *action set*: an in-use keyward ROOT (a
- /// local client, but no upstream to renew toward) emits `[]`/`[Announce]`, and an
-@@ -482,12 +484,16 @@ pub(crate) fn contract_in_use(inputs: &ReconcileInputs) -> bool {
- /// lease that lapsed under churn.
- ///
- /// Pure (no side effects): the DRIVING lives at the call site.
--pub(crate) fn wants_renewal(inputs: &ReconcileInputs) -> bool {
--    contract_in_use(inputs)
-+pub(crate) fn in_demand(
-+    has_local_client: bool,
-+    has_recent_local_client_access: impl FnOnce() -> bool,
-+    has_farther_downstream_subscriber: impl FnOnce() -> bool,
-+) -> bool {
-+    has_local_client || has_recent_local_client_access() || has_farther_downstream_subscriber()
- }
- 
- /// The FLIP's COLLAPSE gate (keystone P6, #4642; design doc §5a / §6): the exact
--/// INVERSE of [`wants_renewal`]. "A peer keeps hosting exactly as long as it keeps
-+/// INVERSE of [`in_demand`]. "A peer keeps hosting exactly as long as it keeps
- /// renewing, and stops both together" (§6) — so an active collapse fires precisely
- /// when the interest gate goes false: no local client, no STRICTLY-farther
- /// downstream subscriber, AND no recent local GET/PUT access (a recently read or
-@@ -504,7 +510,7 @@ pub(crate) fn wants_renewal(inputs: &ReconcileInputs) -> bool {
- /// telemetry (`record_upstream_divergence_comparison`), unflipped, so it can be
- /// re-measured before a future full compute-upstream flip.
- ///
--/// Like [`wants_renewal`], it gates on DEMAND, never on lease/upstream/root state:
-+/// Like [`in_demand`], it gates on DEMAND, never on lease/upstream/root state:
- /// the teardown mechanics below it are self-no-op'ing (`ring.unsubscribe` is a
- /// no-op without a lease; the wire `Unsubscribe` only fires when the stored flag
- /// resolves an upstream), so this gate does not re-derive them. It is only the
-@@ -526,6 +532,11 @@ mod tests {
-     use std::cmp::Ordering;
-     use std::net::SocketAddr;
- 
-+    /// The renewal gate as a function of a whole snapshot.
-+    fn wants_renewal(inputs: &ReconcileInputs) -> bool {
-+        contract_in_use(inputs)
-+    }
-+
-     /// A dummy computed upstream. Its identity is irrelevant to `reconcile`, which
-     /// on
-```
-
-**File**: `crates/core/src/ring/stranded_recovery.rs` (modified, +3/-2)
-```diff
-@@ -84,8 +84,9 @@ use crate::util::time_source::TimeSource;
- /// Node-wide recoveries allowed in a burst.
- pub(crate) const GLOBAL_BURST: f64 = 10.0;
- /// Node-wide steady-state rate: one recovery per this interval (20 a minute).
--/// Matches the outbound side, where a node starts at most
--/// `MAX_RECOVERY_ATTEMPTS_PER_INTERVAL` (10) renewals per 30 s cycle.
-+/// Far below what one node may ask for (`MAX_RECOVERY_ATTEMPTS_PER_INTERVAL`
-+/// renewals per 30 s), because each recovery pulls a whole contract state. A
-+/// refused holder backs off and asks again.
- pub(crate) const GLOBAL_REFILL_INTERVAL: Duration = Duration::from_secs(3);
- /// Recoveries one requester may trigger here in a burst. A member's node with a
- /// handful of stranded rooms recovers them in one burst.
-```
-
----
-
-### Incident Patch 2: `1a9c1e99` (2026-12-22)
-**Commit Message**: fix(ws): clean up closed client subscriptions and enforce 300s idle deadline (#6899)
-
-**File**: `.claude/rules/ring.md` (modified, +4/-3)
-```diff
-@@ -635,9 +635,10 @@ Any condition that exempts an entry from garbage collection
-      dropped task) triggers it.
- 
- A condition the entry can renew for itself does not bound it.
--A connection held open indefinitely is not yet bounded (#5922); an
--entry bounded only by connection close inherits that gap, and should
--say so where it is defined.
-+A peer connection held open indefinitely is not yet bounded (#5922
-+bounded only unresponsive client WebSockets); an entry bounded only by
-+connection close inherits that gap, and should say so where it is
-+defined.
- 
- Unbounded exemptions create permanent GC blind spots.
- 
-```
-
-**File**: `.claude/rules/transport.md` (modified, +1/-1)
-```diff
-@@ -422,7 +422,7 @@ update this section.
- - The listener stays the ONLY reader of the UDP socket; never add a second QUIC reader (`enable_quic_ingress` queue exists for that).
- - Fill the ingress queue with `try_reserve`, never a waiting send, so a slow endpoint cannot stall the listener; keep `QUIC_INGRESS_QUEUE_BYTES` in `declared_cache_ceiling`.
- - Queue only allow-set sources (`allow_quic_source`) so probers get no QUIC reply; per-source cap and `QUIC_INGRESS_QUIET_RESERVE` keep one source from starving others; native joiners use `QUIC_INGRESS_JOINER_DATAGRAMS`, never the reserve.
--- `QuicSourcePermit` keeps an address allowed; set capped at `QUIC_ALLOWED_SOURCES_MAX`; `allow_existing_quic_source` only for an address allowed now, so `accept` cannot resurrect a dropped one. The endpoint holds one permit per connection until quinn reports it closed (#5922).
-+- `QuicSourcePermit` keeps an address allowed; set capped at `QUIC_ALLOWED_SOURCES_MAX`; `allow_existing_quic_source` only for an address allowed now, so `accept` cannot resurrect a dropped one. The endpoint holds one permit per connection until quinn reports it closed, with no time bound.
- - Gateway native admission (`quic/admission.rs`, #5940 A7b) is ON since the floor release (`GATEWAY_NATIVE_ADMISSION` true, no runtime kill switch): call `enable_gateway_admission` ONLY inside `admission::enabled_at` (`the_node_enables_admission_only_behind_the_switch`). EVERY gateway configured `prefer` admits from release day, in the index or not (a `shadow` or `off` gateway does not: native joins carry data, `shadow` keeps data on UDP; `admit_native_joins_if_on` takes the mode from `quic_policy`): `enabled_at` reads only `is_gateway` and the constant, and no gateway reads its own `GatewayConfig.native`. The index mark only steers which gateways default joiners dial natively. Operator lever for a quinn advisory: `transport-quic = "off"` on that gateway (no QUIC endpoint is built), available only while `breaker::UDP_FALLBACK` is true.
- - `EndpointCore::accept_attempt`: checks `expected_clients.hold` before `sources.allow_existing`, so an attempt with an active `QuicPeerPermit` routes to `EndpointAttempt::Allowed`; otherwise (not on the allow-set, or on the allow-set with no active `QuicPeerPermit`, such as an existing native join, an overlapping second join dial, an outbound connection, or an established server connection whose `QuicPeerPermit` already dropped, including `Session::build_path` clearing `Attempt::allow`), with gateway admission on, the attempt falls through to `admit` without bumping `sources.allowed`: Retry first, then rate limits, then charge the joiner to the path cap (`try_acquire_joiner`), then `allow_joiner`. A ticket dropped before handshake MUST be `refunded`; a panicking join is counted, never kills `quic_gateway_joins`.
- - The listener calls `RecvErrorTracker::on_success` for `Diverted` datagrams too (`Socket::recv_classified`), or diverted QUIC traffic would end it.
-```
-
-**File**: `AGENTS.md` (modified, +5/-3)
-```diff
-@@ -150,9 +150,11 @@ Any condition that exempts an entry from garbage collection
- A condition the entry can renew for itself (re-sending a request,
- refreshing a lease) does not bound it.
- 
--A connection that is held open indefinitely is not yet bounded at the
--connection level (#5922). An entry bounded only by connection close inherits that
--gap; say so where the entry is defined.
-+A client WebSocket connection is closed once its client has left pings
-+unanswered for WEBSOCKET_CLIENT_IDLE_DEADLINE (#5922). A client that keeps
-+answering, and a peer connection, can still be held open indefinitely. An
-+entry bounded only by connection close inherits that; say so where the entry
-+is defined.
- 
- WHY: Unbounded exemptions create permanent GC blind spots.
- This is a recurring meta-pattern where a fix introduces cleanup with
-```
-
-**File**: `crates/core/src/client_events.rs` (modified, +46/-0)
-```diff
-@@ -3613,6 +3613,8 @@ mod disconnect_and_refusal_tests {
-         wait_for_event: ContractHandlerChannel<WaitingResolution>,
-         /// One `()` per `RegisterSubscriberListener` the handler has received.
-         got_rx: mpsc::UnboundedReceiver<()>,
-+        /// The client of each `ClientDisconnect` the handler has received.
-+        handler_disconnects: mpsc::UnboundedReceiver<ClientId>,
-         /// A gated handler holds its reply until a permit is added.
-         go: Arc<tokio::sync::Semaphore>,
-         /// The node events the code under test emits (`ChangeInterests`).
-@@ -3679,13 +3681,19 @@ mod disconnect_and_refusal_tests {
-             .store(true, std::sync::atomic::Ordering::SeqCst);
- 
-         let (got_tx, got_rx) = mpsc::unbounded_channel();
-+        let (disconnect_tx, handler_disconnects) = mpsc::unbounded_channel();
-         let go = Arc::new(tokio::sync::Semaphore::new(0));
-         let handler_go = go.clone();
-         tokio::spawn(async move {
-             // Listeners registered so far, so an unregister can report whether
-             // there was one, as the executor does.
-             let mut listeners = std::collections::HashSet::new();
-             while let Ok((event_id, ev, _priority)) = ch_channel.recv_from_sender().await {
-+                if let ContractHandlerEvent::ClientDisconnect { client_id } = ev {
-+                    listeners.retain(|(_, client)| *client != client_id);
-+                    disconnect_tx.send(client_id).ok();
-+                    continue;
-+                }
-                 if let ContractHandlerEvent::UnregisterSubscriberListener { key, client_id } = ev {
-                     let was_subscribed = listeners.remove(&(key, client_id));
-                     ch_channel
-@@ -3761,6 +3769,7 @@ mod disconnect_and_refusal_tests {
-             session_rx,
-             wait_for_event,
-             got_rx,
-+            handler_disconnects,
-             go,
-             result_rx: result_router_rx,
-             notifications: notification_rx,
-@@ -4216,6 +4225,43 @@ mod disconnect_and_refusal_tests {
-         assert!(!has_local_interest(&h));
-     }
- 
-+    /// Regression for #6070: a client that reconnects over and over (a page
-+    /// being reloaded), each time as a new `ClientId`, leaves no subscription
-+    /// or interest in the ring, and the contract handler is told to drop each
-+    /// one's notification channel.
-+    #[tokio::test(flavor = "current_thread")]
-+    async fn repeated_reconnects_leave_no_subscriptions() {
-+        let mut h = harness("reconnects-leave-nothing", false, false, false).await;
-+        for cycle in 0..16 {
-+            h.op_manager.ring.subscribe(contract_key());
-+            let client = ClientId::next();
-+            let _listener = register(&h, client).await;
-+            complete_client_subscribe(&h).await;
-+            assert!(
-+                h.op_manager.ring.has_client_subscriptions(&contract_key())
-+                    && has_local_interest(&h),
-+                "cycle {cycle}: the client must be subscribed while connected"
-+            );
-+
-+            process_open_request(disconnect(client), h.op_manager.clone(), None)
-+                .await
-+                .await
-+                .expect("disconnect is handled");
-+            assert!(
-+                !h.op_manager.ring.has_client_subscriptions(&contract_key()),
-+                "cycle {cycle}: stale client subscription"
-+            );
-+            assert!(!has_local_interest(&h), "cycle {cycle}: stale interest");
-+            let told = tokio::time::timeout(
-+                std::time::Duration::from_secs(10),
-+                h.handler_disconnects.recv(),
-+            )
-+            .await
-+            .expect("the contract handler was never told of the disconnect");
-+            assert_eq!(told, Some(client), "cycle {cycle}");
++    fn give_up(&mut self) -> futures::future::BoxFuture<'_, ()> {
++        match &mut self.connection_watch {
++            Some(watch) => Box::pin(watch.until_not_connected(self.op_manager)),
++            None => Box::pin(std::future::pending()),
 +        }
 +    }
 +
-     /// An `Unsubscribe` issued while the same client's registration is still
-     /// in flight leaves no subscription in either the executor or the ring,
-     /// and the per-(client, contract) lock entry is gone afterwards. The
-```
-
-**File**: `crates/core/src/client_events/websocket.rs` (modified, +376/-28)
-```diff
-@@ -158,6 +158,30 @@ fn grant_outcome(lookup: GrantLookup) -> Result<LiveGrant, TokenCheck> {
- /// overhead.
- const WEBSOCKET_PING_INTERVAL: Duration = Duration::from_secs(30);
- 
-+/// How long a client may leave a ping unanswered, sending nothing else either,
-+/// before the node closes the connection (#5922).
-+///
-+/// Browsers and tungstenite clients answer pings by themselves while they are
-+/// reading, so this only ends connections whose client is gone, hung or
-+/// suspended. A client the OS suspended for longer reconnects when it resumes.
-+/// The deadline is checked when a ping is due, so the close comes up to one
-+/// [`WEBSOCKET_PING_INTERVAL`] later.
-+///
-+/// It is ten pings, not two or three, because of large uploads. Browsers send a
-+/// WebSocket message as one frame, a pong cannot be sent in the middle of a
-+/// frame, and the node sees nothing of a frame until all of it has arrived. A
-+/// client uploading a big contract over a slow link therefore looks idle until
-+/// it finishes. Five minutes, the same allowance [`WS_STREAM_TIMEOUT`] gives a
-+/// large response, lets the largest message the node accepts
-+/// ([`WEBSOCKET_MAX_MESSAGE_SIZE`]) through at about 3 Mbit/s.
-+///
-+/// A native client that is alive but stops taking responses for longer than the
-+/// deadline is closed too: `freenet-stdlib`'s request handler waits on a
-+/// response channel of capacity 1 and does not poll the socket meanwhile, so it
-+/// answers no pings.
-+const WEBSOCKET_CLIENT_IDLE_DEADLINE: Duration =
-+    Duration::from_secs(10 * WEBSOCKET_PING_INTERVAL.as_secs());
-+
- /// Most bytes one read syscall on a client WebSocket takes, and so the most
- /// tungstenite zero-fills before each read attempt (see `configure_upgrade`).
- /// 16 KiB holds any ordinary request in one read; larger frames just take more
-@@ -1956,6 +1980,31 @@ fn configure_upgrade(ws: WebSocketUpgrade) -> WebSocketUpgrade {
-         .read_buffer_size(WEBSOCKET_READ_BUFFER_SIZE)
- }
- 
-+/// Whether the client has left a ping unanswered for
-+/// [`WEBSOCKET_CLIENT_IDLE_DEADLINE`]. `unanswered_ping` is when the oldest ping
-+/// with no frame from the client since was sent.
-+///
-+/// The connection loop reads nothing while it is busy with one request or
-+/// response, which can take minutes. Two things keep that time from counting
-+/// against a live client: the clock starts at a ping rather than at the
-+/// client's last frame, so a client that was never asked is never late, and a
-+/// frame that has arrived but was not read yet counts as an answer. The peek
-+/// leaves that frame in place for the loop to read.
-+fn client_ignored_pings<S>(
-+    client_stream: &mut futures::stream::Peekable<S>,
-+    unanswered_ping: Option<tokio::time::Instant>,
-+) -> bool
-+where
-+    S: futures::Stream + Unpin,
-+{
-+    unanswered_ping.is_some_and(|sent| sent.elapsed() >= WEBSOCKET_CLIENT_IDLE_DEADLINE)
-+        // `unconstrained`: a spent tokio coop budget would make a waiting frame
-+        // look absent.
-+        && tokio::task::unconstrained(std::pin::Pin::new(client_stream).peek())
-+            .now_or_never()
-+            .is_none()
-+}
-+
- /// Send a synthetic Disconnect to the node so subscription cleanup always runs.
- async fn notify_disconnect(
-     request_sender: &WebSocketRequest,
-@@ -2016,7 +2065,9 @@ async fn websocket_interface(
- ) -> anyhow::Result<()> {
-     let (mut response_rx, client_id, evicted) =
-         new_client_connection(&request_sender, auth_token.clone()).await?;
--    let (mut server_sink, mut client_stream) = ws.split();
-+    let (mut server_sink, client_stream) = ws.split();
-+    // Peekable for `client_ignored_pings`.
-+    let mut client_stream = client_stream.peekable();
- 
-     // Stamp last-activity on CONNECT (#4561, inactive-user TTL): a fresh
-     // connection from a hosted user is activity, so refresh their `.last_seen`
-@@ -2149,8 +2200,14 @@ async fn websocket_interface(
- 
-     // Create ping interval to keep connection alive and prevent idle timeout
-     let mut ping_interval = tokio::time::interval(WEBSOCKET_PING_INTERVAL);
-+    // After the loop was busy for several intervals, send one ping, not one per
-+    // interval missed.
-+    ping_interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-     // Don't send ping immediately on connection, wait for first interval
-     ping_interval.tick().await;
-+    // When the oldest ping the client has not reacted to was sent. Any frame
-+    // from the client clears it, not only a pong.
-+    let mut unanswered_ping: Option<tokio::time::Instant> = None;
- 
-     loop {
-         // IMPORTANT: Only cancellation-safe futures (recv, next, tick) go inside the
-@@ -2183,6 +2240,7 @@ async fn websocket_interface(
-                     }
-                     Ok(v) => v,
-                 };
-+                unanswered_ping = None;
-                 // The select is unbiased, so a request already pipelined behind
-                 // a revocation or slow-reader eviction can win the ra
-```
-
-**File**: `crates/core/src/contract/delegate_app_registry.rs` (modified, +10/-12)
-```diff
-@@ -47,20 +47,18 @@
- //! (`client_vanishing_without_close_frame_drops_listeners`).
- //!
- //! This is the lifecycle-event bound the AGENTS.md cleanup rule allows: the
--//! bound is the connection's lifetime, not a TTL. That lifetime is NOT bounded
--//! in time by anything in the node:
-+//! bound is the connection's lifetime, not a TTL. What bounds that lifetime:
- //!
--//!  * A peer that vanished without closing is cut off by the kernel. The
--//!    connection task pings every 30 s, the ping goes unacknowledged, and the
--//!    TCP retransmission timeout (about 15 minutes on Linux defaults) errors the
--//!    socket. Behind a reverse proxy the node's TCP peer is the proxy, so this
--//!    depends on the proxy tearing down its upstream.
--//!  * A peer whose TCP stack stays up keeps its connection for as long as it
--//!    likes, even if it never reads: there is no WebSocket pong or idle
--//!    deadline, and a ping send into a full socket buffer waits indefinitely
--//!    (#5922 tracks bounding this at the connection).
-+//!  * A client that stops answering is cut off by the connection task, whether
-+//!    it vanished without closing or its TCP stack stays up but it no longer
-+//!    reads. The task pings every 30 s and closes the connection once a ping
-+//!    has gone unanswered for `WEBSOCKET_CLIENT_IDLE_DEADLINE` (5 minutes,
-+//!    #5922); a send into a full socket buffer times out sooner. This holds
-+//!    behind a reverse proxy too, since the client answers the pings.
-+//!  * A client that keeps answering pings keeps its connection for as long as
-+//!    it likes. Nothing in the node bounds that in time.
- //!
--//! That is acceptable because the registration is not what such a peer holds
-+//! That is acceptable because the registration is not what such a client holds
- //! open. Its connection, task, socket buffers and contract subscriptions live
- //! exactly as long, with or without this registry. A registration adds that
- //! request's notification channel and its listener entry, within the caps
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +1/-1)
-```diff
-@@ -1352,7 +1352,7 @@ pub(crate) trait ContractExecutor: Send + 'static {
-     /// Remove all subscriptions for a disconnected client.
-     ///
-     /// Default implementation is a no-op (for mock executors that don't track subscriptions).
--    fn remove_client(&self, _client_id: ClientId) {}
-+    fn remove_client(&mut self, _client_id: ClientId) {}
- 
-     /// Remove one client's subscription to one contract (the client's
-     /// `ContractRequest::Unsubscribe`): drop its notification channel and
-```
-
-**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +4/-0)
-```diff
-@@ -1515,6 +1515,10 @@ impl ContractExecutor for Executor<MockWasmRuntime, MockStateStorage> {
-         self.bridged_register_contract_notifier(instance_id, cli_id, notification_ch, summary)
-     }
- 
-+    fn remove_client(&mut self, client_id: ClientId) {
-+        self.bridged_remove_client(client_id)
++    fn on_given_up(&mut self) {
++        self.not_connected = true;
 +    }
 +
-     fn remove_client_subscription(
-         &mut self,
-         instance_id: ContractInstanceId,
+     fn blames_timed_out_hop(&self, attempt_timeout: std::time::Duration) -> bool {
+         // An attempt cut short by the GET's own deadline (#6637) says nothing
+         // against a hop that could have answered within a full attempt.
+@@ -1883,7 +1953,8 @@ impl GetRetryDriver<'_> {
+         let Some(deadline) = self.lost_route.deadline else {
+             return false;
+         };
+-        if self
 ```
 
 ---
 
-### Incident Patch 3: `c6546891` (2026-12-22)
-**Commit Message**: fix(service): check for updates during port-conflict retry loops (#6897)
+### Incident Patch 2: `70384ed8` (2026-12-22)
+**Commit Message**: build: sync main to 0.2.180 after release (#6904)
 
-**File**: `.claude/rules/deployment.md` (modified, +5/-0)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -116,6 +116,11 @@ only on a check that actually runs: the startup check claims AFTER its jitter,
- and the Windows/macOS run wrapper's crash-loop update (`crash_update_due`, at 3,
- 6, 12, 24 and 48 consecutive failures, at most 10 minutes each) claims right
- before it runs `freenet update`. `freenet update` itself never claims (#6152).
-+During an `"already in use"` port-conflict loop (not exit 43 or 47), both the
-+in-process wrapper and the macOS launchd wrapper check on that same 3, 6, 12,
-+24, 48 schedule with `FREENET_POST_STOP_EXIT_CODE=""` (`PostStopEnv::SupervisedNoCrash`),
-+preserving `--disable-auto-update` and the supervised download budget without
-+charging crash-loop probation (#6877).
- ```
+@@ -1937,7 +1937,7 @@ dependencies = [
  
- ### WHEN tightening security (sandbox, CSP, CORS)
+ [[package]]
+ name = "fdev"
+-version = "0.3.341"
++version = "0.3.342"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +392/-62)
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -4295,7 +4295,8 @@ echo "RC=$?"
-         let measured = pos("let child_runtime_secs = child_started.elapsed().as_secs();");
-         let noted = pos("note_child_runtime(&mut state, child_runtime_secs);");
-         let sentinel = pos("if exit_code == SENTINEL_RESTART {");
--        let update = pos("spawn_update_command(&exe_path, log_dir, Some(exit_code))");
-+        let update =
-+            pos("spawn_update_command(&exe_path, log_dir, PostStopEnv::ExitCode(exit_code))");
-         let decided = pos("next_wrapper_action(&mut state, exit_code, is_port_conflict");
-         assert!(
-             measured < update,
-@@ -4425,28 +4426,168 @@ echo "RC=$?"
-         assert!(!(0..3).any(crash_update_due), "not before the third crash");
-     }
+@@ -1704,7 +1704,7 @@ dependencies = [
  
--    /// #6157 review: the crash-loop update runs only after an ordinary crash.
--    /// Not after an exit 42 or a probation crash (each already ran an update
--    /// for this exit), and not after a port conflict: the attempt forwards the
--    /// exit code, which during probation `freenet update` would count as a
--    /// crash, so a stale process holding the port after an update could roll
--    /// back and pin a good release.
-+    /// #6157 / #6877: `crash_update_wanted` forwards `PostStopEnv::ExitCode`
-+    /// on ordinary crashes, uses `PostStopEnv::SupervisedNoCrash` (`""`) on
-+    /// `is_port_conflict` loops so probation never counts a crash while keeping
-+    /// the supervised opt-out and download budget, and skips exit 0, exit 43,
-+    /// exit 42, exit 47, and probation crashes.
-     #[test]
--    fn the_crash_loop_update_skips_port_conflicts_and_exits_already_updated() {
--        assert!(
-+    fn the_crash_loop_update_distinguishes_port_conflicts_crashes_and_skipped_exits() {
-+        assert_eq!(
-             crash_update_wanted(1, false, false, 3),
--            "an ordinary crash at 3"
-+            Some(wrapper::PostStopEnv::ExitCode(1)),
-+            "an ordinary crash at 3 forwards its exit code"
-         );
--        assert!(
--            !crash_update_wanted(1, true, false, 3),
--            "a port conflict must not reach `freenet update` as a crash"
-+        assert_eq!(
-+            crash_update_wanted(1, true, false, 3),
-+            Some(wrapper::PostStopEnv::SupervisedNoCrash),
-+            "a port conflict must check for updates with SupervisedNoCrash, never ExitCode"
-         );
--        assert!(!crash_update_wanted(1, false, true, 3), "a probation crash");
--        assert!(
--            !crash_update_wanted(WRAPPER_EXIT_UPDATE_NEEDED, false, false, 3),
-+        assert_eq!(
-+            crash_update_wanted(0, false, false, 3),
-+            None,
-+            "clean exit 0 never runs a crash-loop update"
-+        );
-+        assert_eq!(
-+            crash_update_wanted(WRAPPER_EXIT_ALREADY_RUNNING, false, false, 3),
-+            None,
-+            "exit 43 already running never runs a crash-loop update"
-+        );
-+        assert_eq!(
-+            crash_update_wanted(1, false, true, 3),
-+            None,
-+            "a probation crash already ran its rollback check"
-+        );
-+        assert_eq!(
-+            crash_update_wanted(WRAPPER_EXIT_UPDATE_NEEDED, false, false, 3),
-+            None,
-             "an exit 42 already ran an update"
-         );
--        assert!(!crash_update_wanted(1, false, false, 4), "not a due count");
-+        assert_eq!(
-+            crash_update_wanted(1, false, false, 4),
-+            None,
-+            "not a due count"
-+        );
-+    }
-+
-+    /// #6877: in a persistent port-conflict loop (`is_port_conflict == true`),
-+    /// every 4th exit falls through `KillAndRetry` to `BackoffAndRelaunch` and
-+    /// increments `consecutive_failures`, scheduling bounded update checks at
-+    /// consecutive failures 3, 6, 12, 24, and 48 (exits 12, 24, 48, 96, 192)
-+    /// before giving up at 50 consecutive failures (exit 200), even while an
-+    /// unexpired probation marker exists (`is_probation_crash` is false for
-+    /// port conflicts).
-+    #[test]
-+    fn port_conflict_loop_schedules_five_bounded_update_checks_before_give_up() {
-+        let mut state = WrapperState::new();
-+        let mut checks_at_failures = Vec::new();
-+        let mut checks_at_exits = Vec::new();
-+        let mut backoff_waits = Vec::new();
-+        let mut gave_up_at_exit = None;
-+        for exit_num in 1..=250u32 {
-+            let probation_crash = is_probation_crash(1, true, /* probation_live */ true);
-+            assert!(!probation_crash);
-+            match next_wrapper_action(&mut state, 1, true, None) {
-+                WrapperAction::KillAndRetry => {}
-+                WrapperAction::BackoffAndRelaunch { secs } => {
-+                    if state.consecutive_failures >= WRAPPER_MAX_CONSECUTIVE_FAILURES {
-+                        gave_up_at_exit = Some(exit_num);
-+                        break;
-+                    }
-+                    backoff_waits.push(secs);
-+                    if let Some(env_mode) =
-+                        cr
+ [[package]]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
 ```
 
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +369/-3)
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -195,11 +195,15 @@ log_event() {{
- # log through `logger`: the plist sends this script's own output to /dev/null,
- # so without this the reason would be lost.
- run_update() {{
-+    POST_STOP_STATUS="$EXIT_CODE"
-+    if [ $# -gt 0 ]; then
-+        POST_STOP_STATUS="$1"
-+    fi
-     UPDATE_ERR="$(mktemp "${{TMPDIR:-/tmp}}/freenet-update.XXXXXX" 2>/dev/null)" || UPDATE_ERR=""
-     if [ -n "$UPDATE_ERR" ]; then
--        {post_stop_env}=$EXIT_CODE "{binary}" update --quiet 2>"$UPDATE_ERR"
-+        {post_stop_env}="$POST_STOP_STATUS" "{binary}" update --quiet 2>"$UPDATE_ERR"
-     else
--        {post_stop_env}=$EXIT_CODE "{binary}" update --quiet
-+        {post_stop_env}="$POST_STOP_STATUS" "{binary}" update --quiet
-     fi
-     RUN_UPDATE_RC=$?
-     if [ -n "$UPDATE_ERR" ]; then
-@@ -533,6 +537,7 @@ while true; do
-     CHILD_RUNTIME=$(( $(date +%s) - CHILD_START ))
-     if [ "$CHILD_RUNTIME" -ge "$MIN_HEALTHY_RUNTIME" ]; then
-         CONSECUTIVE_FAILURES=0
-+        PORT_CONFLICT_KILLS=0
-         BACKOFF=10
-     fi
- 
-@@ -605,14 +610,18 @@ while true; do
-         log_event "Normal shutdown"
-         exit 0
-     else
-+        IS_PORT_CONFLICT=0
-         # Check if this looks like a port-already-in-use failure.
-         if grep -q "already in use" "$HOME/Library/Logs/freenet/freenet.error.log.last" 2>/dev/null; then
-+            IS_PORT_CONFLICT=1
-             PORT_CONFLICT_KILLS=$((PORT_CONFLICT_KILLS + 1))
-             if [ $PORT_CONFLICT_KILLS -le $MAX_PORT_CONFLICT_KILLS ]; then
-                 log_event "Port conflict detected (attempt $PORT_CONFLICT_KILLS/$MAX_PORT_CONFLICT_KILLS) — reaping orphaned freenet process and retrying..."
-                 reap_orphan_nodes || true
-                 sleep 2
--                BACKOFF=10
-+                # Preserve exponential backoff across 4-exit port-conflict cycles
-+                # once CONSECUTIVE_FAILURES > 0 (#6877).
-+                [ "$CONSECUTIVE_FAILURES" -eq 0 ] && BACKOFF=10
-                 continue
-             else
-                 log_event "Port conflict persists after $MAX_PORT_CONFLICT_KILLS reap attempts (another supervised or non-orphan process may hold the port). Manual intervention may be required ('freenet service doctor' or stop the other node). Backing off..."
-@@ -637,6 +646,26 @@ while true; do
-         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
-         give_up_if_failing
-         PORT_CONFLICT_KILLS=0
-+        if [ "$IS_PORT_CONFLICT" -eq 1 ]; then
-+            # #6877: check for a release update on the same bounded 3, 6, 12,
-+            # 24, 48 schedule as the in-process wrapper, passing "" so
-+            # FREENET_POST_STOP_EXIT_CODE is present (preserving --disable-auto-update
-+            # and the supervised download budget) but empty (never counting a
-+            # probation crash or triggering rollback).
-+            case "$CONSECUTIVE_FAILURES" in
-+                3|6|12|24|48)
-+                    log_event "$CONSECUTIVE_FAILURES consecutive port-conflict failures; checking for an update before backing off..."
-+                    if run_update ""; then
-+                        log_event "Update installed during port-conflict loop; restarting..."
-+                        CONSECUTIVE_FAILURES=0
-+                        PORT_CONFLICT_KILLS=0
-+                        BACKOFF=10
-+                        sleep 2
-+                        continue
-+                    fi
-+                    ;;
-+            esac
-+        fi
-         log_event "Exited with code $EXIT_CODE, restarting after backoff..."
-         sleep $BACKOFF
-         BACKOFF=$((BACKOFF * 2))
-@@ -2019,4 +2048,341 @@ esac
-             "stop note must preserve prior Rust-written PIDs without concatenating onto the last line: {noted:?}"
-         );
-     }
-+
-+    /// #6877: an "already in use" port-conflict loop (e.g. a regression or
-+    /// stale holder that survives the 3 reap retries) must check for a release
-+    /// update on the bounded 3, 6, 12, 24, 48 consecutive-failure schedule
-+    /// rather than wedging until give-up with zero update checks, and must pass
-+    /// FREENET_POST_STOP_EXIT_CODE="" (present in env for #6664 opt-out and
-+    /// #5799 byte budget, empty so #4073 probation/rollback never counts a
-+    /// crash).
-+    #[test]
-+    #[cfg(unix)]
-+    fn macos_wrapper_port_conflict_loop_checks_update_on_bounded_schedule_with_empty_post_stop() {
-+        let already_up_to_date = crate::commands::update::EXIT_CODE_ALREADY_UP_TO_DATE;
-+        let post_var = super::super::super::rollback::POST_STOP_EXIT_CODE_ENV_VAR;
-+        let fake = format!(
-+            "#!/bin/sh\n\
-+             if [ \"$1\" = network ]; then\n\
-+                 echo run >> \"$TEST_RUNS_LOG\"\n\
-+                 echo 'Error: Address already in use (os error 48)' >&2\n\
-+                 exit 1\n\
-+             elif [ \"$1\" = update ]; then\n\
-+                 runs=$(wc -l < \"$TEST_RUNS_LOG\" | tr -d ' ')\n\
-+                 if [ \"${{{post_var}+present}}\" = present
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
 ```
 
-**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +130/-60)
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
 ```diff
-@@ -227,10 +227,10 @@ pub(super) enum WrapperAction {
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.341"
++version = "0.3.342"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.179/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
  
- /// When the child that just exited ran long enough to have been healthy, clear
- /// the failure count toward `WRAPPER_MAX_CONSECUTIVE_FAILURES` (as the macOS
--/// launchd script does) and the backoff. Without it the count only reset on a
--/// successful update, so a node that runs for days and fails one update a day
--/// (a #3934 lockout retry, or an AV-locked binary) walked to the limit and the
--/// wrapper gave up for good.
-+/// launchd script does), partial `port_conflict_kills`, and the backoff.
-+/// Without it the count only reset on a successful update, so a node that runs
-+/// for days and fails one update a day (a #3934 lockout retry, or an AV-locked
-+/// binary) walked to the limit and the wrapper gave up for good.
- ///
- /// The identical-failure streak is deliberately LEFT ALONE: the same failure
- /// after every healthy run (a version that dies after ten minutes, the same
-@@ -244,6 +244,7 @@ pub(super) enum WrapperAction {
- pub(super) fn note_child_runtime(state: &mut WrapperState, runtime_secs: u64) {
-     if runtime_secs >= WRAPPER_MIN_HEALTHY_RUNTIME_SECS {
-         state.consecutive_failures = 0;
-+        state.port_conflict_kills = 0;
-         state.backoff_secs = WRAPPER_INITIAL_BACKOFF_SECS;
-     }
- }
-@@ -265,24 +266,66 @@ pub(super) fn crash_update_due(consecutive_failures: u32) -> bool {
-         && (consecutive_failures / CRASH_UPDATE_FIRST_AT).is_power_of_two()
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.179/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
+ 
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "0.2.179", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.180", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 3: `5b09e524` (2026-12-22)
+**Commit Message**: fix(macos): do not ask for admin password on update relaunch (#6902)
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +4/-3)
+```diff
+@@ -325,9 +325,10 @@ pub(super) fn legacy_migration_marker_path() -> Option<PathBuf> {
+ /// `/usr/local/bin`). Same reasoning as `legacy_migration_marker_path`: a
+ /// user who already onboarded via an older DMG has the first-run marker set
+ /// but never got a CLI symlink, so this cannot be gated on onboarding state
+-/// either. Its own one-shot marker, so the (possibly password-prompting)
+-/// symlink setup runs exactly once per install, whether the user is on their
+-/// very first launch or upgrading from a build that predates this feature.
++/// either. Its own one-shot marker, so the symlink setup runs exactly once per
++/// install, whether the user is on their very first launch (the only one that
++/// may ask for a password, #5321) or upgrading from a build that predates this
++/// feature.
+ /// See `service::cli_symlinks`.
+ #[allow(dead_code)]
+ pub(super) fn cli_symlinks_marker_path() -> Option<PathBuf> {
+```
+
+**File**: `crates/core/src/bin/commands/service/cli_symlinks.rs` (modified, +383/-119)
+```diff
+@@ -10,12 +10,18 @@
+ //! `launch_at_login.rs`): a user who already onboarded via an older DMG still
+ //! needs this to run once, on their next launch after upgrading.
+ //!
++//! That next launch is usually the auto-updater reopening the app with nobody
++//! at the screen, so the administrator password dialog is reserved for the
++//! first launch of a new install (#5321, `may_ask_for_admin_password`). Every
++//! other launch links what it can without a password and otherwise writes the
++//! Terminal command to the wrapper log.
++//!
+ //! Split into a pure decision core (testable on every CI platform) and a
+ //! macOS-only execution wrapper, following the `first_run_marker_*` /
+ //! `compute_menu_state` pattern documented in `.claude/rules/deployment.md`.
+ 
+ use std::path::Path;
+-#[cfg(target_os = "macos")]
++#[cfg(any(target_os = "macos", all(test, unix)))]
+ use std::path::PathBuf;
+ 
+ /// Directory the symlinks are installed into. On the default `PATH` for
+@@ -178,6 +184,60 @@ fn applescript_quoted_form_of(path: &str) -> String {
+     )
  }
  
-+/// What [`update_command`] puts in [`POST_STOP_EXIT_CODE_ENV_VAR`].
++/// What is known about how this wrapper was started. Gather it before anything
++/// in this process can change it: the first-run marker is written as soon as
++/// the dashboard answers.
 +#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(super) enum PostStopEnv {
-+    /// Unset: manual / tray "Check for Updates" runs, which are not
-+    /// supervisor restarts (so `post_stop_status_present()` is false and
-+    /// `--disable-auto-update` / the supervised byte budget do not apply,
-+    /// and `post_stop_status_from_env()` is `None` so rollback is untouched).
-+    #[cfg_attr(
-+        not(any(target_os = "windows", target_os = "macos", test)),
-+        allow(dead_code)
-+    )]
-+    Unset,
-+    /// Set to `""` (empty string): a supervised periodic check during an
-+    /// "already in use" port-conflict loop (#6877; same precedent as
-+    /// `runit.rs` #6889 and `scripts/install.sh`). `post_stop_status_present()`
-+    /// is true (preserving `--disable-auto-update` #6664 and the supervised
-+    /// download budget #5799), while `post_stop_status_from_env()` is `None`
-+    /// (skipping `handle_post_stop`, so probation/rollback is never charged
-+    /// and the `PortInUse` early-return does not skip the release check).
-+    SupervisedNoCrash,
-+    /// Set to the child's exit code: post-stop auto-update (exit 42),
-+    /// probation exit 46, probation crash, or ordinary crash-loop update.
-+    ExitCode(i32),
++#[allow(dead_code)]
++pub(super) struct LaunchEvidence {
++    /// LaunchServices started the app (Finder, Dock, a link, or `open`), as
++    /// opposed to launchd at login or another wrapper.
++    pub app_launch: bool,
++    /// Onboarding has never completed for this user.
++    pub first_run: bool,
++    /// The bundle updater has run for this user at some point.
++    pub updated_before: bool,
 +}
 +
- /// Whether the backoff after this exit runs a crash-loop update attempt
--/// ([`crash_update_due`]). Never after an exit 42 or a probation crash, which
--/// already ran an update for this exit. Never after a port conflict: the
--/// attempt forwards the exit code so `freenet update` keeps the supervised
--/// download budget, and during probation that code would count as a crash, so
--/// a port held by a stale process after an update (#3967) could roll back and
--/// pin a good release.
-+/// ([`crash_update_due`]), and what [`PostStopEnv`] it passes to
-+/// `freenet update`.
++/// Whether this launch may show the administrator password dialog.
 +///
-+/// Never after exit 0, exit 43 (already running), exit 42 (already ran its
-+/// update), exit 47 (a non-Freenet holder on the client API port, which an
-+/// update cannot dislodge), or a probation crash (already ran its rollback
-+/// check).
++/// Only the first launch of a new install may: someone has just opened the
++/// app. A later launch cannot be told apart from an unattended one, because
++/// the updater reopens the app with `/usr/bin/open`, which looks exactly like
++/// a double-click, and the updater that installs this version is the PREVIOUS
++/// release's, so it cannot be taught to say so (#5321).
 +///
-+/// On an "already in use" port-conflict loop (`is_port_conflict`, #6877),
-+/// runs on the same bounded 3, 6, 12, 24, 48 schedule with
-+/// [`PostStopEnv::SupervisedNoCrash`] (`FREENET_POST_STOP_EXIT_CODE=""`),
-+/// keeping the supervised opt-out and download budget without counting a
-+/// probation crash (#3967, #4073). On an ordinary crash, forwards
-+/// [`PostStopEnv::ExitCode`].
- pub(super) fn crash_update_wanted(
-     exit_code: i32,
-     is_port_conflict: bool,
-     probation_crash: bool,
-     consecutive_failures: u32,
--) -> bool {
--    exit_code != WRAPPER_EXIT_UPDATE_NEEDED
--        && exit_code != WRAPPER_EXIT_PORT_IN_USE
--        && !is_port_conflict
--        && !probation_crash
--        && crash_update_due(consecutive_failures)
-+) -> Option<PostStopEnv> {
-+    if exit_code == 0
-+        || exit_code == WRAPPER_EXIT_ALREADY_RUNNING
-+        || exit_code == WRAPPER_EXIT_UPDATE_NEEDED
-+        || exit_code == WRAPPER_EXIT_PORT_IN_USE
-+        || probation_crash
-+        || !crash_update_due(consecutive_failures)
-+    {
-+        return None;
++/// `updated_before` covers a first launch that never finished onboarding (the
++/// dashboard never answered) and was then auto-updated.
++///
++/// Two kinds of attended launch lose the dialog and get the logged command
++/// instead: a later manual launch, and the launch from /Applications after a
++/// first run straight from the disk image. That is the safe way to be wrong.
++#[allow(dead_code)]
++pub(super) fn may_ask_for_admin_password(launch: LaunchEvidence) -> bool {
++    launch.app_launch && launch.first_run && !launch.updated_before
++}
++
++/// The Terminal command that does by hand what the elevated script would.
++#[allow(dead_code)]
++pub(super) fn manual_symlink_command(pairs: &[(&str, &str)]) -> String {
++    let mut command = format!("sudo mkdir -p {CLI_BIN_DIR}");
++    for (target, link) in pairs {
++        command.push_str(&format!(
++            " && sudo ln -sf {} {}",
++            shell_quote(target),
++            shell_quote(link)
++        ));
 +    }
-+    if is_port_conflict {
-+        Some(PostStopEnv::SupervisedNoCrash)
-+    } else {
-+        Some(PostStopEnv::ExitCode(exit_code))
-+    }
++    command
++}
++
++/// Single-quote `s` for a POSIX shell.
++#[allow(dead_code)]
++fn shell_quote(s: &str) -> String {
++    format!("'{}'", s.replace('\'', r"'\''"))
++}
++
+ /// True if `path` is under Gatekeeper's App Translocation mount
+ /// (`/private/var/folders/.../AppTranslocation/<uuid>/d/...`). macOS
+ /// translocates a quarantined `.app` to a randomized, ephemeral path whenever
+@@ -222,37 +282,83 @@ fn notify_cli_symlink_declined() {
+         .spawn();
  }
  
- /// The longest a crash-loop update attempt may hold the relaunch. Past it the
-@@ -339,18 +382,20 @@ pub(super) fn crash_loop_update_next(
-     }
- }
- 
--/// O
++/// How this wrapper was started, for [`may_ask_for_admin_password`]. A path
++/// that cannot be resolved counts as evidence against asking.
++#[cfg(target_os = "macos")]
++pub(super) fn launch_evidence() -> LaunchEvidence {
++    let argv: Vec<_> = std::env::args_os().collect();
++    LaunchEvidence {
++        app_launch: super::is_macos_app_launch(&argv),
++        first_run: super::first_run_marker_path()
++            .is_some_and(|marker| super::is_first_run_at(&marker)),
++        updated_before: super::super::update::bundle_updater_log_path()
++            .map_or(true, |log| log.exists()),
++    }
++}
++
+ /// Best-effort, one-shot: ensure `freenet` and `fdev` are symlinked into
+ /// [`CLI_BIN_DIR`] so they're on `PATH` from Terminal. No-ops after the first
+-/// attempt (success, decline, or nothing-to-do) via
+-/// `super::cli_symlinks_marker_path`. Runs on its own background thread (see
+-/// call site in `wrapper.rs`) so a slow or declined administrator-privileges
+-/// prompt never delays the tray icon appearing.
++/// attempt, whatever its outcome, via `super::cli_symlinks_marker_path`. Runs
++/// on its own background thread (see call site in `wrapper.rs`) so a slow or
++/// declined administrator-privileges prompt never delays the tray icon or the
++/// node.
+ #[cfg(target_os = "macos")]
+-pub(super) fn macos_ensure_cli_symlinks(log_dir: &Path) {
++pub(super) fn macos_ensure_cli_symlinks(log_dir: 
 ```
 
-**File**: `crates/core/tests/port_conflict_exit_code.rs` (modified, +267/-0)
+**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +11/-5)
 ```diff
-@@ -400,3 +400,270 @@ fn post_stop_update_skips_network_on_exit_47() {
-         "stderr must not contain stray runs of spaces; got:\n{stderr}"
-     );
+@@ -3,7 +3,7 @@ use freenet::simulation::{RealTime, TimeSource};
+ use std::path::Path;
+ 
+ #[cfg(target_os = "macos")]
+-use super::cli_symlinks::macos_ensure_cli_symlinks;
++use super::cli_symlinks::{launch_evidence, macos_ensure_cli_symlinks};
+ #[cfg(target_os = "macos")]
+ use super::launch_at_login::macos_launch_at_login_startup;
+ #[cfg(any(target_os = "windows", target_os = "macos"))]
+@@ -954,6 +954,11 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+         let version_owned = version.to_string();
+         let log_dir_clone = log_dir.clone();
+ 
++        // Read before anything below can write the first-run marker, or a new
++        // install would look like an old one.
++        #[cfg(target_os = "macos")]
++        let launch = launch_evidence();
++
+         // macOS: handle Launch at Login state BEFORE building the tray so
+         // the menu item's check state reads the final filesystem truth.
+         // Previously this ran on the wrapper thread, after the tray was
+@@ -966,14 +971,15 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+ 
+         // macOS: one-shot CLI symlink setup (`freenet`/`fdev` on PATH via
+         // /usr/local/bin). Runs on its OWN background thread, not inline
+-        // here: unlike Launch at Login above, this can pop a blocking
+-        // administrator-privileges password dialog (see cli_symlinks.rs),
+-        // and that must never delay the tray icon from appearing.
++        // here: unlike Launch at Login above, on a new install this can pop
++        // a blocking administrator-privileges password dialog (see
++        // cli_symlinks.rs), and that must never delay the tray icon from
++        // appearing.
+         #[cfg(target_os = "macos")]
+         {
+             let log_dir_for_cli_symlinks = log_dir.clone();
+             std::thread::spawn(move || {
+-                macos_ensure_cli_symlinks(&log_dir_for_cli_symlinks);
++                macos_ensure_cli_symlinks(&log_dir_for_cli_symlinks, launch);
+             });
+         }
+ 
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +10/-1)
+```diff
+@@ -4141,6 +4141,15 @@ fn updater_runtime_dir() -> Result<PathBuf> {
+     Ok(bundle_updater_cache_root()?.join("updater"))
  }
+ 
++/// The bundle updater's log. The updater creates it as it starts, before it
++/// swaps and reopens the app, which is how `service::cli_symlinks` knows a
++/// launch may be the updater's rather than the user's (#5321). Earlier releases
++/// write the same path, so do not move it.
++#[cfg(target_os = "macos")]
++pub(super) fn bundle_updater_log_path() -> Result<PathBuf> {
++    Ok(updater_runtime_dir()?.join("updater.log"))
++}
 +
-+/// #6877: periodic port-conflict update checks pass `FREENET_POST_STOP_EXIT_CODE=""`
-+/// (`PostStopEnv::SupervisedNoCrash`). Unlike `=47` (which skips the GitHub check)
-+/// and unlike `=1` (which charges crash-loop probation and triggers rollback at
-+/// 3 crashes), `=""` must:
-+/// 1. Proceed past post-stop handling to the GitHub check across all 5 bounded
-+///    schedule runs (3, 6, 12, 24, 48 consecutive failures).
-+/// 2. Leave a live probation marker at `crash_count = 2` (one crash below the
-+///    3-crash rollback threshold) untouched, without restoring `known_good_binary`
-+///    or writing `known_bad_version`.
-+///
-+/// Non-vacuity proof: after the 5 `=""` runs, a single real crash post-stop
-+/// (`FREENET_POST_STOP_EXIT_CODE="1"`) against the exact same `HOME` and state
-+/// directory trips the 3/3 rollback threshold, restores `known_good_binary` over
-+/// `target_binary`, pins `known_bad_version`, and clears `update_probation.json`.
-+#[test]
-+fn supervised_no_crash_post_stop_reaches_github_and_preserves_live_probation() {
-+    use sha2::{Digest, Sha256};
-+    use std::time::{SystemTime, UNIX_EPOCH};
+ /// Lockfile-backed exclusion for concurrent update attempts. Returns a
+ /// guard that holds the flock until dropped. Concurrent `freenet update`
+ /// invocations (e.g. tray-triggered racing with auto-update-on-exit-42)
+@@ -4255,7 +4264,7 @@ fn write_updater_script() -> Result<PathBuf> {
+ fn spawn_detached_updater(script: &Path, current_app: &Path, staged_app: &Path) -> Result<()> {
+     use std::os::unix::process::CommandExt;
+     use std::process::{Command, Stdio};
+-    let log_path = updater_runtime_dir()?.join("updater.log");
++    let log_path = bundle_updater_log_path()?;
+     let mut cmd = Command::new("/bin/bash");
+     cmd.arg(script)
+         .arg(current_app)
+```
+
+**File**: `scripts/macos-url-scheme-e2e.sh` (modified, +119/-2)
+```diff
+@@ -17,6 +17,9 @@
+ #      rather than a second copy;
+ #   4. launchd's wrapper, started from the repaired agent, shows the icon and
+ #      receives links.
++#   5. a new install asks for an administrator password to put freenet on PATH,
++#      and an app reopened by the bundle updater never does, but still starts
++#      its node (#5321).
+ #
+ # The icon checks only prove anything on macOS 26 or later, so it fails on
+ # anything older.
+@@ -33,7 +36,8 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
+ fi
+ 
+ # It replaces ~/Applications/Freenet.app, kills the running Freenet wrapper,
+-# rewrites the Launch-at-Login agent and sets session-wide launchctl variables:
++# rewrites the Launch-at-Login agent, makes /usr/local/bin root-only and sets
++# session-wide launchctl variables:
+ # fine on a throwaway CI runner, destructive on a developer's Mac.
+ if [[ -z "${CI:-}" ]]; then
+     echo "macos-url-scheme-e2e.sh: refusing to run outside CI (set CI=1 on a throwaway machine)" >&2
+@@ -385,5 +389,118 @@ click_link "freenet://$RIVER/"
+ wait_for_count 4 || fail "the launchd-started instance never handled the link"
+ echo "ok - a link reaches the instance launchd started (as at login)"
+ launchctl bootout "$AGENT" >/dev/null 2>&1 || true
++stop_app
 +
-+    let tmp = tempfile::tempdir().unwrap();
-+    let state_dir = tmp.path().join(".local/state/freenet");
-+    std::fs::create_dir_all(&state_dir).unwrap();
++# 5. The administrator password dialog (#5321). It appears only when
++# /usr/local/bin needs root, so make that so whatever the runner image does.
++sudo mkdir -p /usr/local/bin
++sudo chown root:wheel /usr/local/bin
++sudo chmod 755 /usr/local/bin
++[[ ! -w /usr/local/bin ]] || fail "/usr/local/bin is still writable, so nothing would need a password"
++STATE="$HOME/Library/Application Support/freenet"
++UPDATER_LOG="$HOME/Library/Caches/Freenet/updater/updater.log"
++PASSWORD_DIALOG='osascript.*with administrator privileges'
++ASKED='CLI symlink setup: asking for an administrator password'
++NOT_ASKED='CLI symlink setup: not asking for an administrator password'
 +
-+    let now_unix = SystemTime::now()
-+        .duration_since(UNIX_EPOCH)
-+        .expect("clock after epoch")
-+        .as_secs();
++wrapper_logged() {
++    grep -qF "$1" "$LOG_DIR"/freenet-wrapper.*.log 2>/dev/null
++}
++wait_for() { # <seconds> <command...>
++    local tries="$1"
++    shift
++    for _ in $(seq 1 "$tries"); do
++        "$@" >/dev/null 2>&1 && return 0
++        sleep 1
++    done
++    return 1
++}
++node_answers() {
++    curl -fsS --max-time 5 -o /dev/null http://127.0.0.1:7509/
++}
++no_dialog() {
++    ! pgrep -f "$PASSWORD_DIALOG"
++}
++# A dialog left open would be blamed on the next launch, and links left behind
++# would leave it nothing to ask about.
++reset_cli_setup() {
++    pkill -f "$PASSWORD_DIALOG" 2>/dev/null || true
++    wait_for 10 no_dialog || fail "could not close the password dialog"
++    sudo rm -f /usr/local/bin/freenet /usr/local/bin/fdev
++}
 +
-+    // Arm the GitHub rate-limit cooldown in the near future so a run that
-+    // reaches the GitHub release probe defers deterministically offline with
-+    // "Update check deferred" and EXIT_CODE_ALREADY_UP_TO_DATE (2).
-+    std::fs::write(
-+        state_dir.join("github_ratelimit_cooldown"),
-+        (now_unix + 600).to_string(),
-+    )
-+    .unwrap();
++# 5a. A new install asks, which shows that 5b can observe it. The node must not
++# wait for the answer.
++reset_cli_setup
++rm -f "$STATE/.first-run-complete" "$STATE/.cli-symlinks-setup-attempted" "$UPDATER_LOG" \
++    "$LOG_DIR"/freenet-wrapper.*.log
++click_link "$APP"
++wait_for 60 wrapper_logged "$ASKED" || fail "a new install did not offer to put freenet on PATH"
++wait_for 120 node_answers || fail "the node did not start after asking for a password"
++# The log line comes just before the dialog, so on its own it does not show that
++# the dialog was still open here. Whether it stays open is up to the runner.
++if no_dialog >/dev/null; then
++    echo "note - this runner closed the password dialog by itself, so nothing showed that the node starts while it is open" >&2
++    echo "ok - a new install asks for an administrator password, and its node starts"
++else
++    echo "ok - a new install asks for an administrator password, and its node starts with the dialog open"
++fi
++stop_app
 +
-+    // Prepare a real known-good snapshot + scratch target_binary so a live
-+    // rollback restores over scratch storage rather than CARGO_BIN_EXE_freenet.
-+    let known_good_bytes = b"#!/bin/sh\necho v0.2.178-known-good\n";
-+    let rollback_binary = state_dir.join("known_good_binary");
-+    std::fs::write(&rollback_binary, known_good_bytes).unwrap();
-+    let mut hasher = Sha256::new();
-+    hasher.update(known_good_bytes);
-+    let rollback_sha256 = hasher
-+        .finalize()
-+        .iter()
-+        .map(|b| format!("{b:02x}"))
-+        .collect::<String>();
++# 5b. Replace the running app with the updater script the node uses, unchanged
++# since the first release that could show the dialog, so this is what an update
++# from any of them does. Two passes, each leaving only one sign that this is not
++# a new install: onboarding has finished (the updater logs elsewhere), or the
++# updater's log exists (the dashboard never opened).
++for onboarded in true false; do
++    mkdir -p "$STATE" "$(dirname "$UPDATER_LOG")"
++    touch "$STATE/.cli-symlinks-setup-attempted"
++    click_link "$APP"
++    # The wrapper can wait 60s for the network before it starts the node.
++    wait_for 120 pgrep -f "$NODE" || fail "the app to be updated did not start"
 +
-+    let bin_dir = tmp.path().join("bin");
-+    std::fs::create_dir_all(&bin_dir).unwrap();
-+    let target_binary = bin_dir.join("freenet");
-+    let probationary_bytes = b"v-current-under-probation";
-+    std::fs::write(&target_binary, probationary_bytes).unwrap();
-+
-+    let current_version = env!("CARGO_PKG_VERSION");
-+    let probation_path = state_dir.join("update_probation.json");
-+    let known_bad_path = state_dir.join("known_bad_version");
-+    let probation_json = serde_json::json!({
-+        "new_version": current_version,
-+        "previous_version": "0.2.178",
-+        "rollback_binary": rollback_binary,
-+        "target_binary": target_binary,
-+        "rollback_size": known_good_bytes.len() as u64,
-+        "rollback_sha256": rollback_sha256,
-+        "installed_at_unix": now_unix,
-+        "crash_count": 2,
-+    });
-+    std::fs::write(
-+        &probation_path,
-+        serde_json::to_vec_pretty(&probation_json).unwrap(),
-+    )
-+    .unwrap();
-+
-+    let run_post_stop = |post_stop_val: &str| -> Output {
-+        let mut cmd = Command::new(freenet_bin());
-+        cmd.args(["update", "--quiet"])
-+            // The asserted "Update check deferred" line is a warn! event, and
-+            // CI runs the suite with RUST_LOG=error, which would hide it.
-+            .env("RUST_LOG", "warn")
-+            .env("FREENET_POST_STOP_EXIT_CODE", post_stop_val)
-+            .env("HOME", tmp.path())
-+            .env("FREENET_TELEMETRY_ENABLED", "false")
-+            .env("HTTPS_PROXY", "http://127.0.0.1:9")
-+            .env("https_proxy", "http://127.0.0.1:9")
-+            .env("HTTP_PROXY", "http://127.0.0.1:9")
-+            .env("http_proxy", "http://127.0.0.1:9")
-+            .env("ALL_PROXY", "http://127.0.0.1:9")
-+            .env("all_proxy", "http://127.0.0.1:9")
-+            .env_remove("NO_PROXY")
-+            .env_remove("no_proxy")
-+            .env_remove("STATE_DIRECTORY")
-+            .env_remove("XDG_STATE_HOME")
-+            .env_remove("XDG_CONFIG_HOME")
-+            .env_remove("XDG_DATA_HOME");
-+        run_with_timeout(&mut cmd, CHILD_EXIT_TIMEOUT, "freenet update --quiet")
-+    };
-+
-+    // All 5 periodic checks (3, 6, 12, 24, 48) pass FREENET_POST_STOP_EXIT_CODE="".
-+    for attempt in 1..=5 {
-+        let out = run_post_stop("");
-+        let stderr = String::from_utf8_lossy(&out.stderr);
-+        assert_eq!(
-+            out.status.code(),
-+            Some(EXIT_CODE_ALREADY_UP_TO_DATE),
-+          
++    # As left by a release from before the dialog existed.
++    reset_cli_setup
++    rm -f "$STATE/.cli-symlinks-setup-attempted" "$UPDATER_LOG" "$LOG_DIR"/freenet-wrapper.*.log
++    log="$UPDATER_LOG"
++    if $onboarded; then log="$OUT/updater.log"; fi
++    staged="$HOME/Applications/.Freenet.app.staging.$$"
++    ditto "$OUT/Freenet.app" "$staged"
++    /bin/bash "$REPO/crates/core/scripts/macos-bundle-updater.sh" "$APP" "$staged" "$log" &
++    updater=$!
++    wait_for 30 grep -q 'Updater started' "$log" || fail "the updater did not start"
++    # Not stop_app: its repeated kills could hit the relaunched app.
++    pkill -f "$RUN_WRAPPER" || tru
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6904** (2026-12-22): build: sync main to 0.2.180 after release (@sanity)
+- **PR #6903** (2026-12-22): fix(get): fail fast with EmptyRing when no gateways are reachable (@sanity)
+- **PR #6902** (2026-12-22): fix(macos): do not ask for admin password on update relaunch (@sanity)
+- **PR #6901** (2026-12-22): fix(server): allow blob: in shell page frame-src for app downloads (#6629) (@sanity)
+- **PR #6900** (2026-12-22): fix(server): tighten custom-domain limits and hosted bar (@sanity)
 - **PR #6899** (2026-12-22): fix(ws): clean up closed client subscriptions and enforce 300s idle deadline (@sanity)
-- **PR #6898** (2026-12-22): fix(subscribe): scale subscription renewal capacity and prioritize expiring leases (@sanity)
-- **PR #6897** (2026-12-22): fix(service): check for updates during port-conflict retry loops (@sanity)
-- **PR #6896** (2026-12-22): fix(service): replace pkill -f with verified Unix orphan reaper (@sanity)
-- **PR #6894** (2026-12-21): fix: keep the user PATH when the installer cannot read it (@sanity)
-- **PR #6892** (2026-12-21): ci: expect exit-47 release check in hand-run loop e2e (#6889) (@sanity)
 
 ---
 
@@ -2987,28 +2774,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. subscribe): scale subscription renewal capacity and prioritize expiring leases
+## X. get): fail fast with EmptyRing when no gateways are reachable
 
 **RULE**:
-When implementing operations in `.claude/rules/ring.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34a53e09`: subscribe): scale subscription renewal capacity and prioritize expiring leases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01039306`: get): fail fast with EmptyRing when no gateways are reachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/ring.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  → subscription_leases_lapsed_total and subscription_renewals_deferred_total
-    (router snapshot and OTLP, #5564) count leases that expired while a client
-    or a strictly farther downstream still needed them, and eligible renewals a
-    tick left for the next one. Rising together, the batch is too small: either
-    the per-tick cap (Ring::MAX_RECOVERY_ATTEMPTS_PER_INTERVAL) is too low, or
-    the event loop is congested and cut it (WARN "Notification channel"), in
-    which case do NOT raise the cap. Lapses alone: renewals fail, find no other
-    host, or the node is disconnected.
+  → A client GET on a node with NO connection answers "not connected"
+    (`ErrorKind::EmptyRing`), never NotFound (#4166). It ends early only when
+    `bootstrap::ConnectionWatch::until_not_connected` resolves: no connection
+    of any kind, and a dial to EVERY configured gateway failed since both the
+    GET's start and the last connection, with no gateway dial running
+    (`OpManager::gateway_dials`, written by the event loop, cleared by any
+    established connection). Keep it failing open: a node that is only slow to
+    connect must go on retrying until one fresh round of dials has failed, so
+    an old failure, or a gateway in backoff, is not evidence. A node with no gateway but itself still answers NotFound,
+    and sub-op GETs are not cut short.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3018,4 +2807,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34a53e09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01039306` are properly handled with clean fallback behavior.

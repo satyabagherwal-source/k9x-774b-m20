@@ -21111,3 +21111,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-22T18:36:55.796Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `5215cd56` | Multi-dimensional audit evidence | 2026-12-22T18:36:58.477Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `fcc01cd4` | Multi-dimensional audit evidence | 2026-12-22T18:37:06.792Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-22T18:48:30.221Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `eb769f9e` | Multi-dimensional audit evidence | 2026-12-22T18:48:32.932Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `70384ed8` | Multi-dimensional audit evidence | 2026-12-22T18:48:44.646Z |
+| `learn-dom-d-87c65ed4` | `project://oven-sh-bun` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | 2026-12-22T18:49:20.459Z |

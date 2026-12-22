@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T18:37:06.800Z",
-  "total_cycles_completed": 19785,
-  "total_learnings_persisted": 19785,
-  "total_rules_promoted": 16747,
+  "last_updated": "2026-12-22T18:48:44.652Z",
+  "total_cycles_completed": 19788,
+  "total_learnings_persisted": 19788,
+  "total_rules_promoted": 16748,
   "history": [
-    {
-      "timestamp": "2026-12-21T23:05:20.522Z",
-      "repository": "infracost/infracost",
-      "learningId": "learn-github-infracost-infracost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T23:05:26.528Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T23:05:28.036Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T23:18:08.902Z",
       "repository": "fastapi/fastapi",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-22T18:37:06.800Z",
       "repository": "kgateway-dev/kgateway",
       "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:48:30.227Z",
+      "repository": "SulphurAI/Sulphur-3",
+      "learningId": "learn-huggingface-fusioncow-sulphur-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:48:32.938Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-22T18:48:44.652Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

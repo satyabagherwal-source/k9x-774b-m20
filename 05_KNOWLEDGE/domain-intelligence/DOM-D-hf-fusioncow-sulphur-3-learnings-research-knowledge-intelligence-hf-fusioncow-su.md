@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T21:12:06.256Z",
+  "timestamp": "2026-12-22T18:49:23.902Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-fusioncow-sulphur-3-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-fusioncow-sulphur-3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T21:12:06.256Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:49:23.902Z`  
 > **Learning ID**: `LEARN-EVO-hf-fusioncow-sulphur-3-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-fusioncow`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:11:46.292Z  
+> **Timestamp**: 2026-12-22T18:48:29.258Z  
 > **Learning ID**: `learn-huggingface-fusioncow-sulphur-3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/FusionCow/Sulphur-3](https://huggingface.co/FusionCow/Sulphur-3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:11:46.096Z  
+> **Harvest Timestamp**: 2026-12-22T18:48:29.120Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1568999 downloads | 1638 likes
+- **Stars / Engagement**: 1638677 downloads | 1678 likes
 
 ---
 

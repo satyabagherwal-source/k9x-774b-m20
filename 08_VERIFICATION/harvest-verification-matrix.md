@@ -21078,3 +21078,7 @@
 | `CYCLE-20261222-PKDR` | `2026-12-22T18:36:55.791Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`5344364c...`) |
 | `CYCLE-20261222-PMG7` | `2026-12-22T18:36:58.471Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15488` | Yes (`08029676...`) |
 | `CYCLE-20261222-PSV6` | `2026-12-22T18:37:06.786Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15489` | Yes (`d103047a...`) |
+| `CYCLE-20261222-4G7B` | `2026-12-22T18:48:30.215Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`ad6e3014...`) |
+| `CYCLE-20261222-4IAL` | `2026-12-22T18:48:32.925Z` | `oven-sh/bun` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oven-sh-bun-learnings.md` | Yes (`4ca8158c...`) |
+| `CYCLE-20261222-4RC1` | `2026-12-22T18:48:44.641Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15490` | Yes (`53337809...`) |
+| `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T18:49:20.459Z` | `oven-sh-bun` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-87C65ED4` [Domain D] | Yes (`e2c5f423...`) |

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T18:37:10.945Z",
-    "lastVerified": "2026-12-22T18:37:10.945Z",
+    "lastChecked": "2026-12-22T18:48:48.576Z",
+    "lastVerified": "2026-12-22T18:48:48.576Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T17:46:12.967Z",
+    "lastChecked": "2026-12-22T18:48:41.158Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T17:46:12.967Z"
+    "lastVerified": "2026-12-22T18:48:41.158Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1308,14 +1308,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T09:35:57.305Z",
-    "lastVerified": "2026-12-22T09:35:57.305Z",
+    "lastChecked": "2026-12-22T18:48:42.930Z",
+    "lastVerified": "2026-12-22T18:48:42.930Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "9a3f378db9d0bbf1371b0a1c56f2af873ae8d07f678e63e98ba8978b56ea1934",
+    "contentHash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2976,9 +2976,9 @@
   "litmuschaos-litmus": {
     "name": "litmus",
     "officialUrl": "https://github.com/litmuschaos/litmus",
-    "lastChecked": "2026-12-21T14:13:56.269Z",
+    "lastChecked": "2026-12-22T18:48:33.857Z",
     "revisionIdentifier": "7a7a4ebb",
-    "lastVerified": "2026-12-21T14:13:56.269Z"
+    "lastVerified": "2026-12-22T18:48:33.857Z"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -4840,9 +4840,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-21T10:29:44.543Z",
+    "lastChecked": "2026-12-22T18:48:38.606Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-21T10:29:44.543Z"
+    "lastVerified": "2026-12-22T18:48:38.606Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -8532,14 +8532,14 @@
     "officialUrl": "https://github.com/oven-sh/bun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T00:40:44.334Z",
-    "lastVerified": "2026-12-21T00:40:44.334Z",
+    "lastChecked": "2026-12-22T18:48:32.105Z",
+    "lastVerified": "2026-12-22T18:48:32.105Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "b0b22f6fa4e0dd180169fd71b8798ecb73e58c777ff08cd3dacd8c3c574444c1",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "contentHash": "4ca8158c514eccb0f3d11746439749f30b28ed7f67e9c255468ef08ec6d9da01",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11780,9 +11780,9 @@
   "dodo-reach-hermes-desktop": {
     "name": "hermes-desktop",
     "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
-    "lastChecked": "2026-12-19T05:29:13.699Z",
+    "lastChecked": "2026-12-22T18:48:31.450Z",
     "revisionIdentifier": "3b772afa",
-    "lastVerified": "2026-12-19T05:29:13.699Z"
+    "lastVerified": "2026-12-22T18:48:31.450Z"
   },
   "webpack-webpack": {
     "name": "webpack/webpack",
@@ -14035,12 +14035,12 @@
     "officialUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T21:11:46.096Z",
-    "lastVerified": "2026-12-16T21:11:46.096Z",
+    "lastChecked": "2026-12-22T18:48:29.120Z",
+    "lastVerified": "2026-12-22T18:48:29.120Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
+    "contentHash": "ad6e3014b6c1161fab4e759061650cfb90f3029deb8e6e5b19c3eeae43c019ce",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

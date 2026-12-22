@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T18:37:17.579Z",
-  "total_records": 4642,
+  "last_updated": "2026-12-22T18:49:25.531Z",
+  "total_records": 4643,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1499,
+      "total": 1500,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1640,7 +1640,8 @@
         "DOM-D-5D578361",
         "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-comfy-tatami-learnings-core-invaria",
         "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",
-        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf"
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+        "DOM-D-87C65ED4"
       ]
     },
     "E": {
@@ -12008,8 +12009,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "d8f9feff88f922a069a6a2c311c867cfc8a336d94ebc4d1f962442f4df9e6db3",
-      "created_at": "2026-12-22T09:35:59.833Z"
+      "content_hash": "cec3f1e03fb0e9373c92f2db1878ce2264870139c46bd3f4b8ca154fc5f136ea",
+      "created_at": "2026-12-22T18:48:45.391Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12086,8 +12087,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "7a6f9eb66597910fa7d0b9d5aa25ce704ef213a22a55eb62c51063d1dca620eb",
-      "created_at": "2026-12-22T02:26:04.651Z"
+      "content_hash": "c42bfdfe63cff3cace19a61fae52d310125d0668831c9cf02044d0173032f440",
+      "created_at": "2026-12-22T18:49:25.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -19290,8 +19291,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "4e340cae8f12f4d652b9841fe53449670ffb9057f020a31396df9db674aa1116",
-      "created_at": "2026-12-21T00:40:46.997Z"
+      "content_hash": "3754099b1ddf4092edf3c540593b41c9a26299695b0adede0903f7f9580d314f",
+      "created_at": "2026-12-22T18:48:33.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -19350,8 +19351,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "92c7dcf0f41fe64c915522247c50f256de2f6ea88022c842f64825a417859551",
-      "created_at": "2026-12-21T00:40:59.658Z"
+      "content_hash": "6e47bdf11d38e71411adc1678cd8d0ca184f411bc26a38afad589b979910c2d7",
+      "created_at": "2026-12-22T18:49:21.421Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -23413,8 +23414,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "1b079616914e1b952b1580a2b99a5ec9ca2e4c1cca9a0da6505cbcb1c776ba20",
-      "created_at": "2026-12-16T21:12:06.394Z"
+      "content_hash": "50c965cb914f31080cf5c1f4132dbbd174d6dde9fbb530e2d41d508341f36ee0",
+      "created_at": "2026-12-22T18:49:24.053Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -40805,10 +40806,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "414185a0a4ab0808ab4ad5149bd99239ddf3e1bf0d6c0b503ba6aab922a90c03",
-      "created_at": "2026-12-17T19:30:00.319Z"
+      "content_hash": "b65cf441145bdd522bc97e65ccde4589b511ae22f1044615012ebc4d8477d62a",
+      "created_at": "2026-12-22T18:48:30.608Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -83946,6 +83947,48 @@
       "repository": "hf-burner22-numbat-learnings",
       "content_hash": "43848c4ed41bbabc8b174fc6a6cd2aa745ab17a7d2b63527f934b39b8449a757",
       "created_at": "2026-12-22T17:51:35.494Z"
+    },
+    "DOM-D-87C65ED4": {
+      "record_id": "DOM-D-87C65ED4",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): oven-sh/bun",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  \n> **Source Version**: `eb769f9e`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **",
+      "content_hash": "e2c5f4232e943438e2c7ac9ea76afaa9633506c90be54ef0b0c1e568cf16d0e5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  \n> **Source**: github ([https://github.com/oven-sh/bun](h",
+      "provenance": {
+        "source_uri": "project://oven-sh-bun/oven-sh-bun-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-22T18:48:48.740Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (oven-sh-bun)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of oven-sh-bun"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-22T18:49:20.398Z"
     }
   }
 }

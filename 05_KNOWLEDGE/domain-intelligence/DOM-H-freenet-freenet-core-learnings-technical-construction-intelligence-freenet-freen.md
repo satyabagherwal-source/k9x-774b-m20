@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T02:26:04.101Z",
+  "timestamp": "2026-12-22T18:49:24.947Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T02:26:04.101Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T18:49:24.947Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `a6b342e6`  
+> **Source Version**: `70384ed8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T02:25:56.694Z  
+> **Timestamp**: 2026-12-22T18:48:42.936Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T02:25:56.688Z  
+> **Harvest Timestamp**: 2026-12-22T18:48:42.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3148 stars
+- **Stars / Engagement**: 3147 stars
 
 ---
 
@@ -1766,13 +1766,16 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6896** (2026-12-22): **fix(service): replace pkill -f with verified Unix orphan reaper**
-  *Symptoms*: ## Problem  On macOS DMG installs, `kill_stale_freenet_processes` and `freenet service doctor` run `pkill -f "freenet network"`, while the `.app` bundle launches its node as `.../freenet-bin network`. As a result, a node orphaned by a dead wrapper is never cleaned up and holds the API port when a new wrapper starts.  Simply widening the `pkill -f` pattern (as attempted and reverted in #6094) exposes two failure modes: 1. Sending a single `SIGTERM` followed by a 2 s sleep races a busy node's graceful drain. The newly spawned child can hit port-in-use (exit 43) during its 5 s pre-flight and terminate the wrapper loop permanently (`KeepAlive=false`), leaving no node once the orphan finishes draining. 2. `freenet service doctor` had no parent-PID filter despite its comments. Widening the pattern would signal a healthy tray wrapper's live child, causing the tray wrapper to exit cleanly while `doctor` starts the legacy agent.  The generated macOS launchd wrapper script in `crates/core/src/bin/commands/service/macos.rs` also used the literal `"freenet network"` pattern in both its startup cleanup and port-conflict paths, missing `freenet-bin network`.  ## Approach  Replace broad `pkill -f "freenet network"` across Rust and the macOS launchd script with a verified Unix orphan reaper:  - **Shared Unix orphan reaper (`service/purge.rs`):**   - Lists processes using unambiguous POSIX/BSD `ps -A -ww -o uid= -o pid= -o ppid= -o command=` and inspects candidates individually with `LC_ALL=C
-
-- **Issue #6895** (2026-12-21): **CI: Claude rule review is failing to run**
-  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/50883363473  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
+- **Issue #6904** (2026-12-22): **build: sync main to 0.2.180 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.180** (freenet 0.2.180, fdev 0.3.342).  release.yml ships the soaked commit plus a version bump on `release/v0.2.180`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
   **Post-Mortem & Fix Analysis**:
-  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/50905072348. Closing.
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR is a release version sync, `build: sync main to 0.2.180 after release`. It bumps `freenet` from 0.2.179 to 0.2.180 and `fdev` from 0.3.341 to 0.3.342. It also updates the matching `Cargo.lock` entries (root and `apps/freenet-ping`) and the `fdev` binstall `pkg-url` and path-dependency version strings.  - **Commit and PR title:** the `build:` prefix is valid conventional-commit form, and the subject is under 72 characters. - **Scope:** the change is a single logical one. - **Tests:** no source code or behavior changed, so there are no `fix:` regression or edge-case test requirements. No `#[ignore]` tests were added. - **Stdlib and `[patch.crates-io]`:** the PR doesn't touch either. - **Docs and rules:** no code changes invalidate `.claude/rules/` or `AGENTS.md`.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.cla
+
+- **Issue #6903** (2026-12-22): **fix(get): fail fast with EmptyRing when no gateways are reachable**
+  *Symptoms*: Returns `ErrorKind::EmptyRing` ("not connected") instead of a false `NotFound` when a client GET runs with no connection and every configured gateway dial has failed since the GET began and since the node last had a connection (after at least 15s, with no dial in flight). Browser clients receive the "connecting" page with `no-store` and `Retry-After`.  Notes: - Redials are 30 to 90s apart, so the error can take roughly 90s plus dial time. - If the last connection drops just before a search ends, a real `NotFound` can be replaced with "not connected".  Part of #4166 (rerouting on peer reconnect and pre-routing telemetry remain open).  [AI-assisted - Gemini]
+  **Post-Mortem & Fix Analysis**:
+  > ### Review Summary - **HEAD SHA reviewed:** `c3cc4f58e4a020b3604ff8d4f4256693bffa7ea5` - **Risk tier:** Full - **Blind lenses run:**   - Initial round on `321dd878`: threads #4724, #4725, #4726, #4727, #4730 (`BLOCKING=0`), #4728 (Gemini, `BLOCKING=2`), #4729 (`BLOCKING=1`), all fixed in `3dad1530`   - Delta to `3dad1530`: threads #4786, #4787, #4788, #4789, #4790 (Gemini substituting for paused Codex), #4791 (`BLOCKING=0`)   - Delta to final head `c3cc4f58` (tests/comments only): threads #4831, #4832, #4839 (`BLOCKING=0`) - **Local tests:** 11,735 library tests, `isolated_node_regression`, gateway-outage simulation, fmt, and clippy passed on `3dad1530`; clippy and 26 related tests passed on `c3cc4f58`.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues; 2 info-level notes  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md **Files reviewed:** 15  I read the full diff. The PR description wasn't in the precomputed inputs, so I couldn't check it for the required sections.  #### Warnings None.  - **Regression coverage:** the `fix:` PR has tests for the specific bug. They cover fail-fast with fresh failures at two timings, and no early exit for a slow-to-connect node. Each case in that test lacks one part of the evidence. They also cover sub-op GETs not being cut short, exhaustion with no connection, NotFound being kept when connected or alone, and the lost-route wait ending early or being skipped. There is also a simulation e2e test and a unit test for the gap rule. - **Docs:** `.claude/rules/operations.md` is updated for the new behavior. - **Production code:** it adds no `.unwrap()`, no fire-and-forget spawns and no unjittered retry loop. The 500 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1789,618 +1792,997 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6b342e6` (2026-12-22)
-**Commit Message**: fix(service): replace pkill -f with verified Unix orphan reaper (#6896)
+### Incident Patch 1: `01039306` (2026-12-22)
+**Commit Message**: fix(get): fail fast with EmptyRing when no gateways are reachable (#6903)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +1524/-109)
+**File**: `.claude/rules/operations.md` (modified, +10/-0)
 ```diff
-@@ -715,31 +715,114 @@ mod tests {
-         );
-     }
- 
--    /// Regression guard for the ordering invariant the single-instance
--    /// guard depends on: `acquire_wrapper_single_instance_lock` MUST run
--    /// before `kill_stale_freenet_processes` in `run_wrapper` (#5132) — a
--    /// second wrapper has to detect the first one is still alive BEFORE
--    /// force-killing what it (wrongly) assumes are only stale orphans. This
--    /// is a call-order invariant inside one function, not something a
--    /// behavioral unit test can exercise, so pin it textually — mirrors the
--    /// `windows_first_run_wiring_is_present` source-scrape pattern above and
--    /// runs on every platform even though the guarded code is
--    /// macOS/Windows-only.
-+    /// Extract the body of a top-level function from `signature` to its
-+    /// matching closing `}`, skipping string and char literals, per `AGENTS.md`
-+    /// source-scrape hygiene.
-+    fn fn_body<'a>(src: &'a str, signature: &str) -> &'a str {
-+        let start = src
-+            .find(signature)
-+            .unwrap_or_else(|| panic!("missing function signature: {signature}"));
-+        let after_sig = &src[start..];
-+        let open_rel = after_sig
-+            .find('{')
-+            .unwrap_or_else(|| panic!("missing opening brace for: {signature}"));
-+        let bytes = after_sig.as_bytes();
-+        let slice = &bytes[open_rel..];
-+        let mut depth = 0usize;
-+        let mut in_str = false;
-+        let mut escape = false;
-+        let mut i = 0usize;
-+        while i < slice.len() {
-+            let b = slice[i];
-+            if in_str {
-+                if escape {
-+                    escape = false;
-+                } else if b == b'\\' {
-+                    escape = true;
-+                } else if b == b'"' {
-+                    in_str = false;
-+                }
-+                i += 1;
-+                continue;
-+            }
-+            // Skip char literals like `'"'`, `'{'`, `'}'`, `'\''` (without
-+            // confusing Rust lifetime tokens like `'a`).
-+            if b == b'\'' {
-+                if i + 3 < slice.len() && slice[i + 1] == b'\\' && slice[i + 3] == b'\'' {
-+                    i += 4;
-+                    continue;
-+                }
-+                if i + 2 < slice.len() && slice[i + 2] == b'\'' {
-+                    i += 3;
-+                    continue;
-+                }
-+            }
-+            match b {
-+                b'"' => in_str = true,
-+                b'{' => depth += 1,
-+                b'}' => {
-+                    depth -= 1;
-+                    if depth == 0 {
-+                        return &after_sig[..open_rel + i + 1];
-+                    }
-+                }
-+                _ => {}
-+            }
-+            i += 1;
-+        }
-+        panic!("unterminated function body for: {signature}");
-+    }
-+
-+    /// Regression pin for the ordering invariant the single-instance guard
-+    /// depends on (#5132, #6097): `acquire_wrapper_single_instance_lock` MUST
-+    /// run before `run_wrapper_loop` (and its startup `kill_stale_freenet_processes`),
-+    /// and `drain_pre_spawn_tray_actions` must honor any buffered Quit/Stop click
-+    /// before marking `WrapperStatus::Running` and spawning the node. Mirrors
-+    /// `windows_first_run_wiring_is_present` and runs on every platform.
-     #[test]
-     fn wrapper_lock_is_acquired_before_killing_stale_processes() {
-         let wrapper = include_str!("service/wrapper.rs");
--        let acquire_pos = wrapper
-+        let run_wrapper_body = fn_body(wrapper, "pub(super) fn run_wrapper(");
-+        let acquire_pos = run_wrapper_body
-             .find("acquire_wrapper_single_instance_lock()")
-             .expect("run_wrapper must call acquire_wrapper_single_instance_lock");
--        let kill_pos = wrapper
--            .find("kill_stale_freenet_processes(&log_dir)")
--            .expect("run_wrapper must call kill_stale_freenet_processes");
-+        let loop_call_pos = run_wrapper_body
-+            .find("run_wrapper_loop(")
-+            .expect("run_wrapper must invoke run_wrapper_loop");
-         assert!(
--            acquire_pos < kill_pos,
-+            acquire_pos < loop_call_pos,
-             "acquire_wrapper_single_instance_lock must run BEFORE \
--             kill_stale_freenet_processes in run_wrapper, or a second wrapper \
--             can kill the first wrapper's live backend before the guard has a \
--             chance to detect it and exit"
-+             run_wrapper_loop (and its startup kill_stale_freenet_processes) in \
-+             run_wrapper, or a second wrapper can kill the first wrapper's live \
-+             backend before the guard has a chance to detect it and exit"
-+        );
-+        assert!(
-+            !run_wrapper_body.contains("kill_stale_freenet_processes("),
-+            "startup kill_stale_freenet_processes must run inside run_wrapper_loop \
-+             (after the single-instance lock and on the Quit-interrupt
+@@ -186,6 +186,16 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
+     rule closing the path to a silent single host: its other retries go to
+     peers whose paths to that host are closing too, and each answers
+     NotFound once its forward is cut.
++  → A client GET on a node with NO connection answers "not connected"
++    (`ErrorKind::EmptyRing`), never NotFound (#4166). It ends early only when
++    `bootstrap::ConnectionWatch::until_not_connected` resolves: no connection
++    of any kind, and a dial to EVERY configured gateway failed since both the
++    GET's start and the last connection, with no gateway dial running
++    (`OpManager::gateway_dials`, written by the event loop, cleared by any
++    established connection). Keep it failing open: a node that is only slow to
++    connect must go on retrying until one fresh round of dials has failed, so
++    an old failure, or a gateway in backoff, is not evidence. A node with no gateway but itself still answers NotFound,
++    and sub-op GETs are not cut short.
+   → Every router label carries its routing-dataset source (#5648): the
+     recorder passes its `AttemptOrigin` to the sink, and relay-observed
+     events (recorder relay labels, legacy relay `SuccessUntimed`,
 ```
 
-**File**: `crates/core/src/bin/commands/service/launch_at_login.rs` (modified, +4/-3)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +14/-0)
 ```diff
-@@ -483,9 +483,10 @@ pub(super) fn legacy_launchd_agent_present() -> bool {
- // disk (`~/.local/bin/freenet` by default, `/usr/local/bin/freenet`, etc.).
- //
- // When such a user installs the signed DMG, both auto-starts race for port
--// 7509 on every login: launchd respawns the legacy backend, the DMG wrapper's
--// `kill_stale_freenet_processes` pkills it, launchd respawns it again, and the
--// new wrapper's backend loses the port race and exits 43.
-+// 7509 on every login: launchd keeps the legacy wrapper and backend running
-+// (and `kill_stale_freenet_processes` only reaps PPID==1 orphans, sparing the
-+// legacy wrapper's live child), so the new wrapper's backend loses the port
-+// race and exits 43 unless the legacy migration boots out the old agent.
- //
- // On first DMG launch we migrate by removing the legacy plist (after booting
- // out its launchd agent) and the legacy CLI binaries, then letting the normal
+@@ -1454,6 +1454,13 @@ impl P2pConnManager {
+             }
+         }
+ 
++        // From here on the address is dialled, or a dial to it is already
++        // running, so its last failure is no longer news (#4166).
++        self.bridge
++            .op_manager
++            .gateway_dials
++            .record_started(peer_addr);
++
+         // A UDP dial to an address with a native dial pending runs beside it
+         // (`EventListenerState::udp_beside_native`), and a later UDP dial
+         // joins the one already beside it.
+@@ -2305,6 +2312,10 @@ impl P2pConnManager {
+                     && !peer_addr.ip().is_unspecified()
+                 {
+                     state.peer_backoff.record_failure(peer_addr);
++                    self.bridge
++                        .op_manager
++                        .gateway_dials
++                        .record_failure(peer_addr);
+                 }
+ 
+                 let pending_txs = state
+@@ -3000,6 +3011,9 @@ impl P2pConnManager {
+         origin_tx: Option<Transaction>,
+     ) -> anyhow::Result<()> {
+         let mut broadcast_ready: Option<bool> = None;
++        // The network is reachable, whoever this is: a client GET must not be
++        // told "not connected" on the strength of earlier failed dials (#4166).
++        self.bridge.op_manager.gateway_dials.reset();
+         let connection_manager = &self.bridge.op_manager.ring.connection_manager;
+         // For transient connections, we may not know the peer's identity yet - use connection's remote_addr
+         let peer_addr = peer_id
 ```
 
-**File**: `crates/core/src/bin/commands/service/macos.rs` (modified, +525/-17)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +61/-0)
 ```diff
-@@ -241,9 +241,10 @@ ondisk_version() {{
-     version_line "{binary}"
- }}
- 
--# Enumerate PIDs of `freenet network` processes owned by the current user.
-+# Enumerate PIDs of `freenet network` / `freenet-bin network` processes owned
-+# by the current user (#6097).
- holder_pids() {{
--    pgrep -f -u "$(id -u)" "freenet network" 2>/dev/null
-+    pgrep -f -u "$(id -u)" '(^|/)freenet(-bin)? network($|[[:space:]])' 2>/dev/null
- }}
- 
- # Resolve a PID's executable path on macOS. `ps -o command=` yields the full
-@@ -256,7 +257,85 @@ holder_pids() {{
- # is gone. (If the holder's argv ever stops ending in ` network` this yields the
- # full command line, which still drives the version comparison correctly.)
- holder_exe() {{
--    ps -o command= -p "$1" 2>/dev/null | sed 's/ network$//'
-+    ps -ww -o command= -p "$1" 2>/dev/null | sed 's/ network$//'
-+}}
-+
-+# Return 0 if PID's `ps -ww -o comm=` basename is `freenet` or `freenet-bin`.
-+# `-ww` prevents BSD `ps` from truncating long macOS bundle or AppTranslocation
-+# paths when stdin is /dev/null under launchd. Per macOS `ps(1)`, BSD `comm=`
-+# outputs the command path / argv[0] (unlike Linux procps's 15-byte task name),
-+# rejecting shell wrappers and search tools whose executable basename is not
-+# `freenet` or `freenet-bin`. Handles both full paths (including spaces in
-+# directories) and bare basenames.
-+# Known macOS limitation: launchd is PID 1, so a custom same-user LaunchAgent
-+# running `freenet network` directly without CLI flags (configured solely via
-+# plist EnvironmentVariables) also has PPID==1; still strictly safer than pkill.
-+is_freenet_comm() {{
-+    local comm base
-+    comm="$(ps -ww -o comm= -p "$1" 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-+    base="${{comm##*/}}"
-+    [ "$base" = "freenet" ] || [ "$base" = "freenet-bin" ]
-+}}
-+
-+# Return 0 if PID is a zombie (`Z*` in `ps -o stat=`), 1 otherwise.
-+pid_is_zombie() {{
-+    case "$(ps -o stat= -p "$1" 2>/dev/null | tr -d '[:space:]')" in
-+        Z*) return 0 ;;
-+        *) return 1 ;;
-+    esac
-+}}
-+
-+# Return 0 if the command line specifies a custom instance flag (`--ws-api-port`,
-+# `--config-dir`, or `--data-dir`) on token boundaries, matching the Rust reaper.
-+has_custom_instance_flag() {{
-+    case " $1 " in
-+        *" --ws-api-port "*|*" --ws-api-port="*|*" --config-dir "*|*" --config-dir="*|*" --data-dir "*|*" --data-dir="*)
-+            return 0 ;;
-+        *) return 1 ;;
-+    esac
-+}}
-+
-+# Read the locale-invariant process start timestamp (`lstart`) for PID reuse checks.
-+pid_lstart() {{
-+    LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//'
-+}}
-+
-+# Return 0 if PID is a live, non-zombie, same-UID, PPID==1 default-instance
-+# `freenet`/`freenet-bin network` orphan. When $3 (expected_lstart) is non-empty,
-+# also requires `pid_lstart` to match so a recycled PID is never signaled.
-+is_verified_orphan_pid() {{
-+    local pid="$1" my_uid="$2" expected_lstart="$3" cur_uid cur_ppid cur_args cur_lstart
-+    cur_uid="$(ps -o uid= -p "$pid" 2>/dev/null | tr -d '[:space:]')"
-+    [ "$cur_uid" = "$my_uid" ] || return 1
-+    cur_ppid="$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d '[:space:]')"
-+    [ "$cur_ppid" = "1" ] || return 1
-+    is_freenet_comm "$pid" || return 1
-+    pid_is_zombie "$pid" && return 1
-+    cur_args="$(ps -ww -o command= -p "$pid" 2>/dev/null)"
-+    [ -n "$cur_args" ] || return 1
-+    printf '%s\n' "$cur_args" | grep -qE '(^|/)freenet(-bin)? network($|[[:space:]])' || return 1
-+    has_custom_instance_flag "$cur_args" && return 1
-+    if [ -n "$expected_lstart" ]; then
-+        cur_lstart="$(pid_lstart "$pid")"
-+        [ "$cur_lstart" = "$expected_lstart" ] || return 1
-+    fi
-+    return 0
-+}}
-+
-+# Record a PID in the QUIC breaker deliberate-stop note before signaling it, so
-+# the next node start does not misread an intentional orphan reap as a QUIC
-+# crash (#5940, #6097). Best effort, atomic rename, bounded to 32 PIDs.
-+# Note format: newline-separated numeric PIDs (Rust's `record_deliberate_stop`
-+# writes `lines.join("\n")` without a trailing newline, so we always insert a
-+# newline after reading any existing file before appending).
-+record_quic_stop_note() {{
-+    local note_dir="$HOME/Library/Logs/freenet"
-+    local note="$note_dir/{quic_stop_note_file}"
-+    local tmp="$note.tmp.$$"
-+    mkdir -p "$note_dir" 2>/dev/null || return 0
-+    {{ if [ -s "$note" ]; then cat "$note" 2>/dev/null; printf '\n'; fi; printf '%s\n' "$1"; }} \
-+        | grep -E '^[0-9]+$' | tail -n 32 > "$tmp" 2>/dev/null \
-+        && mv -f "$tmp" "$note" 2>/dev/null || rm -f "$tmp" 2>/dev/null
- }}
- 
- # Stale-orphan self-heal for exit 43.
-@@ -286,11 +365,16 @@ holder_exe() {{
- # Kill is SIGTERM, then SIGKILL (the original incident's orphan ignored SIGTERM
- # for >11s). Returns 0 = killed a stale orphan, relaunch; 1 = defer.
- heal_stale_orphan_or_defer() {{
--    local ondisk pid exe holder_ver ppid version_mismatch killed=1
-+    local my_uid ondisk
-```
-
-**File**: `crates/core/src/bin/commands/service/purge.rs` (modified, +926/-76)
-```diff
-@@ -21,91 +21,931 @@ pub(super) fn doctor_log_dir() -> PathBuf {
-     }
+@@ -5904,6 +5904,67 @@ async fn a_newer_native_connection_replaces_the_held_one() {
+     assert_ne!(h.mgr.held_native[&addr].connection_id, first, "the newer");
  }
  
--/// Reap stale `freenet network` processes, escalating to SIGKILL for any that
--/// ignore the initial SIGTERM.
-+/// Maximum time to wait after SIGTERM for orphaned nodes to drain before
-+/// escalating to SIGKILL (#3967, #6097).
- ///
--/// `kill_stale_freenet_processes` (the wrapper-startup reaper) sends a single
--/// `pkill` (SIGTERM) and returns. That is right for the startup path — the
--/// wrapper is about to relaunch and a lingering drainer will exit on its own —
--/// but `doctor` is invoked precisely because a node is WEDGED, and the original
--/// incident's orphan ignored SIGTERM for >11s (see `heal_stale_orphan_or_defer`
--/// in `generate_wrapper_script`). So here we SIGTERM, wait, then SIGKILL the
--/// holdouts. Returns the number of processes that were still matching after the
--/// SIGTERM pass (i.e. needed escalation), for the summary output.
--#[cfg(unix)]
--fn reap_stale_freenet_processes_escalating(log_dir: &Path) -> usize {
--    let uid = std::process::Command::new("id")
--        .arg("-u")
--        .output()
--        .ok()
--        .and_then(|o| String::from_utf8(o.stdout).ok())
--        .unwrap_or_default();
--    let escalated = kill_pattern_escalating(uid.trim(), "freenet network", 12);
--    if escalated > 0 {
--        log_wrapper_event(
--            log_dir,
--            "doctor: stale freenet network process(es) ignored SIGTERM, sent SIGKILL",
--        );
--    } else {
--        log_wrapper_event(log_dir, "doctor: reaped stale freenet network process(es)");
-+/// Intentionally shorter than `default_shutdown_drain_secs()` (30s) so a
-+/// wedged desktop orphan does not stall app startup for half a minute; healthy
-+/// idle orphans typically exit within 1-3s, and tray Quit interrupts the wait
-+/// within one `ORPHAN_REAP_POLL_INTERVAL` slice.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+pub(super) const ORPHAN_REAP_SIGTERM_GRACE: std::time::Duration =
-+    std::time::Duration::from_secs(12);
-+
-+/// Maximum time to wait after SIGKILL for the kernel to reap the process and
-+/// release its sockets before restarting.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+pub(super) const ORPHAN_REAP_SIGKILL_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
-+
-+/// Polling interval while waiting for signaled orphans to exit. Short enough
-+/// that tray Quit interrupts the wait promptly.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+pub(super) const ORPHAN_REAP_POLL_INTERVAL: std::time::Duration =
-+    std::time::Duration::from_millis(200);
-+
-+/// One row parsed from `ps -A -ww -o uid= -o pid= -o ppid= -o command=`.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(super) struct PsRow {
-+    pub uid: u32,
-+    pub pid: u32,
-+    pub ppid: u32,
-+    pub command: String,
-+}
-+
-+/// Per-PID verification snapshot parsed from targeted `ps -p <pid>` queries.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(super) struct PsProcessInfo {
-+    pub uid: u32,
-+    pub ppid: u32,
-+    pub stat: String,
-+    pub comm: String,
-+    pub command: String,
-+    pub lstart: Option<String>,
-+}
-+
-+/// Result of a Unix orphan-reap pass.
-+#[cfg_attr(not(unix), allow(dead_code))]
-+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-+pub(super) struct ReapSummary {
-+    /// Number of verified orphan processes sent SIGTERM.
-+    pub signaled: usize,
-+    /// Number of survivors that remained live after the grace window and were
-+    /// sent SIGKILL after identity re-verification.
-+    pub escalated: usize,
-+    /// True if `should_abort` fired before the reap finished (e.g. tray Quit).
-+    pub aborted: bool,
-+}
-+
-+#[cfg_attr(not(unix), allow(dead_code))]
-+fn split_next_ws_token(s: &str) -> Option<(&str, &str)> {
-+    let s = s.trim_start_matches(|c: char| c.is_ascii_whitespace());
-+    if s.is_empty() {
-+        return None;
++/// #4166: a failed dial to a configured gateway is recorded for client GETs, a
++/// failed native attempt (its UDP fallback follows) or one to another peer is
++/// not. A dial that starts clears it (one refused by the redial backoff did not
++/// start), and so does any established connection.
++#[tokio::test]
++async fn gateway_dial_outcomes_reach_the_not_connected_check() {
++    use crate::operations::connect::native::DialTransport;
++    let gw = PeerKeyLocation::new(key(), "203.0.113.234:6480".parse().unwrap());
++    let other = PeerKeyLocation::new(key(), "203.0.113.234:6481".parse().unwrap());
++    let configured = gw.clone();
++    let mut h = Harness::with_config("gateway-dials-4166", move |config| {
++        let location = crate::ring::Location::from_address(&configured.socket_addr().unwrap());
++        config
++            .gateways
++            .push(crate::node::InitPeerNode::new(configured, location));
++    })
++    .await;
++    let start = tokio::time::Instant::now();
++    let all_failed = |h: &Harness| {
++        let dials = &h.mgr.bridge.op_manager.gateway_dials;
++        dials.all_failed_since(start)
++    };
++    for (peer, transport, expected) in [
++        (&other, DialTransport::Udp, false),
++        (&gw, DialTransport::native_now(), false),
++        (&gw, DialTransport::Udp, true),
++    ] {
++        let _pending = pending_connect_peer_over(&mut h, peer.clone(), transport).await;
++        h.handshake_event(HandshakeEvent::OutboundFailed {
++            transaction: Transaction::new::<ConnectMsg>(),
++            peer: peer.clone(),
++            error: ConnectionError::Timeout,
++            transient: false,
++            transport,
++            native_outcome: None,
++            origin: crate::transport::NatAttemptOrigin::Gateway,
++        })
++        .await;
++        assert_eq!(all_failed(&h), expected, "{peer} over {transport:?}");
 +    }
-+    match s.find(|c: char| c.is_ascii_whitespace()) {
-+        Some(idx) => Some((&s[..idx], &s[idx..])),
-+        None => Some((s, "")),
-+    }
++    let gw_addr = gw.socket_addr().unwrap();
++    assert!(h.state.peer_backoff.is_in_backoff(gw_addr), "premise");
++    let _refused = pending_connect_peer_over(&mut h, gw.clone(), DialTransport::Udp).await;
++    assert!(
++        all_failed(&h),
++        "a dial refused by the backoff changes nothing"
++    );
++    h.state.peer_backoff.record_success(gw_addr);
++    let _redial = pending_connect_peer_over(&mut h, gw.clone(), DialTransport::Udp).await;
++    assert!(!all_failed(&h), "a running redial may still succeed");
++    h.mgr
++        .bridge
++        .op_manager
++        .gateway_dials
++        .record_failure(gw_addr);
++    assert!(all_failed(&h));
++    h.handshake_event(Arrival::OutboundUdp.event(&other, false))
++        .await;
++    assert!(!all_failed(&h), "a connection to anyone clears it");
 +}
 +
-+/// Parse lines emitted by `ps -A -ww -o uid= -o pid= -o ppid= -o command=`.
-+///
-+/// Placing the three fixed numeric columns before the single trailing
-+/// free-form `command=` column preserves spaces inside install paths such as
-+/// `/Users/Some User/Freenet.app/Contents/MacOS/freenet-bin network`.
-+/// Unparseable lines are skipped (fail open).
-+#[cfg_attr(not(unix), allow(dead_code))]
-+pub(super) fn parse_ps_table(output: &str) -> Vec<PsRow> {
-+    let mut rows = Vec::new();
-+    for line in output.lines() {
-+        let Some((uid_s, rest)) = split_next_ws_token(line) else {
-+            continue;
-+        };
-+        let Some((pid_s, rest)) = split_next_ws_token(rest) else {
-+            continue;
-+        };
-+        let Some((ppid_s, rest)) = split_next_ws_token(rest) else {
-+            continue;
-+        };
-+        let (Ok(uid), Ok(pid), Ok(ppid)) = (
-+            uid_s.parse::<u32>(),
-+
+ /// Gate 16: only a native setup's own end is carried to its requesters. A
+ /// native dial that fails locally before any setup runs (here the handshake
+ /// channel is closed) and a UDP dial's failure both answer `Err(None)`.
 ```
 
-**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +352/-130)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +14/-7)
 ```diff
-@@ -756,7 +756,7 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
-     //   - `open_log_file` notepad/open/xdg-open    (tray.rs)
-     //   - `taskkill_pid` (nulls all three) and `list_freenet_processes`
-     //     (`.output()` — fresh pipes, no stdin inherit), reached directly via
--    //     `kill_stale_freenet_processes` (called below) and via
-+    //     `kill_stale_freenet_processes` (called in `run_wrapper_loop` after lock acquisition) and via
-     //     `kill_freenet_service_processes` (the `update.rs` restart path)
-     // Add any new child spawn in this module with null stdio by default.
-     // See #3933 / #3934 and `.claude/rules/bug-prevention-patterns.md`
-@@ -786,17 +786,16 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+@@ -351,6 +351,9 @@ pub(crate) struct OpManager {
+     /// Used by connection_maintenance to directly attempt gateway connections
+     /// when the node has zero ring connections (#3219).
+     pub configured_gateways: Arc<Vec<PeerKeyLocation>>,
++    /// When the last dial to each configured gateway failed; lets a client
++    /// GET say "not connected" instead of waiting out its retries (#4166).
++    pub(crate) gateway_dials: Arc<crate::operations::bootstrap::GatewayDials>,
+     /// Tracks contracts for which a self-healing GET has been triggered
+     /// (e.g., when an UPDATE broadcast fails due to missing contract parameters).
+     /// Maps contract instance ID to the timestamp (ms since epoch via GlobalSimulationTime)
+@@ -525,6 +528,7 @@ impl Clone for OpManager {
+             bootstrap_pacer: self.bootstrap_pacer.clone(),
+             blocked_addresses: self.blocked_addresses.clone(),
+             configured_gateways: self.configured_gateways.clone(),
++            gateway_dials: self.gateway_dials.clone(),
+             pending_contract_fetches: self.pending_contract_fetches.clone(),
+             // The SAME node, so the same identity. A fresh id here would make
+             // one node look like two to the delegate-interest hold map.
+@@ -1019,6 +1023,11 @@ impl OpManager {
+             "update_propagation_summary",
+             update_propagation_stats.clone().start_summary_task(),
+         );
++        let configured_gateways: Vec<PeerKeyLocation> = config
++            .gateways
++            .iter()
++            .map(|gw| gw.peer_key_location.clone())
++            .collect();
+         let bootstrap_pacer = Arc::new(Mutex::new(
+             crate::operations::connect::bootstrap::BootstrapPacer::new(
+                 ring.connection_manager.transient_ttl(),
+@@ -1100,13 +1109,11 @@ impl OpManager {
+                 .blocked_addresses
+                 .as_ref()
+                 .map(|a| Arc::new(a.clone())),
+-            configured_gateways: Arc::new(
+-                config
+-                    .gateways
+-                    .iter()
+-                    .map(|gw| gw.peer_key_location.clone())
+-                    .collect(),
+-            ),
++            gateway_dials: Arc::new(crate::operations::bootstrap::GatewayDials::new(
++                &configured_gateways,
++                config.key_pair.public(),
++            )),
++            configured_gateways: Arc::new(configured_gateways),
+             pending_contract_fetches,
+             node_identity,
+             active_relay_get_txs,
+```
+
+**File**: `crates/core/src/operations/bootstrap.rs` (modified, +235/-3)
+```diff
+@@ -10,10 +10,16 @@
+ //! selection core out of GET so PUT, UPDATE, and SUBSCRIBE reuse exactly the
+ //! same rule at their own decision points (#4365).
  
-     // Wrapper single-instance guard (macOS + Windows). MUST run before
-     // `kill_stale_freenet_processes` and before anything user-visible.
--    // The kill helper matches the CURRENTLY-RUNNING backend child of a
--    // live wrapper, not just stale orphans; if we were to kill_stale
--    // before the single-instance check, a second wrapper would happily
--    // murder the first wrapper's backend, then see a free port/process
--    // slot, then proceed to build a duplicate tray — or, on Windows,
--    // race a freshly spawned `freenet network` against the first
--    // wrapper's own respawn of its just-killed child, both reading and
--    // (pre-#5132-fix) non-atomically rewriting config.toml. The guard is
--    // immune to that race because it inspects wrapper-level state (a
--    // lockfile on macOS, a named kernel mutex on Windows, held by the
--    // first wrapper process) rather than backend state.
-+    // On Windows, `taskkill` matches the CURRENTLY-RUNNING backend child of a
-+    // live wrapper, not just stale orphans; if we were to kill_stale before
-+    // the single-instance check, a second wrapper would kill the first
-+    // wrapper's backend and race a freshly spawned `freenet network` against
-+    // the first wrapper's own respawn, both reading and (pre-#5132-fix)
-+    // non-atomically rewriting config.toml. On macOS/Unix the orphan reaper
-+    // already restricts reaping to PPID==1 orphans (#6097), so keeping the
-+    // lock first is defense-in-depth and prevents duplicate trays. The guard
-+    // inspects wrapper-level state (a lockfile on macOS, a named kernel mutex
-+    // on Windows, held by the first wrapper process) rather than backend state.
-     //
-     // macOS: phase-1 smoke test on 2026-04-22 reproduced a duplicate
-     // tray whenever launchd's RunAtLoad fired while the user's open-
-@@ -884,12 +883,6 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
-         }
-     };
++use std::collections::HashMap;
+ use std::net::SocketAddr;
++use std::time::Duration;
++
++use parking_lot::Mutex;
++use tokio::time::Instant;
  
--    // Kill stale freenet network processes from a previous wrapper instance.
--    // Runs AFTER the single-instance lock so we only ever kill orphans:
--    // any live peer wrapper holds the lock and would have blocked us
--    // above. Concurrent overlap cases exit silently before reaching here.
--    kill_stale_freenet_processes(&log_dir);
--
-     #[cfg(any(target_os = "windows", target_os = "macos"))]
-     {
-         use super::super::tray::{TrayAction, WrapperStatus};
-@@ -1290,33 +1283,25 @@ const NETWORK_PROBE_ADDR: &str = "freenet.org:443";
- /// the wrapper loop starts.
- fn wait_for_network_ready(
-     log_dir: &Path,
--    #[cfg(any(target_os = "windows", target_os = "macos"))] action_rx: Option<
--        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
--    >,
--    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _action_rx: Option<
--        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
--    >,
-+    #[cfg(any(target_os = "windows", target_os = "macos"))] tray_inbox: Option<TrayInbox<'_>>,
-+    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _tray_inbox: Option<()>,
- ) -> bool {
-     wait_for_network_ready_inner(
-         log_dir,
-         NETWORK_PROBE_ADDR,
-         #[cfg(any(target_os = "windows", target_os = "macos"))]
--        action_rx,
-+        tray_inbox,
-         #[cfg(not(any(target_os = "windows", target_os = "macos")))]
--        _action_rx,
-+        _tray_inbox,
+ use crate::node::OpManager;
+ use crate::ring::PeerKeyLocation;
++use crate::transport::{TransportPublicKey, normalize_mapped_addr};
+ 
+ /// Pure selection core for the bootstrap gateway fallback (#4361).
+ ///
+@@ -84,9 +90,10 @@ pub(crate) fn select_bootstrap_gateway(
+ /// each attempt waits its full per-attempt timeout before advancing,
+ /// where the pre-fallback behavior failed instantly. The instant
+ /// failure was a false answer (a false "contract absent" for GET, a
+-/// false "success" for PUT), so slower but honest is preferred; a
+-/// distinct fail-fast "not bootstrapped / unreachable" client error is
+-/// #4166's scope.
++/// false "success" for PUT), so slower but honest is preferred. A client
++/// GET does not wait that out: it ends with a "not connected" error once
++/// [`ConnectionWatch::until_not_connected`] resolves (#4166). The other operations
++/// still do.
+ pub(crate) fn bootstrap_gateway_target(
+     op_manager: &OpManager,
+     is_excluded: impl Fn(SocketAddr) -> bool,
+@@ -99,10 +106,235 @@ pub(crate) fn bootstrap_gateway_target(
      )
  }
  
- /// Inner implementation with configurable probe address for testing.
- pub(super) fn wait_for_network_ready_inner(
-     log_dir: &Path,
-     probe_addr: &str,
--    #[cfg(any(target_os = "windows", target_os = "macos"))] action_rx: Option<
--        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
--    >,
--    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _action_rx: Option<
--        &std::sync::mpsc::Receiver<super::super::tray::TrayAction>,
--    >,
-+    #[cfg(any(target_os = "windows", target_os = "macos"))] tray_inbox: Option<TrayInbox<'_>>,
-+    #[cfg(not(any(target_os = "windows", target_os = "macos")))] _tray_inbox: Option<()>,
- ) -> bool {
-     use std::net::ToSocketAddrs;
++/// The least time a client GET searches before it may be told the node is not
++/// connected (#4166), so that dials failing at once do not end it straight
++/// away.
++const NOT_CONNECTED_MIN_SEARCH: Duration = Duration::from_secs(15);
++
++/// How often [`ConnectionWatch::until_not_connected`] looks.
++const NOT_CONNECTED_POLL: Duration = Duration::from_millis(500);
++
++/// A longer gap than this between two looks means the watch did not see what
++/// happened meanwhile (a reply was being assembled), so the evidence is
++/// collected afresh. This does not notice a host that slept: `Instant` stands
++/// still during suspend on Linux. [`GatewayDials::reset`] on resume does that.
++const NOT_CONNECTED_MAX_GAP: Duration = Duration::from_secs(5);
++
++/// When the last dial to each configured gateway failed (#4166).
++///
++/// Written by the event loop, read by client GETs. Holds the configured
++/// gateways other than this node only, so it cannot grow.
++#[derive(Debug)]
++pub(crate) struct GatewayDials {
++    /// `None` while a dial is running, before the first one, and once any
++    /// connection has been made since the failure.
++    failed_at: Mutex<HashMap<SocketAddr, Option<Instant>>>,
++}
++
++impl GatewayDials {
++    /// `own_pub_key` leaves out this node's own entry, whatever address the
++    /// gateway list gives it.
++    pub(crate) fn new(
++        configured_gateways: &[PeerKeyLocation],
++        own_pub_key: &TransportPublicKey,
++    ) -> Self {
++        Self {
++            failed_at: Mutex::new(
++                configured_gateways
++                    .iter()
++                    .filter(|gw| gw.pub_key() != own_pub_key)
++                    .filter_map(|gw| gw.socket_addr())
++                    .map(|addr| (normalize_mapped_addr(addr), None))
++                    .collect(),
++            ),
++        }
++    }
++
++    fn set(&self, addr: SocketAddr, failed_at: Option<Instant>) {
++        if let Some(entry) = self.failed_at.lock().get_mut(&normalize_mapped_addr(addr)) {
++            *entry = failed_at;
++        }
++    }
++
++    /// A dial to `addr` started: it may succeed, so an earlier failure no
++    /// longer counts. Ignored unless `addr` is a configured gateway.
++    pub(crate) fn record_started(&self, addr: SocketAddr) {
++        self.set(addr, None);
++    }
++
++    /// A dial to `addr` failed. Ignored unless `addr` is a configured gateway.
++    pub(crate) fn record_failure(&self, addr: SocketAddr) {
++        self.set(addr, Some(Instant::now()));
++    }
++
++    /// Forget every failure. Called when any connection is established, to a
++    /// gateway or not (the network is reachable, so earlier failures say
++    /// nothing), and when the host resumes from suspend.
++    pub(crate) fn reset(&self) {
++        self.failed_at.lock().values_mut().for_each(|at| *at = None);
++    }
++
++    /// Whether a gateway other than this node is configured.
++    fn has_remote_gateway(&self) -> bool {
++        !self.failed_at.lock().is_empty()
++    }
++
++    /// Whether the last dial to every remote gateway (at least one) failed at
++    /// `since` or later, whenever it started, and none is being dialled now.
++    pub(crate) fn all_failed_since(&self, since: Instant) -> bool {
++        let failed_at = self.failed_at.lock();
++        !failed_at.is_empty()
++            && failed_at
++                .values()
++                .all(|at| at.is_some_and(|at| at >= since))
++    }
++}
++
++/// Whether this node has gateways to join through and currently no connection
++/// at all, in the ring or outside it (#4166). It says nothing about how long
++/// that has been so, nor whether it is about 
+```
+
+**File**: `crates/core/src/operations/get.rs` (modified, +2/-0)
+```diff
+@@ -7,6 +7,8 @@
+ // crates consume them.
  
-@@ -1341,12 +1326,12 @@ pub(super) fn wait_for_network_ready_inner(
-         let jittered = jitte
+ mod first_hops_log;
++#[cfg(all(test, feature = "simulation_tests"))]
++mod not_connected_sim_e2e_tests;
+ pub(crate) mod op_ctx_task;
+ pub(crate) mod piped_code;
+ 
+```
+
+**File**: `crates/core/src/operations/get/not_connected_sim_e2e_tests.rs` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++//! End to end, on the simulated network: a client GET on a node that has lost
++//! its only gateway (#4166).
++//!
++//! The module name carries `sim_e2e_tests` so the simulation job's filter
++//! (`test(sim_e2e_tests)`) selects it.
++
++use std::time::Duration;
++
++use crate::node::testing_impl::{NodeLabel, ScheduledOperation, SimNetwork, SimOperation};
++use crate::ring::PeerConnectionBackoff;
++use crate::tracing::GetExhaustionReason;
++use crate::tracing::event_kind::{EventKind, GetEvent, GetTerminalOutcome};
++
++/// The time between scheduled GETs: longer than the whole retry budget of a
++/// GET (four 60 s attempts), so each GET ends before the next starts.
++const GET_INTERVAL: Duration = Duration::from_secs(250);
++
++/// While the gateway is up, a GET for a contract nobody has is NotFound. Once
++/// it has crashed and a redial fails, a GET ends as "not connected", before its
++/// first attempt has timed out. After the gateway recovers and the node
++/// rejoins, a GET is NotFound again: the failed dials are not remembered.
++#[test]
++fn client_get_reports_not_connected_only_while_the_gateway_is_down() {
++    const NAME: &str = "get-not-connected-4166";
++    const SEED: u64 = 0x4166_0001;
++    let rt = tokio::runtime::Builder::new_current_thread()
++        .enable_all()
++        .build()
++        .unwrap();
++    let mut sim = rt.block_on(SimNetwork::new(NAME, 1, 1, 7, 3, 10, 1, SEED));
++    sim.use_mock_wasm = true;
++    sim.wait_for_join_convergence_before_ops(1.0, Duration::from_secs(120));
++    sim.with_controlled_op_interval(GET_INTERVAL);
++    // Production's backoff, whatever `FREENET_BACKOFF_BASE_SECS` CI sets.
++    sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
++
++    let gateway = NodeLabel::gateway(NAME, 0);
++    // A different absent contract each time, so the not-found backoff never
++    // answers.
++    let get = |seed: u8| {
++        ScheduledOperation::new(
++            NodeLabel::node(NAME, 1),
++            SimOperation::Get {
++                contract_id: *SimOperation::create_test_contract(seed).key().id(),
++                return_contract_code: false,
++                subscribe: false,
++            },
++        )
++    };
++    let ops = vec![
++        get(1),
++        ScheduledOperation::new(gateway.clone(), SimOperation::CrashNode),
++        // In flight when the node notices the gateway is gone.
++        get(2),
++        // Issued with the node already cut off.
++        get(3),
++        ScheduledOperation::new(gateway, SimOperation::RecoverNode),
++        // Rejoining may take most of this GET.
++        get(4),
++        get(5),
++    ];
++    let logs = sim.event_logs_handle();
++    let result = sim.run_controlled_simulation(
++        SEED,
++        ops,
++        Duration::from_secs(1800),
++        Duration::from_secs(60),
++    );
++    assert!(
++        result.turmoil_result.is_ok(),
++        "simulation must complete: {:?}",
++        result.turmoil_result.err()
++    );
++    assert!(result.crash_packets_dropped > 0, "premise: the crash bit");
++
++    let logs = rt.block_on(async { logs.lock().await.clone() });
++    let mut ended = Vec::new();
++    for seed in 1..=5u8 {
++        let wanted = *SimOperation::create_test_contract(seed).key().id();
++        let terminal: Vec<_> = logs
++            .iter()
++            .filter_map(|log| {
++                if let EventKind::Get(GetEvent::ClientTerminal {
++                    instance_id,
++                    outcome,
++                    exhaustion_reason,
++                    elapsed_ms,
++                    is_sub_op: false,
++                    ..
++                }) = &log.kind
++                    && *instance_id == wanted
++                {
++                    Some((*outcome, *exhaustion_reason, *elapsed_ms))
++                } else {
++                    None
++                }
++            })
++            .collect();
++        assert_eq!(terminal.len(), 1, "GET {seed} ends once: {terminal:?}");
++        ended.push(terminal[0]);
++    }
++    println!("outcome, reason, elapsed ms per GET: {ended:?}");
++    let not_connected = Some(GetExhaustionReason::NotConnected);
++    assert_eq!(ended[0].0, GetTerminalOutcome::NotFound, "{ended:?}");
++    assert_eq!(ended[1].1, not_connected, "{ended:?}");
++    assert_eq!(ended[2].1, not_connected, "{ended:?}");
++    // Ended by the failed redial. With one gateway, a GET that is not cut
++    // short runs out of peers to try after one 60 s attempt.
++    assert!(ended[2].2 < 55_000, "fails fast: {ended:?}");
++    // The node may or may not rejoin within GET 4; either answer is honest.
++    assert!(
++        ended[3].0 == GetTerminalOutcome::NotFound || ended[3].1 == not_connected,
++        "{ended:?}"
++    );
++    assert_eq!(ended[4].0, GetTerminalOutcome::NotFound, "{ended:?}");
++}
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +535/-9)
+```diff
+@@ -53,7 +53,7 @@ use crate::operations::op_ctx::{
+ };
+ use crate::operations::OpError;
+ use crate::operations::VisitedPeers;
+-use crate::operations::bootstrap::bootstrap_gateway_target;
++use crate::operations::bootstrap::{ConnectionWatch, bootstrap_gateway_target, has_no_connection};
+ use crate::operations::route_attempt::{
+     AttemptFailure, AttemptOrigin, LabelMode, RouteAttemptRecorder, is_existence_proof,
+     report_originator_route_outcome,
+@@ -610,6 +610,8 @@ async fn drive_client_get_inner(
+         pinned_only: false,
+         first_hops: Default::default(),
+         lost_route: LostRouteWait::for_client_get(),
++        connection_watch: Some(ConnectionWatch::start()),
++        not_connected: false,
+     };
+ 
+     let (loop_result, streaming_assembly) = drive_get_with_assembly_retry(
+@@ -963,6 +965,15 @@ async fn drive_client_get_inner(
+             Ok(DriverOutcome::Publish(host_result))
+         }
+         RetryLoopOutcome::Exhausted(cause) => {
++            // Not connected to anyone (#4166): do not answer NotFound. Either
++            // the driver gave up because the node is cut off, or the retries
++            // ran out (an attempt ends at once when its connection drops) with
++            // no connection left. `saw_not_found` cannot tell a peer's answer
++            // apart here: the loopback relay also answers NotFound when the
++            // connection it forwarded over is cut.
++            if driver.not_connected || has_no_connection(op_manager) {
++                return Ok(report_not_connected(op_manager, client_tx, &driver, &cause).await);
++            }
+             // Exhaustion after retry loop means every peer either responded
+             // NotFound or the operation could not be forwarded at all
+             // (e.g., isolated gateway with zero ring connections). Surface
+@@ -1044,6 +1055,47 @@ async fn drive_client_get_inner(
+     }
+ }
+ 
++/// End a client GET that found this node without any connection (#4166).
++///
++/// The client gets `ErrorKind::EmptyRing`, the error a request gets while the
++/// node has no ring connection; the HTTP gateway serves its "connecting" page
++/// for it. Nothing is recorded in the not-found backoff, and the telemetry
++/// outcome is `TimeoutExhausted`: a cut-off node's NotFounds may be its own
++/// loopback relay's, so they do not show the contract is absent.
++async fn report_not_connected(
++    op_manager: &OpManager,
++    client_tx: Transaction,
++    driver: &GetRetryDriver<'_>,
++    cause: &str,
++) -> DriverOutcome {
++    tracing::info!(
++        tx = %client_tx,
++        instance_id = %driver.instance_id,
++        gave_up_early = driver.not_connected,
++        %cause,
++        "GET client: this node is not connected to any peer or gateway; \
++         returning a not-connected error to client"
++    );
++    emit_get_terminal_event(
++        op_manager,
++        client_tx,
++        driver.instance_id,
++        None,
++        GetTerminalOutcome::TimeoutExhausted,
++        false,
++        client_tx.is_sub_operation(),
++        driver.requests_sent,
++        None,
++        None,
++        None,
++        None,
++        Some(crate::tracing::GetExhaustionReason::NotConnected),
++    )
++    .await;
++    crate::node::network_status::record_op_result(crate::node::network_status::OpType::Get, false);
++    DriverOutcome::Publish(Err(ErrorKind::EmptyRing.into()))
++}
++
+ // --- Retry-driver state and classification ---
+ 
+ /// A GET's retry fallback (`GetRetryDriver::advance`, once the driver's own
+@@ -1321,6 +1373,13 @@ struct GetRetryDriver<'a> {
+     /// connection, and the wait for them once the retries run out (#6637).
+     /// See [`GetRetryDriver::await_lost_route`].
+     lost_route: LostRouteWait,
++    /// Ends this GET with a "not connected" error, instead of letting it wait
++    /// out its retries, once this node is known to be cut off (#4166). `Some`
++    /// for client GETs only: a sub-op GET has no user waiting and its callers
++    /// know only NotFound.
++    connection_watch: Option<ConnectionWatch>,
++    /// Set when `connection_watch` ended the search.
++    not_connected: bool,
+ }
+ 
+ /// Terminal value for the GET driver.
+@@ -1780,6 +1839,17 @@ impl RetryDriver for GetRetryDriver<'_> {
+         }
+     }
+ 
++    fn give_up(&mut self) -> futures::future::BoxFuture<'_, ()> {
++        match &mut self.connection_watch {
++            Some(watch) => Box::pin(watch.until_not_connected(self.op_manager)),
++            None => Box::pin(std::future::pending()),
++        }
++    }
++
++    fn on_given_up(&mut self) {
++        self.not_connected = true;
++    }
++
+     fn blames_timed_out_hop(&self, attempt_timeout: std::time::Duration) -> bool {
+         // An attempt cut short by the GET's own deadline (#6637) says nothing
+         // against a hop that could have answered within a full attempt.
+@@ -1883,7 +1953,8 @@ impl GetRetryDriver<'_> {
+         let Some(deadline) = self.lost_route.deadline else {
+             return false;
+         };
+-        if self
 ```
 
 ---
 
-### Incident Patch 2: `4eecacd9` (2026-12-21)
-**Commit Message**: fix: keep the user PATH when the installer cannot read it (#6894)
+### Incident Patch 2: `70384ed8` (2026-12-22)
+**Commit Message**: build: sync main to 0.2.180 after release (#6904)
 
-**File**: `crates/core/src/bin/commands/setup_wizard/installer.rs` (modified, +142/-29)
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -418,6 +418,13 @@ fn extract_fdev_from_zip(
- /// Add a directory to the user's PATH environment variable via the registry.
- /// Preserves the existing registry value type (REG_EXPAND_SZ) to avoid
- /// breaking PATH entries that use `%VARIABLE%` expansion.
-+///
-+/// Leaves PATH untouched and returns the error if the current value cannot
-+/// be read for any reason other than it not existing (#6885).
-+///
-+/// Only the first-install wizard (`run_install`) calls this, and it treats an
-+/// error as non-fatal. The in-place upgrade and `freenet update` never touch
-+/// PATH.
- #[cfg(target_os = "windows")]
- fn add_to_user_path(dir: &Path) -> Result<()> {
-     #[rustfmt::skip] // CI and local rustfmt disagree on ordering
-@@ -426,18 +433,56 @@ fn add_to_user_path(dir: &Path) -> Result<()> {
-     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
-     let env = hkcu.open_subkey_with_flags("Environment", KEY_READ | KEY_WRITE)?;
+@@ -1937,7 +1937,7 @@ dependencies = [
  
--    // Read as raw value to preserve REG_EXPAND_SZ type
--    let raw_val = env
--        .get_raw_value("Path")
--        .unwrap_or_else(|_| winreg::RegValue {
--            bytes: std::borrow::Cow::Owned(Vec::new()),
--            vtype: REG_EXPAND_SZ,
--        });
-+    // Read as raw value to preserve REG_EXPAND_SZ type. A missing value means
-+    // the user has no PATH yet; a new one is created as REG_EXPAND_SZ.
-+    let existing = registry_value_if_set(env.get_raw_value("Path"))
-+        .context("Could not read the user PATH from the registry; leaving it unchanged")?;
-+    let (current_bytes, vtype) = match existing {
-+        Some(val) => (val.bytes.into_owned(), val.vtype),
-+        None => (Vec::new(), REG_EXPAND_SZ),
-+    };
-+
-+    let Some(new_bytes) = user_path_with_dir(&current_bytes, &dir.to_string_lossy()) else {
-+        return Ok(());
-+    };
-+
-+    env.set_raw_value(
-+        "Path",
-+        &winreg::RegValue {
-+            bytes: std::borrow::Cow::Owned(new_bytes),
-+            vtype, // preserve original type
-+        },
-+    )?;
-+
-+    // Broadcast WM_SETTINGCHANGE so running Explorer picks up the change
-+    broadcast_environment_change();
-+
-+    Ok(())
+ [[package]]
+ name = "fdev"
+-version = "0.3.341"
++version = "0.3.342"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -1704,7 +1704,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.179"
++version = "0.2.180"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.341"
++version = "0.3.342"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.179/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
+ 
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.179/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.180/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
+ 
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "0.2.179", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.180", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 3: `5b09e524` (2026-12-22)
+**Commit Message**: fix(macos): do not ask for admin password on update relaunch (#6902)
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +4/-3)
+```diff
+@@ -325,9 +325,10 @@ pub(super) fn legacy_migration_marker_path() -> Option<PathBuf> {
+ /// `/usr/local/bin`). Same reasoning as `legacy_migration_marker_path`: a
+ /// user who already onboarded via an older DMG has the first-run marker set
+ /// but never got a CLI symlink, so this cannot be gated on onboarding state
+-/// either. Its own one-shot marker, so the (possibly password-prompting)
+-/// symlink setup runs exactly once per install, whether the user is on their
+-/// very first launch or upgrading from a build that predates this feature.
++/// either. Its own one-shot marker, so the symlink setup runs exactly once per
++/// install, whether the user is on their very first launch (the only one that
++/// may ask for a password, #5321) or upgrading from a build that predates this
++/// feature.
+ /// See `service::cli_symlinks`.
+ #[allow(dead_code)]
+ pub(super) fn cli_symlinks_marker_path() -> Option<PathBuf> {
+```
+
+**File**: `crates/core/src/bin/commands/service/cli_symlinks.rs` (modified, +383/-119)
+```diff
+@@ -10,12 +10,18 @@
+ //! `launch_at_login.rs`): a user who already onboarded via an older DMG still
+ //! needs this to run once, on their next launch after upgrading.
+ //!
++//! That next launch is usually the auto-updater reopening the app with nobody
++//! at the screen, so the administrator password dialog is reserved for the
++//! first launch of a new install (#5321, `may_ask_for_admin_password`). Every
++//! other launch links what it can without a password and otherwise writes the
++//! Terminal command to the wrapper log.
++//!
+ //! Split into a pure decision core (testable on every CI platform) and a
+ //! macOS-only execution wrapper, following the `first_run_marker_*` /
+ //! `compute_menu_state` pattern documented in `.claude/rules/deployment.md`.
+ 
+ use std::path::Path;
+-#[cfg(target_os = "macos")]
++#[cfg(any(target_os = "macos", all(test, unix)))]
+ use std::path::PathBuf;
+ 
+ /// Directory the symlinks are installed into. On the default `PATH` for
+@@ -178,6 +184,60 @@ fn applescript_quoted_form_of(path: &str) -> String {
+     )
+ }
+ 
++/// What is known about how this wrapper was started. Gather it before anything
++/// in this process can change it: the first-run marker is written as soon as
++/// the dashboard answers.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++#[allow(dead_code)]
++pub(super) struct LaunchEvidence {
++    /// LaunchServices started the app (Finder, Dock, a link, or `open`), as
++    /// opposed to launchd at login or another wrapper.
++    pub app_launch: bool,
++    /// Onboarding has never completed for this user.
++    pub first_run: bool,
++    /// The bundle updater has run for this user at some point.
++    pub updated_before: bool,
 +}
- 
-+/// Treat a registry read that failed because the value does not exist as
-+/// "not set", and pass every other error through.
++
++/// Whether this launch may show the administrator password dialog.
 +///
-+/// Only `NotFound` says the user has no `Path`. Access denied or a transient
-+/// registry error says nothing about its contents, and writing back after one
-+/// would replace the user's whole PATH with the Freenet directory (#6885).
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+fn registry_value_if_set<T>(read: std::io::Result<T>) -> std::io::Result<Option<T>> {
-+    match read {
-+        Ok(value) => Ok(Some(value)),
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
-+        Err(e) => Err(e),
++/// Only the first launch of a new install may: someone has just opened the
++/// app. A later launch cannot be told apart from an unattended one, because
++/// the updater reopens the app with `/usr/bin/open`, which looks exactly like
++/// a double-click, and the updater that installs this version is the PREVIOUS
++/// release's, so it cannot be taught to say so (#5321).
++///
++/// `updated_before` covers a first launch that never finished onboarding (the
++/// dashboard never answered) and was then auto-updated.
++///
++/// Two kinds of attended launch lose the dialog and get the logged command
++/// instead: a later manual launch, and the launch from /Applications after a
++/// first run straight from the disk image. That is the safe way to be wrong.
++#[allow(dead_code)]
++pub(super) fn may_ask_for_admin_password(launch: LaunchEvidence) -> bool {
++    launch.app_launch && launch.first_run && !launch.updated_before
++}
++
++/// The Terminal command that does by hand what the elevated script would.
++#[allow(dead_code)]
++pub(super) fn manual_symlink_command(pairs: &[(&str, &str)]) -> String {
++    let mut command = format!("sudo mkdir -p {CLI_BIN_DIR}");
++    for (target, link) in pairs {
++        command.push_str(&format!(
++            " && sudo ln -sf {} {}",
++            shell_quote(target),
++            shell_quote(link)
++        ));
++    }
++    command
++}
++
++/// Single-quote `s` for a POSIX shell.
++#[allow(dead_code)]
++fn shell_quote(s: &str) -> String {
++    format!("'{}'", s.replace('\'', r"'\''"))
++}
++
+ /// True if `path` is under Gatekeeper's App Translocation mount
+ /// (`/private/var/folders/.../AppTranslocation/<uuid>/d/...`). macOS
+ /// translocates a quarantined `.app` to a randomized, ephemeral path whenever
+@@ -222,37 +282,83 @@ fn notify_cli_symlink_declined() {
+         .spawn();
+ }
+ 
++/// How this wrapper was started, for [`may_ask_for_admin_password`]. A path
++/// that cannot be resolved counts as evidence against asking.
++#[cfg(target_os = "macos")]
++pub(super) fn launch_evidence() -> LaunchEvidence {
++    let argv: Vec<_> = std::env::args_os().collect();
++    LaunchEvidence {
++        app_launch: super::is_macos_app_launch(&argv),
++        first_run: super::first_run_marker_path()
++            .is_some_and(|marker| super::is_first_run_at(&marker)),
++        updated_before: super::super::update::bundle_updater_log_path()
++            .map_or(true, |log| log.exists()),
 +    }
 +}
 +
-+/// Return the new raw value for a user `Path` whose current raw value is
-+/// `current` (UTF-16LE, as stored in the registry), with `dir` appended as a
-+/// new entry, or `None` if `dir` is already one of its entries.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
-+fn user_path_with_dir(current: &[u8], dir: &str) -> Option<Vec<u8>> {
-     // Decode the wide string from the registry
-     let current_path = String::from_utf16_lossy(
--        &raw_val
--            .bytes
-+        &current
-             .as_chunks::<2>()
-             .0
-             .iter()
-@@ -447,45 +492,32 @@ fn add_to_user_path(dir: &Path) -> Result<()> {
-     .trim_end_matches('\0')
-     .to_string();
+ /// Best-effort, one-shot: ensure `freenet` and `fdev` are symlinked into
+ /// [`CLI_BIN_DIR`] so they're on `PATH` from Terminal. No-ops after the first
+-/// attempt (success, decline, or nothing-to-do) via
+-/// `super::cli_symlinks_marker_path`. Runs on its own background thread (see
+-/// call site in `wrapper.rs`) so a slow or declined administrator-privileges
+-/// prompt never delays the tray icon appearing.
++/// attempt, whatever its outcome, via `super::cli_symlinks_marker_path`. Runs
++/// on its own background thread (see call site in `wrapper.rs`) so a slow or
++/// declined administrator-privileges prompt never delays the tray icon or the
++/// node.
+ #[cfg(target_os = "macos")]
+-pub(super) fn macos_ensure_cli_symlinks(log_dir: &Path) {
++pub(super) fn macos_ensure_cli_symlinks(log_dir: 
+```
+
+**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +11/-5)
+```diff
+@@ -3,7 +3,7 @@ use freenet::simulation::{RealTime, TimeSource};
+ use std::path::Path;
  
--    let dir_str = dir.to_string_lossy();
--
-     // Check if already in PATH: compare individual entries, not substrings
-     let already_present = current_path
-         .split(';')
--        .any(|entry| entry.trim().eq_ignore_ascii_case(dir_str.as_ref()));
-+        .any(|entry| entry.trim().eq_ignore_ascii_case(dir));
+ #[cfg(target_os = "macos")]
+-use super::cli_symlinks::macos_ensure_cli_symlinks;
++use super::cli_symlinks::{launch_evidence, macos_ensure_cli_symlinks};
+ #[cfg(target_os = "macos")]
+ use super::launch_at_login::macos_launch_at_login_startup;
+ #[cfg(any(target_os = "windows", target_os = "macos"))]
+@@ -954,6 +954,11 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
+         let version_owned = version.to_string();
+         let log_dir_clone = log_dir.clone();
  
-     if already_present {
--        return Ok(());
-+        return None;
-     }
++        // Read before anything below can write the first-run marker, or a new
++        // install would look like an old one.
++        #[cfg(target_os = "macos")]
++        let launch = launch_evidence();
++
+         // macOS: handle Launch at Login state BEFORE building the tray so
+         // the menu item's check state reads the final filesystem truth.
+         // Previously this ran on the wrapper thread, after the tray was
+@@ -966,14 +971,15 @@ pub(super) fn run_wrapper(version: &str) -> Result<()> {
  
-     // Append to PATH
-     let new_path = if current_path.is_empty() {
--        dir_str.to_string()
-+        dir.to_string()
-     } else {
--        format!("{current_path};{dir_str}")
-+        format!("{current_path};{dir}")
-     };
+         // macOS: one-shot CLI symlink setup (`freenet`/`fdev` on PATH via
+         // /usr/local/bin). Runs on its OWN background thread, not inline
+-        // here: unlike Launch at Login above, this can pop a blocking
+-        // administrator-privileges password dialog (see cli_symlinks.rs),
+-        // and that must never delay the tray icon from appearing.
++        // here: unlike Launch at Login above, on a new install this can pop
++        // a blocking administrator-privileges password dialog (see
++        // cli_symlinks.rs), and that must never delay the tray icon from
++        // appearing.
+         #[cfg(target_os = "macos")]
+         {
+             let log_dir_for_cli_symlinks = log_dir.clone();
+             std::thread::spawn(move || {
+-                macos_ensure_cli_symlinks(&log_dir_for_cli_symlinks);
++                macos_ensure_cli_symlinks(&log_dir_for_cli_symlinks, launch);
+             });
+         }
  
--    // Write back preserving the original value type (typically REG_EXPAND_SZ)
-+    // Encode back, preserving the original value type at the call site
-+    // (typically REG_EXPAND_SZ)
-     let mut new_bytes: Vec<u8> = new_path
-         .encode_utf16()
-         .chain(Some(0)) // null terminator
-         .flat_map(|c| c.to_le_bytes())
-         .collect();
-     // Ensure double-null termination for REG_EXPAND_SZ
-     new_bytes.extend_from_slice(&[0, 0]);
--
--    env.set_raw_value(
--        "Path",
--        &winreg::RegValue {
--            bytes: std::borrow::Cow::Owned(new_bytes),
--            vtype: raw_val.vtype, // preserve original type
--        },
--    )?;
--
--    // Broadcast WM_SETTINGCHANGE so running Explorer picks up the change
--    broadcast_environment_change();
--
--    Ok(())
-+    Some(new_bytes)
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +10/-1)
+```diff
+@@ -4141,6 +4141,15 @@ fn updater_runtime_dir() -> Result<PathBuf> {
+     Ok(bundle_updater_cache_root()?.join("updater"))
  }
  
- /// Broadcast WM_SETTINGCHANG
++/// The bundle updater's log. The updater creates it as it starts, before it
++/// swaps and reopens the app, which is how `service::cli_symlinks` knows a
++/// launch may be the updater's rather than the user's (#5321). Earlier releases
++/// write the same path, so do not move it.
++#[cfg(target_os = "macos")]
++pub(super) fn bundle_updater_log_path() -> Result<PathBuf> {
++    Ok(updater_runtime_dir()?.join("updater.log"))
++}
++
+ /// Lockfile-backed exclusion for concurrent update attempts. Returns a
+ /// guard that holds the flock until dropped. Concurrent `freenet update`
+ /// invocations (e.g. tray-triggered racing with auto-update-on-exit-42)
+@@ -4255,7 +4264,7 @@ fn write_updater_script() -> Result<PathBuf> {
+ fn spawn_detached_updater(script: &Path, current_app: &Path, staged_app: &Path) -> Result<()> {
+     use std::os::unix::process::CommandExt;
+     use std::process::{Command, Stdio};
+-    let log_path = updater_runtime_dir()?.join("updater.log");
++    let log_path = bundle_updater_log_path()?;
+     let mut cmd = Command::new("/bin/bash");
+     cmd.arg(script)
+         .arg(current_app)
+```
+
+**File**: `scripts/macos-url-scheme-e2e.sh` (modified, +119/-2)
+```diff
+@@ -17,6 +17,9 @@
+ #      rather than a second copy;
+ #   4. launchd's wrapper, started from the repaired agent, shows the icon and
+ #      receives links.
++#   5. a new install asks for an administrator password to put freenet on PATH,
++#      and an app reopened by the bundle updater never does, but still starts
++#      its node (#5321).
+ #
+ # The icon checks only prove anything on macOS 26 or later, so it fails on
+ # anything older.
+@@ -33,7 +36,8 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
+ fi
+ 
+ # It replaces ~/Applications/Freenet.app, kills the running Freenet wrapper,
+-# rewrites the Launch-at-Login agent and sets session-wide launchctl variables:
++# rewrites the Launch-at-Login agent, makes /usr/local/bin root-only and sets
++# session-wide launchctl variables:
+ # fine on a throwaway CI runner, destructive on a developer's Mac.
+ if [[ -z "${CI:-}" ]]; then
+     echo "macos-url-scheme-e2e.sh: refusing to run outside CI (set CI=1 on a throwaway machine)" >&2
+@@ -385,5 +389,118 @@ click_link "freenet://$RIVER/"
+ wait_for_count 4 || fail "the launchd-started instance never handled the link"
+ echo "ok - a link reaches the instance launchd started (as at login)"
+ launchctl bootout "$AGENT" >/dev/null 2>&1 || true
++stop_app
++
++# 5. The administrator password dialog (#5321). It appears only when
++# /usr/local/bin needs root, so make that so whatever the runner image does.
++sudo mkdir -p /usr/local/bin
++sudo chown root:wheel /usr/local/bin
++sudo chmod 755 /usr/local/bin
++[[ ! -w /usr/local/bin ]] || fail "/usr/local/bin is still writable, so nothing would need a password"
++STATE="$HOME/Library/Application Support/freenet"
++UPDATER_LOG="$HOME/Library/Caches/Freenet/updater/updater.log"
++PASSWORD_DIALOG='osascript.*with administrator privileges'
++ASKED='CLI symlink setup: asking for an administrator password'
++NOT_ASKED='CLI symlink setup: not asking for an administrator password'
++
++wrapper_logged() {
++    grep -qF "$1" "$LOG_DIR"/freenet-wrapper.*.log 2>/dev/null
++}
++wait_for() { # <seconds> <command...>
++    local tries="$1"
++    shift
++    for _ in $(seq 1 "$tries"); do
++        "$@" >/dev/null 2>&1 && return 0
++        sleep 1
++    done
++    return 1
++}
++node_answers() {
++    curl -fsS --max-time 5 -o /dev/null http://127.0.0.1:7509/
++}
++no_dialog() {
++    ! pgrep -f "$PASSWORD_DIALOG"
++}
++# A dialog left open would be blamed on the next launch, and links left behind
++# would leave it nothing to ask about.
++reset_cli_setup() {
++    pkill -f "$PASSWORD_DIALOG" 2>/dev/null || true
++    wait_for 10 no_dialog || fail "could not close the password dialog"
++    sudo rm -f /usr/local/bin/freenet /usr/local/bin/fdev
++}
++
++# 5a. A new install asks, which shows that 5b can observe it. The node must not
++# wait for the answer.
++reset_cli_setup
++rm -f "$STATE/.first-run-complete" "$STATE/.cli-symlinks-setup-attempted" "$UPDATER_LOG" \
++    "$LOG_DIR"/freenet-wrapper.*.log
++click_link "$APP"
++wait_for 60 wrapper_logged "$ASKED" || fail "a new install did not offer to put freenet on PATH"
++wait_for 120 node_answers || fail "the node did not start after asking for a password"
++# The log line comes just before the dialog, so on its own it does not show that
++# the dialog was still open here. Whether it stays open is up to the runner.
++if no_dialog >/dev/null; then
++    echo "note - this runner closed the password dialog by itself, so nothing showed that the node starts while it is open" >&2
++    echo "ok - a new install asks for an administrator password, and its node starts"
++else
++    echo "ok - a new install asks for an administrator password, and its node starts with the dialog open"
++fi
++stop_app
++
++# 5b. Replace the running app with the updater script the node uses, unchanged
++# since the first release that could show the dialog, so this is what an update
++# from any of them does. Two passes, each leaving only one sign that this is not
++# a new install: onboarding has finished (the updater logs elsewhere), or the
++# updater's log exists (the dashboard never opened).
++for onboarded in true false; do
++    mkdir -p "$STATE" "$(dirname "$UPDATER_LOG")"
++    touch "$STATE/.cli-symlinks-setup-attempted"
++    click_link "$APP"
++    # The wrapper can wait 60s for the network before it starts the node.
++    wait_for 120 pgrep -f "$NODE" || fail "the app to be updated did not start"
++
++    # As left by a release from before the dialog existed.
++    reset_cli_setup
++    rm -f "$STATE/.cli-symlinks-setup-attempted" "$UPDATER_LOG" "$LOG_DIR"/freenet-wrapper.*.log
++    log="$UPDATER_LOG"
++    if $onboarded; then log="$OUT/updater.log"; fi
++    staged="$HOME/Applications/.Freenet.app.staging.$$"
++    ditto "$OUT/Freenet.app" "$staged"
++    /bin/bash "$REPO/crates/core/scripts/macos-bundle-updater.sh" "$APP" "$staged" "$log" &
++    updater=$!
++    wait_for 30 grep -q 'Updater started' "$log" || fail "the updater did not start"
++    # Not stop_app: its repeated kills could hit the relaunched app.
++    pkill -f "$RUN_WRAPPER" || tru
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6896** (2026-12-22): fix(service): replace pkill -f with verified Unix orphan reaper (@sanity)
-- **PR #6894** (2026-12-21): fix: keep the user PATH when the installer cannot read it (@sanity)
-- **PR #6892** (2026-12-21): ci: expect exit-47 release check in hand-run loop e2e (#6889) (@sanity)
-- **PR #6890** (2026-12-21): ci: run install.sh end to end on Void, Alpine, and Devuan (@sanity)
-- **PR #6889** (2026-12-21): fix(installer): check for release update before stopping on exit 47 (@sanity)
-- **PR #6888** (2026-12-21): ci: check freenet.org installers against latest release tag (@sanity)
+- **PR #6904** (2026-12-22): build: sync main to 0.2.180 after release (@sanity)
+- **PR #6903** (2026-12-22): fix(get): fail fast with EmptyRing when no gateways are reachable (@sanity)
+- **PR #6902** (2026-12-22): fix(macos): do not ask for admin password on update relaunch (@sanity)
+- **PR #6901** (2026-12-22): fix(server): allow blob: in shell page frame-src for app downloads (#6629) (@sanity)
+- **PR #6900** (2026-12-22): fix(server): tighten custom-domain limits and hosted bar (@sanity)
+- **PR #6899** (2026-12-22): fix(ws): clean up closed client subscriptions and enforce 300s idle deadline (@sanity)
 
 ---
 
@@ -2420,78 +2802,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. service): replace pkill -f with verified Unix orphan reaper
+## X. get): fail fast with EmptyRing when no gateways are reachable
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/service.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6b342e6`: service): replace pkill -f with verified Unix orphan reaper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01039306`: get): fail fast with EmptyRing when no gateways are reachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/service.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Extract the body of a top-level function from `signature` to its
-    /// matching closing `}`, skipping string and char literals, per `AGENTS.md`
-    /// source-scrape hygiene.
-    fn fn_body<'a>(src: &'a str, signature: &str) -> &'a str {
-        let start = src
-            .find(signature)
-            .unwrap_or_else(|| panic!("missing function signature: {signature}"));
-        let after_sig = &src[start..];
-        let open_rel = after_sig
-            .find('{')
-            .unwrap_or_else(|| panic!("missing opening brace for: {signature}"));
-        let bytes = after_sig.as_bytes();
-        let slice = &bytes[open_rel..];
-        let mut depth = 0usize;
-        let mut in_str = false;
-        let mut escape = false;
-        let mut i = 0usize;
-        while i < slice.len() {
-            let b = slice[i];
-            if in_str {
-                if escape {
-                    escape = false;
-                } else if b == b'\\' {
-                    escape = true;
-                } else if b == b'"' {
-                    in_str = false;
-                }
-                i += 1;
-                continue;
-            }
-            // Skip char literals like `'"'`, `'{'`, 
+  → A client GET on a node with NO connection answers "not connected"
+    (`ErrorKind::EmptyRing`), never NotFound (#4166). It ends early only when
+    `bootstrap::ConnectionWatch::until_not_connected` resolves: no connection
+    of any kind, and a dial to EVERY configured gateway failed since both the
+    GET's start and the last connection, with no gateway dial running
+    (`OpManager::gateway_dials`, written by the event loop, cleared by any
+    established connection). Keep it failing open: a node that is only slow to
+    connect must go on retrying until one fresh round of dials has failed, so
+    an old failure, or a gateway in backoff, is not evidence. A node with no gateway but itself still answers NotFound,
+    and sub-op GETs are not cut short.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Regression guard for the ordering invariant the single-instance
-    /// guard depends on: `acquire_wrapper_single_instance_lock` MUST run
-    /// before `kill_stale_freenet_processes` in `run_wrapper` (#5132) — a
-    /// second wrapper has to detect the first one is still alive BEFORE
-    /// force-killing what it (wrongly) assumes are only stale orphans. This
-    /// is a call-order invariant inside one function, not something a
-    /// behavioral unit test can exercise, so pin it textually — mirrors the
-    /// `windows_first_run_wiring_is_present` source-scrape pattern above and
-    /// runs on every platform even though the guarded code is
-    /// macOS/Windows-only.
-        let acquire_pos = wrapper
-        let kill_pos = wrapper
-            .find("kill_stale_freenet_processes(&log_dir)")
-            .expect("run_wrapper must call kill_stale_freenet_processes");
-            acquire_pos < kill_pos,
-             kill_stale_freenet_processes in run_wrapper, or a second wrapper \
-             can kill the first wrapper's live backend before the guard has a \
-             chance to detect it and exit"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6b342e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01039306` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
