@@ -21049,3 +21049,4 @@
 | `CYCLE-20261222-0PX1` | `2026-12-22T16:25:38.101Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15465` | Yes (`6fa94e41...`) |
 | `CYCLE-20261222-10ML` | `2026-12-22T16:25:51.981Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15466` | Yes (`e646dd48...`) |
 | `CYCLE-20261222-11WC` | `2026-12-22T16:25:53.628Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15467` | Yes (`e2d41376...`) |
+| `CYCLE-20261222-JUEY` | `2026-12-22T16:40:30.394Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`fe1a0cea...`) |

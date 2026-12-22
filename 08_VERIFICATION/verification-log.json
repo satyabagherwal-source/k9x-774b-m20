@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-VT8J",
-    "timestamp": "2026-12-20T01:22:40.963Z",
-    "repository": "react-navigation/react-navigation",
-    "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-VZ53",
     "timestamp": "2026-12-20T01:22:48.615Z",
     "repository": "MaterializeInc/materialize",
@@ -7492,6 +7477,21 @@
     "contentHash": "e2d4137682585a0758a70c2525bdb90ecaab654d29b19a510483e9413ace512e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-JUEY",
+    "timestamp": "2026-12-22T16:40:30.394Z",
+    "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
+    "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
+    "contentHash": "fe1a0cead584d6df760f292789117d7c61ec29228f8029f7e06c4e6b22935a25",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

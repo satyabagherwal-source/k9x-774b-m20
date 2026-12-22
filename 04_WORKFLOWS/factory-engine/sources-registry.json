@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-22T16:25:57.994Z",
-    "lastVerified": "2026-12-22T16:25:57.994Z",
+    "lastChecked": "2026-12-22T16:40:41.604Z",
+    "lastVerified": "2026-12-22T16:40:41.604Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T15:26:03.345Z",
+    "lastChecked": "2026-12-22T16:40:41.592Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T15:26:03.345Z"
+    "lastVerified": "2026-12-22T16:40:41.592Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -701,9 +701,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-22T07:06:25.120Z",
+    "lastChecked": "2026-12-22T16:40:36.827Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-22T07:06:25.120Z"
+    "lastVerified": "2026-12-22T16:40:36.827Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant/qdrant",
@@ -2398,8 +2398,8 @@
     "officialUrl": "https://github.com/alexellis/k3sup",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T11:36:51.573Z",
-    "lastVerified": "2026-12-21T11:36:51.573Z",
+    "lastChecked": "2026-12-22T16:40:34.157Z",
+    "lastVerified": "2026-12-22T16:40:34.157Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alexellis-k3sup",
@@ -4318,9 +4318,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-21T07:43:07.767Z",
+    "lastChecked": "2026-12-22T16:40:39.193Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-21T07:43:07.767Z"
+    "lastVerified": "2026-12-22T16:40:39.193Z"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -8165,9 +8165,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-20T22:21:49.936Z",
+    "lastChecked": "2026-12-22T16:40:26.607Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-20T22:21:49.936Z"
+    "lastVerified": "2026-12-22T16:40:26.607Z"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
     "name": "Qwen/Qwen-Image-2.1-Turbo",
@@ -11558,12 +11558,12 @@
     "lastVerified": "2026-12-21T14:45:43.301Z"
   },
   "iziz-libphonenumber-ios": {
-    "name": "iziz/libPhoneNumber-iOS",
+    "name": "libPhoneNumber-iOS",
     "officialUrl": "https://github.com/iziz/libPhoneNumber-iOS",
     "sourceType": "github",
     "technology": "Objective-C",
-    "lastChecked": "2026-12-19T03:34:42.245Z",
-    "lastVerified": "2026-12-19T03:34:42.245Z",
+    "lastChecked": "2026-12-22T16:40:32.001Z",
+    "lastVerified": "2026-12-22T16:40:32.001Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iziz-libphonenumber-ios",
@@ -11572,7 +11572,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0bc0ab05"
   },
   "goose3-goose3": {
     "name": "goose3",
@@ -13894,12 +13895,12 @@
     "officialUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-16T19:32:25.319Z",
-    "lastVerified": "2026-12-16T19:32:25.319Z",
+    "lastChecked": "2026-12-22T16:40:29.215Z",
+    "lastVerified": "2026-12-22T16:40:29.215Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-    "contentHash": "ede99e111ccb3a146faf6a9f8a91a1e1dcc5587f5ba5110aaab6ed5ba05dec83",
+    "contentHash": "fe1a0cead584d6df760f292789117d7c61ec29228f8029f7e06c4e6b22935a25",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

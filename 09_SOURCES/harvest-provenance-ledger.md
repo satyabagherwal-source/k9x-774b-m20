@@ -21082,3 +21082,4 @@ Every entry in this ledger must capture:
 | `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `75ca8d42` | Multi-dimensional audit evidence | 2026-12-22T16:25:38.107Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `49a8c554` | Multi-dimensional audit evidence | 2026-12-22T16:25:51.987Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `96fa6a05` | Multi-dimensional audit evidence | 2026-12-22T16:25:53.634Z |
+| `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-22T16:40:30.400Z |
