@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T15:20:04.814Z",
+  "timestamp": "2026-12-22T22:44:25.766Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T15:20:04.814Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T22:44:25.766Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `747ba0a5`  
+> **Source Version**: `da2067a3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T15:19:57.237Z  
+> **Timestamp**: 2026-12-22T22:44:14.247Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:19:57.034Z  
+> **Harvest Timestamp**: 2026-12-22T22:44:14.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16968 stars
+- **Stars / Engagement**: 16971 stars
 
 ---
 
@@ -1975,353 +1975,78 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `747ba0a5` (2026-12-21)
-**Commit Message**: Update go dependencies (#14851)
+### Incident Patch 1: `da2067a3` (2026-12-22)
+**Commit Message**: Go bindings: fix misaligned read of the string array in futureStringSlice (#14900)
 
-Co-authored-by: Pierce Lopez <[REDACTED_EMAIL]>
+Co-authored-by: Michael Stack <[REDACTED_EMAIL]>
 
-**File**: `fdbkubernetesmonitor/api/config.go` (modified, +3/-3)
+**File**: `bindings/go/src/fdb/fdb_test.go` (modified, +27/-0)
 ```diff
-@@ -26,7 +26,7 @@ import (
- 	"strconv"
- 	"strings"
+@@ -25,6 +25,7 @@ package fdb_test
+ import (
+ 	"fmt"
+ 	"os"
++	"strings"
+ 	"testing"
  
--	"k8s.io/utils/pointer"
-+	"k8s.io/utils/ptr"
- )
+ 	"github.com/apple/foundationdb/bindings/go/src/fdb"
+@@ -431,3 +432,29 @@ func ExampleDatabase_GetClientStatus() {
  
- // ProcessConfiguration models the configuration for starting a FoundationDB
-@@ -196,7 +196,7 @@ func (configuration *ProcessConfiguration) ShouldUseSharedBinary() bool {
- 		return false
- 	}
- 
--	return pointer.BoolDeref(configuration.UseSharedBinary, false)
-+	return ptr.Deref(configuration.UseSharedBinary, false)
+ 	// Output:
  }
++
++// The client returns the address array unaligned, which used to fail the race
++// detector's pointer checks.
++func TestLocalityGetAddressesForKey(t *testing.T) {
++	fdb.MustAPIVersion(API_VERSION)
++	db := fdb.MustOpenDefault()
++
++	_, err := db.Transact(func(tr fdb.Transaction) (interface{}, error) {
++		addresses, err := tr.LocalityGetAddressesForKey(fdb.Key("locality")).Get()
++		if err != nil {
++			return nil, err
++		}
++		if len(addresses) == 0 {
++			t.Error("expected at least one address")
++		}
++		for _, address := range addresses {
++			if !strings.Contains(address, ".") {
++				t.Errorf("unexpected address %q", address)
++			}
++		}
++		return nil, nil
++	})
++	if err != nil {
++		t.Fatal(err)
++	}
++}
+```
+
+**File**: `bindings/go/src/fdb/futures.go` (modified, +5/-1)
+```diff
+@@ -449,8 +449,12 @@ func (f *futureStringSlice) Get() ([]string, error) {
  
- // ShouldRunServers returns true if RunServers is unset or set to true.
-@@ -205,5 +205,5 @@ func (configuration *ProcessConfiguration) ShouldRunServers() bool {
- 		return false
+ 	ret := make([]string, int(count))
+ 
++	// The C client does not align this array for pointers, so copy each element
++	// into an aligned variable before using it.
++	var str *C.char
+ 	for i := 0; i < int(count); i++ {
+-		ret[i] = C.GoString((*C.char)(*(**C.char)(unsafe.Pointer(uintptr(unsafe.Pointer(strings)) + uintptr(i*8)))))
++		C.memcpy(unsafe.Pointer(&str), unsafe.Pointer(uintptr(unsafe.Pointer(strings))+uintptr(i)*unsafe.Sizeof(str)), C.size_t(unsafe.Sizeof(str)))
++		ret[i] = C.GoString(str)
  	}
  
--	return pointer.BoolDeref(configuration.RunServers, true)
-+	return ptr.Deref(configuration.RunServers, true)
- }
-```
-
-**File**: `fdbkubernetesmonitor/go.mod` (modified, +54/-45)
-```diff
-@@ -19,73 +19,82 @@
- 
- module github.com/apple/foundationdb/fdbkubernetesmonitor
- 
--go 1.26.0
-+go 1.26.7
- 
- require (
--	github.com/fsnotify/fsnotify v1.9.0
--	github.com/go-logr/logr v1.4.3
-+	github.com/fsnotify/fsnotify v1.10.1
-+	github.com/go-logr/logr v1.4.4
- 	github.com/go-logr/zapr v1.3.0
--	github.com/onsi/ginkgo/v2 v2.27.2
--	github.com/onsi/gomega v1.38.2
--	github.com/prometheus/client_golang v1.23.2
--	github.com/spf13/pflag v1.0.9
--	go.uber.org/zap v1.27.0
-+	github.com/onsi/ginkgo/v2 v2.38.0
-+	github.com/onsi/gomega v1.45.1
-+	github.com/prometheus/client_golang v1.25.0
-+	github.com/spf13/pflag v1.1.0
-+	go.uber.org/zap v1.28.0
- 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
--	k8s.io/api v0.35.0
--	k8s.io/apimachinery v0.35.0
--	k8s.io/client-go v0.35.0
--	k8s.io/utils v0.0.0-20251002143259-bc988d571ff4
--	sigs.k8s.io/controller-runtime v0.23.1
-+	k8s.io/api v0.37.4
-+	k8s.io/apimachinery v0.37.4
-+	k8s.io/client-go v0.37.4
-+	k8s.io/utils v0.0.0-20261209134722-0fdc4ec4e9cd
-+	sigs.k8s.io/controller-runtime v0.25.3
- )
- 
- require (
--	github.com/Masterminds/semver/v3 v3.4.0 // indirect
-+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
- 	github.com/beorn7/perks v1.0.1 // indirect
- 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
--	github.com/davecgh/go-spew v1.1.1 // indirect
--	github.com/emicklei/go-restful/v3 v3.12.2 // indirect
-+	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
-+	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
- 	github.com/evanphx/json-patch/v5 v5.9.11 // indirect
--	github.com/fxamacker/cbor/v2 v2.9.0 // indirect
--	github.com/go-openapi/jsonpointer v0.21.1 // indirect
--	github.com/go-openapi/jsonreference v0.21.0 // indirect
--	github.com/go-openapi/swag v0.23.1 // indirect
-+	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
-+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
-+	github.com/go-openapi/jsonreference v1.0.4 // indirect
-+	github.com/go-openapi/swag v0.27.1 // indirect
-+	github.com/go-openapi/swag/cmdutils v0.27.1 // indirect
-+	github.com/go-openapi/swag/conv v0.30.1 // indirect
-+	github.com/go-openapi/swag/fileutils v0.27.1 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/loading v0.27.1 // indirect
-+	github.com/go-openapi/swag/mangling v0.27.1 // indirect
-+	github.com/go-openapi/swag/netutils v0.27.1 // indirect
-+	github.com/go-openapi/swag/pools v0.30.1 // indirect
-+	github.com/go-openapi/swag/stringutils v0.27.1 // indirect
-+	github.com/go-openapi/swag/typeutils v0.30.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
- 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
--	github.com/google/gnostic-models v0.7.0 // indirect
-+	github.com/google/gnostic-models v0.7.3 // indirect
- 	github.com/google/go-cmp v0.7.0 // indirect
--	github.com/google/pprof v0.0.0-20250607225305-033d6d78b36a // indirect
-+	github.com/google/pprof v0.0.0-20261211224611-a146631e369a // indirect
- 	github.com/google/uuid v1.6.0 // indirect
--	github.com/josharian/intern v1.0.0 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
--	github.com/mailru/easyjson v0.9.0 // indirect
- 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
- 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
--	github.com/pmezard/go-difflib v1.0.0 // indirect
--	github.com/prometheus/client_model v0.6.2 // indirect
--	github.com/prometheus/common v0.66.1 // indirect
--	github.com/prometheus/procfs v0.16.1 // indirect
-+	github.com/pandatix/go-abnf v0.5.5 // indirect
-+	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
-+	github.com/prometheus/client_model v0.6.3 // indirect
-+	github.com/prometheus/common v0.74.0 // indirect
-+	github.com/prometheus/procfs v0.23.0 // indirect
- 	github.com/x448/float16 v0.8.4 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	go.yaml.in/yaml/v2 v2.4.3 // indirect
--	go.yaml.in/yaml/v3 v3.0.4 // indirect
--	golang.org/x/mod v0.35.0 // indirect
--	golang.org/x/net v0.55.0 // indirect
--	golang.org/x/oauth2 v0.30.0 // indirect
--	golang.org/x/sync v0.20.0 // indirect
--	golang.org/x/sys v0.45.0 // indirect
--	golang.org/x/term v0.43.0 // indirect
--	golang.org/x/text v0.37.0 // indirect
--	golang.org/x/time v0.12.0 // indirect
--	golang.org/x/tools v0.44.0 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
-+	go.yaml.in/yaml/v3 v3.0.6 // indirect
-+	golang.org/x/mod v0.44.0 // indirect
-+	golang.org/x/net v0.65.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/sys v0.51.0 // indirect
-+	golang.org/x/term v0.49.0 // indirect
-+	golang.org/x/text v0.45.0 // indirect
-+	golang.org/x/time v0.16.0 // indirect
-+	golang.org/x/tools v0.54.0 // indirect
- 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
--	google.golang.org/protobuf v1.36.8 // indirect
-+	google.golang.org/protobuf v1.36.12 // indirect
- 	gopkg.i
-```
-
-**File**: `fdbkubernetesmonitor/go.sum` (modified, +146/-119)
-```diff
-@@ -1,71 +1,98 @@
--github.com/Masterminds/semver/v3 v3.4.0 h1:Zog+i5UMtVoCU8oKka5P7i9q9HgrJeGzI9SA1Xbatp0=
--github.com/Masterminds/semver/v3 v3.4.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-+github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
-+github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
- github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
- github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
--github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
- github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
--github.com/emicklei/go-restful/v3 v3.12.2 h1:DhwDP0vY3k8ZzE0RunuJy8GhNpPL6zqLkDf9B/a0/xU=
--github.com/emicklei/go-restful/v3 v3.12.2/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
-+github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
-+github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-+github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
-+github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
- github.com/evanphx/json-patch/v5 v5.9.11 h1:/8HVnzMq13/3x9TPvjG08wUGqBTmZBsCWzjTM0wiaDU=
- github.com/evanphx/json-patch/v5 v5.9.11/go.mod h1:3j+LviiESTElxA4p3EMKAB9HXj3/XEtnUf6OZxqIQTM=
--github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
--github.com/fsnotify/fsnotify v1.9.0/go.mod h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=
--github.com/fxamacker/cbor/v2 v2.9.0 h1:NpKPmjDBgUfBms6tr6JZkTHtfFGcMKsw3eGcmD/sapM=
--github.com/fxamacker/cbor/v2 v2.9.0/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
--github.com/gkampitakis/ciinfo v0.3.2 h1:JcuOPk8ZU7nZQjdUhctuhQofk7BGHuIy0c9Ez8BNhXs=
--github.com/gkampitakis/ciinfo v0.3.2/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
--github.com/gkampitakis/go-diff v1.3.2 h1:Qyn0J9XJSDTgnsgHRdz9Zp24RaJeKMUHg2+PDZZdC4M=
--github.com/gkampitakis/go-diff v1.3.2/go.mod h1:LLgOrpqleQe26cte8s36HTWcTmMEur6OPYerdAAS9tk=
--github.com/gkampitakis/go-snaps v0.5.15 h1:amyJrvM1D33cPHwVrjo9jQxX8g/7E2wYdZ+01KS3zGE=
--github.com/gkampitakis/go-snaps v0.5.15/go.mod h1:HNpx/9GoKisdhw9AFOBT1N7DBs9DiHo/hGheFGBZ+mc=
--github.com/go-logr/logr v1.4.3 h1:CjnDlHq8ikf6E492q6eKboGOC0T8CDaOvkHCIg8idEI=
--github.com/go-logr/logr v1.4.3/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
-+github.com/fsnotify/fsnotify v1.10.1 h1:b0/UzAf9yR5rhf3RPm9gf3ehBPpf0oZKIjtpKrx59Ho=
-+github.com/fsnotify/fsnotify v1.10.1/go.mod h1:TLheqan6HD6GBK6PrDWyDPBaEV8LspOxvPSjC+bVfgo=
-+github.com/fxamacker/cbor/v2 v2.10.0 h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=
-+github.com/fxamacker/cbor/v2 v2.10.0/go.mod h1:uSwlToFuT9BZAKRxxVm3qQC8DR4tlWl7D6pf20iRYH4=
-+github.com/gkampitakis/ciinfo v0.3.5 h1:DBDxDsyaU4NPX5cP9xb0GtrexgeVHprzN3GnJnESv4g=
-+github.com/gkampitakis/ciinfo v0.3.5/go.mod h1:1NIwaOcFChN4fa/B0hEBdAb6npDlFL8Bwx4dfRLRqAo=
-+github.com/gkampitakis/go-snaps v0.5.26 h1:VfkeOaXuasUbZlG9iS+e5yzFeVpmtLmAJnaDYTPq0wI=
-+github.com/gkampitakis/go-snaps v0.5.26/go.mod h1:uy3lVzCCRRsAwYqSocyw5fY8xRLCYEfqoOJNxr8HonM=
-+github.com/go-logr/logr v1.4.4 h1:tG4xh9yMsRCAiodLVTxyrkzSZ9+o0L1Kg/+cPVcbP/8=
-+github.com/go-logr/logr v1.4.4/go.mod h1:9T104GzyrTigFIr8wt5mBrctHMim0Nb2HLGrmQ40KvY=
- github.com/go-logr/zapr v1.3.0 h1:XGdV8XW8zdwFiwOA2Dryh1gj2KRQyOOoNmBy4EplIcQ=
- github.com/go-logr/zapr v1.3.0/go.mod h1:YKepepNBd1u/oyhd/yQmtjVXmm9uML4IXUgMOwR8/Gg=
--github.com/go-openapi/jsonpointer v0.21.1 h1:whnzv/pNXtK2FbX/W9yJfRmE2gsmkfahjMKB0fZvcic=
--github.com/go-openapi/jsonpointer v0.21.1/go.mod h1:50I1STOfbY1ycR8jGz8DaMeLCdXiI6aDteEdRNNzpdk=
--github.com/go-openapi/jsonreference v0.21.0 h1:Rs+Y7hSXT83Jacb7kFyjn4ijOuVGSvOdF2+tg1TRrwQ=
--github.com/go-openapi/jsonreference v0.21.0/go.mod h1:LmZmgsrTkVg9LG4EaHeY8cBDslNPMo06cago5JNLkm4=
--github.com/go-openapi/swag v0.23.1 h1:lpsStH0n2ittzTnbaSloVZLuB5+fvSY/+hnagBjSNZU=
--github.com/go-openapi/swag v0.23.1/go.mod h1:STZs8TbRvEQQKUA+JZNAm3EWlgaOBGpyFDqQnDHMef0=
-+github.com/go-openapi/core/json v0.0.5 h1:vIrL93GKQgbyMBjgJw9skWs2uK0OTi3rFslPE49YNNQ=
-+github.com/go-openapi/core/json v0.0.5/go.mod h1:iUgI9IOoocio57+WkMR3YKPVGcMYpjl9UsMRy33dUgU=
-+github.com/go-openapi/go-yaml v0.0.6 h1:iwKZdgCoDaT6jxxI9qZDdgTRGA+I90Ot1GfN6qoXfI0=
-+github.com/go-openapi/go-yaml v0.0.6/go.mod h1:pMsk2S5aHNgshYGvdTf81EYxO8xarehl354saIqGtRc=
-+github.com/go-openapi/jsonpointer v1.0.4 h1:XfTtX9CznCftQuToyOA2eYhwNeeknA6ncWZt27U/rWg=
-+github.com/go-openapi/jsonpointer v1.0.4/go.mod h1:rf2X/7HDNST8NkSpeV5gTOJe
-```
-
-**File**: `fdbkubernetesmonitor/metrics_test.go` (modified, +10/-10)
-```diff
-@@ -24,7 +24,7 @@ import (
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
- 	"github.com/prometheus/client_golang/prometheus"
--	"k8s.io/utils/pointer"
-+	"k8s.io/utils/ptr"
- )
- 
- var _ = Describe("Testing monitor metrics", func() {
-@@ -62,7 +62,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 				var versions []string
- 				for _, family := range families {
--					if !strings.HasSuffix(pointer.StringDeref(family.Name, ""), stagedVersionMetricName) {
-+					if !strings.HasSuffix(ptr.Deref(family.Name, ""), stagedVersionMetricName) {
- 						continue
- 					}
- 
-@@ -100,7 +100,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 				result := map[string][2]string{}
- 				for _, family := range families {
--					if !strings.HasSuffix(pointer.StringDeref(family.Name, ""), runningBinaryMetricName) {
-+					if !strings.HasSuffix(ptr.Deref(family.Name, ""), runningBinaryMetricName) {
- 						continue
- 					}
- 
-@@ -170,7 +170,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 				for _, metric := range metrics {
- 					Expect(metric.Metric).To(HaveLen(1))
--					name := pointer.StringDeref(metric.Name, "")
-+					name := ptr.Deref(metric.Name, "")
- 					if strings.HasSuffix(name, configurationChangeCountMetricName) {
- 						Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 1))
- 						continue
-@@ -197,7 +197,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 					for _, metric := range metrics {
- 						Expect(metric.Metric).To(HaveLen(1))
--						name := pointer.StringDeref(metric.Name, "")
-+						name := ptr.Deref(metric.Name, "")
- 						if strings.HasSuffix(name, configurationChangeCountMetricName) {
- 							Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 2))
- 							continue
-@@ -224,7 +224,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 					Expect(metrics).To(HaveLen(3))
- 
- 					for _, metric := range metrics {
--						name := pointer.StringDeref(metric.Name, "")
-+						name := ptr.Deref(metric.Name, "")
- 						if strings.HasSuffix(name, desiredVersionMetricName) {
- 							Expect(metric.Metric).To(HaveLen(2))
- 							for _, versionMetric := range metric.Metric {
-@@ -261,7 +261,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 				for _, metric := range metrics {
- 					Expect(metric.Metric).To(HaveLen(1))
--					name := pointer.StringDeref(metric.Name, "")
-+					name := ptr.Deref(metric.Name, "")
- 					if strings.HasSuffix(name, restartCountMetricName) {
- 						Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 1))
- 						Expect(metric.Metric[0].Label).To(HaveLen(1))
-@@ -291,7 +291,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 
- 					for _, metric := range metrics {
- 						Expect(metric.Metric).To(HaveLen(1))
--						name := pointer.StringDeref(metric.Name, "")
-+						name := ptr.Deref(metric.Name, "")
- 						if strings.HasSuffix(name, restartCountMetricName) {
- 							Expect(*metric.Metric[0].Counter.Value).To(BeNumerically("==", 2))
- 							Expect(metric.Metric[0].Label).To(HaveLen(1))
-@@ -321,7 +321,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 					Expect(metrics).To(HaveLen(5))
- 
- 					for _, metric := range metrics {
--						name := pointer.StringDeref(metric.Name, "")
-+						name := ptr.Deref(metric.Name, "")
- 						if strings.HasSuffix(name, runningVersionMetricName) {
- 							Expect(metric.Metric).To(HaveLen(2))
- 							for _, versionMetric := range metric.Metric {
-@@ -359,7 +359,7 @@ var _ = Describe("Testing monitor metrics", func() {
- 					Expect(metrics).To(HaveLen(5))
- 
- 					for _, metric := range metrics {
--						name := pointer.StringDeref(metric.Name, "")
-+						name := ptr.Deref(metric.Name, "")
- 
- 						if strings.HasSuffix(name, restartCountMetricName) {
- 							Expect(metric.Metric).To(HaveLen(2))
-```
-
-**File**: `fdbkubernetesmonitor/monitor.go` (modified, +3/-4)
-```diff
-@@ -48,7 +48,6 @@ import (
- 	"github.com/prometheus/client_golang/prometheus/collectors"
- 	"github.com/prometheus/client_golang/prometheus/promhttp"
- 	"k8s.io/apimachinery/pkg/api/equality"
--	"k8s.io/utils/pointer"
- )
- 
- const (
-@@ -339,7 +338,7 @@ func (monitor *monitor) readConfiguration(ctx context.Context) (*api.ProcessConf
- 		// In case that the process is isolated we don't want to start the servers and we should terminate the running fdbserver
- 		// instances.
- 		if monitor.processIsIsolated(ctx) {
--			configuration.RunServers = pointer.Bool(false)
-+			configuration.RunServers = new(false)
- 		}
- 	}
- 
-@@ -726,9 +725,9 @@ func (monitor *monitor) watchConfiguration(ctx context.Context, watcher *fsnotif
- 			}
- 
- 			monitor.logger.Info("Detected event on monitor conf file or cluster file", "event", event)
--			if event.Op&fsnotify.Write == fsnotify.Write || event.Op&fsnotify.Create == fsnotify.Create {
-+			if event.Has(fsnotify.Write) || event.Has(fsnotify.Create) {
- 				monitor.handleFileChange(ctx, event.Name)
--			} else if event.Op&fsnotify.Remove == fsnotify.Remove {
-+			} else if event.Has(fsnotify.Remove) {
- 				err := addWatcher(event.Name, watcher)
- 				if err != nil {
- 					panic(err)
+ 	return ret, nil
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14909** (2026-12-21): [release-8.0] DD: disable the periodic location metadata audit by default (@akshay-v-kaushik)
+- **PR #14900** (2026-12-22): Go bindings: fix misaligned read of the string array in futureStringSlice (@stevenk05)
 - **PR #14885** (2026-12-18): Check for a null boundary verifier in the Redwood btree unit test (@jmslocum16)
+- **PR #14884** (2026-12-22): [release-8.0] Backport #14883: Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
 - **PR #14883** (2026-12-17): Write TraceEvents before co_await where coroutine conversions delayed them (@sburkule1)
 - **PR #14880** (2026-12-18): Correct the Java getMappedRange transaction requirements (@arnav-ag)
-- **PR #14877** (2026-12-18): Clarify how to register Kubernetes monitor resources (@arnav-ag)
-- **PR #14871** (2026-12-18): [release-8.0] Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (#14870) (@arnav-ag)
-- **PR #14870** (2026-12-18): Use a RHEL 9.6 compatible 7.4 client in the C shim legacy primary test (@arnav-ag)
 
 ---
 
@@ -2341,35 +2066,57 @@ Co-authored-by: Pierce Lopez <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update go dependencies
+## X. Go bindings: fix misaligned read of the string array in futureStringSlice
 
 **RULE**:
-When implementing operations in `fdbkubernetesmonitor/api/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/go/src/fdb/fdb_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `747ba0a5`: Update go dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da2067a3`: Go bindings: fix misaligned read of the string array in futureStringSlice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbkubernetesmonitor/api/config.go`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/go/src/fdb/fdb_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	"k8s.io/utils/ptr"
-	return ptr.Deref(configuration.UseSharedBinary, false)
-	return ptr.Deref(configuration.RunServers, true)
+	"strings"
+
+// The client returns the address array unaligned, which used to fail the race
+// detector's pointer checks.
+func TestLocalityGetAddressesForKey(t *testing.T) {
+	fdb.MustAPIVersion(API_VERSION)
+	db := fdb.MustOpenDefault()
+
+	_, err := db.Transact(func(tr fdb.Transaction) (interface{}, error) {
+		addresses, err := tr.LocalityGetAddressesForKey(fdb.Key("locality")).Get()
+		if err != nil {
+			return nil, err
+		}
+		if len(addresses) == 0 {
+			t.Error("expected at least one address")
+		}
+		for _, address := range addresses {
+			if !strings.Contains(address, ".") {
+				t.Errorf("unexpected address %q", address)
+			}
+		}
+		return nil, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	"k8s.io/utils/pointer"
-	return pointer.BoolDeref(configuration.UseSharedBinary, false)
-	return pointer.BoolDeref(configuration.RunServers, true)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `747ba0a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da2067a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

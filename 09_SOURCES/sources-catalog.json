@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "747ba0a5",
+    "sourceVersion": "da2067a3",
     "license": "Apache-2.0",
-    "contentHash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
-    "lastHarvestedAt": "2026-12-21T15:19:58.833Z",
+    "contentHash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
+    "lastHarvestedAt": "2026-12-22T22:44:16.649Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -11955,8 +11955,8 @@
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceVersion": "hf-ricursiveai-ripple-65b-preview",
     "license": "Open-Source",
-    "contentHash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
-    "lastHarvestedAt": "2026-12-17T00:28:19.865Z",
+    "contentHash": "57be5f638fedbe5d4cf415fd877cf5a8ccdb9e737c342fc4fa40927dea3b33c9",
+    "lastHarvestedAt": "2026-12-22T22:44:02.209Z",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview"
   },
   "apache-pinot": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "5be33725",
+    "sourceVersion": "833af3eb",
     "license": "Apache-2.0",
-    "contentHash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
-    "lastHarvestedAt": "2026-12-21T04:45:23.020Z",
+    "contentHash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
+    "lastHarvestedAt": "2026-12-22T22:44:05.269Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

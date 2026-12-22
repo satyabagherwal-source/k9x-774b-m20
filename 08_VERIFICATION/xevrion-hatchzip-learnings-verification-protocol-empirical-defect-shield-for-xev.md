@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T04:45:33.056Z",
+  "timestamp": "2026-12-22T22:44:21.986Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-xevrion-hatchzip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [xevrion-hatchzip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T04:45:33.056Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-22T22:44:21.986Z`  
 > **Learning ID**: `LEARN-EVO-xevrion-hatchzip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source**: github ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
-> **Source Version**: `5be33725`  
+> **Source Version**: `833af3eb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T04:45:21.404Z  
+> **Timestamp**: 2026-12-22T22:44:02.552Z  
 > **Learning ID**: `learn-github-xevrion-hatchzip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T04:45:21.286Z  
+> **Harvest Timestamp**: 2026-12-22T22:44:02.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3889 stars
+- **Stars / Engagement**: 3966 stars
 
 ---
 
@@ -1748,876 +1748,957 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2eba93c` (2026-12-20)
-**Commit Message**: feat(updater): install updates from the Linux AppImage (#772)
+### Incident Patch 1: `42268c4f` (2026-12-21)
+**Commit Message**: feat(macos): preview archives in Quick Look (#802)
 
-* feat(updater): install updates from the Linux AppImage
+* feat(macos): preview archives in Quick Look
 
-The app passes the AppImage file it runs from, and the helper checks the
-download is a type 2 AppImage, copies it next to the installed one,
-checks the copy's SHA-256 against the signed feed, and renames it over
-the installed file once the app has quit and nothing runs from the
-AppImage: its runtime, or any process the runtime gave its path in
-APPIMAGE. The person's file name is kept, and the new AppImage is
-started without the old run's mount variables.
+Pressing Space on an archive in Finder shows its folder tree with sizes and
+whether extracting it in place fits on its disk, without opening the app.
 
-* fix(updater): count only programs from the AppImage's mount as busy
+The preview is a data-based Quick Look extension (macOS 12 or later) in its
+own crate, crates/quicklook, written in Rust with objc2. It runs in the App
+Sandbox with no other entitlement, so it can read the previewed file and
+stat names next to it, and cannot write anywhere or reach the network. It
+opens the archive read-only through the core, the same open and space plan
+`hatchzip check` uses, and never extracts. The page is static HTML with a
+CSP that loads nothing.
 
-In FUSE mode the AppImage runtime forks a mount process whose program
-is the AppImage file and which isn't the app's parent, so counting the
-file's own processes made every install busy. A process now counts when
-the runtime's APPIMAGE names the file and its program lies under the
-runtime's APPDIR, which leaves out the mount process and programs the
-app started elsewhere. apply starts with nothing but its standard
-streams open and without the AppImage variables, so it can't keep the
-old mount alive. CI builds an AppImage with the pinned runti
+It does not list a partly extracted archive, a part of a split set, an
+archive with encrypted names, or a compressed stream over 512 MB, and says
+why instead. Its messages are translated into every catalog the app has.
 
-**File**: `.github/workflows/ci.yml` (modified, +30/-0)
+build-dmg.sh puts it in Contents/PlugIns as HatchZipPreview.appex and signs
+it before the app, with the release identity and hardened runtime when
+SIGN_MACOS is set. test-dmg.sh checks its bundle, signature, exact
+entitlements and that it has no network cod
+
+**File**: `.github/workflows/release.yml` (modified, +4/-3)
 ```diff
-@@ -447,6 +447,36 @@ jobs:
-       - run: cargo fmt --manifest-path updater/Cargo.toml --check
-       - run: cargo clippy --manifest-path updater/Cargo.toml --all-targets --locked -- -D warnings
-       - run: cargo test --manifest-path updater/Cargo.toml --locked
-+      # A real AppImage made with the runtime the release pins
-+      # (packaging/linux/build-appimage.sh), its AppRun running sleep, to
-+      # check which processes count as running from it, in FUSE mode, which
-+      # is what people get. A runner without FUSE fails the step rather than
-+      # test another mode.
-+      - if: runner.os == 'Linux'
-+        name: updater against a real AppImage
-+        run: |
-+          # Without the Microsoft package source, as above.
-+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-+          sudo apt-get update
-+          sudo apt-get install -y --no-install-recommends squashfs-tools fuse3
-+          url=$(sed -n 's/^RUNTIME_URL=//p' packaging/linux/build-appimage.sh)
-+          sha=$(sed -n 's/^RUNTIME_SHA256=//p' packaging/linux/build-appimage.sh)
-+          dir="$RUNNER_TEMP/appimage"
-+          mkdir -p "$dir/AppDir/usr/bin"
-+          curl -fsSL --proto '=https' -o "$dir/runtime" "$url"
-+          echo "$sha  $dir/runtime" | sha256sum -c -
-+          cp /bin/sleep "$dir/AppDir/usr/bin/sleep"
-+          printf '#!/bin/sh\nexec "$APPDIR/usr/bin/sleep" "$@"\n' > "$dir/AppDir/AppRun"
-+          chmod +x "$dir/AppDir/AppRun"
-+          mksquashfs "$dir/AppDir" "$dir/app.squashfs" -root-owned -noappend -quiet
-+          cat "$dir/runtime" "$dir/app.squashfs" > "$dir/Test.AppImage"
-+          chmod +x "$dir/Test.AppImage"
-+          if ! timeout 20 "$dir/Test.AppImage" 0; then
-+            echo "::error::the AppImage runtime could not mount with FUSE on this runner"
-+            exit 1
-+          fi
-+          HATCHZIP_TEST_APPIMAGE="$dir/Test.AppImage" \
-+            cargo test --manifest-path updater/Cargo.toml --locked --lib a_real_appimage -- --ignored --nocapture
-       - if: runner.os == 'Linux'
-         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
+@@ -400,7 +400,7 @@ jobs:
+         run: |
+           rustup target add aarch64-apple-darwin x86_64-apple-darwin
+           for arch in aarch64 x86_64; do
+-            cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target "$arch-apple-darwin"
++            cargo build --release --locked -p hatchzip -p hatchzip-gui -p hatchzip-quicklook --features rar --target "$arch-apple-darwin"
+             # The update helper, a workspace of its own (updater/README.md),
+             # copied next to the others.
+             HATCHZIP_TEAM_ID="$TEAM_ID" cargo build --release --locked --manifest-path updater/Cargo.toml --target "$arch-apple-darwin"
+@@ -409,6 +409,7 @@ jobs:
+           file target/x86_64-apple-darwin/release/hatchzip | grep -q x86_64
+           file target/x86_64-apple-darwin/release/hatchzip-gui | grep -q x86_64
+           file target/x86_64-apple-darwin/release/hatchzip-updater | grep -q x86_64
++          file target/x86_64-apple-darwin/release/hatchzip-preview | grep -q x86_64
+       - name: signing
+         run: |
+           if [ "$MACOS_SIGNING" = true ]; then
+@@ -469,7 +470,7 @@ jobs:
+       - name: smoke test
+         run: python3 .github/scripts/smoke.py target/aarch64-apple-darwin/release/hatchzip
+       - name: no networking
+-        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui
++        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui target/*-apple-darwin/release/hatchzip-preview
+       - name: package
+         run: |
+           native=target/aarch64-apple-darwin/release/hatchzip
+@@ -502,7 +503,7 @@ jobs:
+           export DMGBUILD="$RUNNER_TEMP/dmgbuild/bin/dmgbuild"
+           for arch in aarch64 x86_64; do
+             sh packaging/macos/build-dmg.sh "$arch" "target/$arch-apple-darwin/release/hatchzip-gui" "dist/hatchzip-$arch-macos" \
+-              "target/$arch-apple-darwin/release/hatchzip-updater"
++              "target/$arch-apple-darwin/release/hatchzip-updater" "target/$arch-apple-darwin/release/hatchzip-preview"
+           done
+ 
+       # The dmg is the outermost container, so it's what is notarized: the
 ```
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +32/-0)
 ```diff
-@@ -23,7 +23,7 @@ When a version is tagged, the release workflow publishes its section below as th
- - **Android: extract RAR archives,** single files and volume sets, with passwords. (#677)
- - **Android: extract several archives in a queue,** picked together or shared together. (#699, #717)
- - **App: What's new after an update, and a reminder when the version is old.** The first start of a newer version shows its highlights from the release notes built into the app, never on a first install. A build 60 days old or more says so on the start screen at most once every 14 days, except in Microsoft Store, Flatpak and Snap installs, which update themselves. Help > Check for updates shows the update command for Chocolatey, Homebrew cask, Flatpak and Snap installs. Nothing is fetched; Settings turns both notices off.
--- **App: opt-in update checks and one-click updates on Windows and macOS.** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI or the dmg, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764)
-+- **App: opt-in update checks and one-click updates on Windows, macOS and Linux (AppImage).** The first start asks once whether to check for updates automatically (off unless you say yes). When on, a separate program, `hatchzip-updater`, fetches one signed file from GitHub at most once a day and the app shows the new version's notes with Update now, Later and Skip this version. Update now downloads and verifies the setup, the MSI, the dmg or the AppImage, installs it once the app has quit and no other HatchZip program runs, and opens the app again. The extractor itself still makes no network connections. (#745, #746, #764, #766, #772)
+@@ -2145,6 +2145,25 @@ dependencies = [
+  "zip",
+ ]
  
- ### Changed
++[[package]]
++name = "hatchzip-quicklook"
++version = "0.2.0"
++dependencies = [
++ "anyhow",
++ "block2 0.6.2",
++ "hatchzip-core",
++ "objc2 0.6.5",
++ "objc2-core-foundation",
++ "objc2-foundation 0.3.2",
++ "objc2-quick-look-ui",
++ "objc2-uniform-type-identifiers 0.3.2",
++ "sys-locale",
++ "tar",
++ "tempfile",
++ "zip",
++ "zstd",
++]
++
+ [[package]]
+ name = "hatchzip-shell"
+ version = "0.2.0"
+@@ -3735,6 +3754,19 @@ dependencies = [
+  "objc2-metal 0.3.2",
+ ]
  
++[[package]]
++name = "objc2-quick-look-ui"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ef5bce23577f7bcbb88339d4f4fcba83bcc376ca6a7f556d1707e49e7986d329"
++dependencies = [
++ "block2 0.6.2",
++ "objc2 0.6.5",
++ "objc2-core-foundation",
++ "objc2-foundation 0.3.2",
++ "objc2-uniform-type-identifiers 0.3.2",
++]
++
+ [[package]]
+ name = "objc2-symbols"
+ version = "0.2.2"
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [workspace]
+ resolver = "3"
+-members = ["crates/core", "crates/cli", "crates/shell", "crates/gui", "crates/android"]
++members = ["crates/core", "crates/cli", "crates/shell", "crates/gui", "crates/android", "crates/quicklook"]
+ # The fuzz targets are their own workspace, built with nightly and cargo-fuzz.
+ # So is the Android storage probe, a measuring tool that needs the NDK.
+ # Vendored crates are dependencies, not members: nothing of the workspace
+```
+
+**File**: `README.md` (modified, +10/-0)
+```diff
+@@ -148,6 +148,16 @@ If the entries do not appear, check that they are turned on:
+ 
+ Services can also be turned off in System Settings (System Preferences on macOS 11 and 12), Keyboard, Keyboard Shortcuts, Services, Files and Folders.
+ 
++### Quick Look preview on macOS
++
++On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data. Up to 2,000 rows are listed.
++
++The preview is an app extension inside HatchZip.app, found once the app is in Applications; if Space still shows only an icon, open HatchZip once. It runs in the App Sandbox with nothing added: it reads the archive Quick Look hands it and nothing else, writes nowhere, and has no network access. It follows the system language. It can be turned off with the other Quick Look extensions:
++
++- macOS 12: System Preferences, Extensions, Quick Look.
++- macOS 13 and 14: System Settings, Privacy & Security, Extensions, Quick Look.
++- macOS 15 and later: System Settings, General, Login Items & Extensions, Extensions, Quick Look.
++
+ ### Command line only
+ 
+ Linux and macOS:
+```
+
+**File**: `crates/core/src/archive/mod.rs` (modified, +39/-2)
+```diff
+@@ -200,6 +200,19 @@ impl std::fmt::Display for PasswordNeeded {
+ 
+ impl std::error::Error for PasswordNeeded {}
+ 
++/// A pass over a compressed tar went past the [`storage::Budget`] its front
++/// end set.
++#[derive(Debug)]
++pub struct OverBudget;
++
++impl std::fmt::Display for OverBudget {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.write_str("this archive holds more than this view lists")
++    }
++}
++
++impl std::error::Error for OverBudget {}
++
+ /// The password doesn't open the archive.
+ #[derive(Debug)]
+ pub struct WrongPassword;
+@@ -378,6 +391,18 @@ impl std::fmt::Display for Damaged {
+ 
+ impl std::error::Error for Damaged {}
+ 
++impl Damaged {
++    /// What stopped a compressed tar's scan, as damage unless it was the
++    /// front end's own [`OverBudget`], which says nothing of the archive.
++    pub(crate) fn unless_over_budget(e: anyhow::Error) -> anyhow::Error {
++        if e.is::<OverBudget>() {
++            e
++        } else {
++            anyhow::Error::new(Self(e))
++        }
++    }
++}
++
+ /// An entry's name, or the names together, can't be extracted here: a name
+ /// outside the destination, one this system can't create, one listed twice,
+ /// or a file where a folder must be. Found while opening, before anything
+@@ -1053,7 +1078,7 @@ fn scan(
+     {
+         return Ok((known.items.clone(), known.profile.clone()));
+     }
+-    let (items, profile) = walk_scan(solid, from)?;
++    let (items, profile) = walk_scan(solid, from, storage.reads().budget())?;
+     if let Some(identity) = identity
+         && storage.reads().remembers()
+     {
+@@ -1079,8 +1104,13 @@ pub struct Scanned {
+     profile: Profile,
+ }
+ 
+-fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item>, Profile)> {
++fn walk_scan(
++    solid: &dyn SolidStream,
++    from: Option<&Resume>,
++    budget: Option<storage::Budget>,
++) -> Result<(Vec<Item>, Profile)> {
+     let from_byte = from.map_or(0, |r| r.bit / 8);
++    let mut decoded = 0u64;
+     let mut w = solid.walk(from)?;
+     let mut items = Vec::new();
+     let mut p = Profile::default();
+@@ -1094,8 +1124,15 @@ fn walk_scan(solid: &dyn SolidStream, from: Option<&Resume>) -> Result<(Vec<Item
+             Event::Entry { item, done, .. } => {
+                 seen = done;
+                 items.push(item);
++                if budget.is_some_and(|b| b.exceeded(items.len(), decoded)) {
++                    return Err(OverBudget.into());
++                }
+             }
+             Event::Data(d) => {
++                decoded = decoded.saturating_add(d.len() as u64);
++                if budget.is_some_and(|b| b.exceeded(items.len(), decoded)) {
++                    return Err(OverBudget.into());
++                }
+                 out = out.saturating_add(d.len() as u64);
+                 seen = seen.saturating_add(d.len() as u64);
+             }
+```
+
+**File**: `crates/core/src/archive/storage.rs` (modified, +33/-0)
+```diff
+@@ -181,6 +181,29 @@ pub struct Reads {
+     /// Reads made while [`Self::from_disk`] held that the cache may have
+     /// answered all the same: see [`Self::cache_answered`].
+     cache_answered: AtomicU64,
++    /// What a whole pass over a compressed tar may list and decode: see
++    /// [`Budget`]. None unless a front end sets one.
++    budget: Mutex<Option<Budget>>,
++}
++
++/// How much one whole pass over a compressed tar may list and decode, and
++/// until when, before the open stops with [`super::OverBudget`]. A front end
++/// that only shows what an archive holds sets one, so that a small archive
++/// that decodes to millions of entries, or to terabytes, is turned away
++/// quickly; one that extracts sets none.
++#[derive(Debug, Clone, Copy)]
++pub struct Budget {
++    pub entries: usize,
++    pub decoded: u64,
++    pub until: Option<std::time::Instant>,
++}
++
++impl Budget {
++    pub(super) fn exceeded(&self, entries: usize, decoded: u64) -> bool {
++        entries > self.entries
++            || decoded > self.decoded
++            || self.until.is_some_and(|t| std::time::Instant::now() >= t)
++    }
+ }
+ 
+ /// Reads go to the disk until this drops: see [`Reads::from_disk`].
+@@ -199,6 +222,16 @@ impl Reads {
+         self.remember.store(true, Ordering::Relaxed);
+     }
+ 
++    /// Limits the whole passes over a compressed tar that use these reads
++    /// (see [`Budget`]).
++    pub fn set_budget(&self, budget: Budget) {
++        *self.budget.lock().unwrap_or_else(PoisonError::into_inner) = Some(budget);
++    }
++
++    pub(super) fn budget(&self) -> Option<Budget> {
++        *self.budget.lock().unwrap_or_else(PoisonError::into_inner)
++    }
++
+     pub(super) fn remembers(&self) -> bool {
+         self.remember.load(Ordering::Relaxed)
+     }
+```
+
+**File**: `crates/core/src/archive/tarbz2.rs` (modified, +1/-1)
+```diff
+@@ -267,7 +267,7 @@ fn open_as(storage: &Arc<Storage>, from: Option<&Resume>, is_raw: bool) -> Resul
+         Ok(scanned)
+     })();
+     let (items, profile) = read
+-        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
++        .map_err(super::Damaged::unless_over_budget)
+         .with_context(|| format!("checking {name} (nothing was changed)"))?;
+     solid.profile = profile;
+     Ok(Opened {
+```
+
+**File**: `crates/core/src/archive/targz.rs` (modified, +1/-1)
+```diff
+@@ -904,7 +904,7 @@ fn open_as(storage: &Arc<Storage>, from: Option<&Resume>, is_raw: bool) -> Resul
+         Ok(scanned)
+     })();
+     let (items, profile) = read
+-        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
++        .map_err(super::Damaged::unless_over_budget)
+         .with_context(|| format!("checking {name} (nothing was changed)"))?;
+     solid.profile = profile;
+     Ok(Opened {
+```
+
+---
+
+### Incident Patch 2: `2ae3140f` (2026-12-22)
+**Commit Message**: fix(core): count archive data shared with a copy or a snapshot (#830)
+
+Cutting a file whose blocks a clone or a snapshot also holds frees nothing,
+but the space plan counted those bytes as freed, so a tight run started and
+then stopped partway.
+
+The plan now adds what a copy, or a snapshot on btrfs and XFS, shares of the
+archive, and refuses before anything is touched when that does not fit. What
+only a macOS snapshot holds is named and not counted, since macOS normally
+deletes it when space runs short; an extraction that runs short then waits up
+to 60 seconds for it. `check --json` and `--progress-json` report
+`archive_shared_bytes`.
+
+`pack --remove-sources` follows the same rule without the wait, and with
+`--keep-hard-links` no longer counts on the space of files it leaves in the
+folder.
+
+**File**: `CONTRIBUTING.md` (modified, +3/-1)
+```diff
+@@ -69,7 +69,9 @@ Debug builds read these environment variables. Release builds ignore them. `HATC
+ | `HATCHZIP_STREAM_STEP=<bytes>` | Make a resume point every `<bytes>` of output instead of 256 MiB, and stream every file of at least twice that, even when it would fit whole |
+ | `HATCHZIP_MISREAD_ONCE=<offset>` | Have the byte at that archive offset come back changed the one time it is read, and as it is every time after |
+ | `HATCHZIP_FREE_FILE=<path>` | Read the free space in bytes from that file each time it is asked, so a test can free space while a run waits |
+-| `HATCHZIP_WAIT_POLL_MS=<ms>` | Poll free space that often while `--wait-for-space` waits, instead of every 5 seconds |
++| `HATCHZIP_WAIT_POLL_MS=<ms>` | Poll free space that often while a run waits for it, instead of every 5 seconds |
++| `HATCHZIP_SNAPSHOT_ONLY=1` | Take all data of the archive, or of the files `pack --remove-sources` removes, for held by a snapshot that the system deletes by itself, and by nothing else |
++| `HATCHZIP_SNAPSHOT_WAIT_MS=<ms>` | Wait that long for the space such a snapshot held, instead of 60 seconds |
+ | `HATCHZIP_NO_PUNCH=1` | Act as if the filesystem couldn't punch holes, as on FAT32 and exFAT |
+ | `HATCHZIP_IGNORE_CASE=1` | Act as if no folder were known to keep apart names that differ only in case |
+ | `HATCHZIP_IGNORE_CASE_AT=<path>` | Act so for that one folder, whatever the ones inside it do |
+```
+
+**File**: `README.md` (modified, +4/-3)
+```diff
+@@ -346,7 +346,7 @@ When the parts of a split archive (`.7z.001`, `.zip.001`, `.z01` ... `.zip`, or
+ | `--skip-existing` | Keep files that already exist in the output folder instead of the archive's copies. |
+ | `--keep-both` | Keep files that already exist in the output folder, and add the archive's copies beside them as `name (2).ext`, or the first such name not taken. |
+ | `--keep-free <size>` | Free space HatchZip never uses, such as `500MB` or `10GB`. Default `2GB`, so the disk never fills to zero. |
+-| `--wait-for-space[=<time>]` | When the disk fills during an extraction that has started, wait for free space instead of exiting, then resume as running the command again would. Checks every few seconds and gives up when one wait has lasted the time (it starts again at each stop), such as `30m`, `2h` or `90` (seconds); default `1h`. The time is attached with `=`. `Ctrl+C` stops waiting with the progress saved. An extraction that has not started because the plan does not fit is not waited for. |
++| `--wait-for-space[=<time>]` | When the disk fills during an extraction that has started, wait for free space instead of exiting, then resume as running the command again would. Checks every few seconds and gives up when one wait has lasted the time (it starts again at each stop), such as `30m`, `2h` or `90` (seconds); default `1h`. The time is attached with `=`. `Ctrl+C` stops waiting with the progress saved. An extraction that has not started because the plan does not fit is not waited for. Without the option, a run waits only on macOS and up to 60 seconds, when it runs short and only a snapshot held the archive's data. |
+ | `--verify-first` | Read the whole archive and check every file's checksum before deleting anything. Takes extra time, recommended for downloads you can't easily get again. |
+ | `--sha256 <hex>` | Read the whole archive first and stop, with nothing modified, unless its SHA-256 is `<hex>`, as a download page lists it. For a split set it is the hash of all volumes joined in order (what `cat game.7z.* \| sha256sum` prints). Skipped, with a note, when an extraction is being resumed, since the archive has been cut by then. Takes a single archive. |
+ | `--no-checksum-file` | Do not look for a checksum file next to the archive. Without `--sha256`, `<archive>.sha256`, `<archive>.sha512`, `SHA256SUMS`, `sha256sums.txt`, `SHA512SUMS` or `sha512sums.txt` (the first of them that lists the archive by name) is checked the same way: lines as `sha256sum` or `sha512sum` writes them, `<hex>  name` or `<hex> *name`, or the hash alone in `<archive>.sha256` or `<archive>.sha512`. For a split set, a line for a volume is that volume's hash, and a line for the name without the volume number (`game.7z` for `game.7z.001`) is the hash of all volumes joined. Volumes the file does not list are not checked. |
+@@ -717,7 +717,7 @@ What it cannot guarantee:
+ - On Linux and macOS, nothing keeps another program from writing to a file while it is packed. A change that alters the file's size or its times is noticed and the file kept. A change that alters neither is not, and a file renamed over a source in the instant between its last check and its removal is removed in its place.
+ - A flush is as good as the drive's own promise that the data is on it. The comparison reads the archive back through the system, which may answer from memory. Only process kills are tested, not power cuts.
+ - Sync folders are recognised by where they are: iCloud Drive, `~/Library/CloudStorage`, and the folders OneDrive names in its environment variables. Desktop and Documents kept in iCloud, and on Windows folders carrying the attributes of cloud files, are looked for too, but that could not be tried against a live sync client. Dropbox, Google Drive and others in a folder of their own are not recognised. Do not pack inside a synced folder.
+-- Snapshots (Time Machine, APFS, Volume Shadow Copy, btrfs, ZFS) keep removed files, so space may not be freed. The run then stops when the next file does not fit, with everything packed so far kept.
++- Snapshots (Time Machine, APFS, Volume Shadow Copy, btrfs, ZFS) keep removed files, and copies on the same drive can share their data, so space may not be freed. On APFS, btrfs and XFS the space check counts that, except what only a macOS snapshot holds: macOS normally deletes it by itself when space runs short, so the plan only names it. If that space comes back too late, for a snapshot made later, and on other file systems, the run stops when the next file does not fit, with everything packed so far kept.
+ 
+ [How it works](docs/how-it-works.md#removing-sources) has the journal, the order of every step and what the tests kill.
+ 
+@@ -816,6 +816,7 @@ Paths containing invalid UTF-8 are represented using U+FFFD, the Unicode replace
+ | `needed_bytes` | Space required by the selected extraction mode |
+ | `in_place_needed_bytes` | Space required to extract while removing the archive, or `null` when that mode cannot be se
+```
+
+**File**: `crates/android/src/bridge/tests.rs` (modified, +3/-0)
+```diff
+@@ -329,6 +329,9 @@ fn typed_core_errors_carry_a_detail_code() {
+         archive_kept_whole: false,
+         file_bound: None,
+         in_place_estimated: false,
++        shared: 0,
++        snapshot: 0,
++        shared_bound: false,
+     })
+     .unwrap_err();
+     assert_eq!(
+```
+
+**File**: `crates/cli/src/events.rs` (modified, +2/-0)
+```diff
+@@ -95,6 +95,7 @@ enum Event<'a> {
+         needed_bytes: u64,
+         in_place_needed_bytes: Option<u64>,
+         archive_kept_needed_bytes: Option<u64>,
++        archive_shared_bytes: u64,
+         archive_kept: bool,
+         fits: bool,
+     },
+@@ -195,6 +196,7 @@ pub fn planned(p: Plan) {
+         needed_bytes: plan.needed,
+         in_place_needed_bytes: in_place,
+         archive_kept_needed_bytes: kept,
++        archive_shared_bytes: plan.shared,
+         archive_kept: plan.keep_archive,
+         fits: plan.fits,
+     });
+```
+
+**File**: `crates/cli/src/json.rs` (modified, +2/-0)
+```diff
+@@ -247,6 +247,7 @@ pub struct CheckSpacePlan {
+     pub needed_bytes: u64,
+     pub in_place_needed_bytes: Option<u64>,
+     pub archive_kept_needed_bytes: Option<u64>,
++    pub archive_shared_bytes: u64,
+     pub available_bytes: u64,
+     pub reserved_bytes: u64,
+     pub fits_in_place: Option<bool>,
+@@ -674,6 +675,7 @@ mod tests {
+             needed_bytes: 0,
+             in_place_needed_bytes: None,
+             archive_kept_needed_bytes: None,
++            archive_shared_bytes: 0,
+             available_bytes: 0,
+             reserved_bytes: 0,
+             fits_in_place: None,
+```
+
+**File**: `crates/cli/src/main.rs` (modified, +92/-16)
+```diff
+@@ -854,17 +854,25 @@ fn report(
+     keep_free: u64,
+     keep: bool,
+ ) -> Result<bool> {
+-    report_short(job, out, journal, keep_free, keep).map(|(fits, _)| fits)
++    report_short(job, out, journal, keep_free, keep).map(|p| p.fits)
+ }
+ 
+-/// [`report`], also giving how many bytes more the plan needs (0 if it fits).
++struct Planned {
++    fits: bool,
++    /// How many bytes more the plan needs, 0 if it fits.
++    more: u64,
++    /// See [`session::SpacePlan::snapshot_only`].
++    snapshot_only: bool,
++}
++
++/// [`report`], also giving what a run that has to wait for space asks for.
+ fn report_short(
+     job: &Job,
+     out: &Path,
+     journal: Option<&Journal>,
+     keep_free: u64,
+     keep: bool,
+-) -> Result<(bool, u64)> {
++) -> Result<Planned> {
+     let plan = session::plan(job, out, journal.is_some(), keep_free, keep)?;
+     let left = job.remaining_size();
+     let more = plan
+@@ -931,6 +939,18 @@ fn report_short(
+                 "  {DIM}note: this drive cannot release space inside a file, so the compressed archive remains whole until extraction completes and room is required for the archive and every extracted file{DIM:#}"
+             );
+         }
++        if plan.shared > plan.snapshot {
++            say!(
++                "  {DIM}note: a copy of the archive or a snapshot shares {} of its data, so removing the archive does not free that space{DIM:#}",
++                human(plan.shared - plan.snapshot)
++            );
++        }
++        if plan.snapshot > 0 {
++            say!(
++                "  {DIM}note: a snapshot holds {} of the archive's data. macOS normally deletes it by itself when space runs short, so the required space does not count it{DIM:#}",
++                human(plan.snapshot)
++            );
++        }
+     }
+     if plan.fits {
+         say!("  available after              {}", human(plan.free_after));
+@@ -951,6 +971,12 @@ fn report_short(
+                 human(plan.in_place_needs)
+             );
+         }
++        if plan.shared_bound {
++            tell!(
++                "Without the copy or the snapshot that shares the archive's data, there would be \
++                 enough space. Delete it, or extract to another drive."
++            );
++        }
+         if plan.solid_block_bound {
+             tell!(
+                 "{DIM}Most of the required space is one solid block, which can only be released after \
+@@ -962,7 +988,11 @@ fn report_short(
+             tell!("{}", file_bound_reason(file, &short));
+         }
+     }
+-    Ok((plan.fits, more))
++    Ok(Planned {
++        fits: plan.fits,
++        more,
++        snapshot_only: !plan.keep_archive && plan.snapshot_only(),
++    })
+ }
+ 
+ /// Why one file holds the space, and what to do, in one line.
+@@ -1059,6 +1089,7 @@ fn check_json_all(target: Target, keep: bool, space: Space) -> Result<u8> {
+                                         .is_none()
+                                         .then_some(plan.in_place_needs),
+                                     archive_kept_needed_bytes: Some(plan.normal_needs),
++                                    archive_shared_bytes: plan.shared,
+                                     available_bytes: plan.free,
+                                     reserved_bytes: plan.keep_free,
+                                     fits_in_place: if refusal.is_some() {
+@@ -1110,6 +1141,7 @@ fn check_json_all(target: Target, keep: bool, space: Space) -> Result<u8> {
+                                             needed_bytes: plan.needed,
+                                             in_place_needed_bytes: (!keep).then_some(plan.needed),
+                                             archive_kept_needed_bytes: keep.then_some(plan.needed),
++                                            archive_shared_bytes: plan.shared,
+                                             available_bytes: plan.free,
+                                             reserved_bytes: plan.keep_free,
+                                             fits_in_place: if keep {
+@@ -2050,6 +2082,20 @@ fn pack_remove(
+         human(plan.largest),
+         human(plan.reserve)
+     );
++    if plan.shared > 0 {
++        say!(
++            "  {DIM}note: copies of these files or a snapshot share {} of their data, so removing \
++             the files does not free that space{DIM:#}",
++            human(plan.shared)
++        );
++    }
++    if plan.snapshot > 0 {
++        say!(
++            "  {DIM}note: a snapshot holds {} of these files' data. macOS normally deletes it by \
++             itself when space runs short, so the required space does not count it{DIM:#}",
++            human(plan.snapshot)
++        );
++    }
+     for note in &plan.notes {
+         say!("  {DIM}note: {note}{DIM:#}");
+     }
+@@ -2809,13 +2855,15 @@ enum Ended {
+     },
+     /// Stopped with the given status; `saved` if a journal holds progress.
+     Stopped { code: u8, saved: bool },
+-    /// Stopped for want of disk space, with progress saved, and `--wait-for-space`
+-    /// may wait 
+```
+
+**File**: `crates/cli/tests/pack_remove.rs` (modified, +39/-1)
+```diff
+@@ -13,7 +13,7 @@ use std::sync::OnceLock;
+ 
+ use tempfile::TempDir;
+ 
+-use common::{Node, assert_ok, extract, hatchzip, manifest, sample, state_dir};
++use common::{Node, assert_ok, extract, hatchzip, manifest, noise, sample, state_dir};
+ 
+ fn s(p: &Path) -> &str {
+     p.to_str().unwrap()
+@@ -2151,6 +2151,44 @@ fn a_file_with_another_hard_link_is_refused_or_kept() {
+     assert!(data == *bytes);
+ }
+ 
++/// A file that stays in the folder gives nothing back, so the archive needs
++/// its own room for it.
++#[test]
++fn the_space_check_counts_files_kept_for_their_hard_links() {
++    let tmp = TempDir::new().unwrap();
++    let src = tmp.path().join("site");
++    fs::create_dir(&src).unwrap();
++    for i in 0..6u64 {
++        fs::write(src.join(format!("{i}.jpg")), noise(500_000, i + 1)).unwrap();
++    }
++    let archive = tmp.path().join("site.zip");
++    // Room for any one file four times over, and not for all six.
++    let run = |extra: &[&str]| {
++        let mut args = vec!["pack", s(&src), "-o", s(&archive), "--remove-sources"];
++        args.extend(["--yes", "--store", "--keep-free", "0", "--keep-hard-links"]);
++        args.extend(extra);
++        hatchzip(&args, &[("HATCHZIP_FREE", "2000000")])
++    };
++    assert_ok(&run(&["--check"]));
++
++    // One kept file fits next to the largest of the others.
++    let link = |i: u64| {
++        let name = format!("{i}.jpg");
++        fs::hard_link(src.join(&name), tmp.path().join(&name)).unwrap();
++    };
++    link(0);
++    assert_ok(&run(&["--check"]));
++
++    (1..6).for_each(link);
++    let before = manifest(&src);
++    for extra in [&["--check"][..], &[]] {
++        let out = run(extra);
++        assert_eq!(out.status.code(), Some(3), "{out:?}");
++        assert_eq!(manifest(&src), before);
++        assert!(!archive.exists());
++    }
++}
++
+ /// A restore leaves a file with another hard link as it is: still the same
+ /// file under both names, with no second copy next to it.
+ #[test]
+```
+
+**File**: `crates/cli/tests/shared_space.rs` (added, +299/-0)
+```diff
+@@ -0,0 +1,299 @@
++//! An archive whose data a copy shares gives none of that space back when it
++//! is cut, so the plan has to count it. `fs::copy` makes such a copy on APFS,
++//! and on btrfs and XFS. Where the temporary folder shares nothing the tests
++//! have nothing to check, and pass. On macOS, where it is on APFS, and with
++//! `HATCHZIP_EXPECT_REFLINK` set they fail instead.
++
++mod common;
++
++use std::fs;
++use std::path::Path;
++use std::process::Output;
++
++use common::*;
++use serde_json::Value;
++
++const SHARES: &str = "shares its data";
++
++fn files() -> Files {
++    let mut files = Files::new();
++    for i in 0..6u64 {
++        files.insert(format!("photos/{i}.jpg"), noise(500_000, i + 1));
++    }
++    files
++}
++
++fn said(run: &Output) -> String {
++    format!(
++        "{}{}",
++        String::from_utf8_lossy(&run.stdout),
++        String::from_utf8_lossy(&run.stderr)
++    )
++}
++
++fn space_plan(archive: &Path) -> Value {
++    let archive = archive.to_str().unwrap();
++    let run = hatchzip(&["check", "--json", archive, "--keep-free", "0"], &[]);
++    let json: Value = serde_json::from_slice(&run.stdout).unwrap();
++    json["archives"][0]["space_plan"].clone()
++}
++
++fn bytes(plan: &Value, field: &str) -> u64 {
++    plan[field]
++        .as_u64()
++        .unwrap_or_else(|| panic!("{field}: {plan}"))
++}
++
++/// Copies `from`, and says whether the copy shares its blocks.
++fn clone(from: &Path, to: &Path, archive: &Path) -> bool {
++    fs::copy(from, to).unwrap();
++    let shares = bytes(&space_plan(archive), "archive_shared_bytes") > 0;
++    let expected =
++        std::env::consts::OS == "macos" || std::env::var_os("HATCHZIP_EXPECT_REFLINK").is_some();
++    assert!(shares || !expected, "the copy shares nothing");
++    shares
++}
++
++/// With room for the plan of an archive nothing shares, one with a clone is
++/// refused with nothing touched. Without the clone the same command runs.
++#[test]
++fn a_cloned_archive_is_refused_before_anything_is_touched() {
++    let tmp = tempfile::tempdir().unwrap();
++    let files = files();
++    let archive = zip_of_stored(tmp.path(), "photos.zip", &files);
++    let len = fs::metadata(&archive).unwrap().len();
++    let alone = space_plan(&archive);
++    assert_eq!(bytes(&alone, "archive_shared_bytes"), 0);
++
++    let copy = tmp.path().join("copy.zip");
++    if !clone(&archive, &copy, &archive) {
++        return;
++    }
++    let with_copy = space_plan(&archive);
++    let shared = bytes(&with_copy, "archive_shared_bytes");
++    assert!(shared >= len, "{shared} of {len}");
++    let kept = bytes(&with_copy, "archive_kept_needed_bytes");
++    assert_eq!(kept, bytes(&alone, "archive_kept_needed_bytes"));
++    // Nothing comes back, so it costs what keeping the archive does.
++    assert_eq!(bytes(&with_copy, "in_place_needed_bytes"), kept);
++
++    let free = bytes(&alone, "in_place_needed_bytes").to_string();
++    let tight = [("HATCHZIP_FREE", free.as_str())];
++    let before = snapshot(&archive);
++    let out = tmp.path().join("out");
++    let run = extract(&archive, &out, &tight);
++    assert_eq!(run.status.code(), Some(3), "{}", said(&run));
++    assert!(
++        said(&run).contains("does not free that space"),
++        "{}",
++        said(&run)
++    );
++    assert!(
++        said(&run).contains("extract to another drive"),
++        "{}",
++        said(&run)
++    );
++    assert_unchanged(&before);
++    assert_no_side_files(&archive);
++    assert!(!out.exists());
++
++    fs::remove_file(&copy).unwrap();
++    assert_ok(&extract(&archive, &out, &tight));
++    assert_tree(&out, &files);
++    assert_consumed(&archive);
++}
++
++/// What only a snapshot holds that the system deletes by itself is named and
++/// not counted, so a disk with room for the plain plan is enough.
++#[test]
++fn a_snapshot_alone_is_named_and_not_counted() {
++    let tmp = tempfile::tempdir().unwrap();
++    let files = files();
++    let archive = zip_of_stored(tmp.path(), "photos.zip", &files);
++    let len = fs::metadata(&archive).unwrap().len();
++    let alone = space_plan(&archive);
++    let free = bytes(&alone, "in_place_needed_bytes").to_string();
++    let env = [
++        ("HATCHZIP_FREE", free.as_str()),
++        ("HATCHZIP_SNAPSHOT_ONLY", "1"),
++    ];
++
++    let name = archive.to_str().unwrap();
++    let check = hatchzip(&["check", "--json", name, "--keep-free", "0"], &env);
++    let json: Value = serde_json::from_slice(&check.stdout).unwrap();
++    let plan = &json["archives"][0]["space_plan"];
++    assert_eq!(bytes(plan, "archive_shared_bytes"), len);
++    assert_eq!(
++        plan["in_place_needed_bytes"],
++        alone["in_place_needed_bytes"]
++    );
++    assert_eq!(plan["fits_in_place"], true);
++
++    let out = tmp.path().join("out");
++    let run = extract(&archive, &out, &env);
++    assert_ok(&run);
++    assert!(
++        said(&run).contains("macOS normally deletes it by itself"),
++        "{}",
++        said(&run)
++    );
++    assert!(
++        !said(&run).contains("does not free that space
+```
+
+---
+
+### Incident Patch 3: `561a3a31` (2026-12-22)
+**Commit Message**: fix(quicklook): count what a tar skips towards the budget (#814)
+
+* fix(quicklook): count what a tar skips towards the budget
+
+A tar's skipped entries, dropped headers and the zeros after its end are
+decoded with no event, so the scan never checked its budget while a
+header that claims terabytes was skipped; only the watchdog stopped it.
+SolidWalker::limit now hands the budget to the tar parser, which checks
+everything it decoded, and the deadline, at every buffer it fills.
+
+The watchdog is now one thread with a deadline per page, and ends the
+process with _exit rather than exit, so no atexit handler runs beside
+Quick Look's code.
+
+An entry's name is two spans: a start the pane may cut with an ellipsis
+and its last 12 characters, which it never cuts. The direction comes from
+the name, and left-to-right and right-to-left marks are replaced like the
+overrides. The entry-bomb test no longer times itself, and the message
+list says translated strings must be literals at the call.
+
+* fix(quicklook): keep names that a cut could garble in one run
+
+Two boxes each get their own bidi ordering, so a name that starts right
+to left and ends in Latin showed its end to the left of its start, and a
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2152,6 +2152,7 @@ dependencies = [
+  "anyhow",
+  "block2 0.6.2",
+  "hatchzip-core",
++ "libc",
+  "objc2 0.6.5",
+  "objc2-core-foundation",
+  "objc2-foundation 0.3.2",
 ```
 
 **File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -206,7 +206,7 @@ winget and Chocolatey install the same setup as a manual install. The app recogn
+@@ -150,7 +150,7 @@ Services can also be turned off in System Settings (System Preferences on macOS
  
- After an update, the first start shows a short **What's new** window with the main changes of the new version, from the release notes built into the app, and a button for the full release notes. It does not appear on a first install. When the version running is 60 days old or more, the start screen shows one line saying how old it is, with **Check for updates**, at most once every 14 days. Installs from the Microsoft Store, Flatpak and Snap update themselves and never show it. Both are worked out from the version and the date of the source built into the app; nothing is fetched. Settings > General turns each off.
+ ### Quick Look preview on macOS
  
--**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows and macOS, **Update now** downloads the setup, the MSI or the dmg for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app replaces the old one in a single rename) and opens the app again. No extraction or pack can start while the update downloads. The portable zip and the AppImage open the download for now. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
-+**Automatic update checks** are off unless you turn them on. The setup, the MSI, the portable zip, the dmg and the AppImage come with a small separate program, `hatchzip-updater`; on its first start the desktop app asks once whether to check for updates automatically, and Settings > General changes the answer. When on, the helper downloads one file from GitHub at most once a day, never while an extraction or a pack runs, signed with HatchZip's release key, and the app shows **HatchZip X is available** with the release notes as plain text and **Update now**, **Later** and **Skip this version**. On Windows, macOS and Linux, **Update now** downloads the setup, the MSI, the dmg or the AppImage for the install and checks its signature (on macOS also the app's Developer ID signature and Gatekeeper's verdict), waits for the app to quit and for no other HatchZip program to run (so an extraction is never interrupted), installs it (the dmg's app and the AppImage replace the old ones in a single rename, keeping the AppImage's file name) and opens the app again. No extraction or pack can start while the update downloads. The portable zip opens the download. Installs from a store or a package manager leave updates to it, and the app shows none of this. With checks on, the 60-day reminder is not shown. [updater/README.md](updater/README.md) lists exactly what the helper sends and checks.
+-On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data. Up to 2,000 rows are listed.
++On macOS 12 and later, select an archive in Finder and press Space. Quick Look shows its files as a folder tree with their sizes, and whether extracting it in place, into a folder next to the archive, fits on its disk: the space needed and the space available, as `hatchzip check` counts them, without the reserved space from the app's settings. macOS tells the preview a little less free space than `hatchzip check` sees, so it errs towards not fitting. It covers the types the app opens. For a part of a split archive, an archive whose names are encrypted, one that is partly extracted, a compressed tar or compressed file larger than 512 MB, or an archive with more than 100,000 entries, it says to open the archive in HatchZip instead. It also stops reading a compressed tar after 10 seconds or 4 GiB of decoded data, counting what the tar skips, and gives up on any archive that takes over 30 seconds. Up to 2,000 rows are listed.
  
- ### With Cargo
+ The preview is an app extension inside HatchZip.app, found once the app is in Applications; if Space still shows only an icon, open HatchZip once. It runs in the App Sandbox with nothing added: it reads the archive Quick Look hands it and nothing else, writes nowhere, and has no network access. It follows the system language. It can be turned off with the other Quick Look extensions:
  
 ```
 
-**File**: `crates/gui/src/main_window.rs` (modified, +13/-4)
+**File**: `crates/core/src/archive/mod.rs` (modified, +8/-0)
 ```diff
-@@ -860,17 +860,26 @@ pub fn settings_window() -> Option<SettingsWindow> {
-     })
- }
- 
-+/// What the helper starts again after installing, and replaces when the
-+/// install is one file: the AppImage the app runs from, not the program
-+/// inside its temporary mount; elsewhere the app's own program.
-+fn relaunch_target() -> std::io::Result<PathBuf> {
-+    platform::appimage().map_or_else(std::env::current_exe, Ok)
-+}
-+
- /// What the update window shows.
- enum UpdateShown {
-     Offer(updater::Release),
-     Message(slint::SharedString, slint::SharedString),
- }
- 
- /// The downloads the helper installs: the setup and the MSI on Windows,
--/// the dmg on macOS. Anything else (the portable zip, the AppImage for now)
--/// is opened in the browser instead.
-+/// the dmg on macOS, the AppImage on Linux. Anything else (the portable
-+/// zip) is opened in the browser instead.
- fn installs_here(asset: &str) -> bool {
--    asset.ends_with("-setup.exe") || asset.ends_with(".msi") || asset.ends_with(".dmg")
-+    ["-setup.exe", ".msi", ".dmg", ".AppImage"]
-+        .iter()
-+        .any(|end| asset.ends_with(end))
- }
- 
- /// Runs `f` with the app, for callbacks of windows the app owns, which
-@@ -3566,7 +3575,7 @@ impl App {
-             return;
-         }
-         let (Some((helper, inline)), Some(asset), Ok(relaunch)) =
--            (helper(), release.asset.clone(), std::env::current_exe())
-+            (helper(), release.asset.clone(), relaunch_target())
-         else {
-             let _ = open::that_detached(platform::update_url());
-             return;
-```
-
-**File**: `site/llms.txt` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
- ## Common questions
- 
- - Is it safe? A file is written and flushed to disk before the part of the archive holding it is cut off, so a crash leaves each file either extracted, still in the archive, or, inside a large file, saved up to a point a resume continues from. Each file is read back and compared before its part of the archive is cut, so a file antivirus software blocked or another program changed stops the run. Every file's CRC-32 is checked; a damaged file stops the run unless `--skip-damaged` is given.
--- Does it need internet? No. The engine, the CLI and the desktop app have no networking code or library, no telemetry, no accounts. Update checks are opt-in: the desktop app asks once (off unless you say yes); when on, a separate program, hatchzip-updater, fetches one Ed25519-signed file from GitHub at most once a day and shows the new version's notes with Update now, Later and Skip this version. On Windows and macOS, Update now downloads and verifies the setup, MSI or dmg (on macOS also the Developer ID signature and Gatekeeper) and installs it after the app quits, never while an extraction or another HatchZip program runs; the portable zip and AppImage open the download. Without it, Help, Check for updates in the app opens the download for that install (setup, MSI, portable zip, dmg or AppImage) in the browser, or the latest release page when it can't tell; for a Chocolatey, Homebrew cask, Flatpak or Snap install it shows the update command instead. After an update the app shows the new version's highlights from notes built into it, and once a version is 60 days old it shows a one-line reminder on the start screen (not in Microsoft Store, Flatpak or Snap installs, which update themselves); nothing is fetched for either. CI fails if an HTTP, TLS or socket library enters the dependencies. To extract from a URL, HatchZip Link (https://github.com/xevrion/hatchzip-link, `cargo install hatchzip-link`) is a separate tool: it checks the fit before downloading, resumes, and extracts in place with hatchzip-core.
-+- Does it need internet? No. The engine, the CLI and the desktop app have no networking code or library, no telemetry, no accounts. Update checks are opt-in: the desktop app asks once (off unless you say yes); when on, a separate program, hatchzip-updater, fetches one Ed25519-signed file from GitHub at most once a day and shows the new version's notes with Update now, Later and Skip this version. On Windows, macOS and Linux, Update now downloads and verifies the setup, MSI, dmg or AppImage (on macOS also the Developer ID signature and Gatekeeper) and installs it after the app quits, never while an extraction or another HatchZip program runs; the portable zip opens the download. Without it, Help, Check for updates in the app opens the download for that install (setup, MSI, portable zip, dmg or AppImage) in the browser, or the latest release page when it can't tell; for a Chocolatey, Homebrew cask, Flatpak or Snap install it shows the update command instead. After an update the app shows the new version's highlights from notes built into it, and once a version is 60 days old it shows a one-line reminder on the start screen (not in Microsoft Store, Flatpak or Snap installs, which update themselves); nothing is fetched for either. CI fails if an HTTP, TLS or socket library enters the dependencies. To extract from a URL, HatchZip Link (https://github.com/xevrion/hatchzip-link, `cargo install hatchzip-link`) is a separate tool: it checks the fit before downloading, resumes, and extracts in place with hatchzip-core.
- - How much space does it need? About the size of the extracted files plus the largest part it can free at once (one file for ZIP, tar and RAR; one solid block for 7z), and 2 GB kept free by default (`--keep-free`). A 180 GB archive that unpacks to 200 GB needs a little over 200 GB, not 380 GB.
- - What if it crashes? Archive data is deleted only after what was extracted from it is flushed to disk and read back, so a crash or power cut leaves every file either extracted, still in the archive, or, inside a large file, saved up to a point a resume continues from. Progress is saved in small files next to the archive; run the same command, or open the archive in the app and choose Resume extraction, to continue where it stopped. To stop for good, `hatchzip restore` (Restore archive in the app) turns what is left back into a normal archive and keeps the files already extracted, in most cases. When it can't (partway through a compressed tar, a 7z solid block or a large file, or a split archive on Android), it says so before changing anything, and the extraction has to be finished. Details: https://github.com/xevrion/hatchzip/blob/main/docs/how-it-works.md#crash-safety and https://github.com/xevrion/hatchzip/blob/main/docs/how-it-works.md#restore
- - Does it work on FAT32 or exFAT? Yes, for ZIP, 7z, tar a
-```
-
-**File**: `updater/README.md` (modified, +36/-4)
-```diff
-@@ -56,10 +56,10 @@ See `src/main.rs`.
- 
- ## Installing
- 
--Windows (the setup and the MSI; the portable zip only opens the download)
--and macOS (the dmg). See `src/install.rs`, `src/main.rs` and
--`src/platform/`. The steps below are Windows'; macOS differs where noted
--under "macOS".
-+Windows (the setup and the MSI; the portable zip only opens the download),
-+macOS (the dmg) and Linux (the AppImage). See `src/install.rs`,
-+`src/main.rs` and `src/platform/`. The steps below are Windows'; macOS and
-+Linux differ where noted under their names.
- 
- 1. `install`, started by the app: refuses with `busy` if any program other
-    than the app runs from the install folder, such as an extraction in
-@@ -124,6 +124,38 @@ resumes the journals older versions wrote.
-   the release's no-networking check exists to stop, and this helper
-   already downloads and checks the update.
- 
-+### Linux
-+
-+- The app passes the AppImage file it runs from (`APPIMAGE`), not the
-+  program inside the AppImage's temporary mount, which disappears when the
-+  app quits. `install` refuses anything else, and a folder this user can't
-+  write to.
-+- "Programs running from the install" are the processes started from the
-+  AppImage's mount: the runtime gives them the file's path in `APPIMAGE`
-+  and the mount in `APPDIR`, and their own program lies under `APPDIR`
-+  (read from `/proc/<pid>/environ` and `/proc/<pid>/exe`, this user's
-+  processes only). Programs the app started elsewhere, such as the
-+  browser, inherit both variables but don't count. The runtime itself
-+  doesn't either: in FUSE mode it forks a process that serves the mount
-+  and outlives the app by a moment, while the original process becomes
-+  the app; extracted, it waits for the app and then removes the folder.
-+- `apply` is started with nothing open but its standard streams, and
-+  without `APPIMAGE` and `APPDIR`: the runtime leaves descriptors open
-+  across exec that would keep the old mount alive.
-+- Copies an earlier install left next to the AppImage
-+  (`.HatchZip-update-*.AppImage`) are removed before a new one starts.
-+- After the download, the file must be a type 2 AppImage (`AI` and 2 at
-+  byte 8 of an ELF file). `apply` copies it next to the installed one,
-+  with the installed file's permissions (at least executable by its
-+  owner), checks the copy's SHA-256 against the one the release key
-+  signed, waits as on Windows, and renames it over the installed file, so
-+  the file is the old version or the new one; the folder is flushed after
-+  the rename. The person's own file name
-+  is kept. It then starts the new AppImage without the old run's
-+  `APPDIR`, `APPIMAGE`, `ARGV0` and `OWD`.
-+- The deb, the rpm, Flatpak, Snap and the AUR carry no helper; their
-+  package managers update them.
-+
- ## The release key
- 
- The release workflow signs every download (`<file>.minisig` next to it) and
-```
-
-**File**: `updater/src/install.rs` (modified, +36/-24)
-```diff
-@@ -43,6 +43,8 @@ pub enum Kind {
-     Msi,
-     /// The macOS disk image, `HatchZip-aarch64.dmg`, holding HatchZip.app.
-     Dmg,
-+    /// The Linux AppImage, `HatchZip-x86_64.AppImage`, a program in one file.
-+    AppImage,
- }
- 
- impl Kind {
-@@ -55,6 +57,8 @@ impl Kind {
-             Some(Kind::Msi)
-         } else if name.ends_with(".dmg") {
-             Some(Kind::Dmg)
-+        } else if name.ends_with(".AppImage") {
-+            Some(Kind::AppImage)
-         } else {
-             None
-         }
-@@ -71,6 +75,7 @@ impl Kind {
-             Kind::Setup => "setup",
-             Kind::Msi => "msi",
-             Kind::Dmg => "dmg",
-+            Kind::AppImage => "appimage",
-         }
+@@ -141,6 +141,11 @@ pub trait SolidWalker {
+     fn keep_state(&mut self, _keep: Keep<'_>) -> Result<bool> {
+         Ok(true)
      }
- 
-@@ -105,7 +110,7 @@ impl Kind {
-                     log.as_os_str().to_owned(),
-                 ],
-             ),
--            Kind::Dmg => return None,
-+            Kind::Dmg | Kind::AppImage => return None,
-         })
-     }
- 
-@@ -115,7 +120,7 @@ impl Kind {
-         match self {
-             Kind::Setup => code == Some(0),
-             Kind::Msi => matches!(code, Some(0 | 1641 | 3010)),
--            Kind::Dmg => false,
-+            Kind::Dmg | Kind::AppImage => false,
-         }
-     }
- }
-@@ -188,9 +193,10 @@ pub enum Outcome {
-     },
++    /// Has the walk itself stop with [`OverBudget`] once everything it
++    /// decoded, events or not, passes `budget`'s bytes or its deadline. A
++    /// tar's skipped entries, dropped headers and trailer are decoded with
++    /// no event to count them by.
++    fn limit(&mut self, _budget: storage::Budget) {}
  }
  
--/// The HatchZip programs other than `except` running from `dir`, as names.
--pub fn busy(dir: &Path, except: &[u32]) -> Vec<String> {
--    platform::running_from(dir, except)
-+/// The HatchZip programs other than `except` running from the install
-+/// `program` (the app the helper starts again) belongs to, as names.
-+pub fn busy(program: &Path, except: &[u32]) -> Vec<String> {
-+    platform::running_from_install(program, except)
-         .iter()
-         .map(|p| {
-             p.file_name().map_or_else(
-@@ -201,12 +207,12 @@ pub fn busy(dir: &Path, except: &[u32]) -> Vec<String> {
-         .collect()
- }
- 
--/// Waits until nothing but `except` runs from `dir`, or `timeout` passes.
--/// Returns what was still running then, or nothing.
--pub fn wait_until_idle(dir: &Path, except: &[u32], timeout: Duration) -> Vec<String> {
-+/// Waits until nothing but `except` runs from the install, or `timeout`
-+/// passes. Returns what was still running then, or nothing.
-+pub fn wait_until_idle(program: &Path, except: &[u32], timeout: Duration) -> Vec<String> {
-     let start = Instant::now();
-     loop {
--        let running = busy(dir, except);
-+        let running = busy(program, except);
-         if running.is_empty() || start.elapsed() >= timeout {
-             return running;
-         }
-@@ -271,24 +277,24 @@ fn apply_inner(job: &Apply) -> (Outcome, bool) {
- }
- 
- fn installed(job: &Apply, failed: impl Fn(String) -> Outcome) -> Outcome {
--    let Some(dir) = job.relaunch.parent() else {
--        return failed(format!("{} is not in a folder", job.relaunch.display()));
--    };
-+    let program = job.relaunch.as_path();
-     let busy = |programs| Outcome::Busy {
-         version: job.version.clone(),
-         programs,
-     };
--    let Some(sha256) = job.sha256.as_deref() else {
--        // A dmg: the app copied out of it is copied next to the old one and
--        // checked, then, once nothing runs from the old one, swapped in.
--        let prepared = match platform::prepare(job.kind, &job.file, &job.relaunch) {
--            Ok(prepared) => prepared,
--            Err(message) => return failed(message),
--        };
--        let mut still = wait_until_idle(dir, &[std::process::id()], job.busy_timeout);
-+    if !job.kind.runs_installer() {
-+        // A dmg's app or an AppImage: copied next to the old one and
-+        // checked there, then, once nothing runs from the old one, put in
-+        // its place in one rename.
-+        let prepared =
-+            match platform::prepare(job.kind, &job.file, &job.relaunch, job.sha256.as_deref()) {
-+                Ok(prepared) => prepared,
-+                Err(message) => return failed(message),
-+            };
-+        let mut still = wait_until_idle(program, &[std::process::id()], job.busy_timeout);
-         if still.is_empty() {
-             // Once more right before the swap, which is a single rename.
--            still = self::busy(dir, &[std::process::id()]);
-+            still = self::busy(program, &[std::process::id()]);
-         }
-         if !still.is_empty() {
-             platform::discard(&prepared);
-@@ -301,8 +307,11 @@ fn installed(job: &Apply, failed: impl Fn(String) -> Outcome) -> Outcome {
-             },
-             Err(message) => failed(message),
-         };
+ /// What writes a decoder state for [`SolidWalker::keep_state`], if a state
+@@ -1112,6 +1117,9 @@ fn walk_scan(
+     let from_byte = from.map_or(0, |r| r.bit / 8);
+     let mut decoded = 0u64;
+     let mut w = solid.walk(from)?;
++    if let Some(budget) = budget {
++        w.limit(budget);
 +    }
-+    let Some(sha256) = job.sha256.as_deref() else {
-+        return failed(format!("{} has no SHA-256 to check", job.file.display()));
-     };
--    let still = wait_until_idle(dir, &[std::process::id()], job.busy_timeout);
-+    let still = wait_until_idle(program, &[std::process::id()], job.busy_timeout);
-     if !still.is_empty() {
-         return busy(still);
-     }
-@@ -424,7 +433,10 @@ mod tests {
-         assert_eq!(Kind::of_asset("HatchZip-x64.msi"), Some(Kind::M
+     let mut items = Vec::new();
+     let mut p = Profile::default();
+     let (mut out, mut last) = (0u64, 0u64);
 ```
 
-**File**: `updater/src/main.rs` (modified, +10/-7)
+**File**: `crates/core/src/archive/raw.rs` (modified, +8/-0)
 ```diff
-@@ -246,13 +246,10 @@ fn install(flags: &Flags) -> Result<Value, String> {
-     let relaunch = flags.path("relaunch")?;
-     let seen = flags.number("seen")?;
-     platform::preflight(kind, &relaunch)?;
--    let dir = relaunch
--        .parent()
--        .ok_or_else(|| format!("{} is not in a folder", relaunch.display()))?;
- 
-     // Refused before anything is downloaded, and checked again before the
-     // installer runs.
--    let busy = install::busy(dir, &[std::process::id(), app_pid]);
-+    let busy = install::busy(&relaunch, &[std::process::id(), app_pid]);
-     if !busy.is_empty() {
-         return Ok(json!({"status": "busy", "programs": busy}));
-     }
-@@ -316,10 +313,15 @@ fn install(flags: &Flags) -> Result<Value, String> {
-         .arg("--relaunch")
-         .arg(&relaunch)
-         .current_dir(&work)
-+        // Not a program of the AppImage: it runs from the work folder.
-+        .env_remove("APPIMAGE")
-+        .env_remove("APPDIR")
-         .stdin(Stdio::null())
-         .stdout(Stdio::null())
-         .stderr(Stdio::null());
--    if kind.runs_installer() {
-+    // A dmg's app is a folder, checked again by its code signature; the
-+    // others are checked again by their hash.
-+    if kind != Kind::Dmg {
-         apply.args(["--sha256", &asset.sha256]);
-     }
-     platform::spawn_detached(&mut apply)
-@@ -335,8 +337,9 @@ fn apply(flags: &Flags) -> Result<Value, String> {
-         .filter(|&k| platform::supports(k))
-         .ok_or_else(|| format!("{asset} is not something HatchZip can install here"))?;
-     let sha256 = flags.text("sha256")?.map(str::to_owned);
--    // An installer is run as the file it was downloaded as, with its hash.
--    if kind.runs_installer()
-+    // An installer or an AppImage is used as the file it was downloaded as,
-+    // with its hash.
-+    if kind != Kind::Dmg
-         && (sha256.is_none() || file.file_name().and_then(|n| n.to_str()) != Some(asset.as_str()))
-     {
-         return Err(format!(
-```
-
----
-
-### Incident Patch 2: `7fb76329` (2026-12-20)
-**Commit Message**: fix(archive): guard remaining tar, bzip2, and zstd resume arithmetic (#780)
-
-* fix(archive): guard remaining tar, bzip2, and zstd resume arithmetic
-
-* fix(targz): preserve 'too large to pad' error for overflowing file size
-
-**File**: `crates/core/src/archive/tarbz2.rs` (modified, +56/-10)
-```diff
-@@ -62,19 +62,23 @@ macro_rules! damaged {
- const NO_STREAM: &str = "the file does not start with a bzip2 stream; the archive is damaged";
- 
- fn find_magic(bytes: &[u8], base: u64, from_bit: u64) -> Option<(u64, u64)> {
--    let mut next = from_bit.max(base * 8);
-+    let base_bit = base.checked_mul(8)?;
-+    let mut next = from_bit.max(base_bit);
-     if bytes.len() < 6 {
-         return None;
-     }
--    let last = (base + bytes.len() as u64) * 8 - 48;
-+    let last = base
-+        .checked_add(bytes.len() as u64)?
-+        .checked_mul(8)?
-+        .checked_sub(48)?;
-     if next > last {
-         return None;
-     }
--    let mut pair = (next.div_ceil(16) * 2 - base) as usize;
-+    let mut pair = usize::try_from(next.div_ceil(16).checked_mul(2)?.checked_sub(base)?).ok()?;
-     while pair + 1 < bytes.len() {
-         let value = usize::from(u16::from_be_bytes([bytes[pair], bytes[pair + 1]]));
-         if MAGIC_PAIRS[value / 64] & (1 << (value % 64)) != 0 {
--            let bit = (base + pair as u64) * 8;
-+            let bit = base.checked_add(pair as u64)?.checked_mul(8)?;
-             // Five whole bytes guarantee an even-offset pair in every magic.
-             // Its first such pair tests its start before any later match;
-             // the cursor prevents overlapping pairs from testing starts twice.
-@@ -432,7 +436,10 @@ pub(crate) struct Bzip2<R = Reader> {
- 
- impl<R: Read + Seek> Bzip2<R> {
-     pub(crate) fn new(reader: R, end: u64, at: &BzPoint) -> Result<Self> {
--        if at.bit / 8 > end
-+        let end_bit = end.checked_mul(8).ok_or_else(|| {
-+            anyhow!("the archive length overflows bzip2 bit indexing; the archive was not changed")
-+        })?;
-+        if at.bit > end_bit
-             || !(1..=9).contains(&at.level)
-             || (at.stream_start && !at.bit.is_multiple_of(8))
-             || (at.stream_start && at.crc != 0)
-@@ -474,7 +481,7 @@ impl<R: Read + Seek> Bzip2<R> {
-         // The end of the file or zero padding only ends an archive after a
-         // stream, or an empty or zeroed file would pass as an empty archive.
-         let none_yet = self.input.bit == 0;
--        if self.input.bit == self.input.end * 8 {
-+        if self.input.bit == self.input.end_bit {
-             if none_yet {
-                 return Err(damaged!("{NO_STREAM}"));
-             }
-@@ -491,11 +498,18 @@ impl<R: Read + Seek> Bzip2<R> {
-             }
-             // Check zero padding a chunk at a time and drop each one, so a
-             // long padded tail costs no more memory than one chunk.
--            while self.input.bit < self.input.end * 8 {
-+            while self.input.bit < self.input.end_bit {
-                 let byte = self.input.bit / 8;
-                 self.input.ensure(byte)?;
-                 self.input.discard_before(byte);
--                self.input.bit = (self.input.base + self.input.bytes.len() as u64) * 8;
-+                self.input.bit = self
-+                    .input
-+                    .base
-+                    .checked_add(self.input.bytes.len() as u64)
-+                    .and_then(|b| b.checked_mul(8))
-+                    .ok_or_else(|| {
-+                        anyhow!("the bzip2 stream offset overflows; the archive was not changed")
-+                    })?;
-                 if self.input.bytes.iter().any(|&b| b != 0) {
-                     return Err(damaged!(
-                         "unexpected data follows the compressed data at byte {at}; the archive is damaged"
-@@ -622,7 +636,13 @@ impl<R: Read + Seek> Bzip2<R> {
-                 ));
-             }
-             // A signature in the final 47 bits may finish in the next chunk.
--            next = next.max(stop * 8 - 47);
-+            let tail = stop
-+                .checked_mul(8)
-+                .ok_or_else(|| {
-+                    anyhow!("the bzip2 stream offset overflows; the archive was not changed")
-+                })?
-+                .saturating_sub(47);
-+            next = next.max(tail);
+@@ -316,6 +316,14 @@ impl<F: Feed> Body<F> {
          }
      }
- }
-@@ -694,10 +714,14 @@ struct Bits<R> {
-     base: u64,
-     bit: u64,
-     end: u64,
-+    end_bit: u64,
+ 
++    /// See [`super::SolidWalker::limit`]. One file hands every byte it
++    /// decodes out as data, which the scan counts itself.
++    pub(super) fn limit(&mut self, budget: super::storage::Budget) {
++        if let Body::Tar(t) = self {
++            t.limit(budget);
++        }
++    }
++
+     pub(super) fn point(&self) -> Result<Resume> {
+         match self {
+             Body::Tar(t) => t.point(),
+```
+
+**File**: `crates/core/src/archive/tarbz2.rs` (modified, +4/-0)
+```diff
+@@ -192,6 +192,10 @@ impl SolidWalker for Walker {
+         self.next(max)
+     }
+ 
++    fn limit(&mut self, budget: super::storage::Budget) {
++        self.inner.limit(budget);
++    }
++
+     fn point(&self) -> Result<Resume> {
+         self.point()
+     }
+```
+
+**File**: `crates/core/src/archive/targz.rs` (modified, +20/-0)
+```diff
+@@ -385,6 +385,10 @@ pub(super) struct TarStream<F: Feed> {
+     restartable: bool,
+     /// A file a resumed run continues, announced by the first event.
+     resumed: Option<(Item, u64)>,
++    /// Checked at every fill against everything decoded, which includes
++    /// what no event reports: skipped entries, dropped headers and the
++    /// trailer (see [`super::SolidWalker::limit`]).
++    budget: Option<super::storage::Budget>,
  }
  
- impl<R: Read + Seek> Bits<R> {
-     fn new(mut reader: R, end: u64, bit: u64) -> Result<Self> {
-+        let end_bit = end.checked_mul(8).ok_or_else(|| {
-+            anyhow!("the archive length overflows bzip2 bit indexing; the archive was not changed")
-+        })?;
-         reader
-             .seek(SeekFrom::Start(bit / 8))
-             .context("seeking to the bzip2 resume point")?;
-@@ -707,6 +731,7 @@ impl<R: Read + Seek> Bits<R> {
-             base: bit / 8,
-             bit,
-             end,
-+            end_bit,
+ impl<F: Feed> TarStream<F> {
+@@ -410,9 +414,15 @@ impl<F: Feed> TarStream<F> {
+             state,
+             restartable: false,
+             resumed,
++            budget: None,
          })
      }
  
-@@ -735,7 +760,7 @@ impl<R: Read + Seek> Bits<R> {
++    /// See [`super::SolidWalker::limit`].
++    pub(super) fn limit(&mut self, budget: super::storage::Budget) {
++        self.budget = Some(budget);
++    }
++
+     /// Turns header records already held into an entry, when enough of them
+     /// arrived to tell. `None` means more bytes are needed, the bytes are a
+     /// zero block (the state moved to the trailer), or the entry extracts to
+@@ -473,6 +483,12 @@ impl<F: Feed> TarStream<F> {
+                 if n == 0 {
+                     return end_state(&self.state);
+                 }
++                if self
++                    .budget
++                    .is_some_and(|b| b.exceeded(0, self.tar_pos.saturating_add(n as u64)))
++                {
++                    return Err(super::OverBudget.into());
++                }
+                 self.pos = 0;
+                 self.len = n;
+                 self.restartable = self.feed.restartable();
+@@ -828,6 +844,10 @@ impl SolidWalker for Walker {
+         self.next(max)
      }
  
-     fn take(&mut self, n: usize) -> Result<u64> {
--        if n as u64 > (self.end * 8).saturating_sub(self.bit) {
-+        if n as u64 > self.end_bit.saturating_sub(self.bit) {
-             return Err(damaged!(
-                 "the bzip2 data ends early or is damaged (no 
++    fn limit(&mut self, budget: super::storage::Budget) {
++        self.inner.limit(budget);
++    }
++
+     fn point(&self) -> Result<Resume> {
+         self.point()
+     }
 ```
 
-**File**: `crates/core/src/archive/targz.rs` (modified, +48/-13)
+**File**: `crates/core/src/archive/tarxz.rs` (modified, +4/-0)
 ```diff
-@@ -700,7 +700,14 @@ pub(super) fn end_state(state: &State) -> Result<Event<'static>> {
- pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Option<(Item, u64)>)> {
-     Ok(match &s.at {
-         TarAt::Boundary => (State::Header(Vec::new()), None),
--        TarAt::Skip { left } => (State::Skip(*left), None),
-+        TarAt::Skip { left } => {
-+            if s.tar_pos.checked_add(*left).is_none() {
-+                bail!(
-+                    "the journal's resume point is inconsistent; the archive will not be modified"
-+                );
-+            }
-+            (State::Skip(*left), None)
-+        }
-         TarAt::End => (State::Trailer, None),
-         TarAt::File {
-             path,
-@@ -716,29 +723,35 @@ pub(super) fn resumed_state(s: &StreamPoint, written: u64) -> Result<(State, Opt
-                     "the journal's resume point is inconsistent; the archive will not be modified"
-                 );
-             }
-+            if size.checked_next_multiple_of(4096).is_none() {
-+                bail!(
-+                    "the journal's resume point names a file too large to pad; the \
-+                         archive will not be modified"
-+                );
-+            }
-+            let span = size.checked_next_multiple_of(512).ok_or_else(|| {
-+                anyhow!(
-+                    "the journal's resume point names a file too large to pad; the \
-+                         archive will not be modified"
-+                )
-+            })?;
-+            if data_start.checked_add(span).is_none() {
-+                bail!(
-+                    "the journal's resume point is inconsistent; the archive will not be modified"
-+                );
-+            }
-             let item = Item {
-                 path: path.clone(),
-                 size: *size,
-                 kind: Kind::File,
-                 mode: *mode,
-                 mtime: mtime.and_then(fsutil::from_epoch_secs),
-             };
--            if size.checked_next_multiple_of(4096).is_none() {
--                bail!(
--                    "the journal's resume point names a file too large to pad; the \
--                         archive will not be modified"
--                );
--            }
-             let state = State::File {
-                 item: item.clone(),
-                 data_start: *data_start,
-                 left: size - written,
--                pad: size.checked_next_multiple_of(512).ok_or_else(|| {
--                    anyhow!(
--                        "the journal's resume point names a file too large to pad; the \
--                             archive will not be modified"
--                    )
--                })? - size,
-+                pad: span - size,
-             };
-             (state, Some((item, written)))
-         }
-@@ -1263,5 +1276,27 @@ mod tests {
-             ..point
-         };
-         assert!(resumed_state(&valid_point, max_valid).is_ok());
-+
-+        // `data_start + span` overflows even when `size` fits 4096-byte rounding.
-+        let shifted = StreamPoint {
-+            tar_pos: 4096,
-+            at: TarAt::File {
-+                path: PathBuf::from("shifted.bin"),
-+                size: max_valid,
-+                mode: None,
-+                mtime: None,
-+                data_start: 4096,
-+            },
-+            ..valid_point
-+        };
-+        assert!(resumed_state(&shifted, 0).is_err());
-+
-+        // `TarAt::Skip` whose remaining bytes overflow `tar_pos`.
-+        let skip_overflow = StreamPoint {
-+            tar_pos: u64::MAX - 10,
-+            at: TarAt::Skip { left: 100 },
-+            ..shifted
-+        };
-+        assert!(resumed_state(&skip_overflow, 0).is_err());
+@@ -1481,6 +1481,10 @@ impl SolidWalker for Walker {
+         self.next(max)
      }
- }
+ 
++    fn limit(&mut self, budget: super::storage::Budget) {
++        self.inner.limit(budget);
++    }
++
+     fn point(&self) -> Result<Resume> {
+         self.point()
+     }
 ```
 
-**File**: `crates/core/src/archive/tarzst.rs` (modified, +48/-13)
+**File**: `crates/core/src/archive/tarzst.rs` (modified, +4/-0)
 ```diff
-@@ -519,6 +519,13 @@ impl Solid {
-                     .context("reading the zstd stream's structure")?,
-             }
-         };
-+        if from_index
-+            .checked_add(frames.len() as u64)
-+            .and_then(|n| n.checked_add(1))
-+            .is_none()
-+        {
-+            bail!("the journal's resume point is inconsistent; the archive will not be modified");
-+        }
-         // A resume reads the same container, so it meets the same refusals;
-         // a journal that names a frame this build cannot decode fails here
-         // rather than halfway into the stream.
-@@ -715,7 +722,7 @@ impl Format for TarZst {
-         let frames = &self.solid.frames;
-         // On a resume, frames before the point were punched away, but the
-         // count they contributed is in the journal.
--        let whole = self.solid.from_index + (frames.len() as u64) < 2;
-+        let whole = self.solid.from_index.saturating_add(frames.len() as u64) < 2;
-         let unchecked = frames.iter().any(|f| !f.checksum);
-         let what = if self.solid.raw.is_some() {
-             "file"
-@@ -871,7 +878,10 @@ impl ZstdFeed {
-                 None => inside::Inner::fresh(&self.storage, f.start, f.end, f.window)?,
-             }),
-         };
--        let frame = self.base + self.frame as u64 + 1;
-+        let frame = self
-+            .base
-+            .saturating_add(self.frame as u64)
-+            .saturating_add(1);
-         let n = unpanicked(frame, || inner.fill(buf))
-             .with_context(|| format!("decoding zstd frame {frame}; the archive is damaged"))?;
-         if n == 0 {
-@@ -884,25 +894,34 @@ impl ZstdFeed {
-     fn build(&self) -> Result<zstd::stream::read::Decoder<'static, BufReader<Bytes>>> {
-         let f = &self.frames[self.frame];
-         let mut reader = self.storage.reader(None);
--        reader
--            .seek(SeekFrom::Start(f.start))
--            .with_context(|| format!("reading zstd frame {}", self.base + self.frame as u64 + 1))?;
-+        reader.seek(SeekFrom::Start(f.start)).with_context(|| {
-+            format!(
-+                "reading zstd frame {}",
-+                self.base
-+                    .saturating_add(self.frame as u64)
-+                    .saturating_add(1)
-+            )
-+        })?;
-         let bytes = Bytes {
-             reader,
-             left: f.end - f.start,
-         };
-         let mut decoder = zstd::stream::read::Decoder::new(bytes).with_context(|| {
-             format!(
-                 "starting the decoder for zstd frame {}",
--                self.base + self.frame as u64 + 1
-+                self.base
-+                    .saturating_add(self.frame as u64)
-+                    .saturating_add(1)
-             )
-         })?;
-         decoder
-             .window_log_max(window_log(f.window))
-             .with_context(|| {
-                 format!(
-                     "setting the window limit for zstd frame {}",
--                    self.base + self.frame as u64 + 1
-+                    self.base
-+                        .saturating_add(self.frame as u64)
-+                        .saturating_add(1)
-                 )
-             })?;
-         Ok(decoder.single_frame())
-@@ -916,7 +935,9 @@ impl ZstdFeed {
-             decoder.finish_frame().with_context(|| {
-                 format!(
-                     "the archive's zstd frame {} is damaged or fails its checksum",
--                    self.base + self.frame as u64 + 1
-+                    self.base
-+                        .saturating_add(self.frame as u64)
-+                        .saturating_add(1)
-                 )
-             })?;
-         }
-@@ -958,7 +979,9 @@ impl Feed for ZstdFeed {
-                 .with_context(|| {
-                     format!(
-                         "decoding zstd frame {}; the archive is damaged",
--                        self.base + self.frame as u64 + 1
-+                        self.base
-+                            .saturating_add(self.frame as u64)
-+                            .saturating_add(1)
-                     )
-                 })?;
-             if n == 0 {
-@@ -982,7 +1005,9 @@ impl Feed for ZstdFeed {
-                 .with_context(|| {
-                     format!(
-                         "reading the end of zstd frame {}; the archive is damaged",
--                        self.base + self.frame as u64 + 1
-+                        self.base
-+                            .saturating_add(self.frame as u64)
-+                            .saturating_add(1)
-                     )
-                 })?;
-             if more == 0 {
-@@ -1006,7 +1031,10 @@ impl Feed for ZstdFeed {
+@@ -1187,6 +1187,10 @@ impl SolidWalker for Walker {
+         self.next(max)
      }
  
-     fn keep_state(&mut self, keep: super::Keep<'_>) -> Result<bool> {
--        let frame = self.base + self.frame as u64 + 1;
-+        let frame = self
-+            .base
-+            .saturating_add(self.frame as u64)
-+            .saturating_add(1);
-         match &mut self.inner {
-             Some(inner) => unpanicked(frame, || inner.keep_state(keep)),
-       
-```
-
----
-
-### Incident Patch 3: `884046f7` (2026-12-20)
-**Commit Message**: fix(zip): refuse archives with central directory entries past the EOCD count (#776)
-
-**File**: `crates/core/src/archive/zip.rs` (modified, +151/-11)
-```diff
-@@ -116,8 +116,8 @@ pub(crate) fn open(
-     } else {
-         open_archive(move || storage.reader(tail.clone()))?
-     };
--    let ((tail_start, duplicate), refusal) = match resuming {
--        Some(t) => ((t.start, None), None),
-+    let ((tail_start, refusals), doubt) = match resuming {
-+        Some(t) => ((t.start, Refusals::default()), None),
-         None => {
-             // A `.zip.001` set ends with its end record; a part after it
-             // has the set's name and nothing else of it.
-@@ -132,7 +132,10 @@ pub(crate) fn open(
-             )
-         }
-     };
--    let refusals = Refusals { refusal, duplicate };
-+    let refusals = Refusals {
-+        refusal: refusals.refusal.or(doubt),
-+        duplicate: refusals.duplicate,
-+    };
-     listing("zip", storage, zip, tail_start, password, refusals, names)
- }
- 
-@@ -150,20 +153,27 @@ struct Refusals {
- fn fresh_checks<R: Read + Seek>(
-     zip: &mut ZipArchive<R>,
-     records: Reader,
--) -> Result<(u64, Option<String>)> {
-+) -> Result<(u64, Refusals)> {
-     if zip.has_overlapping_entries()? {
-         bail!(
-             "entries in this archive overlap, which in-place extraction \
-              cannot handle safely"
-         );
-     }
--    let duplicate = check_records(records, zip.central_directory_start())?;
-+    let (duplicate, walked) = check_records(records, zip.central_directory_start())?;
-+    let refusal = (walked != zip.len() && duplicate.is_none()).then(|| {
-+        format!(
-+            "this ZIP's central directory holds {walked} entries, but its end record lists {}, \
-+             so extracting in place would lose the unlisted entries",
-+            zip.len()
-+        )
-+    });
-     let mut end = 0;
-     for i in 0..zip.len() {
-         let f = zip.by_index_raw(i)?;
-         end = end.max(f.data_start().unwrap_or(f.header_start()) + f.compressed_size());
-     }
--    Ok((end, duplicate))
-+    Ok((end, Refusals { refusal, duplicate }))
- }
- 
- /// The units of an opened ZIP, plain or split: one per entry.
-@@ -675,22 +685,24 @@ fn right_password<R: Read + Seek>(
- /// on another disk than the first: a ZIP that is one file has only that
- /// one, and a split ZIP's records reach the crate rewritten to it (see
- /// [`open_split`]).
--fn check_records(reader: Reader, dir_start: u64) -> Result<Option<String>> {
-+fn check_records(reader: Reader, dir_start: u64) -> Result<(Option<String>, usize)> {
-     let mut r = BufReader::with_capacity(1 << 20, reader);
-     r.seek(SeekFrom::Start(dir_start))?;
-     let mut seen = std::collections::HashSet::new();
-     let mut duplicate = None;
-+    let mut count = 0usize;
-     let mut fixed = [0u8; 46];
-     loop {
-         // The records end where the end records begin, or with the file.
-         match r.read_exact(&mut fixed) {
-             Ok(()) => {}
--            Err(e) if e.kind() == std::io::ErrorKind::UnexpectedEof => return Ok(duplicate),
-+            Err(e) if e.kind() == std::io::ErrorKind::UnexpectedEof => break,
-             Err(e) => return Err(e).context("reading the ZIP central directory"),
-         }
-         if u32_at(&fixed, 0) != Some(CDFH) {
--            return Ok(duplicate);
-+            break;
-         }
-+        count += 1;
-         let len = |at| u16_at(&fixed, at).map_or(0, usize::from);
-         let mut name = vec![0; len(28)];
-         r.read_exact(&mut name)
-@@ -726,6 +738,7 @@ fn check_records(reader: Reader, dir_start: u64) -> Result<Option<String>> {
-             );
-         }
-     }
-+    Ok((duplicate, count))
- }
- 
- /// The end records of a ZIP that is one file must say so. The last segment
-@@ -1703,12 +1716,12 @@ pub(crate) fn open_split(
-     let (tail_start, duplicate) = match &saved {
-         Some(t) => (t.start, None),
-         None => {
--            let (end, duplicate) = fresh_checks(&mut zip, storage.reader(Some(tail.clone())))?;
-+            let (end, refusals) = fresh_checks(&mut zip, storage.reader(Some(tail.clone())))?;
-             if end > index.cd_start {
-                 return Err(damaged("an entry's data runs into the central directory"));
-             }
-             check_local_headers(storage, &index)?;
--            (end, duplicate)
-+            (end, refusals.duplicate)
-         }
-     };
-     // What the crate reads must be the index checked above.
-@@ -2978,4 +2991,131 @@ mod tests {
-         assert!(cp437_exp);
-         assert_eq!(cp437_units[0].items[0].path, PathBuf::from("─┐┬╝/a.txt"));
-     }
++    fn limit(&mut self, budget: super::storage::Budget) {
++        self.inner.limit(budget);
++    }
 +
-+    #[test]
-+    fn refuses_zip_whose_central_directory_holds_more_entries_than_eocd() -> Result<()> {
-+        let mut buf = Vec::new();
-+        {
-+            let mut w = ::zip::ZipWriter::new(std::io::Cursor::new(&mut buf));
-+            let opts = ::zip::write::SimpleFileOptions::default()
-+                .compression_method(::zip::CompressionMethod::Stored);
-+            w.start_file("a.txt", opts)?;
-+            std::io::Write::write_all(&mut w, b"one")?;
-+            w.start_file("b.txt", opts)?;
-+            std::io::Write::write_all(&mut w, 
+     fn point(&self) -> Result<Resume> {
+         self.point()
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #791** (2026-12-20): fix(core): stop before commit if a volume read hit a gap (@samyyy2311)
-- **PR #790** (2026-12-20): feat(cli): pack folders into 7z with one LZMA2 block per non-empty file (@garvrao80)
-- **PR #789** (2026-12-20): fix(gui): allow picking the auto-detected ZIP encoding directly (@samyyy2311)
-- **PR #788** (2026-12-20): test(gui): wait for the GBK name reread before checking the tree (@garvrao80)
-- **PR #787** (2026-12-20): fix(site): link calculator fallback to CLI downloads (@AbhikRao)
-- **PR #786** (2026-12-20): perf(core): index open volumes when matching SFV checksums (@garvrao80)
+- **PR #837** (2026-12-22): fix(core): don't flush folders above the output for a top folder entry (@Xnick417x)
+- **PR #836** (2026-12-22): fix(pack): list folders before their files when sources are removed (@AbhikRao)
+- **PR #835** (2026-12-22): fix(tar): extract a tar with a volume label (@AbhikRao)
+- **PR #834** (2026-12-22): fix(iso): keep empty files in a restored image inside its end (@AbhikRao)
+- **PR #833** (2026-12-22): fix(iso): take links and permissions from Rock Ridge in a UDF image (@AbhikRao)
+- **PR #832** (2026-12-22): fix(core): accept an entry for the top folder in ZIP and 7z archives (@AbhikRao)
 
 ---
 
@@ -2637,52 +2718,36 @@ old mount alive. CI builds an AppImage with the pinned runti
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. updater): install updates from the Linux AppImage
+## X. macos): preview archives in Quick Look
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2eba93c`: updater): install updates from the Linux AppImage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42268c4f`: macos): preview archives in Quick Look. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      # A real AppImage made with the runtime the release pins
-      # (packaging/linux/build-appimage.sh), its AppRun running sleep, to
-      # check which processes count as running from it, in FUSE mode, which
-      # is what people get. A runner without FUSE fails the step rather than
-      # test another mode.
-      - if: runner.os == 'Linux'
-        name: updater against a real AppImage
-        run: |
-          # Without the Microsoft package source, as above.
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.*
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends squashfs-tools fuse3
-          url=$(sed -n 's/^RUNTIME_URL=//p' packaging/linux/build-appimage.sh)
-          sha=$(sed -n 's/^RUNTIME_SHA256=//p' packaging/linux/build-appimage.sh)
-          dir="$RUNNER_TEMP/appimage"
-          mkdir -p "$dir/AppDir/usr/bin"
-          curl -fsSL --proto '=https' -o "$dir/runtime" "$url"
-          echo "$sha  $dir/runtime" | sha256sum -c -
-          cp /bin/sleep "$dir/AppDir/usr/bin/sleep"
-          printf '#!/bin/sh\nexec "$APPDIR/usr/bin/sleep" "$@"\n' > "$dir/AppDir/AppRun"
-          chmod +x "$dir/AppDir/AppRun"
-          mksquashfs 
+            cargo build --release --locked -p hatchzip -p hatchzip-gui -p hatchzip-quicklook --features rar --target "$arch-apple-darwin"
+          file target/x86_64-apple-darwin/release/hatchzip-preview | grep -q x86_64
+        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui target/*-apple-darwin/release/hatchzip-preview
+              "target/$arch-apple-darwin/release/hatchzip-updater" "target/$arch-apple-darwin/release/hatchzip-preview"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            cargo build --release --locked -p hatchzip -p hatchzip-gui --features rar --target "$arch-apple-darwin"
+        run: python3 .github/scripts/no-network.py target/*-apple-darwin/release/hatchzip target/*-apple-darwin/release/hatchzip-gui
+              "target/$arch-apple-darwin/release/hatchzip-updater"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2eba93c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42268c4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

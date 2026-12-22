@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-22T22:28:31.321Z",
+  "last_updated": "2026-12-22T22:44:26.517Z",
   "total_records": 4645,
   "domains": {
     "A": {
@@ -14416,8 +14416,8 @@
       "title": "Research & Knowledge Intelligence: ricursiveAI/Ripple-65B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-research-knowledge-intelligence-ricursiveai-ri.md",
       "repository": "ricursiveAI/Ripple-65B-Preview",
-      "content_hash": "c94a90d72707faf580e390f41efcac7068758ce86bb99531f9323f2b1674b2d5",
-      "created_at": "2026-12-17T00:28:20.311Z"
+      "content_hash": "9edc1c9bdfa19e3207a78717555a102aa856b40c90593e76d7914d46329dfed7",
+      "created_at": "2026-12-22T22:44:02.719Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -14494,8 +14494,8 @@
       "title": "Research & Knowledge Intelligence: hf-ricursiveai-ripple-65b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-learnings-research-knowledge-intelligence-hf-r.md",
       "repository": "hf-ricursiveai-ripple-65b-preview-learnings",
-      "content_hash": "cd5a4c9a2305bb54f560264df8113783b3e9005dcf0b9d7023b7a260a0758df5",
-      "created_at": "2026-12-17T00:28:39.219Z"
+      "content_hash": "6169f47e3b3f174a2f945b5258625c26471695c12292cf2ac27205782691b3a6",
+      "created_at": "2026-12-22T22:44:24.169Z"
     },
     "DOM-H-E98BDD0E": {
       "record_id": "DOM-H-E98BDD0E",
@@ -18669,8 +18669,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "dd6822f8a75adbe22d871aa701c2fdfe1d41b4b163c11c1da258dbba98c0abd0",
-      "created_at": "2026-12-21T15:19:59.840Z"
+      "content_hash": "1dcd7306c335c904d1ad597d1e29bdfe146982ff7b4ba93f2d49ea1008617a10",
+      "created_at": "2026-12-22T22:44:17.683Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -18771,8 +18771,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "8d64c3d9a985a1c2d2869e79097300a71459a190750ed116bed97b343687c956",
-      "created_at": "2026-12-21T15:20:05.546Z"
+      "content_hash": "ef313a7a4b0685a4eed43611653d17997bb14fda769dd7a85fec514e435fbd00",
+      "created_at": "2026-12-22T22:44:26.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -41836,8 +41836,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "a94136a972d95c202ee271563df2bbc9818c9ba3eaee548347b9f4a334c2baab",
-      "created_at": "2026-12-21T04:45:23.774Z"
+      "content_hash": "a99dc82b3b339e0d58b05fc371ce53c704e3c942def1b3ba2cdec0b583d64d73",
+      "created_at": "2026-12-22T22:44:06.512Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41845,8 +41845,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "99025362c3d778389dc537d4edf9a5e1eb6bfdf1f863cb4d597827c24d1c7fda",
-      "created_at": "2026-12-21T04:45:33.512Z"
+      "content_hash": "9ab5197fca066a498cf45287fb5bd11899c12dd8fb847d85d90f7af1770a107e",
+      "created_at": "2026-12-22T22:44:22.744Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",

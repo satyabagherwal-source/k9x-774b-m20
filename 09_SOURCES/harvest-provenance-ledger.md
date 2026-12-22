@@ -21157,3 +21157,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-22T22:28:06.020Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `b6bc1c31` | Multi-dimensional audit evidence | 2026-12-22T22:28:09.433Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `f026da0c` | Multi-dimensional audit evidence | 2026-12-22T22:28:21.849Z |
+| `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-22T22:44:02.209Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `833af3eb` | Multi-dimensional audit evidence | 2026-12-22T22:44:05.269Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `da2067a3` | Multi-dimensional audit evidence | 2026-12-22T22:44:16.649Z |

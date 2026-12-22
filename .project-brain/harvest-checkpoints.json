@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-22T22:28:21.863Z",
+  "last_updated": "2026-12-22T22:44:16.663Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "88a1127d0683f0509c93c4fb5f8022a19a612bca890c94be2d180d2b6a187a54",
-      "verified_at": "2026-12-21T15:19:58.845Z",
+      "content_hash": "21520803d567847a3adaa1de92e44de31d2ed20f802f521f2142125f8d6434c6",
+      "verified_at": "2026-12-22T22:44:16.662Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:19:58.845Z"
+      "last_updated": "2026-12-22T22:44:16.662Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -17991,14 +17991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "content_hash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
-      "verified_at": "2026-12-17T00:28:19.885Z",
+      "content_hash": "57be5f638fedbe5d4cf415fd877cf5a8ccdb9e737c342fc4fa40927dea3b33c9",
+      "verified_at": "2026-12-22T22:44:02.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:28:19.885Z"
+      "last_updated": "2026-12-22T22:44:02.222Z"
     },
     "apache/pinot": {
       "repository": "apache/pinot",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "b1fb6624a5e4bd7fc4b8064d471acc093729a83d8fc53a5f9a741cfa292a9f0c",
-      "verified_at": "2026-12-21T04:45:23.029Z",
+      "content_hash": "98b61ac22d2e34630459d8f6ce0cbc1e517a993164a899ebc1c0a3eece75042c",
+      "verified_at": "2026-12-22T22:44:05.283Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T04:45:23.029Z"
+      "last_updated": "2026-12-22T22:44:05.283Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
