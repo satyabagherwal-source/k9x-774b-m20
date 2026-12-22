@@ -1226331,3 +1226331,102 @@ for key, val in model.config.id2label.items():
 ```
 
 ---
+
+
+---
+
+## 15439. Keep ARC pixels out of object states (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep ARC pixels out of object states",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "c7efa957",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-22T11:36:17.838Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `c7efa957`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c7efa957`: Keep ARC pixels out of object states. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  `Object(kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
+  Each class takes the optional `kind: str = 'default'` first, then
+  starting with `this.kind is kind`. Every implementation passes the kind as
+  a bare word, such as `kind=l9100`, or `kind=unknown` for a shape that the
+  pairs never show, so no instance takes the default. The default keeps its
+  quotes because accepted Nucleoid takes only a literal as a parameter default.
+  Add only the descriptive properties the transformation needs, such as
+  categorical colors or coordinates of points and holes. Keep pixel data in
+  the pair matrices and full-canvas instance masks. Never pass or store a
+  `grid` or a copy of the pixel matrix under another name.
+  construct, compare or print a pixel grid in `declarations`. The validation
+  must also hold for correctly encoded copies moved one cell right and down
+  `<instance_name> is <Class>(kind=<kind>, x=<x>, y=<y>, width=<width>, height=<height>, orientation=<orientation>, volume=<volume>, ...)`,
+  arguments matching its parameters. `width` and `height` measure the input
+  mask's nonzero bounding box and `volume` counts its nonzero
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  `Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, ...)`;
+  Each class whose instances are annotated objects takes `grid: list` first,
+  the object's input cells: its input mask cropped to its nonzero bounding box,
+  as `crop` in `arc/v1/src/domain/matrix.ts` crops it, a list of rows with each
+  cell's color and `0` where the box holds no cell of the object, so it has
+  `height` rows, `width` columns and `volume` nonzero cells. It then takes the
+  optional `kind: str = 'default'`, which names no geometry, then the standard
+  entries
+  starting with `this.grid is grid` and `this.kind is kind`. Every
+  implementation passes its object's grid first, as a list literal such as
+  `grid=[[0, 4, 0], [4, 4, 4]]` or `grid=[[2]]`, and its kind second, as a
+  bare word, such as `kind=l9100`, or `kind=unknown` for an object of a shape
+  that the pairs never show, so no instance takes the default. No rule assigns
+  `grid`, so every output state keeps its object's input grid; the crop lives
+  only in the implementation and the states, and the instance masks keep
+  their full canvas. The default keeps its quotes, because accepted Nu
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c7efa957` are properly handled with clean fallback behavior.

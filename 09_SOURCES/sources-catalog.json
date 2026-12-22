@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "97968e7a",
+    "sourceVersion": "c7efa957",
     "license": "Apache-2.0",
-    "contentHash": "fbd4fc04f5d4119f6fb75728ef33fce5336ba120827278cd2e70ce9e906ac005",
-    "lastHarvestedAt": "2026-12-22T08:22:08.429Z",
+    "contentHash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
+    "lastHarvestedAt": "2026-12-22T11:36:18.707Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "6777df99a940660f249ff3e9efa5bbe87a5d75896583998b5854ed7c04f0b01e",
-    "lastHarvestedAt": "2026-12-16T16:08:31.948Z",
+    "contentHash": "5414ce3eecc2ab117f6d875d2d87a9e9923011438612c67a7d882d962dd0daad",
+    "lastHarvestedAt": "2026-12-22T11:36:00.641Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

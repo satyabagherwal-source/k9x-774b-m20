@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22T11:17:26.018Z",
+  "last_updated": "2026-12-22T11:36:26.735Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179354,6 +179354,35 @@
       "source_repo": "lioensky-vcptoolbox",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-532DF0-empirical-invariant-guard-in-agentassist.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-OSHZ",
+      "directive_title": "Keep ARC pixels out of object states",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OSHZ-keep-arc-pixels-out-of-object-states.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-22",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-AD5C05",
+      "directive_title": "Keep ARC pixels out of object states",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD5C05-keep-arc-pixels-out-of-object-states.md",
+      "staged_date": "2026-12-22"
+    },
+    {
+      "id": "CD-REV-B806B3",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B806B3-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-22"
     }
   ]

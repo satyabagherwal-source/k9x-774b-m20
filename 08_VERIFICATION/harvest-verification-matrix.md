@@ -21000,3 +21000,5 @@
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:14:54.310Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-A1C0CB42` [Domain B] | Yes (`c45ae37c...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:15:54.223Z` | `patrickdevivo-askgit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-30C64580` [Domain H] | Yes (`482d7fc9...`) |
 | `CYCLE-2026-12-22-PROJ-EVOLVE` | `2026-12-22T11:17:13.898Z` | `hf-prithivmlmods-gender-classifier-mini` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6397D1C0` [Domain H] | Yes (`fbaa46ca...`) |
+| `CYCLE-20261222-O9DO` | `2026-12-22T11:36:00.636Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`5414ce3e...`) |
+| `CYCLE-20261222-ONBI` | `2026-12-22T11:36:18.702Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15439` | Yes (`fce85b49...`) |

@@ -21033,3 +21033,5 @@ Every entry in this ledger must capture:
 | `learn-dom-b-a1c0cb42` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-22T11:14:54.310Z |
 | `learn-dom-h-30c64580` | `project://patrickdevivo-askgit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md` | 2026-12-22T11:15:54.223Z |
 | `learn-dom-h-6397d1c0` | `project://hf-prithivmlmods-gender-classifier-mini` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | 2026-12-22T11:17:13.898Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-22T11:36:00.641Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7efa957` | Multi-dimensional audit evidence | 2026-12-22T11:36:18.707Z |

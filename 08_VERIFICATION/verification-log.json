@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-9KXM",
-    "timestamp": "2026-12-19T21:21:26.842Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-OZJA",
-    "timestamp": "2026-12-19T21:33:25.606Z",
-    "repository": "jialinyyzz/humanizer",
-    "learningId": "learn-huggingface-jialinyyzz-humanizer",
-    "contentHash": "0d64512960c546dcef09c71321a24d536390102b4d24e848c413ece165014c20",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-P6EB",
     "timestamp": "2026-12-19T21:33:34.499Z",
     "repository": "kubeshark/kubeshark",
@@ -7492,6 +7462,36 @@
     "contentHash": "1efc6a6eeca8f78097098c3f6e3a547091cf9b3733ef2f65f831535e276cc739",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-O9DO",
+    "timestamp": "2026-12-22T11:36:00.636Z",
+    "repository": "openbmb/MiniCPM-OCR-1.0",
+    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
+    "contentHash": "5414ce3eecc2ab117f6d875d2d87a9e9923011438612c67a7d882d962dd0daad",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261222-ONBI",
+    "timestamp": "2026-12-22T11:36:18.702Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "fce85b4999889b340b2ad40de8977e9d2f456225ada512a45d682bc2ca7898fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
