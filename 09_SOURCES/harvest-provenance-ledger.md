@@ -21223,3 +21223,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-23T03:10:50.134Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `4e78c0ab` | Multi-dimensional audit evidence | 2026-12-23T03:10:52.837Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `86a5f473` | Multi-dimensional audit evidence | 2026-12-23T03:11:02.342Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-23T03:23:47.038Z |
+| `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `dbf1b4f4` | Multi-dimensional audit evidence | 2026-12-23T03:23:56.039Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `4522ec39` | Multi-dimensional audit evidence | 2026-12-23T03:24:02.402Z |

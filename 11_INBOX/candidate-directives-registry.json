@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T03:11:11.130Z",
+  "last_updated": "2026-12-23T03:24:09.834Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181753,6 +181753,46 @@
       "source_repo": "pulumi-pulumi",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CC5589-race-in-replace-with-tests.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-JK0V",
+      "directive_title": "docs(site): add 1.11.1 changelog entries for long-meeting notes and speaker fixe",
+      "source_repo": "wquguru-cicada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JK0V-docs-site-add-1-11-1-changelog-entries-for-long-meeting-notes-and-speaker-fixe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-JLD5",
+      "directive_title": "build(deps): bump the js-dependencies group in /js with 24 updates",
+      "source_repo": "genkit-ai-genkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JLD5-build-deps-bump-the-js-dependencies-group-in-js-with-24-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C383CC",
+      "directive_title": "docs(site): add 1.11.1 changelog entries for long-meeting notes and speaker fixe",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "wquguru-cicada",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C383CC-docs-site-add-1-11-1-changelog-entries-f.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-D6CFAC",
+      "directive_title": "build(deps): bump the js-dependencies group in /js with 24 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "genkit-ai-genkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D6CFAC-build-deps-bump-the-js-dependencies-grou.md",
       "staged_date": "2026-12-23"
     }
   ]

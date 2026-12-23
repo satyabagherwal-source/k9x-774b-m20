@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "33e7c672",
+    "sourceVersion": "4522ec39",
     "license": "Apache-2.0",
-    "contentHash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
-    "lastHarvestedAt": "2026-12-21T19:58:10.857Z",
+    "contentHash": "16ed2ba0568787db307805e777f339e73b38753c48fea3f8561f1bc05ca43b1f",
+    "lastHarvestedAt": "2026-12-23T03:24:02.402Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -12223,10 +12223,10 @@
     "repository": "wquguru/cicada",
     "platform": "github",
     "sourceUrl": "https://github.com/wquguru/cicada",
-    "sourceVersion": "31c64423",
+    "sourceVersion": "dbf1b4f4",
     "license": "Apache-2.0",
-    "contentHash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
-    "lastHarvestedAt": "2026-12-16T04:42:09.153Z",
+    "contentHash": "3356cef2a77c13248e6758aaafef7d428bd49157c0bfa1f4933b4177241055a7",
+    "lastHarvestedAt": "2026-12-23T03:23:56.039Z",
     "learningId": "learn-github-wquguru-cicada"
   },
   "heymrun-heym": {
@@ -12345,8 +12345,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
     "sourceVersion": "hf-conwayresearch-underdog-woof",
     "license": "Open-Source",
-    "contentHash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
-    "lastHarvestedAt": "2026-12-17T04:45:18.104Z",
+    "contentHash": "2dc4d8b04e56b9679f8f838142723392ddbeca68412d92ddef1f7c17af368bae",
+    "lastHarvestedAt": "2026-12-23T03:23:47.038Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-woof"
   },
   "caviraoss-longmemory": {

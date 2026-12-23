@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T03:11:11.776Z",
+  "last_updated": "2026-12-23T03:24:10.530Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39925,
+  "total_items": 39929,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -252786,8 +252786,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "33e7c672",
-      "content_hash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
+      "source_version": "4522ec39",
+      "content_hash": "16ed2ba0568787db307805e777f339e73b38753c48fea3f8561f1bc05ca43b1f",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -252915,6 +252915,11 @@
           "number": 14898,
           "title": "genkit-tools/cli): default non-start commands to warn log level",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15552,
+          "title": "build(deps): bump the js-dependencies group in /js with 24 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252922,7 +252927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T19:58:10.387Z",
+      "verified_at": "2026-12-23T03:24:01.928Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252964,10 +252969,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "9fd7952e",
-      "content_hash": "2e29c12ac8812933d614bccdd81b51c6fe8bf8355738a7429db2200ab4be2406",
+      "source_version": "4522ec39",
+      "content_hash": "a77057ccb03546ed3f3645144bd8a98f896fd73c2a780ce99c6f8088590a88f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T12:03:20.262Z"
+      "persisted_at": "2026-12-23T03:24:03.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -252976,10 +252981,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "9fd7952e",
-      "content_hash": "9acb0fa93c331b3ec2a2ec4a261b0c7b74b2ec1d873396c2046a9000e9c07223",
+      "source_version": "4522ec39",
+      "content_hash": "24b03f38dac24133b2f6231b8090cfc047c2e577652ae42554b3b0825462fd55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:03:20.560Z"
+      "persisted_at": "2026-12-23T03:24:03.491Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -270044,7 +270049,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConwayResearch/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
+      "content_hash": "2dc4d8b04e56b9679f8f838142723392ddbeca68412d92ddef1f7c17af368bae",
       "dossier_path": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "promoted_rules": [],
@@ -270053,7 +270058,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:45:17.750Z",
+      "verified_at": "2026-12-23T03:23:46.606Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270215,9 +270220,9 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
       "source_version": "HEAD",
-      "content_hash": "796e9feb0c43d8b54f2a2f35b82138b6fbfced4a5ff4a9181471ed2a477f39f3",
+      "content_hash": "7e39a828a7d97380359657fc67af5e4eedf47ce8068096e4449ba48f7380599b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:45:36.968Z"
+      "persisted_at": "2026-12-23T03:24:07.004Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -282055,8 +282060,8 @@
       "slug": "wquguru-cicada",
       "platform": "github",
       "source_url": "https://github.com/wquguru/cicada",
-      "source_version": "31c64423",
-      "content_hash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
+      "source_version": "dbf1b4f4",
+      "content_hash": "3356cef2a77c13248e6758aaafef7d428bd49157c0bfa1f4933b4177241055a7",
       "dossier_path": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "promoted_rules": [
@@ -282094,6 +282099,11 @@
           "number": 14312,
           "title": "update AGENTS.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15551,
+          "title": "docs(site): add 1.11.1 changelog entries for long-meeting notes and speaker fixe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282101,7 +282111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:42:08.708Z",
+      "verified_at": "2026-12-23T03:23:55.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282143,10 +282153,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "repository": "wquguru/cicada",
-      "source_version": "31c64423",
-      "content_hash": "d98fe22682fb56b0f0dc361a6e401888d482c22180e47a68bdc4cfc5282f3557",
+      "source_version": "dbf1b4f4",
+      "content_hash": "f46ea5956ba089720f49d50e6a529bf15d3dcf24f60e6c11f17fbc00af99f680",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:42:10.039Z"
+      "persisted_at": "2026-12-23T03:23:56.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada",
@@ -282155,10 +282165,10 @@
       "relative_path": "08_VERIFICATION/wquguru-cicada-verification-protocol-empirical-defect-shield-for-wquguru-cicada.md",
       "title": "Verification Protocol: Empirical Defect Shield for wquguru/cicada",
       "repository": "wquguru/cicada",
-      "source_version": "31c64423",
-      "content_hash": "b5a8817cd84a8a18954616fd042c6d0f41861ae7b5d5c05fda12a872aff3fed2",
+      "source_version": "dbf1b4f4",
+      "content_hash": "4f23bed6704e56a4980f8ddf626ec52f3c40c9d6fc7bf70d1090d841c5394f8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:42:10.500Z"
+      "persisted_at": "2026-12-23T03:23:57.179Z"
     },
     "rule-8781": {
       "learning_id": "rule-8781",
@@ -282306,9 +282316,9 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc7cf619f1e1c161c558aaadbf6d7e52bd1bfdb8e314bbdf9d05b2be5980ae07",
+      "content_hash": "9c1b0d00157a25bbe09899cc9247391b388b94fdd4835367d8fea962145255fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:42:15.351Z"
+      "persisted_at": "2026-12-23T03:24:08.467Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings",
@@ -282318,9 +282328,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wquguru-cicada-learnings",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "633b2f93572de54ee68d92985d5549c697ca252dc0e2cc06ed417971f9058be7",
+      "content_hash": "e30bf42c6b7ae193d9e12c8d31ee074b9083776c9d12fab36a7332c46ac361ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:42:15.722Z"
+      "persisted_at": "2026-12-23T03:24:08.795Z"
     },
     "learn-github-fb55-css-select": {
       "learning_id": "learn-github-fb55-css-select",
@@ -319466,9 +319476,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "30191b51150f40a96c980749455aa7ed68827e872bc9972a947416a285451356",
+      "content_hash": "fb74d84bdc33ffc77b7bfa7806ec423e9ca50855214b6d00f90584b13f761706",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T12:03:26.199Z"
+      "persisted_at": "2026-12-23T03:24:10.207Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -319478,9 +319488,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "331769ec1f717494b7b173731eb7cd399e7a843aeef8c004a8aa40ca009f6e60",
+      "content_hash": "220f499a9d00a8ac28d8fff15d12ab9fa0dc46419b6e832f3918bae4858454d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:03:26.450Z"
+      "persisted_at": "2026-12-23T03:24:10.530Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -398902,9 +398912,9 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "repository": "LoyalAI/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "6155bb9951300f99653ec10e4fd0f5f7caab45c6e58c6cfc66e572655356ef2a",
+      "content_hash": "064ce4a39cb672f18a97d1e89f61e1b126d358b01715a818d084443cfc9dc3e8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:45:18.453Z"
+      "persisted_at": "2026-12-23T03:23:47.428Z"
     },
     "rule-11240": {
       "learning_id": "rule-11240",
@@ -561452,6 +561462,58 @@
       "content_hash": "087c3244bb0f78dc2a534a78279ba34ef7817e3fbfcaf639efa391e57cf2ba28",
       "domain_letter": "F",
       "persisted_at": "2026-12-23T03:11:07.303Z"
+    },
+    "rule-15551": {
+      "learning_id": "rule-15551",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15551,
+      "title": "docs(site): add 1.11.1 changelog entries for long-meeting notes and speaker fixe",
+      "source_url": "https://github.com/wquguru/cicada",
+      "source_version": "dbf1b4f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:23:55.619Z"
+    },
+    "candidate_directive-docs-site-add-1-11-1-changelog-entries-for-long-meeting-notes-and-speaker-fixe": {
+      "item_id": "candidate_directive-docs-site-add-1-11-1-changelog-entries-for-long-meeting-notes-and-speaker-fixe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JK0V-docs-site-add-1-11-1-changelog-entries-for-long-meeting-notes-and-speaker-fixe.md",
+      "title": "docs(site): add 1.11.1 changelog entries for long-meeting notes and speaker fixe",
+      "repository": "wquguru-cicada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a9028899a8c95306bbd40d7716434ff48a7082600a70c54c3fad61b6ec3d1e8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T03:24:08.096Z"
+    },
+    "rule-15552": {
+      "learning_id": "rule-15552",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15552,
+      "title": "build(deps): bump the js-dependencies group in /js with 24 updates",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "4522ec39",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T03:24:01.928Z"
+    },
+    "candidate_directive-build-deps-bump-the-js-dependencies-group-in-js-with-24-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-js-dependencies-group-in-js-with-24-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JLD5-build-deps-bump-the-js-dependencies-group-in-js-with-24-updates.md",
+      "title": "build(deps): bump the js-dependencies group in /js with 24 updates",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42994f50570d8f65fc66b8a74a5e5b912b9a1d461f097d65335ec944b312c8fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T03:24:09.834Z"
     }
   },
   "ai-builder-brain": {

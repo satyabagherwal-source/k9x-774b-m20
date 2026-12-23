@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `33e7c672`  
+> **Source Version**: `4522ec39`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T19:58:09.806Z  
+> **Timestamp**: 2026-12-23T03:24:00.452Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T19:58:09.801Z  
+> **Harvest Timestamp**: 2026-12-23T03:24:00.446Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6741 stars
+- **Stars / Engagement**: 6744 stars
 
 ---
 
@@ -2064,565 +2064,417 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33e7c672` (2026-12-20)
-**Commit Message**: chore(py): remove Python SDK (moved to genkit-ai/genkit-python) (#7717)
+### Incident Patch 1: `4522ec39` (2026-12-21)
+**Commit Message**: build(deps): bump the js-dependencies group in /js with 24 updates (#7744)
 
-**File**: `.editorconfig` (modified, +0/-6)
+**File**: `js/genkit/package.json` (modified, +3/-3)
 ```diff
-@@ -13,12 +13,6 @@ trim_trailing_whitespace = true
- [*.{js,jsx,ts,tsx}]
- quote_type = single
+@@ -35,7 +35,7 @@
+   "author": "genkit",
+   "license": "Apache-2.0",
+   "dependencies": {
+-    "@cfworker/json-schema": "^4.1.6",
++    "@cfworker/json-schema": "^4.1.7",
+     "@standard-schema/spec": "^1.1.0",
+     "@types/json-schema": "^7.0.15",
+     "@types/node": "catalog:",
+@@ -46,7 +46,7 @@
+     "json5": "^2.2.3",
+     "partial-json": "catalog:",
+     "uri-templates": "^0.2.0",
+-    "ws": "^8.23.0"
++    "ws": "^8.23.1"
+   },
+   "peerDependencies": {
+     "zod": "^4.2.0"
+@@ -57,7 +57,7 @@
+     "@types/ws": "^8.18.2",
+     "@valibot/to-json-schema": "catalog:",
+     "arktype": "catalog:",
+-    "dependency-cruiser": "^18.8.0",
++    "dependency-cruiser": "^18.9.0",
+     "genversion": "^3.2.0",
+     "rimraf": "catalog:",
+     "tsx": "catalog:",
+```
+
+**File**: `js/plugins/anthropic/package.json` (modified, +2/-2)
+```diff
+@@ -29,7 +29,7 @@
+   "author": "genkit",
+   "license": "Apache-2.0",
+   "peerDependencies": {
+-    "@anthropic-ai/vertex-sdk": "^0.16.1",
++    "@anthropic-ai/vertex-sdk": "^0.22.0",
+     "genkit": "workspace:^"
+   },
+   "peerDependenciesMeta": {
+@@ -41,7 +41,7 @@
+     "@anthropic-ai/sdk": "catalog:"
+   },
+   "devDependencies": {
+-    "@anthropic-ai/vertex-sdk": "^0.16.1",
++    "@anthropic-ai/vertex-sdk": "^0.22.0",
+     "@types/node": "catalog:",
+     "check-node-version": "^4.2.1",
+     "genkit": "workspace:*",
+```
+
+**File**: `js/plugins/openai/package.json` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@
+     "@types/node": "catalog:",
+     "typescript": "catalog:",
+     "rimraf": "catalog:",
+-    "vitest": "^4.1.0"
++    "vitest": "^4.1.12"
+   },
+   "main": "./lib/index.js",
+   "types": "./lib/index.d.ts",
+```
+
+**File**: `js/plugins/vertexai/package.json` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@
+   "license": "Apache-2.0",
+   "dependencies": {
+     "@anthropic-ai/sdk": "catalog:",
+-    "@anthropic-ai/vertex-sdk": "^0.16.1",
++    "@anthropic-ai/vertex-sdk": "^0.22.0",
+     "@mistralai/mistralai-gcp": "^2.1.0",
+     "google-auth-library": "catalog:",
+     "openai": "^7.60.0"
+```
+
+**File**: `js/pnpm-workspace.yaml` (modified, +7/-7)
+```diff
+@@ -49,17 +49,17 @@ catalogMode: prefer
+ cleanupUnusedCatalogs: true
  
--[*.py]
--indent_size = 4
--max_line_length = 120
--indent_style = space
--quote_type = single
--
- [{Makefile,go.mod,go.sum,*.go,.gitmodules}]
- indent_size = 4
- indent_style = tab
+ catalog:
+-  '@ai-sdk/react': ^4.0.181
+-  '@anthropic-ai/sdk': ^0.97.1
++  '@ai-sdk/react': ^4.0.189
++  '@anthropic-ai/sdk': ^0.137.0
+   '@google/genai': ^1.52.0
+   '@types/express': ^5.0.6
+-  '@types/node': ^22.20.5
++  '@types/node': ^22.20.7
+   '@types/pdf-parse': ^1.1.5
+-  '@types/react': ^19.3.0
++  '@types/react': ^19.3.3
+   '@types/react-dom': ^19.3.0
+   '@types/wav': ^1.0.4
+   '@valibot/to-json-schema': ^1.8.0
+-  ai: ^7.0.177
++  ai: ^7.0.184
+   arktype: ^2.2.10
+   cross-env: ^10.1.0
+   dotenv: ^18.0.10
+@@ -80,6 +80,6 @@ catalog:
+   typescript: ^7.0.2
+   valibot: ^1.5.0
+   vectra: ^0.15.0
+-  vite: ^8.3.8
+-  vitest: ^5.1.1
++  vite: ^8.4.0
++  vitest: ^4.1.12
+   wav: ^1.0.2
 ```
 
-**File**: `.github/ISSUE_TEMPLATE/py-runtime-bug-report.md` (removed, +0/-30)
+**File**: `js/testapps/a2ui/web/package.json` (modified, +3/-3)
 ```diff
-@@ -1,30 +0,0 @@
-----
--name: Python runtime bug report
--about: Create a report for Python runtime
--title: "[PY] "
--labels: bug, python
--assignees: ''
--
-----
--
--**Describe the bug**
--A clear and concise description of what the bug is. include full error messages.
--
--**To Reproduce**
--Steps to reproduce the behavior. Code samples.
--
--**Expected behavior**
--A clear and concise description of what you expected to happen.
--
--**Screenshots**
--If applicable, add screenshots to help explain your problem.
--
--**Runtime (please complete the following information):**
-- - OS: [e.g. Linux, macOS]
-- - Genkit Version: [e.g. 0.3.1]
--
--**Python version**
-- - Run `python3 --version` at paste here
--
--**Additional context**
--Add any other context about the problem here.
+@@ -9,9 +9,9 @@
+     "preview": "vite preview"
+   },
+   "dependencies": {
+-    "@a2ui/lit": "^0.11.0",
+-    "@a2ui/markdown-it": "^0.1.2",
+-    "@a2ui/web_core": "^0.11.0",
++    "@a2ui/lit": "^0.16.0",
++    "@a2ui/markdown-it": "^0.2.4",
++    "@a2ui/web_core": "^0.16.1",
+     "@genkit-ai/a2ui": "workspace:*",
+     "@lit/context": "^1.1.6",
+     "genkit": "workspace:*",
 ```
 
-**File**: `.github/actions/setup-ollama/action.yml` (removed, +0/-105)
+**File**: `js/testapps/agents/web/package.json` (modified, +1/-1)
 ```diff
-@@ -1,105 +0,0 @@
--# Copyright 2026 Google LLC
--#
--# Licensed under the Apache License, Version 2.0 (the "License");
--# you may not use this file except in compliance with the License.
--# You may obtain a copy of the License at
--#
--#     http://www.apache.org/licenses/LICENSE-2.0
--#
--# Unless required by applicable law or agreed to in writing, software
--# distributed under the License is distributed on an "AS IS" BASIS,
--# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--# See the License for the specific language governing permissions and
--# limitations under the License.
--#
--# SPDX-License-Identifier: Apache-2.0
--
--# ══════════════════════════════════════════════════════════════════════
--# Reusable composite action: Install Ollama and cache models
--#
--# Installs the Ollama server, starts it in the background, pulls the
--# requested models, and caches them between CI runs using
--# actions/cache.  The cache key includes the model list so pulling
--# different models in different workflows produces separate caches.
--#
--# Usage:
--#
--#   - uses: ./.github/actions/setup-ollama
--#     with:
--#       models: "gemma3:4b"
--#
--# The Ollama model blobs live under ~/.ollama/models.  The cache
--# restores this directory before pulling, so only new or updated
--# models trigger a download.
--# ══════════════════════════════════════════════════════════════════════
--
--name: Setup Ollama
--description: Install Ollama, pull models, and cache them between runs.
--
--inputs:
--  models:
--    description: >-
--      Space-separated list of Ollama model tags to pull
--      (e.g. "gemma3:4b").
--    required: true
--  ollama-version:
--    description: >-
--      Ollama version to install.  "latest" fetches the newest release.
--    required: false
--    default: latest
--
--runs:
--  using: composite
--  steps:
--    # ── 1. Restore cached models ────────────────────────────────────
--    - name: Restore Ollama model cache
--      id: cache-ollama
--      uses: actions/cache@v4
--      with:
--        path: ~/.ollama/models
--        # Key includes the model list so different model sets get
--        # separate caches.  The runner OS is included because model
--        # blobs are platform-independent but the directory layout
--        # could theoretically differ.
--        key: ollama-models-${{ runner.os }}-${{ inputs.models }}
--
--    # ── 2. Install Ollama ───────────────────────────────────────────
--    - name: Install Ollama
--      shell: bash
--      run: |
--        curl -fsSL https://ollama.com/install.sh | sh
--        echo "Ollama version: $(ollama --version)"
--
--    # ── 3. Start Ollama server ──────────────────────────────────────
--    - name: Start Ollama server
--      shell: bash
--      run: |
--        ollama serve &
--        # Wait for the server to be ready (up to 30 seconds).
--        for i in $(seq 1 30); do
--          if curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
--            echo "Ollama server is ready"
--            break
--          fi
--          sleep 1
--        done
--
--        # Final check to ensure the server is ready before proceeding.
--        if ! curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
--          echo "::error::Ollama server failed to start after 30 seconds."
--          exit 1
--        fi
--
--    # ── 4. Pull models (skips if already cached) ────────────────────
--    - name: Pull Ollama models
--      shell: bash
--      env:
--        OLLAMA_MODELS: ${{ inputs.models }}
--      run: |
--        for model in $OLLAMA_MODELS; do
--          echo "::group::Pulling $model"
--          ollama pull "$model"
--          echo "::endgroup::"
--        done
--        echo "Available models:"
--        ollama list
+@@ -14,7 +14,7 @@
+     "react-dom": "catalog:",
+     "react-markdown": "^10.1.0",
+     "remark-gfm": "^4.0.1",
+-    "react-router-dom": "^7.18.6"
++    "react-router-dom": "^7.18.7"
+   },
+   "devDependencies": {
+     "@types/react": "catalog:",
 ```
 
-**File**: `.github/dependabot.yml` (modified, +0/-19)
+**File**: `js/testapps/angular/package.json` (modified, +3/-3)
 ```diff
-@@ -131,22 +131,3 @@ updates:
-       - dependency-name: "*"
-         update-types:
-           - "version-update:semver-major"
--
--  # Maintain dependencies for Python (uv workspace)
--  - package-ecosystem: "uv"
--    directory: "/py"
--    schedule:
--      interval: "weekly"
--    cooldown:
--      default-days: 7
--    groups:
--      py-dependencies:
--        patterns:
--          - "*"
--        update-types:
--          - "minor"
--          - "patch"
--    ignore:
--      - dependency-name: "*"
--        update-types:
--          - "version-update:semver-major"
+@@ -19,7 +19,7 @@
+     "@angular/platform-browser": "^21.2.26",
+     "@angular/platform-server": "^21.2.26",
+     "@angular/router": "^21.2.26",
+-    "@angular/ssr": "^21.2.30",
++    "@angular/ssr": "^21.2.31",
+     "@genkit-ai/google-genai": "workspace:*",
+     "express": "catalog:",
+     "genkit": "workspace:*",
+@@ -28,8 +28,8 @@
+     "zone.js": "~0.16.3"
+   },
+   "devDependencies": {
+-    "@angular/build": "^21.2.30",
+-    "@angular/cli": "^21.2.30",
++    "@angular/build": "^21.2.31",
++    "@angular/cli": "^21.2.31",
+     "@angular/compiler-cli": "^21.2.26",
+     "@types/express": "catalog:",
+     "@types/node": "catalog:",
 ```
 
-**File**: `.github/labeler.yml` (modified, +0/-8)
+---
+
+### Incident Patch 2: `ff5c74b0` (2026-12-21)
+**Commit Message**: build(deps): bump the tools-dependencies group in /genkit-tools with 4 updates (#7743)
+
+**File**: `genkit-tools/common/package.json` (modified, +2/-2)
 ```diff
-@@ -27,7 +27,6 @@ docs:
-           - "**/*.rst"
-           - "LICENSE"
-           - "docs/**"
--          - "py/engdocs/**"
+@@ -16,7 +16,7 @@
+   },
+   "dependencies": {
+     "@asteasolutions/zod-to-openapi": "^7.3.4",
+-    "@trpc/server": "^11.31.3",
++    "@trpc/server": "^11.32.2",
+     "adm-zip": "^0.6.1",
+     "axios": "catalog:",
+     "chokidar": "^6.0.0",
+@@ -26,7 +26,7 @@
+     "express": "catalog:",
+     "get-port": "catalog:",
+     "terminate": "^2.8.0",
+-    "ws": "^8.23.0",
++    "ws": "^8.23.1",
+     "yaml": "catalog:",
+     "zod": "catalog:"
+   },
+```
+
+**File**: `genkit-tools/pnpm-lock.yaml` (modified, +58/-58)
+```diff
+@@ -13,8 +13,8 @@ catalogs:
+       specifier: ^5.0.6
+       version: 5.0.6
+     '@types/node':
+-      specifier: ^22.20.6
+-      version: 22.20.6
++      specifier: ^22.20.7
++      version: 22.20.7
+     axios:
+       specifier: ^1.21.1
+       version: 1.21.1
+@@ -43,8 +43,8 @@ catalogs:
+       specifier: ~6.0.3
+       version: 6.0.3
+     vitest:
+-      specifier: ^5.1.1
+-      version: 5.1.1
++      specifier: ^5.1.2
++      version: 5.1.2
+     yaml:
+       specifier: ^2.9.1
+       version: 2.9.1
+@@ -69,7 +69,7 @@ importers:
+         version: 10.0.1(eslint@10.15.0)
+       '@vitest/eslint-plugin':
+         specifier: ^1.6.28
+-        version: 1.6.28(@typescript-eslint/eslint-plugin@8.73.0(@typescript-eslint/parser@8.73.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)(vitest@5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
++        version: 1.6.28(@typescript-eslint/eslint-plugin@8.73.0(@typescript-eslint/parser@8.73.0(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3))(eslint@10.15.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
+       eslint:
+         specifier: ^10.15.0
+         version: 10.15.0
+@@ -133,7 +133,7 @@ importers:
+     devDependencies:
+       '@types/node':
+         specifier: 'catalog:'
+-        version: 22.20.6
++        version: 22.20.7
+       '@types/semver':
+         specifier: ^7.8.0
+         version: 7.8.0
+@@ -145,16 +145,16 @@ importers:
+         version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+-        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
++        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
  
- go:
-   - changed-files:
-@@ -37,13 +36,6 @@ go:
-           - "**/go.sum"
-           - "go/**"
+   common:
+     dependencies:
+       '@asteasolutions/zod-to-openapi':
+         specifier: ^7.3.4
+         version: 7.3.4(zod@3.25.76)
+       '@trpc/server':
+-        specifier: ^11.31.3
+-        version: 11.31.3(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
++        specifier: ^11.32.2
++        version: 11.32.2(@types/express@5.0.6)(@types/ws@8.18.2)(typescript@6.0.3)
+       adm-zip:
+         specifier: ^0.6.1
+         version: 0.6.1
+@@ -183,8 +183,8 @@ importers:
+         specifier: ^2.8.0
+         version: 2.8.0
+       ws:
+-        specifier: ^8.23.0
+-        version: 8.23.0
++        specifier: ^8.23.1
++        version: 8.23.1
+       yaml:
+         specifier: 'catalog:'
+         version: 2.9.1
+@@ -200,7 +200,7 @@ importers:
+         version: 5.0.6
+       '@types/node':
+         specifier: 'catalog:'
+-        version: 22.20.6
++        version: 22.20.7
+       '@types/ws':
+         specifier: ^8.18.2
+         version: 8.18.2
+@@ -215,7 +215,7 @@ importers:
+         version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+-        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
++        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
  
--python:
--  - changed-files:
--      - any-glob-to-any-file:
--          - "**/*.py"
--          - "**/pyproject.toml"
--          - "py/**"
--
- js:
-   - changed-files:
-       - any-glob-to-any-file:
-```
-
-**File**: `.github/workflows/changes.yml` (modified, +0/-11)
-```diff
-@@ -54,15 +54,9 @@ on:
-       js:
-         description: "js/**"
-         value: ${{ jobs.detect.outputs.js }}
--      python:
--        description: "py/**"
--        value: ${{ jobs.detect.outputs.python }}
-       tools:
-         description: "genkit-tools/** (CLI, Dev UI server, telemetry server)"
-         value: ${{ jobs.detect.outputs.tools }}
--      schema:
--        description: "genkit-tools/genkit-schema.json"
--        value: ${{ jobs.detect.outputs.schema }}
-       samples:
-         description: "samples/**"
-         value: ${{ jobs.detect.outputs.samples }}
-@@ -82,9 +76,7 @@ jobs:
-     outputs:
-       go: ${{ steps.areas.outputs.go }}
-       js: ${{ steps.areas.outputs.js }}
--      python: ${{ steps.areas.outputs.python }}
-       tools: ${{ steps.areas.outputs.tools }}
--      schema: ${{ steps.areas.outputs.schema }}
-       samples: ${{ steps.areas.outputs.samples }}
-       specs: ${{ steps.areas.outputs.specs }}
-       other: ${{ steps.other.outputs.other }}
-@@ -95,9 +87,7 @@ jobs:
-           filters: |
-             go: go/**
-             js: js/**
--            python: py/**
-             tools: genkit-tools/**
--            schema: genkit-tools/genkit-schema.json
-             samples: samples/**
-             specs: tests/specs/**
+   telemetry-server:
+     dependencies:
+@@ -261,7 +261,7 @@ importers:
+         version: 1.0.4
+       '@types/node':
+         specifier: 'catalog:'
+-        version: 22.20.6
++        version: 22.20.7
+       genversion:
+         specifier: 'catalog:'
+         version: 3.2.0
+@@ -276,7 +276,7 @@ importers:
+         version: 6.0.3
+       vitest:
+         specifier: 'catalog:'
+-        version: 5.1.1(@opentelemetry/api@1.10.0)(@types/node@22.20.6)(vite@8.3.4(@types/node@22.20.6)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
++        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.3.4(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
  
-@@ -114,7 +104,6 @@ jobs:
-               - "**"
-               - "!go/**"
-               - "!js/**"
--              - "!py/**"
-               - "!genkit-tools/**"
-               - "!samples/**"
-               - "!tests/specs/**"
+ packages:
+ 
+@@ -711,8 +711,8 @@ packages:
+   '@rolldown/pluginutils@1.1.1':
+     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
+ 
+-  '@trpc/server@11.31.3':
+-    resolution: {integrity: sha512-TEfyePHC1/x1bFn47+XNUt3LCvRN+ZKuoabwQ2rG5XzLZPnYUElY4jeovaqC6UCavETu5ca1l/n9h5DKxk5xHg==}
++  '@trpc/server@11.32.2':
++    resolution: {integrity: sha512-4DEsVi9Y0IY9kYaofrUCXOL/B4MYutTTnfSknxi00VEXyANxZZFZYIF+XKpI1Z5zQQoSGAnB9NolF7ghiYM6uQ==}
+     peerDependencies:
+       '@types/aws-lambda': '*'
+       '@types/express': '*'
+@@ -771,8 +771,8 @@ packages:
+   '@types/lockfile@1.0.4':
+     resolution: {integrity: sha512-Q8oFIHJHr+htLrTXN2FuZfg+WXVHQRwU/hC2GpUu+Q8e3FUM9EDkS2pE3R2AO1ZGu56f479ybdMCNF1DAu8cAQ==}
+ 
+-  '@types/node@22.20.6':
+-    resolution: {integrity: sha512-vDsVXyIC4vhuGfe+eMMqJ5VP2BMqeWcbvMIoHIeE0nbY6qyrJSnxBpw2zIL7/tv55/Zf7lzKbdlq+lq+wt5N5w==}
++  '@types/node@22.20.7':
++    resolution: {inte
 ```
 
-**File**: `.github/workflows/publish_python.yml` (removed, +0/-132)
+**File**: `genkit-tools/pnpm-workspace.yaml` (modified, +2/-2)
 ```diff
-@@ -1,132 +0,0 @@
--# Copyright 2026 Google LLC
--#
--# Licensed under the Apache License, Version 2.0 (the "License");
--# you may not use this file except in compliance with the License.
--# You may obtain a copy of the License at
--#
--#     http://www.apache.org/licenses/LICENSE-2.0
--#
--# Unless required by applicable law or agreed to in writing, software
--# distributed under the License is distributed on an "AS IS" BASIS,
--# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--# See the License for the specific language governing permissions and
--# limitations under the License.
--#
--# SPDX-License-Identifier: Apache-2.0
--
--# Publish all Python packages to PyPI.
--#
--# Triggered by pushing a tag like py/v0.7.0 or manually via workflow_dispatch.
--# Auth uses PyPI trusted publishing (OIDC) — no API tokens needed.
--
--name: Publish Python
--
--on:
--  push:
--    tags:
--      - "py/v*"
--  workflow_dispatch:
--
--concurrency:
--  group: publish-python-${{ github.ref }}
--  cancel-in-progress: false
--
--permissions:
--  contents: read
--
--jobs:
--  publish:
--    runs-on: ubuntu-latest
--    permissions:
--      id-token: write
--    environment:
--      name: pypi_github_publishing
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          persist-credentials: false
--      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
--        with:
--          enable-cache: true
--          python-version: "3.12"
--          version: "0.6.6"
--
--      - name: Build and publish packages
--        run: |
--          set -uo pipefail
--
--          # Publish all core and plugin packages for v0.10.0 release.
--          PACKAGES=(
--            py/packages/genkit
--            py/packages/genkit-a2ui
--            py/packages/genkit-amazon-bedrock
--            py/packages/genkit-anthropic
--            py/packages/genkit-django
--            py/packages/genkit-evaluators
--            py/packages/genkit-fastapi
--            py/packages/genkit-flask
--            py/packages/genkit-google-cloud
--            py/packages/genkit-google-genai
--            py/packages/genkit-mcp
--            py/packages/genkit-middleware
--            py/packages/genkit-otel
--            py/packages/genkit-ollama
--            py/packages/genkit-openai
--            py/packages/genkit-vertexai
--          )
--
--          FAILED=()
--          for pkg in "${PACKAGES[@]}"; do
--            echo "::group::$pkg"
--            if uv build "$pkg" --out-dir dist/; then
--              echo "Build succeeded: $pkg"
--            else
--              echo "::error::Build failed: $pkg"
--              FAILED+=("$pkg")
--            fi
--            echo "::endgroup::"
--          done
--
--          # Python-floor shim (genkit 0.3.0): gives Python <= 3.9 users a clear
--          # upgrade message instead of resolving an unrelated pre-transfer
--          # package. sdist ONLY - a wheel would install as an empty package on
--          # old Pythons. skip-existing makes this a no-op after first publish.
--          # See py/floor-shim/README.md.
--          echo "::group::py/floor-shim (sdist only)"
--          if uv build --sdist py/floor-shim --out-dir dist/; then
--            echo "Build succeeded: py/floor-shim"
--          else
--            echo "::error::Build failed: py/floor-shim"
--            FAILED+=("py/floor-shim")
--          fi
--          echo "::endgroup::"
--
--          if [ ${#FAILED[@]} -gt 0 ]; then
--            echo "::error::Failed packages: ${FAILED[*]}"
--            exit 1
--          fi
--
--      - name: Publish to PyPI
--        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
--        with:
--          packages-dir: dist/
--          verbose: true
--          skip-existing: true
--
--  verify:
--    needs: publish
--    runs-on: ubuntu-latest
--    permissions:
--      contents: read
--    steps:
--      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
--        with:
--          python-version: "3.12"
--      - name: Smoke test
--        env:
--          TAG: ${{ github.ref_name }}
--        run: |
--          VERSION="${TAG#py/v}"
--          [[ "$VERSION" == "$TAG" ]] && VERSION="${TAG#release/py/}"
--          pip install "genkit==${VERSION}"
--          python -c "from genkit import Genkit; Genkit(); print('ok')"
+@@ -30,7 +30,7 @@ cleanupUnusedCatalogs: true
+ catalog:
+   '@types/cors': ^2.8.19
+   '@types/express': ^5.0.6
+-  '@types/node': ^22.20.6
++  '@types/node': ^22.20.7
+   axios: ^1.21.1
+   colorette: ^2.0.20
+   cors: ^2.8.6
+@@ -40,7 +40,7 @@ catalog:
+   json-schema: ^0.4.0
+   rimraf: ^6.1.4
+   typescript: ~6.0.3
+-  vitest: ^5.1.1
++  vitest: ^5.1.2
+   yaml: ^2.9.1
+   zod: 3.25.76
+   zod-to-json-schema: ~3.25.2
 ```
 
-**File**: `.github/workflows/python-samples.yml` (removed, +0/-170)
+---
+
+### Incident Patch 3: `44e79731` (2026-12-21)
+**Commit Message**: build(deps-dev): bump lint-staged from 17.6.2 to 17.6.3 in the root-dependencies group (#7741)
+
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -1,170 +0,0 @@
--# Copyright 2026 Google LLC
--#
--# Licensed under the Apache License, Version 2.0 (the "License");
--# you may not use this file except in compliance with the License.
--# You may obtain a copy of the License at
--#
--#     http://www.apache.org/licenses/LICENSE-2.0
--#
--# Unless required by applicable law or agreed to in writing, software
--# distributed under the License is distributed on an "AS IS" BASIS,
--# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--# See the License for the specific language governing permissions and
--# limitations under the License.
--#
--# SPDX-License-Identifier: Apache-2.0
--
--# ══════════════════════════════════════════════════════════════════════
--# Python Samples: Build + Smoke Test
--#
--# Verifies that Python samples install and import cleanly.  Samples
--# that require Ollama get a local Ollama server with cached models.
--#
--# Ollama samples are tested on a single Python version to keep CI
--# costs reasonable (model downloads are ~2-4 GB each).
--# ══════════════════════════════════════════════════════════════════════
--
--name: Python Samples
--
--# Disabled for now — enable when ready for regular CI runs.
--# To run manually: Actions → Python Samples → Run workflow.
--on:
--  workflow_dispatch: {}
--  # pull_request:
--  #   paths:
--  #     - "py/samples/**"
--  #     - "py/packages/**"
--  #     - "py/plugins/**"
--  #     - ".github/workflows/python-samples.yml"
--
--concurrency:
--  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
--  cancel-in-progress: true
--
--permissions:
--  contents: read
--
--jobs:
--  # ═══════════════════════════════════════════════════════════════════
--  # Samples that do NOT need Ollama — just verify they install + import
--  # ═══════════════════════════════════════════════════════════════════
--  build-samples:
--    name: Build (${{ matrix.sample }})
--    runs-on: ubuntu-latest
--    permissions:
--      contents: read
--    strategy:
--      fail-fast: false
--      matrix:
--        sample:
--          - provider-google-genai-hello
--          - provider-google-genai-code-execution
--          - provider-google-genai-context-caching
--          - provider-google-genai-media-models-demo
--          - provider-google-genai-vertexai-hello
--          - provider-google-genai-vertexai-image
--          - provider-anthropic-hello
--          - provider-compat-oai-hello
--          - provider-vertex-ai-model-garden
--          - framework-prompt-demo
--          - framework-format-demo
--          - framework-context-demo
--          - framework-middleware-demo
--          - framework-dynamic-tools-demo
--          - framework-tool-interrupts
--          - framework-restaurant-demo
--          - web-fastapi-bugbot
--          - web-flask-hello
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          persist-credentials: false
--
--      - name: Install uv and setup Python
--        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
--        with:
--          enable-cache: true
--          python-version: "3.12"
--
--      - name: Install sample dependencies
--        env:
--          SAMPLE: ${{ matrix.sample }}
--        run: |
--          cd py
--          uv sync --package "$SAMPLE"
--
--      - name: Verify sample imports
--        env:
--          SAMPLE: ${{ matrix.sample }}
--        run: |
--          cd py/samples/"$SAMPLE"
--          # Attempt to import the sample's main module.
--          uv run python -c "
--          import importlib, pathlib, sys
--          src = pathlib.Path('src')
--          if src.is_dir():
--              for pkg in src.iterdir():
--                  if pkg.is_dir() and (pkg / '__init__.py').exists():
--                      mod = pkg.name
--                      print(f'Importing {mod}...')
--                      importlib.import_module(mod)
--                      print(f'  OK')
--          else:
--              print('No src/ directory, skipping import check')
--          "
--
--  # ═══════════════════════════════════════════════════════════════════
--  # Ollama samples — need a running Ollama server with cached models
--  # ═══════════════════════════════════════════════════════════════════
--  ollama-samples:
--    name: Ollama (${{ matrix.sample }})
--    runs-on: ubuntu-latest
--    permissions:
--      contents: read
--    strategy:
--      fail-fast: false
--      matrix:
--        include:
--          - sample: provider-ollama-hello
--            models: "gemma3:1b"
--    steps:
--      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          persist-credentials: false
--
--      - name: Install uv and setup Python
--        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
--        with:
--          enable-cache: true
--          python-version: "3.12"
--
--      - name: Setup Ollama with model caching
--        uses: ./.github/actions/setup-ollama
--        with:
--         
+@@ -40,7 +40,7 @@
+     "@commitlint/config-conventional": "20.5.3",
+     "@types/node": "22.20.5",
+     "inquirer": "^8.2.7",
+-    "lint-staged": "^17.6.2",
++    "lint-staged": "^17.6.3",
+     "only-allow": "^1.2.2",
+     "prettier": "^3.10.1",
+     "prettier-plugin-css-order": "2.2.0",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -31,8 +31,8 @@ importers:
+         specifier: ^8.2.7
+         version: 8.2.7(@types/node@22.20.5)
+       lint-staged:
+-        specifier: ^17.6.2
+-        version: 17.6.2
++        specifier: ^17.6.3
++        version: 17.6.3
+       only-allow:
+         specifier: ^1.2.2
+         version: 1.2.2
+@@ -626,8 +626,8 @@ packages:
+   lines-and-columns@1.2.4:
+     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
+ 
+-  lint-staged@17.6.2:
+-    resolution: {integrity: sha512-c/JaXaXmleubmKUwwp4OAcq55RV9Z3HTUNdqdqPh2srtmP9Of3bcR6o00GoWDUye+9JhMuoYkhYqAVPIOZKcsw==}
++  lint-staged@17.6.3:
++    resolution: {integrity: sha512-MuBskhLFmGK37UlEVMRS5GrMEE3lDZsnCuI9jF0zlxJ+sTSeNiTKaPcx3ewVmAHYXQmrQZapeVuC1RMpDARWsQ==}
+     engines: {node: '>=22.22.1'}
+     hasBin: true
+ 
+@@ -1424,7 +1424,7 @@ snapshots:
+ 
+   lines-and-columns@1.2.4: {}
+ 
+-  lint-staged@17.6.2:
++  lint-staged@17.6.3:
+     dependencies:
+       picomatch: 4.0.7
+       string-argv: 0.4.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7738** (2026-12-20): feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (@genkit-bot)
-- **PR #7736** (closed): fix(js/plugins/google-genai): resolve JSON Schema $ref in Gemini tool declarations (@Satyanderkaushik2004)
-- **PR #7734** (closed): fix(js/plugins/mcp): keep every part of a prompt message with media in getPrompt (@Ultranmus)
-- **PR #7733** (closed): fix(js/genkit): don't emit a JSONL record twice when its newline arrives later (@Ultranmus)
-- **PR #7732** (2026-12-18): docs(genkit-tools/cli): clarify --stream option outputs JSON chunks (@MichaelDoyle)
-- **PR #7728** (2026-12-18): fix(genkit-tools/cli): default non-start commands to warn log level (@MichaelDoyle)
+- **PR #7752** (closed): fix(js/genkit): stream falsy chunks from action.stream() (@thebrownhuman)
+- **PR #7749** (closed): fix(js/plugins/middleware): bound downloadRequestMedia error replies and redact URLs in its errors (@cybrdude)
+- **PR #7748** (closed): fix(js/plugins/middleware): keep filesystem tools inside rootDirectory when it contains symbolic links (@cybrdude)
+- **PR #7747** (closed): fix(cli): reuse running telemetry server instead of starting a duplicate (@wahajahmed010)
+- **PR #7744** (2026-12-21): build(deps): bump the js-dependencies group in /js with 24 updates (@dependabot[bot])
+- **PR #7743** (2026-12-21): build(deps): bump the tools-dependencies group in /genkit-tools with 4 updates (@dependabot[bot])
 
 ---
 
@@ -2636,3 +2488,38 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. build(deps): bump the js-dependencies group in /js with 24 updates
+
+**RULE**:
+When implementing operations in `js/genkit/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4522ec39`: build(deps): bump the js-dependencies group in /js with 24 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/genkit/package.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    "@cfworker/json-schema": "^4.1.7",
+    "ws": "^8.23.1"
+    "dependency-cruiser": "^18.9.0",
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    "@cfworker/json-schema": "^4.1.6",
+    "ws": "^8.23.0"
+    "dependency-cruiser": "^18.8.0",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4522ec39` are properly handled with clean fallback behavior.

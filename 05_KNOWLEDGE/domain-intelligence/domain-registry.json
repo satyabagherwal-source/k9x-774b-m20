@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T03:11:11.497Z",
+  "last_updated": "2026-12-23T03:24:10.207Z",
   "total_records": 4656,
   "domains": {
     "A": {
@@ -20526,8 +20526,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "2e29c12ac8812933d614bccdd81b51c6fe8bf8355738a7429db2200ab4be2406",
-      "created_at": "2026-12-20T12:03:20.262Z"
+      "content_hash": "a77057ccb03546ed3f3645144bd8a98f896fd73c2a780ce99c6f8088590a88f6",
+      "created_at": "2026-12-23T03:24:03.162Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -25051,8 +25051,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-learnings-research-knowledge-intelligence-hf-con.md",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
-      "content_hash": "796e9feb0c43d8b54f2a2f35b82138b6fbfced4a5ff4a9181471ed2a477f39f3",
-      "created_at": "2026-12-17T04:45:36.968Z"
+      "content_hash": "7e39a828a7d97380359657fc67af5e4eedf47ce8068096e4449ba48f7380599b",
+      "created_at": "2026-12-23T03:24:07.004Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -27067,8 +27067,8 @@
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "repository": "wquguru/cicada",
-      "content_hash": "d98fe22682fb56b0f0dc361a6e401888d482c22180e47a68bdc4cfc5282f3557",
-      "created_at": "2026-12-16T04:42:10.039Z"
+      "content_hash": "f46ea5956ba089720f49d50e6a529bf15d3dcf24f60e6c11f17fbc00af99f680",
+      "created_at": "2026-12-23T03:23:56.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants",
@@ -27085,8 +27085,8 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-learnings-architecture-intelligence-wquguru-cicada-learnings-core.md",
       "repository": "wquguru-cicada-learnings",
-      "content_hash": "cc7cf619f1e1c161c558aaadbf6d7e52bd1bfdb8e314bbdf9d05b2be5980ae07",
-      "created_at": "2026-12-16T04:42:15.351Z"
+      "content_hash": "9c1b0d00157a25bbe09899cc9247391b388b94fdd4835367d8fea962145255fc",
+      "created_at": "2026-12-23T03:24:08.467Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants",
@@ -35336,8 +35336,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "30191b51150f40a96c980749455aa7ed68827e872bc9972a947416a285451356",
-      "created_at": "2026-12-20T12:03:26.199Z"
+      "content_hash": "fb74d84bdc33ffc77b7bfa7806ec423e9ca50855214b6d00f90584b13f761706",
+      "created_at": "2026-12-23T03:24:10.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
@@ -52183,8 +52183,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
       "repository": "LoyalAI/Underdog-Woof",
-      "content_hash": "6155bb9951300f99653ec10e4fd0f5f7caab45c6e58c6cfc66e572655356ef2a",
-      "created_at": "2026-12-17T04:45:18.453Z"
+      "content_hash": "064ce4a39cb672f18a97d1e89f61e1b126d358b01715a818d084443cfc9dc3e8",
+      "created_at": "2026-12-23T03:23:47.428Z"
     },
     "DOM-D-54846C0D": {
       "record_id": "DOM-D-54846C0D",

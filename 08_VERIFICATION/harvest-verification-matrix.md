@@ -21190,3 +21190,6 @@
 | `CYCLE-20261223-2GB6` | `2026-12-23T03:10:50.130Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`b7820d7e...`) |
 | `CYCLE-20261223-2IE9` | `2026-12-23T03:10:52.833Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15549` | Yes (`820cb741...`) |
 | `CYCLE-20261223-2PQA` | `2026-12-23T03:11:02.338Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15550` | Yes (`b8a39da4...`) |
+| `CYCLE-20261223-J3RR` | `2026-12-23T03:23:47.031Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`2dc4d8b0...`) |
+| `CYCLE-20261223-JAPS` | `2026-12-23T03:23:56.032Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15551` | Yes (`3356cef2...`) |
+| `CYCLE-20261223-JFMJ` | `2026-12-23T03:24:02.395Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15552` | Yes (`16ed2ba0...`) |
