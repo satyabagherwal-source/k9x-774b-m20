@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:18:41.832Z",
+  "last_updated": "2026-12-23T18:32:05.237Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183916,6 +183916,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C4C6C7--hack-tools-build-logcheck-plugin-inside.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-Z4JN",
+      "directive_title": "bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z4JN-bump-postcss-selector-parser-from-7-1-7-to-7-2-1-in-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-Z043",
+      "directive_title": "identify a format with whitespace around it",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "f45239e0",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z043-identify-a-format-with-whitespace-around-it.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-35184B",
+      "directive_title": "bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "max-sixty-worktrunk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-35184B-bump-postcss-selector-parser-from-7-1-7-.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-Z6UT",
+      "directive_title": "checkers): identify a format with whitespace around it",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z6UT-checkers-identify-a-format-with-whitespace-around-it.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

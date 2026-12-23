@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-V9XK",
-    "timestamp": "2026-12-21T20:17:40.616Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "711b25d0ea61ae92e4650c4e62e91f891898a9ccc9afd31d705b5ead676f7acb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-BWMP",
-    "timestamp": "2026-12-21T20:30:36.529Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "b51151296a9a008672e8af85f2bf029097af733c01c3df12ed8c59119456dfd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-BZ3K",
-    "timestamp": "2026-12-21T20:30:39.728Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "280eacefe84d6c64e2f700f7ea82febe33160d13fec3262d3d6125192449758c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-SCVJ",
     "timestamp": "2026-12-21T20:43:24.079Z",
     "repository": "duckdb/duckdb",
@@ -7490,6 +7445,51 @@
     "repository": "gardener/gardener",
     "learningId": "learn-github-gardener-gardener",
     "contentHash": "c4e8c83b3d31e0ec52f7cbf2641b46d4c717a13e8af59f8991f3e3e46defabee",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-YQ12",
+    "timestamp": "2026-12-23T18:31:43.430Z",
+    "repository": "moonshotai/Kimi-K3",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3",
+    "contentHash": "b2b90788378cc6bbdcc57299bd7cf4e658101f9f0b2b9a5728c354a3fdaff86f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-YS75",
+    "timestamp": "2026-12-23T18:31:46.241Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "a2654d38e55341ea05129f7fa7dc8be00ec1a6b7a9bd46c973d8e92a3e03467f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-YZT7",
+    "timestamp": "2026-12-23T18:31:56.107Z",
+    "repository": "bee-san/Ciphey",
+    "learningId": "learn-github-bee-san-ciphey",
+    "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

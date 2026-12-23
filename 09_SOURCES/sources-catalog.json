@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "7882c3dc9a60e6ada527a36e1bce34de108fd5e42a023be02461babdc045a412",
-    "lastHarvestedAt": "2026-12-18T21:20:23.326Z",
+    "contentHash": "b2b90788378cc6bbdcc57299bd7cf4e658101f9f0b2b9a5728c354a3fdaff86f",
+    "lastHarvestedAt": "2026-12-23T18:31:43.437Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "851d6f98",
+    "sourceVersion": "9ba9c1e4",
     "license": "Apache-2.0",
-    "contentHash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
-    "lastHarvestedAt": "2026-12-23T02:32:05.947Z",
+    "contentHash": "a2654d38e55341ea05129f7fa7dc8be00ec1a6b7a9bd46c973d8e92a3e03467f",
+    "lastHarvestedAt": "2026-12-23T18:31:46.248Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -2633,10 +2633,10 @@
     "repository": "bee-san/Ciphey",
     "platform": "github",
     "sourceUrl": "https://github.com/bee-san/Ciphey",
-    "sourceVersion": "071a8075",
+    "sourceVersion": "f45239e0",
     "license": "MIT",
-    "contentHash": "66b6ff62e25d39563a1f98121c29d1ba499b306b7800d8b674b5ee738f5b9cc5",
-    "lastHarvestedAt": "2026-12-23T07:56:53.628Z",
+    "contentHash": "e971fad84d6f343c5fd3e82f397e0d6127aec2eabc262ee07c07a2a4edcb5b62",
+    "lastHarvestedAt": "2026-12-23T18:31:56.113Z",
     "learningId": "learn-github-bee-san-ciphey"
   },
   "pingcap-autoflow": {

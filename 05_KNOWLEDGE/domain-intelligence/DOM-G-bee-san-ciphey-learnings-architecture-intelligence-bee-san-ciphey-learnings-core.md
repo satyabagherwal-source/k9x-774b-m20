@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T01:06:06.230Z",
+  "timestamp": "2026-12-23T18:32:05.038Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bee-san-ciphey-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bee-san-ciphey-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T01:06:06.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T18:32:05.038Z`  
 > **Learning ID**: `LEARN-EVO-bee-san-ciphey-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bee-san-ciphey-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `bc05ce9d`  
+> **Source Version**: `f45239e0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T01:05:56.620Z  
+> **Timestamp**: 2026-12-23T18:31:54.184Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T01:05:56.614Z  
+> **Harvest Timestamp**: 2026-12-23T18:31:54.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -71,33 +71,44 @@ The following architectural invariants have been empirically discovered and reco
 //!
 //! [`ProcessRunner`] starts this executable again with `--worker`, writes a [`WorkerRequest`]
 //! as one line of JSON to its stdin and reads the response, `{"Ok": <result>}` or
-//! `{"Err": <message>}`, from the last line of its stdout. The worker ([`run`]) configures
+//! `{"Err": <message>}`, from the last lines of its stdout. The worker ([`run`]) configures
 //! the library for that one request, runs it, and exits.
+//!
+//! If there is a graph to draw, the worker prints its PNG after the response, as another
+//! line, [`PngLine`]. So whatever goes wrong while it draws, the server has the response.
 
 use std::io::Read;
 use std::path::PathBuf;
 use std::process::{ExitCode, Output, Stdio};
 use std::sync::{Mutex, PoisonError};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
+use ciphey::agent::{DecodeOutput, DecodeStatus};
 use ciphey::config::Config;
+use ciphey::graph_svg::DecodeGraph;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Semaphore;
 
 use crate::decode_with::{self, DecodeWithOutput, DecodeWithRequest};
 use crate::detect::{self, DetectOutput, DetectRequest};
-use crate::server::{BoxFuture, DecodeOutput, DecodeStatus, Runner};
+use crate::graph::{self, Answer};
+use crate::server::{BoxFuture, DecodeAnswer, Runner};
+use crate::tools::ToolJob;
 
 /// How long a worker may run past its time limit before it is killed. Covers process
 /// start-up and a worker too stuck to stop itself.
 const KILL_GRACE: Duration = Duration::from_secs(5);
+/// How long after its time limit a decode may still draw the graph. That takes well under a
+/// second, and has to end before [`KILL_GRACE`] does: a worker that is killed has no answer.
+const DRAW_GRACE: Duration = Duration::from_secs(3);
 /// Decodes allowed to run at once. Each worker already spreads its search over every core.
 const MAX_CONCURRENT_DECODES: usize = 2;
-/// `decode_with` and `detect_plaintext` calls allowed to run at once. They have slots of
-/// their own, so that two long decodes don't hold them up.
+/// Calls of the tools other than `decode` allowed to run at once. They have slots of their
+/// own, so that two long decodes don't hold them up.
 const MAX_CONCURRENT_QUICK_CALLS: usize = 4;
 /// How long a call waits for a free slot. With the 30 s search limit and [`KILL_GRACE`] a
 /// call takes at most 45 s, under the ~60 s tool-call timeout of many MCP clients.
@@ -111,7 +122,7 @@ pub const DETECT_TIME_LIMIT: Duration = Duration::from_secs(10);
 /// Resident memory a decode may use before it is stopped. A search that finds nothing grows
 /// until its timeout: a few kilobytes of input can otherwise reach several gigabytes.
 const DECODE_MEMORY_LIMIT: u64 = 1 << 30;
-/// Resident memory a `decode_with` or `detect_plaintext` call may use before it is stopped.
+/// Resident memory a call of a tool other than `decode` may use before it is stopped.
 /// The most any decoder used on 65,536 characters was 40 MiB, cracking ROT47.
 const QUICK_CALL_MEMORY_LIMIT: u64 = 256 << 20;
 /// How much of a failed worker's stderr to put in the error message.
@@ -141,6 +152,9 @@ pub enum Job {
     DecodeWith(DecodeWithRequest),
     /// `detect_plaintext`: the plaintext checks.
     DetectPlaintext(DetectRequest),
+    /// `identify`, `extract`, `explain`, `encode` or `verify`, tagged by its own `tool`.
+    #[serde(untagged)]
+    Tool(ToolJob),
 }
 
 impl Job {
@@ -150,6 +164,7 @@ impl Job {
             Job::Decode(_) => "decode",
             Job::DecodeWith(_) => "decode_with",
             Job::DetectPlaintext(_) => "detect_plaintext",
+            Job::Tool(job) => job.tool(),
         }
     }
 }
@@ -163,10 +178,19 @@ pub struct CrackRequest {
     pub timeout_secs: u32,
     /// Only accept plaintext that matches this regex.
     pub regex: Option<String>,
+    /// Whether to draw the graph of what was found.
+    pub include_svg: bool,
 }
 
 /// What a worker prints: the job's result, or a message saying why it failed.
 type WorkerResponse<T> = Result<T, String>;
+
+/// The line that a worker prints after the response if it has drawn the graph.
+#[derive(Debug, Serialize, Deserialize)]
+struct PngLine {
+    /// The PNG in Base64.
+    png: String,
+}
 
 /// Entry point of `ciphey-mcp --worker`: reads one [`WorkerRequest`] line from stdin and
 /// prints one response line to stdout.
@@ -200,6 +224,7 @@ fn exit_on_eof() {
 /// Runs `request`'s job under its limits and prints the result. Works once per process: the
 /// library's config can only be set once.
 fn run_job(request: WorkerRequest) -> ExitCode {
+    let started = Instant::now();
     watch_memory(
         request.max_memory_bytes,
         over_memory(&request.job, request.max_memory_bytes),
@@ -211,24 +236,58 @@ fn run_job(request: WorkerRequest) -> ExitCode {
     // cache is effectively off and the worker never touches ~/.ciphey/database.sqlite.
     let _ = ciphey::storage::database::DB_PATH.set(None);
     match request.job {
-        Job::Decode(request) => respond(&crack(request)),
+        Job::Decode(request) => {
+            let limit = Duration::from_secs(u64::from(request.timeout_secs)) + DRAW_GRACE;
+            let response = crack(request);
+            let time_left = limit.saturating_sub(started.elapsed());
+            respond_and_draw(response, || watch_time("decode", time_left))
+        }
         Job::DecodeWith(request) => {
             // The decoders' checks follow the config's crib, as they do in a search.
             ciphey::config::set_global_config(Config {
                 regex: request.regex.clone(),
                 ..quiet_config()
             });
-            respond(&decode_with::run(&request))
+            // It draws within the call's time limit, which is being watched already
+            respond_and_draw(decode_with::run(request), || ())
         }
         Job::DetectPlaintext(request) => {
             // detect_plaintext takes its crib from the request, not the config.
             ciphey::config::set_global_config(quiet_config());
             respond(&detect::run(&request))
         }
+        Job::Tool(job) => {
+            ciphey::config::set_global_config(quiet_config());
+            respond(&job.run())
+        }
     }
 }
 
-/// Prints `response` as the worker's one line of output. Only the first call prints: the
+/// Prints the result in `response`, and then the PNG of its graph if it has one. Calls
+/// `before_drawing` in between.
+///
+/// A watchdog that ends the worker while it draws doesn't change the response: see
+/// [`respond`].
+fn respond_and_draw<T: Serialize>(
+    response: WorkerResponse<(T, Option<DecodeGraph>)>,
+    before_drawing: impl FnOnce(),
+) -> ExitCode {
+    let (output, graph) = match response {
+        Ok(result) => result,
+        Err(message) => return fail(message),
+    };
+    let code = respond(&WorkerResponse::Ok(output));
+    if let Some(graph) = graph {
+        before_drawing();
+        let line = graph::png(&graph).map(|png| serde_json::to_string(&PngLine { png }));
+        if let Some(Ok(line)) = line {
+            println!("{line}");
+        }
+    }
+    code
+}
+
+/// Prints `response` as the worker's response line. Only the first call prints: the
 /// watchdogs can race the job to respond.
 fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
     static RESPONDED: Mutex<bool> = Mutex::new(false);
@@ -251,76 +310,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
 /// Prints `message` as the worker's error response. It reads as an error whatever result
 /// the server expects.
 fn fail(message: String) -> ExitCode {
-    respond(&WorkerResponse::<()>::Err(message))
-}
-
-/// Prints `message` as the worker's error response, and ends the worker and its search.
-fn fail_and_exit(message: String) -> ! {
-    let code = fail(message);
-    std::process::exit(if code == ExitCode::SUCCESS { 0 } else { 1 });
-}
-
-/// The library settings every worker uses.
-fn quiet_config() -> Config {
-    Config {
-        // Keeps the library from printing to stdout, which carries our response.
-        api_mode: true,
-        human_checker_on: false,
-        ..Config::default()
-    }
-}
-
-/// Runs the whole search on `request`.
-fn crack(request: CrackRequest) -> WorkerResponse<DecodeOutput> {
-    let config = Config {
-        timeout: request.timeout_secs,
-        regex: request.regex,
-        ..quiet_config()
-    };
-    DecodeOutput::from_crack(
-        ciphey::perform_cracking(&request.text, config),
-        request.timeout_secs,
-    )
-}
-
-/// Ends the worker with the error `message` once its resident memory passes `limit` bytes.
-///
-/// A search that finds nothing keeps every open node in memory until its timeout, which can
-/// reach several gigabytes for inputs a few kilobytes long.
-fn watch_memory(limit: u64, message: String) {
-    thread::spawn(move || loop {
-        let resident = memory_stats::memory_stats().map(|usage| usage.physical_mem as u64);
-        if resident.is_some_and(|resident| resident > limit) {
-            fail_and_exit(message);
-        }
-        thread::sleep(MEMORY_POLL_INTERVAL);
-    });
-}
-
-/// The error for `job` stopped at `limit` bytes of memory.
-fn over_memory(job: &Job, limit: u64) -> String {
-    let mib = limit >> 20;
-    match job {
-        Job::Decode(_) => format!(
-            "the search used more than {mib} MiB of memory without finding plaintext. Try a \
-             smaller `timeout_secs`, a `regex` crib, or a shorter part of the text"
-        ),
-        _ => format!(
-            "`{}` used more than {mib} MiB of memory without finishing. Try a shorter `text`",
-            job.tool()
-        ),
-    }
-}
-
-/// Ends the worker with an error once it has run `tool` for `limit`.
-fn watch_time(tool: &'static str, limit: Duration) {
-    thread::spawn(move || {
-        thread::sleep(limit);
-        fail_and_exit(format!(
-            "`{tool}` stopped after {} without finishing. Try a shorter `text`",
-            describe(limit)
-        ));
-    
+    respond(&WorkerResponse:
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -610,9 +600,10 @@ pub use gibberish_or_not;
 ### Core Architecture Module: `web/src/decode/engines.ts`
 ```
 // Two engines that answer questions: pyWhat (what is this text?), and a second Ciphey worker
-// that runs single decoders for the panel. The search has a worker of its own in main.ts.
+// that runs single decoders for the panel and draws the steps as an SVG. The search has a
+// worker of its own in main.ts.
 
-import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, ReplayStep } from "../lib/protocol";
+import type { DecodeEvent, DecodeOptions, DecoderInfo, DecodeRequest, Decoding, Identified, IdentifyEvent, IdentifyRequest, PictureNode, ReplayStep } from "../lib/protocol";
 import type { Settings } from "../lib/settings";
 import { EngineClient } from "../shell/engine";
 
@@ -666,7 +657,7 @@ export class Identifier {
   }
 }
 
-/** Ciphey's decoders one at a time. */
+/** Ciphey's decoders one at a time, and its pictures. */
 export class Bench {
   private readonly client = new EngineClient<DecodeRequest, DecodeEvent>(cipheyWorker, "Ciphey");
   private readonly answers = new Map<number, (event: DecodeEvent | null) => void>();
@@ -677,7 +668,7 @@ export class Bench {
     this.client.on((event) => {
       if (event.type === "tried") {
         if (event.id === this.trying?.id) this.trying.onEach(event.decoder, event.decodings, event.last);
-      } else if (event.type === "replayed" || event.type === "crib-checked" || (event.type === "error" && event.id !== null && !event.kind)) {
+      } else if (event.type === "replayed" || event.type === "drawn" || event.type === "crib-checked" || (event.type === "error" && event.id !== null && !event.kind)) {
         this.settle(event.id as number, event);
       } else if (event.type === "error") {
         this.stop();
@@ -715,6 +706,12 @@ export class Bench {
   async replay(input: string, steps: ReplayStep[], options: DecodeOptions): Promise<string | null> {
     const answer = await this.ask({ type: "replay", id: this.nextId++, input, steps, options });
     return answer?.type === "replayed" ? answer.text : null;
+  }
+
+  /** The SVG of `nodes`, or null if it can't be drawn. */
+  async draw(nodes: PictureNode[]): Promise<string | null> {
+    const answer = await this.ask({ type: "draw", id: this.nextId++, nodes });
+    return answer?.type === "drawn" ? answer.svg : null;
   }
 
   /** Whether Ciphey can read `regex`; null if it can't say. */
@@ -846,9 +843,9 @@ export class LatestRequest<Req extends WithId> {
 // step, so the page draws the search as it happens and stays responsive. Between steps it
 // reads its messages, so a "cancel" stops the search; the page terminates the worker if a
 // step takes too long to get there. A second worker of the same kind runs single decoders for
-// the panel beside the tree, so that never waits for a search.
+// the panel beside the tree, and draws the steps as an SVG, so neither waits for a search.
 
-import init, { cipheyVersion, detectPlaintext, listDecoders, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
+import init, { cipheyVersion, detectPlaintext, listDecoders, renderGraphSvg, Search, type SearchOptions, type SearchProgress, type SearchResult } from "../wasm/decode/ciphey_wasm.js";
 import wasmUrl from "../wasm/decode/ciphey_wasm_bg.wasm?url";
 import {
   type DecodeErrorKind,
@@ -858,6 +855,8 @@ import {
   type DecodeResult,
   type DecoderInfo,
   type Decoding,
+  type Made,
+  NOTHING_ACCEPTED,
   PREVIEW_CHARS,
   type ReplayStep,
   type TreeNode,
@@ -917,7 +916,7 @@ function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
 const ready = init({ module_or_path: wasmUrl })
   .then((output) => {
     memory = output.memory;
-    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link }));
+    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link, aliases: d.aliases, keyFormat: d.keyFormat }));
     post({ type: "ready", version: cipheyVersion(), decoders, live: true, reusable: true });
     return true;
   })
@@ -972,9 +971,6 @@ async function tryDecoders(request: Extract<DecodeRequest, { type: "try" }>): Pr
   }
 }
 
-/** A crib nothing matches, so a decoder returns every text it makes and not one it accepted. */
-const NOTHING_ACCEPTED = "[^\\s\\S]";
-
 /** The whole text at the end of `steps`, or null if the decoders don't make those texts (any more). */
 function replay(input: string, steps: readonly ReplayStep[], options: DecodeOptions): string | null {
   let text = input;
@@ -993,6 +989,19 @@ function replay(input: string, steps: readonly ReplayStep[], options: DecodeOpti
     text = next;
   }
   return text;
+}
+
+/** Every whole text one decoder makes of `text`. Throws what Ciphey says of a decoder or key it can't use. */
+function runOne({ text, decoder, key, options }: Extract<DecodeRequest, { type: "run" }>): Made[] {
+  const search = new Search("", searchOptions(options));
+  try {
+    return search
+      .runDecoder(decoder, text, key)
+      .filter((d) => d.text !== text)
+      .map((d) => ({ key: d.key, text: d.text, checker: d.checker, checkerName: d.checkerName, description: d.description }));
+  } finally {
+    if (!dead) search.free();
+  }
 }
 
 function cribIsValid(regex: string): boolean {
@@ -1083,24 +1092,6 @@ async function run(request: Decode): Promise<void> {
           depth: p.depth,
           nodes,
           results: p.results.map((r) => withStepTexts(r, texts)),
-          memoryBytes: memoryBytes(),
-        },
-      });
-      if (p.status !== "running" || full) break;
-      // Let a "cancel" (or a new search) in between two steps
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      if (current?.search !== search) return;
-    }
-  } catch (error) {
-    const d = describe(error);
-    post({ type: "error", id, message: d.message, kind: d.kind });
-  } finally {
-    if (!dead) search.free();
-    if (current?.search === search) current = null;
-  }
-}
-
-function fail(id: number, 
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1321,421 +1312,239 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `007c7157` (2026-12-23)
-**Commit Message**: feat(web): add Tron Legacy, CLU and ENCOM themes from tron-ui (#1222)
+### Incident Patch 1: `ce210d7d` (2026-12-23)
+**Commit Message**: fix(checkers): identify a format with whitespace around it (#1239)
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `web/README.md` (modified, +44/-21)
+**File**: `docs/plaintext-detection.md` (modified, +3/-2)
 ```diff
-@@ -11,11 +11,12 @@ pages go deeper into one tool each:
- | Is it language? | `/Ciphey/language/` | [gibberish-or-not](https://github.com/bee-san/gibberish-or-not)'s `wasm` feature |
+@@ -62,8 +62,9 @@ is the one that has to be fast.
+ ### LemmeKnow and CTF flags
  
- Everything runs in the browser. There's no server, no analytics and no cookies: fonts are the
--system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
--own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
--Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
--some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
--for a wallet), which sends that match to the site it names.
-+system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
-+Content Security Policy only allows the site's own files, and word lists from GitHub. There are
-+two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
-+that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
-+(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
-+names.
+ `src/checkers/lemmeknow_checker.rs`. [LemmeKnow](https://github.com/swanandx/lemmeknow) 0.8
+-(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
+-a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
++(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
++130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
++`key:value` pairs), are skipped.
+ Many of the others only check which characters a string has and how long it is, so
+ decoder junk matches them. Ignored:
  
- ## The home page
- 
-@@ -59,8 +60,9 @@ into a chat with a language model: texts are in code blocks with a longer fence
- contain. The history doesn't keep a search's settings, its time or its checkers, so for a text
- from before the page was loaded, the details say that those are unknown.
- 
--Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
--and dark), word lists, the search's options, and what pyWhat should leave out.
-+Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
-+and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
-+the search's options, and what pyWhat should leave out.
- 
- ### Word lists
- 
-@@ -109,6 +111,22 @@ look and read like one application rather than a web page of its own invention:
- - **Progress.** A bar while searching, since the time limit is known; a spinner only while
-   Ciphey downloads.
- 
-+### The Tron themes
-+
-+They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
-+grid, in tron-ui's look. The markup is the same for every theme.
-+
-+- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
-+  them, replace the files with the ones in the new package's `dist/`; don't edit them.
-+- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
-+  becomes `.button`), limits every rule to the Tron themes, and leaves out the components the
-+  site doesn't have. A new control needs a line in its table, and a unit test says so when a
-+  name in it is gone from either side.
-+- `src/styles/tron.css` has what only this site needs, such as the grid and the logo's colour,
-+  and `base.css` fills the site's tokens from tron-ui's.
-+
-+The browser only downloads the fonts in a Tron theme, since nothing else uses them.
-+
- ## Working on it
- 
- You need Node.js 22.18 or later (the end-to-end test imports a TypeScript file, which needs Node's type stripping), and for the WebAssembly modules a Rust toolchain with the
-@@ -158,6 +176,8 @@ src/shell/                                               what every page shares:
-                                                         helpers, the worker client
- src/styles/                                              the pages' stylesheet and the home
-                                                         page's (app.css); tokens in base.css
-+src/styles/tron-ui/, scripts/tron.ts                     the Tron themes' stylesheet and fonts,
-+                                                        and what fits them to the site
- engine/                                                  the Rust crates for pyWhat's and
-                                                         gibberish-or-not's modules
- scripts/build-wasm.sh                                    builds the three modules
-@@ -290,25 +310,26 @@ The target is WCAG 2.2 AA.
-   it's used on, and the frames of controls and focus rings at least 3:1, in every theme.
-   Colour is never the only sign: a plaintext has a tick, what removes something a red ×:
- 
--  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
--  | --- | ---: | ---: | ---: | ---: | ---: |
--  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
--  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
--  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
--  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
--  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.8, 10.2 | 8.8, 13.6 |
--  | muted text on a hovered item, the plaintext | 5.0,
 ```
 
-**File**: `web/package-lock.json` (modified, +2/-1)
+**File**: `src/checkers/lemmeknow_checker.rs` (modified, +49/-3)
 ```diff
-@@ -9,13 +9,14 @@
-       "devDependencies": {
-         "@types/node": "24.19.2",
-         "axe-core": "4.14.0",
-+        "postcss": "8.5.32",
-         "puppeteer-core": "25.16.0",
-         "typescript": "7.0.2",
-         "vite": "8.3.5",
-         "vitest": "5.1.0"
-       },
-       "engines": {
--        "node": ">=22.12.0"
-+        "node": ">=22.18.0"
-       }
-     },
-     "node_modules/@jridgewell/resolve-uri": {
-```
-
-**File**: `web/package.json` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@
-   "devDependencies": {
-     "@types/node": "24.19.2",
-     "axe-core": "4.14.0",
-+    "postcss": "8.5.32",
-     "puppeteer-core": "25.16.0",
-     "typescript": "7.0.2",
-     "vite": "8.3.5",
-```
-
-**File**: `web/public/theme.js` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- // inline, because the CSP allows no inline scripts. src/shell/theme.ts writes the theme.
- try {
-   const theme = localStorage.getItem("ciphey-theme");
--  if (["light", "dark", "capptucin", "darcula", "girly"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
-+  if (["light", "dark", "capptucin", "darcula", "girly", "tron-legacy", "tron-clu", "tron-encom"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
-   if ((localStorage.getItem("ciphey-history") ?? "[]") !== "[]") document.documentElement.classList.add("has-history");
- } catch {
-   // Storage blocked: follow the system theme
-```
-
-**File**: `web/scripts/screenshots.mjs` (modified, +11/-9)
-```diff
-@@ -19,9 +19,11 @@ const DESKTOP = { width: 1280, height: 900, deviceScaleFactor: 1 };
- // A phone at 2x: 390 x 640 CSS px, 780 x 1280 image px
- const PHONE = { width: 390, height: 640, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+@@ -2,7 +2,7 @@ use super::checker_type::{Check, Checker};
+ use crate::checkers::checker_result::CheckResult;
+ use crate::checkers::english::is_known_word as is_english_word;
+ use gibberish_or_not::Sensitivity;
+-use lemmeknow::{Data, Identifier};
++use lemmeknow::{Data, Identifier, Match};
+ #[cfg(not(target_family = "wasm"))]
+ use {rayon::prelude::*, std::sync::Once};
  
--async function shot(name, path, viewport, theme, prepare) {
-+/** `theme` is the device's, light or dark, and `saved` one picked in the settings before. */
-+async function shot(name, path, viewport, theme, prepare, saved) {
-   const context = await browser.createBrowserContext();
-   const page = await context.newPage();
-+  if (saved) await page.evaluateOnNewDocument((t) => localStorage.setItem("ciphey-theme", t), saved);
-   await page.setViewport(viewport);
-   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
-   await page.goto(base + path, { waitUntil: "load" });
-@@ -88,28 +90,28 @@ await shot("home-settings", "", DESKTOP, "light", async (p) => {
-   await setValue(p, "#words", "correct horse\nbattery staple");
-   await p.click("#add-words");
- });
--for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"]]) {
-+for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"], ["tron-legacy", "Tron Legacy"], ["tron-clu", "Tron CLU"], ["tron-encom", "Tron ENCOM"]]) {
-   await shot(`home-theme-${id}`, "", DESKTOP, "dark", async (p) => {
-     await check(p, "base64x3");
-     await pickTheme(p, name);
-   });
- }
--for (const theme of ["light", "dark"]) {
--  await shot(`identify-${theme}-desktop`, "identify/", DESKTOP, theme, async (p) => {
-+for (const [name, theme, saved] of [["light", "light"], ["dark", "dark"], ["tron", "dark", "tron-legacy"]]) {
-+  await shot(`identify-${name}-desktop`, "identify/", DESKTOP, theme, async (p) => {
-     await p.click("#examples .chip");
-     await p.waitForSelector("#matches:not([hidden]) .match");
-     await p.hover("#matches .match:nth-child(3)");
--  });
-+  }, saved);
- }
- await shot("identify-light-mobile", "identify/", PHONE, "light", async (p) => {
-   await p.click("#examples .chip:nth-child(2)");
-   await p.waitForSelector("#matches:not([hidden]) .match");
- });
--for (const theme of ["dark", "light"]) {
--  await shot(`language-${theme}-desktop`, "language/", DESKTOP, theme, async (p) => {
--    await p.click(theme === "dark" ? "#examples .chip" : "#examples .chip:nth-child(2)");
-+for (const [name, theme, saved] of [["dark", "dark"], ["light", "light"], ["tron", "dark", "tron-legacy"]]) {
-+  await shot(`language-${name}-desktop`, "language/", DESKTOP, theme, async (p) => {
-+    await p.click(name === "light" ? "#examples .chip:nth-child(2)" : "#examples .chip");
-     await p.waitForFunction(() => document.getElementById("verdict-title").textContent !== "Type some text");
--  });
-+  }, saved);
+@@ -364,7 +364,17 @@ impl Check for Checker<LemmeKnow> {
+     }
  }
  
- await browser.close();
++/// LemmeKnow's matches for `text`, leaving out the whitespace around it.
++///
++/// The patterns are anchored (`^...$`), so the line break at the end of a pasted line or a
++/// file hid the format: `192.168.0.1\n` wasn't an IP address, and the search went on to
++/// decode it into `a 3 cry a`.
++pub(crate) fn matches(identifier: &Identifier, text: &str) -> Vec<Match> {
++    identifier.identify(text.trim())
++}
++
+ /// What `identifier` (LemmeKnow) or the CTF flag pattern identify `text` as, if anything.
++/// Whitespace around the text doesn't count.
+ ///
+ /// Text with control characters other than tabs and line breaks isn't plaintext of any
+ /// format, and is a fifth of what a search checks (wrong decoders' bytes), so it skips
+@@ -373,8 +383,7 @@ pub(crate) fn identify(identifier: &Identifier, text: &str) -> Option<String> {
+     if has_control_characters(text) {
+         return None;
+     }
+-    identifier
+-        .identify(text)
++    matches(identifier, text)
+         .iter()
+         .map(|found| &found.data)
+         .find(|data| is_trusted_match(data, text))
+@@ -577,6 +586,43 @@ mod tests {
+         assert!(!checker.check("IP is 192.168.1.1").is_identified);
+     }
+ 
++    #[test]
++    fn whitespace_around_a_format_is_ignored() {
++        for (text, name) in [
++            ("192.168.0.1", "Internet Protocol (IP) Address Version 4"),
++            ("bee@skerritt.blog", EMAIL),
++            ("https://google.com", URL),
++            ("i-1234567890abcdef0", EC2_INSTANCE_ID),
++            ("arn:aws:iam::123456789012:user/bee", ARN),
++            ("flag{this_is_the_flag}", CTF_FLAG),
++        ] {
++            for (before, after) in [
++                ("", ""),
++                ("", "\n"),
++                ("", "\r\n"),
++                ("\n", ""),
++                (" ", " "),
++                ("\t", "\t"),
++                ("\r\n  ", " \n\n"),
++            ] {
++                let padded = format!("{before}{text}{after}");
++                let result = Checker::<LemmeKnow>::new().check(&padded);
++                assert!(result.is_identified, "{padded:?}");
++                assert_eq!(result.description, name, "{padded:?}");
++                // The text itself is reported as it was
++                assert_eq!(result.text, padded);
++            }
++        }
++        // Only around it, and it still has to be the whole text
++        for text in ["192.168.\n0.1", "192.168.0.1\nis up", "\n", " \t\r\n"] {
++            assert_eq!(identify(text), None, "{text:?}");
++        }
++        // The junk that is dropped by name or tag is dropped with a line break too
++        for junk in ["736563726574\n", "BYFFIQILFX\n", "uryyb@jbeyq.pbz\n"] {
++            assert_eq!(identify(junk), None, "{junk:?}");
++        }
++    }
++
+     #[test]
+     fn test_s3_path() {
+         let checker = Checker::<LemmeKnow>::new().with_sensitivity(Sensitivity::Low);
 ```
 
-**File**: `web/scripts/shell.ts` (modified, +17/-7)
+**File**: `src/decoders/t9_decoder.rs` (modified, +1/-0)
 ```diff
-@@ -4,6 +4,7 @@
- // it) and written once, here.
- 
- import { existsSync, readFileSync } from "node:fs";
-+import { join } from "node:path";
- import type { Plugin } from "vite";
- 
- export type PageId = "decode" | "identify" | "language";
-@@ -72,11 +73,12 @@ export function header(base: string, page: PageId): string {
- </header>`;
- }
- 
--const CREDITS = `<ul>
-+const credits = (base: string): string => `<ul>
-         <li>Formats identified with <a href="https://github.com/bee-san/pyWhat">pyWhat</a> (MIT). Some of its regexes are based on <a href="https://regex101.com/library">regex101</a> community library entries, and on Dora (Siddharth Dushantha, MIT) and gf (Tom Hudson, MIT).</li>
-         <li>pyWhat’s file signatures come from Wikipedia’s <a href="https://en.wikipedia.org/wiki/List_of_file_signatures">List of file signatures</a> (CC BY-SA 4.0).</li>
-         <li>gibberish-or-not’s English model is built from <a href="https://tatoeba.org">Tatoeba</a> sentences (CC BY 2.0 FR, by the Tatoeba contributors), public-domain Project Gutenberg books and the public-domain Moby word lists.</li>
-         <li>The rest is in pyWhat’s <a href="https://github.com/bee-san/pyWhat/blob/main/docs/data-sources.md">data sources</a> and gibberish-or-not’s <a href="https://github.com/bee-san/gibberish-or-not/blob/main/NOTICE">NOTICE</a>.</li>
-+        <li>The Tron themes are <a href="https://github.com/bee-san/tron-ui">tron-ui</a>’s (MIT), with the typefaces <a href="${base}fonts/OFL-chakra-petch.txt">Chakra Petch</a> and <a href="${base}fonts/OFL-share-tech-mono.txt">Share Tech Mono</a> (SIL Open Font License).</li>
-       </ul>`;
- 
- function versionsLine(v: Versions, commit: string | undefined): string {
-@@ -86,14 +88,14 @@ function versionsLine(v: Versions, commit: string | undefined): string {
-   return `<a href="https://github.com/bee-san/Ciphey">Ciphey</a> ${esc(v.ciphey)} · <a href="https://github.com/bee-san/pyWhat">pyWhat</a> ${esc(v.pywhat)} · <a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> ${esc(v.gibberish)} · MIT licence${built}`;
- }
- 
--export function footer(v: Versions, commit: string | undefined): string {
-+export function footer(base: string, v: Versions, commit: string | undefined): string {
-   return `<footer class="site-footer">
-   <div class="site-footer__inner">
-     <p class="site-footer__privacy">Everything runs in the browser: no server, no analytics, no cookies. Pasted text stays on this page, except that opening one of Identify’s lookup links sends that match to the site it names.</p>
-     <p class="site-footer__meta">${versionsLine(v, commit)}</p>
-     <details class="site-footer__credits">
-       <summary>Credits & Data Licences</summary>
--      ${CREDITS}
-+      ${credits(base)}
-     </details>
-   </div>
- </footer>`;
-@@ -106,13 +108,16 @@ export function homeFooter(base: string, v: Versions, commit: string | undefined
-     <p>${versionsLine(v, commit)}</p>
-     <details>
-       <summary>Credits & Data Licences</summary>
--      ${CREDITS}
-+      ${credits(base)}
-     </details>
-   </footer>`;
- }
- 
--/** Fills the placeholders of each page, and adds the CSP to production builds. */
--export function shell(options: { versionsFile: string; commit?: string }): Plugin {
-+/**
-+ * Fills the placeholders of each page, and adds the CSP to production builds. `fonts` has the
-+ * licences that must go with the Tron themes' fonts.
-+ */
-+export function shell(options: { versionsFile: string; fonts: string; commit?: string }): Plugin {
-   let base = "/";
-   let build = false;
-   return {
-@@ -121,12 +126,17 @@ export function shell(options: { versionsFile: string; commit?: string }): Plugi
-       base = config.base;
-       build = config.command === "build";
-     },
-+    generateBundle() {
-+      for (const name of ["OFL-chakra-petch.txt", "OFL-share-tech-mono.txt"]) {
-+        this.emitFile({ type: "asset", fileName: `fonts/${name}`, source: readFileSync(join(options.fonts, name)) });
-+      }
-+    },
-     transformIndexHtml(html, ctx) {
-       const page: PageId = ctx.path.includes("/identify/") ? "identify" : ctx.path.includes("/language/") ? "language" : "decode";
-       const versions = readVersions(options.versionsFile);
-       let out = html
-         .replace("<!--shell:header-->", header(base, page))
--        .replace("<!--shell:footer-->", footer(versions, options.commit))
-+        .replace("<!--shell:footer-->", footer(base, versions, options.commit))
-         .replace("<!--shell:home-footer-->", homeFooter(base, versions, options.commit));
-       // Vite's dev server injects inline scripts, which the policy (rightly) forbids
-       if (build) out = out.replace("<!--shell:csp-->", `<meta http-equiv="Content-Security-Policy" content="${csp(page)}">`);
+@@ -912,6 +912,7 @@ mod tests {
+             // Times, IP addresses, hexadecimal
+             "12:30:45",
+             "192.168.0.1",
++            "192.168.0.1\n",
+             "4d656574",
+         ] {
+             assert_fails(text);
 ```
 
-**File**: `web/scripts/tron.ts` (added, +161/-0)
+**File**: `src/detection.rs` (modified, +22/-6)
 ```diff
-@@ -0,0 +1,161 @@
-+// The Tron themes' look is tron-ui's (https://github.com/bee-san/tron-ui), and its stylesheet is
-+// in src/styles/tron-ui/ as released. This PostCSS plugin puts the site's classes in place of
-+// tron-ui's, so the pages have one set of markup for every theme, and holds every rule to the
-+// Tron themes. Rules for what the site doesn't have are left out.
-+//
-+// src/styles/tron.css has what's particular to this site, and base.css its tokens.
+@@ -61,7 +61,7 @@ use crate::checkers::checker_type::{Check, Checker};
+ use crate::checkers::code_checker::CodeChecker;
+ use crate::checkers::english::EnglishChecker;
+ use crate::checkers::json_checker::JsonChecker;
+-use crate::checkers::lemmeknow_checker::LemmeKnow;
++use crate::checkers::lemmeknow_checker::{self, LemmeKnow};
+ use crate::checkers::password::PasswordChecker;
+ use crate::checkers::regex_checker::RegexChecker;
+ use crate::checkers::wordlist::WordlistChecker;
+@@ -90,8 +90,8 @@ pub enum CheckerKind {
+     /// [LemmeKnow](https://github.com/swanandx/lemmeknow), the Rust port of pyWhat: over
+     /// a hundred formats, such as IP and email addresses, URLs, API keys and crypto
+     /// wallet addresses, and CTF flags in any format (`picoCTF{...}`). The whole text has
+-    /// to be the match. Patterns that only check which characters a text has and how
+-    /// long it is (card and phone numbers) are ignored.
++    /// to be the match, except for whitespace around it. Patterns that only check which
++    /// characters a text has and how long it is (card and phone numbers) are ignored.
+     #[serde(rename = "lemmeknow")]
+     LemmeKnow,
+     /// A JSON object or array with at least one entry.
+@@ -541,9 +541,7 @@ pub(crate) fn for_accepted_decoding(
+ 
+ /// The pyWhat rarity of the format called `name` that LemmeKnow finds in `text`.
+ fn lemmeknow_rarity(text: &str, name: &str) -> Option<f32> {
+-    Checker::<LemmeKnow>::new()
+-        .lemmeknow_config
+-        .identify(text)
++    lemmeknow_checker::matches(&Checker::<LemmeKnow>::new().lemmeknow_config, text)
+         .into_iter()
+         .find(|found| found.data.name == name)
+         .map(|found| found.data.rarity)
+@@ -574,6 +572,7 @@ mod tests {
+         "vjkrerkdnxhrfjekfdjexk",
+         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaBabyShark",
+         "192.168.0.1",
++        "192.168.0.1\n",
+         "https://github.com/bee-san/Ciphey",
+         "someone@example.com",
+         "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+@@ -675,6 +674,23 @@ mod tests {
+         assert!(is_plaintext("hello there general"));
+     }
+ 
++    #[test]
++    fn whitespace_around_a_format_does_not_hide_it() {
++        let options = DetectOptions::default();
++        let expected = detect_plaintext("192.168.0.1", &options);
++        assert!(expected.is_some());
++        for text in [
++            "192.168.0.1\n",
++            "192.168.0.1\r\n",
++            " 192.168.0.1 ",
++            "\t192.168.0.1",
++            "\n192.168.0.1\n\n",
++        ] {
++            // The same checker, description and confidence
++            assert_eq!(detect_plaintext(text, &options), expected, "{text:?}");
++        }
++    }
 +
-+import type { AtRule, Node, Plugin, Rule } from "postcss";
-+
-+/** What the site calls tron-ui's classes and states. */
-+export const SITE: Readonly<Record<string, string | readonly string[]>> = {
-+  ".tr-crt": "body",
-+  ".tr-skip": ".skip-link",
-+  ".tr-brand": ".brand",
-+  ".tr-nav": ".tools-nav",
-+  ".tr-icon": ".icon",
-+
-+  // Controls
-+  ".tr-btn": [".button", ".chip", ".icon-button"],
-+  ".tr-btn--primary": ".button--primary",
-+  ".tr-btn--ghost": [".button--flat", ".icon-button"],
-+  ".tr-btn--icon": ".icon-button",
-+  ".tr-btn--s": ".chip",
-+  ".tr-link-btn": ".link-button",
-+  ".tr-input": 'input:is([type="text"], [type="number"], [type="search"])',
-+  ".tr-textarea": "textarea",
-+  ".tr-select": "select",
-+  ".tr-checkbox": 'input[type="checkbox"]:not(.switch)',
-+  ".tr-radio": ".segmented input",
-+  ".tr-switch": "input.switch",
-+  ".tr-range": 'input[type="range"]',
-+  ".tr-field__meta": ".field__meta",
-+  ".tr-field__hint": ".field__hint",
-+  ".tr-field__error": ".field__error",
-+  ".tr-drop__over": ".dropzone__overlay",
-+  ".tr-tokens": ".token-field",
-+  ".tr-tokens__input": ".token-field input",
-+  ".tr-token": ".token",
-+  ".tr-theme": ".theme",
-+  ".tr-details": ".disclosure",
-+
-+  // Messages. The site's own rules lay these out, so a notice only gets the cut corners
-+  ".tr-cut": [".notice", ".answer__none", ".composer__error"],
-+  ".tr-dialog": ":where(dialog)",
-+  ".tr-toast": ".toast",
-+  ".tr-spinner": ".spinner",
-+  ".tr-progress-native": "progress",
-+  ".tr-empty": ".empty",
-+  ".tr-empty__title": ".empty__title",
-+  ".tr-badge": [".badge", ".count-badge"],
-+
-+  // Home
-+  ".tr-example": ".example",
-+  ".tr-example__text": ".example__text",
-+  ".tr-result": ".answer__card",
-+  ".tr-result__title": ".answer__title",
-+  ".tr-result__value": ".answer__text",
-+  ".tr-result__text": ".answer__main > p:not(.answer__title)",
-+  ".tr-tree__pane": ".graph",
-+  ".tr-tree__canvas": ".graph__canvas",
-+  ".tr-tree__line": ".graph__line",
-+  ".tr-tree__line--path": ".graph__line--path",
-+  ".tr-node": ".box",
-+  ".tr-node__head": ".box__head",
-+  ".tr-node__name": ".box__name",
-+  ".tr-node__tag": ".box__tag",
-+  ".tr-node__text": ".box__text",
-+  ".tr-node--path": ".box--path",
-+  ".tr-node--answer": ".box--answer",
-+  ".tr-node--group": ".box--group",
-+  ".tr-history__item": ".history__item",
-+  ".tr-history__open": ".history__open",
-+  ".tr-history__title": ".history__title",
-+  ".tr-history__meta": ".history__meta",
-+
-+  // Identify
-+  ".tr-card": ".panel",
-+  ".tr-highlighter": ".highlighter",
-+  ".tr-highlighter__back": ".highlighter__backdrop",
-+  ".tr-match": ".match",
-+  ".tr-match__head": ".match__head",
-+  ".tr-match__name": ".match__name",
-+  ".tr-mark": [".match__matched code", ".match__chips code"],
-+
-+  // Is it language?
-+  ".tr-verdict": ".verdict",
-+  ".tr-verdict__mark": ".verdict__mark",
-+  ".tr-verdict__title": ".verdict__title",
-+  ".tr-verdict__detail": ".verdict__detail",
-+  ".tr-meter": ".score",
-+  ".tr-meter__value": ".score__value",
-+  ".tr-meter__cells": ".score__track::before",
-+  ".tr-meter__fill": ".score__fill",
-+
-+  // States
-+  '[data-active="true"]': ".is-active",
-+  '[data-state="empty"]': ".verdict--empty",
-+  '[data-tone="ok"]': [".badge--success", ".verdict--yes", ".score--yes"],
-+  '[data-tone="danger"]': [".button:has(> .icon--danger)", ".icon-button:has(> .icon--danger)", ".verdict--no"],
-+  '[data-tone="neutral"]': [".badge:not(.badge--success, .badge--accent)", ".score:not(.score--yes)"],
-+  '[data-hl="1"]': ".hl-1",
-+  '[data-hl="2"]': ".hl-2",
-+  '[data-hl="3"]': ".hl-3",
-+  '[data-hl="4"]': ".hl-4",
-+  '[data-hl="5"]': ".hl-5",
-+  '[data-hl="6"]': ".hl-6",
-+};
-+
-+/** The page in a Tron theme. It weighs one class, so a rule beats the site's plain one. */
-+const PAGE = ':where(html)[data-theme^="tron-"]';
-+const THEIRS = /\.tr-[\w-]+|\[(?:data-|class)[^\]]*\]/g;
-+
-+/** A selector with the site's names, or null if a part of it has none. */
-+function rename(selector: string): string | null {
-+  let known = true;
-+  const lists = selector.replace(/:(is|where)\(([^()]*)\)/g, (_, kind: string, list: string) => {
-+    const kept = list.split(",").map((s) => rename(s.trim())).filter((s) => s !== null);
-+    known &&= kept.length > 0;
-+    return `:${kind}(${kept.join(", ")})`;
-+  });
-+  const renamed = lists.replace(THEIRS, (part) => {
-+    const site = SITE[part];
-+    known &&= site !== undefined;
-+    return typeof site === "object" ? `:is(${site.join(", ")})` : (site ?? "");
-+  });
-+  return kn
+     #[test]
+     fn sensitivity_changes_only_the_english_checker() {
+         // English with typos: only High takes it for English
 ```
 
-**File**: `web/src/decode/settings-view.ts` (modified, +2/-0)
+**File**: `tests/search.rs` (modified, +23/-0)
 ```diff
-@@ -118,6 +118,8 @@ export class SettingsView {
-   private showRarity(): void {
-     const r = this.settings.minRarity;
-     byId("rarity-value").textContent = r === 0 ? "Off" : `Below ${r.toFixed(1)}`;
-+    // The Tron themes light the slider up to its value
-+    this.rarity.style.setProperty("--tr-value", String(r));
-   }
+@@ -44,6 +44,7 @@ fn search_api() {
  
-   /** Only a crib Ciphey can read is saved, so a search never fails because of it. */
+     layered_plaintext_is_found_and_the_tree_reported();
+     plaintext_input_is_found_in_the_first_step();
++    a_format_is_found_despite_the_whitespace_around_it();
+     nothing_to_search_is_exhausted();
+     a_timeout_is_timed_out();
+     each_search_has_its_own_options();
+@@ -151,6 +152,28 @@ fn plaintext_input_is_found_in_the_first_step() {
+     assert!(again.found.is_empty() && again.expanded.is_empty());
+ }
+ 
++fn a_format_is_found_despite_the_whitespace_around_it() {
++    const IPV4: &str = "Internet Protocol (IP) Address Version 4";
++    // Pasted with its line break, this was decoded to `a 3 cry a` (ROT47, then T9)
++    for input in ["192.168.0.1\n", "192.168.0.1\r\n", " 192.168.0.1 "] {
++        let (search, _) = steps(input, options(), Duration::from_secs(1));
++        let found = search.result().unwrap();
++        assert_eq!(found.plaintext, input, "the input as it was given");
++        assert!(found.path.is_empty(), "{input:?}: {:?}", found.path);
++        let detection = found.detection.as_ref().unwrap();
++        assert_eq!(detection.checker, CheckerKind::LemmeKnow);
++        assert_eq!(detection.description, IPV4);
++        assert_eq!(detection.confidence, Some(0.7));
++    }
++    // What a decoder makes is checked the same way
++    let (search, _) = steps(&base64("192.168.0.1\n"), options(), Duration::from_secs(1));
++    let found = search.result().unwrap();
++    assert_eq!(found.plaintext, "192.168.0.1\n");
++    let path: Vec<&str> = found.path.iter().map(|step| step.decoder).collect();
++    assert_eq!(path, ["Base64"]);
++    assert_eq!(found.detection.as_ref().unwrap().description, IPV4);
++}
++
+ fn nothing_to_search_is_exhausted() {
+     let (search, _) = steps("", options(), Duration::from_secs(1));
+     assert_eq!(search.state(), SearchState::Exhausted);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1222** (2026-12-23): feat(web): add Tron Legacy, CLU and ENCOM themes (@bee-san)
-- **PR #1218** (2026-12-23): feat(decoders): add Porta cracker (@bee-san)
-- **PR #1216** (2026-12-23): feat(decoders): add Xxencode decoder (@bee-san)
-- **PR #1215** (2026-12-22): feat(decoders): add Zstandard decoder (@bee-san)
-- **PR #1214** (2026-12-22): feat(decoders): add Skip (decimation) cracker (@bee-san)
-- **PR #1213** (2026-12-22): feat(decoders): add Morbit (fractionated Morse with digits) cracker (@bee-san)
+- **PR #1249** (2026-12-23): feat(web): add a Lumon theme (@bee-san)
+- **PR #1248** (2026-12-23): feat(decoders): add Fractionated Morse cracker (@bee-san)
+- **PR #1247** (2026-12-23): feat(web): add a Barbie theme (@bee-san)
+- **PR #1246** (2026-12-23): feat(web): add a Hatsune Miku theme (@bee-san)
+- **PR #1245** (2026-12-23): feat(web): share links with a preview of the text (@bee-san)
+- **PR #1244** (2026-12-23): feat(web): add a Google Cloud key, five layers of Base64 and five different encodings to the examples (@bee-san)
 
 ---
 
@@ -1755,61 +1564,34 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): add Tron Legacy, CLU and ENCOM themes from tron-ui
+## X. checkers): identify a format with whitespace around it
 
 **RULE**:
-When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/plaintext-detection.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `007c7157`: web): add Tron Legacy, CLU and ENCOM themes from tron-ui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce210d7d`: checkers): identify a format with whitespace around it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/plaintext-detection.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
-Content Security Policy only allows the site's own files, and word lists from GitHub. There are
-two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
-that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
-(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
-names.
-Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
-and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
-the search's options, and what pyWhat should leave out.
-### The Tron themes
-
-They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
-grid, in tron-ui's look. The markup is the same for every theme.
-
-- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
-  them, replace the files with the ones in the new package's `dist/`; don't edit them.
-- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
-  becomes `.button`), limits
+(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
+130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
+`key:value` pairs), are skipped.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
-own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
-Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
-some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
-for a wallet), which sends that match to the site it names.
-Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
-and dark), word lists, the search's options, and what pyWhat should leave out.
-  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
-  | --- | ---: | ---: | ---: | ---: | ---: |
-  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
-  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
-  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
-  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
-  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.
+(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
+a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `007c7157` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce210d7d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

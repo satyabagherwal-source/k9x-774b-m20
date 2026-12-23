@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T18:18:42.324Z",
+  "last_updated": "2026-12-23T18:32:05.604Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -20650,8 +20650,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "4bc197c610553deb412293beda67af13443500dad8c3a8f9301525427a9dfaab",
-      "created_at": "2026-12-23T02:32:06.799Z"
+      "content_hash": "d86622cb0c86232daabac84cad8de4e6a8515d6f2f43532c7c6d3f5c108990ab",
+      "created_at": "2026-12-23T18:31:47.023Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -20659,8 +20659,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "19e289d0791a9c56feef82fecbc52de87f4e40483eafcac0e5da1427eaf4bfe6",
-      "created_at": "2026-12-23T02:32:26.670Z"
+      "content_hash": "0983936c15e5e644c67c07112d3d60cdbf1dd8a782f538c572c15e7c9b4bb1d5",
+      "created_at": "2026-12-23T18:32:02.606Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -31733,8 +31733,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-research-knowledge-intelligence-moonshotai-kimi-k3-core-in.md",
       "repository": "moonshotai/Kimi-K3",
-      "content_hash": "4222465d31992a4199725c9425af2011b92f3855e7e4fb1d48b89a700929d879",
-      "created_at": "2026-12-18T21:20:23.672Z"
+      "content_hash": "6ea598ebb066c7a760df85f6f5d392bd1cabecf970bf80cbfdb03ede447da446",
+      "created_at": "2026-12-23T18:31:43.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -31742,8 +31742,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-learnings-research-knowledge-intelligence-hf-moonshotai-ki.md",
       "repository": "hf-moonshotai-kimi-k3-learnings",
-      "content_hash": "499da3d97cc3d5748c837bc9bf29ff4ae36fe2519f859702eefa41249237e832",
-      "created_at": "2026-12-18T21:20:39.938Z"
+      "content_hash": "0a42f2cdd12ea6a45a67a7c1aa603b1e7c60769acdee79c2e20e3159b47012a8",
+      "created_at": "2026-12-23T18:32:03.685Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -82594,8 +82594,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "f6b279d59194879c5f58fbffc4edc8c2d3f817d8e9e0d5715e82af9ac17416c8",
-      "created_at": "2026-12-23T07:56:54.625Z"
+      "content_hash": "9c1cf93de0fd4cb5c98d4c49a955f94b4f9ea3d6c16dd399dafc28f1edd90b17",
+      "created_at": "2026-12-23T18:31:56.855Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82603,8 +82603,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "da442924ca40f2e9f18e792a11d9c285fdcbdbacfc49888bd61b5f6ce0ec4a9a",
-      "created_at": "2026-12-23T01:06:06.876Z"
+      "content_hash": "d652f23b2b3f1bbecf00312e10ac5e15eccee584ad73ed69a2c2baf0a761839e",
+      "created_at": "2026-12-23T18:32:05.604Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

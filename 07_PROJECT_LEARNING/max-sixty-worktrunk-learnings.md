@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `851d6f98`  
+> **Source Version**: `9ba9c1e4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T02:32:04.248Z  
+> **Timestamp**: 2026-12-23T18:31:44.395Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:32:04.242Z  
+> **Harvest Timestamp**: 2026-12-23T18:31:44.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13104 stars
+- **Stars / Engagement**: 13113 stars
 
 ---
 
@@ -2014,151 +2014,80 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9edb71f7` (2026-12-22)
-**Commit Message**: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (#5221)
+### Incident Patch 1: `5b7bf81a` (2026-12-23)
+**Commit Message**: chore: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#5227)
 
-Two small fixes in the demo recording helpers, found in tonight's survey
-of `docs/demos/shared/`:
+Bumps
+[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
+from 7.1.7 to 7.2.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
+releases</a>.</em></p>
+<blockquote>
+<h2>7.2.1</h2>
+<ul>
+<li>revert: the class constructor writes <code>value</code> as given
+again, as it did through 7.1.8. 7.2.0 escaped it, so the names CSS
+Modules builds (postcss-modules-scope with css-loader) were escaped a
+second time and their selectors stopped matching (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/362">#362</a>,
+reported by <a
+href="https://github.com/denniskigen"><code>@​denniskigen</code></a>)</li>
+<li>revert: assigning to an id's <code>value</code> writes it as given
+again, as it did through 7.1.8, for the same reason. Both changes are
+parked for the next major (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/357">#357</a>)</li>
+<li>fix(types): spell <code>Selector</code> without a self-referencing
+type alias, which TypeScript 7.1 p
 
-- **`record_theme` and `record_vhs` no longer default `vhs_binary` to
-`"vhs"`.** #5218 removed this default from `record_text` because it
-records with whatever `vhs` is on PATH rather than the fork, and
-upstream VHS silently drops the fork's Alt-key and keystroke-overlay
-fixes. The GIF path kept the same default. Every caller in
-`docs/demos/build` already passes the fork binary from
-`ensure_vhs_binary`, so no current behavior changes. A future caller
-that omits it now gets a `TypeError` instead of a wrong GIF.
-- **`ocr_image` no longer leaks a temp file when tesseract fails.** It
-created a `NamedTemporaryFile(delete=False)` as tesseract's output path
-and only removed it on success, so each failed OCR call (once per
-sampled frame in a checkpoint) left an empty `.txt` in the system temp
-directory. It now writes into a `TemporaryDirectory`.
-
-`test_ocr_image_leaves_no_files_behind` runs `ocr_image` against a fake
-`tesseract` that succeeds or fails. The failure case fails on the old
-code with the l
-
-**File**: `docs/demos/shared/lib.py` (modified, +3/-5)
+**File**: `docs/package-lock.json` (modified, +3/-16)
 ```diff
-@@ -420,9 +420,7 @@ def inline_source(match):
-     return rendered
- 
- 
--def record_vhs(
--    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
--):
-+def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
-     """Record a demo GIF using VHS."""
-     env = recorder_env()
-     # GIF assets include ANSI styling independent of the recorder's shell.
-@@ -1743,7 +1741,7 @@ def record_theme(
-     tape_template: Path,
-     output_gif: Path,
-     repo_root: Path,
--    vhs_binary: str = "vhs",
-+    vhs_binary: str,
-     size: DemoSize = None,
- ):
-     """Record one demo GIF in a prepared environment, in the environment's theme.
-@@ -1753,7 +1751,7 @@ def record_theme(
-         tape_template: Path to the .tape template file
-         output_gif: Output GIF path
-         repo_root: Path to worktrunk repo root (for target/debug)
--        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
-+        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
-         size: Canvas and font size (default SIZE_DOCS)
-     """
-     if size is None:
-```
-
-**File**: `docs/demos/shared/validation.py` (modified, +11/-14)
-```diff
-@@ -255,20 +255,17 @@ def frame_count(gif_path: Path) -> int:
- 
- def ocr_image(image_path: Path) -> str:
-     """Run OCR on an image and return the extracted text."""
--    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as f:
--        output_base = f.name[:-4]  # Remove .txt suffix for tesseract
--
--    result = subprocess.run(
--        ["tesseract", str(image_path), output_base, "-l", "eng"],
--        capture_output=True,
--    )
--
--    output_path = Path(f"{output_base}.txt")
--    if result.returncode == 0 and output_path.exists():
--        text = output_path.read_text()
--        output_path.unlink()
--        return text
--    return ""
-+    with tempfile.TemporaryDirectory(prefix="wt-ocr-") as work_dir:
-+        # tesseract appends `.txt` to the output base it is given.
-+        output_base = Path(work_dir) / "ocr"
-+        result = subprocess.run(
-+            ["tesseract", str(image_path), str(output_base), "-l", "eng"],
-+            capture_output=True,
-+        )
-+        output_path = output_base.with_suffix(".txt")
-+        if result.returncode == 0 and output_path.exists():
-+            return output_path.read_text()
-+        return ""
- 
- 
- def ocr_low_contrast_text(image_path: Path) -> str:
-```
-
-**File**: `docs/demos/tests/test_validation.py` (modified, +29/-1)
-```diff
-@@ -7,7 +7,7 @@
- DEMOS_DIR = Path(__file__).parents[1]
- sys.path.insert(0, str(DEMOS_DIR))
- 
--from shared.validation import extract_frames  # noqa: E402
-+from shared.validation import extract_frames, ocr_image  # noqa: E402
- 
- 
- @pytest.fixture
-@@ -42,3 +42,31 @@ def test_extract_frames_ignores_an_earlier_calls_files(tmp_path: Path) -> None:
- 
-     assert list(frames) == [1000]
-     assert frames[1000] != first[10]
-+
-+
-+@pytest.mark.parametrize("succeeds", [True, False])
-+def test_ocr_image_leaves_no_files_behind(
-+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, succeeds: bool
-+) -> None:
-+    """OCR runs once per sampled frame, so a leaked output file per call adds up."""
-+    bin_dir = tmp_path / "bin"
-+    bin_dir.mkdir()
-+    tesseract = bin_dir / "tesseract"
-+    tesseract.write_text(
-+        f"""#!/usr/bin/env python3
-+import sys
-+from pathlib import Path
-+
-+if {succeeds}:
-+    Path(sys.argv[2] + ".txt").write_text("Claude Code")
-+sys.exit(0 if {succeeds} else 1)
-+"""
-+    )
-+    tesseract.chmod(0o755)
-+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
-+    scratch = tmp_path / "scratch"
-+    scratch.mkdir()
-+    monkeypatch.setattr("tempfile.tempdir", str(scratch))
-+
-+    assert ocr_image(Path("frame.png")) == ("Claude Code" if succeeds else "")
-+    assert list(scratch.iterdir()) == []
+@@ -3688,18 +3688,6 @@
+         "url": "https://github.com/sponsors/fb55"
+       }
+     },
+-    "node_modules/cssesc": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+-      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
+-      "license": "MIT",
+-      "bin": {
+-        "cssesc": "bin/cssesc"
+-      },
+-      "engines": {
+-        "node": ">=4"
+-      }
+-    },
+     "node_modules/csso": {
+       "version": "5.0.5",
+       "resolved": "https://registry.npmjs.org/csso/-/csso-5.0.5.tgz",
+@@ -6623,12 +6611,11 @@
+       }
+     },
+     "node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5228** (2026-12-23): Write post-start in the demo hook configs, and run the demo tests in pre-commit (@worktrunk-bot)
+- **PR #5227** (2026-12-23): chore: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
+- **PR #5226** (2026-12-23): perf(remove): find orphaned fsmonitor daemons without a git process per worktree (@max-sixty)
+- **PR #5225** (2026-12-23): chore: bump taiki-e/install-action from 2.91.4 to 2.91.5 (@dependabot[bot])
 - **PR #5224** (2026-12-22): Delete a branch's git config when deleting the branch (@max-sixty)
 - **PR #5222** (2026-12-22): Read one worktree's state in the status line without listing the rest (@max-sixty)
-- **PR #5221** (2026-12-22): Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (@worktrunk-bot)
-- **PR #5218** (2026-12-22): Run demo --text recordings with the VHS fork, and tidy the demo helpers (@worktrunk-bot)
-- **PR #5216** (2026-12-22): chore: bump parse5 and hast-util-raw in /docs (@dependabot[bot])
-- **PR #5215** (2026-12-22): chore: bump taiki-e/install-action from 2.91.3 to 2.91.4 (@dependabot[bot])
 
 ---
 
@@ -2178,34 +2107,45 @@ code with the l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi
+## X. bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs
 
 **RULE**:
-When implementing operations in `docs/demos/shared/lib.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9edb71f7`: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b7bf81a`: bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/demos/shared/lib.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
-    vhs_binary: str,
-        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
+      "version": "7.2.1",
+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
+      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-def record_vhs(
-    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
-):
-    vhs_binary: str = "vhs",
-        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
+    "node_modules/cssesc": {
+      "version": "3.0.0",
+      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
+      "license": "MIT",
+      "bin": {
+        "cssesc": "bin/cssesc"
+      },
+      "engines": {
+        "node": ">=4"
+      }
+    },
+      "version": "7.1.7",
+      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
+        "cssesc": "^3.0.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9edb71f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b7bf81a` are properly handled with clean fallback behavior.

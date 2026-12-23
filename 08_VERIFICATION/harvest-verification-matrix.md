@@ -21374,3 +21374,6 @@
 | `CYCLE-20261223-GN9L` | `2026-12-23T18:17:40.041Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15653` | Yes (`9caa94a9...`) |
 | `CYCLE-20261223-GU2T` | `2026-12-23T18:17:48.869Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15654` | Yes (`c4e8c83b...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T18:18:33.202Z` | `automattic-harper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-977D3638` [Domain H] | Yes (`0ed1d649...`) |
+| `CYCLE-20261223-YQ12` | `2026-12-23T18:31:43.430Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`b2b90788...`) |
+| `CYCLE-20261223-YS75` | `2026-12-23T18:31:46.241Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15655` | Yes (`a2654d38...`) |
+| `CYCLE-20261223-YZT7` | `2026-12-23T18:31:56.107Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15656` | Yes (`e971fad8...`) |

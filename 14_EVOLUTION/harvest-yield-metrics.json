@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T18:17:48.882Z",
-  "total_cycles_completed": 20058,
-  "total_learnings_persisted": 20058,
-  "total_rules_promoted": 16927,
+  "last_updated": "2026-12-23T18:31:56.120Z",
+  "total_cycles_completed": 20061,
+  "total_learnings_persisted": 20061,
+  "total_rules_promoted": 16929,
   "history": [
-    {
-      "timestamp": "2026-12-23T00:31:23.767Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T00:31:28.196Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T00:46:33.503Z",
-      "repository": "PrunaAI/P-Image-OSS",
-      "learningId": "learn-huggingface-prunaai-p-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T00:46:49.766Z",
       "repository": "ydb-platform/ydb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T18:17:48.882Z",
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:31:43.444Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:31:46.255Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T18:31:56.120Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -21407,3 +21407,6 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `a85179f4` | Multi-dimensional audit evidence | 2026-12-23T18:17:40.048Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `4fcc29b7` | Multi-dimensional audit evidence | 2026-12-23T18:17:48.875Z |
 | `learn-dom-h-977d3638` | `project://automattic-harper` | `a85179f4` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md` | 2026-12-23T18:18:33.202Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-23T18:31:43.437Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `9ba9c1e4` | Multi-dimensional audit evidence | 2026-12-23T18:31:46.248Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `f45239e0` | Multi-dimensional audit evidence | 2026-12-23T18:31:56.113Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source**: github ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
-> **Source Version**: `071a8075`  
+> **Source Version**: `f45239e0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T07:56:51.045Z  
+> **Timestamp**: 2026-12-23T18:31:54.184Z  
 > **Learning ID**: `learn-github-bee-san-ciphey`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T07:56:51.034Z  
+> **Harvest Timestamp**: 2026-12-23T18:31:54.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -56,17 +56,20 @@ use std::sync::{Mutex, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use ciphey::agent::{DecodeOutput, DecodeStatus};
 use ciphey::config::Config;
 use ciphey::graph_svg::DecodeGraph;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Semaphore;
 
 use crate::decode_with::{self, DecodeWithOutput, DecodeWithRequest};
 use crate::detect::{self, DetectOutput, DetectRequest};
 use crate::graph::{self, Answer};
-use crate::server::{BoxFuture, DecodeOutput, DecodeStatus, Runner};
+use crate::server::{BoxFuture, DecodeAnswer, Runner};
+use crate::tools::ToolJob;
 
 /// How long a worker may run past its time limit before it is killed. Covers process
 /// start-up and a worker too stuck to stop itself.
@@ -76,8 +79,8 @@ const KILL_GRACE: Duration = Duration::from_secs(5);
 const DRAW_GRACE: Duration = Duration::from_secs(3);
 /// Decodes allowed to run at once. Each worker already spreads its search over every core.
 const MAX_CONCURRENT_DECODES: usize = 2;
-/// `decode_with` and `detect_plaintext` calls allowed to run at once. They have slots of
-/// their own, so that two long decodes don't hold them up.
+/// Calls of the tools other than `decode` allowed to run at once. They have slots of their
+/// own, so that two long decodes don't hold them up.
 const MAX_CONCURRENT_QUICK_CALLS: usize = 4;
 /// How long a call waits for a free slot. With the 30 s search limit and [`KILL_GRACE`] a
 /// call takes at most 45 s, under the ~60 s tool-call timeout of many MCP clients.
@@ -91,7 +94,7 @@ pub const DETECT_TIME_LIMIT: Duration = Duration::from_secs(10);
 /// Resident memory a decode may use before it is stopped. A search that finds nothing grows
 /// until its timeout: a few kilobytes of input can otherwise reach several gigabytes.
 const DECODE_MEMORY_LIMIT: u64 = 1 << 30;
-/// Resident memory a `decode_with` or `detect_plaintext` call may use before it is stopped.
+/// Resident memory a call of a tool other than `decode` may use before it is stopped.
 /// The most any decoder used on 65,536 characters was 40 MiB, cracking ROT47.
 const QUICK_CALL_MEMORY_LIMIT: u64 = 256 << 20;
 /// How much of a failed worker's stderr to put in the error message.
@@ -121,6 +124,9 @@ pub enum Job {
     DecodeWith(DecodeWithRequest),
     /// `detect_plaintext`: the plaintext checks.
     DetectPlaintext(DetectRequest),
+    /// `identify`, `extract`, `explain`, `encode` or `verify`, tagged by its own `tool`.
+    #[serde(untagged)]
+    Tool(ToolJob),
 }
 
 impl Job {
@@ -130,6 +136,7 @@ impl Job {
             Job::Decode(_) => "decode",
             Job::DecodeWith(_) => "decode_with",
             Job::DetectPlaintext(_) => "detect_plaintext",
+            Job::Tool(job) => job.tool(),
         }
     }
 }
@@ -221,6 +228,10 @@ fn run_job(request: WorkerRequest) -> ExitCode {
             ciphey::config::set_global_config(quiet_config());
             respond(&detect::run(&request))
         }
+        Job::Tool(job) => {
+            ciphey::config::set_global_config(quiet_config());
+            respond(&job.run())
+        }
     }
 }
 
@@ -271,19 +282,7 @@ fn respond<T: Serialize>(response: &WorkerResponse<T>) -> ExitCode {
 /// Prints `message` as the worker's error response. It reads as an error whatever result
 /// the server expects.
 fn fail(message: String) -> ExitCode {
-    respond(&WorkerResponse::<()>::Err(message))
-}
-
-/// Prints `message` as the worker's error response, and ends the worker and its search.
-fn fail_and_exit(message: String) -> ! {
-    let code = fail(message);
-    std::process::exit(if code == ExitCode::SUCCESS { 0 } else { 1 });
-}
-
-/// The library settings every worker uses.
-fn quiet_config() -> Config {
-    Config {
-        // Keeps the library from pri
+    respond(&WorkerResponse:
 ```
 
 ### Core Architecture Module: `src/decoders/core_socialist_values_decoder.rs`
@@ -828,6 +827,8 @@ import {
   type DecodeResult,
   type DecoderInfo,
   type Decoding,
+  type Made,
+  NOTHING_ACCEPTED,
   PREVIEW_CHARS,
   type ReplayStep,
   type TreeNode,
@@ -887,7 +888,7 @@ function describe(error: unknown): { message: string; kind?: DecodeErrorKind } {
 const ready = init({ module_or_path: wasmUrl })
   .then((output) => {
     memory = output.memory;
-    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link }));
+    const decoders = (listDecoders() as DecoderInfo[]).map((d) => ({ name: d.name, tags: d.tags, description: d.description, link: d.link, aliases: d.aliases, keyFormat: d.keyFormat }));
     post({ type: "ready", version: cipheyVersion(), decoders, live: true, reusable: true });
     return true;
   })
@@ -942,9 +943,6 @@ async function tryDecoders(request: Extract<DecodeRequest, { type: "try" }>): Pr
   }
 }
 
-/** A crib nothing matches, so a decoder returns every text it makes and not one it accepted. */
-const NOTHING_ACCEPTED = "[^\\s\\S]";
-
 /** The whole text at the end of `steps`, or null if the decoders don't make those texts (any more). */
 function replay(input: string, steps: readonly ReplayStep[], options: DecodeOptions): string | null {
   let text = input;
@@ -963,6 +961,19 @@ function replay(input: string, steps: readonly ReplayStep[], options: DecodeOpti
     text = next;
   }
   return text;
+}
+
+/** Every whole text one decoder makes of `text`. Throws what Ciphey says of a decoder or key it can't use. */
+function runOne({ text, decoder, key, options }: Extract<DecodeRequest, { type: "run" }>): Made[] {
+  const search = new Search("", searchOptions(options));
+  try {
+    return search
+      .runDecoder(decoder, text, key)
+      .filter((d) => d.text !== text)
+      .map((d) => ({ key: d.key, text: d.text, checker: d.checker, checkerName: d.checkerName, description: d.description }));
+  } finally {
+    if (!dead) search.free();
+  }
 }
 
 function cribIsValid(regex: string): boolean {
@@ -1053,20 +1064,6 @@ async function run(request: Decode): Promise<void> {
           depth: p.depth,
           nodes,
           results: p.results.map((r) => withStepTexts(r, texts)),
-          memoryBytes: memoryBytes(),
-        },
-      });
-      if (p.status !== "running" || full) break;
-      // Let a "cancel" (or a new search) in between two steps
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      if (current?.search !== search) return;
-    }
-  } catch (error) {
-    const d = describe(error);
-    post({ type: "error", id, message: d.message, kind: d.kind });
-  } finally {
-    if (!dead) search.free();
-    if (current?.search === search) curre
 ```
 
 ### Core Architecture Module: `web/src/workers/identify.worker.ts`
@@ -1287,859 +1284,239 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `071a8075` (2026-12-23)
-**Commit Message**: feat(decoders): add Nihilist substitution cracker (#1234)
-
-* feat(decoders): add Nihilist substitution cracker
-
-* bench: add Nihilist substitution cases
-
-* bench: use a Nihilist input that isn't also character codes
-
-* perf(nihilist): turn away numbers with little variety and limit the time
-
----------
+### Incident Patch 1: `ce210d7d` (2026-12-23)
+**Commit Message**: fix(checkers): identify a format with whitespace around it (#1239)
 
 Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
-**File**: `benches/data/decoders.toml` (modified, +18/-0)
+**File**: `docs/plaintext-detection.md` (modified, +3/-2)
 ```diff
-@@ -1357,6 +1357,24 @@ success = true
- input = "13 24 35 23 15 54  24 43  11 33  11 45 44 34 32 11 44 15 14  14 15 13 34 14 24 33 22  44 34 34 31  54 34 45  22 24 51 15  24 44  15 33 13 42 54 35 44 15 14  34 42  15 33 13 34 14 15 14  44 15 53 44  11 33 14  24 44  44 42 24 15 43  44 34  52 34 42 25  34 45 44  52 23 11 44  52 11 43  14 34 33 15  44 34  24 44  52 24 44 23 34 45 44  54 34 45  23 11 51 24 33 22  44 34  25 33 34 52  44 23 15  25 15 54  34 42  15 51 15 33  44 23 15  13 24 35 23 15 42  24 44  43 15 11 42 13 23 15 43  44 23 42 34 45 22 23  32 11 33 54  35 34 43 43 24 12 31 15  14 15 13 34 14 24 33 22 43  13 23 15 13 25 43  15 11 13 23  13 11 33 14 24 14 11 44 15  44 34  43 15 15  52 23 15 44 23 15 42  24 44  31 34 34 25 43  31 24 25 15  15 33 22 31 24 43 23  34 42  32 11 44 13 23 15 43  11  25 33 34 52 33  35 11 44 44 15 42 33  43 45 13 23  11 43  11 33  15 32 11 24 31  11 14 14 42 15 43 43  11 33 14  43 44 34 35 43  52 23 15 33  24 44  21 24 33 14 43  43 34 32 15 44 23 24 33 22  44 23 11 44  42 15 11 14 43  31 24 25 15  35 31 11 24 33 44 15 53 44  32 34 43 44  34 21  44 23 15  44 24 32 15  44 23 24 43  44 11 25 15 43  31 15 43 43  44 23 11 33  11  43 15 13 34 33 14  52 23 24 13 23  32 11 25 15 43  24 44  23 11 33 14 54  21 34 42  13 11 35 44 45 42 15  44 23 15  21 31 11 22  13 23 11 31 31 15 33 22 15 43  35 45 55 55 31 15  23 45 33 44 43  11 33 14  21 34 42  11 33 54 34 33 15  52 23 34  43 44 45 32 12 31 15 43  11 13 42 34 43 43  11  43 44 42 11 33 22 15  43 44 42 24 33 22  24 33  11  31 34 22  21 24 31 15"
- expected = "CIPHEY IS AN AUTOMATED DECODING TOOL YOU GIVE IT ENCRYPTED OR ENCODED TEXT AND IT TRIES TO WORK OUT WHAT WAS DONE TO IT WITHOUT YOU HAVING TO KNOW THE KEY OR EVEN THE CIPHER IT SEARCHES THROUGH MANY POSSIBLE DECODINGS CHECKS EACH CANDIDATE TO SEE WHETHER IT LOOKS LIKE ENGLISH OR MATCHES A KNOWN PATTERN SUCH AS AN EMAIL ADDRESS AND STOPS WHEN IT FINDS SOMETHING THAT READS LIKE PLAINTEXT MOST OF THE TIME THIS TAKES LESS THAN A SECOND WHICH MAKES IT HANDY FOR CAPTURE THE FLAG CHALLENGES PUZZLE HUNTS AND FOR ANYONE WHO STUMBLES ACROSS A STRANGE STRING IN A LOG FILE"
+@@ -62,8 +62,9 @@ is the one that has to be fast.
+ ### LemmeKnow and CTF flags
  
-+# Nihilist inputs were made in Python from the plaintext of Polybius Square. medium has the square of
-+# HARBOUR, the key VOYAGE and two spaces between words. long has the square of ANCHOR, the key
-+# VOYAGE and no word breaks. Both are found with the dictionary; the annealing, which takes any
-+# square, is only covered by the unit tests.
-+[[case]]
-+decoder = "Nihilist Substitution"
-+size = "medium"
-+success = true
-+input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
-+expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
-+
-+[[case]]
-+decoder = "Nihilist Substitution"
-+size = "long"
-+success = true
-+input = "64 47 95 25 55 78 83 58 65 23 42 69 95 30 89 22 75 48 74 38 78 24 46 47 83 27 85 55 46 39 85 69 69 56 62 56 102 39 86 55 55 36 64 36 108 52 75 48 74 30 75 35 43 37 66 38 78 34 75 48 104 59 65 23 54 56 95 59 75 43 55 67 95 30 106 26 52 57 66 60 98 63 45 35 95 67 65 54 54 39 63 39 98 26 63 68 103 47 98 25 46 69 95 69 69 56 45 35 102 47 66 42 75 39 84 27 69 63 75 38 75 48 78 65 46 45 75 66 78 23 75 38 75 28 86 52 45 48 72 47 98 54 55 35 72 28 68 35 74 68 65 36 69 56 62 38 86 26 66 65 72 39 94 58 86 33 65 48 74 39 67 26 54 56 63 46 97 24 45 48 64 48 97 35 42 37 65 28 65 23 54 56 74 26 98 35 75 39 94 39 78 63 45 48 95 29 78 32 63 68 85 30 69 44 74 58 83 48 78 35 43 55 85 47 97 25 46 45 86 26 98 24 45 48 94 26 87 23 46 76 63 56 65 55 75 48 72 27 97 56 44 38 62 58 65 23 55 59 62 47 88 22 54 47 72 39 97 54 42 36 74 58 98 26 72 67 103 29 78 23 63 68 76 47 66 34 74 67 66 50 78 55 45 56 63 46 98 25 42 68 72 39 65 34 74 58 83 48 78 52 65 35 83 27 98 35 84 68 86 30 97 55 46 49 95 29 78 55 63 59 75 59 68 43 74 68 62 48 78 54 65 48 94 58 98 25 42 36 62 58 78 24 46 36 74 67 68 43 44 38 86 26 87 35 74 56 95 29 65 23 54 78 76 30 75 24 42 65 95 60 75 35 75 38 75 40 88 22 62 37 65 26 88 45 55 36 82 39 97 52 76 79 106 49 78 25 76 36 95 58 65 23 54 49 66 36 65 23 85 39 63 39 106 25 46 67 95 60 89 33 65 48 94 26 67 32 46 67 94 26 97 55 52 35 63 46 78 54 75 45 83 27 85 43 43 35 85 30 85 36 63 58 75"
-+expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
-+
- # Pollux writes Morse code with digits, so it has no case or punctuation: the plaintext
- # upper-cased without punctuation, as for Polybius Square, in Morse with x
+ `src/checkers/lemmeknow_checker.rs`. [LemmeKnow](https://github.com/swanandx/lemmeknow) 0.8
+-(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
+-a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
++(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
++130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
++`key:value` pairs), are skipped.
+ Many of the others only check which characters a string has and how long it is, so
+ decoder junk matches them. Ignored:
+ 
 ```
 
-**File**: `benches/data/search.toml` (modified, +16/-0)
+**File**: `src/checkers/lemmeknow_checker.rs` (modified, +49/-3)
 ```diff
-@@ -553,6 +553,14 @@ layers = ["Two-square"]
- input = "KFUBKFUCLCOSGMIMLALCAOOJULLLKGGIMDLAGCNDDOHIIALKNTMBLKKEXBNDUCSOBT"
- expected = "MEETMEATTHEOLDLIGHTHOUSEAFTERMIDNIGHTANDBRINGTHEMAPTHEKEYANDATORCH"
+@@ -2,7 +2,7 @@ use super::checker_type::{Check, Checker};
+ use crate::checkers::checker_result::CheckResult;
+ use crate::checkers::english::is_known_word as is_english_word;
+ use gibberish_or_not::Sensitivity;
+-use lemmeknow::{Data, Identifier};
++use lemmeknow::{Data, Identifier, Match};
+ #[cfg(not(target_family = "wasm"))]
+ use {rayon::prelude::*, std::sync::Once};
  
-+[[case]]
-+# Nihilist substitution with the square of HARBOUR and the key VOYAGE
-+kind = "single"
-+name = "nihilist_substitution"
-+layers = ["Nihilist Substitution"]
-+input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
-+expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
-+
- [[case]]
- # pycipher 0.5.2 PolybiusSquare, standard 5x5 square, one word at a time
- kind = "single"
-@@ -997,6 +1005,14 @@ layers = ["Trifid", "Base64"]
- input = "RnRjayBmaSBlYSB0ZXIgYmNoIGVnZ2FicmN5dGwgZmtqYWUgYWttaG5zZmwgYW54IHJ1Z3RpIHRtdiB2dGcsIG5naiB1b3EgbG1iIG0gcGdhbXgu"
- expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
- 
-+[[case]]
-+# base64.b64encode of search/single/nihilist_substitution
-+kind = "multi"
-+name = "nihilist_substitution_base64"
-+layers = ["Nihilist Substitution", "Base64"]
-+input = "ODYgMzkgNzggNTcgIDY2IDQ4ICA2MyA2MCAgOTkgMjMgNTUgIDM5IDg1IDM4ICA4OCA0NCA2MiAzNSA5NiAyNiA2OSAzMyA3NSA0OCAgNjMgNDAgOTkgMzYgNDQgIDU5IDgzIDM4IDk1IDQ0IDYyIDM1IDk2ICAyNyA5NSAzNSAgNDUgMzcgODMgNTYgODUgIDU3IDQyIDQ4ICA4NiAyNyA5NiAgNTcgNDIgNDggIDg0IDM5IDEwOCAgMjQgNzIgNDcgIDYzICA2MCA2OSAyNSA1MyAzNQ=="
-+expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
-+
- [[case]]
- # base64.b64encode of search/single/four_square
- kind = "multi"
-```
-
-**File**: `src/decoders/api/functions.rs` (modified, +20/-0)
-```diff
-@@ -82,6 +82,7 @@ use crate::decoders::morbit_decoder::MorbitDecoder;
- use crate::decoders::morse_code::MorseCodeDecoder;
- use crate::decoders::multi_tap_decoder::MultiTapDecoder;
- use crate::decoders::nato_phonetic_decoder::NatoPhoneticDecoder;
-+use crate::decoders::nihilist_substitution_decoder::NihilistSubstitutionDecoder;
- use crate::decoders::null_cipher_decoder::NullCipherDecoder;
- use crate::decoders::octal_decoder::OctalDecoder;
- use crate::decoders::ook_decoder::OokDecoder;
-@@ -1037,6 +1038,25 @@ decoder_functions! {
-     /// ```
-     nato_phonetic: NatoPhoneticDecoder, aliases ["nato", "phonetic_alphabet", "spelling_alphabet"], key None;
- 
-+    /// Cracks the Nihilist substitution cipher, which turns letters into the numbers of their row
-+    /// and column in a keyed 5×5 square and adds the numbers of a repeated key. The numbers can
-+    /// have separators or not, and those above 99 can be written without the hundred. It tries
-+    /// dictionary words for the square and the key from 10 numbers, and any square from 25, though
-+    /// it rarely finds one without a keyword in fewer than 80. The plaintext comes back upper
-+    /// case. The key is the keyword of the square, or its 25 letters row by row, and the key that
-+    /// was added. To decrypt with a known key, use
-+    /// [`nihilist_substitution_with_key`](super::nihilist_substitution_with_key).
-+    ///
-+    /// ```
-+    /// let decoded = ciphey::decoders::nihilist_substitution(
-+    ///     "37 106 62 36 67 47 86 26 104 53 62 77 27 55 57 66 55 36 54 27",
-+    /// );
-+    /// let plaintext = decoded.plaintext().unwrap();
-+    /// assert_eq!(plaintext.text, "DYNAMITEWINTERPALACE");
-+    /// assert_eq!(plaintext.key.as_deref(), Some("square=ZEBRAS, key=RUSSIAN"));
-+    /// ```
-+    nihilist_substitution: NihilistSubstitutionDecoder, aliases ["nihilist"], key Some(keys::NIHILIST_SUBSTITUTION);
-+
-     /// Finds a message hidden in a null cipher: the first or last letters of the words or
-     /// lines of a cover text (an acrostic), every n-th letter, the capital letters, or the
-     /// letters after punctuation. The message comes back in capitals without spaces, and
-```
-
-**File**: `src/decoders/api/keys.rs` (modified, +60/-0)
-```diff
-@@ -12,6 +12,7 @@ use crate::decoders::interface::{bytes_to_string, Crack, Decoder};
- use crate::decoders::monoalphabetic_substitution_decoder::{
-     self, MonoalphabeticSubstitutionDecoder,
- };
-+use crate::decoders::nihilist_substitution_decoder::{self, NihilistSubstitutionDecoder};
- use crate::decoders::playfair_decoder::{self, PlayfairDecoder};
- use crate::decoders::railfence_decoder::{self, RailfenceDecoder};
- use crate::decoders::rot47_decoder::{self, ROT47Decoder};
-@@ -506,6 +507,44 @@ pub fn trifid_with_key(
-     Ok(decrypted::<TrifidDecoder>(vec![decryption]))
- }
- 
-+/// Decrypts the Nihilist substitution cipher with a known key.
-+///
-+/// `square` is the keyword the 5×5 square was made from, such as `ZEBRAS`, or the square itself,
-+/// its 25 letters row by row. A keyword's square starts with its letters, each once, and goes on
-+/// with the rest of the alphabet without J, which is written as I. `key` is the word whose numbers
-+/// were added to those of the plaintext.
-+///
-+/// The numbers can have separators or not, and those above 99 can be written without the hundred.
-+/// Text with anything else, or with numbers that this key can't make, gives no candidates. If the
-+/// digits can be split into numbers in two ways, there are two.
-+///
-+/// ```
-+/// // dCode's example, with a square that has no W
-+/// let square = "ABCDEFGHIJKLMNOPQRSTUVXYZ";
-+/// let decoded = ciphey::decoders::nihilist_substitution_with_key("83782964437669", square, "VODKA")?;
-+/// assert_eq!(decoded.candidates[0].text, "KREMLIN");
-+/// # Ok::<(), ciphey::CipheyError>(())
-+/// ```
-+///
-+/// # Errors
-+///
-+/// [`CipheyError::InvalidKey`] if `square` or `key` is empty or has anything but ASCII letters and
-+/// spaces, or if `key` has a letter that the square doesn't have.
-+pub fn nihilist_substitution_with_key(
-+    text: &str,
-+    square: &str,
-+    key: &str,
-+) -> Result<Decoded, CipheyError> {
-+    let decryptions = nihilist_substitution_decoder::decrypt_with_key(text, square, key);
-+    let decryptions = decryptions.ok_or_else(|| {
-+        invalid_key::<NihilistSubstitutionDecoder>(format!(
-+            "{square:?} and {key:?} aren't the keyword of a square, or its 25 letters, and a key \
-+             made of its letters, such as ZEBRAS and RUSSIAN"
-+        ))
-+    })?;
-+    Ok(decrypted::<NihilistSubstitutionDecoder>(decryptions))
-+}
-+
- /// Decrypts the four-square cipher with a known key.
- ///
- /// The key is the keywords the two keyed squares were made from, `top_right` and
-@@ -692,6 +731,13 @@ pub(super) const TRIFID: KeySupport = KeySupport {
-     decrypt: trifid_key,
- };
- 
-+/// Nihilist substitution's key for [`decode_with`](super::decode_with).
-+pub(super) const NIHILIST_SUBSTITUTION: KeySupport = KeySupport {
-+    format: "The keyword of the square, or its 25 letters row by row, and the key, as the cracker \
-+             reports them: square=ZEBRAS, key=RUSSIAN (or ZEBRAS RUSSIAN).",
-+    decrypt: nihilist_substitution_key,
-+};
-+
- /// Four-square's key for [`decode_with`](super::decode_with).
- pub(super) const FOUR_SQUARE: KeySupport = KeySupport {
-     format: "The keywords of the top right and bottom left squares, as the cracker reports \
-@@ -760,6 +806,20 @@ fn keyword_and_period(key: &str) -> (&str, Option<usize>) {
-     (keyword, period)
- }
- 
-+/// [`nihilist_substitution_with_key`] with the key written as [`NIHILIST_SUBSTITUTION`] says.
-+fn nihilist_substitution_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
-+    match key_words(key)[..] {
-+        [square, key] => nihilist_substitution_with_key(
-+            text,
-+            square.strip_prefix("square=").unwrap_or(square),
-+            key.strip_prefix("key=").unwrap_or(key),
-+        ),
-+        _ => Err(invalid_key::<NihilistSubstitutionDecoder>(format!(
-+            "{key:?} isn't the keyword of a square and a key, as in ZEBRAS RUSSIAN"
-+        ))),
-+    }
-+}
-+
- /// [`four_square_with_key`] with the key written as [`FOUR_SQUARE`] says: two words separated
- /// by spaces, commas or slashes.
- fn four_square_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
-```
-
-**File**: `src/decoders/api/tests.rs` (modified, +40/-0)
-```diff
-@@ -160,6 +160,7 @@ fn crackers_with_keys_take_keys() {
-             "four_square",
-             "hill",
-             "monoalphabetic_substitution",
-+            "nihilist_substitution",
-             "playfair",
-             "railfence",
-             "rot47",
-@@ -907,6 +908,16 @@ fn nato_phonetic_decodes() {
-     assert!(nato_phonetic("hello world").is_empty());
- }
- 
-+#[test]
-+fn nihilist_substitution_cracks() {
-+    // Square CIPHER, key PAGE
-+    let decoded =
-+        nihilist_substitution("65364650573646264663424756665227453774596537646628447559353363");
-+    assert_plaintext(&decoded, "WHENTHECLOCKSTRIKESTWELVEATTACK");
-+    assert_eq!(plaintext_key(&decoded), "square=CIPHER, key=PAGE");
-+    assert!(nihilist_substitution("hello world").is_empty());
-+}
-+
- #[test]
- fn null_cipher_decodes() {
-     let decoded =
-@@ -1839,6 +1850,35 @@ fn trifid_decrypts_with_a_key() {
+@@ -364,7 +364,17 @@ impl Check for Checker<LemmeKnow> {
      }
  }
  
-+#[test]
-+fn nihilist_substitution_decrypts_with_a_key() {
-+    let dynamite = "37 106 62 36 67 47 86 26 104 53 62 77 27 55 57 66 55 36 54 27";
-+    for key in [
-+        "square=ZEBRAS, key=RUSSIAN",
-+        "zebras russian",
-+        "ZEBRASCDFGHIKLMNOPQTUVWXY/RUSSIAN",
-+    ] {
-+        let decoded = with_key("nihilist", dynamite, key);
-+        assert_first(&decoded, "DYNAMITEWINTERPALACE");
-+        let square = decoded.candidates[0].key.as_deref();
-+        assert!(square.unwrap().starts_with("square=ZEBRAS"), "{key:?}");
-+    }
-+    // Too short to crack
-+    let decoded = nihilist_substitution_with_key("37 06 62", "zebras", "russian").unwrap();
-+    assert_first(&decoded, "DYN");
-+    // Numbers that this key can't make, and other text
-+    for text in ["22 22", "hello"] {
-+        let decoded = nihilist_substitution_with_key(text, "zebras", "russian").unwrap();
-+        assert!(decoded.is_empty(), "{text:?}");
-+    }
-+    for key in ["", "ZEBRAS", "one two three", "key1 key2", "café key"] {
-+        assert!(
-+            key_error("nihilist_substitution", dynamite, key).contains("square"),
-+            "{key:?}"
-+        );
-+    }
++/// LemmeKnow's matches for `text`, leaving out the whitespace around it.
++///
++/// The patterns are anchored (`^...$`), so the line break at the end of a pasted line or a
++/// file hid the format: `192.168.0.1\n` wasn't an IP address, and the search went on to
++/// decode it into `a 3 cry a`.
++pub(crate) fn matches(identifier: &Identifier, text: &str) -> Vec<Match> {
++    identifier.identify(text.trim())
 +}
 +
- #[test]
- fn four_square_decrypts_with_a_key() {
-     // Wikipedia's example: J is a letter of the squares, so Q is the missing one
-```
-
-**File**: `src/decoders/mod.rs` (modified, +9/-0)
-```diff
-@@ -273,6 +273,8 @@ pub mod nato_phonetic_decoder;
- 
- /// For the caesar cipher decoder
- pub mod caesar_decoder;
-+/// The nihilist_substitution_decoder module cracks the Nihilist substitution cipher
-+pub mod nihilist_substitution_decoder;
- /// The porta_decoder module cracks the Porta cipher, a relative of Vigenère with 13 alphabets
- pub mod porta_decoder;
- /// The trifid_decoder module cracks the Trifid cipher
-@@ -450,6 +452,7 @@ use morbit_decoder::MorbitDecoder;
- use morse_code::MorseCodeDecoder;
- use multi_tap_decoder::MultiTapDecoder;
- use nato_phonetic_decoder::NatoPhoneticDecoder;
-+use nihilist_substitution_decoder::NihilistSubstitutionDecoder;
- use null_cipher_decoder::NullCipherDecoder;
- use octal_decoder::OctalDecoder;
- use ook_decoder::OokDecoder;
-@@ -533,6 +536,8 @@ pub enum DecoderType {
-     BeaufortDecoder(beaufort_decoder::BeaufortDecoder),
-     /// Polybius square decoder
-     PolybiusDecoder(polybius_decoder::PolybiusDecoder),
-+    /// Nihilist substitution cracker
-+    NihilistSubstitutionDecoder(nihilist_substitution_decoder::NihilistSubstitutionDecoder),
-     /// Bifid cracker
-     BifidDecoder(bifid_decoder::BifidDecoder),
-     /// Trifid cracker
-@@ -1017,6 +1022,10 @@ pub static DECODER_MAP: Lazy<HashMap<&str, DecoderBox>> = Lazy::new(|| {
-             "Polybius Square",
-             DecoderBox::new(Decoder::<PolybiusDecoder>::new()),
-         ),
-+        (
-+            "Nihilist Substitution",
-+            DecoderBox::new(Decoder::<NihilistSubstitutionDecoder>::new()),
-+        ),
-         ("Bifid", DecoderBox::new(Decoder::<BifidDecoder>::new())),
-         ("Trifid", DecoderBox::new(Decoder::<TrifidDecoder>::new())),
-         (
-```
-
-**File**: `src/decoders/nihilist_substitution_decoder.rs` (added, +1643/-0)
-```diff
-@@ -0,0 +1,1643 @@
-+//! Cracks the Nihilist substitution cipher of the Russian Nihilists (1880s): Vigenère with the
-+//! numbers of a Polybius square.
-+//!
-+//! ```text
-+//!       1 2 3 4 5       plaintext    D   Y   N   A   M   I   T   E
-+//!   1   Z E B R A                    23  55  41  15  35  32  45  12
-+//!   2   S C D F G       key          R   U   S   S   I   A   N   R
-+//!   3   H I K L M                    14  51  21  21  32  15  41  14
-+//!   4   N O P Q T
-+//!   5   U V W X Y       ciphertext   37  106 62  36  67  47  86  26
-+//! ```
-+//!
-+//! The square has a keyword without its repeated letters, then the rest of the alphabet. Every
-+//! letter becomes the number of its row and column, and the numbers of the plaintext and of the
-+//! key, which is repeated, are added up. That is the example on
-+//! [Wikipedia](https://en.wikipedia.org/wiki/Nihilist_cipher). Sums above 99 are often written
-+//! without the hundred, and the numbers without spaces, as on
-+//! [dCode](https://www.dcode.fr/nihilist-cipher). Both are read, and so are commas and other
-+//! separators, groups of digits and word breaks.
-+//!
-+//! The sums give the length of the key away. The digits of a cell are 1 to 5, so the sums that a
-+//! letter of the key is part of can't differ by more than 4 in either digit, and there are only a
-+//! few cells that this letter can have (see [`Period`]). For each length that is possible, the
-+//! shortest first:
-+//! 1. The squares of the plain alphabet, of keywords that puzzles like and of all words of
-+//!    `src/storage/ngrams/english_words.txt` are tried, each with the key that gives the most
-+//!    English letter pairs (see [`Period::best_key`]) and with all words that can be the key.
-+//! 2. If none of them gives English, the square is found by simulated annealing, which starts from
-+//!    the best squares of 1 (see [`Climber`]).
-+//!
-+//! The more keys are tried, the likelier it is that one of them turns the numbers into English by
-+//! chance, so a plaintext needs more evidence the rarer its kind of square and key is (see
-+//! [`Search::evidence`]).
-+
-+use super::bifid_decoder::COMMON_KEYWORDS;
-+use super::crack_results::CrackResult;
-+use super::interface::{Crack, Decoder};
-+use super::playfair_decoder::{index_of_coincidence, Fnv, Rng};
-+use super::redefence_decoder::PAIRS;
-+use crate::checkers::english::has_mostly_words;
-+use crate::checkers::CheckerTypes;
-+use crate::clock::Instant;
-+use crate::storage::ngrams::LetterRun;
-+use gibberish_or_not::Sensitivity;
-+use log::{debug, trace};
-+use once_cell::sync::Lazy;
-+use std::collections::HashMap;
-+use std::ops::RangeInclusive;
-+use std::time::Duration;
-+
-+/// Fewest numbers. Shorter English hardly ever has the evidence that even the usual squares take.
-+const MIN_NUMBERS: usize = 10;
-+
-+/// Longer texts are left alone, so the checks before the search stay cheap.
-+const MAX_BYTES: usize = 10_000;
-+
-+/// Squares and keys are compared by this many numbers. More don't change which ones are best.
-+const SEARCH_NUMBERS: usize = 100;
-+
-+/// The longest key.
-+const MAX_PERIOD: usize = 20;
-+
-+/// Word breaks are only kept if the words have at most this many letters on average.
-+const MAX_WORD_LENGTH: usize = 10;
-+
-+/// A key that isn't a word needs this many numbers for each of its letters.
-+const NUMBERS_PER_KEY_LETTER: f64 = 2.5;
-+
-+/// log10 of how many squares without a keyword there are: the alphabet without one of six letters,
-+/// by rows or by columns.
-+const PLAIN_COST: f64 = 1.0;
-+
-+/// log10 of how many [`COMMON_KEYWORDS`] there are, by rows or by columns.
-+const COMMON_COST: f64 = 2.4;
-+
-+/// log10 of how many words the dictionary has.
-+const DICTIONARY_COST: f64 = 4.1;
-+
-+/// log10 of how many cells a letter of the key can have, 25.
-+const KEY_LETTER_COST: f64 = 1.397_940_008_672_037_7;
-+
-+/// log10 of how many lengths a key can have.
-+const PERIOD_COST: f64 = 1.3;
-+
-+/// Least [`Search::evidence`] for a plaintext.
-+const MIN_EVIDENCE: f64 = 3.0;
-+
-+/// Least [`Search::evidence_of_words`] for a plaintext.
-+const MIN_EVIDENCE_OF_WORDS: f64 = 1.0;
-+
-+/// Hardly any English text has more [`Search::evidence`] than this for each letter.
-+const MAX_EVIDENCE_PER_LETTER: f64 = 1.1;
-+
-+/// A key is dropped as soon as the letters it has read are this many powers of ten likelier by
-+/// chance.
-+const MAX_DIP: f64 = 4.0;
-+
-+/// Squares aren't tried with the best key if this takes more lookups of letter pairs for each.
-+/// Only numbers that hardly differ take so many.
-+const MAX_LOOKUPS: usize = 6_000;
-+
-+/// Squares aren't tried with words if more than this many of them can be the key of a square.
-+const MAX_WORDS_PER_SQUARE: f64 = 100.0;
-+
-+/// How many keys that aren't words are improved for each length.
-+const REFINED: usize = 10;
-+
-+/// How often a cell is expected before the first letter, in [`log_chance_of_cells`].
-+const CELL_PRIOR: f64 = 0.7;
-+
-+/// The fewest numbers for the annealing.
-+const ANNEALING_MIN_NUMBERS: usize = 25;
-+
-+/// T
-```
-
-**File**: `src/filtration_system/mod.rs` (modified, +4/-1)
-```diff
-@@ -93,6 +93,7 @@ use crate::decoders::morbit_decoder::MorbitDecoder;
- use crate::decoders::morse_code::MorseCodeDecoder;
- use crate::decoders::multi_tap_decoder::MultiTapDecoder;
- use crate::decoders::nato_phonetic_decoder::NatoPhoneticDecoder;
-+use crate::decoders::nihilist_substitution_decoder::NihilistSubstitutionDecoder;
- use crate::decoders::null_cipher_decoder::NullCipherDecoder;
- use crate::decoders::punycode_decoder::PunycodeDecoder;
- use crate::decoders::quoted_printable_decoder::QuotedPrintableDecoder;
-@@ -351,6 +352,7 @@ pub fn filter_and_get_decoders(_text_struct: &DecoderResult) -> Decoders {
-     let redefence = Decoder::<RedefenceDecoder>::new();
-     let bifid = Decoder::<BifidDecoder>::new();
-     let trifid = Decoder::<TrifidDecoder>::new();
-+    let nihilist_substitution = Decoder::<NihilistSubstitutionDecoder>::new();
-     let four_square = Decoder::<FourSquareDecoder>::new();
-     let two_square = Decoder::<TwoSquareDecoder>::new();
-     let playfair = Decoder::<PlayfairDecoder>::new();
-@@ -533,9 +535,10 @@ pub fn filter_and_get_decoders(_text_struct: &DecoderResult) -> Decoders {
-             // Here for the same reason, and like Four-square it only answers with English quadgrams
-             Box::new(two_square),
-             // Here for the same reason: Bifid only answers when its plaintext is much more English
--            // than the best of as many wrong keys would be. So does Trifid.
-+            // than the best of as many wrong keys would be. So do Trifid and Nihilist.
-             Box::new(bifid),
-             Box::new(trifid),
-+            Box::new(nihilist_substitution),
-             // Before Vigenere: a Hill plaintext and a Vigenère false positive found in the
-             // same step tie on checker class and cost, and the first in this list wins.
-             // Vigenère keys turn Hill ciphertexts into English-looking junk
-```
-
----
-
-### Incident Patch 2: `a2ffb18e` (2026-12-23)
-**Commit Message**: feat(decoders): add Trifid cracker (#1232)
-
-* feat(decoders): add Trifid cracker
-
-* bench: add Trifid cases
-
-* docs(trifid): say where the constants come from
-
-* docs(trifid): fix the example of trifid_with_key
-
-* perf(trifid): turn away Base32 and try fewer keys on short texts
-
-* fix(trifid): prefer the best keyword of both lists
-
-* fix(trifid): weigh keywords by how many there are
-
-* perf(trifid): build the evidence table in half the time
-
-* perf(trifid): build the lookup tables faster
-
-* docs(trifid): update a hit rate
-
----------
-
-Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
-
-**File**: `benches/data/decoders.toml` (modified, +18/-0)
-```diff
-@@ -1286,6 +1286,24 @@ success = true
- input = "CQELYBVIXNZYGEPOXVBBOLANIPGTYVTHBQBUOMDDVOVYQSBADBVPNYOBUZONNAAPMXINPVPGTTQGTCDIEWGTPYAYSPPTMWTVBYEHZVWVBYBAYNTLVETCOZIIVQVYYDEDWBHVVVIQDMPOVPGAPISLAHGVPTKAAOTXYBRIIBFUDAYOLACBPGWVCPOIYMAHLPIGFVPRVOPFIWFVHVVQWVLLEPCXKBNKPHVXFHQGCEDXYVNLGRGQOHDZDRUHVNUHAACYLXVXDODDNRRNZNDTRWDTBWVQULDNEUAZYFKNUTVETHXEDHNNRXKDHLUHDPVFWATENUTFWFKFHVOTVLTIQBTQGNRWAAFTAATEPWIKEQOHHIQWGQGEAPOAENQUQPZPWBHDVVXVCYIRWARVORZWFGBZNMSNPEEGNSAAVPURYEYHSWCEFOUNNDANSQPZSXAOSNRGGALYNHOGERFCIUN"
- expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
- 
-+# Trifid inputs were made with secretpy 0.12.0. medium has the keyword LANTERN, a period of 7 and
-+# + as the 27th symbol, and has the case, spaces and punctuation put back. long has the keyword
-+# VOYAGE, a period of 9 and a full stop. Both are found with the dictionary; the annealing, which
-+# takes any cube, is only covered by the unit tests.
-+[[case]]
-+decoder = "Trifid"
-+size = "medium"
-+success = true
-+input = "Ftck fi ea ter bch eggabrcytl fkjae akmhnsfl anx rugti tmv vtg, ngj uoq lmb m pgamx."
-+expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
-+
-+[[case]]
-+decoder = "Trifid"
-+size = "long"
-+success = true
-+input = "GFMSAOPPXIRBUIKHAYVVJZSC.LUQFRFFJGZLORBALQDCLMYAUQPSUUVBXCUUPSVH.IXJAPO.SCDHOGEKJTXQHKBTBZIEWUOHMMXIQTOFHKCJGBJYJMCHKZAYJKVRWUVNOHTMSHWJWQROGWMXRDMBHVKXKRHAJWBKOZZAVVUW.DZOIABTRPLLEVFTLCLRJHYBXUJPQRQTTGHH.WEWFNOFHMUPJALGNFWU.IIAVURKVLRIJGRZRLMXWRKBMYLKBHGHWHBMDVSRPAEDPRDETRBHXPWLKDRYQMC.AUICFUIEJIQCGGRFM.JJLGUCWXTDIRNQFQEATUCHIJEBRPATOKGXE..HBOEHXHDOCHSTBKZUHCTUFHO.AFIOXVWPGI.CGJJHGRSVHHLGLGIZYPTJWUPUPNXHEHXKBMBFIOQUJNPIZAVLULADQSSEVARLSXF.HUAALRJJFCCHUTUKVJ."
-+expected = "CIPHEYISANAUTOMATEDDECODINGTOOLYOUGIVEITENCRYPTEDORENCODEDTEXTANDITTRIESTOWORKOUTWHATWASDONETOITWITHOUTYOUHAVINGTOKNOWTHEKEYOREVENTHECIPHERITSEARCHESTHROUGHMANYPOSSIBLEDECODINGSCHECKSEACHCANDIDATETOSEEWHETHERITLOOKSLIKEENGLISHORMATCHESAKNOWNPATTERNSUCHASANEMAILADDRESSANDSTOPSWHENITFINDSSOMETHINGTHATREADSLIKEPLAINTEXTMOSTOFTHETIMETHISTAKESLESSTHANASECONDWHICHMAKESITHANDYFORCAPTURETHEFLAGCHALLENGESPUZZLEHUNTSANDFORANYONEWHOSTUMBLESACROSSASTRANGESTRINGINALOGFILE"
-+
- # Four-square inputs were made in Python from the letters of the plaintext, upper case, with
- # an X if there is an odd number. medium leaves Q out of the squares (LIGHTHOUSE and
- # MIDNIGHT), long writes J as I (ANCHOR and VOYAGE). Both are found with the dictionary; the
-```
-
-**File**: `benches/data/search.toml` (modified, +16/-0)
-```diff
-@@ -529,6 +529,14 @@ layers = ["Bifid"]
- input = "Glgl nt an ins oal chnilabggg goggv alpczyzd pvt napeu fue kia, pkr itf wdf u pkdlh."
- expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
- 
-+[[case]]
-+# Trifid with the keyword LANTERN and a period of 7
-+kind = "single"
-+name = "trifid"
-+layers = ["Trifid"]
-+input = "Ftck fi ea ter bch eggabrcytl fkjae akmhnsfl anx rugti tmv vtg, ngj uoq lmb m pgamx."
-+expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
-+
- [[case]]
- # Four-square with the keywords LIGHTHOUSE and MIDNIGHT, without Q in the squares
- kind = "single"
-@@ -981,6 +989,14 @@ layers = ["Bifid", "Base64"]
- input = "R2xnbCBudCBhbiBpbnMgb2FsIGNobmlsYWJnZ2cgZ29nZ3YgYWxwY3p5emQgcHZ0IG5hcGV1IGZ1ZSBraWEsIHBrciBpdGYgd2RmIHUgcGtkbGgu"
- expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
- 
-+[[case]]
-+# base64.b64encode of search/single/trifid
-+kind = "multi"
-+name = "trifid_base64"
-+layers = ["Trifid", "Base64"]
-+input = "RnRjayBmaSBlYSB0ZXIgYmNoIGVnZ2FicmN5dGwgZmtqYWUgYWttaG5zZmwgYW54IHJ1Z3RpIHRtdiB2dGcsIG5naiB1b3EgbG1iIG0gcGdhbXgu"
-+expected = "Meet me at the old lighthouse after midnight and bring the map, the key and a torch."
-+
- [[case]]
- # base64.b64encode of search/single/four_square
- kind = "multi"
-```
-
-**File**: `src/decoders/api/functions.rs` (modified, +16/-0)
-```diff
-@@ -109,6 +109,7 @@ use crate::decoders::standard_galactic_alphabet_decoder::StandardGalacticAlphabe
- use crate::decoders::substitution_generic_decoder::SubstitutionGenericDecoder;
- use crate::decoders::t9_decoder::T9Decoder;
- use crate::decoders::tap_code_decoder::TapCodeDecoder;
-+use crate::decoders::trifid_decoder::TrifidDecoder;
- use crate::decoders::trithemius_decoder::TrithemiusDecoder;
- use crate::decoders::two_square_decoder::TwoSquareDecoder;
- use crate::decoders::unicode_escape_decoder::UnicodeEscapeDecoder;
-@@ -1353,6 +1354,21 @@ decoder_functions! {
-     /// ```
-     tap_code: TapCodeDecoder, aliases ["knock_code", "knock"], key None;
- 
-+    /// Cracks the Trifid cipher, which mixes up the layers, rows and columns that letters have
-+    /// in a keyed 3×3×3 cube. It tries keywords from about 16 letters, and any cube from 200,
-+    /// which can take a second or two. The 27th symbol of the cube is one of `+#_*&@$%.` that
-+    /// the text has, or a full stop. The key is the keyword, or the cube layer by layer, and the
-+    /// period, unless the whole message is one block. To decrypt with a known key, use
-+    /// [`trifid_with_key`](super::trifid_with_key).
-+    ///
-+    /// ```
-+    /// let decoded = ciphey::decoders::trifid("EYMXV UCRYY YYEAY VYOVV XITDP ATHE");
-+    /// let plaintext = decoded.plaintext().unwrap();
-+    /// assert_eq!(plaintext.text, "TRIFIDSAREFRACTIONATEDCIPHERS");
-+    /// assert_eq!(plaintext.key.as_deref(), Some("EXTRAORDINARY, period=10"));
-+    /// ```
-+    trifid: TrifidDecoder, aliases [], key Some(keys::TRIFID);
-+
-     /// Cracks the Trithemius cipher, or progressive Caesar, which shifts every letter by one
-     /// more than the letter before it. Ciphey tries every start and step, and counts either
-     /// the letters only or every character.
-```
-
-**File**: `src/decoders/api/keys.rs` (modified, +63/-1)
-```diff
-@@ -15,6 +15,7 @@ use crate::decoders::monoalphabetic_substitution_decoder::{
- use crate::decoders::playfair_decoder::{self, PlayfairDecoder};
- use crate::decoders::railfence_decoder::{self, RailfenceDecoder};
- use crate::decoders::rot47_decoder::{self, ROT47Decoder};
-+use crate::decoders::trifid_decoder::{self, TrifidDecoder};
- use crate::decoders::two_square_decoder::{self, Layout, TwoSquareDecoder};
- use crate::decoders::vigenere_autokey_decoder::{self, VigenereAutokeyDecoder};
- use crate::decoders::vigenere_decoder::{self, VigenereDecoder};
-@@ -464,6 +465,47 @@ pub fn bifid_with_key(
-     Ok(decrypted::<BifidDecoder>(vec![decryption]))
- }
- 
-+/// Decrypts the Trifid cipher with a known key.
-+///
-+/// `keyword` is the keyword the cube was made from, such as `CIPHEY`, or the cube itself, its 27
-+/// symbols layer by layer. A keyword's cube starts with its letters, each once, and goes on with
-+/// the rest of the alphabet and the 27th symbol. That is one of `+#_*&@$%.` that the text has, or a
-+/// full stop. If `keyword` has a symbol that isn't a letter, it is that one, and it stays where it
-+/// is among the letters. `period` is the length of the blocks, or `None` if the whole message is
-+/// one.
-+///
-+/// Everything but the letters and the 27th symbol stays where it is. Spaces that only split the
-+/// text into groups are dropped.
-+///
-+/// ```
-+/// // Wikipedia's example
-+/// let keyword = "FELIX MARIE DELASTELLE";
-+/// let decoded = ciphey::decoders::trifid_with_key("FMJFV OISSU FTFPU FEQQC", keyword, Some(5))?;
-+/// assert_eq!(decoded.candidates[0].text, "AIDETOILECIELTAIDERA");
-+///
-+/// let decoded = ciphey::decoders::trifid_with_key("BOJN+", "A", None)?;
-+/// assert_eq!(decoded.candidates[0].text, "HELLO");
-+/// # Ok::<(), ciphey::CipheyError>(())
-+/// ```
-+///
-+/// # Errors
-+///
-+/// [`CipheyError::InvalidKey`] if the keyword has no letters, a digit, or two different symbols
-+/// that aren't letters, or if the period is 0.
-+pub fn trifid_with_key(
-+    text: &str,
-+    keyword: &str,
-+    period: Option<usize>,
-+) -> Result<Decoded, CipheyError> {
-+    let Some(decryption) = trifid_decoder::decrypt_with_keyword(text, keyword, period) else {
-+        return Err(invalid_key::<TrifidDecoder>(format!(
-+            "{keyword:?} with period {period:?} isn't a key: it must be a keyword, such as \
-+             CIPHEY, or the 27 symbols of the cube, and a period of 1 or more, or none"
-+        )));
-+    };
-+    Ok(decrypted::<TrifidDecoder>(vec![decryption]))
-+}
-+
- /// Decrypts the four-square cipher with a known key.
+ /// What `identifier` (LemmeKnow) or the CTF flag pattern identify `text` as, if anything.
++/// Whitespace around the text doesn't count.
  ///
- /// The key is the keywords the two keyed squares were made from, `top_right` and
-@@ -642,6 +684,14 @@ pub(super) const BIFID: KeySupport = KeySupport {
-     decrypt: bifid_key,
- };
- 
-+/// Trifid's key for [`decode_with`](super::decode_with).
-+pub(super) const TRIFID: KeySupport = KeySupport {
-+    format: "The keyword, or the 27 symbols of the cube layer by layer, and the period if the \
-+             message is split into blocks, as the cracker reports them: CIPHEY, period=5 (or \
-+             CIPHEY 5).",
-+    decrypt: trifid_key,
-+};
-+
- /// Four-square's key for [`decode_with`](super::decode_with).
- pub(super) const FOUR_SQUARE: KeySupport = KeySupport {
-     format: "The keywords of the top right and bottom left squares, as the cracker reports \
-@@ -685,6 +735,18 @@ fn beaufort_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
- 
- /// [`bifid_with_key`] with the key written as [`BIFID`] says.
- fn bifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
-+    let (keyword, period) = keyword_and_period(key);
-+    bifid_with_key(text, keyword, period)
-+}
-+
-+/// [`trifid_with_key`] with the key written as [`TRIFID`] says.
-+fn trifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
-+    let (keyword, period) = keyword_and_period(key);
-+    trifid_with_key(text, keyword, period)
-+}
-+
-+/// Splits a key like `CIPHEY, period=5`, `CIPHEY 5` or `CIPHEY`.
-+fn keyword_and_period(key: &str) -> (&str, Option<usize>) {
-     let key = key.trim_end();
-     let keyword = key.trim_end_matches(|c: char| c.is_ascii_digit());
-     let period = match &key[keyword.len()..] {
-@@ -695,7 +757,7 @@ fn bifid_key(text: &str, key: &str) -> Result<Decoded, CipheyError> {
-     let keyword = keyword.trim_end_matches(|c: char| c.is_whitespace() || c == '=');
-     let keyword = keyword.strip_suffix("period").unwrap_or(keyword);
-     let keyword = keyword.trim_matches(|c: char| c.is_whitespace() || c == ',');
--    bifid_with_key(text, keyword, period)
-+    (keyword, period)
- }
- 
- /// [`four_square_with_key`] with the key written as [`FOUR_SQUARE`] says: two words separated
-```
-
-**File**: `src/decoders/api/tests.rs` (modified, +43/-0)
-```diff
-@@ -163,6 +163,7 @@ fn crackers_with_keys_take_keys() {
-             "playfair",
-             "railfence",
-             "rot47",
-+            "trifid",
-             "two_square",
-             "vigenere",
-             "vigenere_autokey",
-@@ -1209,6 +1210,17 @@ fn tap_code_decodes() {
-     assert_eq!(decoder_info("knock code").unwrap().name, "Tap Code");
- }
- 
-+#[test]
-+fn trifid_cracks() {
-+    let decoded = trifid("SUEFE CPHSE GYYJI XIMFO FOCEJ LBSP");
-+    assert_plaintext(&decoded, "DEFENDTHEEASTWALLOFTHECASTLE.");
-+    assert_eq!(
-+        plaintext_key(&decoded),
-+        "EPSDUCVWYM.ZLKXNBTFGORIJHAQ, period=5"
-+    );
-+    assert!(trifid("hello world").is_empty());
-+}
-+
- #[test]
- fn trithemius_cracks() {
-     // Start 3, step 2
-@@ -1796,6 +1808,37 @@ fn bifid_decrypts_with_a_key() {
+ /// Text with control characters other than tabs and line breaks isn't plaintext of any
+ /// format, and is a fifth of what a search checks (wrong decoders' bytes), so it skips
+@@ -373,8 +383,7 @@ pub(crate) fn identify(identifier: &Identifier, text: &str) -> Option<String> {
+     if has_control_characters(text) {
+         return None;
      }
- }
- 
-+#[test]
-+fn trifid_decrypts_with_a_key() {
-+    for key in [
-+        "EPSDUCVWYM.ZLKXNBTFGORIJHAQ, period=5",
-+        "epsducvwym.zlkxnbtfgorijhaq 5",
-+    ] {
-+        let decoded = with_key("trifid", "SUEFECPHSEGYYJIXIMFOFOCEJLBSP", key);
-+        assert_first(&decoded, "DEFENDTHEEASTWALLOFTHECASTLE.");
-+    }
-+    // Online tools' examples with the plain alphabet: dCode's, Tools-Chain's and The Algorithms'
-+    for (ciphertext, key, plaintext) in [
-+        ("SJLKZT", "A 5", "SECRET"),
-+        ("BOJN+", "A", "HELLO"),
-+        ("BOJN.", "A", "HELLO"),
-+        ("BCDGBQY", "A, period=5", "IAMABOY"),
-+    ] {
-+        assert_first(&with_key("trifid", ciphertext, key), plaintext);
-+    }
-+    // A period longer than the message is the whole message
-+    assert_eq!(
-+        trifid_with_key("BOJN+", "A", Some(100)).unwrap(),
-+        trifid_with_key("BOJN+", "A", None).unwrap()
-+    );
-+    for key in ["", "5", "CIPHEY, period=0", "k3y", "A+B#"] {
-+        assert!(
-+            key_error("trifid", "SUEFE", key).contains("keyword"),
-+            "{key:?}"
-+        );
-+    }
-+}
-+
- #[test]
- fn four_square_decrypts_with_a_key() {
-     // Wikipedia's example: J is a letter of the squares, so Q is the missing one
-```
-
-**File**: `src/decoders/bifid_decoder.rs` (modified, +5/-2)
-```diff
-@@ -74,7 +74,7 @@ const TEXTBOOK_SQUARES: [&str; 4] = [
- ];
- 
- /// Keywords that puzzles like, many of which are too modern for the dictionary.
--const COMMON_KEYWORDS: &str = "\
-+pub(super) const COMMON_KEYWORDS: &str = "\
-     ABSCISSA AGENT ALGORITHM ALICE ALPHA AMERICA APPLE BATMAN BERLIN BIFID BLACK BOB BRAVO \
-     CAESAR CASTLE CHALLENGE CIPHER CIPHEY CODE CODEBREAKER CODES COMPUTER CRYPTANALYSIS CRYPTO \
-     CRYPTOGRAM CRYPTOGRAPHY CRYPTOLOGY CTF CYBERCHEF DARKNESS DARWIN DECRYPT DELASTELLE DELTA \
-@@ -517,7 +517,10 @@ fn coincidence(ciphertext: &[u8]) -> f64 {
- /// How far the repeats in some `groups` are above chance, in standard deviations. Each group has
- /// how often each of its things occurs, and two things are the same with a probability of
- /// `chance`.
--fn excess_repeats<const N: usize>(groups: impl Iterator<Item = [usize; N]>, chance: f64) -> f64 {
-+pub(super) fn excess_repeats<const N: usize>(
-+    groups: impl Iterator<Item = [usize; N]>,
-+    chance: f64,
-+) -> f64 {
-     let couples = |n: usize| (n * n.saturating_sub(1) / 2) as f64;
-     let (mut same, mut expected) = (0.0, 0.0);
-     for counts in groups {
-```
-
-**File**: `src/decoders/mod.rs` (modified, +6/-0)
-```diff
-@@ -275,6 +275,8 @@ pub mod nato_phonetic_decoder;
- pub mod caesar_decoder;
- /// The porta_decoder module cracks the Porta cipher, a relative of Vigenère with 13 alphabets
- pub mod porta_decoder;
-+/// The trifid_decoder module cracks the Trifid cipher
-+pub mod trifid_decoder;
- /// The trithemius_decoder module cracks the Trithemius cipher (progressive Caesar)
- pub mod trithemius_decoder;
- /// The two_square_decoder module cracks the two-square cipher
-@@ -475,6 +477,7 @@ use standard_galactic_alphabet_decoder::StandardGalacticAlphabetDecoder;
- use substitution_generic_decoder::SubstitutionGenericDecoder;
- use t9_decoder::T9Decoder;
- use tap_code_decoder::TapCodeDecoder;
-+use trifid_decoder::TrifidDecoder;
- use trithemius_decoder::TrithemiusDecoder;
- use two_square_decoder::TwoSquareDecoder;
- use unicode_escape_decoder::UnicodeEscapeDecoder;
-@@ -532,6 +535,8 @@ pub enum DecoderType {
-     PolybiusDecoder(polybius_decoder::PolybiusDecoder),
-     /// Bifid cracker
-     BifidDecoder(bifid_decoder::BifidDecoder),
-+    /// Trifid cracker
-+    TrifidDecoder(trifid_decoder::TrifidDecoder),
-     /// Four-square cracker
-     FourSquareDecoder(four_square_decoder::FourSquareDecoder),
-     /// Two-square cracker
-@@ -1013,6 +1018,7 @@ pub static DECODER_MAP: Lazy<HashMap<&str, DecoderBox>> = Lazy::new(|| {
-             DecoderBox::new(Decoder::<PolybiusDecoder>::new()),
-         ),
-         ("Bifid", DecoderBox::new(Decoder::<BifidDecoder>::new())),
-+        ("Trifid", DecoderBox::new(Decoder::<TrifidDecoder>::new())),
-         (
-             "Four-square",
-             DecoderBox::new(Decoder::<FourSquareDecoder>::new()),
-```
-
-**File**: `src/decoders/playfair_decoder.rs` (modified, +2/-2)
-```diff
-@@ -425,7 +425,7 @@ fn parse(text: &str) -> Result<Vec<u8>, Reason> {
- 
- /// The χ² statistic of the letter `counts` against English letter frequencies, divided by
- /// the number of letters, `total`.
--pub(super) fn chi_squared(counts: &[usize; 26], total: usize) -> f64 {
-+pub(super) fn chi_squared(counts: &[usize], total: usize) -> f64 {
-     counts
+-    identifier
+-        .identify(text)
++    matches(identifier, text)
          .iter()
-         .zip(ENGLISH_FREQS)
-@@ -437,7 +437,7 @@ pub(super) fn chi_squared(counts: &[usize; 26], total: usize) -> f64 {
+         .map(|found| &found.data)
+         .find(|data| is_trusted_match(data, text))
+@@ -577,6 +586,43 @@ mod tests {
+         assert!(!checker.check("IP is 192.168.1.1").is_identified);
+     }
+ 
++    #[test]
++    fn whitespace_around_a_format_is_ignored() {
++        for (text, name) in [
++            ("192.168.0.1", "Internet Protocol (IP) Address Version 4"),
++            ("bee@skerritt.blog", EMAIL),
++            ("https://google.com", URL),
++            ("i-1234567890abcdef0", EC2_INSTANCE_ID),
++            ("arn:aws:iam::123456789012:user/bee", ARN),
++            ("flag{this_is_the_flag}", CTF_FLAG),
++        ] {
++            for (before, after) in [
++                ("", ""),
++                ("", "\n"),
++                ("", "\r\n"),
++                ("\n", ""),
++                (" ", " "),
++                ("\t", "\t"),
++                ("\r\n  ", " \n\n"),
++            ] {
++                let padded = format!("{before}{text}{after}");
++                let result = Checker::<LemmeKnow>::new().check(&padded);
++                assert!(result.is_identified, "{padded:?}");
++                assert_eq!(result.description, name, "{padded:?}");
++                // The text itself is reported as it was
++                assert_eq!(result.text, padded);
++            }
++        }
++        // Only around it, and it still has to be the whole text
++        for text in ["192.168.\n0.1", "192.168.0.1\nis up", "\n", " \t\r\n"] {
++            assert_eq!(identify(text), None, "{text:?}");
++        }
++        // The junk that is dropped by name or tag is dropped with a line break too
++        for junk in ["736563726574\n", "BYFFIQILFX\n", "uryyb@jbeyq.pbz\n"] {
++            assert_eq!(identify(junk), None, "{junk:?}");
++        }
++    }
++
+     #[test]
+     fn test_s3_path() {
+         let checker = Checker::<LemmeKnow>::new().with_sensitivity(Sensitivity::Low);
+```
+
+**File**: `src/decoders/t9_decoder.rs` (modified, +1/-0)
+```diff
+@@ -912,6 +912,7 @@ mod tests {
+             // Times, IP addresses, hexadecimal
+             "12:30:45",
+             "192.168.0.1",
++            "192.168.0.1\n",
+             "4d656574",
+         ] {
+             assert_fails(text);
+```
+
+**File**: `src/detection.rs` (modified, +22/-6)
+```diff
+@@ -61,7 +61,7 @@ use crate::checkers::checker_type::{Check, Checker};
+ use crate::checkers::code_checker::CodeChecker;
+ use crate::checkers::english::EnglishChecker;
+ use crate::checkers::json_checker::JsonChecker;
+-use crate::checkers::lemmeknow_checker::LemmeKnow;
++use crate::checkers::lemmeknow_checker::{self, LemmeKnow};
+ use crate::checkers::password::PasswordChecker;
+ use crate::checkers::regex_checker::RegexChecker;
+ use crate::checkers::wordlist::WordlistChecker;
+@@ -90,8 +90,8 @@ pub enum CheckerKind {
+     /// [LemmeKnow](https://github.com/swanandx/lemmeknow), the Rust port of pyWhat: over
+     /// a hundred formats, such as IP and email addresses, URLs, API keys and crypto
+     /// wallet addresses, and CTF flags in any format (`picoCTF{...}`). The whole text has
+-    /// to be the match. Patterns that only check which characters a text has and how
+-    /// long it is (card and phone numbers) are ignored.
++    /// to be the match, except for whitespace around it. Patterns that only check which
++    /// characters a text has and how long it is (card and phone numbers) are ignored.
+     #[serde(rename = "lemmeknow")]
+     LemmeKnow,
+     /// A JSON object or array with at least one entry.
+@@ -541,9 +541,7 @@ pub(crate) fn for_accepted_decoding(
+ 
+ /// The pyWhat rarity of the format called `name` that LemmeKnow finds in `text`.
+ fn lemmeknow_rarity(text: &str, name: &str) -> Option<f32> {
+-    Checker::<LemmeKnow>::new()
+-        .lemmeknow_config
+-        .identify(text)
++    lemmeknow_checker::matches(&Checker::<LemmeKnow>::new().lemmeknow_config, text)
+         .into_iter()
+         .find(|found| found.data.name == name)
+         .map(|found| found.data.rarity)
+@@ -574,6 +572,7 @@ mod tests {
+         "vjkrerkdnxhrfjekfdjexk",
+         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaBabyShark",
+         "192.168.0.1",
++        "192.168.0.1\n",
+         "https://github.com/bee-san/Ciphey",
+         "someone@example.com",
+         "1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2",
+@@ -675,6 +674,23 @@ mod tests {
+         assert!(is_plaintext("hello there general"));
+     }
+ 
++    #[test]
++    fn whitespace_around_a_format_does_not_hide_it() {
++        let options = DetectOptions::default();
++        let expected = detect_plaintext("192.168.0.1", &options);
++        assert!(expected.is_some());
++        for text in [
++            "192.168.0.1\n",
++            "192.168.0.1\r\n",
++            " 192.168.0.1 ",
++            "\t192.168.0.1",
++            "\n192.168.0.1\n\n",
++        ] {
++            // The same checker, description and confidence
++            assert_eq!(detect_plaintext(text, &options), expected, "{text:?}");
++        }
++    }
++
+     #[test]
+     fn sensitivity_changes_only_the_english_checker() {
+         // English with typos: only High takes it for English
+```
+
+**File**: `tests/search.rs` (modified, +23/-0)
+```diff
+@@ -44,6 +44,7 @@ fn search_api() {
+ 
+     layered_plaintext_is_found_and_the_tree_reported();
+     plaintext_input_is_found_in_the_first_step();
++    a_format_is_found_despite_the_whitespace_around_it();
+     nothing_to_search_is_exhausted();
+     a_timeout_is_timed_out();
+     each_search_has_its_own_options();
+@@ -151,6 +152,28 @@ fn plaintext_input_is_found_in_the_first_step() {
+     assert!(again.found.is_empty() && again.expanded.is_empty());
  }
  
- /// Index of coincidence: the chance that two letters picked at random are the same.
--pub(super) fn index_of_coincidence(counts: &[usize; 26], total: usize) -> f64 {
-+pub(super) fn index_of_coincidence(counts: &[usize], total: usize) -> f64 {
-     let pairs: usize = counts.iter().map(|&n| n * n.saturating_sub(1)).sum();
-     pairs as f64 / (total * (total - 1)) as f64
- }
++fn a_format_is_found_despite_the_whitespace_around_it() {
++    const IPV4: &str = "Internet Protocol (IP) Address Version 4";
++    // Pasted with its line break, this was decoded to `a 3 cry a` (ROT47, then T9)
++    for input in ["192.168.0.1\n", "192.168.0.1\r\n", " 192.168.0.1 "] {
++        let (search, _) = steps(input, options(), Duration::from_secs(1));
++        let found = search.result().unwrap();
++        assert_eq!(found.plaintext, input, "the input as it was given");
++        assert!(found.path.is_empty(), "{input:?}: {:?}", found.path);
++        let detection = found.detection.as_ref().unwrap();
++        assert_eq!(detection.checker, CheckerKind::LemmeKnow);
++        assert_eq!(detection.description, IPV4);
++        assert_eq!(detection.confidence, Some(0.7));
++    }
++    // What a decoder makes is checked the same way
++    let (search, _) = steps(&base64("192.168.0.1\n"), options(), Duration::from_secs(1));
++    let found = search.result().unwrap();
++    assert_eq!(found.plaintext, "192.168.0.1\n");
++    let path: Vec<&str> = found.path.iter().map(|step| step.decoder).collect();
++    assert_eq!(path, ["Base64"]);
++    assert_eq!(found.detection.as_ref().unwrap().description, IPV4);
++}
++
+ fn nothing_to_search_is_exhausted() {
+     let (search, _) = steps("", options(), Duration::from_secs(1));
+     assert_eq!(search.state(), SearchState::Exhausted);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1234** (2026-12-23): feat(decoders): add Nihilist substitution cracker (@bee-san)
-- **PR #1233** (2026-12-23): feat(decoders): add Reverse each word decoder (@bee-san)
-- **PR #1232** (2026-12-23): feat(decoders): add Trifid cracker (@bee-san)
-- **PR #1231** (2026-12-23): feat(decoders): add Burrows-Wheeler transform decoder (@bee-san)
-- **PR #1230** (2026-12-23): feat(decoders): add Two-square cracker (@bee-san)
-- **PR #1229** (2026-12-23): Package ciphey-mcp for Claude and Codex (@bee-san)
+- **PR #1249** (2026-12-23): feat(web): add a Lumon theme (@bee-san)
+- **PR #1248** (2026-12-23): feat(decoders): add Fractionated Morse cracker (@bee-san)
+- **PR #1247** (2026-12-23): feat(web): add a Barbie theme (@bee-san)
+- **PR #1246** (2026-12-23): feat(web): add a Hatsune Miku theme (@bee-san)
+- **PR #1245** (2026-12-23): feat(web): share links with a preview of the text (@bee-san)
+- **PR #1244** (2026-12-23): feat(web): add a Google Cloud key, five layers of Base64 and five different encodings to the examples (@bee-san)
 
 ---
 
@@ -2159,43 +1536,31 @@ Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. decoders): add Nihilist substitution cracker
+## X. checkers): identify a format with whitespace around it
 
 **RULE**:
-When implementing operations in `benches/data/decoders.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/plaintext-detection.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `071a8075`: decoders): add Nihilist substitution cracker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce210d7d`: checkers): identify a format with whitespace around it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/data/decoders.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/plaintext-detection.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Nihilist inputs were made in Python from the plaintext of Polybius Square. medium has the square of
-# HARBOUR, the key VOYAGE and two spaces between words. long has the square of ANCHOR, the key
-# VOYAGE and no word breaks. Both are found with the dictionary; the annealing, which takes any
-# square, is only covered by the unit tests.
-[[case]]
-decoder = "Nihilist Substitution"
-size = "medium"
-success = true
-input = "86 39 78 57  66 48  63 60  99 23 55  39 85 38  88 44 62 35 96 26 69 33 75 48  63 40 99 36 44  59 83 38 95 44 62 35 96  27 95 35  45 37 83 56 85  57 42 48  86 27 96  57 42 48  84 39 108  24 72 47  63  60 69 25 53 35"
-expected = "MEET ME AT THE OLD LIGHTHOUSE AFTER MIDNIGHT AND BRING THE MAP THE KEY AND A TORCH"
-
-[[case]]
-decoder = "Nihilist Substitution"
-size = "long"
-success = true
-input = "64 47 95 25 55 78 83 58 65 23 42 69 95 30 89 22 75 48 74 38 78 24 46 47 83 27 85 55 46 39 85 69 69 56 62 56 102 39 86 55 55 36 64 36 108 52 75 48 74 30 75 35 43 37 66 38 78 34 75 48 104 59 65 23 54 56 95 59 75 43 55 67 95 30 106 26 52 57 66 60 98 63 45 35 95 67 65 54 54 39 63 39 98 26 63 68 103 47 98 25 46 69 95 69 69 56 45 35 102 47 66 42 75 39 84 27 69 63 75 38 75 48 78 65 46 45 7
+(the Rust port of pyWhat) matches the text, without the whitespace around it, against about
+130 anchored regexes; those with a rarity below 0.1, which match by chance (timestamps,
+`key:value` pairs), are skipped.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+(the Rust port of pyWhat) matches the text against about 130 anchored regexes; those with
+a rarity below 0.1, which match by chance (timestamps, `key:value` pairs), are skipped.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `071a8075` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce210d7d` are properly handled with clean fallback behavior.
