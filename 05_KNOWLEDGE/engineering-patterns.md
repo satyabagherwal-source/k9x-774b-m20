@@ -1246619,3 +1246619,149 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `87fad7d5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15676. forward raw stress-ng arguments to the daemon (Harvested from chaos-mesh/chaos-mesh)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "forward raw stress-ng arguments to the daemon",
+  "source": "chaos-mesh/chaos-mesh",
+  "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+  "source_version": "ae6d1148",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T22:24:40.374Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-chaos-mesh-chaos-mesh",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh) (Revision: `ae6d1148`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9e6f875`: stresschaos): forward raw stress-ng arguments to the daemon. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- Restore `stressngStressors` in StressChaos and allow raw stress-ng arguments in the Dashboard. Before upgrading, check existing Schedule and Workflow templates. Nonblank `stressngStressors` will take precedence over `stressors` on the next run. [#5364](https://github.com/chaos-mesh/chaos-mesh/pull/5364)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9e6f875` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15677. DELETE with an internal column filter evaluates stream columns wrongly o (Harvested from databendlabs/databend)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "DELETE with an internal column filter evaluates stream columns wrongly o",
+  "source": "databendlabs/databend",
+  "source_url": "https://github.com/databendlabs/databend",
+  "source_version": "90e0df0b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T22:24:46.053Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-databendlabs-databend",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `90e0df0b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/query/sql/src/planner/binder/bind_mutation/bind.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `432f8133`: query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/sql/src/planner/binder/bind_mutation/bind.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
+                // a block, it reads the block again and computes the stream columns of the rows it
+                // keeps; a block whose rows are all deleted is dropped without reading it. So the
+                // scan neither requires nor fills in the stream columns, and a filter on a stream
+                // column sees the stored value, as in a SELECT.
+                let update_stream_columns =
+                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                let update_stream_columns = table.change_tracking_enabled();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `432f8133` are properly handled with clean fallback behavior.

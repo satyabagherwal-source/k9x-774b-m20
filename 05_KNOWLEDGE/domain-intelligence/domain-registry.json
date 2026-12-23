@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T22:06:18.909Z",
+  "last_updated": "2026-12-23T22:24:58.693Z",
   "total_records": 4700,
   "domains": {
     "A": {
@@ -10989,8 +10989,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-ista-das.md",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "38488c97e7be596dc9888cf7d7348a62c21cf672ae8142bdd35cd9388898255a",
-      "created_at": "2026-12-19T00:55:32.657Z"
+      "content_hash": "4168efc9203d7eaabbf168e6814610a5c8171929143a6ac1b435ce593afe41bf",
+      "created_at": "2026-12-23T22:24:30.124Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-core-invariants",
@@ -11058,8 +11058,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "24e66f1a0a1799b605d271867116c3ffe2128ebbad44383ea5c89cd032c7fee9",
-      "created_at": "2026-12-19T00:55:57.502Z"
+      "content_hash": "a35dfce3d822768bdda061b5eb8469da1097027c4fca92a43618259017d4e93b",
+      "created_at": "2026-12-23T22:24:52.589Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -13689,8 +13689,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "141e4fb55b0621abc5dc59d96db029d797cd9a572276ac2c0659a16e68416013",
-      "created_at": "2026-12-22T06:39:32.093Z"
+      "content_hash": "9272fe38b4ee655107d3379aab6fd2631bbe8a8652b883b235181370691e5b0c",
+      "created_at": "2026-12-23T22:24:48.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -23480,8 +23480,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "94dd2ecf12d7e9237f14629c07372fd22b506fc95ebbefca125333b505543a99",
-      "created_at": "2026-12-22T06:39:37.414Z"
+      "content_hash": "20017f9f784def85fbb6c3ed995789e734935bf6023e63557450f5fd7b65d449",
+      "created_at": "2026-12-23T22:24:58.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -50167,8 +50167,8 @@
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "0b8e82c70e954f63bdeb02d719ff22aad30a3da8a0d1538abe83b0eca06ecd0f",
-      "created_at": "2026-12-11T08:01:22.832Z"
+      "content_hash": "07203fe262bd9e67d7c789c781d4e568705df50f6d4ba88d876a21b3beb01ef4",
+      "created_at": "2026-12-23T22:24:42.638Z"
     },
     "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
@@ -50176,8 +50176,8 @@
       "title": "Human & Need Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-learnings-human-need-intelligence-chaos-mesh-chaos-mesh-le.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "3641920d51a4ffd36a60270d8b562638857002185a88ee3821a684377922e5e6",
-      "created_at": "2026-12-11T08:02:31.233Z"
+      "content_hash": "525f35d09aae91d22cb888b0e741d51bc4362d0fa59981816413970962390fa0",
+      "created_at": "2026-12-23T22:24:56.193Z"
     },
     "DOM-J-068F8BD9": {
       "record_id": "DOM-J-068F8BD9",

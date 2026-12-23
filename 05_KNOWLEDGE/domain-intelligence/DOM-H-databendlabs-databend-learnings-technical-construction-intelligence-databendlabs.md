@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T06:39:36.847Z",
+  "timestamp": "2026-12-23T22:24:57.944Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T06:39:36.847Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T22:24:57.944Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `05ac3e28`  
+> **Source Version**: `90e0df0b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T06:39:29.541Z  
+> **Timestamp**: 2026-12-23T22:24:44.791Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T06:39:29.536Z  
+> **Harvest Timestamp**: 2026-12-23T22:24:44.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9540 stars
+- **Stars / Engagement**: 9543 stars
 
 ---
 
@@ -1293,11 +1293,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21556** (2026-12-22): **fix(query): allow [query.settings] in config file together with QUERY_SETTINGS_* env**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  When the config file has `[query.settings]` and any `QUERY_SETTINGS_*` env var is also set, `databend-query` failed at startup with `default must contain key`, even if the two sources set different settings. The panic came from serfig's `merge_map`, which required every map key to exist in the default value. This PR bumps serfig to the fix in datafuse-extras/serfig#1.  ```toml # config file [query.settings] aggregate_spilling_memory_ratio = 60 join_spilling_memory_ratio = 60 ``` ```bash QUERY_SETTINGS_AGGREGATE_SPILLING_MEMORY_RATIO=50 QUERY_SETTINGS_ENABLE_AUTO_MATERIALIZE_CTE=0 databend-query -c query.toml ```  | Setting | `main` | This PR | | --- | --- | --- | | startup | panic: `default must contain key` | starts | | `aggregate_spilling_memory_ratio` (file and env) | - | `50`, env wins | | `join_spilling_memory_ratio` (file only) | - | `60` | | `enable_auto_materialize_cte` (env only) | - | `0` |  Checked on a debug build with S3 storage: the scenario above starts, `system.settings` shows the values in the table as `LOCAL`, and a table write and read on S3 work.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [x] Dependency or tooling update - [ ] Documentation - [ ] Ot
+- **Issue #21579** (2026-12-23): **fix(query): rebuild cluster stats in the session time zone**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Writes evaluate cluster keys in the session's function context, but cluster stats that a block or segment does not carry were rebuilt from column stats with `FunctionContext::default()` (UTC). East of UTC, `CLUSTER BY (to_date(ts))` gave blocks written before the `CLUSTER BY` the previous day, so the two kinds of blocks disagreed. Affected: `clustering_statistics()`, `clustering_information()`, RECLUSTER task selection, and segment summaries that mutations write. - The rebuild now uses the session's function context, the same one writes use. - Follow-up from #21578, which fixed the same `FunctionContext::default()` mismatch in bloom pruning. The remaining production uses parse numeric parameters (`numbers()`, `range()`, aggregate params) or re-check decimal widths, and do not depend on the context.  ```sql SET timezone = 'Asia/Shanghai'; CREATE TABLE t(ts TIMESTAMP); INSERT INTO t VALUES ('2024-01-10 03:00:00');   -- written before CLUSTER BY ALTER TABLE t CLUSTER BY (to_date(ts)); INSERT INTO t VALUES ('2024-01-10 03:00:00'); SELECT min, max FROM clustering_statistics('db', 't'); ```  | Block | `main` | This PR | |---|---|---| | Written after `CLUSTER BY` (stats from the write) | `['2024-01-10']` | `['2024-01-10']` | | Written before `CLUSTER BY` (stats rebuilt) | `['2024-01-09']` | `['2024-01-10']` |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test
 
-- **Issue #21555** (2026-12-22): **chore(query): retire unused settings and server config options with silent compatibility**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Remove 18 zero-reader SQL settings (and 5 unused setter methods) from `DefaultSettings` and `system.settings` while keeping legacy `SET`, `UNSET`, `CREATE TASK`, HTTP session, and admin mutations as silent no-ops. - Remove 45 dead or long-deprecated server configuration fields and error stubs across `[query]`, `[cache]`, `[spill]`, `[log]`, `[meta]`, `[storage]`, and `[catalog]`, keeping legacy TOML keys, environment variables, and hidden CLI flags accepted without startup errors. - Harden persisted task execution to ignore unknown historical `session_params` keys on upgrade, and remove 4 duplicate no-op `MERGE INTO` logic test wrappers.  ```sql -- Retired settings are omitted from system.settings, while legacy statements remain no-ops: SET enable_distributed_merge_into = 1; UNSET enable_distributed_merge_into; SELECT count() FROM system.settings WHERE name = 'enable_distributed_merge_into'; -- 0 ```  | Surface | `main` | `This PR` | | --- | --- | --- | | 18 unused SQL settings (`enable_distributed_merge_into`, `collation`, `use_parquet2`, etc.) | Listed in `system.settings` with no runtime effect | Omitted from `system.settings`; `SET` / `UNSET` / `TASK` / HTTP / admin remain silent no-ops | | Persisted `TASK` with retired `session_params` | Fails task run with `UnknownVariable` if setting is removed | Logs warning and skips unknown setting key without failing run 
+- **Issue #21577** (2026-12-23): **fix(query): let a CTE inside a correlated subquery reference the outer query**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21156 - Regression from #21076: a CTE defined inside a correlated scalar or `EXISTS` subquery could not read columns of the outer query and failed with `1065 column ... doesn't exist`. #21076 bound every CTE body with no parent scope, which also dropped the scope that encloses the `WITH` clause. - The CTE now records that enclosing scope where it is defined, and its body is bound with it. Columns that only the referencing site provides (e.g. the left side of a `LATERAL`) stay invisible, as #21076 intended.  ```sql SELECT a, (WITH cte AS (SELECT CASE WHEN test.a = 11 THEN 22 END) SELECT * FROM cte) FROM test; ```  | Query | `main` | This PR | |---|---|---| | CTE in correlated scalar / `EXISTS` subquery reads an outer column | `1065 column a doesn't exist` | correct rows | | CTE body reads a column only the referencing `LATERAL` provides | `1065` | `1065` (unchanged) |  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1314,389 +1314,1093 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55c20254` (2026-12-21)
-**Commit Message**: fix(query): lex quoted strings in a loop instead of a regex (#21546)
+### Incident Patch 1: `432f8133` (2026-12-23)
+**Commit Message**: fix(query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables (#21481)
 
-* fix(query): lex quoted strings in a loop instead of a regex
+* feat(query): do not fill in stream columns in the scan of a DELETE
 
-logos lexes the regex of a quoted string with a call per byte. Debug
-builds do not turn those calls into a loop, so a literal of a few hundred
-KiB overflows the stack. `INSERT ... SELECT repeat('a', 1000000)` crashed
-the query server this way when the plan, holding the folded 1 MB literal,
-was masked for the log.
+On a change tracking table, a DELETE that goes through a table scan (a
+subquery or an internal column in the filter) made the target scan read the
+three stream columns and fill them in for every row. The DELETE only takes
+`_row_id` from the scan: the blocks it rewrites are read again and the stream
+columns of the rows it keeps are computed then.
 
-Lex single-quoted, double-quoted and backquoted strings with a `memchr`
-loop, as block comments already are. It matches the replaced regexes,
-including logos treating a doubled quote as part of the string, so `'''`
-stays an error; a test compares both on every short input.
+Stop requiring the stream columns and stop setting `update_stream_columns` on
+the target scan of a DELETE. A filter on a stream column now sees the stored
+value, as in a SELECT and in a DELETE without internal columns.
 
-* fix(query): rewrite the quoted string regexes instead of lexing in a loop
+* test(query): keep only the copy-on-write DELETE cases in 09_0076
 
-`(a|b)*` written as `a*(ba*)*` matches the same strings, and logos lexes
-the `[^']*` runs in a loop, so the hand-written lexer is not needed.
+Since main routes a plain subquery DELETE to MutationInPlace, the subquery
+case no longer reaches the changed scan, and the whole-block case does not
+depend on the stream columns. Drop both, use the untouched block for the
+stored-value filter, and tighten the comments.
 
-* docs(query): say only the plain runs of a quoted string are lexed in a loop
+* test(query): check that a copy-on-write DELETE on internal columns reads no column
 
-**File**: `src/query/ast/src/parser/token.rs` (modified, +27/-3)
+* test(query): co
+
+**File**: `src/query/sql/src/planner/binder/bind_mutation/bind.rs` (modified, +7/-1)
 ```diff
-@@ -217,9 +217,13 @@ pub enum TokenKind {
-     #[regex(r#"\$[0-9]+"#)]
-     ColumnPosition,
- 
--    #[regex(r#"`([^`]|``)*`"#)]
--    #[regex(r#""([^"\\]|\\.|"")*""#)]
--    #[regex(r#"'([^'\\]|\\.|'')*'"#)]
-+    // `(a|b)*` written as `a*(ba*)*`: logos lexes each repetition of `(a|b)*` with a call, which
-+    // overflows the stack of a debug build on a literal of a few hundred KiB. Only the plain
-+    // `[^']*` runs are lexed in a loop: each escape or doubled quote still takes a call, and so
-+    // does each character of `$$ ... $$` below. Release builds turn the calls into a loop.
-+    #[regex(r#"`[^`]*(``[^`]*)*`"#)]
-+    #[regex(r#""[^"\\]*((\\.|"")[^"\\]*)*""#)]
-+    #[regex(r#"'[^'\\]*((\\.|'')[^'\\]*)*'"#)]
-     LiteralString,
- 
-     #[regex(r#"\$\$([^\$]|(\$[^\$]))*\$\$"#)]
-@@ -2114,8 +2118,28 @@ pub fn all_reserved_keywords() -> impl Iterator<Item = String> {
- 
- #[cfg(test)]
- mod tests {
-+    use logos::Logos;
-+
-+    use super::TokenKind;
-     use super::all_reserved_keywords;
- 
-+    #[test]
-+    fn test_long_quoted_string() {
-+        let source = format!("SELECT '{}'", "a".repeat(1_000_000));
-+        let tokens = std::thread::Builder::new()
-+            .stack_size(256 * 1024)
-+            .spawn(move || {
-+                TokenKind::lexer(&source)
-+                    .spanned()
-+                    .map(|(token, span)| (token, span.len()))
-+                    .collect::<Vec<_>>()
-+            })
-+            .unwrap()
-+            .join()
-+            .unwrap();
-+        assert_eq!(tokens[1..], [(TokenKind::LiteralString, 1_000_002)]);
-+    }
-+
-     #[test]
-     fn test_is_ident_or_keyword_token() {
-         use super::is_ident_or_keyword_token;
-```
-
----
-
-### Incident Patch 2: `e6cb74f5` (2026-12-21)
-**Commit Message**: fix(storage): prune by runtime inlist filters off the IO runtime (#21547)
-
-* fix(storage): prune by runtime inlist filters off the IO runtime
-
-The scan pruned each block by the runtime inlist filters on the IO
-runtime, and for the bloom index check it digested every inlist value
-again for each block. With the bloom filters cached nothing yields, so
-one poll checked many blocks; 3000 values over 100 blocks took over the
-200 ms debug budget of an IO poll.
-
-- Run `ExprRuntimePruner::prune` on the pruning runtime, as the bloom
-  pruning of the plan does; the IO runtime only awaits it.
-- Compute the bloom columns and value digests of a filter once per
-  pruner (`RuntimeInlistBloomProbe`) instead of once per block.
-
-* fix(storage): only move runtime filter pruning to the pruning runtime
-
-Drop the per-pruner digest cache and spawn from the scan instead of inside
-ExprRuntimePruner, which keeps the fix to the scan and its tests unchanged.
-
-* fix(storage): abort offloaded runtime filter pruning with the scan and charge its CPU time
-
-Await the pruning task through `Runtime::try_join_all`, which aborts it when
-the scan is dropped, and charge the polls of the task to the `CpuTime` of
-the scan, 
-
-**File**: `src/query/storages/fuse/src/operations/read/read_data_transform.rs` (modified, +18/-5)
-```diff
-@@ -16,6 +16,8 @@ use std::any::Any;
- use std::future::Future;
- use std::sync::Arc;
- 
-+use databend_common_base::runtime::GlobalPruningRuntime;
-+use databend_common_base::runtime::Runtime;
- use databend_common_base::runtime::profile::Profile;
- use databend_common_base::runtime::profile::ProfileStatisticsName;
- use databend_common_catalog::plan::InternalColumnType;
-@@ -82,7 +84,7 @@ pub struct ReadDataTransform {
-     index_score: Option<InternalColumnType>,
-     context: Arc<dyn TableContext>,
-     runtime_scan_filters: RuntimeScanFilters,
--    expr_runtime_pruner: Option<ExprRuntimePruner>,
-+    expr_runtime_pruner: Option<Arc<ExprRuntimePruner>>,
-     two_phase_rf_gate: Arc<TwoPhaseRfGate>,
-     two_phase_rf: Option<TwoPhaseRfPlan>,
-     two_phase_rf_initialized: bool,
-@@ -166,7 +168,7 @@ impl ReadDataTransform {
-         Ok(())
-     }
- 
--    fn create_runtime_pruners(&self) -> Result<ExprRuntimePruner> {
-+    fn create_runtime_pruners(&self) -> Result<Arc<ExprRuntimePruner>> {
-         let read_settings = self.read_block_context.read_settings();
-         let inlist_bloom_prune_threshold =
-             self.context
-@@ -187,7 +189,7 @@ impl ReadDataTransform {
-                 .collect(),
-         );
- 
--        Ok(runtime_filter)
-+        Ok(Arc::new(runtime_filter))
-     }
- 
-     fn consume(&mut self, mut data: DataBlock) -> Result<()> {
-@@ -249,15 +251,26 @@ impl ReadDataTransform {
-         }
-     }
- 
-+    async fn prune_by_runtime_filters(&self, part: &PartInfoPtr) -> Result<bool> {
-+        let pruner = self.expr_runtime_pruner.clone().unwrap();
-+        if pruner.is_empty() {
-+            return pruner.prune(part).await;
-+        }
-+        let runtime = GlobalPruningRuntime::try_instance()
-+            .ok_or_else(|| ErrorCode::Internal("the global pruning runtime is not set up"))?;
-+        let part = part.clone();
-+        let task = runtime.spawn(async move { pruner.prune(&part).await });
-+        Runtime::try_join_all([task]).await?.pop().unwrap()
-+    }
-+
-     async fn read_next(&mut self) -> Result<()> {
-         // Batch only the metadata. Return each block before reading the next one so downstream
-         // backpressure bounds both the read concurrency and the buffered block data.
-         while let Some(part) = self.parts.next() {
--            let expr_runtime_pruner = self.expr_runtime_pruner.as_ref().unwrap();
-             let part_info = FuseBlockPartInfo::from_part(&part)?;
-             let stats = Self::runtime_scan_stats(part_info);
-             if self.runtime_scan_filters.should_prune(stats)
--                || expr_runtime_pruner.prune(&part).await?
-+                || self.prune_by_runtime_filters(&part).await?
-             {
-                 continue;
+@@ -622,7 +622,13 @@ impl Binder {
+                 }
              }
+             MutationStrategy::MatchedOnly | MutationStrategy::MixedMatched => {
+-                let update_stream_columns = table.change_tracking_enabled();
++                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
++                // a block, it reads the block again and computes the stream columns of the rows it
++                // keeps; a block whose rows are all deleted is dropped without reading it. So the
++                // scan neither requires nor fills in the stream columns, and a filter on a stream
++                // column sees the stored value, as in a SELECT.
++                let update_stream_columns =
++                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
+                 let is_lazy_table = match mutation_type {
+                     MutationType::Merge => {
+                         self.ctx.get_settings().get_enable_merge_into_row_fetch()?
 ```
 
-**File**: `src/query/storages/fuse/src/pruning/expr_runtime_pruner.rs` (modified, +4/-0)
+**File**: `src/query/sql/test-support/src/lite_context.rs` (modified, +31/-2)
 ```diff
-@@ -227,6 +227,10 @@ impl ExprRuntimePruner {
+@@ -48,6 +48,7 @@ use databend_common_catalog::lock::LockTableOption;
+ use databend_common_catalog::plan::DataSourcePlan;
+ use databend_common_catalog::plan::PartInfoPtr;
+ use databend_common_catalog::plan::Partitions;
++use databend_common_catalog::plan::StreamColumn;
+ use databend_common_catalog::query_kind::QueryKind;
+ use databend_common_catalog::runtime_filter_info::RuntimeBloomFilter;
+ use databend_common_catalog::runtime_filter_info::RuntimeFilterEntry;
+@@ -67,10 +68,14 @@ use databend_common_config::GlobalConfig;
+ use databend_common_config::InnerConfig;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_expression::BLOCK_NAME_COLUMN_ID;
+ use databend_common_expression::ColumnId;
+ use databend_common_expression::ComputedExpr;
+ use databend_common_expression::Expr;
+ use databend_common_expression::FunctionContext;
++use databend_common_expression::ORIGIN_BLOCK_ID_COL_NAME;
++use databend_common_expression::ORIGIN_BLOCK_ROW_NUM_COL_NAME;
++use databend_common_expression::ORIGIN_VERSION_COL_NAME;
+ use databend_common_expression::QuerySpecificValues;
+ use databend_common_expression::ROW_ID_COLUMN_ID;
+ use databend_common_expression::Scalar;
+@@ -95,6 +100,7 @@ use databend_common_settings::Settings;
+ use databend_common_sql::Metadata;
+ use databend_common_sql::NameResolutionContext;
+ use databend_common_sql::Planner;
++use databend_common_sql::binder::STREAM_COLUMN_FACTORY;
+ use databend_common_sql::normalize_identifier;
+ use databend_common_sql::optimize;
+ use databend_common_sql::optimizer::OptimizerContext;
+@@ -124,6 +130,7 @@ use databend_storages_common_table_meta::meta::ColumnTopN;
+ use databend_storages_common_table_meta::meta::TableMetaTimestamps;
+ use databend_storages_common_table_meta::meta::TableSnapshot;
+ use databend_storages_common_table_meta::table::ChangeType;
++use databend_storages_common_table_meta::table::OPT_KEY_CHANGE_TRACKING;
+ 
+ use crate::ReplayInput;
+ use crate::ReplayRowAccessPolicy;
+@@ -355,9 +362,31 @@ impl Table for FakeTable {
          }
      }
  
-+    pub fn is_empty(&self) -> bool {
-+        self.exprs.is_empty()
+-    // for test MERGE INTO
++    // for test MERGE INTO, and DELETE with `_block_name`
+     fn supported_internal_column(&self, column_id: ColumnId) -> bool {
+-        column_id == ROW_ID_COLUMN_ID
++        column_id == ROW_ID_COLUMN_ID || column_id == BLOCK_NAME_COLUMN_ID
 +    }
 +
-     /// Prune a partition based on expressions.
-     /// Returns true if the partition should be pruned.
-     pub async fn prune(&self, part: &PartInfoPtr) -> Result<bool> {
++    fn change_tracking_enabled(&self) -> bool {
++        self.table_info
++            .meta
++            .options
++            .get(OPT_KEY_CHANGE_TRACKING)
++            .is_some_and(|value| value.eq_ignore_ascii_case("true"))
++    }
++
++    fn stream_columns(&self) -> Vec<StreamColumn> {
++        if !self.change_tracking_enabled() {
++            return vec![];
++        }
++        [
++            ORIGIN_VERSION_COL_NAME,
++            ORIGIN_BLOCK_ID_COL_NAME,
++            ORIGIN_BLOCK_ROW_NUM_COL_NAME,
++        ]
++        .into_iter()
++        .map(|name| STREAM_COLUMN_FACTORY.get_stream_column(name).unwrap())
++        .collect()
+     }
+ 
+     fn support_column_projection(&self) -> bool {
+```
+
+**File**: `src/query/sql/tests/it/optimizer/mutation.rs` (modified, +69/-0)
+```diff
+@@ -607,6 +607,75 @@ async fn test_cow_correlated_update_marks_only_target_scan_lazy() -> Result<()>
+     Ok(())
+ }
+ 
++/// On a change tracking table, the target scan of a copy-on-write DELETE neither fills in nor
++/// requires the stream columns: the DELETE computes them when it rewrites a block. A
++/// copy-on-write UPDATE still fills them in.
++#[tokio::test(flavor = "multi_thread", worker_threads = 1)]
++async fn test_cow_delete_target_scan_skips_stream_columns() -> Result<()> {
++    use databend_common_sql::optimizer::ir::PExpr;
++    use databend_common_sql::plans::PhysicalRelOperator;
++
++    fn target_scan_fills_stream_columns(node: &PExpr, table_index: usize) -> Option<bool> {
++        if let PhysicalRelOperator::Scan(scan) = node.plan()
++            && scan.table_index == table_index
++        {
++            return Some(scan.update_stream_columns);
++        }
++        node.children()
++            .find_map(|child| target_scan_fills_stream_columns(child, table_index))
++    }
++
++    let ctx = LiteTableContext::create().await?;
++    ctx.register_setup_sql(
++        "CREATE TABLE target_ct(a Int64, b Int64) ENGINE = FUSE change_tracking = true",
++    )
++    .await?;
++    ctx.register_setup_sql("CREATE TABLE source_ct(a Int64)")
++        .await?;
++
++    for (sql, is_delete) in [
++        ("DELETE FROM target_ct WHERE _block_name != ''", true),
++        (
++            "DELETE FROM target_ct WHERE a IN (SELECT a FROM source_ct) AND _origin_block_id IS NULL",
++            true,
++        ),
++        (
++            "UPDATE target_ct SET b = b + 1 WHERE _block_name != ''",
++            false,
++        ),
++    ] {
++        let raw = ctx.bind_sql(sql).await?;
++        let Plan::DataMutation { metadata, .. } = &raw else {
++            unreachable!()
++        };
++        let metadata = metadata.clone();
++        let opt_ctx =
++            OptimizerContext::new(ctx.clone(), metadata.clone(), ctx.get_function_context()?)
++                .with_settings(&ctx.get_settings())?;
++        let optimized = optimize(opt_ctx, raw).await?;
++        let Plan::DataMutation { s_expr, .. } = &optimized else {
++            unreachable!()
++        };
++        let s_expr = s_expr.planned()?;
++        let mutation = s_expr.plan().as_mutation().unwrap();
++        assert!(mutation.in_place.is_none(), "{sql}: not copy-on-write");
++
++        let fills = target_scan_fills_stream_columns(s_expr, mutation.target_table_index);
++        assert_eq!(fills, Some(!is_delete), "{sql}");
++        let requires_stream_column = {
++            let metadata = metadata.read();
++            mutation
++                .required_columns
++                .iter()
++                .any(|column| metadata.column(*column).is_stream_column())
++        };
++        assert_eq!(requires_stream_column, !is_delete, "{sql}");
++        s_expr.child(0)?.validate_types(&metadata)?;
++        s_expr.child(0)?.validate_column_scope(&metadata)?;
++    }
++    Ok(())
++}
++
+ struct LocalityCase {
+     name: &'static str,
+     sql: &'static str,
+```
+
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0076_change_tracking_delete_scan.test` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++# A DELETE on a change tracking table that falls back to copy-on-write (an internal column in
++# the filter, or a subquery and a stream column). Its scan does not fill in the stream columns:
++# the blocks the DELETE rewrites are read again, and the stream columns of the rows it keeps are
++# computed then.
++
++statement ok
++CREATE OR REPLACE DATABASE change_tracking_delete_scan
++
++statement ok
++USE change_tracking_delete_scan
++
++statement ok
++set enable_compact_after_write = 0
++
++statement ok
++CREATE TABLE t(a INT, b STRING) change_tracking = true
++
++# One block per INSERT.
++statement ok
++INSERT INTO t VALUES (1, 'a'), (2, 'b'), (3, 'c'), (4, 'd')
++
++statement ok
++INSERT INTO t VALUES (5, 'e'), (6, 'f')
++
++statement ok
++CREATE TABLE ids AS SELECT a, change$row_id AS rid FROM t
++
++statement ok
++SET VARIABLE start = (SELECT snapshot_id FROM fuse_snapshot('change_tracking_delete_scan', 't') ORDER BY timestamp DESC LIMIT 1)
++
++statement ok
++DELETE FROM t WHERE _block_name != '' AND a IN (1, 3)
++
++# Only DELETE records: the rows left in the rewritten block are not changes.
++query ITTB
++SELECT a, b, change$action, change$is_update FROM t CHANGES(INFORMATION => DEFAULT) AT (SNAPSHOT => $start) ORDER BY a
++----
++1 a DELETE 0
++3 c DELETE 0
++
++# The rows left keep their change$row_id. The rows 2 and 4 got their origin when their block
++# was rewritten; the rows of the untouched block have none.
++query IBI
++SELECT t.a, t.change$row_id = ids.rid, t._origin_block_row_num FROM t JOIN ids ON t.a = ids.a ORDER BY t.a
++----
++2 1 1
++4 1 3
++5 1 NULL
++6 1 NULL
++
++# A filter on a stream column sees the stored value, as in a SELECT.
++statement ok
++DELETE FROM t WHERE _block_name != '' AND _origin_block_id IS NULL
++
++# A subquery DELETE that filters on a stream column also falls back to copy-on-write, and its
++# filter also sees the stored value. The rows of a new block have no origin yet.
++statement ok
++INSERT INTO t VALUES (7, 'g'), (8, 'h')
++
++statement ok
++DELETE FROM t WHERE a IN (SELECT a + 6 FROM ids WHERE a = 1) AND _origin_block_id IS NULL
++
++# change$row_id is computed from the stored stream columns.
++statement ok
++DELETE FROM t WHERE change$row_id = (SELECT rid FROM ids WHERE a = 2)
++
++query I
++SELECT a FROM t ORDER BY a
++----
++4
++8
++
++statement ok
++DROP DATABASE change_tracking_delete_scan
++
++statement ok
++UNSET enable_compact_after_write
++
++statement ok
++UNSET VARIABLE start
 ```
 
 ---
 
-### Incident Patch 3: `afc74c3b` (2026-12-21)
-**Commit Message**: fix(query): bind masking policies by column identity, on names resolved before type checking (#21491)
+### Incident Patch 2: `d5248040` (2026-12-22)
+**Commit Message**: chore(query): remove unused security attack surface, dead unsafe code, and obsolete configs (#21565)
 
-* refactor(query): lower named windows with the clauses of their SELECT
-
-Add `AstPool`, a pool of AST expressions shared by the binders of a
-statement, and lower the named windows of a SELECT into the arena of its
-clauses, with their expressions moved into the pool. A window function that
-names a window binds the lowered definition, so it shares node ids and the
-grouping-key memo with the rest of the query block instead of an arena of
-its own.
-
-- `AstPool` owns `Expr`s that keep their addresses while it grows. It is
-  `Share`: a handle shares the pool, which `Binder` holds without a
-  lifetime and passes to the binders of subqueries, materialized views and
-  table functions.
-- `CoreExprArena` borrows the pool, and gives it to the binders of the
-  subqueries in its nodes.
-- `count(*) OVER` binds with the arena of the call instead of an empty one.
-
-* refactor(query): resolve the names of a query block before type checking
-
-Name resolution is a phase of its own that runs before an expression is
-bound. The binder of a SELECT resolves the names of all its clauses in
-the arena they are 
-
-**File**: `src/meta/app/src/data_mask/mod.rs` (modified, +5/-0)
+**File**: `.github/workflows/reuse.linux.yml` (modified, +1/-1)
 ```diff
-@@ -41,6 +41,11 @@ pub struct DatamaskMeta {
-     pub comment: Option<String>,
-     pub create_on: DateTime<Utc>,
-     pub update_on: Option<DateTime<Utc>>,
-+    /// Whether the policy was created with the strict syntax, whose body is
-+    /// checked to read only its parameters; false for the compatible syntax,
-+    /// the only one before the check existed.
-+    #[serde(default)]
-+    pub strict: bool,
+@@ -100,7 +100,7 @@ jobs:
+         with:
+           sha: ${{ github.sha }}
+           target: ${{ needs.info.outputs.target }}
+-          features: python-udf,storage-hdfs
++          features: python-udf
+           category: full
+           artifacts: all
+       - name: upload sccache log
+```
+
+**File**: `Cargo.lock` (modified, +1/-217)
+```diff
+@@ -766,12 +766,6 @@ dependencies = [
+  "syn 2.0.106",
+ ]
+ 
+-[[package]]
+-name = "async-task"
+-version = "4.7.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8b75356056920673b02621b35afd0f7dda9306d03c79a30f5c56c44cf256e3de"
+-
+ [[package]]
+ name = "async-trait"
+ version = "0.1.89"
+@@ -1485,19 +1479,6 @@ dependencies = [
+  "generic-array 0.14.7",
+ ]
+ 
+-[[package]]
+-name = "blocking"
+-version = "1.6.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "703f41c54fc768e63e091340b424302bb1c29ef4aa0c7f10fe849dfb114d29ea"
+-dependencies = [
+- "async-channel",
+- "async-task",
+- "futures-io",
+- "futures-lite",
+- "piper",
+-]
+-
+ [[package]]
+ name = "bon"
+ version = "3.8.1"
+@@ -2447,21 +2428,6 @@ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "87fbd1ecd2ed790e11c8fbe034f9b3e7687404818d1bdfd8218d26ec645ec7c5"
+ 
+-[[package]]
+-name = "crc"
+-version = "3.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9710d3b3739c2e349eb44fe848ad0b7c8cb1e42bd87ee49371df2f7acaf3e675"
+-dependencies = [
+- "crc-catalog",
+-]
+-
+-[[package]]
+-name = "crc-catalog"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "19d374276b40fb8bbdee95aef7c7fa6b5316ec764510eb64b8dd0e2ed0d7e7f5"
+-
+ [[package]]
+ name = "crc32c"
+ version = "0.6.8"
+@@ -6114,15 +6080,6 @@ dependencies = [
+  "unicode-xid",
+ ]
+ 
+-[[package]]
+-name = "des"
+-version = "0.8.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ffdd80ce8ce993de27e9f063a444a4d53ce8e8db4c1f00cc03af5ad5a9867a1e"
+-dependencies = [
+- "cipher 0.4.4",
+-]
+-
+ [[package]]
+ name = "diff"
+ version = "0.1.13"
+@@ -6261,18 +6218,6 @@ dependencies = [
+  "const-random",
+ ]
+ 
+-[[package]]
+-name = "dns-lookup"
+-version = "3.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6e39034cee21a2f5bbb66ba0e3689819c4bb5d00382a282006e802a7ffa6c41d"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "socket2 0.6.3",
+- "windows-sys 0.60.2",
+-]
+-
+ [[package]]
+ name = "document-features"
+ version = "0.2.11"
+@@ -6979,16 +6924,6 @@ version = "0.3.31"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9e5c1b78ca4aae1ac06c48a526a655760685149f0d465d21f37abfe57ce075c6"
+ 
+-[[package]]
+-name = "futures-lite"
+-version = "2.6.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f5edaec856126859abb19ed65f39e90fea3a9574b9707f13539acf4abf7eb532"
+-dependencies = [
+- "futures-core",
+- "pin-project-lite",
+-]
+-
+ [[package]]
+ name = "futures-macro"
+ version = "0.3.31"
+@@ -7052,34 +6987,6 @@ dependencies = [
+  "serde_json",
+ ]
+ 
+-[[package]]
+-name = "g2gen"
+-version = "1.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c5a7e0eb46f83a20260b850117d204366674e85d3a908d90865c78df9a6b1dfc"
+-dependencies = [
+- "g2poly",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.106",
+-]
+-
+-[[package]]
+-name = "g2p"
+-version = "1.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "539e2644c030d3bf4cd208cb842d2ce2f80e82e6e8472390bcef83ceba0d80ad"
+-dependencies = [
+- "g2gen",
+- "g2poly",
+-]
+-
+-[[package]]
+-name = "g2poly"
+-version = "1.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "312d2295c7302019c395cfb90dacd00a82a2eabd700429bba9c7a3f38dbbe11b"
+-
+ [[package]]
+ name = "genawaiter2"
+ version = "0.100.1"
+@@ -7529,71 +7436,6 @@ dependencies = [
+  "hashbrown 0.15.3",
+ ]
+ 
+-[[package]]
+-name = "hdfs-native"
+-version = "0.13.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "51610510377a0847d53b78b53f9c6c9b7df3ffb300d1181b2e04f68bba363734"
+-dependencies = [
+- "aes 0.8.4",
+- "base64 0.22.1",
+- "bitflags 2.9.0",
+- "bumpalo",
+- "bytes",
+- "cbc",
+- "chrono",
+- "cipher 0.4.4",
+- "crc",
+- "ctr",
+- "des",
+- "dns-lookup",
+- "futures",
+- "g2p",
+- "hex",
+- "hmac 0.12.1",
+- "libc",
+- "libloading 0.9.0",
+- "log",
+- "md-5",
+- "num-traits",
+- "once_cell",
+- "prost 0.14.3",
+- "prost-types 0.14.3",
+- "rand 0.9.2",
+- "regex",
+- "roxmltree",
+- "socket2 0.6.3",
+- "thiserror 2.0.20",
+- "tokio",
+- "url",
+- "uuid",
+- "whoami",
+-]
+-
+-[[package]]
+-name = "hdfs-sys"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "33e2d5cefba2d51a26b44d2a493f963a32725a0f6593c91be4a610ad449c49cb"
+-dependencies = [
+- "cc",
+- "java-locator",
+-]
+-
+-[[package]]
+-name = "hdrs"
+-version = "0.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f7c42a693bfe5dc8fcad1f24044c5ec355c5f157b8ce63c7d62f51cecbc7878d"
+-dependencies = [
+- "blocking",
+- "errno",
+- "futures",
+- "hdfs-sys",
+- "libc",
+- "log",
+-]
+-
+ [[package]]
+ name = "headers"
+ version = "0.4.0"
+@@ -8627,15 +8469,6 @@ dependencies = [
+  "urlencoding",
+ ]
+ 
+-[[package]]
+-name = "java-locator"
+-version = "0.1.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-chec
+```
+
+**File**: `scripts/build/build-debug.sh` (modified, +5/-5)
+```diff
+@@ -28,17 +28,17 @@ else
+ 	case "$QUERY_FEATURE_PROFILE" in
+ 	default | full) ;;
+ 	lean)
+-		query_build_args=(--no-default-features --features "simd")
+-		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (features: simd)"
++		query_build_args=(--no-default-features)
++		echo "Building databend-query with QUERY_FEATURE_PROFILE=lean (no-default-features)"
+ 		;;
+ 	stage)
+-		query_build_args=(--no-default-features --features "simd,storage-stage")
+-		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: simd,storage-stage)"
++		query_build_args=(--no-default-features --features "databend-query/storage-stage")
++		echo "Building databend-query with QUERY_FEATURE_PROFILE=stage (features: databend-query/storage-stage)"
+ 		;;
+ 	*)
+ 		echo "Unknown QUERY_FEATURE_PROFILE: $QUERY_FEATURE_PROFILE"
+ 		echo "Supported profiles: default, full, lean, stage"
+-		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=simd,storage-stage"
++		echo "Or set QUERY_FEATURES explicitly, for example: QUERY_FEATURES=databend-query/storage-stage"
+ 		exit 1
+ 		;;
+ 	esac
+```
+
+**File**: `scripts/ci/ci-check-test-module-layout.py` (modified, +0/-1)
+```diff
+@@ -24,7 +24,6 @@
+ LEGACY_ALLOWLIST: frozenset[str] = frozenset(
+     {
+         "src/common/base/src/base/ordered_float.rs",
+-        "src/common/column/src/bitmap/bitmask.rs",
+         "src/common/column/src/types/native.rs",
+         "src/meta/app/src/id_generator.rs",
+         "src/query/config/src/config.rs",
+```
+
+**File**: `scripts/ci/ci-run-heaptrack.sh` (modified, +2/-2)
+```diff
+@@ -75,10 +75,10 @@ mkdir -p "$HEAPTRACK_OUTPUT_DIR"
+ resolve_package_from_bin() {
+ 	local bin="$1"
+ 	case "$bin" in
+-	databend-meta | databend-meta-oss | databend-metabench | databend-metactl | databend-metaverifier)
++	databend-meta | databend-metabench | databend-metactl | databend-metaverifier)
+ 		echo "databend-meta-binaries"
+ 		;;
+-	databend-query | databend-query-oss | table-meta-inspector)
++	databend-query | table-meta-inspector)
+ 		echo "databend-binaries"
+ 		;;
+ 	*)
+```
+
+**File**: `src/binaries/Cargo.toml` (modified, +1/-8)
+```diff
+@@ -8,13 +8,12 @@ publish = { workspace = true }
+ edition = { workspace = true }
+ 
+ [features]
+-default = ["simd", "jemalloc"]
++default = ["jemalloc"]
+ memory-profiling = [
+     "databend-query/memory-profiling",
+     "databend-common-base/memory-profiling",
+ ]
+ python-udf = ["databend-query/python-udf"]
+-simd = ["databend-query/simd"]
+ jemalloc = ["databend-common-base/jemalloc", "databend-query/jemalloc"]
+ 
+ [dependencies]
+@@ -48,12 +47,6 @@ path = "query/ee_main.rs"
+ doctest = false
+ test = false
+ 
+-[[bin]]
+-name = "databend-query-oss"
+-path = "query/oss_main.rs"
+-doctest = false
+-test = false
+-
+ [[bin]]
+ name = "table-meta-inspector"
+ path = "tool/table_meta_inspector.rs"
+```
+
+**File**: `src/binaries/query/oss_main.rs` (removed, +0/-58)
+```diff
+@@ -1,58 +0,0 @@
+-// Copyright 2021 Datafuse Labs
+-//
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-//     http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-#![allow(clippy::uninlined_format_args)]
+-
+-mod cmd;
+-mod entry;
+-
+-use clap::Parser;
+-use databend_common_base::mem_allocator::TrackingGlobalAllocator;
+-use databend_common_exception::Result;
+-use databend_common_exception::ResultExt;
+-use databend_common_license::license_manager::LicenseManager;
+-use databend_common_license::license_manager::OssLicenseManager;
+-use entry::MainError;
+-
+-use self::cmd::Cmd;
+-use crate::entry::init_services;
+-use crate::entry::run_cmd;
+-use crate::entry::run_main;
+-use crate::entry::start_services;
+-
+-#[global_allocator]
+-pub static GLOBAL_ALLOCATOR: TrackingGlobalAllocator = TrackingGlobalAllocator::create();
+-
+-fn main() {
+-    run_main(main_entrypoint());
+-}
+-
+-async fn main_entrypoint() -> Result<(), MainError> {
+-    let make_error = || "an fatal error occurred in query";
+-
+-    // if the usage is print, std::process::exit() will be called.
+-    let mut cmd = Cmd::parse();
+-    cmd.normalize();
+-
+-    if run_cmd(&cmd).await.with_context(make_error)? {
+-        return Ok(());
+-    }
+-
+-    let conf = cmd.init_inner_config(true).await.with_context(make_error)?;
+-    init_services(&conf, false).await?;
+-    // init oss license manager
+-    OssLicenseManager::init(conf.query.tenant_id.tenant_name().to_string())
+-        .with_context(make_error)?;
+-    start_services(&conf).await
+-}
+```
+
+**File**: `src/binaries/tests/table_meta_inspector.rs` (modified, +28/-0)
+```diff
+@@ -32,3 +32,31 @@ fn missing_input_reports_error_and_exits_with_failure() -> std::io::Result<()> {
+     );
+     Ok(())
  }
- 
- #[derive(Clone, Debug, PartialEq, Eq)]
-```
-
-**File**: `src/meta/proto-conv/src/impls/data_mask.rs` (modified, +2/-0)
-```diff
-@@ -57,6 +57,7 @@ impl FromToProto for mt::DatamaskMeta {
-             comment: p.comment.clone(),
-             create_on: DateTime::<Utc>::from_pb(p.create_on)?,
-             update_on: p.update_on.from_pb_opt()?,
-+            strict: p.strict,
-         };
-         Ok(v)
-     }
-@@ -82,6 +83,7 @@ impl FromToProto for mt::DatamaskMeta {
-             comment: self.comment.clone(),
-             create_on: self.create_on.to_pb(),
-             update_on: self.update_on.to_pb_opt(),
-+            strict: self.strict,
-         }
-     }
- }
-```
-
-**File**: `src/meta/proto-conv/src/util.rs` (modified, +1/-0)
-```diff
-@@ -224,6 +224,7 @@ const META_CHANGE_LOG: &[(u64, &str)] = &[
-     (192, "2026-10-29: Add: Python script UDF external access integrations"),
-     (193, "2026-11-02: Add: CsvFileFormatParams quote_non_numeric quote style"),
-     (194, "2026-11-25: Add: TableDataType TimestampNtz"),
-+    (195, "2026-12-16: Add: data_mask.proto/DatamaskMeta.strict"),
-     // Dear developer:
-     //      If you're gonna add a new metadata version, you'll have to add a test for it.
-     //      You could just copy an existing test file(e.g., `../tests/it/v024_table_meta.rs`)
-```
-
-**File**: `src/meta/proto-conv/tests/it/main.rs` (modified, +1/-0)
-```diff
-@@ -186,3 +186,4 @@ mod v191_masking_where_unmasked_value;
- mod v192_script_external_access;
- mod v193_csv_quote_non_numeric;
- mod v194_type_timestamp_ntz;
-+mod v195_data_mask_strict;
-```
-
-**File**: `src/meta/proto-conv/tests/it/proto_conv.rs` (modified, +1/-0)
-```diff
-@@ -258,6 +258,7 @@ fn new_data_mask_meta() -> databend_common_meta_app::data_mask::DatamaskMeta {
-         comment: Some("some comment".to_string()),
-         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
-         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
-+        strict: false,
-     }
- }
- 
-```
-
-**File**: `src/meta/proto-conv/tests/it/v039_data_mask.rs` (modified, +1/-0)
-```diff
-@@ -48,6 +48,7 @@ fn test_decode_v39_data_mask() -> anyhow::Result<()> {
-         comment: Some("some comment".to_string()),
-         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
-         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
-+        strict: false,
-     };
- 
-     common::test_pb_from_to(func_name!(), want())?;
-```
-
-**File**: `src/meta/proto-conv/tests/it/v156_data_mask_args.rs` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ fn test_decode_v156_data_mask() -> anyhow::Result<()> {
-         comment: Some("some comment".to_string()),
-         create_on: Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap(),
-         update_on: Some(Utc.with_ymd_and_hms(2014, 11, 28, 12, 0, 9).unwrap()),
-+        strict: false,
-     };
- 
-     common::test_pb_from_to(func_name!(), want())?;
-```
-
-**File**: `src/meta/proto-conv/tests/it/v195_data_mask_strict.rs` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+// Copyright 2023 Datafuse Labs.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
 +
-+use chrono::TimeZone;
-+use chrono::Utc;
-+use databend_common_proto_conv::FromToProto;
-+use databend_common_proto_conv::MIN_READER_VER;
-+use fastrace::func_name;
-+
-+use crate::common;
-+
-+// These bytes are built when a new version in introduced,
-+// and are kept for backward compatibility test.
-+//
-+// *************************************************************
-+// * These messages should never be updated,                   *
-+// * only be added when a new version is added,                *
-+// * or be removed when an old version is no longer supported. *
-+// *************************************************************
-+//
-+// The message bytes are built from the output of `test_pb_from_to()`
 +#[test]
-+fn test_decode_v195_data_mask_strict() -> anyhow::Result<()> {
-+    let datamask_meta_v195: Vec<u8> = vec![
-+        18, 6, 83, 116, 114, 105, 110, 103, 26, 23, 105, 102, 40, 118, 105, 115, 105, 98, 108, 101,
-+        44, 32, 118, 97, 108, 44, 32, 39, 42, 42, 42, 39, 41, 42, 23, 50, 48, 50, 54, 45, 49, 50,
-+        45, 49, 54, 32, 49, 50, 58, 48, 48, 58, 48, 57, 32, 85, 84, 67, 58, 13, 10, 3, 118, 97,
-+        108, 18, 6, 83, 116, 114, 105, 110, 103, 58, 18, 10, 7, 118, 105, 115, 105, 98, 108, 101,
-+        18, 7, 66, 111, 111, 108, 101, 97, 110, 64, 1, 160, 6, 195, 1, 168, 6, 24,
-+    ];
++fn config_backed_fs_inspection_initializes_runtime_without_panicking() -> std::io::Result<()> {
++    let dir = tempfile::tempdir()?;
++    let config_path = dir.path().join("query.toml");
++    std::fs::write(
++        &config_path,
++        format!(
++            "[storage]\ntype = \"fs\"\nallow_insecure = true\n[storage.fs]\ndata_path = {:?}\n",
++            dir.path().to_string_lossy()
++        ),
++    )?;
 +
-+    let want = || databend_common_meta_app::data_mask::DatamaskMeta {
-+        args: vec![
-+            ("val".to_string(), "String".to_string()),
-+            ("visible".to_string(), "Boolean".to_string()),
-+        ],
-+        return_type: "String".to_string(),
-+        body: "if(visible, val, '***')".to_string(),
-+        comment: None,
-+        create_on: Utc.with_ymd_and_hms(2026, 12, 16, 12, 0, 9).unwrap(),
-+        update_on: None,
-+        strict: true,
-+    };
++    let input = "no_such_file";
++    let output = Command::new(env!("CARGO_BIN_EXE_table-meta-inspector"))
++        .current_dir(dir.path())
++        .args(["-c", config_path.to_str().unwrap(), "-t", "sg", "-i", input])
++        .output()?;
 +
-+    common::test_pb_from_to(func_name!(), want())?;
-+    common::test_load_old(func_name!(), datamask_meta_v195.as_slice(), 195, want())?;
-+
-+    // A reader that does not know the flag applies the policy as before,
-+    // which a strict body allows, so it is not locked out.
-+    assert_eq!(want().to_pb().min_reader_ver, MIN_READER_VER);
-+
++    assert_eq!(output.status.code(), Some(1));
++    assert!(output.stdout.is_empty());
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(
++        stderr.contains("StorageNotFound") && stderr.contains(input),
++        "unexpected stderr: {stderr}"
++    );
 +    Ok(())
 +}
 ```
 
+---
+
+### Incident Patch 3: `ebe75591` (2026-12-23)
+**Commit Message**: fix(query): rebuild cluster stats in the session time zone (#21579)
+
+Writes evaluate the cluster keys with the session's function context, but
+stats that a block or segment does not carry were rebuilt from column
+stats with `FunctionContext::default()` (UTC). East of UTC, a key such as
+`to_date(ts)` got the previous day for blocks written before CLUSTER BY,
+in `clustering_statistics()`, `clustering_information()`, RECLUSTER task
+selection, and segment summaries written by mutations.
+
+Pass the session's function context to the rebuild.
+
+**File**: `src/query/storages/fuse/src/operations/common/processors/transform_mutation_aggregator.rs` (modified, +8/-0)
+```diff
+@@ -33,6 +33,7 @@ use databend_common_expression::BlockMetaInfoPtr;
+ use databend_common_expression::BlockThresholds;
+ use databend_common_expression::DataBlock;
+ use databend_common_expression::Expr;
++use databend_common_expression::FunctionContext;
+ use databend_common_expression::TableSchema;
+ use databend_common_expression::TableSchemaRef;
+ use databend_common_pipeline_transforms::processors::AsyncAccumulatingTransform;
+@@ -376,6 +377,9 @@ impl TableMutationAggregator {
+             .transpose()
+             .expect("table cluster keys should be valid")
+             .unwrap_or_default();
++        let func_ctx = ctx
++            .get_function_context()
++            .expect("the query context should provide a function context");
+         let write_segment_ctx = WriteSegmentCtx {
+             dal: table.get_operator(),
+             location_gen: table.meta_location_generator().clone(),
+@@ -384,6 +388,7 @@ impl TableMutationAggregator {
+             partition_key_count: table.partition_key_count(),
+             partition_key_id: table.partition_key_id(),
+             cluster_key_exprs: Arc::from(cluster_key_exprs),
++            func_ctx,
+             schema: table.schema(),
+             file_owner: table.file_owner(),
+             kind,
+@@ -1153,6 +1158,8 @@ struct WriteSegmentCtx {
+     partition_key_count: usize,
+     partition_key_id: Option<u32>,
+     cluster_key_exprs: Arc<[Expr<usize>]>,
++    /// Evaluates the cluster keys when a summary's cluster stats are rebuilt, like the writes.
++    func_ctx: FunctionContext,
+     schema: TableSchemaRef,
+     file_owner: Arc<TableFileOwner>,
+     kind: MutationKind,
+@@ -1189,6 +1196,7 @@ impl WriteSegmentCtx {
+             let prepared_exprs =
+                 prepare_cluster_key_exprs(&self.cluster_key_exprs, self.schema.as_ref());
+             new_summary.cluster_stats = Some(cluster_stats_from_col_stats(
++                &self.func_ctx,
+                 &prepared_exprs,
+                 &new_summary.col_stats,
+                 new_summary.row_count,
+```
+
+**File**: `src/query/storages/fuse/src/operations/recluster/recluster_mutator.rs` (modified, +1/-0)
+```diff
+@@ -477,6 +477,7 @@ impl ReclusterMutator {
+             block_thresholds,
+             cluster_key_info,
+             memory_threshold,
++            ctx.get_function_context()?,
+         )?;
+ 
+         let task_budget = if properties.cluster_key_info.cluster_type == ClusterType::Linear
+```
+
+**File**: `src/query/storages/fuse/src/operations/recluster/recluster_strategy.rs` (modified, +7/-0)
+```diff
+@@ -25,6 +25,7 @@ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_expression::BlockThresholds;
+ use databend_common_expression::Expr;
++use databend_common_expression::FunctionContext;
+ use databend_common_expression::Scalar;
+ use databend_common_expression::TableSchemaRef;
+ use databend_common_expression::types::DataType;
+@@ -75,6 +76,8 @@ pub(crate) struct ReclusterProperties {
+     /// Materialized views retain their re-aggregation selection semantics.
+     pub(crate) split_sort_tasks: bool,
+     pub(crate) prepared_cluster_key_exprs: Vec<PreparedClusterKeyExpr>,
++    /// The session's context, to rebuild cluster stats the way writes compute them.
++    pub(crate) func_ctx: FunctionContext,
+     /// Statistics may have a NULL upper bound even for a non-nullable String key.
+     pub(crate) scalar_cluster_key_types: Vec<DataType>,
+     /// Blocks of the final full pass of a vector RECLUSTER FINAL, which are
+@@ -93,6 +96,7 @@ impl ReclusterProperties {
+         block_thresholds: BlockThresholds,
+         cluster_key_info: ClusterKeyInfo,
+         memory_threshold: usize,
++        func_ctx: FunctionContext,
+     ) -> Result<(Self, Arc<dyn ReclusterStrategy>)> {
+         let (cluster_key_exprs, strategy): (Vec<Expr<usize>>, Arc<dyn ReclusterStrategy>) =
+             match cluster_keys {
+@@ -135,6 +139,7 @@ impl ReclusterProperties {
+             partition_key_id: table.partition_key_id(),
+             memory_threshold,
+             prepared_cluster_key_exprs,
++            func_ctx,
+             scalar_cluster_key_types,
+             vector_full_pass: None,
+         };
+@@ -181,6 +186,7 @@ impl ReclusterProperties {
+             partition_key_id: (partition_key_count != 0).then_some(0),
+             memory_threshold,
+             prepared_cluster_key_exprs,
++            func_ctx: FunctionContext::default(),
+             scalar_cluster_key_types,
+             vector_full_pass: None,
+         };
+@@ -248,6 +254,7 @@ pub(crate) trait ReclusterStrategy: Send + Sync {
+         }
+ 
+         cluster_stats_from_col_stats(
++            &properties.func_ctx,
+             &properties.prepared_cluster_key_exprs,
+             col_stats,
+             row_count,
+```
+
+**File**: `src/query/storages/fuse/src/statistics/cluster_statistics.rs` (modified, +25/-6)
+```diff
+@@ -737,7 +737,11 @@ pub(crate) fn prepare_cluster_key_exprs(
+ 
+ /// Reconstruct cluster min/max stats from the column stats of `row_count`
+ /// rows and prepared key domains.
++///
++/// `func_ctx` must be the session's context: writes evaluate the cluster keys with it, so
++/// a key such as `to_date(ts)` would get other bounds in another time zone.
+ pub(crate) fn get_min_max_stats(
++    func_ctx: &FunctionContext,
+     prepared_exprs: &[PreparedClusterKeyExpr],
+     col_stats: &StatisticsOfColumns,
+     row_count: u64,
+@@ -749,7 +753,6 @@ pub(crate) fn get_min_max_stats(
+         return (v.min().clone(), v.max().clone());
+     }
+ 
+-    let func_ctx = FunctionContext::default();
+     let mut mins = Vec::with_capacity(prepared_exprs.len());
+     let mut maxs = Vec::with_capacity(prepared_exprs.len());
+     for prepared_expr in prepared_exprs {
+@@ -769,7 +772,7 @@ pub(crate) fn get_min_max_stats(
+         let (_, domain_opt) = ConstantFolder::fold_with_domain(
+             Cow::Borrowed(&prepared_expr.expr),
+             &input_domains,
+-            &func_ctx,
++            func_ctx,
+             &BUILTIN_FUNCTIONS,
+         );
+         let domain = domain_opt.unwrap_or_else(|| Domain::full(&prepared_expr.data_type));
+@@ -787,18 +790,20 @@ pub(crate) fn get_min_max_stats(
+ 
+ /// Rebuild ClusterStatistics from column stats.
+ pub(crate) fn cluster_stats_from_col_stats(
++    func_ctx: &FunctionContext,
+     prepared_exprs: &[PreparedClusterKeyExpr],
+     col_stats: &StatisticsOfColumns,
+     row_count: u64,
+     cluster_key_id: u32,
+     level: i32,
+ ) -> ClusterStatistics {
+-    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
++    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
+     ClusterStatistics::new(cluster_key_id, min, max, level)
+ }
+ 
+ /// Reuse a valid persisted Hilbert MBR or rebuild diagnostics bounds from column stats.
+ pub(crate) fn hilbert_bounds_for_diagnostics(
++    func_ctx: &FunctionContext,
+     prepared_exprs: &[PreparedClusterKeyExpr],
+     col_stats: &StatisticsOfColumns,
+     row_count: u64,
+@@ -822,7 +827,7 @@ pub(crate) fn hilbert_bounds_for_diagnostics(
+         ];
+     }
+ 
+-    let (min, max) = get_min_max_stats(prepared_exprs, col_stats, row_count, None, None);
++    let (min, max) = get_min_max_stats(func_ctx, prepared_exprs, col_stats, row_count, None, None);
+     debug_assert_eq!(min.len(), HILBERT_CLUSTER_DIMENSIONS);
+     debug_assert_eq!(max.len(), HILBERT_CLUSTER_DIMENSIONS);
+     [
+@@ -1034,7 +1039,14 @@ mod tests {
+         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
+         let col_stats = int32_col_stats(&[(0, 1, 3), (1, 2, 5)]);
+ 
+-        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
++        let (min, max) = get_min_max_stats(
++            &FunctionContext::default(),
++            &prepared_exprs,
++            &col_stats,
++            1,
++            None,
++            Some(0),
++        );
+ 
+         assert_eq!(min, vec![int32_scalar(1), int32_scalar(2)]);
+         assert_eq!(max, vec![int32_scalar(3), int32_scalar(5)]);
+@@ -1047,7 +1059,14 @@ mod tests {
+         let prepared_exprs = prepare_cluster_key_exprs(&exprs, &schema);
+         let col_stats = int32_col_stats(&[(0, 10, 1)]);
+ 
+-        let (min, max) = get_min_max_stats(&prepared_exprs, &col_stats, 1, None, Some(0));
++        let (min, max) = get_min_max_stats(
++            &FunctionContext::default(),
++            &prepared_exprs,
++            &col_stats,
++            1,
++            None,
++            Some(0),
++        );
+ 
+         assert_eq!(min, vec![int32_scalar(i32::MIN)]);
+         assert_eq!(max, vec![int32_scalar(i32::MAX)]);
+```
+
+**File**: `src/query/storages/fuse/src/table_functions/clustering_information.rs` (modified, +14/-1)
+```diff
+@@ -29,6 +29,7 @@ use databend_common_expression::Column;
+ use databend_common_expression::ColumnBuilder;
+ use databend_common_expression::DataBlock;
+ use databend_common_expression::Expr;
++use databend_common_expression::FunctionContext;
+ use databend_common_expression::Scalar;
+ use databend_common_expression::TableDataType;
+ use databend_common_expression::TableField;
+@@ -350,6 +351,7 @@ impl ClusteringInformationImpl<'_> {
+             &key.stats_exprs,
+             self.table.schema().as_ref(),
+         ));
++        let func_ctx = Arc::new(self.ctx.get_function_context()?);
+         let threads = self.ctx.get_settings().get_max_threads()?.max(1) as usize;
+         // One request-scoped runtime; no per-batch startup or batch-wide completion barrier.
+         let runtime = Runtime::with_worker_threads(threads, Some("clustering-metadata".into()))?;
+@@ -371,6 +373,7 @@ impl ClusteringInformationImpl<'_> {
+                 let schema = self.table.schema();
+                 let types = key_types.clone();
+                 let exprs = prepared_exprs.clone();
++                let func_ctx = func_ctx.clone();
+                 tasks.pending.push(runtime.spawn(async move {
+                     let segment = SegmentsIO::read_compact_segment(
+                         operator,
+@@ -379,7 +382,14 @@ impl ClusteringInformationImpl<'_> {
+                         CachePolicy::DEFAULT,
+                     )
+                     .await?;
+-                    collect_segment_endpoints(&segment, &types, &exprs, cluster_key_id, is_hilbert)
++                    collect_segment_endpoints(
++                        &func_ctx,
++                        &segment,
++                        &types,
++                        &exprs,
++                        cluster_key_id,
++                        is_hilbert,
++                    )
+                 }));
+             }
+             let Some(result) = tasks.pending.next().await else {
+@@ -555,6 +565,7 @@ impl Drop for MetadataTasks {
+ }
+ 
+ fn collect_segment_endpoints(
++    func_ctx: &FunctionContext,
+     segment: &CompactSegmentInfo,
+     key_types: &[DataType],
+     prepared_exprs: &[PreparedClusterKeyExpr],
+@@ -595,6 +606,7 @@ fn collect_segment_endpoints(
+         for block in segment.blocks {
+             if let (true, Some(id)) = (is_hilbert, cluster_key_id) {
+                 let bounds = hilbert_bounds_for_diagnostics(
++                    func_ctx,
+                     prepared_exprs,
+                     &block.col_stats,
+                     block.row_count,
+@@ -608,6 +620,7 @@ fn collect_segment_endpoints(
+                 builders[1].push(bounds[3].as_ref());
+             } else {
+                 let (min, max) = get_min_max_stats(
++                    func_ctx,
+                     prepared_exprs,
+                     &block.col_stats,
+                     block.row_count,
+```
+
+**File**: `src/query/storages/fuse/src/table_functions/clustering_statistics.rs` (modified, +2/-0)
+```diff
+@@ -119,6 +119,7 @@ impl TableMetaFunc for ClusteringStatistics {
+         let segments_io = SegmentsIO::create(ctx.clone(), tbl.operator.clone(), tbl.schema());
+         let schema = tbl.schema();
+         let prepared_cluster_key_exprs = prepare_cluster_key_exprs(&stats_exprs, schema.as_ref());
++        let func_ctx = ctx.get_function_context()?;
+ 
+         let chunk_size = ctx.get_settings().get_max_threads()? as usize * 4;
+         let format_vec = |v: &[Scalar]| -> String {
+@@ -157,6 +158,7 @@ impl TableMetaFunc for ClusteringStatistics {
+                                 .is_some())
+                     });
+                     ranges.push(get_min_max_stats(
++                        &func_ctx,
+                         &prepared_cluster_key_exprs,
+                         &block.col_stats,
+                         block.row_count,
+```
+
+**File**: `tests/sqllogictests/suites/base/09_fuse_engine/09_0014_02_cluster_stats_session_timezone.test` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++# Cluster stats that a block does not carry are rebuilt from its column stats. Writes
++# evaluate the cluster keys in the session time zone, so the rebuild must too: east of
++# UTC, `to_date(ts)` of a block written before CLUSTER BY used to get the previous day.
++
++statement ok
++DROP DATABASE IF EXISTS db_09_0014_02
++
++statement ok
++CREATE DATABASE db_09_0014_02
++
++statement ok
++USE db_09_0014_02
++
++statement ok
++SET timezone = 'Asia/Shanghai'
++
++statement ok
++CREATE TABLE t(ts TIMESTAMP)
++
++# Written before CLUSTER BY: the block has no cluster stats, so they are rebuilt.
++statement ok
++INSERT INTO t VALUES ('2024-01-10 03:00:00')
++
++statement ok
++ALTER TABLE t CLUSTER BY (to_date(ts))
++
++# Written after CLUSTER BY: the block carries the cluster stats of the write.
++statement ok
++INSERT INTO t VALUES ('2024-01-10 03:00:00')
++
++query TT
++SELECT min, max FROM clustering_statistics('db_09_0014_02', 't')
++----
++['2024-01-10'] ['2024-01-10']
++['2024-01-10'] ['2024-01-10']
++
++query T
++SELECT DISTINCT to_date(ts) FROM t
++----
++2024-01-10
++
++statement ok
++UNSET timezone
++
++statement ok
++DROP DATABASE db_09_0014_02
+```
+
 #### Recent Merged Pull Requests:
-- **PR #21556** (2026-12-22): fix(query): allow [query.settings] in config file together with QUERY_SETTINGS_* env (@zhang2014)
-- **PR #21555** (2026-12-22): chore(query): retire unused settings and server config options with silent compatibility (@bohutang)
-- **PR #21552** (2026-12-22): refactor(query): gate test_kits, consolidate ee_features crates, and deduplicate deps (@bohutang)
-- **PR #21551** (2026-12-21): chore(query): remove external dictionary and clean up dead code and scripts (@bohutang)
-- **PR #21550** (closed): feat(storage): multi-stage S3 cold warmup and tail-page reuse for inverted index (@bohutang)
-- **PR #21549** (2026-12-22): fix(query): reclaim shared memory caches before operator spilling (@bohutang)
+- **PR #21579** (2026-12-23): fix(query): rebuild cluster stats in the session time zone (@sundy-li)
+- **PR #21577** (2026-12-23): fix(query): let a CTE inside a correlated subquery reference the outer query (@sundy-li)
+- **PR #21575** (2026-12-23): chore(query): drop the unused projection of the mutation pruner (@dantengsky)
+- **PR #21573** (2026-12-23): refactor(query): rebuild only join key stats when ordering joins (@KKould)
+- **PR #21570** (2026-12-23): feat(query): improve computed column rewrites and virtual column lifecycle (@bohutang)
+- **PR #21568** (2026-12-22): fix(query): stop reserving a whole batch per group in sorted aggregates (@dqhl76)
 
 ---
 
@@ -1716,59 +2420,37 @@ the arena they are
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): lex quoted strings in a loop instead of a regex
+## X. query): DELETE with an internal column filter evaluates stream columns wrongly o
 
 **RULE**:
-When implementing operations in `src/query/ast/src/parser/token.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/sql/src/planner/binder/bind_mutation/bind.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55c20254`: query): lex quoted strings in a loop instead of a regex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `432f8133`: query): DELETE with an internal column filter evaluates stream columns wrongly on change tracking tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/ast/src/parser/token.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/sql/src/planner/binder/bind_mutation/bind.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // `(a|b)*` written as `a*(ba*)*`: logos lexes each repetition of `(a|b)*` with a call, which
-    // overflows the stack of a debug build on a literal of a few hundred KiB. Only the plain
-    // `[^']*` runs are lexed in a loop: each escape or doubled quote still takes a call, and so
-    // does each character of `$$ ... $$` below. Release builds turn the calls into a loop.
-    #[regex(r#"`[^`]*(``[^`]*)*`"#)]
-    #[regex(r#""[^"\\]*((\\.|"")[^"\\]*)*""#)]
-    #[regex(r#"'[^'\\]*((\\.|'')[^'\\]*)*'"#)]
-    use logos::Logos;
-
-    use super::TokenKind;
-    #[test]
-    fn test_long_quoted_string() {
-        let source = format!("SELECT '{}'", "a".repeat(1_000_000));
-        let tokens = std::thread::Builder::new()
-            .stack_size(256 * 1024)
-            .spawn(move || {
-                TokenKind::lexer(&source)
-                    .spanned()
-                    .map(|(token, span)| (token, span.len()))
-                    .collect::<Vec<_>>()
-            })
-            .unwrap()
-            .join()
-            .unwrap();
-        assert_eq!(tokens[1..], [(TokenKind::LiteralString, 1_000_002)]);
-    }
-
+                // A DELETE uses only the `_row_id` of the rows this scan matches. When it rewrites
+                // a block, it reads the block again and computes the stream columns of the rows it
+                // keeps; a block whose rows are all deleted is dropped without reading it. So the
+                // scan neither requires nor fills in the stream columns, and a filter on a stream
+                // column sees the stored value, as in a SELECT.
+                let update_stream_columns =
+                    table.change_tracking_enabled() && *mutation_type != MutationType::Delete;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    #[regex(r#"`([^`]|``)*`"#)]
-    #[regex(r#""([^"\\]|\\.|"")*""#)]
-    #[regex(r#"'([^'\\]|\\.|'')*'"#)]
+                let update_stream_columns = table.change_tracking_enabled();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55c20254` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `432f8133` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

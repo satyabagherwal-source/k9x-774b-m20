@@ -21453,3 +21453,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-23T22:05:18.501Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `419b1858` | Multi-dimensional audit evidence | 2026-12-23T22:05:28.207Z |
 | `learn-dom-d-6316feee` | `project://hf-sabicap-sabi-noema-1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md` | 2026-12-23T22:06:13.282Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-23T22:24:29.590Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `ae6d1148` | Multi-dimensional audit evidence | 2026-12-23T22:24:41.633Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `90e0df0b` | Multi-dimensional audit evidence | 2026-12-23T22:24:47.241Z |

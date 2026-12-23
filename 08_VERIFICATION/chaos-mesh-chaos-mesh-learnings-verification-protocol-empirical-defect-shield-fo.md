@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T05:41:40.153Z",
+  "timestamp": "2026-12-23T22:24:55.460Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chaos-mesh-chaos-mesh-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chaos-mesh-chaos-mesh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T05:41:40.153Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T22:24:55.460Z`  
 > **Learning ID**: `LEARN-EVO-chaos-mesh-chaos-mesh-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `b419fb9a`  
+> **Source Version**: `ae6d1148`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T05:41:28.991Z  
+> **Timestamp**: 2026-12-23T22:24:39.091Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T05:41:28.982Z  
+> **Harvest Timestamp**: 2026-12-23T22:24:39.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8022 stars
+- **Stars / Engagement**: 8023 stars
 
 ---
 
@@ -942,11 +942,11 @@ func init() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5355** (2026-12-19): **fix: preserve and validate explicit PhysicalMachineChaos parameters**
-  *Symptoms*: ## What problem does this PR solve?  PhysicalMachineChaos could silently apply defaults when users explicitly supplied invalid values. For example, `file-append.count: 0` could append once, and `http-abort.port: 0` could drop the port filter. The defaulting webhook also replaced an explicit empty `spec.uid` with a new UUID.  ## What's changed and how does it work?  - Preserve explicit values through Dashboard forms, YAML conversion and Go serialization for experiments, Schedules and Workflows. Leave unfilled optional controls unset. - Validate JVM and HTTP ports (1–65535), positive flood parallelism and append counts, and nonempty strings for the affected optional fields in the CRDs, including embedded specs. - Generate a UUID only when `spec.uid` is omitted. Reuse the supplied UID for recovery and report a missing UID before sending a recovery request. - Leave the physical machine JVM port unset by default so chaosd uses 9288. JVMChaos continues to use 9277.  Update the CRDs when upgrading. Go clients that construct the affected optional fields must use pointers. Physical machine JVM actions now embed `PMJVMCommonSpec`.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` 
+- **Issue #5365** (2026-12-23): **docs: shorten unreleased changelog entries**
+  *Symptoms*: ## What problem does this PR solve?  Long entries and repeated dependency updates make it hard to find upgrade requirements in the unreleased changelog.  ## What's changed and how does it work?  Shorten entries, split unrelated fixes, and summarize dependency upgrades by their final version. Add guidance in `CLAUDE.md` for keeping future entries concise and upgrade steps explicit.  Verified that all existing PR links remain and released sections are byte-for-byte unchanged.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  > This PR should be cherry-picked to the following release branches:  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  > Must include at least one of them.  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  > Must include at least one of them.  - [ ] Unit test - [ ] E2E test - [x] Manual test  ### Side effects  - [ ] **Breaking backward compatibility**  ## DCO  Signed off the commit.
 
-- **Issue #5354** (2026-12-18): **fix: preserve experiment parameters in the dashboard and chaosd requests**
-  *Symptoms*: ## What problem does this PR solve?  PhysicalMachineChaos sends `mysqlConnectorVersion` and `sqlType` under keys that chaosd ignores. Flattening the request can also round large integers such as Kafka's `maxBytes`.  Dashboard forms can drop target filters or overwrite action parameters. For example, a fixed target count and a physical machine JVM return value both use `value` at different levels. Merging them into a single object loses the count.  ## What's changed and how does it work?  - Translate the two JVM MySQL keys to `mysql-connector-version` and `sql-type` when building the chaosd request. Preserve integer precision and keep the existing YAML and HTTP APIs. - Keep action parameters separate from target selection. Use the correct JVM return value and network source port fields, restore selectors on import, and hide unsupported physical machine options. - Keep Workflow template names separate from JVM rule names, show the file rename fields for the correct action, and preserve HTTP patch pairs and selected targets on import and submission.  ## Related changes  - [ ] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  ## Cherry-pick to release branches (optional)  - [ ] release-2.8 - [ ] release-2.7  ## Checklist  ### CHANGELOG  - [x] I have updated the `CHANGELOG.md` - [ ] I have labeled this PR with "no-need-update-changelog"  ### Tests  - [
+- **Issue #5364** (2026-12-23): **fix(stresschaos): forward raw stress-ng arguments to the daemon**
+  *Symptoms*: ## What problem does this PR solve?  Fixes #3783  Supersedes #4945 and #4954.  When `spec.stressngStressors` was set, the controller skipped the structured stressors but never sent the raw arguments to the daemon. StressChaos could report `Injected` without starting a process. The Dashboard also required a CPU or memory worker count even when raw arguments were provided.  ## What's changed and how does it work?  - Forward nonblank `stressngStressors` through the daemon's existing stress-ng path. Raw arguments take precedence over structured CPU and memory settings, including the memory OOM adjustment. - Treat empty or whitespace-only arguments as unset and fall back to `stressors`. Return an injection error if there is no work to run or the daemon returns no process IDs. - Allow raw arguments alone in the Dashboard experiment and schedule forms. Handle missing structured settings during YAML import and show the effective arguments in the details view.  **Upgrade note** — Review existing Schedule and Workflow templates before upgrading. Nonblank raw arguments will take effect on the next run, even if structured stressors are also present.  ## Related changes  - [x] This change also requires further updates to the [website](https://github.com/chaos-mesh/website) (e.g. docs) - [ ] This change also requires further updates to the `UI interface`  The Dashboard changes are included here. Once this lands, update the Next documentation from chaos-mesh/website#509 while retaining the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -963,786 +963,820 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b419fb9a` (2026-12-19)
-**Commit Message**: fix: preserve and validate explicit PhysicalMachineChaos parameters (#5355)
+### Incident Patch 1: `c9e6f875` (2026-12-23)
+**Commit Message**: fix(stresschaos): forward raw stress-ng arguments to the daemon (#5364)
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -92,6 +92,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -94,6 +94,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
  ### Fixed
  
-+- Preserve explicit PhysicalMachineChaos inputs in the Dashboard and reject invalid JVM and HTTP ports, nonpositive parallelism and append counts, and empty strings for fields that require a value. Omit the JVM port to use the chaosd default of 9288. Update the CRDs when upgrading. The affected optional Go fields now use pointers. [#5355](https://github.com/chaos-mesh/chaos-mesh/pull/5355)
- - Forward `mysqlConnectorVersion` and `sqlType` to chaosd for PhysicalMachineChaos `jvm-mysql` experiments. Preserve large integer parameters such as `kafka-fill.maxBytes`. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Preserve target selectors, JVM return values and network source ports in Dashboard experiments and schedules. Fix Workflow form bindings for JVM rule names, file renames and HTTP patches. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354)
- - Respect resource-specific read permissions in Dashboard experiment counts, search, schedules, workflows, events and archives. Refresh permissions for the selected namespace when returning to the Dashboard tab and keep timeline legends in sync with visible events. Individual event and archive details require `get` on the owning resource. [#5347](https://github.com/chaos-mesh/chaos-mesh/pull/5347)
++- Restore `stressngStressors` in StressChaos and allow raw stress-ng arguments in the Dashboard. Before upgrading, check existing Schedule and Workflow templates. Nonblank `stressngStressors` will take precedence over `stressors` on the next run. [#5364](https://github.com/chaos-mesh/chaos-mesh/pull/5364)
+ - Count StatusCheck success and failure thresholds independently of `recordsHistoryLimit`, so a history limit below a threshold no longer keeps the status check running after the threshold is hit [#5307](https://github.com/chaos-mesh/chaos-mesh/pull/5307)
+ - Allow finalizer removal on older immutable experiments even when their specs no longer pass create validation, and apply default `Schedule` concurrency policies to the submitted object. [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360)
+ - Trim structured `PhysicalMachineChaos` inputs on creation, send only the selected action's settings to chaosd, allow empty `jvm-return` values, preserve `flushConfig: false` and large integer parameters (`kafka-fill.maxBytes`), forward `jvm-mysql` fields (`mysqlConnectorVersion`, `sqlType`), and accept `direction: both` in network partitions. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354), [#5356](https://github.com/chaos-mesh/chaos-mesh/pull/5356), [#5359](https://github.com/chaos-mesh/chaos-mesh/pull/5359), [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360)
 ```
 
-**File**: `api/v1alpha1/crd_validation_test.go` (modified, +22/-0)
+**File**: `api/v1alpha1/stresschaos_webhook.go` (modified, +3/-2)
 ```diff
-@@ -548,6 +548,22 @@ var _ = Describe("CRD validation rules", func() {
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo, message string) {
- 				expectRejected(pm(name, action, info), message)
- 			},
-+			Entry("empty UID", "pm-uid-empty", PMJVMGCAction,
-+				ExpInfo{UID: new(""), JVMGC: &JVMGCSpec{Pid: 1}}, "spec.uid"),
-+			Entry("explicit zero JVM port", "pm-jvm-port-zero", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1, Port: new(int32(0))}}, "spec.jvm-gc.port"),
-+			Entry("HTTP port above 65535", "pm-http-port-high", PMHTTPAbortAction,
-+				ExpInfo{HTTPAbort: &HTTPAbortSpec{Target: "Request", ProxyPorts: []uint{8080}, Port: new(int32(65536))}}, "spec.http-abort.port"),
-+			Entry("zero flood parallelism", "pm-parallel-zero", PMNetworkFloodAction,
-+				ExpInfo{NetworkFlood: &NetworkFloodSpec{IPAddress: "192.0.2.1", Port: "5001", Rate: "1M", Duration: "1s", Parallel: new(int32(0))}}, "spec.network-flood.parallel"),
-+			Entry("zero append count", "pm-append-zero", PMFileAppendAction,
-+				ExpInfo{FileAppend: &FileAppendSpec{FileName: "file", Data: "test", Count: new(0)}}, "spec.file-append.count"),
-+			Entry("empty disk path", "pm-disk-path-empty", PMDiskFillAction,
-+				ExpInfo{DiskFill: &DiskFillSpec{Size: "1MiB", Path: new("")}}, "spec.disk-fill.path"),
-+			Entry("empty filename alongside a directory", "pm-file-empty", PMFileCreateAction,
-+				ExpInfo{FileCreate: &FileCreateSpec{FileName: new(""), DirName: new("dir")}}, "spec.file-create.file-name"),
-+			Entry("empty cache size alongside a percentage", "pm-cache-empty", PMRedisCacheLimitAction,
-+				ExpInfo{RedisCacheLimit: &RedisCacheLimitSpec{Addr: "redis:6379", Size: new(""), Percent: new("50%")}}, "spec.redis-cacheLimit.cacheSize"),
- 			Entry("missing stress-cpu load", "cel-pm-cpu-load", PMStressCPUAction,
- 				ExpInfo{StressCPU: &StressCPUSpec{Workers: 1}}, "load must be between 1 and 100"),
- 			Entry("negative stress-cpu load", "cel-pm-cpu-negative", PMStressCPUAction,
-@@ -582,6 +598,12 @@ var _ = Describe("CRD validation rules", func() {
- 			func(name string, action PhysicalMachineChaosAction, info ExpInfo) {
- 				expectAccepted(pm(name, action, info))
- 			},
-+			Entry("omitted JVM port and UID", "pm-jvm-default", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1}}),
-+			Entry("maximum JVM port", "pm-jvm-max", PMJVMGCAction,
-+				ExpInfo{JVMGC: &JVMGCSpec{Pid: 1, Port: new(int32(65535))}}),
-+			Entry("zero correlation and jitter", "pm-delay-zero", PMNetworkDelayAction,
-+				ExpInfo{NetworkDelay: &NetworkDelaySpec{Device: "eth0", Latency: "1ms", Correlation: new("0"), Jitter: new("0ms")}}),
- 			Entry("minimum stress-cpu load", "cel-pm-cpu-min", PMStressCPUAction,
- 				ExpInfo{StressCPU: &StressCPUSpec{Load: 1, Workers: 1}}),
- 			Entry("maximum stress-cpu load with automatic worker count", "cel-pm-cpu-max", PMStressCPUAction,
+@@ -32,13 +32,14 @@ import (
+ 
+ // Validate checks the stressors that this experiment will run.
+ func (in *StressChaosSpec) Validate(_ any, path *field.Path) field.ErrorList {
+-	if len(in.StressngStressors) == 0 && in.Stressors == nil {
++	raw := strings.TrimSpace(in.StressngStressors)
++	if raw == "" && in.Stressors == nil {
+ 		return field.ErrorList{
+ 			field.Invalid(path, in, "missing stressors"),
+ 		}
+ 	}
+ 	if in.Stressors != nil && in.Stressors.MemoryStressor != nil {
+-		if err := in.Stressors.MemoryStressor.ValidateSize(path.Child("stressors", "memory"), in.StressngStressors == ""); err != nil {
++		if err := in.Stressors.MemoryStressor.ValidateSize(path.Child("stressors", "memory"), raw == ""); err != nil {
+ 			return field.ErrorList{err}
+ 		}
+ 	}
 ```
 
-**File**: `api/v1alpha1/physical_machine_chaos_types.go` (modified, +53/-25)
+**File**: `api/v1alpha1/stresschaos_webhook_test.go` (modified, +30/-0)
 ```diff
-@@ -183,9 +183,10 @@ func (spec *PhysicalMachineSelectorSpec) Empty() bool {
- }
+@@ -26,6 +26,36 @@ import (
+ 	"github.com/chaos-mesh/chaos-mesh/api/genericwebhook"
+ )
  
- type ExpInfo struct {
--	// the experiment ID
-+	// The experiment ID. The webhook generates a UUID if omitted.
- 	// +optional
--	UID string `json:"uid,omitempty" swaggerignore:"true"`
-+	// +kubebuilder:validation:MinLength=1
-+	UID *string `json:"uid,omitempty" swaggerignore:"true"`
- 
- 	// the subAction, generate automatically
- 	// +optional
-@@ -386,7 +387,8 @@ type DiskFileSpec struct {
- 	Size string `json:"size,omitempty"`
- 	// By default, disk-read-payload reads from the root filesystem device.
- 	// The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
--	Path string `json:"path,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Path *string `json:"path,omitempty"`
- }
- 
- type DiskPayloadSpec struct {
-@@ -405,7 +407,8 @@ type DiskFillSpec struct {
- 
- type NetworkCommonSpec struct {
- 	// correlation is percentage (10 is 10%)
--	Correlation string `json:"correlation,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Correlation *string `json:"correlation,omitempty"`
- 	// the network interface to impact
- 	Device string `json:"device,omitempty"`
- 	// only impact egress traffic from these source ports, use a ',' to separate or to indicate the range, such as 80, 8001:8010.
-@@ -447,7 +450,8 @@ type NetworkDelaySpec struct {
- 	NetworkCommonSpec `json:",inline"`
- 
- 	// jitter time, time units: ns, us (or µs), ms, s, m, h.
--	Jitter string `json:"jitter,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Jitter *string `json:"jitter,omitempty"`
- 	// delay egress time, time units: ns, us (or µs), ms, s, m, h.
- 	Latency string `json:"latency,omitempty"`
- 	// The network-delay action ignores TCP flags. If you set this field, set ip-protocol to tcp.
-@@ -504,7 +508,8 @@ type NetworkFloodSpec struct {
- 	// Generate traffic to this port on the IP address
- 	Port string `json:"port,omitempty"`
- 	// The number of iperf parallel client threads to run
--	Parallel int32 `json:"parallel,omitempty"`
-+	// +kubebuilder:validation:Minimum=1
-+	Parallel *int32 `json:"parallel,omitempty"`
- 	// The number of seconds to run the iperf test
- 	Duration string `json:"duration"`
- }
-@@ -526,16 +531,26 @@ type ProcessSpec struct {
- 	RecoverCmd string `json:"recoverCmd,omitempty"`
- }
- 
-+type PMJVMCommonSpec struct {
-+	// The agent server port. If omitted, chaosd uses 9288.
-+	// +kubebuilder:validation:Minimum=1
-+	// +kubebuilder:validation:Maximum=65535
-+	Port *int32 `json:"port,omitempty"`
-+
-+	// the pid of Java process which needs to attach
-+	Pid int `json:"pid,omitempty"`
-+}
-+
- type JVMExceptionSpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the exception which needs to throw for action `exception`
- 	ThrowException string `json:"exception,omitempty"`
- }
- 
- type JVMStressSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	// the CPU core number need to use, only set it when action is stress
- 	CPUCount int `json:"cpu-count,omitempty"`
-@@ -545,34 +560,34 @@ type JVMStressSpec struct {
- }
- 
- type JVMGCSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- }
- 
- type JVMLatencySpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the latency duration for action 'latency', unit ms
- 	LatencyDuration int `json:"latency,omitempty"`
- }
- 
- type JVMReturnSpec struct {
--	JVMCommonSpec      `json:",inline"`
-+	PMJVMCommonSpec    `json:",inline"`
- 	JVMClassMethodSpec `json:",inline"`
- 
- 	// the return value for action 'return'
- 	ReturnValue string `json:"value,omitempty"`
- }
- 
- type JVMRuleDataSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	// RuleData used to save the rule file's data, will use it when recover
- 	RuleData string `json:"rule-data,omitempty"`
- }
- 
- type PMJVMMySQLSpec struct {
--	JVMCommonSpec `json:",inline"`
-+	PMJVMCommonSpec `json:",inline"`
- 
- 	JVMMySQLSpec `json:",inline"`
- 
-@@ -593,7 +608,8 @@ type ClockSpec struct {
- 	// the identifier of the particular clock on which to act.
- 	// More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
- 	// Muti clock ids should be split with ","
--	ClockIdsSlice string `json:"clock-ids-slice,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	ClockIdsSlice *string `json:"clock-ids-slice,omitempty"`
- }
- 
- type RedisCommonSpec struct {
-@@ -622,9 +638,11 @@ type RedisPenetrationSpec struct {
- type RedisCacheLimitSpec struct {
- 	RedisCommonSpec `json:",inline"`
- 	// The size of `maxmemory`
--	Size string `json:"cacheSize,omitempty"`
-+	// +kubebuilder:validation:MinLength=1
-+	Size *string `json:"cacheSize,omitempty"`
- 	// Specifies maxmemory as a percentage of the original value
--	Percent string `json:"percent,omitempty"`
-+	// +kubebuilder:validation:MinL
-```
-
-**File**: `api/v1alpha1/physical_machine_chaos_webhook.go` (modified, +7/-7)
-```diff
-@@ -33,8 +33,8 @@ func (in *PhysicalMachineChaosSpec) Default(_ any, _ *reflect.StructField) {
- 		return
- 	}
- 
--	if len(in.UID) == 0 {
--		in.UID = uuid.New().String()
-+	if in.UID == nil {
-+		in.UID = new(uuid.New().String())
- 	}
- 
- 	for i := range in.Address {
-@@ -233,8 +233,8 @@ func validateDiskFillAction(spec *DiskFillSpec) error {
- }
- 
- func validateNetworkCommon(spec *NetworkCommonSpec) error {
--	if !CheckPercent(spec.Correlation, true) {
--		return errors.Errorf("correlation %s is invalid", spec.Correlation)
-+	if spec.Correlation != nil && !CheckPercent(*spec.Correlation, true) {
-+		return errors.Errorf("correlation %s is invalid", *spec.Correlation)
- 	}
- 
- 	if len(spec.Device) == 0 {
-@@ -597,7 +597,7 @@ func validateRedisCacheLimitAction(spec *RedisCacheLimitSpec) error {
- 		return err
- 	}
- 
--	if spec.Size != "" && spec.Size != "0" && spec.Percent != "" {
-+	if spec.Size != nil && *spec.Size != "0" && spec.Percent != nil {
- 		return errors.New("only one of size and percent can be set")
- 	}
- 
-@@ -681,7 +681,7 @@ func validateKafkaIOAction(spec *KafkaIOSpec) error {
- }
- 
- func validateFileCreateAction(spec *FileCreateSpec) error {
--	if len(spec.FileName) == 0 && len(spec.DirName) == 0 {
-+	if spec.FileName == nil && spec.DirName == nil {
- 		return errors.New("one of file-name and dir-name is required")
- 	}
- 
-@@ -701,7 +701,7 @@ func validateFileModifyPrivilegeAction(spec *FileModifyPrivilegeSpec) error {
- }
- 
- func validateFileDeleteAction(spec *FileDeleteSpec) error {
--	if len(spec.FileName) == 0 && len(spec.DirName) == 0 {
-+	if spec.FileName == nil && spec.DirName == nil {
- 		return errors.New("one of file-name and dir-name is required")
- 	}
- 
-```
-
-**File**: `api/v1alpha1/physical_machine_chaos_webhook_test.go` (modified, +30/-27)
-```diff
-@@ -104,6 +104,14 @@ var _ = Describe("PhysicalMachineChaos action admission", func() {
- 
- var _ = Describe("physicalmachinechaos_webhook", func() {
- 	Context("webhook.Defaultor of physicalmachinechaos", func() {
-+		It("preserves an explicitly supplied UID for admission", func() {
-+			for _, uid := range []string{"", "user-supplied"} {
-+				spec := PhysicalMachineChaosSpec{ExpInfo: ExpInfo{UID: new(uid)}}
-+				spec.Default(nil, nil)
-+				Expect(spec.UID).To(HaveValue(Equal(uid)))
++func TestStressChaosRawArguments(t *testing.T) {
++	memory := &Stressors{MemoryStressor: &MemoryStressor{Stressor: Stressor{Workers: 1}}}
++	for _, tc := range []struct {
++		name      string
++		raw       string
++		stressors *Stressors
++		wantField string
++	}{
++		{"raw only", "--cpu 1", nil, ""},
++		{"raw takes precedence over memory", "--cpu 1", memory, ""},
++		{"blank without stressors", " \t\n", nil, "Spec"},
++		{"blank retains memory validation", " \t", memory, "Spec.stressors.memory.size"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			g := NewWithT(t)
++			obj := &StressChaos{Spec: StressChaosSpec{
++				ContainerSelector: ContainerSelector{PodSelector: PodSelector{Mode: AllMode}},
++				StressngStressors: tc.raw,
++				Stressors:         tc.stressors,
++			}}
++			errs := genericwebhook.Validate(obj)
++			if tc.wantField == "" {
++				g.Expect(errs).To(BeEmpty())
++			} else {
++				g.Expect(errs).To(ConsistOf(HaveField("Field", tc.wantField)))
 +			}
 +		})
++	}
++}
 +
- 		It("Default", func() {
- 			physicalMachineChaos := &PhysicalMachineChaos{
- 				Spec: PhysicalMachineChaosSpec{
-@@ -115,7 +123,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 						},
- 					},
- 					ExpInfo: ExpInfo{
--						UID: "",
- 						StressCPU: &StressCPUSpec{
- 							Load:    10,
- 							Workers: 1,
-@@ -124,7 +131,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 				},
+ func TestStressChaosMemorySize(t *testing.T) {
+ 	cases := []struct {
+ 		name      string
+```
+
+**File**: `controllers/chaosimpl/stresschaos/impl.go` (modified, +21/-14)
+```diff
+@@ -66,16 +66,9 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 		return v1alpha1.Injected, nil
+ 	}
+ 
+-	stressors := stresschaos.Spec.StressngStressors
+-	cpuStressors := ""
+-	memoryStressors := ""
+-	if len(stressors) == 0 {
+-		cpuStressors, memoryStressors, err = buildStressArgs(stresschaos.Spec.Stressors)
+-		if err != nil {
+-			impl.Log.Info("fail to ")
+-			// TODO: add an event here
+-			return v1alpha1.NotInjected, err
+-		}
++	cpuStressors, memoryStressors, err := buildStressArgs(&stresschaos.Spec)
++	if err != nil {
++		return v1alpha1.NotInjected, err
+ 	}
+ 
+ 	req := pb.ExecStressRequest{
+@@ -85,15 +78,17 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 		MemoryStressors: memoryStressors,
+ 		EnterNS:         true,
+ 	}
+-	if stresschaos.Spec.Stressors != nil && stresschaos.Spec.Stressors.MemoryStressor != nil {
++	if memoryStressors != "" {
+ 		req.OomScoreAdj = int32(stresschaos.Spec.Stressors.MemoryStressor.OOMScoreAdj)
+ 	}
+ 	res, err := pbClient.ExecStressors(ctx, &req)
+-
+ 	if err != nil {
+ 		return v1alpha1.NotInjected, err
+ 	}
+-	// TODO: support custom status
++	if res.CpuInstance == "" && res.MemoryInstance == "" {
++		return v1alpha1.NotInjected, errors.New("chaos daemon returned no stressor instances")
++	}
++
+ 	stresschaos.Status.Instances[records[index].Id] = v1alpha1.StressInstance{
+ 		UID: res.CpuInstance,
+ 		StartTime: &metav1.Time{
+@@ -108,7 +103,16 @@ func (impl *Impl) Apply(ctx context.Context, index int, records []*v1alpha1.Reco
+ 	return v1alpha1.Injected, nil
+ }
+ 
+-func buildStressArgs(stressors *v1alpha1.Stressors) (cpuArgs, memoryArgs string, err error) {
++func buildStressArgs(spec *v1alpha1.StressChaosSpec) (cpuArgs, memoryArgs string, err error) {
++	// The daemon runs stress-ng for CpuStressors and memStress for MemoryStressors.
++	if raw := strings.TrimSpace(spec.StressngStressors); raw != "" {
++		return raw, "", nil
++	}
++	stressors := spec.Stressors
++	if stressors == nil {
++		return "", "", errors.New("missing stressors")
++	}
++
+ 	if memory := stressors.MemoryStressor; memory != nil && memory.Workers != 0 {
+ 		if err := memory.ValidateSize(field.NewPath("stressors", "memory"), true); err != nil {
+ 			return "", "", err
+@@ -138,6 +142,9 @@ func buildStressArgs(stressors *v1alpha1.Stressors) (cpuArgs, memoryArgs string,
+ 		}
+ 	}
+ 
++	if cpuArgs == "" && memoryArgs == "" {
++		return "", "", errors.New("missing stressors")
++	}
+ 	return cpuArgs, memoryArgs, nil
+ }
+ 
+```
+
+**File**: `controllers/chaosimpl/stresschaos/impl_test.go` (modified, +56/-13)
+```diff
+@@ -106,25 +106,41 @@ func newStressTestImpl(daemon pb.ChaosDaemonServer, objects ...client.Object) (c
+ 
+ type execStressDaemon struct {
+ 	pb.UnimplementedChaosDaemonServer
+-	requests chan *pb.ExecStressRequest
++	requests      chan *pb.ExecStressRequest
++	emptyResponse bool
+ }
+ 
+ func (d *execStressDaemon) ExecStressors(_ context.Context, req *pb.ExecStressRequest) (*pb.ExecStressResponse, error) {
+ 	d.requests <- req
+-	return &pb.ExecStressResponse{}, nil
++	resp := &pb.ExecStressResponse{}
++	if !d.emptyResponse {
++		if req.CpuStressors != "" {
++			resp.CpuInstance = "42"
++		}
++		if req.MemoryStressors != "" {
++			resp.MemoryInstance = "43"
++		}
++	}
++	return resp, nil
++}
++
++func applyStress(ctx context.Context, spec string, daemon *execStressDaemon) (*v1alpha1.StressChaos, v1alpha1.Phase, error) {
++	GinkgoHelper()
++	daemon.requests = make(chan *pb.ExecStressRequest, 1)
++	_, impl := newStressTestImpl(daemon)
++	chaos := &v1alpha1.StressChaos{}
++	Expect(yaml.UnmarshalStrict([]byte(spec), &chaos.Spec)).To(Succeed())
++
++	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
++	defer cancel()
++	phase, err := impl.Impl.Apply(ctx, 0, []*v1alpha1.Record{{Id: stressTarget}}, chaos)
++	return chaos, phase, err
+ }
+ 
+ var _ = DescribeTable("StressChaos arguments sent to the daemon",
+ 	func(ctx SpecContext, spec string, cpu string, memory string, oomScoreAdj int32, invalidField string) {
+-		applyCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+-		defer cancel()
+-
+-		daemon := &execStressDaemon{requests: make(chan *pb.ExecStressRequest, 1)}
+-		_, impl := newStressTestImpl(daemon)
+-		chaos := &v1alpha1.StressChaos{}
+-		Expect(yaml.UnmarshalStrict([]byte(spec), &chaos.Spec)).To(Succeed())
+-
+-		phase, err := impl.Impl.Apply(applyCtx, 0, []*v1alpha1.Record{{Id: stressTarget}}, chaos)
++		daemon := &execStressDaemon{}
++		_, phase, err := applyStress(ctx, spec, daemon)
+ 		if invalidField != "" {
+ 			Expect(err).To(HaveField("Field", invalidField))
+ 			Expect(phase).To(Equal(v1alpha1.NotInjected))
+@@ -142,6 +158,14 @@ var _ = DescribeTable("StressChaos arguments sent to the daemon",
+ 		Expect(req.MemoryStressors).To(Equal(memory))
+ 		Expect(req.OomScoreAdj).To(Equal(oomScoreAdj))
+ 	},
++	Entry("raw stress-ng arguments without structured stressors",
++		`stressngStressors: "--cpu 1"`, "--cpu 1", "", int32(0), ""),
++	Entry("raw arguments override both structured stressors and their OOM adjustment",
++		`stressngStressors: "  --vm 1 --vm-bytes 16M  "
++stressors:
++  cpu: {workers: 2}
++  memory: {workers: 1, size: 32MiB, oomScoreAdj: -10}
++`, "--vm 1 --vm-bytes 16M", "", int32(0), ""),
+ 	Entry("CPU load zero, memory ramp-up and ordered overrides",
+ 		`stressors:
+   cpu:
+@@ -161,8 +185,9 @@ var _ = DescribeTable("StressChaos arguments sent to the daemon",
+   cpu: {workers: 1}
+   memory: {workers: 0}
+ `, " --cpu-load-slice 10 --cpu-method sqrt --cpu 1", "", int32(0), ""),
+-	Entry("absolute memory size",
+-		`stressors:
++	Entry("blank arguments fall back to a memory stressor with an absolute size",
++		`stressngStressors: "   "
++stressors:
+   memory: {workers: 2, size: 64MiB}
+ `, "", "--workers 2 --size 64MiB", int32(0), ""),
+ 	Entry("an invalid final size override prevents the RPC",
+@@ -174,6 +199,24 @@ var _ = DescribeTable("StressChaos arguments sent to the daemon",
+ `, "", "", int32(0), "stressors.memory.options"),
+ )
+ 
++var _ = DescribeTable("StressChaos without a running stressor",
++	func(ctx SpecContext, spec string, expectRPC bool) {
++		daemon := &execStressDaemon{emptyResponse: true}
++		chaos, phase, err := applyStress(ctx, spec, daemon)
++		Expect(err).To(HaveOccurred())
++		Expect(phase).To(Equal(v1alpha1.NotInjected))
++		Expect(chaos.Status.Instances).To(BeEmpty())
++		if expectRPC {
++			Expect(daemon.requests).To(Receive())
++		} else {
++			Expect(daemon.requests).To(BeEmpty())
++		}
++	},
++	Entry("missing arguments", `stressngStressors: "  "`, false),
++	Entry("no active workers", `stressors: {cpu: {workers: 0}}`, false),
++	Entry("empty daemon response", `stressngStressors: "--cpu 1"`, true),
++)
++
+ var _ = Describe("StressChaos recovery", func() {
+ 	It("requeues a failed cancellation and clears the instance when the retry succeeds", func(ctx SpecContext) {
+ 		instance := v1alpha1.StressInstance{UID: "52"}
+```
+
+**File**: `ui/app/src/components/NewExperimentNext/form/Stress.tsx` (modified, +11/-16)
+```diff
+@@ -26,26 +26,21 @@ import MoreOptions from '@/components/MoreOptions'
+ import typesData from '../data/types'
+ 
+ const validate = (values: any) => {
+-  let errors = {}
+-
+   const { cpu, memory } = values.stressors
++  if (values.stressngStressors?.trim() || cpu.workers > 0 || memory.workers > 0) return {}
+ 
+-  if (cpu.workers <= 0 && memory.workers <= 0) {
+-    const message = 'The CPU or Memory workers must have at least one greater than 0'
++  const message = 'Set a positive CPU or memory worker count or enter stress-ng arguments under More Options.'
+ 
+-    errors = {
+-      stressors: {
+-        cpu: {
+-          workers: message,
+-        },
+-        memory: {
+-          workers: message,
+-        },
++  return {
++    stressors: {
++      cpu: {
++        workers: message,
++      },
++      memory: {
++        workers: message,
+       },
+-    }
++    },
+   }
+-
+-  return errors
+ }
+ 
+ interface StressProps {
+@@ -117,7 +112,7 @@ const Stress: ReactFCWithChildren<StressProps> = ({ onSubmit }) => {
+             <TextField
+               name="stressngStressors"
+               label="Options of stress-ng"
+-              helperText="The options of stress-ng, treated as a string"
++              helperText="Space-separated stress-ng arguments override the CPU and memory settings above."
+             />
+             <LabelField
+               name="containerNames"
+```
+
+**File**: `ui/app/src/components/ObjectConfiguration/common.tsx` (modified, +6/-12)
+```diff
+@@ -204,7 +204,7 @@ const IO = ({ data }: any) => (
+ 
+ export const Stress = ({ data: { stressors, stressngStressors, containerName } }: any) => (
+   <>
+-    {stressors.cpu && stressors.cpu.workers > 0 && (
++    {!stressngStressors?.trim() && stressors?.cpu && stressors.cpu.workers > 0 && (
+       <TableRow>
+         <TableCell>CPU</TableCell>
+         <TableCell>
+@@ -217,7 +217,7 @@ export const Stress = ({ data: { stressors, stressngStressors, containerName } }
+         </TableCell>
+       </TableRow>
+     )}
+-    {stressors.memory && stressors.memory.workers > 0 && (
++    {!stressngStressors?.trim() && stressors?.memory && stressors.memory.workers > 0 && (
+       <TableRow>
+         <TableCell>Memory</TableCell>
+         <TableCell>
+@@ -230,19 +230,13 @@ export const Stress = ({ data: { stressors, stressngStressors, containerName } }
+         </TableCell>
+       </TableRow>
+     )}
+-    {stressngStressors && (
++    {stressngStressors?.trim() && (
+       <TableRow>
+         <TableCell>Options of stress-ng</TableCell>
+         <TableCell>
+-          <List>
+-            {objToArrBySep(stressngStressors, ': ').map((d) => (
+-              <ListItem key={d}>
+-                <Typography variant="body2" color="textSecondary">
+-                  {d}
+-                </Typography>
+-              </ListItem>
+-            ))}
+-          </List>
++          <Typography variant="body2" color="textSecondary">
++            {stressngStressors}
++          </Typography>
+         </TableCell>
+       </TableRow>
+     )}
+```
+
+**File**: `ui/app/src/lib/formikhelpers.ts` (modified, +5/-1)
+```diff
+@@ -120,6 +120,10 @@ export function parseSubmit<K extends ExperimentKind>(
+     }
+   }
+ 
++  if (kind === 'StressChaos' && 'stressngStressors' in spec && typeof spec.stressngStressors === 'string') {
++    spec.stressngStressors = spec.stressngStressors.trim()
++  }
++
+   if (kind === 'IOChaos' && (spec as any).action === 'attrOverride') {
+     ;(spec as any).attr = arrToObjBySep((spec as any).attr, ':', { updateVal: (s: string) => parseInt(s, 10) })
+   }
+@@ -285,7 +289,7 @@ export function parseYAML(yamlObj: any) {
+     })
+   }
+ 
+-  if (kind === 'StressChaos') {
++  if (kind === 'StressChaos' && spec.stressors) {
+     spec.stressors.cpu = {
+       workers: 0,
+       load: 0,
+```
+
+---
+
+### Incident Patch 2: `2695eb89` (2026-12-23)
+**Commit Message**: fix(statuscheck): track threshold runs apart from the records history (#5307)
+
+The worker counted consecutive outcomes in memory to stop, while the
+reconciler recounted them from status.records, which are trimmed to
+recordsHistoryLimit. With a limit below a threshold the worker stopped
+but the threshold condition never became true, so the status check
+never completed.
+
+Keep the consecutive outcome count in the cached Result next to the
+records, seed it from the retained records when the cache is created,
+and use it from both the worker and the conditions. recordsHistoryLimit
+now only bounds status.records.
+
+Fixes #5306
+
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -94,6 +94,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+ 
+ ### Fixed
+ 
++- Count StatusCheck success and failure thresholds independently of `recordsHistoryLimit`, so a history limit below a threshold no longer keeps the status check running after the threshold is hit [#5307](https://github.com/chaos-mesh/chaos-mesh/pull/5307)
+ - Allow finalizer removal on older immutable experiments even when their specs no longer pass create validation, and apply default `Schedule` concurrency policies to the submitted object. [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360)
+ - Trim structured `PhysicalMachineChaos` inputs on creation, send only the selected action's settings to chaosd, allow empty `jvm-return` values, preserve `flushConfig: false` and large integer parameters (`kafka-fill.maxBytes`), forward `jvm-mysql` fields (`mysqlConnectorVersion`, `sqlType`), and accept `direction: both` in network partitions. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354), [#5356](https://github.com/chaos-mesh/chaos-mesh/pull/5356), [#5359](https://github.com/chaos-mesh/chaos-mesh/pull/5359), [#5360](https://github.com/chaos-mesh/chaos-mesh/pull/5360)
+ - Preserve explicit experiment parameters, selectors, and Workflow form bindings in the Dashboard; drop physical machine UIDs when copying experiments, require node deadlines for scheduled `PodChaos` kills, and reject malformed Workflow deadlines. [#5354](https://github.com/chaos-mesh/chaos-mesh/pull/5354), [#5355](https://github.com/chaos-mesh/chaos-mesh/pull/5355), [#5356](https://github.com/chaos-mesh/chaos-mesh/pull/5356)
+```
+
+**File**: `controllers/statuscheck/conditions.go` (modified, +10/-25)
+```diff
+@@ -16,7 +16,6 @@
+ package statuscheck
+ 
+ import (
+-	"slices"
+ 	"time"
+ 
+ 	corev1 "k8s.io/api/core/v1"
+@@ -102,22 +101,22 @@ func setDurationExceedCondition(statusCheck v1alpha1.StatusCheck, conditions con
+ 	return nil
+ }
+ 
+-// setFailureThresholdExceedCondition check if the failure threshold is exceeded, and then set the condition into conditionMap
+-// Notice: the method `execute` of `worker` struct in `controllers/statuscheck/worker.go` checks the failure threshold,
+-// so if you want to modify the logic here, don't forget to modify that function as well.
+-func setFailureThresholdExceedCondition(statusCheck v1alpha1.StatusCheck, conditions conditionMap) {
+-	if isThresholdExceed(statusCheck.Status.Records, v1alpha1.StatusCheckOutcomeFailure, statusCheck.Spec.FailureThreshold) {
++// setFailureThresholdExceedCondition check if the failure threshold is exceeded, and then set the condition into conditionMap.
++// It uses the consecutive count from the cached result, which the worker also checks, so
++// recordsHistoryLimit only bounds the records and doesn't affect the threshold.
++func setFailureThresholdExceedCondition(statusCheck v1alpha1.StatusCheck, result Result, conditions conditionMap) {
++	if result.thresholdExceeded(v1alpha1.StatusCheckOutcomeFailure, statusCheck.Spec.FailureThreshold) {
+ 		conditions.setCondition(v1alpha1.StatusCheckConditionFailureThresholdExceed, corev1.ConditionTrue, "")
+ 	} else {
+ 		conditions.setCondition(v1alpha1.StatusCheckConditionFailureThresholdExceed, corev1.ConditionFalse, "")
+ 	}
+ }
+ 
+-// setSuccessThresholdExceedCondition check if the success threshold is exceeded, and then set the condition into conditionMap
+-// Notice: the method `execute` of `worker` struct in `controllers/statuscheck/worker.go` checks the success threshold,
+-// so if you want to modify the logic here, don't forget to modify that function as well.
+-func setSuccessThresholdExceedCondition(statusCheck v1alpha1.StatusCheck, conditions conditionMap) {
+-	if isThresholdExceed(statusCheck.Status.Records, v1alpha1.StatusCheckOutcomeSuccess, statusCheck.Spec.SuccessThreshold) {
++// setSuccessThresholdExceedCondition check if the success threshold is exceeded, and then set the condition into conditionMap.
++// It uses the consecutive count from the cached result, which the worker also checks, so
++// recordsHistoryLimit only bounds the records and doesn't affect the threshold.
++func setSuccessThresholdExceedCondition(statusCheck v1alpha1.StatusCheck, result Result, conditions conditionMap) {
++	if result.thresholdExceeded(v1alpha1.StatusCheckOutcomeSuccess, statusCheck.Spec.SuccessThreshold) {
+ 		conditions.setCondition(v1alpha1.StatusCheckConditionSuccessThresholdExceed, corev1.ConditionTrue, "")
+ 	} else {
+ 		conditions.setCondition(v1alpha1.StatusCheckConditionSuccessThresholdExceed, corev1.ConditionFalse, "")
+@@ -141,17 +140,3 @@ func setCompletedCondition(statusCheck v1alpha1.StatusCheck, conditions conditio
+ 	}
+ 	conditions.setCondition(v1alpha1.StatusCheckConditionCompleted, corev1.ConditionFalse, "")
+ }
+-
+-func isThresholdExceed(records []v1alpha1.StatusCheckRecord, outcome v1alpha1.StatusCheckOutcome, threshold int) bool {
+-	count := 0
+-	for _, record := range slices.Backward(records) {
+-		if record.Outcome != outcome {
+-			return false
+-		}
+-		count++
+-		if count >= threshold {
+-			return true
+-		}
+-	}
+-	return false
+-}
+```
+
+**File**: `controllers/statuscheck/conditions_test.go` (modified, +67/-60)
+```diff
+@@ -18,75 +18,82 @@ package statuscheck
+ import (
+ 	"testing"
+ 
++	"k8s.io/apimachinery/pkg/types"
++
+ 	"github.com/chaos-mesh/chaos-mesh/api/v1alpha1"
+ )
+ 
+-func Test_isThresholdExceed(t *testing.T) {
+-	type args struct {
+-		records   []v1alpha1.StatusCheckRecord
+-		outcome   v1alpha1.StatusCheckOutcome
+-		threshold int
+-	}
++func Test_trailingRun(t *testing.T) {
++	failure := v1alpha1.StatusCheckRecord{Outcome: v1alpha1.StatusCheckOutcomeFailure}
++	success := v1alpha1.StatusCheckRecord{Outcome: v1alpha1.StatusCheckOutcomeSuccess}
+ 	tests := []struct {
+-		name string
+-		args args
+-		want bool
++		name        string
++		records     []v1alpha1.StatusCheckRecord
++		wantOutcome v1alpha1.StatusCheckOutcome
++		wantCount   int
+ 	}{
+-		{
+-			name: "not exceed",
+-			args: args{
+-				records: []v1alpha1.StatusCheckRecord{
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-					{Outcome: v1alpha1.StatusCheckOutcomeSuccess},
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-				},
+-				outcome:   v1alpha1.StatusCheckOutcomeFailure,
+-				threshold: 2,
+-			},
+-			want: false,
+-		},
+-		{
+-			name: "exceed",
+-			args: args{
+-				records: []v1alpha1.StatusCheckRecord{
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-				},
+-				outcome:   v1alpha1.StatusCheckOutcomeFailure,
+-				threshold: 1,
+-			},
+-			want: true,
+-		},
+-		{
+-			name: "exceed",
+-			args: args{
+-				records: []v1alpha1.StatusCheckRecord{
+-					{Outcome: v1alpha1.StatusCheckOutcomeSuccess},
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-				},
+-				outcome:   v1alpha1.StatusCheckOutcomeFailure,
+-				threshold: 2,
+-			},
+-			want: true,
+-		},
+-		{
+-			name: "threshold is bigger than the length of record",
+-			args: args{
+-				records: []v1alpha1.StatusCheckRecord{
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-					{Outcome: v1alpha1.StatusCheckOutcomeFailure},
+-				},
+-				outcome:   v1alpha1.StatusCheckOutcomeFailure,
+-				threshold: 3,
+-			},
+-			want: false,
+-		},
++		{name: "empty", records: nil, wantOutcome: "", wantCount: 0},
++		{name: "single", records: []v1alpha1.StatusCheckRecord{failure}, wantOutcome: v1alpha1.StatusCheckOutcomeFailure, wantCount: 1},
++		{name: "broken run", records: []v1alpha1.StatusCheckRecord{failure, success, failure}, wantOutcome: v1alpha1.StatusCheckOutcomeFailure, wantCount: 1},
++		{name: "trailing run", records: []v1alpha1.StatusCheckRecord{success, failure, failure}, wantOutcome: v1alpha1.StatusCheckOutcomeFailure, wantCount: 2},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			if got := isThresholdExceed(tt.args.records, tt.args.outcome, tt.args.threshold); got != tt.want {
+-				t.Errorf("isThresholdExceed() = %v, want %v", got, tt.want)
++			outcome, count := trailingRun(tt.records)
++			if outcome != tt.wantOutcome || count != tt.wantCount {
++				t.Errorf("trailingRun() = (%v, %v), want (%v, %v)", outcome, count, tt.wantOutcome, tt.wantCount)
  			}
- 			physicalMachineChaos.Default(context.Background(), physicalMachineChaos)
--			Expect(physicalMachineChaos.Spec.UID).ToNot(Equal(""))
-+			Expect(physicalMachineChaos.Spec.UID).To(HaveValue(Not(BeEmpty())))
- 			Expect(physicalMachineChaos.Spec.Address).To(BeEquivalentTo([]string{
- 				"http://123.123.123.123:123",
- 				"http://234.234.234.234:234",
-@@ -181,7 +188,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -203,7 +209,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -224,7 +229,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 								},
- 							},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -240,7 +244,6 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 							Action:                  "stress-cpu",
- 							PhysicalMachineSelector: PhysicalMachineSelector{},
- 							ExpInfo: ExpInfo{
--								UID: "",
- 								StressCPU: &StressCPUSpec{
- 									Load:    10,
- 									Workers: 1,
-@@ -434,7 +437,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "-1",
-+							Correlation: new("-1"),
- 						},
- 					},
- 					"correlation -1 is invalid",
-@@ -443,7 +446,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -453,7 +456,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "0",
-@@ -465,7 +468,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkCorruptAction,
- 					ExpInfo{
- 						NetworkCorrupt: &NetworkCorruptSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "10",
-@@ -477,7 +480,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "-1",
-+							Correlation: new("-1"),
- 						},
- 					},
- 					"correlation -1 is invalid",
-@@ -486,7 +489,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -496,7 +499,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "0",
-@@ -508,7 +511,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkDuplicateAction,
- 					ExpInfo{
- 						NetworkDuplicate: &NetworkDuplicateSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "eth0",
- 							IPAddress:   "123.123.123.123",
- 							Percent:     "10",
-@@ -520,7 +523,7 @@ var _ = Describe("physicalmachinechaos_webhook", func() {
- 					PMNetworkLossAction,
- 					ExpInfo{
- 						NetworkLoss: &NetworkLossSpec{
--							Correlation: "100",
-+							Correlation: new("100"),
- 							Device:      "",
- 						},
- 					},
-@@ -530,7 +533,7 @@ var _ = Describe("physicalmachinechaos
+ 		})
+ 	}
+ }
++
++// The thresholds are counted apart from the retained records, so a
++// recordsHistoryLimit below the threshold still lets it be reached.
++func Test_thresholdExceededWithShortHistory(t *testing.T) {
++	c := &resultCache{results: map[types.NamespacedName]Result{}}
++	c.init(key, nil, 0, 1)
++
++	statusCheck := v1alpha1.StatusCheck{Spec: v1alpha1.StatusCheckSpec{FailureThreshold: 3, SuccessThreshold: 2}}
++	failure := v1alpha1.StatusCheckRecord{Outcome: v1alpha1.StatusCheckOutcomeFailure}
++	success := v1alpha1.StatusCheckRecord{Outcome: v1alpha1.StatusCheckOutcomeSuccess}
++
++	for i, tc := range []struct {
++		record      v1alpha1.StatusCheckRecord
++		wantFailure bool
++		wantSuccess bool
++	}{
++		{record: success},
++		{record: success, wantSuccess: true},
++		{record: failure},
++		{record: failure},
++		{record: failure, wantFailure: true},
++	} {
++		result := c.append(key, tc.record)
++		if len(result.Records) != 1 {
++			t.Fatalf("step %d: got %d records, want 1", i, len(result.Records))
++		}
++		conditions := conditionMap{}
++		setFailureThresholdExceedCondition(statusCheck, result, conditions)
++		setSuccessThresholdExceedCondition(statusCheck, result, conditions)
++		if got := conditions.isFailureThresholdExceed(); got != tc.wantFailure {
++			t.Errorf("step %d: failure threshold exceeded = %v, want %v", i, got, tc.wantFailure)
++		}
++		if got := conditions.isSuccessThresholdExceed(); got != tc.wantSuccess {
++			t.Errorf("step %d: success threshold exceeded = %v, want %v", i, got, tc.wantSuccess)
++		}
++	}
++}
++
++func Test_resultCache_initSeedsRun(t *testing.T) {
++	c := &resultCache{results: map[types.NamespacedName]Result{}}
++	c.init(key, []v1alpha1.StatusCheckRecord{
++		{Outcome: v1alpha1.StatusCheckOutcomeSuccess},
++		{Outcome: v1alpha1.StatusCheckOutcomeFailure},
++		{Outcome: v1alpha1.StatusCheckOutcomeFailure},
++	}, 3, 100)
++
++	result := c.append(key, v1alpha1.StatusCheckRecord{Outcome: v1alpha1.StatusCheckOutcomeFailure})
++	if !result.thresholdExceeded(v1alpha1.StatusCheckOut
 ```
 
-**File**: `api/v1alpha1/zz_generated.deepcopy.go` (modified, +138/-33)
+**File**: `controllers/statuscheck/controller.go` (modified, +4/-4)
 ```diff
-@@ -626,6 +626,11 @@ func (in ClockIds) DeepCopy() ClockIds {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ClockSpec) DeepCopyInto(out *ClockSpec) {
- 	*out = *in
-+	if in.ClockIdsSlice != nil {
-+		in, out := &in.ClockIdsSlice, &out.ClockIdsSlice
-+		*out = new(string)
-+		**out = **in
-+	}
+@@ -95,7 +95,7 @@ func (r *Reconciler) updateStatus(ctx context.Context, req ctrl.Request, result
+ 		statusCheck.Status.Count = result.Count
+ 		statusCheck.Status.Records = result.Records
+ 
+-		conditions, err := r.generateConditions(*statusCheck)
++		conditions, err := r.generateConditions(*statusCheck, result)
+ 		if err != nil {
+ 			return errors.Wrapf(err, "generate conditions for status check '%s'", req.NamespacedName.String())
+ 		}
+@@ -125,14 +125,14 @@ func (r *Reconciler) updateStatus(ctx context.Context, req ctrl.Request, result
+ 	}
  }
  
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ClockSpec.
-@@ -874,6 +879,11 @@ func (in *DelaySpec) DeepCopy() *DelaySpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskFileSpec) DeepCopyInto(out *DiskFileSpec) {
- 	*out = *in
-+	if in.Path != nil {
-+		in, out := &in.Path, &out.Path
-+		*out = new(string)
-+		**out = **in
-+	}
- }
+-func (r *Reconciler) generateConditions(statusCheck v1alpha1.StatusCheck) (conditionMap, error) {
++func (r *Reconciler) generateConditions(statusCheck v1alpha1.StatusCheck, result Result) (conditionMap, error) {
+ 	conditions := toConditionMap(statusCheck.Status.Conditions)
  
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskFileSpec.
-@@ -889,7 +899,7 @@ func (in *DiskFileSpec) DeepCopy() *DiskFileSpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskFillSpec) DeepCopyInto(out *DiskFillSpec) {
- 	*out = *in
--	out.DiskFileSpec = in.DiskFileSpec
-+	in.DiskFileSpec.DeepCopyInto(&out.DiskFileSpec)
- }
+ 	if err := setDurationExceedCondition(statusCheck, conditions); err != nil {
+ 		return nil, errors.Wrapf(err, "set duration exceed condition for status check '%s'", fmt.Sprintf("%s/%s", statusCheck.Namespace, statusCheck.Name))
+ 	}
+-	setFailureThresholdExceedCondition(statusCheck, conditions)
+-	setSuccessThresholdExceedCondition(statusCheck, conditions)
++	setFailureThresholdExceedCondition(statusCheck, result, conditions)
++	setSuccessThresholdExceedCondition(statusCheck, result, conditions)
  
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskFillSpec.
-@@ -905,7 +915,7 @@ func (in *DiskFillSpec) DeepCopy() *DiskFillSpec {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *DiskPayloadSpec) DeepCopyInto(out *DiskPayloadSpec) {
- 	*out = *in
--	out.DiskFileSpec = in.DiskFileSpec
-+	in.DiskFileSpec.DeepCopyInto(&out.DiskFileSpec)
- }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DiskPayloadSpec.
-@@ -1041,6 +1051,11 @@ func (in *EmbedStatusCheck) DeepCopy() *EmbedStatusCheck {
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	*out = *in
-+	if in.UID != nil {
-+		in, out := &in.UID, &out.UID
-+		*out = new(string)
-+		**out = **in
-+	}
- 	if in.StressCPU != nil {
- 		in, out := &in.StressCPU, &out.StressCPU
- 		*out = new(StressCPUSpec)
-@@ -1054,37 +1069,37 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.DiskReadPayload != nil {
- 		in, out := &in.DiskReadPayload, &out.DiskReadPayload
- 		*out = new(DiskPayloadSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.DiskWritePayload != nil {
- 		in, out := &in.DiskWritePayload, &out.DiskWritePayload
- 		*out = new(DiskPayloadSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.DiskFill != nil {
- 		in, out := &in.DiskFill, &out.DiskFill
- 		*out = new(DiskFillSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkCorrupt != nil {
- 		in, out := &in.NetworkCorrupt, &out.NetworkCorrupt
- 		*out = new(NetworkCorruptSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDuplicate != nil {
- 		in, out := &in.NetworkDuplicate, &out.NetworkDuplicate
- 		*out = new(NetworkDuplicateSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkLoss != nil {
- 		in, out := &in.NetworkLoss, &out.NetworkLoss
- 		*out = new(NetworkLossSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDelay != nil {
- 		in, out := &in.NetworkDelay, &out.NetworkDelay
- 		*out = new(NetworkDelaySpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkPartition != nil {
- 		in, out := &in.NetworkPartition, &out.NetworkPartition
-@@ -1104,7 +1119,7 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.NetworkFlood != nil {
- 		in, out := &in.NetworkFlood, &out.NetworkFlood
- 		*out = new(NetworkFloodSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.NetworkDown != nil {
- 		in, out := &in.NetworkDown, &out.NetworkDown
-@@ -1119,42 +1134,42 @@ func (in *ExpInfo) DeepCopyInto(out *ExpInfo) {
- 	if in.JVMException != nil {
- 		in, out := &in.JVMException, &out.JVMException
- 		*out = new(JVMExceptionSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMGC != nil {
- 		in, out := &in.JVMGC, &out.JVMGC
- 		*out = new(JVMGCSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMLatency != nil {
- 		in, out := &in.JVMLatency, &out.JVMLatency
- 		*out = new(JVMLatencySpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMReturn != nil {
- 		in, out := &in.JVMReturn, &out.JVMReturn
- 		*out = new(JVMReturnSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMStress != nil {
- 		in, out := &in.JVMStress, &out.JVMStress
- 		*out = new(JVMStressSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMRuleData != nil {
- 		in, out := &in.JVMRuleData, &out.JVMRuleData
- 		*out = new(JVMRuleDataSpec)
--		**out = **in
-+		(*in).DeepCopyInto(*out)
- 	}
- 	if in.JVMMySQL != nil {
- 		in, out := &in.JVMMySQL, &out.JVMMySQL
- 		*out = new(PMJVMMySQLSpec)
--		**out = **i
+ 	// this condition must be placed after the above three conditions
+ 	setCompletedCondition(statusCheck, conditions)
 ```
 
-**File**: `config/crd/bases/chaos-mesh.org_physicalmachinechaos.yaml` (modified, +50/-8)
+**File**: `controllers/statuscheck/manager.go` (modified, +39/-2)
 ```diff
-@@ -108,6 +108,7 @@ spec:
-                       the identifier of the particular clock on which to act.
-                       More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
-                       Muti clock ids should be split with ","
-+                    minLength: 1
-                     type: string
-                   pid:
-                     description: the pid of target program.
-@@ -125,6 +126,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   size:
-                     description: Amount of data to read, write, or allocate, for example
-@@ -137,6 +139,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   payload-process-num:
-                     description: Number of concurrent read or write processes. Specify
-@@ -153,6 +156,7 @@ spec:
-                     description: |-
-                       By default, disk-read-payload reads from the root filesystem device.
-                       The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                    minLength: 1
-                     type: string
-                   payload-process-num:
-                     description: Number of concurrent read or write processes. Specify
-@@ -170,6 +174,7 @@ spec:
-                 properties:
-                   count:
-                     description: Count is the number of times to append the data.
-+                    minimum: 1
-                     type: integer
-                   data:
-                     description: Data is the data for append.
-@@ -183,20 +188,24 @@ spec:
-                 properties:
-                   dir-name:
-                     description: DirName is the directory name to create or delete.
-+                    minLength: 1
-                     type: string
-                   file-name:
-                     description: FileName is the name of the file to be created, modified,
-                       deleted, renamed, or appended.
-+                    minLength: 1
-                     type: string
-                 type: object
-               file-delete:
-                 properties:
-                   dir-name:
-                     description: DirName is the directory name to create or delete.
-+                    minLength: 1
-                     type: string
-                   file-name:
-                     description: FileName is the name of the file to be created, modified,
-                       deleted, renamed, or appended.
-+                    minLength: 1
-                     type: string
-                 type: object
-               file-modify:
-@@ -240,16 +249,21 @@ spec:
-                   code:
-                     description: Code is a rule to select target by http status code
-                       in response
-+                    minLength: 1
-                     type: string
-                   method:
-                     description: HTTP method
-+                    minLength: 1
-                     type: string
-                   path:
-                     description: Match path of Uri with wildcard matches
-+                    minLength: 1
-                     type: string
-                   port:
-                     description: The TCP port that the target service listens on
-                     format: int32
-+                    maximum: 65535
-+                    minimum: 1
-                     type: integer
-                   proxy_ports:
-                     description: Composed with one of the port of HTTP connection,
-@@ -275,19 +289,24 @@ spec:
-                   code:
-                     description: Code is a rule to select target by http status code
-                       in response
-+                    minLength: 1
-                     type: string
-                   delay:
-                     description: Delay represents the delay of the target request/response
-                     type: string
-                   method:
-                     description: HTTP method
-+                    minLength: 1
-                     type: string
-                   path:
-                     description: Match path of Uri with wildcard matches
-+                    minLength: 1
-                     type: string
-                   port:
-                     description: The TCP port that the target service listens on
-                     form
+@@ -136,6 +136,31 @@ type Result struct {
+ 	Count   int64
+ 	// recordsHistoryLimit defines the number of record to retain.
+ 	recordsHistoryLimit uint
++	// lastOutcome and consecutiveCount track the trailing run of identical
++	// outcomes. They are kept apart from Records, so trimming the records to
++	// recordsHistoryLimit doesn't affect the threshold checks.
++	lastOutcome      v1alpha1.StatusCheckOutcome
++	consecutiveCount int
++}
++
++// thresholdExceeded reports whether the latest outcomes are at least
++// threshold consecutive results of the given outcome.
++func (r Result) thresholdExceeded(outcome v1alpha1.StatusCheckOutcome, threshold int) bool {
++	return r.consecutiveCount > 0 && r.lastOutcome == outcome && r.consecutiveCount >= threshold
++}
++
++// trailingRun returns the outcome of the last record and how many records in
++// a row at the end have it.
++func trailingRun(records []v1alpha1.StatusCheckRecord) (v1alpha1.StatusCheckOutcome, int) {
++	if len(records) == 0 {
++		return "", 0
++	}
++	outcome := records[len(records)-1].Outcome
++	count := 0
++	for i := len(records) - 1; i >= 0 && records[i].Outcome == outcome; i-- {
++		count++
++	}
++	return outcome, count
+ }
+ 
+ // init should only be called when adding a new worker.
+@@ -150,24 +175,36 @@ func (c *resultCache) init(key types.NamespacedName, obj []v1alpha1.StatusCheckR
+ 		obj = make([]v1alpha1.StatusCheckRecord, 0)
+ 		count = 0
+ 	}
++	// The run before a restart isn't persisted, so seed it from the
++	// retained records.
++	outcome, consecutive := trailingRun(obj)
+ 	c.results[key] = Result{
+ 		Records:             limitRecords(obj, limit),
+ 		Count:               count,
+ 		recordsHistoryLimit: limit,
++		lastOutcome:         outcome,
++		consecutiveCount:    consecutive,
+ 	}
+ }
+ 
+-// append will append the record to the cache.
++// append will append the record to the cache and return the updated result.
+ // It should be only called by worker
+-func (c *resultCache) append(key types.NamespacedName, obj v1alpha1.StatusCheckRecord) {
++func (c *resultCache) append(key types.NamespacedName, obj v1alpha1.StatusCheckRecord) Result {
+ 	c.lock.Lock()
+ 	defer c.lock.Unlock()
+ 
+ 	result := c.results[key]
+ 	result.Records = append(result.Records, obj)
+ 	result.Records = limitRecords(result.Records, result.recordsHistoryLimit)
+ 	result.Count++
++	if result.consecutiveCount > 0 && result.lastOutcome == obj.Outcome {
++		result.consecutiveCount++
++	} else {
++		result.lastOutcome = obj.Outcome
++		result.consecutiveCount = 1
++	}
+ 	c.results[key] = result
++	return result
+ }
+ 
+ func (c *resultCache) delete(key types.NamespacedName) {
 ```
 
-**File**: `config/crd/bases/chaos-mesh.org_schedules.yaml` (modified, +174/-31)
+**File**: `controllers/statuscheck/manager_test.go` (modified, +2/-0)
 ```diff
-@@ -2058,6 +2058,7 @@ spec:
-                           the identifier of the particular clock on which to act.
-                           More clock description in linux kernel can be found in man page of clock_getres, clock_gettime, clock_settime.
-                           Muti clock ids should be split with ","
-+                        minLength: 1
-                         type: string
-                       pid:
-                         description: the pid of target program.
-@@ -2075,6 +2076,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       size:
-                         description: Amount of data to read, write, or allocate, for
-@@ -2087,6 +2089,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       payload-process-num:
-                         description: Number of concurrent read or write processes.
-@@ -2103,6 +2106,7 @@ spec:
-                         description: |-
-                           By default, disk-read-payload reads from the root filesystem device.
-                           The disk-write-payload and disk-fill actions default to a temporary file in the chaosd working directory.
-+                        minLength: 1
-                         type: string
-                       payload-process-num:
-                         description: Number of concurrent read or write processes.
-@@ -2120,6 +2124,7 @@ spec:
-                     properties:
-                       count:
-                         description: Count is the number of times to append the data.
-+                        minimum: 1
-                         type: integer
-                       data:
-                         description: Data is the data for append.
-@@ -2133,20 +2138,24 @@ spec:
-                     properties:
-                       dir-name:
-                         description: DirName is the directory name to create or delete.
-+                        minLength: 1
-                         type: string
-                       file-name:
-                         description: FileName is the name of the file to be created,
-                           modified, deleted, renamed, or appended.
-+                        minLength: 1
-                         type: string
-                     type: object
-                   file-delete:
-                     properties:
-                       dir-name:
-                         description: DirName is the directory name to create or delete.
-+                        minLength: 1
-                         type: string
-                       file-name:
-                         description: FileName is the name of the file to be created,
-                           modified, deleted, renamed, or appended.
-+                        minLength: 1
-                         type: string
-                     type: object
-                   file-modify:
-@@ -2190,17 +2199,22 @@ spec:
-                       code:
-                         description: Code is a rule to select target by http status
-                           code in response
-+                        minLength: 1
-                         type: string
-                       method:
-                         description: HTTP method
-+                        minLength: 1
-                         type: string
-                       path:
-                         description: Match path of Uri with wildcard matches
-+                        minLength: 1
-                         type: string
-                       port:
-                         description: The TCP port that the target service listens
-                           on
-                         format: int32
-+                        maximum: 65535
-+                        minimum: 1
-                         type: integer
-                       proxy_ports:
-                         description: Composed with one of the port of HTTP connection,
-@@ -2226,20 +2240,25 @@ spec:
-                       code:
-                         description: Code is a rule to select target by http status
-                           code in response
-+                        minLength: 1
-                         type: string
-                       delay:
-                         description: Delay represents the delay of the target request/response
-                         type: string
-                       method:
-                         description: 
+@@ -187,6 +187,8 @@ func Test_resultCache_append(t *testing.T) {
+ 				Records:             []v1alpha1.StatusCheckRecord{record1, record2},
+ 				Count:               2,
+ 				recordsHistoryLimit: 2,
++				lastOutcome:         v1alpha1.StatusCheckOutcomeSuccess,
++				consecutiveCount:    1,
+ 			},
+ 			want1: true,
+ 		},
+```
+
+**File**: `controllers/statuscheck/worker.go` (modified, +8/-22)
+```diff
+@@ -50,9 +50,6 @@ type worker struct {
+ 	// Describes the status check configuration (read-only)
+ 	statusCheck v1alpha1.StatusCheck
+ 	executor    Executor
+-
+-	lastResult      bool
+-	sameResultCount int
+ }
+ 
+ func newWorker(logger logr.Logger, eventRecorder recorder.ChaosRecorder,
+@@ -110,28 +107,19 @@ func (w *worker) execute() bool {
+ 		return true
+ 	}
+ 
+-	if w.lastResult == result {
+-		w.sameResultCount++
+-	} else {
+-		w.lastResult = result
+-		w.sameResultCount = 1
+-	}
+-
+ 	key := types.NamespacedName{Namespace: w.statusCheck.Namespace, Name: w.statusCheck.Name}
+ 	if result {
+ 		w.logger.V(1).Info("status check execution succeed", "msg", output)
+ 		w.eventRecorder.Event(&w.statusCheck, recorder.StatusCheckExecutionSucceed{ExecutorType: w.executor.Type()})
+-		w.manager.results.append(key, v1alpha1.StatusCheckRecord{
++		cached := w.manager.results.append(key, v1alpha1.StatusCheckRecord{
+ 			StartTime: &metav1.Time{Time: startTime},
+ 			Outcome:   v1alpha1.StatusCheckOutcomeSuccess,
+ 		})
+ 
+-		// check if the success threshold is exceeded
+-		// Notice: the function `setSuccessThresholdExceedCondition` in `controllers/statuscheck/conditions.go`
+-		// also checks the success threshold, so if you want to modify the logic here, don't forget to modify that
+-		// function as well.
++		// check if the success threshold is exceeded, the same way
++		// `setSuccessThresholdExceedCondition` in `conditions.go` does
+ 		if w.statusCheck.Spec.Mode == v1alpha1.StatusCheckSynchronous &&
+-			w.sameResultCount >= w.statusCheck.Spec.SuccessThreshold {
++			cached.thresholdExceeded(v1alpha1.StatusCheckOutcomeSuccess, w.statusCheck.Spec.SuccessThreshold) {
+ 			w.logger.Info("exceed the success threshold")
+ 			// if status check mode is Synchronous, and it exceeds the SuccessThreshold,
+ 			// then stop the worker
+@@ -140,16 +128,14 @@ func (w *worker) execute() bool {
+ 	} else {
+ 		w.logger.Info("status check execution failed", "msg", output)
+ 		w.eventRecorder.Event(&w.statusCheck, recorder.StatusCheckExecutionFailed{ExecutorType: w.executor.Type(), Msg: output})
+-		w.manager.results.append(key, v1alpha1.StatusCheckRecord{
++		cached := w.manager.results.append(key, v1alpha1.StatusCheckRecord{
+ 			StartTime: &metav1.Time{Time: startTime},
+ 			Outcome:   v1alpha1.StatusCheckOutcomeFailure,
+ 		})
+ 
+-		// check if the failure threshold is exceeded
+-		// Notice: the function `setFailureThresholdExceedCondition` in `controllers/statuscheck/conditions.go`
+-		// also checks the failure threshold, so if you want to modify the logic here, don't forget to modify that
+-		// function as well.
+-		if w.sameResultCount >= w.statusCheck.Spec.FailureThreshold {
++		// check if the failure threshold is exceeded, the same way
++		// `setFailureThresholdExceedCondition` in `conditions.go` does
++		if cached.thresholdExceeded(v1alpha1.StatusCheckOutcomeFailure, w.statusCheck.Spec.FailureThreshold) {
+ 			w.logger.Info("exceed the failure threshold")
+ 			// if it exceeds the FailureThreshold, stop the worker
+ 			return false
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5355** (2026-12-19): fix: preserve and validate explicit PhysicalMachineChaos parameters (@g1eny0ung)
-- **PR #5354** (2026-12-18): fix: preserve experiment parameters in the dashboard and chaosd requests (@g1eny0ung)
-- **PR #5351** (2026-12-18): refactor: simplify overly defensive checks in Helm, daemon TLS, and Dashboard auth (@g1eny0ung)
-- **PR #5347** (2026-12-18): fix(dashboard): honor resource-specific permissions across read paths (@g1eny0ung)
-- **PR #5346** (2026-12-17): ci: remove the Markdown link check (@g1eny0ung)
-- **PR #5345** (2026-12-17): fix(dashboard): list experiments with permissions for only some kinds (@g1eny0ung)
+- **PR #5365** (2026-12-23): docs: shorten unreleased changelog entries (@g1eny0ung)
+- **PR #5364** (2026-12-23): fix(stresschaos): forward raw stress-ng arguments to the daemon (@g1eny0ung)
+- **PR #5362** (2026-12-22): chore: update chaosd to v1.7.1 and tighten recent changelog entries (@g1eny0ung)
+- **PR #5360** (2026-12-22): fix(api): trim PhysicalMachineChaos inputs on create and simplify admission (@g1eny0ung)
+- **PR #5359** (2026-12-22): fix(api): accept surrounding whitespace in PhysicalMachineChaos inputs (@g1eny0ung)
+- **PR #5356** (2026-12-21): fix(api)!: align physical machine experiments, workflows, and schedules with chaosd v1.7.0 (@g1eny0ung)
 
 ---
 
@@ -1762,13 +1796,13 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve and validate explicit PhysicalMachineChaos parameters
+## X. stresschaos): forward raw stress-ng arguments to the daemon
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b419fb9a`: preserve and validate explicit PhysicalMachineChaos parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9e6f875`: stresschaos): forward raw stress-ng arguments to the daemon. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1776,7 +1810,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Preserve explicit PhysicalMachineChaos inputs in the Dashboard and reject invalid JVM and HTTP ports, nonpositive parallelism and append counts, and empty strings for fields that require a value. Omit the JVM port to use the chaosd default of 9288. Update the CRDs when upgrading. The affected optional Go fields now use pointers. [#5355](https://github.com/chaos-mesh/chaos-mesh/pull/5355)
+- Restore `stressngStressors` in StressChaos and allow raw stress-ng arguments in the Dashboard. Before upgrading, check existing Schedule and Workflow templates. Nonblank `stressngStressors` will take precedence over `stressors` on the next run. [#5364](https://github.com/chaos-mesh/chaos-mesh/pull/5364)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1786,7 +1820,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b419fb9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9e6f875` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

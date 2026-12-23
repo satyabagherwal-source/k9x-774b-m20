@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T22:05:32.731Z",
-    "lastVerified": "2026-12-23T22:05:32.731Z",
+    "lastChecked": "2026-12-23T22:24:51.609Z",
+    "lastVerified": "2026-12-23T22:24:51.609Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -110,9 +110,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-23T21:15:54.826Z",
+    "lastChecked": "2026-12-23T22:24:40.632Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-23T21:15:54.826Z"
+    "lastVerified": "2026-12-23T22:24:40.632Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1704,5 +1704,77 @@
     "lastChecked": "2026-12-23T22:05:26.204Z",
     "revisionIdentifier": "d375c6d7",
     "lastVerified": "2026-12-23T22:05:26.204Z"
+  },
+  "unhappychoice-gitlogue": {
+    "name": "gitlogue",
+    "officialUrl": "https://github.com/unhappychoice/gitlogue",
+    "lastChecked": "2026-12-23T22:24:25.629Z",
+    "revisionIdentifier": "40b4dcea",
+    "lastVerified": "2026-12-23T22:24:25.629Z"
+  },
+  "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T22:24:28.278Z",
+    "lastVerified": "2026-12-23T22:24:28.278Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "afd96eea5ea0a90c5bd413d2e0518fcd57e5dec360708c8869d73d39eb933325",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "danilowoz-react-content-loader": {
+    "name": "react-content-loader",
+    "officialUrl": "https://github.com/danilowoz/react-content-loader",
+    "lastChecked": "2026-12-23T22:24:30.917Z",
+    "revisionIdentifier": "c8a6b6c6",
+    "lastVerified": "2026-12-23T22:24:30.917Z"
+  },
+  "chaos-mesh-chaos-mesh": {
+    "name": "chaos-mesh/chaos-mesh",
+    "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T22:24:39.083Z",
+    "lastVerified": "2026-12-23T22:24:39.083Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "8ee18c86b5674880942f028ab05e22b3d9efc14a11a56255e0b469683e0093eb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tailscale-tailscale": {
+    "name": "tailscale",
+    "officialUrl": "https://github.com/tailscale/tailscale",
+    "lastChecked": "2026-12-23T22:24:35.863Z",
+    "revisionIdentifier": "71dd0c84",
+    "lastVerified": "2026-12-23T22:24:35.863Z"
+  },
+  "databendlabs-databend": {
+    "name": "databendlabs/databend",
+    "officialUrl": "https://github.com/databendlabs/databend",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T22:24:44.783Z",
+    "lastVerified": "2026-12-23T22:24:44.783Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "b7de17b4568f92edaf85fdfc9e4d6b491dfd9de9d78506646dd307207b27449d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

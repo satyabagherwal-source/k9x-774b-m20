@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T22:06:19.357Z",
+  "last_updated": "2026-12-23T22:24:59.108Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40251,
+  "total_items": 40257,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113115,9 +113115,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "38488c97e7be596dc9888cf7d7348a62c21cf672ae8142bdd35cd9388898255a",
+      "content_hash": "4168efc9203d7eaabbf168e6814610a5c8171929143a6ac1b435ce593afe41bf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:55:32.657Z"
+      "persisted_at": "2026-12-23T22:24:30.124Z"
     },
     "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099": {
       "item_id": "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099",
@@ -113199,9 +113199,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "24e66f1a0a1799b605d271867116c3ffe2128ebbad44383ea5c89cd032c7fee9",
+      "content_hash": "a35dfce3d822768bdda061b5eb8469da1097027c4fca92a43618259017d4e93b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:55:57.502Z"
+      "persisted_at": "2026-12-23T22:24:52.589Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -220998,8 +220998,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "05ac3e28",
-      "content_hash": "19a398ba0ed14c5b43912d3897c859e948e2261c7b264e5119acabcc1d416aca",
+      "source_version": "90e0df0b",
+      "content_hash": "b7de17b4568f92edaf85fdfc9e4d6b491dfd9de9d78506646dd307207b27449d",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -221192,6 +221192,11 @@
           "number": 15404,
           "title": "lex quoted strings in a loop instead of a regex",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15677,
+          "title": "DELETE with an internal column filter evaluates stream columns wrongly o",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221199,7 +221204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:39:30.956Z",
+      "verified_at": "2026-12-23T22:24:46.723Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221241,10 +221246,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "05ac3e28",
-      "content_hash": "141e4fb55b0621abc5dc59d96db029d797cd9a572276ac2c0659a16e68416013",
+      "source_version": "90e0df0b",
+      "content_hash": "9272fe38b4ee655107d3379aab6fd2631bbe8a8652b883b235181370691e5b0c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T06:39:32.093Z"
+      "persisted_at": "2026-12-23T22:24:48.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -221253,10 +221258,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "05ac3e28",
-      "content_hash": "1110aab88e333049db3eb86ce432e5d153389cf9f459e57f48c0e71f0c055d70",
+      "source_version": "90e0df0b",
+      "content_hash": "433d9a5a6c1342673cd53ee5e53e0cd770c4524a65295f259c14fef7790d454e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:39:32.456Z"
+      "persisted_at": "2026-12-23T22:24:48.660Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -265210,9 +265215,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "94dd2ecf12d7e9237f14629c07372fd22b506fc95ebbefca125333b505543a99",
+      "content_hash": "20017f9f784def85fbb6c3ed995789e734935bf6023e63557450f5fd7b65d449",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T06:39:37.414Z"
+      "persisted_at": "2026-12-23T22:24:58.693Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -265222,9 +265227,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "19d59dfbb0cf0e2860a01b55e775e0c82c0d48b7d03c19f980f619d066f0043f",
+      "content_hash": "67118b9c44a734ae96a77e459bdb4a7d8bf60f3613466e893fedf266f8846c03",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T06:39:37.730Z"
+      "persisted_at": "2026-12-23T22:24:59.108Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -285316,8 +285321,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "91820f11",
-      "content_hash": "0de8d34058a821bcdab0979f294e377e421c842455ea09a4b9d517b261791644",
+      "source_version": "ae6d1148",
+      "content_hash": "8ee18c86b5674880942f028ab05e22b3d9efc14a11a56255e0b469683e0093eb",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -285440,6 +285445,11 @@
           "number": 15463,
           "title": "trim PhysicalMachineChaos inputs on create and simplify admission",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15676,
+          "title": "forward raw stress-ng arguments to the daemon",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285447,7 +285457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T16:01:46.755Z",
+      "verified_at": "2026-12-23T22:24:41.050Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285501,10 +285511,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "91820f11",
-      "content_hash": "f6498890de7e9798effb16f8e3964b094ab7eb907fa7700cc2fb0b0618fc4937",
+      "source_version": "ae6d1148",
+      "content_hash": "ed6e9cb6df25c847762c829eaa566015b937ced7c6288af89b8deb39ed63c134",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:01:48.849Z"
+      "persisted_at": "2026-12-23T22:24:43.061Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -285600,9 +285610,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "43404f126476d718ccee3120e553a1a79981152bbd8266c8bc73bf4f87676a46",
+      "content_hash": "b84eb8793f90cbaca519e939b21db5237c7f97597eba6bf1a8a8560e7c420190",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:41:41.115Z"
+      "persisted_at": "2026-12-23T22:24:56.598Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -308514,7 +308524,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "6cf3d0851caa5a7c4467f9c6f2b06b4d701fc90c6d688b302e7ed69c28b5e50f",
+      "content_hash": "afd96eea5ea0a90c5bd413d2e0518fcd57e5dec360708c8869d73d39eb933325",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -308534,7 +308544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:55:31.650Z",
+      "verified_at": "2026-12-23T22:24:29.070Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -389835,10 +389845,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-chaos-mesh-chaos-mesh-human-need-intelligence-chaos-mesh-chaos-mesh-core-invaria.md",
       "title": "Human & Need Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "efdd8ebd",
-      "content_hash": "0b8e82c70e954f63bdeb02d719ff22aad30a3da8a0d1538abe83b0eca06ecd0f",
+      "source_version": "ae6d1148",
+      "content_hash": "07203fe262bd9e67d7c789c781d4e568705df50f6d4ba88d876a21b3beb01ef4",
       "domain_letter": "A",
-      "persisted_at": "2026-12-11T08:01:22.832Z"
+      "persisted_at": "2026-12-23T22:24:42.638Z"
     },
     "candidate_directive-controllers-preserve-recovery-state-across-retries": {
       "item_id": "candidate_directive-controllers-preserve-recovery-state-across-retries",
@@ -389860,9 +389870,9 @@
       "title": "Human & Need Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "3641920d51a4ffd36a60270d8b562638857002185a88ee3821a684377922e5e6",
+      "content_hash": "525f35d09aae91d22cb888b0e741d51bc4362d0fa59981816413970962390fa0",
       "domain_letter": "A",
-      "persisted_at": "2026-12-11T08:02:31.233Z"
+      "persisted_at": "2026-12-23T22:24:56.193Z"
     },
     "rule-10978": {
       "learning_id": "rule-10978",
@@ -566323,6 +566333,82 @@
       "content_hash": "831136e4100aaab01edca49a6705791062c938fc8af13f29a840e1a45cde59fe",
       "domain_letter": "K",
       "persisted_at": "2026-12-23T22:06:18.397Z"
+    },
+    "rule-15676": {
+      "learning_id": "rule-15676",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15676,
+      "title": "forward raw stress-ng arguments to the daemon",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "ae6d1148",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T22:24:41.050Z"
+    },
+    "candidate_directive-forward-raw-stress-ng-arguments-to-the-daemon": {
+      "item_id": "candidate_directive-forward-raw-stress-ng-arguments-to-the-daemon",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC2X-forward-raw-stress-ng-arguments-to-the-daemon.md",
+      "title": "forward raw stress-ng arguments to the daemon",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "ae6d1148",
+      "content_hash": "416fb80f959fd77b2a9d56a818016702a29f10fa4401dc7c62738934abbfd635",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-23T22:24:42.155Z"
+    },
+    "rule-15677": {
+      "learning_id": "rule-15677",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15677,
+      "title": "DELETE with an internal column filter evaluates stream columns wrongly o",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "90e0df0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T22:24:46.723Z"
+    },
+    "candidate_directive-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o": {
+      "item_id": "candidate_directive-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AGF1-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o.md",
+      "title": "DELETE with an internal column filter evaluates stream columns wrongly o",
+      "repository": "databendlabs/databend",
+      "source_version": "90e0df0b",
+      "content_hash": "9a852abf8f140d18ef9ba78b20672935f352b6c5d38c99e12c2b6d3634f4d963",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T22:24:47.775Z"
+    },
+    "candidate_directive-stresschaos-forward-raw-stress-ng-arguments-to-the-daemon": {
+      "item_id": "candidate_directive-stresschaos-forward-raw-stress-ng-arguments-to-the-daemon",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AMK6-stresschaos-forward-raw-stress-ng-arguments-to-the-daemon.md",
+      "title": "stresschaos): forward raw stress-ng arguments to the daemon",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d2003b98e2c9ceedc1fb59e54fb72a7c2be5a54a3f69955c3d17d025526c3572",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-23T22:24:55.735Z"
+    },
+    "candidate_directive-query-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o": {
+      "item_id": "candidate_directive-query-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AOHC-query-delete-with-an-internal-column-filter-evaluates-stream-columns-wrongly-o.md",
+      "title": "query): DELETE with an internal column filter evaluates stream columns wrongly o",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e4f42e3ae8f7d36e5b854cbd0e83a1385e7f0052c125ad1df16c70d28a7c5e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T22:24:58.225Z"
     }
   },
   "ai-builder-brain": {

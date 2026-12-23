@@ -21420,3 +21420,6 @@
 | `CYCLE-20261223-LE72` | `2026-12-23T22:05:18.494Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`486ce374...`) |
 | `CYCLE-20261223-LLOO` | `2026-12-23T22:05:28.200Z` | `fission/fission` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fission-fission-learnings.md` | Yes (`d055b395...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T22:06:13.282Z` | `hf-sabicap-sabi-noema-1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6316FEEE` [Domain D] | Yes (`bdc619b7...`) |
+| `CYCLE-20261223-A2DR` | `2026-12-23T22:24:29.583Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`afd96eea...`) |
+| `CYCLE-20261223-ABOA` | `2026-12-23T22:24:41.626Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15676` | Yes (`8ee18c86...`) |
+| `CYCLE-20261223-AG02` | `2026-12-23T22:24:47.234Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15677` | Yes (`b7de17b4...`) |
