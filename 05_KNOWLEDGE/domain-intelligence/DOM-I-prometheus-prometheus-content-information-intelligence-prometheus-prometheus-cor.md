@@ -4,24 +4,24 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "032e10b2",
+  "source_version": "21d90f75",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T19:41:35.212Z",
+  "timestamp": "2026-12-23T13:44:16.810Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `032e10b2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T19:41:35.212Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `21d90f75`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T13:44:16.810Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus/prometheus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:41:32.762Z  
+> **Harvest Timestamp**: 2026-12-23T13:44:13.571Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68427 stars
+- **Stars / Engagement**: 68542 stars
 
 ---
 
@@ -1181,6 +1181,12 @@ type queueManagerMetrics struct {
 
 	samplesMetadataTotal    *prometheus.CounterVec
 	histogramsMetadataTotal *prometheus.CounterVec
+	samplesMetadataType     prometheus.Counter
+	samplesMetadataUnit     prometheus.Counter
+	samplesMetadataHelp     prometheus.Counter
+	histogramsMetadataType  prometheus.Counter
+	histogramsMetadataUnit  prometheus.Counter
+	histogramsMetadataHelp  prometheus.Counter
 }
 
 func newQueueManagerMetrics(r prometheus.Registerer, rn, e string) *queueManagerMetrics {
@@ -1227,10 +1233,12 @@ func newQueueManagerMetrics(r prometheus.Registerer, rn, e string) *queueManager
 		Help:        "Total number of histograms sent to remote storage using Remote Write 2.0 with the specified metadata field set.",
 		ConstLabels: constLabels,
 	}, []string{"field"})
-	for _, field := range []string{metadataFieldType, metadataFieldUnit, metadataFieldHelp} {
-		m.samplesMetadataTotal.WithLabelValues(field)
-		m.histogramsMetadataTotal.WithLabelValues(field)
-	}
+	m.samplesMetadataType = m.samplesMetadataTotal.WithLabelValues(metadataFieldType)
+	m.samplesMetadataUnit = m.samplesMetadataTotal.WithLabelValues(metadataFieldUnit)
+	m.samplesMetadataHelp = m.samplesMetadataTotal.WithLabelValues(metadataFieldHelp)
+	m.histogramsMetadataType = m.histogramsMetadataTotal.WithLabelValues(metadataFieldType)
+	m.histogramsMetadataUnit = m.histogramsMetadataTotal.WithLabelValues(metadataFieldUnit)
+	m.histogramsMetadataHelp = m.histogramsMetadataTotal.WithLabelValues(metadataFieldHelp)
 	m.metadataTotal = prometheus.NewCounter(prometheus.CounterOpts{
 		Namespace:   namespace,
 		Subsystem:   subsystem,
@@ -1299,17 +1307,7 @@ func newQueueManagerMetrics(r prometheus.Registerer, rn, e string) *queueManager
 		Subsystem:   subsystem,
 		Name:        "samples_dropped_total",
 		Help:        "Total number of samples which were dropped after being read from the WAL before being sent via remote write, either via relabelling, due to being too old or unintentionally because of an unknown reference ID.",
-		ConstLabels: constLabels,
-	}, []string{"reason"})
-	m.droppedExemplarsTotal = prometheus.NewCounterVec(prometheus.CounterOpts{
-		Namespace:   namespace,
-		Subsystem:   subsystem,
-		Name:        "exemplars_dropped_total",
-		Help:        "Total number of exemplars which were dropped after being read from the WAL before being sent via remote write, either via relabelling, due to being too old or unintentionally because of an unknown reference ID.",
-		ConstLabels: constLabels,
-	}, []string{"reason"})
-	m.droppedHistogramsTotal = prometheus.NewCounterVec(prometheus.CounterOpts{
-		Namespace:
+		Con
 ```
 
 ### Core Architecture Module: `tsdb/chunks/chunk_write_queue.go`
@@ -1796,11 +1794,13 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20924** (2026-12-18): **chore: Update repo sync message**
-  *Symptoms*: Update the repo sync commit/PR title with `chore` tag to statisfy automatic title checks in some repos.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE only if there is no user-facing change.  Otherwise use one of: [FEATURE] [ENHANCEMENT] [PERF] [BUGFIX] [SECURITY] [CHANGE] Following th
+- **Issue #20998** (2026-12-23): **promtool: list promql-binop-fill-modifiers in help**
+  *Symptoms*: promtool accepts `--enable-feature=promql-binop-fill-modifiers` since #19153, and `promtool check rules` fails without it on a rule that uses `fill(0)`. The flag's help text does not name it, so this adds it and regenerates `docs/command-line/promtool.md`.  #### Which issue(s) does the PR fix:  None.  #### Release notes for end users (**ALL** commits must be considered).  ```release-notes [BUGFIX] Promtool: List `promql-binop-fill-modifiers` in the `--enable-feature` help. ``` 
+  **Post-Mortem & Fix Analysis**:
+  > Tested locally on Linux x86_64 (Go `1.27.5`):  `go test -short ./cmd/promtool` - **PASS**: `ok github.com/prometheus/prometheus/cmd/promtool 3.420s`  Looks good to me.  _AI-assisted: yes (Gemini Neon via Antigravity)_
 
-- **Issue #20906** (2026-12-17): **scripts: fix file removal in sync_repo_files.sh**
-  *Symptoms*: Follow-up to [#20863](https://github.com/prometheus/prometheus/pull/20863) and [#20873](https://github.com/prometheus/prometheus/pull/20873). File removal in [scripts/sync_repo_files.sh](https://github.com/prometheus/prometheus/blob/main/scripts/sync_repo_files.sh) still missed removals across synced repositories (for example, [prometheus-community/prometheus.rs#29](https://github.com/prometheus-community/prometheus.rs/pull/29) updated `approve-workflows.yml` without deleting `zizmor.yml`).  This PR fixes three bugs in `REMOVE_FILES` handling:  - Check file existence against `https://raw.githubusercontent.com/${org_repo}/${default_branch}/${remove_file}` instead of `[[ -f "${remove_file}" ]]`, which ran before cloning the target repo and inspected whichever directory was active from the previous loop iteration. Also honor `no_prometheus_repo_sync` on removed files, matching `SYNC_FILES`. - Remove the duplicate `in` in `for remove_file in in "${needs_remove[@]}"` that caused `fatal: pathspec 'in' did not match any files`. - Append removed files to `synced_paths` and stage changes (`git add .`) before running `git diff --cached --quiet FETCH_HEAD -- "${synced_paths[@]}"`, so open bot-only PRs get force-updated when files are removed or newly added.  ```release-notes NONE ```
+- **Issue #20988** (2026-12-22): **promtool: backfilling a rule that returns native histograms silently writes nothing**
+  *Symptoms*: ### What did you do?  Backfilled a recording rule with `promtool tsdb create-blocks-from rules` where the query returns native histograms (reproduced with the rule importer test client).  ### What did you expect to see?  Either the histograms are written, or an error.  ### What did you see instead? Under which circumstances?  Only `Values` from the query result matrix are imported. `Histograms` are dropped and no error is returned, so the run succeeds while backfilling nothing for that rule.  I have a fix with a regression test ready at https://github.com/shreyashsri79/prometheus/tree/rules-backfill-histogram-error  ### System information  Linux 7.3.9-300.fc45.x86_64 x86_64  ### Prometheus version  main at 58a93a37, reproduced with a Go unit test. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,87 +1817,77 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ec66d50` (2026-12-18)
-**Commit Message**: Fixup: check if we have any mmap markers
+### Incident Patch 1: `8184e85e` (2026-12-23)
+**Commit Message**: Merge pull request #20065 from roidelapluie/roidelapluie/fix-flaky-st-zero-ingestion
 
-We are clearing the map now, so should not check for nil.
+scrape: fix flaky TestManagerSTZeroIngestion timestamp rounding
 
-Signed-off-by: Bryan Boreham <[REDACTED_EMAIL]>
-
-**File**: `tsdb/head_append.go` (modified, +1/-1)
+**File**: `scrape/manager_test.go` (modified, +2/-1)
 ```diff
-@@ -1500,7 +1500,7 @@ func (acc *appenderCommitContext) collectOOORecords(a *headAppenderBase) {
- 	// WBL Graphically:
- 	//	WBL Before this Commit(): [old samples before this commit for chunk 1]
- 	//	WBL After this Commit():  [old samples before this commit for chunk 1][new samples in this commit for chunk 1]mmapmarker1[samples for chunk 2]mmapmarker2[samples for chunk 3]
--	if acc.oooMmapMarkers != nil {
-+	if len(acc.oooMmapMarkers) != 0 {
- 		markers := make([]record.RefMmapMarker, 0, acc.oooMmapMarkersCount)
- 		for ref, mmapRefs := range acc.oooMmapMarkers {
- 			for _, mmapRef := range mmapRefs {
+@@ -1081,7 +1081,8 @@ func TestManagerSTZeroIngestion(t *testing.T) {
+ 							ctx, cancel := context.WithCancel(context.Background())
+ 							defer cancel()
+ 
+-							sampleTs := time.Now()
++							// Use whole seconds to avoid rounding across millisecond boundaries in OpenMetrics encoding.
++							sampleTs := time.Now().Truncate(time.Second)
+ 							stTs := time.Time{}
+ 							if testWithST {
+ 								stTs = sampleTs.Add(-2 * time.Minute)
 ```
 
 ---
 
-### Incident Patch 2: `e4a0707f` (2026-12-17)
-**Commit Message**: Merge pull request #20146 from Huang-404-Q/fix/pool-max-size-bucket
+### Incident Patch 2: `a207b18e` (2026-12-22)
+**Commit Message**: Merge pull request #20803 from roidelapluie/roidelapluie/fix-nhcb-bucket-skipping-annotations
 
-util/pool: create a bucket for maxSize
+promql: document why HistogramStatsIterator drops CustomValues
 
-**File**: `util/pool/pool.go` (modified, +7/-0)
+**File**: `promql/histogram_stats_iterator.go` (modified, +5/-1)
 ```diff
-@@ -36,6 +36,9 @@ func New(minSize, maxSize int, factor float64, makeFunc func(int) any) *Pool {
- 	if maxSize < 1 {
- 		panic("invalid maximum pool size")
- 	}
-+	if minSize > maxSize {
-+		panic("invalid pool size range")
-+	}
- 	if factor <= 1 {
- 		panic("invalid factor")
- 	}
-@@ -51,6 +54,10 @@ func New(minSize, maxSize int, factor float64, makeFunc func(int) any) *Pool {
- 		}
- 		s = next
- 	}
-+	// Ensure maxSize has a bucket; otherwise Get allocates and Put drops the slice.
-+	if sizes[len(sizes)-1] < maxSize {
-+		sizes = append(sizes, maxSize)
-+	}
- 
- 	p := &Pool{
- 		buckets: make([]sync.Pool, len(sizes)),
+@@ -88,7 +88,11 @@ func (*HistogramStatsIterator) AtHistogram(*histogram.Histogram) (int64, *histog
+ // the same iterator.
+ //
+ // The returned histogram contains only Count, Sum, CounterResetHint, and Schema.
+-// Bucket data is intentionally omitted.
++// Bucket data is intentionally omitted, including CustomValues: count and sum do
++// not depend on bucket boundaries, and keeping CustomValues would make adding or
++// subtracting custom bucket histograms with different boundaries allocate
++// intersected boundaries and emit an info annotation about reconciled buckets
++// that the query never uses.
+ func (hsi *HistogramStatsIterator) AtFloatHistogram(fh *histogram.FloatHistogram) (int64, *histogram.FloatHistogram) {
+ 	populateFH := func(src *histogram.FloatHistogram, detectReset bool) {
+ 		h := histogram.FloatHistogram{
 ```
 
-**File**: `util/pool/pool_test.go` (modified, +14/-0)
+---
+
+### Incident Patch 3: `fccba5cd` (2026-12-22)
+**Commit Message**: Link to contributing guide
+
+Signed-off-by: Bryan Boreham <[REDACTED_EMAIL]>
+
+**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +3/-0)
 ```diff
-@@ -62,3 +62,17 @@ func TestPoolAdvancesWithFractionalFactor(t *testing.T) {
- 	p := New(1, 5, 1.01, makeFunc)
- 	require.Equal(t, []int{1, 2, 3, 4, 5}, p.sizes)
- }
+@@ -9,6 +9,9 @@ We further require that you _understand_ what you are submitting.
+ It is a frustrating waste of time every time we find the submitter
+ is operating a chatbot with no understanding.
+ 
++Our contribution guide is explicit about LLM generated contributions, please read it.
++https://prometheus.io/docs/guides/contributing/#ai-generated-contributions
 +
-+func TestPoolRejectsInvertedRange(t *testing.T) {
-+	require.Panics(t, func() { New(10, 5, 2, makeFunc) })
-+}
-+
-+func TestPoolCoversMaxSize(t *testing.T) {
-+	p := New(1_000, 1_000_000, 3, makeFunc)
-+
-+	// Assert the bucket table rather than allocations: sync.Pool may drop entries on GC.
-+	require.Equal(t, []int{1000, 3000, 9000, 27000, 81000, 243000, 729000, 1000000}, p.sizes)
-+	s := p.Get(1_000_000)
-+	require.Equal(t, 1_000_000, cap(s.([]int)))
-+	p.Put(s)
-+}
+ -->
+ <!--
+     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20998** (2026-12-23): promtool: list promql-binop-fill-modifiers in help (@Abhaysiri)
+- **PR #20975** (closed): config: return an error for an empty alertmanagers entry (@wangentong50-cmyk)
+- **PR #20974** (closed): discovery/aws: apply HTTP client defaults to aws_sd_configs (@Quinos2003)
+- **PR #20967** (closed): config, promtool: support YAML anchor merge keys (<<:) (@ahmed-i-badawi)
+- **PR #20962** (closed): tsdb/wlog: report a record truncated inside its header or payload (@AnshSaxena05)
 - **PR #20924** (2026-12-18): chore: Update repo sync message (@SuperQ)
-- **PR #20906** (2026-12-17): scripts: fix file removal in sync_repo_files.sh (@bwplotka)
-- **PR #20898** (2026-12-18): perf(tsdb): Reduce memory allocation when appending out-of-order series (@bboreham)
-- **PR #20897** (2026-12-17): storage/remote/googleiam: support all Google credential types in credentials_file (@bwplotka)
-- **PR #20894** (2026-12-16): test(tsdb/index): expand V4 postings page corruption coverage (@roidelapluie)
-- **PR #20892** (2026-12-16): chore: only mention authors needing action in pr-triage-board (@bwplotka)
 
 ---
 
@@ -1917,31 +1907,32 @@ util/pool: create a bucket for maxSize
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fixup: check if we have any mmap markers
+## X. Empirical Invariant Guard in manager_test.go
 
 **RULE**:
-When implementing operations in `tsdb/head_append.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scrape/manager_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ec66d50`: Fixup: check if we have any mmap markers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8184e85e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/head_append.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scrape/manager_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if len(acc.oooMmapMarkers) != 0 {
+							// Use whole seconds to avoid rounding across millisecond boundaries in OpenMetrics encoding.
+							sampleTs := time.Now().Truncate(time.Second)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if acc.oooMmapMarkers != nil {
+							sampleTs := time.Now()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ec66d50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8184e85e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

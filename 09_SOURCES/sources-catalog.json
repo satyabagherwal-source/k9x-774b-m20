@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "681411d0",
+    "sourceVersion": "b101e5f9",
     "license": "NOASSERTION",
-    "contentHash": "4fe2ff36f53c9c4f1ede513085ea38e1838621d765b17cf270712d280c485388",
-    "lastHarvestedAt": "2026-12-19T23:42:06.742Z",
+    "contentHash": "a75ca274ae0d522c68dd51c17ef1d2e2d651b7e82f970d99ac9908efa0bc6477",
+    "lastHarvestedAt": "2026-12-23T13:44:13.677Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "032e10b2",
+    "sourceVersion": "21d90f75",
     "license": "Apache-2.0",
-    "contentHash": "f490fb1aa844a2b4122dcb48bc52bac91c1fc282cf1b914b45a5ce0e27444f50",
-    "lastHarvestedAt": "2026-12-18T19:41:34.771Z",
+    "contentHash": "f1562fca5944c0091406f783674cdf418432ee561c49d37dfd5c404ad4c1c02a",
+    "lastHarvestedAt": "2026-12-23T13:44:16.309Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -12855,8 +12855,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceVersion": "hf-tencent-hy4-flash",
     "license": "Open-Source",
-    "contentHash": "4375b4ce809791dac69e7c493d5213ef939ca962b6baef12b0e114720ca02753",
-    "lastHarvestedAt": "2026-12-17T13:46:58.844Z",
+    "contentHash": "8a34ca25c093cdf31c3642de0c87985c9412fb7c37de41d99922dd84d56f44cb",
+    "lastHarvestedAt": "2026-12-23T13:44:04.752Z",
     "learningId": "learn-huggingface-tencent-hy4-flash"
   },
   "eclipse-theia-theia": {

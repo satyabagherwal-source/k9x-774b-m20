@@ -3,7 +3,7 @@
 > **Source Version**: `hf-tencent-h`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T13:46:57.846Z  
+> **Timestamp**: 2026-12-23T13:44:03.441Z  
 > **Learning ID**: `learn-huggingface-tencent-hy4-flash`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:46:57.696Z  
+> **Harvest Timestamp**: 2026-12-23T13:44:03.280Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 33065 downloads | 617 likes
+- **Stars / Engagement**: 29200 downloads | 625 likes
 
 ---
 

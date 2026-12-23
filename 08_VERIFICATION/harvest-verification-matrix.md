@@ -21314,3 +21314,6 @@
 | `CYCLE-20261223-1GW4` | `2026-12-23T13:25:55.780Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15625` | Yes (`0dbd12b4...`) |
 | `CYCLE-20261223-1L8B` | `2026-12-23T13:26:01.403Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15626` | Yes (`142ea954...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T13:26:38.792Z` | `tursodatabase-turso` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5E03E9DA` [Domain H] | Yes (`765b2ff2...`) |
+| `CYCLE-20261223-OT54` | `2026-12-23T13:44:04.744Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`8a34ca25...`) |
+| `CYCLE-20261223-P011` | `2026-12-23T13:44:13.669Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15627` | Yes (`a75ca274...`) |
+| `CYCLE-20261223-P225` | `2026-12-23T13:44:16.301Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15628` | Yes (`f1562fca...`) |

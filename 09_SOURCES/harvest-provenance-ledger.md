@@ -21347,3 +21347,6 @@ Every entry in this ledger must capture:
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `9c065849` | Multi-dimensional audit evidence | 2026-12-23T13:25:55.785Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `b6e13ccd` | Multi-dimensional audit evidence | 2026-12-23T13:26:01.408Z |
 | `learn-dom-h-5e03e9da` | `project://tursodatabase-turso` | `b6e13ccd` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | 2026-12-23T13:26:38.792Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-23T13:44:04.752Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `b101e5f9` | Multi-dimensional audit evidence | 2026-12-23T13:44:13.677Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `21d90f75` | Multi-dimensional audit evidence | 2026-12-23T13:44:16.309Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T13:26:44.734Z",
+  "last_updated": "2026-12-23T13:44:27.941Z",
   "total_records": 4681,
   "domains": {
     "A": {
@@ -13427,8 +13427,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "f71c67d62fdb70476adb543b60f4d8408ab57e978e8e033e35c93a69b068a510",
-      "created_at": "2026-12-18T19:41:35.667Z"
+      "content_hash": "cceb94dd73efc164faf45d49040721e9cbfb919d5cc9e400e893d624551a2910",
+      "created_at": "2026-12-23T13:44:17.347Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -26744,8 +26744,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "b6f9e14acdfd1484c9d525f48e3295fc46414c7653ba18d8e2271d814738cdf5",
-      "created_at": "2026-12-18T19:41:47.330Z"
+      "content_hash": "94c35614b00d5e48c302882f19a8bf6f4a2b83299b0e23c4975168fa60df17d5",
+      "created_at": "2026-12-23T13:44:27.941Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -32805,8 +32805,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-research-knowledge-intelligence-tencent-hy4-flash-core-inva.md",
       "repository": "tencent/Hy4-flash",
-      "content_hash": "242deeb8f378f153553e4f9538c6e00f15670dccf8318db3d3e005d9a1aa41c8",
-      "created_at": "2026-12-17T13:46:59.264Z"
+      "content_hash": "a330c9d8c800be2f166452f08231364f3ef9617084c3407b329cb6b42f5250a2",
+      "created_at": "2026-12-23T13:44:05.250Z"
     },
     "DOM-D-C631C795": {
       "record_id": "DOM-D-C631C795",
@@ -32856,8 +32856,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-learnings-research-knowledge-intelligence-hf-tencent-hy4-fl.md",
       "repository": "hf-tencent-hy4-flash-learnings",
-      "content_hash": "628ca71fbf4ff8cb7e029027debe36526ffa03d60aeefff0f1476237d1ffa654",
-      "created_at": "2026-12-17T13:47:17.699Z"
+      "content_hash": "11114402e2b3ea2407a38126b3c108a96ac5ea7f597296b19ec0138a218b3648",
+      "created_at": "2026-12-23T13:44:21.761Z"
     },
     "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants",
@@ -33600,8 +33600,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "42d764c678264a29dacc82f5dd0980ad9046f11a3bb2cf0bcd1ff22e19925b52",
-      "created_at": "2026-12-16T14:21:08.875Z"
+      "content_hash": "d9e3920892a0ce25a1b8e72cb90adb255bc3fb7c913790ca3487f7e651f8256f",
+      "created_at": "2026-12-23T13:44:14.776Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -33627,8 +33627,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "40cbf62c912d1e0064de5f9edc3183cb183f24e08dae54514e35f9a59c25575a",
-      "created_at": "2026-12-16T14:21:17.304Z"
+      "content_hash": "6370bff9693e38786806f3e33857141f88d26121fee30b30da7da10a533c76bf",
+      "created_at": "2026-12-23T13:44:24.904Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",

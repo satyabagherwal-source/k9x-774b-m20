@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T13:26:44.345Z",
+  "last_updated": "2026-12-23T13:44:27.326Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183283,6 +183283,46 @@
       "source_repo": "k3s-io-k3s",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-87B4EC-warn-when-secrets-are-passed-as-install-.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-P89M",
+      "directive_title": "[MM-73265] Stop every visible post re-rendering when a post arrives in the open",
+      "source_repo": "mattermost-mattermost-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P89M-mm-73265-stop-every-visible-post-re-rendering-when-a-post-arrives-in-the-open.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PAKE",
+      "directive_title": "Empirical Invariant Guard in manager_test.go",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PAKE-empirical-invariant-guard-in-manager_test-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-614B24",
+      "directive_title": "[MM-73265] Stop every visible post re-rendering when a post arrives in the open",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mattermost-mattermost",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-614B24--mm-73265-stop-every-visible-post-re-ren.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-EC2031",
+      "directive_title": "Empirical Invariant Guard in manager_test.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prometheus-prometheus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EC2031-empirical-invariant-guard-in-manager-tes.md",
       "staged_date": "2026-12-23"
     }
   ]
