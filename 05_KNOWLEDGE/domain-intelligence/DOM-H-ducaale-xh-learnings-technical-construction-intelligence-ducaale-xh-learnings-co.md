@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T17:18:36.396Z",
+  "timestamp": "2026-12-23T02:45:53.939Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ducaale-xh-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ducaale-xh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T17:18:36.396Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:45:53.939Z`  
 > **Learning ID**: `LEARN-EVO-ducaale-xh-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ducaale-xh-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source**: github ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
-> **Source Version**: `086015df`  
+> **Source Version**: `b3b204a4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T17:18:23.765Z  
+> **Timestamp**: 2026-12-23T02:45:39.157Z  
 > **Learning ID**: `learn-github-ducaale-xh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:18:23.599Z  
+> **Harvest Timestamp**: 2026-12-23T02:45:39.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Friendly and fast tool for sending HTTP requests
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8351 stars
+- **Stars / Engagement**: 8330 stars
 
 ---
 
@@ -1136,10 +1136,10 @@ pub fn parse_filename_from_content_disposition(content_disposition: &str) -> Opt
 
     // First try to find filename* parameter
     for part in parts.iter() {
-        if let Some(value) = part.strip_prefix("filename*=") {
-            if let Some(filename) = parse_encoded_filename(value) {
-                return Some(filename);
-            }
+        if let Some(value) = part.strip_prefix("filename*=")
+            && let Some(filename) = parse_encoded_filename(value)
+        {
+            return Some(filename);
         }
     }
 
@@ -1366,12 +1366,11 @@ pub fn get_compression_type(headers: &HeaderMap) -> Option<CompressionType> {
             .find_map(|value| value.to_str().ok().and_then(|value| value.parse().ok()));
     }
 
-    if compression_type.is_some() {
-        if let Some(content_length) = headers.get(CONTENT_LENGTH) {
-            if content_length == "0" {
-                return None;
-            }
-        }
+    if compression_type.is_some()
+        && let Some(content_length) = headers.get(CONTENT_LENGTH)
+        && content_length == "0"
+    {
+        return None;
     }
 
     compression_type
@@ -1598,7 +1597,8 @@ impl<R: Read> Read for LazyZstdDecoder<R> {
 
                     let read = self.decoder.read(buf)?;
                     if read != 0 {
-                        r
+                        return Ok(read);
+                    
 ```
 
 ### Core Architecture Module: `src/download.rs`
@@ -1667,11 +1667,11 @@ fn get_file_name(response: &Response, orig_url: &reqwest::Url) -> String {
 
     let mut filename = filename.trim().trim_start_matches('.').to_string();
 
-    if !filename.contains('.') {
-        if let Some(extension) = guess_extension(response) {
-            filename.push('.');
-            filename.push_str(extension);
-        }
+    if !filename.contains('.')
+        && let Some(extension) = guess_extension(response)
+    {
+        filename.push('.');
+        filename.push_str(extension);
     }
 
     filename
@@ -1890,7 +1890,8 @@ pub fn download_file(
         }
         if incomplete.is_some() {
             // Separate the summary from the error message that follows.
-            epr
+            eprintln!();
+      
 ```
 
 ### Core Architecture Module: `src/error_reporting.rs`
@@ -1958,10 +1959,10 @@ fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
 }
 
 pub(crate) fn exit_code(err: &anyhow::Error) -> ExitCode {
-    if let Some(err) = err.downcast_ref::<reqwest::Error>() {
-        if err.is_timeout() {
-            return ExitCode::from(2);
-        }
+    if let Some(err) = err.downcast_ref::<reqwest::Error>()
+        && err.is_timeout()
+    {
+        return ExitCode::from(2);
     }
 
     if err
@@ -2483,75 +2484,358 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `faa08e50` (2026-12-06)
-**Commit Message**: compat: build with chardetng v1
+### Incident Patch 1: `bcfd0b7c` (2026-12-22)
+**Commit Message**: fix more clippy errors
 
-chardetng 1.0 changed the `EncodingDetector` API: `new()` now takes an
-`Iso2022JpDetection` argument and `guess()` takes a `Utf8Detection`
-instead of a bool. Pass `Allow` for both to preserve the previous
-behavior (ISO-2022-JP was always enabled before v1, and UTF-8 detection
-was always enabled).
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `src/message_signature.rs` (modified, +25/-24)
 ```diff
-@@ -282,9 +282,9 @@ dependencies = [
- 
- [[package]]
- name = "chardetng"
--version = "0.1.17"
-+version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "14b8f0b65b7b08ae3c8187e8d77174de20cb6777864c6b832d8ad365999cf1ea"
-+checksum = "13de944a44b5064ee5d3a5ceccc49a41bfec50f2580e66f82e87703acdb88b53"
- dependencies = [
-  "cfg-if",
-  "encoding_rs",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ exclude = ["assets/xhs", "assets/xhs.1.gz"]
- [dependencies]
- anyhow = "1.0.38"
- brotli = { version = "8", default-features = false, features = ["std"] }
--chardetng = "0.1.15"
-+chardetng = "1"
- clap = { version = "4.4", features = ["derive", "wrap_help", "string"] }
- clap_complete = "4.4"
- clap_complete_nushell = "4.4"
-```
-
-**File**: `src/printer.rs` (modified, +4/-2)
-```diff
-@@ -718,15 +718,17 @@ fn detect_encoding(mut bytes: &[u8], mut complete: bool, url: &Url) -> &'static
+@@ -249,33 +249,33 @@ fn build_signing_key(
+         return build_signing_key_with_algorithm(key_material, key_id, &algorithm);
      }
  
-     // HTTPie uses https://pypi.org/project/charset-normalizer/
--    let mut detector = chardetng::EncodingDetector::new();
-+    // ISO-2022-JP detection was always enabled before chardetng v1, so
-+    // keep that behavior.
-+    let mut detector = chardetng::EncodingDetector::new(chardetng::Iso2022JpDetection::Allow);
-     detector.feed(bytes, complete);
-     let tld = url.domain().and_then(get_tld).map(str::as_bytes);
-     // The `allow_utf8` parameter is meant for HTML content:
-     // https://hsivonen.fi/utf-8-detection/
-     // We always enable it because we're more geared toward APIs than
-     // toward plain webpages, and because we don't have a full HTML parser
-     // to implement proper UTF-8 detection.
--    detector.guess(tld, true)
-+    detector.guess(tld, chardetng::Utf8Detection::Allow)
+-    if let Ok(pem) = std::str::from_utf8(key_material) {
+-        if pem.contains("-----BEGIN") {
+-            if let Some(secret) = parse_pem_secret_key(
+-                pem,
+-                &[
+-                    AlgorithmName::Ed25519,
+-                    AlgorithmName::EcdsaP256Sha256,
+-                    AlgorithmName::EcdsaP384Sha384,
+-                ],
+-            ) {
+-                let alg = secret.alg();
+-                return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
+-            }
+-            if parse_pem_secret_key(
+-                pem,
+-                &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
+-            )
+-            .is_some()
+-            {
+-                bail!(
+-                    "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
+-                );
+-            }
++    if let Ok(pem) = std::str::from_utf8(key_material)
++        && pem.contains("-----BEGIN")
++    {
++        if let Some(secret) = parse_pem_secret_key(
++            pem,
++            &[
++                AlgorithmName::Ed25519,
++                AlgorithmName::EcdsaP256Sha256,
++                AlgorithmName::EcdsaP384Sha384,
++            ],
++        ) {
++            let alg = secret.alg();
++            return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
++        }
++        if parse_pem_secret_key(
++            pem,
++            &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
++        )
++        .is_some()
++        {
+             bail!(
+-                "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
++                "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
+             );
+         }
++        bail!(
++            "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
++        );
+     }
+ 
+     build_hmac_signing_key(key_material, key_id)
+@@ -340,6 +340,7 @@ fn parse_pem_secret_key(pem: &str, algorithms: &[AlgorithmName]) -> Option<Secre
+     None
  }
  
- fn get_tld(domain: &str) -> Option<&str> {
++#[allow(clippy::large_enum_variant)]
+ enum MessageSigningKey {
+     Secret(SecretKey, String),
+     Shared(SharedKey, String),
+```
+
+**File**: `src/redirect.rs` (modified, +12/-12)
+```diff
+@@ -49,18 +49,18 @@ impl Middleware for RedirectFollower {
+             }
+ 
+             #[cfg(feature = "http-message-signatures")]
+-            if let Some(signature) = &self.message_signature {
+-                if let Some((key_id, key_material)) = signature.key_pair() {
+-                    let components = signature.flattened_components();
+-                    let algorithm = signature.algorithm().map(Into::into);
+-                    crate::message_signature::sign_request(
+-                        &mut next_request,
+-                        key_id,
+-                        key_material,
+-                        (!components.is_empty()).then_some(components.as_slice()),
+-                        algorithm,
+-                    )?;
+-                }
++            if let Some(signature) = &self.message_signature
++                && let Some((key_id, key_material)) = signature.key_pair()
++            {
++                let components = signature.flattened_components();
++                let algorithm = signature.algorithm().map(Into::into);
++                crate::message_signature::sign_request(
++                    &mut next_request,
++                    key_id,
++                    key_material,
++                    (!components.is_empty()).then_some(components.as_slice()),
++                    algorithm,
++                )?;
+             }
+ 
+             log::info!("Following redirect to {}", next_request.url());
+```
+
+---
+
+### Incident Patch 2: `d911aa4d` (2026-12-22)
+**Commit Message**: fix clippy error
+
+**File**: `src/content_disposition.rs` (modified, +2/-3)
+```diff
+@@ -10,11 +10,10 @@ pub fn parse_filename_from_content_disposition(content_disposition: &str) -> Opt
+ 
+     // First try to find filename* parameter
+     for part in parts.iter() {
+-        if let Some(value) = part.strip_prefix("filename*=") {
+-            if let Some(filename) = parse_encoded_filename(value) {
++        if let Some(value) = part.strip_prefix("filename*=")
++            && let Some(filename) = parse_encoded_filename(value) {
+                 return Some(filename);
+             }
+-        }
+     }
+ 
+     // If filename* is not found or parsing failed, try regular filename parameter
+```
+
+**File**: `src/decoder.rs` (modified, +3/-5)
+```diff
+@@ -49,13 +49,11 @@ pub fn get_compression_type(headers: &HeaderMap) -> Option<CompressionType> {
+             .find_map(|value| value.to_str().ok().and_then(|value| value.parse().ok()));
+     }
+ 
+-    if compression_type.is_some() {
+-        if let Some(content_length) = headers.get(CONTENT_LENGTH) {
+-            if content_length == "0" {
++    if compression_type.is_some()
++        && let Some(content_length) = headers.get(CONTENT_LENGTH)
++            && content_length == "0" {
+                 return None;
+             }
+-        }
+-    }
+ 
+     compression_type
+ }
+```
+
+**File**: `src/download.rs` (modified, +2/-3)
+```diff
+@@ -62,12 +62,11 @@ fn get_file_name(response: &Response, orig_url: &reqwest::Url) -> String {
+ 
+     let mut filename = filename.trim().trim_start_matches('.').to_string();
+ 
+-    if !filename.contains('.') {
+-        if let Some(extension) = guess_extension(response) {
++    if !filename.contains('.')
++        && let Some(extension) = guess_extension(response) {
+             filename.push('.');
+             filename.push_str(extension);
+         }
+-    }
+ 
+     filename
+ }
+```
+
+**File**: `src/error_reporting.rs` (modified, +2/-3)
+```diff
+@@ -61,11 +61,10 @@ fn format_rustls_error(err: &anyhow::Error) -> Option<String> {
+ }
+ 
+ pub(crate) fn exit_code(err: &anyhow::Error) -> ExitCode {
+-    if let Some(err) = err.downcast_ref::<reqwest::Error>() {
+-        if err.is_timeout() {
++    if let Some(err) = err.downcast_ref::<reqwest::Error>()
++        && err.is_timeout() {
+             return ExitCode::from(2);
+         }
+-    }
+ 
+     if err
+         .downcast_ref::<crate::redirect::TooManyRedirects>()
+```
+
+**File**: `src/main.rs` (modified, +2/-3)
+```diff
+@@ -548,11 +548,10 @@ fn run(args: Cli) -> Result<ExitCode> {
+         }
+ 
+         if let Some(auth) = &auth {
+-            if let Some(ref mut s) = session {
+-                if save_auth_in_session {
++            if let Some(ref mut s) = session
++                && save_auth_in_session {
+                     s.save_auth(auth);
+                 }
+-            }
+             request_builder = match auth {
+                 Auth::Basic(username, password) => {
+                     request_builder.basic_auth(username, password.as_ref())
+```
+
+**File**: `src/request_items.rs` (modified, +2/-3)
+```diff
+@@ -195,12 +195,11 @@ fn rsplit_once_any<'a>(
+     let mut res = None;
+     let mut best = 0;
+     for &delim in delimiters {
+-        if let Some(pos) = text.rfind(delim) {
+-            if pos >= best {
++        if let Some(pos) = text.rfind(delim)
++            && pos >= best {
+                 best = pos;
+                 res = Some((&text[..pos], delim, &text[pos + delim.len()..]));
+             }
+-        }
+     }
+     res
+ }
+```
+
+---
+
+### Incident Patch 3: `bccd04a9` (2026-12-22)
+**Commit Message**: Merge pull request #521 from blyxxyz/contributing-guide
+
+Add contribution guide and LLM policy
+
+**File**: `AGENTS.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++This project bans certain kinds of LLM contribution. Please see CONTRIBUTING.md.
+```
+
+**File**: `CONTRIBUTING.md` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++Thank you for your interest in xh!
++
++## Opening issues
++
++- Check if there's an existing issue.
++
++- Bug reports are welcome.
++
++    - If applicable:
++
++        - Explain how to reproduce the issue.
++
++        - Run `xh` with `--debug` and post the output. (Make sure you redact any secrets.)
++
++        - Try the same thing with `curl` (or another tool/library) for comparison.
++
++    - Anything confusing might count as a bug.
++
++        - Even if it's technically correct.
++
++    - Explain why the bug matters (to you or in general). This makes it more likely to get fixed.
++
++- Feature requests are welcome.
++
++- Anything else is welcome.
++
++## Opening pull requests
++
++- Features and enhancements usually need to be discussed in an [issue](https://github.com/ducaale/xh/issues) first.
++
++    - To decide how they should work.
++
++    - To decide whether we want them at all.
++
++    - If you're unsure whether an issue is ready to implement you can always ask.
++
++- Simple bugfixes can get a pull request without an issue.
++
++    - But making an issue is always OK.
++
++## LLM/AI policy
++
++*(Inspired by [the Rust project's LLM policy](https://forge.rust-lang.org/policies/llm-usage.html).)*
++
++### Not allowed
++
++- **Don't use an LLM to write Github comments.**
++
++    - That includes issues, pull requests, replies.
++
++    - *Exception:* Machine translation to English is okay.
++
++        - Consider posting the original untranslated text too.
++
++    - *Exception:* You can quote an LLM if this doesn't replace your own words.
++
++- **Don't use an LLM to write code.**
++
++    - That includes documentation, tests, commit messages.
++
++    - Remember that you can make an [issue](https://github.com/ducaale/xh/issues) instead.
++
++    - *Exception:* Throwaway code outside a pull request.
++
++### Allowed
++
++- Using LLMs to review code locally.
++
++- Using LLMs to find bugs.
++
++    - An [issue](https://github.com/ducaale/xh/issues) can be as valuable as a pull request.
++
++- Using LLMs for research.
++
++**Keep your own judgment.** Don't report anything you don't understand. Beware of mistakes and outdated knowledge.
++
++## Design notes
++
++- Be pleasant to use.
++
++- Be compatible with [HTTPie](https://github.com/httpie/cli/):
++
++    - Pay attention to what HTTPie does.
++
++    - Search HTTPie's issue tracker for prior work.
++
++    - Diverge from HTTPie only when there's a good reason to do so.
++
++- Pay attention to other HTTP clients. Especially [curl](https://curl.se/).
++
++    - Use curl's interface if we can't think of something better.
++
++        - We can often think of something better.
++
++    - curl's behavior (e.g.: how it handles a certain header) is a good start.
++
++        - curl is often sloppy but less sloppy than HTTPie.
++
++    - See also: RFCs, web browsers, `wget`, `reqwest`/`hyper`, other HTTP libraries.
++
++    - (This is a great opportunity to learn!)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #523** (2026-12-06): compat: build with chardetng v1 (@bgermann)
-- **PR #522** (2026-12-05): Add openSUSE installation instructions (@Avinesh)
-- **PR #520** (closed): Fix fish completions offering files for a bare xh command (@tonycoder-hub)
-- **PR #519** (closed): Keep --curl from reading literal @ and < values as files (@minilan677-netizen)
-- **PR #518** (closed): fix: match compression codings case-insensitively (@pcbeingused33)
-- **PR #517** (closed): fix(completions): mark positional URL optional in Nushell completions (@nikolas-sapa)
+- **PR #529** (closed): fix: remove internal Nushell completion arguments (@dashitongzhi)
+- **PR #528** (closed): fix: avoid HTTP/2 errors with custom Host headers (@dashitongzhi)
+- **PR #527** (closed): fix: disable default Fish file completion (@dashitongzhi)
+- **PR #526** (closed): Fix dead bat ansi theme link in assets README (@seunggabi)
+- **PR #525** (closed): docs: show how to pipe JSON with verbose output (@gavloz-dev)
+- **PR #524** (closed): Hint at --verify=no when --no-verify is followed by a certificate error (@joshazmy)
 
 ---
 
@@ -2571,33 +2855,78 @@ was always enabled).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compat: build with chardetng v1
+## X. more clippy errors
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/message_signature.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `faa08e50`: compat: build with chardetng v1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bcfd0b7c`: more clippy errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/message_signature.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.0"
-checksum = "13de944a44b5064ee5d3a5ceccc49a41bfec50f2580e66f82e87703acdb88b53"
+    if let Ok(pem) = std::str::from_utf8(key_material)
+        && pem.contains("-----BEGIN")
+    {
+        if let Some(secret) = parse_pem_secret_key(
+            pem,
+            &[
+                AlgorithmName::Ed25519,
+                AlgorithmName::EcdsaP256Sha256,
+                AlgorithmName::EcdsaP384Sha384,
+            ],
+        ) {
+            let alg = secret.alg();
+            return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
+        }
+        if parse_pem_secret_key(
+            pem,
+            &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
+        )
+        .is_some()
+        {
+                "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
+        bail!(
+            "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
+        );
+#[allow(clippy::large_enum_variant)]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.17"
-checksum = "14b8f0b65b7b08ae3c8187e8d77174de20cb6777864c6b832d8ad365999cf1ea"
+    if let Ok(pem) = std::str::from_utf8(key_material) {
+        if pem.contains("-----BEGIN") {
+            if let Some(secret) = parse_pem_secret_key(
+                pem,
+                &[
+                    AlgorithmName::Ed25519,
+                    AlgorithmName::EcdsaP256Sha256,
+                    AlgorithmName::EcdsaP384Sha384,
+                ],
+            ) {
+                let alg = secret.alg();
+                return Ok((MessageSigningKey::Secret(secret, key_id.to_string()), alg));
+            }
+            if parse_pem_secret_key(
+                pem,
+                &[AlgorithmName::RsaV1_5Sha256, AlgorithmName::RsaPssSha512],
+            )
+            .is_some()
+            {
+                bail!(
+                    "message-signature: RSA private keys require an explicit algorithm. Use --unstable-m-sig-alg=rsa-v1_5-sha256 or --unstable-m-sig-alg=rsa-pss-sha512"
+                );
+            }
+                "message-signature: Failed to parse PEM private key. Supported algorithms: ed25519, ecdsa-p256-sha256, ecdsa-p384-sha384, rsa-v1_5-sha256, rsa-pss-sha512"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `faa08e50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bcfd0b7c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

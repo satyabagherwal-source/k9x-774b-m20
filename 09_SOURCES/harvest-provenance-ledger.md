@@ -21212,3 +21212,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-23T02:32:04.023Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `851d6f98` | Multi-dimensional audit evidence | 2026-12-23T02:32:05.947Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `a397b067` | Multi-dimensional audit evidence | 2026-12-23T02:32:21.348Z |
+| `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-23T02:45:38.306Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `b3b204a4` | Multi-dimensional audit evidence | 2026-12-23T02:45:41.240Z |
+| `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `a05ff665` | Multi-dimensional audit evidence | 2026-12-23T02:45:46.173Z |

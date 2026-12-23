@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "086015df",
+    "sourceVersion": "b3b204a4",
     "license": "MIT",
-    "contentHash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
-    "lastHarvestedAt": "2026-12-07T17:18:25.363Z",
+    "contentHash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
+    "lastHarvestedAt": "2026-12-23T02:45:41.240Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "d8e76fad",
+    "sourceVersion": "a05ff665",
     "license": "NOASSERTION",
-    "contentHash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
-    "lastHarvestedAt": "2026-12-19T14:36:38.492Z",
+    "contentHash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
+    "lastHarvestedAt": "2026-12-23T02:45:46.173Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {
@@ -12315,8 +12315,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceVersion": "hf-minimaxai-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
-    "lastHarvestedAt": "2026-12-17T04:08:26.656Z",
+    "contentHash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
+    "lastHarvestedAt": "2026-12-23T02:45:38.306Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image"
   },
   "marker-inc-korea-autorag": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T02:32:29.747Z",
+  "last_updated": "2026-12-23T02:45:57.813Z",
   "total_records": 4655,
   "domains": {
     "A": {
@@ -24120,8 +24120,8 @@
       "title": "Technical Construction Intelligence: Jarvis322/macos-sysdata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-technical-construction-intelligence-jarvis322-macos-sysd.md",
       "repository": "Jarvis322/macos-sysdata",
-      "content_hash": "c6b9c61c26d868fa9c88f67fe368470024f9a28035f71225568c19467252eed2",
-      "created_at": "2026-12-19T14:36:39.351Z"
+      "content_hash": "f34b74928b2b2e2df179b2b7c741c03e5f7868254e764e06a7a7fba0769a9922",
+      "created_at": "2026-12-23T02:45:47.091Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar",
@@ -24129,8 +24129,8 @@
       "title": "Technical Construction Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-learnings-technical-construction-intelligence-jarvis322-.md",
       "repository": "jarvis322-macos-sysdata-learnings",
-      "content_hash": "42846befe6e533b331378b7e26b8a6c6a5af9076c23522e8157be89c07031774",
-      "created_at": "2026-12-19T14:36:51.475Z"
+      "content_hash": "2094446e34c49177cd4de55db821de234afd0eb409e36965495e36b3505f3af0",
+      "created_at": "2026-12-23T02:45:57.813Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants",
@@ -24774,8 +24774,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-research-knowledge-intelligence-minimaxai-minimax-.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "content_hash": "083361ad7c7df40ae49dfef2a510e011974d99c4733e3a554cf4d95c05914ba7",
-      "created_at": "2026-12-17T04:08:27.027Z"
+      "content_hash": "81b08d374a20ab4e355ab635886fdbebd9609f109ea51f0a39fd3e68f2a627da",
+      "created_at": "2026-12-23T02:45:38.779Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants",
@@ -24834,8 +24834,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-learnings-research-knowledge-intelligence-hf-minim.md",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
-      "content_hash": "6c419c82f3d13c9dc1759983ce69044cca83f30a3902286ee9c67d2bb4cd1528",
-      "created_at": "2026-12-17T04:08:46.128Z"
+      "content_hash": "eeeca9d2acf42ca18c8ec8835cb144fd73c2017eec2a234afc37b1d5560591dd",
+      "created_at": "2026-12-23T02:45:55.945Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -61240,8 +61240,8 @@
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "repository": "ducaale/xh",
-      "content_hash": "cc865d43a662376228ae242df8694aa62453af5d065570d0a54c463cff0448c5",
-      "created_at": "2026-12-07T17:18:26.014Z"
+      "content_hash": "6a03c1d697baf29eeb67eaa23379e2e5e404aac517830a8ebf3c52a51df9ba29",
+      "created_at": "2026-12-23T02:45:42.195Z"
     },
     "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
@@ -61249,8 +61249,8 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
       "repository": "ducaale-xh-learnings",
-      "content_hash": "3f45a8b9999c2b6632b96b3e2a7d3844f4f72f0bf43c4923fa978c677961a4f5",
-      "created_at": "2026-12-07T17:18:36.862Z"
+      "content_hash": "99775c6962463ebb6ea098bc6a7e08d0fb5c9f98b5309c5ba4859d8dfca3acf4",
+      "created_at": "2026-12-23T02:45:54.568Z"
     },
     "DOM-H-8FC914EE": {
       "record_id": "DOM-H-8FC914EE",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `d8e76fad`  
+> **Source Version**: `a05ff665`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T14:36:36.555Z  
+> **Timestamp**: 2026-12-23T02:45:44.111Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:36:36.549Z  
+> **Harvest Timestamp**: 2026-12-23T02:45:44.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2542 stars
+- **Stars / Engagement**: 2583 stars
 
 ---
 
@@ -423,6 +423,15 @@ final class ScanModel {
 
     /// Everything a row or button should show as in progress.
     var pendingItemIDs: Set<String> { busyItemIDs.union(queuedItemIDs) }
+
+    // Closing a window must not interrupt a pending authorization or install,
+    // even when that operation started in the other presentation.
+    let updates = UpdateCheck()
+    var isAuthenticating = false
+    var hasPendingWorkOnClose: Bool {
+        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
+    }
+
     /// Short description of what the scan is doing right now.
     private(set) var phase = ""
     /// How far through the probes the scan is. The window shows the count
@@ -557,13 +566,7 @@ final class ScanModel {
     /// button that ticks them all on the person's behalf.
     var sortOrder: SortOrder = SortOrder(rawValue: UserDefaults.standard.string(forKey: ScanModel.sortKey) ?? "") ?? .size {
         didSet {
-            UserDefaults.standard.set(sortOrder.rawValue, forKey: Self.sortKey)
-            if sortOrder != oldValue { listRevision += 1 }
-        }
-    }
-    /// Whether the app puts an icon in the menu bar at all. With it off the
-    /// app lives in its window, and the Dock is what reopens it.
-    var showsMenuBarIcon: Bool = UserDefaults.standard.object
+            UserDefaults.s
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Model/SpacePlan.swift`
@@ -1538,552 +1541,171 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00d82d39` (2026-12-19)
-**Commit Message**: fix(shrink): make the Shrink list act on Shrink
+### Incident Patch 1: `56bf0a87` (2026-12-21)
+**Commit Message**: feat(window): optionally quit when closing the main window (#37)
 
-In the list of what can be shrunk, ticking rows brought up a red
-'Delete N items' button, so Shrink read as a kind of delete and people
-did not dare press it. The selection also carried over to the full
-list, under that Delete button.
-
-In that list now:
-- the tray offers 'Shrink N items', in blue, and shrinks what is
-  ticked, saying once what it saved;
-- rows spell out Shrink and show no trash can;
-- the selection starts and ends empty with the list;
-- the tray says its size is what is ticked, not what Shrink frees.
-
-Button titles also say '1 item' instead of '1 items'.
-
-**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +57/-8)
+**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +9/-0)
 ```diff
-@@ -156,9 +156,14 @@ final class ScanModel {
-     /// the rows, and the rows start folded inside their categories, so
-     /// without this the one way to keep files and still get space back was
-     /// out of sight. Turning it on opens the categories that hold them.
-+    ///
-+    /// Rows ticked here are ticked to be shrunk, so the selection starts
-+    /// empty on the way in and on the way out: carried out, it would sit
-+    /// under a Delete button.
-     var showsOnlyShrinkable = false {
-         didSet {
-             guard showsOnlyShrinkable != oldValue else { return }
-+            selectedIDs = []
-             selectionAnchorID = nil
-             listRevision += 1
-             syncCategorySelectionStates()
-@@ -597,6 +602,12 @@ final class ScanModel {
-         visibleItems.filter { selectedIDs.contains($0.id) }
-     }
+@@ -73,6 +73,15 @@ final class ScanModel {
  
-+    /// The ticked rows Shrink is offered for: what the Shrink button acts on
-+    /// while the list shows only those.
-+    var selectedShrinkableItems: [StorageItem] {
-+        selectedItems.filter(canShrink)
+     /// Everything a row or button should show as in progress.
+     var pendingItemIDs: Set<String> { busyItemIDs.union(queuedItemIDs) }
++
++    // Closing a window must not interrupt a pending authorization or install,
++    // even when that operation started in the other presentation.
++    let updates = UpdateCheck()
++    var isAuthenticating = false
++    var hasPendingWorkOnClose: Bool {
++        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
 +    }
 +
-     var selectedBytes: Int64 {
-         selectedItems.reduce(0) { $0 + ($1.sizeBytes ?? 0) }
-     }
-@@ -1385,12 +1396,54 @@ final class ScanModel {
-     /// Compresses the item's folders in place. Nothing is deleted: the space
-     /// comes from storing the same files compressed.
-     func shrink(_ item: StorageItem) async {
-+        errorMessage = nil
-+        notice = nil
-+        let (before, saved, refusal) = await compress(item)
-+        if saved > 0, let before {
-+            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
-+                       item.name, max(before - saved, 0).byteString, before.byteString)
-+        }
-+        if let refusal {
-+            errorMessage = refusal.localizedDescription
-+        }
-+    }
-+
-+    /// Shrinks the ticked rows one after another, unticking each as it is
-+    /// done, and says once what they saved together.
-+    func shrinkSelected() async {
-+        let chosen = selectedShrinkableItems
-+        guard !chosen.isEmpty else { return }
-+        errorMessage = nil
-+        notice = nil
-+        var total: Int64 = 0
-+        var shrunk = 0
-+        var refusals: [String] = []
-+        for item in chosen {
-+            let (_, saved, refusal) = await compress(item)
-+            selectedIDs.remove(item.id)
-+            if saved > 0 {
-+                total += saved
-+                shrunk += 1
-+            }
-+            if let refusal {
-+                refusals.append("\(item.name): \(refusal.localizedDescription)")
-+            }
-+        }
-+        if shrunk > 0 {
-+            notice = L("%1$lld items now take %2$@ less. Nothing was deleted.", shrunk, total.byteString)
-+        }
-+        if !refusals.isEmpty {
-+            errorMessage = refusals.joined(separator: "\n")
-+        }
-+    }
-+
-+    /// The work behind both kinds of Shrink: the item's size before, what
-+    /// compressing it saved, and why a folder was left alone, if one was.
-+    private func compress(_ item: StorageItem) async -> (before: Int64?, saved: Int64, refusal: Error?) {
-         let targets = Self.shrinkTargets(of: item)
--        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return }
-+        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return (item.sizeBytes, 0, nil) }
-         busyItemIDs.insert(item.id)
-         defer { busyItemIDs.remove(item.id) }
--        errorMessage = nil
--        notice = nil
- 
-         var saved: Int64 = 0
-         var refusal: Error?
-@@ -1425,12 +1478,8 @@ final class ScanModel {
-             freeBytes = DiskSize.freeSpace()
-             purgeableBytes = DiskSize.purgeableSpace()
-             publishToWidget()
--            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
--                       item.name, after.byteString, before.byteString)
--        }
--        if let refusal {
--            errorMessage = refusal.localizedDescription
-         }
-+        return (item.sizeBytes, saved, refusal)
-     }
- 
-     /// Whether macOS's own administrator prompt will come before anything in
+     /// Short description of what the scan is doing right now.
+     private(set) var phase = ""
+     /// How far through the probes the scan is. The window shows the count
 ```
 
-**File**: `Sources/SysDataMenu/Resources/Localizable.xcstrings` (modified, +400/-36)
+**File**: `Sources/SysDataMenu/Resources/Localizable.xcstrings` (modified, +52/-0)
 ```diff
-@@ -14220,210 +14220,574 @@
+@@ -6871,6 +6871,58 @@
          }
        }
      },
--    "Only what can be shrunk is listed. Press Shrink on a row to store it compressed.": {
-+    "%@ here can be stored compressed, often at about half the size. Nothing is deleted.": {
++    "Quit when closing the window": {
++      "localizations": {
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "关闭窗口时退出应用"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pencereyi kapatınca uygulamadan çık"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ウインドウを閉じたときにアプリを終了"
++          }
++        },
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Beim Schließen des Fensters beenden"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Quitter à la fermeture de la fenêtre"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Salir al cerrar la ventana"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "윈도우를 닫을 때 앱 종료"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Завершать работу при закрытии окна"
++          }
++        }
++      }
++    },
+     "Reclaimed this session: %@": {
        "localizations": {
-         "tr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Yalnızca küçültülebilenler listeleniyor. Sıkıştırılmış saklamak için satırdaki Küçült'e bas."
-+            "value": "Buradaki %@ sıkıştırılmış saklanabilir, çoğu zaman yaklaşık yarı boyutta. Hiçbir şey silinmez."
-           }
-         },
-         "de": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Nur was sich verkleinern lässt, wird angezeigt. Klicke in einer Zeile auf „Verkleinern“, um sie komprimiert zu speichern."
-+            "value": "%@ davon lassen sich komprimiert speichern, oft mit etwa der halben Größe. Nichts wird gelöscht."
-           }
-         },
-         "fr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Seul ce qui peut être réduit est affiché. Cliquez sur Réduire dans une ligne pour la stocker compressée."
-+            "value": "%@ peuvent être stockés compressés ici, souvent à environ la moitié de la taille. Rien n’est supprimé."
-           }
-         },
-         "es": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Solo se muestra lo que se puede reducir. Pulsa Reducir en una fila para guardarla comprimida."
-+            "value": "%@ de aquí se pueden guardar comprimidos, a menudo a la mitad de tamaño. No se elimina nada."
-           }
-         },
-         "ja": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "縮小できるものだけを表示しています。行の「縮小」を押すと圧縮して保存します。"
-+            "value": "ここにある %@ は圧縮して保存でき、多くの場合サイズは約半分になります。何も削除されません。"
-           }
-         },
-         "ko": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "축소할 수 있는 항목만 표시합니다. 행의 축소를 누르면 압축해서 저장합니다."
-+            "value": "여기의 %@를 압축해서 저장할 수 있으며, 보통 크기가 절반 정도로 줄어듭니다. 아무것도 삭제되지 않습니다."
-           }
-         },
-         "ru": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Показано только то, что можно сжать. Нажмите «Сжать» в строке, чтобы хранить её в сжатом виде."
-+            "value": "%@ здесь можно хранить в сжатом виде, часто примерно вдвое меньше. Ничего не удаляется."
-           }
-         },
          "zh-Hans": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "只列出可以压缩的项目。点按某一行的“压缩”即可将其压缩存储。"
-+            "value": "这里的 %@ 可以压缩存储，通常只占约一半空间。不会删除任何内容。"
-           }
-         }
-       }
-     },
--    "%@ here can be stored compressed, often at about half the size. Nothing is deleted.": {
-+    "Programs started with uvx are running and using this cache, so it was left alone. Quit them, then try again.": {
-       "localizations": {
-         "tr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Buradaki %@ sıkıştırılmış saklanabilir, çoğu zaman yaklaşık yarı boyutta. Hiçbir şey silinmez."
-+            "value": "uvx ile başlatılan programlar çalışıyor ve bu önbelleği kullanıyor, bu yüzden dokunulmadı. Onları kapatıp yeniden dene."
-           }
-         },
-         "de": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "%@ davon lassen sich komprimiert speichern, oft mit etwa der halben Größe. Nichts wird gelöscht."
-+            "value": "Mit uvx gestartete Programme laufen und nutzen diesen Cache, daher wurde er nicht angerührt. Beende sie und versuche es erneut."
-           }
-         },
-         "fr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "%@ peuvent être stockés compressés ici, souvent à environ la moitié de la taille. Rien n’est supprimé."
-+            "value": "Des programmes lancés avec uvx sont en cours d’exécution et utilisent ce cache : il n’a pas été touché. Quittez-les, puis réessayez."
-           }
-         },
-         "es": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "%@ de aquí se pueden guardar comprimidos, a menudo a la mitad de tamaño. No se elimina nada."
-+            "value": "Hay programas iniciados con uvx en ejecución que usan esta caché, así que no se tocó. Ciérralos y vuelve a intentarlo."
-           }
-         },
-         "ja": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "ここにある %@ は圧縮して保存でき、多くの場合サイズは約半分になります。何も削除されません。"
-+            "value": "uvx で起動したプログラムが実行中でこのキャッシュを使用しているため、変更しませんでした。それらを終了してから、もう一度お試しください。"
-           }
-         },
-         "ko": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "여기의 %@를 압축해서 저장할 수 있으며, 보통 크기가 절반 정도로 줄어듭니다. 아무것도 삭제되지 않습니다."
-+            "value": "uvx로 시작한 프로그램이 실행 중이며 이 캐시를 사용하고 있어 건드리지 않았습니다. 해
 ```
 
-**File**: `Sources/SysDataMenu/Resources/de.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/de.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "%1$@ konnte nicht verkleinert werden: %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ belegt jetzt %2$@ statt %3$@. Nichts wurde gelöscht.";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld Objekte belegen jetzt %2$@ weniger. Nichts wurde gelöscht.";
- "%@ System Data · %@ free" = "%@ Systemdaten · %@ frei";
- "%@ System Data · %@ free · %@ this week" = "%@ Systemdaten · %@ frei · %@ diese Woche";
- "%@ System Data, %@ free" = "%1$@ Systemdaten, %2$@ frei";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "%@ löschen?";
- "Delete %lld items" = "%lld Objekte löschen";
- "Delete %lld items?" = "%lld Objekte löschen?";
-+"Delete 1 item" = "1 Objekt löschen";
-+"Delete 1 item?" = "1 Objekt löschen?";
- "Delete everything inside %@" = "Alles in %@ löschen";
- "Delete files older than %lld days in %@" = "Dateien löschen, die älter als %lld Tage sind, in %@";
- "Delete local snapshots…" = "Lokale Schnappschüsse löschen…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Einmal pro Woche wird dir, falls die Systemdaten gewachsen sind, per Benachrichtigung mitgeteilt, um wie viel und was am meisten gewachsen ist. Nichts verlässt deinen Mac.";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Eine einzige Freigabe deckt alles ab. Bis dahin lässt dieser Scan die geschützten Orte unangetastet — App-Container, Schreibtisch, Dokumente, Musik, Fotos — anstatt einzeln pro App nachzufragen. Was du unten siehst, ist deshalb unvollständig. Füge „System Data Unpacked“ im Einstellungsbereich hinzu und öffne die App danach erneut.";
- "Only the safe items are selected; the rest is yours to choose." = "Nur die unbedenklichen Einträge sind ausgewählt; den Rest wählen Sie selbst.";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Nur was sich verkleinern lässt, wird angezeigt. Klicke in einer Zeile auf „Verkleinern“, um sie komprimiert zu speichern.";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Nur was sich verkleinern lässt, wird angezeigt. Markiere Zeilen und klicke unten auf „Verkleinern“, oder nutze „Verkleinern“ in einer Zeile. Nichts wird gelöscht.";
- "Open Settings" = "Einstellungen öffnen";
- "Open System Data Unpacked once to see the numbers here." = "Öffne Unpacked einmal, um hier die Zahlen zu sehen.";
- "Open Unpacked to see what grew." = "Öffne Unpacked, um zu sehen, was gewachsen ist.";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "Zeige die Befehle, die als Administrator ausgeführt werden";
- "Shrink" = "Verkleinern";
- "Shrink %@ without deleting" = "%@ verkleinern, ohne zu löschen";
-+"Shrink %lld items" = "%lld Objekte verkleinern";
-+"Shrink 1 item" = "1 Objekt verkleinern";
- "Shrink without deleting" = "Verkleinern, ohne zu löschen";
- "Shut down simulators at power off" = "Simulatoren beim Ausschalten herunterfahren";
- "Shut every simulator down first" = "Zuerst alle Simulatoren herunterfahren";
-@@ -228,6 +233,7 @@
- "Size" = "Größe";
- "Size trend over recent scans" = "Größenverlauf der letzten Scans";
- "Sort by" = "Sortieren nach";
-+"Stores the ticked items compressed. Nothing is deleted." = "Speichert die markierten Objekte komprimiert. Nichts wird gelöscht.";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Speichert diese Dateien komprimiert, so wie macOS seine eigenen speichert. Nichts wird gelöscht, alles öffnet sich wie zuvor.";
- "System" = "System";
- "System Data" = "Systemdaten";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "Build-Ausgaben für %lld Projekte";
- "of build output for 1 project" = "Build-Ausgaben für 1 Projekt";
- "safe to free now" = "jetzt sicher freizugeben";
-+"selected · often about half after Shrink" = "ausgewählt · nach dem Verkleinern oft etwa die Hälfte";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "Projekt gelöscht";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Löschbar ist das, was macOS schätzungsweise zurückgeben könnte, wenn es müsste: Caches und lokale Snapshots. Das ist eine Schätzung, kein Speicherplatz, auf den du dich verlassen kannst — er verändert sich von selbst, und das Schreiben einer Datei verbraucht ihn nicht. Die Objekte unten sind die, die du tatsächlich freigeben kannst.";
+ "Quit" = "Beenden";
++"Quit when closing the window" = "Beim Schließen des Fensters beenden";
+ "Rebuilds on this Mac" = "Wird auf diesem Mac neu erstellt";
+ "Reclaimed this session: %@" = "In dieser Sitzung freigegeben: %@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "Bis zum Leeren des Papierkorbs wiederherstellbar. Gibt noch nichts frei.";
 ```
 
-**File**: `Sources/SysDataMenu/Resources/en.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/en.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "%1$@ could not be shrunk: %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld items now take %2$@ less. Nothing was deleted.";
- "%@ System Data · %@ free" = "%@ System Data · %@ free";
- "%@ System Data · %@ free · %@ this week" = "%@ System Data · %@ free · %@ this week";
- "%@ System Data, %@ free" = "%@ System Data, %@ free";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "Delete %@?";
- "Delete %lld items" = "Delete %lld items";
- "Delete %lld items?" = "Delete %lld items?";
-+"Delete 1 item" = "Delete 1 item";
-+"Delete 1 item?" = "Delete 1 item?";
- "Delete everything inside %@" = "Delete everything inside %@";
- "Delete files older than %lld days in %@" = "Delete files older than %lld days in %@";
- "Delete local snapshots…" = "Delete local snapshots…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac.";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app.";
- "Only the safe items are selected; the rest is yours to choose." = "Only the safe items are selected; the rest is yours to choose.";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Only what can be shrunk is listed. Press Shrink on a row to store it compressed.";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted.";
- "Open Settings" = "Open Settings";
- "Open System Data Unpacked once to see the numbers here." = "Open System Data Unpacked once to see the numbers here.";
- "Open Unpacked to see what grew." = "Open Unpacked to see what grew.";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "Show the commands that run as administrator";
- "Shrink" = "Shrink";
- "Shrink %@ without deleting" = "Shrink %@ without deleting";
-+"Shrink %lld items" = "Shrink %lld items";
-+"Shrink 1 item" = "Shrink 1 item";
- "Shrink without deleting" = "Shrink without deleting";
- "Shut down simulators at power off" = "Shut down simulators at power off";
- "Shut every simulator down first" = "Shut every simulator down first";
-@@ -228,6 +233,7 @@
- "Size" = "Size";
- "Size trend over recent scans" = "Size trend over recent scans";
- "Sort by" = "Sort by";
-+"Stores the ticked items compressed. Nothing is deleted." = "Stores the ticked items compressed. Nothing is deleted.";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before.";
- "System" = "System";
- "System Data" = "System Data";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "of build output for %lld projects";
- "of build output for 1 project" = "of build output for 1 project";
- "safe to free now" = "safe to free now";
-+"selected · often about half after Shrink" = "selected · often about half after Shrink";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "Project deleted";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free.";
+ "Quit" = "Quit";
++"Quit when closing the window" = "Quit when closing the window";
+ "Rebuilds on this Mac" = "Rebuilds on this Mac";
+ "Reclaimed this session: %@" = "Reclaimed this session: %@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "Recoverable from the Trash until you empty it. Frees nothing yet.";
 ```
 
-**File**: `Sources/SysDataMenu/Resources/es.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/es.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "No se pudo reducir %1$@: %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ ahora ocupa %2$@ en lugar de %3$@. No se borró nada.";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld elementos ocupan ahora %2$@ menos. No se eliminó nada.";
- "%@ System Data · %@ free" = "%@ de datos del sistema · %@ libres";
- "%@ System Data · %@ free · %@ this week" = "%@ de datos del sistema · %@ libres · %@ esta semana";
- "%@ System Data, %@ free" = "%1$@ de datos del sistema, %2$@ libres";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "¿Eliminar %@?";
- "Delete %lld items" = "Eliminar %lld elementos";
- "Delete %lld items?" = "¿Eliminar %lld elementos?";
-+"Delete 1 item" = "Eliminar 1 elemento";
-+"Delete 1 item?" = "¿Eliminar 1 elemento?";
- "Delete everything inside %@" = "Eliminar todo el contenido de %@";
- "Delete files older than %lld days in %@" = "Eliminar archivos con más de %lld días en %@";
- "Delete local snapshots…" = "Eliminar instantáneas locales…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Una vez a la semana, si Datos del sistema ha aumentado, una notificación indica cuánto y qué creció más. Nada sale de tu Mac.";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Un solo permiso lo cubre todo. Hasta entonces, este análisis no toca los lugares protegidos —contenedores de apps, Escritorio, Documentos, Música, Fotos— en lugar de preguntar por cada app una por una, así que lo que ves a continuación está incompleto. Añade System Data Unpacked en el panel de ajustes y vuelve a abrir la app.";
- "Only the safe items are selected; the rest is yours to choose." = "Solo se seleccionan los elementos seguros; el resto lo eliges tú.";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Solo se muestra lo que se puede reducir. Pulsa Reducir en una fila para guardarla comprimida.";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Solo se muestra lo que se puede reducir. Marca filas y pulsa Reducir abajo, o Reducir en una fila. No se elimina nada.";
- "Open Settings" = "Abrir Ajustes";
- "Open System Data Unpacked once to see the numbers here." = "Abre Unpacked una vez para ver aquí las cifras.";
- "Open Unpacked to see what grew." = "Abre Unpacked para ver qué creció.";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "Mostrar los comandos que se ejecutan como administrador";
- "Shrink" = "Reducir";
- "Shrink %@ without deleting" = "Reducir %@ sin borrar";
-+"Shrink %lld items" = "Reducir %lld elementos";
-+"Shrink 1 item" = "Reducir 1 elemento";
- "Shrink without deleting" = "Reducir sin borrar";
- "Shut down simulators at power off" = "Apagar los simuladores al apagar el equipo";
- "Shut every simulator down first" = "Apagar primero todos los simuladores";
-@@ -228,6 +233,7 @@
- "Size" = "Tamaño";
- "Size trend over recent scans" = "Tendencia de tamaño en los análisis recientes";
- "Sort by" = "Ordenar por";
-+"Stores the ticked items compressed. Nothing is deleted." = "Guarda comprimidos los elementos marcados. No se elimina nada.";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Guarda estos archivos comprimidos, como macOS guarda los suyos. No se borra nada y todo se abre como antes.";
- "System" = "Sistema";
- "System Data" = "Datos del sistema";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "de archivos de compilación de %lld proyectos";
- "of build output for 1 project" = "de archivos de compilación de 1 proyecto";
- "safe to free now" = "se puede liberar ya";
-+"selected · often about half after Shrink" = "seleccionado · a menudo la mitad tras reducir";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "Proyecto eliminado";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgable es lo que macOS calcula que podría liberar si fuera necesario: cachés e instantáneas locales. Es una estimación, no espacio con el que puedas contar: cambia por sí sola, y escribir un archivo no la reduce. Los elementos de abajo son los que realmente puedes liberar.";
+ "Quit" = "Salir";
++"Quit when closing the window" = "Salir al cerrar la ventana";
+ "Rebuilds on this Mac" = "Se regenera en este Mac";
+ "Reclaimed this session: %@" = "Recuperado en esta sesión: %@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "Recuperable desde la Papelera hasta que la vacíes. Aún no libera nada.";
 ```
 
-**File**: `Sources/SysDataMenu/Resources/fr.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/fr.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "%1$@ n'a pas pu être réduit : %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ occupe maintenant %2$@ au lieu de %3$@. Rien n'a été supprimé.";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld éléments occupent maintenant %2$@ de moins. Rien n’a été supprimé.";
- "%@ System Data · %@ free" = "%@ de données système · %@ libres";
- "%@ System Data · %@ free · %@ this week" = "%@ de données système · %@ libres · %@ cette semaine";
- "%@ System Data, %@ free" = "%1$@ de données système, %2$@ disponibles";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "Supprimer %@ ?";
- "Delete %lld items" = "Supprimer %lld éléments";
- "Delete %lld items?" = "Supprimer %lld éléments ?";
-+"Delete 1 item" = "Supprimer 1 élément";
-+"Delete 1 item?" = "Supprimer 1 élément ?";
- "Delete everything inside %@" = "Supprimer tout le contenu de %@";
- "Delete files older than %lld days in %@" = "Supprimer les fichiers de plus de %lld jours dans %@";
- "Delete local snapshots…" = "Supprimer les instantanés locaux…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "Une fois par semaine, si Données système a augmenté, une notification indique de combien et ce qui a le plus augmenté. Rien ne quitte votre Mac.";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "Une seule autorisation suffit pour tout. En attendant, cette analyse laisse les emplacements protégés de côté — conteneurs d'apps, Bureau, Documents, Musique, Photos — plutôt que de vous les demander un par un ; ce que vous voyez ci-dessous est donc incomplet. Ajoutez System Data Unpacked dans le volet des réglages, puis rouvrez l'app.";
- "Only the safe items are selected; the rest is yours to choose." = "Seuls les éléments sûrs sont sélectionnés ; le reste, c'est à vous de choisir.";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "Seul ce qui peut être réduit est affiché. Cliquez sur Réduire dans une ligne pour la stocker compressée.";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "Seul ce qui peut être réduit est affiché. Cochez des lignes et cliquez sur Réduire en bas, ou sur Réduire dans une ligne. Rien n’est supprimé.";
- "Open Settings" = "Ouvrir les réglages";
- "Open System Data Unpacked once to see the numbers here." = "Ouvrez Unpacked une fois pour voir les chiffres ici.";
- "Open Unpacked to see what grew." = "Ouvrez Unpacked pour voir ce qui a augmenté.";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "Afficher les commandes exécutées en tant qu'administrateur";
- "Shrink" = "Réduire";
- "Shrink %@ without deleting" = "Réduire %@ sans supprimer";
-+"Shrink %lld items" = "Réduire %lld éléments";
-+"Shrink 1 item" = "Réduire 1 élément";
- "Shrink without deleting" = "Réduire sans supprimer";
- "Shut down simulators at power off" = "Éteindre les simulateurs à l'extinction";
- "Shut every simulator down first" = "Éteindre d'abord tous les simulateurs";
-@@ -228,6 +233,7 @@
- "Size" = "Taille";
- "Size trend over recent scans" = "Évolution de la taille lors des analyses récentes";
- "Sort by" = "Trier par";
-+"Stores the ticked items compressed. Nothing is deleted." = "Stocke les éléments cochés compressés. Rien n’est supprimé.";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "Stocke ces fichiers compressés, comme macOS stocke les siens. Rien n'est supprimé et tout s'ouvre comme avant.";
- "System" = "Système";
- "System Data" = "Données système";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "de fichiers de compilation pour %lld projets";
- "of build output for 1 project" = "de fichiers de compilation pour 1 projet";
- "safe to free now" = "à libérer sans risque";
-+"selected · often about half after Shrink" = "sélectionné · souvent environ la moitié après réduction";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "Projet supprimé";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "Purgeable désigne ce que macOS estime pouvoir restituer en cas de besoin : caches et instantanés locaux. C'est une estimation, pas un espace sur lequel vous pouvez compter — elle évolue d'elle-même, et l'écriture d'un fichier ne la réduit pas. Les éléments ci-dessous sont ceux que vous pouvez réellement libérer.";
+ "Quit" = "Quitter";
++"Quit when closing the window" = "Quitter à la fermeture de la fenêtre";
+ "Rebuilds on this Mac" = "Se reconstruit sur ce Mac";
+ "Reclaimed this session: %@" = "Récupéré durant cette session : %@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "Récupérable dans la corbeille jusqu'à ce que vous la vidiez. Ne libère encore rien.";
 ```
 
-**File**: `Sources/SysDataMenu/Resources/ja.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/ja.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "%1$@ を圧縮できませんでした: %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@ は %3$@ から %2$@ になりました。何も削除されていません。";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld 項目の使用量が %2$@ 減りました。何も削除されていません。";
- "%@ System Data · %@ free" = "システムデータ %@ · 空き %@";
- "%@ System Data · %@ free · %@ this week" = "システムデータ %@ · 空き %@ · 今週 %@";
- "%@ System Data, %@ free" = "システムデータ %1$@、空き %2$@";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "%@ を削除しますか？";
- "Delete %lld items" = "%lld 項目を削除";
- "Delete %lld items?" = "%lld 項目を削除しますか？";
-+"Delete 1 item" = "1 項目を削除";
-+"Delete 1 item?" = "1 項目を削除しますか？";
- "Delete everything inside %@" = "%@ の中身をすべて削除";
- "Delete files older than %lld days in %@" = "%2$@ 内の %1$lld 日より古いファイルを削除";
- "Delete local snapshots…" = "ローカルスナップショットを削除…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "週に一度、システムデータが増えていれば、どれだけ、何が最も増えたかを通知でお知らせします。データが Mac の外に出ることはありません。";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "1 回の許可ですべてに対応できます。それまでこのスキャンは保護された場所——Appコンテナ、デスクトップ、書類、ミュージック、写真——には触れず、Appごとに個別に確認を求めることもしません。そのため下に表示される内容は不完全です。設定パネルで「System Data Unpacked」を追加してから、Appを開き直してください。";
- "Only the safe items are selected; the rest is yours to choose." = "安全な項目だけを選択しました。残りはご自身で選んでください。";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "縮小できるものだけを表示しています。行の「縮小」を押すと圧縮して保存します。";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "縮小できるものだけを表示しています。行にチェックを入れて下の「縮小」を押すか、行ごとの「縮小」を使います。何も削除されません。";
- "Open Settings" = "設定を開く";
- "Open System Data Unpacked once to see the numbers here." = "ここに数値を表示するには、Unpacked を一度開いてください。";
- "Open Unpacked to see what grew." = "何が増えたかを確認するには Unpacked を開いてください。";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "管理者として実行されるコマンドを表示";
- "Shrink" = "縮小";
- "Shrink %@ without deleting" = "%@ を削除せずに圧縮";
-+"Shrink %lld items" = "%lld 項目を縮小";
-+"Shrink 1 item" = "1 項目を縮小";
- "Shrink without deleting" = "削除せずに圧縮";
- "Shut down simulators at power off" = "電源オフ時にシミュレータを終了";
- "Shut every simulator down first" = "先にすべてのシミュレータを終了";
-@@ -228,6 +233,7 @@
- "Size" = "サイズ";
- "Size trend over recent scans" = "最近のスキャンでのサイズの推移";
- "Sort by" = "並べ替え";
-+"Stores the ticked items compressed. Nothing is deleted." = "チェックした項目を圧縮して保存します。何も削除されません。";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "macOS が自身のファイルを保存するのと同じ方法で、これらのファイルを圧縮して保存します。何も削除されず、すべて今までどおり開けます。";
- "System" = "システム";
- "System Data" = "システムデータ";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "%lld 件のプロジェクトのビルド出力";
- "of build output for 1 project" = "1 件のプロジェクトのビルド出力";
- "safe to free now" = "今すぐ安全に解放可能";
-+"selected · often about half after Shrink" = "選択中 · 縮小後はたいてい約半分";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "プロジェクト削除済み";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "パージ可能とは、必要になればmacOSが解放できると見積もっている容量です——キャッシュやローカルスナップショットなど。これは見積もりであり、当てにできる空き容量ではありません。ひとりでに変動し、ファイルを書き込んでも消費されません。下の項目こそ、実際に解放できるものです。";
+ "Quit" = "終了";
++"Quit when closing the window" = "ウインドウを閉じたときにアプリを終了";
+ "Rebuilds on this Mac" = "このMacで再生成されます";
+ "Reclaimed this session: %@" = "今回解放した容量：%@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "ゴミ箱を空にするまで復元できます。まだ容量は空きません。";
 ```
 
-**File**: `Sources/SysDataMenu/Resources/ko.lproj/Localizable.strings` (modified, +8/-1)
+**File**: `Sources/SysDataMenu/Resources/ko.lproj/Localizable.strings` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,6 @@
- "%1$@ could not be shrunk: %2$@" = "%1$@을(를) 압축할 수 없습니다: %2$@";
- "%1$@ now takes %2$@ instead of %3$@. Nothing was deleted." = "%1$@의 크기가 %3$@에서 %2$@(으)로 줄었습니다. 삭제된 것은 없습니다.";
-+"%1$lld items now take %2$@ less. Nothing was deleted." = "%1$lld개 항목이 이제 %2$@ 덜 차지합니다. 아무것도 삭제되지 않았습니다.";
- "%@ System Data · %@ free" = "시스템 데이터 %@ · 여유 공간 %@";
- "%@ System Data · %@ free · %@ this week" = "시스템 데이터 %@ · 여유 공간 %@ · 이번 주 %@";
- "%@ System Data, %@ free" = "시스템 데이터 %1$@, 여유 %2$@";
-@@ -78,6 +79,8 @@
- "Delete %@?" = "%@ 삭제하시겠습니까?";
- "Delete %lld items" = "%lld개 항목 삭제";
- "Delete %lld items?" = "%lld개 항목을 삭제하시겠습니까?";
-+"Delete 1 item" = "1개 항목 삭제";
-+"Delete 1 item?" = "1개 항목을 삭제할까요?";
- "Delete everything inside %@" = "%@ 안의 모든 항목 삭제";
- "Delete files older than %lld days in %@" = "%2$@ 안에서 %1$lld일이 지난 파일 삭제";
- "Delete local snapshots…" = "로컬 스냅샷 삭제…";
-@@ -169,7 +172,7 @@
- "Once a week, if System Data has grown, a notification says by how much and what grew most. Nothing leaves your Mac." = "일주일에 한 번, 시스템 데이터가 늘어났다면 얼마나 늘었는지, 무엇이 가장 많이 늘었는지 알림으로 알려줍니다. Mac에서 아무것도 삭제되지 않습니다.";
- "One grant covers everything. Until then this scan leaves the protected places alone — app containers, Desktop, Documents, Music, Photos — rather than asking about them one app at a time, so what you see below is incomplete. Add System Data Unpacked in the settings pane, then reopen the app." = "한 번만 허용하면 모든 항목에 적용됩니다. 허용하기 전까지 이 검사는 앱 컨테이너, 데스크탑, 문서, 음악, 사진 같은 보호된 위치는 앱마다 개별적으로 묻는 대신 그대로 건너뛰므로, 아래 목록은 완전하지 않습니다. 설정 화면에서 System Data Unpacked를 추가한 다음 앱을 다시 여세요.";
- "Only the safe items are selected; the rest is yours to choose." = "안전한 항목만 선택했습니다. 나머지는 직접 고르세요.";
--"Only what can be shrunk is listed. Press Shrink on a row to store it compressed." = "축소할 수 있는 항목만 표시합니다. 행의 축소를 누르면 압축해서 저장합니다.";
-+"Only what can be shrunk is listed. Tick rows and press Shrink below, or Shrink on one row. Nothing is deleted." = "축소할 수 있는 항목만 표시됩니다. 행을 선택하고 아래의 축소를 누르거나, 행의 축소를 누르세요. 아무것도 삭제되지 않습니다.";
- "Open Settings" = "설정 열기";
- "Open System Data Unpacked once to see the numbers here." = "여기에 수치를 표시하려면 Unpacked를 한 번 여세요.";
- "Open Unpacked to see what grew." = "Unpacked를 열어 무엇이 늘었는지 확인하세요.";
-@@ -219,6 +222,8 @@
- "Show the commands that run as administrator" = "관리자 권한으로 실행되는 명령 표시";
- "Shrink" = "축소";
- "Shrink %@ without deleting" = "%@ 삭제하지 않고 압축";
-+"Shrink %lld items" = "%lld개 항목 축소";
-+"Shrink 1 item" = "1개 항목 축소";
- "Shrink without deleting" = "삭제하지 않고 압축";
- "Shut down simulators at power off" = "종료 시 시뮬레이터 끄기";
- "Shut every simulator down first" = "모든 시뮬레이터를 먼저 종료";
-@@ -228,6 +233,7 @@
- "Size" = "크기";
- "Size trend over recent scans" = "최근 검사의 크기 추이";
- "Sort by" = "정렬 기준";
-+"Stores the ticked items compressed. Nothing is deleted." = "선택한 항목을 압축해 저장합니다. 아무것도 삭제되지 않습니다.";
- "Stores these files compressed, the way macOS stores its own. Nothing is deleted and everything opens as before." = "macOS가 자체 파일을 저장하는 방식으로 이 파일들을 압축해 저장합니다. 아무것도 삭제되지 않으며 모든 파일이 이전처럼 열립니다.";
- "System" = "시스템";
- "System Data" = "시스템 데이터";
-@@ -275,3 +281,4 @@
- "of build output for %lld projects" = "%lld개 프로젝트의 빌드 결과물";
- "of build output for 1 project" = "1개 프로젝트의 빌드 결과물";
- "safe to free now" = "지금 안전하게 확보 가능";
-+"selected · often about half after Shrink" = "선택됨 · 축소 후 보통 약 절반";
+@@ -191,6 +191,7 @@
+ "Project deleted" = "프로젝트 삭제됨";
+ "Purgeable is what macOS estimates it could give back if it had to: caches and local snapshots. It is an estimate, not space you can count on — it moves on its own, and writing a file does not spend it. The items below are the ones you can actually free." = "제거 가능 공간은 macOS가 필요할 때 돌려줄 수 있다고 추정하는 캐시와 로컬 스냅샷의 용량입니다. 이는 추정치일 뿐 확실히 믿을 수 있는 공간이 아니며, 저절로 변동하고 파일을 저장한다고 해서 줄어들지도 않습니다. 아래 항목이 실제로 확보할 수 있는 공간입니다.";
+ "Quit" = "종료";
++"Quit when closing the window" = "윈도우를 닫을 때 앱 종료";
+ "Rebuilds on this Mac" = "이 Mac에서 다시 생성됨";
+ "Reclaimed this session: %@" = "이번 세션에서 확보한 공간: %@";
+ "Recoverable from the Trash until you empty it. Frees nothing yet." = "휴지통을 비우기 전까지 복구할 수 있습니다. 아직 공간은 확보되지 않습니다.";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #37** (2026-12-21): feat(window): optionally quit when closing the main window (@michaelYZh)
 - **PR #36** (closed): feat(scan): add disk-validated cross-scan cache with open-handle detection (@lzuliuyun)
 - **PR #35** (2026-12-09): feat(scan): accelerate scans with getattrlistbulk, parallel probes, and FSEvents binary cache (@lzuliuyun)
 - **PR #34** (2026-12-09): fix(ui): eliminate macOS 26 scroll livelock and optimize long-list rendering (@lzuliuyun)
 - **PR #33** (2026-12-09): fix(window): eliminate main-thread CPU spin and layout thrashing (@lzuliuyun)
 - **PR #30** (2026-11-12): fix(menu-bar): make the icon switch take effect from the window (@MaiwulanjiangMaiming)
-- **PR #29** (2026-11-12): perf(window): stop re-laying out the list on every hover and fold (@MaiwulanjiangMaiming)
 
 ---
 
@@ -2103,13 +1725,13 @@ Button titles also say '1 item' instead of '1 items'.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. shrink): make the Shrink list act on Shrink
+## X. window): optionally quit when closing the main window
 
 **RULE**:
 When implementing operations in `Sources/SysDataMenu/Model/ScanModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00d82d39`: shrink): make the Shrink list act on Shrink. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56bf0a87`: window): optionally quit when closing the main window. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Model/ScanModel.swift`.
@@ -2117,52 +1739,22 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    ///
-    /// Rows ticked here are ticked to be shrunk, so the selection starts
-    /// empty on the way in and on the way out: carried out, it would sit
-    /// under a Delete button.
-            selectedIDs = []
-    /// The ticked rows Shrink is offered for: what the Shrink button acts on
-    /// while the list shows only those.
-    var selectedShrinkableItems: [StorageItem] {
-        selectedItems.filter(canShrink)
+
+    // Closing a window must not interrupt a pending authorization or install,
+    // even when that operation started in the other presentation.
+    let updates = UpdateCheck()
+    var isAuthenticating = false
+    var hasPendingWorkOnClose: Bool {
+        isAuthenticating || updates.isInstalling || !pendingItemIDs.isEmpty
     }
 
-        errorMessage = nil
-        notice = nil
-        let (before, saved, refusal) = await compress(item)
-        if saved > 0, let before {
-            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
-                       item.name, max(before - saved, 0).byteString, before.byteString)
-        }
-        if let refusal {
-            errorMessage = refusal.localizedDescription
-        }
-    }
-
-    /// Shrinks the ticked rows one after another, unticking each as it is
-    /// done, and says once what they saved together.
-    func shrinkSelected() async {
-        let chosen = selectedShrinkableItems
-        guard !chosen.isEmpty else { return }
-        errorMessage = nil
-        notice = nil
-        var total: Int64 = 0
-        var shr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        guard !targets.isEmpty, !busyItemIDs.contains(item.id) else { return }
-        errorMessage = nil
-        notice = nil
-            notice = L("%1$@ now takes %2$@ instead of %3$@. Nothing was deleted.",
-                       item.name, after.byteString, before.byteString)
-        }
-        if let refusal {
-            errorMessage = refusal.localizedDescription
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00d82d39` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56bf0a87` are properly handled with clean fallback behavior.

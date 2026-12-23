@@ -21179,3 +21179,6 @@
 | `CYCLE-20261223-OLGY` | `2026-12-23T02:32:04.018Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`65ae38f1...`) |
 | `CYCLE-20261223-OMYF` | `2026-12-23T02:32:05.943Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15545` | Yes (`e639ff01...`) |
 | `CYCLE-20261223-OYU8` | `2026-12-23T02:32:21.344Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15546` | Yes (`9ff64d6c...`) |
+| `CYCLE-20261223-61RX` | `2026-12-23T02:45:38.301Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`00668727...`) |
+| `CYCLE-20261223-641E` | `2026-12-23T02:45:41.234Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15547` | Yes (`285ebddc...`) |
+| `CYCLE-20261223-67UG` | `2026-12-23T02:45:46.168Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15548` | Yes (`b2208312...`) |

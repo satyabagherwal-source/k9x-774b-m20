@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-HD37",
-    "timestamp": "2026-12-20T21:43:09.955Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "a3b904454e83c1aa0b76908d8fbf41acb1682132918a4af7767040e65cdb4462",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-XA22",
-    "timestamp": "2026-12-20T21:55:32.522Z",
-    "repository": "pamburus/hl",
-    "learningId": "learn-github-pamburus-hl",
-    "contentHash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-XDTG",
-    "timestamp": "2026-12-20T21:55:37.396Z",
-    "repository": "kotest/kotest",
-    "learningId": "learn-github-kotest-kotest",
-    "contentHash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-BQV3",
     "timestamp": "2026-12-20T22:06:47.487Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-61RX",
+    "timestamp": "2026-12-23T02:45:38.301Z",
+    "repository": "MiniMaxAI/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+    "contentHash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-641E",
+    "timestamp": "2026-12-23T02:45:41.234Z",
+    "repository": "ducaale/xh",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-67UG",
+    "timestamp": "2026-12-23T02:45:46.168Z",
+    "repository": "Jarvis322/macos-sysdata",
+    "learningId": "learn-github-jarvis322-macos-sysdata",
+    "contentHash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

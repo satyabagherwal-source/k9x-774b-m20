@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T02:32:25.223Z",
-    "lastVerified": "2026-12-23T02:32:25.223Z",
+    "lastChecked": "2026-12-23T02:45:50.392Z",
+    "lastVerified": "2026-12-23T02:45:50.392Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T01:48:04.168Z",
-    "lastVerified": "2026-12-23T01:48:04.168Z",
+    "lastChecked": "2026-12-23T02:45:49.744Z",
+    "lastVerified": "2026-12-23T02:45:49.744Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -908,11 +908,21 @@
     "lastVerified": "2026-12-22T02:40:46.125Z"
   },
   "ducaale-xh": {
-    "name": "xh",
+    "name": "ducaale/xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-21T09:06:33.803Z",
-    "revisionIdentifier": "086015df",
-    "lastVerified": "2026-12-21T09:06:33.803Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T02:45:39.149Z",
+    "lastVerified": "2026-12-23T02:45:39.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-moonshotai-kimi-k3": {
     "name": "moonshotai/Kimi-K3",
@@ -1571,9 +1581,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-22T19:43:15.063Z",
+    "lastChecked": "2026-12-23T02:45:44.832Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-22T19:43:15.063Z"
+    "lastVerified": "2026-12-23T02:45:44.832Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4950,9 +4960,9 @@
   "hashicorp-terraform": {
     "name": "terraform",
     "officialUrl": "https://github.com/hashicorp/terraform",
-    "lastChecked": "2026-12-21T21:50:36.285Z",
+    "lastChecked": "2026-12-23T02:45:42.327Z",
     "revisionIdentifier": "ff79b3b4",
-    "lastVerified": "2026-12-21T21:50:36.285Z"
+    "lastVerified": "2026-12-23T02:45:42.327Z"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -6813,12 +6823,12 @@
     "lastVerified": "2026-12-22T04:48:24.575Z"
   },
   "mariadb-server": {
-    "name": "MariaDB/server",
+    "name": "server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-21T19:15:25.144Z",
-    "lastVerified": "2026-12-21T19:15:25.144Z",
+    "lastChecked": "2026-12-23T02:45:47.325Z",
+    "lastVerified": "2026-12-23T02:45:47.325Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
@@ -6827,7 +6837,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d38f9793"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -12560,12 +12571,12 @@
     "officialUrl": "https://github.com/Jarvis322/macos-sysdata",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-19T14:36:36.549Z",
-    "lastVerified": "2026-12-19T14:36:36.549Z",
+    "lastChecked": "2026-12-23T02:45:44.103Z",
+    "lastVerified": "2026-12-23T02:45:44.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
+    "contentHash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -14568,12 +14579,12 @@
     "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T04:08:25.643Z",
-    "lastVerified": "2026-12-17T04:08:25.643Z",
+    "lastChecked": "2026-12-23T02:45:37.203Z",
+    "lastVerified": "2026-12-23T02:45:37.203Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-    "contentHash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
+    "contentHash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

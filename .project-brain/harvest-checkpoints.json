@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T02:32:21.358Z",
+  "last_updated": "2026-12-23T02:45:46.185Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3711,14 +3711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ducaale-xh",
-      "content_hash": "a7fb8f760bf2e721772a827af5aaa446e8263c17edb8afea7d74cb81f954d135",
-      "verified_at": "2026-12-07T17:18:25.373Z",
+      "content_hash": "285ebddcce1e00c828efe546ad4539c31b25673c1422c9feefecaae8aed5f886",
+      "verified_at": "2026-12-23T02:45:41.251Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:18:25.373Z"
+      "last_updated": "2026-12-23T02:45:41.251Z"
     },
     "NervJS/taro": {
       "repository": "NervJS/taro",
@@ -17961,14 +17961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jarvis322-macos-sysdata",
-      "content_hash": "fc9ddbeeabba1229e03066051ec50c928298c4bacd82136cc45c2b85559aa122",
-      "verified_at": "2026-12-19T14:36:38.502Z",
+      "content_hash": "b2208312f0597b9ea6c2755776426eae677a2936c22d40271108a7c7d34d2966",
+      "verified_at": "2026-12-23T02:45:46.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:36:38.502Z"
+      "last_updated": "2026-12-23T02:45:46.184Z"
     },
     "nvidia/NVIDIA-NemotronLabs-RE-USE": {
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
@@ -18531,14 +18531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image",
-      "content_hash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
-      "verified_at": "2026-12-17T04:08:26.674Z",
+      "content_hash": "0066872742a3d43b0057670f3d89d7cdfea19d0cd1b26f0fa74a80b461888c8e",
+      "verified_at": "2026-12-23T02:45:38.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:08:26.674Z"
+      "last_updated": "2026-12-23T02:45:38.317Z"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "repository": "Marker-Inc-Korea/AutoRAG",
