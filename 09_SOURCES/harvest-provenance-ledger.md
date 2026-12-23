@@ -21187,3 +21187,6 @@ Every entry in this ledger must capture:
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `c95311cb` | Multi-dimensional audit evidence | 2026-12-23T00:13:02.638Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `d3c99502` | Multi-dimensional audit evidence | 2026-12-23T00:13:07.862Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8b7b8fe0` | Multi-dimensional audit evidence | 2026-12-23T00:13:09.245Z |
+| `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-23T00:31:11.161Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `6bc09038` | Multi-dimensional audit evidence | 2026-12-23T00:31:23.760Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `abca41ec` | Multi-dimensional audit evidence | 2026-12-23T00:31:28.188Z |

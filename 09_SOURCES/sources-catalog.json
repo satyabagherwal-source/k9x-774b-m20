@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "b2c84cff",
+    "sourceVersion": "6bc09038",
     "license": "NOASSERTION",
-    "contentHash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
-    "lastHarvestedAt": "2026-12-21T18:15:34.302Z",
+    "contentHash": "4ddf64ba415de96f5062e4312d5f12c78e8b498d82837bd07ed4a65469b6b7a6",
+    "lastHarvestedAt": "2026-12-23T00:31:23.760Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "ced4828a",
+    "sourceVersion": "abca41ec",
     "license": "Apache-2.0",
-    "contentHash": "197b3d38392723e96fb06955ffa53947a3125e8c670d7d759d5bd0f2815cff16",
-    "lastHarvestedAt": "2026-12-21T17:07:01.665Z",
+    "contentHash": "a2a89920370b284a28b20157823be0bfef5f5b4345b136e1b3a49385c6c7e965",
+    "lastHarvestedAt": "2026-12-23T00:31:28.188Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
-    "lastHarvestedAt": "2026-12-17T02:04:46.465Z",
+    "contentHash": "71b680239953ff79627f1b852048d85685d0f1465bea38123163a76fe1083b3c",
+    "lastHarvestedAt": "2026-12-23T00:31:11.161Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {

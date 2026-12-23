@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T00:13:09.264Z",
+  "last_updated": "2026-12-23T00:31:28.200Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
-      "verified_at": "2026-12-21T18:15:34.312Z",
+      "content_hash": "4ddf64ba415de96f5062e4312d5f12c78e8b498d82837bd07ed4a65469b6b7a6",
+      "verified_at": "2026-12-23T00:31:23.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:15:34.312Z"
+      "last_updated": "2026-12-23T00:31:23.771Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "197b3d38392723e96fb06955ffa53947a3125e8c670d7d759d5bd0f2815cff16",
-      "verified_at": "2026-12-21T17:07:01.675Z",
+      "content_hash": "a2a89920370b284a28b20157823be0bfef5f5b4345b136e1b3a49385c6c7e965",
+      "verified_at": "2026-12-23T00:31:28.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:07:01.675Z"
+      "last_updated": "2026-12-23T00:31:28.199Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -18261,14 +18261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nousresearch-arete-27b",
-      "content_hash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
-      "verified_at": "2026-12-17T02:04:46.481Z",
+      "content_hash": "71b680239953ff79627f1b852048d85685d0f1465bea38123163a76fe1083b3c",
+      "verified_at": "2026-12-23T00:31:11.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:04:46.481Z"
+      "last_updated": "2026-12-23T00:31:11.172Z"
     },
     "Viggle/Viggle-Remake": {
       "repository": "Viggle/Viggle-Remake",

@@ -4,22 +4,22 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "ced4828a",
+  "source_version": "abca41ec",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T17:07:02.124Z",
+  "timestamp": "2026-12-23T00:31:28.637Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `ced4828a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T17:07:02.124Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `abca41ec`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T00:31:28.637Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `ced4828a`)
+- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `abca41ec`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:06:59.683Z  
+> **Harvest Timestamp**: 2026-12-23T00:31:26.069Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6908 stars
+- **Stars / Engagement**: 6911 stars
 
 ---
 
@@ -1798,11 +1798,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11503** (2026-12-21): **perf(mito2): cut allocation and label work in series index merges**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  Reading a series-index column chunk decoded each dictionary entry into its own heap `String`, then verified the stored `null_count` and `bounds` by scanning the row codes three more times. Merging also computed the sparse key size of every input row it compared, although only the row that is written needs its label sizes.  ### Change  - `codec::Dictionary` keeps its entries in one packed, UTF-8 validated arena addressed by `Range<u32>` spans instead of `Vec<Option<String>>`. Decoding a chunk now grows one string buffer rather than allocating per entry, and `retained_bytes()` reports the arena instead of summing per-entry capacities. - `decode_column_bytes` verifies a dictionary in one pass over the codes: it counts the null slot, marks the entries a row references, and compares `bounds` against the referenced entries only. Unreferenced entries are skipped instead of compared per row. - `MergeCursor` keeps only the ordering key in `Head`. `sparse_key_size` moves to the write site, so the inputs that only contribute counts and time bounds no longer walk their labels.  No format, manifest, or public API change: the encoded layout of a dictionary chunk is unchanged.  Review focus:  - `Dictionary::value` (`codec.rs`): spans are cut from the arena it validates, so `
+- **Issue #11544** (2026-12-22): **perf(promql): locate a single instant candidate by binary search**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  `select_instants` advances a cursor through earlier timestamps even when only one evaluation point can select a sample.  ### Change  For a single candidate point with positive lookback and dense fields, use `partition_point` on the ordered timestamps to locate the last sample at or before the offset-adjusted point. Check the exclusive lower bound and staleness at that row.  ### Constraints  Zero lookback retains all non-stale exact matches, including duplicates. Chunked fields and multiple candidate points keep the existing loop. This does not change storage reads or reduce the number of samples sent by a region.  ### Verification  - `rustfmt --check` and `git diff --check` passed. - Added tests for duplicate timestamps, offset, lookback boundaries, stale floats and histograms, and candidate sample inspection on a 5,000-row axis. The dense case asserts exactly one candidate read. - `mbx nextest run -p promql --retries 0` on 11b800016ac: 1,414 passed, 1 skipped. - A separate local comparison against the previous cursor implementation returned identical indices and timestamps in all 27 cases. - End-to-end latency and workspace lint checks are not verified.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I ha
+  **Post-Mortem & Fix Analysis**:
+  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **44** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 9463: fix\(flow\)\: clean up cross\-mode replacements without checker deadlocks](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9463) - [PR 9496: test\: query option regressions separate from capability](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9496) - [PR 10325: fix\(mito2\)\: keep old SSTs prunable when the partition column is missing](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10325) - [PR 10327: ci\: require the DataFusion pin to live on a merged fork branch](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10327) - [PR 10334: fix\(json\)\: encode JSON text into jsonb at the write boundary](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10334) - [PR 10533: feat\(query\)\: add table\
 
-- **Issue #11501** (2026-12-21): **perf(mito2): decode Narthex tag dictionaries without per-value allocations**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  Narthex series-index tag columns are per-block dictionaries. Decoding one allocated a `String` per dictionary value, checked uniqueness with a SipHash `std::collections::HashSet`, and validated the column bounds by walking every row's code with two string comparisons. High-cardinality tags (instance, pod, container) have about one distinct value per row, so this cost lands on every row of every tag. Index merges and series discovery both decode through this path.  ### Change  - `columnar::codec::Dictionary` stores the values in one `String` with `u32` end offsets and exposes `value`, `value_len`, `label` and `values`. Uniqueness is checked with `hashbrown::HashSet`. - `decode_column_bytes` counts nulls and marks referenced codes in one pass over the codes, then compares the column bounds with the min/max of the distinct referenced values. - The merge sizes sparse keys from label lengths (`MergeBlock::label_lens`) without reading label bytes. `mito_codec::row_converter::sparse::sparse_key_size` now takes label lengths instead of `&str` labels. The merge in `series_index` is its only caller. - Adds `benchmark_tag_dictionary_decode`, an `#[ignore]` benchmark of merge and tag reads over four overlapping inputs.  The on-disk format and the set of rejected inputs are
+- **Issue #11543** (2026-12-22): **perf(promql): skip native scans for impossible missing-label matchers**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  A missing label has the value `""` in PromQL. A selector such as `metric{missing=~".+"}` can still scan the table even though no series can match.  ### Change  For a named selector, the native planner checks the resolved scan schema and the matcher's empty-string semantics. It uses a typed empty input for the selector when a shared matcher rules out the table or every alternative is impossible. The empty input keeps the resolved table’s field layout. The first known layout still names the output time column. Each scan filters on its own time index.  ### Constraints  A nullable column is not a missing column. A matcher that accepts the empty string cannot rule out the scan by itself.  ### Verification  - Formatting and `git diff --check` passed. - `mbx nextest run -p query --retries 0` on 4e85a253027: all 1,462 tests passed. The set-operation test checks that only `other_metric` on the right is scanned. Other cases cover nullable labels, alternatives, shared physical tables, field layouts, `absent()` and `count()`. - The planner regression for `lhs{missing!=""} or rhs` failed before the time column fix (`event_ts` instead of `ts`) and passed afterward. Only the right table is scanned, using `event_ts`. - A local Narthex standalone run passed all 35 checks, inclu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1819,1547 +1821,1066 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79ac65ec` (2026-12-21)
-**Commit Message**: fix(servers): fix ingestion protocol and table batcher bugs (#11425)
+### Incident Patch 1: `aebc328f` (2026-12-22)
+**Commit Message**: fix(common-meta): drop a logical table's region on the current leader (#11410)
 
-* fix(servers): drain queued table batcher submissions on shutdown
+* fix(common-meta): drop a logical table's region on the current leader
 
-On shutdown the table batch worker flushed its pending batch and exited,
-dropping submissions still queued in its channel. Those writes were
-already admitted, and with PENDING_ROWS_BATCH_SYNC=false already
-acknowledged to the client.
+A drop of a metric engine logical table sent its Drop to the datanode that
+led the physical region when the procedure started, also on every retry.
+After a region migration or failover that datanode answers success without
+having the region, so DROP TABLE succeeded while the new leader kept it, and
+the physical table could not be dropped any more.
 
-Close the channel on shutdown and keep receiving until it is empty, as
-the logical-table worker does, flushing inline so shutdown still does not
-wait on in-flight flushes for a permit.
+Every attempt now loads the route of the physical table and holds its table
+lock until the datanodes answer, so the leader can't change in between. It
+is retried while a region has no leader or its leader is downgrading.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+The physical regions outlive the logical table, so its drop neither
+registers dropping guards for them nor deregisters their failure detectors.
 
-* fix(servers): observe shutdown while the table batcher waits for a flush permit
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-The table worker subscribed to shutdown inside the spawned task, so a
-shutdown sent before its first poll was missed. Subscribe before spawning,
-as the logical-table worker does.
+* fix(common-meta): keep the reloaded routes of a logical drop local
 
-While waiting for a flush-limiter permit, the worker did not see shutdown
-and stayed parked behind in-flight flushes. Select on shutdown during the
-wait and switch to inline flushes, matching the logical-table worker.
+An attempt to drop a logical table's region passes the current routes of the
+physical table to the datanode requests and leaves the stored routes as they
+are. If the physical route is gone at a later attempt, that a
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): return InvalidArgument for rejected OTLP/HTTP
-
-**File**: `src/frontend/src/instance/otlp/trace_ingest.rs` (modified, +38/-3)
+**File**: `src/common/meta/src/ddl/drop_table.rs` (modified, +81/-9)
 ```diff
-@@ -1033,10 +1033,12 @@ impl Instance {
-         &self,
-         pipeline: &PipelineWay,
-         table_name: String,
--        groups: Vec<TraceSpanGroup>,
-+        mut groups: Vec<TraceSpanGroup>,
-         conventions: &str,
-         ctx: QueryContextRef,
-     ) -> ServerResult<TraceIngestOutcome> {
-+        let mut failure_messages = TraceFailureMessages::default();
-+        let rejected_spans = Self::reject_unrepresentable_spans(&mut groups, &mut failure_messages);
-         let aux_limiter = self
-             .trace_aux_limiter
-             .as_ref()
-@@ -1110,8 +1112,11 @@ impl Instance {
-             needs_aux_write: aux_limiter.is_none() || aux_permit.is_some(),
-             aux_data: TraceAuxData::default(),
-             pending_aux_data: Vec::new(),
--            outcome: TraceIngestOutcome::default(),
--            failure_messages: TraceFailureMessages::default(),
-+            outcome: TraceIngestOutcome {
-+                rejected_spans,
-+                ..Default::default()
-+            },
-+            failure_messages,
-         };
- 
-         let main_result: ServerResult<()> = async {
-@@ -1314,6 +1319,36 @@ impl Instance {
-         Ok(ingest_state.outcome)
+@@ -157,7 +157,13 @@ impl DropTableProcedure {
      }
  
-+    /// Drops spans whose timestamps do not fit the signed nanoseconds stored in
-+    /// trace tables, recording each as rejected, so every data model reports
-+    /// them per span instead of failing a chunk after earlier chunks committed.
-+    fn reject_unrepresentable_spans(
-+        groups: &mut [TraceSpanGroup],
-+        failure_messages: &mut TraceFailureMessages,
-+    ) -> usize {
-+        let mut rejected = 0;
-+        for group in groups {
-+            group.spans.retain(|span| match span.timestamps_nano() {
-+                Ok(_) => true,
-+                Err(err) => {
-+                    rejected += 1;
-+                    let (cause, shown_cause) = Self::trace_failure_cause(&err);
-+                    Self::push_trace_failure_message(
-+                        failure_messages,
-+                        "span_rejected",
-+                        &cause,
-+                        format!(
-+                            "Rejected span {}:{}: {}",
-+                            span.trace_id, span.span_id, shown_cause
-+                        ),
-+                    );
-+                    false
-+                }
-+            });
+     /// Register dropping regions if doesn't exist.
++    ///
++    /// Dropping a logical table keeps the physical regions and their route, so it registers none.
+     fn register_dropping_regions(&mut self) -> Result<()> {
++        if self.data.parent_physical_table_id().is_some() {
++            return Ok(());
 +        }
-+        rejected
-+    }
 +
-     fn prepare_trace_aux_write(
-         &self,
-         mut aux_data: TraceAuxData,
-```
-
-**File**: `src/pipeline/src/etl/ctx_req.rs` (modified, +4/-0)
-```diff
-@@ -223,6 +223,10 @@ impl ContextReq {
-         self.req.values().flatten()
+         let dropping_regions = operating_leader_region_roles(&self.data.physical_region_routes);
+ 
+         if !self.dropping_regions.is_empty() {
+@@ -284,8 +290,63 @@ impl DropTableProcedure {
+         Ok(Status::executing(true))
      }
  
-+    pub fn all_req_mut(&mut self) -> impl Iterator<Item = &mut RowInsertRequest> {
-+        self.req.values_mut().flatten()
-+    }
-+
-     pub fn map_len(&self) -> usize {
-         self.req.len()
-     }
-```
-
-**File**: `src/servers-api/src/batcher/table.rs` (modified, +88/-8)
-```diff
-@@ -902,6 +902,10 @@ mod tests {
- 
-     impl WorkerTest {
-         async fn new(max_rows: usize, max_flushes: usize) -> Self {
-+            Self::with_capacity(max_rows, max_flushes, 1).await
-+        }
-+
-+        async fn with_capacity(max_rows: usize, max_flushes: usize, capacity: usize) -> Self {
-             let backend = prepare_mocked_backend().await;
-             let partitions = create_partition_rule_manager(backend.clone()).await;
-             let (entered_tx, entered) = mpsc::unbounded_channel();
-@@ -928,7 +932,7 @@ mod tests {
-             let table = Arc::new(new_test_table_info(1, "table_1", [1, 2, 3].into_iter()));
-             let key = batch_key_from_ctx(&table.name, &QueryContext::arc());
-             let workers = Arc::new(WorkerRegistry::new());
--            let (tx, rx) = mpsc::channel(1);
-+            let (tx, rx) = mpsc::channel(capacity);
-             workers.get_or_insert_with(key.clone(), || tx.clone()).await;
-             let (shutdown, _) = broadcast::channel(1);
-             start_worker(
-@@ -966,6 +970,23 @@ mod tests {
-             count: usize,
-             changed_schema: bool,
-             table_info: TableInfoRef,
-+        ) -> oneshot::Receiver<common_query::WriteProgress> {
-+            let response_rx = self.enqueue(count, changed_schema, table_info).await;
-+            // With capacity one, this proves the submitted command was dequeued.
-+            drop(
-+                timeout(WORKER_TIMEOUT, self.tx.reserve())
-+                    .await
-+                    .unwrap()
-+                    .unwrap(),
-+            );
-+            response_rx
-+        }
-+
-+        async fn enqueue(
-+            &self,
-+            count: usize,
-+            changed_schema: bool,
-+            table_info: TableInfoRef,
-         ) -> oneshot::Receiver<common_query::WriteProgress> {
-             let mut input = rows(1);
-             input.rows = vec![input.rows[0].clone(); count];
-@@ -992,13 +1013,6 @@ mod tests {
-                 }))
-                 .await
-                 .unwrap();
--            // With capacity one, this proves the submitted command was dequeued.
--            drop(
--                timeout(WORKER_TIMEOUT, self.tx.reserve())
--                    .await
--                    .unwrap()
--                    .unwrap(),
--            );
-             response_rx
-         }
- 
-@@ -1162,4 +1176,70 @@ mod tests {
-             .into_result()
-             .unwrap();
-     }
-+
-+    #[tokio::test]
-+    async fn test_shutdown_drains_queued_submissions() {
-+        const QUEUED: usize = 16;
-+        const MAX_ROWS: usize = QUEUED + 2;
-+        let mut worker = WorkerTest::with_capacity(MAX_ROWS, 2, QUEUED + 1).await;
-+        let first = worker.enqueue(MAX_ROWS, false, worker.table.clone()).await;
-+        let first_release = worker.entered().await;
-+        // The schema change parks the worker on the in-flight flush, so later
-+        // submissions stay queued until shutdown is already pending.
-+        let mut receivers = vec![worker.enqueue(1, true, worker.table.clone()).await];
-+        timeout(WORKER_TIMEOUT, async {
-+            while worker.tx.capacity() != worker.tx.max_capacity() {
-+                tokio::task::yield_now().await;
-+            }
-+        })
-+        .await
-+        .unwrap();
-+        for _ in 0..QUEUED {
-+            receivers.push(worker.enqueue(1, true, worker.table.clone()).await);
-+        }
-+        worker.shutdown.send(()).unwrap();
-+        first_release.send(()).unwrap();
-+        worker.entered().await.send(()).unwrap();
-+        timeout(WORKER_TIMEOUT, first)
-+            .await
-+            .unwrap()
-+            .unwrap()
-+            .into_result()
-+            .unwrap();
-+        for receiver in receivers {
-+            let progress = timeout(WORKER_TIMEOUT, receiver)
-+                .await
-+                .unwrap()
-+                .expect("queued submission was dropped on shutdown");
-+            assert_eq!(1, progress.into_result().unwrap());
-+        }
-+        worker.stopped().await;
-+    }
-+
-+    #[tokio::test]
-+    async fn test_shutdown_stops_waiting_for_a_flush_permit() {
-+        let mut worker = WorkerTest::new(1, 1).await;
-+        let first = worker.submit(1, false).await;
-+        let first_release = worker.entered().await;
-+        // The only permit is held by the first flush, so the worker waits for it here.
-+        let second = worker.submit(1, false).await;
-+        worker.shutdown.send(()).unwrap();
-+        // Shutdown flushes inline instead of waiting behind the held permit.
-+        let second_release = worker.entered().await;
-+        second_release.send(()).unwrap();
-+        timeout(WORKER_TIMEOUT, second)
-+            .await
-+            .unwrap()
-+            .unwrap()
-+            .into_result()
-+            .unwrap();
-+        first_release.send(()).unwrap();
-+        timeout(WORKER_TIMEOUT, first)
-+            .await
-+            .unwrap()
-+            .unwrap()
-+            .into_result()
-+            .unwrap();
-```
-
-**File**: `src/servers-api/src/batcher/table/pending_worker.rs` (modified, +42/-11)
-```diff
-@@ -73,14 +73,16 @@ pub(in crate::batcher::table) fn start_worker(
-     notifier: FlowNotifier,
-     idle_timeout: Duration,
- ) {
-+    // Subscribe before spawning so a shutdown sent before the worker's first poll is not missed.
-+    let mut shutdown_rx = shutdown.subscribe();
-     spawn_global(async move {
-         let mut pending = PendingCore::new(flush_policy);
-         let mut identity: Option<BatchIdentity> = None;
-         // Handles are retained only for the table identity and schema transition barrier. Dropping
-         // them on shutdown detaches writes, matching the Prom worker contract.
-         let mut flushes: Vec<JoinHandle<()>> = Vec::new();
--        let mut shutdown_rx = shutdown.subscribe();
-         let mut closing = false;
-+        let mut shutting_down = false;
-         let idle_timer = sleep_until(Instant::now() + idle_timeout);
-         tokio::pin!(idle_timer);
-         loop {
-@@ -92,7 +94,7 @@ pub(in crate::batcher::table) fn start_worker(
-                             let next_identity = BatchIdentity::new(&batch);
-                             if identity.as_ref().is_some_and(|identity| *identity != next_identity) {
-                                 if let Some(old) = drain_batch(&mut pending, None)
--                                    && let Some(task) = spawn_flush(old, &flush_limiter, inserter.clone(), notifier.clone()).await {
-+                                    && let Some(task) = dispatch_flush(old, &mut shutting_down, &mut shutdown_rx, &mut rx, &flush_limiter, inserter.clone(), notifier.clone()).await {
-                                     flushes.push(task);
-                                 }
-                                 // Finish writes from the previous table definition before switching.
-@@ -126,17 +128,27 @@ pub(in crate::batcher::table) fn start_worker(
-                     idle_timer.as_mut().reset(Instant::now() + idle_timeout);
-                     None
-                 }
--                _ = shutdown_rx.recv() => {
--                    if let Some(batch) = drain_batch(&mut pending, None) {
--                        flush_batch(batch, inserter.clone(), notifier.clone()).await;
--                    }
--                    break;
-+                _ = shutdown_rx.recv(), if !shutting_down => {
-+                    // Queued submissions were already admitted, and some may be
-+                    // acknowledged. Drain them; `None` flushes the remainder.
-+                    rx.close();
-+                    closing = true;
-+                    shutting_down = true;
-+                    None
-                 }
-             };
-             if let Some(batch) = batch {
-                 flushes.retain(|task| !task.is_finished());
--                if let Some(task) =
--                    spawn_flush(batch, &flush_limiter, inserter.clone(), notifier.clone()).await
-+                if let Some(task) = dispatch_flush(
-+                    batch,
-+                    &mut shutting_down,
-+                    &mut shutdown_rx,
-+                    &mut rx,
-+                    &flush_limiter,
-+                    inserter.clone(),
-+                    notifier.clone(),
-+                )
-+                .await
-                 {
-                     flushes.push(task);
-                 }
-@@ -165,13 +177,32 @@ fn drain_batch(
-     })
- }
- 
--async fn spawn_flush(
-+/// Flushes inline during shutdown instead of waiting behind in-flight flushes for a permit,
-+/// including when shutdown arrives while waiting.
-+async fn dispatch_flush(
-     batch: Batch,
-+    shutting_down: &mut bool,
-+    shutdown_rx: &mut broadcast::Receiver<()>,
-+    rx: &mut mpsc::Receiver<WorkerCommand>,
-     limiter: &FlushLimiter,
-     inserter: Arc<Inserter>,
-     notifier: FlowNotifier,
- ) -> Option<JoinHandle<()>> {
--    match limiter.acquire().await {
-+    if *shutting_down {
-+        flush_batch(batch, inserter, notifier).await;
-+        return None;
-+    }
-+    let permit = tokio::select! {
-+        biased;
-+        _ = shutdown_rx.recv() => {
-+            rx.close();
-+            *shutting_down = true;
-+            flush_batch(batch, inserter, notifier).await;
-+            return None;
-+        }
-+        permit = limiter.acquire() => permit,
-+    };
-+    match permit {
-         Ok(permit) => Some(spawn_global(async move {
-             let _permit = permit;
-             flush_batch(batch, inserter, notifier).await;
-```
-
-**File**: `src/servers-api/src/grpc/context_auth.rs` (modified, +21/-1)
-```diff
-@@ -136,7 +136,7 @@ pub async fn check_auth(
-         &[AUTHORIZATION_HEADER, http::header::AUTHORIZATION.as_str()],
-     )?
-     .map(|x| {
--        if x.len() > 5 && x[0..5].eq_ignore_ascii_case("Basic") {
-+        if x.len() > 5 && x.as_bytes()[..5].eq_ignore_ascii_case(b"Basic") {
-             x.try_into()
-         } else {
-             // compatible with old version
-@@ -429,4 +429,24 @@ mod tests {
-         );
-         assert_eq!(ctx.current_schema(), "analytics");
-     }
-+
-+    #[tokio::test]
-+    async fn test_check_auth_rejects_multibyte_scheme_prefix() {
-+        let provider: UserProviderRef = Arc::new(
-+            auth::static_user_provider_from_option("static_user_provider:cmd:greptime=greptime")
-+                .unwrap(),
-+        );
-+        let mut headers = MetadataMap::new();
-+        // Byte 5 falls inside `é`.
-+        headers.insert(
-+            http::header::AUTHORIZATION.as_str(),
-+            "abcdéZ3JlcHRpbWU6Z3JlcHRpbWU="
-+                .as_bytes()
-+                .try_into()
-+                .unwrap(),
-+        );
-+        let ctx = create_query_context_from_grpc_metadata(&headers, &Default::default()).unwrap();
-+        let err = check_auth(Some(provider), &headers, ctx).await.unwrap_err();
-+        assert_eq!(err.code(), tonic::Code::Unauthenticated);
-+    }
- }
-```
-
-**File**: `src/servers-api/src/opentsdb/codec.rs` (modified, +27/-1)
-```diff
-@@ -55,10 +55,36 @@ impl DataPoint {
-         // 999999999999 (12 digits) is "Sun Sep 09 2001 01:46:39 UTC",
-         // so timestamp digits less than 13 means we got seconds here.
-         // (We are not expecting to store data that is 21 years ago, are we?)
--        if t.abs().to_string().len() < 13 {
-+        if t.unsigned_abs() < 1_000_000_000_000 {
-             t * 1000
-         } else {
-             t
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn test_timestamp_to_millis() {
-+        assert_eq!(
-+            DataPoint::timestamp_to_millis(999_999_999_999),
-+            999_999_999_999_000
-+        );
-+        assert_eq!(
-+            DataPoint::timestamp_to_millis(1_000_000_000_000),
-+            1_000_000_000_000
-+        );
-+        assert_eq!(
-+            DataPoint::timestamp_to_millis(-999_999_999_999),
-+            -999_999_999_999_000
-+        );
-+        assert_eq!(
-+            DataPoint::timestamp_to_millis(-1_000_000_000_000),
-+            -1_000_000_000_000
-+        );
-+        assert_eq!(DataPoint::timestamp_to_millis(i64::MIN), i64::MIN);
-+    }
-+}
-```
-
-**File**: `src/servers-api/src/otlp/metrics.rs` (modified, +28/-16)
-```diff
-@@ -969,9 +969,12 @@ fn write_data_point_value(
-     table: &mut TableData,
-     row: &mut Vec<Value>,
-     field: &str,
--    value: &Option<number_data_point::Value>,
-+    data_point: &NumberDataPoint,
- ) -> Result<()> {
--    match value {
-+    if has_no_recorded_value(data_point.flags) {
-+        return row_writer::write_f64(table, field, f64::from_bits(PROMETHEUS_STALE_NAN_BITS), row);
-+    }
-+    match &data_point.value {
-         Some(number_data_point::Value::AsInt(val)) => {
-             // we coerce all values to f64
-             row_writer::write_f64(table, field, *val as f64, row)?;
-@@ -1066,7 +1069,7 @@ fn encode_gauge(
-             metric_ctx,
-         )?;
- 
--        write_data_point_value(table, &mut row, greptime_value(), &data_point.value)?;
-+        write_data_point_value(table, &mut row, greptime_value(), data_point)?;
-         exemplars::append(
-             exemplars,
-             &data_point.exemplars,
-@@ -1113,16 +1116,7 @@ fn encode_sum(
-             metric_ctx,
-         )?;
-         write_temporality_tag(table, &mut row, is_delta)?;
--        if has_no_recorded_value(data_point.flags) {
--            row_writer::write_f64(
--                table,
--                greptime_value(),
--                f64::from_bits(PROMETHEUS_STALE_NAN_BITS),
--                &mut row,
--            )?;
--        } else {
--            write_data_point_value(table, &mut row, greptime_value(), &data_point.value)?;
--        }
-+        write_data_point_value(table, &mut row, greptime_value(), data_point)?;
-         exemplars::append(
-             exemplars,
-             &data_point.exemplars,
-@@ -1400,6 +1394,14 @@ fn encode_summary(
-     let sum_name = format!("{}{}", metric_name, SUM_TABLE_SUFFIX);
- 
-     for data_point in &summary.data_points {
-+        let stale = has_no_recorded_value(data_point.flags);
-+        let value_or_stale = |value: f64| {
-+            if stale {
-+                f64::from_bits(PROMETHEUS_STALE_NAN_BITS)
-+            } else {
-+                value
-+            }
+-    pub async fn on_datanode_drop_regions(&mut self, retrying: bool) -> Result<Status> {
+-        if retrying {
++    /// Returns the current region routes of the physical table of a logical table, or the stored
++    /// ones with current addresses if the physical table has no route.
++    ///
++    /// Returns a retryable error if the physical table has a route in which a region has no leader
++    /// or its leader is downgrading.
++    async fn current_region_routes(&self, physical_table_id: TableId) -> Result<Vec<RegionRoute>> {
++        let storage = self
++            .context
++            .table_metadata_manager
++            .table_route_manager()
++            .table_route_storage();
++        let Some(table_route) = storage.get(physical_table_id).await? else {
++            // The physical table is being dropped too.
++            let mut region_routes = self.data.physical_region_routes.clone();
++            storage.remap_region_routes(&mut region_routes).await?;
++            return Ok(region_routes);
 +        };
-         {
-             let quantile_table = table_writer.get_or_default_table_data(
-                 metric_name,
-@@ -1419,7 +1421,12 @@ fn encode_summary(
-                     metric_ctx,
-                 )?;
-                 row_writer::write_tag(quantile_table, "quantile", quantile.quantile, &mut row)?;
--                row_writer::write_f64(quantile_table, greptime_value(), quantile.value, &mut row)?;
-+                row_writer::write_f64(
-+                    quantile_table,
-+                    greptime_value(),
-+                    value_or_stale(quantile.value),
-+                    &mut row,
-+                )?;
-                 quantile_table.add_row(row);
-             }
-         }
-@@ -1443,7 +1450,7 @@ fn encode_summary(
-             row_writer::write_f64(
-                 count_table,
-                 greptime_value(),
--                data_point.count as f64,
-+                value_or_stale(data_point.count as f64),
-                 &mut row,
-             )?;
- 
-@@ -1467,7 +1474,12 @@ fn encode_summary(
-                 metric_ctx,
-             )?;
- 
--            row_writer::write_f64(sum_table, greptime_value(), data_point.sum, &mut row)?;
-+            row_writer::write_f64(
-+                sum_table,
-+                greptime_value(),
-+                value_or_stale(data_point.sum),
-+                &mut row,
-+            )?;
- 
-             sum_table.add_row(row);
-         }
-```
-
-**File**: `src/servers-api/src/otlp/metrics/prepare.rs` (modified, +8/-5)
-```diff
-@@ -159,13 +159,10 @@ pub fn prepare_metrics(
-                 };
-                 match data {
-                     metric::Data::Gauge(mut data) => {
--                        prepare_points!(data, Gauge, |point: &NumberDataPoint| point
--                            .value
--                            .is_none())
-+                        prepare_points!(data, Gauge, number_point_omits_value)
-                     }
-                     metric::Data::Sum(mut data) => {
--                        prepare_points!(data, Sum, |point: &NumberDataPoint| point.value.is_none()
--                            && !has_no_recorded_value(point.flags))
-+                        prepare_points!(data, Sum, number_point_omits_value)
-                     }
-                     metric::Data::Histogram(mut data) => {
-                         prepare_points!(data, Histogram, |_| false)
-@@ -181,6 +178,12 @@ pub fn prepare_metrics(
-     Ok(prepared)
- }
- 
-+/// A stale point has no value but still writes StaleNaN, so it keeps the
-+/// value-carrying layout.
-+fn number_point_omits_value(point: &NumberDataPoint) -> bool {
-+    point.value.is_none() && !has_no_recorded_value(point.flags)
-+}
-+
- fn scalar_attribute_names(attrs: &[KeyValue]) -> impl Iterator<Item = &str> {
-     attrs.iter().filter_map(|attr| {
-         matches!(
-```
-
----
-
-### Incident Patch 2: `0d3228e8` (2026-12-21)
-**Commit Message**: fix(servers): stop dropping Flight DoPut responses when the channel is full (#11428)
-
-* fix(servers): stop dropping Flight DoPut responses when the channel is full
-
-DoPut pushed each per-request response with try_send on a 32-slot
-channel and ignored TrySendError::Full. Hyper only polls the response
-body while the client's HTTP/2 window has room, so a client that reads
-responses late fills the channel and later responses are dropped. When
-the dropped one is the error, the producer stops, the channel closes,
-and the call ends with OK: the client sees success for a stream whose
-remaining batches were never written.
-
-Await send instead. A full channel now pauses request reading, so HTTP/2
-flow control pushes back on the client. A disconnected client still
-closes the receiver and ends the task.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(frontend): release the bulk insert memory guard before yielding the response
-
-The DoPut stream kept each request's MemoryGuard alive across the yield of
-its response, so a client that reads responses late held one batch of the
-shared request memory quota while the handler waited to send. Other
-requests could then fail with MemoryLimitExceed
-
-**File**: `src/frontend/src/instance.rs` (modified, +51/-0)
-```diff
-@@ -3533,6 +3533,57 @@ mod tests {
-         Ok(EmptyTable::from_table_info(&table_info))
-     }
- 
-+    #[tokio::test]
-+    async fn test_bulk_insert_releases_memory_quota_before_response_is_consumed() {
-+        use common_grpc::flight::{FlightEncoder, FlightMessage};
-+        use servers::query_handler::grpc::GrpcQueryHandler;
-+        use servers_api::grpc::flight::PutRecordBatchRequestStream;
-+        use servers_api::request_memory_limiter::ServerMemoryLimiter;
-+
-+        let table_info = test_table_info(1024, "bulk").unwrap();
-+        let catalog = catalog::memory::MemoryCatalogManager::new_with_table(
-+            test_table(1024, "bulk").unwrap(),
-+        );
-+        let kv = Arc::new(MemoryKvBackend::new());
-+        let instance = FrontendBuilder::new(
-+            FrontendOptions::default(),
-+            kv.clone(),
-+            test_cache_registry(kv).unwrap(),
-+            catalog,
-+            Arc::new(client::client_manager::NodeClients::default()),
-+            Arc::new(NoopProcedureExecutor),
-+            Arc::new(ProcessManager::new("bulk-memory".into(), None)),
-+        )
-+        .try_build()
-+        .await
-+        .unwrap();
-+
-+        let schema = table_info.meta.schema.arrow_schema().clone();
-+        let mut schema_data = FlightEncoder::default().encode_schema(&schema);
-+        schema_data.flight_descriptor = Some(arrow_flight::FlightDescriptor::new_path(vec![
-+            "bulk".to_string(),
-+        ]));
-+        // An empty batch completes without a datanode, but its flight data still takes quota.
-+        let batch = datafusion::arrow::record_batch::RecordBatch::new_empty(schema);
-+        let mut flight_data = vec![schema_data];
-+        flight_data.extend(FlightEncoder::default().encode(FlightMessage::RecordBatch(batch)));
-+
-+        let limiter = ServerMemoryLimiter::new(1 << 20, Default::default());
-+        let requests = PutRecordBatchRequestStream::new(
-+            futures::stream::iter(flight_data.into_iter().map(Ok)),
-+            "greptime".to_string(),
-+            "public".to_string(),
-+            Some(limiter.clone()),
-+        )
-+        .await
-+        .unwrap();
-+        let mut responses = instance.handle_put_record_batch_stream(requests, QueryContext::arc());
-+        responses.next().await.unwrap().unwrap();
-+
-+        // The stream is not polled again until the client reads this response.
-+        assert_eq!(limiter.used_bytes(), 0);
++        if let Some(route) = table_route
++            .region_routes()?
++            .iter()
++            .find(|route| route.leader_peer.is_none() || route.is_leader_downgrading())
++        {
++            let err_msg = format!("Region {} has no active leader", route.region.id);
++            return Err(error::Error::retry_later(
++                error::UnexpectedSnafu { err_msg }.build(),
++            ));
++        }
++        Ok(table_route.into_physical_table_route().region_routes)
 +    }
 +
-     fn test_physical_table(table_id: u32, table_name: &str) -> TestResult<table::TableRef> {
-         let mut table_info = test_table_info(table_id, table_name)?;
-         table_info
++    /// Drops the leader regions on datanodes, then closes the follower regions on a best-effort
++    /// basis. A soft drop closed its regions in an earlier step and sends nothing here.
++    ///
++    /// For a logical table, the leaders come from the current route of its physical table, or from
++    /// the stored one if the physical table has no route. [`TableLock::Read`] of the physical
++    /// table, acquired through `ctx`, is held until the datanodes answer, so its leaders don't
++    /// change in the meantime. For any other table, the leaders come from the stored route, whose
++    /// peer addresses are refreshed if `retrying`.
++    ///
++    /// Retry:
++    /// - If a region of the physical table has no leader or its leader is downgrading (for logical
++    ///   table).
++    /// - If dropping a leader region returns a retryable error.
++    pub async fn on_datanode_drop_regions(
++        &mut self,
++        ctx: &ProcedureContext,
++        retrying: bool,
++    ) -> Result<Status> {
++        let mut _route_guard = None;
++        let mut current_region_routes = None;
++        if let Some(physical_table_id) = self.data.parent_physical_table_id() {
++            // Changing the leader of a region takes the write lock, so the leaders stay the same
++            // until the datanodes answer.
++            let table_lock = TableLock::Read(physical_table_id).into();
++            _route_guard = Some(ctx.provider.acquire_lock(&table_lock).await);
++            current_region_routes = Some(self.current_region_routes(physical_table_id).await?);
++        } else if retrying {
+             info!(
+                 "Remapping region routes addresses for retrying drop regions for table_id: {}",
+                 self.data.table_id()
+@@ -317,17 +378,22 @@ impl DropTableProcedure {
+             .on_drop_regions(
+                 &self.context.node_manager,
+                 &self.context.leader_region_registry,
+-                &self.data.physical_region_routes,
++                current_region_routes
++                    .as_ref()
++                    .unwrap_or(&self.data.physical_region_routes),
+                 false,
+                 false,
+                 false,
+             )
+             .await?;
+-        self.context
+-            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
+-                &self.data.physical_region_routes,
+-            ))
+-            .await;
++        // The physical regions of a logical table stay under failure detection.
++        if self.data.parent_physical_table_id().is_none() {
++            self.context
++                .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
++                    &self.data.physical_region_routes,
++                ))
++                .await;
++        }
+ 
+         self.data.state = DropTableState::DeleteTombs
 ```
 
-**File**: `src/frontend/src/instance/grpc.rs` (modified, +17/-11)
+**File**: `src/common/meta/src/ddl/drop_table/executor.rs` (modified, +7/-3)
 ```diff
-@@ -548,17 +548,23 @@ impl Instance {
+@@ -384,9 +384,13 @@ impl DropTableExecutor {
+             error!(err; "Failed to close follower regions on datanodes, table_id: {}", table_id);
+         }
  
-                 let request_id = request.request_id;
-                 let start = Instant::now();
--                let rows = inserter
--                    .handle_bulk_insert(
--                        table_ref.clone().unwrap(),
--                        request.flight_data,
--                        request.record_batch,
--                        request.schema_bytes,
--                        ctx.skip_wal(),
--                        ctx.channel(),
--                    )
--                    .await
--                    .context(TableOperationSnafu)?;
-+                let rows = {
-+                    // Owning the request in this block releases its memory guard once the
-+                    // insert finishes. Otherwise the guard lives across the `yield` until the
-+                    // consumer polls again, which a client that reads responses late delays.
-+                    let request = request;
-+                    inserter
-+                        .handle_bulk_insert(
-+                            table_ref.clone().unwrap(),
-+                            request.flight_data,
-+                            request.record_batch,
-+                            request.schema_bytes,
-+                            ctx.skip_wal(),
-+                            ctx.channel(),
-+                        )
-+                        .await
-+                        .context(TableOperationSnafu)?
-+                };
-                 let elapsed_secs = start.elapsed().as_secs_f64();
-                 yield DoPutResponse::new(request_id, rows, elapsed_secs);
-             }
+-        // Deletes the leader region from registry.
+-        let region_ids = operating_leader_regions(region_routes);
+-        leader_region_registry.batch_delete(region_ids.into_iter().map(|(region_id, _)| region_id));
++        // Deletes the dropped leader regions from registry. The routes of a logical table name the
++        // regions of its physical table, which are not dropped.
++        let region_ids = operating_leader_regions(region_routes)
++            .into_iter()
++            .map(|(region_id, _)| region_id)
++            .filter(|region_id| region_id.table_id() == table_id);
++        leader_region_registry.batch_delete(region_ids);
+ 
+         Ok(())
+     }
 ```
 
-**File**: `src/servers-api/src/error.rs` (modified, +10/-1)
+**File**: `src/common/meta/src/ddl/tests/drop_table.rs` (modified, +234/-49)
 ```diff
-@@ -650,6 +650,13 @@ pub enum Error {
-         location: Location,
-     },
+@@ -19,7 +19,6 @@ use std::sync::Arc;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::time::Duration;
  
-+    #[snafu(display("DoPut client has {pending} unread responses"))]
-+    UnreadPutResponses {
-+        pending: usize,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
-+
-     #[snafu(transparent)]
-     Operator {
-         source: operator::error::Error,
-@@ -810,7 +817,9 @@ impl ErrorExt for Error {
- 
-             Suspended { .. } => StatusCode::Suspended,
- 
--            MemoryLimitExceeded { .. } | WriteRejected { .. } => StatusCode::RateLimited,
-+            MemoryLimitExceeded { .. } | WriteRejected { .. } | UnreadPutResponses { .. } => {
-+                StatusCode::RateLimited
-+            }
- 
-             GreptimeProto { source, .. } => source.status_code(),
-             Partition { source, .. } => source.status_code(),
-```
-
-**File**: `src/servers-api/src/grpc/flight.rs` (modified, +3/-11)
-```diff
-@@ -28,7 +28,7 @@ use arrow_flight::{
+-#[cfg(feature = "enterprise")]
+ use api::region::RegionResponse;
+ use api::v1::region::{RegionRequest, region_request};
  use async_trait::async_trait;
- use bytes::{self, Bytes};
- use common_error::ext::ErrorExt;
--use common_grpc::flight::do_put::{DoPutMetadata, DoPutResponse};
-+use common_grpc::flight::do_put::DoPutMetadata;
- use common_grpc::flight::{
-     FLOW_EXTENSIONS_METADATA_KEY, FlightDecoder, FlightMessage, SNAPSHOT_SEQS_METADATA_KEY,
- };
-@@ -48,8 +48,6 @@ use session::context::{Channel, QueryContextRef};
- use snafu::{IntoError, OptionExt, ResultExt, ensure};
- use table::requests::AUTO_CREATE_TABLE_KEY;
- use table::table_name::TableName;
--use tokio::sync::mpsc;
--use tokio_stream::wrappers::ReceiverStream;
- use tonic::{Request, Response, Status, Streaming};
+@@ -37,7 +36,6 @@ use store_api::storage::RegionId;
+ use table::metadata::TableId;
+ use tokio::sync::{Mutex, mpsc};
  
- use crate::error::{InvalidParameterSnafu, InvalidQuerySnafu, Result, ToJsonSnafu};
-@@ -266,21 +264,15 @@ impl FlightCraft for GreptimeRequestHandler {
-         }
-         context_auth::check_auth(self.user_provider.clone(), &headers, query_ctx.clone()).await?;
+-#[cfg(feature = "enterprise")]
+ use crate::ddl::DdlContext;
+ use crate::ddl::create_logical_tables::CreateLogicalTablesProcedure;
+ #[cfg(feature = "enterprise")]
+@@ -56,25 +54,25 @@ use crate::ddl::test_util::{
+ #[cfg(feature = "enterprise")]
+ use crate::ddl::undrop_table::UndropTableProcedure;
+ use crate::ddl::{DetectingRegion, RegionFailureDetectorController, TableMetadata};
+-#[cfg(feature = "enterprise")]
+ use crate::error::{self, Error};
+ #[cfg(feature = "enterprise")]
+-use crate::key::MetadataKey;
+-#[cfg(feature = "enterprise")]
+ use crate::key::schema_name::SchemaNameKey;
+ #[cfg(feature = "enterprise")]
+ use crate::key::table_name::TableNameKey;
+-use crate::key::table_route::TableRouteValue;
++use crate::key::table_route::{TableRouteKey, TableRouteValue};
++use crate::key::{MetadataKey, MetadataValue};
+ #[cfg(feature = "enterprise")]
+ use crate::kv_backend::KvBackend;
+ use crate::kv_backend::memory::MemoryKvBackend;
+ use crate::peer::Peer;
++use crate::region_registry::{LeaderRegion, LeaderRegionManifestInfo};
+ use crate::rpc::ddl::DropTableTask;
+ #[cfg(feature = "enterprise")]
+ use crate::rpc::ddl::{PurgeDroppedTableTask, UndropTableTask};
+-use crate::rpc::router::{Region, RegionRoute};
++use crate::rpc::router::{LeaderState, Region, RegionRoute};
+ #[cfg(feature = "enterprise")]
+-use crate::rpc::store::{BatchDeleteRequest, PutRequest};
++use crate::rpc::store::BatchDeleteRequest;
++use crate::rpc::store::PutRequest;
+ use crate::test_util::{MockDatanodeManager, new_ddl_context, new_ddl_context_with_kv_backend};
  
--        const MAX_PENDING_RESPONSES: usize = 32;
--        let (tx, rx) = mpsc::channel::<TonicResult<DoPutResponse>>(MAX_PENDING_RESPONSES);
+ #[cfg(feature = "enterprise")]
+@@ -564,9 +562,14 @@ async fn test_on_datanode_drop_regions() {
+ 
+     let task = new_drop_table_task(table_name, table_id, false);
+     // Drop table
+-    let mut procedure = DropTableProcedure::new(task, ddl_context);
++    let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
+     procedure.on_prepare().await.unwrap();
+-    procedure.on_datanode_drop_regions(false).await.unwrap();
++    put_leader_report(&ddl_context, RegionId::new(table_id, 1));
++    procedure
++        .on_datanode_drop_regions(&new_test_procedure_context(), false)
++        .await
++        .unwrap();
++    assert!(!has_leader_report(&ddl_context, RegionId::new(table_id, 1)));
+ 
+     let check = |peer: Peer,
+                  request: RegionRequest,
+@@ -639,7 +642,10 @@ async fn test_on_datanode_drop_regions_remaps_addresses_when_retrying() {
+     put_datanode_address(&ddl_context, 1, "new-leader").await;
+     put_datanode_address(&ddl_context, 5, "new-follower").await;
+ 
+-    procedure.on_datanode_drop_regions(true).await.unwrap();
++    procedure
++        .on_datanode_drop_regions(&new_test_procedure_context(), true)
++        .await
++        .unwrap();
+ 
+     let mut peers = Vec::new();
+     for _ in 0..2 {
+@@ -2803,48 +2809,43 @@ async fn test_memory_region_keeper_guard_dropped_on_procedure_done() {
+     let ddl_context = new_ddl_context_with_kv_backend(node_manager, kv_backend);
+ 
+     let physical_table_id = create_physical_table(&ddl_context, "t").await;
+-    let logical_table_id = create_logical_table(ddl_context.clone(), physical_table_id, "s").await;
+ 
+-    let inner_test = |task: DropTableTask| async {
+-        let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
+-        execute_procedure_until(&mut procedure, |p| {
+-            p.data.state == DropTableState::InvalidateTableCache
+-        })
+-        .await;
 -
-         let stream = PutRecordBatchRequestStream::new(
-             stream,
-             query_ctx.current_catalog().to_string(),
-             query_ctx.current_schema(),
-             limiter,
-         )
-         .await?;
--        // Ack immediately when stream is created successfully (in Init state)
--        let _ = tx.send(Ok(DoPutResponse::new(0, 0, 0.0))).await;
--        self.put_record_batches(stream, tx, query_ctx).await;
--
--        let response = ReceiverStream::new(rx)
-+        let response = self
-+            .put_record_batches(stream, query_ctx)
-             .and_then(|response| {
-                 future::ready({
-                     serde_json::to_vec(&response)
+-        // Ensure that after running to the state `InvalidateTableCache`(just past `DeleteMetadata`),
+-        // the dropping regions should be recorded:
+-        let guards = &procedure.dropping_regions;
+-        assert_eq!(guards.len(), 1);
+-        let (datanode_id, region_id) = (0, RegionId::new(physical_table_id, 0));
+-        assert_eq!(guards[0].info(), (datanode_id, region_id));
+-        assert!(
+-            ddl_context
+-                .memory_region_keeper
+-                .contains(datanode_id, region_id)
+-        );
+-        let operating_regions = ddl_context
+-            .memory_region_keeper
+-            .extract_operating_regions(datanode_id, &HashSet::from([region_id]));
+-        assert_eq!(
+-            operating_regions.get(&region_id).map(|region| region.role),
+-            Some(RegionRole::Leader)
+-        );
++    let task = new_drop_table_task("t", physical_table_id, false);
++    let mut procedure = DropTableProcedure::new(task, ddl_context.clone());
++    execute_procedure_until(&mut procedure, |p| {
++        p.data.state == DropTableState::InvalidateTableCache
++    })
++    .await;
+ 
+-        execute_procedure_until_done(&mut procedure).await;
++
 ```
 
-**File**: `src/servers-api/src/grpc/greptime_handler.rs` (modified, +175/-11)
+**File**: `src/meta-srv/src/procedure/region_migration/update_metadata/downgrade_leader_region.rs` (modified, +60/-0)
 ```diff
-@@ -37,21 +37,29 @@ use common_session::ReadPreference;
- use common_telemetry::tracing_context::{FutureExt, TracingContext};
- use common_telemetry::{debug, error, tracing, warn};
- use common_time::timezone::parse_timezone;
--use futures_util::{FutureExt as _, StreamExt};
-+use futures_util::{FutureExt as _, Stream, StreamExt, future, stream};
- use session::context::{Channel, QueryContextBuilder, QueryContextRef};
- use session::hints::{INSERT_SKIP_WAL_HINT, READ_PREFERENCE_HINT, is_reserved_extension_key};
- use snafu::{OptionExt, ResultExt};
--use tokio::sync::mpsc;
- use tokio::sync::mpsc::error::TrySendError;
-+use tokio::sync::{mpsc, oneshot};
-+use tokio_stream::wrappers::ReceiverStream;
- use tokio_util::task::AbortOnDropHandle;
- use tonic::Status;
- 
--use crate::error::{AuthSnafu, InvalidQuerySnafu, JoinTaskSnafu, Result, UnknownHintSnafu};
-+use crate::error::{
-+    AuthSnafu, InvalidQuerySnafu, JoinTaskSnafu, Result, UnknownHintSnafu, UnreadPutResponsesSnafu,
-+};
- use crate::grpc::flight::PutRecordBatchRequestStream;
- use crate::grpc::{FlightCompression, TonicResult, context_auth};
- use crate::metrics::{self, METRIC_AUTH_FAILURE, METRIC_SERVER_GRPC_DB_REQUEST_TIMER};
- use crate::query_handler::grpc::ServerGrpcQueryHandlerRef;
- 
-+/// Responses a DoPut stream holds for a client that has not read them; past this the stream
-+/// ends with `ResourceExhausted`. A queued response is 32 bytes (`Status` is boxed), so this
-+/// caps a stream at about 32 KiB plus the messages of queued errors.
-+const MAX_PENDING_PUT_RESPONSES: usize = 1024;
-+
- #[derive(Clone)]
- pub struct GreptimeRequestHandler {
-     handler: ServerGrpcQueryHandlerRef,
-@@ -223,12 +231,17 @@ impl GreptimeRequestHandler {
-         }
-     }
- 
--    pub(crate) async fn put_record_batches(
-+    /// Returns an initial ack followed by one response per handled batch.
-+    pub(crate) fn put_record_batches(
-         &self,
-         stream: PutRecordBatchRequestStream,
--        result_sender: mpsc::Sender<TonicResult<DoPutResponse>>,
-         query_ctx: QueryContextRef,
--    ) {
-+    ) -> impl Stream<Item = TonicResult<DoPutResponse>> + Send + 'static {
-+        let (result_sender, result_receiver) = mpsc::channel(MAX_PENDING_PUT_RESPONSES);
-+        let (exhausted_sender, exhausted_receiver) = oneshot::channel();
-+        // Ack immediately when the stream is created successfully (in Init state).
-+        let _ = result_sender.try_send(Ok(DoPutResponse::new(0, 0, 0.0)));
-+
-         let handler = self.handler.clone();
-         let runtime = self
-             .runtime
-@@ -248,14 +261,32 @@ impl GreptimeRequestHandler {
-                     }
-                 }
- 
--                if let Err(e) = result_sender.try_send(result.map_err(Status::from))
--                    && let TrySendError::Closed(_) = e
--                {
--                    warn!(r#""DoPut" client maybe unreachable, abort handling its message"#);
--                    break;
-+                match result_sender.try_send(result.map_err(Status::from)) {
-+                    Ok(()) => {}
-+                    Err(TrySendError::Full(_)) => {
-+                        warn!(r#""DoPut" client stopped reading responses, abort handling its message"#);
-+                        let _ = exhausted_sender.send(Status::from(
-+                            UnreadPutResponsesSnafu {
-+                                pending: MAX_PENDING_PUT_RESPONSES,
-+                            }
-+                            .build(),
-+                        ));
-+                        break;
-+                    }
-+                    Err(TrySendError::Closed(_)) => {
-+                        warn!(r#""DoPut" client maybe unreachable, abort handling its message"#);
-+                        break;
-+                    }
-                 }
-             }
-         });
-+
-+        // The queue ends when the task above drops its sender, so the terminal error, if
-+        // any, always comes after every queued response.
-+        ReceiverStream::new(result_receiver).chain(
-+            stream::once(exhausted_receiver)
-+                .filter_map(|status| future::ready(status.ok().map(Err))),
-+        )
-     }
- }
- 
-@@ -734,6 +765,139 @@ mod tests {
-         );
-     }
- 
-+    struct PutResponsesHandler {
-+        ok_responses: i64,
-+        fail_last: bool,
-+        stream_dropped: Arc<Notify>,
-+    }
-+
-+    struct NotifyOnDrop(Arc<Notify>);
-+
-+    impl Drop for NotifyOnDrop {
-+        fn drop(&mut self) {
-+            self.0.notify_one();
-+        }
-+    }
-+
-+    #[async_trait]
-+    impl GrpcQueryHandler for PutResponsesHandler {
-+        async fn do_query(&self, _: QueryRequest, _: QueryContextRef) -> Result<Output> {
-+            unreachable!()
-+        }
-+
-+        fn handle_put_record_batch_stream(
-+            &self,
-+            _: PutRecordBatchRequestStream,
-+            _: QueryContextRef,
-+        ) -> BoxStream<'static, Result<DoPutResponse>> {
-+            let guard = NotifyOnDrop(self.stream_dropped.clone());
-+            let 
-```
-
-**File**: `src/servers-api/src/grpc/memory_limit.rs` (modified, +8/-5)
-```diff
-@@ -148,11 +148,9 @@ where
-                         });
-                     }
-                     Err(e) => {
--                        return Ok(Status::resource_exhausted(format!(
--                            "request memory limit exceeded: {e}"
--                        ))
--                        .into_http::<axum::body::Body>()
--                        .into_response());
-+                        return Ok(Status::from(e)
-+                            .into_http::<axum::body::Body>()
-+                            .into_response());
-                     }
-                 }
-             }
-@@ -171,6 +169,7 @@ mod tests {
- 
-     use axum::body::Body;
-     use axum::response::IntoResponse;
-+    use common_error::GREPTIME_DB_HEADER_ERROR_CODE;
-     use common_memory_manager::OnExhaustedPolicy;
-     use futures_util::future::BoxFuture;
-     use http::{HeaderValue, StatusCode};
-@@ -276,6 +275,10 @@ mod tests {
-             Some("8"),
-             "expected RESOURCE_EXHAUSTED grpc status"
-         );
-+        assert_eq!(
-+            res.headers().get(GREPTIME_DB_HEADER_ERROR_CODE).unwrap(),
-+            &(common_error::status_code::StatusCode::RateLimited as u32).to_string()
-+        );
-     }
- 
-     #[tokio::test]
-```
-
----
-
-### Incident Patch 3: `03cda27f` (2026-12-20)
-**Commit Message**: test(promql): remove redundant kernel tests and fix tests that claim untested behavior (#11459)
-
-* test(promql): check display child paths against the runtime registration
-
-every_child_is_read_from_the_path_the_runtime_registers compared child_segments with literals, so a runtime path change went unnoticed. Build the execution state, register its metrics, and require every display path to find them. Also fold the without-grouping case into the aggregate test, assert the full instant line, and fail loudly when the window fixture is not a window.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* test(promql): fix map test docs that claim untested behavior
-
-The map_time sparse-axis doc described a piece-cutting path the float kernel never takes; the comparison doc claimed NaN coverage with no NaN input (map_kernels_match_prometheus covers NaN comparisons). Also drop fixture-shape and duplicate assertions and use the shared reference helpers.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* test(promql): drop map tests of std and borrow guarantees
-
-Remove the DataFusion UDF calibration sweep (abs/ceil/floor/sqrt are covered by the Prometheus fixtures and math_preserves_missing_and
-
-**File**: `src/promql/src/grid_series/tests.rs` (modified, +6/-214)
-```diff
-@@ -12,7 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::mem::size_of;
- use std::sync::Arc;
- 
- use datafusion::arrow::array::{Float64Array, UInt32Array};
-@@ -28,8 +27,8 @@ use rand::rngs::StdRng;
- use rand::{Rng, SeedableRng};
- 
- use super::reference::{
--    Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, field_schema, metric_of,
--    points_of, random_dense, run_ranges, series_of, stitch,
-+    Labels, OwnedHistogram, Points, assert_pieces_eq, field_schema, metric_of, points_of,
-+    random_dense, run_ranges, series_of, stitch,
- };
- use super::{GridSample, GridSeriesBuilder, merge_same_labelset};
- use crate::histogram_eval::float_histogram::FloatHistogram;
-@@ -232,37 +231,6 @@ fn merge_keeps_every_row_of_many_disjoint_members() {
-     );
- }
- 
--#[test]
--fn merge_combines_disjoint_fields_at_one_point() {
--    let schema = grid_schema(2, 1);
--    let series = |row: [Option<f64>; 2]| {
--        let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
--        builder.push(0, &row).unwrap();
--        builder
--            .finish(metric(0))
--            .unwrap()
--            .expect("the push retained one row")
--    };
--    let merged = merge_same_labelset(
--        &schema,
--        vec![series([Some(1.0), None]), series([None, Some(2.0)])],
--    )
--    .unwrap();
--    assert_eq!(merged.len(), 1);
--    assert_result_eq(
--        Some(&merged[0]),
--        &vec![vec![Some(1.0), Some(2.0)]],
--        &metric(0),
--    );
--    assert!(
--        merge_same_labelset(
--            &schema,
--            vec![series([Some(1.0), None]), series([Some(2.0), None])]
--        )
--        .is_err()
--    );
--}
--
- #[test]
- fn merge_keeps_histograms_and_rejects_any_doubled_field() {
-     #[derive(Clone, Copy)]
-@@ -431,33 +399,12 @@ fn runs_never_bridge_positions_without_a_value() {
-     assert!(builder.has_pending());
- 
-     let series = builder.finish(metric(0)).unwrap().expect("two rows");
--    assert_eq!(
--        series.time.grid().expect("a grid series").spec().len as usize,
--        SPAN,
--        "the grid really holds a million positions"
--    );
-     assert_eq!(run_ranges(&series), vec![(10, 1), (900_000, 1)]);
--    assert!(
--        !series.time.is_contiguous(),
--        "two far-apart rows are two runs"
--    );
--    assert_eq!(series.time.len(), 2, "two values, two rows");
--    assert_eq!(series.fields.len(), 1);
--    assert_eq!(
--        series.fields.as_slice()[0].len(),
--        2,
--        "the one field holds a row per value"
--    );
-     let values = match series.fields.as_slice()[0].dense() {
-         Some(DenseSamplesRef::Float(values)) => values,
-         _ => panic!("expected float samples"),
-     };
--    assert_eq!(values.len(), 2, "the value buffer holds one row per value");
-     assert_eq!(values.values().as_ref(), &[1.0, 2.0]);
--    assert!(
--        std::mem::size_of_val(values.values().as_ref()) < SPAN / 1000,
--        "the value buffer is sized by the span, not by the values"
--    );
-     assert_eq!(
-         (series.time.timestamp(0), series.time.timestamp(1)),
-         (Some(-5_000 + 10 * 1_000), Some(-5_000 + 900_000 * 1_000))
-@@ -524,12 +471,7 @@ fn a_multi_run_series_keeps_one_row_per_value() {
-         Some(DenseSamplesRef::Float(values)) => values,
-         _ => panic!("expected float samples"),
-     };
--    assert_eq!(values.len(), 6);
-     assert_eq!(values.values().as_ref(), &[0.0, 1.0, 2.0, 3.0, 4.0, 5.0]);
--    assert_eq!(
--        std::mem::size_of_val(values.values().as_ref()),
--        6 * size_of::<f64>()
--    );
-     let mut cursor = series.fields.as_slice()[0].cursor();
-     let read: Vec<(usize, f64)> = series
-         .time
-@@ -862,15 +804,9 @@ fn merge_rejects_fragments_whose_fields_do_not_fill_their_axis() {
- mod acceptance {
+@@ -90,12 +90,20 @@ impl UpdateMetadata {
+ mod tests {
+     use std::assert_matches;
+     use std::collections::HashMap;
++    use std::pin::pin;
      use std::sync::Arc;
  
--    use datafusion::arrow::array::Float64Array;
--    use datatypes::series::samples::{
--        DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
--    };
--    use datatypes::series::time::{GridSpan, TimeAxis};
-+    use datatypes::series::samples::{DenseSamplesRef, SampleRef, Series, SeriesSchema};
++    use api::v1::region::{RegionRequest, region_request};
++    use common_meta::ddl::drop_table::{DropTableProcedure, DropTableState};
++    use common_meta::ddl::test_util::datanode_handler::DatanodeWatcher;
+     use common_meta::key::test_utils::new_test_table_info;
+     use common_meta::peer::Peer;
++    use common_meta::rpc::ddl::DropTableTask;
+     use common_meta::rpc::router::{Region, RegionRoute};
++    use common_meta::test_util::{MockDatanodeManager, new_ddl_context_with_kv_backend};
++    use common_procedure::Procedure;
+     use common_procedure_test::MockContextProvider;
++    use futures::poll;
+     use store_api::storage::RegionId;
  
--    use super::super::reference::{
--        Labels, OwnedHistogram, Points, expand, metric_of, run_ranges, sparse_series, stitch,
--    };
-+    use super::super::reference::{OwnedHistogram, expand, run_ranges, stitch};
-     use super::super::{GridSample, GridSeriesBuilder};
-     use super::{grid_schema, metric};
+     use crate::error::Error;
+@@ -215,4 +223,56 @@ mod tests {
  
-@@ -1054,7 +990,7 @@ mod acceptance {
-         let schema = grid_schema(2, POINTS as u64);
-         let text = "0/0/0/3ff0000000000000/3ff0000000000000/0/1_1/3ff0000000000000///";
-         let owned = OwnedHistogram::parse(text);
--        // Field 0 is mixed, field 1 all-histogram; positions 2, 4, 5 and 7 are holes.
-+        // Field 0 holds floats, field 1 histograms; positions 2, 4, 5 and 7 are holes.
-         let rows: [(usize, Option<f64>, bool); 4] = [
-             (0, Some(0.0), false),
-```
-
-**File**: `src/promql/src/info/tests.rs` (modified, +5/-20)
-```diff
-@@ -15,12 +15,12 @@
- use std::collections::BTreeMap;
- use std::sync::Arc;
- 
--use datatypes::series::samples::{FieldSpec, SampleRef, Series, SeriesSchema};
-+use datatypes::series::samples::{SampleRef, Series, SeriesSchema};
- use datatypes::series::time::{EvalGrid, GridSpec};
- 
- use crate::golden::blocks;
- use crate::grid_series::reference::{
--    Labels, OwnedHistogram, Points, labels_of, metric_of, points_of, sparse_series,
-+    Labels, OwnedHistogram, Points, field_schema, labels_of, metric_of, points_of, sparse_series,
- };
- use crate::grid_series::{GridSample, GridSeriesBuilder};
- use crate::histogram_eval::float_histogram::FloatHistogram;
-@@ -56,13 +56,7 @@ fn info_matches_prometheus() {
-             keep_unmatched: spec[1] == "true",
-             name_matchers: list(spec[2]).into_iter().map(name_matcher).collect(),
-         };
--        let schema = Arc::new(SeriesSchema {
--            fields: vec![FieldSpec {
--                name: Arc::from("value"),
--            }]
--            .into(),
--            eval_grid: Some(Arc::new(EvalGrid::try_new(case.grid).unwrap())),
--        });
-+        let schema = field_schema(1, &Arc::new(EvalGrid::try_new(case.grid).unwrap()));
-         let (mut base, mut infos) = (Vec::new(), Vec::new());
-         let mut expected: BTreeMap<Labels, Points> = BTreeMap::new();
-         for line in &case.lines {
-@@ -112,17 +106,8 @@ fn info_matches_prometheus() {
- }
- 
- fn grid_schema(fields: usize) -> Arc<SeriesSchema> {
--    Arc::new(SeriesSchema {
--        fields: (0..fields)
--            .map(|field| FieldSpec {
--                name: Arc::from(format!("f{field}")),
--            })
--            .collect::<Vec<_>>()
--            .into(),
--        eval_grid: Some(Arc::new(
--            EvalGrid::try_new(GridSpec::try_new(0, 10_000, 1).unwrap()).unwrap(),
--        )),
--    })
-+    let grid = GridSpec::try_new(0, 10_000, 1).unwrap();
-+    field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
- }
- 
- fn one_point(
-```
-
-**File**: `src/promql/src/map/tests.rs` (modified, +2/-125)
-```diff
-@@ -22,12 +22,8 @@ mod prometheus;
- use std::sync::Arc;
- 
- use common_query::prometheus::PROMETHEUS_STALE_NAN_BITS;
--use datafusion::functions::math;
--use datafusion_common::config::ConfigOptions;
--use datafusion_expr::{ColumnarValue, ScalarFunctionArgs};
--use datatypes::arrow::array::{AsArray, UInt32Array};
-+use datatypes::arrow::array::UInt32Array;
- use datatypes::arrow::buffer::NullBuffer;
--use datatypes::arrow::datatypes::{DataType, Field, Float64Type};
- use datatypes::series::histogram::{
-     BucketSideView, CounterResetHint, HistogramBatch, HistogramBatchBuilder, HistogramView,
- };
-@@ -36,7 +32,7 @@ use datatypes::series::time::{EvalGrid, GridRange, GridSpan, GridSpec};
- use datatypes::series::{Label, SeriesLabels};
- 
- use super::*;
--use crate::functions::IeeeSqrt;
-+use crate::grid_series::reference::run_ranges;
- 
- fn schema(names: &[&str]) -> SeriesSchema {
-     SeriesSchema {
-@@ -83,18 +79,6 @@ fn floats(samples: &[Option<f64>]) -> Samples {
-     Samples::from_float(Float64Array::from(samples.to_vec()))
- }
- 
--/// The `(start, len)` of every run of a mapped result, in grid order.
--fn run_ranges(result: &Series) -> Vec<(usize, usize)> {
--    if result.time.grid().is_none() {
--        panic!("lost grid axis: {:?}", result.time);
--    }
--    result
--        .time
--        .runs()
--        .map(|run| (run.position, run.len))
--        .collect()
--}
--
- /// The `(start, len)` of one run together with the field-`field` values it carries.
- type RunFloats = Vec<((usize, usize), Vec<Option<f64>>)>;
- 
-@@ -268,14 +252,8 @@ fn short_multifield_slices_keep_absolute_grid_and_labels() {
-     assert!(Arc::ptr_eq(grid, schema.eval_grid.as_ref().unwrap()));
-     assert_eq!(output.time.timestamp(0), Some(4500));
-     assert_eq!(output.time.timestamp(2), Some(5500));
--    // Prometheus drops the name; main keeps it because its HTTP adapter follows Call arguments.
-     assert_eq!(output.metric.name(), None);
-     assert_eq!(output.metric.tags(), &input.metric.tags()[1..]);
--    assert_eq!(input.metric.name(), Some("requests"));
--    assert_floats(
--        input.fields.get(0).unwrap(),
--        &[Some(-1.2), None, Some(-3.2)],
--    );
-     for (field, lengths) in output.fields.iter().zip([[2, 1], [1, 2]]) {
-         assert_eq!(
-             field
-@@ -461,96 +439,6 @@ fn mismatched_schema_and_mutated_field_lengths_return_typed_errors() {
-     );
- }
- 
--fn ordinary_math(op: MathOp, input: Float64Array) -> Float64Array {
--    // Calibration against main's UDFs, whose values agree with Prometheus for these functions;
--    // the Prometheus engine's own results are checked in `prometheus`.
--    let number_rows = input.len();
--    let args = vec![ColumnarValue::Array(Arc::new(input))];
--    let udf = match op {
--        MathOp::Abs => math::abs(),
--        MathOp::Ceil => math::ceil(),
--        MathOp::Floor => math::floor(),
--        MathOp::Sqrt => Arc::new(IeeeSqrt::scalar_udf()),
--        _ => unreachable!("main agrees with Prometheus only for abs, ceil, floor and sqrt"),
--    };
--    let arg_fields = args
--        .iter()
--        .map(|arg| Arc::new(Field::new("value", arg.data_type(), true)))
--        .collect();
--    let output = udf
--        .invoke_with_args(ScalarFunctionArgs {
--            args,
--            arg_fields,
--            number_rows,
--            return_field: Arc::new(Field::new("output", DataType::Float64, true)),
--            config_options: Arc::new(ConfigOptions::default()),
--        })
--        .unwrap();
--    let ColumnarValue::Array(output) = output else {
--        panic!("expected array")
--    };
--    output.as_primitive::<Float64Type>().clone()
--}
--
--fn float_boundary_samples() -> Float64Array {
--    let mut samples = vec![
--        Some(-2.5),
--        Some((-0.5_f64).next_down()),
--        Some(-0.5),
--        Some((-0.5_f64).next_up()),
--        Some(0.5_f64.next_down()),
--        Some(0.5),
--        Some(0.5_f64.next_up()),
--        Some(2.5),
--        Some(123.456),
--    ];
--    // Both signs, every exponent, and mantissa boundaries cover zeros, subnormals, normal
--    // magnitudes, infinities, and signaling/quiet NaNs without a random seed or new dependency.
--    for exponent in 0..=0x7ff_u64 {
--        for mantissa in [0, 1, 1 << 51, (1 << 52) - 1] {
--            for sign in [0, 1_u64 << 63] {
--                samples.push(Some(f64::from_bits(sign | (exponent << 52) | mantissa)));
--            }
--        }
--        samples.push(None);
--    }
--    Float64Array::from(samples)
--}
--
--#[test]
--fn math_matches_main_udfs_across_float_boundaries() {
--    let input = float_boundary_samples();
--    let mut schema = schema(&["dense", "chunked"]);
--    let grid_len = u64::try_from(input.len() + 6).unwrap();
--    schema.eval_grid = Some(Arc::new(
--        EvalGrid::try_new(GridSpec::try_new(1000, 500, grid_len).unwrap()).unwrap(),
--    ));
--    let chunks = (0..input.len())
--        .step_by(61)
--        .map(|offset| Samples::from_float(input.slice(offset, 61.min(input.len() - offset))))
--        .c
-```
-
-**File**: `src/promql/src/map/tests/arithmetic.rs` (modified, +0/-1)
-```diff
-@@ -139,7 +139,6 @@ fn power_and_modulo_follow_go_special_cases() {
-             .unwrap()
-             .clone()
-     };
--    // Main's DataFusion power fails on a zero base with a negative exponent.
-     assert_floats(
-         &field(ArithmeticOp::Power, ScalarOperand::Right(-1.0)),
-         &[
-```
-
-**File**: `src/promql/src/map/tests/comparison.rs` (modified, +18/-71)
-```diff
-@@ -12,7 +12,12 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use datatypes::series::time::GridSpan;
-+
- use super::*;
-+use crate::grid_series::reference::{
-+    Labels, Points, assert_result_eq, field_schema, metric_of, sparse_series,
-+};
- 
- #[test]
- fn filter_compares_fields_independently_and_trims_the_output() {
-@@ -142,15 +147,6 @@ fn scalar_operations_produce_unlabelled_short_ranges() {
-     assert_floats(output.fields.get(0).unwrap(), &[Some(f64::INFINITY); 3]);
-     assert!(output.metric.name().is_none() && output.metric.tags().is_empty());
-     assert!(matches!(&output.time, TimeAxis::Grid(actual) if actual == &range));
--    let output = constant_series(
--        &schema,
--        range.clone(),
--        f64::from(ComparisonOp::NotEqual.apply(f64::NAN, f64::NAN)),
--    )
--    .unwrap();
--    assert_floats(output.fields.get(0).unwrap(), &[Some(1.0); 3]);
--    assert!(output.metric.name().is_none() && output.metric.tags().is_empty());
--    assert!(matches!(&output.time, TimeAxis::Grid(actual) if actual == &range));
- }
- 
- /// A histogram has no ordering against a scalar, so the literal comparison answers no value where
-@@ -218,27 +214,11 @@ fn comparisons_reject_raw_axes_and_drop_histogram_positions() {
- /// `[(0, 2), (4, 1), (7, 1), (9, 1)]`.
- #[test]
- fn a_filter_over_runs_keeps_exactly_the_runs_that_pass() {
--    use datatypes::series::time::GridSpan;
--
-     let grid = Arc::new(EvalGrid::try_new(GridSpec::try_new(0, 1_000, 12).unwrap()).unwrap());
--    let schema = Arc::new(SeriesSchema {
--        fields: vec![
--            FieldSpec {
--                name: Arc::from("a"),
--            },
--            FieldSpec {
--                name: Arc::from("b"),
--            },
--        ]
--        .into(),
--        eval_grid: Some(grid),
--    });
--    let labels =
--        crate::grid_series::reference::Labels::from([("host".to_string(), "a".to_string())]);
--    // Both fields carry the same row positions, so one `Points` map builds the fixture and each
--    // field gets its own values.
--    let mut a = crate::grid_series::reference::Points::new();
--    let mut b = crate::grid_series::reference::Points::new();
-+    let schema = field_schema(2, &grid);
-+    let labels = Labels::from([("host".to_string(), "a".to_string())]);
-+    let mut a = Points::new();
-+    let mut b = Points::new();
-     // Only 0 and 9 pass in field 0 and only 4 in field 1; 1 and 7 fail in both, so they are the
-     // positions a filter must drop rather than pad over.
-     for (position, (first, second)) in [
-@@ -263,27 +243,22 @@ fn a_filter_over_runs_keeps_exactly_the_runs_that_pass() {
-         ],
-     )
-     .expect("the spans are ordered and inside the grid");
--    let field = |points: &crate::grid_series::reference::Points| {
-+    let field = |points: &Points| {
-         Samples::from_float(Float64Array::from(
-             points
-                 .values()
-                 .map(|bits| f64::from_bits(*bits))
-                 .collect::<Vec<_>>(),
-         ))
-     };
--    let metric = crate::grid_series::reference::metric_of(&labels);
-     let input = Series::try_new(
-         &schema,
--        metric.clone(),
-+        metric_of(&labels),
-         time,
-         SeriesFields::try_from_vec(vec![field(&a), field(&b)])
-             .expect("the two fields have the same length"),
-     )
-     .expect("the fields are aligned with the axis");
--    assert_eq!(
--        crate::grid_series::reference::run_ranges(&input),
--        vec![(0, 2), (4, 1), (7, 1), (9, 1)]
--    );
- 
-     // Greater than 4: field 0 keeps 5 at 0 and 6 at 9; field 1 keeps 8 at 4. Positions 1 and 7
-     // fail in both fields.
-@@ -301,52 +276,25 @@ fn a_filter_over_runs_keeps_exactly_the_runs_that_pass() {
-         vec![(0, 1), (4, 1), (9, 1)],
-         "a filter's output is a fragmented axis of exactly the kept runs"
-     );
--    assert_eq!(output.time.len(), 3, "three kept positions, three rows");
--    assert_eq!(output.fields.len(), 2, "both fields survived the filter");
--    for (index, field) in output.fields.iter().enumerate() {
--        assert_eq!(
--            field.len(),
--            output.time.len(),
--            "field {index} is aligned with the axis"
--        );
--    }
-     let mut expected = vec![vec![None; 2]; 12];
-     expected[0] = vec![Some(5.0), None];
-     expected[4] = vec![None, Some(8.0)];
-     expected[9] = vec![Some(6.0), None];
--    crate::grid_series::reference::assert_result_eq(Some(&output), &expected, &input.metric);
--    // A padded envelope would have covered 0..=9 with rows at 1, 2, 3, 5, 6 and 8.
--    assert!(
--        output.time.len() < 10,
--        "the result carries {} rows, an envelope would carry 10",
--        output.time.len()
--    );
-+    assert_result_eq(Some(&output), &expected, &input.metric);
- }
- 
- /// A bool comparison keeps every position the input carries, so the output is the input's axis
--/// again -- and a comparison against NaN is false everywhere bu
-```
-
-**File**: `src/promql/src/map/tests/go_math.rs` (modified, +1/-4)
-```diff
-@@ -14,15 +14,12 @@
- 
- use std::collections::BTreeMap;
- 
-+use crate::golden::hex;
- use crate::grid_series::reference::close;
- use crate::map::{ArithmeticOp, MathOp};
- 
- const CASES: &str = include_str!("../go_math_cases.txt");
- 
--fn hex(s: &str) -> f64 {
--    f64::from_bits(u64::from_str_radix(s, 16).unwrap())
--}
--
- /// Each function as the kernels evaluate it.
- fn evaluate(name: &str, args: &[f64]) -> f64 {
-     let op = match (name, args) {
-```
-
-**File**: `src/promql/src/map/tests/math_functions.rs` (modified, +0/-2)
-```diff
-@@ -141,7 +141,6 @@ fn sgn_deg_and_rad_keep_prometheus_operation_order() {
-             Some(f64::from_bits(0x40657c6513cad17a)),
-         ],
-     );
--    assert_ne!(11.0 * 180.0 / PI, 11.0_f64.to_degrees());
-     assert_floats(
-         &field(MathOp::Rad),
-         &[
-@@ -151,5 +150,4 @@ fn sgn_deg_and_rad_keep_prometheus_operation_order() {
-             Some(f64::from_bits(0x3faacee9f37bebd5)),
-         ],
-     );
--    assert_ne!(3.0 * PI / 180.0, 3.0_f64.to_radians());
- }
-```
-
-**File**: `src/promql/src/map_label/tests.rs` (modified, +11/-31)
-```diff
-@@ -16,11 +16,15 @@ use std::collections::BTreeMap;
- use std::sync::Arc;
- 
- use datafusion::error::Result;
--use datatypes::series::samples::{FieldSpec, Series, SeriesSchema};
-+use datatypes::series::samples::{Series, SeriesSchema};
-+use datatypes::series::time::{EvalGrid, GridSpec};
- 
- use super::LabelRewrite;
- use crate::grid_series::merge_same_labelset;
--use crate::grid_series::reference::{canonical_bits, golden_cases, points_by_labels, series_of};
-+use crate::grid_series::reference::{
-+    Labels, Points, assert_result_eq, canonical_bits, field_schema, golden_cases, metric_of,
-+    points_by_labels, run_ranges, series_of, sparse_series,
-+};
- 
- fn rewrite(
-     schema: &Arc<SeriesSchema>,
-@@ -40,13 +44,7 @@ fn label_functions_match_prometheus() {
-     assert_eq!(cases.len(), 200);
-     let (mut answers, mut merged, mut errors) = (0, 0, 0);
-     for case in cases {
--        let schema = Arc::new(SeriesSchema {
--            fields: vec![FieldSpec {
--                name: Arc::from("value"),
--            }]
--            .into(),
--            eval_grid: Some(case.grid.clone()),
--        });
-+        let schema = field_schema(1, &case.grid);
-         let input = case
-             .inputs
-             .iter()
-@@ -137,24 +135,9 @@ fn replacements_expand_like_go() {
- /// come back with the same runs and the same values, at the same absolute grid positions.
- #[test]
- fn a_label_function_keeps_the_runs_of_a_sparse_series() {
--    use crate::grid_series::reference::{
--        Dense, Labels, assert_result_eq, metric_of, run_ranges, sparse_series,
--    };
--
--    let grid = Arc::new(
--        datatypes::series::time::EvalGrid::try_new(
--            datatypes::series::time::GridSpec::try_new(0, 1_000, 10).unwrap(),
--        )
--        .unwrap(),
--    );
--    let schema = Arc::new(SeriesSchema {
--        fields: vec![FieldSpec {
--            name: Arc::from("value"),
--        }]
--        .into(),
--        eval_grid: Some(grid),
--    });
--    let mut points = crate::grid_series::reference::Points::new();
-+    let grid = Arc::new(EvalGrid::try_new(GridSpec::try_new(0, 1_000, 10).unwrap()).unwrap());
-+    let schema = field_schema(1, &grid);
-+    let mut points = Points::new();
-     for (position, value) in [(1, 1.0), (2, 2.0), (6, 6.0)] {
-         points.insert(position, f64::to_bits(value));
+         assert!(latest_table_route.region_routes().unwrap()[0].is_leader_downgrading());
      }
-@@ -163,7 +146,6 @@ fn a_label_function_keeps_the_runs_of_a_sparse_series() {
-         ("host".to_string(), "a.example.com".to_string()),
-     ]);
-     let input = sparse_series(&schema, &labels, &points).expect("three positions hold a value");
--    assert_eq!(run_ranges(&input), vec![(1, 2), (6, 1)]);
++
++    #[tokio::test]
++    async fn test_downgrade_waits_for_running_drop_of_logical_table() {
++        let env = TestingEnv::new();
++        let mut ctx = env.context_factory().new_context(new_persistent_context());
++        let region_routes = vec![RegionRoute {
++            region: Region::new_test(RegionId::new(1024, 1)),
++            leader_peer: Some(Peer::empty(1)),
++            ..Default::default()
++        }];
++        env.create_physical_table_metadata(new_test_table_info(1024), region_routes.clone())
++            .await;
++        let is_downgrading = async || {
++            let storage = env.table_metadata_manager().table_route_manager();
++            let (_, route) = storage.get_physical_table_route(1024).await.unwrap();
++            route.region_routes[0].is_leader_downgrading()
++        };
++
++        // The channel is full, so the datanode does not answer until the test receives.
++        let (tx, mut rx) = tokio::sync::mpsc::channel(1);
++        tx.try_send((Peer::default(), RegionRequest::default()))
++            .unwrap();
++        let node_manager = Arc::new(MockDatanodeManager::new(DatanodeWatcher::new(tx)));
++        let ddl_context = new_ddl_context_with_kv_backend(node_manager, env.kv_backend());
++        let task = DropTableTask {
++            catalog: "greptime".to_string(),
++            schema: "public".to_string(),
++            table: "logical".to_string(),
++            table_id: 1025,
++            drop_if_exists: false,
++        };
++        let mut drop_table = DropTableProcedure::new(task, ddl_context);
++        drop_table.data.state = DropTableState::DatanodeDropRegions;
++        drop_table.data.physical_table_id = Some(1024);
++        drop_table.data.physical_region_routes = region_routes;
++
++        let procedure_ctx = new_procedure_context();
++        let mut drop_regions = pin!(drop_table.execute(&procedure_ctx));
++        assert!(poll!(&mut drop_regions).is_pending());
++        let state = UpdateMetadata::Downgrade;
++        let mut downgrade = pin!(state.downgrade_leader_region(&mut ctx, &procedure_ctx.provider));
++        assert!(poll!(&mut downgrade).is_pending());
++        assert!(!is_downgrading().await);
++
++        rx.recv().await.unwrap();
++        drop_regions.await.unwrap();
++        let (peer, request) = rx.recv().await.unwrap();
++        assert_eq!(peer.id, 1);
++        assert_matches!(request.body, Some(region_request::Body::Drop(_)));
++        downgrade.await.unwrap();
++        assert!(is_downgrading().await);
++    }
+ }
+```
+
+**File**: `tests-integration/src/cluster.rs` (modified, +45/-7)
+```diff
+@@ -73,7 +73,9 @@ use uuid::Uuid;
  
-     let output = rewrite(
-         &schema,
-@@ -174,17 +156,15 @@ fn a_label_function_keeps_the_runs_of_a_sparse_series() {
-     assert_eq!(output.len(), 1, "one input label set, one output");
-     assert_eq!(
-         run_ranges(&output[0]),
--        run_ranges(&input),
-+        vec![(1, 2), (6, 1)],
-         "a label function moved the rows"
-     );
--    assert_eq!(output[0].time.len(), 3);
-     assert_eq!(output[0].metric.get("instance"), Some("a"));
-     // The value keeps its labels except the rewritten one, and the values are unchanged.
-     let mut expected = vec![vec![None]; 10];
-     expected[1] = vec![Some(1.0)];
-     expected[2] = vec![Some(2.0)];
-     expected[6] = vec![Some(6.0)];
--    let expected: Dense = expected;
-     let mut metric = labels.clone();
-     metric.insert("instance".to_string(), "a".to_string());
-     assert_result_eq(Some(&output[0]), &expected, &metric_of(&metric));
+ pub use self::registration::wait_for_datanode_registration;
+ pub use self::transport::DatanodeRpcStats;
+-use crate::cluster::transport::{ActiveDoGet, build_datanode_clients, create_datanode_client};
++use crate::cluster::transport::{
++    ActiveDoGet, build_datanode_clients, create_datanode_client, create_offline_client,
++};
+ use crate::test_util::{
+     self, FileDirGuard, StorageType, TestGuard, create_datanode_opts,
+     create_tmp_dir_and_datanode_opts,
+@@ -205,6 +207,13 @@ impl GreptimeDbCluster {
+ 
+         regions
+     }
++
++    fn datanode_options(&self, node_id: DatanodeId) -> &DatanodeOptions {
++        self.datanode_options
++            .iter()
++            .find(|options| options.node_id == Some(node_id))
++            .unwrap()
++    }
+ }
+ 
+ pub struct GreptimeDbClusterBuilder {
+@@ -232,6 +241,7 @@ pub struct GreptimeDbClusterBuilder {
+     frontend_real_datanode_grpc: bool,
+     query_options: query::options::QueryOptions,
+     otlp_store_exemplars: bool,
++    region_failover: bool,
+ }
+ 
+ impl GreptimeDbClusterBuilder {
+@@ -278,9 +288,18 @@ impl GreptimeDbClusterBuilder {
+             frontend_real_datanode_grpc: false,
+             query_options: query::options::QueryOptions::default(),
+             otlp_store_exemplars: false,
++            region_failover: false,
+         }
+     }
+ 
++    /// Enables region failover with the default failure detector, which starts right away instead
++    /// of after the default initialization delay.
++    #[must_use]
++    pub fn with_region_failover(mut self) -> Self {
++        self.region_failover = true;
++        self
++    }
++
+     /// Enables or disables OTLP exemplar persistence for frontends in this cluster.
+     #[must_use]
+     pub fn with_otlp_store_exemplars(mut self, store_exemplars: bool) -> Self {
+@@ -456,6 +475,8 @@ impl GreptimeDbClusterBuilder {
+             },
+             gc: self.metasrv_gc_config.clone(),
+             event_recorder: self.event_recorder_options.clone(),
++            enable_region_failover: self.region_failover,
++            region_failure_detector_initialization_delay: Duration::ZERO,
+             ..Default::default()
+         };
+ 
+@@ -561,12 +582,29 @@ impl GreptimeDbClusterBuilder {
+         let mut old = cluster.datanode_instances.remove(&node_id).unwrap();
+         old.shutdown().await.unwrap();
+         drop(old);
+-        let options = cluster
+-            .datanode_options
+-            .iter()
+-            .find(|options| options.node_id == Some(node_id))
+-            .unwrap()
+-            .clone();
++        self.start_datanode(cluster, node_id).await;
++    }
++
++    /// Takes one in-process datanode offline: new requests to it fail to connect. Returns the
++    /// datanode, which the caller has to stop.
++    pub async fn disconnect_datanode(
++        &self,
++        cluster: &mut GreptimeDbCluster,
++        node_id: DatanodeId,
++    ) -> Datanode {
++        assert!(!self.real_datanode_grpc_addr);
++        let addr = cluster.datanode_options(node_id).grpc.server_addr.clone();
++        let client = create_offline_client(&addr);
++        cluster
++            .datanode_clients
++            .insert_client(Peer::new(node_id, addr), client)
++            .await;
++        cluster.datanode_instances.remove(&node_id).unwrap()
++    }
++
++    /// Starts a datanode that is offline and connects the shared client pool to it.
++    pub async fn start_datanode(&self, cluster: &mut GreptimeDbCluster, node_id: DatanodeId) {
++        let options = cluster.datanode_options(node_id).clone();
+         let instance = self
+             .create_datanode(options.clone(), cluster.metasrv_connection.clone())
+             .await;
+```
+
+**File**: `tests-integration/src/cluster/transport.rs` (modified, +16/-0)
+```diff
+@@ -250,6 +250,22 @@ pub(crate) async fn create_datanode_client(
+     )
+ }
+ 
++/// Creates a client of a datanode that refuses connections.
++pub(crate) fn create_offline_client(addr: &str) -> Client {
++    let channel_manager = ChannelManager::new();
++    channel_manager
++        .reset_with_connector(
++            addr,
++            service_fn(|_| async {
++                Err::<TokioIo<tokio::io::DuplexStream>, _>(std::io::Error::from(
++                    std::io::ErrorKind::ConnectionRefused,
++                ))
++            }),
++        )
++        .unwrap();
++    Client::with_query_and_control_managers(channel_manager.clone(), channel_manager, [addr])
++}
++
+ /// Counts Flight `DoGet` requests received by the wrapped server.
+ #[derive(Clone)]
+ struct CountRequests<S> {
+```
+
+**File**: `tests-integration/tests/drop_table_region_move.rs` (added, +304/-0)
+```diff
+@@ -0,0 +1,304 @@
++// Copyright 2023 Greptime Team
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! `DROP TABLE` of a metric engine logical table while its physical region moves to another
++//! datanode.
++
++use std::sync::Arc;
++use std::time::Duration;
++
++use async_trait::async_trait;
++use common_meta::key::datanode_table::DatanodeTableKey;
++use common_meta::lock_key::RemoteWalLock;
++use common_meta::peer::Peer;
++use common_procedure::{
++    Context, LockKey, Procedure, ProcedureContext, ProcedureWithId, Result as ProcedureResult,
++    Status,
++};
++use common_query::Output;
++use common_test_util::temp_dir::create_temp_dir;
++use common_wal::config::kafka::common::{KafkaConnectionConfig, KafkaTopicConfig};
++use common_wal::config::kafka::{DatanodeKafkaConfig, MetasrvKafkaConfig};
++use common_wal::config::{DatanodeWalConfig, MetasrvWalConfig};
++use common_wal::maybe_skip_kafka_integration_test;
++use common_wal::options::WalOptions;
++use frontend::instance::Instance;
++use meta_srv::procedure::region_migration::{
++    RegionMigrationProcedureTask, RegionMigrationTriggerReason,
++};
++use servers::error::Result as ServerResult;
++use store_api::storage::RegionId;
++use tests_integration::cluster::migration::wait_for_region_leader_change;
++use tests_integration::cluster::{GreptimeDbCluster, GreptimeDbClusterBuilder};
++use tests_integration::test_util::{
++    PEER_PLACEHOLDER_ADDR, StorageType, TempDirGuard, execute_sql, get_test_store_config,
++    try_execute_sql,
++};
++use tokio::sync::Barrier;
++use tokio::task::JoinHandle;
++use uuid::Uuid;
++
++const WAIT_TIMEOUT: Duration = Duration::from_secs(60);
++
++/// Two datanodes with shared storage, and the logical tables `t1` and `t2` on the table `phy`.
++struct TestCluster {
++    builder: GreptimeDbClusterBuilder,
++    cluster: GreptimeDbCluster,
++    instance: Arc<Instance>,
++    /// The only region of `phy`.
++    physical: RegionId,
++    /// The only region of `t1`.
++    logical: RegionId,
++    /// The datanode that leads the regions at first.
++    source: u64,
++    _storage_guard: TempDirGuard,
++}
++
++impl TestCluster {
++    async fn start() -> Self {
++        let connection = KafkaConnectionConfig {
++            broker_endpoints: common_wal::test_util::get_kafka_endpoints(),
++            ..Default::default()
++        };
++        let (store_config, storage_guard) = get_test_store_config(&StorageType::File);
++        let builder = GreptimeDbClusterBuilder::new("drop-table-region-move")
++            .await
++            .with_datanodes(2)
++            .with_store_config(store_config)
++            .with_shared_home_dir(Arc::new(create_temp_dir("drop-table-region-move")))
++            .with_region_failover()
++            .with_metasrv_wal_config(MetasrvWalConfig::Kafka(MetasrvKafkaConfig {
++                connection: connection.clone(),
++                kafka_topic: KafkaTopicConfig {
++                    num_topics: 1,
++                    topic_name_prefix: Uuid::new_v4().to_string(),
++                    ..Default::default()
++                },
++                ..Default::default()
++            }))
++            .with_datanode_wal_config(DatanodeWalConfig::Kafka(DatanodeKafkaConfig {
++                connection,
++                ..Default::default()
++            }));
++        let cluster = builder.build(false).await;
++        let instance = cluster.fe_instance().clone();
++        for sql in [
++            "CREATE TABLE phy (ts TIMESTAMP TIME INDEX, val DOUBLE) ENGINE = metric WITH ('physical_metric_table' = '')",
++            "CREATE TABLE t1 (ts TIMESTAMP TIME INDEX, val DOUBLE, host STRING PRIMARY KEY) ENGINE = metric WITH ('on_physical_table' = 'phy')",
++            "CREATE TABLE t2 (ts TIMESTAMP TIME INDEX, val DOUBLE, job STRING PRIMARY KEY) ENGINE = metric WITH ('on_physical_table' = 'phy')",
++        ] {
++            execute_sql(&instance, sql).await;
++        }
++        let mut test = Self {
++            physical: find_region(&instance, "phy").await.unwrap(),
++            logical: find_region(&instance, "t1").await.unwrap(),
++            source: 0,
++            builder,
++            cluster,
++            instance,
++            _storage_guard: storage_guard,
++        };
++        test.source = test.leader().await.0;
++        assert!(test.has_region(test.source, test.logical));
++        test
++    }
++
++    /// Returns the datanode that leads the physical region and whether it is being downgraded.
++    async fn leader(&self) -> (u64, bool) {
++        let 
+```
+
+**File**: `tests-integration/tests/main.rs` (modified, +1/-0)
+```diff
+@@ -20,6 +20,7 @@ mod copy_database_schema_evolution;
+ mod database_ddl_event;
+ mod dict_groupby_sst;
+ mod drain_datanode;
++mod drop_table_region_move;
+ mod event_recorder_test_util;
+ #[macro_use]
+ mod grpc;
+```
+
+---
+
+### Incident Patch 2: `803cac9e` (2026-12-22)
+**Commit Message**: fix(datanode): answer a drop of a deregistering region with RegionBusy (#11392)
+
+* fix(datanode): answer a drop of a deregistering region with RegionBusy
+
+A Drop that reached the datanode while an earlier Drop or Close of the
+same region was still running was answered as done without calling the
+engine. When the metasrv retried a slow Drop after its RPC deadline, the
+drop procedure finished even though the first Drop could still fail,
+leaving the region behind.
+
+Return the retryable RegionBusy for such a Drop instead. A Close of a
+deregistering region and a Drop or Close of an absent region still
+return success at once.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* fix(datanode): leave logical regions of other requests to a physical deregistration
+
+A physical Drop or Close captured every registered logical region and,
+on failure, put the captured statuses back. A logical region whose own
+Drop was in flight was captured as Deregistering; if that Drop finished
+before the physical request failed, the rollback put the region back as
+Deregistering, and every later Drop of it got RegionBusy.
+
+Capture and mark only Ready logical regions. A Registering or
+Deregistering one belongs to anot
+
+**File**: `src/datanode/src/region_server.rs` (modified, +306/-34)
+```diff
+@@ -1756,11 +1756,17 @@ impl RegionServerInner {
+                     })?
+                     .clone(),
+             },
+-            RegionChange::Deregisters => match current_region_status {
++            RegionChange::Close | RegionChange::Drop => match current_region_status {
+                 Some(status) => match status.clone() {
+                     RegionEngineWithStatus::Registering(_) => {
+                         return error::RegionBusySnafu { region_id }.fail();
+                     }
++                    // An earlier drop may still fail, so a later drop must not report success.
++                    RegionEngineWithStatus::Deregistering(_)
++                        if matches!(region_change, RegionChange::Drop) =>
++                    {
++                        return error::RegionBusySnafu { region_id }.fail();
++                    }
+                     RegionEngineWithStatus::Deregistering(_) => {
+                         return Ok(CurrentEngine::EarlyReturn(0));
+                     }
+@@ -2054,7 +2060,7 @@ impl RegionServerInner {
+                 .collect::<Result<Vec<_>>>()?,
+             BatchRegionDdlRequest::Drop(requests) => requests
+                 .iter()
+-                .map(|(region_id, _)| (*region_id, RegionChange::Deregisters))
++                .map(|(region_id, _)| (*region_id, RegionChange::Drop))
+                 .collect::<Vec<_>>(),
+             BatchRegionDdlRequest::Alter(requests) => requests
+                 .iter()
+@@ -2145,7 +2151,8 @@ impl RegionServerInner {
+                 let attribute = parse_region_attribute(&clean_up.engine, &clean_up.options)?;
+                 RegionChange::OfflineCleanup(attribute)
+             }
+-            RegionRequest::Close(_) | RegionRequest::Drop(_) => RegionChange::Deregisters,
++            RegionRequest::Close(_) => RegionChange::Close,
++            RegionRequest::Drop(_) => RegionChange::Drop,
+             RegionRequest::Put(_) | RegionRequest::Delete(_) | RegionRequest::BulkInserts(_) => {
+                 RegionChange::Ingest
+             }
+@@ -2166,7 +2173,7 @@ impl RegionServerInner {
+             CurrentEngine::EarlyReturn(rows) => return Ok(RegionResponse::new(rows)),
+         };
+ 
+-        let logical_regions = if matches!(region_change, RegionChange::Deregisters) {
++        let logical_regions = if matches!(region_change, RegionChange::Close | RegionChange::Drop) {
+             self.prepare_logical_regions_for_deregistration(&engine, region_id)
+         } else {
+             Vec::new()
+@@ -2185,12 +2192,8 @@ impl RegionServerInner {
+         match result {
+             Ok(result) => {
+                 for (logical_region, _) in logical_regions {
+-                    self.set_region_status_ready(
+-                        logical_region,
+-                        engine.clone(),
+-                        RegionChange::Deregisters,
+-                    )
+-                    .await?;
++                    self.set_region_status_ready(logical_region, engine.clone(), region_change)
++                        .await?;
+                 }
+                 // Sets corresponding region status to ready.
+                 self.set_region_status_ready(region_id, engine.clone(), region_change)
+@@ -2204,8 +2207,10 @@ impl RegionServerInner {
+                 })
+             }
+             Err(err) => {
+-                for (logical_region, status) in logical_regions {
+-                    self.region_map.insert(logical_region, status);
++                for (logical_region, claimed) in logical_regions {
++                    if let Some(status) = claimed {
++                        self.region_map.insert(logical_region, status);
++                    }
+                 }
+                 // Removes the region status if the operation fails.
+                 self.unset_region_status(region_id, &engine, region_change);
+@@ -2259,7 +2264,7 @@ impl RegionServerInner {
+                     RegionEngineWithStatus::Registering(engine.clone()),
+                 );
+             }
+-            RegionChange::Deregisters => {
++            RegionChange::Close | RegionChange::Drop => {
+                 self.region_map.insert(
+                     region_id,
+                     RegionEngineWithStatus::Deregistering(engine.clone()),
+@@ -2281,7 +2286,7 @@ impl RegionServerInner {
+                 self.region_map.remove(&region_id);
+                 self.initializing_regions.remove(&region_id);
+             }
+-            RegionChange::Deregisters => {
++            RegionChange::Close | RegionChange::Drop => {
+                 self.region_map
+                     .insert(region_id, RegionEngineWithStatus::Ready(engine.clone()));
+             }
+@@ -2325,7 +2330,7 @@ impl RegionServerInner {
+                     }
+                 }
+             }
+-            RegionChange::Deregisters => {
++            RegionChange::Close | RegionChange::Drop => {
+                 info!("Region {region_id} is deregistered from engine {engine_type}");
+                 self.region_ma
+```
+
+---
+
+### Incident Patch 3: `76963b55` (2026-12-22)
+**Commit Message**: fix(mito2): remove stale query counters when regions close (#11290)
+
+* fix(mito2): clear query load counters when a region leaves service
+
+MergeScan labels its counters with the Display form of RegionId. Removing the numeric label left both series registered in the same process.
+
+Remove the matching series on close, drop and worker shutdown. A stale instance may outlive a reopen, so its destructor must not erase the counters for the current owner. Exercise both counters across a close, reopen, late release, drop and engine shutdown with another region as a control.
+
+Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
+
+* fix(mito): preserve region query counters on live replacement
+
+Use the existing RegionId display label through a shared helper for
+MergeScan emission and Mito cleanup. Exercise a same-ID follower
+catchup/reopen and assert both counters survive the replacement.
+Preserve the separate MergeScan test IDs already on main from #11292.
+
+Validated the Mito region lifecycle and live replacement tests and the
+query_load tests on the rebased tree. Full workspace CI was not run.
+
+Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: 冰水泡枸杞 <[REDACTED_EMAIL]>
+
+**File**: `src/mito2/src/engine/basic_test.rs` (modified, +125/-0)
+```diff
+@@ -2404,6 +2404,131 @@ async fn test_manifest_scan_table_filter() {
+     drop(guard);
+ }
+ 
++#[tokio::test]
++async fn test_region_query_load_metrics_lifecycle() {
++    use prometheus::core::Collector;
++    use store_api::metrics::{REGION_LABEL, REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
++    use store_api::region_request::{RegionCloseRequest, RegionDropRequest};
++
++    let mut env = TestEnv::with_prefix("query-load-metrics").await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(u32::MAX, 71);
++    let other_id = RegionId::new(u32::MAX, 72);
++    let request = CreateRequestBuilder::new().build();
++    let record_load = |id: RegionId| {
++        // MergeScan exports the Display form of the physical region ID.
++        let label = id.to_string();
++        for counter in [&*REGION_QUERY_CPU_TIME, &*REGION_QUERY_SCANNED_BYTES] {
++            counter.with_label_values(&[&label]).inc();
++        }
++    };
++    let assert_present = |id: RegionId, expected: bool| {
++        let label = id.to_string();
++        for counter in [&*REGION_QUERY_CPU_TIME, &*REGION_QUERY_SCANNED_BYTES] {
++            // Looking up a counter by label would recreate a removed series.
++            let present = counter.collect().iter().any(|family| {
++                family.get_metric().iter().any(|metric| {
++                    metric
++                        .get_label()
++                        .iter()
++                        .any(|pair| pair.name() == REGION_LABEL && pair.value() == label)
++                })
++            });
++            assert_eq!(present, expected, "{label}");
++        }
++    };
++    for id in [region_id, other_id] {
++        engine
++            .handle_request(id, RegionRequest::Create(request.clone()))
++            .await
++            .unwrap();
++        record_load(id);
++        assert_present(id, true);
++    }
++
++    let old_region = engine.get_region(region_id).unwrap();
++    engine
++        .handle_request(
++            region_id,
++            RegionRequest::Close(RegionCloseRequest::default()),
++        )
++        .await
++        .unwrap();
++    assert_present(region_id, false);
++    assert_present(other_id, true);
++
++    reopen_region(&engine, region_id, request.table_dir, true, HashMap::new()).await;
++    record_load(region_id);
++    drop(old_region);
++    assert_present(region_id, true);
++
++    engine
++        .handle_request(
++            region_id,
++            RegionRequest::Drop(RegionDropRequest {
++                fast_path: false,
++                force: false,
++                partial_drop: false,
++            }),
++        )
++        .await
++        .unwrap();
++    assert_present(region_id, false);
++    assert_present(other_id, true);
++    engine.stop().await.unwrap();
++    assert_present(other_id, false);
++}
++
++#[tokio::test]
++async fn test_region_query_load_metrics_survive_live_replacement() {
++    use store_api::metrics::{
++        REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
++    };
++    use store_api::region_request::RegionCatchupRequest;
++
++    let mut env = TestEnv::with_prefix("query-load-replacement").await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let id = RegionId::new(u32::MAX, 73);
++    let request = CreateRequestBuilder::new().build();
++    let schema = rows_schema(&request);
++    engine
++        .handle_request(id, RegionRequest::Create(request))
++        .await
++        .unwrap();
++    // A non-empty memtable makes the follower catchup reopen the live region.
++    put_rows(
++        &engine,
++        id,
++        Rows {
++            schema,
++            rows: build_rows(0, 1),
++        },
++    )
++    .await;
++    engine.set_region_role(id, RegionRole::Follower).unwrap();
++    let old = engine.get_region(id).unwrap();
++    let label = region_query_load_label(id);
++    let labels = &[label.as_str()];
++    REGION_QUERY_CPU_TIME.with_label_values(labels).inc_by(7);
++    REGION_QUERY_SCANNED_BYTES
++        .with_label_values(labels)
++        .inc_by(43);
++
++    engine
++        .handle_request(id, RegionRequest::Catchup(RegionCatchupRequest::default()))
++        .await
++        .unwrap();
++    assert!(!Arc::ptr_eq(&old, &engine.get_region(id).unwrap()));
++    drop(old);
++    // Reacquire both counters: a handle retained across removal still has its old value.
++    assert_eq!(REGION_QUERY_CPU_TIME.with_label_values(labels).get(), 7);
++    assert_eq!(
++        REGION_QUERY_SCANNED_BYTES.with_label_values(labels).get(),
++        43
++    );
++    engine.stop().await.unwrap();
++}
++
+ #[tokio::test]
+ async fn test_region_manifest_size_metrics_lifecycle() {
+     use crate::metrics::manifest_size::remove_region_manifest_size;
+```
+
+**File**: `src/mito2/src/region.rs` (modified, +9/-9)
+```diff
+@@ -41,7 +41,9 @@ use store_api::ManifestVersion;
+ use store_api::codec::PrimaryKeyEncoding;
+ use store_api::logstore::provider::Provider;
+ use store_api::metadata::RegionMetadataRef;
+-use store_api::metrics::{REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
++use store_api::metrics::{
++    REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
++};
+ use store_api::region_engine::{
+     RegionManifestInfo, RegionRole, RegionStatistic, SettableRegionRoleState,
+ };
+@@ -559,8 +561,12 @@ impl MitoRegion {
+         }
+     }
+ 
+-    fn remove_region_metrics(&self) {
+-        let region_id = self.region_id.as_u64().to_string();
++    /// Remove metrics when the worker stops serving this region ID. An old
++    /// instance may outlive a reopen and must not clear the new counters on drop.
++    pub(crate) fn deactivate_region_metrics(&self) {
++        self.deactivate_region_manifest_size_metric();
++
++        let region_id = region_query_load_label(self.region_id);
+         let labels = &[region_id.as_str()];
+         let _ = REGION_QUERY_CPU_TIME.remove_label_values(labels);
+         let _ = REGION_QUERY_SCANNED_BYTES.remove_label_values(labels);
+@@ -1840,12 +1846,6 @@ impl MitoRegion {
+     }
+ }
+ 
+-impl Drop for MitoRegion {
+-    fn drop(&mut self) {
+-        self.remove_region_metrics();
+-    }
+-}
+-
+ /// Result of publishing rebuilt index metadata to the manifest.
+ #[derive(Debug)]
+ pub(crate) enum IndexPublication {
+```
+
+**File**: `src/mito2/src/worker.rs` (modified, +1/-1)
+```diff
+@@ -2193,7 +2193,7 @@ impl<S> RegionWorkerLoop<S> {
+         // Closes remaining regions.
+         let regions = self.regions.list_regions();
+         for region in &regions {
+-            region.deactivate_region_manifest_size_metric();
++            region.deactivate_region_metrics();
+             region.stop().await;
+         }
+         // Another engine may open these regions from the same storage after the stop. Regions
+```
+
+**File**: `src/mito2/src/worker/handle_close.rs` (modified, +1/-1)
+```diff
+@@ -152,7 +152,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
+         self.series_index_task_state.forget_wake(region_id);
+         self.granted_leases.remove(region_id);
+         self.deferred_lease_work.remove(&region_id);
+-        region.deactivate_region_manifest_size_metric();
++        region.deactivate_region_metrics();
+         self.cancel_tail_replay(region_id);
+         self.fail_region_stalled_requests_as_not_found(&region_id);
+         self.reject_region_requests_as_not_found(region_id);
+```
+
+**File**: `src/mito2/src/worker/handle_drop.rs` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ where
+         self.series_index_task_state.forget_wake(region_id);
+         self.granted_leases.remove(region_id);
+         self.deferred_lease_work.remove(&region_id);
+-        region.deactivate_region_manifest_size_metric();
++        region.deactivate_region_metrics();
+         self.cancel_tail_replay(region_id);
+         self.dropping_regions.insert_region(region.clone());
+         // The region is no longer served once it leaves the map, so unregister its
+```
+
+**File**: `src/query/src/dist_plan/merge_scan.rs` (modified, +4/-2)
+```diff
+@@ -65,7 +65,9 @@ use session::context::{
+     SUPPORT_FLIGHT_METRICS_BEFORE_BATCH_EXTENSION_KEY,
+ };
+ use store_api::metric_engine_consts::DATA_SCHEMA_TABLE_ID_COLUMN_NAME;
+-use store_api::metrics::{REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES};
++use store_api::metrics::{
++    REGION_QUERY_CPU_TIME, REGION_QUERY_SCANNED_BYTES, region_query_load_label,
++};
+ use store_api::storage::{RegionId, RegionNumber, ScanReadPolicy, TableId};
+ use table::table_name::TableName;
+ use tokio::sync::OnceCell;
+@@ -1632,7 +1634,7 @@ fn region_scan_load(metrics: &RecordBatchMetrics) -> ReadItem {
+ }
+ 
+ fn report_region_query_load(region_id: RegionId, load: &ReadItem) {
+-    let region_id = region_id.to_string();
++    let region_id = region_query_load_label(region_id);
+     REGION_QUERY_CPU_TIME
+         .with_label_values(&[&region_id])
+         .inc_by(load.cpu_time);
+```
+
+**File**: `src/store-api/src/metrics.rs` (modified, +7/-0)
+```diff
+@@ -15,9 +15,16 @@
+ use lazy_static::lazy_static;
+ use prometheus::{HistogramVec, IntCounterVec, register_histogram_vec, register_int_counter_vec};
+ 
++use crate::storage::RegionId;
++
+ /// Region id label.
+ pub const REGION_LABEL: &str = "region_id";
+ 
++/// Prometheus label used to record and remove per-region query load.
++pub fn region_query_load_label(region_id: RegionId) -> String {
++    region_id.to_string()
++}
++
+ lazy_static! {
+     pub static ref CONVERT_REGION_BULK_REQUEST: HistogramVec = register_histogram_vec!(
+         "greptime_datanode_convert_region_request",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11503** (closed): perf(mito2): cut allocation and label work in series index merges (@v0y4g3r)
-- **PR #11501** (2026-12-21): perf(mito2): decode Narthex tag dictionaries without per-value allocations (@killme2008)
-- **PR #11500** (2026-12-21): chore(release): bump workspace version to 1.4.0-beta.2 (@discord9)
-- **PR #11498** (closed): refactor(mito2): separate leader mode from region operations (@WenyXu)
-- **PR #11496** (2026-12-21): fix(mito2): queue bulk inserts while entering staging (@WenyXu)
-- **PR #11495** (2026-12-21): chore(release): sync v1.4.0-beta.2 with main at a3b732eff7d (@discord9)
+- **PR #11544** (2026-12-22): perf(promql): locate a single instant candidate by binary search (@discord9)
+- **PR #11543** (2026-12-22): perf(promql): skip native scans for impossible missing-label matchers (@discord9)
+- **PR #11534** (2026-12-22): fix(ci): restore nightly JSONBench comparisons across busy periods (@MichaelScofield)
+- **PR #11531** (2026-12-22): fix(meta): allow early repartitioning of Parquet metric tables (@WenyXu)
+- **PR #11529** (2026-12-22): feat(servers): expose retry hint in HTTP error response header (@daviderli614)
+- **PR #11524** (2026-12-22): perf(mito2): share manifest and SST file maps across snapshots (@WenyXu)
 
 ---
 
@@ -3379,58 +2900,64 @@ Remove the DataFusion UDF calibration sweep (abs/ceil/floor/sqrt are covered by 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. servers): fix ingestion protocol and table batcher bugs
+## X. common-meta): drop a logical table's region on the current leader
 
 **RULE**:
-When implementing operations in `src/frontend/src/instance/otlp/trace_ingest.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/meta/src/ddl/drop_table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79ac65ec`: servers): fix ingestion protocol and table batcher bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aebc328f`: common-meta): drop a logical table's region on the current leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/frontend/src/instance/otlp/trace_ingest.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/ddl/drop_table.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        mut groups: Vec<TraceSpanGroup>,
-        let mut failure_messages = TraceFailureMessages::default();
-        let rejected_spans = Self::reject_unrepresentable_spans(&mut groups, &mut failure_messages);
-            outcome: TraceIngestOutcome {
-                rejected_spans,
-                ..Default::default()
-            },
-            failure_messages,
-    /// Drops spans whose timestamps do not fit the signed nanoseconds stored in
-    /// trace tables, recording each as rejected, so every data model reports
-    /// them per span instead of failing a chunk after earlier chunks committed.
-    fn reject_unrepresentable_spans(
-        groups: &mut [TraceSpanGroup],
-        failure_messages: &mut TraceFailureMessages,
-    ) -> usize {
-        let mut rejected = 0;
-        for group in groups {
-            group.spans.retain(|span| match span.timestamps_nano() {
-                Ok(_) => true,
-                Err(err) => {
-                    rejected += 1;
-                    let (cause, shown_cause) = Self::trace_failure_cause(&err);
-                    Self::push_trace_failure_message(
-                        failure_messages,
-                        "span_rejected",
-      
+    ///
+    /// Dropping a logical table keeps the physical regions and their route, so it registers none.
+        if self.data.parent_physical_table_id().is_some() {
+            return Ok(());
+        }
+
+    /// Returns the current region routes of the physical table of a logical table, or the stored
+    /// ones with current addresses if the physical table has no route.
+    ///
+    /// Returns a retryable error if the physical table has a route in which a region has no leader
+    /// or its leader is downgrading.
+    async fn current_region_routes(&self, physical_table_id: TableId) -> Result<Vec<RegionRoute>> {
+        let storage = self
+            .context
+            .table_metadata_manager
+            .table_route_manager()
+            .table_route_storage();
+        let Some(table_route) = storage.get(physical_table_id).await? else {
+            // The physical table is being dropped too.
+            let mut region_routes = self.data.physical_region_routes.clone();
+            storage.remap_region_routes(&mut region_routes).await?;
+            return Ok(region_routes);
+        };
+        if let Some(route) = table_route
+            .region_routes()?
+            .iter()
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        groups: Vec<TraceSpanGroup>,
-            outcome: TraceIngestOutcome::default(),
-            failure_messages: TraceFailureMessages::default(),
+    pub async fn on_datanode_drop_regions(&mut self, retrying: bool) -> Result<Status> {
+        if retrying {
+                &self.data.physical_region_routes,
+        self.context
+            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(
+                &self.data.physical_region_routes,
+            ))
+            .await;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79ac65ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aebc328f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

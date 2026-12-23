@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T02:05:05.040Z",
+  "timestamp": "2026-12-23T00:31:33.140Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-nousresearch-arete-27b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-nousresearch-arete-27b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T02:05:05.040Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T00:31:33.140Z`  
 > **Learning ID**: `LEARN-EVO-hf-nousresearch-arete-27b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-nousresea`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T02:04:45.610Z  
+> **Timestamp**: 2026-12-23T00:31:10.083Z  
 > **Learning ID**: `learn-huggingface-nousresearch-arete-27b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/NousResearch/Arete-27B](https://huggingface.co/NousResearch/Arete-27B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:04:45.443Z  
+> **Harvest Timestamp**: 2026-12-23T00:31:09.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 16164 downloads | 645 likes
+- **Stars / Engagement**: 8555 downloads | 643 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T00:13:22.235Z",
+  "last_updated": "2026-12-23T00:31:37.901Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -19641,8 +19641,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "f7cf09abea5ed015af504d5cef66865417ce50c7812dfd8f4ddba350eee24352",
-      "created_at": "2026-12-21T17:07:02.508Z"
+      "content_hash": "6ef0dd36d2ebb80de78464efdf8f174c013fc970233d5fb60ac3f7bd86b500f5",
+      "created_at": "2026-12-23T00:31:29.074Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19710,8 +19710,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "ed2e884062ec69c62253627cace75a92c49f9d5f26e570f8029adababbe47c16",
-      "created_at": "2026-12-20T08:08:09.492Z"
+      "content_hash": "d59d02652c22e4d1629920983d431beca58bbaa8eabc7ded797ac492d4c53a91",
+      "created_at": "2026-12-23T00:31:37.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -22981,8 +22981,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "a6254204937544585260fac790c012b21cc076ee793d73fea6f6c6a25fafdc84",
-      "created_at": "2026-12-21T18:15:48.696Z"
+      "content_hash": "2d9b61927fcaf46ae201b9a7ef1b476fd833fb46d1e93389dd0a8695d08b91da",
+      "created_at": "2026-12-23T00:31:34.899Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -27611,8 +27611,8 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-research-knowledge-intelligence-nousresearch-arete-27b.md",
       "repository": "NousResearch/Arete-27B",
-      "content_hash": "5a811e481d4a30de1331f9148bb23d0577cd83a492ed80e5e1d541ff440b9a35",
-      "created_at": "2026-12-17T02:04:46.820Z"
+      "content_hash": "8593452610f50ee04a08ba1572f0cde3269b42ceb3a990a74cc87397ba2f74de",
+      "created_at": "2026-12-23T00:31:11.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -27620,8 +27620,8 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nousresearch-arete-27b-learnings-research-knowledge-intelligence-hf-nousresea.md",
       "repository": "hf-nousresearch-arete-27b-learnings",
-      "content_hash": "d497074a91e6ffc898a8aefcbee776e9982d37e92712ee5abe2065a4e7b3a697",
-      "created_at": "2026-12-17T02:05:05.180Z"
+      "content_hash": "c50a850e3fb48505d56ba15ef93c683e01bbc0f6cd8c5d508172cd64ed482d28",
+      "created_at": "2026-12-23T00:31:33.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-h3-image-core-invariants",
@@ -30109,8 +30109,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "0d84fefa0117472e88d16fc54bb3804355773532a2e67cd5771ff81ea5c37218",
-      "created_at": "2026-12-21T18:15:35.250Z"
+      "content_hash": "55f6630dcfbaec508769c1052cbb86306e65be24df55a99d8849d7d07f964ea6",
+      "created_at": "2026-12-23T00:31:24.677Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",

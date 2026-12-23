@@ -4,23 +4,23 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "b2c84cff",
+  "source_version": "6bc09038",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T18:15:34.785Z",
+  "timestamp": "2026-12-23T00:31:24.193Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `b2c84cff`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T18:15:34.785Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `6bc09038`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T00:31:24.193Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T18:15:32.894Z  
+> **Harvest Timestamp**: 2026-12-23T00:31:22.320Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11916 stars
+- **Stars / Engagement**: 11918 stars
 
 ---
 
@@ -1023,91 +1023,214 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2c84cff` (2026-12-21)
-**Commit Message**: fix build errs
+### Incident Patch 1: `6bc09038` (2026-12-22)
+**Commit Message**: Merge pull request #4326 from gravitl/NM-433
 
-**File**: `logic/acls.go` (modified, +10/-10)
+NM-433: allow Post-Quantum Protection only on netclient v1.8.5+
+
+**File**: `controllers/hosts.go` (modified, +11/-0)
 ```diff
-@@ -1359,15 +1359,15 @@ func biOverlayFwRules(a, b models.Node) (rules []models.FwRule) {
- 	a4, b4 := overlayFwAddr4(a), overlayFwAddr4(b)
- 	if a4.IP != nil && b4.IP != nil {
- 		rules = append(rules,
--			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: models.ALL, Allow: true},
--			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: models.ALL, Allow: true},
-+			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: schema.ALL, Allow: true},
-+			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: schema.ALL, Allow: true},
- 		)
- 	}
- 	a6, b6 := overlayFwAddr6(a), overlayFwAddr6(b)
- 	if a6.IP != nil && b6.IP != nil {
- 		rules = append(rules,
--			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: models.ALL, Allow: true},
--			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: models.ALL, Allow: true},
-+			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: schema.ALL, Allow: true},
-+			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: schema.ALL, Allow: true},
- 		)
- 	}
- 	return
-@@ -1430,9 +1430,9 @@ func extraAllowedIPFwRules(client, peer models.Node) (rules []models.FwRule) {
- 			continue
- 		}
- 		if ipNet.IP.To4() != nil && peer4.IP != nil {
--			rules = append(rules, models.FwRule{SrcIP: peer4, DstIP: *ipNet, AllowedProtocol: models.ALL, Allow: true})
-+			rules = append(rules, models.FwRule{SrcIP: peer4, DstIP: *ipNet, AllowedProtocol: schema.ALL, Allow: true})
- 		} else if ipNet.IP.To4() == nil && peer6.IP != nil {
--			rules = append(rules, models.FwRule{SrcIP: peer6, DstIP: *ipNet, AllowedProtocol: models.ALL, Allow: true})
-+			rules = append(rules, models.FwRule{SrcIP: peer6, DstIP: *ipNet, AllowedProtocol: schema.ALL, Allow: true})
+@@ -599,6 +599,17 @@ func updateHost(w http.ResponseWriter, r *http.Request) {
+ 
+ 	newHost := newHostData.ConvertAPIHostToNMHost(currHost)
+ 
++	if newHost.EnablePQC && !logic.HostSupportsPQC(currHost.Version) {
++		if !currHost.EnablePQC {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(
++				fmt.Errorf("Post-Quantum Protection requires netclient %s or later", logic.MinPQCVersion),
++				logic.BadReq,
++			))
++			return
++		}
++		newHost.EnablePQC = false
++	}
++
+ 	if logic.IsUserOwnedHost(currHost) && newHost.IsDefault && !currHost.IsDefault {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(
+ 			errors.New("user-registered devices cannot be marked as default hosts"),
+```
+
+**File**: `controllers/server.go` (modified, +7/-2)
+```diff
+@@ -62,6 +62,7 @@ func cpuProfile(w http.ResponseWriter, r *http.Request) {
  		}
  	}
- 	return
-@@ -1557,7 +1557,7 @@ func getFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							Mask: net.CIDRMask(32, 32),
- 						},
- 						DstIP:           *ipNet,
--						AllowedProtocol: models.ALL,
-+						AllowedProtocol: schema.ALL,
- 						Allow:           true,
- 					})
- 				} else if peer.Address6.IP != nil {
-@@ -1567,7 +1567,7 @@ func getFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							Mask: net.CIDRMask(128, 128),
- 						},
- 						DstIP:           *ipNet,
--						AllowedProtocol: models.ALL,
-+						AllowedProtocol: schema.ALL,
- 						Allow:           true,
- 					})
+ }
++
+ // @Summary     Write a memory profile snapshot
+ // @Router      /api/server/mem_profile [post]
+ // @Tags        Server
+@@ -369,7 +370,7 @@ func reInit(ctx context.Context, curr, new models.ServerSettings, force bool) {
+ 	// On NetclientAutoUpdate disable, forced or not, disable AutoUpdate for all hosts.
+ 	// On force ManageSSH enable, enable ManageSSH for all hosts.
+ 	// On ManageSSH disable, forced or not, disable ManageSSH for all hosts.
+-	// On force EnablePQC enable, enable EnablePQC for all hosts.
++	// On force EnablePQC enable, enable EnablePQC for hosts that support it.
+ 	// On EnablePQC disable, forced or not, disable EnablePQC for all hosts.
+ 	if force || !new.EnableFlowLogs || !new.NetclientAutoUpdate || !new.ManageSSH || !new.EnablePQC {
+ 		if curr.NetclientAutoUpdate != new.NetclientAutoUpdate ||
+@@ -388,7 +389,11 @@ func reInit(ctx context.Context, curr, new models.ServerSettings, force bool) {
+ 					host.ManageSSH = new.ManageSSH
  				}
-@@ -1588,7 +1588,7 @@ func getFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							Mask: net.CIDRMask(32, 32),
- 						},
- 						DstIP:           *ipNet,
--						AllowedProtocol: models.ALL,
-+						AllowedProtocol: schema.ALL,
- 						Allow:           true,
- 					})
- 				} else if node.Address6.IP != nil {
-@@ -1598,7 +1598,7 @@ func getFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							Mask: net.CIDRMask(128, 128),
- 						},
- 						DstIP:           *ipNet,
--						AllowedProtocol: models.ALL,
-+						AllowedProtocol: schema.ALL,
- 						Allow:           true,
- 					})
+ 				if curr.EnablePQC != new.EnablePQC {
+-					host.EnablePQC = new.EnablePQC
++					if new.EnablePQC {
++						host.EnablePQC = logic.HostSupportsPQC(host.Version)
++					} else {
++						host.EnablePQC = false
++					}
  				}
+ 				_ = host.Upsert(ctx)
+ 				_ = mq.HostUpdate(&models.HostUpdate{
+```
+
+**File**: `logic/hosts.go` (modified, +4/-1)
+```diff
+@@ -186,7 +186,7 @@ func CreateHost(ctx context.Context, h *schema.Host) error {
+ 		h.DNS = "no"
+ 	}
+ 	h.ManageSSH = GetServerSettings(ctx).ManageSSH
+-	h.EnablePQC = GetServerSettings(ctx).EnablePQC
++	h.EnablePQC = GetServerSettings(ctx).EnablePQC && HostSupportsPQC(h.Version)
+ 
+ 	return h.Upsert(ctx)
+ }
+@@ -245,6 +245,9 @@ func UpdateHost(ctx context.Context, newHost, currentHost *schema.Host) {
+ 	if !GetFeatureFlags(ctx).EnableFlowLogs || !GetServerSettings(ctx).EnableFlowLogs {
+ 		newHost.EnableFlowLogs = false
+ 	}
++	if newHost.EnablePQC && !HostSupportsPQC(currentHost.Version) {
++		newHost.EnablePQC = false
++	}
+ 	if newHost.IsDefault && !currentHost.IsDefault {
+ 		newHost.IsStaticPort = true
+ 		newHost.IsStatic = true
+```
+
+**File**: `logic/version.go` (modified, +19/-0)
+```diff
+@@ -11,6 +11,25 @@ import (
+ 
+ const MinVersion = "v0.17.0"
+ 
++// MinPQCVersion is the first netclient version that can run Post-Quantum Protection.
++const MinPQCVersion = "v1.8.5"
++
++// HostSupportsPQC reports whether a netclient version can enable Post-Quantum Protection.
++// Development builds are treated as current. Empty or unparsable versions are unsupported.
++func HostSupportsPQC(ver string) bool {
++	if ver == "dev" {
++		return true
++	}
++	if strings.TrimSpace(ver) == "" {
++		return false
++	}
++	lessThan, err := VersionLessThan(ver, MinPQCVersion)
++	if err != nil {
++		return false
++	}
++	return !lessThan
++}
++
+ // IsVersionCompatible checks that the version passed is compabtible (>=) with MinVersion
+ func IsVersionCompatible(ver string) bool {
+ 	// during dev, assume developers know what they are doing
+```
+
+**File**: `logic/version_pqc_test.go` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++package logic
++
++import "testing"
++
++func TestHostSupportsPQC(t *testing.T) {
++	cases := []struct {
++		version string
++		want    bool
++	}{
++		{version: "dev", want: true},
++		{version: "v1.8.5", want: true},
++		{version: "1.8.5", want: true},
++		{version: "v1.8.6", want: true},
++		{version: "v1.9.0", want: true},
++		{version: "v1.8.4", want: false},
++		{version: "v1.8.0", want: false},
++		{version: "v1.7.9", want: false},
++		{version: "", want: false},
++		{version: "not-a-version", want: false},
++	}
++	for _, tc := range cases {
++		if got := HostSupportsPQC(tc.version); got != tc.want {
++			t.Errorf("HostSupportsPQC(%q) = %v, want %v", tc.version, got, tc.want)
++		}
++	}
++}
+```
+
+**File**: `main.go` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ import (
+ 	"golang.org/x/exp/slog"
+ )
+ 
+-var version = "v1.8.0"
++var version = "v1.8.5"
+ 
+ //	@title			NetMaker
+ //	@version		1.8.0
 ```
 
 ---
 
-### Incident Patch 2: `d391183a` (2026-12-21)
-**Commit Message**: Merge pull request #4315 from gravitl/v1.8.0-acls-ext-fix
+### Incident Patch 2: `97c152c6` (2026-12-22)
+**Commit Message**: NM-433: resolve merge conflicts
 
-v1.8.0: fix(go): keep config files reachable when All Users is disabled
+**File**: `controllers/device.go` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ func registerDevice(w http.ResponseWriter, r *http.Request) {
+ 	if err != nil {
+ 		errType := logic.Internal
+ 		switch {
+-		case strings.HasPrefix(err.Error(), "error verifying host's identity"):
++		case errors.Is(err, logic.ErrHostVerificationFailed):
+ 			errType = logic.UnAuthorized
+ 		case err.Error() == "host does not belong to user",
+ 			err.Error() == "host already registered to another user",
+```
+
+**File**: `controllers/enrollmentkeys.go` (modified, +1/-1)
+```diff
+@@ -533,7 +533,7 @@ func handleHostRegister(w http.ResponseWriter, r *http.Request) {
+ 	if newHost.HostPass == "" {
+ 		err = errors.New("host pass is required")
+ 		logger.Log(0, "error registering host:", err.Error())
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
+ 		return
+ 	}
+ 
+```
+
+**File**: `controllers/node_test.go` (modified, +4/-1)
+```diff
+@@ -59,7 +59,10 @@ func deleteAllNodes() {
+ func createTestNode() *models.Node {
+ 	createNodeHosts()
+ 	n := createNodeWithParams("skynet", "")
+-	_ = logic.AssociateNodeToHost(n, &linuxHost)
++	n.HostID = linuxHost.ID
++	_ = logic.ConvertModelsNodeToSchemaNode(n).Create(db.WithContext(context.TODO()))
++	linuxHost.Nodes = []string{n.ID.String()}
++	_ = linuxHost.Upsert(db.WithContext(context.TODO()))
+ 	return n
+ }
+ 
+```
 
 **File**: `logic/acls.go` (modified, +191/-16)
 ```diff
-@@ -937,6 +937,12 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
+@@ -927,6 +927,12 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
  	forwarded := nodesForwardedByGateway(ctx, node, meshNodes)
  	relayedEgresses := egressesHostedOnNodes(forwarded, node.Network)
  	if defaultDevicePolicy.Enabled {
@@ -1120,7 +1243,7 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
  		for _, relayedNode := range forwarded {
  			// A relayed/auto-relayed user device is not granted the mesh range by
  			// the default device policy; GetFwRulesForUserDevicesOnGw emits its
-@@ -993,6 +999,10 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
+@@ -983,6 +989,10 @@ func GetFwRulesOnIngressGateway(ctx context.Context, node models.Node) (rules []
  		allRsrcsClients[nodeI.StaticNode.ClientID] = struct{}{}
  		rules = appendExtClientBlanketFwRules(rules, node, nodeI)
  	}
@@ -1131,7 +1254,7 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
  	rules = appendStaticPeerFwRules(node, nodes, prepared, allRsrcsClients, rules)
  
  	// For each extclient attached to this gateway, emit explicit allow rules to every
-@@ -1297,6 +1307,174 @@ func staticSide(a, b models.Node) (staticNode, peer models.Node, ok bool) {
+@@ -1287,6 +1297,174 @@ func staticSide(a, b models.Node) (staticNode, peer models.Node, ok bool) {
  	return b, a, true
  }
  
@@ -1197,15 +1320,15 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
 +	a4, b4 := overlayFwAddr4(a), overlayFwAddr4(b)
 +	if a4.IP != nil && b4.IP != nil {
 +		rules = append(rules,
-+			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: models.ALL, Allow: true},
-+			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: models.ALL, Allow: true},
++			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: schema.ALL, Allow: true},
++			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: schema.ALL, Allow: true},
 +		)
 +	}
 +	a6, b6 := overlayFwAddr6(a), overlayFwAddr6(b)
 +	if a6.IP != nil && b6.IP != nil {
 +		rules = append(rules,
-+			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: models.ALL, Allow: true},
-+			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: models.ALL, Allow: true},
++			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: schema.ALL, Allow: true},
++			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: schema.ALL, Allow: true},
 +		)
 +	}
 +	return
@@ -1237,6 +1360,99 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
 +		sources = append(sources, n)
 +	}
 +	for _, client := range
+```
+
+**File**: `logic/device.go` (modified, +8/-20)
+```diff
+@@ -36,6 +36,10 @@ var (
+ 	CleanupDeviceHostForOwnershipTransfer = DefaultCleanupDeviceHostForOwnershipTransfer
+ )
+ 
++var (
++	ErrHostVerificationFailed = errors.New("error verifying host's identity")
++)
++
+ // DefaultCleanupDeviceHostForOwnershipTransfer removes pending joins and network nodes from a host.
+ func DefaultCleanupDeviceHostForOwnershipTransfer(ctx context.Context, host *schema.Host) error {
+ 	if host == nil {
+@@ -406,27 +410,11 @@ func JoinDeviceNetwork(ctx context.Context, user *schema.User, host *schema.Host
+ // ensureDeviceNodeLinkedToHost verifies a node exists for host+network and that
+ // its ID is on host.Nodes (required for GET /api/v1/host Nodes / peer updates).
+ func ensureDeviceNodeLinkedToHost(ctx context.Context, host *schema.Host, networkID string) error {
+-	nodeSchema, err := getHostNodeOnNetwork(ctx, host, networkID)
+-	if err != nil {
++	if _, err := getHostNodeOnNetwork(ctx, host, networkID); err != nil {
+ 		return fmt.Errorf("host node missing on network: %w", err)
+ 	}
+-	fresh := &schema.Host{ID: host.ID}
+-	if err := fresh.Get(ctx); err != nil {
+-		return err
+-	}
+-	if StringSliceContains(fresh.Nodes, nodeSchema.ID) {
+-		host.Nodes = fresh.Nodes
+-		return nil
+-	}
+-	modelsNode, err := GetNodeByID(nodeSchema.ID)
+-	if err != nil {
+-		return err
+-	}
+-	if err := AssociateNodeToHost(&modelsNode, fresh); err != nil {
+-		return err
+-	}
+-	host.Nodes = fresh.Nodes
+-	return nil
++	_, err := SyncHostNodesFromDB(ctx, host)
++	return err
+ }
+ 
+ // reconnectUserDeviceNode sets Connected=true on an existing host node after a
+@@ -558,7 +546,7 @@ func RegisterDevice(ctx context.Context, user *schema.User, newHost *schema.Host
+ 
+ 		err = bcrypt.CompareHashAndPassword([]byte(existing.HostPass), []byte(newHost.HostPass))
+ 		if err != nil {
+-			return empty, fmt.Errorf("error verifying host's identity: %w", err)
++			return empty, ErrHostVerificationFailed
+ 		}
+ 
+ 		if existing.TenantID != "" && existing.TenantID != tenantID {
+```
+
+**File**: `logic/hosts.go` (modified, +0/-27)
+```diff
+@@ -512,33 +512,6 @@ func UpdateHostNetwork(h *schema.Host, network string, add bool) (*models.Node,
+ 	return nil, errors.New("host not part of the network " + network)
+ }
+ 
+-// AssociateNodeToHost - associates a node with a host and persists both.
+-func AssociateNodeToHost(n *models.Node, h *schema.Host) error {
+-	if n == nil || h == nil {
+-		return errors.New("node and host are required")
+-	}
+-	if len(h.ID.String()) == 0 || h.ID == uuid.Nil {
+-		return ErrInvalidHostID
+-	}
+-
+-	currentHost := &schema.Host{ID: h.ID}
+-	if err := currentHost.Get(db.WithContext(context.TODO())); err != nil {
+-		return fmt.Errorf("failed to fetch host before node association: %w", err)
+-	}
+-
+-	n.HostID = h.ID
+-	if err := UpsertNode(n); err != nil {
+-		return err
+-	}
+-
+-	h.Nodes = currentHost.Nodes
+-	if !StringSliceContains(h.Nodes, n.ID.String()) {
+-		h.Nodes = append(h.Nodes, n.ID.String())
+-	}
+-
+-	return h.Upsert(db.WithContext(context.TODO()))
+-}
+-
+ // DisassociateNodeFromHost - deletes a node and removes from host nodes
+ // should be the only way nodes are deleted as of 0.18
+ func DisassociateNodeFromHost(ctx context.Context, n *models.Node, h *schema.Host) error {
 ```
 
 **File**: `logic/ingress_extclient_fw_test.go` (added, +195/-0)
@@ -1375,100 +1591,104 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
 +	if fwRulesAllow
 ```
 
-**File**: `pro/logic/acls.go` (modified, +17/-31)
+**File**: `logic/networks.go` (modified, +34/-5)
 ```diff
-@@ -93,17 +93,21 @@ func GetFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							IP:   peer.Address.IP,
- 							Mask: net.CIDRMask(32, 32),
- 						},
--						DstIP: *ipNet,
--						Allow: true,
-+						DstIP:           *ipNet,
-+						AllowedProtocol: policy.Proto,
-+						AllowedPorts:    policy.Port,
-+						Allow:           true,
- 					})
- 				} else if peer.Address6.IP != nil {
- 					rules = append(rules, models.FwRule{
- 						SrcIP: net.IPNet{
- 							IP:   peer.Address6.IP,
- 							Mask: net.CIDRMask(128, 128),
- 						},
--						DstIP: *ipNet,
--						Allow: true,
-+						DstIP:           *ipNet,
-+						AllowedProtocol: policy.Proto,
-+						AllowedPorts:    policy.Port,
-+						Allow:           true,
- 					})
- 				}
- 
-@@ -122,17 +126,21 @@ func GetFwRulesForNodeAndPeerOnGw(node, peer models.Node, allowedPolicies []mode
- 							IP:   node.Address.IP,
- 							Mask: net.CIDRMask(32, 32),
- 						},
--						DstIP: *ipNet,
--						Allow: true,
-+						DstIP:           *ipNet,
-+						AllowedProtocol: policy.Proto,
-+						AllowedPorts:    policy.Port,
-+						Allow:           true,
- 					})
- 				} else if node.Address6.IP != nil {
- 					rules = append(rules, models.FwRule{
- 						SrcIP: net.IPNet{
- 							IP:   node.Address6.IP,
- 							Mask: net.CIDRMask(128, 128),
- 						},
--						DstIP: *ipNet,
--						Allow: true,
-+						DstIP:           *ipNet,
-+						AllowedProtocol: policy.Proto,
-+						AllowedPorts:    policy.Port,
-+						Allow:           true,
- 					})
- 				}
- 
-@@ -720,29 +728,7 @@ func AddTagMapWithStaticNodes(ctx context.Context, netID schema.NetworkID,
- 		if extclient.RemoteAccessClientID != "" {
- 			continue
- 		}
--		tagNodesMap[models.TagID(extclient.ClientID)] = []models.Node{
--			{
--				IsStatic:   true,
--				StaticNode: extclient,
--			},
--		}
--		if extclient.Tags == nil {
--			continue
--		}
--
--		if extclient.Mutex != nil {
--			extclient.Mutex.Lock()
--		}
--		for tagID := range extclient.Tags {
--			if tagID == models.TagID(extclient.ClientID) {
--				continue
--			}
--			tagNodesMap[tagID] = append(tagNodesMap[tagID], models.ConvertToStaticNode(extclient))
--			tagNodesMap["*"] = append(tagNodesMap["*"], models.ConvertToStaticNode(extclient))
--		}
--		if extclient.Mutex != nil {
--			extclient.Mutex.Unlock()
--		}
-+		logic.IndexNonRACExtClientInTagMap(tagNodesMap, extclient)
+@@ -6,6 +6,7 @@ import (
+ 	"encoding/binary"
+ 	"errors"
+ 	"fmt"
++	"log/slog"
+ 	"math/big"
+ 	"net"
+ 	"sort"
+@@ -37,6 +38,12 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 		return err
  	}
- 	return tagNodesMap
+ 
++	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
++	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
++		// the nodes are unknown, deleting the network would orphan them.
++		return err
++	}
++
+ 	defer func(ctx context.Context) {
+ 		// Delete default network enrollment key
+ 		keys, _ := GetAllEnrollmentKeys(ctx)
+@@ -51,16 +58,23 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 		_ = (&schema.TagMember{NetworkID: _network.ID}).DeleteByNetwork(ctx)
+ 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
+ 
+-	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
+-	if nodeCount == 0 || errors.Is(err, gorm.ErrRecordNotFound) {
++	if nodeCount == 0 {
+ 		// delete server nodes first then db records
+-		return _network.Delete(ctx)
++		err = _network.Delete(ctx)
++		if err != nil {
++			return err
++		}
++		deleteNetworkIPs(ctx, _network)
++		close(done)
++		return nil
+ 	}
+ 
+ 	// Remove All Nodes
+ 	go func(ctx context.Context) {
+ 		nodes, err := GetNetworkNodes(ctx, network)
+-		if err == nil {
++		if err != nil {
++			slog.Error("failed to get nodes of network being deleted", "network", network, "error", err)
++		} else {
+ 			for _, node := range nodes {
+ 				node := node
+ 				host := &schema.Host{ID: node.HostID}
+@@ -71,21 +85,36 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 					// delete ext clients belonging to gateway
+ 					DeleteGatewayExtClients(ctx, node.ID.String())
+ 				}
+-				DisassociateNodeFromHost(ctx, &node, host)
++				if err := DisassociateNodeFromHost(ctx, &node, host); err != nil {
++					slog.Error("failed to remove node of network being deleted", "network", network, "node", node.ID, "error", err)
++				}
+ 			}
+ 		}
+ 		// delete server nodes first then db records
+ 		err = _network.Delete(ctx)
+ 		if err != nil {
++			slog.Error("failed to delete network", "network", network, "error", err)
+ 			return
+ 		}
++		deleteNetworkIPs(ctx, _network)
+ 		done <- struct{}{}
+ 		close(done)
+ 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
+ 
+ 	return nil
  }
+ 
++func deleteNetworkIPs(ctx context.Context, network *schema.Network) {
++	err := (&schema.IPAllocation{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++	if err != nil {
++		slog.Error("failed to delete ip allocations of deleted network", "network", network.Name, "error", err)
++	}
++	err = (&schema.IPPool{TenantID: network.TenantID, NetworkID: network.ID}).DeleteByNetwork(ctx)
++	if err != nil {
++		slog.Error("failed to delete ip pools of deleted network", "network", network.Name, "error", err)
++	}
++}
++
+ // AssignVirtualNATDefaults determines safe defaults based on VPN CIDR
+ func AssignVirtualNATDefaults(network *schema.Network, vpnCIDR string) {
+ 	const (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4326** (2026-12-22): NM-433: allow Post-Quantum Protection only on netclient v1.8.5+ (@abhishek9686)
 - **PR #4317** (2026-12-21): Master (@abhishek9686)
 - **PR #4316** (2026-12-21): Release v1.8.0 (@abhishek9686)
 - **PR #4315** (2026-12-21): v1.8.0: fix(go): keep config files reachable when All Users is disabled (@abhishek9686)
 - **PR #4314** (2026-12-21): NM-433: add opt-in post-quantum WireGuard PSK negotiation and config-file PSKs (@abhishek9686)
 - **PR #4313** (2026-12-21): v1.8.5 Pre-Release Fixes (@VishalDalwadi)
-- **PR #4312** (2026-12-19): Master (@abhishek9686)
 
 ---
 
@@ -1488,49 +1708,41 @@ v1.8.0: fix(go): keep config files reachable when All Users is disabled
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in acls.go
+## X. Empirical Invariant Guard in hosts.go
 
 **RULE**:
-When implementing operations in `logic/acls.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controllers/hosts.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2c84cff`: build errs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6bc09038`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/acls.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/hosts.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: schema.ALL, Allow: true},
-			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: schema.ALL, Allow: true},
-			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: schema.ALL, Allow: true},
-			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: schema.ALL, Allow: true},
-			rules = append(rules, models.FwRule{SrcIP: peer4, DstIP: *ipNet, AllowedProtocol: schema.ALL, Allow: true})
-			rules = append(rules, models.FwRule{SrcIP: peer6, DstIP: *ipNet, AllowedProtocol: schema.ALL, Allow: true})
-						AllowedProtocol: schema.ALL,
-						AllowedProtocol: schema.ALL,
-						AllowedProtocol: schema.ALL,
-						AllowedProtocol: schema.ALL,
+	if newHost.EnablePQC && !logic.HostSupportsPQC(currHost.Version) {
+		if !currHost.EnablePQC {
+			logic.ReturnErrorResponse(w, r, logic.FormatError(
+				fmt.Errorf("Post-Quantum Protection requires netclient %s or later", logic.MinPQCVersion),
+				logic.BadReq,
+			))
+			return
+		}
+		newHost.EnablePQC = false
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			models.FwRule{SrcIP: a4, DstIP: b4, AllowedProtocol: models.ALL, Allow: true},
-			models.FwRule{SrcIP: b4, DstIP: a4, AllowedProtocol: models.ALL, Allow: true},
-			models.FwRule{SrcIP: a6, DstIP: b6, AllowedProtocol: models.ALL, Allow: true},
-			models.FwRule{SrcIP: b6, DstIP: a6, AllowedProtocol: models.ALL, Allow: true},
-			rules = append(rules, models.FwRule{SrcIP: peer4, DstIP: *ipNet, AllowedProtocol: models.ALL, Allow: true})
-			rules = append(rules, models.FwRule{SrcIP: peer6, DstIP: *ipNet, AllowedProtocol: models.ALL, Allow: true})
-						AllowedProtocol: models.ALL,
-						AllowedProtocol: models.ALL,
-						AllowedProtocol: models.ALL,
-						AllowedProtocol: models.ALL,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2c84cff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6bc09038` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T00:13:22.678Z",
+  "last_updated": "2026-12-23T00:31:38.354Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39883,
+  "total_items": 39886,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247933,8 +247933,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "ced4828a",
-      "content_hash": "197b3d38392723e96fb06955ffa53947a3125e8c670d7d759d5bd0f2815cff16",
+      "source_version": "abca41ec",
+      "content_hash": "a2a89920370b284a28b20157823be0bfef5f5b4345b136e1b3a49385c6c7e965",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -248092,6 +248092,11 @@
           "number": 15303,
           "title": "fix ingestion protocol and table batcher bugs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15536,
+          "title": "drop a logical table's region on the current leader",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248099,7 +248104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:07:01.151Z",
+      "verified_at": "2026-12-23T00:31:27.658Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248141,10 +248146,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "ced4828a",
-      "content_hash": "f7cf09abea5ed015af504d5cef66865417ce50c7812dfd8f4ddba350eee24352",
+      "source_version": "abca41ec",
+      "content_hash": "6ef0dd36d2ebb80de78464efdf8f174c013fc970233d5fb60ac3f7bd86b500f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T17:07:02.508Z"
+      "persisted_at": "2026-12-23T00:31:29.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -248153,10 +248158,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "ced4828a",
-      "content_hash": "1fc83bffd8d858e391dd4638a07abc8ed222b968706c52363cd62f2a9ef422a0",
+      "source_version": "abca41ec",
+      "content_hash": "78d4ba70ccdbe4ffc804989db768ac373610d55e0db11b5ab50bfd818ace115b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:07:02.915Z"
+      "persisted_at": "2026-12-23T00:31:29.569Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -248214,9 +248219,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed2e884062ec69c62253627cace75a92c49f9d5f26e570f8029adababbe47c16",
+      "content_hash": "d59d02652c22e4d1629920983d431beca58bbaa8eabc7ded797ac492d4c53a91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T08:08:09.492Z"
+      "persisted_at": "2026-12-23T00:31:37.901Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -248226,9 +248231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "69511f6e718f469dc85219e8dc5e282d969687a25e7772803f5ea36a846e8214",
+      "content_hash": "2495c871651e557ab48c41d3b95bf1f2466df179a726159e0db19fc6f1d54bb3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T08:08:09.940Z"
+      "persisted_at": "2026-12-23T00:31:38.354Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -262534,8 +262539,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "b2c84cff",
-      "content_hash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
+      "source_version": "6bc09038",
+      "content_hash": "4ddf64ba415de96f5062e4312d5f12c78e8b498d82837bd07ed4a65469b6b7a6",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -262635,7 +262640,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T18:15:33.838Z",
+      "verified_at": "2026-12-23T00:31:23.335Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262689,10 +262694,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "b2c84cff",
-      "content_hash": "fbe5260665abf263279227b0d10d40300b429f080a8d85b11dda01135c2eff1d",
+      "source_version": "6bc09038",
+      "content_hash": "00a1ab1290dcd89d3073aa564f1c81836ba357659eb19502cf45b228f0ca16e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:35.691Z"
+      "persisted_at": "2026-12-23T00:31:25.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -262750,9 +262755,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6254204937544585260fac790c012b21cc076ee793d73fea6f6c6a25fafdc84",
+      "content_hash": "2d9b61927fcaf46ae201b9a7ef1b476fd833fb46d1e93389dd0a8695d08b91da",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T18:15:48.696Z"
+      "persisted_at": "2026-12-23T00:31:34.899Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -262762,9 +262767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ab920f69eeba630e4628c66149187e30add433368258f48913964e5b351a59b",
+      "content_hash": "b2ea1fe0ea87cfbec910cb9ca5a61004b52e4e1bbce8a042d7343adce3d46130",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T18:15:49.125Z"
+      "persisted_at": "2026-12-23T00:31:35.316Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -285924,7 +285929,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "e882a8500fa39640e7809eae9ab067658032ed758d331aca6bd290bf5c75f9fa",
+      "content_hash": "71b680239953ff79627f1b852048d85685d0f1465bea38123163a76fe1083b3c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md",
       "promoted_rules": [],
@@ -285933,7 +285938,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:04:46.039Z",
+      "verified_at": "2026-12-23T00:31:10.620Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285950,9 +285955,9 @@
       "title": "Research & Knowledge Intelligence: NousResearch/Arete-27B Core Invariants",
       "repository": "NousResearch/Arete-27B",
       "source_version": "hf-nousresearch-arete-27b",
-      "content_hash": "5a811e481d4a30de1331f9148bb23d0577cd83a492ed80e5e1d541ff440b9a35",
+      "content_hash": "8593452610f50ee04a08ba1572f0cde3269b42ceb3a990a74cc87397ba2f74de",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:04:46.820Z"
+      "persisted_at": "2026-12-23T00:31:11.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nousresearch-arete-27b-learnings-core-invaria",
@@ -285962,9 +285967,9 @@
       "title": "Research & Knowledge Intelligence: hf-nousresearch-arete-27b-learnings Core Invariants",
       "repository": "hf-nousresearch-arete-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d497074a91e6ffc898a8aefcbee776e9982d37e92712ee5abe2065a4e7b3a697",
+      "content_hash": "c50a850e3fb48505d56ba15ef93c683e01bbc0f6cd8c5d508172cd64ed482d28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:05:05.180Z"
+      "persisted_at": "2026-12-23T00:31:33.349Z"
     },
     "learn-huggingface-prunaai-p-h3-image": {
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
@@ -297719,10 +297724,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "b2c84cff",
-      "content_hash": "0d84fefa0117472e88d16fc54bb3804355773532a2e67cd5771ff81ea5c37218",
+      "source_version": "6bc09038",
+      "content_hash": "55f6630dcfbaec508769c1052cbb86306e65be24df55a99d8849d7d07f964ea6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T18:15:35.250Z"
+      "persisted_at": "2026-12-23T00:31:24.677Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -457821,25 +457826,25 @@
       "rule_number": 12783,
       "title": "Empirical Invariant Guard in hosts.go",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "2912f3f0",
+      "source_version": "6bc09038",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T15:20:50.657Z"
+      "verified_at": "2026-12-23T00:31:23.335Z"
     },
     "candidate_directive-empirical-invariant-guard-in-hosts-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-hosts-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MP9L-empirical-invariant-guard-in-hosts-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DN3G-empirical-invariant-guard-in-hosts-go.md",
       "title": "Empirical Invariant Guard in hosts.go",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f11584a0aeff23f19d315f25b819e0ae426ad77b14fa16c2ebdfce9c0e91e0b",
+      "content_hash": "e0c707e752bb48e76f1a4565fda2419e59556b85650cdb798f269621088a8a70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T15:21:03.082Z"
+      "persisted_at": "2026-12-23T00:31:34.444Z"
     },
     "rule-12784": {
       "learning_id": "rule-12784",
@@ -560838,6 +560843,44 @@
       "content_hash": "b2d6b50aeca29bc526ac3875ed824b3f7ce21847e783b80703161f4df23b2449",
       "domain_letter": "K",
       "persisted_at": "2026-12-23T00:13:21.727Z"
+    },
+    "rule-15536": {
+      "learning_id": "rule-15536",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15536,
+      "title": "drop a logical table's region on the current leader",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "abca41ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T00:31:27.658Z"
+    },
+    "candidate_directive-drop-a-logical-table-s-region-on-the-current-leader": {
+      "item_id": "candidate_directive-drop-a-logical-table-s-region-on-the-current-leader",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DIM4-drop-a-logical-table-s-region-on-the-current-leader.md",
+      "title": "drop a logical table's region on the current leader",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "abca41ec",
+      "content_hash": "24493f3fb4301cb28e2a737bd367b1de2f0b2395dfdc6a1a211ec13000249836",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T00:31:28.638Z"
+    },
+    "candidate_directive-common-meta-drop-a-logical-table-s-region-on-the-current-leader": {
+      "item_id": "candidate_directive-common-meta-drop-a-logical-table-s-region-on-the-current-leader",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPG6-common-meta-drop-a-logical-table-s-region-on-the-current-leader.md",
+      "title": "common-meta): drop a logical table's region on the current leader",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "377a39e6bc5b5be8b7b23cff867b787e3dc4ea3110dfe0c563d94865d5e7d22b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T00:31:37.495Z"
     }
   },
   "ai-builder-brain": {
