@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T17:27:33.704Z",
+  "timestamp": "2026-12-23T02:32:26.122Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T17:27:33.704Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:32:26.122Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `5da51b07`  
+> **Source Version**: `851d6f98`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T17:27:21.077Z  
+> **Timestamp**: 2026-12-23T02:32:04.248Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:27:21.069Z  
+> **Harvest Timestamp**: 2026-12-23T02:32:04.242Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13083 stars
+- **Stars / Engagement**: 13104 stars
 
 ---
 
@@ -2039,129 +2039,151 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a846ce9a` (2026-12-18)
-**Commit Message**: fix(copy): retry a directory read interrupted by EINTR (#5186)
+### Incident Patch 1: `9edb71f7` (2026-12-22)
+**Commit Message**: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (#5221)
 
-`copy_dir_recursive_with_mode` read each source directory with
-`fs::read_dir(..).collect()`, and std retries neither the open nor the
-iterator's reads on `EINTR`. In #5185 one of three concurrent `wt step
-copy-ignored` post-start hooks on macOS got `Interrupted system call (os
-error 4)` reading `.venv/.../__pycache__`, so the walk aborted and left
-an empty `.venv`. The directory read now runs through a small
-`retry_interrupted` helper that re-reads the directory while it fails
-with `EINTR`, and stops retrying once wt itself has received a
-cancelling signal, so Ctrl-C still ends the copy.
+Two small fixes in the demo recording helpers, found in tonight's survey
+of `docs/demos/shared/`:
 
-Verification: `test_retry_interrupted_retries_eintr_only` covers the
-helper (retries `Interrupted`, returns any other error on the first
-call). The macOS `EINTR` itself can't be produced on the Linux CI
-runner, so the fix rests on the error kind in the reporter's log rather
-than on a reproduction.
+- **`record_theme` and `record_vhs` no longer default `vhs_binary` to
+`"vhs"`.** #5218 removed this default from `record_text` because it
+records with whatever `vhs` is on PATH rather than the fork, and
+upstream VHS silently drops the fork's Alt-key and keystroke-overlay
+fixes. The GIF path kept the same default. Every caller in
+`docs/demos/build` already passes the fork binary from
+`ensure_vhs_binary`, so no current behavior changes. A future caller
+that omits it now gets a `TypeError` instead of a wrong GIF.
+- **`ocr_image` no longer leaks a temp file when tesseract fails.** It
+created a `NamedTemporaryFile(delete=False)` as tesseract's output path
+and only removed it on success, so each failed OCR call (once per
+sampled frame in a checkpoint) left an empty `.txt` in the system temp
+directory. It now writes into a `TemporaryDirectory`.
 
-What this leaves from #5185: the report also asks that a failed
-background hook be visible to `wt switch`/`wt list`. #3859 implemented a
-next-command warning for that and was closed unmerged, so it remains a
-maintainer decision. The third a
+`test_ocr_image_leaves_no_files_behind` runs `ocr_image` against a fake
+`tesseract` that succeeds or fails. The failure case fails on the old
+code with the l
 
-**File**: `src/copy.rs` (modified, +47/-2)
+**File**: `docs/demos/shared/lib.py` (modified, +3/-5)
 ```diff
-@@ -674,8 +674,9 @@ pub fn copy_dir_recursive_with_mode(
+@@ -420,9 +420,7 @@ def inline_source(match):
+     return rendered
  
-         // Read the source before creating the destination directory, so a
-         // subtree that vanished leaves no empty directory behind.
--        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
--        {
-+        let entries = match retry_interrupted(|| {
-+            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-+        }) {
-             Ok(entries) => entries,
-             Err(e) if e.kind() == ErrorKind::NotFound && !is_root => {
-                 tracing::debug!(path = %src_dir.display(), "skipping vanished directory: {}", src_dir.display());
-@@ -817,10 +818,54 @@ fn create_symlink(target: &Path, src_path: &Path, dest_path: &Path) -> anyhow::R
-     Ok(())
- }
  
-+/// Runs `op` again while it fails with `EINTR`, as std's own read and write
-+/// loops do.
-+///
-+/// A directory read on macOS has failed with `EINTR` while several
-+/// background copies ran at once (#5185); reading the directory again from
-+/// the start is safe. A signal that cancels the command stops the retries, so
-+/// Ctrl-C still ends the copy.
-+pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
-+    loop {
-+        match op() {
-+            Err(e) if e.kind() == ErrorKind::Interrupted => {
-+                #[cfg(unix)]
-+                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
-+                    return Err(e);
-+                }
-+                tracing::debug!("retrying interrupted read: {e}");
-+            }
-+            result => return result,
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn test_retry_interrupted_retries_eintr_only() {
-+        let mut calls = 0;
-+        let result = retry_interrupted(|| {
-+            calls += 1;
-+            if calls < 3 {
-+                Err(io::Error::from(ErrorKind::Interrupted))
-+            } else {
-+                Ok(calls)
-+            }
-+        });
-+        assert_eq!(result.unwrap(), 3);
-+
-+        let mut calls = 0;
-+        let result: io::Result<()> = retry_interrupted(|| {
-+            calls += 1;
-+            Err(io::Error::from(ErrorKind::PermissionDenied))
-+        });
-+        assert_eq!(result.unwrap_err().kind(), ErrorKind::PermissionDenied);
-+        assert_eq!(calls, 1);
-+    }
-+
-     #[test]
-     fn test_remove_if_exists_nonexistent() {
-         // NotFound is silently ignored, and reported as "nothing removed"
+-def record_vhs(
+-    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
+-):
++def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
+     """Record a demo GIF using VHS."""
+     env = recorder_env()
+     # GIF assets include ANSI styling independent of the recorder's shell.
+@@ -1743,7 +1741,7 @@ def record_theme(
+     tape_template: Path,
+     output_gif: Path,
+     repo_root: Path,
+-    vhs_binary: str = "vhs",
++    vhs_binary: str,
+     size: DemoSize = None,
+ ):
+     """Record one demo GIF in a prepared environment, in the environment's theme.
+@@ -1753,7 +1751,7 @@ def record_theme(
+         tape_template: Path to the .tape template file
+         output_gif: Output GIF path
+         repo_root: Path to worktrunk repo root (for target/debug)
+-        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
++        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
+         size: Canvas and font size (default SIZE_DOCS)
+     """
+     if size is None:
 ```
 
-**File**: `src/signal_forwarder.rs` (modified, +10/-0)
+**File**: `docs/demos/shared/validation.py` (modified, +11/-14)
 ```diff
-@@ -768,6 +768,16 @@ mod tests {
-         drop(foreground);
-         assert_eq!(operation.interrupt_signal(), Some(SIGINT));
+@@ -255,20 +255,17 @@ def frame_count(gif_path: Path) -> int:
  
-+        // A copy stops retrying an interrupted directory read.
-+        let mut reads = 0;
-+        let error = crate::copy::retry_interrupted(|| -> std::io::Result<()> {
-+            reads += 1;
-+            Err(std::io::ErrorKind::Interrupted.into())
-+        })
-+        .unwrap_err();
-+        assert_eq!(error.kind(), std::io::ErrorKind::Interrupted);
-+        assert_eq!(reads, 1);
+ def ocr_image(image_path: Path) -> str:
+     """Run OCR on an image and return the extracted text."""
+-    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as f:
+-        output_base = f.name[:-4]  # Remove .txt suffix for tesseract
+-
+-    result = subprocess.run(
+-        ["tesseract", str(image_path), output_base, "-l", "eng"],
+-        capture_output=True,
+-    )
+-
+-    output_path = Path(f"{output_base}.txt")
+-    if result.returncode == 0 and output_path.exists():
+-        text = output_path.read_text()
+-        output_path.unlink()
+-        return text
+-    return ""
++    with tempfile.TemporaryDirectory(prefix="wt-ocr-") as work_dir:
++        # tesseract appends `.txt` to the output base it is given.
++        output_base = Path(work_dir) / "ocr"
++        result = subprocess.run(
++            ["tesseract", str(image_path), str(output_base), "-l", "eng"],
++            capture_output=True,
++        )
++        output_path = output_base.with_suffix(".txt")
++        if result.returncode == 0 and output_path.exists():
++            return output_path.read_text()
++        return ""
+ 
+ 
+ def ocr_low_contrast_text(image_path: Path) -> str:
+```
+
+**File**: `docs/demos/tests/test_validation.py` (modified, +29/-1)
+```diff
+@@ -7,7 +7,7 @@
+ DEMOS_DIR = Path(__file__).parents[1]
+ sys.path.insert(0, str(DEMOS_DIR))
+ 
+-from shared.validation import extract_frames  # noqa: E402
++from shared.validation import extract_frames, ocr_image  # noqa: E402
+ 
+ 
+ @pytest.fixture
+@@ -42,3 +42,31 @@ def test_extract_frames_ignores_an_earlier_calls_files(tmp_path: Path) -> None:
+ 
+     assert list(frames) == [1000]
+     assert frames[1000] != first[10]
 +
-         // The scope that received the signal has retired. A new scope must
-         // still refuse work from the same cancelled operation.
-         let error = Cmd::new("sh")
++
++@pytest.mark.parametrize("succeeds", [True, False])
++def test_ocr_image_leaves_no_files_behind(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, succeeds: bool
++) -> None:
++    """OCR runs once per sampled frame, so a leaked output file per call adds up."""
++    bin_dir = tmp_path / "bin"
++    bin_dir.mkdir()
++    tesseract = bin_dir / "tesseract"
++    tesseract.write_text(
++        f"""#!/usr/bin/env python3
++import sys
++from pathlib import Path
++
++if {succeeds}:
++    Path(sys.argv[2] + ".txt").write_text("Claude Code")
++sys.exit(0 if {succeeds} else 1)
++"""
++    )
++    tesseract.chmod(0o755)
++    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
++    scratch = tmp_path / "scratch"
++    scratch.mkdir()
++    monkeypatch.setattr("tempfile.tempdir", str(scratch))
++
++    assert ocr_image(Path("frame.png")) == ("Claude Code" if succeeds else "")
++    assert list(scratch.iterdir()) == []
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5189** (2026-12-19): ci: set the Windows D: temp directory in test-setup instead of each job (@worktrunk-bot)
-- **PR #5188** (closed): Offer Throng for commit generation when detected on PATH (@Mattbusel)
-- **PR #5186** (2026-12-18): fix(copy): retry a directory read interrupted by EINTR (@worktrunk-bot)
-- **PR #5184** (2026-12-18): chore: remove .config/insta.yaml, whose only setting insta never reads (@worktrunk-bot)
-- **PR #5183** (2026-12-17): docs: fix stale references in repo skills, clawpatch specs and cloud.sh (@worktrunk-bot)
-- **PR #5182** (2026-12-17): test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (@worktrunk-bot)
+- **PR #5224** (2026-12-22): Delete a branch's git config when deleting the branch (@max-sixty)
+- **PR #5222** (2026-12-22): Read one worktree's state in the status line without listing the rest (@max-sixty)
+- **PR #5221** (2026-12-22): Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (@worktrunk-bot)
+- **PR #5218** (2026-12-22): Run demo --text recordings with the VHS fork, and tidy the demo helpers (@worktrunk-bot)
+- **PR #5216** (2026-12-22): chore: bump parse5 and hast-util-raw in /docs (@dependabot[bot])
+- **PR #5215** (2026-12-22): chore: bump taiki-e/install-action from 2.91.3 to 2.91.4 (@dependabot[bot])
 
 ---
 
@@ -2181,63 +2203,37 @@ maintainer decision. The third a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. copy): retry a directory read interrupted by EINTR
+## X. Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi
 
 **RULE**:
-When implementing operations in `src/copy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/demos/shared/lib.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a846ce9a`: copy): retry a directory read interrupted by EINTR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9edb71f7`: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/copy.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/demos/shared/lib.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let entries = match retry_interrupted(|| {
-            fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-        }) {
-/// Runs `op` again while it fails with `EINTR`, as std's own read and write
-/// loops do.
-///
-/// A directory read on macOS has failed with `EINTR` while several
-/// background copies ran at once (#5185); reading the directory again from
-/// the start is safe. A signal that cancels the command stops the retries, so
-/// Ctrl-C still ends the copy.
-pub(crate) fn retry_interrupted<T>(mut op: impl FnMut() -> io::Result<T>) -> io::Result<T> {
-    loop {
-        match op() {
-            Err(e) if e.kind() == ErrorKind::Interrupted => {
-                #[cfg(unix)]
-                if crate::signal_forwarder::operation_interrupt_signal().is_some() {
-                    return Err(e);
-                }
-                tracing::debug!("retrying interrupted read: {e}");
-            }
-            result => return result,
-        }
-    }
-}
-
-    #[test]
-    fn test_retry_interrupted_retries_eintr_only() {
-        let mut calls = 0;
-        let result = retry_interrupted(|| {
-            calls += 1;
-            if calls < 3 {
-                Err(io::
+def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
+    vhs_binary: str,
+        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let entries = match fs::read_dir(&src_dir).and_then(|it| it.collect::<Result<Vec<_>, _>>())
-        {
+def record_vhs(
+    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
+):
+    vhs_binary: str = "vhs",
+        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a846ce9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9edb71f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

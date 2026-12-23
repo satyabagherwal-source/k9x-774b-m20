@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-23T01:34:32.090Z",
-    "lastVerified": "2026-12-23T01:34:32.090Z",
+    "lastChecked": "2026-12-23T02:32:19.693Z",
+    "lastVerified": "2026-12-23T02:32:19.693Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
+    "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8e229285"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T02:20:03.168Z",
-    "lastVerified": "2026-12-23T02:20:03.168Z",
+    "lastChecked": "2026-12-23T02:32:25.223Z",
+    "lastVerified": "2026-12-23T02:32:25.223Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -831,14 +830,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T08:41:53.643Z",
-    "lastVerified": "2026-12-21T08:41:53.643Z",
+    "lastChecked": "2026-12-23T02:32:04.242Z",
+    "lastVerified": "2026-12-23T02:32:04.242Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "80d8b5e914b41d84b512c924a2100e1738aa3a01843607e28dae3ed66a8668e9",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 7,
+    "contentHash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1481,8 +1480,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T19:24:07.325Z",
-    "lastVerified": "2026-12-22T19:24:07.325Z",
+    "lastChecked": "2026-12-23T02:32:10.307Z",
+    "lastVerified": "2026-12-23T02:32:10.307Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4886,9 +4885,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-21T21:38:33.915Z",
+    "lastChecked": "2026-12-23T02:32:08.240Z",
     "revisionIdentifier": "5ff5a27b",
-    "lastVerified": "2026-12-21T21:38:33.915Z"
+    "lastVerified": "2026-12-23T02:32:08.240Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -6771,9 +6770,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-21T18:59:20.041Z",
+    "lastChecked": "2026-12-23T02:32:12.873Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-21T18:59:20.042Z"
+    "lastVerified": "2026-12-23T02:32:12.873Z"
   },
   "sachaos-viddy": {
     "name": "viddy",
@@ -12535,9 +12534,9 @@
   "krishhgg-insomnia": {
     "name": "Insomnia",
     "officialUrl": "https://github.com/krishhgg/Insomnia",
-    "lastChecked": "2026-12-19T14:18:03.127Z",
+    "lastChecked": "2026-12-23T02:32:05.489Z",
     "revisionIdentifier": "3f474ff2",
-    "lastVerified": "2026-12-19T14:18:03.127Z"
+    "lastVerified": "2026-12-23T02:32:05.489Z"
   },
   "unjs-nitro": {
     "name": "nitrojs/nitro",
@@ -14552,12 +14551,12 @@
     "officialUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T03:56:40.871Z",
-    "lastVerified": "2026-12-17T03:56:40.871Z",
+    "lastChecked": "2026-12-23T02:32:02.977Z",
+    "lastVerified": "2026-12-23T02:32:02.977Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
+    "contentHash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

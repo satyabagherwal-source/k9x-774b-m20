@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T02:19:58.773Z",
+  "last_updated": "2026-12-23T02:32:21.358Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
-      "verified_at": "2026-12-21T23:05:28.040Z",
+      "content_hash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
+      "verified_at": "2026-12-23T02:32:21.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:05:28.040Z"
+      "last_updated": "2026-12-23T02:32:21.358Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "80d8b5e914b41d84b512c924a2100e1738aa3a01843607e28dae3ed66a8668e9",
-      "verified_at": "2026-12-21T08:42:48.733Z",
+      "content_hash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
+      "verified_at": "2026-12-23T02:32:05.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T08:42:48.733Z"
+      "last_updated": "2026-12-23T02:32:05.956Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -18471,14 +18471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
-      "verified_at": "2026-12-17T03:56:42.003Z",
+      "content_hash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
+      "verified_at": "2026-12-23T02:32:04.032Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:56:42.003Z"
+      "last_updated": "2026-12-23T02:32:04.032Z"
     },
     "Comfy-Org/MiniMax-H3-Image": {
       "repository": "Comfy-Org/MiniMax-H3-Image",

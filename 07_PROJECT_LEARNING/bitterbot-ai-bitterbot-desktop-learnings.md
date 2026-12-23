@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `8e229285`  
+> **Source Version**: `a397b067`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:05:25.768Z  
+> **Timestamp**: 2026-12-23T02:32:19.698Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:05:25.760Z  
+> **Harvest Timestamp**: 2026-12-23T02:32:19.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2486 stars
+- **Stars / Engagement**: 2487 stars
 
 ---
 
@@ -1570,1165 +1570,411 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e229285` (2026-12-21)
-**Commit Message**: Merge pull request #470 from Bitterbot-AI/codex/local-ui-audit
+### Incident Patch 1: `50715647` (2026-12-23)
+**Commit Message**: feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (#471)
 
-Fix Control UI sign-in, mobile recovery, file refresh and Settings latency
+Adds the private report preview, scoped chat receipt recovery and the stopped-task wakeup guard. Network defaults are unchanged: unfinished setups still start P2P, Circles, agent-to-agent HTTP and the update check.
 
-**File**: `desktop/renderer/src/App.tsx` (modified, +18/-17)
+**File**: `LIMITATIONS.md` (modified, +9/-11)
 ```diff
-@@ -34,13 +34,16 @@ function ControlApp() {
-   // same-origin handoff endpoint, which replaces the old build-time
-   // VITE_GATEWAY_TOKEN define. Only when both come up empty do we render
-   // <FirstRun>, so we never flash a "Disconnected" badge at a new user.
--  // `undefined` means "still deciding" and renders nothing.
--  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
--    readStoredGatewayToken() !== null ? true : undefined,
-+  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
-+    readStoredGatewayToken() !== null ? "stored" : "checking",
-   );
+@@ -212,9 +212,9 @@ open an issue.
+   SHA-256 from `checksums.txt` fetched over HTTPS, says so, and runs
+   `gh attestation verify` only if `gh` is installed and logged in. Install
+   minisign or pass `--require-signature` to refuse that fallback.
+-- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
+-  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
+-  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
++- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
++  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
++  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
+   inside WSL2 (`install.ps1` runs `install.sh` in the default WSL2
+   distribution) or uses Docker Desktop.
+ - **Tarballs lag the release.** Each release's tarballs are signed only after
+@@ -251,8 +251,8 @@ open an issue.
+     switches `current` back but cannot start the old version.
+   - Updating to a version older than the in-place updater (`--tag`) is refused:
+     it cannot run the activation check. Use `install.sh --version` for that.
+-- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
+-  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
++- **Size.** Allow room for both the download and unpacked release.
++  Browser automation and model weights may need extra downloads. GPU builds of
+   llama.cpp are left out, so local embeddings run on the CPU in an
+   installer-based install; a source install or Docker keeps them.
+ - **Not OS-signed.** The binaries in the tarball are not Apple-notarized or
+@@ -268,12 +268,10 @@ open an issue.
+   mount makes boots dramatically slower (measured 43x on one machine).
+ - The Tauri desktop shell is experimental and not part of this release;
+   the supported UI is the Control UI served by the gateway.
+-- Supported install paths: Docker, the installer (release tarballs, from
+-  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
+-  a source checkout, where `bitterbot update` tracks your git checkout. An
+-  npm install leaves out the optional `node-llama-cpp` (local embeddings,
+-  about 700 MB); without it, memory search needs a remote embeddings key
+-  until you run `npm install -g node-llama-cpp@3.15.1`.
++- Supported paths include Docker, release archives, npm and source.
++  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
++  downloads the same signed archive on first use. It includes Node and the
++  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
  
-   useEffect(() => {
--    if (hasCredentials !== undefined) return;
-+    if (boot === "stored") {
-+      connect(readStoredGatewayUrl());
-+      return;
-+    }
-+    if (boot !== "checking") return;
-     let cancelled = false;
-     const controller = new AbortController();
-     const timer = setTimeout(() => controller.abort(), 15000);
-@@ -49,24 +52,22 @@ function ControlApp() {
-       clearTimeout(timer);
-       if (cancelled) return;
-       if (token) {
--        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
--        setHasCredentials(true);
-+        const url = readStoredGatewayUrl();
-+        persistGatewayCredentials({ url, token });
-+        // Private browsing or a full store can prevent persistence. The
-+        // handoff still authenticated this page for the current session.
-+        connect(url, readStoredGatewayToken() === token ? undefined : token);
-+        setBoot("started");
-       } else {
--        setHasCredentials(false);
-+        setBoot("manual");
-       }
-     })();
-     return () => {
-       cancelled = true;
-       clearTimeout(timer);
-       controller.abort();
-     };
--  }, [hasCredentials]);
--
--  useEffect(() => {
--    if (hasCredentials !== true) return;
--    const url = readStoredGatewayUrl();
--    connect(url);
--  }, [connect, hasCredentials]);
-+  }, [boot, connect]);
+ ## Operational honesty
  
-   // bitterbot:// deep links (Tauri shell only; no-op in the browser).
-   // Registered at app boot so a cold-start link (the app was LAUNCHED by
-@@ -76,10 +77,10 @@ function ControlApp() {
-   }, []);
- 
-   const handleFirstRunComplete = useCallback(() => {
--    setHasCredentials(true);
-+    setBoot("started");
-   }, []);
- 
--  if (hasCredentials === undefined) {
-+  if (boot === "checking") {
-     return (
-       <div
-         role="status"
-@@ -90,7 +91,7 @@ function ControlApp() {
-     );
-   }
- 
--  if (!hasCredentials) {
-+  if (boot === "manual") {
-     return (
-       <>
-         <FirstRun onComplete={handleFirstRunComplete} />
 ```
 
-**File**: `desktop/renderer/src/components/first-run/FirstRun.tsx` (modified, +34/-39)
+**File**: `README.md` (modified, +6/-4)
 ```diff
-@@ -29,7 +29,7 @@ import {
-   useGatewayStore,
- } from "../../stores/gateway-store";
+@@ -65,13 +65,15 @@ Talk through the **Control UI, WhatsApp, Telegram, Discord, Signal, Slack, or em
  
--type Phase = "idle" | "testing" | "success" | "failed";
-+type Phase = "idle" | "testing" | "failed";
+ ## Quick Start
  
- export function FirstRun({ onComplete }: { onComplete: () => void }) {
-   const [url, setUrl] = useState(() => readStoredGatewayUrl());
-@@ -42,42 +42,36 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-   const connect = useGatewayStore((s) => s.connect);
-   const disconnect = useGatewayStore((s) => s.disconnect);
+-One command. Paste it into a terminal on macOS (Apple silicon or Intel) or Linux (x64/arm64) and it takes you straight into setup:
++**Existing server.** Open the Control UI URL supplied by your operator over HTTPS or a [local SSH tunnel](docs/gateway/remote.md). Sign in to that gateway. Skip local installation and onboarding.
++
++**This computer.** On macOS (Apple silicon or Intel) or Linux (x64/arm64), paste this command into a terminal to install Bitterbot and start setup.
  
--  // Watch store status while testing. When we see "connected" the
--  // credentials are good. If we see "disconnected" with an error (and
--  // we were testing), surface it. Anything else is transient.
-+  // Hand off the authenticated socket directly. The store stays in
-+  // "connecting" on failed attempts so normal sessions can reconnect.
-   useEffect(() => {
-     if (phase !== "testing") return;
-     if (status === "connected") {
--      setPhase("success");
--      setErrorMsg(null);
--      persistGatewayCredentials({ url, token });
--      // Give the user a beat to see the success state, then hand off
--      // to AppShell. The store is already connected, so no re-dial
--      // is needed on the other side.
--      const handoff = setTimeout(() => onComplete(), 600);
--      return () => clearTimeout(handoff);
--    }
--    if (status === "disconnected" && storeError) {
-+      persistGatewayCredentials({ url: url.trim(), token: token.trim() });
-+      onComplete();
-+    } else if (storeError) {
-+      disconnect();
-       setPhase("failed");
-       setErrorMsg(storeError);
+ ```bash
+ curl -fsSL https://github.com/Bitterbot-AI/bitterbot-desktop/releases/latest/download/install.sh | bash
+ ```
+ 
+-It downloads a signed release with its own Node runtime (no Node, no `sudo`, nothing else to install), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
++It downloads a signed release with its own Node runtime (no system Node or `sudo` required), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
+ 
+ **Windows:** open **PowerShell** (not Ubuntu/WSL) and run this. It installs inside WSL2 for you (no administrator rights needed once WSL2 is set up):
+ 
+@@ -81,7 +83,7 @@ irm https://raw.githubusercontent.com/Bitterbot-AI/bitterbot-desktop/main/script
+ 
+ Already in an Ubuntu/WSL terminal? Use the macOS/Linux line instead, and run it from your Linux home (`cd ~`), not from `/mnt/c`.
+ 
+-**Server (Docker).** The compose file is attached to every release:
++**Server deployment (Docker).** Run on the server. The compose file is attached to every release:
+ 
+ ```bash
+ mkdir bitterbot && cd bitterbot
+@@ -106,7 +108,7 @@ Later, start a fresh conversation and ask what it remembers about the project.
+ | Installed with | Update                                                                                                       |
+ | -------------- | ------------------------------------------------------------------------------------------------------------ |
+ | Installer      | `bitterbot update`, or rerun the installer: it switches a running older Bitterbot to the new version for you |
+-| npm            | `bitterbot update` (updates the app in place), or `npm install -g bitterbot@latest`                          |
++| npm            | `bitterbot update` updates the app. `npm install -g bitterbot@latest` updates only the launcher.             |
+ | Docker         | `docker compose pull && docker compose up -d`                                                                |
+ | Source         | `pnpm bitterbot update` in the checkout                                                                      |
+ 
+```
+
+**File**: `desktop/renderer/src/components/chat/Starters.tsx` (modified, +10/-1)
+```diff
+@@ -3,6 +3,7 @@ import { selectAttachments, useAttachmentStore } from "../../stores/attachment-s
+ import { useDraftStore } from "../../stores/draft-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useModelsStore } from "../../stores/models-store";
++import { ReportSample } from "../sample/ReportSample";
+ const examples = [
+   [
+     "Compare two files",
+@@ -29,14 +30,22 @@ export function Starters({ sessionKey }: { sessionKey: string }) {
+   const text = useDraftStore((s) => s.drafts[sessionKey]);
+   const model = useModelsStore((s) => s.sessionModels[sessionKey]);
+   const files = useAttachmentStore(selectAttachments(sessionKey));
+-  if (!available || hidden) return null;
++  if (hidden) return null;
++  if (!available)
++    return (
++      <div className="text-center text-sm pb-3">
++        <ReportSample key={sessionKey} />
++        <p className="mt-2 text-muted-foreground">Draft only needs a newer gateway.</p>
++      </div>
++    );
+   return (
+     <section
+       aria-label="First steps"
+       className="mx-auto max-w-[740px] w-full px-4 pb-3 text-sm text-ink-secondary overflow-y-auto"
+     >
+       {!text && (
+         <div className="flex flex-wrap justify-center gap-2 pb-3">
++          <ReportSample key={sessionKey} />
+           {examples.map(([title, prompt]) => (
+             <button
+               type="button"
+```
+
+**File**: `desktop/renderer/src/components/cron/TasksSection.tsx` (modified, +18/-4)
+```diff
+@@ -37,7 +37,12 @@ export function describeTask(task: TaskRow): {
+     case "failed":
+       return { tone: "bad", text: "Failed" };
+     case "stopped":
+-      return { tone: "idle", text: "Stopped" };
++      return {
++        tone: "warn",
++        text: task.hasWakeup
++          ? "Task marked stopped. A wakeup is still scheduled. Worker exit is unconfirmed."
++          : "Task marked stopped. Worker exit is unconfirmed.",
++      };
+     default:
+       return { tone: "idle", text: "Not started" };
+   }
+@@ -80,10 +85,18 @@ export function TasksSection() {
+ 
+   const stop = async (id: string) => {
+     try {
+-      await request("tasks.stop", { id });
++      const saved = await request<TaskRow>("tasks.stop", { id });
++      if (saved.id !== id || saved.status !== "stopped") {
++        toast.warning("Stop unconfirmed. Check the task before trying again.");
++      } else {
++        toast.warning(describeTask(saved).text);
++      }
+       await refresh();
+     } catch (err) {
+-      toast.error("Could not stop the task", { description: describeError(err) });
++      toast.error("Stop unconfirmed. Check the task before trying again.", {
++        description: describeError(err),
++      });
++      await refresh();
      }
--  }, [phase, status, storeError, url, token, onComplete]);
--
--  // If the user cancels mid-test, stop the client.
--  useEffect(() => {
--    return () => {
--      if (phase === "testing") disconnect();
--    };
--  }, [phase, disconnect]);
-+  }, [phase, status, storeError, url, token, onComplete, disconnect]);
- 
-   const handleTest = () => {
-     if (!url.trim() || !token.trim()) {
-       setErrorMsg("Enter both a gateway URL and a token.");
-       return;
-     }
--    setErrorMsg(null);
--    setPhase("testing");
--    connect(url.trim(), token.trim());
-+    try {
-+      const endpoint = new URL(url.trim());
-+      if (!["ws:", "wss:"].includes(endpoint.protocol) || endpoint.hash) throw new Error();
-+      setErrorMsg(null);
-+      setPhase("testing");
-+      connect(url.trim(), token.trim());
-+    } catch {
-+      disconnect();
-+      setPhase("failed");
-+      setErrorMsg("Enter a valid ws:// or wss:// gateway URL.");
-+    }
    };
  
-   const handleReset = () => {
-@@ -130,7 +124,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-               type="text"
-               value={url}
-               onChange={(e) => setUrl(e.target.value)}
--              disabled={phase === "testing" || phase === "success"}
-+              disabled={phase === "testing"}
-               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-               placeholder="ws://127.0.0.1:19001"
-               spellCheck={false}
-@@ -147,7 +141,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-               type="password"
-               value={token}
-               onChange={(e) => setToken(e.target.value)}
--              disabled={phase === "testing" || phase === "success"}
-+              disabled={phase === "testing"}
-               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-               placeholder="paste from ~/.bitterbot/bitterbot.json"
-               spellCheck={false}
-@@ -156,39 +150,40 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-           </div>
- 
-           {errorMsg ? (
--            <div className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger">
-+            <div
-+              role="alert"
-+              className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger"
-+            >
-               {errorMsg}
-             </div>
-           ) : null}
- 
-           {phase === "testing" ? (
--            <div className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning">
-+            <div
-+              role="status"
-+              className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning"
-+            >
-               Testing connection…
-             </div>
-           ) : null}
- 
--          {phase === "success" ? (
--            <div className="px-3 py-2 rounded-md border border-success/30 bg-success/10 text-sm text-success">
--              Connected. Loading Control UI…
--            </div>
--          ) : null}
--
-           <div className="flex gap-3 pt-2">
--            {phase === "failed" ? (
-+            {ph
+@@ -122,7 +135,8 @@ export function TasksSection() {
+       <div>
+         <h2 className="text-lg font-semibold text-foreground">Tasks</h2>
+         <p className="text-xs text-muted-foreground mt-0.5">
+-          Longer pieces of work your agent is carrying across conversations.
++          Stop marks the task record. Work already running may continue. Check scheduled jobs
++          separately.
+         </p>
+       </div>
+       {active.length === 0 ? (
 ```
 
-**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.test.tsx` (added, +73/-0)
+**File**: `desktop/renderer/src/components/cron/automations.test.ts` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,73 @@
-+import { act, fireEvent, render, screen } from "@testing-library/react";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+import { useWorkspaceStore } from "../../stores/workspace-store";
-+import { WorkspaceFilesPanel } from "./WorkspaceFilesPanel";
-+
-+const request = vi.fn();
-+const state = useWorkspaceStore.getState;
-+const empty = { root: "/workspace", tree: [] };
-+beforeEach(() => {
-+  request.mockReset();
-+  useGatewayStore.setState({ request, status: "connected", connectionEpoch: 1 });
-+  state().reset();
-+});
-+
-+it("shows a refused read once and keeps an empty workspace settled after retry", async () => {
-+  request
-+    .mockRejectedValueOnce(Error("unavailable"))
-+    .mockResolvedValueOnce(empty)
-+    .mockImplementation(() => new Promise(() => {}));
-+  render(<WorkspaceFilesPanel />);
-+  expect((await screen.findByRole("alert")).textContent).toContain("unavailable");
-+  expect(request).toHaveBeenCalledTimes(1);
-+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-+  await screen.findByText("Workspace is empty");
-+  expect(request).toHaveBeenCalledTimes(2);
-+  expect(request).toHaveBeenLastCalledWith("workspace.tree", {}, { timeoutMs: 60000 });
-+});
-+
-+it("shares an in-flight scan and coalesces file events into a single refresh", async () => {
-+  let finish!: (value: unknown) => void;
-+  request
-+    .mockReturnValueOnce(
-+      new Promise((resolve) => {
-+        finish = resolve;
-+      }),
-+    )
-+    .mockResolvedValueOnce(empty);
-+  render(<WorkspaceFilesPanel />);
-+  const done = state().loadTree();
-+  await act(async () => {
-+    void state().loadTree(undefined, true);
-+    void state().loadTree(undefined, true);
-+    expect(request).toHaveBeenCalledTimes(1);
-+    finish({ root: "/old", tree: [] });
-+    await done;
-+  });
-+  expect(request).toHaveBeenCalledTimes(2);
-+  expect(state().root).toBe(empty.root);
-+  expect(state().treeLoading).toBe(false);
-+});
-+
-+it("ignores late reads after reconnect and after reset", async () => {
-+  for (const reset of [false, true]) {
-+    let finish!: (value: unknown) => void;
-+    request.mockReturnValueOnce(
-+      new Promise((resolve) => {
-+        finish = resolve;
-+      }),
+@@ -71,6 +71,9 @@ describe("describeTask", () => {
+     expect(describeTask(task({ status: "running" })).text).toBe("Working on it");
+     expect(describeTask(task({ status: "completed" })).text).toBe("Done");
+     expect(describeTask(task({ status: "failed" })).tone).toBe("bad");
+-    expect(describeTask(task({ status: "stopped" })).text).toBe("Stopped");
++    expect(describeTask(task({ status: "stopped" })).text).toContain("Worker exit is unconfirmed");
++    expect(describeTask(task({ status: "stopped", hasWakeup: true })).text).toContain(
++      "still scheduled",
 +    );
-+    const early = state().loadTree();
-+    if (reset) state().reset();
-+    else {
-+      useGatewayStore.setState({ connectionEpoch: 2 });
-+      request.mockResolvedValueOnce(empty);
-+      await state().loadTree();
-+    }
-+    finish({ root: "/old", tree: [] });
-+    await early;
-+    expect(state().root).toBe(reset ? null : empty.root);
-+    expect(state().treeLoading).toBe(false);
-+  }
-+});
-```
-
-**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.tsx` (modified, +9/-5)
-```diff
-@@ -13,6 +13,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
- import { cn } from "../../lib/utils";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { useWorkspaceStore, type FileTreeNode } from "../../stores/workspace-store";
-+import { LoadError } from "../ui/load-error";
- import { FileEditor } from "./FileEditor";
- import { FileTabBar } from "./FileTabBar";
- import { SyntaxViewer } from "./SyntaxViewer";
-@@ -95,6 +96,7 @@ export function WorkspaceFilesPanel() {
-   const activeTabPath = useWorkspaceStore((s) => s.activeTabPath);
-   const treeFilter = useWorkspaceStore((s) => s.treeFilter);
-   const treeLoading = useWorkspaceStore((s) => s.treeLoading);
-+  const treeError = useWorkspaceStore((s) => s.treeError);
-   const loadTree = useWorkspaceStore((s) => s.loadTree);
-   const toggleDir = useWorkspaceStore((s) => s.toggleDir);
-   const openFile = useWorkspaceStore((s) => s.openFile);
-@@ -111,17 +113,17 @@ export function WorkspaceFilesPanel() {
-   const filteredTree = useMemo(() => filterTree(tree, treeFilter), [tree, treeFilter]);
- 
-   useEffect(() => {
--    if (isConnected && tree.length === 0 && !treeLoading) {
--      loadTree();
--    }
--  }, [isConnected, tree.length, treeLoading, loadTree]);
-+    // An empty tree and a refused read are both settled results. Neither
-+    // should trigger a new fetch on every render.
-+    if (isConnected) void loadTree();
-+  }, [isConnected, loadTree]);
- 
-   // Auto-refresh on file changes
-   useEffect(() => {
-     const { subscribe } = useGatewayStore.getState();
-     const unsub = subscribe((evt) => {
-       if (evt.event === "workspace.fileChanged") {
--        loadTree();
-+        void loadTree(undefined, true);
-       }
-     });
-     return unsub;
-@@ -261,6 +263,8 @@ export function WorkspaceFilesPanel() {
-           <div className="flex-1 overflow-y-auto scrollbar-none py-1">
-             {treeLoading && tree.length === 0 ? (
-               <div className="p-3 text-xs text-muted-foreground animate-pulse">Loading...</div>
-+            ) : treeError ? (
-+              <LoadError subject="files" detail={treeError} retry={loadTree} busy={treeLoading} />
-             ) : filteredTree.length === 0 ? (
-               <div className="p-3 text-xs text-muted-foreground">
-                 {treeFilter ? "No matching files" : "Workspace is empty"}
-```
-
-**File**: `desktop/renderer/src/components/workspace/WorkspaceView.tsx` (modified, +2/-2)
-```diff
-@@ -257,15 +257,15 @@ export function WorkspaceView() {
- 
-   // Load tree on mount / when connected
-   useEffect(() => {
--    if (isConnected && !useWorkspaceStore.getState().treeLoading) void loadTree();
-+    if (isConnected) void loadTree();
-   }, [isConnected, loadTree]);
- 
-   // Subscribe to workspace file change events for auto-refresh
-   useEffect(() => {
-     const { subscribe } = useGatewayStore.getState();
-     const unsub = subscribe((evt) => {
-       if (evt.event === "workspace.fileChanged") {
--        loadTree();
-+        void loadTree(undefined, true);
-       }
-     });
-     return unsub;
-```
-
-**File**: `desktop/renderer/src/lib/gateway-client.test.ts` (modified, +30/-0)
-```diff
-@@ -5,6 +5,36 @@ afterEach(() => {
-   vi.unstubAllGlobals();
-   vi.useRealTimers();
+   });
  });
+```
+
+**File**: `desktop/renderer/src/components/sample/ReportSample.test.tsx` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import { fireEvent, render, screen, within } from "@testing-library/react";
++import { expect, it } from "vitest";
++import { ReportSample } from "./ReportSample";
 +
-+it("retries a stalled upgrade and cancels the retry deadline on stop", async () => {
-+  vi.useFakeTimers();
-+  const close = vi.fn();
-+  const created = vi.fn();
-+  class StalledSocket extends EventTarget {
-+    static CONNECTING = 0;
-+    readyState = 0;
-+    constructor() {
-+      super();
-+      created();
-+    }
-+    close(code?: number) {
-+      close(code);
-+      this.dispatchEvent(new Event("close"));
-+    }
-+  }
-+  vi.stubGlobal("WebSocket", StalledSocket);
-+  const client = new GatewayClient({ url: "ws://localhost" });
-+  client.start();
-+  await vi.advanceTimersByTimeAsync(29999);
-+  expect(close).not.toHaveBeenCalled();
-+  await vi.advanceTimersByTimeAsync(801);
-+  expect(close).toHaveBeenCalledWith(4008);
-+  expect(created).toHaveBeenCalledTimes(2);
-+  client.stop();
-+  await vi.advanceTimersByTimeAsync(60000);
-+  expect(close).toHaveBeenCalledTimes(2);
-+  expect(created).toHaveBeenCalledTimes(2);
++it("supports preview, decline, apply and undo, flags a missing row and resets on close", () => {
++  render(<ReportSample />);
++  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
++  click("Try a private report");
++  const report = () => screen.getByRole("status").textContent;
++  expect(report()).toContain("140 → 140");
++  click("Preview correction");
++  expect(report()).toContain("120 → 132");
++  expect(report()).toContain("+12 (+10%)");
++  expect(report()).toContain("20 → 8");
++  click("Keep revision 1");
++  expect(report()).toContain("Revision 1");
++  click("Preview correction");
++  click("Apply correction");
++  expect(report()).toContain("Revision 2");
++  fireEvent.click(screen.getByText("Inspect rows and calculation"));
++  const tables = screen.getAllByRole("table");
++  expect(within(tables[1]).getByText("80 + 52 = 132")).toBeTruthy();
++  const missing = screen.getByRole("checkbox");
++  fireEvent.click(missing);
++  expect(report()).toContain("missing B3");
++  expect(screen.queryByText(/132/)).toBeNull();
++  fireEvent.click(missing);
++  click("Undo correction");
++  expect(report()).toContain("140 → 140");
++  click("Preview correction");
++  click("Close");
++  click("Try a private report");
++  expect(report()).toContain("140 → 140");
 +});
- it("does not leave a pending receipt or a second timeout when a request never leaves the browser", async () => {
-   vi.useFakeTimers();
-   const onRequestError = vi.fn();
 ```
 
-**File**: `desktop/renderer/src/lib/gateway-client.ts` (modified, +21/-6)
+**File**: `desktop/renderer/src/components/sample/ReportSample.tsx` (added, +178/-0)
 ```diff
-@@ -251,25 +251,38 @@ export class GatewayClient {
-   private doConnect() {
-     if (this.closed) return;
- 
--    this.ws = new WebSocket(this.opts.url);
-+    const socket = new WebSocket(this.opts.url);
-+    this.ws = socket;
-+    // The request timer only starts after the HTTP upgrade. A stalled
-+    // listener may accept TCP without ever opening the WebSocket.
-+    this.connectTimer = setTimeout(() => {
-+      if (this.ws === socket && socket.readyState === WebSocket.CONNECTING) {
-+        socket.close(4008, "Gateway connection timed out");
-+      }
-+    }, DEFAULT_REQUEST_TIMEOUT_MS);
- 
--    this.ws.addEventListener("open", () => {
-+    socket.addEventListener("open", () => {
-+      if (this.ws !== socket) return;
-       this.queueConnect();
-     });
- 
--    this.ws.addEventListener("message", (ev) => {
-+    socket.addEventListener("message", (ev) => {
-+      if (this.ws !== socket) return;
-       this.handleMessage(String(ev.data ?? ""));
-     });
- 
--    this.ws.addEventListener("close", (ev) => {
-+    socket.addEventListener("close", (ev) => {
-+      if (this.ws !== socket) return;
-+      if (this.connectTimer) clearTimeout(this.connectTimer);
-+      this.connectTimer = null;
-       const reason = String(ev.reason ?? "");
-       this.ws = null;
-       this.flushPending(new Error(`gateway closed (${ev.code}): ${reason}`));
-       this.opts.onClose?.({ code: ev.code, reason });
-       this.scheduleReconnect();
-     });
- 
--    this.ws.addEventListener("error", () => {
-+    socket.addEventListener("error", () => {
-       // close handler will fire
-     });
-   }
-@@ -305,13 +318,15 @@ export class GatewayClient {
-       locale: navigator.language,
-     };
- 
-+    const socket = this.ws;
-     void this.request<GatewayHelloOk>("connect", params)
-       .then((hello) => {
-+        if (this.ws !== socket) return;
-         this.backoffMs = 800;
-         this.opts.onHello?.(hello);
-       })
-       .catch(() => {
--        this.ws?.close(4008, "connect failed");
-+        if (this.ws === socket) socket?.close(4008, "connect failed");
-       });
-   }
- 
-```
-
-**File**: `desktop/renderer/src/stores/workspace-store.ts` (modified, +55/-16)
-```diff
-@@ -67,7 +67,7 @@ interface WorkspaceState {
-   fileError: string | null;
- 
-   /** Load the full file tree from gateway */
--  loadTree: (agentId?: string) => Promise<void>;
-+  loadTree: (agentId?: string, changed?: boolean) => Promise<void>;
-   /** Toggle a directory open/closed */
-   toggleDir: (dirPath: string) => void;
-   /** Expand a directory */
-@@ -147,6 +147,15 @@ function detectLanguage(filePath: string): string {
- }
- 
- let loadSequence = 0;
-+let pendingTree:
-+  | {
-+      client: ReturnType<typeof useGatewayStore.getState>["client"];
-+      epoch: number;
-+      agentId?: string;
-+      refresh: boolean;
-+      done: Promise<void>;
-+    }
-+  | undefined;
- 
- export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-   root: null,
-@@ -166,20 +175,48 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-   treeError: null,
-   fileError: null,
- 
--  loadTree: async (agentId?: string) => {
--    set({ treeLoading: true, treeError: null });
--    const { request, client } = useGatewayStore.getState();
--    try {
--      const res = await request<{ root: string; tree: FileTreeNode[] }>(
--        "workspace.tree",
--        agentId ? { agentId } : {},
--      );
--      if (useGatewayStore.getState().client !== client) return;
--      set({ root: res.root, tree: res.tree, treeLoading: false });
--    } catch (err) {
--      if (useGatewayStore.getState().client !== client) return;
--      set({ treeError: String(err), treeLoading: false });
-+  loadTree: (agentId?: string, changed = false) => {
-+    const { request, client, connectionEpoch: epoch } = useGatewayStore.getState();
-+    if (
-+      pendingTree &&
-+      pendingTree.client === client &&
-+      pendingTree.epoch === epoch &&
-+      pendingTree.agentId === agentId
-+    ) {
-+      // Mounting another view shares this read. A burst of change events
-+      // during the scan needs one more pass to include the latest changes.
-+      pendingTree.refresh ||= changed;
-+      return pendingTree.done;
-     }
-+    const current = () => {
-+      const gateway = useGatewayStore.getState();
-+      return pendingTree === scan && gateway.client === client && gateway.connectionEpoch === epoch;
-+    };
-+    const scan = { client, epoch, agentId, refresh: false, done: Promise.resolve() };
-+    pendingTree = scan;
-+    set({ treeLoading: true, treeError: null });
-+    scan.done = (async () => {
-+      try {
-+        // The recursive listing can take over 30 seconds on a cold WSL
-+        // filesystem. Only extend the deadline for this read.
-+        const res = await request<{ root: string; tree: FileTreeNode[] }>(
-+          "workspace.tree",
-+          agentId ? { agentId } : {},
-+          { timeoutMs: 60000 },
-+        );
-+        if (current()) set({ root: res.root, tree: res.tree });
-+      } catch (err) {
-+        if (current()) set({ treeError: String(err) });
-+      } finally {
-+        if (pendingTree === scan) {
-+          const refresh = scan.refresh && current();
-+          pendingTree = undefined;
-+          if (refresh) await get().loadTree(agentId);
-+          else set({ treeLoading: false });
-+        }
-+      }
-+    })();
-+    return scan.done;
-   },
- 
-   toggleDir: (dirPath: string) => {
-@@ -506,7 +543,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-     set({ searchResults: [], searchLoading: false });
-   },
- 
--  reset: () =>
-+  reset: () => {
-+    pendingTree = undefined;
-     set({
-       root: null,
-       tree: [],
-@@ -521,5 +559,6 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-       fileLoading: false,
-       treeError: null,
-       fileError: null,
--    }),
-+    });
-+  },
- }));
-```
-
----
-
-### Incident Patch 2: `d5608c83` (2026-12-20)
-**Commit Message**: Fix gateway sign-in, mobile recovery, file refresh and settings latency after live UI audit
-
-**File**: `desktop/renderer/src/App.tsx` (modified, +18/-17)
-```diff
-@@ -34,13 +34,16 @@ function ControlApp() {
-   // same-origin handoff endpoint, which replaces the old build-time
-   // VITE_GATEWAY_TOKEN define. Only when both come up empty do we render
-   // <FirstRun>, so we never flash a "Disconnected" badge at a new user.
--  // `undefined` means "still deciding" and renders nothing.
--  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
--    readStoredGatewayToken() !== null ? true : undefined,
-+  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
-+    readStoredGatewayToken() !== null ? "stored" : "checking",
-   );
- 
-   useEffect(() => {
--    if (hasCredentials !== undefined) return;
-+    if (boot === "stored") {
-+      connect(readStoredGatewayUrl());
-+      return;
-+    }
-+    if (boot !== "checking") return;
-     let cancelled = false;
-     const controller = new AbortController();
-     const timer = setTimeout(() => controller.abort(), 15000);
-@@ -49,24 +52,22 @@ function ControlApp() {
-       clearTimeout(timer);
-       if (cancelled) return;
-       if (token) {
--        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
--        setHasCredentials(true);
-+        const url = readStoredGatewayUrl();
-+        persistGatewayCredentials({ url, token });
-+        // Private browsing or a full store can prevent persistence. The
-+        // handoff still authenticated this page for the current session.
-+        connect(url, readStoredGatewayToken() === token ? undefined : token);
-+        setBoot("started");
-       } else {
--        setHasCredentials(false);
-+        setBoot("manual");
-       }
-     })();
-     return () => {
-       cancelled = true;
-       clearTimeout(timer);
-       controller.abort();
-     };
--  }, [hasCredentials]);
--
--  useEffect(() => {
--    if (hasCredentials !== true) return;
--    const url = readStoredGatewayUrl();
--    connect(url);
--  }, [connect, hasCredentials]);
-+  }, [boot, connect]);
- 
-   // bitterbot:// deep links (Tauri shell only; no-op in the browser).
-   // Registered at app boot so a cold-start link (the app was LAUNCHED by
-@@ -76,10 +77,10 @@ function ControlApp() {
-   }, []);
- 
-   const handleFirstRunComplete = useCallback(() => {
--    setHasCredentials(true);
-+    setBoot("started");
-   }, []);
- 
--  if (hasCredentials === undefined) {
-+  if (boot === "checking") {
-     return (
-       <div
-         role="status"
-@@ -90,7 +91,7 @@ function ControlApp() {
-     );
-   }
- 
--  if (!hasCredentials) {
-+  if (boot === "manual") {
-     return (
-       <>
-         <FirstRun onComplete={handleFirstRunComplete} />
-```
-
-**File**: `desktop/renderer/src/components/first-run/FirstRun.tsx` (modified, +34/-39)
-```diff
-@@ -29,7 +29,7 @@ import {
-   useGatewayStore,
- } from "../../stores/gateway-store";
- 
--type Phase = "idle" | "testing" | "success" | "failed";
-+type Phase = "idle" | "testing" | "failed";
- 
- export function FirstRun({ onComplete }: { onComplete: () => void }) {
-   const [url, setUrl] = useState(() => readStoredGatewayUrl());
-@@ -42,42 +42,36 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-   const connect = useGatewayStore((s) => s.connect);
-   const disconnect = useGatewayStore((s) => s.disconnect);
- 
--  // Watch store status while testing. When we see "connected" the
--  // credentials are good. If we see "disconnected" with an error (and
--  // we were testing), surface it. Anything else is transient.
-+  // Hand off the authenticated socket directly. The store stays in
-+  // "connecting" on failed attempts so normal sessions can reconnect.
-   useEffect(() => {
-     if (phase !== "testing") return;
-     if (status === "connected") {
--      setPhase("success");
--      setErrorMsg(null);
--      persistGatewayCredentials({ url, token });
--      // Give the user a beat to see the success state, then hand off
--      // to AppShell. The store is already connected, so no re-dial
--      // is needed on the other side.
--      const handoff = setTimeout(() => onComplete(), 600);
--      return () => clearTimeout(handoff);
--    }
--    if (status === "disconnected" && storeError) {
-+      persistGatewayCredentials({ url: url.trim(), token: token.trim() });
-+      onComplete();
-+    } else if (storeError) {
-+      disconnect();
-       setPhase("failed");
-       setErrorMsg(storeError);
-     }
--  }, [phase, status, storeError, url, token, onComplete]);
--
--  // If the user cancels mid-test, stop the client.
--  useEffect(() => {
--    return () => {
--      if (phase === "testing") disconnect();
--    };
--  }, [phase, disconnect]);
-+  }, [phase, status, storeError, url, token, onComplete, disconnect]);
- 
-   const handleTest = () => {
-     if (!url.trim() || !token.trim()) {
-       setErrorMsg("Enter both a gateway URL and a token.");
-       return;
-     }
--    setErrorMsg(null);
--    setPhase("testing");
--    connect(url.trim(), token.trim());
-+    try {
-+      const endpoint = new URL(url.trim());
-+      if (!["ws:", "wss:"].includes(endpoint.protocol) || endpoint.hash) throw new Error();
-+      setErrorMsg(null);
-+      setPhase("testing");
-+      connect(url.trim(), token.trim());
-+    } catch {
-+      disconnect();
-+      setPhase("failed");
-+      setErrorMsg("Enter a valid ws:// or wss:// gateway URL.");
-+    }
-   };
- 
-   const handleReset = () => {
-@@ -130,7 +124,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-               type="text"
-               value={url}
-               onChange={(e) => setUrl(e.target.value)}
--              disabled={phase === "testing" || phase === "success"}
-+              disabled={phase === "testing"}
-               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-               placeholder="ws://127.0.0.1:19001"
-               spellCheck={false}
-@@ -147,7 +141,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-               type="password"
-               value={token}
-               onChange={(e) => setToken(e.target.value)}
--              disabled={phase === "testing" || phase === "success"}
-+              disabled={phase === "testing"}
-               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
-               placeholder="paste from ~/.bitterbot/bitterbot.json"
-               spellCheck={false}
-@@ -156,39 +150,40 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
-           </div>
- 
-           {errorMsg ? (
--            <div className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger">
-+            <div
-+              role="alert"
-+              className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger"
-+            >
-               {errorMsg}
-             </div>
-           ) : null}
- 
-           {phase === "testing" ? (
--            <div className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning">
-+            <div
-+              role="status"
-+              className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning"
-+            >
-               Testing connection…
-             </div>
-           ) : null}
- 
--          {phase === "success" ? (
--            <div className="px-3 py-2 rounded-md border border-success/30 bg-success/10 text-sm text-success">
--              Connected. Loading Control UI…
--            </div>
--          ) : null}
--
-           <div className="flex gap-3 pt-2">
--            {phase === "failed" ? (
-+            {ph
-```
-
-**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.test.tsx` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+import { act, fireEvent, render, screen } from "@testing-library/react";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+import { useWorkspaceStore } from "../../stores/workspace-store";
-+import { WorkspaceFilesPanel } from "./WorkspaceFilesPanel";
+@@ -0,0 +1,178 @@
++import { ChartColumn } from "lucide-react";
++import { useState } from "react";
++import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "../ui/dialog";
++import { compareWeeks, weeks } from "./service-report";
 +
-+const request = vi.fn();
-+const state = useWorkspaceStore.getState;
-+const empty = { root: "/workspace", tree: [] };
-+beforeEach(() => {
-+  request.mockReset();
-+  useGatewayStore.setState({ request, status: "connected", connectionEpoch: 1 });
-+  state().reset();
++const button = "rounded-lg border border-line px-3 py-2 text-sm font-medium hover:bg-hover";
++const signed = new Intl.NumberFormat("en", { signDisplay: "exceptZero", maximumFractionDigits: 1 });
++
++export function ReportSample() {
++  return (
++    <Dialog>
++      <DialogTrigger className={button + " inline-flex items-center gap-2"}>
++        <ChartColumn aria-hidden="true" className="size-4" />
++        Try a private report
++      </DialogTrigger>
++      <DialogContent className="max-w-xl text-foreground text-sm">
++        <DialogTitle className="pr-6">Weekly service report</DialogTitle>
++        <DialogDescription>
++          Two sample files, calculated in this browser. No model call, charge or delivery. Changes
++          last until you close this sample.
++        </DialogDescription>
++        <ReportBody />
++      </DialogContent>
++    </Dialog>
++  );
++}
++
++function ReportBody() {
++  const [mode, setMode] = useState<"original" | "preview" | "applied">("original");
++  const [missing, setMissing] = useState(false);
++  const report = compareWeeks(
++    missing
++      ? [weeks[0], { ...weeks[1], csv: weeks[1].csv.split("\n").slice(0, -1).join("\n") }]
++      : weeks,
++  );
++  const corrected = mode !== "original";
++  const revision =
++    mode === "preview" ? "Preview of revision 2" : corrected ? "Revision 2" : "Revision 1";
++  const result = report.valid ? (corrected ? report.corrected : report.original) : null;
++  return (
++    <>
++      <div role="status" aria-atomic="true" className="space-y-1">
++        <p className="font-semibold">
++          {revision} · {corrected ? "Completed only" : "All requests"}
++        </p>
++        {report.valid && result ? (
++          <>
++            <p className="text-xl font-semibold tabular-nums">
++              {result.previous} → {result.current} requests
++            </p>
++            <p>
++              Change {signed.format(result.delta)}{" "}
++              {result.percent === null
++                ? "(no baseline for a percentage)"
++                : "(" + signed.format(result.percent) + "%)"}
++            </p>
++            <p>
++              Cancelled units {report.pair[0].cancelled} → {report.pair[1].cancelled} ·{" "}
++              {corrected ? "excluded" : "included"}
++            </p>
++            <p>
++              {corrected
++                ? "Revision 1 counted " +
++                  report.original.previous +
++                  " → " +
++                  report.original.current +
++                  " on the same rows."
++                : "Both weeks include cancellations."}
++            </p>
++          </>
++        ) : (
++          <p>Totals withheld. {!report.valid && report.issues.join(" ")}</p>
++        )}
++      </div>
++      {report.valid && result && (
++        <>
++          <div aria-hidden="true" className="space-y-2">
++            {report.pair.map((week, i) => (
++              <div key={week.file} className="flex items-center gap-3">
++                <span>Week {i + 1}</span>
++                <div className="flex-1 bg-muted rounded-sm">
++                  <div
++                    className="h-3 bg-primary rounded-sm"
++                    style={{
++                      width:
++                        (100 * week[result.metric]) /
++                          Math.max(1, ...report.pair.map((w) => w.total)) +
++                        "%",
++                    }}
++                  />
++                </div>
++                <span className="tabular-nums">{week[result.metric]}</span>
++              </div>
++            ))}
++          </div>
++          <details className="space-y-3">
++            <summary className="cursor-pointer font-medium underline underline-offset-4">
++              Inspect rows and calculation
++            </summary>
++            {report.pair.map((w) => (
++              <table key={w.file} className="text-left w-full text-xs tabular-nums">
++                <caption className="text-left font-semibold pb-1">{w.file} · input v1</caption>
++                <thead>
++                  <tr>
++                    {["Row", "ID", "Status", "Units", "Counted"].map((label) => (
++                      <th scope="col" key={label}>
++                        {label}
++                      </th>
++                    ))}
++                  </tr>
++                </thead>
++                <tbody>
++                  {w.rows.map((row) => (
++                    <tr key={row.id} className="border-t">
++                      <td>{row.line}</td>
++                      <td>{row.id}</td>
++                      <td>{row.status}</td>
++                      <td>{row.units}</td>
++                      <td>{corrected && row.status === "cancelled" ? "No" : "Yes"}</td>
++                    </tr>
++              
+```
+
+**File**: `desktop/renderer/src/components/sample/service-report.test.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import { expect, it } from "vitest";
++import { compareWeeks, weeks } from "./service-report";
++
++it("compares the same rows before and after excluding cancelled units", () => {
++  const result = compareWeeks();
++  if (!result.valid) throw Error("Bad fixture");
++  expect(result.original).toMatchObject({ previous: 140, current: 140, delta: 0, percent: 0 });
++  expect(result.corrected).toMatchObject({ previous: 120, current: 132, delta: 12, percent: 10 });
++  expect(result.pair.map((w) => w.cancelled)).toEqual([20, 8]);
++  expect(result.pair[1].rows[1]).toEqual({ line: 3, id: "B2", status: "cancelled", units: 8 });
 +});
-+
-+it("shows a refused read once and keeps an empty workspace settled after retry", async () => {
-+  request
-+    .mockRejectedValueOnce(Error("unavailable"))
-+    .mockResolvedValueOnce(empty)
-+    .mockImplementation(() => new Promise(() => {}));
-+  render(<WorkspaceFilesPanel />);
-+  expect((await screen.findByRole("alert")).textContent).toContain("unavailable");
-+  expect(request).toHaveBeenCalledTimes(1);
-+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-+  await screen.findByText("Workspace is empty");
-+  expect(request).toHaveBeenCalledTimes(2);
-+  expect(request).toHaveBeenLastCalledWith("workspace.tree", {}, { timeoutMs: 60000 });
++it.each([
++  ["B1,completed,80", "B3,completed,10", "repeats B3"],
++  ["id,status,units", "id,status,total", "needs columns"],
++  ["B3,completed,52", "", "missing B3"],
++  ["B3,completed,52", "B3,completed,-1", "invalid"],
++  ["B3,completed,52", "B3,completed,9007199254740991", "safe total"],
++  ["cancelled", "unknown", "invalid"],
++])("withholds totals when %s changes to %s", (from, to, why) => {
++  const result = compareWeeks([weeks[0], { ...weeks[1], csv: weeks[1].csv.replace(from, to) }]);
++  expect(result.valid).toBe(false);
++  expect(result).not.toHaveProperty("corrected");
++  if (!result.valid) expect(result.issues.join(" ")).toContain(why);
 +});
-+
-+it("shares an in-flight scan and coalesces file events into a single refresh", async () => {
-+  let finish!: (value: unknown) => void;
-+  request
-+    .mockReturnValueOnce(
-+      new Promise((resolve) => {
-+        finish = resolve;
-+      }),
-+    )
-+    .mockResolvedValueOnce(empty);
-+  render(<WorkspaceFilesPanel />);
-+  const done = state().loadTree();
-+  await act(async () => {
-+    void state().loadTree(undefined, true);
-+    void state().loadTree(undefined, true);
-+    expect(request).toHaveBeenCalledTimes(1);
-+    finish({ root: "/old", tree: [] });
-+    await done;
++it("calculates unseen reordered rows and does not divide by zero", () => {
++  const first = { ...weeks[0], csv: weeks[0].csv.replaceAll(/completed,\d+/g, "completed,0") };
++  const second = {
++    ...weeks[1],
++    csv: "id,status,units\r\nB3,completed,7\r\nB2,cancelled,92\r\nB1,completed,10\r\n",
++  };
++  const result = compareWeeks([first, second]);
++  expect(result).toMatchObject({
++    valid: true,
++    corrected: { current: 17, delta: 17, percent: null },
++    original: { current: 109 },
 +  });
-+  expect(request).toHaveBeenCalledTimes(2);
-+  expect(state().root).toBe(empty.root);
-+  expect(state().treeLoading).toBe(false);
++  if (result.valid) expect(result.pair[1].rows[0]).toMatchObject({ line: 2, id: "B3" });
 +});
-+
-+it("ignores late reads after reconnect and after reset", async () => {
-+  for (const reset of [false, true]) {
-+    let finish!: (value: unknown) => void;
-+    request.mockReturnValueOnce(
-+      new Promise((resolve) => {
-+        finish = resolve;
-+      }),
-+    );
-+    const early = state().loadTree();
-+    if (reset) state().reset();
-+    else {
-+      useGatewayStore.setState({ connectionEpoch: 2 });
-+      request.mockResolvedValueOnce(empty);
-+      await state().loadTree();
-+    }
-+    finish({ root: "/old", tree: [] });
-+    await early;
-+    expect(state().root).toBe(reset ? null : empty.root);
-+    expect(state().treeLoading).toBe(false);
-+  }
-+});
-```
-
-**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.tsx` (modified, +9/-5)
-```diff
-@@ -13,6 +13,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
- import { cn } from "../../lib/utils";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { useWorkspaceStore, type FileTreeNode } from "../../stores/workspace-store";
-+import { LoadError } from "../ui/load-error";
- import { FileEditor } from "./FileEditor";
- import { FileTabBar } from "./FileTabBar";
- import { SyntaxViewer } from "./SyntaxViewer";
-@@ -95,6 +96,7 @@ export function WorkspaceFilesPanel() {
-   const activeTabPath = useWorkspaceStore((s) => s.activeTabPath);
-   const treeFilter = useWorkspaceStore((s) => s.treeFilter);
-   const treeLoading = useWorkspaceStore((s) => s.treeLoading);
-+  const treeError = useWorkspaceStore((s) => s.treeError);
-   const loadTree = useWorkspaceStore((s) => s.loadTree);
-   const toggleDir = useWorkspaceStore((s) => s.toggleDir);
-   const openFile = useWorkspaceStore((s) => s.openFile);
-@@ -111,17 +113,17 @@ export function WorkspaceFilesPanel() {
-   const filteredTree = useMemo(() => filterTree(tree, treeFilter), [tree, treeFilter]);
- 
-   useEffect(() => {
--    if (isConnected && tree.length === 0 && !treeLoading) {
--      loadTree();
--    }
--  }, [isConnected, tree.length, treeLoading, loadTree]);
-+    // An empty tree and a refused read are both settled results. Neither
-+    // should trigger a new fetch on every render.
-+    if (isConnected) void loadTree();
-+  }, [isConnected, loadTree]);
- 
-   // Auto-refresh on file changes
-   useEffect(() => {
-     const { subscribe } = useGatewayStore.getState();
-     const unsub = subscribe((evt) => {
-       if (evt.event === "workspace.fileChanged") {
--        loadTree();
-+        void loadTree(undefined, true);
-       }
-     });
-     return unsub;
-@@ -261,6 +263,8 @@ export function WorkspaceFilesPanel() {
-           <div className="flex-1 overflow-y-auto scrollbar-none py-1">
-             {treeLoading && tree.length === 0 ? (
-               <div className="p-3 text-xs text-muted-foreground animate-pulse">Loading...</div>
-+            ) : treeError ? (
-+              <LoadError subject="files" detail={treeError} retry={loadTree} busy={treeLoading} />
-             ) : filteredTree.length === 0 ? (
-               <div className="p-3 text-xs text-muted-foreground">
-                 {treeFilter ? "No matching files" : "Workspace is empty"}
-```
-
-**File**: `desktop/renderer/src/components/workspace/WorkspaceView.tsx` (modified, +2/-2)
-```diff
-@@ -257,15 +257,15 @@ export function WorkspaceView() {
- 
-   // Load tree on mount / when connected
-   useEffect(() => {
--    if (isConnected && !useWorkspaceStore.getState().treeLoading) void loadTree();
-+    if (isConnected) void loadTree();
-   }, [isConnected, loadTree]);
- 
-   // Subscribe to workspace file change events for auto-refresh
-   useEffect(() => {
-     const { subscribe } = useGatewayStore.getState();
-     const unsub = subscribe((evt) => {
-       if (evt.event === "workspace.fileChanged") {
--        loadTree();
-+        void loadTree(undefined, true);
-       }
-     });
-     return unsub;
-```
-
-**File**: `desktop/renderer/src/lib/gateway-client.test.ts` (modified, +30/-0)
-```diff
-@@ -5,6 +5,36 @@ afterEach(() => {
-   vi.unstubAllGlobals();
-   vi.useRealTimers();
- });
-+
-+it("retries a stalled upgrade and cancels the retry deadline on stop", async () => {
-+  vi.useFakeTimers();
-+  const close = vi.fn();
-+  const created = vi.fn();
-+  class StalledSocket extends EventTarget {
-+    static CONNECTING = 0;
-+    readyState = 0;
-+    constructor() {
-+      super();
-+      created();
-+    }
-+    close(code?: number) {
-+      close(code);
-+      this.dispatchEvent(new Event("close"));
-+    }
-+  }
-+  vi.stubGlobal("WebSocket", StalledSocket);
-+  const client = new GatewayClient({ url: "ws://localhost" });
-+  client.start();
-+  await vi.advanceTimersByTimeAsync(29999);
-+  expect(close).not.toHaveBeenCalled();
-+  await vi.advanceTimersByTimeAsync(801);
-+  expect(close).toHaveBeenCalledWith(4008);
-+  expect(created).toHaveBeenCalledTimes(2);
-+  client.stop();
-+  await vi.advanceTimersByTimeAsync(60000);
-+  expect(close).toHaveBeenCalledTimes(2);
-+  expect(created).toHaveBeenCalledTimes(2);
-+});
- it("does not leave a pending receipt or a second timeout when a request never leaves the browser", async () => {
-   vi.useFakeTimers();
-   const onRequestError = vi.fn();
-```
-
-**File**: `desktop/renderer/src/lib/gateway-client.ts` (modified, +21/-6)
-```diff
-@@ -251,25 +251,38 @@ export class GatewayClient {
-   private doConnect() {
-     if (this.closed) return;
- 
--    this.ws = new WebSocket(this.opts.url);
-+    const socket = new WebSocket(this.opts.url);
-+    this.ws = socket;
-+    // The request timer only starts after the HTTP upgrade. A stalled
-+    // listener may accept TCP without ever opening the WebSocket.
-+    this.connectTimer = setTimeout(() => {
-+      if (this.ws === socket && socket.readyState === WebSocket.CONNECTING) {
-+        socket.close(4008, "Gateway connection timed out");
-+      }
-+    }, DEFAULT_REQUEST_TIMEOUT_MS);
- 
--    this.ws.addEventListener("open", () => {
-+    socket.addEventListener("open", () => {
-+      if (this.ws !== socket) return;
-       this.queueConnect();
-     });
- 
--    this.ws.addEventListener("message", (ev) => {
-+    socket.addEventListener("message", (ev) => {
-+      if (this.ws !== socket) return;
-       this.handleMessage(String(ev.data ?? ""));
-     });
- 
--    this.ws.addEventListener("close", (ev) => {
-+    socket.addEventListener("close", (ev) => {
-+      if (this.ws !== socket) return;
-+      if (this.connectTimer) clearTimeout(this.connectTimer);
-+      this.connectTimer = null;
-       const reason = String(ev.reason ?? "");
-       this.ws = null;
-       this.flushPending(new Error(`gateway closed (${ev.code}): ${reason}`));
-       this.opts.onClose?.({ code: ev.code, reason });
-       this.scheduleReconnect();
-     });
- 
--    this.ws.addEventListener("error", () => {
-+    socket.addEventListener("error", () => {
-       // close handler will fire
-     });
-   }
-@@ -305,13 +318,15 @@ export class GatewayClient {
-       locale: navigator.language,
-     };
- 
-+    const socket = this.ws;
-     void this.request<GatewayHelloOk>("connect", params)
-       .then((hello) => {
-+        if (this.ws !== socket) return;
-         this.backoffMs = 800;
-         this.opts.onHello?.(hello);
-       })
-       .catch(() => {
--        this.ws?.close(4008, "connect failed");
-+        if (this.ws === socket) socket?.close(4008, "connect failed");
-       });
-   }
- 
-```
-
-**File**: `desktop/renderer/src/stores/workspace-store.ts` (modified, +55/-16)
-```diff
-@@ -67,7 +67,7 @@ interface WorkspaceState {
-   fileError: string | null;
- 
-   /** Load the full file tree from gateway */
--  loadTree: (agentId?: string) => Promise<void>;
-+  loadTree: (agentId?: string, changed?: boolean) => Promise<void>;
-   /** Toggle a directory open/closed */
-   toggleDir: (dirPath: string) => void;
-   /** Expand a directory */
-@@ -147,6 +147,15 @@ function detectLanguage(filePath: string): string {
- }
- 
- let loadSequence = 0;
-+let pendingTree:
-+  | {
-+      client: ReturnType<typeof useGatewayStore.getState>["client"];
-+      epoch: number;
-+      agentId?: string;
-+      refresh: boolean;
-+      done: Promise<void>;
-+    }
-+  | undefined;
- 
- export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-   root: null,
-@@ -166,20 +175,48 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-   treeError: null,
-   fileError: null,
- 
--  loadTree: async (agentId?: string) => {
--    set({ treeLoading: true, treeError: null });
--    const { request, client } = useGatewayStore.getState();
--    try {
--      const res = await request<{ root: string; tree: FileTreeNode[] }>(
--        "workspace.tree",
--        agentId ? { agentId } : {},
--      );
--      if (useGatewayStore.getState().client !== client) return;
--      set({ root: res.root, tree: res.tree, treeLoading: false });
--    } catch (err) {
--      if (useGatewayStore.getState().client !== client) return;
--      set({ treeError: String(err), treeLoading: false });
-+  loadTree: (agentId?: string, changed = false) => {
-+    const { request, client, connectionEpoch: epoch } = useGatewayStore.getState();
-+    if (
-+      pendingTree &&
-+      pendingTree.client === client &&
-+      pendingTree.epoch === epoch &&
-+      pendingTree.agentId === agentId
-+    ) {
-+      // Mounting another view shares this read. A burst of change events
-+      // during the scan needs one more pass to include the latest changes.
-+      pendingTree.refresh ||= changed;
-+      return pendingTree.done;
-     }
-+    const current = () => {
-+      const gateway = useGatewayStore.getState();
-+      return pendingTree === scan && gateway.client === client && gateway.connectionEpoch === epoch;
-+    };
-+    const scan = { client, epoch, agentId, refresh: false, done: Promise.resolve() };
-+    pendingTree = scan;
-+    set({ treeLoading: true, treeError: null });
-+    scan.done = (async () => {
-+      try {
-+        // The recursive listing can take over 30 seconds on a cold WSL
-+        // filesystem. Only extend the deadline for this read.
-+        const res = await request<{ root: string; tree: FileTreeNode[] }>(
-+          "workspace.tree",
-+          agentId ? { agentId } : {},
-+          { timeoutMs: 60000 },
-+        );
-+        if (current()) set({ root: res.root, tree: res.tree });
-+      } catch (err) {
-+        if (current()) set({ treeError: String(err) });
-+      } finally {
-+        if (pendingTree === scan) {
-+          const refresh = scan.refresh && current();
-+          pendingTree = undefined;
-+          if (refresh) await get().loadTree(agentId);
-+          else set({ treeLoading: false });
-+        }
-+      }
-+    })();
-+    return scan.done;
-   },
- 
-   toggleDir: (dirPath: string) => {
-@@ -506,7 +543,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-     set({ searchResults: [], searchLoading: false });
-   },
- 
--  reset: () =>
-+  reset: () => {
-+    pendingTree = undefined;
-     set({
-       root: null,
-       tree: [],
-@@ -521,5 +559,6 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
-       fileLoading: false,
-       treeError: null,
-       fileError: null,
--    }),
-+    });
-+  },
- }));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
 - **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
 - **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
 - **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 - **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
-- **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
-- **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
+- **PR #462** (2026-12-23): chore(main): release 1.19.0 (@github-actions[bot])
 
 ---
 
@@ -2748,61 +1994,46 @@ Fix Control UI sign-in, mobile recovery, file refresh and Settings latency
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in App.tsx
+## X. ui): preview a private report, recover scoped chat receipts and guard stopped ta
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/App.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LIMITATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e229285`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50715647`: ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/App.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `LIMITATIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
-    readStoredGatewayToken() !== null ? "stored" : "checking",
-    if (boot === "stored") {
-      connect(readStoredGatewayUrl());
-      return;
-    }
-    if (boot !== "checking") return;
-        const url = readStoredGatewayUrl();
-        persistGatewayCredentials({ url, token });
-        // Private browsing or a full store can prevent persistence. The
-        // handoff still authenticated this page for the current session.
-        connect(url, readStoredGatewayToken() === token ? undefined : token);
-        setBoot("started");
-        setBoot("manual");
-  }, [boot, connect]);
-    setBoot("started");
-  if (boot === "checking") {
-  if (boot === "manual") {
+- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
+  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
+  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
+- **Size.** Allow room for both the download and unpacked release.
+  Browser automation and model weights may need extra downloads. GPU builds of
+- Supported paths include Docker, release archives, npm and source.
+  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
+  downloads the same signed archive on first use. It includes Node and the
+  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  // `undefined` means "still deciding" and renders nothing.
-  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
-    readStoredGatewayToken() !== null ? true : undefined,
-    if (hasCredentials !== undefined) return;
-        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
-        setHasCredentials(true);
-        setHasCredentials(false);
-  }, [hasCredentials]);
-
-  useEffect(() => {
-    if (hasCredentials !== true) return;
-    const url = readStoredGatewayUrl();
-    connect(url);
-  }, [connect, hasCredentials]);
-    setHasCredentials(true);
-  if (hasCredentials === undefined) {
-  if (!hasCredentials) {
+- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
+  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
+  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
+- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
+  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
+- Supported install paths: Docker, the installer (release tarballs, from
+  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
+  a source checkout, where `bitterbot update` tracks your git checkout. An
+  npm install leaves out the optional `node-llama-cpp` (local embeddings,
+  about 700 MB); without it, memory search needs a remote embeddings key
+  until you run `npm install -g node-llama-cpp@3.15.1`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e229285` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50715647` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T02:20:48.866Z",
+  "last_updated": "2026-12-23T02:32:29.339Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181606,6 +181606,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4467D7-ci-security-scan-pinned-uv-lock-with-osv.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-P2NF",
+      "directive_title": "Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P2NF-require-the-vhs-fork-binary-for-demo-gif-recording-and-stop-ocr-leaking-temp-fi.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-OZ4Y",
+      "directive_title": "preview a private report, recover scoped chat receipts and guard stopped ta",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "a397b067",
+      "staged_file": "11_INBOX/candidate-directives/CD-OZ4Y-preview-a-private-report-recover-scoped-chat-receipts-and-guard-stopped-ta.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D92AD4",
+      "directive_title": "Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "max-sixty-worktrunk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D92AD4-require-the-vhs-fork-binary-for-demo-gif.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-P50A",
+      "directive_title": "ui): preview a private report, recover scoped chat receipts and guard stopped ta",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P50A-ui-preview-a-private-report-recover-scoped-chat-receipts-and-guard-stopped-ta.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-Z5WL",
-    "timestamp": "2026-12-20T21:01:01.221Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-G3XA",
-    "timestamp": "2026-12-20T21:14:11.806Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-YB7W",
-    "timestamp": "2026-12-20T21:28:21.068Z",
-    "repository": "sqldelight/sqldelight",
-    "learningId": "learn-github-sqldelight-sqldelight",
-    "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-HD37",
     "timestamp": "2026-12-20T21:43:09.955Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7490,6 +7445,51 @@
     "repository": "StarTrail-org/LEANN",
     "learningId": "learn-github-startrail-org-leann",
     "contentHash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OLGY",
+    "timestamp": "2026-12-23T02:32:04.018Z",
+    "repository": "VideoRebirthAI/hyperflow-h3-flash",
+    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+    "contentHash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OMYF",
+    "timestamp": "2026-12-23T02:32:05.943Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-OYU8",
+    "timestamp": "2026-12-23T02:32:21.344Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

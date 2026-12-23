@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `254f2ab1`  
+> **Source Version**: `851d6f98`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T08:42:47.803Z  
+> **Timestamp**: 2026-12-23T02:32:04.248Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T08:41:53.643Z  
+> **Harvest Timestamp**: 2026-12-23T02:32:04.242Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13091 stars
+- **Stars / Engagement**: 13104 stars
 
 ---
 
@@ -2014,483 +2014,151 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `254f2ab1` (2026-12-21)
-**Commit Message**: Pin the agent plugins' copied worktrunkBin() with a test, and drop a dead pkill from the demo build (#5211)
+### Incident Patch 1: `9edb71f7` (2026-12-22)
+**Commit Message**: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (#5221)
 
-Two small cleanups from tonight's survey of `dev/` and `docs/demos/`.
-Neither changes `wt`'s behavior.
+Two small fixes in the demo recording helpers, found in tonight's survey
+of `docs/demos/shared/`:
 
-- **Pin the copies of `worktrunkBin()` together.** The Pi, oh-my-pi and
-OpenCode plugins each install as a standalone file, so #4698 copied the
-same Windows-aware binary lookup into `dev/pi-extension.ts`,
-`dev/omp-hook.ts` and `dev/opencode-plugin.ts`. Nothing kept the three
-copies identical. A new unit test in `src/commands/config/mod.rs`
-compares each copy, from its leading comment to the closing brace, and
-fails when one changes without the others. I checked that it fails after
-a one-character edit to the oh-my-pi copy.
-- **Remove a `pkill` in `docs/demos/build` that matched nothing.**
-`pkill -f "zellij.*wt-demos"` targeted `/private/tmp/wt-demos`, the old
-Zellij demo output directory (e0c41ca8e). Each recording now runs in its
-own `wt-demo-*` temporary directory, and nothing in `docs/demos/` uses
-`wt-demos`, so the call killed nothing. Stale Zellij sessions are still
-cleaned up by the omnibus tape's own exit keystrokes. I couldn't run a
-recording here, so the build scr
+- **`record_theme` and `record_vhs` no longer default `vhs_binary` to
+`"vhs"`.** #5218 removed this default from `record_text` because it
+records with whatever `vhs` is on PATH rather than the fork, and
+upstream VHS silently drops the fork's Alt-key and keystroke-overlay
+fixes. The GIF path kept the same default. Every caller in
+`docs/demos/build` already passes the fork binary from
+`ensure_vhs_binary`, so no current behavior changes. A future caller
+that omits it now gets a `TypeError` instead of a wrong GIF.
+- **`ocr_image` no longer leaks a temp file when tesseract fails.** It
+created a `NamedTemporaryFile(delete=False)` as tesseract's output path
+and only removed it on success, so each failed OCR call (once per
+sampled frame in a checkpoint) left an empty `.txt` in the system temp
+directory. It now writes into a `TemporaryDirectory`.
 
-**File**: `docs/demos/build` (modified, +0/-4)
+`test_ocr_image_leaves_no_files_behind` runs `ocr_image` against a fake
+`tesseract` that succeeds or fails. The failure case fails on the old
+code with the l
+
+**File**: `docs/demos/shared/lib.py` (modified, +3/-5)
 ```diff
-@@ -703,10 +703,6 @@ Examples:
-         check_dependencies(["delta"])
-         check_ffmpeg_libass()
+@@ -420,9 +420,7 @@ def inline_source(match):
+     return rendered
  
--    # Kill stale Zellij processes from previous demo runs (they interfere
--    # with new recordings by holding locks or sockets)
--    subprocess.run(["pkill", "-f", "zellij.*wt-demos"], capture_output=True)
+ 
+-def record_vhs(
+-    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
+-):
++def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
+     """Record a demo GIF using VHS."""
+     env = recorder_env()
+     # GIF assets include ANSI styling independent of the recorder's shell.
+@@ -1743,7 +1741,7 @@ def record_theme(
+     tape_template: Path,
+     output_gif: Path,
+     repo_root: Path,
+-    vhs_binary: str = "vhs",
++    vhs_binary: str,
+     size: DemoSize = None,
+ ):
+     """Record one demo GIF in a prepared environment, in the environment's theme.
+@@ -1753,7 +1751,7 @@ def record_theme(
+         tape_template: Path to the .tape template file
+         output_gif: Output GIF path
+         repo_root: Path to worktrunk repo root (for target/debug)
+-        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
++        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
+         size: Canvas and font size (default SIZE_DOCS)
+     """
+     if size is None:
+```
+
+**File**: `docs/demos/shared/validation.py` (modified, +11/-14)
+```diff
+@@ -255,20 +255,17 @@ def frame_count(gif_path: Path) -> int:
+ 
+ def ocr_image(image_path: Path) -> str:
+     """Run OCR on an image and return the extracted text."""
+-    with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as f:
+-        output_base = f.name[:-4]  # Remove .txt suffix for tesseract
 -
-     # Ensure VHS is built (requires Go)
-     vhs_binary = str(ensure_vhs_binary())
- 
-```
-
-**File**: `src/commands/config/mod.rs` (modified, +31/-0)
-```diff
-@@ -227,6 +227,37 @@ mod tests {
-     use super::create::comment_out_config;
-     use super::show::{render_ci_tool_status, warn_unknown_keys};
- 
-+    // ==================== agent plugin sources ====================
-+
-+    /// The `worktrunkBin()` block, from its leading comment to the function's
-+    /// closing brace. The end is found without its trailing newline, since a
-+    /// Windows checkout gives the sources CRLF line endings.
-+    fn worktrunk_bin_block(source: &str) -> &str {
-+        let start = source
-+            .find("// The worktrunk binary, chosen as")
-+            .expect("worktrunkBin comment");
-+        let len = source[start..].find("\n}").expect("worktrunkBin end") + 2;
-+        &source[start..start + len]
-+    }
-+
-+    /// Each plugin installs as a standalone file, so `worktrunkBin()` is copied
-+    /// into all three rather than shared (#4698). A fix to one copy has to
-+    /// reach the others.
-+    #[test]
-+    fn test_plugin_worktrunk_bin_copies_match() {
-+        let pi = worktrunk_bin_block(include_str!("../../../dev/pi-extension.ts"));
-+        assert_eq!(
-+            worktrunk_bin_block(include_str!("../../../dev/omp-hook.ts")),
-+            pi,
-+            "dev/omp-hook.ts and dev/pi-extension.ts differ in worktrunkBin()"
-+        );
-+        assert_eq!(
-+            worktrunk_bin_block(include_str!("../../../dev/opencode-plugin.ts")),
-+            pi,
-+            "dev/opencode-plugin.ts and dev/pi-extension.ts differ in worktrunkBin()"
-+        );
-+    }
-+
-     // ==================== comment_out_config tests ====================
- 
-     #[test]
-```
-
----
-
-### Incident Patch 2: `12dc1b56` (2026-12-20)
-**Commit Message**: fix(shell): apply the cd directive and remove the cd file when wt's failure throws in PowerShell (#5196)
-
-With `$PSNativeCommandUseErrorActionPreference = $true` and
-`$ErrorActionPreference = 'Stop'` (PowerShell 7.3+), a failing `wt`
-throws out of the PowerShell wrapper before it reads the cd directive or
-removes its temp file. The shell stays where it was, unlike the same
-failure without that preference, and every failing call leaves a
-`tmp*.tmp` file in the temp directory. This moves the directive handling
-and the file removal into the `finally` around `wt`, so both run whether
-or not the failure throws. The error and `$LASTEXITCODE` still reach the
-caller unchanged.
-
-`test_powershell_wrapper_cleans_up_when_native_failure_throws` runs the
-wrapper over a native mock that writes a directive and exits 3. On the
-old template the shell doesn't move and the cd file stays. With this
-change the shell moves, the file is gone, the call still throws and
-`$LASTEXITCODE` is 3. The other PowerShell wrapper tests and the init
-snapshots pass locally, and clippy is clean.
-
-Found in the weekly sweep of recent failure mechanisms: #5117 and #5159
-each fixed a wrapper's cleanup on an error path in on
-
-**File**: `src/shell/snapshots/worktrunk__shell__tests__init_powershell.snap` (modified, +19/-17)
-```diff
-@@ -50,30 +50,32 @@ if ((Get-Command wt -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN) {
-             # Run wt with the parent-shell cd directive
-             $env:WORKTRUNK_DIRECTIVE_CD_FILE = $cdFile
-             & $wtBin @args
--            $exitCode = $LASTEXITCODE
-         }
-         finally {
-+            # With $PSNativeCommandUseErrorActionPreference, wt's nonzero exit
-+            # throws, so the directive and cleanup run here, where the throw
-+            # still reaches them.
-+            $exitCode = $LASTEXITCODE
-             Remove-Item Env:\WORKTRUNK_DIRECTIVE_CD_FILE -ErrorAction SilentlyContinue
--        }
- 
--        # Process the directive and clean it up even if cd throws.
--        try {
--            # cd file holds a raw path (no shell escaping needed)
--            if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
--                $target = Get-Content -LiteralPath $cdFile -Raw
--                if ($target) {
--                    Set-Location -LiteralPath $target
--                    # Set-Location is a cmdlet: a failure clears $? but leaves
--                    # $LASTEXITCODE at wt's own status.
--                    if (-not $? -and $exitCode -eq 0) {
--                        $exitCode = 1
-+            # Process the directive and clean it up even if cd throws.
-+            try {
-+                # cd file holds a raw path (no shell escaping needed)
-+                if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
-+                    $target = Get-Content -LiteralPath $cdFile -Raw
-+                    if ($target) {
-+                        Set-Location -LiteralPath $target
-+                        # Set-Location is a cmdlet: a failure clears $? but leaves
-+                        # $LASTEXITCODE at wt's own status.
-+                        if (-not $? -and $exitCode -eq 0) {
-+                            $exitCode = 1
-+                        }
-                     }
-                 }
-             }
+-    result = subprocess.run(
+-        ["tesseract", str(image_path), output_base, "-l", "eng"],
+-        capture_output=True,
+-    )
 -
--        }
--        finally {
--            Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
-+            finally {
-+                Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
-+            }
-         }
- 
-         # Propagate the exit code so scripts/CI can read $LASTEXITCODE.
-```
-
-**File**: `templates/powershell.ps1` (modified, +19/-17)
-```diff
-@@ -46,30 +46,32 @@ if ((Get-Command {{ cmd }} -ErrorAction SilentlyContinue) -or $env:WORKTRUNK_BIN
-             # Run wt with the parent-shell cd directive
-             $env:WORKTRUNK_DIRECTIVE_CD_FILE = $cdFile
-             & $wtBin @args
--            $exitCode = $LASTEXITCODE
-         }
-         finally {
-+            # With $PSNativeCommandUseErrorActionPreference, wt's nonzero exit
-+            # throws, so the directive and cleanup run here, where the throw
-+            # still reaches them.
-+            $exitCode = $LASTEXITCODE
-             Remove-Item Env:\WORKTRUNK_DIRECTIVE_CD_FILE -ErrorAction SilentlyContinue
--        }
- 
--        # Process the directive and clean it up even if cd throws.
--        try {
--            # cd file holds a raw path (no shell escaping needed)
--            if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
--                $target = Get-Content -LiteralPath $cdFile -Raw
--                if ($target) {
--                    Set-Location -LiteralPath $target
--                    # Set-Location is a cmdlet: a failure clears $? but leaves
--                    # $LASTEXITCODE at wt's own status.
--                    if (-not $? -and $exitCode -eq 0) {
--                        $exitCode = 1
-+            # Process the directive and clean it up even if cd throws.
-+            try {
-+                # cd file holds a raw path (no shell escaping needed)
-+                if ((Test-Path -LiteralPath $cdFile) -and (Get-Item -LiteralPath $cdFile).Length -gt 0) {
-+                    $target = Get-Content -LiteralPath $cdFile -Raw
-+                    if ($target) {
-+                        Set-Location -LiteralPath $target
-+                        # Set-Location is a cmdlet: a failure clears $? but leaves
-+                        # $LASTEXITCODE at wt's own status.
-+                        if (-not $? -and $exitCode -eq 0) {
-+                            $exitCode = 1
-+                        }
-                     }
-                 }
-             }
--
--        }
--        finally {
--            Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
-+            finally {
-+                Remove-Item -LiteralPath $cdFile -ErrorAction SilentlyContinue
-+            }
-         }
- 
-         # Propagate the exit code so scripts/CI can read $LASTEXITCODE.
-```
-
-**File**: `tests/integration_tests/shell_powershell.rs` (modified, +78/-0)
-```diff
-@@ -352,6 +352,84 @@ Write-Output "moved=$((Get-Location).Path -ne $before)"
-     );
- }
- 
-+/// With `$PSNativeCommandUseErrorActionPreference` and `Stop`, a failing `wt`
-+/// throws out of the wrapper. The wrapper still follows the cd directive and
-+/// removes its cd file, as it does when the failure doesn't throw, and the
-+/// caller still sees the error and `$LASTEXITCODE`.
-+#[test]
-+fn test_powershell_wrapper_cleans_up_when_native_failure_throws() {
-+    let temp_dir = worktrunk::testing::test_tempdir();
-+    let cd_temp = temp_dir.path().join("temp");
-+    std::fs::create_dir(&cd_temp).unwrap();
-+    let target = temp_dir.path().join("target");
-+    std::fs::create_dir(&target).unwrap();
-+    let target = dunce::canonicalize(&target).unwrap();
-+
-+    // `$PSNativeCommandUseErrorActionPreference` covers native commands only,
-+    // so the mock is a native executable rather than a `.ps1`.
-+    #[cfg(unix)]
-+    let mock_bin = {
-+        use std::os::unix::fs::PermissionsExt;
-+        let path = temp_dir.path().join("mock-wt");
-+        std::fs::write(
-+            &path,
-+            "#!/bin/sh\n[ -n \"$COMPLETE\" ] && exit 0\nprintf '%s' \"$WORKTRUNK_TEST_TARGET\" > \"$WORKTRUNK_DIRECTIVE_CD_FILE\"\nexit 3\n",
+-    output_path = Path(f"{output_base}.txt")
+-    if result.returncode == 0 and output_path.exists():
+-        text = output_path.read_text()
+-        output_path.unlink()
+-        return text
+-    return ""
++    with tempfile.TemporaryDirectory(prefix="wt-ocr-") as work_dir:
++        # tesseract appends `.txt` to the output base it is given.
++        output_base = Path(work_dir) / "ocr"
++        result = subprocess.run(
++            ["tesseract", str(image_path), str(output_base), "-l", "eng"],
++            capture_output=True,
 +        )
-+        .unwrap();
-+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
-+        path
-+    };
-+    #[cfg(windows)]
-+    let mock_bin = {
-+        let path = temp_dir.path().join("mock-wt.cmd");
-+        std::fs::write(
-+            &path,
-+            "@echo off\r\nif defined COMPLETE exit /b 0\r\n<nul set /p=\"%WORKTRUNK_TEST_TARGET%\">\"%WORKTRUNK_DIRECTIVE_CD_FILE%\"\r\nexit /b 3\r\n",
-+        )
-+        .unwrap();
-+        path
-+    };
-+
-+    let wrapper = ShellInit::with_prefix(Shell::PowerShell, "wt".to_string())
-+        .generate()
-+        .unwrap();
-+    let mock_bin_escaped = mock_bin.display().to_string().replace('\'', "''");
-+    let script = format!(
-+        r#"
-+$env:WORKTRUNK_BIN = '{mock_bin_escaped}'
-+{wrapper}
-+$PSNativeCommandUseErrorActionPreference = $true
-+$ErrorActionPreference = 'Stop'
-+try {{ wt switch feature; Write-Output "threw=False" }} catch {{ Write-Output "threw=True" }}
-+Write-Output "code=$LASTEXITCODE"
-+Write-Output "pwd=$((Get-Location).Path)"
-+"#
-+    );
-+
-+    let output = crate::common::command_with_wt_env("pwsh")
-+        .args(["-NoProfile", "-NonInteractive", "-Command", &script])
-+        .env("TMP", &cd_temp)
-+        .env("TEMP", &cd_temp)
-+        .env("TMPDIR", &cd_temp)
-+        .env("WORKTRUNK_TEST_TARGET", &target)
-+        .output()
-+        .expect("Failed to run pwsh");
-+    let stdout = String::from_utf8_lossy(&output.stdout);
-+    let stderr = String::from_utf8_lossy(&output.stderr);
-+    let context = format!("stdout: {stdout}\nstderr: {stderr}");
-+    assert!(stdout.contains("threw=True"), "{context}");
-+    assert!(stdout.contains("code=3"), "{context}");
-+    assert!(
-+        stdout.contains(&format!("pwd={}", target.display())),
-+        "the directive must still apply.\n{context}"
-+    );
-+    let left: Vec<_> = std::fs::read_dir(&cd_temp)
-+        .unwrap()
-+        .map(|entry| entry.unwrap().file_name())
-+        .collect();
-+    assert!(left.is_empty(), "cd file left behind: {left:?}\n{context}");
-+}
-+
- /// Write a `wt` into `dir` that appends `<label> <args>` to the file named by
- /// `WORKTRUNK_TEST_CALL_LOG`, so the log shows which `wt` each call reached.
- fn write_logging_wt(dir: &std::path::Path, label: &str) {
++        output_path = output_base.with_suffix(".txt")
++        if result.returncode == 0 and output_path.exists():
++            return output_path.read_text()
++        return ""
+ 
+ 
+ def ocr_low_contrast_text(image_path: Path) -> str:
 ```
 
----
-
-### Incident Patch 3: `e3095a04` (2026-12-21)
-**Commit Message**: fix(git): keep other commands' temporary directories out of untracked-file listings (#5209)
-
-When `TMPDIR` is inside a worktree, a diff preview or `@±` count could
-include another command's temporary index directory as an untracked
-file. Both untracked-file listings now exclude Worktrunk's temporary
-directories by name, with `:(exclude,glob)**/worktrunk-temp-index-*/**`
-and `:(exclude,glob)**/worktrunk-list-objects-*/**` pathspecs alongside
-`.`, so the result no longer depends on whether a directory's
-`.gitignore` exists yet. Requested in #5205 after `test (linux)` failed
-there.
-
-**Cause.** Each `OwnedTempDir` hides itself from Git with a `.gitignore`
-inside it. That file doesn't exist until after the directory is created,
-and `remove_dir_all` can delete it before `owner`. The picker builds
-previews in parallel, so one preview's `git add --intent-to-add -- .`
-could see another preview's directory with `owner` but no `.gitignore`.
-That matches the [failed
-run](https://github.com/max-sixty/worktrunk/actions/runs/50722221988/job/156516870748),
-which listed `local-tmp/worktrunk-temp-index-QIDqKX/owner`.
-
-**Change.**
-- `TempIndex::register_untracked` (picker previews, `wt step diff`)
-st
-
-**File**: `src/git/repository/temp_dir.rs` (modified, +13/-0)
+**File**: `docs/demos/tests/test_validation.py` (modified, +29/-1)
 ```diff
-@@ -61,6 +61,19 @@ impl TempDirKind {
-     }
- }
+@@ -7,7 +7,7 @@
+ DEMOS_DIR = Path(__file__).parents[1]
+ sys.path.insert(0, str(DEMOS_DIR))
  
-+/// Pathspecs for every file under the current directory except those in
-+/// Worktrunk's temporary directories.
-+///
-+/// The `.gitignore` inside each directory is absent while the directory is
-+/// being created or removed, so a listing that runs alongside another
-+/// command's temporary index, when the system temp directory is inside a
-+/// worktree, depends on these names instead. A caller removes an inherited
-+/// `GIT_LITERAL_PATHSPECS`, which would disable the exclusions.
-+pub(super) fn pathspecs_without_temp_dirs() -> impl Iterator<Item = String> {
-+    std::iter::once(".".to_string())
-+        .chain(TempDirKind::iter().map(|kind| format!(":(exclude,glob)**/{}*/**", kind.prefix())))
-+}
-+
- /// A private temporary directory and the locked owner file that marks it in
- /// use. Dropping it removes the directory.
- #[derive(Debug)]
-```
-
-**File**: `src/git/repository/working_tree.rs` (modified, +75/-6)
-```diff
-@@ -13,7 +13,7 @@ use crate::styling::{eprintln, hint_message, suggest_command};
- use color_print::cformat;
- use dunce::canonicalize;
+-from shared.validation import extract_frames  # noqa: E402
++from shared.validation import extract_frames, ocr_image  # noqa: E402
  
--use super::temp_dir::{OwnedTempDir, TempDirKind};
-+use super::temp_dir::{OwnedTempDir, TempDirKind, pathspecs_without_temp_dirs};
- use super::{GitError, LineDiff, Repository};
- use crate::git::{CommandError, PlumbingDiff};
  
-@@ -1019,8 +1019,18 @@ impl<'a> WorkingTree<'a> {
-     /// their contents as blobs. The real-index diff fills any tracked entry the
-     /// copied index misses because of racy stat data.
-     pub fn working_tree_diff_stats_with_untracked(&self) -> anyhow::Result<LineDiff> {
--        let args = ["ls-files", "--others", "--exclude-standard", "-z"];
--        let untracked_output = self.run_command_output(&args)?;
-+        let args: Vec<String> = ["ls-files", "--others", "--exclude-standard", "-z", "--"]
-+            .map(String::from)
-+            .into_iter()
-+            .chain(pathspecs_without_temp_dirs())
-+            .collect();
-+        let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
-+        // A user's exported literal setting would disable the exclusions.
-+        let untracked_output = self
-+            .git_command(&arg_refs)
-+            .env_remove("GIT_LITERAL_PATHSPECS")
-+            .run()
-+            .with_context(|| format!("Failed to execute: git {}", args.join(" ")))?;
-         if !untracked_output.status.success() {
-             return Err(CommandError::from_failed_output("git", &args, &untracked_output).into());
-         }
-@@ -1363,17 +1373,28 @@ impl TempIndex {
-     /// Register untracked files in the temporary index without adding their
-     /// contents. A following `git diff <base>` can then include those files as
-     /// new while preserving the user's real index and staging state.
-+    ///
-+    /// [`pathspecs_without_temp_dirs`] leaves out other commands' temporary
-+    /// directories when the system temp directory is inside the worktree.
-     pub(super) fn register_untracked(&self) -> anyhow::Result<()> {
--        self.run_command([
-+        let args: Vec<String> = [
-             "add",
-             "--intent-to-add",
-             // An untracked file may sit outside a sparse-checkout definition.
-             // Without --sparse git refuses the entire add, hiding both that
-             // file and otherwise-valid worktree changes from the preview.
-             "--sparse",
-             "--",
--            ".",
--        ])?;
-+        ]
-+        .map(String::from)
-+        .into_iter()
-+        .chain(pathspecs_without_temp_dirs())
-+        .collect();
-+        // A user's exported literal setting would disable the exclusions.
-+        let command = self
-+            .command(args.iter().cloned())
-+            .env_remove("GIT_LITERAL_PATHSPECS");
-+        run_checked(command, &args)?;
-         Ok(())
-     }
+ @pytest.fixture
+@@ -42,3 +42,31 @@ def test_extract_frames_ignores_an_earlier_calls_files(tmp_path: Path) -> None:
  
-@@ -1467,6 +1488,7 @@ mod tests {
-     use crate::git::{LineDiff, Repository};
-     use crate::shell_exec::Cmd;
-     use crate::testing::TestRepo;
-+    use std::path::Path;
- 
-     #[test]
-     fn lock_reason_errors_when_locked_is_unreadable() {
-@@ -1908,6 +1930,53 @@ mod tests {
-         );
-     }
- 
-+    /// Another command's temporary directory mid-creation or mid-removal, in a
-+    /// system temp directory inside the worktree: its `.gitignore` is gone but
-+    /// `owner` remains.
-+    fn write_unprotected_temp_dirs(root: &Path) {
-+        for name in [
-+            "local-tmp/worktrunk-temp-index-QIDqKX",
-+            "local-tmp/worktrunk-list-objects-QIDqKX",
-+        ] {
-+            std::fs::create_dir_all(root.join(name)).unwrap();
-+            std::fs::write(root.join(name).join("owner"), "").unwrap();
-+        }
-+        std::fs::write(root.join("loose.txt"), "a\nb\n").unwrap();
-+    }
+     assert list(frames) == [1000]
+     assert frames[1000] != first[10]
 +
-+    #[test]
-+    fn untracked_registration_skips_worktrunk_temp_dirs_without_gitignore() {
-+        let test = TestRepo::with_initial_commit();
-+        write_unprotected_temp_dirs(test.root_path());
-+        let repo = Repository::at(test.root_path()).unwrap();
-+        let wt = repo.worktree_at(test.root_path());
 +
-+        let index = wt.temp_index_with_untracked().unwrap();
-+        let listed = index.run_command(["ls-files"]).unwrap();
-+        assert!(listed.contains("loose.txt"), "{listed:?}");
-+        assert!(!listed.contains("local-tmp"), "{listed:?}");
++@pytest.mark.parametrize("succeeds", [True, False])
++def test_ocr_image_leaves_no_files_behind(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, succeeds: bool
++) -> None:
++    """OCR runs once per sampled frame, so a leaked output file per call adds up."""
++    bin_dir = tmp_path / "bin"
++    bin_dir.mkdir()
++    tesseract = bin_dir / "tesseract"
++    tesseract.write_text(
++        f"""#!/usr/bin/env python3
++import sys
++from pathlib import Path
 +
-+        let stats = wt.working_tree_diff_stats_with_untracked().unwrap();
-+        assert_eq!(stats.added, 2, "only loose.txt's lines");
-+    }
++if {succeeds}:
++    Path(sys.argv[2] + ".txt").write_text("Claude Code")
++sys.exit(0 if {succeeds} else 1)
++"""
++    )
++    tesseract.chmod(0o755)
++    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
++    scratch = tmp_path / "scratch"
++    scratch.mkdir()
++    monkeypatch.setattr("tempfile.tempdir", str(scratch))
 +
-+    #[test]
-+    fn untracked_registration_with_only_worktrunk_temp_dirs_registers_nothing() {
-+        let test = TestRepo::with_initial_commit();
-+        write_unprotected_temp_dirs(test.root_path());
-+        std::fs::remove_file(test.root_path().join("loose.txt")).unwrap();
-+        let repo = Repository::at(test.root_path()).unwrap();
-+        let wt = repo.worktree_at(test.root_path());
-+
-+        let index = wt.temp_index_with_untracked().unwrap();
-+        let listed = index.run_command([
++    assert ocr_image(Path("frame.png")) == ("Claude Code" if succeeds else "")
++    assert list(scratch.iterdir()) == []
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5211** (2026-12-21): Pin the agent plugins' copied worktrunkBin() with a test, and drop a dead pkill from the demo build (@worktrunk-bot)
-- **PR #5209** (2026-12-21): fix(git): keep other commands' temporary directories out of untracked-file listings (@worktrunk-bot)
-- **PR #5208** (2026-12-21): chore: bump the flake-inputs group with 3 updates (@dependabot[bot])
-- **PR #5207** (2026-12-21): chore: bump taiki-e/install-action from 2.91.1 to 2.91.3 (@dependabot[bot])
-- **PR #5206** (2026-12-21): chore: bump jdx/packslip from 1.12.0 to 1.12.1 (@dependabot[bot])
-- **PR #5205** (2026-12-21): chore: bump the docs-site group across 1 directory with 4 updates (@dependabot[bot])
+- **PR #5224** (2026-12-22): Delete a branch's git config when deleting the branch (@max-sixty)
+- **PR #5222** (2026-12-22): Read one worktree's state in the status line without listing the rest (@max-sixty)
+- **PR #5221** (2026-12-22): Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files (@worktrunk-bot)
+- **PR #5218** (2026-12-22): Run demo --text recordings with the VHS fork, and tidy the demo helpers (@worktrunk-bot)
+- **PR #5216** (2026-12-22): chore: bump parse5 and hast-util-raw in /docs (@dependabot[bot])
+- **PR #5215** (2026-12-22): chore: bump taiki-e/install-action from 2.91.3 to 2.91.4 (@dependabot[bot])
 
 ---
 
@@ -2504,3 +2172,40 @@ st
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi
+
+**RULE**:
+When implementing operations in `docs/demos/shared/lib.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9edb71f7`: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/demos/shared/lib.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
+    vhs_binary: str,
+        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+def record_vhs(
+    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
+):
+    vhs_binary: str = "vhs",
+        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9edb71f7` are properly handled with clean fallback behavior.

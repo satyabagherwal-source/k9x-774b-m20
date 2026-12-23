@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "8e229285",
+    "sourceVersion": "a397b067",
     "license": "MIT",
-    "contentHash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
-    "lastHarvestedAt": "2026-12-21T23:05:28.028Z",
+    "contentHash": "9ff64d6c87dd615e0a6b8f7ef2e3b730438a66502ecace1b711995195daafd94",
+    "lastHarvestedAt": "2026-12-23T02:32:21.348Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "254f2ab1",
+    "sourceVersion": "851d6f98",
     "license": "Apache-2.0",
-    "contentHash": "80d8b5e914b41d84b512c924a2100e1738aa3a01843607e28dae3ed66a8668e9",
-    "lastHarvestedAt": "2026-12-21T08:42:48.720Z",
+    "contentHash": "e639ff01f4e7d28020bfff3a0796247837b38eb8e21102870ded5f462ece691d",
+    "lastHarvestedAt": "2026-12-23T02:32:05.947Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -12275,8 +12275,8 @@
     "sourceUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceVersion": "hf-videorebirthai-hyperflow-h3-flash",
     "license": "Open-Source",
-    "contentHash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
-    "lastHarvestedAt": "2026-12-17T03:56:41.986Z",
+    "contentHash": "65ae38f1c98343684504b3389177962a50c6d82fc8039528a1ef75d40564be30",
+    "lastHarvestedAt": "2026-12-23T02:32:04.023Z",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash"
   },
   "hf-comfy-org-minimax-h3-image": {

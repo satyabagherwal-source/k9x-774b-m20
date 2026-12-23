@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T02:38:39.364Z",
+  "timestamp": "2026-12-23T02:32:29.183Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:39.364Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:32:29.183Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `1d06737d`  
+> **Source Version**: `a397b067`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T02:37:58.489Z  
+> **Timestamp**: 2026-12-23T02:32:19.698Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T02:37:58.484Z  
+> **Harvest Timestamp**: 2026-12-23T02:32:19.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2485 stars
+- **Stars / Engagement**: 2487 stars
 
 ---
 
@@ -1595,80 +1595,411 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d06737d` (2026-12-21)
-**Commit Message**: fix(memory): condense search guidance within the chat tool budget
+### Incident Patch 1: `50715647` (2026-12-23)
+**Commit Message**: feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (#471)
 
-**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
+Adds the private report preview, scoped chat receipt recovery and the stopped-task wakeup guard. Network defaults are unchanged: unfinished setups still start P2P, Circles, agent-to-agent HTTP and the update check.
+
+**File**: `LIMITATIONS.md` (modified, +9/-11)
 ```diff
-@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
-     label: "Memory Search",
-     name: "memory_search",
-     description:
--      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
-+      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
-     parameters: MemorySearchSchema,
-     execute: async (_toolCallId, args) => {
-       const params = args as Record<string, unknown>;
+@@ -212,9 +212,9 @@ open an issue.
+   SHA-256 from `checksums.txt` fetched over HTTPS, says so, and runs
+   `gh attestation verify` only if `gh` is installed and logged in. Install
+   minisign or pass `--require-signature` to refuse that fallback.
+-- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
+-  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
+-  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
++- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
++  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
++  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
+   inside WSL2 (`install.ps1` runs `install.sh` in the default WSL2
+   distribution) or uses Docker Desktop.
+ - **Tarballs lag the release.** Each release's tarballs are signed only after
+@@ -251,8 +251,8 @@ open an issue.
+     switches `current` back but cannot start the old version.
+   - Updating to a version older than the in-place updater (`--tag`) is refused:
+     it cannot run the activation check. Use `install.sh --version` for that.
+-- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
+-  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
++- **Size.** Allow room for both the download and unpacked release.
++  Browser automation and model weights may need extra downloads. GPU builds of
+   llama.cpp are left out, so local embeddings run on the CPU in an
+   installer-based install; a source install or Docker keeps them.
+ - **Not OS-signed.** The binaries in the tarball are not Apple-notarized or
+@@ -268,12 +268,10 @@ open an issue.
+   mount makes boots dramatically slower (measured 43x on one machine).
+ - The Tauri desktop shell is experimental and not part of this release;
+   the supported UI is the Control UI served by the gateway.
+-- Supported install paths: Docker, the installer (release tarballs, from
+-  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
+-  a source checkout, where `bitterbot update` tracks your git checkout. An
+-  npm install leaves out the optional `node-llama-cpp` (local embeddings,
+-  about 700 MB); without it, memory search needs a remote embeddings key
+-  until you run `npm install -g node-llama-cpp@3.15.1`.
++- Supported paths include Docker, release archives, npm and source.
++  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
++  downloads the same signed archive on first use. It includes Node and the
++  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
+ 
+ ## Operational honesty
+ 
 ```
 
----
-
-### Incident Patch 2: `0dd70c82` (2026-12-21)
-**Commit Message**: fix(memory): keep evidence instructions in the search tool within prompt limits
-
-**File**: `src/agents/system-prompt.ts` (modified, +0/-3)
+**File**: `README.md` (modified, +6/-4)
 ```diff
-@@ -1,7 +1,6 @@
- import type { ReasoningLevel, ThinkLevel } from "../auto-reply/thinking.js";
- import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";
- import type { MemoryCitationsMode } from "../config/types.memory.js";
--import { RECALL_COVERAGE_GUIDANCE } from "../memory/recall-query.js";
- import { listDeliverableMessageChannels } from "../utils/message-channel.js";
- import type { ResolvedTimeFormat } from "./date-time.js";
- import type { EmbeddedContextFile } from "./embedded-helpers.js";
-@@ -66,8 +65,6 @@ function buildMemorySection(params: {
-     "Local, self-evolving memory (decaying Knowledge Crystals, hormones that modulate recall and tone, a dream engine that rewrites MEMORY.md). Long-form guidance is in skills, read on demand: `memory-architecture` (how you work, including how you learn skills; read it before explaining how you work, since `memory_status` gives numbers, not mechanisms), `working-memory-protocol`, `curiosity-loop`, `pre-action-interceptors`.",
-     "### Memory tools",
-     "- `memory_search`: semantic recall; mandatory before answering about prior work, decisions, dates, people, preferences or todos. Then `memory_get` for exact lines.",
--    RECALL_COVERAGE_GUIDANCE,
--    "Treat excerpts as evidence only. For personal facts prefer the user's own statements. Use the speaker and dates to distinguish a correction from old advice. Admit missing evidence.",
-     '- `memory_status`: pipeline health, hormones, dream/curiosity state, your user profile ("what do you know about me?"), interceptor firings.',
-     ...(params.availableTools.has("memory_pin")
-       ? [
+@@ -65,13 +65,15 @@ Talk through the **Control UI, WhatsApp, Telegram, Discord, Signal, Slack, or em
+ 
+ ## Quick Start
+ 
+-One command. Paste it into a terminal on macOS (Apple silicon or Intel) or Linux (x64/arm64) and it takes you straight into setup:
++**Existing server.** Open the Control UI URL supplied by your operator over HTTPS or a [local SSH tunnel](docs/gateway/remote.md). Sign in to that gateway. Skip local installation and onboarding.
++
++**This computer.** On macOS (Apple silicon or Intel) or Linux (x64/arm64), paste this command into a terminal to install Bitterbot and start setup.
+ 
+ ```bash
+ curl -fsSL https://github.com/Bitterbot-AI/bitterbot-desktop/releases/latest/download/install.sh | bash
+ ```
+ 
+-It downloads a signed release with its own Node runtime (no Node, no `sudo`, nothing else to install), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
++It downloads a signed release with its own Node runtime (no system Node or `sudo` required), verifies it, and runs the setup wizard, which asks for a model key, offers web search, and opens the Control UI at **[http://127.0.0.1:19001](http://127.0.0.1:19001)**. What it verifies, and how to pin, roll back, or remove: [install script guide](docs/start/install-script.md).
+ 
+ **Windows:** open **PowerShell** (not Ubuntu/WSL) and run this. It installs inside WSL2 for you (no administrator rights needed once WSL2 is set up):
+ 
+@@ -81,7 +83,7 @@ irm https://raw.githubusercontent.com/Bitterbot-AI/bitterbot-desktop/main/script
+ 
+ Already in an Ubuntu/WSL terminal? Use the macOS/Linux line instead, and run it from your Linux home (`cd ~`), not from `/mnt/c`.
+ 
+-**Server (Docker).** The compose file is attached to every release:
++**Server deployment (Docker).** Run on the server. The compose file is attached to every release:
+ 
+ ```bash
+ mkdir bitterbot && cd bitterbot
+@@ -106,7 +108,7 @@ Later, start a fresh conversation and ask what it remembers about the project.
+ | Installed with | Update                                                                                                       |
+ | -------------- | ------------------------------------------------------------------------------------------------------------ |
+ | Installer      | `bitterbot update`, or rerun the installer: it switches a running older Bitterbot to the new version for you |
+-| npm            | `bitterbot update` (updates the app in place), or `npm install -g bitterbot@latest`                          |
++| npm            | `bitterbot update` updates the app. `npm install -g bitterbot@latest` updates only the launcher.             |
+ | Docker         | `docker compose pull && docker compose up -d`                                                                |
+ | Source         | `pnpm bitterbot update` in the checkout                                                                      |
+ 
 ```
 
-**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
+**File**: `desktop/renderer/src/components/chat/Starters.tsx` (modified, +10/-1)
 ```diff
-@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
-     label: "Memory Search",
-     name: "memory_search",
-     description:
--      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets.",
-+      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
-     parameters: MemorySearchSchema,
-     execute: async (_toolCallId, args) => {
-       const params = args as Record<string, unknown>;
+@@ -3,6 +3,7 @@ import { selectAttachments, useAttachmentStore } from "../../stores/attachment-s
+ import { useDraftStore } from "../../stores/draft-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useModelsStore } from "../../stores/models-store";
++import { ReportSample } from "../sample/ReportSample";
+ const examples = [
+   [
+     "Compare two files",
+@@ -29,14 +30,22 @@ export function Starters({ sessionKey }: { sessionKey: string }) {
+   const text = useDraftStore((s) => s.drafts[sessionKey]);
+   const model = useModelsStore((s) => s.sessionModels[sessionKey]);
+   const files = useAttachmentStore(selectAttachments(sessionKey));
+-  if (!available || hidden) return null;
++  if (hidden) return null;
++  if (!available)
++    return (
++      <div className="text-center text-sm pb-3">
++        <ReportSample key={sessionKey} />
++        <p className="mt-2 text-muted-foreground">Draft only needs a newer gateway.</p>
++      </div>
++    );
+   return (
+     <section
+       aria-label="First steps"
+       className="mx-auto max-w-[740px] w-full px-4 pb-3 text-sm text-ink-secondary overflow-y-auto"
+     >
+       {!text && (
+         <div className="flex flex-wrap justify-center gap-2 pb-3">
++          <ReportSample key={sessionKey} />
+           {examples.map(([title, prompt]) => (
+             <button
+               type="button"
 ```
 
-**File**: `src/memory/recall-query.ts` (modified, +0/-4)
+**File**: `desktop/renderer/src/components/cron/TasksSection.tsx` (modified, +18/-4)
 ```diff
-@@ -1,7 +1,3 @@
--/** Shared by the assistant prompt and the bounded evidence evaluation. */
--export const RECALL_COVERAGE_GUIDANCE =
--  "Search results are excerpts. For totals across events, verify the full date range, deduplicate repeated mentions and check for missing events. One matching example cannot establish a total. If coverage is incomplete, give only the confirmed part and say the total is unknown.";
--
- /**
-  * Minimal English stopword set for the recall FTS fallback. Only needs to
-  * strip the glue words of a conversational sentence; bm25 handles the rest.
+@@ -37,7 +37,12 @@ export function describeTask(task: TaskRow): {
+     case "failed":
+       return { tone: "bad", text: "Failed" };
+     case "stopped":
+-      return { tone: "idle", text: "Stopped" };
++      return {
++        tone: "warn",
++        text: task.hasWakeup
++          ? "Task marked stopped. A wakeup is still scheduled. Worker exit is unconfirmed."
++          : "Task marked stopped. Worker exit is unconfirmed.",
++      };
+     default:
+       return { tone: "idle", text: "Not started" };
+   }
+@@ -80,10 +85,18 @@ export function TasksSection() {
+ 
+   const stop = async (id: string) => {
+     try {
+-      await request("tasks.stop", { id });
++      const saved = await request<TaskRow>("tasks.stop", { id });
++      if (saved.id !== id || saved.status !== "stopped") {
++        toast.warning("Stop unconfirmed. Check the task before trying again.");
++      } else {
++        toast.warning(describeTask(saved).text);
++      }
+       await refresh();
+     } catch (err) {
+-      toast.error("Could not stop the task", { description: describeError(err) });
++      toast.error("Stop unconfirmed. Check the task before trying again.", {
++        description: describeError(err),
++      });
++      await refresh();
+     }
+   };
+ 
+@@ -122,7 +135,8 @@ export function TasksSection() {
+       <div>
+         <h2 className="text-lg font-semibold text-foreground">Tasks</h2>
+         <p className="text-xs text-muted-foreground mt-0.5">
+-          Longer pieces of work your agent is carrying across conversations.
++          Stop marks the task record. Work already running may continue. Check scheduled jobs
++          separately.
+         </p>
+       </div>
+       {active.length === 0 ? (
+```
+
+**File**: `desktop/renderer/src/components/cron/automations.test.ts` (modified, +4/-1)
+```diff
+@@ -71,6 +71,9 @@ describe("describeTask", () => {
+     expect(describeTask(task({ status: "running" })).text).toBe("Working on it");
+     expect(describeTask(task({ status: "completed" })).text).toBe("Done");
+     expect(describeTask(task({ status: "failed" })).tone).toBe("bad");
+-    expect(describeTask(task({ status: "stopped" })).text).toBe("Stopped");
++    expect(describeTask(task({ status: "stopped" })).text).toContain("Worker exit is unconfirmed");
++    expect(describeTask(task({ status: "stopped", hasWakeup: true })).text).toContain(
++      "still scheduled",
++    );
+   });
+ });
+```
+
+**File**: `desktop/renderer/src/components/sample/ReportSample.test.tsx` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++import { fireEvent, render, screen, within } from "@testing-library/react";
++import { expect, it } from "vitest";
++import { ReportSample } from "./ReportSample";
++
++it("supports preview, decline, apply and undo, flags a missing row and resets on close", () => {
++  render(<ReportSample />);
++  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
++  click("Try a private report");
++  const report = () => screen.getByRole("status").textContent;
++  expect(report()).toContain("140 → 140");
++  click("Preview correction");
++  expect(report()).toContain("120 → 132");
++  expect(report()).toContain("+12 (+10%)");
++  expect(report()).toContain("20 → 8");
++  click("Keep revision 1");
++  expect(report()).toContain("Revision 1");
++  click("Preview correction");
++  click("Apply correction");
++  expect(report()).toContain("Revision 2");
++  fireEvent.click(screen.getByText("Inspect rows and calculation"));
++  const tables = screen.getAllByRole("table");
++  expect(within(tables[1]).getByText("80 + 52 = 132")).toBeTruthy();
++  const missing = screen.getByRole("checkbox");
++  fireEvent.click(missing);
++  expect(report()).toContain("missing B3");
++  expect(screen.queryByText(/132/)).toBeNull();
++  fireEvent.click(missing);
++  click("Undo correction");
++  expect(report()).toContain("140 → 140");
++  click("Preview correction");
++  click("Close");
++  click("Try a private report");
++  expect(report()).toContain("140 → 140");
++});
+```
+
+**File**: `desktop/renderer/src/components/sample/ReportSample.tsx` (added, +178/-0)
+```diff
+@@ -0,0 +1,178 @@
++import { ChartColumn } from "lucide-react";
++import { useState } from "react";
++import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "../ui/dialog";
++import { compareWeeks, weeks } from "./service-report";
++
++const button = "rounded-lg border border-line px-3 py-2 text-sm font-medium hover:bg-hover";
++const signed = new Intl.NumberFormat("en", { signDisplay: "exceptZero", maximumFractionDigits: 1 });
++
++export function ReportSample() {
++  return (
++    <Dialog>
++      <DialogTrigger className={button + " inline-flex items-center gap-2"}>
++        <ChartColumn aria-hidden="true" className="size-4" />
++        Try a private report
++      </DialogTrigger>
++      <DialogContent className="max-w-xl text-foreground text-sm">
++        <DialogTitle className="pr-6">Weekly service report</DialogTitle>
++        <DialogDescription>
++          Two sample files, calculated in this browser. No model call, charge or delivery. Changes
++          last until you close this sample.
++        </DialogDescription>
++        <ReportBody />
++      </DialogContent>
++    </Dialog>
++  );
++}
++
++function ReportBody() {
++  const [mode, setMode] = useState<"original" | "preview" | "applied">("original");
++  const [missing, setMissing] = useState(false);
++  const report = compareWeeks(
++    missing
++      ? [weeks[0], { ...weeks[1], csv: weeks[1].csv.split("\n").slice(0, -1).join("\n") }]
++      : weeks,
++  );
++  const corrected = mode !== "original";
++  const revision =
++    mode === "preview" ? "Preview of revision 2" : corrected ? "Revision 2" : "Revision 1";
++  const result = report.valid ? (corrected ? report.corrected : report.original) : null;
++  return (
++    <>
++      <div role="status" aria-atomic="true" className="space-y-1">
++        <p className="font-semibold">
++          {revision} · {corrected ? "Completed only" : "All requests"}
++        </p>
++        {report.valid && result ? (
++          <>
++            <p className="text-xl font-semibold tabular-nums">
++              {result.previous} → {result.current} requests
++            </p>
++            <p>
++              Change {signed.format(result.delta)}{" "}
++              {result.percent === null
++                ? "(no baseline for a percentage)"
++                : "(" + signed.format(result.percent) + "%)"}
++            </p>
++            <p>
++              Cancelled units {report.pair[0].cancelled} → {report.pair[1].cancelled} ·{" "}
++              {corrected ? "excluded" : "included"}
++            </p>
++            <p>
++              {corrected
++                ? "Revision 1 counted " +
++                  report.original.previous +
++                  " → " +
++                  report.original.current +
++                  " on the same rows."
++                : "Both weeks include cancellations."}
++            </p>
++          </>
++        ) : (
++          <p>Totals withheld. {!report.valid && report.issues.join(" ")}</p>
++        )}
++      </div>
++      {report.valid && result && (
++        <>
++          <div aria-hidden="true" className="space-y-2">
++            {report.pair.map((week, i) => (
++              <div key={week.file} className="flex items-center gap-3">
++                <span>Week {i + 1}</span>
++                <div className="flex-1 bg-muted rounded-sm">
++                  <div
++                    className="h-3 bg-primary rounded-sm"
++                    style={{
++                      width:
++                        (100 * week[result.metric]) /
++                          Math.max(1, ...report.pair.map((w) => w.total)) +
++                        "%",
++                    }}
++                  />
++                </div>
++                <span className="tabular-nums">{week[result.metric]}</span>
++              </div>
++            ))}
++          </div>
++          <details className="space-y-3">
++            <summary className="cursor-pointer font-medium underline underline-offset-4">
++              Inspect rows and calculation
++            </summary>
++            {report.pair.map((w) => (
++              <table key={w.file} className="text-left w-full text-xs tabular-nums">
++                <caption className="text-left font-semibold pb-1">{w.file} · input v1</caption>
++                <thead>
++                  <tr>
++                    {["Row", "ID", "Status", "Units", "Counted"].map((label) => (
++                      <th scope="col" key={label}>
++                        {label}
++                      </th>
++                    ))}
++                  </tr>
++                </thead>
++                <tbody>
++                  {w.rows.map((row) => (
++                    <tr key={row.id} className="border-t">
++                      <td>{row.line}</td>
++                      <td>{row.id}</td>
++                      <td>{row.status}</td>
++                      <td>{row.units}</td>
++                      <td>{corrected && row.status === "cancelled" ? "No" : "Yes"}</td>
++                    </tr>
++              
+```
+
+**File**: `desktop/renderer/src/components/sample/service-report.test.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import { expect, it } from "vitest";
++import { compareWeeks, weeks } from "./service-report";
++
++it("compares the same rows before and after excluding cancelled units", () => {
++  const result = compareWeeks();
++  if (!result.valid) throw Error("Bad fixture");
++  expect(result.original).toMatchObject({ previous: 140, current: 140, delta: 0, percent: 0 });
++  expect(result.corrected).toMatchObject({ previous: 120, current: 132, delta: 12, percent: 10 });
++  expect(result.pair.map((w) => w.cancelled)).toEqual([20, 8]);
++  expect(result.pair[1].rows[1]).toEqual({ line: 3, id: "B2", status: "cancelled", units: 8 });
++});
++it.each([
++  ["B1,completed,80", "B3,completed,10", "repeats B3"],
++  ["id,status,units", "id,status,total", "needs columns"],
++  ["B3,completed,52", "", "missing B3"],
++  ["B3,completed,52", "B3,completed,-1", "invalid"],
++  ["B3,completed,52", "B3,completed,9007199254740991", "safe total"],
++  ["cancelled", "unknown", "invalid"],
++])("withholds totals when %s changes to %s", (from, to, why) => {
++  const result = compareWeeks([weeks[0], { ...weeks[1], csv: weeks[1].csv.replace(from, to) }]);
++  expect(result.valid).toBe(false);
++  expect(result).not.toHaveProperty("corrected");
++  if (!result.valid) expect(result.issues.join(" ")).toContain(why);
++});
++it("calculates unseen reordered rows and does not divide by zero", () => {
++  const first = { ...weeks[0], csv: weeks[0].csv.replaceAll(/completed,\d+/g, "completed,0") };
++  const second = {
++    ...weeks[1],
++    csv: "id,status,units\r\nB3,completed,7\r\nB2,cancelled,92\r\nB1,completed,10\r\n",
++  };
++  const result = compareWeeks([first, second]);
++  expect(result).toMatchObject({
++    valid: true,
++    corrected: { current: 17, delta: 17, percent: null },
++    original: { current: 109 },
++  });
++  if (result.valid) expect(result.pair[1].rows[0]).toMatchObject({ line: 2, id: "B3" });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #471** (2026-12-23): feat(ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups (@VGIL77)
+- **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
 - **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
 - **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 - **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
-- **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
-- **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
-- **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
+- **PR #462** (2026-12-23): chore(main): release 1.19.0 (@github-actions[bot])
 
 ---
 
@@ -1688,31 +2019,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory): condense search guidance within the chat tool budget
+## X. ui): preview a private report, recover scoped chat receipts and guard stopped ta
 
 **RULE**:
-When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `LIMITATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50715647`: ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/tools/memory-tool.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `LIMITATIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
+- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
+  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
+  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
+- **Size.** Allow room for both the download and unpacked release.
+  Browser automation and model weights may need extra downloads. GPU builds of
+- Supported paths include Docker, release archives, npm and source.
+  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
+  downloads the same signed archive on first use. It includes Node and the
+  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
+- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
+  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
+  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
+- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
+  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
+- Supported install paths: Docker, the installer (release tarballs, from
+  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
+  a source checkout, where `bitterbot update` tracks your git checkout. An
+  npm install leaves out the optional `node-llama-cpp` (local embeddings,
+  about 700 MB); without it, memory search needs a remote embeddings key
+  until you run `npm install -g node-llama-cpp@3.15.1`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d06737d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50715647` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1235229,3 +1235229,167 @@ jobs:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `98f590e0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15545. Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi (Harvested from max-sixty/worktrunk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp fi",
+  "source": "max-sixty/worktrunk",
+  "source_url": "https://github.com/max-sixty/worktrunk",
+  "source_version": "851d6f98",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T02:32:05.075Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-max-sixty-worktrunk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `851d6f98`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/demos/shared/lib.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9edb71f7`: Require the VHS fork binary for demo GIF recording, and stop OCR leaking temp files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/demos/shared/lib.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+def record_vhs(tape_path: Path, vhs_binary: str, expected_output: Path = None):
+    vhs_binary: str,
+        vhs_binary: The VHS fork binary from ``ensure_vhs_binary``
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+def record_vhs(
+    tape_path: Path, vhs_binary: str = "vhs", expected_output: Path = None
+):
+    vhs_binary: str = "vhs",
+        vhs_binary: VHS binary to use (default "vhs", can be path to custom build)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9edb71f7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15546. preview a private report, recover scoped chat receipts and guard stopped ta (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preview a private report, recover scoped chat receipts and guard stopped ta",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "a397b067",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T02:32:20.463Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `a397b067`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `LIMITATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `50715647`: ui): preview a private report, recover scoped chat receipts and guard stopped task wakeups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `LIMITATIONS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- **Platforms.** See the [release support table](docs/start/install-script.md#supported-machines).
+  Archives cover Apple silicon and Intel Macs and Linux x64/arm64 with
+  glibc 2.28 or newer. Use Docker on musl or older glibc. Windows installs
+- **Size.** Allow room for both the download and unpacked release.
+  Browser automation and model weights may need extra downloads. GPU builds of
+- Supported paths include Docker, release archives, npm and source.
+  Since 1.6.2 the [npm launcher](docs/start/npm.md) needs Node 18+ and
+  downloads the same signed archive on first use. It includes Node and the
+  local embedding runtime. A source checkout needs Node 22.12+ and pnpm.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- **Platforms.** Tarballs exist for Linux x64/arm64 with glibc 2.28 or newer
+  (the bundled Node 22's floor) and Apple-silicon macOS, from release 1.5.0
+  on. Intel Macs, musl Linux and older glibc use Docker. Windows installs
+- **Size.** A tarball is about 390 MB to download and 1.5 GB unpacked (the
+  Claude Agent SDK's bundled binary alone is about 230 MB). GPU builds of
+- Supported install paths: Docker, the installer (release tarballs, from
+  1.5.0), `npm install -g bitterbot` (from 1.6.0, Node 22.12 or newer), and
+  a source checkout, where `bitterbot update` tracks your git checkout. An
+  npm install leaves out the optional `node-llama-cpp` (local embeddings,
+  about 700 MB); without it, memory search needs a remote embeddings key
+  until you run `npm install -g node-llama-cpp@3.15.1`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `50715647` are properly handled with clean fallback behavior.

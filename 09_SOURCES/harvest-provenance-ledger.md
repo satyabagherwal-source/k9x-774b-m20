@@ -21209,3 +21209,6 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `0fac90b7` | Multi-dimensional audit evidence | 2026-12-23T02:19:45.643Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `b013ea11` | Multi-dimensional audit evidence | 2026-12-23T02:19:58.759Z |
 | `learn-dom-d-100dbb6e` | `project://automattic-harper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md` | 2026-12-23T02:20:43.155Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-23T02:32:04.023Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `851d6f98` | Multi-dimensional audit evidence | 2026-12-23T02:32:05.947Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `a397b067` | Multi-dimensional audit evidence | 2026-12-23T02:32:21.348Z |
