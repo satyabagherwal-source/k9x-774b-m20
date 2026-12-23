@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T12:48:33.897Z",
+  "last_updated": "2026-12-23T13:06:36.532Z",
   "directives": [
     {
       "id": "CD-001",
@@ -183209,6 +183209,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-889EB1-require-lowercase-failpoint-key-names.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-BJNA",
+      "directive_title": "regroup Organization settings by job and share one page anatomy",
+      "source_repo": "Nasiko-Labs/nasiko",
+      "source_commit": "d5439d88",
+      "staged_file": "11_INBOX/candidate-directives/CD-BJNA-regroup-organization-settings-by-job-and-share-one-page-anatomy.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CMER",
+      "directive_title": "🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefi",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CMER-fix-select-skip-subscription-callbacks-for-unrelated-fields-sharing-a-prefi.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BP8L",
+      "directive_title": "release draining filter chains once they have no connections",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "80fe25b1",
+      "staged_file": "11_INBOX/candidate-directives/CD-BP8L-release-draining-filter-chains-once-they-have-no-connections.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BT6Y",
+      "directive_title": "ui): regroup Organization settings by job and share one page anatomy",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BT6Y-ui-regroup-organization-settings-by-job-and-share-one-page-anatomy.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
     }
   ]
 }

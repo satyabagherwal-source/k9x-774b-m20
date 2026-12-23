@@ -21337,3 +21337,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-23T12:47:47.584Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `93939b03` | Multi-dimensional audit evidence | 2026-12-23T12:47:53.704Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `6f1263af` | Multi-dimensional audit evidence | 2026-12-23T12:47:57.600Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-23T13:05:42.421Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `d5439d88` | Multi-dimensional audit evidence | 2026-12-23T13:05:45.850Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `2b16801d` | Multi-dimensional audit evidence | 2026-12-23T13:05:50.228Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `80fe25b1` | Multi-dimensional audit evidence | 2026-12-23T13:05:53.044Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `569617c8` | Multi-dimensional audit evidence | 2026-12-23T13:05:54.260Z |
+| `learn-dom-h-9a2c4402` | `project://react-hook-form-react-hook-form` | `2b16801d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-23T13:06:35.765Z |

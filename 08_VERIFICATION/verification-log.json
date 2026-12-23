@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-0NM2",
-    "timestamp": "2026-12-21T14:45:56.234Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-0PM7",
-    "timestamp": "2026-12-21T14:45:58.831Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-0REW",
-    "timestamp": "2026-12-21T14:46:01.160Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "61e54453b2d06feaa4fd8354e54b61da54cb24c19b53766fb3cc92a712c9ef3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-MU3J",
-    "timestamp": "2026-12-21T15:03:11.071Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "effcd40ef6ea75a5af438d64f0f6e4e33851e667ac045c3b9dad1569a8f0b3ed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-N0V3",
-    "timestamp": "2026-12-21T15:03:19.839Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-N2YS",
     "timestamp": "2026-12-21T15:03:22.564Z",
     "repository": "rqlite/rqlite",
@@ -7492,6 +7417,81 @@
     "contentHash": "68c5a7f15d99ee779be02b6a8984508fc3be7e0d90791099039ca24ef18cf1b7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BGNK",
+    "timestamp": "2026-12-23T13:05:42.416Z",
+    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BJAS",
+    "timestamp": "2026-12-23T13:05:45.844Z",
+    "repository": "Nasiko-Labs/nasiko",
+    "learningId": "learn-github-nasiko-labs-nasiko",
+    "contentHash": "fe610e1113c23dd5b173d3ced423843c6a904cadbea766e14bed74ac9994ff28",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BMOF",
+    "timestamp": "2026-12-23T13:05:50.223Z",
+    "repository": "react-hook-form/react-hook-form",
+    "learningId": "learn-github-react-hook-form-react-hook-form",
+    "contentHash": "be9c75c55162b76143e11ee6f93c19321181dc93932c7a4ca5330b9d8b689b04",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BOUN",
+    "timestamp": "2026-12-23T13:05:53.039Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-BPSE",
+    "timestamp": "2026-12-23T13:05:54.254Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

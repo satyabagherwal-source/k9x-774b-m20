@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "7f7d4b24",
+    "sourceVersion": "2b16801d",
     "license": "MIT",
-    "contentHash": "7ad7c248bd51a737be5059e46daffaeb0da970c32583136d976d81c9f67b35b6",
-    "lastHarvestedAt": "2026-12-19T23:12:28.429Z",
+    "contentHash": "be9c75c55162b76143e11ee6f93c19321181dc93932c7a4ca5330b9d8b689b04",
+    "lastHarvestedAt": "2026-12-23T13:05:50.228Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "3dc82c45",
+    "sourceVersion": "569617c8",
     "license": "AGPL-3.0",
-    "contentHash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
-    "lastHarvestedAt": "2026-12-22T21:25:13.911Z",
+    "contentHash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
+    "lastHarvestedAt": "2026-12-23T13:05:54.260Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "380e7a82",
+    "sourceVersion": "d5439d88",
     "license": "NOASSERTION",
-    "contentHash": "5902850b9ec823ff9a96f5f0df5c5d09da3ad7adde437c8ab1f3d2774a5f5d3a",
-    "lastHarvestedAt": "2026-12-11T21:44:25.720Z",
+    "contentHash": "fe610e1113c23dd5b173d3ced423843c6a904cadbea766e14bed74ac9994ff28",
+    "lastHarvestedAt": "2026-12-23T13:05:45.850Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "41dddb2e",
+    "sourceVersion": "80fe25b1",
     "license": "Apache-2.0",
-    "contentHash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
-    "lastHarvestedAt": "2026-12-22T06:09:22.525Z",
+    "contentHash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
+    "lastHarvestedAt": "2026-12-23T13:05:53.044Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
-    "lastHarvestedAt": "2026-12-17T13:13:23.626Z",
+    "contentHash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
+    "lastHarvestedAt": "2026-12-23T13:05:42.421Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {

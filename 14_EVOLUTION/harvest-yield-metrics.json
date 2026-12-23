@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T12:47:57.609Z",
-  "total_cycles_completed": 19996,
-  "total_learnings_persisted": 19996,
-  "total_rules_promoted": 16891,
+  "last_updated": "2026-12-23T13:05:54.266Z",
+  "total_cycles_completed": 20001,
+  "total_learnings_persisted": 20001,
+  "total_rules_promoted": 16894,
   "history": [
-    {
-      "timestamp": "2026-12-22T19:59:36.850Z",
-      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T19:59:40.820Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T19:59:50.896Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T20:12:51.110Z",
-      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T20:12:54.086Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T20:13:09.557Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1368,41 @@
       "repository": "temporalio/temporal",
       "learningId": "learn-github-temporalio-temporal",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T13:05:42.429Z",
+      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T13:05:45.857Z",
+      "repository": "Nasiko-Labs/nasiko",
+      "learningId": "learn-github-nasiko-labs-nasiko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T13:05:50.235Z",
+      "repository": "react-hook-form/react-hook-form",
+      "learningId": "learn-github-react-hook-form-react-hook-form",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T13:05:53.051Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T13:05:54.266Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

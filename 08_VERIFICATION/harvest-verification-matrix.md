@@ -21304,3 +21304,9 @@
 | `CYCLE-20261223-OFAY` | `2026-12-23T12:47:47.578Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`c39e4d79...`) |
 | `CYCLE-20261223-OK0Y` | `2026-12-23T12:47:53.698Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3068` | Yes (`740e06d1...`) |
 | `CYCLE-20261223-ON15` | `2026-12-23T12:47:57.593Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15621` | Yes (`68c5a7f1...`) |
+| `CYCLE-20261223-BGNK` | `2026-12-23T13:05:42.416Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`55b07926...`) |
+| `CYCLE-20261223-BJAS` | `2026-12-23T13:05:45.844Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15622` | Yes (`fe610e11...`) |
+| `CYCLE-20261223-BMOF` | `2026-12-23T13:05:50.223Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15623` | Yes (`be9c75c5...`) |
+| `CYCLE-20261223-BOUN` | `2026-12-23T13:05:53.039Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15624` | Yes (`4326e0b8...`) |
+| `CYCLE-20261223-BPSE` | `2026-12-23T13:05:54.254Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md` | Yes (`af4d1932...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T13:06:35.765Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9A2C4402` [Domain H] | Yes (`e1de4dcd...`) |

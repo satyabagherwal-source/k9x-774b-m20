@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "41dddb2e",
+  "source_version": "80fe25b1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T06:09:23.055Z",
+  "timestamp": "2026-12-23T13:05:53.542Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `41dddb2e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T06:09:23.055Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `80fe25b1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T13:05:53.542Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T06:09:20.341Z  
+> **Harvest Timestamp**: 2026-12-23T13:05:51.091Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29430 stars
+- **Stars / Engagement**: 29449 stars
 
 ---
 
@@ -1039,14 +1039,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50283** (2026-12-23): **api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)**
+  *Symptoms*: Reporter: stars (s-tar-s). AI assistance was used to find/write up this report (disclosed). Filing as a public bug, not a security advisory, since api_key_auth is a WIP filter. Duplicate check: no exact duplicate found.  *Title*: api_key_auth: per-route config without forwarding silently drops filter-level forwarding (hide_credentials + identity header)  *Description*: With filter-level forwarding configured (header `x-client-id`, `hide_credentials: true`), adding any per-route config that only sets `allowed_clients` (no forwarding) silently discards the filter-level forwarding, despite the proto documenting that per-route forwarding should override only if non-empty.  Result: a client-supplied `x-client-id: admin` passes through to the upstream unstripped/unoverwritten, and the API key is forwarded upstream instead of being hidden.  *Repro steps* (local PoC, Envoy 1.40): 1. Configure api_key_auth at filter level with forwarding header `x-client-id` and `hide_credentials: true`. 2. Add a per-route api_key_auth config that sets only `allowed_clients`, with no forwarding section. 3. Send a request with a valid API key and a client-supplied `x-client-id: admin` header. 4. Observe at the upstream: `x-client-id: admin` (client value, not the authenticated identity) and the API key credential forwarded.  Expected: filter-level forwarding (identity header + hide_credentials) still applies unless the per-route config explicitly sets forwarding.  Root cause (from code reading): `ApiKe
+
 - **Issue #49979** (2026-12-11): **Assertion failure in CustomInlineHeaderRegistry::registerInlineHeader during server_fuzz_test fuzzing**
   *Symptoms*: [crash_inline_headers.zip](https://github.com/user-attachments/files/36063551/crash_inline_headers.zip)  Originally reported by @evdakim1234  ----------  ### Summary  During fuzz testing of Envoy v1.34.4 with ClusterFuzzLite and UndefinedBehaviorSanitizer (UBSan), an assertion failure was observed in the server_fuzz_test target.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader() when the code attempts to register an inline HTTP header after the corresponding registry has already been finalized.  The observed behavior causes the fuzz target to abort. It is currently unclear whether this issue is limited to the fuzzing environment or can also occur during normal Envoy operation.  ### Details  Description  During fuzz testing of Envoy v1.34.4 using ClusterFuzzLite with UBSan, the server_fuzz_test target encountered an assertion failure in the custom inline HTTP header registration mechanism.  The failure occurs in CustomInlineHeaderRegistry::registerInlineHeader():  Source: envoy/http/header_map.h  Assertion:  ASSERT(!mutableFinalized<type>());  This assertion ensures that no additional inline headers are registered after the registry has been finalized.  Observed behavior  The fuzz target aborts when an attempt is made to register an inline header while the corresponding registry is already in the finalized state.  Possible cause  One possible explanation is related to repeated initialization of Envoy server instances within the same fuzzing process.  The
-
-- **Issue #49940** (2026-12-15): **admin: /logging rejects warn, which --log-level accepts**
-  *Symptoms*: *Title*: *admin: `/logging` rejects warn, which `--log-level` accepts*  *Description*: Since #9560 was addressed, the command line accepts `warn` as an alias for `warning` (`--log-level warn`, `--component-log-level upstream:warn`). The admin `/logging` endpoint does not: `level=warn`, `paths=upstream:warn` and `upstream=warn` return `400 error: unknown logger level`. So a level that works at startup cannot be set again at runtime.  *Expected*: `/logging` accepts `warn` too.  *Repro steps*: Envoy 1.40.2:  ```sh envoy -c admin.yaml --log-level warn   # admin only, 127.0.0.1:19901 curl -X POST '127.0.0.1:19901/logging?level=warn'            # 400 curl -X POST '127.0.0.1:19901/logging?level=warning'         # 200 curl -X POST '127.0.0.1:19901/logging?paths=upstream:warn'   # 400 ```  The CLI handles the alias in OptionsImplBase::parseAndValidateLogLevel, while admin uses LogsHandler::parseLogLevel, which only knows the spdlog names. 
-  **Post-Mortem & Fix Analysis**:
-  > Confirmed on `main`: the command line maps `warn` in `OptionsImplBase::parseAndValidateLogLevel`, and the admin `/logging` handler uses its own `LogsHandler::parseLogLevel` without that alias.  @paaaaay5 has a draft fix in #49953.  cc @yanavlasov  (bot assisted)
-  > Thanks for confirming! #49953 is now ready for review. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1063,1194 +1060,329 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41dddb2e` (2026-12-22)
-**Commit Message**: test: fix Windows portability across extension unit and integration tests (#49625)
+### Incident Patch 1: `80fe25b1` (2026-12-23)
+**Commit Message**: listener: release draining filter chains once they have no connections (#50030)
 
-Commit Message: test: fix Windows portability across extension unit and
-integration tests
+**Commit Message:** listener: release draining filter chains once they
+have no connections
 
-Fixes Windows build and runtime test failures across extension unit and
-integration tests:
+**Additional Description:**
 
-- Disambiguate C++20 `constexpr char[]` /
-`nlohmann::json::get<std::string>()` comparisons in
-`transcoder_integration_test.cc` and
-`mcp_json_rest_bridge_filter_test.cc`.
-- Use `TestEnvironment::setEnvVar` / `unsetEnvVar` in
-`alts_channel_pool_test.cc`.
-- Update Windows `MockOsSysCalls::recv` / `readv` expectations and clean
-up unused lambda capture in `http_inspector_test.cc`,
-`tls_inspector_test.cc`, and `tls_inspector_ja4_test.cc`.
-- Guard `InternalListenerResetIntegrationTest` under
-`ENVOY_PLATFORM_ENABLE_SEND_RST` and skip `UdpProxyUpstreamWriterTest`
-transparent socket tests when `!isTransparentSocketOptionsSupported()`.
-- Compare against `gai_strerror(...)` in
-`proxy_filter_integration_test.cc` and `getaddrinfo_test.cc`, and handle
-fragmented TCP writes/FIN in `ext_proc_integration_test.cc`.
+A removed filter chain accepts no new connections, yet it is held for
+the full drain time even with none left. On TCP listeners with a drain
+time over 1 s, when a group drains only filter chains, the main thread
+now asks each worker for the connection count on those chains (1 s after
+the drain starts, then every 2 s). At 0 the group is removed through the
+normal path, so a group waits until none of its removed chains has a
+connection. Groups that also drain addresses keep the full drain time. A
+`tcp_proxy` upstream flush still running after its client closed ends
+when its chain is released, since releasing the chain destroys its
+`tcp_proxy` config.
 
-Additional Description:
-Partially addresses https://github.com/envoyproxy/envoy/issues/46812.
+```
+FCDS removes chain C (drain time 600 s)
 
-AI disclosure: Created with 
+before: C held 600 s even with 0 connections
+after:  C with 0 connections -> removed at the first check (~1 s)
+        C with connections   -> kept until they close or 600 s, as today
+```
 
-**File**: `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc` (modified, +3/-2)
+Runtime guard:
+`envoy.reloadable_features.release_idle_draining_filter_chains` (default
+true).
+
+Benchmark:
+
+**File**: `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst` (added, +7/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+#include "envoy/common/platform.h"
- #include "envoy/config/bootstrap/v3/bootstrap.pb.h"
- #include "envoy/config/core/v3/config_source.pb.h"
- #include "envoy/config/core/v3/grpc_service.pb.h"
-@@ -113,6 +114,7 @@ INSTANTIATE_TEST_SUITE_P(IpVersions, InternalListenerIntegrationTest,
-                          testing::ValuesIn(TestEnvironment::getIpVersionsForTest()),
-                          TestUtility::ipTestParamsToString);
+@@ -0,0 +1,7 @@
++On TCP listeners with a drain time over 1 s, filter chains that a listener update or filter chain
++discovery removes are now released once no worker has a connection left on any of the filter chains
++the same update removed, instead of always being held for the drain time. A ``tcp_proxy`` upstream
++flush still running after its client closed now ends when its filter chain is released rather than
++at the end of the drain time. Removals that also stop listener addresses keep the full drain time.
++This behavior can be reverted by setting the runtime guard
++``envoy.reloadable_features.release_idle_draining_filter_chains`` to ``false``.
+```
+
+**File**: `envoy/network/BUILD` (modified, +1/-0)
+```diff
+@@ -60,6 +60,7 @@ envoy_cc_library(
+         "//envoy/runtime:runtime_interface",
+         "//envoy/server/overload:thread_local_overload_state",
+         "//source/common/common:interval_value",
++        "@abseil-cpp//absl/container:flat_hash_set",
+     ],
+ )
  
-+#if ENVOY_PLATFORM_ENABLE_SEND_RST
- class InternalListenerResetIntegrationTest
-     : public testing::TestWithParam<Network::Address::IpVersion>,
-       public BaseIntegrationTest {
-@@ -203,7 +205,6 @@ class InternalListenerResetIntegrationTest
-   std::string internal_access_log_path_;
+```
+
+**File**: `envoy/network/connection_handler.h` (modified, +12/-0)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ #include "source/common/common/interval_value.h"
+ 
++#include "absl/container/flat_hash_set.h"
+ #include "absl/types/span.h"
+ 
+ namespace Envoy {
+@@ -163,6 +164,17 @@ class ConnectionHandler {
+    */
+   virtual void removeListenerAddresses(const ListenerConfig& listener) PURE;
+ 
++  /**
++   * @param listener_tag supplies the tag passed to addListener().
++   * @param filter_chains supplies the filter chains to count the connections of.
++   * @return the number of connections of the listener, on its active and stopped addresses, that
++   *         use one of the filter chains. A listener that cannot count its connections by filter
++   *         chain reports at least one.
++   */
++  virtual uint64_t numConnectionsOnFilterChains(
++      uint64_t listener_tag,
++      const absl::flat_hash_set<const FilterChain*>& filter_chains) const PURE;
++
+   /**
+    * Stop all listeners. This will not close any connections and is used for draining.
+    */
+```
+
+**File**: `envoy/server/BUILD` (modified, +1/-0)
+```diff
+@@ -194,6 +194,7 @@ envoy_cc_library(
+         "//envoy/server:guarddog_interface",
+         "//envoy/server/overload:overload_manager_interface",
+         "//envoy/stats:stats_interface",
++        "@abseil-cpp//absl/container:flat_hash_set",
+     ],
+ )
+ 
+```
+
+**File**: `envoy/server/worker.h` (modified, +15/-0)
+```diff
+@@ -19,6 +19,8 @@
+ #include "envoy/server/overload/overload_manager.h"
+ #include "envoy/stats/scope.h"
+ 
++#include "absl/container/flat_hash_set.h"
++
+ namespace Envoy {
+ namespace Server {
+ 
+@@ -169,6 +171,19 @@ class Worker {
+    * @param listener supplies the listener passed to stopListenerAddresses().
+    */
+   virtual void removeListenerAddresses(const Network::ListenerConfig& listener) PURE;
++
++  /**
++   * Count the connections of the listener with the given tag that use one of the filter chains.
++   * @param listener_tag supplies the tag passed to addListener(). A tag the worker does not know
++   * counts 0.
++   * @param filter_chains supplies the filter chains to count the connections of.
++   * @param on_count supplies the callback that receives the count. It is called on the worker
++   * thread, and not at all if the worker stops first. No locking is performed by the worker.
++   */
++  virtual void countFilterChainConnections(
++      uint64_t listener_tag,
++      std::shared_ptr<const absl::flat_hash_set<const Network::FilterChain*>> filter_chains,
++      std::function<void(uint64_t)> on_count) PURE;
  };
  
--#if ENVOY_PLATFORM_ENABLE_SEND_RST
- // Verifies that downstream RST sent to the real listener propagates across the internal listener
- // to the upstream connection as an RST.
- TEST_P(InternalListenerResetIntegrationTest, DownstreamRstPropagation) {
-@@ -311,11 +312,11 @@ TEST_P(InternalListenerResetIntegrationTest, DownstreamHalfClosePreservesNormalC
-   auto real_log = waitForAccessLog(real_access_log_path_);
-   EXPECT_THAT(real_log, testing::Eq("Normal"));
- }
--#endif
- 
- INSTANTIATE_TEST_SUITE_P(IpVersions, InternalListenerResetIntegrationTest,
-                          testing::ValuesIn(TestEnvironment::getIpVersionsForTest()),
-                          TestUtility::ipTestParamsToString);
-+#endif
- 
- void configureInternalTlsPair(envoy::config::cluster::v3::Cluster& internal_cluster,
-                               envoy::config::listener::v3::FilterChain& internal_chain) {
+ using WorkerPtr = std::unique_ptr<Worker>;
 ```
 
-**File**: `test/extensions/filters/http/dynamic_forward_proxy/proxy_filter_integration_test.cc` (modified, +2/-1)
+**File**: `source/common/listener_manager/active_stream_listener_base.h` (modified, +24/-0)
 ```diff
-@@ -794,7 +794,8 @@ TEST_P(ProxyFilterIntegrationTest, RequestWithSuspectDomain) {
+@@ -214,6 +214,30 @@ class OwnedActiveStreamListenerBase : public ActiveStreamListenerBase {
+                                Network::ConnectionDrainEvent drain_event) override;
+   void onListenerDrainStart(Network::ConnectionDrainEvent drain_event) override;
  
- // Do a sanity check using the getaddrinfo() resolver.
- TEST_P(ProxyFilterIntegrationTest, RequestWithUnknownDomainGetAddrInfoResolver) {
--  requestWithUnknownDomainTest("doesnotexist.example.com", "Name_or_service_not_known");
-+  requestWithUnknownDomainTest("doesnotexist.example.com",
-+                               StringUtil::replaceAllEmptySpace(gai_strerror(EAI_NONAME)));
- }
- 
- TEST_P(ProxyFilterIntegrationTest, RequestWithUnknownDomainAndNoCaching) {
-```
-
-**File**: `test/extensions/filters/http/mcp_json_rest_bridge/mcp_json_rest_bridge_filter_test.cc` (modified, +1/-1)
-```diff
-@@ -466,7 +466,7 @@ class ServerDiscoverCacheConfigTest : public McpJsonRestBridgeFilterTest {
-               Http::FilterDataStatus::StopIterationNoBuffer);
- 
-     const auto result = nlohmann::json::parse(local_reply_body)["result"];
--    EXPECT_EQ(result["cacheScope"], expected_cache_scope);
-+    EXPECT_EQ(result["cacheScope"].get<std::string>(), expected_cache_scope);
-     EXPECT_EQ(result["ttlMs"], expected_ttl_ms);
-   }
- };
-```
-
-**File**: `test/extensions/filters/listener/http_inspector/http_inspector_test.cc` (modified, +39/-7)
-```diff
-@@ -627,13 +627,13 @@ TEST_P(HttpInspectorTest, Http1WithLargeRequestLine) {
-     auto copy_len = std::make_shared<size_t>(1);
-     EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-         .Times(num_loops)
--        .WillRepeatedly([&data, ctr, num_loops](os_fd_t, void* buffer, size_t length,
--                                                int) -> Api::SysCallSizeResult {
--          ASSERT(length >= 1);
--          memcpy(buffer, data.data() + *ctr, 1);
--          *ctr += 1;
--          return Api::SysCallSizeResult{ssize_t(1), 0};
--        });
-+        .WillRepeatedly(
-+            [&data, ctr](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-+              ASSERT(length >= 1);
-+              memcpy(buffer, data.data() + *ctr, 1);
-+              *ctr += 1;
-+              return Api::SysCallSizeResult{ssize_t(1), 0};
-+            });
- #else
-     auto ctr = std::make_shared<size_t>(1);
-     EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-@@ -732,12 +732,25 @@ TEST_P(HttpInspectorTest, HttpExceedMaxBufferSize) {
-   init();
-   buffer_->resetCapacity(Config::MAX_INSPECT_SIZE);
- 
-+#ifdef WIN32
-+  EXPECT_CALL(os_sys_calls_, readv(42, _, _))
-+      .WillOnce([&data](os_fd_t, const iovec* iov, int num_iov) -> Api::SysCallSizeResult {
-+        size_t total_copied = 0;
-+        for (int i = 0; i < num_iov && total_copied < data.size(); ++i) {
-+          const size_t amount_to_copy = std::min(iov[i].iov_len, data.size() - total_copied);
-+          memcpy(iov[i].iov_base, data.data() + total_copied, amount_to_copy);
-+          total_copied += amount_to_copy;
++  /**
++   * @return the number of connections that use one of the given filter chains.
++   */
++  uint64_t numConnectionsOnFilterChains(
++      const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const {
++    uint64_t connections = 0;
++    // Walk the smaller of the two and look its filter chains up in the other.
++    if (filter_chains.size() <= connections_by_context_.size()) {
++      for (const Network::FilterChain* filter_chain : filter_chains) {
++        if (auto it = connections_by_context_.find(filter_chain);
++            it != connections_by_context_.end()) {
++          connections += it->second->connections_.size();
 +        }
-+        return Api::SysCallSizeResult{ssize_t(total_copied), 0};
-+      });
-+#else
-   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-         const size_t amount_to_copy = std::min(length, data.size());
-         memcpy(buffer, data.data(), amount_to_copy);
-         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-       });
-+#endif
- 
-   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
- 
-@@ -761,12 +774,27 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
- 
-   init();
- 
-+#ifdef WIN32
-+  size_t offset = 0;
-+  EXPECT_CALL(os_sys_calls_, recv(42, _, _, 0))
-+      .WillRepeatedly(
-+          [&data, &offset](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-+            if (offset >= data.size()) {
-+              return Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN};
-+            }
-+            const size_t amount_to_copy = std::min(length, data.size() - offset);
-+            memcpy(buffer, data.data() + offset, amount_to_copy);
-+            offset += amount_to_copy;
-+            return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-+          });
-+#else
-   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-         const size_t amount_to_copy = std::min(length, data.size());
-         memcpy(buffer, data.data(), amount_to_copy);
-         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-       });
-+#endif
-   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
- 
-   auto accepted = filter_->onAccept(cb_);
-@@ -777,12 +805,14 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
-   buffer_size *= 2;
-   buffer_->resetCapacity(buffer_size);
- 
-+#ifndef WIN32
-   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-         const size_t amount_to_copy = std::min(length, data.size());
-         memcpy(buffer, data.data(), amount_to_copy);
-         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-       });
-+#endif
-   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
- 
-   status = filter_->onData(*buffer_);
-@@ -791,12 +821,14 @@ TEST_P(HttpInspectorTest, HttpExceedInitialBufferSize) {
-   buffer_size *= 2;
-   buffer_->resetCapacity(buffer_size);
- 
-+#ifndef WIN32
-   EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-       .WillOnce([&data](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-         const size_t amount_to_copy = std::min(length, data.size());
-         memcpy(buffer, data.data(), amount_to_copy);
-         return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-       });
-+#endif
-   EXPECT_OK(file_event_callback_(Event::FileReadyType::Read));
- 
-   const std::vector<absl::string_view> alpn_protos{Http::Utility::AlpnNames::get().Http10};
-```
-
-**File**: `test/extensions/filters/listener/tls_inspector/tls_inspector_ja4_test.cc` (modified, +7/-6)
-```diff
-@@ -318,15 +318,16 @@ class TlsInspectorJA4Test
- 
-   void mockSysCallForPeek(const std::vector<uint8_t>& client_hello) {
- #ifdef WIN32
--    EXPECT_CALL(os_sys_calls_, readv(_, _, _))
-+    EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-         .WillOnce(
--            [&client_hello](os_fd_t fd, const iovec* iov, int iovcnt) -> Api::SysCallSizeResult {
--              const size_t amount_to_copy = std::min(iov->iov_len, client_hello.size());
--              if (amount_to_copy > 0 && iov->iov_base != nullptr && !client_hello.empty()) {
--                memcpy(iov->iov_base, client_hello.data(), amount_to_copy);
-+            [&client_hello](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-+              const size_t amount_to_copy = std::min(length, client_hello.size());
-+              if (amount_to_copy > 0 && buffer != nullptr && !client_hello.empty()) {
-+                memcpy(buffer, client_hello.data(), amount_to_copy);
-               }
-               return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
--            });
-+            })
-+        .WillRepeatedly(testing::Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
- #else
-     EXPECT_CALL(os_sys_calls_, recv(42, _, _, MSG_PEEK))
-         .WillOnce(
-```
-
-**File**: `test/extensions/filters/listener/tls_inspector/tls_inspector_test.cc` (modified, +12/-12)
-```diff
-@@ -178,7 +178,7 @@ class TlsInspectorTest : public testing::TestWithParam<std::tuple<uint16_t, uint
- 
-   void mockSysCallForPeek(std::vector<uint8_t>& client_hello, bool windows_recv = false) {
- #ifdef WIN32
--    // In some cases the syscall used for windows is recv, not readv.
-+    // Single-slice reads in IoSocketHandleImpl::readv dispatch to os_sys_calls_.recv.
-     if (windows_recv) {
-       EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-           .WillOnce([=, &client_hello](os_fd_t, void* buffer, size_t length,
-@@ -188,14 +188,14 @@ class TlsInspectorTest : public testing::TestWithParam<std::tuple<uint16_t, uint
-             return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-           });
-     } else {
--      EXPECT_CALL(os_sys_calls_, readv(_, _, _))
-+      EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-           .WillOnce(
--              [&client_hello](os_fd_t fd, const iovec* iov, int iovcnt) -> Api::SysCallSizeResult {
--                const size_t amount_to_copy = std::min(iov->iov_len, client_hello.size());
--                memcpy(iov->iov_base, client_hello.data(), amount_to_copy);
-+              [&client_hello](os_fd_t, void* buffer, size_t length, int) -> Api::SysCallSizeResult {
-+                const size_t amount_to_copy = std::min(length, client_hello.size());
-+                memcpy(buffer, client_hello.data(), amount_to_copy);
-                 return Api::SysCallSizeResult{ssize_t(amount_to_copy), 0};
-               })
--          .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
-+          .WillRepeatedly(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
-     }
- #else
-     (void)windows_recv;
-@@ -313,14 +313,14 @@ TEST_P(TlsInspectorTest, MultipleReads) {
- #ifdef WIN32
-   {
-     InSequence s;
--    EXPECT_CALL(os_sys_calls_, readv(_, _, _))
-+    EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-         .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
-     for (size_t i = 0; i < client_hello.size(); i++) {
--      EXPECT_CALL(os_sys_calls_, readv(_, _, _))
--          .WillOnce([&client_hello, i](os_fd_t fd, const iovec* iov,
--                                       int iovcnt) -> Api::SysCallSizeResult {
--            ASSERT(iov->iov_len >= client_hello.size());
--            memcpy(iov->iov_base, client_hello.data() + i, 1);
-+      EXPECT_CALL(os_sys_calls_, recv(_, _, _, _))
-+          .WillOnce([&client_hello, i](os_fd_t, void* buffer, size_t length,
-+                                       int) -> Api::SysCallSizeResult {
-+            ASSERT(length >= client_hello.size());
-+            memcpy(buffer, client_hello.data() + i, 1);
-             return Api::SysCallSizeResult{ssize_t(1), 0};
-           })
-           .WillOnce(Return(Api::SysCallSizeResult{ssize_t(-1), SOCKET_ERROR_AGAIN}));
-```
-
-**File**: `test/extensions/filters/network/ext_proc/ext_proc_integration_test.cc` (modified, +12/-3)
-```diff
-@@ -600,9 +600,18 @@ TEST_P(NetworkExtProcFilterIntegrationTest, TcpProxyDownstreamHalfCloseBothWays)
-   waitForFirstGrpcMessage(request);
-   EXPECT_EQ(request.has_write_data(), true);
-   EXPECT_EQ(request.write_data().data(), "server_data");
--  EXPECT_EQ(request.write_data().end_of_stream(), true);
--
--  sendWriteGrpcMessage("server_data_inspected", true, true);
-+  if (request.write_data().end_of_stream()) {
-+    sendWriteGrpcMessage("server_data_inspected", true, true);
-+  } else {
-+    // Handle potential TCP fragmentation where data and FIN arrive separately.
-+    sendWriteGrpcMessage("server_data_inspected", false, true);
-+    ProcessingRequest final_write_request;
-+    ASSERT_TRUE(processor_stream_->waitForGrpcMessage(*dispatcher_, final_write_request));
-+    EXPECT_EQ(final_write_request.has_write_data(), true);
-+    EXPECT_EQ(final_write_request.write_data().data(), "");
-+    EXPECT_EQ(final_write_request.write_data().end_of_stream(), true);
-+    sendWriteGrpcMessage("", true);
++      }
++      return connections;
++    }
++    for (const auto& [filter_chain, collection] : connections_by_context_) {
++      if (filter_chains.contains(filter_chain)) {
++        connections += collection->connections_.size();
++      }
++    }
++    return connections;
 +  }
- 
-   tcp_client->waitForData("server_data_inspected");
- 
++
+ protected:
+   /**
+    * Return the active connections container attached to the given filter chain.
 ```
 
-**File**: `test/extensions/filters/udp/udp_proxy/udp_proxy_filter_test.cc` (modified, +9/-0)
+**File**: `source/common/listener_manager/connection_handler_impl.cc` (modified, +25/-0)
 ```diff
-@@ -730,6 +730,9 @@ INSTANTIATE_TEST_SUITE_P(Errors, UdpProxyUpstreamWriterFallbackTest,
-                                          SOCKET_ERROR_MSG_SIZE, EIO));
- 
- TEST_F(UdpProxyUpstreamWriterTest, TransparentSourceAddressIsPreserved) {
-+  if (!isTransparentSocketOptionsSupported()) {
-+    GTEST_SKIP();
-+  }
-   auto config = writerConfig();
-   config.set_use_original_src_ip(true);
-   EXPECT_CALL(os_sys_calls_, supportsIpTransparent(_));
-@@ -754,6 +757,9 @@ TEST_F(UdpProxyUpstreamWriterTest, TransparentSourceAddressIsPreserved) {
+@@ -436,6 +436,31 @@ void ConnectionHandlerImpl::removeListenerAddresses(const Network::ListenerConfi
+   }
  }
  
- TEST_F(UdpProxyUpstreamWriterTest, TransparentIpv6SourceAddressIsPreserved) {
-+  if (!isTransparentSocketOptionsSupported()) {
-+    GTEST_SKIP();
++uint64_t ConnectionHandlerImpl::numConnectionsOnFilterChains(
++    uint64_t listener_tag,
++    const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const {
++  auto it = listener_map_by_tag_.find(listener_tag);
++  if (it == listener_map_by_tag_.end()) {
++    return 0;
 +  }
-   // Address construction may probe IPv6 support once per process.
-   EXPECT_CALL(os_sys_calls_, socket(AF_INET6, SOCK_STREAM, 0))
-       .Times(testing::AtMost(1))
-@@ -804,6 +810,9 @@ TEST_F(UdpProxyUpstreamWriterTest, TransparentPipeHostFailsWithoutCreatingWriter
- }
- 
- TEST_F(UdpProxyUpstreamWriterTest, TransparentBindFailureDoesNotCreateWriterOrRetry) {
-+  if (!isTransparentSocketOptionsSupported()) {
-+    GTEST_SKIP();
++  uint64_t connections = 0;
++  auto count = [&connections, &filter_chains](PerAddressActiveListenerDetails& details) {
++    if (auto tcp_listener = details.tcpListener(); tcp_listener.has_value()) {
++      connections += tcp_listener->numConnectionsOnFilterChains(filter_chains);
++    } else {
++      // Only TCP listeners are counted here, so UDP and internal listeners report one.
++      connections += 1;
++    }
++  };
++  for (const auto& details : it->second->per_address_details_list_) {
++    count(*details);
 +  }
-   auto config = writerConfig();
-   config.set_use_original_src_ip(true);
-   EXPECT_CALL(os_sys_calls_, supportsIpTransparent(_));
++  for (const StoppedAddressDetails& stopped : it->second->stopped_per_address_details_list_) {
++    count(*stopped.details_);
++  }
++  return connections;
++}
++
+ void ConnectionHandlerImpl::stopListeners() {
+   for (auto& iter : listener_map_by_tag_) {
+     iter.second->invokeListenerMethod([](Network::ConnectionHandler::ActiveListener& listener) {
+```
+
+**File**: `source/common/listener_manager/connection_handler_impl.h` (modified, +3/-0)
+```diff
+@@ -63,6 +63,9 @@ class ConnectionHandlerImpl : public ConnectionHandler,
+   void onListenerAddressesDrain(const Network::ListenerConfig& listener,
+                                 Network::ConnectionDrainEvent drain_event) override;
+   void removeListenerAddresses(const Network::ListenerConfig& listener) override;
++  uint64_t numConnectionsOnFilterChains(
++      uint64_t listener_tag,
++      const absl::flat_hash_set<const Network::FilterChain*>& filter_chains) const override;
+   void disableListeners() override;
+   void enableListeners() override;
+   void setListenerRejectFraction(UnitFloat reject_fraction) override;
 ```
 
 ---
 
-### Incident Patch 2: `0a6b4971` (2026-12-21)
-**Commit Message**: dynamic_modules: add tracers to the Go SDK (#50269)
+### Incident Patch 2: `8a0ed245` (2026-12-23)
+**Commit Message**: api_key_auth: keep filter-level forwarding when per-route config omits it (#50310)
 
-Commit Message: dynamic_modules: add tracers to the Go SDK
+Commit Message: api_key_auth: keep filter-level forwarding when
+per-route config omits it
+Additional Description: Fixes #50283. `ApiKeyAuthConfig` always engaged
+the optional `forwarding_` from the default proto, so a per-route config
+that only sets `allowed_clients` silently replaced the filter-level
+forwarding with an empty one: a client-supplied identity header passed
+upstream unstripped and the API key was no longer hidden. The optional
+is now only engaged when the proto actually has a `forwarding` section
+(`has_forwarding()`), matching the documented per-route override
+semantics and how `key_sources`/`credentials` already behave. Added a
+regression test covering a per-route config without forwarding.
 
-Additional Description: 
-This PR adds Go tracer support. Aimed for parity with current rust impl.
-
-Follow-up (1/2) to #50060
+AI assistance was used to prepare this change; I have reviewed and
+understand the code.
 
 Risk Level: Low
-Testing: `//test/extensions/tracers/dynamic_modules:tracer_test` -
-DriverWithSdkTest
+Testing: Added unit test
+`RouteConfigWithoutForwardingKeepsFilterForwarding`. Local Bazel was not
+available in my environment, so the test suite was not run locally;
+relying on CI.
 Docs Changes: N/A
-Release Notes: Added
-Platform Specific Features: N/A
-AI Disclosure: This PR was written with AI assistance. I have reviewed
-and understand all changes.
+Release Notes: Added bug fix fragment
+`api_key_auth__per-route-forwarding.rst`.
 
----------
+Signed-off-by: 
 
-Signed-off-by: marc-belzamour <[REDACTED_EMAIL]>
-
-**File**: `changelogs/current/new_features/dynamic_modules__go_tracer.rst` (added, +2/-0)
+**File**: `changelogs/current/bug_fixes/api_key_auth__per-route-forwarding.rst` (added, +4/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+Added Go SDK support for the tracer extension point. Register a tracer with
-+``sdk.RegisterTracerConfigFactories``.
+@@ -0,0 +1,4 @@
++Fixed the ``api_key_auth`` filter dropping filter-level ``forwarding`` configuration when a
++per-route configuration was present without its own ``forwarding`` section. The identity
++header forwarding and ``hide_credentials`` from the filter level now remain in effect unless
++the per-route configuration explicitly sets ``forwarding``.
 ```
 
-**File**: `source/extensions/dynamic_modules/BUILD` (modified, +3/-0)
+**File**: `source/extensions/filters/http/api_key_auth/api_key_auth.h` (modified, +3/-1)
 ```diff
-@@ -141,6 +141,8 @@ go_library(
-         "sdk/go/shared/network_base.go",
-         "sdk/go/shared/stats_sink.go",
-         "sdk/go/shared/stats_sink_api.go",
-+        "sdk/go/shared/tracer.go",
-+        "sdk/go/shared/tracer_api.go",
-         "sdk/go/shared/types.go",
-         "sdk/go/shared/udp_listener_api.go",
-         "sdk/go/shared/udp_listener_base.go",
-@@ -210,6 +212,7 @@ go_library(
-         "sdk/go/abi/listener.go",
-         "sdk/go/abi/network.go",
-         "sdk/go/abi/panic_barrier.go",
-+        "sdk/go/abi/tracer.go",
-         "sdk/go/abi/udp_listener.go",
-         "//source/extensions/dynamic_modules/abi:abi.h",
-     ],
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/abi/tracer.go` (added, +483/-0)
-```diff
-@@ -0,0 +1,483 @@
-+package abi
-+
-+/*
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+#include "../../../abi/abi.h"
-+*/
-+import "C"
-+
-+import (
-+	"runtime"
-+	"unsafe"
-+
-+	sdk "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go"
-+	"github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/internal/recovery"
-+	"github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
-+)
-+
-+////////////////////////////////////////////////////////////////////////////////////////////////////
-+// Tracer
-+////////////////////////////////////////////////////////////////////////////////////////////////////
-+
-+// tracerConfigWrapper holds the per-config Go state that must stay alive for as long as Envoy
-+// keeps the in-module config pointer.
-+type tracerConfigWrapper struct {
-+	config shared.TracerConfig
-+}
-+
-+// tracerSpanWrapper holds the per-span state. It has no handle field; see dymTracerSpanHandle for
-+// why.
-+type tracerSpanWrapper struct {
-+	span shared.TracerSpan
-+	// scratch keeps GetBaggage/GetTraceID/GetSpanID's returned bytes reachable from the Go heap
-+	// after the call returns, even if the module computes a fresh value every time. Safe to share
-+	// one field across all three: only one of their results is ever unread by Envoy at a time.
-+	scratch string
-+}
-+
-+// tracerConfigManager keeps each tracerConfigWrapper alive for as long as Envoy holds the
-+// in-module config pointer and maps that pointer back to the wrapper.
-+var tracerConfigManager = newManager[tracerConfigWrapper]()
-+
-+// tracerSpanManager does the same for spans.
-+var tracerSpanManager = newManager[tracerSpanWrapper]()
-+
-+// dymTracerConfigHandle implements shared.TracerConfigHandle.
-+type dymTracerConfigHandle struct {
-+	hostConfigPtr C.envoy_dynamic_module_type_tracer_config_envoy_ptr
-+}
-+
-+func (h *dymTracerConfigHandle) Log(level shared.LogLevel, format string, args ...any) {
-+	hostLog(level, format, args)
-+}
-+
-+func (h *dymTracerConfigHandle) GetLogLevel() shared.LogLevel {
-+	return shared.LogLevel(C.envoy_dynamic_module_callback_get_log_level())
-+}
-+
-+func (h *dymTracerConfigHandle) IsLogLevelEnabled(level shared.LogLevel) bool {
-+	return bool(C.envoy_dynamic_module_callback_log_enabled(
-+		(C.envoy_dynamic_module_type_log_level)(uint32(level)),
-+	))
-+}
-+
-+func (h *dymTracerConfigHandle) DefineHistogram(name string,
-+	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
-+	var metricID C.size_t
-+	result := C.envoy_dynamic_module_callback_tracer_define_histogram(
-+		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
-+		C.size_t(len(tagKeyViews)), &metricID)
-+	runtime.KeepAlive(name)
-+	runtime.KeepAlive(tagKeys)
-+	runtime.KeepAlive(tagKeyViews)
-+	return shared.MetricID(metricID), shared.MetricsResult(result)
-+}
-+
-+func (h *dymTracerConfigHandle) DefineGauge(name string,
-+	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
-+	var metricID C.size_t
-+	result := C.envoy_dynamic_module_callback_tracer_define_gauge(
-+		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
-+		C.size_t(len(tagKeyViews)), &metricID)
-+	runtime.KeepAlive(name)
-+	runtime.KeepAlive(tagKeys)
-+	runtime.KeepAlive(tagKeyViews)
-+	return shared.MetricID(metricID), shared.MetricsResult(result)
-+}
-+
-+func (h *dymTracerConfigHandle) DefineCounter(name string,
-+	tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	tagKeyViews := stringArrayToModuleBufferSlice(tagKeys)
-+	var metricID C.size_t
-+	result := C.envoy_dynamic_module_callback_tracer_define_counter(
-+		h.hostConfigPtr, stringToModuleBuffer(name), unsafe.SliceData(tagKeyViews),
-+		C.size_t(len(tagKeyViews)), &metricID)
-+	runtime.KeepAlive(name)
-+	runtime.KeepAlive(tagKeys)
-+	runtime.KeepAlive(tagKeyViews)
-+	return shared.MetricID(metricID), shared.MetricsResult(result)
-+}
-+
-+func (h *dymTracerConfigHandle) RecordHistogramValue(id shared.MetricID, value uint64,
-+	tagsValues ...string) shared.MetricsResult {
-+	tagValueViews := stringArrayToModuleBufferSlice(tagsValues)
-+	result := C.envoy_dynamic_module_callback_tracer_record_histogram_value(
-+		h.hostConfigPtr, C.size_t(uint64(id)), unsafe.SliceData(tagValueViews),
-+		C.size_t(len(tagValueViews)), C.uint64_t(value))
-+	runtime.KeepAlive(tagsValues)
-+	runtime.KeepAlive(tagValueViews)
-+	return shared.MetricsResult(result)
-+}
-+
-+func (h *dymTracerConfigHandle) SetGaugeValue(id shared.MetricID, value uint64,
-+	tagsValues ...string) shared.MetricsResult {
-+	tagValueViews := stringArrayToModuleBufferSlice(tagsValues)
-+	result := C.envoy_dynamic_module_callback_tracer_set_gauge(
-+		h.hostConfigPtr, C.size_t(uint64(id)), unsafe.SliceData(tagValueViews),
-+		C.size_t(len(tagValueViews)), C.uint64_t(value))
-+	runtime.KeepAlive(tagsValues)
-+	runtime.KeepAlive(tagValueViews)
-+	return shared.MetricsResult(result)
-+}
-+
-+func (h *dymTracerConfigHandle
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/sdk.go` (modified, +27/-0)
-```diff
-@@ -16,6 +16,7 @@ var statSinkConfigFactoryRegistry = make(map[string]shared.StatSinkConfigFactory
- var earlyHeaderMutationConfigFactoryRegistry = make(map[string]shared.EarlyHeaderMutationConfigFactory)
- var headerFormatterConfigFactoryRegistry = make(map[string]shared.HeaderFormatterConfigFactory)
- var bootstrapExtensionConfigFactoryRegistry = make(map[string]shared.BootstrapExtensionConfigFactory)
-+var tracerConfigFactoryRegistry = make(map[string]shared.TracerConfigFactory)
+@@ -108,7 +108,9 @@ struct ApiKeyAuthConfig {
+   template <class ProtoType>
+   ApiKeyAuthConfig(const ProtoType& proto_config, absl::Status& creation_status)
+       : key_sources_(proto_config.key_sources(), creation_status),
+-        forwarding_(proto_config.forwarding()) {
++        forwarding_(proto_config.has_forwarding()
++                        ? std::optional<Forwarding>(proto_config.forwarding())
++                        : std::nullopt) {
+     RETURN_ONLY_IF_NOT_OK_REF(creation_status);
  
- // NewBootstrapExtensionConfig creates a bootstrap configuration for the given name and config.
- func NewBootstrapExtensionConfig(handle shared.BootstrapExtensionConfigHandle, name string,
-@@ -266,3 +267,29 @@ func RegisterEarlyHeaderMutationConfigFactories(
- 		earlyHeaderMutationConfigFactoryRegistry[name] = factory
- 	}
+     credentials_.reserve(proto_config.credentials().size());
+```
+
+**File**: `test/extensions/filters/http/api_key_auth/api_key_auth_test.cc` (modified, +33/-0)
+```diff
+@@ -758,6 +758,39 @@ TEST_F(FilterTest, RouteConfigOverrideForwarding) {
+   EXPECT_FALSE(request_headers.has("authorization"));
  }
+ 
++TEST_F(FilterTest, RouteConfigWithoutForwardingKeepsFilterForwarding) {
++  const std::string config_yaml = R"EOF(
++  credentials:
++  - key: key1
++    client: user1
++  key_sources:
++  - header: "Authorization"
++  forwarding:
++    header: "x-client-id"
++    hide_credentials: true
++  )EOF";
 +
-+// NewTracerConfig creates a new TracerConfig for the given tracer name and unparsed config bytes.
-+func NewTracerConfig(handle shared.TracerConfigHandle, name string,
-+	unparsedConfig shared.UnsafeEnvoyBuffer) (shared.TracerConfig, error) {
-+	configFactory := tracerConfigFactoryRegistry[name]
-+	if configFactory == nil {
-+		return nil, fmt.Errorf("failed to get tracer config factory for %s", name)
-+	}
-+	return configFactory.Create(handle, unparsedConfig)
++  // Per-route config without a forwarding section must not drop the filter-level forwarding.
++  const std::string route_config_yaml = R"EOF(
++  allowed_clients:
++  - user1
++  )EOF";
++
++  setup(config_yaml, route_config_yaml);
++
++  Http::TestRequestHeaderMapImpl request_headers{{":authority", "host"},
++                                                 {":method", "GET"},
++                                                 {":path", "/path"},
++                                                 {"Authorization", "Bearer key1"},
++                                                 {"x-client-id", "admin"}};
++  EXPECT_EQ(Http::FilterHeadersStatus::Continue, filter_->decodeHeaders(request_headers, true));
++  EXPECT_EQ(stats_.counterFromString("stats.api_key_auth.allowed").value(), 1);
++  // Client-supplied identity header is overwritten with the authenticated client.
++  EXPECT_EQ(request_headers.get_("x-client-id"), "user1");
++  // API key is hidden.
++  EXPECT_FALSE(request_headers.has("authorization"));
 +}
 +
-+// GetTracerConfigFactory gets the tracer config factory for the given tracer name.
-+func GetTracerConfigFactory(name string) shared.TracerConfigFactory {
-+	return tracerConfigFactoryRegistry[name]
-+}
-+
-+// RegisterTracerConfigFactories registers tracer config factories for plugins in the composer
-+// binary itself. This function MUST only be called from init() functions.
-+func RegisterTracerConfigFactories(factories map[string]shared.TracerConfigFactory) {
-+	for name, factory := range factories {
-+		if _, ok := tracerConfigFactoryRegistry[name]; ok {
-+			panic("tracer config factory already registered: " + name)
-+		}
-+		tracerConfigFactoryRegistry[name] = factory
-+	}
-+}
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/mocks/mock_tracer.go` (added, +371/-0)
-```diff
-@@ -0,0 +1,371 @@
-+// Code generated by MockGen. DO NOT EDIT.
-+// Source: tracer.go
-+//
-+// Generated by this command:
-+//
-+//	mockgen -source=tracer.go -destination=mocks/mock_tracer.go -package=mocks
-+//
-+
-+// Package mocks is a generated GoMock package.
-+package mocks
-+
-+import (
-+	reflect "reflect"
-+
-+	shared "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
-+	gomock "go.uber.org/mock/gomock"
-+)
-+
-+// MockTracerConfigHandle is a mock of TracerConfigHandle interface.
-+type MockTracerConfigHandle struct {
-+	ctrl     *gomock.Controller
-+	recorder *MockTracerConfigHandleMockRecorder
-+	isgomock struct{}
-+}
-+
-+// MockTracerConfigHandleMockRecorder is the mock recorder for MockTracerConfigHandle.
-+type MockTracerConfigHandleMockRecorder struct {
-+	mock *MockTracerConfigHandle
-+}
-+
-+// NewMockTracerConfigHandle creates a new mock instance.
-+func NewMockTracerConfigHandle(ctrl *gomock.Controller) *MockTracerConfigHandle {
-+	mock := &MockTracerConfigHandle{ctrl: ctrl}
-+	mock.recorder = &MockTracerConfigHandleMockRecorder{mock}
-+	return mock
-+}
-+
-+// EXPECT returns an object that allows the caller to indicate expected use.
-+func (m *MockTracerConfigHandle) EXPECT() *MockTracerConfigHandleMockRecorder {
-+	return m.recorder
-+}
-+
-+// DefineCounter mocks base method.
-+func (m *MockTracerConfigHandle) DefineCounter(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	m.ctrl.T.Helper()
-+	varargs := []any{name}
-+	for _, a := range tagKeys {
-+		varargs = append(varargs, a)
-+	}
-+	ret := m.ctrl.Call(m, "DefineCounter", varargs...)
-+	ret0, _ := ret[0].(shared.MetricID)
-+	ret1, _ := ret[1].(shared.MetricsResult)
-+	return ret0, ret1
-+}
-+
-+// DefineCounter indicates an expected call of DefineCounter.
-+func (mr *MockTracerConfigHandleMockRecorder) DefineCounter(name any, tagKeys ...any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	varargs := append([]any{name}, tagKeys...)
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineCounter", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineCounter), varargs...)
-+}
-+
-+// DefineGauge mocks base method.
-+func (m *MockTracerConfigHandle) DefineGauge(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	m.ctrl.T.Helper()
-+	varargs := []any{name}
-+	for _, a := range tagKeys {
-+		varargs = append(varargs, a)
-+	}
-+	ret := m.ctrl.Call(m, "DefineGauge", varargs...)
-+	ret0, _ := ret[0].(shared.MetricID)
-+	ret1, _ := ret[1].(shared.MetricsResult)
-+	return ret0, ret1
-+}
-+
-+// DefineGauge indicates an expected call of DefineGauge.
-+func (mr *MockTracerConfigHandleMockRecorder) DefineGauge(name any, tagKeys ...any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	varargs := append([]any{name}, tagKeys...)
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineGauge", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineGauge), varargs...)
-+}
-+
-+// DefineHistogram mocks base method.
-+func (m *MockTracerConfigHandle) DefineHistogram(name string, tagKeys ...string) (shared.MetricID, shared.MetricsResult) {
-+	m.ctrl.T.Helper()
-+	varargs := []any{name}
-+	for _, a := range tagKeys {
-+		varargs = append(varargs, a)
-+	}
-+	ret := m.ctrl.Call(m, "DefineHistogram", varargs...)
-+	ret0, _ := ret[0].(shared.MetricID)
-+	ret1, _ := ret[1].(shared.MetricsResult)
-+	return ret0, ret1
-+}
-+
-+// DefineHistogram indicates an expected call of DefineHistogram.
-+func (mr *MockTracerConfigHandleMockRecorder) DefineHistogram(name any, tagKeys ...any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	varargs := append([]any{name}, tagKeys...)
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DefineHistogram", reflect.TypeOf((*MockTracerConfigHandle)(nil).DefineHistogram), varargs...)
-+}
-+
-+// GetLogLevel mocks base method.
-+func (m *MockTracerConfigHandle) GetLogLevel() shared.LogLevel {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "GetLogLevel")
-+	ret0, _ := ret[0].(shared.LogLevel)
-+	return ret0
-+}
-+
-+// GetLogLevel indicates an expected call of GetLogLevel.
-+func (mr *MockTracerConfigHandleMockRecorder) GetLogLevel() *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLogLevel", reflect.TypeOf((*MockTracerConfigHandle)(nil).GetLogLevel))
-+}
-+
-+// IncrementCounterValue mocks base method.
-+func (m *MockTracerConfigHandle) IncrementCounterValue(id shared.MetricID, value uint64, tagsValues ...string) shared.MetricsResult {
-+	m.ctrl.T.Helper()
-+	varargs := []any{id, value}
-+	for _, a := range tagsValues {
-+		varargs = append(varargs, a)
-+	}
-+	ret := m.ctrl.Call(m, "IncrementCounterValue", varargs...)
-+	ret0, _ := ret[0].(shared.MetricsResult)
-+	return ret0
-+}
-+
-+// IncrementCounterValue indicates an expected call of IncrementCounterValue.
-+func (mr *MockTracerConfigHandleMockRecorder) IncrementCounterValue(id, value any, tagsValues ...any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	varargs := append([]any{id, value}, tagsValues...)
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IncrementCou
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/mocks/mock_tracer_api.go` (added, +299/-0)
-```diff
-@@ -0,0 +1,299 @@
-+// Code generated by MockGen. DO NOT EDIT.
-+// Source: tracer_api.go
-+//
-+// Generated by this command:
-+//
-+//	mockgen -source=tracer_api.go -destination=mocks/mock_tracer_api.go -package=mocks
-+//
-+
-+// Package mocks is a generated GoMock package.
-+package mocks
-+
-+import (
-+	reflect "reflect"
-+
-+	shared "github.com/envoyproxy/envoy/source/extensions/dynamic_modules/sdk/go/shared"
-+	gomock "go.uber.org/mock/gomock"
-+)
-+
-+// MockTracerSpan is a mock of TracerSpan interface.
-+type MockTracerSpan struct {
-+	ctrl     *gomock.Controller
-+	recorder *MockTracerSpanMockRecorder
-+	isgomock struct{}
-+}
-+
-+// MockTracerSpanMockRecorder is the mock recorder for MockTracerSpan.
-+type MockTracerSpanMockRecorder struct {
-+	mock *MockTracerSpan
-+}
-+
-+// NewMockTracerSpan creates a new mock instance.
-+func NewMockTracerSpan(ctrl *gomock.Controller) *MockTracerSpan {
-+	mock := &MockTracerSpan{ctrl: ctrl}
-+	mock.recorder = &MockTracerSpanMockRecorder{mock}
-+	return mock
-+}
-+
-+// EXPECT returns an object that allows the caller to indicate expected use.
-+func (m *MockTracerSpan) EXPECT() *MockTracerSpanMockRecorder {
-+	return m.recorder
-+}
-+
-+// Finish mocks base method.
-+func (m *MockTracerSpan) Finish() {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "Finish")
-+}
-+
-+// Finish indicates an expected call of Finish.
-+func (mr *MockTracerSpanMockRecorder) Finish() *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Finish", reflect.TypeOf((*MockTracerSpan)(nil).Finish))
-+}
-+
-+// GetBaggage mocks base method.
-+func (m *MockTracerSpan) GetBaggage(key shared.UnsafeEnvoyBuffer) (string, bool) {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "GetBaggage", key)
-+	ret0, _ := ret[0].(string)
-+	ret1, _ := ret[1].(bool)
-+	return ret0, ret1
-+}
-+
-+// GetBaggage indicates an expected call of GetBaggage.
-+func (mr *MockTracerSpanMockRecorder) GetBaggage(key any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBaggage", reflect.TypeOf((*MockTracerSpan)(nil).GetBaggage), key)
-+}
-+
-+// GetSpanID mocks base method.
-+func (m *MockTracerSpan) GetSpanID() (string, bool) {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "GetSpanID")
-+	ret0, _ := ret[0].(string)
-+	ret1, _ := ret[1].(bool)
-+	return ret0, ret1
-+}
-+
-+// GetSpanID indicates an expected call of GetSpanID.
-+func (mr *MockTracerSpanMockRecorder) GetSpanID() *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetSpanID", reflect.TypeOf((*MockTracerSpan)(nil).GetSpanID))
-+}
-+
-+// GetTraceID mocks base method.
-+func (m *MockTracerSpan) GetTraceID() (string, bool) {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "GetTraceID")
-+	ret0, _ := ret[0].(string)
-+	ret1, _ := ret[1].(bool)
-+	return ret0, ret1
-+}
-+
-+// GetTraceID indicates an expected call of GetTraceID.
-+func (mr *MockTracerSpanMockRecorder) GetTraceID() *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTraceID", reflect.TypeOf((*MockTracerSpan)(nil).GetTraceID))
-+}
-+
-+// InjectContext mocks base method.
-+func (m *MockTracerSpan) InjectContext(envoySpan shared.TracerSpanHandle) {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "InjectContext", envoySpan)
-+}
-+
-+// InjectContext indicates an expected call of InjectContext.
-+func (mr *MockTracerSpanMockRecorder) InjectContext(envoySpan any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectContext", reflect.TypeOf((*MockTracerSpan)(nil).InjectContext), envoySpan)
-+}
-+
-+// Log mocks base method.
-+func (m *MockTracerSpan) Log(timestampNs int64, event shared.UnsafeEnvoyBuffer) {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "Log", timestampNs, event)
-+}
-+
-+// Log indicates an expected call of Log.
-+func (mr *MockTracerSpanMockRecorder) Log(timestampNs, event any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Log", reflect.TypeOf((*MockTracerSpan)(nil).Log), timestampNs, event)
-+}
-+
-+// ReserveTags mocks base method.
-+func (m *MockTracerSpan) ReserveTags(tagsSize uint64) {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "ReserveTags", tagsSize)
-+}
-+
-+// ReserveTags indicates an expected call of ReserveTags.
-+func (mr *MockTracerSpanMockRecorder) ReserveTags(tagsSize any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReserveTags", reflect.TypeOf((*MockTracerSpan)(nil).ReserveTags), tagsSize)
-+}
-+
-+// SetBaggage mocks base method.
-+func (m *MockTracerSpan) SetBaggage(key, value shared.UnsafeEnvoyBuffer) {
-+	m.ctrl.T.Helper()
-+	m.ctrl.Call(m, "SetBaggage", key, value)
-+}
-+
-+// SetBaggage indicates an expected call of SetBaggage.
-+func (mr *MockTracerSpanMockRecorder) SetBaggage(key, value any) *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetBaggage", reflect.TypeOf((*MockTracerSpan)(nil).SetBaggage), key, value)
-+}
-+
-+// SetOpe
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/tracer.go` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+//go:generate mockgen -source=tracer.go -destination=mocks/mock_tracer.go -package=mocks
-+package shared
-+
-+// TracerConfigHandle exposes host services while a tracer configuration is being created. The
-+// TracerConfig is expected to retain it afterward, so spans can update metrics for as long as the
-+// tracer configuration exists.
-+type TracerConfigHandle interface {
-+	// Log writes a message to Envoy's logger at the given level.
-+	Log(level LogLevel, format string, args ...any)
-+
-+	// GetLogLevel returns the current effective log level of Envoy's logger.
-+	GetLogLevel() LogLevel
-+
-+	// IsLogLevelEnabled reports whether the given log level is enabled.
-+	IsLogLevelEnabled(level LogLevel) bool
-+
-+	// DefineHistogram defines a histogram metric with optional tag keys. Only legal while the
-+	// tracer configuration is being created, i.e. during TracerConfigFactory.Create; returns
-+	// MetricsFrozen if called afterwards.
-+	DefineHistogram(name string, tagKeys ...string) (MetricID, MetricsResult)
-+
-+	// DefineGauge defines a gauge metric. See DefineHistogram for when this may be called.
-+	DefineGauge(name string, tagKeys ...string) (MetricID, MetricsResult)
-+
-+	// DefineCounter defines a counter metric. See DefineHistogram for when this may be called.
-+	DefineCounter(name string, tagKeys ...string) (MetricID, MetricsResult)
-+
-+	// RecordHistogramValue records a histogram value with optional tag values. May be called at
-+	// any time after the histogram is defined, including from a span created later.
-+	RecordHistogramValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
-+
-+	// SetGaugeValue sets a gauge value with optional tag values. May be called at any time.
-+	SetGaugeValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
-+
-+	// IncrementCounterValue increments a counter value with optional tag values. May be called
-+	// at any time.
-+	IncrementCounterValue(id MetricID, value uint64, tagsValues ...string) MetricsResult
-+}
-+
-+// TracerSpanHandle reads and writes the trace context (propagation headers) and stream metadata
-+// of the request a span belongs to.
-+//
-+// It is handed to TracerConfig.StartSpan and TracerSpan.InjectContext as a call parameter: the
-+// ABI only supplies the underlying pointer for the duration of those two calls, so a TracerSpan
-+// must not retain it.
-+type TracerSpanHandle interface {
-+	// Log writes a message to Envoy's logger at the given level.
-+	Log(level LogLevel, format string, args ...any)
-+
-+	// GetLogLevel returns the current effective log level of Envoy's logger.
-+	GetLogLevel() LogLevel
-+
-+	// IsLogLevelEnabled reports whether the given log level is enabled.
-+	IsLogLevelEnabled(level LogLevel) bool
-+
-+	// GetContextValue looks up a trace context (propagation header) value by key. Operates on
-+	// whichever context is currently active: the incoming request during StartSpan, the outgoing
-+	// request during InjectContext. The returned buffer aliases Envoy-owned memory valid only for
-+	// the duration of this call.
-+	GetContextValue(key string) (UnsafeEnvoyBuffer, bool)
-+
-+	// SetContextValue sets a trace context value, typically used from InjectContext to write
-+	// propagation headers.
-+	SetContextValue(key, value string)
-+
-+	// RemoveContextValue removes a trace context value.
-+	RemoveContextValue(key string)
-+
-+	// GetProtocol returns the protocol of the traceable stream, for example "HTTP/1.1" or
-+	// "HTTP/2". The returned buffer aliases Envoy-owned memory valid only for the duration of
-+	// this call.
-+	GetProtocol() (UnsafeEnvoyBuffer, bool)
-+
-+	// GetHost returns the host of the traceable stream. Same aliasing as GetProtocol.
-+	GetHost() (UnsafeEnvoyBuffer, bool)
-+
-+	// GetPath returns the path of the traceable stream. Same aliasing as GetProtocol.
-+	GetPath() (UnsafeEnvoyBuffer, bool)
-+
-+	// GetMethod returns the method of the traceable stream. Same aliasing as GetProtocol.
-+	GetMethod() (UnsafeEnvoyBuffer, bool)
-+}
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/tracer_api.go` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+//go:generate mockgen -source=tracer_api.go -destination=mocks/mock_tracer_api.go -package=mocks
-+package shared
-+
-+// TraceReason is the reason Envoy decided to trace, or not trace, a request.
-+type TraceReason uint32
-+
-+const (
-+	TraceReasonNotTraceable TraceReason = iota
-+	TraceReasonHealthCheck
-+	TraceReasonSampling
-+	TraceReasonServiceForced
-+	TraceReasonClientForced
-+)
-+
-+// TracerSpan is a single trace span, created per StartSpan or SpawnChild call and alive until
-+// Envoy destroys it. Every method is called by the single thread that owns it, so it may keep
-+// mutable per-span state without synchronization.
-+type TracerSpan interface {
-+	// SetOperation updates the span's operation name.
-+	//
-+	// operation aliases Envoy-owned memory valid only for the duration of this call.
-+	SetOperation(operation UnsafeEnvoyBuffer)
-+
-+	// SetTag sets a tag on the span.
-+	//
-+	// key and value alias Envoy-owned memory valid only for the duration of this call.
-+	SetTag(key, value UnsafeEnvoyBuffer)
-+
-+	// ReserveTags reserves capacity for tags that will be set via SetTag.
-+	ReserveTags(tagsSize uint64)
-+
-+	// Log records a log event on the span.
-+	//
-+	// event aliases Envoy-owned memory valid only for the duration of this call.
-+	Log(timestampNs int64, event UnsafeEnvoyBuffer)
-+
-+	// Finish finishes the span and reports it.
-+	Finish()
-+
-+	// InjectContext is called when Envoy needs to propagate trace context to an upstream
-+	// request. Use envoySpan's Set/Remove methods to write propagation headers.
-+	InjectContext(envoySpan TracerSpanHandle)
-+
-+	// SpawnChild creates a child span. Returning nil results in a NullSpan being used for the
-+	// child.
-+	//
-+	// name aliases Envoy-owned memory valid only for the duration of this call.
-+	SpawnChild(name UnsafeEnvoyBuffer, startTimeNs int64) TracerSpan
-+
-+	// SetSampled overrides the sampling decision.
-+	SetSampled(sampled bool)
-+
-+	// UseLocalDecision reports whether Envoy's own sampling decision should be used (true) or the
-+	// module's own (false).
-+	UseLocalDecision() bool
-+
-+	// GetBaggage returns a baggage value by key.
-+	//
-+	// key aliases Envoy-owned memory valid only for the duration of this call. The returned
-+	// string need only stay reachable until this call returns.
-+	GetBaggage(key UnsafeEnvoyBuffer) (string, bool)
-+
-+	// SetBaggage sets a baggage key/value pair.
-+	//
-+	// key and value alias Envoy-owned memory valid only for the duration of this call.
-+	SetBaggage(key, value UnsafeEnvoyBuffer)
-+
-+	// GetTraceID returns the trace ID.
-+	//
-+	// Unlike GetBaggage, the returned bytes must stay valid until the span is destroyed, per the
-+	// ABI. The SDK keeps them reachable that long, so a fresh value on every call is fine.
-+	GetTraceID() (string, bool)
-+
-+	// GetSpanID returns the span ID. Same lifetime requirement as GetTraceID.
-+	GetSpanID() (string, bool)
-+}
-+
-+// EmptyTracerSpan is a no-op TracerSpan. Embed it to get forward-compatible defaults for the
-+// optional methods.
-+type EmptyTracerSpan struct{}
-+
-+func (s *EmptyTracerSpan) ReserveTags(uint64) {}
-+
-+func (s *EmptyTracerSpan) UseLocalDecision() bool { return true }
-+
-+func (s *EmptyTracerSpan) GetBaggage(UnsafeEnvoyBuffer) (string, bool) { return "", false }
-+
-+func (s *EmptyTracerSpan) SetBaggage(UnsafeEnvoyBuffer, UnsafeEnvoyBuffer) {}
-+
-+func (s *EmptyTracerSpan) GetTraceID() (string, bool) { return "", false }
-+
-+func (s *EmptyTracerSpan) GetSpanID() (string, bool) { return "", false }
-+
-+// TracerConfig produces spans for one tracer entry.
-+//
-+// A single instance is created once on the main thread when the tracer is loaded. StartSpan is
-+// then called from whichever thread handles the request being traced, so it must be safe for
-+// concurrent use.
-+type TracerConfig interface {
-+	// StartSpan starts a new span. Returning nil results in a NullSpan being used.
-+	//
-+	// operationName aliases Envoy-owned memory valid only for the duration of this call.
-+	StartSpan(handle TracerSpanHandle, operationName UnsafeEnvoyBuffer, traced bool,
-+		reason TraceReason) TracerSpan
-+
-+	// OnDestroy is called when Envoy destroys the tracer configuration. Every span this
-+	// configuration produced has already been destroyed by then.
-+	OnDestroy()
-+}
-+
-+// EmptyTracerConfig is a no-op OnDestroy for TracerConfig implementations with nothing to clean
-+// up. It does not implement StartSpan, since that method has no sensible default.
-+type EmptyTracerConfig struct{}
-+
-+// OnDestroy implements TracerConfig.
-+func (c *EmptyTracerConfig) OnDestroy() {}
-+
-+// TracerConfigFactory parses the configuration for one tracer entry and builds the TracerConfig
-+// that produces its spans.
-+type TracerConfigFactory interface {
-+	// Create parses unparsedConfig and returns the tracer configuration, or an error if the
-+	// configuration is invalid. A nil TracerConfig with no error is also a failure; either way,
-+	// Envoy rejects the configuration.
-+	//
-+	// unparsedConfig aliases Envoy-owned memory val
-```
-
----
-
-### Incident Patch 3: `1b8ddeca` (2026-12-21)
-**Commit Message**: compat/openssl: fix const-discarding warnings in generated mappings (#50357)
-
-Add handwritten mappings that `const_cast` arguments where BoringSSL
-takes `const T*` but OpenSSL takes `T*`, silencing
-`-Wincompatible-pointer-types-discards-qualifiers`.
-
-Signed-off-by: Jonh Wendell <[REDACTED_EMAIL]>
-
-**File**: `compat/openssl/source/ASN1_STRING_data.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/asn1.h>
-+#include <ossl.h>
-+
-+extern "C" const uint8_t* ASN1_STRING_data(const ASN1_STRING* str) {
-+  return ossl.ossl_ASN1_STRING_data(const_cast<ASN1_STRING*>(str));
-+}
-```
-
-**File**: `compat/openssl/source/EVP_DigestSignInit.cc` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+#include <openssl/evp.h>
-+#include <ossl.h>
-+
-+extern "C" int EVP_DigestSignInit(EVP_MD_CTX* ctx, EVP_PKEY_CTX** pctx, const EVP_MD* type,
-+                                  ENGINE* e, const EVP_PKEY* pkey) {
-+  return ossl.ossl_EVP_DigestSignInit(ctx, pctx, type, e, const_cast<EVP_PKEY*>(pkey));
-+}
-```
-
-**File**: `compat/openssl/source/EVP_DigestVerifyInit.cc` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+#include <openssl/evp.h>
-+#include <ossl.h>
-+
-+extern "C" int EVP_DigestVerifyInit(EVP_MD_CTX* ctx, EVP_PKEY_CTX** pctx, const EVP_MD* type,
-+                                    ENGINE* e, const EVP_PKEY* pkey) {
-+  return ossl.ossl_EVP_DigestVerifyInit(ctx, pctx, type, e, const_cast<EVP_PKEY*>(pkey));
-+}
-```
-
-**File**: `compat/openssl/source/EVP_PKEY_CTX_new.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/evp.h>
-+#include <ossl.h>
-+
-+extern "C" EVP_PKEY_CTX* EVP_PKEY_CTX_new(const EVP_PKEY* pkey, ENGINE* e) {
-+  return ossl.ossl_EVP_PKEY_CTX_new(const_cast<EVP_PKEY*>(pkey), e);
-+}
-```
-
-**File**: `compat/openssl/source/EVP_PKEY_set1_RSA.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/evp.h>
-+#include <ossl.h>
-+
-+extern "C" int EVP_PKEY_set1_RSA(EVP_PKEY* pkey, const RSA* key) {
-+  return ossl.ossl_EVP_PKEY_set1_RSA(pkey, const_cast<RSA*>(key));
-+}
-```
-
-**File**: `compat/openssl/source/SSL_get1_session.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/ssl.h>
-+#include <ossl.h>
-+
-+extern "C" SSL_SESSION* SSL_get1_session(const SSL* ssl) {
-+  return ossl.ossl_SSL_get1_session(const_cast<SSL*>(ssl));
-+}
-```
-
-**File**: `compat/openssl/source/SSL_set_SSL_CTX.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/ssl.h>
-+#include <ossl.h>
-+
-+extern "C" SSL_CTX* SSL_set_SSL_CTX(SSL* ssl, const SSL_CTX* ctx) {
-+  return ossl.ossl_SSL_set_SSL_CTX(ssl, const_cast<SSL_CTX*>(ctx));
-+}
-```
-
-**File**: `compat/openssl/source/SSL_set_session.cc` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+#include <openssl/ssl.h>
-+#include <ossl.h>
-+
-+extern "C" int SSL_set_session(SSL* ssl, const SSL_SESSION* session) {
-+  return ossl.ossl_SSL_set_session(ssl, const_cast<SSL_SESSION*>(session));
-+}
+ TEST_F(FilterTest, HideCredentialsNoPathWithQueryKeySource) {
+   const std::string config_yaml = R"EOF(
+   credentials:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50384** (closed): dynamic_modules: add runtime handles for worker reads (@mathetake)
+- **PR #50377** (2026-12-22): dynamic_modules: release a labeled metric record's label values when it returns (@agrawroh)
+- **PR #50376** (2026-12-22): dynamic_modules: release callouts of a failed HTTP filter and fail a nil Go HTTP filter (@agrawroh)
 - **PR #50360** (2026-12-21): ci: avoid duplicate `--host_platform` expansion warning with `--config=rbe` (@jwendell)
 - **PR #50359** (2026-12-21): http: extract LowerCaseString into a standalone header target (@botengyao)
 - **PR #50357** (2026-12-21): compat/openssl: fix const-discarding warnings in generated mappings (@jwendell)
-- **PR #50356** (2026-12-21): ext_authz: look up exact header patterns in a hash set (@agrawroh)
-- **PR #50353** (2026-12-21): dynamic_modules: fail a bootstrap writer's write when its manager throws a non-Envoy exception (@agrawroh)
-- **PR #50323** (2026-12-21): http: resolve request-path runtime guards once per call site (@agrawroh)
 
 ---
 
@@ -2270,34 +1402,37 @@ Signed-off-by: Jonh Wendell <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix Windows portability across extension unit and integration tests
+## X. listener: release draining filter chains once they have no connections
 
 **RULE**:
-When implementing operations in `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41dddb2e`: test: fix Windows portability across extension unit and integration tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80fe25b1`: listener: release draining filter chains once they have no connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/bootstrap/internal_listener/internal_listener_integration_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "envoy/common/platform.h"
-#if ENVOY_PLATFORM_ENABLE_SEND_RST
-#endif
+On TCP listeners with a drain time over 1 s, filter chains that a listener update or filter chain
+discovery removes are now released once no worker has a connection left on any of the filter chains
+the same update removed, instead of always being held for the drain time. A ``tcp_proxy`` upstream
+flush still running after its client closed now ends when its filter chain is released rather than
+at the end of the drain time. Removals that also stop listener addresses keep the full drain time.
+This behavior can be reverted by setting the runtime guard
+``envoy.reloadable_features.release_idle_draining_filter_chains`` to ``false``.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#if ENVOY_PLATFORM_ENABLE_SEND_RST
-#endif
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41dddb2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80fe25b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

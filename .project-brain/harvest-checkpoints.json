@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T12:47:57.614Z",
+  "last_updated": "2026-12-23T13:05:54.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "7ad7c248bd51a737be5059e46daffaeb0da970c32583136d976d81c9f67b35b6",
-      "verified_at": "2026-12-19T23:12:28.443Z",
+      "content_hash": "be9c75c55162b76143e11ee6f93c19321181dc93932c7a4ca5330b9d8b689b04",
+      "verified_at": "2026-12-23T13:05:50.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T23:12:28.443Z"
+      "last_updated": "2026-12-23T13:05:50.238Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "f81ecbde1271ec92db303a5bc930da764fc9ad9637b7869168e35eb09924519d",
-      "verified_at": "2026-12-22T21:25:13.920Z",
+      "content_hash": "af4d1932710940274dd27141dd0d092f72271f55581199f504e8ea8124e9a637",
+      "verified_at": "2026-12-23T13:05:54.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:25:13.920Z"
+      "last_updated": "2026-12-23T13:05:54.269Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -6561,14 +6561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nasiko-labs-nasiko",
-      "content_hash": "5902850b9ec823ff9a96f5f0df5c5d09da3ad7adde437c8ab1f3d2774a5f5d3a",
-      "verified_at": "2026-12-11T21:44:25.732Z",
+      "content_hash": "fe610e1113c23dd5b173d3ced423843c6a904cadbea766e14bed74ac9994ff28",
+      "verified_at": "2026-12-23T13:05:45.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T21:44:25.732Z"
+      "last_updated": "2026-12-23T13:05:45.860Z"
     },
     "berty/berty": {
       "repository": "berty/berty",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "9a857fb7c0956d12d85339964e72161641daed3d8b397bbb4be8a3161ee6d6ec",
-      "verified_at": "2026-12-22T06:09:22.538Z",
+      "content_hash": "4326e0b8c3414206ff157ac67e824b93c0db4c9a226823321093e41a69c45cc2",
+      "verified_at": "2026-12-23T13:05:53.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:09:22.538Z"
+      "last_updated": "2026-12-23T13:05:53.054Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -19326,14 +19326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "content_hash": "64d17ee59794f9452d4633a5aeef1c856591cb281dd4bed3d9b82d0d0707f38e",
-      "verified_at": "2026-12-17T13:13:23.646Z",
+      "content_hash": "55b079269b2eef0bb7b0d7be9a6286b3c06ba601064900dc5665e2cc2e9948f1",
+      "verified_at": "2026-12-23T13:05:42.432Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T13:13:23.646Z"
+      "last_updated": "2026-12-23T13:05:42.432Z"
     },
     "apple/FastFrames-L": {
       "repository": "apple/FastFrames-L",

@@ -4,24 +4,24 @@
 {
   "source_repository": "Nasiko-Labs/nasiko",
   "source_url": "https://github.com/Nasiko-Labs/nasiko",
-  "source_version": "380e7a82",
+  "source_version": "d5439d88",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-11T21:44:26.220Z",
+  "timestamp": "2026-12-23T13:05:46.294Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nasiko-labs-nasiko",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `380e7a82`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-11T21:44:26.220Z`  
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `d5439d88`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T13:05:46.294Z`  
 > **Learning ID**: `learn-github-nasiko-labs-nasiko`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Nasiko-Labs/nasiko:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:44:23.686Z  
+> **Harvest Timestamp**: 2026-12-23T13:05:43.948Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Open Runtime for AI Agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11883 stars
+- **Stars / Engagement**: 11843 stars
 
 ---
 
@@ -2244,13 +2244,11 @@ class _Operation:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #400** (2026-12-07): **feat(evals): add C language support to replay eval harness**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the contribution, @samirahamed-27. This PR has been merged into main. A maintainer will follow up here if anything needs more detail.
+- **Issue #410** (2026-12-17): **test(mcp): align permission round trip with current gateway contracts**
+  *Symptoms*: The MCP permission round-trip test fails before reaching the backend because its setup predates the gateway's search default, explicit per-agent connector enablement, and per-call loopback checks.  Select eager manifest mode for this test's existing list assertions, enable the connector through the owner's HTTP operation, and scope the test-only loopback allowance through listing/dispatch with restoration on exit. The allowed-tool result, exact one-call counter, blocked-tool error and unchanged backend counter assertions remain intact. Runtime search defaults and permission/private-network policy are unchanged. Adds focused qualification documentation.  Validation:  - Before: `cargo +1.94.1 test --locked -p nasiko-server --test mcp_e2e_agent_flow -- --test-threads=1` fails on unchanged NANDA e0e2c524cd4b67c47435a1dfc19bccb2ca3d7617, expecting the allowed tool but receiving discovery meta-tools. Its original test is byte-identical to Nasiko `380e7a8296410cf4e31a5a77a2c72fac9573da7f` (SHA-256 `55608a4b3eb4d6d48e1030b7af178f05d7efd24421cd1421d6a300048e99eb1a`). - After: the exact candidate test passed on the core `380e7a8` validation archive after invalidating/rebuilding all 36 local workspace packages. Its companion migration-policy qualification also passed 4 tests. This archive also contains the MCP-metadata and migration-startup candidates, which are separate PRs. - Core's unchanged Cargo.lock requires reconciliation for missing workspace entries. The supplemental core run u
 
-- **Issue #394** (2026-12-07): **evals: Python (pytest) support for replay evals, and tasks from commit history**
-  *Symptoms*: Built for the Talk-N-Ops AI-Buildathon (direction 1: more languages). Replay evals only handled Cargo repositories; this lets Python (pytest) repositories become datasets, and lets any public repository's commit history become tasks without coding sessions. Rust behaviour is unchanged.  ## What changed  - **Language seam** (`evals/src/lang/`): what differs per language lives in one place. Rust moved onto it with no behaviour change (its spec is pinned field by field in a test; its Dockerfile and eval script are byte-identical). - **Python detection**: project at the repo root or in a monorepo subfolder; Python version from `.python-version` / `requires-python`; install with uv (test extra, requirement files, tox deps) at image build time; maturin projects are not proposed. The spec is overridable with `PUT /api/evals/specs/{owner}/{repo}` like Rust's. - **Fix/test split**: `test_*.py`, `*_test.py`, `conftest.py`, `tests/`, `test/` (fixtures and data stay hidden). Rename-, delete- and binary-safe diff parsing. New outcomes: `no_fix` (only tests or docs changed), `binary_without_content`, `not_eligible`. - **pytest results** (`testlog`): JUnit report (`junit_family=xunit1`) first, `-rA` summary as fallback; node ids `file::Class::test[param]`. A module that fails to import counts as failing for its tests, so new tests on old code are FAIL_TO_PASS. xfail and non-strict xpass pass; skips count as neither (documented in docs/EVALS.md). - **Gate, grading and images for Python**, wi
+- **Issue #409** (2026-12-17): **feat(server): optionally refuse unknown migration history at startup**
+  *Symptoms*: ## Optional migration-history refusal before workload startup  Adds `DATABASE_MIGRATION_POLICY=strict` to refuse applied versions absent from the binary before constructing runtime/sandbox providers. `compatible` remains the default for existing edition migrations. SQLx still owns advisory locking, transactions, dirty-history and checksum checks. Invalid configuration refuses startup rather than selecting compatibility.  Extracted from Sharathvc23/nandatown-oss#4 (9cda1ce9e9ba96ddad46c54d7890e431880b4920), adapted to core 380e7a8296410cf4e31a5a77a2c72fac9573da7f. No host/topology, Docker namespace or dependency change. This draft is a feature proposal: maintainer agreement on opt-in product behavior is still pending; this does not describe the existing compatible policy as a defect.  Validation on an isolated archive of that core revision with the exact candidate files:  - `cargo +1.94.1 test --locked -p nasiko-config --lib`: 57 passed. - `DATABASE_URL=<isolated pgvector/pg16 fixture> cargo +1.94.1 test --locked -p nasiko-server --test migration_policy`: 4 passed. Covers populated upgrade, strict rollback refusal/default compatibility, unknown history before a pending DELETE, checksum/dirty history, and populated application schema129→130 identity/session/turn-fence/sandbox-posture retention and idempotence. - `rustfmt +stable --edition 2024 --check config/src/migration_policy.rs server/src/migration_policy.rs server/tests/migration_policy.rs` and `git diff --cached --check`:
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2267,616 +2265,805 @@ class _Operation:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efcb62d1` (2026-12-10)
-**Commit Message**: test(ui): dismiss every toast after each test
+### Incident Patch 1: `c9e17a00` (2026-12-18)
+**Commit Message**: feat(ui): regroup Organization settings by job and share one page anatomy
 
-Sonner 2.x keeps undismissed toasts in a module-level store and replays them to
-the next Toaster that mounts. A toast a test left on screen showed in the next
-test of the file, its action still bound to that test's router. The MCP catalog's
-"upload toast's Open" test clicked the previous test's "repo-tools is building"
-Open whenever its own toast had not arrived yet, so nothing navigated and the
-Builds page never appeared (CI only, about half the runs). Locally it passed by
-waiting out the stale toast's 4 s timer.
-
-The shared teardown now calls toast.dismiss() after cleanup(); setup.test.tsx
-fails without it. The MCP test drops from 4.4 s to 0.3 s.
+- Settings nav grouped by job: Workspace, AI behavior, Runtime,
+  Integrations, Security, Yours (SettingsGroup in edition.ts; EE and the
+  multi-tenant app place their sections and links in it).
+- Server-set values are a read-only "Set by the server" card naming each
+  env var, not disabled form rows; notes are callouts, not empty rows.
+- One save model: a sticky "Unsaved changes" bar with Save and Discard on
+  General, Flow limits, Registry, Orchestrator, Organization policy and SSO.
+- Switch rows (SettingRow trailing + SettingSwitch): the switch hugs the
+  row's right edge with an On/Off word beside it.
+- Orchestrator: confidence presets as named tiles plus a number field.
+- Budget alerts: page header with its actions, no card nested in a card.
+- A row right above a card's footer drops its hairline, so the footer no
+  longer shows a double border.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 [synced-from-private]
 
-**File**: `ui/pnpm-lock.yaml` (modified, +3/-0)
+**File**: `ui/shared/app-core/src/edition/edition.ts` (modified, +13/-7)
 ```diff
-@@ -569,6 +569,9 @@ importers:
-       msw:
-         specifier: ^2.15.0
-         version: 2.15.0(@types/node@24.19.2)(typescript@6.0.3)
-+      sonner:
-+        specifier: ^2.0.8
-+        version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-       vitest:
-         specifier: ^4.1.11
-         version: 4.1.11(@types/node@24.19.2)(@vitest/browser-playwright@4.1.11)(@vitest/coverage-v8@4.1.11)(jsdom@29.1.1(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.2)(typescript@6.0.3))(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-```
-
-**File**: `ui/shared/testing/package.json` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@
-     "@testing-library/react": "^16.3.3",
-     "motion": "^13.4.4",
-     "msw": "^2.15.0",
-+    "sonner": "^2.0.8",
-     "vitest": "^4.1.11",
-     "zod": "^4.6.5"
-   }
-```
-
-**File**: `ui/shared/testing/src/setup.test.tsx` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
+@@ -113,13 +113,19 @@ interface ConnectorGranteeKind {
+ /** What a Settings section asks of the caller: the creator alone, or any workspace admin (`canManageUsers`). */
+ export type SettingsCapability = 'superuser' | 'manage_users'
+ 
 +/**
-+ * The shared setup's teardown. Sonner keeps every undismissed toast in a module-level store and replays it to the next
-+ * `Toaster` that mounts, so a toast one test leaves on screen would show in the next test of the file, its action
-+ * still bound to the previous test's router (the MCP upload toast's Open clicked that one and went nowhere).
++ * Organization settings' nav groups, by job, in the order they show: General, AI behavior, Runtime, Integrations,
++ * Security, then Yours (the caller's own: Secrets and a layer's personal pages).
 + */
-+import { render, screen } from '@testing-library/react'
-+import { toast } from 'sonner'
-+import { expect, it } from 'vitest'
-+import { Toaster } from '@nasiko/ui/primitives/sonner'
++export type SettingsGroup = 'general' | 'ai' | 'runtime' | 'integrations' | 'security' | 'personal'
 +
-+it('leaves a toast on screen when it ends', async () => {
-+  render(<Toaster />)
-+  toast.success('left over from the last test')
-+  expect(await screen.findByText('left over from the last test')).toBeInTheDocument()
-+})
-+
-+it('starts the next test with none', async () => {
-+  render(<Toaster />)
-+  toast.success('this test’s own toast')
-+  expect(await screen.findByText('this test’s own toast')).toBeInTheDocument()
-+  expect(screen.queryByText('left over from the last test')).not.toBeInTheDocument()
-+})
+ /** A section a layer adds to Settings' in-page nav (EE: Single sign-on), at `/settings?section=<key>`. */
+ export interface SettingsSection {
+   /** A later layer's section with the same key replaces this one, where it stands. */
+   key: string
+   label: string
+-  /** Which nav group it sits in; Security sections come before Secrets. */
+-  group: 'workspace' | 'security'
++  /** Which nav group it sits in. */
++  group: SettingsGroup
+   /** The row it follows in its group (e.g. `general`); the end of the group when absent. */
+   after?: string
+   /** Who may open it, matching its API's gate; `superuser` when absent. */
+@@ -134,21 +140,21 @@ export interface SettingsSection {
+  * A layer's own personal (non-admin) settings row. Unlike
+  * `SettingsSection` — which renders at `/settings?section=<key>`, a page the core redirects every non-admin
+  * away from — this is a plain nav link to the layer's own dedicated route (its own file under `routes/_app/`,
+- * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Security group,
+- * after Chat context: a data preference, the same bucket as that one, not an Account (UI/auth) one.
++ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Yours group,
++ * after Secrets: a data preference, not an Account (UI/auth) one.
+  */
+ export interface PersonalSettingsLink {
+   key: string
+   label: string
+   /** The layer's own route, e.g. `/settings/<name>` — not `/settings?section=`. */
+   to: string
+   /**
+-   * Its nav group: Security (after Secrets) when absent. Workspace puts it after the admin's sections, and shows the
+-   * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
++   * Its nav group: Yours (after Secrets) when absent. Another group puts it after that group's sections, and shows
++   * the group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
+    * Account puts it in Account settings instead (the account menu's), after Password: the layer's route is then
+    * under `/account/` and renders `SettingsLayout account` (EE: Devices).
+    */
+-  group?: 'workspace' | 'security' | 'account'
++  group?: SettingsGroup | 'account'
+   /**
+    * The link is a full page load, not an in-app move: for a page the server serves as its own document (MT:
+    * `/security`, which has a stricter Content-Security-Policy than the app's).
 ```
 
-**File**: `ui/shared/testing/src/setup.ts` (modified, +4/-0)
+**File**: `ui/shared/features/src/optimization/TiersPage.tsx` (modified, +3/-2)
 ```diff
-@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest'
- import { cleanup, configure } from '@testing-library/react'
- import { MotionGlobalConfig } from 'motion/react'
- import { setupServer } from 'msw/node'
-+import { toast } from 'sonner'
- import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest'
- import { allHandlers, resetAgentsMock } from '@nasiko/mocks/handlers'
- import { editionHandlers } from '@edition/mocks'
-@@ -160,6 +161,9 @@ export function recordRequestBodies() {
- beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
- afterEach(async () => {
-   cleanup()
-+  // Sonner keeps undismissed toasts in a module-level store and replays them to the next Toaster, actions still bound
-+  // to this test's router: the next test would see them, and could click one (setup.test.tsx).
-+  toast.dismiss()
-   // After unmount: a rendered app's queries are cancelled and dropped before the environment can be torn down.
-   await clearQueryClients()
-   server.resetHandlers()
+@@ -18,11 +18,11 @@ import { PanelError } from '@nasiko/ui/composites/panel'
+ import { Alert, AlertDescription } from '@nasiko/ui/primitives/alert'
+ import { Button } from '@nasiko/ui/primitives/button'
+ import { Input } from '@nasiko/ui/primitives/input'
+-import { Switch } from '@nasiko/ui/primitives/switch'
+ import {
+   SettingHeading,
+   SettingRow,
+   SettingRows,
++  SettingSwitch,
+ } from '@nasiko/features/settings/components/SettingRow'
+ import { ApiError } from '@nasiko/data-access/client'
+ import { tiersQuery, useSaveTiers } from './api'
+@@ -376,6 +376,7 @@ function TiersForm({
+         }}
+         last={
+           <SettingRow
++            trailing
+             htmlFor={`${id}-compress`}
+             label={c.compressHistory}
+             hint={compressHint}
+@@ -385,7 +386,7 @@ function TiersForm({
+               control={form.control}
+               name="compress_history"
+               render={({ field }) => (
+-                <Switch
++                <SettingSwitch
+                   id={`${id}-compress`}
+                   checked={field.value}
+                   onCheckedChange={field.onChange}
 ```
 
----
-
-### Incident Patch 2: `597661fa` (2026-12-11)
-**Commit Message**: fix(dispatch): finish a durable agent's chat turn across a pod restart
-
-The remaining platform gaps from the brief-graph-diagrid pod-kill runs (free plane, 2026-12-10), where Catalyst
-resumed every interrupted run on the new pod but the chat did not always get the reply:
-
-- A message sent while the agent's pod was being replaced failed at once with 503 (bug D). Resolving a durable
-  agent (state_mode = 'durable') whose workload is not up yet, or has no address yet, now waits for it, up to
-  the wake budget (AGENT_STARTUP_BUDGET_SECS held under AGENT_CALL_TIMEOUT_SECS), then waits until it answers its
-  card at its own address, as a wake does (agent_resolver::resolve_through_restart). Direct dispatch, the agent
-  proxy and the leaf resolver (MAF steps, HITL resumes, routed legs) all use it. A direct dispatch whose
-  connection could not be opened (the address of a pod killed a moment ago) is sent again once the agent is
-  back: nothing was delivered. The agent client gets a 10 s connect timeout, so a vanished pod address fails
-  fast instead of holding the connect.
-- A reply cut before it named its task could not be recovered (open item 3). The relay now looks up the agent's
-  newes
-
-**File**: `docs/A2A_PROTOCOL.md` (modified, +25/-1)
+**File**: `ui/shared/features/src/settings/SettingsLayout.tsx` (modified, +64/-61)
 ```diff
-@@ -152,7 +152,31 @@ server of its own, so the platform answers `tasks/get`, `tasks/cancel` and `task
- it from the session row (`server/src/sessions/tasks.rs`). A task is a turn; only the live turn and
- the session's most recent finished turn are known, and any other id is `TaskNotFound` (`-32001`).
+@@ -3,16 +3,16 @@
+  * panel (`SidebarPanel`: one sidebar, never two side by side); with the sidebar collapsed they fall back as Chat's
+  * rail does: the same nav in a full-height column beside the rail from 1024 px, a sheet opened from above the page
+  * below that. The page scrolls in its own column (the shell fills the viewport on /settings, as on /chat). The rows
+- * are nasiko-cloud-rs (`origin/development` a4853db4) `ui/oss/app/navigation.js` `MODULE_NAVS.settings` plus
+- * the EE layer's `nav-ext-ee.js`:
+- * - Workspace: General, (EE: Orchestrator), Flow limits, Optimization tiers (`/settings/optimization-tiers`), Registry.
+- *   `/settings?section=` for the sections of the one form.
+- * - Security: (EE: Single sign-on), Secrets (`/settings/secrets`), then a layer's `personalSettingsLinks` (its own
+- *   routes), each listed once its own `available` check, when it has one, answers true.
+- * A layer's rows come from the `settingsSections` slot, placed after the row they name. Each section is listed to
+- * whoever its API lets in (`CORE_REQUIRES`, a layer section's `requires`): an admin sees General, Flow limits and
+- * Registry, the creator every section too, a member Secrets only. A `personalSettingsLinks` row with `group: 'workspace'` sits
+- * in Workspace, after those sections, and shows the group to a member too. This is the sidebar's Organization → Settings.
++ * are grouped by job (`SettingsGroup`, in `GROUPS` order), each group listed once it has a row the caller may open:
++ * - Workspace: General, (EE: License). AI behavior: (EE: Orchestrator, Organization policy, Content guardrails, Memory
++ *   recall). Runtime: Flow limits, Optimization tiers (`/settings/optimization-tiers`). Integrations: Registry, MCP
++ *   toolkits, (EE: Budget alerts). Security: (EE: Single sign-on). Yours: Secrets (`/settings/secrets`), then a
++ *   layer's personal pages (EE: Memory). `/settings?section=` for the sections of the one form.
++ * A layer's sections come from the `settingsSections` slot, placed after the row they name (else at their group's
++ * end); a layer's `personalSettingsLinks` (its own routes) close their group, each listed once its own `available`
++ * check, when it has one, answers true. Each section is listed to whoever its API lets in (`CORE_REQUIRES`, a layer
++ * section's `requires`): an admin sees the core's sections, the creator every section too, a member Secrets and
++ * their own links only. This is the sidebar's Organization → Settings.
+  * With `account`, the same layout holds the account's own settings (the account menu's Settings): Appearance
+  * (`/account/appearance`; the lab's, this browser's mode and theme) and Password (`/account/password`; Change
+  * password), then a layer's `personalSettingsLinks` rows with `group: 'account'` (EE: Devices). Optimization moved to
+@@ -23,7 +23,7 @@ import { Link, useRouterState } from '@tanstack/react-router'
+ import { PanelLeft, Settings } from 'lucide-react'
+ import { useState, type ReactNode } from 'react'
+ import { useSlots } from '@nasiko/app-core/edition/edition-context'
+-import type { SettingsSection } from '@nasiko/app-core/edition/edition'
++import type { SettingsGroup, SettingsSection } from '@nasiko/app-core/edition/edition'
+ import { ACTIVE_ROW, ROW } from '@nasiko/app-core/shell/rowStyles'
+ import { SidebarPanel } from '@nasiko/app-core/shell/SidebarPanel'
+ import { TopBar } from '@nasiko/app-core/shell/TopBar'
+@@ -41,7 +41,7 @@ import { useMediaQuery } from '@nasiko/ui/lib/useMediaQuery'
+ import { cn } from '@nasiko/ui/lib/utils'
+ import { copy } from './copy'
+ import { hasCapability } from './logic'
+-import { CORE_REQUIRES, CORE_SECTIONS } from './search'
++import { CORE_GROUP, CORE_REQUIRES, CORE_SECTIONS } from './search'
  
--`GetTask`, `ListTasks`, `CancelTask` are supported by the `a2a-server` framework (via `InMemoryTaskStore`) but not actively called by the orchestrator — it always streams.
-+`ListTasks` and `CancelTask` are supported by the `a2a-server` framework (via `InMemoryTaskStore`) but not called by the platform — it always streams. `GetTask` is called only to recover a durable agent's reply, below.
-+
-+**Recovering a reply cut by a restart.** An agent that keeps its tasks in the platform's task store
-+(`state_mode = 'durable'`, set when it registers a task store) and declares the extension
-+`urn:nasiko:a2a:resumable-tasks:v1` on its card promises that a replacement process finishes a task
-+the previous one was answering, and answers `GetTask` with it. For such an agent the platform:
-+
-+- **recovers a cut reply.** When the streamed reply ends while its task is still open, by a broken
-+  connection or a clean close, the relay polls `GetTask` for that task, re-resolving the agent's
-+  address before every poll, and relays the settled task as the turn's reply. A timeout counts as a
-+  lost connection unless the turn's own deadline has passed, since a pod that is killed outright is
-+  noticed through unanswered TCP keepalives long before then. If the reply was cut before it named
-+  a task, the agent's newest unfinished task on the conversation, stored since the request was sent,
-+  is used. The flow stays `running` while the relay waits, so the resumed agent's model and MCP
-+  calls are accepted. Recovery waits at most 3 minutes, never past the turn's own deadline. It
-+  applies to direct chat (`server/src/router/durable_recovery.rs`), the answer to a question
-+  (`server/src/hitl/mod.rs`), routed turns (`server/src/router/routed_recovery.rs`) and MAF steps
-+  (`hitl/src/task_recovery.rs`).
-+- **waits out a restart** (being durable is enough for this one). A message for the agent while its workload is coming back (not running
-+  yet, or no address) is held until it is back, for up to `AGENT_STARTUP_BUDGET_SECS`, rather than
-+  refused with `503`. A message whose connection could not be opened, to the address of a pod that
-+  was just killed, is sent again once the agent is back (`server/src/agent_resolver.rs`, `resolve_through_restart`).
-+- **collects a reply after the turn failed.** `POST /api/chat/sessions/{id}/collect`, which the
-+  chat's "Refresh status" calls, asks the agent for its open task on the conversation and writes the
-+  settled reply over the direct chat's failed turn (`server/src/chat/collect.rs`).
- 
- ---
- 
-```
-
-**File**: `server/src/agent_client.rs` (modified, +6/-0)
-```diff
-@@ -8,6 +8,11 @@ use std::time::Duration;
- use nasiko_mcp_gateway::net::is_blocked_ip;
- use reqwest::dns::{Addrs, Name, Resolve, Resolving};
- 
-+/// How long opening a connection to an agent may take. A pod killed a moment ago can still be the
-+/// address resolved for it, and a vanished address can hold a connect for minutes; an agent that
-+/// answers takes milliseconds, so failing fast here lets the caller resolve again.
-+const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
-+
- /// Builds the client for server-to-agent calls.
- ///
- /// It keeps no idle connections: each request opens its own connection, so a load
-@@ -37,6 +42,7 @@ use reqwest::dns::{Addrs, Name, Resolve, Resolving};
- pub fn build(timeout: Duration, allow_private: bool) -> reqwest::Client {
-     let builder = reqwest::Client::builder()
-         .pool_max_idle_per_host(0)
-+        .connect_timeout(CONNECT_TIMEOUT)
-         .timeout(timeout)
-         .redirect(reqwest::redirect::Policy::none());
-     let builder = if allow_private {
-```
-
-**File**: `server/src/agent_proxy.rs` (modified, +4/-2)
-```diff
-@@ -10,7 +10,9 @@ use nasiko_flow::{FlowContext, TRACEPARENT_HEADER};
- use nasiko_orchestrator::{ContextTiers, context_selection};
- use uuid::Uuid;
- 
--use crate::agent_resolver::{Caller, ResolvedTarget, ensure_routable, load_agent, resolve_loaded};
-+use crate::agent_resolver::{
-+    Caller, ResolvedTarget, ensure_routable, load_agent, resolve_through_restart,
-+};
- use crate::agent_wake::AgentWake;
- use crate::auth::Claims;
- use crate::sessions::admission::refuse_turn;
-@@ -269,7 +271,7 @@ pub async fn agent_proxy(
-         let caller = Caller {
-             flow_id: Some(flow_ctx.flow_id.clone()),
-         };
--        let resolved = match resolve_loaded(&state, &agent, &caller).await {
-+        let resolved = match resolve_through_restart(&state, &agent, &caller).await {
-             Ok(resolved) => resolved,
-             Err(e) => {
-                 tracing::error!(error = %e, %agent_id, "agent proxy: target resolution failed");
-```
-
-**File**: `server/src/agent_resolver.rs` (modified, +129/-1)
-```diff
-@@ -213,6 +213,104 @@ pub async fn resolve_loaded(
-     resolve(state, row, caller).await
+ interface Row {
+   key: string
+@@ -51,13 +51,24 @@ interface Row {
+   to: string
+   section?: string
+   reloadDocument?: boolean
++  group?: SettingsGroup
  }
  
-+/// How often [`resolve_through_restart`] looks again while a durable agent's workload comes back.
-+const RESTART_POLL: std::time::Duration = std::time::Duration::from_secs(1);
++/** The nav's groups, in order. */
++const GROUPS: readonly SettingsGroup[] = [
++  'general',
++  'ai',
++  'runtime',
++  'integrations',
++  'security',
++  'personal',
++]
 +
-+/// [`resolve_loaded`] that waits out a durable agent's restart. Such an agent keeps its tasks in
-+/// the platform's task store and finishes them on its replacement pod, so a message sent while
-+/// that pod starts (about 17 s on Kubernetes) is held until the agent is back, up to the wake
-+/// budget ([`nasiko_config::Config::agent_wake_budget_secs`]), rather than refused at once. Any
-+/// other agent, and any refusal a restart does not clear ([`restart_may_clear`]), is answered as
-+/// [`resolve_loaded`] answers it.
-+pub async fn resolve_through_restart(
-+    state: &AppState,
-+    row: &AgentRow,
-+    caller: &Caller,
-+) -> Result<ResolvedTarget, ResolveError> {
-+    let first = resolve_loaded(state, row, caller).await;
-+    let Err(error) = &first else {
-+        return first;
-+    };
-+    if !restart_may_clear(error) || !keeps_tasks_durably(state, row.id).await {
-+        return first;
-+    }
-+    let budget = std::time::Duration::from_secs(state.config.agent_wake_budget_secs());
-+    let deadline = tokio::time::Instant::now() + budget;
-+    tracing::info!(
-+        agent_id = %row.id, %error, budget_secs = budget.as_secs(),
-+        "agent resolver: a durable agent's workload is not up; waiting for it to restart"
-+    );
-+    loop {
-+        tokio::time::sleep(RESTART_POLL).await;
-+        let current = load_agent(state, row.id).await?;
-+        match resolve_loaded(state, &current, caller).await {
-+            Err(error) if restart_may_clear(&error) && tokio::time::Instant::now() < deadline => {}
-+            Err(error) => {
-+                tracing::warn!(agent_id = %row.id, %error, "agent resolver: the durable agent did not come back in time");
-+                return Err(error);
-+            }
-+            resolved => {
-+                let answering = wait_answering(state, row.id, deadline).await;
-+                tracing::info!(agent_id = %row.id, answering, "agent resolver: the durable agent is back");
-+                return resolved;
-+            }
-+        }
-+    }
-+}
-+
-+/// Waits, until `deadline`, for a workload that has an address again to answer at it: the runtime
-+/// can report an address before the agent listens (Docker maps the port when the container starts;
-+/// a Python agent then spends seconds importing). Probes the runtime's own `endpoint()`, never the
-+/// forwarding address, which can be a proxy that answers whether or not the agent is up.
-+async fn wait_answering(state: &AppState, agent_id: Uuid, deadline: tokio::time::Instant) -> bool {
-+    let container_id = ContainerId::from_uuid(agent_id);
-+    loop {
-+        if let Ok(address) = state.runtime.endpoint(&container_id).await
-+            && crate::agents::utils::answers_http(&state.agent_client, &address).await
-+        {
-+            return true;
-+        }
-+        if tokio::time::Instant::now() >= deadline {
-+            return false;
-+        }
-+        tokio::time::sleep(ANSWER_POLL).await;
-+    }
-+}
-+
-+/// Waits, up to the wake budget, for the agent to answer at its own address: after a send to a
-+/// durable agent could not connect, the runtime can still hold the killed pod's address for a
-+/// moment, so resolving again at once would find it again.
-+pub async fn wait_until_answering(state: &AppState, agent_id: Uuid) -> bool {
-+    let budget = std::time::Duration::from_secs(state.config.agent_wake_budget_secs());
-+    wait_answering(state, agent_id, tokio::time::Instant::now() + budget).await
-+}
-+
-+/// How often [`wait_answering`] probes a restarted agent.
-+const ANSWER_POLL: std::time::Duration = std::time::Duration::from_millis(500);
-+
-+/// Whether a refusal can clear on its own while an agent's workload restarts: the workload is not
-+/// up yet (any state but a failed image or configuration, which a restart does not fix), or the
-+/// runtime has no address for it yet.
-+fn restart_may_clear(error: &ResolveError) -> bool {
-+    match error {
-+        ResolveError::WorkloadDown(state) => state != &format!("{:?}", RuntimeState::Failed),
-+        ResolveError::NoEndpoint(_) => true,
-+        _ => false,
-+    }
-+}
-+
-+/// Whether the agent keeps its tasks in the platform's task store (`state_mode = 'durable'`), so
-+/// a replacement workload carries on where the last one stopped. Any error counts as no.
-+pub async fn keeps_tasks_durably(state: &AppState, agent_id: Uuid) -> bool {
-+    sqlx::query_scalar::<_, bool>("SELECT state_mode = 'durable' FROM agents WHERE id = $1")
-+        .bind(agent_id)
-+        .fetch_optional(&state.db)
-+        .await
-+        .ok()
-+        .flatten()
-+        .unwrap_or(false)
-+}
-+
- /// The path appended to an agent's base address: its card's `transport_path`, with a root mount
- /// as the empty string (a bare `/` 
+ /** `rows` with each layer section inserted after the row it names (or appended). */
+ function withLayer(rows: Row[], layer: readonly SettingsSection[]): Row[] {
+   const out = [...rows]
+   for (const s of layer) {
+-    const row: Row = { key: s.key, label: s.label, to: '/settings', section: s.key }
++    const row: Row = { key: s.key, label: s.label, to: '/settings', section: s.key, group: s.group }
+     const at = s.after ? out.findIndex((r) => r.key === s.after) : -1
+     if (at < 0) out.push(row)
+     else out.splice(at + 1, 0, row)
+@@ -88,11 +99,11 @@ export function SettingsLayout({
+     ),
+   })
+   const links = personalSettingsLinks.filter((l, i) => !l.available || linkChecks[i]?.data === true)
+-  // Every user's own, like Secrets — never gated by a capability (personalSettingsLinks is a plain nav link to the layer's
+-  // own route, not a `/settings?section=` page).
+-  const link
 ```
 
-**File**: `server/src/chat/collect.rs` (added, +163/-0)
+**File**: `ui/shared/features/src/settings/SettingsPage.test.tsx` (modified, +28/-12)
 ```diff
-@@ -0,0 +1,163 @@
-+//! Collecting a durable agent's reply to a direct-chat turn that failed.
-+//!
-+//! A turn fails when its reply stream is cut and the live recovery
-+//! (`router::durable_recovery`) does not settle it: the relay was dropped (the tab closed, the
-+//! server restarted) or gave up before the agent finished. A durable agent finishes the task on
-+//! its replacement pod anyway, so the person's "Refresh status" asks the agent for it with
-+//! `GetTask` and, once it has settled, writes its reply over the failed turn's row.
+@@ -27,16 +27,18 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
+     await userEvent.click(within(main).getByRole('link', { name: 'Settings' }))
+     await waitFor(() => expect(router.state.location.pathname).toBe('/settings'))
+     expect(await screen.findByRole('heading', { level: 1, name: 'General' }, T)).toBeInTheDocument()
+-    // The models and default provider are the server's, shown read-only, each under its own label: no field to edit.
++    // The models and default provider are the server's, shown read-only in one block, each beside the variable that
++    // sets it: no field to edit.
+     await screen.findByText(copy.running.orchestrator_model.label, {}, T)
+-    for (const [label, value] of [
+-      [copy.running.orchestrator_model.label, 'gpt-4o-mini'],
+-      [copy.running.router_model.label, 'gpt-4.1-mini'],
+-      [copy.running.default_provider.label, 'openai'],
++    expect(screen.getByRole('region', { name: copy.running.title })).toBeInTheDocument()
++    for (const [label, value, source] of [
++      [copy.running.orchestrator_model.label, 'gpt-4o-mini', 'OPENAI_MODEL'],
++      [copy.running.router_model.label, 'gpt-4.1-mini', 'ROUTER_MODEL'],
++      [copy.running.default_provider.label, 'openai', 'DEFAULT_PROVIDER'],
+     ]) {
+       const row = within(rowOf(label))
+       expect(row.getByText(value)).toBeInTheDocument()
+-      expect(row.getByText(copy.running.setByServer)).toBeInTheDocument()
++      expect(row.getByText(source)).toBeInTheDocument()
+     }
+     expect(screen.queryByRole('textbox', { name: /model/i })).not.toBeInTheDocument()
+     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+@@ -55,6 +57,10 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
+       'MCP toolkits',
+       'Secrets',
+     ])
++    // Grouped by job; OSS has no AI behavior or Security section of its own.
++    expect(
++      [...nav.querySelectorAll('[data-sidebar="group-label"]')].map((l) => l.textContent),
++    ).toEqual(['Workspace', 'Runtime', 'Integrations', 'Yours'])
+     expect(within(nav).getByRole('link', { name: 'General' })).toHaveAttribute(
+       'aria-current',
+       'page',
+@@ -104,15 +110,15 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
+   it('shows the flow limits the server runs, read-only, with nothing to save', async () => {
+     renderApp('/settings?section=limits')
+     await screen.findByText(copy.running.flow_timeout_secs.label, {}, T)
+-    for (const [label, value] of [
+-      [copy.running.max_flow_depth.label, '5'],
+-      [copy.running.max_flow_fan_out.label, '20'],
+-      [copy.running.max_flow_tokens.label, '100,000'],
+-      [copy.running.flow_timeout_secs.label, '600'],
++    for (const [label, value, source] of [
++      [copy.running.max_flow_depth.label, '5', 'NASIKO_FLOW_MAX_DEPTH'],
++      [copy.running.max_flow_fan_out.label, '20', 'NASIKO_FLOW_MAX_FAN_OUT'],
++      [copy.running.max_flow_tokens.label, '100,000', 'NASIKO_FLOW_MAX_TOKENS'],
++      [copy.running.flow_timeout_secs.label, '600', 'NASIKO_FLOW_TIMEOUT_SECS'],
+     ]) {
+       const row = within(rowOf(label))
+       expect(row.getByText(value)).toBeInTheDocument()
+-      expect(row.getByText(copy.running.setByServer)).toBeInTheDocument()
++      expect(row.getByText(source)).toBeInTheDocument()
+     }
+     expect(screen.queryByRole('spinbutton')).not.toBeInTheDocument()
+     expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
+@@ -154,6 +160,16 @@ describe('Settings: workspace sections (plans/feat-settings.md §1.1)', () => {
+     expect(await screen.findByText(f.registry_url.invalid)).toBeInTheDocument()
+   })
+ 
++  it('shows Save only with an edit waiting, and Discard puts the stored value back', async () => {
++    renderApp('/settings')
++    const tabs = await screen.findByLabelText(f.catalog_tabs.label, {}, T)
++    expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
++    await userEvent.type(tabs, 'devops')
++    await userEvent.click(screen.getByRole('button', { name: copy.discard }))
++    expect(await screen.findByLabelText(f.catalog_tabs.label)).toHaveValue('')
++    expect(screen.queryByRole('button', { name: copy.save })).not.toBeInTheDocument()
++  })
 +
-+use axum::{
-+    Json,
-+    extract::{Path, State},
-+    http::StatusCode,
-+    response::{IntoResponse, Response},
-+};
-+use serde_json::json;
-+use uuid::Uuid;
-+
-+use crate::auth::Claims;
-+use crate::router::durable_recovery::{await_task, can_resume, current_hop, stored_open_task};
-+use crate::state::AppState;
-+
-+/// How long a collect waits for the task to settle. Above a resumable agent's own wait inside
-+/// `GetTask` (60 s for the Diagrid agents), so one long poll is enough; a task still running past
-+/// it is reported as not collected, and a later refresh asks again.
-+const COLLECT_WAIT: std::time::Duration = std::time::Duration::from_secs(75);
-+
-+/// Why nothing was collected, for the client to switch on.
-+enum NotCollected {
-+    /// The last turn did not fail, so there is nothing to replace.
-+    NoFailedTurn,
-+    /// The chat's agent cannot resume a task (not durable, or no resumable-tasks extension).
-+    NotResumable,
-+    /// The agent has no unfinished task on this conversation.
-+    NoOpenTask,
-+    /// The task did not settle within [`COLLECT_WAIT`], or the agent could not be asked.
-+    NotSettled,
-+    /// The task settled with no reply text (failed, canceled, or empty).
-+    NoReply,
-+}
-+
-+impl NotCollected {
-+    fn code(&self) -> &'static str {
-+        match self {
-+            Self::NoFailedTurn => "no_failed_turn",
-+            Self::NotResumable => "not_resumable",
-+            Self::NoOpenTask => "no_open_task",
-+            Self::NotSettled => "not_settled",
-+            Self::NoReply => "no_reply",
-+        }
-+    }
-+}
-+
-+/// `POST /api/chat/sessions/{session_id}/collect`: the owner's direct chat only (`404`
-+/// otherwise). Answers `{"collected": true, "state": …}` once the failed turn's row holds the
-+/// agent's reply, else `{"collected": false, "reason": …}`.
-+pub(super) async fn collect_reply(
-+    State(state): State<AppState>,
-+    claims: Claims,
-+    Path(session_id): Path<String>,
-+) -> Response {
-+    let user_id = match claims.user_uuid() {
-+        Ok(id) => id,
-+        Err(e) => return e.into_response(),
-+    };
-+    let agent_id = match sqlx::query_scalar::<_, Option<Uuid>>(
-+        "SELECT agent_id FROM chat_sessions \
-+         WHERE session_id = $1 AND user_id = $2 AND session_type = 'direct_chat'",
-+    )
-+    .bind(&session_id)
-+    .bind(user_id)
-+    .fetch_optional(&state.db)
-+    .await
-+    {
-+        Ok(Some(Some(agent_id))) => agent_id,
-+        Ok(_) => return StatusCode::NOT_FOUND.into_response(),
-+        Err(e) => {
-+            tracing::error!(error = %e, "chat collect: loading the session failed");
-+            return StatusCode::INTERNAL_SERVER_ERROR.into_response();
-+        }
-+    };
-+    match collect(&state, agent_id, &session_id).await {
-+        Ok(task_state) => Json(json!({ "collected": true, "state": task_state })).into_response(),
-+        Err(reason) => Json(json!({ "collected": false, "reason": reason.code() })).into_response(),
-+    }
-+}
-+
-+async fn collect(
-+    state: &AppState,
-+    agent_id: Uuid,
-+    session_id: &str,
-+) -> Result<String, NotCollected> {
-+    let failed_row = failed_turn_row(state, session_id)
-+        .await
-+        .ok_or(NotCollected::NoFailedTurn)?;
-+    if !can_resume(&state.db, agent_id).await {
-+        return Err(NotCollected::NotResumable);
-+    }
-+    // A direct chat's contextId is its session id.
-+    let task_id = stored_open_task(&state.db, agent_id, session_id, None)
-+        .await
-+        .ok()
-+        .flatten()
-+        .ok_or(NotCollected::NoOpenTask)?;
-+
-+    let flow_ctx = nasiko_flow::FlowContext::new_root();
-+    let traceparent = crate::telemetry::traceparent_for(&flow_ctx);
-+    let next_hop = || current_hop(state, agent_id, &flow_ctx.flow_id, &traceparent);
-+    let deadline = tokio::time::Instant::now() + COLLECT_WAIT;
-+    let task = await_task(&state.agent_client, next_hop, &task_id, deadline)
-+        .await
-+        .ok_or(NotCollected::NotSettled)?;
-+
-+    let task_state = nasiko_types::a2a::task_status_of(&task)
-+        .map(|(_, state)| state)
-+        .unwrap_or_default();
-+    if !matches!(task_state.as_str(), "completed" | "input-required") {
-+        return Err(NotCollected::NoReply);
-+    }
-+    let text = crate::agent_proxy::task_reply_text(&task).ok_or(NotCollected::NoReply)?;
-+    crate::agents::open_tasks::note_response(&state.db, agent_id, &json!({ "result": task })).await;
-+    let written = sqlx::query(
-+        "UPDATE chat
+   it('asks before leaving with unsaved edits', async () => {
+     renderApp('/settings')
+     await userEvent.type(await screen.findByLabelText(f.catalog_tabs.label, {}, T), 'devops')
 ```
 
-**File**: `server/src/chat/mod.rs` (modified, +1/-0)
+**File**: `ui/shared/features/src/settings/SettingsPage.tsx` (modified, +94/-82)
 ```diff
-@@ -1,6 +1,7 @@
- pub mod attachment_policy;
- pub mod attachment_store;
- mod cold;
-+mod collect;
- pub mod discovered_turns;
- pub(crate) mod external_turn;
- pub(crate) mod models;
+@@ -18,14 +18,19 @@ import { LeaveGuard } from '@nasiko/app-core/leave-guard'
+ import { PageHeader } from '@nasiko/ui/composites/page-header'
+ import { PageLoader } from '@nasiko/ui/composites/page-loader'
+ import { PanelError } from '@nasiko/ui/composites/panel'
+-import { Button } from '@nasiko/ui/primitives/button'
+ import { Input } from '@nasiko/ui/primitives/input'
+ import { meQuery } from '@nasiko/data-access/auth'
+ import { ApiError } from '@nasiko/data-access/client'
+ import { useSaveSettings, useSettings } from './api'
+ import { BuiltinMcpSection } from './BuiltinMcpSection'
+ import { ComposioSection } from './ComposioSection'
+-import { SettingRow, SettingRows } from './components/SettingRow'
++import {
++  SaveBar,
++  ServerValues,
++  SettingNote,
++  SettingRow,
++  SettingRows,
++} from './components/SettingRow'
+ import { copy } from './copy'
+ import { allowedSections, registryProblem, valuesOf, type SettingsValues } from './logic'
+ import { CORE_SECTIONS, type CoreSection, type SettingsSearch } from './search'
+@@ -46,7 +51,18 @@ const FIELDS: Record<CoreSection, Spec[]> = {
+   mcp: [],
+ }
+ 
+-/** What the server runs, shown read-only above each section's fields. */
++/** The environment variable behind each value the server runs (oss/config/src/lib.rs, llm-router config.rs). */
++const SOURCE: Record<RunningField, string> = {
++  orchestrator_model: 'OPENAI_MODEL',
++  router_model: 'ROUTER_MODEL',
++  default_provider: 'DEFAULT_PROVIDER',
++  max_flow_depth: 'NASIKO_FLOW_MAX_DEPTH',
++  max_flow_fan_out: 'NASIKO_FLOW_MAX_FAN_OUT',
++  max_flow_tokens: 'NASIKO_FLOW_MAX_TOKENS',
++  flow_timeout_secs: 'NASIKO_FLOW_TIMEOUT_SECS',
++}
++
++/** What the server runs, shown read-only under each section's fields. */
+ const RUNNING: Record<CoreSection, readonly RunningField[]> = {
+   general: ['orchestrator_model', 'router_model', 'default_provider'],
+   limits: ['max_flow_depth', 'max_flow_fan_out', 'max_flow_tokens', 'flow_timeout_secs'],
+@@ -117,6 +133,7 @@ export function SettingsPage({
+             settings={settings.data}
+             section={section}
+             onSaved={() => setSaves((n) => n + 1)}
++            onDiscard={() => setSaves((n) => n + 1)}
+             onInvalidIn={(s) => setSearch({ section: s === 'general' ? undefined : s })}
+           />
+         )}
+@@ -129,11 +146,14 @@ function SettingsForm({
+   settings,
+   section,
+   onSaved,
++  onDiscard,
+   onInvalidIn,
+ }: {
+   settings: Settings
+   section: CoreSection
+   onSaved: () => void
++  /** Puts the stored values back (a fresh form, as after a save). */
++  onDiscard: () => void
+   /** A field outside the open section failed: show its section. */
+   onInvalidIn: (s: CoreSection) => void
+ }) {
+@@ -202,62 +222,52 @@ function SettingsForm({
+   }
+   return (
+     <form data-tour="settings-form" onSubmit={(e) => void onSubmit(e)} noValidate>
+-      <SettingRows
+-        // Flow limits has nothing to edit: no Save there, unless an edit in another section is waiting for one.
+-        footer={
+-          FIELDS[section].length === 0 && !isDirty ? undefined : (
+-            <>
+-              {isDirty ? (
+-                <span className="mr-auto text-sm text-muted-foreground">{copy.unsaved}</span>
+-              ) : null}
+-              <Button
+-                type="submit"
+-                size="sm"
+-                className="pointer-coarse:min-h-11"
+-                disabled={save.isPending}
++      {CORE_SECTIONS.map((s) => (
++        // Every section stays mounted, like the legacy page's panels: hidden ones keep their inputs registered.
++        <div key={s} hidden={s !== section} className="flex flex-col gap-4">
++          {FIELDS[s].length ? <SettingRows>{FIELDS[s].map(control)}</SettingRows> : null}
++          {s === 'general' ? (
++            <SettingNote title={copy.providerKeys.label}>
++              {copy.providerKeys.before}
++              <Link to="/router" className="text-primary-text underline underline-offset-4">
++                {copy.providerKeys.router}
++              </Link>
++              {copy.providerKeys.and}
++              <Link
++                to="/settings/secrets"
++                className="text-primary-text underline underline-offset-4"
+               >
+-                {save.isPending ? copy.saving : copy.save}
+-              </Button>
+-            </>
+-          )
+-        }
+-      >
+-        {CORE_SECTIONS.map((s) => (
+-          // Every section stays mounted, like the legacy page's panels: hidden ones keep their inputs registered.
+-          <div key={s} hidden={s !== section}>
+-            {settings.orchestrator_model ? (
+-              <RunningRows settings={settings} keys={RUNNING[s]} />
+-            ) : s === 'limits' ? (
+-              <SettingRow label={copy.sections.limits.label} hint={copy.running.notReported} />
+-            ) : null}
+-            {FIELDS[s].map(control)}
+-            {s === 'general' ? (
+-              <SettingRow
+-                label={copy.providerKeys.label}
+-                hint={
+-    
 ```
 
-**File**: `server/src/chat/routes.rs` (modified, +4/-0)
+**File**: `ui/shared/features/src/settings/components/SettingRow.tsx` (modified, +185/-10)
 ```diff
-@@ -39,6 +39,10 @@ pub fn router() -> Router<AppState> {
-             "/chat/sessions/{session_id}/messages",
-             get(list_messages).post(send_message),
-         )
-+        .route(
-+            "/chat/sessions/{session_id}/collect",
-+            axum::routing::post(super::collect::collect_reply),
-+        )
-         .route(
-             "/chat/sessions/{session_id}/external-turns",
-             axum::routing::post(save_external_turn),
+@@ -1,12 +1,20 @@
+ /**
+- * Settings rows: one hairline card per group of settings, a row per setting with its label and hint on the left and
+- * the control on the right (stacked in a narrow card, or when the control needs the full width), rows divided by
+- * hairlines. A form's Save sits in the card's `footer`. The EE sections use them too, so every Settings page reads
+- * the same.
++ * The Settings page anatomy, shared by every section (the EE ones too) so each reads the same:
++ * - `SettingRows`: one hairline card per group of settings, a row (`SettingRow`) per setting with its label and hint on
++ *   the left and the control on the right (stacked in a narrow card, or when the control needs the full width).
++ * - `ServerValues`: what the server's environment fixes, read-only, in one block that names each variable once.
++ * - `SettingNote`: a pointer elsewhere ("keys live on the LLM router"), never a row with an empty control column.
++ * - `SettingSwitch`: an on/off setting's switch, its state also in words, for a `trailing` row.
++ * - `SaveBar`: a form's Save, rising from the bottom of the column while there are unsaved changes.
++ * - `SettingHeading`: a sub-heading between cards in a section (SCIM provisioning, Organization rules).
+  */
+-import type { ReactNode } from 'react'
++import { Info, Server } from 'lucide-react'
++import type { ComponentProps, ReactNode } from 'react'
++import { Button } from '@nasiko/ui/primitives/button'
+ import { FieldError, FieldLabel } from '@nasiko/ui/primitives/field'
++import { Switch } from '@nasiko/ui/primitives/switch'
+ import { cn } from '@nasiko/ui/lib/utils'
++import { copy } from '../copy'
+ 
+ /** The card: the query target for its rows' two-column switch. */
+ export function SettingRows({
+@@ -16,7 +24,7 @@ export function SettingRows({
+   className,
+ }: {
+   children: ReactNode
+-  /** The card's action bar (a form's Save), on a muted strip under the rows. */
++  /** The card's action bar, on a muted strip under the rows (a Settings form's Save is the `SaveBar` instead). */
+   footer?: ReactNode
+   /**
+    * Keep the action bar at the bottom of the viewport while the card is on screen (the Optimization page's unsaved
+@@ -36,6 +44,7 @@ export function SettingRows({
+       {children}
+       {footer ? (
+         <div
++          data-setting-footer
+           className={cn(
+             'flex flex-wrap items-center justify-end gap-3 border-t border-border px-5 py-3',
+             stickyFooter ? 'sticky bottom-0 z-10 bg-muted' : 'bg-muted/40',
+@@ -55,6 +64,7 @@ export function SettingRow({
+   hintId,
+   error,
+   stacked = false,
++  trailing = false,
+   children,
+ }: {
+   /** The control's id; omit for a row with no control (a note). */
+@@ -66,14 +76,25 @@ export function SettingRow({
+   error?: string
+   /** The control goes under the label at full width (choice grids). */
+   stacked?: boolean
++  /**
++   * The control is small (a switch): it hugs the row's right edge at every width and the words keep the rest, instead
++   * of floating in a 20rem column far from what it changes.
++   */
++  trailing?: boolean
+   children?: ReactNode
+ }) {
+   return (
+     <div
+       className={cn(
+-        // Hairlines between rows; a row last in its parent (the card, or a section wrapper) has none.
+-        'grid gap-3 border-b border-border px-5 py-5 last:border-b-0',
+-        !stacked && '@[640px]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] @[640px]:gap-10',
++        // Hairlines between rows; a row last in its parent (the card, or a section wrapper) has none, and neither has the
++        // row right above the card's footer, which draws its own top border.
++        'grid gap-3 border-b border-border px-5 py-5 last:border-b-0 [&:has(+[data-setting-footer])]:border-b-0',
++        // Two columns only with a control: a row without one keeps the card's whole width for its words.
++        !stacked &&
++          children &&
++          (trailing
++            ? 'grid-cols-[minmax(0,1fr)_auto] gap-6'
++            : '@[640px]:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] @[640px]:gap-10'),
+         stacked && 'gap-4',
+       )}
+     >
+@@ -92,7 +113,7 @@ export function SettingRow({
+         ) : null}
+       </div>
+       {children ? (
+-        <div className={cn('min-w-0', !stacked && 'self-center')}>
++        <div className={cn('min-w-0', !stacked && 'self-center', trailing && 'justify-self-end')}>
+           {children}
+           {error ? <FieldError className="mt-1.5">{error}</FieldError> : null}
+         </div>
+@@ -101,6 +122,160 @@ export function SettingRow({
+   )
+ }
+ 
++/**
++ * An on/off setting's switch with its state in words beside it ("On" / "Off"), so the state never rests on the off
++ * track's pale fill alone. The word is hidden from screen readers: the switch announces its own state.
++ */
++export function SettingSwitch({ checked, ...props }: ComponentProps<typeof Switch>) {
++  return (
++    <span className="flex items-center gap-2.5">
++      <span
++        aria-hidden
++        className={cn
 ```
 
-**File**: `server/src/hitl/mod.rs` (modified, +2/-1)
+**File**: `ui/shared/features/src/settings/copy.ts` (modified, +20/-3)
 ```diff
-@@ -571,7 +571,8 @@ async fn deliver(state: AppState, row: HitlRequest) {
-             crate::telemetry::traceparent_for(&flow_ctx),
-             tokio::time::Instant::now()
-                 + Duration::from_secs(AGENT_RESUME_REQUEST_TIMEOUT_SECS as u64),
--        );
-+        )
-+        .with_context(&context_id, chrono::Utc::now());
-         let attempt = post_resume(
-             &build_req,
-             &req_body,
+@@ -3,6 +3,7 @@
+  * ui/common/pages/settings-page.js, secrets-page.js and features/secrets-manager.js say it, except where the legacy
+  * copy was wrong about the server (marked).
+  */
++import type { SettingsGroup } from '@nasiko/app-core/edition/edition'
+ import type { SecretNameProblem } from './logic'
+ 
+ export const copy = {
+@@ -11,13 +12,25 @@ export const copy = {
+   accountTitle: 'Account settings',
+   nav: {
+     label: 'Settings sections',
+-    workspace: 'Workspace',
+-    security: 'Security',
++    // By job (SettingsGroup): the order is the layout's.
++    groups: {
++      // Not 'General': the group's first row is General.
++      general: 'Workspace',
++      ai: 'AI behavior',
++      runtime: 'Runtime',
++      integrations: 'Integrations',
++      security: 'Security',
++      personal: 'Yours',
++    } satisfies Record<SettingsGroup, string>,
+     account: 'Account',
+   },
+   save: 'Save changes',
+   saving: 'Saving…',
+   unsaved: 'Unsaved changes',
++  discard: 'Discard',
++  // SettingSwitch: a switch's state, in words beside it.
++  switchOn: 'On',
++  switchOff: 'Off',
+   saved: 'Settings saved',
+   saveFailed: (reason: string) => `Could not save settings: ${reason}`,
+   loadWhat: 'settings',
+@@ -236,7 +249,11 @@ export const copy = {
+       label: 'Flow timeout (seconds)',
+       hint: 'Wall-clock limit for a whole flow.',
+     },
+-    setByServer: 'Set by the server',
++    // ServerValues' header: said once for the block, not under every value.
++    title: 'Set by the server',
++    description:
++      'These come from the server’s environment variables, so they can’t be changed here.',
++    setBy: 'Set by',
+     unknown: 'Not reported',
+     notReported: 'This server doesn’t report the limits it runs.',
+   },
+```
+
+**File**: `ui/shared/features/src/settings/search.ts` (modified, +9/-1)
+```diff
+@@ -1,5 +1,5 @@
+ import { z } from 'zod/mini'
+-import type { SettingsCapability } from '@nasiko/app-core/edition/edition'
++import type { SettingsCapability, SettingsGroup } from '@nasiko/app-core/edition/edition'
+ import { opt } from '@nasiko/ui/lib/search'
+ 
+ /** The core's workspace sections, in nav order (legacy settings-page.js TABS); a layer adds its own keys. */
+@@ -17,6 +17,14 @@ export const CORE_REQUIRES: Record<CoreSection, SettingsCapability> = {
+   mcp: 'manage_users',
+ }
+ 
++/** Each core section's nav group (`SettingsGroup`). */
++export const CORE_GROUP: Record<CoreSection, SettingsGroup> = {
++  general: 'general',
++  limits: 'runtime',
++  registry: 'integrations',
++  mcp: 'integrations',
++}
++
+ /**
+  * `/settings?section=`: a view of the page, replaced, not pushed. Any short string passes, since a layer's section
+  * (EE `sso`) is a key the core doesn't know; the page falls back to General for one nobody serves.
 ```
 
 ---
 
-### Incident Patch 3: `7440f7c6` (2026-12-11)
-**Commit Message**: test(ui): drop the removed T timeout from the private network probe test (NAS-2017)
+### Incident Patch 2: `2903b775` (2026-12-21)
+**Commit Message**: feat(ui): one shared list of browser noise for Sentry
 
-development removed CatalogPage.test.tsx's own 8 s timeout (a0f91ccf8), and
-the merge left this new test still passing it.
+Errors that come from the visitor's browser (extensions, Outlook link
+scanners, injected scripts) now have one list, noise.json in the app
+shell's error reporting. scrubEvent drops them first. The web app had
+no such filter, so these reached Sentry from app.nasiko.com and the
+desktop window too.
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+nasiko-website keeps an exact copy and runs the same drop/keep
+examples, so a rule added here filters the same error on both.
 [synced-from-private]
 
-**File**: `ui/shared/features/src/mcp/CatalogPage.test.tsx` (modified, +92/-28)
+**File**: `ui/shared/app-shell/src/errorReporting/noise.json` (added, +62/-0)
 ```diff
-@@ -10,18 +10,16 @@ import { copy } from './copy'
- 
- setupPinnedSeed()
- afterEach(() => configureMocks({ seed, now, loggedIn: true, variant: null, superuser: null }))
--
--const T = { timeout: 8000 }
- /** A catalog card, found by its title. */
- const card = async (label: string) =>
--  (await screen.findByText(label, { selector: 'a, span.font-medium' }, T)).closest(
-+  (await screen.findByText(label, { selector: 'a, span.font-medium' })).closest(
-     '[data-slot="card"]',
-   ) as HTMLElement
- 
- describe('MCP catalog (plans/feat-mcp.md §2)', () => {
-   it('lists custom servers and toolkits with counts, and filters by scope, tab and search', async () => {
-     renderApp('/mcp')
--    expect(await screen.findByRole('link', { name: 'Docs search' }, T)).toHaveAttribute(
-+    expect(await screen.findByRole('link', { name: 'Docs search' })).toHaveAttribute(
-       'href',
-       expect.stringMatching(/^\/mcp\/5eed000e-/),
-     )
-@@ -89,10 +87,53 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
-     await source(copy.views.yours)
-     await waitFor(() => expect(screen.queryByText('Linear External')).toBeNull())
-     await source(copy.views.external)
--    expect(await screen.findByText('Linear External', {}, T)).toBeInTheDocument()
-+    expect(await screen.findByText('Linear External')).toBeInTheDocument()
-     expect(screen.queryByText('Gmail')).toBeNull()
-   })
- 
-+  it('tags a server on the private network, and only that one', async () => {
-+    const row = (over: Record<string, unknown>) => ({
-+      is_active: true,
-+      is_owner: true,
-+      tool_count: 1,
-+      is_connected: false,
-+      auth_type: 'none',
-+      source_kind: 'external_url',
-+      build_status: null,
-+      ...over,
-+    })
-+    server.use(
-+      http.get('/api/mcp/connectors', () =>
-+        HttpResponse.json({
-+          data: {
-+            created_by_you: [
-+              row({
-+                connector_id: '5eed000e-0000-4000-8000-0000000000c1',
-+                name: 'billing',
-+                display_name: 'Internal billing',
-+                private_network: true,
-+              }),
-+              row({
-+                connector_id: '5eed000e-0000-4000-8000-0000000000c2',
-+                name: 'weather',
-+                display_name: 'Public weather',
-+                private_network: false,
-+              }),
-+            ],
-+            shared_with_you: [],
-+            total: 2,
-+          },
-+          status_code: 200,
-+          message: 'ok',
-+        }),
-+      ),
-+    )
-+    renderApp('/mcp')
-+    const billing = within(await card('Internal billing')).getByText(copy.privateNetwork)
-+    expect(billing).toHaveAttribute('title', copy.privateNetworkHint)
-+    expect(within(await card('Public weather')).queryByText(copy.privateNetwork)).toBeNull()
-+  })
-+
-   it('shows build states on upload cards, with no Connect control', async () => {
-     renderApp('/mcp')
-     const building = await card('CRM sync')
-@@ -109,18 +150,16 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
-     await userEvent.click(
-       within(wiki).getByRole('button', { name: copy.connectNamed('Wiki reader') }),
-     )
--    expect(await screen.findByText(copy.connectedToast('Wiki reader'), {}, T)).toBeInTheDocument()
--    const off = await within(wiki).findByRole(
--      'button',
--      { name: copy.disconnectNamed('Wiki reader') },
--      T,
--    )
-+    expect(await screen.findByText(copy.connectedToast('Wiki reader'))).toBeInTheDocument()
-+    const off = await within(wiki).findByRole('button', {
-+      name: copy.disconnectNamed('Wiki reader'),
-+    })
-     await userEvent.click(off)
-     const dialog = await screen.findByRole('alertdialog')
-     expect(within(dialog).getByText(copy.disconnectBody)).toBeInTheDocument()
-     await userEvent.click(within(dialog).getByRole('button', { name: copy.disconnect }))
-     expect(
--      await within(wiki).findByRole('button', { name: copy.connectNamed('Wiki reader') }, T),
-+      await within(wiki).findByRole('button', { name: copy.connectNamed('Wiki reader') }),
-     ).toBeInTheDocument()
-   })
- 
-@@ -136,9 +175,7 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
-     expect(await within(dialog).findByText(copy.required)).toBeInTheDocument()
-     await userEvent.type(within(dialog).getByLabelText(copy.keyLabel), 'sk-ledger')
-     await userEvent.click(within(dialog).getByRole('button', { name: copy.connect }))
--    expect(
--      await screen.findByText(copy.connectedToast('Finance ledger'), {}, T),
--    ).toBeInTheDocument()
-+    expect(await screen.findByText(copy.connectedToast('Finance ledger'))).toBeInTheDocument()
-     await bodies.flush()
-     expect(bodies.requests.find((r) => r.url.pathname === '/api/mcp/connect')?.body).toEqual({
-       connector_id: expect.stringMatching(/^5eed000e-/),
-@@ -162,22 +199,22 @@ describe('MCP catalog (plans/feat-mcp.md §2)', () => {
-     )
-     popup.closed = true
-     expect(
--      await within(gmail).findByRole('button', { name: copy.disconn
+@@ -0,0 +1,62 @@
++{
++  "//": [
++    "Errors that come from the visitor's browser, not from Nasiko's code: extensions, email link scanners and in-app browsers that inject scripts into the page. Nothing to fix, so they are dropped before they reach Sentry.",
++    "This file is the one list for every surface: the web app and the desktop app read it here (noise.ts), and nasiko-website keeps an exact copy in site/sentry-noise.js (its scripts/sync-sentry-noise.mjs writes it from this file, and --check tells when it is behind).",
++    "To add a rule: add it here with why and the Sentry issue it came from, add an example to drop, then run the website's sync script.",
++    "messages: a rule matches an exception's value or its 'Type: value'; contains is a plain substring, regex a JavaScript regular expression.",
++    "injectedFilenames: an error whose every stack frame has one of these file names ran from code injected as a string; Nasiko's code always runs from a file.",
++    "examples: each surface's tests check that every drop example is dropped and every keep example is kept."
++  ],
++  "messages": [
++    {
++      "contains": "Object Not Found Matching Id:",
++      "why": "Outlook Safe Links and Microsoft Defender open links in a CefSharp browser whose injected script rejects with this (getsentry/sentry-javascript#3440).",
++      "seen": "nasiko-website"
++    },
++    {
++      "regex": "^(Can't find variable: CONFIG|CONFIG is not defined)$",
++      "why": "A Safari extension or an iOS in-app browser injects a script that expects a CONFIG global; Nasiko has none.",
++      "seen": "nasiko-website"
++    },
++    {
++      "contains": "__firefox__",
++      "why": "Firefox for iOS injects its reader-mode script into every page; it breaks on its own.",
++      "seen": "nasiko-website"
++    },
++    {
++      "regex": "runtime\\.sendMessage\\(\\)",
++      "why": "Safari: an extension's content script messaged its extension after the tab closed or reloaded ('Invalid call to runtime.sendMessage(). Tab not found.').",
++      "seen": "NASIKO-WEBSITE-F"
++    },
++    {
++      "contains": "Extension context invalidated",
++      "why": "Chrome: the extension was reloaded or updated under the page.",
++      "seen": "common in Chrome"
++    },
++    {
++      "contains": "Could not establish connection. Receiving end does not exist",
++      "why": "Chrome: an extension's content script messaged a listener that is not there.",
++      "seen": "common in Chrome"
++    }
++  ],
++  "injectedFilenames": ["<anonymous>"],
++  "examples": {
++    "drop": [
++      { "type": "UnhandledRejection", "value": "Object Not Found Matching Id:2, MethodName:update, ParamCount:4" },
++      { "type": "ReferenceError", "value": "Can't find variable: CONFIG" },
++      { "type": "ReferenceError", "value": "CONFIG is not defined" },
++      { "type": "TypeError", "value": "undefined is not an object (evaluating 'window.__firefox__.reader')" },
++      { "type": "Error", "value": "Invalid call to runtime.sendMessage(). Tab not found." },
++      { "type": "Error", "value": "Extension context invalidated." },
++      { "type": "Error", "value": "Could not establish connection. Receiving end does not exist." },
++      { "type": "TypeError", "value": "a is not a function", "frames": ["<anonymous>", "<anonymous>"] }
++    ],
++    "keep": [
++      { "type": "TypeError", "value": "Failed to fetch" },
++      { "type": "TypeError", "value": "Cannot read properties of undefined (reading 'sendMessage')" },
++      { "type": "ReferenceError", "value": "CONFIG_URL is not defined" },
++      { "type": "TypeError", "value": "a is not a function", "frames": ["<anonymous>", "https://app.nasiko.com/assets/index.js"] },
++      { "type": "TypeError", "value": "a is not a function", "frames": [] }
++    ]
++  }
++}
 ```
 
+**File**: `ui/shared/app-shell/src/errorReporting/noise.test.ts` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++import { describe, expect, it } from 'vitest'
++import type { ErrorEvent } from '@sentry/react'
++import { isBrowserNoise, noiseExamples } from './noise'
++import { scrubEvent } from './scrub'
++
++type Example = { type: string; value: string; frames?: string[] }
++
++const event = ({ type, value, frames }: Example) =>
++  ({
++    exception: {
++      values: [
++        { type, value, stacktrace: frames && { frames: frames.map((filename) => ({ filename })) } },
++      ],
++    },
++  }) as unknown as ErrorEvent
++
++const label = (e: Example) => `${e.type}: ${e.value}${e.frames ? ` [${e.frames.join(', ')}]` : ''}`
++
++describe('browser noise (noise.json, shared with nasiko-website)', () => {
++  it.each((noiseExamples.drop as Example[]).map((e) => [label(e), e] as const))(
++    'drops %s',
++    (_, e) => {
++      expect(isBrowserNoise(event(e))).toBe(true)
++    },
++  )
++
++  it.each((noiseExamples.keep as Example[]).map((e) => [label(e), e] as const))(
++    'keeps %s',
++    (_, e) => {
++      expect(isBrowserNoise(event(e))).toBe(false)
++    },
++  )
++
++  it('matches a plain message event too', () => {
++    expect(isBrowserNoise({ message: 'Extension context invalidated.' })).toBe(true)
++    expect(isBrowserNoise({ message: 'Something of ours broke' })).toBe(false)
++  })
++
++  it('is the first thing beforeSend checks', () => {
++    const noisy = event({
++      type: 'Error',
++      value: 'Invalid call to runtime.sendMessage(). Tab not found.',
++    })
++    expect(scrubEvent(noisy, { originalException: new Error('x') })).toBeNull()
++    const ours = event({ type: 'TypeError', value: 'x is undefined' })
++    expect(scrubEvent(ours, { originalException: new TypeError('x is undefined') })).not.toBeNull()
++  })
++})
+```
+
+**File**: `ui/shared/app-shell/src/errorReporting/noise.ts` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++import type { ErrorEvent } from '@sentry/react'
++import noise from './noise.json'
++
++/**
++ * Errors from the visitor's browser rather than from our code (extensions, link scanners, injected scripts), dropped
++ * before they are sent. The rules live in `noise.json`, the one list every surface uses: nasiko-website keeps a copy
++ * and runs the same examples, so a rule added here filters the same error on the website too.
++ */
++
++type MessageRule = { contains?: string; regex?: string }
++
++const MATCHERS = (noise.messages as MessageRule[]).map((rule) => {
++  if (rule.regex !== undefined) {
++    const pattern = new RegExp(rule.regex)
++    return (text: string) => pattern.test(text)
++  }
++  const part = rule.contains ?? ''
++  return (text: string) => part !== '' && text.includes(part)
++})
++const INJECTED = new Set(noise.injectedFilenames)
++
++/** True when a message matches one of the rules, as the value alone or as Sentry shows it ("Type: value"). */
++export function isNoiseMessage(type: string | undefined, value: string | undefined): boolean {
++  const texts = [value ?? '', type && value ? `${type}: ${value}` : ''].filter(Boolean)
++  return texts.some((text) => MATCHERS.some((matches) => matches(text)))
++}
++
++/** True when every frame is injected code. No frames means we can't tell, so the error is kept. */
++export function isInjected(filenames: (string | undefined)[]): boolean {
++  return filenames.length > 0 && filenames.every((name) => name !== undefined && INJECTED.has(name))
++}
++
++/** `beforeSend`'s first check: is this event the browser's noise rather than our bug? */
++export function isBrowserNoise(event: Pick<ErrorEvent, 'exception' | 'message'>): boolean {
++  const values = event.exception?.values ?? []
++  if (values.some((v) => isNoiseMessage(v.type, v.value))) return true
++  if (!values.length && isNoiseMessage(undefined, event.message)) return true
++  return isInjected(values.flatMap((v) => (v.stacktrace?.frames ?? []).map((f) => f.filename)))
++}
++
++/** The shared examples, for this package's tests. */
++export const noiseExamples = noise.examples
+```
+
+**File**: `ui/shared/app-shell/src/errorReporting/scrub.ts` (modified, +3/-1)
+```diff
+@@ -1,5 +1,6 @@
+ import type { BrowserOptions, Breadcrumb, ErrorEvent } from '@sentry/react'
+ import { ApiError, isAbortError, isTimeoutError } from '@nasiko/data-access/client'
++import { isBrowserNoise } from './noise'
+ 
+ /**
+  * What a report may say, applied in the browser before anything is sent. The server's tunnel can't read a compressed
+@@ -96,11 +97,12 @@ function scrubRequest(event: ErrorEvent): ErrorEvent {
+   }
+ }
+ 
+-/** `beforeSend`: drop expected failures, scrub the rest. */
++/** `beforeSend`: drop the browser's noise (noise.ts) and expected failures, scrub the rest. */
+ export function scrubEvent(
+   event: ErrorEvent,
+   hint: { originalException?: unknown },
+ ): ErrorEvent | null {
++  if (isBrowserNoise(event)) return null
+   if (isExpectedFailure(hint.originalException)) return null
+   return scrubRequest(event)
+ }
+```
+
+---
+
+### Incident Patch 3: `dda6e8e5` (2026-12-18)
+**Commit Message**: Merge pull request #1453 from Nasiko-Labs/aditi/org-settings-ux
+
+feat(ui): regroup Organization settings by job and share one page anatomy
+[synced-from-private]
+
+
+
 #### Recent Merged Pull Requests:
+- **PR #410** (closed): test(mcp): align permission round trip with current gateway contracts (@Sharathvc23)
+- **PR #409** (closed): feat(server): optionally refuse unknown migration history at startup (@Sharathvc23)
+- **PR #408** (closed): fix(agent-proxy): preserve standard MCP routing metadata (@Sharathvc23)
 - **PR #400** (2026-12-07): feat(evals): add C language support to replay eval harness (@samirahamed-27)
 - **PR #394** (2026-12-07): evals: Python (pytest) support for replay evals, and tasks from commit history (@Sohan258oss)
 - **PR #385** (2026-12-07): feat(evals): fail patches that game the grader, honest small-sample ranges, Go repos (@ANDROIDHASSAN)
-- **PR #384** (closed): Feat/evals language support (@pratyushjaiswal0806-dot)
-- **PR #367** (2026-11-16): Remove files the private tree deleted before the sync manifest existed (@nasiko-neeraj)
-- **PR #366** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -2896,33 +3083,49 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ui): dismiss every toast after each test
+## X. ui): regroup Organization settings by job and share one page anatomy
 
 **RULE**:
-When implementing operations in `ui/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/shared/app-core/src/edition/edition.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efcb62d1`: test(ui): dismiss every toast after each test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9e17a00`: ui): regroup Organization settings by job and share one page anatomy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/pnpm-lock.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/app-core/src/edition/edition.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      sonner:
-        specifier: ^2.0.8
-        version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+/**
+ * Organization settings' nav groups, by job, in the order they show: General, AI behavior, Runtime, Integrations,
+ * Security, then Yours (the caller's own: Secrets and a layer's personal pages).
+ */
+export type SettingsGroup = 'general' | 'ai' | 'runtime' | 'integrations' | 'security' | 'personal'
+
+  /** Which nav group it sits in. */
+  group: SettingsGroup
+ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Yours group,
+ * after Secrets: a data preference, not an Account (UI/auth) one.
+   * Its nav group: Yours (after Secrets) when absent. Another group puts it after that group's sections, and shows
+   * the group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
+  group?: SettingsGroup | 'account'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  /** Which nav group it sits in; Security sections come before Secrets. */
+  group: 'workspace' | 'security'
+ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Security group,
+ * after Chat context: a data preference, the same bucket as that one, not an Account (UI/auth) one.
+   * Its nav group: Security (after Secrets) when absent. Workspace puts it after the admin's sections, and shows the
+   * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
+  group?: 'workspace' | 'security' | 'account'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efcb62d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9e17a00` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

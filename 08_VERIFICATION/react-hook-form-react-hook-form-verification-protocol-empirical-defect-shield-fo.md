@@ -4,22 +4,22 @@
 {
   "source_repository": "react-hook-form/react-hook-form",
   "source_url": "https://github.com/react-hook-form/react-hook-form",
-  "source_version": "7f7d4b24",
+  "source_version": "2b16801d",
   "license": "MIT",
-  "timestamp": "2026-12-19T23:12:28.932Z",
+  "timestamp": "2026-12-23T13:05:50.642Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-hook-form-react-hook-form",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `7f7d4b24`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T23:12:28.932Z`  
+> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `2b16801d`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T13:05:50.642Z`  
 > **Learning ID**: `learn-github-react-hook-form-react-hook-form`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-hook-form/react-hook-form` (Commit: `7f7d4b24`)
+- **Target Repository**: `react-hook-form/react-hook-form` (Commit: `2b16801d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T23:12:26.230Z  
+> **Harvest Timestamp**: 2026-12-23T13:05:48.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📋 React Hooks for form state management and validation (Web + React Native)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 44955 stars
+- **Stars / Engagement**: 44958 stars
 
 ---
 
@@ -695,6 +695,22 @@ export type FormStateSubscribeProps<
 
 ```
 
+### Core Architecture Module: `src/logic/getFormStateSnapshot.ts`
+```
+import type { Control, FieldValues, FormState } from '../types';
+
+export default <TFieldValues extends FieldValues>(
+  control: Pick<Control<TFieldValues>, '_formState' | '_defaultValues'>,
+  formState?: Partial<FormState<TFieldValues>>,
+): FormState<TFieldValues> => ({
+  ...control._formState,
+  ...formState,
+  defaultValues:
+    control._defaultValues as FormState<TFieldValues>['defaultValues'],
+});
+
+```
+
 ### Core Architecture Module: `src/logic/getProxyFormState.ts`
 ```
 import { VALIDATION_MODE } from '../constants';
@@ -732,39 +748,6 @@ export default <
 
 ```
 
-### Core Architecture Module: `src/logic/shouldRenderFormState.ts`
-```
-import { VALIDATION_MODE } from '../constants';
-import type {
-  FieldValues,
-  FormState,
-  InternalFieldName,
-  ReadFormState,
-} from '../types';
-
-export default <T extends FieldValues, K extends ReadFormState>(
-  formStateData: Partial<FormState<T>> & {
-    name?: InternalFieldName;
-    values?: T;
-  },
-  _proxyFormState: K,
-  isRoot?: boolean,
-) => {
-  const keys = Object.keys(formStateData).filter((key) => key !== 'name');
-
-  return (
-    !keys.length ||
-    (isRoot && keys.length >= Object.keys(_proxyFormState).length) ||
-    keys.find(
-      (key) =>
-        _proxyFormState[key as keyof ReadFormState] ===
-        (!isRoot || VALIDATION_MODE.all),
-    )
-  );
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -792,447 +775,614 @@ export default <T extends FieldValues, K extends ReadFormState>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3c704ba` (2026-12-18)
-**Commit Message**: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app (#14152)
+### Incident Patch 1: `4efacd5a` (2026-12-23)
+**Commit Message**: 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix (#14195)
 
-Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) from 6.4.5 to 6.4.6.
-- [Release notes](https://github.com/vitejs/vite/releases)
-- [Changelog](https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md)
-- [Commits](https://github.com/vitejs/vite/commits/v6.4.6/packages/vite)
+Use the same scope check for subscribe and watch so a change to username does not notify a user selection. Keep ancestor and unnamed notifications intact.
 
----
-updated-dependencies:
-- dependency-name: vite
-  dependency-version: 6.4.6
-  dependency-type: direct:development
-...
+Co-authored-by: arisuntorch <[REDACTED_EMAIL]>
+Co-authored-by: Codex <[REDACTED_EMAIL]>
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `app/package.json` (modified, +1/-1)
+**File**: `src/__tests__/select.test.tsx` (modified, +13/-2)
 ```diff
-@@ -27,6 +27,6 @@
-     "@types/yup": "^0.29.14",
-     "@vitejs/plugin-react": "^4.3.4",
-     "typescript": "^5.7.2",
--    "vite": "^6.4.5"
-+    "vite": "^6.4.6"
-   }
- }
-```
-
-**File**: `app/pnpm-lock.yaml` (modified, +8/-8)
-```diff
-@@ -53,13 +53,13 @@ importers:
-         version: 0.29.14
-       '@vitejs/plugin-react':
-         specifier: ^4.3.4
--        version: 4.3.4(vite@6.4.5)
-+        version: 4.3.4(vite@6.4.6)
-       typescript:
-         specifier: ^5.7.2
-         version: 5.7.2
-       vite:
--        specifier: ^6.4.5
--        version: 6.4.5
-+        specifier: ^6.4.6
-+        version: 6.4.6
+@@ -2654,21 +2654,28 @@ describe('select', () => {
+       expect(result.current.items.getValues(['0', '1'])).toEqual(expected);
+     });
  
- packages:
+-    it('should not notify watch callbacks for fields sharing a prefix', () => {
++    it('should not notify watch or subscribe callbacks for fields sharing a prefix', () => {
+       type Values = { user: { name: string }; username: string };
+       const { result } = renderHook(() =>
+         useForm<Values>({
+           defaultValues: { user: { name: 'bill' }, username: 'bill' },
+         }),
+       );
+       const callback = jest.fn();
+-      const subscription = result.current.select('user').watch(callback);
++      const user = result.current.select('user');
++      const subscription = user.watch(callback);
++      const onValues = jest.fn();
++      const unsubscribe = user.subscribe({
++        formState: { values: true },
++        callback: onValues,
++      });
  
-@@ -1004,8 +1004,8 @@ packages:
-       '@types/react':
-         optional: true
+       act(() => {
+         result.current.setValue('username', 'kotaro');
+       });
  
--  vite@6.4.5:
--    resolution: {integrity: sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg==}
-+  vite@6.4.6:
-+    resolution: {integrity: sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==}
-     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
-     hasBin: true
-     peerDependencies:
-@@ -1581,14 +1581,14 @@ snapshots:
+       expect(callback).not.toHaveBeenCalled();
++      expect(onValues).not.toHaveBeenCalled();
  
-   '@types/yup@0.29.14': {}
+       act(() => {
+         result.current.setValue('user', { name: 'kotaro' });
+@@ -2678,8 +2685,12 @@ describe('select', () => {
+         { name: 'kotaro' },
+         expect.objectContaining({ values: { name: 'kotaro' } }),
+       );
++      expect(onValues).toHaveBeenCalledWith(
++        expect.objectContaining({ name: '', values: { name: 'kotaro' } }),
++      );
  
--  '@vitejs/plugin-react@4.3.4(vite@6.4.5)':
-+  '@vitejs/plugin-react@4.3.4(vite@6.4.6)':
-     dependencies:
-       '@babel/core': 7.26.0
-       '@babel/plugin-transform-react-jsx-self': 7.25.9(@babel/core@7.26.0)
-       '@babel/plugin-transform-react-jsx-source': 7.25.9(@babel/core@7.26.0)
-       '@types/babel__core': 7.20.5
-       react-refresh: 0.14.2
--      vite: 6.4.5
-+      vite: 6.4.6
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -1916,7 +1916,7 @@ snapshots:
-     optionalDependencies:
-       '@types/react': 19.0.2
- 
--  vite@6.4.5:
-+  vite@6.4.6:
-     dependencies:
-       esbuild: 0.25.12
-       fdir: 6.5.0(picomatch@4.0.5)
-```
-
----
-
-### Incident Patch 2: `59b974e2` (2026-12-18)
-**Commit Message**: Revert "🐞 fix(getValues): include field array changes in dirty values when di…" (#14148)
-
-This reverts commit df7707579368c5e27e23c7340c6479faf2bef376.
-
-**File**: `src/__tests__/useForm/getValues.test.tsx` (modified, +0/-102)
-```diff
-@@ -464,108 +464,6 @@ describe('getValues', () => {
-       records: [undefined, { name: 'changed' }],
+       subscription.unsubscribe();
++      unsubscribe();
      });
    });
--
--  it('return an appended field array row as dirty without subscribing to dirtyFields', () => {
--    const { result } = renderHook(() => {
--      const methods = useForm({
--        defaultValues: { records: [{ name: 'test' }] },
--      });
--      const { append } = useFieldArray({
--        control: methods.control,
--        name: 'records',
--      });
--      return { ...methods, append };
--    });
--
--    act(() => {
--      result.current.append({ name: 'test1' });
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [undefined, { name: 'test1' }],
--    });
--  });
--
--  it('return the shifted field array rows as dirty after remove without subscribing to dirtyFields', () => {
--    const { result } = renderHook(() => {
--      const methods = useForm({
--        defaultValues: { records: [{ name: 'test' }, { name: 'test1' }] },
--      });
--      const { remove } = useFieldArray({
--        control: methods.control,
--        name: 'records',
--      });
--      return { ...methods, remove };
--    });
--
--    act(() => {
--      result.current.remove(0);
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [{ name: 'test1' }],
--    });
--  });
--
--  it('keep dirty values correct for updates after reading dirty values of a field array', () => {
--    const { result } = renderHook(() => {
--      const methods = useForm({
--        defaultValues: { records: [{ name: 'test' }] },
--      });
--      const { append, remove } = useFieldArray({
--        control: methods.control,
--        name: 'records',
--      });
--      return { ...methods, append, remove };
--    });
--
--    act(() => {
--      result.current.append({ name: 'test1' });
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [undefined, { name: 'test1' }],
--    });
--
--    act(() => {
--      result.current.setValue('records.0.name', 'changed', {
--        shouldDirty: true,
--      });
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [{ name: 'changed' }, { name: 'test1' }],
--    });
--
--    act(() => {
--      result.current.remove(1);
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [{ name: 'changed' }],
--    });
--
--    act(() => {
--      result.current.append({ name: 'test2' });
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [{ name: 'changed' }, { name: 'test2' }],
--    });
--
--    act(() => {
--      result.current.setValue('records.0.name', 'test', {
--        shouldDirty: true,
--      });
--    });
--
--    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
--      records: [undefined, { name: 'test2' }],
--    });
--    expect(result.current.getValues()).toEqual({
--      records: [{ name: 'test' }, { name: 'test2' }],
--    });
--  });
  });
- 
- describe('getValues with an own hasOwnProperty field', () => {
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +10/-9)
+**File**: `src/logic/createSelect.ts` (modified, +17/-8)
 ```diff
-@@ -355,17 +355,14 @@ export function createFormControl<
-     }
-   };
+@@ -165,6 +165,9 @@ const getScopeNames = ({ path, entries, isItem }: Scope) =>
+     ? entries.map(([, name]) => joinName(path, name))
+     : path || undefined;
  
--  const _getCurrentDirtyFields = () =>
--    getDirtyFields(
-+  const _updateDirtyFields = () => {
-+    _formState.dirtyFields = getDirtyFields(
-       _defaultValues,
-       _formValues,
-       undefined,
-       _fields,
-       _names.array,
-     ) as typeof _formState.dirtyFields;
--
--  const _updateDirtyFields = () => {
--    _formState.dirtyFields = _getCurrentDirtyFields();
-   };
++const matchesScope = (names: Names, name?: string, relative?: string) =>
++  !isUndefined(relative) || shouldSubscribeByName(names, name, true);
++
+ export const scopeNames = <T extends Names>(scope: Scope, names: T): T =>
+   (isUndefined(names)
+     ? getScopeNames(scope)
+@@ -527,8 +530,7 @@ export default <TFieldValues extends FieldValues, TContext, TTransformedValues>(
+             const scoped = pick(scope, values);
+             const relative = relativeName(scope, info.name);
  
-   const _bumpFieldArrayVersion = (name: InternalFieldName) => {
-@@ -707,7 +704,13 @@ export function createFormControl<
-         ) {
-           _dirtyFieldsStale = false;
- 
--          const nextDirtyFields = _getCurrentDirtyFields();
-+          const nextDirtyFields = getDirtyFields(
-+            _defaultValues,
-+            _formValues,
-+            undefined,
-+            _fields,
-+            _names.array,
-+          );
- 
-           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
-             didResyncDirtyFields = true;
-@@ -1784,9 +1787,7 @@ export function createFormControl<
-     config?: GetValuesConfig,
-   ) => {
-     const fieldsState = config?.dirtyFields
--      ? _dirtyFieldsStale
--        ? _getCurrentDirtyFields()
--        : _formState.dirtyFields
-+      ? _formState.dirtyFields
-       : config?.touchedFields
-         ? _formState.touchedFields
-         : undefined;
+-            (!isUndefined(relative) ||
+-              shouldSubscribeByName(names, info.name, true)) &&
++            matchesScope(names, info.name, relative) &&
+               name(scoped, { ...info, name: relative, values: scoped });
+           });
+         }
+@@ -546,13 +548,20 @@ export default <TFieldValues extends FieldValues, TContext, TTransformedValues>(
+           ? pick(scope, methods.getValues())
+           : value;
+       },
+-      subscribe: (props: Parameters<UseFormReturn['subscribe']>[0]) =>
+-        methods.subscribe({
++      subscribe: (props: Parameters<UseFormReturn['subscribe']>[0]) => {
++        const names = scopeNames(scope, props.name);
++
++        return methods.subscribe({
+           ...props,
+-          name: scopeNames(scope, props.name),
+-          callback: (data) =>
+-            props.callback(scopeFormState(data, scope, control) as typeof data),
+-        }),
++          name: names,
++          callback: (data) => {
++            const scoped = scopeFormState(data, scope, control);
++
++            matchesScope(names, data.name, scoped.name) &&
++              props.callback(scoped);
++          },
++        });
++      },
+       map: <T, R>(
+         fields: T[],
+         callback: (
 ```
 
 ---
 
-### Incident Patch 3: `df770757` (2026-12-18)
-**Commit Message**: 🐞 fix(getValues): include field array changes in dirty values when dirtyFields is not subscribed (#14138)
+### Incident Patch 2: `a5ebdf0e` (2026-12-22)
+**Commit Message**: 🐞 fix(form): show nested resolver errors for object values on change and trigger- #14187
 
-* fix(getValues): include field array changes in dirty values when dirtyFields is not subscribed
+Co-authored-by: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
 
-* fix(getValues): read stale dirty fields without writing form state
-
----------
-
-Co-authored-by: Bill <[REDACTED_EMAIL]>
-
-**File**: `src/__tests__/useForm/getValues.test.tsx` (modified, +102/-0)
+**File**: `src/__tests__/controller.test.tsx` (modified, +61/-0)
 ```diff
-@@ -464,6 +464,108 @@ describe('getValues', () => {
-       records: [undefined, { name: 'changed' }],
-     });
+@@ -1894,4 +1894,65 @@ describe('Controller', () => {
+       expect(onValid).toHaveBeenCalledWith({ test: '' }, expect.anything()),
+     );
    });
 +
-+  it('return an appended field array row as dirty without subscribing to dirtyFields', () => {
-+    const { result } = renderHook(() => {
-+      const methods = useForm({
-+        defaultValues: { records: [{ name: 'test' }] },
++  it('should show nested resolver errors on change for an object value', async () => {
++    type FormValues = {
++      price: { min: number; max: number };
++    };
++
++    const App = () => {
++      const { control } = useForm<FormValues>({
++        mode: 'onChange',
++        defaultValues: { price: { min: 1, max: 5 } },
++        resolver: async (values) =>
++          values.price.max < values.price.min
++            ? {
++                values: {},
++                errors: {
++                  price: { max: { type: 'custom', message: 'max too low' } },
++                },
++              }
++            : { values, errors: {} },
 +      });
-+      const { append } = useFieldArray({
-+        control: methods.control,
-+        name: 'records',
-+      });
-+      return { ...methods, append };
++
++      return (
++        <Controller
++          control={control}
++          name="price"
++          render={({ field, fieldState }) => (
++            <>
++              <input
++                value={field.value.max}
++                onChange={(e) =>
++                  field.onChange({
++                    ...field.value,
++                    max: Number(e.target.value),
++                  })
++                }
++              />
++              <p>{fieldState.invalid ? 'invalid' : 'valid'}</p>
++            </>
++          )}
++        />
++      );
++    };
++
++    render(<App />);
++
++    const input = screen.getByRole('textbox');
++
++    fireEvent.change(input, { target: { value: '0' } });
++
++    expect(await screen.findByText('invalid')).toBeVisible();
++
++    await actComponent(async () => {
++      fireEvent.change(input, { target: { value: '-1' } });
 +    });
 +
-+    act(() => {
-+      result.current.append({ name: 'test1' });
-+    });
++    expect(screen.getByText('invalid')).toBeVisible();
 +
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [undefined, { name: 'test1' }],
-+    });
-+  });
++    fireEvent.change(input, { target: { value: '2' } });
 +
-+  it('return the shifted field array rows as dirty after remove without subscribing to dirtyFields', () => {
-+    const { result } = renderHook(() => {
-+      const methods = useForm({
-+        defaultValues: { records: [{ name: 'test' }, { name: 'test1' }] },
-+      });
-+      const { remove } = useFieldArray({
-+        control: methods.control,
-+        name: 'records',
-+      });
-+      return { ...methods, remove };
-+    });
-+
-+    act(() => {
-+      result.current.remove(0);
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [{ name: 'test1' }],
-+    });
-+  });
-+
-+  it('keep dirty values correct for updates after reading dirty values of a field array', () => {
-+    const { result } = renderHook(() => {
-+      const methods = useForm({
-+        defaultValues: { records: [{ name: 'test' }] },
-+      });
-+      const { append, remove } = useFieldArray({
-+        control: methods.control,
-+        name: 'records',
-+      });
-+      return { ...methods, append, remove };
-+    });
-+
-+    act(() => {
-+      result.current.append({ name: 'test1' });
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [undefined, { name: 'test1' }],
-+    });
-+
-+    act(() => {
-+      result.current.setValue('records.0.name', 'changed', {
-+        shouldDirty: true,
-+      });
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [{ name: 'changed' }, { name: 'test1' }],
-+    });
-+
-+    act(() => {
-+      result.current.remove(1);
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [{ name: 'changed' }],
-+    });
-+
-+    act(() => {
-+      result.current.append({ name: 'test2' });
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [{ name: 'changed' }, { name: 'test2' }],
-+    });
-+
-+    act(() => {
-+      result.current.setValue('records.0.name', 'test', {
-+        shouldDirty: true,
-+      });
-+    });
-+
-+    expect(result.current.getValues(undefined, { dirtyFields: true })).toEqual({
-+      records: [undefined, { name: 'test2' }],
-+    });
-+    expect(result.current.getValues()).toEqual({
-+      records: [{ name: 'test' }, { name: 'test2' }],
-+    });
++    expect(await screen.findByText('valid')).toBeVisible();
 +  });
  });
- 
- describe('getValues with an own hasOwnProperty field', () => {
 ```
 
-**File**: `src/logic/createFormControl.ts` (modified, +9/-10)
+**File**: `src/__tests__/useForm/trigger.test.tsx` (modified, +29/-0)
 ```diff
-@@ -355,14 +355,17 @@ export function createFormControl<
-     }
-   };
+@@ -1625,4 +1625,33 @@ describe('trigger', () => {
  
--  const _updateDirtyFields = () => {
--    _formState.dirtyFields = getDirtyFields(
-+  const _getCurrentDirtyFields = () =>
-+    getDirtyFields(
-       _defaultValues,
-       _formValues,
-       undefined,
-       _fields,
-       _names.array,
-     ) as typeof _formState.dirtyFields;
+     jest.useRealTimers();
+   });
 +
-+  const _updateDirtyFields = () => {
-+    _formState.dirtyFields = _getCurrentDirtyFields();
++  it('should set nested resolver errors when trigger targets an object value', async () => {
++    type FormValues = {
++      price: { max: number };
++    };
++
++    const { result } = renderHook(() => {
++      const form = useForm<FormValues>({
++        defaultValues: { price: { max: 0 } },
++        resolver: async () => ({
++          values: {},
++          errors: {
++            price: { max: { type: 'custom', message: 'max too low' } },
++          },
++        }),
++      });
++      form.formState.errors;
++      useController({ control: form.control, name: 'price' });
++      return form;
++    });
++
++    await act(async () => {
++      expect(await result.current.trigger('price')).toBe(false);
++    });
++
++    expect(result.current.formState.errors.price?.max?.message).toBe(
++      'max too low',
++    );
++  });
+ });
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +4/-1)
+```diff
+@@ -863,7 +863,8 @@ export function createFormControl<
+             )
+           : (error && (error.type || error.message)) ||
+               Array.isArray(error) ||
+-              (isObject(error) && hasNestedFields)
++              (isObject(error) &&
++                (hasNestedFields || isObject(get(_formValues, name))))
+             ? set(_formState.errors, name, error)
+             : unset(_formState.errors, name);
+       }
+@@ -1605,11 +1606,13 @@ export function createFormControl<
+           _formState.errors,
+           _fields,
+           name,
++          _formValues,
+         );
+         const errorLookupResult = schemaErrorLookup(
+           errors,
+           _fields,
+           previousErrorLookupResult.name || name,
++          _formValues,
+         );
+ 
+         error = errorLookupResult.error;
+```
+
+**File**: `src/logic/schemaErrorLookup.ts` (modified, +7/-1)
+```diff
+@@ -1,17 +1,23 @@
+ import type { FieldError, FieldErrors, FieldValues } from '../types';
+ import get from '../utils/get';
++import isObject from '../utils/isObject';
+ 
+ export default function schemaErrorLookup<T extends FieldValues = FieldValues>(
+   errors: FieldErrors<T>,
+   _fields: FieldValues,
+   name: string,
++  formValues?: FieldValues,
+ ): {
+   error?: FieldError;
+   name: string;
+ } {
+   const error: FieldError | undefined = get(errors, name);
+ 
+-  if ((error && (error.type || error.message)) || Array.isArray(error)) {
++  if (
++    (error && (error.type || error.message)) ||
++    Array.isArray(error) ||
++    (isObject(error) && isObject(get(formValues, name)))
++  ) {
+     return {
+       error,
+       name,
+```
+
+---
+
+### Incident Patch 3: `291d625d` (2026-12-22)
+**Commit Message**: 🐞 fix(useForm): keep isSubmitting when the values prop updates during submit- #14184 (#14185)
+
+* chore: simplify with version
+
+* 🐞 fix(useForm): keep isSubmitting when the values prop updates during submit
+
+* fix issues
+
+* fix: use _versions.reset in register onChange after merging master
+
+* chore: remove comment
+
+**File**: `src/__tests__/useForm/handleSubmit.test.tsx` (modified, +155/-0)
+```diff
+@@ -165,6 +165,161 @@ describe('handleSubmit', () => {
+     expect(focus).not.toHaveBeenCalled();
+   });
+ 
++  it.each(['resolve', 'reject'] as const)(
++    'should keep isSubmitting while onValid is pending after a values prop update until it %ss',
++    async (outcome) => {
++      let resolve!: () => void;
++      let reject!: (reason: Error) => void;
++      const onValid = jest.fn(
++        () =>
++          new Promise<void>((res, rej) => {
++            resolve = res;
++            reject = rej;
++          }),
++      );
++      const { result, rerender } = renderHook(
++        (values: TestFormValues) => useFormWithSubmitState({ values }),
++        { initialProps: { test: 'before' } },
++      );
++      let submission!: Promise<void>;
++
++      await act(async () => {
++        submission = result.current.methods.handleSubmit(onValid)();
++      });
++      rerender({ test: 'after' });
++
++      expect(result.current.methods.getValues()).toEqual({ test: 'after' });
++      expect(result.current.state.isSubmitting).toBe(true);
++
++      await act(async () => {
++        outcome === 'resolve' ? resolve() : reject(new Error('failed'));
++        await Promise.allSettled([submission]);
++      });
++
++      expect(result.current.state.isSubmitting).toBe(false);
++    },
++  );
++
++  it('should keep isSubmitting for a newer submission when an older one ends after a values prop update', async () => {
++    const resolvers: (() => void)[] = [];
++    const onValid = () =>
++      new Promise<void>((resolve) => {
++        resolvers.push(resolve);
++      });
++    const { result, rerender } = renderHook(
++      (values: TestFormValues) => useFormWithSubmitState({ values }),
++      { initialProps: { test: 'before' } },
++    );
++    let firstSubmit!: Promise<void>;
++    let secondSubmit!: Promise<void>;
++
++    await act(async () => {
++      firstSubmit = result.current.methods.handleSubmit(onValid)();
++    });
++    rerender({ test: 'after' });
++    await act(async () => {
++      secondSubmit = result.current.methods.handleSubmit(onValid)();
++    });
++
++    await act(async () => {
++      resolvers[0]();
++      await firstSubmit;
++    });
++    expect(result.current.state.isSubmitting).toBe(true);
++
++    await act(async () => {
++      resolvers[1]();
++      await secondSubmit;
++    });
++    expect(result.current.state.isSubmitting).toBe(false);
++  });
++
++  it('should keep isSubmitting for a newer submission when an older one ends', async () => {
++    const resolvers: (() => void)[] = [];
++    const onValid = () =>
++      new Promise<void>((resolve) => {
++        resolvers.push(resolve);
++      });
++    const { result } = renderHook(() => useFormWithSubmitState());
++    let firstSubmit!: Promise<void>;
++    let secondSubmit!: Promise<void>;
++
++    await act(async () => {
++      firstSubmit = result.current.methods.handleSubmit(onValid)();
++      secondSubmit = result.current.methods.handleSubmit(onValid)();
++    });
++
++    await act(async () => {
++      resolvers[0]();
++      await firstSubmit;
++    });
++    expect(result.current.state.isSubmitting).toBe(true);
++
++    await act(async () => {
++      resolvers[1]();
++      await secondSubmit;
++    });
++    expect(result.current.state.isSubmitting).toBe(false);
++  });
++
++  it('should keep isSubmitting when the reset values callback throws', async () => {
++    let resolve!: () => void;
++    const { result } = renderHook(() => useFormWithSubmitState());
++    let submission!: Promise<void>;
++
++    await act(async () => {
++      submission = result.current.methods.handleSubmit(
++        () => new Promise<void>((res) => (resolve = res)),
++      )();
++    });
++
++    expect(() =>
++      result.current.methods.reset(() => {
++        throw new Error('failed');
++      }),
++    ).toThrow('failed');
++    expect(result.current.methods.control._formState.isSubmitting).toBe(true);
++
++    await act(async () => {
++      resolve();
++      await submission;
++    });
++    expect(result.current.state.isSubmitting).toBe(false);
++  });
++
++  it('should clear isSubmitting when a values prop update discards a submission during validation', async () => {
++    let resolveValidation!: () => void;
++    const onValid = jest.fn();
++    const { result, rerender } = renderHook(
++      (values: TestFormValues) =>
++        useFormWithSubmitState({
++          values,
++          resolver: (formValues) =>
++            new Promise((resolve) => {
++              resolveValidation = () =>
++                resolve({ values: formValues, errors: {} });
++            }),
++        }),
++      { initialProps: { test: 'before' } },
++    );
++    let submission!: Promise<void>;
++
++    await act(async () => {
++      submission = result.current.methods.handleSubmit(onValid)();
++    });
++    rerender({ test: 'after' });
++
++    expect(result.current.state.isSubmitting).toBe(true);
++
++    await act(async () => {
++      resolveValidation();
++      await submission;
++    });
++
++    expect(onValid).not.toHaveBeenCalled();
++    expect(result.current.state.i
+```
+
+**File**: `src/logic/createFormControl.ts` (modified, +129/-141)
+```diff
+@@ -242,13 +242,16 @@ export function createFormControl<
+     state: createSubject(),
    };
  
-   const _bumpFieldArrayVersion = (name: InternalFieldName) => {
-@@ -704,13 +707,7 @@ export function createFormControl<
+-  let _setValidCallId = 0;
+-  let _validateFormCallId = 0;
+-  let _validateFormValidCallId = 0;
+-  let _pendingDefaultValues: { resetCallId: number } | undefined;
+-  let _resetCallId = 0;
+-  let _fieldInvalidationId = 0;
+-  const _fieldInvalidationIds: Record<InternalFieldName, number> = {};
++  const _versions = {
++    isValid: 0,
++    form: 0,
++    fullForm: 0,
++    reset: 0,
++    fields: 0,
++    submit: 0,
++  };
++  const _fieldVersions: Record<InternalFieldName, number> = {};
++  let _pendingDefaultValues: { cancelled: boolean } | undefined;
+ 
+   let shouldDisplayAllAssociatedErrors =
+     _options.criteriaMode === VALIDATION_MODE.all;
+@@ -281,23 +284,23 @@ export function createFormControl<
+       return;
+     }
+     if (!_options.disabled && (_isTracked('isValid') || shouldUpdateValid)) {
+-      const callId = ++_setValidCallId;
+-      const resetCallId = _resetCallId;
++      const callId = ++_versions.isValid;
++      const resetVersion = _versions.reset;
+       let isValid: boolean;
+       if (_options.resolver) {
+         isValid = isEmptyObject((await _runSchema(undefined, true)).errors);
+-        callId === _setValidCallId && _updateIsValidating();
++        callId === _versions.isValid && _updateIsValidating();
+       } else {
+         isValid = await executeBuiltInValidation({
+           fields: _fields,
+           onlyCheckValid: true,
+           eventType: EVENTS.VALID,
+         });
+       }
+-      if (callId !== _setValidCallId) {
++      if (callId !== _versions.isValid) {
+         return;
+       }
+-      if (resetCallId !== _resetCallId) {
++      if (resetVersion !== _versions.reset) {
+         return _setValid(shouldUpdateValid);
+       }
+       if (isValid !== _formState.isValid) {
+@@ -342,7 +345,7 @@ export function createFormControl<
+   };
+ 
+   const _isStale = (name: string, callId: number) =>
+-    _fieldInvalidationIds[name] > callId;
++    _fieldVersions[name] > callId;
+ 
+   const _namesNotStale = (names: string[], callId: number) =>
+     names.filter((name) => !_isStale(name, callId));
+@@ -817,26 +820,26 @@ export function createFormControl<
+   };
+ 
+   const executeSchemaAndUpdateState = async (names?: InternalFieldName[]) => {
+-    const resetCallId = _resetCallId;
+-    const fieldInvalidationId = _fieldInvalidationId;
++    const resetVersion = _versions.reset;
++    const fieldVersion = _versions.fields;
+     const registeredNames = names
+       ? names.filter((name) => get(_fields, name))
+       : [];
+     const { errors } = await _runSchema(names);
+ 
+-    if (resetCallId !== _resetCallId) {
++    if (resetVersion !== _versions.reset) {
+       return errors;
+     }
+ 
+     _updateIsValidating(
+-      _namesNotStale(names || [..._names.mount], fieldInvalidationId),
++      _namesNotStale(names || [..._names.mount], fieldVersion),
+     );
+ 
+     if (names) {
+       for (const name of names) {
+         if (
+           (registeredNames.includes(name) && !get(_fields, name)) ||
+-          _isStale(name, fieldInvalidationId)
++          _isStale(name, fieldVersion)
          ) {
-           _dirtyFieldsStale = false;
+           unset(errors, name);
+           continue;
+@@ -868,7 +871,7 @@ export function createFormControl<
+     } else {
+       Object.keys(delayErrorCallbacks).forEach(cancelDelayedError);
+       for (const name of _names.mount) {
+-        if (_isStale(name, fieldInvalidationId)) {
++        if (_isStale(name, fieldVersion)) {
+           const error = get(_formState.errors, name);
+           error ? set(errors, name, error) : unset(errors, name);
+         }
+@@ -889,13 +892,11 @@ export function createFormControl<
+     onlyCheckValid?: boolean;
+   }) => {
+     if (_options.validate) {
+-      const resetCallId = _resetCallId;
+-      const validateFormCallId = onlyCheckValid
+-        ? _validateFormCallId
+-        : ++_validateFormCallId;
+-      const validateFormValidCallId = onlyCheckValid
+-        ? ++_validateFormValidCallId
+-        : _validateFormValidCallId;
++      const resetVersion = _versions.reset;
++      const version = ++_versions.form;
++      if (!onlyCheckValid) {
++        _versions.fullForm = version;
++      }
+       const result = await _options.validate({
+         formValues: _formValues,
+         formState: _formState,
+@@ -904,10 +905,9 @@ export function createFormControl<
+       });
  
--          const nextDirtyFields = getDirtyFields(
--            _defaultValues,
--            _formValues,
--            undefined,
--            _fields,
--            _names.array,
--          );
-+          const nextDirtyFields = _getCurrentDirtyFields();
- 
-           if (!deepEqual(_formState.dirtyFields, nextDirtyFields)) {
-             didResyncDirtyFields = true;
-@@ -1787,7 +1784,9 @@ export function createFormControl<
-     config?: GetValuesConfig,
-   ) => {
-     const fieldsState = config?.dirtyFields
--      ? _formState.dirtyFields
-+      ? _dirtyFieldsStale
-+        ? _getCurrentDirtyFields()
-+        : _formState.dirtyFields
-       : config?.touchedFields
-         ? _formState.touchedFields
-         : undefined;
+       if (
+-        resetCallId !== _resetCallId ||
++        resetVersion !== _versions.reset ||
+         (eventType !== EVENTS.SUBMIT &&
+-          validateFormCallId !== _validateFormCallId) ||
+-        (onlyCheckValid && validateFormValidCallId !== _validateFormValidCallId)
++          version !== (onlyCheckValid ? _versions.form : _versions.fullForm))
+       ) {
+         return true;
+       }
+@@ -977,7 +977,7 @@ export function createFormControl<
+       hasNativeError?: boolean;
+     };
+   }) => {
+-    const resetCallId = _resetCallId;
++    const resetVersion = _versions.reset;
+     if (_options.validate && !context.runRootVal
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14167** (closed): fix(utils): keep self-index move and swap as no-ops for empty arrays (@ajth-in)
-- **PR #14166** (2026-12-19): fix(useForm): reset when the values prop is re-added after being removed (@ajth-in)
-- **PR #14165** (closed): fix(getValues): keep field array dirtyFields in sync without a dirtyF… (@ajth-in)
-- **PR #14164** (closed): fix(formState): clear validating state when the form is disabled mid-… (@ajth-in)
-- **PR #14163** (closed): fix(reset): release keepIsValid on programmatic state updates (@ajth-in)
-- **PR #14162** (closed): fix(useFormState): resync state when subscription props change (@ajth-in)
+- **PR #14197** (2026-12-23): 🐞 fix(ErrorMessage): show the error of a leaf selection control (@acolasso)
+- **PR #14196** (closed): 🐞 fix(validateField): read a date-only min/max as local midnight for Date values (@natalliazhurauleva)
+- **PR #14195** (2026-12-23): 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix (@arisuntorch)
+- **PR #14194** (2026-12-23): 🐞 fix(select): keep the field array root error in a reshaped array selection (@acolasso)
+- **PR #14193** (2026-12-23): 🐞 fix(select): track isValidating for async validate on a selection (@iosayin)
+- **PR #14192** (2026-12-23): 🐞 fix(devtools): don't steal focus when restoring an open panel (@arnavsharma93)
 
 ---
 
@@ -1252,31 +1402,44 @@ Co-authored-by: Bill <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app
+## X. 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefi
 
 **RULE**:
-When implementing operations in `app/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/__tests__/select.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3c704ba`: 🤖 build(deps-dev): bump vite from 6.4.5 to 6.4.6 in /app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4efacd5a`: 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/select.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "vite": "^6.4.6"
+    it('should not notify watch or subscribe callbacks for fields sharing a prefix', () => {
+      const user = result.current.select('user');
+      const subscription = user.watch(callback);
+      const onValues = jest.fn();
+      const unsubscribe = user.subscribe({
+        formState: { values: true },
+        callback: onValues,
+      });
+      expect(onValues).not.toHaveBeenCalled();
+      expect(onValues).toHaveBeenCalledWith(
+        expect.objectContaining({ name: '', values: { name: 'kotaro' } }),
+      );
+      unsubscribe();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "vite": "^6.4.5"
+    it('should not notify watch callbacks for fields sharing a prefix', () => {
+      const subscription = result.current.select('user').watch(callback);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3c704ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4efacd5a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

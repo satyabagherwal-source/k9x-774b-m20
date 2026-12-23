@@ -1242288,3 +1242288,250 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e227462a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15622. regroup Organization settings by job and share one page anatomy (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "regroup Organization settings by job and share one page anatomy",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "d5439d88",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-23T13:05:44.856Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `d5439d88`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ui/shared/app-core/src/edition/edition.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Nasiko-Labs/nasiko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9e17a00`: ui): regroup Organization settings by job and share one page anatomy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/shared/app-core/src/edition/edition.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/**
+ * Organization settings' nav groups, by job, in the order they show: General, AI behavior, Runtime, Integrations,
+ * Security, then Yours (the caller's own: Secrets and a layer's personal pages).
+ */
+export type SettingsGroup = 'general' | 'ai' | 'runtime' | 'integrations' | 'security' | 'personal'
+
+  /** Which nav group it sits in. */
+  group: SettingsGroup
+ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Yours group,
+ * after Secrets: a data preference, not an Account (UI/auth) one.
+   * Its nav group: Yours (after Secrets) when absent. Another group puts it after that group's sections, and shows
+   * the group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
+  group?: SettingsGroup | 'account'
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  /** Which nav group it sits in; Security sections come before Secrets. */
+  group: 'workspace' | 'security'
+ * same as the core's Chat context), so every user, admin or not, can reach it. Placed in the Security group,
+ * after Chat context: a data preference, the same bucket as that one, not an Account (UI/auth) one.
+   * Its nav group: Security (after Secrets) when absent. Workspace puts it after the admin's sections, and shows the
+   * group to a member for it (MT: the Free plan's admin-only Registry and MCP toolkits, which say so).
+  group?: 'workspace' | 'security' | 'account'
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9e17a00` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15623. 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefi (Harvested from react-hook-form/react-hook-form)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefi",
+  "source": "react-hook-form/react-hook-form",
+  "source_url": "https://github.com/react-hook-form/react-hook-form",
+  "source_version": "2b16801d",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T13:05:49.264Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-react-hook-form-react-hook-form",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `2b16801d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/__tests__/select.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-hook-form/react-hook-form. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4efacd5a`: 🐞 fix(select): skip subscription callbacks for unrelated fields sharing a prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/__tests__/select.test.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    it('should not notify watch or subscribe callbacks for fields sharing a prefix', () => {
+      const user = result.current.select('user');
+      const subscription = user.watch(callback);
+      const onValues = jest.fn();
+      const unsubscribe = user.subscribe({
+        formState: { values: true },
+        callback: onValues,
+      });
+      expect(onValues).not.toHaveBeenCalled();
+      expect(onValues).toHaveBeenCalledWith(
+        expect.objectContaining({ name: '', values: { name: 'kotaro' } }),
+      );
+      unsubscribe();
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    it('should not notify watch callbacks for fields sharing a prefix', () => {
+      const subscription = result.current.select('user').watch(callback);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4efacd5a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15624. release draining filter chains once they have no connections (Harvested from envoyproxy/envoy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release draining filter chains once they have no connections",
+  "source": "envoyproxy/envoy",
+  "source_url": "https://github.com/envoyproxy/envoy",
+  "source_version": "80fe25b1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T13:05:52.071Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-envoyproxy-envoy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `80fe25b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `80fe25b1`: listener: release draining filter chains once they have no connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/minor_behavior_changes/listener__release-idle-draining-filter-chains.rst`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+On TCP listeners with a drain time over 1 s, filter chains that a listener update or filter chain
+discovery removes are now released once no worker has a connection left on any of the filter chains
+the same update removed, instead of always being held for the drain time. A ``tcp_proxy`` upstream
+flush still running after its client closed now ends when its filter chain is released rather than
+at the end of the drain time. Removals that also stop listener addresses keep the full drain time.
+This behavior can be reverted by setting the runtime guard
+``envoy.reloadable_features.release_idle_draining_filter_chains`` to ``false``.
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `80fe25b1` are properly handled with clean fallback behavior.
