@@ -21385,3 +21385,4 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `33388992` | Multi-dimensional audit evidence | 2026-12-23T15:57:27.856Z |
 | `learn-dom-h-c0d6c6dd` | `project://react-react-native` | `4c84295a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-23T15:58:15.540Z |
 | `learn-dom-d-0d2283e9` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-23T15:59:11.209Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-23T16:12:25.289Z |

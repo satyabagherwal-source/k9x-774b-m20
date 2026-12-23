@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T15:59:12.380Z",
+  "last_updated": "2026-12-23T16:12:41.212Z",
   "total_records": 4690,
   "domains": {
     "A": {
@@ -11423,8 +11423,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e891a107b08804b123c880cac9d03f5da09350c7c1b705ada2f07f4bc9bf0421",
-      "created_at": "2026-12-23T09:05:23.644Z"
+      "content_hash": "9a463a3b4df17b01f472f9ffd08309c29e7ead5e5ae415a344078f47456d72ca",
+      "created_at": "2026-12-23T16:12:41.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -31403,8 +31403,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "7518103f5ba3cac13f8a2e815f5b3c8ddfc95802eceb1a4761fc31b716477d55",
-      "created_at": "2026-12-18T19:28:37.897Z"
+      "content_hash": "5cf0af64067c269bd26824bcae6a46691735cb37c32823c753ce60bee45f5bf6",
+      "created_at": "2026-12-23T16:12:25.688Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -31412,8 +31412,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "4bd394a8d891e1a8b2dcdc1c7c3dc99a70a31cc682c61311cc27c4ba0014f3ba",
-      "created_at": "2026-12-18T19:29:01.513Z"
+      "content_hash": "86b7c01041038c5867df3ca4d4cce199f2892f255ef6f3779cfeff9ec8e8c87b",
+      "created_at": "2026-12-23T16:12:37.167Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",
@@ -81097,8 +81097,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "f7208f096f149da3958ffa694afdda63590b20368b0d5f79d321e026add6c723",
-      "created_at": "2026-12-23T09:05:21.552Z"
+      "content_hash": "d3226c074a3d027f8ffe0e24f0b2bc1a5ae7f339dd80446dce0d435801fd680d",
+      "created_at": "2026-12-23T16:12:39.069Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

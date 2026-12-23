@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T15:59:12.380Z",
+  "last_updated": "2026-12-23T16:12:41.533Z",
   "total_verified_learnings": 9394,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e891a107b08804b123c880cac9d03f5da09350c7c1b705ada2f07f4bc9bf0421",
+      "content_hash": "9a463a3b4df17b01f472f9ffd08309c29e7ead5e5ae415a344078f47456d72ca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T09:05:23.644Z"
+      "persisted_at": "2026-12-23T16:12:41.212Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "63b40559b0b91ca0564f6926a00bf2039525e8ab88a63c82ecc79a640155bcf9",
+      "content_hash": "39061b8a626af7acd4bedd90984bbfb0d3ad024db1fffc0f8efec18a8c8a627d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T09:05:23.955Z"
+      "persisted_at": "2026-12-23T16:12:41.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -304369,7 +304369,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
+      "content_hash": "5d7cd1f04a4bb44548a21e94303c3999e35cd17e34d301745f61eccb31eff18c",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [
@@ -304394,7 +304394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:28:36.968Z",
+      "verified_at": "2026-12-23T16:12:24.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304411,9 +304411,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "7518103f5ba3cac13f8a2e815f5b3c8ddfc95802eceb1a4761fc31b716477d55",
+      "content_hash": "5cf0af64067c269bd26824bcae6a46691735cb37c32823c753ce60bee45f5bf6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T19:28:37.897Z"
+      "persisted_at": "2026-12-23T16:12:25.688Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -304513,9 +304513,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bd394a8d891e1a8b2dcdc1c7c3dc99a70a31cc682c61311cc27c4ba0014f3ba",
+      "content_hash": "86b7c01041038c5867df3ca4d4cce199f2892f255ef6f3779cfeff9ec8e8c87b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T19:29:01.513Z"
+      "persisted_at": "2026-12-23T16:12:37.167Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -544752,13 +544752,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QESC-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZWUU-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e21a75bc7a96ffcfd68daf4d619c1c9cb2df73cb4b44140a1dae3c71e398f3fa",
+      "content_hash": "8a8233e71a1b31fea8f5d71b1537b3653c709694cee2d813bb962a9bb32ce645",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T09:05:23.292Z"
+      "persisted_at": "2026-12-23T16:12:40.855Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544768,9 +544768,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7208f096f149da3958ffa694afdda63590b20368b0d5f79d321e026add6c723",
+      "content_hash": "d3226c074a3d027f8ffe0e24f0b2bc1a5ae7f339dd80446dce0d435801fd680d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T09:05:21.552Z"
+      "persisted_at": "2026-12-23T16:12:39.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544780,9 +544780,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6ea3b61134dec5c32b57f966114de7ee5aca6a22ceddaf0e55e7a26cf8528a0",
+      "content_hash": "cdf6191829af35e80b6c6447fd1ace641c0cae6bb1c5d79a428e879473ab8c91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T09:05:21.867Z"
+      "persisted_at": "2026-12-23T16:12:39.383Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

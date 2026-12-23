@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-10NZ",
-    "timestamp": "2026-12-21T18:02:10.463Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "d4a53e74b9335cc8a16f473251746aab2a6f32475f1a99cb1ae12c7bc4d2f0e2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-I30U",
     "timestamp": "2026-12-21T18:15:26.670Z",
     "repository": "TanStack/query",
@@ -7490,6 +7475,21 @@
     "repository": "gravitl/netmaker",
     "learningId": "learn-github-gravitl-netmaker",
     "contentHash": "a4dcb0540c6ee7bab13b813fe56830127c9ee672d75d809a706286d4a723f28a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-ZKUB",
+    "timestamp": "2026-12-23T16:12:25.283Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "5d7cd1f04a4bb44548a21e94303c3999e35cd17e34d301745f61eccb31eff18c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

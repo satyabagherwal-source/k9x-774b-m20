@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "718cf7856d8c9a8f4c989d20b93abe3032450f34402fec7762fb2de01b9a1477",
-    "lastHarvestedAt": "2026-12-18T19:28:37.473Z",
+    "contentHash": "5d7cd1f04a4bb44548a21e94303c3999e35cd17e34d301745f61eccb31eff18c",
+    "lastHarvestedAt": "2026-12-23T16:12:25.289Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
