@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T11:20:40.649Z",
+  "last_updated": "2026-12-23T11:37:40.783Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40071,
+  "total_items": 40073,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114506,10 +114506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-appwrite-appwrite-architecture-intelligence-appwrite-appwrite-core-invariants.md",
       "title": "Architecture Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "5970af86",
-      "content_hash": "0dea2a3ecaec1b430904406c4466728cb84e771cd1ab5871c1343ccad9e41db5",
+      "source_version": "aa063135",
+      "content_hash": "c7410e9e4a14ec4af7c464b4993f5ff51dee6d06abc14c0184ef675ce76ed9ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:54:09.066Z"
+      "persisted_at": "2026-12-23T11:37:31.184Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite",
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "6c675e0d",
-      "content_hash": "9b0284e61aedf79f52e6ef7096e557d218fa914abcbf897539d7bfea4bc7eb0b",
+      "source_version": "aa063135",
+      "content_hash": "6b84c8bb5b500a9ae39730b7f247b6e7e9a02e53f0080cb6817124a7db0acfe2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:03:29.138Z"
+      "persisted_at": "2026-12-23T11:37:32.147Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114579,9 +114579,9 @@
       "title": "Architecture Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "45a8561bc9bef676e5a8f018d39561fc8050eb5b57e6e057f03aeaddcc05b3b9",
+      "content_hash": "034812b93caab96e53a99ca4222ff6cd67111614cb67a9018d7c3bc3c1795281",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:54:20.938Z"
+      "persisted_at": "2026-12-23T11:37:37.939Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-appwrite-appwrite-learnings",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "36d3c37d5b51d8a5f7e211aaa857cb26ea4c06fac41f57b88b77dcace50ec484",
+      "content_hash": "22b8626e5a9ff7c984a6e901940485311bc97901814f5117cff8b3a20e555c8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:15:07.849Z"
+      "persisted_at": "2026-12-23T11:37:38.578Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -223065,9 +223065,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e061807670d62a87e7350325749adc401a8b3d39fd8d1c5e7ea3a9bf55b3430",
+      "content_hash": "f3e526806fbd72f11241e994860a8ff1f192b48b5b66624cd7966acf713cac8d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T10:36:21.780Z"
+      "persisted_at": "2026-12-23T11:37:40.314Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223077,9 +223077,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4af7e0ee9390a4b7e9a514dba1d65362a8cf6002bc77c22ff38554ed502d26d",
+      "content_hash": "e0607c92233ecc6ab6c39606078a0b27f94609487136c0a65fec55f7cb711a77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T10:36:22.231Z"
+      "persisted_at": "2026-12-23T11:37:40.783Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -293596,8 +293596,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "27e48800",
-      "content_hash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
+      "source_version": "aa063135",
+      "content_hash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -293670,6 +293670,11 @@
           "number": 15049,
           "title": "send non-ASCII header values as bytes under http 1.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15608,
+          "title": "Empirical Invariant Guard in api.php",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293677,7 +293682,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:14:52.308Z",
+      "verified_at": "2026-12-23T11:37:29.795Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297179,7 +297184,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
+      "content_hash": "fd574f009793d819b9ef82c8292e3786e17acffc60b5bf7c21fa0672820aba5a",
       "dossier_path": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "promoted_rules": [],
@@ -297188,7 +297193,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:58:23.322Z",
+      "verified_at": "2026-12-23T11:37:21.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297205,9 +297210,9 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "repository": "internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "68b7523e15efdbc94f0a891055f8c41f9b3149402ca0b2298cb42ccdaad4dac2",
+      "content_hash": "2daef6ba9712749222a7b56acbfd7848b825c7ddaa619767b47e353ad2145f2a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T11:58:24.026Z"
+      "persisted_at": "2026-12-23T11:37:22.818Z"
     },
     "learn-github-diggerhq-digger": {
       "learning_id": "learn-github-diggerhq-digger",
@@ -297360,9 +297365,9 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "518cf558b26842c1ecd88baee5f539de4a83a71b92091c2615b29dad4381a7ab",
+      "content_hash": "6d49d80b1f028c62c1b39f1dd9b0e5a731dff614b5a0e6771ba3b7813cf5578b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T11:58:44.896Z"
+      "persisted_at": "2026-12-23T11:37:35.770Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -339409,10 +339414,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "27e48800",
-      "content_hash": "fdb4709f091af8fd472f100cf3c059a11ac1d7f5b7270169a82e8c75ada0c4d3",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:14:54.444Z"
+      "source_version": "aa063135",
+      "content_hash": "43dfe1da3cc644e652da8cd7f32294527a75f87d5d1527a1af64414862fd24eb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T11:37:31.660Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -339498,9 +339503,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "becbc75faa76a6fbfd3d8da99b62dc9c7bead5e89504fb9c9128f5ed40e7d3ff",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-19T22:15:07.472Z"
+      "content_hash": "a6ed94da13b580708f1c6f260e548d08152672b03b66254446e107a5c95b053f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T11:37:38.282Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -484325,13 +484330,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZE86-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-68L1-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5ea8c288241d409c137554e8e3f70d5c3cb453a5fb892e1d67062265193b70f",
+      "content_hash": "21f3d179e8300df1605f18cf13b491c996875fe8d15fde88c9abc24c2aa72026",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T10:36:21.319Z"
+      "persisted_at": "2026-12-23T11:37:39.830Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -563614,6 +563619,32 @@
       "content_hash": "b9d106d98c443dacdb87ea98d27b1d37ccdf118d7b989ba80c14f7e3856713ea",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T11:20:39.999Z"
+    },
+    "rule-15608": {
+      "learning_id": "rule-15608",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15608,
+      "title": "Empirical Invariant Guard in api.php",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "aa063135",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T11:37:29.795Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-api-php": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-api-php",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-66SV-empirical-invariant-guard-in-api-php.md",
+      "title": "Empirical Invariant Guard in api.php",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7321c9c8447b053aa19d7c45a2593ea88ef80cd59eea77b03c723b8d3a899843",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T11:37:37.520Z"
     }
   },
   "ai-builder-brain": {

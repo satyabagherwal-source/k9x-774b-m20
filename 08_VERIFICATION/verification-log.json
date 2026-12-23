@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-8NCD",
-    "timestamp": "2026-12-21T13:00:10.669Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-TJQZ",
-    "timestamp": "2026-12-21T13:16:25.787Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "46265301a2afcea89592ba8010a6292a2105910c6f1b06feb396435028c3f265",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-Q0YH",
     "timestamp": "2026-12-21T13:41:41.081Z",
     "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
@@ -7492,6 +7462,36 @@
     "contentHash": "fc7e8b908333a2f1ec147591884d13bbc0e102b327adf6a22954f39bd5a55a43",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-5V3T",
+    "timestamp": "2026-12-23T11:37:22.361Z",
+    "repository": "internlm/Sage-S2.1-Flash",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "fd574f009793d819b9ef82c8292e3786e17acffc60b5bf7c21fa0672820aba5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-616Y",
+    "timestamp": "2026-12-23T11:37:30.250Z",
+    "repository": "appwrite/appwrite",
+    "learningId": "learn-github-appwrite-appwrite",
+    "contentHash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -21321,3 +21321,5 @@ Every entry in this ledger must capture:
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `ca35e580` | Multi-dimensional audit evidence | 2026-12-23T11:15:47.936Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `23c13840` | Multi-dimensional audit evidence | 2026-12-23T11:15:50.006Z |
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-23T11:20:32.518Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-23T11:37:22.367Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `aa063135` | Multi-dimensional audit evidence | 2026-12-23T11:37:30.255Z |

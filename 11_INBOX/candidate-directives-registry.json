@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T11:20:39.999Z",
+  "last_updated": "2026-12-23T11:37:39.830Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-ZE86",
+      "id": "CD-68L1",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZE86-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-68L1-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -182983,6 +182983,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-66SV",
+      "directive_title": "Empirical Invariant Guard in api.php",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-66SV-empirical-invariant-guard-in-api-php.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-4BABB1",
+      "directive_title": "Empirical Invariant Guard in api.php",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "appwrite-appwrite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4BABB1-empirical-invariant-guard-in-api-php.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-FDE120",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FDE120-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

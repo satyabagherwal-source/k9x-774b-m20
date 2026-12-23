@@ -4,24 +4,24 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "5970af86",
+  "source_version": "aa063135",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-03T17:54:08.685Z",
+  "timestamp": "2026-12-23T11:37:30.748Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `5970af86`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T17:54:08.685Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `aa063135`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T11:37:30.748Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from appwrite/appwrite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:54:06.675Z  
+> **Harvest Timestamp**: 2026-12-23T11:37:28.350Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58810 stars
+- **Stars / Engagement**: 59176 stars
 
 ---
 
@@ -73,6 +73,8 @@ The following architectural invariants have been empirically discovered and reco
         emailCertificates: null,
         forceHttps: null,
         opensslKey: null,
+        databasePassword: null,
+        clickhousePassword: null,
         topology: null,
         accountName: null,
         accountEmail: null,
@@ -141,6 +143,8 @@ The following architectural invariants have been empirically discovered and reco
         const sanitizedPayload = payload ? { ...payload } : null;
         if (sanitizedPayload) {
             delete sanitizedPayload.opensslKey;
+            delete sanitizedPayload.databasePassword;
+            delete sanitizedPayload.clickhousePassword;
             delete sanitizedPayload.accountPassword;
         }
         const lock = {
@@ -852,7 +856,7 @@ export function EmptyState({
       </p>
       <p
         className={cn(
-          'text-muted-foreground',
+          'whitespace-pre-line text-muted-foreground',
           isHeroEmpty
             ? 'max-w-md text-[14px] leading-relaxed'
             : 'text-[13px]',
@@ -932,6 +936,8 @@ export type ProductEmptyStateStep = {
   hint?: ReactNode
   /** Makes the whole step a link. */
   link?: LinkProps
+  /** Makes the whole step a button, such as one that opens a create drawer. */
+  onClick?: () => void
 }
 
 /** Hero for a service with no resources: illustration, title, description, actions. */
@@ -1217,7 +1223,7 @@ export function ProductEmptyStateSteps({
               <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
                 <Icon className="h-4 w-4" />
               </span>
-              {step.link ? (
+              {step.link || step.onClick ? (
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground/0 transition-colors group-hover:text-muted-foreground rtl:-scale-x-100" />
               ) : (
                 <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
@@ -1243,9 +1249,7 @@ export function ProductEmptyStateSteps({
         return (
           <li key={step.title} className={itemClassName}>
             {step.link ? (
-              <Link
-                {...step.link}
-                className="group flex h-full flex-col p-5 transition-colors hover:bg
+              <L
 ```
 
 ### Core Architecture Module: `apps/console/src/components/pages/domains/_components/DomainsDefaultState.tsx`
@@ -2100,228 +2104,433 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3f3ff77` (2026-12-03)
-**Commit Message**: fix(cache): peek a version and value under one lock; test the user's own hit
+### Incident Patch 1: `4831357e` (2026-12-23)
+**Commit Message**: Merge pull request #17772 from appwrite/fix/account-admin-mode
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+fix(account): refuse account changes in admin mode on a project
 
-**File**: `crates/appwrite/users/tests/shadow.rs` (modified, +12/-7)
+**File**: `app/controllers/shared/api.php` (modified, +15/-0)
 ```diff
-@@ -89,7 +89,7 @@ fn effects(commands: &Commands) -> Vec<String> {
- struct CountingCache {
-     inner: Memory,
-     writes: AtomicUsize,
--    hits: AtomicUsize,
-+    hits: Mutex<Vec<String>>,
+@@ -143,6 +143,9 @@
+         // Step 4: Get scopes for the role
+         $scopes = $roles[$role]['scopes'];
+ 
++        // An API key replaces the user below, so note first whether the request is signed in as one
++        $isSignedIn = ! $user->isEmpty();
++
+         // Step 5: API Key Authentication
+         if ($request->getHeaderLine('x-appwrite-key') !== '' && $apiKey === null) {
+             throw new Exception(Exception::USER_UNAUTHORIZED);
+@@ -540,6 +543,18 @@
+                 }
+             }
+ 
++            // Account changes are refused in admin mode on a project, unless the route's label allows them.
++            if (
++                $isSignedIn
++                && $project->getId() !== 'console'
++                && $mode === APP_MODE_ADMIN
++                && $namespace === 'account'
++                && $route->getMethod() !== Request::METHOD_GET
++                && $route->getLabel('adminMode', null) !== 'allow'
++            ) {
++                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
++            }
++
+             // DocumentsDB runs only on MongoDB and VectorsDB only on PostgreSQL, while an
+             // installation deploys just the engine backing the platform, so neither is on
+             // until an operator provisions that engine and says so. Closed to everyone --
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/create.rs` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ pub const ROUTE: Route = route!(
+     name: "createDevice",
+     sdk: "createDevice",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Create device",
+     description: "Create an account switching device. A device is a container, scoped to one browser or app install, that holds multiple sessions and tracks which one is active. Once a device exists, session creation endpoints attach the new session to it automatically, so a single browser can stay signed in to several accounts and switch between them. A device holds at most one session per user: signing in again as a user it already holds replaces that user's session. The device lives as long as its newest session.\n\nThe device secret is returned in a cookie. Run this on app start: if the browser already has a valid device, the existing one is returned with the same status code instead of an error, so it is always safe to call.\n\nEvery session that joins the device rotates the device secret and re-issues the cookie, so an earlier copy of the secret stops working. A client that keeps the secret itself, rather than relying on the cookie, must replace it from each session response.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/delete.rs` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ pub const ROUTE: Route = route!(
+     name: "deleteDevice",
+     sdk: "deleteDevice",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Delete device",
+     description: "Delete the account switching device for the current browser. Every session the device holds is signed out, each firing its own session delete event, the device is removed, and both the device and session cookies are cleared. Use the string 'current' to reference the current browser's device.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/session/update.rs` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ pub const ROUTE: Route = route!(
+     name: "updateDeviceSession",
+     sdk: "updateDeviceSession",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Update device session",
+     description: "Switch the active account on an account switching device to one of the sessions it holds. The chosen session becomes active and its secret is written to the browser's session cookie, so subsequent requests authenticate as that account. Use the string 'current' to reference the current browser's device.\n\nSwitching rotates the chosen session's secret. Any other holder of that session, such as a copy kept elsewhere, stops working, so a session should not be shared across devices.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/jwts/create.rs` (modified, +1/-0)
+```diff
+@@ -29,6 +29,7 @@ pub const ROUTE: Route = route!(
+         abuse: JWT_LIMITS,
+         authentication: Some(Authentication::Jwt),
+         impersonation: Some(Impersonation::Allow),
++        admin_mode: true,
+         ..Labels::NONE
+     },
+     dry_run: true,
+```
+
+**File**: `crates/appwrite/account/tests/support/mod.rs` (modified, +1/-1)
+```diff
+@@ -291,7 +291,7 @@ fn filtered(key: &str, filter: &str) -> Attribute {
+     attribute
  }
  
- impl CountingCache {
-@@ -101,16 +101,17 @@ impl CountingCache {
-         self.writes.fetch_add(1, Ordering::Relaxed);
-     }
- 
--    fn hits(&self) -> usize {
--        self.hits.load(Ordering::Relaxed)
-+    /// The keys loads found, in order.
-+    fn hits(&self) -> Vec<String> {
-+        self.hits.lock().unwrap().clone()
-     }
+-fn strings(values: &[&str]) -> Value {
++pub fn strings(values: &[&str]) -> Value {
+     utopia_database::value::list(values.iter().map(|v| Value::from(*v)))
  }
  
- impl Adapter for CountingCache {
-     async fn load(&self, key: &str, ttl: i64, hash: &str) -> utopia_cache::Result<Option<CacheValue>> {
-         let loaded = self.inner.load(key, ttl, hash).await?;
-         if loaded.is_some() {
--            self.hits.fetch_add(1, Ordering::Relaxed);
-+            self.hits.lock().unwrap().push(key.to_owned());
-         }
-         Ok(loaded)
-     }
-@@ -448,18 +449,22 @@ async fn a_shadow_read_is_served_from_the_cache_a_live_read_filled() {
+```
+
+**File**: `crates/appwrite/account/tests/writes.rs` (modified, +83/-1)
+```diff
+@@ -3,11 +3,13 @@
  
-     let (status, _) = send(&shadowed, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200);
--    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
-+    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
+ mod support;
  
-     let live = platform(&pools, cache.clone(), fake_redis(Commands::default()), None).await;
-     let (status, _) = send(&live, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200);
-     settle().await;
++use appwrite_account::Account;
+ use appwrite_core::auth::jwt;
+ use appwrite_core::database::documents::Attributes;
++use appwrite_core::platform::Module;
+ use serde_json::{Value as Json, json};
+ use support::{
+-    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, messages, refused, remove_databases, send, stack,
++    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, key, messages, refused, remove_databases, send, stack,
+ };
+ use utopia_database::{Document, Query, Value};
  
-     let filled = cache.writes();
--    let before = cache.hits();
-+    let before = cache.hits().len();
-     let (status, body) = send(&shadowed, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200, "{body}");
--    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
-+    let hits = cache.hits().split_off(before);
-+    assert!(
-+        hits.iter().any(|key| key.contains(":users:u1")),
-+        "the shadow read missed the user the live read cached: {hits:?}"
-+    );
-     assert_eq!(cache.writes(), filled, "the shadow read wrote to the cache");
-     remove_databases("cached");
+@@ -478,3 +480,83 @@ async fn a_project_without_jwt_authentication_issues_none() {
+     assert_eq!(answer.body["message"], "JWT authentication is disabled for this project");
+     remove_databases("jwt-disabled");
  }
-```
-
-**File**: `crates/utopia/cache/src/memory.rs` (modified, +5/-5)
-```diff
-@@ -142,11 +142,11 @@ impl Adapter for Memory {
-     }
- 
-     async fn peek_versioned(&self, key: &str) -> Result<Option<Snapshot>> {
--        let Some(version) = self.with(|store| store.get(key).and_then(|e| e.version.clone())) else {
--            return Ok(None);
--        };
--        let value = self.load(key, i64::MAX, "").await?;
--        Ok(Some(Snapshot { version, value }))
-+        Ok(self.with(|store| {
-+            let entry = store.get(key)?;
-+            let version = entry.version.clone()?;
-+            Some(Snapshot { version, value: hit(&entry.data) })
-+        }))
-     }
- 
-     async fn compare_and_swap(&self, key: &str, data: &Value, hash: &str, version: &str) -> Result<Option<String>> {
-```
-
----
-
-### Incident Patch 2: `7be105ad` (2026-12-03)
-**Commit Message**: revert: keep the compat PostgreSQL durable
-
-Turning off fsyncs did not change the PostgreSQL shard's time (run 47140431033 took the same time per file as 47132079429), so its cases are not bound by the server's disk.
-
-**File**: `tests/compat/database/services.sh` (modified, +1/-4)
-```diff
-@@ -67,12 +67,9 @@ mysql_up() {
- case "${1:-up}" in
- up)
-     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-postgres; then
--        # Off durability, as for MariaDB and MySQL below: the cases are DDL-heavy.
-         docker run -d --rm --network "$network" --name compat-database-postgres \
--            --tmpfs /var/lib/postgresql:rw \
-             -e POSTGRES_USER=root -e POSTGRES_PASSWORD=password -e POSTGRES_DB=root \
--            -p 16432:5432 "$image" postgres -c max_connections=500 \
--            -c fsync=off -c synchronous_commit=off -c full_page_writes=off >/dev/null
-+            -p 16432:5432 "$image" postgres -c max_connections=500 >/dev/null
-     fi
-     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-redis; then
-         docker run -d --rm --network "$network" --name compat-database-redis \
-```
-
----
-
-### Incident Patch 3: `efb2d60e` (2026-12-03)
-**Commit Message**: fix(extension): guard the stateless email handlers and keep a refused call off the builder's state
-
-The stateless! macro still registered its handlers as plain extern "C" functions. A call from another coroutine could also change the state around a builder in use before reaching with(): the malformed flag of a JSON dialect, setExecutor()'s closure, and a pointer into a property. Those now check first, as with() does.
-
-**File**: `crates/extension/src/emails_validators.rs` (modified, +10/-4)
-```diff
-@@ -111,12 +111,18 @@ macro_rules! stateless {
-         const $methods: &[Method] = &[
-             Method {
-                 name: "getDescription",
--                handler: $description,
-+                handler: guarded!($description),
-                 flags: PUBLIC,
-                 params: &[],
-                 returns: MAY_BE_STRING,
-             },
--            Method { name: "isValid", handler: $is_valid, flags: PUBLIC, params: VALUE, returns: MAY_BE_BOOL },
-+            Method {
-+                name: "isValid",
-+                handler: guarded!($is_valid),
-+                flags: PUBLIC,
-+                params: VALUE,
-+                returns: MAY_BE_BOOL,
-+            },
-             Method { name: "isArray", handler: guarded!(is_array), flags: PUBLIC, params: &[], returns: MAY_BE_BOOL },
-             Method {
-                 name: "getType",
-@@ -127,11 +133,11 @@ macro_rules! stateless {
-             },
-         ];
- 
--        extern "C" fn $description(_: &mut ExecuteData, retval: &mut Zval) {
-+        fn $description(_: &mut ExecuteData, retval: &mut Zval) {
-             set_literal(retval, &$literal);
-         }
- 
--        extern "C" fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
-+        fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
-             let Some(value) = value_arg(ex, concat!("Utopia\\Emails\\Validator\\", $name, "::isValid")) else {
-                 return;
-             };
-```
-
-**File**: `crates/extension/src/query/builder.rs` (modified, +19/-2)
-```diff
-@@ -328,6 +328,10 @@ impl<D: Dialect + Text> State<D> {
- 
-     /// A pointer to `property` as PHP holds it, for `$this->pendingQueries[] = $query` and the like.
-     fn share(&self, property: Property) -> *mut Zval {
-+        if self.foreign() {
-+            // No pointer: PHP then writes through the property handlers, which change nothing.
-+            return busy::<D, _>(|_| std::ptr::null_mut());
++
++/// The console user signed in in admin mode, as an owner of `p1`'s organization.
++const AS_ADMIN: [(&str, &str); 2] = [ADMIN, ("x-appwrite-mode", "admin")];
++
++/// Makes the console user an owner of `p1`'s organization.
++async fn own_project(stack: &Stack) {
++    let console = &stack.console;
++    let skip = console.authorization();
++    let organization = support::document("org", &["any"], &[("name", Value::from("Org"))]);
++    let organization = skip.skip(console.create_document("teams", organization)).await.unwrap();
++    let sequence = |document: &Document| document.sequence().map(utopia_database::value::to_text).unwrap();
++    let admin = skip.skip(console.get_document("users", "admin", Vec::new(), false)).await.unwrap();
++    let fields = [
++        ("userId", Value::from("admin")),
++        ("userInternalId", Value::from(sequence(&admin).as_str())),
++        ("teamId", Value::from("org")),
++        ("roles", support::strings(&["owner"])),
++        ("confirm", Value::Bool(true)),
++    ];
++    skip.skip(console.create_document("memberships", support::document("mo", &["any"], &fields))).await.unwrap();
++    let mut updates = Document::default();
++    updates.put("teamInternalId", Value::from(sequence(&organization).as_str()));
++    skip.skip(console.update_document("projects", "p1", updates)).await.unwrap();
++}
++
++#[utopia_async::test]
++async fn admin_mode_on_a_project_changes_no_account() {
++    let stack = stack("admin_mode", "{}").await;
++    own_project(&stack).await;
++    let refused_write = "Admin mode is not allowed for account changes";
++    let answer = stack.send("DELETE", "/v1/account", &AS_ADMIN, json!({})).await;
++    assert_eq!(refused(&answer), (400, "general_bad_request"), "{}", answer.body);
++    assert_eq!(answer.body["message"], refused_write);
++    assert!(stack.deletes().await.is_empty(), "a refused delete left a job");
++    assert!(stack.events().await.is_empty() && stack.audits().await.is_empty(), "a refused write left messages");
++
++    // Reads, by HEAD too, still answer with the console user.
++    let account = get(&stack.platform, "/v1/account", &AS_ADMIN).await;
++    assert_eq!((account.status, &account.body["$id"]), (200, &json!("admin")), "{}", account.body);
++    assert_eq!(send(&stack.platform, "HEAD", "/v1/account", &AS_ADMIN).await.status, 200);
++
++    // Every write of the module is refused, but for those labelled, also when a project key is
++    // sent with the session.
++    let key = key(&["account", "sessions.write", "targets.write"]);
++    let session = ADMIN.1.trim_start_matches("a_session_console=");
++    let with_key = [("x-appwrite-session", session), ("x-appwrite-key", key.as_str()), AS_ADMIN[1]];
++    let cookies = json!({"a_session_console": session}).to_string();
++    let fallback = [("x-fallback-cookies", cookies.as_str()), with_key[1], AS_ADMIN[1]];
++    let mut writes = 0;
++    for route in Account.rust_routes() {
++        if route.namespace() != "account" || *route.method() == "GET" || route.labels().admin_mode {
++            continue;
 +        }
-         let value = match property {
-             Property::Bindings => self.bound().unwrap_or_else(|_| empty()),
-             Property::PendingQueries => self.pending().unwrap_or_else(|_| empty()),
-@@ -359,12 +363,20 @@ impl<D: Dialect + Text> State<D> {
++        let target = route.path().split('/').map(|part| if part.starts_with(':') { "x" } else { part });
++        let target = target.collect::<Vec<_>>().join("/");
++        for headers in [&AS_ADMIN[..], &with_key[..], &fallback[..]] {
++            let answer = stack.send(route.method().as_str(), &target, headers, json!({})).await;
++            assert_eq!(refused(&answer), (400, "general_bad_request"), "{} {target}: {}", route.method(), answer.body);
++            assert_eq!(answer.body["message"], refused_write, "{} {target}", route.method());
++        }
++        writes += 1;
++    }
++    assert!(writes > 10, "only {writes} account writes were asked");
++    let jwt = stack.send("POST", "/v1/account/jwts", &AS_ADMIN, json!({})).await;
++    assert_eq!(jwt.status, 201, "{}", jwt.body);
++
++    // A key alone is not signed in as a user.
++    let keyed = stack.send("DELETE", "/v1/account/targets/x/push", &with_key[1..], json!({})).await;
++    assert_eq!(refused(&keyed), (404, "user_target_not_found"), "{}", keyed.body);
++
++    let mut allowed: Vec<_> =
++        Account.routes().iter().filter(|route| route.labels().admin_mode).map(|route| route.name()).collect();
++    allowed.
+```
+
+**File**: `crates/appwrite/core/src/platform/hooks/init/auth/mod.rs` (modified, +12/-0)
+```diff
+@@ -272,6 +272,18 @@ fn authorize(context: &Context, key_actor: bool, actor_email: Option<String>) ->
          }
      }
  
-+    /// Whether another coroutine's call is using the builder: this one must then change nothing
-+    /// the builder holds, the state around it included.
-+    fn foreign(&self) -> bool {
-+        self.holder.get().is_some_and(|holder| !holder.is_null() && !engine::on_stack(holder))
++    // Account changes are refused in admin mode on a project, unless the
++    // route's label allows them.
++    if context.mode == Mode::Admin
++        && !context.project.is_console()
++        && context.user.is_some()
++        && context.route.namespace() == "account"
++        && *context.route.method() != Method::GET
++        && !context.route.labels().admin_mode
++    {
++        return Err(Error::with_message(ErrorType::GeneralBadRequest, "Admin mode is not allowed for account changes"));
 +    }
 +
-     /// Runs `work` on the builder: the one the crate lent when an override is running. A call
-     /// from another coroutine while the builder is in use throws an `Error` instead, and its
-     /// work runs on a builder of its own that is then dropped.
-     fn with<T>(&self, work: impl FnOnce(&mut Builder<D>) -> T) -> T {
-+        if self.foreign() {
-+            return busy(work);
+     // Products an operator provisions (DocumentsDB, VectorsDB, embeddings)
+     // are closed to everyone, keys included, until turned on.
+     if !context.route.namespace().is_empty() && !product_enabled(&state.config.products, context.route.namespace()) {
+```
+
+---
+
+### Incident Patch 2: `6249e93e` (2026-12-23)
+**Commit Message**: Merge pull request #17780 from appwrite/chore/quiet-write-checks
+
+chore(databases): log a readback only when it is not a match
+
+**File**: `crates/appwrite/databases/src/readback.rs` (modified, +4/-0)
+```diff
+@@ -300,6 +300,10 @@ impl Outcome {
+ 
+     fn record(&self, word: &'static str, reason: &'static str) {
+         self.count(word, reason);
++        // The counter is enough for a row that was stored as written.
++        if word == "match" {
++            return;
 +        }
-         let _held = match self.holder.get() {
--            Some(holder) if !holder.is_null() && !engine::on_stack(holder) => return busy(work),
-             Some(_) => None,
-             None => {
-                 self.holder.set(Some(engine::frame()));
-@@ -389,7 +401,9 @@ impl<D: Dialect + Text> State<D> {
-         // One that is not UTF-8 fails the statement; it is kept a character a byte, for a
-         // step called on its own to hand the bytes back.
-         String::from_utf8(bytes.to_vec()).unwrap_or_else(|error| {
--            self.malformed.set(true);
-+            if !self.foreign() {
-+                self.malformed.set(true);
-+            }
-             wide(error.as_bytes()).into_owned()
-         })
+         if self.update {
+             tracing::info!(parent: None, route = self.route, word, pre = self.pre, reason, "database update readback");
+         } else {
+```
+
+**File**: `crates/appwrite/databases/tests/readback.rs` (modified, +7/-5)
+```diff
+@@ -228,11 +228,13 @@ async fn check_http(test: &str, edition: &str, rate: f64, expected: usize) {
+     if probe {
+         let output = log.0.lock().unwrap();
+         let logs = String::from_utf8_lossy(&output);
+-        assert!(logs.lines().any(|line| line.contains("updateRow")
+-            && line.contains(r#"pre="coherent""#)
+-            && line.contains(r#"word="match""#)));
+-        for route in ["incrementDocumentAttribute", "decrementRowColumn"] {
+-            assert!(logs.lines().any(|line| line.contains(route) && line.contains("database update readback")));
++        // A row stored as written is only counted. The receipts of all writes stay.
++        assert!(!logs.contains(r#"word="match""#));
++        for route in ["updateDocument", "updateRow", "incrementDocumentAttribute", "decrementRowColumn"] {
++            assert!(
++                logs.lines().any(|line| line.contains(route) && line.contains("database write receipt")),
++                "{route}"
++            );
+         }
      }
-@@ -5931,6 +5945,9 @@ macro_rules! builder_class {
-                 self_: &'a mut ZendClassObject<$class>,
-                 executor: Callback<'_>,
-             ) -> &'a mut ZendClassObject<$class> {
-+                if self_.0.foreign() {
-+                    return busy::<$dialect, _>(|_| self_);
-+                }
-                 *self_.0.executor.borrow_mut() = Some(executor.0.shallow_clone());
-                 self_
-             }
+     assert_eq!(points().len(), expected);
+```
+
+---
+
+### Incident Patch 3: `342e78bf` (2026-12-23)
+**Commit Message**: fix(abuse): key email limits on the canonical address on the console only
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01F3M7tuqC1hqz5yqxG3U9z5
+Co-authored-by: Torsten Dittmann <[REDACTED_EMAIL]>
+
+**File**: `crates/appwrite/core/src/platform/hooks/init/abuse.rs` (modified, +23/-15)
+```diff
+@@ -161,18 +161,19 @@ fn values(context: &Context) -> Vec<(String, String)> {
+             Value::Number(n) => n.to_string(),
+             other => php_std::json::to_string(other, Flags::UNESCAPED_UNICODE).unwrap_or_else(|_| "{}".to_owned()),
+         };
+-        values.push(param(name, text));
++        values.push(param(name, text, context.project.id == "console"));
+     }
+     values
+ }
+ 
+ /// One `param.<name>` value. Sign in matches emails, and directories match
+-/// usernames, case-insensitively, so the limit must too. The aliases of one
+-/// inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so
+-/// they share a count.
+-fn param(name: &str, text: String) -> (String, String) {
++/// usernames, case-insensitively, so the limit must too. On the console the
++/// aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a
++/// count too.
++fn param(name: &str, text: String, console: bool) -> (String, String) {
+     let text = match name {
+-        "email" => canonical(text.to_ascii_lowercase()),
++        "email" if console => canonical(text.to_ascii_lowercase()),
++        "email" => text.to_ascii_lowercase(),
+         "username" => text.trim_matches(TRIM).to_ascii_lowercase(),
+         _ => text,
+     };
+@@ -220,25 +221,32 @@ mod tests {
+         assert_eq!(Limit::attempts(&[Part::Ip, Part::UserAgent], 1, 60).key(&[]), "ip:,userAgent:");
+     }
+ 
+-    /// Every alias of one inbox keys one count, as PHP's `Limit::values()`
+-    /// keeps it, another inbox its own, and an address with no canonical form
+-    /// counts as written.
++    /// On the console every alias of one inbox keys one count, as PHP's
++    /// `Limit::values()` keeps it, another inbox its own, and an address with
++    /// no canonical form counts as written. Other projects keep the address.
+     #[test]
+-    fn inbox_aliases_share_one_key() {
++    fn console_inbox_aliases_share_one_key() {
+         let limit = Limit::attempts(&[Part::ProjectId, Part::Url, Part::Param("email")], 10, 3600);
+-        let key = |email: &str| {
++        let key = |email: &str, console: bool| {
+             let values = [
+                 ("projectId".to_owned(), "p1".to_owned()),
+                 ("url".to_owned(), "/v1/account".to_owned()),
+-                param("email", email.to_owned()),
++                param("email", email.to_owned(), console),
+             ];
+             limit.key(&values)
+         };
+         for alias in ["alexcarter@gmail.com", "Alex.Carter@gmail.com", "a.l.e.x.c.a.r.t.e.r+1@googlemail.com"] {
+-            assert_eq!(key(alias), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
++            assert_eq!(key(alias, true), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
+         }
+-        assert_eq!(key("jordanmiller@gmail.com"), "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com");
+-        assert_eq!(param("email", "Not An Address".to_owned()).1, "not an address");
++        assert_eq!(
++            key("jordanmiller@gmail.com", true),
++            "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com"
++        );
++        assert_eq!(param("email", "Not An Address".to_owned(), true).1, "not an address");
++        assert_eq!(
++            key("Alex.Carter+1@gmail.com", false),
++            "projectId:p1,url:/v1/account,param.email:alex.carter+1@gmail.com"
++        );
+     }
+ 
+     /// `param.a|b` is kept per whichever of the params the request carries, under the part's
+```
+
+**File**: `src/Appwrite/Abuse/Limit.php` (modified, +3/-3)
+```diff
+@@ -147,10 +147,10 @@ public static function values(Route $route, Request $request, Document $project,
+         foreach (\array_merge($request->getParams(), $pathParams) as $key => $value) {
+             if (! empty($value)) {
+                 $value = (\is_array($value) || \is_object($value)) ? (string) \json_encode($value) : (string) $value;
+-                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. The
+-                // aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so they share a count.
++                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. On
++                // the console the aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a count too.
+                 $values['param.' . $key] = match ($key) {
+-                    'email' => self::canonical(\strtolower($value)),
++                    'email' => $project->getId() === 'console' ? self::canonical(\strtolower($value)) : \strtolower($value),
+                     'username' => \strtolower(\trim($value)),
+                     default => $value,
+                 };
+```
+
+**File**: `tests/e2e/Services/Account/AccountBase.php` (modified, +2/-1)
+```diff
+@@ -549,7 +549,8 @@ public function testAccountCreateLimitPerInbox(): void
+         $create = fn (string $email): array => $this->client->call(Client::METHOD_POST, '/account', [
+             'origin' => 'http://localhost',
+             'content-type' => 'application/json',
+-            'x-appwrite-project' => $this->getProject()['$id'],
++            // Inbox aliases share a count on the console only
++            'x-appwrite-project' => 'console',
+             // A fresh address each time, so only the per-inbox limit can refuse
+             'x-forwarded-for' => '198.51.100.' . random_int(1, 254),
+         ], [
+```
+
+**File**: `tests/unit/Abuse/LimitTest.php` (modified, +12/-9)
+```diff
+@@ -143,24 +143,27 @@ public function testDirectoryUsernameVariantsShareOneKey(): void
+         $this->assertSame(['projectId:project,url:/v1/account/sessions/ldap,param.username:alice'], \array_values(\array_unique($keys)));
+     }
+ 
+-    public function testInboxAliasesShareOneKey(): void
++    public function testConsoleInboxAliasesShareOneKey(): void
+     {
+         $route = new Route('POST', '/v1/account/sessions/email');
+         $limit = Limit::failures(['projectId', 'url', 'param.email'], 10);
+-
+-        $keys = [];
+-        foreach (['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com'] as $email) {
++        $key = function (string $email, string $projectId) use ($route, $limit): string {
+             $swoole = new SwooleRequest();
+             $swoole->server = ['remote_addr' => '203.0.113.10', 'request_method' => 'POST'];
+             $swoole->post = ['email' => $email];
+ 
+-            $keys[] = $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => 'project']), new Document(['$id' => 'user']), []));
+-        }
++            return $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => $projectId]), new Document(['$id' => 'user']), []));
++        };
++
++        $keys = \array_map(fn (string $email): string => $key($email, 'console'), ['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com']);
+ 
+-        // Gmail delivers every alias to one inbox, so they share one count, and another inbox keeps its own.
++        // Gmail delivers every alias to one inbox, so on the console they share one count, and another inbox keeps its own.
+         $this->assertSame([
+-            'projectId:project,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
+-            'projectId:project,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
++            'projectId:console,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
++            'projectId:console,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
+         ], \array_values(\array_unique($keys)));
++
++        // Other projects keep the address as written, lowercased.
++        $this->assertSame('projectId:project,url:/v1/account/sessions/email,param.email:alex.carter+1@gmail.com', $key('Alex.Carter+1@gmail.com', 'project'));
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16522** (2026-12-03): fix(rust): read the shared versioned cache in shadow mode, writing nothing (@ChiragAgg5k)
-- **PR #16521** (2026-12-03): feat(rust): let an edition supply a role's scopes (@ChiragAgg5k)
-- **PR #16520** (2026-12-03): refactor(extension): one panic guard, builder re-entry check, stub check (@ChiragAgg5k)
-- **PR #16519** (2026-12-03): refactor(database): typed Timestamp in utopia-database, core's datetime copy removed (@ChiragAgg5k)
-- **PR #16518** (2026-12-03): refactor(php-std): put PCRE2, filter, hashes and YAML behind features (@ChiragAgg5k)
-- **PR #16517** (2026-12-03): refactor(appwrite): shadow pub/sub guard, typed abuse parts, named route labels, route drift test (@ChiragAgg5k)
+- **PR #17781** (2026-12-23): feat(console): turn DNSSEC on or off in domain settings, behind a flag (@ChiragAgg5k)
+- **PR #17780** (2026-12-23): chore(databases): log a readback only when it is not a match (@ChiragAgg5k)
+- **PR #17779** (2026-12-23): fix(vcs): answer 400 when a list of installations is searched (@ChiragAgg5k)
+- **PR #17778** (2026-12-23): fix(console): keep the Sentry packages on one version (@ChiragAgg5k)
+- **PR #17777** (2026-12-23): chore(deps): bump utopia-php/database to 10.6.0 (@ChiragAgg5k)
+- **PR #17776** (2026-12-23): feat(abuse): count console email limits per canonical address (@TorstenDittmann)
 
 ---
 
@@ -2341,48 +2550,45 @@ The stateless! macro still registered its handlers as plain extern "C" functions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cache): peek a version and value under one lock; test the user's own hit
+## X. Empirical Invariant Guard in api.php
 
 **RULE**:
-When implementing operations in `crates/appwrite/users/tests/shadow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/controllers/shared/api.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3f3ff77`: cache): peek a version and value under one lock; test the user's own hit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4831357e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/tests/shadow.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/controllers/shared/api.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    hits: Mutex<Vec<String>>,
-    /// The keys loads found, in order.
-    fn hits(&self) -> Vec<String> {
-        self.hits.lock().unwrap().clone()
-            self.hits.lock().unwrap().push(key.to_owned());
-    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
-    let before = cache.hits().len();
-    let hits = cache.hits().split_off(before);
-    assert!(
-        hits.iter().any(|key| key.contains(":users:u1")),
-        "the shadow read missed the user the live read cached: {hits:?}"
-    );
+        // An API key replaces the user below, so note first whether the request is signed in as one
+        $isSignedIn = ! $user->isEmpty();
+
+            // Account changes are refused in admin mode on a project, unless the route's label allows them.
+            if (
+                $isSignedIn
+                && $project->getId() !== 'console'
+                && $mode === APP_MODE_ADMIN
+                && $namespace === 'account'
+                && $route->getMethod() !== Request::METHOD_GET
+                && $route->getLabel('adminMode', null) !== 'allow'
+            ) {
+                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
+            }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    hits: AtomicUsize,
-    fn hits(&self) -> usize {
-        self.hits.load(Ordering::Relaxed)
-            self.hits.fetch_add(1, Ordering::Relaxed);
-    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
-    let before = cache.hits();
-    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3f3ff77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4831357e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

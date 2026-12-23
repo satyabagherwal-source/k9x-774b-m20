@@ -4,17 +4,17 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "27e48800",
+  "source_version": "aa063135",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-19T22:14:53.479Z",
+  "timestamp": "2026-12-23T11:37:30.748Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `27e48800`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-19T22:14:53.479Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `aa063135`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-23T11:37:30.748Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T22:14:50.510Z  
+> **Harvest Timestamp**: 2026-12-23T11:37:28.350Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 59090 stars
+- **Stars / Engagement**: 59176 stars
 
 ---
 
@@ -2102,1005 +2102,433 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1762876f` (2026-12-19)
-**Commit Message**: fix(rust): send non-ASCII header values as bytes under http 1.6
+### Incident Patch 1: `4831357e` (2026-12-23)
+**Commit Message**: Merge pull request #17772 from appwrite/fix/account-admin-mode
 
-http 1.6.0 (pulled in by the lock refresh) makes HeaderValue's &str
-conversions reject non-ASCII. The PHP fallback built its forwarded
-request from &str values, so a declined request with a non-ASCII user
-agent or cookie failed to reach PHP and answered Rust's 404
-(QRTokensCustomClientTest::testUserAgent on Users on Rust). Response
-heads dropped such values silently, e.g. a UTF-8 Content-Disposition.
+fix(account): refuse account changes in admin mode on a project
 
-Build both from the bytes, as http 1.5 accepted them.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/appwrite/core/src/fallback.rs` (modified, +9/-3)
+**File**: `app/controllers/shared/api.php` (modified, +15/-0)
 ```diff
-@@ -215,11 +215,11 @@ impl Fallback {
-                 continue;
+@@ -143,6 +143,9 @@
+         // Step 4: Get scopes for the role
+         $scopes = $roles[$role]['scopes'];
+ 
++        // An API key replaces the user below, so note first whether the request is signed in as one
++        $isSignedIn = ! $user->isEmpty();
++
+         // Step 5: API Key Authentication
+         if ($request->getHeaderLine('x-appwrite-key') !== '' && $apiKey === null) {
+             throw new Exception(Exception::USER_UNAUTHORIZED);
+@@ -540,6 +543,18 @@
+                 }
              }
-             for value in values {
--                forwarded = forwarded.header(name, value);
-+                forwarded = forwarded.header(name, header_value(value)?);
-             }
-         }
-         for line in request.cookie_lines() {
--            forwarded = forwarded.header(http::header::COOKIE, line);
-+            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
-         }
-         let client = request.header_line("x-forwarded-for");
-         let socket = request.remote_addr().map(|address| address.to_string());
-@@ -228,7 +228,7 @@ impl Fallback {
-             (client, socket) => client.or(socket),
-         };
-         if let Some(chain) = chain {
--            forwarded = forwarded.header("x-forwarded-for", chain);
-+            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
-         }
-         forwarded = forwarded.header(MARKER, "1");
-         let forwarded = forwarded.body(request.body().clone()).map_err(|_| "request")?;
-@@ -245,3 +245,9 @@ impl Fallback {
-         Ok(response)
-     }
+ 
++            // Account changes are refused in admin mode on a project, unless the route's label allows them.
++            if (
++                $isSignedIn
++                && $project->getId() !== 'console'
++                && $mode === APP_MODE_ADMIN
++                && $namespace === 'account'
++                && $route->getMethod() !== Request::METHOD_GET
++                && $route->getLabel('adminMode', null) !== 'allow'
++            ) {
++                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
++            }
++
+             // DocumentsDB runs only on MongoDB and VectorsDB only on PostgreSQL, while an
+             // installation deploys just the engine backing the platform, so neither is on
+             // until an operator provisions that engine and says so. Closed to everyone --
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/create.rs` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ pub const ROUTE: Route = route!(
+     name: "createDevice",
+     sdk: "createDevice",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Create device",
+     description: "Create an account switching device. A device is a container, scoped to one browser or app install, that holds multiple sessions and tracks which one is active. Once a device exists, session creation endpoints attach the new session to it automatically, so a single browser can stay signed in to several accounts and switch between them. A device holds at most one session per user: signing in again as a user it already holds replaces that user's session. The device lives as long as its newest session.\n\nThe device secret is returned in a cookie. Run this on app start: if the browser already has a valid device, the existing one is returned with the same status code instead of an error, so it is always safe to call.\n\nEvery session that joins the device rotates the device secret and re-issues the cookie, so an earlier copy of the secret stops working. A client that keeps the secret itself, rather than relying on the cookie, must replace it from each session response.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/delete.rs` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ pub const ROUTE: Route = route!(
+     name: "deleteDevice",
+     sdk: "deleteDevice",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Delete device",
+     description: "Delete the account switching device for the current browser. Every session the device holds is signed out, each firing its own session delete event, the device is removed, and both the device and session cookies are cleared. Use the string 'current' to reference the current browser's device.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/devices/session/update.rs` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ pub const ROUTE: Route = route!(
+     name: "updateDeviceSession",
+     sdk: "updateDeviceSession",
+     scopes: SESSIONS_WRITE,
+-    labels: Labels { abuse: LIMITS, ..Labels::NONE },
++    labels: Labels { abuse: LIMITS, admin_mode: true, ..Labels::NONE },
+     summary: "Update device session",
+     description: "Switch the active account on an account switching device to one of the sessions it holds. The chosen session becomes active and its secret is written to the browser's session cookie, so subsequent requests authenticate as that account. Use the string 'current' to reference the current browser's device.\n\nSwitching rotates the chosen session's secret. Any other holder of that session, such as a copy kept elsewhere, stops working, so a session should not be shared across devices.",
+     group: "devices",
+```
+
+**File**: `crates/appwrite/account/src/http/account/jwts/create.rs` (modified, +1/-0)
+```diff
+@@ -29,6 +29,7 @@ pub const ROUTE: Route = route!(
+         abuse: JWT_LIMITS,
+         authentication: Some(Authentication::Jwt),
+         impersonation: Some(Impersonation::Allow),
++        admin_mode: true,
+         ..Labels::NONE
+     },
+     dry_run: true,
+```
+
+**File**: `crates/appwrite/account/tests/support/mod.rs` (modified, +1/-1)
+```diff
+@@ -291,7 +291,7 @@ fn filtered(key: &str, filter: &str) -> Attribute {
+     attribute
+ }
+ 
+-fn strings(values: &[&str]) -> Value {
++pub fn strings(values: &[&str]) -> Value {
+     utopia_database::value::list(values.iter().map(|v| Value::from(*v)))
+ }
+ 
+```
+
+**File**: `crates/appwrite/account/tests/writes.rs` (modified, +83/-1)
+```diff
+@@ -3,11 +3,13 @@
+ 
+ mod support;
+ 
++use appwrite_account::Account;
+ use appwrite_core::auth::jwt;
+ use appwrite_core::database::documents::Attributes;
++use appwrite_core::platform::Module;
+ use serde_json::{Value as Json, json};
+ use support::{
+-    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, messages, refused, remove_databases, send, stack,
++    ADA, ADMIN, Answer, CY, DEE, EVE, OPENSSL_KEY, Stack, get, key, messages, refused, remove_databases, send, stack,
+ };
+ use utopia_database::{Document, Query, Value};
+ 
+@@ -478,3 +480,83 @@ async fn a_project_without_jwt_authentication_issues_none() {
+     assert_eq!(answer.body["message"], "JWT authentication is disabled for this project");
+     remove_databases("jwt-disabled");
  }
 +
-+/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
-+/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
-+fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
-+    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
++/// The console user signed in in admin mode, as an owner of `p1`'s organization.
++const AS_ADMIN: [(&str, &str); 2] = [ADMIN, ("x-appwrite-mode", "admin")];
++
++/// Makes the console user an owner of `p1`'s organization.
++async fn own_project(stack: &Stack) {
++    let console = &stack.console;
++    let skip = console.authorization();
++    let organization = support::document("org", &["any"], &[("name", Value::from("Org"))]);
++    let organization = skip.skip(console.create_document("teams", organization)).await.unwrap();
++    let sequence = |document: &Document| document.sequence().map(utopia_database::value::to_text).unwrap();
++    let admin = skip.skip(console.get_document("users", "admin", Vec::new(), false)).await.unwrap();
++    let fields = [
++        ("userId", Value::from("admin")),
++        ("userInternalId", Value::from(sequence(&admin).as_str())),
++        ("teamId", Value::from("org")),
++        ("roles", support::strings(&["owner"])),
++        ("confirm", Value::Bool(true)),
++    ];
++    skip.skip(console.create_document("memberships", support::document("mo", &["any"], &fields))).await.unwrap();
++    let mut updates = Document::default();
++    updates.put("teamInternalId", Value::from(sequence(&organization).as_str()));
++    skip.skip(console.update_document("projects", "p1", updates)).await.unwrap();
 +}
++
++#[utopia_async::test]
++async fn admin_mode_on_a_project_changes_no_account() {
++    let stack = stack("admin_mode", "{}").await;
++    own_project(&stack).await;
++    let refused_write = "Admin mode is not allowed for account changes";
++    let answer = stack.send("DELETE", "/v1/account", &AS_ADMIN, json!({})).await;
++    assert_eq!(refused(&answer), (400, "general_bad_request"), "{}", answer.body);
++    assert_eq!(answer.body["message"], refused_write);
++    assert!(stack.deletes().await.is_empty(), "a refused delete left a job");
++    assert!(stack.events().await.is_empty() && stack.audits().await.is_empty(), "a refused write left messages");
++
++    // Reads, by HEAD too, still answer with the console user.
++    let account = get(&stack.platform, "/v1/account", &AS_ADMIN).await;
++    assert_eq!((account.status, &account.body["$id"]), (200, &json!("admin")), "{}", account.body);
++    assert_eq!(send(&stack.platform, "HEAD", "/v1/account", &AS_ADMIN).await.status, 200);
++
++    // Every write of the module is refused, but for those labelled, also when a project key is
++    // sent with the session.
++    let key = key(&["account", "sessions.write", "targets.write"]);
++    let session = ADMIN.1.trim_start_matches("a_session_console=");
++    let with_key = [("x-appwrite-session", session), ("x-appwrite-key", key.as_str()), AS_ADMIN[1]];
++    let cookies = json!({"a_session_console": session}).to_string();
++    let fallback = [("x-fallback-cookies", cookies.as_str()), with_key[1], AS_ADMIN[1]];
++    let mut writes = 0;
++    for route in Account.rust_routes() {
++        if route.namespace() != "account" || *route.method() == "GET" || route.labels().admin_mode {
++            continue;
++        }
++        let target = route.path().split('/').map(|part| if part.starts_with(':') { "x" } else { part });
++        let target = target.collect::<Vec<_>>().join("/");
++        for headers in [&AS_ADMIN[..], &with_key[..], &fallback[..]] {
++            let answer = stack.send(route.method().as_str(), &target, headers, json!({})).await;
++            assert_eq!(refused(&answer), (400, "general_bad_request"), "{} {target}: {}", route.method(), answer.body);
++            assert_eq!(answer.body["message"], refused_write, "{} {target}", route.method());
++        }
++        writes += 1;
++    }
++    assert!(writes > 10, "only {writes} account writes were asked");
++    let jwt = stack.send("POST", "/v1/account/jwts", &AS_ADMIN, json!({})).await;
++    assert_eq!(jwt.status, 201, "{}", jwt.body);
++
++    // A key alone is not signed in as a user.
++    let keyed = stack.send("DELETE", "/v1/account/targets/x/push", &with_key[1..], json!({})).await;
++    assert_eq!(refused(&keyed), (404, "user_target_not_found"), "{}", keyed.body);
++
++    let mut allowed: Vec<_> =
++        Account.routes().iter().filter(|route| route.labels().admin_mode).map(|route| route.name()).collect();
++    allowed.
 ```
 
-**File**: `crates/appwrite/core/src/platform/layers.rs` (modified, +15/-0)
+**File**: `crates/appwrite/core/src/platform/hooks/init/auth/mod.rs` (modified, +12/-0)
 ```diff
-@@ -727,6 +727,21 @@ mod tests {
-         assert!(points[0].attributes.iter().any(|(name, value)| name == "reason" && *value == "disabled".into()));
+@@ -272,6 +272,18 @@ fn authorize(context: &Context, key_actor: bool, actor_email: Option<String>) ->
+         }
      }
  
-+    /// A user agent PHP's clients send with a Latin-1 byte (read as U+FFFD) or in UTF-8: forwarded
-+    /// as is, though http 1.6 refuses non-ASCII text from a `&str`.
-+    #[utopia_async::test]
-+    async fn php_serves_a_declined_request_with_a_non_ascii_header() {
-+        let (endpoint, sent) = php();
-+        let telemetry = MemoryTelemetry::new();
-+        let mut service = FallbackLayer::new(fallback(&endpoint, &telemetry)).layer(Declining { reason: "notFound" });
-+
-+        for agent in ["Chrome Caf\u{FFFD}/1.0", "Chrome Café/1.0"] {
-+            assert_eq!(answer(&mut service, "POST", &[("user-agent", agent), ("cookie", "a=é")]).await, (200, false));
-+        }
-+        assert_eq!(sent.load(std::sync::atomic::Ordering::SeqCst), 2);
-+        assert_eq!(outcomes(&telemetry), ["forwarded"; 2]);
++    // Account changes are refused in admin mode on a project, unless the
++    // route's label allows them.
++    if context.mode == Mode::Admin
++        && !context.project.is_console()
++        && context.user.is_some()
++        && context.route.namespace() == "account"
++        && *context.route.method() != Method::GET
++        && !context.route.labels().admin_mode
++    {
++        return Err(Error::with_message(ErrorType::GeneralBadRequest, "Admin mode is not allowed for account changes"));
 +    }
 +
-     #[utopia_async::test]
-     async fn php_serves_unmatched_requests_once() {
-         let (endpoint, sent) = php();
-```
-
-**File**: `crates/utopia/http/src/response.rs` (modified, +12/-1)
-```diff
-@@ -972,7 +972,9 @@ fn head_response(
-             for (name, values) in headers {
-                 let Ok(name) = HeaderName::from_bytes(name.as_bytes()) else { continue };
-                 for v in values {
--                    if let Ok(v) = HeaderValue::from_str(v) {
-+                    // From the bytes: http 1.6 refuses non-ASCII text from a `&str` (obs-text,
-+                    // e.g. a UTF-8 file name), which PHP sends as it is.
-+                    if let Ok(v) = HeaderValue::from_bytes(v.as_bytes()) {
-                         headers_out.append(name.clone(), v);
-                     }
-                 }
-@@ -999,6 +1001,15 @@ fn head_response(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn non_ascii_header_values_are_sent() {
-+        let mut r = Response::with_body(StatusCode::OK, "text/plain", "");
-+        r.add_header("content-disposition", "attachment; filename=\"café.txt\"");
-+        let http = r.into_http();
-+        let value = http.headers().get("content-disposition").expect("header kept");
-+        assert_eq!(value.as_bytes(), "attachment; filename=\"café.txt\"".as_bytes());
-+    }
-+
-     #[test]
-     fn staged_stream() {
-         use http_body_util::BodyExt;
+     // Products an operator provisions (DocumentsDB, VectorsDB, embeddings)
+     // are closed to everyone, keys included, until turned on.
+     if !context.route.namespace().is_empty() && !product_enabled(&state.config.products, context.route.namespace()) {
 ```
 
 ---
 
-### Incident Patch 2: `e6e9c428` (2026-12-19)
-**Commit Message**: test(database): add MongoDB to the concurrent update test; fail on a missing CI fixture
+### Incident Patch 2: `6249e93e` (2026-12-23)
+**Commit Message**: Merge pull request #17780 from appwrite/chore/quiet-write-checks
 
-MongoDB serializes through a session transaction and a retried write
-conflict, not a row lock, so it gets its own case. In CI's database-crate job
-a missing server now fails the test instead of skipping, so a pass means the
-writers ran. The readback line says snapshot, not held, for SQLite.
+chore(databases): log a readback only when it is not a match
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/appwrite/databases/src/readback.rs` (modified, +25/-5)
+**File**: `crates/appwrite/databases/src/readback.rs` (modified, +4/-0)
 ```diff
-@@ -105,6 +105,30 @@ impl Commit {
-     }
- }
+@@ -300,6 +300,10 @@ impl Outcome {
  
-+/// How an update guarded its row, for the mismatch line. SQLite has no row locks: its guarantee
-+/// is that a write on a stale snapshot fails, so it never reads `held`.
-+fn lock_word(adapter: &str, locked: Option<bool>) -> &'static str {
-+    match (locked, adapter) {
-+        (Some(true), "sqlite") => "snapshot",
-+        (Some(true), _) => "held",
-+        (Some(false), _) => "not_held",
-+        (None, _) => "none",
-+    }
-+}
-+
-+#[cfg(test)]
-+mod lock_words {
-+    use super::lock_word;
-+
-+    #[test]
-+    fn sqlite_never_claims_a_row_lock() {
-+        assert_eq!(lock_word("sqlite", Some(true)), "snapshot");
-+        assert_eq!(lock_word("mariadb", Some(true)), "held");
-+        assert_eq!(lock_word("mongodb", Some(false)), "not_held");
-+        assert_eq!(lock_word("postgres", None), "none");
-+    }
-+}
-+
- // Only log the comparison labels, never a document or a driver error.
- struct MismatchLog {
-     route: &'static str,
-@@ -120,11 +144,7 @@ impl Drop for MismatchLog {
-         // Which engine wrote, and whether an update held its row until commit, so a mismatch
-         // from two writers that did not serialize tells itself apart from a bad write.
-         let adapter = self.detail.engine();
--        let row_lock = match self.detail.row_locked() {
--            Some(true) => "held",
--            Some(false) => "not_held",
--            None => "none",
--        };
-+        let row_lock = lock_word(adapter, self.detail.row_locked());
-         if matches!(route, "updateDocument" | "updateRow") {
-             tracing::info!(parent: None, route, word = "mismatch", reason = "none", ?fields, recheck, adapter, row_lock, "database update readback");
+     fn record(&self, word: &'static str, reason: &'static str) {
+         self.count(word, reason);
++        // The counter is enough for a row that was stored as written.
++        if word == "match" {
++            return;
++        }
+         if self.update {
+             tracing::info!(parent: None, route = self.route, word, pre = self.pre, reason, "database update readback");
          } else {
 ```
 
-**File**: `crates/utopia/database/tests/concurrent_update.rs` (modified, +58/-16)
+**File**: `crates/appwrite/databases/tests/readback.rs` (modified, +7/-5)
 ```diff
-@@ -5,7 +5,9 @@
- //! one a strictly later version. A readback that finds the same version with different content
- //! reports a Mismatch, so equal versions would mean two writers overwrote each other unseen.
- //!
--//! The engines the Cloud shared tier runs. A server that is not reachable skips its test.
-+//! The engines Cloud runs, and MongoDB, which has no row lock to rely on. A server that is not
-+//! reachable skips its test, except in CI's `database-crate` job, where its fixtures are always
-+//! up and a missing one fails the test, so a pass there means the writers really ran.
- #![cfg(all(feature = "postgres", feature = "mariadb", feature = "mysql"))]
- 
- use std::sync::Arc;
-@@ -14,24 +16,56 @@ use utopia_database::adapter::sql::driver::Config;
- use utopia_database::adapter::sql::{Engine, Sql};
- use utopia_database::{Attribute, Authorization, Collection, Database, Document, Kind, Value};
- 
--async fn open(engine: Engine, database: &str, namespace: &str) -> Option<Database> {
-+/// No server: skip, unless CI promised the fixtures.
-+fn unreachable(what: &str, reason: &str) {
-+    assert_ne!(std::env::var("GITHUB_JOB").as_deref(), Ok("database-crate"), "{what} fixture missing: {reason}");
-+    eprintln!("skipping {what}: {reason}");
-+}
-+
-+#[derive(Clone, Copy, Debug)]
-+enum Target {
-+    Sql(Engine),
-+    #[cfg(feature = "mongo")]
-+    Mongo,
-+}
-+
-+async fn open(target: Target, database: &str, namespace: &str) -> Option<Database> {
-+    let adapter: Arc<dyn utopia_database::Adapter> = match target {
-+        Target::Sql(engine) => Arc::new(connect_sql(engine).await?),
-+        #[cfg(feature = "mongo")]
-+        Target::Mongo => Arc::new(connect_mongo(database).await?),
-+    };
-+    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
-+    let db = Database::new(adapter, cache);
-+    db.set_authorization(Arc::new(Authorization::new(false)));
-+    db.set_database(database).set_namespace(namespace);
-+    Some(db)
-+}
-+
-+#[cfg(feature = "mongo")]
-+async fn connect_mongo(schema: &str) -> Option<utopia_database::adapter::mongo::Mongo> {
-+    if std::net::TcpStream::connect(("127.0.0.1", 16717)).is_err() {
-+        unreachable("MongoDB", "nothing on localhost:16717");
-+        return None;
-+    }
-+    let config = utopia_mongo::Config::new(schema, "localhost", 16717, "root", "password");
-+    let client = utopia_mongo::Client::new(config).unwrap();
-+    Some(utopia_database::adapter::mongo::Mongo::new(Arc::new(client)).await.unwrap())
-+}
-+
-+async fn connect_sql(engine: Engine) -> Option<Sql> {
-     let config = match engine {
-         Engine::Postgres => Config::postgres("localhost", 16432).user("root").password("password"),
-         Engine::MariaDb => Config::mysql("localhost", 16306).user("root").password("password"),
-         _ => Config::mysql("localhost", 16307).user("root").password("password"),
-     };
--    let adapter = match Sql::connect(engine, config).await {
--        Ok(adapter) => adapter,
-+    match Sql::connect(engine, config).await {
-+        Ok(adapter) => Some(adapter),
-         Err(error) => {
--            eprintln!("skipping {engine:?}: {}", error.message());
--            return None;
-+            unreachable(&format!("{engine:?}"), error.message());
-+            None
+@@ -228,11 +228,13 @@ async fn check_http(test: &str, edition: &str, rate: f64, expected: usize) {
+     if probe {
+         let output = log.0.lock().unwrap();
+         let logs = String::from_utf8_lossy(&output);
+-        assert!(logs.lines().any(|line| line.contains("updateRow")
+-            && line.contains(r#"pre="coherent""#)
+-            && line.contains(r#"word="match""#)));
+-        for route in ["incrementDocumentAttribute", "decrementRowColumn"] {
+-            assert!(logs.lines().any(|line| line.contains(route) && line.contains("database update readback")));
++        // A row stored as written is only counted. The receipts of all writes stay.
++        assert!(!logs.contains(r#"word="match""#));
++        for route in ["updateDocument", "updateRow", "incrementDocumentAttribute", "decrementRowColumn"] {
++            assert!(
++                logs.lines().any(|line| line.contains(route) && line.contains("database write receipt")),
++                "{route}"
++            );
          }
--    };
--    let cache = Arc::new(utopia_cache::Cache::from_dyn(Arc::new(utopia_cache::None)));
--    let db = Database::new(Arc::new(adapter), cache);
--    db.set_authorization(Arc::new(Authorization::new(false)));
--    db.set_database(database).set_namespace(namespace);
--    Some(db)
-+    }
- }
- 
- fn patch(value: &str) -> Document {
-@@ -41,7 +75,7 @@ fn patch(value: &str) -> Document {
-     document
- }
- 
--async fn check(engine: Engine, label: &str) {
-+async fn check(engine: Target, label: &str) {
-     let (database, namespace) = (format!("conc_{label}"), "ns");
-     let Some(main) = open(engine, &database, namespace).await else { return };
-     let _ = main.delete(Some(&database)).await;
-@@ -101,15 +135,23 @@ async fn check(engine: Engine, label: &str) {
- 
- #[utopia_async::test(threads = 4)]
- async fn concurrent_updates_serialize_on_mariadb() {
--    check(Engine::MariaDb, "maria").await;
-+    check(Target::Sql(Engine::MariaDb), "maria").await;
- }
- 
- #[utopia_async::test(threads = 4)]
- async fn concurrent_updates_serialize_on_mysql() {
--    check(Engine::MySql, "mysql").await;
-+    check(Target::Sql(Engine::MySql), "mysql").await;
- }
- 
- #[utopia_async::test(threads = 4)]
- async fn concurrent_updates_serialize_on_postgres() {
--    check(Engine::Postgres, "pg").await;
-+    check(Target::Sql(Engine::Postgres), "pg").await;
-+}
-+
-+/// MongoDB: a single-node replica set. Its `locks_rows` holds only inside a session transaction,
-+/// so this is the engine most likely to let two writers share a version.
-+#[cfg(feature = "mongo")]
-+#[utopia_async::test(threads = 4)]
-+async fn concurrent_updates_serialize_on_mongo() {
-+    check(Target::Mongo, "mongo").await;
- }
+     }
+     assert_eq!(points().len(), expected);
 ```
 
 ---
 
-### Incident Patch 3: `913dc140` (2026-12-19)
-**Commit Message**: Merge pull request #17531 from appwrite/fix/cargo-lock-maintenance-blockers
+### Incident Patch 3: `342e78bf` (2026-12-23)
+**Commit Message**: fix(abuse): key email limits on the canonical address on the console only
 
-fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01F3M7tuqC1hqz5yqxG3U9z5
+Co-authored-by: Torsten Dittmann <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +264/-244)
+**File**: `crates/appwrite/core/src/platform/hooks/init/abuse.rs` (modified, +23/-15)
 ```diff
-@@ -46,7 +46,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
- dependencies = [
-  "cipher 0.5.2",
-  "cpubits",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "zeroize",
- ]
+@@ -161,18 +161,19 @@ fn values(context: &Context) -> Vec<(String, String)> {
+             Value::Number(n) => n.to_string(),
+             other => php_std::json::to_string(other, Flags::UNESCAPED_UNICODE).unwrap_or_else(|_| "{}".to_owned()),
+         };
+-        values.push(param(name, text));
++        values.push(param(name, text, context.project.id == "console"));
+     }
+     values
+ }
  
-@@ -66,12 +66,12 @@ dependencies = [
+ /// One `param.<name>` value. Sign in matches emails, and directories match
+-/// usernames, case-insensitively, so the limit must too. The aliases of one
+-/// inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so
+-/// they share a count.
+-fn param(name: &str, text: String) -> (String, String) {
++/// usernames, case-insensitively, so the limit must too. On the console the
++/// aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a
++/// count too.
++fn param(name: &str, text: String, console: bool) -> (String, String) {
+     let text = match name {
+-        "email" => canonical(text.to_ascii_lowercase()),
++        "email" if console => canonical(text.to_ascii_lowercase()),
++        "email" => text.to_ascii_lowercase(),
+         "username" => text.trim_matches(TRIM).to_ascii_lowercase(),
+         _ => text,
+     };
+@@ -220,25 +221,32 @@ mod tests {
+         assert_eq!(Limit::attempts(&[Part::Ip, Part::UserAgent], 1, 60).key(&[]), "ip:,userAgent:");
+     }
  
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -131,9 +131,9 @@ dependencies = [
+-    /// Every alias of one inbox keys one count, as PHP's `Limit::values()`
+-    /// keeps it, another inbox its own, and an address with no canonical form
+-    /// counts as written.
++    /// On the console every alias of one inbox keys one count, as PHP's
++    /// `Limit::values()` keeps it, another inbox its own, and an address with
++    /// no canonical form counts as written. Other projects keep the address.
+     #[test]
+-    fn inbox_aliases_share_one_key() {
++    fn console_inbox_aliases_share_one_key() {
+         let limit = Limit::attempts(&[Part::ProjectId, Part::Url, Part::Param("email")], 10, 3600);
+-        let key = |email: &str| {
++        let key = |email: &str, console: bool| {
+             let values = [
+                 ("projectId".to_owned(), "p1".to_owned()),
+                 ("url".to_owned(), "/v1/account".to_owned()),
+-                param("email", email.to_owned()),
++                param("email", email.to_owned(), console),
+             ];
+             limit.key(&values)
+         };
+         for alias in ["alexcarter@gmail.com", "Alex.Carter@gmail.com", "a.l.e.x.c.a.r.t.e.r+1@googlemail.com"] {
+-            assert_eq!(key(alias), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
++            assert_eq!(key(alias, true), "projectId:p1,url:/v1/account,param.email:alexcarter@gmail.com");
+         }
+-        assert_eq!(key("jordanmiller@gmail.com"), "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com");
+-        assert_eq!(param("email", "Not An Address".to_owned()).1, "not an address");
++        assert_eq!(
++            key("jordanmiller@gmail.com", true),
++            "projectId:p1,url:/v1/account,param.email:jordanmiller@gmail.com"
++        );
++        assert_eq!(param("email", "Not An Address".to_owned(), true).1, "not an address");
++        assert_eq!(
++            key("Alex.Carter+1@gmail.com", false),
++            "projectId:p1,url:/v1/account,param.email:alex.carter+1@gmail.com"
++        );
+     }
  
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "appwrite"
-@@ -575,9 +575,9 @@ checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
- 
- [[package]]
- name = "arrayvec"
--version = "0.7.8"
-+version = "0.7.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
-+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
- 
- [[package]]
- name = "as-slice"
-@@ -613,7 +613,7 @@ dependencies = [
-  "nuid",
-  "pin-project",
-  "portable-atomic",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "regex",
-  "ring",
-  "rustls-native-certs",
-@@ -654,9 +654,9 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
- 
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "av-scenechange"
-@@ -703,9 +703,9 @@ dependencies = [
- 
- [[package]]
- name = "backon"
--version = "1.6.0"
-+version = "1.7.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
-+checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
- dependencies = [
-  "fastrand",
- ]
-@@ -844,9 +844,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
- dependencies = [
-  "hybrid-array",
-  "zeroize",
-@@ -864,9 +864,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli"
--version = "9.1.3"
-+version = "9.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
-+checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -875,9 +875,9 @@ dependencies = [
- 
- [[package]]
- name = "brotli-decompressor"
--version = "6.4.1"
-+version = "6.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
-+checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
- dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -932,9 +932,9 @@ checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
- 
- [[package]]
- name = "bumpalo"
--version = "3.20.3"
-+version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "bytecheck"
-@@ -987,9 +987,9 @@ dependencies = [
- 
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "byteorder-lite"
-@@ -999,9 +999,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
- 
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- dependencies = [
-  "serde",
- ]
-@@ -1049,9 +1049,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.11.1"
-+version = "1.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--c
+     /// `param.a|b` is kept per whichever of the params the request carries, under the part's
 ```
 
-**File**: `Cargo.toml` (modified, +7/-2)
+**File**: `src/Appwrite/Abuse/Limit.php` (modified, +3/-3)
 ```diff
-@@ -216,6 +216,10 @@ tokio-rustls = { version = "0.26", default-features = false, features = ["ring",
- # libzstd 1.5.7, built from source and linked statically, as PHP's ext-zstd links it. No
- # `zstdmt`: multithreaded compression would start threads in a process that forks.
- zstd-safe = { version = "8", default-features = false, features = ["std"] }
-+# The libzstd zstd-safe builds: pinned exactly, because zstd-sys ships new libzstd releases in
-+# patch and minor versions (2.2.0 bundles 1.6.0) and utopia-compression's output must stay
-+# byte for byte PHP's. Move it only together with the libzstd PHP's ext-zstd links.
-+zstd-sys = { version = "=2.1.2", default-features = false }
- # libwebp, built from source and linked statically: lossy WebP. utopia-image's `libwebp` feature.
- webp = { version = "0.3", default-features = false }
- 
-@@ -259,8 +263,9 @@ time = "0.3"
- tokio-postgres = { version = "0.7.12", default-features = false, features = ["runtime"] }
- # The official MongoDB driver (utopia-mongo, and utopia-database's Mongo adapter through it)
- # and its BSON library; pure Rust, TLS on the workspace's rustls (ring). No SRV resolver: hosts
--# are dialled directly, as utopia-php/mongo dials them.
--mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
-+# are dialled directly, as utopia-php/mongo dials them. Held below 3.11: its `rustls-tls` feature
-+# hard-wires aws-lc-rs (no ring option), which would put a second rustls provider in the graph.
-+mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls"] }
- bson = { version = "3.1", features = ["serde_json-1"] }
- 
- # AES-256-GCM for appwrite-core's encrypted attributes (the `encrypt` filter), which PHP
+@@ -147,10 +147,10 @@ public static function values(Route $route, Request $request, Document $project,
+         foreach (\array_merge($request->getParams(), $pathParams) as $key => $value) {
+             if (! empty($value)) {
+                 $value = (\is_array($value) || \is_object($value)) ? (string) \json_encode($value) : (string) $value;
+-                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. The
+-                // aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) reach the same person, so they share a count.
++                // Sign in matches emails, and directories match usernames, case-insensitively, so the limit must too. On
++                // the console the aliases of one inbox (`a.lex+1@gmail.com`, `alex@gmail.com`) share a count too.
+                 $values['param.' . $key] = match ($key) {
+-                    'email' => self::canonical(\strtolower($value)),
++                    'email' => $project->getId() === 'console' ? self::canonical(\strtolower($value)) : \strtolower($value),
+                     'username' => \strtolower(\trim($value)),
+                     default => $value,
+                 };
 ```
 
-**File**: `apps/task-schedule-alerts/Cargo.lock` (modified, +9/-66)
+**File**: `tests/e2e/Services/Account/AccountBase.php` (modified, +2/-1)
 ```diff
-@@ -151,28 +151,6 @@ version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
--[[package]]
--name = "aws-lc-rs"
--version = "1.20.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
--dependencies = [
-- "aws-lc-sys",
-- "zeroize",
--]
--
--[[package]]
--name = "aws-lc-sys"
--version = "0.48.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
--dependencies = [
-- "cc",
-- "cmake",
-- "dunce",
-- "pkg-config",
--]
--
- [[package]]
- name = "backon"
- version = "1.7.1"
-@@ -229,9 +207,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.2"
-+version = "0.12.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
-+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
- dependencies = [
-  "hybrid-array",
- ]
-@@ -290,13 +268,11 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.14.0"
-+version = "1.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
-+checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
- dependencies = [
-  "find-msvc-tools",
-- "jobserver",
-- "libc",
-  "shlex",
- ]
- 
-@@ -317,15 +293,6 @@ dependencies = [
-  "rand_core 0.10.1",
- ]
- 
--[[package]]
--name = "cmake"
--version = "0.1.58"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
--dependencies = [
-- "cc",
--]
--
- [[package]]
- name = "cmov"
- version = "0.5.4"
-@@ -617,7 +584,7 @@ version = "0.11.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
- dependencies = [
-- "block-buffer 0.12.2",
-+ "block-buffer 0.12.3",
-  "const-oid 0.10.3",
-  "crypto-common 0.2.2",
-  "ctutils",
-@@ -634,12 +601,6 @@ dependencies = [
-  "syn 3.0.10",
- ]
- 
--[[package]]
--name = "dunce"
--version = "1.0.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
--
- [[package]]
- name = "ed25519"
- version = "2.2.3"
-@@ -1282,16 +1243,6 @@ dependencies = [
-  "syn 2.0.119",
- ]
- 
--[[package]]
--name = "jobserver"
--version = "0.1.36"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
--dependencies = [
-- "getrandom 0.4.4",
-- "libc",
--]
--
- [[package]]
- name = "js-sys"
- version = "0.3.107"
-@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
- 
- [[package]]
- name = "mongodb"
--version = "3.11.0"
-+version = "3.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
-+checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
- dependencies = [
-  "base64 0.22.1",
-  "bitflags",
-@@ -1823,12 +1774,6 @@ dependencies = [
-  "spki",
- ]
- 
--[[package]]
--name = "pkg-config"
--version = "0.3.34"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
--
- [[package]]
- name = "portable-atomic"
- version = "1.15.0"
-@@ -2136,7 +2081,6 @@ version = "0.23.49"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
- dependencies = [
-- "aws-lc-rs",
-  "log",
-  "once_cell",
-  "ring",
-@@ -2173,7 +2117,6 @@ version = "0.103.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
- dependencies = [
-- "aws-lc-rs",
-  "ring",
-  "rustls-pki-types",
-  "untrusted",
-@@ -2458,9 +2401,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
- 
- [[package]]
- name = "smallvec"
--version = "1.16.6"
-+version = "1.16.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
-+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
- 
- [[package]]
- name = "socket2"
+@@ -549,7 +549,8 @@ public function testAccountCreateLimitPerInbox(): void
+         $create = fn (string $email): array => $this->client->call(Client::METHOD_POST, '/account', [
+             'origin' => 'http://localhost',
+             'content-type' => 'application/json',
+-            'x-appwrite-project' => $this->getProject()['$id'],
++            // Inbox aliases share a count on the console only
++            'x-appwrite-project' => 'console',
+             // A fresh address each time, so only the per-inbox limit can refuse
+             'x-forwarded-for' => '198.51.100.' . random_int(1, 254),
+         ], [
 ```
 
-**File**: `apps/task-schedule-alerts/Cargo.toml` (modified, +2/-1)
+**File**: `tests/unit/Abuse/LimitTest.php` (modified, +12/-9)
 ```diff
-@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
- [dependencies]
- appwrite-worker = { path = "../../crates/appwrite/worker" }
- futures-util = { version = "0.3", optional = true }
--mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
-+# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
-+mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
- mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
- redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
- rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
-```
-
-**File**: `apps/task-schedule-functions/Cargo.lock` (modified, +2/-59)
-```diff
-@@ -151,28 +151,6 @@ version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
+@@ -143,24 +143,27 @@ public function testDirectoryUsernameVariantsShareOneKey(): void
+         $this->assertSame(['projectId:project,url:/v1/account/sessions/ldap,param.username:alice'], \array_values(\array_unique($keys)));
+     }
  
--[[package]]
--name = "aws-lc-rs"
--version = "1.20.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
--dependencies = [
-- "aws-lc-sys",
-- "zeroize",
--]
+-    public function testInboxAliasesShareOneKey(): void
++    public function testConsoleInboxAliasesShareOneKey(): void
+     {
+         $route = new Route('POST', '/v1/account/sessions/email');
+         $limit = Limit::failures(['projectId', 'url', 'param.email'], 10);
 -
--[[package]]
--name = "aws-lc-sys"
--version = "0.48.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
--dependencies = [
-- "cc",
-- "cmake",
-- "dunce",
-- "pkg-config",
--]
--
- [[package]]
- name = "backon"
- version = "1.7.1"
-@@ -295,8 +273,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
- dependencies = [
-  "find-msvc-tools",
-- "jobserver",
-- "libc",
-  "shlex",
- ]
+-        $keys = [];
+-        foreach (['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com'] as $email) {
++        $key = function (string $email, string $projectId) use ($route, $limit): string {
+             $swoole = new SwooleRequest();
+             $swoole->server = ['remote_addr' => '203.0.113.10', 'request_method' => 'POST'];
+             $swoole->post = ['email' => $email];
  
-@@ -317,15 +293,6 @@ dependencies = [
-  "rand_core 0.10.1",
- ]
- 
--[[package]]
--name = "cmake"
--version = "0.1.58"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
--dependencies = [
-- "cc",
--]
--
- [[package]]
- name = "cmov"
- version = "0.5.4"
-@@ -634,12 +601,6 @@ dependencies = [
-  "syn 3.0.10",
- ]
- 
--[[package]]
--name = "dunce"
--version = "1.0.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
--
- [[package]]
- name = "ed25519"
- version = "2.2.3"
-@@ -1282,16 +1243,6 @@ dependencies = [
-  "syn 2.0.119",
- ]
- 
--[[package]]
--name = "jobserver"
--version = "0.1.36"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
--dependencies = [
-- "getrandom 0.4.4",
-- "libc",
--]
--
- [[package]]
- name = "js-sys"
- version = "0.3.107"
-@@ -1485,9 +1436,9 @@ checksum = "851fac73f7fe22f6a3ab87f720ce509cae7c9fd08e7dd27866cc232dee07ccf4"
- 
- [[package]]
- name = "mongodb"
--version = "3.11.0"
-+version = "3.10.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "60938225c35a391e1664afbfcfcf597959a6b0deaf55e9c7a32cd10944b21ec1"
-+checksum = "526a3c2997c705268a415b470c16f97566dbe50ddf7e3bbe546d2f6f6b3782fc"
- dependencies = [
-  "base64 0.22.1",
-  "bitflags",
-@@ -1823,12 +1774,6 @@ dependencies = [
-  "spki",
- ]
- 
--[[package]]
--name = "pkg-config"
--version = "0.3.34"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
--
- [[package]]
- name = "portable-atomic"
- version = "1.15.0"
-@@ -2136,7 +2081,6 @@ version = "0.23.49"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
- dependencies = [
-- "aws-lc-rs",
-  "log",
-  "once_cell",
-  "ring",
-@@ -2173,7 +2117,6 @@ version = "0.103.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
- dependencies = [
-- "aws-lc-rs",
-  "ring",
-  "rustls-pki-types",
-  "untrusted",
-```
-
-**File**: `apps/task-schedule-functions/Cargo.toml` (modified, +2/-1)
-```diff
-@@ -22,7 +22,8 @@ mongodb = ["dep:mongodb", "dep:futures-util"]
- [dependencies]
- appwrite-worker = { path = "../../crates/appwrite/worker" }
- futures-util = { version = "0.3", optional = true }
--mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
-+# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
-+mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"], optional = true }
- mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"], optional = true }
- redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
- rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
-```
-
-**File**: `apps/task-stats-resources/Cargo.lock` (modified, +193/-195)
-```diff
-@@ -10,12 +10,12 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -31,6 +31,15 @@ dependencies = [
-  "memchr",
- ]
- 
-+[[package]]
-+name = "android_system_properties"
-+version = "0.1.7"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
-+dependencies = [
-+ "libc",
-+]
+-            $keys[] = $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => 'project']), new Document(['$id' => 'user']), []));
+-        }
++            return $limit->key(Limit::values($route, new Request($swoole), new Document(['$id' => $projectId]), new Document(['$id' => 'user']), []));
++        };
 +
- [[package]]
- name = "appwrite-logging"
- version = "0.1.0"
-@@ -89,15 +98,15 @@ version = "0.53.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "486635b3139935dcea5b88d219c5998aefa3c5b99e9a204312b93ac3aa10b30f"
- dependencies = [
-- "base64",
-+ "base64 0.22.1",
-  "bytes",
-  "futures-util",
-  "memchr",
-  "nkeys",
-  "nuid",
-  "pin-project",
-  "portable-atomic",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "regex",
-  "ring",
-  "rustls-native-certs",
-@@ -138,15 +147,15 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
++        $keys = \array_map(fn (string $email): string => $key($email, 'console'), ['alexcarter@gmail.com', 'Alex.Carter@gmail.com', 'a.l.e.x.c.a.r.t.e.r+1@googlemail.com', 'jordanmiller@gmail.com']);
  
- [[package]]
- name = "autocfg"
--version = "1.5.1"
-+version = "1.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
-+checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
- 
- [[package]]
- name = "backon"
--version = "1.6.0"
-+version = "1.7.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
-+checksum = "bb749c29d5eec277b9d87fa91883d43b3c11057adf8c4c6e1a257943ecbcdf9b"
- dependencies = [
-  "fastrand",
- ]
-@@ -157,6 +166,12 @@ version = "0.22.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
- 
-+[[package]]
-+name = "base64"
-+version = "0.23.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
+-        // Gmail delivers every alias to one inbox, so they share one count, and another inbox keeps its own.
++        // Gmail delivers every alias to one inbox, so on the console they share one count, and another inbox keeps its own.
+         $this->assertSame([
+-            'projectId:project,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
+-            'projectId:project,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
++            'projectId:console,url:/v1/account/sessions/email,param.email:alexcarter@gmail.com',
++            'projectId:console,url:/v1/account/sessions/email,param.email:jordanmiller@gmail.com',
+         ], \array_values(\array_unique($keys)));
 +
- [[package]]
- name = "base64ct"
- version = "1.8.3"
-@@ -192,9 +207,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
- dependencies = [
-  "hybrid-array",
- ]
-@@ -206,7 +221,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b3f109694c4f45353972af96bf97d8a057f82e2d6e496457f4d135b9867a518c"
- dependencies = [
-  "ahash",
-- "base64",
-+ "base64 0.22.1",
-  "bitvec",
-  "getrandom 0.3.4",
-  "hex",
-@@ -232,30 +247,30 @@ dependencies = [
- 
- [[package]]
- name = "bumpalo"
--version = "3.20.3"
-+version = "3.20.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
-+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- dependencies = [
-  "serde",
- ]
- 
- [[package]]
- name = "cc"
--version = "1.11.1"
-+version = "1.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4ff2a8126fff0f8c839080d619675a585e61720bb12d2baceae45769fd66f155"
-+checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -274,7 +289,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
- dependencies = [
-  "cfg-if",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "rand_core 0.10.1",
- ]
- 
-@@ -286,9 +301,9 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
- 
- [[package]]
- name = "combine"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+checksum = "4975c25ba6a0c525b83
-```
-
-**File**: `apps/task-stats-resources/Cargo.toml` (modified, +2/-1)
-```diff
-@@ -18,7 +18,8 @@ appwrite-worker = { path = "../../crates/appwrite/worker" }
- async-nats = "0.53"
- futures-util = "0.3"
- getrandom = "0.3"
--mongodb = { version = "3.10", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
-+# Below 3.11: its `rustls-tls` hard-wires aws-lc-rs; TLS stays on ring like the workspace.
-+mongodb = { version = ">=3.10, <3.11", default-features = false, features = ["compat-3-3-0", "bson-3", "rustls-tls", "dns-resolver"] }
- mysql_async = { version = "0.37", default-features = false, features = ["minimal-rust"] }
- redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
- rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
++        // Other projects keep the address as written, lowercased.
++        $this->assertSame('projectId:project,url:/v1/account/sessions/email,param.email:alex.carter+1@gmail.com', $key('Alex.Carter+1@gmail.com', 'project'));
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17532** (2026-12-19): perf(task-schedule-functions): batch and prewarm snapshot reconcile (@loks0n)
-- **PR #17531** (2026-12-19): fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock refreshes (@ChiragAgg5k)
-- **PR #17530** (2026-12-19): test(database): prove concurrent updates serialize; name the engine in readback mismatches (@ChiragAgg5k)
-- **PR #17528** (2026-12-19): feat(rust-storage): port bucket CRUD writes and remaining preview features (@loks0n)
-- **PR #17527** (2026-12-19): feat(rust): add standalone task-schedule-functions scheduler (@loks0n)
-- **PR #17526** (2026-12-19): feat(console): mark the inbox read in bulk and refresh it over realtime (@ChiragAgg5k)
+- **PR #17781** (2026-12-23): feat(console): turn DNSSEC on or off in domain settings, behind a flag (@ChiragAgg5k)
+- **PR #17780** (2026-12-23): chore(databases): log a readback only when it is not a match (@ChiragAgg5k)
+- **PR #17779** (2026-12-23): fix(vcs): answer 400 when a list of installations is searched (@ChiragAgg5k)
+- **PR #17778** (2026-12-23): fix(console): keep the Sentry packages on one version (@ChiragAgg5k)
+- **PR #17777** (2026-12-23): chore(deps): bump utopia-php/database to 10.6.0 (@ChiragAgg5k)
+- **PR #17776** (2026-12-23): feat(abuse): count console email limits per canonical address (@TorstenDittmann)
 
 ---
 
@@ -3120,41 +2548,45 @@ fix(rust): keep libzstd 1.5.7, ring-only TLS and non-ASCII headers across lock r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust): send non-ASCII header values as bytes under http 1.6
+## X. Empirical Invariant Guard in api.php
 
 **RULE**:
-When implementing operations in `crates/appwrite/core/src/fallback.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/controllers/shared/api.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1762876f`: rust): send non-ASCII header values as bytes under http 1.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4831357e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/core/src/fallback.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/controllers/shared/api.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                forwarded = forwarded.header(name, header_value(value)?);
-            forwarded = forwarded.header(http::header::COOKIE, header_value(line)?);
-            forwarded = forwarded.header("x-forwarded-for", header_value(&chain)?);
+        // An API key replaces the user below, so note first whether the request is signed in as one
+        $isSignedIn = ! $user->isEmpty();
 
-/// `value` as a header value, its bytes as they came: http 1.6 refuses non-ASCII text from a
-/// `&str`, but a header may carry it (obs-text), and PHP takes it as sent.
-fn header_value(value: &str) -> Result<http::HeaderValue, &'static str> {
-    http::HeaderValue::from_bytes(value.as_bytes()).map_err(|_| "request")
-}
+            // Account changes are refused in admin mode on a project, unless the route's label allows them.
+            if (
+                $isSignedIn
+                && $project->getId() !== 'console'
+                && $mode === APP_MODE_ADMIN
+                && $namespace === 'account'
+                && $route->getMethod() !== Request::METHOD_GET
+                && $route->getLabel('adminMode', null) !== 'allow'
+            ) {
+                throw new Exception(Exception::GENERAL_BAD_REQUEST, 'Admin mode is not allowed for account changes');
+            }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                forwarded = forwarded.header(name, value);
-            forwarded = forwarded.header(http::header::COOKIE, line);
-            forwarded = forwarded.header("x-forwarded-for", chain);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1762876f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4831357e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "27e48800",
+    "sourceVersion": "aa063135",
     "license": "BSD-3-Clause",
-    "contentHash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
-    "lastHarvestedAt": "2026-12-19T22:14:52.987Z",
+    "contentHash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
+    "lastHarvestedAt": "2026-12-23T11:37:30.255Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {
@@ -12785,8 +12785,8 @@
     "sourceUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceVersion": "hf-internlm-sage-s2.1-flash",
     "license": "Open-Source",
-    "contentHash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
-    "lastHarvestedAt": "2026-12-17T11:58:23.677Z",
+    "contentHash": "fd574f009793d819b9ef82c8292e3786e17acffc60b5bf7c21fa0672820aba5a",
+    "lastHarvestedAt": "2026-12-23T11:37:22.367Z",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash"
   },
   "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {

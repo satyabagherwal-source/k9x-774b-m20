@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-23T10:15:30.092Z",
-    "lastVerified": "2026-12-23T10:15:30.092Z",
+    "lastChecked": "2026-12-23T11:37:33.436Z",
+    "lastVerified": "2026-12-23T11:37:33.436Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T11:20:35.717Z",
-    "lastVerified": "2026-12-23T11:20:35.717Z",
+    "lastChecked": "2026-12-23T11:37:34.997Z",
+    "lastVerified": "2026-12-23T11:37:34.997Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -474,14 +474,14 @@
     "officialUrl": "https://github.com/appwrite/appwrite",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T22:14:50.510Z",
-    "lastVerified": "2026-12-19T22:14:50.510Z",
+    "lastChecked": "2026-12-23T11:37:28.350Z",
+    "lastVerified": "2026-12-23T11:37:28.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-appwrite-appwrite",
-    "contentHash": "6ac2b2611caff3dbb7e77919e20c0de6c5e1ebecf4e607e52269c2a1d1ed3d97",
+    "contentHash": "5b00d3d94abfea722b7e8ac0e110c030292912e6ab58de9ef8c7e1a8ffa29d02",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -907,9 +907,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-22T02:40:46.125Z",
+    "lastChecked": "2026-12-23T11:37:30.960Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-22T02:40:46.125Z"
+    "lastVerified": "2026-12-23T11:37:30.960Z"
   },
   "ducaale-xh": {
     "name": "ducaale/xh",
@@ -1817,8 +1817,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T03:23:52.655Z",
-    "lastVerified": "2026-12-23T03:23:52.655Z",
+    "lastChecked": "2026-12-23T11:37:28.221Z",
+    "lastVerified": "2026-12-23T11:37:28.221Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -3264,9 +3264,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-21T18:01:49.707Z",
+    "lastChecked": "2026-12-23T11:37:18.230Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-21T18:01:49.707Z"
+    "lastVerified": "2026-12-23T11:37:18.230Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
@@ -6989,12 +6989,12 @@
     "lastVerified": "2026-12-20T22:06:33.921Z"
   },
   "kubeshark-kubeshark": {
-    "name": "kubeshark/kubeshark",
+    "name": "kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-22T05:12:29.322Z",
-    "lastVerified": "2026-12-22T05:12:29.322Z",
+    "lastChecked": "2026-12-23T11:37:25.966Z",
+    "lastVerified": "2026-12-23T11:37:25.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubeshark-kubeshark",
@@ -7003,7 +7003,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "23df2c85"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -15128,12 +15129,12 @@
     "officialUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T11:58:22.718Z",
-    "lastVerified": "2026-12-17T11:58:22.718Z",
+    "lastChecked": "2026-12-23T11:37:21.215Z",
+    "lastVerified": "2026-12-23T11:37:21.215Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
-    "contentHash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
+    "contentHash": "fd574f009793d819b9ef82c8292e3786e17acffc60b5bf7c21fa0672820aba5a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
