@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T22:54:16.027Z",
+  "last_updated": "2026-12-23T23:08:09.243Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -575,14 +575,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
-      "content_hash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
-      "verified_at": "2026-12-19T01:37:35.136Z",
+      "content_hash": "21ae91942a1202a3443e3af370145338b65873dcca0d7c68849a6550237ca1cc",
+      "verified_at": "2026-12-23T23:07:54.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:37:35.136Z"
+      "last_updated": "2026-12-23T23:07:54.230Z"
     },
     "akhilaaa3/Jev-Omni": {
       "repository": "akhilaaa3/Jev-Omni",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
-      "verified_at": "2026-12-22T16:55:51.807Z",
+      "content_hash": "e59b16f4d42f9a9bfb745f5058fb88b1fa27c4b3d2507bb6e0d06b5d7f02627c",
+      "verified_at": "2026-12-23T23:08:05.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T16:55:51.807Z"
+      "last_updated": "2026-12-23T23:08:05.415Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
-      "verified_at": "2026-12-23T06:29:16.777Z",
+      "content_hash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
+      "verified_at": "2026-12-23T23:07:57.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T06:29:16.777Z"
+      "last_updated": "2026-12-23T23:07:57.108Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -5106,14 +5106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openreplay-openreplay",
-      "content_hash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
-      "verified_at": "2026-12-20T03:43:25.581Z",
+      "content_hash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
+      "verified_at": "2026-12-23T23:08:02.830Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T03:43:25.581Z"
+      "last_updated": "2026-12-23T23:08:02.830Z"
     },
     "kumahq/kuma": {
       "repository": "kumahq/kuma",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
-      "verified_at": "2026-12-22T07:22:00.262Z",
+      "content_hash": "79ce219bc8d190c5a2172be166fad9f74a90f2046a27b1202bbede142a19dfeb",
+      "verified_at": "2026-12-23T23:08:09.242Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T07:22:00.262Z"
+      "last_updated": "2026-12-23T23:08:09.242Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",

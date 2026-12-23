@@ -4,24 +4,24 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "25d9b5ee",
+  "source_version": "cb6e9706",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T10:18:30.758Z",
+  "timestamp": "2026-12-23T23:08:09.690Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `25d9b5ee`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T10:18:30.758Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `cb6e9706`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T23:08:09.690Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow/infinity:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:18:28.104Z  
+> **Harvest Timestamp**: 2026-12-23T23:08:07.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4798 stars
+- **Stars / Engagement**: 4803 stars
 
 ---
 
@@ -1395,403 +1395,464 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25d9b5ee` (2026-12-17)
-**Commit Message**: fix(rust-engine): restore nightly Loom and fix slow test failures (#3670)
+### Incident Patch 1: `1e11520c` (2026-12-23)
+**Commit Message**: fix(rust-engine): preserve secondary index entries across COPY (#3675)
 
-**File**: `.github/workflows/rust_engine.yml` (modified, +10/-5)
+**File**: `rust_engine/crates/executor/src/engine/ddl.rs` (modified, +1/-0)
 ```diff
-@@ -51,9 +51,8 @@ env:
-   # These are the *target-scoped* variables, not `RUSTFLAGS`: cargo appends them
-   # to the section's list, so the `link-arg=-fuse-ld=mold` in `config.toml`
-   # survives and the later `-C target-cpu=` wins. `RUSTFLAGS` would replace the
--  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
--  # deliberately - they want a clean slate - and pass the linker flag themselves
--  # where it matters.
-+  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-+  # deliberately to instrument the target build.
-   #
-   # AVX2 baseline (Haswell, 2013). The binary carries no AVX-512: `crc32fast`
-   # was the only source of it, and it is patched to a slicing-by-8 stand-in
-@@ -337,6 +336,11 @@ jobs:
-             -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
-             -metadir .scratch/tla/WalRecovery/state -workers 4 \
-             rust_engine/tla/WalRecovery/WalRecovery.tla
-+          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-+            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-+            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-+            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-+            rust_engine/tla/WalRecovery/WalRecovery.tla
-           run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
-             -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-             -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
-@@ -1258,8 +1262,9 @@ jobs:
-         working-directory: rust_engine
-         # Exhaustive interleavings of the `prepare_commit_ts_ += 2` protocol
-         # `TxnManager::reserve_commit_ts` / `turn_done` implement, including the
--        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
--        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
-+        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-+        # because a global --cfg loom disables tokio::fs in storage.
-+        run: cargo test -p txn --features loom --lib loom_model
-       - name: Miri (pure-Rust front end)
-         working-directory: rust_engine
-         run: |
+@@ -321,6 +321,7 @@ impl Engine {
+             );
+             for id in &secondary_ids {
+                 entry.secondary.incomplete.remove(id);
++                entry.secondary.coverage_incomplete.remove(id);
+                 entry.secondary.indexes.remove(id);
+                 entry.secondary.disk.remove(id);
+                 entry.secondary.low.remove(id);
 ```
 
-**File**: `rust_engine/crates/common/src/log.rs` (modified, +6/-1)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +0/-28)
 ```diff
-@@ -383,7 +383,12 @@ pub fn set_level(level: Level) {
- /// [`FieldValue::string`] (quoted) or [`FieldValue::raw`] (already JSON, e.g.
- /// [`json_array`]):
- ///
--/// ```ignore
-+/// ```
-+/// use common::log::{json_array, FieldValue};
-+/// use common::log_info;
-+///
-+/// let rows = [r#"{"id":1}"#, r#"{"id":2}"#];
-+/// let n = rows.len();
- /// log_info!("reclaim plan: {} table(s)", n; tables = n, total_mib = 476u64);
- /// log_info!("reclaim plan"; tables = FieldValue::raw(&json_array(rows)));
- /// ```
+@@ -292,34 +292,6 @@ impl Engine {
+         readers
+     }
+ 
+-    pub(crate) fn install_secondary_pgm_readers(&self, table: &str, index_id: u64, kind: KeyKind) {
+-        let tkey = self.table_key(table);
+-        // The readers are the **catalog's** chunk list, not this call's: a
+-        // build restricted to one segment (`build_index_of_segment`, which is
+-        // what an import does) writes one record, and replacing the list with
+-        // just that one dropped every other segment's chunk from the in-memory
+-        // reader set - a query then answered for the imported rows only.
+-        let readers: Vec<(u64, Arc<storage::secondary_segment::SecondarySegmentReader>)> = self
+-            .catalog_index_files(table, index_id)
+-            .into_iter()
+-            .filter_map(|(segment, _, path)| {
+-                let reader =
+-                    storage::secondary_segment::SecondarySegmentReader::open_with_kind(&path, kind)
+-                        .ok()?;
+-                Some(((segment as u64) << 32, Arc::new(reader)))
+-            })
+-            .collect();
+-        let meta: Vec<(u64, usize)> = readers
+-            .iter()
+-            .map(|(base, reader)| (*base, reader.row_count()))
+-            .collect();
+-        let mut tables = self.tables.lock().unwrap();
+-        let entry = tables.entry(tkey).or_default();
+-        entry.secondary.incomplete.remove(&index_id);
+-        entry.secondary.disk.insert(index_id, readers);
+-        entry.secondary.chunk_meta.insert(index_id, meta);
+-    }
+-
+     /// Applies `delta` to the cached live-row count of `table`.
+     pub(crate) fn note_live_rows(&self, table: &str, delta: isize) {
+         let key = self.table_key(table);
 ```
 
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +63/-16)
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +1008/-59)
 ```diff
-@@ -1243,7 +1243,8 @@ impl Engine {
-         // not produce - otherwise a checkpoint that started before an import
-         // committed deleted the block the import had just written, and the
-         // segment was left with rows and no file.
--        let known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        let mut known_segments: Vec<u32> = counts.iter().map(|(segment, _)| *segment).collect();
-+        known_segments.extend_from_slice(self.deferred_import_segments(db_id, meta.id));
-         // `NewTxn::Checkpoint` writes the rows of the transactions that had
-         // finished by `bound_ts`: a block holds the rows whose append was
-         // stamped at or before it (`GetRowCnt1` -> `GetRowCount(begin_ts)`).
-@@ -3670,9 +3671,16 @@ impl Engine {
-     /// them - a tail of B lost at every reopen that raced a checkpoint
-     /// (`ix_08: 238 rows after restart, expected 325`).
-     pub fn recover_block_floors(&self) -> Result<std::collections::HashMap<String, u64>> {
-+        self.replay_block_floors(|_, _| true)
+@@ -187,6 +187,8 @@ struct SecondaryBuild {
+ /// last dump, the tails a dump has frozen but not yet registered, and the
+ /// column's declared type - the one the writer encoded the tail's keys with.
+ struct SecondarySnapshot {
++    index_id: u64,
++    generation: u64,
+     disk: Option<SecondaryDiskChunks>,
+     low: Option<SecondaryLowChunks>,
+     tail: Option<Arc<SecondaryIndex>>,
+@@ -235,6 +237,23 @@ pub(crate) fn set_analyzer_fill_hook(hook: AnalyzerFillHook) {
+     ANALYZER_FILL_HOOK.with(|slot| *slot.borrow_mut() = Some(hook));
+ }
+ 
++#[cfg(test)]
++type SecondaryBuildBoundaryHook = Box<dyn FnOnce(&Engine, &str, u64, u32, u64)>;
++
++#[cfg(test)]
++thread_local! {
++    /// Runs after a restricted secondary build sealed its target segment's
++    /// chunk and before the covered tail prefix is removed. The tests use it
++    /// to append a row to that same segment past the frozen build range.
++    static SECONDARY_BUILD_BOUNDARY_HOOK: std::cell::RefCell<Option<SecondaryBuildBoundaryHook>> =
++        const { std::cell::RefCell::new(None) };
++}
++
++#[cfg(test)]
++pub(crate) fn set_secondary_build_boundary_hook(hook: SecondaryBuildBoundaryHook) {
++    SECONDARY_BUILD_BOUNDARY_HOOK.with(|slot| *slot.borrow_mut() = Some(hook));
++}
++
+ #[cfg(test)]
+ thread_local! {
+     /// How many of the next catalog reads of [`Engine::try_hydrate_analyzers`]
+@@ -413,6 +432,16 @@ impl Engine {
+         Ok(())
+     }
+ 
++    /// Marks a secondary index's coverage unproven so queries scan and a
++    /// later restricted install or reload cannot certify it.
++    fn mark_secondary_coverage_incomplete(&self, table: &str, index_id: u64) {
++        let key = self.table_key(table);
++        let mut tables = self.tables.lock().unwrap();
++        let entry = tables.entry(key).or_default();
++        entry.secondary.coverage_incomplete.insert(index_id);
++        entry.secondary.incomplete.insert(index_id);
 +    }
 +
-+    pub(crate) fn replay_block_floors(
-+        &self,
-+        mirrored: impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<std::collections::HashMap<String, u64>> {
-         let mut floors = std::collections::HashMap::new();
-         for meta in self.storage.catalog.list_tables()? {
--            let floor = self.restore_blocks(&meta.name)?;
-+            let floor = self.block_replay_floor(&meta.name, &mirrored)?;
-             // The replay names a table the way the WAL does (`default_db.t`), so
-             // the key has to be that form even when the catalog lists a bare one.
-             floors.insert(self.qualified_table(&meta.name), floor);
-@@ -3692,6 +3700,14 @@ impl Engine {
-     /// bytes, and it is why `appends:`/`append_ts:`/`deletes:` do not have to be
-     /// persisted anywhere the reference would not have them.
-     pub(crate) fn restore_blocks(&self, table: &str) -> Result<u64> {
-+        self.block_replay_floor(table, &|_, _| true)
-+    }
-+
-+    fn block_replay_floor(
-+        &self,
-+        table: &str,
-+        mirrored: &impl Fn(BlockId, u64) -> bool,
-+    ) -> Result<u64> {
-         let table = self.qualified_table(table);
-         let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&table) else {
-             return Ok(0);
-@@ -3738,7 +3754,13 @@ impl Engine {
-                 appends.push(total);
-                 append_ts.push(create.create_ts);
-                 appends_copy.push(0);
--                newest = newest.max(create.create_ts);
-+                // An import proves only that its own segment is durable. Its
-+                // timestamp cannot cover earlier buffered rows in other segments.
-+                if mirrored(*id, create.create_ts) {
-+                    newest = newest.max(create.create_ts);
-+                } else {
-+                    self.txn.observe_recovered_ts(create.create_ts);
-+                }
-                 segment_first_ts
-                     .entry(id.segment_id)
-                     .or_insert(create.create_ts);
-@@ -3784,11 +3806,10 @@ impl Engine {
-         let mut order: Vec<String> = Vec::new();
-         let mut rows: std::collections::HashMap<String, Vec<(usize, Vec<Value>)>> =
-             Default::default();
--        // The block files do not change while this replay runs (it only fills
--        // the append buffer), so the ids they already hold are computed once
--        // per table. Re-reading them per frame made a directory with a few
--        // hundred import frames quadratic: the 100k-row insert suite never got
--        // past its restart.
-+        // Keep physical row order for the journal. COPY can put a later
-+        // segment on disk while earlier INSERTs still live only in the WAL.
-+        let mut recovered_batches: std::collections::HashMap<String, Vec<(usize, u64, u64)>> =
-+            Default::default();
-         let mut on_disk_by_table: std::collections::HashMap<
-             String,
-             std::collections::HashSet<usize>,
-@@ -3964,9 +3985,14 @@ impl Engine {
-                     }
+     /// Maps a secondary index's published chunks and indexes the rows they do
+     /// not cover.
+     ///
+@@ -531,6 +560,7 @@ impl Engine {
+                     .find(|&offset| offset < first || offset - first >= span)
+                 {
+                     common::log_error!("mem index recovery: {table}.{} segment {segment}: chunk {chunk_id} offset {offset} outside base {first}, length {span}; skipping index", im.name);
++                    self.mark_secondary_coverage_incomplete(&table, im.id);
+                     return Ok(());
                  }
-             }
--            // One `create` per append transaction, stamped with its commit ts.
--            let record = self.note_append(&table, attributed.len(), false, None);
--            self.settle_append_at(&table, record, append.commit_ts);
-+            let Some((first, _)) = attributed.first() else {
-+                continue;
-+            };
-+            recovered_batches.entry(table.clone()).or_default().push((
-+                *first,
-+                attributed.len() as u64,
-+                append.commit_ts,
-+            ));
-             // Straight into the columnar buffer, with the attribution the frame
-             // gave: the live schema only supplies the defaults a row's own
-             // schema could not.
-@@ -3996,6 +4022,9 @@ impl Engine {
-                 order.push(table.clone());
-             }
+                 match &reader {
+@@ -591,6 +621,7 @@ impl Engine {
+         // Predicate lookups use this reader for the whole table. If a
+         // segment is invalid, leave the reader unpublished so queries scan.
+         if prefixes.values().any(Option::is_none) {
++            self.mark_secondary_coverage_incomplete(&table, im.id);
+             return Ok(());
          }
-+        for (table, batc
+         {
+@@ -1586,18 +1617,82 @@ impl Engine {
+     ) -> Result<()> {
+         let (build_epoch, build_read_ts, pending_at_build) =
+             self.patch_build_snapshot_with_read_ts(table, read_ts_override);
+-        let (mut build, spans) =
++        let (mut build, spans, readers_were_incomplete) =
+             self.start_secondary_build(table, column, index_id, build_read_ts, only_segment)?;
++        let mut built_target_range: Option<(u32, u64)> = None;
+         for (segment, slots) in spans {
+             if only_segment.is_none_or(|id| id == segment) {
+-                self.build_secondary_segment(&mut build, segment, slots)?;
++                if let Err(error) = self.build_secondary_segment(&mut build, segment, slots) {
++                    // COPY rows can carry stored defaults absent from the staged
++                    // literals, so a preserved tail is not proof of coverage.
++                    let key = self.table_key(table);
++                    if let Some(entry) = self.tables.lock().unwrap().get_mut(&key) {
++                        entry.secondary.coverage_incomplete.insert(index_id);
++                        entry.secondary.incomplete.insert(index_id);
++                    }
++                    return Err(error);
++                }
++                if only_segment == Some(segment) {
++                    let built_chunk = if build.low_card {
++                        build
++                            .meta
++                            .iter()
++                            .any(|(base, _)| (*base >> 32) == u64::from(segment))
++                    } else {
++                        build
++                            .disk
++                            .iter()
++                            .any(|(base, _)| (*base >> 32) == u64::from(segment))
++                    };
++                    if built_chunk {
++                        built_target_range = Some((segment, slots));
++                    }
++                }
++            }
++        }
++        // A restricted build replaces only its target segment's frozen row
++        // range `0..slots`. Rows of other segments and rows appended to the
++      
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +5/-0)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +5/-0)
 ```diff
-@@ -680,6 +680,11 @@ impl Engine {
-         // Compaction rewrites segments, so both the manual and the periodic
-         // task require `kWritable` (`compaction_process_impl.cpp:270-295`).
-         self.ensure_writable()?;
-+        // INSERT and UPDATE reserve row IDs before joining the batch gate.
-+        // Exclude those reservations while choosing and publishing the merged
-+        // segment, in the same lock order as COPY (import, batch, bottom).
-+        let allocation = self.import_gate(table);
-+        let _exclusive = allocation.write().await;
-         // One write batch at a time per table: a compaction moves every row it
-         // merges and drops the buffer entries of the segments it consumed, so
-         // it must not interleave with an import's commit or with its block
+@@ -6140,8 +6140,13 @@ impl DropScope<'_> {
+ /// empty and `Cleanup` had no files to reclaim).
+ #[derive(Default)]
+ pub(crate) struct SecondaryIndexes {
++    /// Changes when a build or seal mutates a shared tail; invalidates old probes.
++    pub(crate) build_generation: u64,
+     /// Readers must scan while the initial build is incomplete or failed.
+     pub(crate) incomplete: std::collections::HashSet<u64>,
++    /// A build left coverage unproven; reader reload alone cannot restore it.
++    /// Cleared only after a successful full build installs its replacement.
++    pub(crate) coverage_incomplete: std::collections::HashSet<u64>,
+     /// Memory tails: rows written since the last chunk dump, one per index.
+     ///
+     /// Shared behind an `Arc` so a scan or a bulk insert can hold one index's
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/cleanup.rs` (modified, +5/-0)
+**File**: `rust_engine/crates/executor/src/update_import_ut.rs` (modified, +465/-0)
 ```diff
-@@ -200,6 +200,11 @@ impl Engine {
-             let Ok(segment) = segment.parse::<u32>() else {
-                 continue;
-             };
-+            if let (Ok(db), Ok(table)) = (db.parse(), table.parse()) {
-+                if self.deferred_import_segments(db, table).contains(&segment) {
+@@ -86,6 +86,16 @@ async fn copy(e: &Engine, table: &str, path: &str) {
+     .await;
+ }
+ 
++/// The physical plan text for `sql`, one line per row.
++async fn plan_text(e: &Engine, sql: &str) -> String {
++    h::rows(e, &format!("EXPLAIN PHYSICAL {sql}"))
++        .await
++        .into_iter()
++        .flatten()
++        .collect::<Vec<_>>()
++        .join("\n")
++}
++
+ /// C++ `src/unit_test/storage/new_catalog/update_ut.cpp:470`
+ /// (`TestTxnUpdate.test_update_multiple_blocks`): updating every other row
+ /// keeps 2*8192 rows visible, with half carrying the updated values.
+@@ -983,3 +993,458 @@ async fn a_varchar_with_a_tab_keeps_its_columns() {
+     assert_eq!(got[0][1], tricky);
+     assert_eq!(got[0][2], "7");
+ }
++
++/// A successful COPY must not drop the secondary entries of rows an earlier
++/// INSERT left in a different segment's memory tail. The regression query is
++/// checked through the physical plan so a full scan cannot hide the miss.
++#[tokio::test]
++async fn copy_keeps_secondary_entries_from_earlier_insert_rows() {
++    let dir = tempdir().unwrap();
++    let e = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    create_table(&e).await;
++    h::ok(
++        &e,
++        "CREATE INDEX idx_col1 ON db1.tb1 (col1) USING SECONDARY;",
++    )
++    .await;
++
++    let inserted: Vec<String> = (1..=5).map(|i| format!("({i},'insert-{i}')")).collect();
++    h::ok(
++        &e,
++        &format!("INSERT INTO db1.tb1 VALUES {};", inserted.join(", ")),
++    )
++    .await;
++    let before = "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;";
++    assert_eq!(
++        h::rows(&e, before).await,
++        vec![vec!["2".to_string(), "insert-2".to_string()]]
++    );
++    let plan = plan_text(&e, before).await;
++    assert!(plan.contains("INDEX SCAN"), "{before} plan:\n{plan}");
++
++    let copied: Vec<Vec<Literal>> = (6..=10)
++        .map(|i| vec![Literal::Int(i), Literal::Str(format!("copy-{i}"))])
++        .collect();
++    let path = csv(dir.path(), "copy.csv", &copied);
++    copy(&e, "db1.tb1", &path).await;
++
++    for (id, content) in [(2, "insert-2"), (7, "copy-7")] {
++        let sql = format!("SELECT col1, col2 FROM db1.tb1 WHERE col1 = {id};");
++        assert_eq!(
++            h::rows(&e, &sql).await,
++            vec![vec![id.to_string(), content.to_string()]],
++            "{sql}"
++        );
++        let plan = plan_text(&e, &sql).await;
++        assert!(plan.contains("INDEX SCAN"), "{sql} plan:\n{plan}");
++    }
++    let all = h::rows(&e, "SELECT col1, col2 FROM db1.tb1 ORDER BY col1;").await;
++    assert_eq!(all.len(), 10);
++    assert_eq!(all[1], vec!["2".to_string(), "insert-2".to_string()]);
++    assert_eq!(all[6], vec!["7".to_string(), "copy-7".to_string()]);
++
++    e.flush().await.unwrap();
++    assert_eq!(
++        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;").await,
++        vec![vec!["2".to_string(), "insert-2".to_string()]]
++    );
++    assert_eq!(
++        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 7;").await,
++        vec![vec!["7".to_string(), "copy-7".to_string()]]
++    );
++    let e = h::reopen(e, dir.path()).await;
++    assert_eq!(
++        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 2;").await,
++        vec![vec!["2".to_string(), "insert-2".to_string()]]
++    );
++    assert_eq!(
++        h::rows(&e, "SELECT col1, col2 FROM db1.tb1 WHERE col1 = 7;").await,
++        vec![vec!["7".to_string(), "copy-7".to_string()]]
++    );
++}
++
++/// Repeated COPYs, a later INSERT and duplicate key values all remain
++/// reachable through both secondary indexes, with each row returned once.
++#[tokio::test]
++async fn copy_secondary_tail_handles_repeated_copies_inserts_and_duplicates() {
++    let dir = tempdir().unwrap();
++    let e = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    create_table(&e).await;
++    h::ok(
++        &e,
++        "CREATE INDEX idx_col1 ON db1.tb1 (col1) USING SECONDARY;",
++    )
++    .await;
++    h::ok(
++        &e,
++        "CREATE INDEX idx_col2 ON db1.tb1 (col2) USING SECONDARY;",
++    )
++    .await;
++
++    h::ok(
++        &e,
++        "INSERT INTO db1.tb1 VALUES (7,'insert-dup-a'), (7,'insert-dup-b'), (1,'insert-one');",
++    )
++    .await;
++    let copy1 = csv(
++        dir.path(),
++        "copy1.csv",
++        &[
++            vec![Literal::Int(7), Literal::Str("copy1-dup-a".into())],
++            vec![Literal::Int(2), Literal::Str("copy1-two".into())],
++        ],
++    );
++    copy(&e, "db1.tb1", &copy1).await;
++    let copy2 = csv(
++        dir.path(),
++        "copy2.csv",
++        &[
++            vec![Literal::Int(7), Literal::Str("copy2-dup-b".into())],
++            vec![Literal::Int(3), Literal::Str("copy2-three".into())],
++        ],
++    );
++    copy(&e, "db1.tb1", &copy2).await;
++    h::ok(
++        &e,
++        "INSERT INTO db1.tb1 VALUES (7,'later-dup-c'), (4,'later-four');",
++    )
++    .await;
++
++    assert_eq!(
++        h::rows(&e, "SELECT 
+```
+
+**File**: `rust_engine/crates/index/src/lib.rs` (modified, +116/-3)
+```diff
+@@ -285,8 +285,9 @@ impl SecondaryIndex {
+     /// `CheckSwapInLock`, minus the copy-of-dirty: readers merge both sides, so
+     /// the pending map can start out empty afterwards).
+     ///
+-    /// Lock order is `published` -> `pending`; `insert` only ever takes
+-    /// `pending`, so the two cannot deadlock.
++    /// Lock order is `pending` -> `published`, the same order `lookup` and
++    /// `remove_segment_prefix` take; `insert` only ever takes `pending`, so
++    /// the two cannot deadlock.
+     fn fold(&self) {
+         let mut pending = self.pending.lock().unwrap();
+         if pending.is_empty() {
+@@ -295,7 +296,12 @@ impl SecondaryIndex {
+         let mut merged = (*self.snapshot()).clone();
+         for (key, ids) in pending.iter() {
+             match merged.get_mut(key) {
+-                Some(existing) => existing.extend_from_slice(ids),
++                Some(existing) => {
++                    existing.extend_from_slice(ids);
++                    // Both maps charged a key header; the merged map owns one.
++                    self.bytes
++                        .fetch_sub(key.len() + 16 + 24, AtomicOrdering::Relaxed);
++                }
+                 None => {
+                     merged.insert(key.clone(), ids.clone());
+                 }
+@@ -613,6 +619,87 @@ impl SecondaryIndex {
+             let _ = bytes;
+         }
+     }
++
++    /// Drops the row ids of `segment` whose offset is below `end_offset` from
++    /// both maps, leaving newer rows of the same segment and all other
++    /// segments untouched.
++    ///
++    /// Used after a restricted build writes one segment's sealed chunk: the
++    /// build's frozen row range covers `0..end_offset`, while rows appended
++    /// to that segment afterwards must stay in the memory tail.
++    pub fn remove_segment_prefix(&self, segment: u32, end_offset: u64) {
++        fn prune(map: &Map, segment: u32, end_offset: u64) -> (Map, usize, usize) {
++            let mut out = Map::new();
++            let mut removed = 0usize;
++            let mut bytes = 0usize;
++            for (key, ids) in map {
++                let before = ids.len();
++                let kept: Vec<RowID> = ids
++                    .iter()
++                    .copied()
++                    .filter(|id| {
++                        let in_segment = (*id >> 32) == u64::from(segment);
++                        let offset = *id & 0xffff_ffff;
++                        !(in_segment && offset < end_offset)
++                    })
++                    .collect();
++                let gone = before - kept.len();
++                if gone == 0 {
++                    out.insert(key.clone(), kept);
 +                    continue;
 +                }
++                removed += gone;
++                if kept.is_empty() {
++                    bytes += key.len() + 16 + 24 + before * std::mem::size_of::<RowID>();
++                    continue;
++                }
++                bytes += gone * std::mem::size_of::<RowID>();
++                out.insert(key.clone(), kept);
 +            }
-             self.reclaim_segment(db, table, segment).await?;
-         }
-         // Include markers whose name record has already disappeared.
-```
-
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +8/-4)
-```diff
-@@ -3435,7 +3435,7 @@ impl Engine {
-             .await
-     }
- 
--    async fn remove_import_segments(
-+    pub(super) async fn remove_import_segments(
-         &self,
-         table: &str,
-         segments: &[u32],
-@@ -3446,7 +3446,11 @@ impl Engine {
-         }
-         let table = table.to_owned();
-         let segments = segments.to_vec();
--        self.flush_leaf(move |engine| {
-+        let engine = self.clone_owned();
-+        // Startup has no installed engine handle. The chunk store can also own
-+        // persistent mappings. Keep its directory sync and the synchronous
-+        // catalog batch off the runtime worker.
-+        let cleanup = move || {
-             let Some((db, id, _)) = engine.storage.catalog.table_record_cached(&table)? else {
-                 return Ok(());
-             };
-@@ -3519,8 +3523,8 @@ impl Engine {
-             store.flush()?;
-             engine.drop_block_maps(id);
-             failed.map_or(Ok(()), Err)
--        })
--        .await
-+        };
-+        crate::scheduler::scheduler().spawn_blocking(cleanup).await
-     }
- 
-     /// Commits the extents named by COPY. Its columns are already staged, so
-```
-
-**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +367/-9)
-```diff
-@@ -18,7 +18,339 @@
- 
- use super::*;
- 
-+/// Enumerate canonical import or segment directories left by interrupted COPY.
-+async fn numbered_directories(root: &std::path::Path, prefix: &str) -> Result<Vec<u64>> {
-+    let mut entries = match tokio::fs::read_dir(root).await {
-+        Ok(entries) => entries,
-+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
-+        Err(err) => return Err(Error::io(root, err)),
-+    };
-+    let mut ids = Vec::new();
-+    while let Some(entry) = entries.next_entry().await.map_err(|e| Error::io(root, e))? {
-+        let name = entry.file_name();
-+        let Some(id) = name
-+            .to_str()
-+            .and_then(|s| s.strip_prefix(prefix))
-+            .and_then(|s| s.parse::<u64>().ok())
-+        else {
-+            continue;
-+        };
-+        if name == format!("{prefix}{id}").as_str()
-+            && entry
-+                .file_type()
-+                .await
-+                .map_err(|e| Error::io(root, e))?
-+                .is_dir()
++            (out, removed, bytes)
++        }
 +        {
-+            ids.push(id);
-+        }
-+    }
-+    Ok(ids)
-+}
-+
-+type SegmentKey = (u64, u64, u32);
-+
-+/// A commit stamp is evidence only for the segment that the command created.
-+/// A crash before WAL append can leave the same stamp available to a later writer.
-+#[derive(Default)]
-+pub(super) struct BlockStamps {
-+    oldest: Option<u64>,
-+    mirrored: std::collections::HashSet<(SegmentKey, u64)>,
-+    creations: HashMap<SegmentKey, u64>,
-+}
-+
-+impl BlockStamps {
-+    pub(super) fn record(&mut self, cmd: &storage::WalCmd, ts: u64) {
-+        self.oldest = Some(self.oldest.map_or(ts, |oldest| oldest.min(ts)));
-+        let mut record = |db: &str, table: &str, segment, first: bool| {
-+            let (Ok(db), Ok(table)) = (db.parse(), table.parse()) else {
-+                return;
-+            };
-+            let key = (db, table, segment);
-+            if first {
-+                self.creations.insert(key, ts);
-+            }
-+            if !matches!(cmd, storage::WalCmd::Import { .. }) {
-+                self.mirrored.insert((key, ts));
-+            }
-+        };
-+        match cmd {
-+            storage::WalCmd::Import {
-+                db_id,
-+                table_id,
-+                segment_info,
-+                ..
-+            } => {
-+                record(db_id, table_id, segment_info.segment_id, true);
-+            }
-+            storage::WalCmd::Append {
-+                db_id,
-+                table_id,
-+                row_ranges,
-+                ..
-+            } => {
-+                for (row, _) in row_ranges {
-+                    record(db_id, table_id, row.segment_id, row.segment_offset == 0);
++            let mut unindexed = self.unindexed.lock().unwrap();
++            if let Some((lo, hi)) = unindexed.get(&u64::from(segment)).copied() {
++                if u64::from(hi) < end_offset {
++                    unindexed.remove(&u64::from(segment));
++                } else if u64::from(lo) < end_offset {
++                    unindexed.insert(u64::from(segment), (end_offset as u32, hi));
 +                }
 +            }
-+            storage::WalCmd::Compact {
-+                db_id,
-+                table_id,
-+                new_segment_infos,
-+                ..
-+            } => {
-+                for info in new_segment_infos {
-+                    record(db_id, table_id, info.segment_id, true);
-+                }
-+            }
-+            _ => {}
 +        }
-+    }
-+
-+    pub(super) fn mirrored(&self, id: storage::format::BlockId, ts: u64) -> bool {
-+        self.oldest.is_none_or(|oldest| ts < oldest)
-+            || self
-+                .mirrored
-+                .contains(&((id.db_id, id.table_id, id.segment_id), ts))
-+    }
-+}
-+
-+/// Freeze the evidence from the first open. Later checkpoints can cover
-+/// unrelated writes and cleanup may prune the original COPY frame.
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+struct CopyEvidence {
-+    checkpoint: u64,
-+    creation: Option<u64>,
-+}
-+
-+impl CopyEvidence {
-+    fn covers(self, ts: u64) -> bool {
-+        ts <= self.checkpoint || self.creation == Some(ts)
-+    }
-+
-+    async fn read(path: &Path) -> Result<HashMap<SegmentKey, Self>> {
-+        let contents = match tokio::fs::read_to_string(path).await {
-+            Ok(contents) => contents,
-+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(HashMap::new()),
-+            Err(err) => return Err(Error::io(path, err)),
-+        };
-+        let invalid = || Error::Storage(format!("invalid COPY recovery file {}", path.display()));
-+        let (header, body) = contents.split_once('\n').ok_or_else(invalid)?;
-+        if header != format!("COPY1 {:08x}", storage::crc32_ieee(body.as_bytes())) {
-+            return Err(invalid());
++        let mut pending = self.pending.lock().unwrap();
++        let (next, removed, bytes) = prune(&pending, segment, end_offset);
++        *pending = next;
++        if removed > 0 {
++            self.rows.fetch_sub(removed, AtomicOrdering::Relaxed);
 +        }
-+        let mut records = HashMap::new();
-+        for line in body.lines() {
-+            let mut fields = line.split_ascii_whitespace();
-+            let mut number = || {
-+                fields
-+                    .next()
-+                    .and_then(|field| field.parse::<u64>().ok())
-+                    .ok_or_else(invalid)
-+            };
-+            let key = (
-+                number()?,
-+                number()?,
-+                u32::try_from(number()?).map_err(|_| invalid())?,
++        if bytes > 0 {
++            let _ = self.bytes.try_update(
++                AtomicOrdering::Relaxed,
++                AtomicOrdering::Relaxed,
++                |current| Some(current.saturating_sub(bytes)),
 +            );
-+            let checkpoint = number()?;
-+            let creation = match num
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
-```diff
-@@ -7495,6 +7495,9 @@ impl EngineRef {
++        }
++        // Keep `pending` held across the published-map update: `fold` takes
++        // `pending` before copying `published`, so releasing it in between
++        // would let a fold restore the pruned entries without their row charge.
++        let mut published = self.published.write().unwrap();
++        let (next, removed, bytes) = prune(&published, segment, end_offset);
++        if removed > 0 {
++            let keys = next.len();
++            *published = Arc::new(next);
++            self.rows.fetch_sub(removed, AtomicOrdering::Relaxed);
++            self.published_keys.store(keys, AtomicOrdering::Relaxed);
++        }
++        if bytes > 0 {
++            let _ = self.bytes.try_update(
++                AtomicOrdering::Relaxed,
++                AtomicOrdering::Relaxed,
++                |current| Some(current.saturating_sub(bytes)),
++            );
++        }
++    }
+ }
  
- #[doc(hidden)]
- pub struct EngineInner {
-+    /// Physical IDs withheld from reads, allocation and cleanup until the
-+    /// next startup can resolve an interrupted COPY. A rename keeps the IDs.
-+    pub(crate) deferred_imports: std::sync::OnceLock<HashMap<(u64, u64), Vec<u32>>>,
-     /// Catalog + KV store (the reference's `Storage`).
-     pub(crate) storage: Storage,
-     pub(crate) txn: TxnManager,
+ impl Index for SecondaryIndex {
+@@ -910,4 +997,30 @@ mod t
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3670** (2026-12-17): fix(rust-engine): restore nightly Loom and fix slow test failures (@yuzhichang)
-- **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
-- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
-- **PR #3665** (2026-12-17): test(loadtest): resume interrupted phases and add row-triggered kill (@zzy1017-crypto)
-- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
-- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
+- **PR #3683** (2026-12-23): refactor(rust-engine): unify index tail sealing entry points (@yuzhichang)
+- **PR #3682** (2026-12-23): perf(query): reduce full-text and filtered search overhead (@qinling0210)
+- **PR #3680** (2026-12-22): feat(rust-engine): production-harden sparse BMP and SMVE indexes (@yingfeng)
+- **PR #3679** (2026-12-22): ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from source (@qinling0210)
+- **PR #3678** (2026-12-22): fix(storage): use each secondary index's own cardinality (@qinling0210)
+- **PR #3677** (2026-12-22): test: assert drop_table results in Python SDK table tests (@luxiaoyu070)
 
 ---
 
@@ -1811,44 +1872,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): restore nightly Loom and fix slow test failures
+## X. rust-engine): preserve secondary index entries across COPY
 
 **RULE**:
-When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/engine/ddl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25d9b5ee`: rust-engine): restore nightly Loom and fix slow test failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e11520c`: rust-engine): preserve secondary index entries across COPY. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/ddl.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  # list wholesale and drop mold. The sanitizer step sets `RUSTFLAGS`
-  # deliberately to instrument the target build.
-          run_tlc .scratch/tla/WalRecovery/tlc-import.log \
-            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
-            -config rust_engine/tla/WalRecovery/WalRecoveryImport.cfg \
-            -metadir .scratch/tla/WalRecovery/state-import -workers 4 \
-            rust_engine/tla/WalRecovery/WalRecovery.tla
-        # "smallest unfinished ts never runs ahead" rule. Scope Loom to txn
-        # because a global --cfg loom disables tokio::fs in storage.
-        run: cargo test -p txn --features loom --lib loom_model
+                entry.secondary.coverage_incomplete.remove(id);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  # list wholesale and drop mold. The loom and sanitizer steps set `RUSTFLAGS`
-  # deliberately - they want a clean slate - and pass the linker flag themselves
-  # where it matters.
-        # "smallest unfinished ts never runs ahead" rule. Takes ~15 s.
-        run: RUSTFLAGS="--cfg loom" cargo test -p txn --lib loom
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25d9b5ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e11520c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

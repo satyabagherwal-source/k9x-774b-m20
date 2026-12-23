@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T22:54:32.799Z",
-  "total_records": 4701,
+  "last_updated": "2026-12-23T23:08:19.430Z",
+  "total_records": 4705,
   "domains": {
     "A": {
       "total": 60,
@@ -1902,7 +1902,7 @@
       ]
     },
     "G": {
-      "total": 702,
+      "total": 704,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2605,11 +2605,13 @@
         "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-core-invariants",
         "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-hereti",
-        "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her"
+        "domain_intelligence-architecture-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-her",
+        "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants",
+        "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1279,
+      "total": 1281,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3889,7 +3891,9 @@
         "DOM-H-C0D6C6DD",
         "DOM-H-977D3638",
         "DOM-H-BA8FB429",
-        "DOM-H-7B740D2C"
+        "DOM-H-7B740D2C",
+        "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants"
       ]
     },
     "I": {
@@ -11260,8 +11264,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "b2a064e95c2f4b7cdb0240e632818ed687e9fbde5859fc41a43532fde92d5521",
-      "created_at": "2026-12-19T01:37:35.496Z"
+      "content_hash": "580d28dda57cffa9ac2c899b7fd238e48e94d11f4f5dfba4c2d6503cb620e90e",
+      "created_at": "2026-12-23T23:07:54.714Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -11329,8 +11333,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "6752cfc40202559d0ac86e678fdad3703ef893d41082037ee983521fdf2aa91e",
-      "created_at": "2026-12-19T01:38:02.331Z"
+      "content_hash": "245188739aa83cb78360262ef6c78c409c46bd2df12f5086938379afa7c4530a",
+      "created_at": "2026-12-23T23:08:17.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -13987,8 +13991,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "2d53bdcd3cdab3b06954295a2476c9565c0aca5e36a7a64cd8117e137a2a08b7",
-      "created_at": "2026-12-18T10:18:31.251Z"
+      "content_hash": "5898ae6db2903a6aae544a83aaabfb8ffb66af9e63a77b82af1401b3decfc5f7",
+      "created_at": "2026-12-23T23:08:10.148Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -27613,8 +27617,8 @@
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "repository": "authzed/spicedb",
-      "content_hash": "cf0422b76b4594b69e86574a0b0fc304328ebf91987168ac73163af2b7e6ebfa",
-      "created_at": "2026-12-11T08:58:13.907Z"
+      "content_hash": "ce073d7d627cffb7a0bc0ccf18376b89aff782ac51e1bd9527b0d5afad7228c6",
+      "created_at": "2026-12-23T23:08:06.407Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-",
@@ -85397,6 +85401,42 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T22:38:39.697Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: flox/flox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flox-flox-technical-construction-intelligence-flox-flox-core-invariants.md",
+      "repository": "flox/flox",
+      "content_hash": "50ec1bff58324c60f4c77679de52bb3f1cc59cb9d9aed8497845c9c063592d03",
+      "created_at": "2026-12-23T23:07:58.176Z"
+    },
+    "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: openreplay/openreplay Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openreplay-openreplay-architecture-intelligence-openreplay-openreplay-core-invar.md",
+      "repository": "openreplay/openreplay",
+      "content_hash": "187bc5710eb48bc129af36b06c8d5a8e96207a4ab82e882e8e3301c5a60f802e",
+      "created_at": "2026-12-23T23:08:03.817Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: flox-flox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flox-flox-learnings-technical-construction-intelligence-flox-flox-learnings-core.md",
+      "repository": "flox-flox-learnings",
+      "content_hash": "70211ba1eaf621e8960119b3cc29c83512a5cd92bb58822b132c8fef86c79aa4",
+      "created_at": "2026-12-23T23:08:16.225Z"
+    },
+    "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: openreplay-openreplay-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openreplay-openreplay-learnings-architecture-intelligence-openreplay-openreplay-.md",
+      "repository": "openreplay-openreplay-learnings",
+      "content_hash": "e8c04a8b41406632ce089c80f32fb56aa745b7aaf3a22496baca718c1782086d",
+      "created_at": "2026-12-23T23:08:19.430Z"
     }
   }
 }

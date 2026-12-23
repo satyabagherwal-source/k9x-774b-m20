@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T22:54:16.022Z",
-  "total_cycles_completed": 20108,
-  "total_learnings_persisted": 20108,
-  "total_rules_promoted": 16955,
+  "last_updated": "2026-12-23T23:08:09.239Z",
+  "total_cycles_completed": 20113,
+  "total_learnings_persisted": 20113,
+  "total_rules_promoted": 16959,
   "history": [
-    {
-      "timestamp": "2026-12-23T04:20:55.694Z",
-      "repository": "jithin-sabu/purge-app",
-      "learningId": "learn-github-jithin-sabu-purge-app",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:21:06.130Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:21:57.589Z",
-      "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-      "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:35:38.914Z",
-      "repository": "facebook/sam-3d-body-dinov3",
-      "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:35:46.530Z",
-      "repository": "chocoford/ExcalidrawZ",
-      "learningId": "learn-github-chocoford-excalidrawz",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T04:35:50.677Z",
       "repository": "meshery/meshery",
@@ -1403,6 +1368,41 @@
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:07:54.227Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:07:57.104Z",
+      "repository": "flox/flox",
+      "learningId": "learn-github-flox-flox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:08:02.826Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:08:05.410Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:08:09.239Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

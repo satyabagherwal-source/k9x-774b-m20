@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T03:43:36.450Z",
+  "timestamp": "2026-12-23T23:08:18.736Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openreplay-openreplay-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openreplay-openreplay-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T03:43:36.450Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:08:18.736Z`  
 > **Learning ID**: `LEARN-EVO-openreplay-openreplay-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source**: github ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
-> **Source Version**: `de09763d`  
+> **Source Version**: `4d851ebd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T03:43:23.154Z  
+> **Timestamp**: 2026-12-23T23:08:00.742Z  
 > **Learning ID**: `learn-github-openreplay-openreplay`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T03:43:23.147Z  
+> **Harvest Timestamp**: 2026-12-23T23:08:00.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13316 stars
+- **Stars / Engagement**: 13329 stars
 
 ---
 
@@ -871,11 +871,11 @@ from . import errors_details_ch as errors_details
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5417** (2026-12-21): **Jira integration: "Create Issue" returns 500 (TypeError: unexpected keyword argument 'integration_project_id')**
+  *Symptoms*: ## Bug description  With Jira Cloud connected, opening a session → ⋮ → Issues → Create Issue loads projects, issue types and assignees fine, but submitting the form returns **500 Internal Server Error**. No issue is created in Jira.  Expected API log:  ``` TypeError: JIRACloudIntegrationIssue.create_new_assignment() got an unexpected keyword argument 'integration_project_id' ```  ## Version  Reproduced on: self-hosted (Helm), chalice `v1.28.25` (repo commit `bc84d0f8`). The same mismatch is also present in `v2.0.0` and on `main`.  ## Root cause  This is the Jira counterpart of #4068. PR #4069 aligned `github_issue.py` with the base class, but `jira_cloud_issue.py` still uses `project_id`.  The base class (`api/chalicelib/core/issue_tracking/base_issue.py`) and the callers use `integration_project_id`:  ```python # api/chalicelib/core/sessions/sessions_assignments.py issue = integration.issue_handler.create_new_assignment(title=title, assignee=assignee, description=description,                                                         issue_type=issue_type,                                                         integration_project_id=integration_project_id) ... r = integration.issue_handler.get(integration_project_id=l["providerData"]["integrationProjectId"], ...) ... return integration.issue_handler.comment(integration_project_id=l["providerData"]["integrationProjectId"], ...) ```  But `api/chalicelib/core/issue_tracking/jira_cloud_issue.py` expects `project_id`:  ```python de
+
 - **Issue #5395** (2026-12-17): **start({ sessionHash }) starts a new session in a new tab because applySessionHash doesn't restore the session version**
   *Symptoms*: **Describe the issue**  We use `getSessionHash()` / `start({ sessionHash })` to keep one session going when a customer's journey moves to a new tab. In a fresh tab this never works: the tracker always starts a new session.  The cause in `@openreplay/tracker` 19.1.3:  1. `start()` calls `session.applySessionHash(hash)`, which writes the token (`__openreplay_token`) and page number (`__openreplay_pageno`) into `sessionStorage`. 2. Next it calls `checkSessionToken()`. That finds the token but no `__openreplay_token_version` in this tab's `sessionStorage`, so it sets `needNewSessionID = true`. 3. `/v1/web/start` is sent with `token: undefined`, so the backend creates a new session and the hash is ignored.  `applySessionHash` restores the token and page number but not the version. The BroadcastChannel path does carry it over (`adoptSessionVersion`), which is why a new tab joins correctly while another tab of the session is still open. The same applies to the deprecated `sessionToken` constructor option, which also goes through `applySessionHash`.  In the same tab it works only because the version key is already in that tab's `sessionStorage`. So `sessionHash` resumes a session only where it was hardly needed.  **Steps to reproduce**  1. Open a page with the tracker in tab A and start a session. Save `tracker.getSessionHash()` (for example in `localStorage`). 2. Close tab A. 3. Open the same page in tab B and call `tracker.start({ sessionHash: <saved hash> })`. 4. Look at the `POST
-
-- **Issue #5372** (2026-12-18): **Replay renders off-screen (looks blank) when the recorded page URL is long**
-  *Symptoms*: **Describe the issue** Session replays whose recorded page URL is long (about 2000 characters, like an encoded query string) appear as a blank screen. The replay is not empty, but the player's URL bar text (`a.m-player__url`, `white-space: nowrap` + truncate) widens the whole player off-screen.  **Steps to reproduce the issue** 1. Record a session on a page whose URL is about 2000+ characters long: `https://example.com/page?filters=<long encoded string>`. 2. Open the session in the player on app.openreplay.com. 3. The replay area is blank. Making the browser window much wider reveals part of the replay at the edge, and in DevTools `section.m-player` can reach a width > 10000px.  **Expected behavior** The URL bar truncates long URLs with an ellipsis, and the replay is centered and visible in the player regardless of URL length.  **Screenshots** <img width="1580" height="782" alt="Screenshot 2026-12-11 at 2 56 38 PM" src="https://github.com/user-attachments/assets/736d4f71-f46d-45f1-a105-ee541dfbacb7" />  **OpenReplay Environment**  - Frontend stack: React 19, React Router, urql, Zustand  - OpenReplay version: OpenReplay Cloud (app.openreplay.com), as of 2026-12-11  - Tracker version: @openreplay/tracker 19.2.0 (also seen with 19.0.1)  - Plugins used: tracker-assist 11.0.24, tracker-graphql 4.1.0, tracker-zustand 1.1.1  - Cloud provider: OpenReplay Cloud (SaaS)  - System specs: N/A (Cloud)  **Additional context** This CSS fixes it in the player: ```css .m-player, .m-player__url
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -892,348 +892,455 @@ from . import errors_details_ch as errors_details
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1eb0cfa` (2026-12-18)
-**Commit Message**: fix(security): update deps to resolve high CVEs in go services, otel-collector and assist
+### Incident Patch 1: `7b257e3a` (2026-12-23)
+**Commit Message**: fix(ci): move release tag on push, publish in run (#5429)
 
-**File**: `assist/Dockerfile` (modified, +4/-3)
+* test(ci): model release tag move and chart publish
+
+A merged fork PR did not move the release tag, because pull_request
+runs from forks get no secrets. The model checks the push trigger
+fix and the races around it.
+
+Bug.cfg shows the tag moves back with parallel runs. BugEventSha.cfg
+shows an old run or a rerun moves the tag back. BugPublishInput.cfg
+shows a lost or replaced helm-publish run skips a chart change.
+Design.cfg passes. Reach.cfg shows the design finishes.
+
+* test(ci): model publish job with chart git tag
+
+The publish job now runs in the same workflow run as the tag move.
+It reads "before" from the latest chart git tag, as chart-releaser
+and argo-helm do. A failed run creates no git tag, so the next run
+still sees the chart change.
+
+The model lets each write crash once and a human rerun the red run.
+Design passes. The bug configs fail as expected: the event commit
+moves the tag back, "before" from the run input loses a change, and
+a git tag before the helm push loses a change.
+
+* test(ci): spec update-tag push run and chart tags
+
+These tests come before the change and fail now. They pin the design
+that the mod
+
+**File**: `.github/specs/update-tag/Bug.cfg` (added, +21/-0)
 ```diff
-@@ -1,6 +1,6 @@
- FROM node:26-alpine
- LABEL Maintainer="Zavorotynskiy Alexander <zavorotynskiy@pm.me>"
--RUN apk add --no-cache tini
-+RUN apk upgrade --no-cache && apk add --no-cache tini
- 
- ARG envarg
- ARG GIT_SHA
-@@ -14,12 +14,13 @@ ENV ENTERPRISE_BUILD=${envarg} \
- WORKDIR /work
- COPY package.json .
- COPY package-lock.json .
--RUN npm install
-+RUN npm install && \
-+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
- COPY . .
- 
- RUN adduser -u 1001 openreplay -D
- USER 1001
- ADD --chown=1001 https://static.openreplay.com/geoip/dbip-city-lite.mmdb  $MAXMINDDB_FILE
- 
- ENTRYPOINT ["/sbin/tini", "--"]
--CMD npm start
-+CMD ["node", "server.js"]
+@@ -0,0 +1,21 @@
++\* Today: pull_request trigger, no group, event commit, before from the run input. Must fail.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "pr"
++  Serial = FALSE
++  Head = FALSE
++  Before = "input"
++  TagFirst = FALSE
++  MaxCrash = 1
++INVARIANTS
++  TypeOK
++  NoStalePublish
++  ChartTagHonest
++PROPERTIES
++  TagMonotone
++  TagReachesHead
++  PublishCovers
++CHECK_DEADLOCK FALSE
 ```
 
-**File**: `assist/package-lock.json` (modified, +11/-11)
+**File**: `.github/specs/update-tag/BugBeforeInput.cfg` (added, +21/-0)
 ```diff
-@@ -429,9 +429,9 @@
-       }
-     },
-     "node_modules/engine.io": {
--      "version": "6.6.11",
--      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
--      "integrity": "sha512-z34mGpLoY/82ZbkX1LqGMIaf3wjVMPL6gVC681QDqnmzJ26synI8qAE32P+a7UazmpJZ8UGrFIeAavgRfXzYrg==",
-+      "version": "6.6.13",
-+      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
-+      "integrity": "sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==",
-       "license": "MIT",
-       "dependencies": {
-         "@types/cors": "^2.8.12",
-@@ -442,7 +442,7 @@
-         "cors": "~2.8.5",
-         "debug": "~4.4.1",
-         "engine.io-parser": "~5.2.1",
--        "ws": "~8.21.0"
-+        "ws": "^8.23.0"
-       },
-       "engines": {
-         "node": ">=10.2.0"
-@@ -1385,13 +1385,13 @@
-       }
-     },
-     "node_modules/socket.io-adapter": {
--      "version": "2.5.8",
--      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
--      "integrity": "sha512-6Oy52pbg+kvdCVvjcN+FnY7BvxZ7cIHNScbvztT/It5d0vbwoJoVZmF2gjJmnV0/4WlXRfG15zc45ySk9Ah8bw==",
-+      "version": "2.5.9",
-+      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
-+      "integrity": "sha512-SEuWaysGaqPiGApa6nvwVI5u/7k0U6em6XF4A4RbR8GY1kZUbNDAzw6v9HK/cZ0UQFcdayjLjBYxKjaB1/yPQw==",
-       "license": "MIT",
-       "dependencies": {
-         "debug": "~4.4.1",
--        "ws": "~8.21.0"
-+        "ws": "^8.23.0"
-       }
-     },
-     "node_modules/socket.io-parser": {
-@@ -1661,9 +1661,9 @@
-       "license": "ISC"
-     },
-     "node_modules/ws": {
--      "version": "8.21.3",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
--      "integrity": "sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==",
-+      "version": "8.23.3",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
-+      "integrity": "sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
+@@ -0,0 +1,21 @@
++\* Push + group + main tip, but publish diffs from the tag sha the run read. Must fail: a crash after the tag push loses a chart change.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "push"
++  Serial = TRUE
++  Head = TRUE
++  Before = "input"
++  TagFirst = FALSE
++  MaxCrash = 1
++INVARIANTS
++  TypeOK
++  NoStalePublish
++  ChartTagHonest
++PROPERTIES
++  TagMonotone
++  TagReachesHead
++  PublishCovers
++CHECK_DEADLOCK FALSE
 ```
 
-**File**: `backend/Dockerfile` (modified, +2/-2)
+**File**: `.github/specs/update-tag/BugEventSha.cfg` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++\* Push + group, but the run tags its event commit. Must fail: an old run or a rerun moves the tag back.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "push"
++  Serial = TRUE
++  Head = FALSE
++  Before = "gittag"
++  TagFirst = FALSE
++  MaxCrash = 1
++INVARIANTS
++  TypeOK
++  NoStalePublish
++  ChartTagHonest
++PROPERTIES
++  TagMonotone
++  TagReachesHead
++  PublishCovers
++CHECK_DEADLOCK FALSE
+```
+
+**File**: `.github/specs/update-tag/BugTagFirst.cfg` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++\* Design, but the chart git tag comes before the helm push. Must fail: a crash between them loses a chart change.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "push"
++  Serial = TRUE
++  Head = TRUE
++  Before = "gittag"
++  TagFirst = TRUE
++  MaxCrash = 1
++INVARIANTS
++  TypeOK
++  NoStalePublish
++  ChartTagHonest
++PROPERTIES
++  TagMonotone
++  TagReachesHead
++  PublishCovers
++CHECK_DEADLOCK FALSE
+```
+
+**File**: `.github/specs/update-tag/Design.cfg` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++\* Design: push + group + main tip with lease + before from chart git tag + helm push before the git tag. Must pass.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "push"
++  Serial = TRUE
++  Head = TRUE
++  Before = "gittag"
++  TagFirst = FALSE
++  MaxCrash = 1
++INVARIANTS
++  TypeOK
++  NoStalePublish
++  ChartTagHonest
++PROPERTIES
++  TagMonotone
++  TagReachesHead
++  PublishCovers
++CHECK_DEADLOCK FALSE
+```
+
+**File**: `.github/specs/update-tag/Reach.cfg` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++\* Reach: the design must finish with the tag at main and all chart changes published. Must fail.
++SPECIFICATION Spec
++CONSTANTS
++  N = 3
++  Fork = {3}
++  Charts = {2}
++  Trigger = "push"
++  Serial = TRUE
++  Head = TRUE
++  Before = "gittag"
++  TagFirst = FALSE
++  MaxCrash = 1
++INVARIANTS
++  NeverFinished
++CHECK_DEADLOCK FALSE
+```
+
+**File**: `.github/specs/update-tag/UpdateTag.tla` (added, +392/-0)
+```diff
+@@ -0,0 +1,392 @@
++------------------------------- MODULE UpdateTag -------------------------------
++(***************************************************************************)
++(* A merge to main moves the release tag (v2.0.0) to main and publishes   *)
++(* the helm chart if scripts/helmcharts changed since the last publish.    *)
++(*                                                                         *)
++(* A commit is a number: commit i is the i-th merge to main. Charts is the *)
++(* set of commits that change scripts/helmcharts.                          *)
++(*                                                                         *)
++(* Actor: one workflow run per commit. In the design the run has 2 jobs:   *)
++(* tag, then publish (needs: tag). One action = one git or registry call.  *)
++(*                                                                         *)
++(* Environment:                                                            *)
++(*  - GitHub delivers the runs late and in any order.                      *)
++(*  - Concurrency group: one running run, one pending run. A new run      *)
++(*    cancels the pending run (cancel-in-progress: false).                 *)
++(*  - A run can crash after any write (runner lost, API error). The run   *)
++(*    is red, and a human reruns it. A rerun queues like a new run.       *)
++(*                                                                         *)
++(* Trigger = "pr"  : pull_request closed. A fork run has no secrets, so   *)
++(*                   its tag push fails, also on a rerun.                  *)
++(*           "push": push to main. Every run has secrets.                  *)
++(* Serial  = the workflow has a concurrency group.                         *)
++(* Head    = the run tags the tip of main with a lease on the old tag     *)
++(*           sha, not its own event commit.                                *)
++(* Before  = "input" : publish diffs from the tag sha that the run read.   *)
++(*           "gittag": publish diffs from the latest chart git tag         *)
++(*                     (openreplay-X.Y.N), as chart-releaser does.         *)
++(* TagFirst = the run creates the chart git tag before the helm push.      *)
++(*                                                                         *)
++(* Not modelled: patch-build-old.yaml moves other tags (v1.28.0) and uses *)
++(* other chart git tags (openreplay-1.28.N), so it shares no state here. *)
++(***************************************************************************)
++EXTENDS Naturals, Sequences, TLC
++
++CONSTANTS N, Fork, Charts, Trigger, Serial, Head, Before, TagFirst, MaxCrash
++
++ASSUME /\ N \in Nat \ {0}
++       /\ Fork \subseteq 1..N /\ Charts \subseteq 1..N
++       /\ Trigger \in {"pr", "push"} /\ Serial \in BOOLEAN /\ Head \in BOOLEAN
++       /\ Before \in {"input", "gittag"} /\ TagFirst \in BOOLEAN
++       /\ MaxCrash \in Nat
++
++Commits == 1..N
++NoRun == N + 1                       \* empty slot in the concurrency group
++Max(S) == CHOOSE x \in S : \A y \in S : x >= y
++LastChart == IF Charts = {} THEN 0 ELSE Max(Charts)
++\* git diff a b -- scripts/helmcharts is not empty
++Changed(a, b) == \E c \in Charts : (a < c /\ c <= b) \/ (b < c /\ c <= a)
++NoSecrets(i) == Trigger = "pr" /\ i \in Fork
++
++(* --algorithm UpdateTag
++variables
++  main = 0,              \* tip of main
++  tag = 0,               \* release tag v2.0.0; 0 = release commit
++  chartTag = 0,          \* latest chart git tag openreplay-X.Y.N: its commit
++  registry = <<>>,       \* source commit of each chart version in ECR
++  utRun = NoRun,         \* concurrency group: running run
++  utPend = NoRun,        \*                    pending run
++  cancelled = [i \in Commits |-> FALSE],
++  crashes = 0;
++
++define
++  LastPub == IF registry = <<>> THEN 0 ELSE registry[Len(registry)]
++
++  TypeOK ==
++    /\ main \in 0..N /\ tag \in 0..N /\ chartTag \in 0..N
++    /\ utRun \in Commits \cup {NoRun} /\ utPend \in Commits \cup {NoRun}
++    /\ crashes \in 0..MaxCrash
++
++  \* Rules (always true)
++  NoStalePublish ==       \* a new chart version never has older content
++    \A k \in 2..Len(registry) : registry[k] >= registry[k - 1]
++  ChartTagHonest ==       \* the chart git tag never claims a publish that did not happen
++    chartTag <= LastPub
++  TagMonotone == [][tag' >= tag]_tag
++
++  \* Rules (at some time, with fairness)
++  TagReachesHead == <>[](tag = N)
++  PublishCovers == <>[](LastPub >= LastChart)
++
++  \* reach: the design must get here, or it passes because it does nothing
++  NeverFinished == ~(/\ \A i \in Commits : pc[i] = "Done"
++                     /\ tag = N /\ LastPub >= LastChart)
++end define;
++
++macro crash() begin
++  await crashes < MaxCrash;
++  crashes := crashes + 1;
++  failed := TRUE;
++  goto Finish;
++end macro;
++
++fair process merge = 0
++begin
++  M: while main < N do
++       main := main + 1;
++     end while;
++end process;
++
++fair process run \in Commits
++variables sha = 0, before = 0, from = 0, src = 0, fail
+```
+
+**File**: `.github/tests/helm-publish-dispatch.sh` (modified, +4/-12)
+```diff
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env bash
+-# Checks that both tag-moving workflows start helm-publish.yaml with the
++# Checks that patch-build-old.yaml starts helm-publish.yaml with the
+ # commit the tag pointed to before it moved. Steps run with git/gh stubbed.
++# update-tag.yaml calls helm-publish.yaml as a job: see update-tag.sh.
+ # Needs: yq.
+ # Usage: bash .github/tests/helm-publish-dispatch.sh
+ set -uo pipefail
+@@ -23,21 +24,12 @@ EOF
+ run_step() { # <workflow> <step name>
+   : >$tmp/calls
+   { cat $tmp/stubs.sh
+-    yq ".jobs.*.steps[] | select(.name == \"$2\") | .run" $wf/$1 | sed 's/\${{ env.LATEST_TAG }}/$LATEST_TAG/g'
++    yq ".jobs.*.steps[] | select(.name == \"$2\") | .run" $wf/$1
+   } >$tmp/step.sh
+   (CALLS=$tmp/calls bash -e $tmp/step.sh >/dev/null 2>$tmp/err) || { echo "step failed: $(tail -2 $tmp/err)" >>$tmp/calls; }
+ }
+ dispatch='gh workflow run helm-publish.yaml --ref main -f tag=v1.28.0 -f before=oldsha1234'
+ 
+-# d1: update-tag reads the old tag commit, moves the tag, then dispatches
+-LATEST_TAG=v1.28.0 run_step update-tag.yaml "Push main branch to tag"
+-grep -qxF "$dispatch" $tmp/calls && ok "d1/update-tag dispatches" || ko "d1/update-tag: $(cat $tmp/calls)"
+-rp=$(grep -n 'git rev-parse' $tmp/calls | head -1 | cut -d: -f1)
+-push=$(grep -n 'git push origin HEAD:refs/tags/v1.28.0 --force' $tmp/calls | cut -d: -f1)
+-gh=$(grep -n '^gh ' $tmp/calls | cut -d: -f1)
+-[[ -n $rp && -n $push && -n $gh && $rp -lt $push && $push -lt $gh ]] &&
+-  ok "d1/order rev-parse < push < dispatch" || ko "d1/order rev-parse=$rp push=$push gh=$gh"
+-
+ # d2: patch-build-old dispatches with the backup tag commit after the push
+ INPUT_TAG=v1.28.0 BACKUP_TAG=v1.28.0-backup-1 run_step patch-build-old.yaml "Publish helm charts"
+ grep -qxF "$dispatch" $tmp/calls && ok "d2/patch-build-old dispatches" || ko "d2/patch-build-old: $(cat $tmp/calls)"
+@@ -47,7 +39,7 @@ names=$(yq '.jobs.deploy.steps[].name' $wf/patch-build-old.yaml)
+   ok "d2/after tag push" || ko "d2/publish step before tag push"
+ 
+ # d3: GITHUB_TOKEN can dispatch
+-for f in update-tag.yaml patch-build-old.yaml; do
++for f in patch-build-old.yaml; do
+   [[ $(yq '.jobs.*.permissions.actions' $wf/$f) == write ]] && ok "d3/$f actions: write" || ko "d3/$f actions permission"
+   [[ $(yq '.jobs.*.steps[] | select(.run == "*helm-publish*") | .env.GH_TOKEN' $wf/$f) == '${{ github.token }}' ]] &&
+     ok "d3/$f GH_TOKEN" || ko "d3/$f GH_TOKEN missing"
+```
+
+---
+
+### Incident Patch 2: `e8738335` (2026-12-22)
+**Commit Message**: fix(helm): use autoscaling/v2 for the api and spot HPAs (#5270)
+
+The api and spot charts still render autoscaling/v2beta1, which
+Kubernetes 1.25 removed, so enabling autoscaling for either one fails
+the install with "no matches for kind HorizontalPodAutoscaler in
+version autoscaling/v2beta1". Both charts were added after a9251a8c8
+moved every other chart to autoscaling/v2; apply the same change here.
+
+fix #5269
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `scripts/helmcharts/openreplay/charts/api/templates/hpa.yaml` (modified, +7/-3)
 ```diff
 @@ -1,5 +1,5 @@
- # syntax=docker/dockerfile:1
--FROM golang:1.26.11-alpine AS build
-+FROM golang:1.26.12-alpine AS build
- RUN apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community git openssh openssl-dev pkgconf gcc g++ make libc-dev bash librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5;
- WORKDIR /root
- 
-@@ -26,7 +26,7 @@ ARG GSSAPI=false
- LABEL GIT_SHA=$GIT_SHA
- LABEL GSSAPI=$GSSAPI
- 
--RUN apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community ca-certificates librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5 "brotli-libs>=1.2.1-r0" "libcurl>=8.23.0-r0"
-+RUN apk upgrade --no-cache && apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community ca-certificates librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5 "brotli-libs>=1.2.1-r0" "libcurl>=8.23.0-r0"
- RUN adduser -u 1001 openreplay -D
- 
- ARG SERVICE_NAME
+ {{- if .Values.autoscaling.enabled }}
+-apiVersion: autoscaling/v2beta1
++apiVersion: autoscaling/v2
+ kind: HorizontalPodAutoscaler
+ metadata:
+   name: {{ include "api.fullname" . }}
+@@ -18,12 +18,16 @@ spec:
+     - type: Resource
+       resource:
+         name: cpu
+-        targetAverageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
++        target:
++          type: Utilization
++          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
+     {{- end }}
+     {{- if .Values.autoscaling.targetMemoryUtilizationPercentage }}
+     - type: Resource
+       resource:
+         name: memory
+-        targetAverageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
++        target:
++          type: Utilization
++          averageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
+     {{- end }}
+ {{- end }}
 ```
 
-**File**: `backend/go.mod` (modified, +5/-5)
+**File**: `scripts/helmcharts/openreplay/charts/spot/templates/hpa.yaml` (modified, +7/-3)
 ```diff
-@@ -34,7 +34,7 @@ require (
- 	github.com/tomasen/realip v0.0.0-20180522021738-f0c99a92ddce
- 	github.com/ua-parser/uap-go v0.0.0-20260529044130-17c35e68e58c
- 	go.uber.org/zap v1.28.0
--	golang.org/x/net v0.62.0
-+	golang.org/x/net v0.64.0
- 	golang.org/x/time v0.12.0
- 	gopkg.in/yaml.v3 v3.0.1
- )
-@@ -82,11 +82,11 @@ require (
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.uber.org/atomic v1.12.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
--	golang.org/x/crypto v0.58.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
- 	golang.org/x/oauth2 v0.37.0 // indirect
--	golang.org/x/sync v0.24.0 // indirect
--	golang.org/x/sys v0.49.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
-+	golang.org/x/sync v0.25.0 // indirect
-+	golang.org/x/sys v0.50.0 // indirect
-+	golang.org/x/text v0.44.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
- )
-```
-
-**File**: `backend/go.sum` (modified, +10/-0)
-```diff
-@@ -233,25 +233,35 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
- golang.org/x/crypto v0.0.0-20200115085410-6d4e4cb37c7d/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
- golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 h1:kc+Gi2MFkd0KWtdDlVxVwjw4KB98/77usJDFj+6YFQ8=
- golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92/go.mod h1:SRjTzy5WcYqRRqquLUvHeeovSwLO0CZ3xcltZNO4Fck=
- golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
- golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
- golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
- golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
- golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
- golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
-+golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
- golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
-+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
-+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
- golang.org/x/time v0.12.0 h1:ScB/8o8olJvc+CQPWrK3fPZNfh7qgwCrY0zJmoEQLSE=
- golang.org/x/time v0.12.0/go.mod h1:CDIdPxbZBQxdj6cxyCIdrNogrJKMJ7pr37NYpMcMDSg=
- gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
-```
-
-**File**: `ee/assist/Dockerfile` (modified, +4/-2)
-```diff
-@@ -3,6 +3,7 @@ ARG ARCH=amd64
- FROM --platform=linux/$ARCH ubuntu:24.04
- LABEL Maintainer="Zavorotynskiy Alexander <zavorotynskiy@pm.me>"
- RUN apt-get update && \
-+    apt-get upgrade -y && \
-     apt-get install -y --no-install-recommends ca-certificates curl gnupg && \
-     mkdir -p /etc/apt/keyrings && \
-     curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg && \
-@@ -23,12 +24,13 @@ ENV ENTERPRISE_BUILD=${envarg} \
- WORKDIR /work
- COPY package.json .
- COPY package-lock.json .
--RUN npm install
-+RUN npm install && \
-+    rm -rf /usr/lib/node_modules/npm /usr/bin/npm /usr/bin/npx
- COPY . .
- 
- RUN useradd -u 1001 -m openreplay
- USER 1001
- ADD --chown=1001 https://static.openreplay.com/geoip/dbip-city-lite.mmdb  $MAXMINDDB_FILE
- 
- ENTRYPOINT ["/usr/bin/tini", "--"]
--CMD npm start
-\ No newline at end of file
-+CMD ["node", "server.js"]
-\ No newline at end of file
-```
-
-**File**: `ee/assist/package-lock.json` (modified, +15/-15)
-```diff
-@@ -301,9 +301,9 @@
-       "license": "MIT"
-     },
-     "node_modules/engine.io": {
--      "version": "6.6.11",
--      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
--      "integrity": "sha512-z34mGpLoY/82ZbkX1LqGMIaf3wjVMPL6gVC681QDqnmzJ26synI8qAE32P+a7UazmpJZ8UGrFIeAavgRfXzYrg==",
-+      "version": "6.6.13",
-+      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
-+      "integrity": "sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==",
-       "license": "MIT",
-       "dependencies": {
-         "@types/cors": "^2.8.12",
-@@ -314,22 +314,22 @@
-         "cors": "~2.8.5",
-         "debug": "~4.4.1",
-         "engine.io-parser": "~5.2.1",
--        "ws": "~8.21.0"
-+        "ws": "^8.23.0"
-       },
-       "engines": {
-         "node": ">=10.2.0"
-       }
-     },
-     "node_modules/engine.io-client": {
--      "version": "6.6.7",
--      "resolved": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.7.tgz",
--      "integrity": "sha512-GyAvmPA7gnRCpDQbYACAy79Lg4ewevrmaPzySZz0OVvgyZc3gEfLLqPTYk8wVBScjOEpM9ZO4KryyFpVItjGEA==",
-+      "version": "6.6.9",
-+      "resolved": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.9.tgz",
-+      "integrity": "sha512-SW56tqPLLcpG30Jgq0wWmVrV7RPNmREu7H4u0OAxU8XBcuZW8QAZdILWX/tJlX1QrfzhbSU5Zdk5QQEuwuTqOQ==",
-       "license": "MIT",
-       "dependencies": {
-         "@socket.io/component-emitter": "~3.1.0",
-         "debug": "~4.4.1",
-         "engine.io-parser": "~5.2.1",
--        "ws": "~8.21.0",
-+        "ws": "^8.23.0",
-         "xmlhttprequest-ssl": "~2.1.1"
-       }
-     },
-@@ -690,13 +690,13 @@
-       }
-     },
-     "node_modules/socket.io-adapter": {
--      "version": "2.5.8",
--      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
--      "integrity": "sha512-6Oy52pbg+kvdCVvjcN+FnY7BvxZ7cIHNScbvztT/It5d0vbwoJoVZmF2gjJmnV0/4WlXRfG15zc45ySk9Ah8bw==",
-+      "version": "2.5.9",
-+      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
-+      "integrity": "sha512-SEuWaysGaqPiGApa6nvwVI5u/7k0U6em6XF4A4RbR8GY1kZUbNDAzw6v9HK/cZ0UQFcdayjLjBYxKjaB1/yPQw==",
-       "license": "MIT",
-       "dependencies": {
-         "debug": "~4.4.1",
--        "ws": "~8.21.0"
-+        "ws": "^8.23.0"
-       }
-     },
-     "node_modules/socket.io-client": {
-@@ -895,9 +895,9 @@
-       }
-     },
-     "node_modules/ws": {
--      "version": "8.21.3",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
--      "integrity": "sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==",
-+      "version": "8.23.3",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
-+      "integrity": "sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
-```
-
-**File**: `otel-collector/Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Build context: otel-collector
- #   docker build -t otel-collector otel-collector
--ARG OTEL_BUILDER_VERSION=0.163.0
-+ARG OTEL_BUILDER_VERSION=0.167.0
- 
- FROM golang:1.27-alpine AS build
- ARG OTEL_BUILDER_VERSION
+@@ -1,5 +1,5 @@
+ {{- if .Values.autoscaling.enabled }}
+-apiVersion: autoscaling/v2beta1
++apiVersion: autoscaling/v2
+ kind: HorizontalPodAutoscaler
+ metadata:
+   name: {{ include "spot.fullname" . }}
+@@ -18,12 +18,16 @@ spec:
+     - type: Resource
+       resource:
+         name: cpu
+-        targetAverageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
++        target:
++          type: Utilization
++          averageUtilization: {{ .Values.autoscaling.targetCPUUtilizationPercentage }}
+     {{- end }}
+     {{- if .Values.autoscaling.targetMemoryUtilizationPercentage }}
+     - type: Resource
+       resource:
+         name: memory
+-        targetAverageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
++        target:
++          type: Utilization
++          averageUtilization: {{ .Values.autoscaling.targetMemoryUtilizationPercentage }}
+     {{- end }}
+ {{- end }}
 ```
 
 ---
 
-### Incident Patch 2: `19b0bdc1` (2026-12-17)
-**Commit Message**: fix(chalice): fix CVE-2026-140044 CVE-2026-107494 CVE-2026-140044
+### Incident Patch 3: `4d851ebd` (2026-12-23)
+**Commit Message**: test(ci): check chalice chart in patch-build-old
 
-**File**: `ee/api/Dockerfile` (modified, +4/-2)
+Commit d1ad03bca removed the crons service and its mapping to the
+utilities chart, but the test still expected a utilities bump. The
+test failed on main and dev since then.
+
+Check the chalice chart instead. This also proves that a service
+built from api/ still bumps its own chart.
+
+Refs: OR-4209
+
+**File**: `.github/tests/patch-build-old.sh` (modified, +2/-2)
 ```diff
-@@ -35,8 +35,10 @@ FROM alpine:3.24
+@@ -10,7 +10,7 @@ trap 'rm -rf $tmp' EXIT
  
- WORKDIR /app
+ # Fake repo layout
+ mkdir -p $tmp/repo/{backend/cmd/http,ee/backend/cmd/connector,api,frontend}
+-for c in chalice utilities frontend http; do
++for c in chalice frontend http; do
+   mkdir -p $tmp/repo/scripts/helmcharts/openreplay/charts/$c
+   echo 'AppVersion: "v1.27.0"' >$tmp/repo/scripts/helmcharts/openreplay/charts/$c/Chart.yaml
+ done
+@@ -41,6 +41,6 @@ hasnt() { ! grep -qF "$1" $CALLS || { echo "FAIL: unexpected call: $1"; fail=1;
+ chart() { grep -q "AppVersion: \"$2\"" $tmp/repo/scripts/helmcharts/openreplay/charts/$1/Chart.yaml || { echo "FAIL: $1 chart not $2"; fail=1; }; }
  
--# Install minimal runtime dependencies
--RUN apk add --no-cache tini bash
-+# Upgrade base-image packages to pick up security fixes (busybox, ssl_client, libcrypto3, ...)
-+# that are newer than what the alpine tag ships, then install minimal runtime dependencies
-+RUN apk upgrade --no-cache && \
-+  apk add --no-cache tini bash
- 
- # Copy only the minimal Nix store (runtime dependencies, no source code)
- COPY --from=builder /build/nix-minimal/store /nix/store
-```
-
----
-
-### Incident Patch 3: `c0e887cc` (2026-12-17)
-**Commit Message**: fix(chalice): fix CVE-2026-119586
-
-**File**: `api/Dockerfile` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/pytho
- COPY --from=builder /usr/local/bin /usr/local/bin
- WORKDIR /work
- COPY . .
--RUN apk add --no-cache tini && mv env.default .env
-+RUN apk upgrade --no-cache && apk add --no-cache tini && mv env.default .env
- # pip is not needed at runtime; its vendored libs (msgpack, setuptools, urllib3) are listed
- # in pip/_vendor/bom.cdx.json and get flagged by image scanners
- RUN rm -rf /usr/local/lib/python3.13/site-packages/pip \
+ has "frontend|build.sh|v1.27.1|amd64"
+-chart utilities v1.27.1
++chart chalice v1.27.1
+ chart frontend v1.27.1
+ [[ $fail == 0 ]] && echo PASS || { cat $CALLS; exit 1; }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5411** (2026-12-18): refactor(DB): changed OTEL structure (@tahayk)
-- **PR #5410** (2026-12-18): fix(chalice): warn on short secrets, do not crash (@rjshrjndrn)
-- **PR #5409** (2026-12-18): refactor(scripts): upgrade to clickhouse 26.10.13 (@tahayk)
-- **PR #5408** (2026-12-18): dev (@tahayk)
-- **PR #5407** (2026-12-18): fix(api): require admin for project privacy and metadata writes (@shekarsiri)
-- **PR #5405** (2026-12-18): ui: Team on cards, spot and recordings; run drawer steps while running (@nick-delirium)
+- **PR #5432** (2026-12-23): tracker: cross-domain iframes, outages, back-forward cache, list sorting (@nick-delirium)
+- **PR #5431** (2026-12-23): player: recorded message order, restarted iframes, live time travel, idle CPU (@nick-delirium)
+- **PR #5429** (2026-12-23): fix(ci): move release tag on push, publish in run (@rjshrjndrn)
+- **PR #5426** (2026-12-22): allow overriding api aws address with the public s3 address (@frankwallis)
+- **PR #5425** (2026-12-22): Updated patch build from main 7e71f0c57b3c60235931243846bd6f6179dff33c (@estradino)
+- **PR #5424** (2026-12-22): Updated patch build from main bd7b8d8b4335e09b7fc4c1e4ec52b7bd5846ad8e (@estradino)
 
 ---
 
@@ -1253,36 +1360,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): update deps to resolve high CVEs in go services, otel-collector and a
+## X. ci): move release tag on push, publish in run
 
 **RULE**:
-When implementing operations in `assist/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/specs/update-tag/Bug.cfg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1eb0cfa`: security): update deps to resolve high CVEs in go services, otel-collector and assist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b257e3a`: ci): move release tag on push, publish in run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `assist/Dockerfile`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/specs/update-tag/Bug.cfg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-RUN apk upgrade --no-cache && apk add --no-cache tini
-RUN npm install && \
-    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
-CMD ["node", "server.js"]
+\* Today: pull_request trigger, no group, event commit, before from the run input. Must fail.
+SPECIFICATION Spec
+CONSTANTS
+  N = 3
+  Fork = {3}
+  Charts = {2}
+  Trigger = "pr"
+  Serial = FALSE
+  Head = FALSE
+  Before = "input"
+  TagFirst = FALSE
+  MaxCrash = 1
+INVARIANTS
+  TypeOK
+  NoStalePublish
+  ChartTagHonest
+PROPERTIES
+  TagMonotone
+  TagReachesHead
+  PublishCovers
+CHECK_DEADLOCK FALSE
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-RUN apk add --no-cache tini
-RUN npm install
-CMD npm start
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1eb0cfa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b257e3a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T22:38:45.149Z",
+  "updated_at": "2026-12-23T23:08:15.211Z",
   "stats": {
-    "total_discovered": 22240,
-    "approved_pending_harvest": 21160,
+    "total_discovered": 22243,
+    "approved_pending_harvest": 21163,
     "harvested_count": 0,
     "rejected_count": 1080,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21107,
+      "COMMUNITY_AND_EXPERT": 21110,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 257,
       "ENGINEERING_BLOGS": 12,
@@ -481752,6 +481752,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-4EE5A4CF0140": {
+      "id": "SRC-4EE5A4CF0140",
+      "url": "https://github.com/flox/flox-build-examples/actions/runs/50822805382",
+      "title": "https://github.com/flox/flox-build-examples/actions/runs/50822805382",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:08:14.578Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-6607D0B9E0CF": {
+      "id": "SRC-6607D0B9E0CF",
+      "url": "https://github.com/user-attachments/assets/b6b981a3-eeb8-4932-ac03-4da7bcb6c55c",
+      "title": "https://github.com/user-attachments/assets/b6b981a3-eeb8-4932-ac03-4da7bcb6c55c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:08:14.952Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-2C233D5971F4": {
+      "id": "SRC-2C233D5971F4",
+      "url": "https://github.com/user-attachments/assets/9d0d0f42-865e-49e4-b7d9-5464caa61413",
+      "title": "https://github.com/user-attachments/assets/9d0d0f42-865e-49e4-b7d9-5464caa61413",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:08:15.211Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
       }
     }
   }

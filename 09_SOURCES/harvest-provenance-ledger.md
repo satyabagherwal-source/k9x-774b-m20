@@ -21461,3 +21461,8 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `619a62fd` | Multi-dimensional audit evidence | 2026-12-23T22:38:01.712Z |
 | `learn-dom-h-7b740d2c` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-23T22:38:39.770Z |
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-23T22:54:16.014Z |
+| `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-23T23:07:54.219Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `dbdd59a1` | Multi-dimensional audit evidence | 2026-12-23T23:07:57.096Z |
+| `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `4d851ebd` | Multi-dimensional audit evidence | 2026-12-23T23:08:02.818Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `66f8a10e` | Multi-dimensional audit evidence | 2026-12-23T23:08:05.402Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `cb6e9706` | Multi-dimensional audit evidence | 2026-12-23T23:08:09.231Z |

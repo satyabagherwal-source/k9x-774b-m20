@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
-    "lastHarvestedAt": "2026-12-19T01:37:35.119Z",
+    "contentHash": "21ae91942a1202a3443e3af370145338b65873dcca0d7c68849a6550237ca1cc",
+    "lastHarvestedAt": "2026-12-23T23:07:54.219Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "d39a18ff",
+    "sourceVersion": "66f8a10e",
     "license": "Apache-2.0",
-    "contentHash": "ccf1299555b67af75b05a19311bb1e62bce2d2b2b85dee3c950d878f6c652830",
-    "lastHarvestedAt": "2026-12-22T16:55:51.790Z",
+    "contentHash": "e59b16f4d42f9a9bfb745f5058fb88b1fa27c4b3d2507bb6e0d06b5d7f02627c",
+    "lastHarvestedAt": "2026-12-23T23:08:05.402Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "bcd64cfc",
+    "sourceVersion": "dbdd59a1",
     "license": "GPL-2.0",
-    "contentHash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
-    "lastHarvestedAt": "2026-12-23T06:29:16.764Z",
+    "contentHash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
+    "lastHarvestedAt": "2026-12-23T23:07:57.096Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "de09763d",
+    "sourceVersion": "4d851ebd",
     "license": "NOASSERTION",
-    "contentHash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
-    "lastHarvestedAt": "2026-12-20T03:43:25.567Z",
+    "contentHash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
+    "lastHarvestedAt": "2026-12-23T23:08:02.818Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "201fe206",
+    "sourceVersion": "cb6e9706",
     "license": "Apache-2.0",
-    "contentHash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
-    "lastHarvestedAt": "2026-12-22T07:22:00.249Z",
+    "contentHash": "79ce219bc8d190c5a2172be166fad9f74a90f2046a27b1202bbede142a19dfeb",
+    "lastHarvestedAt": "2026-12-23T23:08:09.231Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {

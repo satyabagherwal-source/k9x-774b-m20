@@ -21428,3 +21428,8 @@
 | `CYCLE-20261223-RH0P` | `2026-12-23T22:38:01.705Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15679` | Yes (`e3c931e9...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T22:38:39.770Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B740D2C` [Domain H] | Yes (`17ca5b28...`) |
 | `CYCLE-20261223-CCSO` | `2026-12-23T22:54:16.008Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`f4e85602...`) |
+| `CYCLE-20261223-TW4L` | `2026-12-23T23:07:54.213Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`21ae9194...`) |
+| `CYCLE-20261223-TYCH` | `2026-12-23T23:07:57.089Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15680` | Yes (`325af7a7...`) |
+| `CYCLE-20261223-U2RG` | `2026-12-23T23:08:02.812Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15681` | Yes (`f0670b90...`) |
+| `CYCLE-20261223-U4R7` | `2026-12-23T23:08:05.395Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15682` | Yes (`e59b16f4...`) |
+| `CYCLE-20261223-U7PL` | `2026-12-23T23:08:09.225Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15683` | Yes (`79ce219b...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T22:54:33.202Z",
+  "last_updated": "2026-12-23T23:08:20.325Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40261,
+  "total_items": 40274,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113487,9 +113487,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "repository": "Comfy-Org/Qwen-Image-2.1",
       "source_version": "hf-comfy-org-qwen-image-2.1",
-      "content_hash": "b2a064e95c2f4b7cdb0240e632818ed687e9fbde5859fc41a43532fde92d5521",
+      "content_hash": "580d28dda57cffa9ac2c899b7fd238e48e94d11f4f5dfba4c2d6503cb620e90e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:37:35.496Z"
+      "persisted_at": "2026-12-23T23:07:54.714Z"
     },
     "candidate_directive-merge-pull-request-9878-from-97three-fix-queued-route-refresh-6793-v2": {
       "item_id": "candidate_directive-merge-pull-request-9878-from-97three-fix-queued-route-refresh-6793-v2",
@@ -113571,9 +113571,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "6752cfc40202559d0ac86e678fdad3703ef893d41082037ee983521fdf2aa91e",
+      "content_hash": "245188739aa83cb78360262ef6c78c409c46bd2df12f5086938379afa7c4530a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:38:02.331Z"
+      "persisted_at": "2026-12-23T23:08:17.644Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -222448,8 +222448,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "201fe206",
-      "content_hash": "81a1854108cddfe7f9dafc977e267ddf6dbb09b180fb43dd884b400f8ad92245",
+      "source_version": "cb6e9706",
+      "content_hash": "79ce219bc8d190c5a2172be166fad9f74a90f2046a27b1202bbede142a19dfeb",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -222602,6 +222602,11 @@
           "number": 15408,
           "title": "ci(rust-engine): drop the C++ CI workflows and build the Gate C reference from s",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15683,
+          "title": "preserve secondary index entries across COPY",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222609,7 +222614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:21:59.641Z",
+      "verified_at": "2026-12-23T23:08:08.659Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222651,10 +222656,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "25d9b5ee",
-      "content_hash": "2d53bdcd3cdab3b06954295a2476c9565c0aca5e36a7a64cd8117e137a2a08b7",
+      "source_version": "cb6e9706",
+      "content_hash": "5898ae6db2903a6aae544a83aaabfb8ffb66af9e63a77b82af1401b3decfc5f7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T10:18:31.251Z"
+      "persisted_at": "2026-12-23T23:08:10.148Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -222663,10 +222668,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "201fe206",
-      "content_hash": "d58249845ce0e0c776dd8abf6bbfd3f249b52c4a90fef98791fd8bb8debc69d4",
+      "source_version": "cb6e9706",
+      "content_hash": "21c4b087223a2da71fe2c85a7050fd2bf3f3eea22c433806d3372e6b8d1414c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T07:22:01.736Z"
+      "persisted_at": "2026-12-23T23:08:10.695Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -223376,8 +223381,8 @@
       "slug": "openreplay-openreplay",
       "platform": "github",
       "source_url": "https://github.com/openreplay/openreplay",
-      "source_version": "de09763d",
-      "content_hash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
+      "source_version": "4d851ebd",
+      "content_hash": "f0670b901b208536cc91bb4bcd6750e161df172ab772650735118f871746405b",
       "dossier_path": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "promoted_rules": [
@@ -223430,6 +223435,11 @@
           "number": 15082,
           "title": "update deps to resolve high CVEs in go services, otel-collector and a",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15681,
+          "title": "move release tag on push, publish in run",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223437,7 +223447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T03:43:25.055Z",
+      "verified_at": "2026-12-23T23:08:02.285Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223491,10 +223501,10 @@
       "relative_path": "08_VERIFICATION/openreplay-openreplay-verification-protocol-empirical-defect-shield-for-openrepl.md",
       "title": "Verification Protocol: Empirical Defect Shield for openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "de09763d",
-      "content_hash": "e35c564b455cd55cd4514687bafa959af23302b47d3ffda1fc55321d9703f974",
+      "source_version": "4d851ebd",
+      "content_hash": "acf074a10c4162e1a0a4981433d62f2f3e68d02655fe6e371373b3e26c031d39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T03:43:27.419Z"
+      "persisted_at": "2026-12-23T23:08:04.900Z"
     },
     "learn-github-crate-crate": {
       "learning_id": "learn-github-crate-crate",
@@ -223767,9 +223777,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdacb06c1f008f809e8f109f490d79a7b9ce0bfa7e85d8c060a2d57433de27cd",
+      "content_hash": "943e49957153995cb82c0fb22614fd969eab92b89bd47e9620121c861b50925e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T03:43:37.903Z"
+      "persisted_at": "2026-12-23T23:08:20.325Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
@@ -233150,10 +233160,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "d036a892",
-      "content_hash": "59c41c9f1626ff33caa5b9f6847b308a6b3ebb6ecf8f54083ab9e911a33e65b9",
+      "source_version": "66f8a10e",
+      "content_hash": "72f9e2f655e9a6170ae58874aaec4cb42f11f468e746b2116970712789cf7753",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:15:49.408Z"
+      "persisted_at": "2026-12-23T23:08:06.802Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -259701,8 +259711,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "bcd64cfc",
-      "content_hash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
+      "source_version": "dbdd59a1",
+      "content_hash": "325af7a766ab37e7b82174c8e10de0fb26574321e459a000877dd69d180d489b",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -259825,6 +259835,11 @@
           "number": 15580,
           "title": "adjust prefetch and path-info calls for Nix 2.35",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15680,
+          "title": "do not add the stdenv compiler to manifest builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259832,7 +259847,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:29:16.114Z",
+      "verified_at": "2026-12-23T23:07:56.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259886,10 +259901,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "bcd64cfc",
-      "content_hash": "36baa17f7349c2bdb039702a8fd2d71a044f9aeb48e78031331428af6a61064b",
+      "source_version": "dbdd59a1",
+      "content_hash": "32b763e65ea4315b165ad206be96e045dc4140599f6bff656b10f130109d894c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:29:18.198Z"
+      "persisted_at": "2026-12-23T23:07:58.629Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -259949,9 +259964,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "d150bed04deb239910dd1a1c6858f146ac76bdb76ba098e82cec869c17957a4d",
+      "content_hash": "e6fcb5a76ec8a1b85bd694edeb11e3735b2fa0044c3480b8a09845c5ea6fa4ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:29:26.669Z"
+      "persisted_at": "2026-12-23T23:08:16.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -286260,10 +286275,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "6aacfc9e",
-      "content_hash": "cf0422b76b4594b69e86574a0b0fc304328ebf91987168ac73163af2b7e6ebfa",
+      "source_version": "66f8a10e",
+      "content_hash": "ce073d7d627cffb7a0bc0ccf18376b89aff782ac51e1bd9527b0d5afad7228c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T08:58:13.907Z"
+      "persisted_at": "2026-12-23T23:08:06.407Z"
     },
     "rule-8822": {
       "learning_id": "rule-8822",
@@ -308819,7 +308834,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
       "source_version": "hf-comfy-org-qwen-image-2.1",
-      "content_hash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
+      "content_hash": "21ae91942a1202a3443e3af370145338b65873dcca0d7c68849a6550237ca1cc",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md",
       "promoted_rules": [],
@@ -308828,7 +308843,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:37:34.747Z",
+      "verified_at": "2026-12-23T23:07:53.702Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -545186,10 +545201,10 @@
       "relative_path": "12_DECISIONS/ADR-openreplay-openreplay-adr-subsystem-boundary-modular-decoupling-in-openreplay-op.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "de09763d",
-      "content_hash": "07fcd852e381011752d8d93d25fcc90de306d371daa39b438113dbbe1801e932",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-20T03:43:27.054Z"
+      "source_version": "4d851ebd",
+      "content_hash": "14cf7cc40c0c403f609ff49ff802b4f9ba6578fa51fcb74cac62a5b9be4b1040",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:04.381Z"
     },
     "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a": {
       "item_id": "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a",
@@ -545211,9 +545226,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4a620d9ca803c703e598396dc5157d09355bb15c9eb9a965e85a43f0133d9b4",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-20T03:43:37.554Z"
+      "content_hash": "a97bcce2adf2816302ea0678189773db5d61eba271e2c88f4a8cce9a5d9978c6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:19.872Z"
     },
     "rule-15083": {
       "learning_id": "rule-15083",
@@ -566471,6 +566486,168 @@
       "content_hash": "7e8aa1362b720452b1a24d47f8e039c9ba1c4fbc795139e92a8ce3c7f2a2e0d1",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T22:38:45.717Z"
+    },
+    "rule-15680": {
+      "learning_id": "rule-15680",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15680,
+      "title": "do not add the stdenv compiler to manifest builds",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "dbdd59a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:07:56.484Z"
+    },
+    "candidate_directive-do-not-add-the-stdenv-compiler-to-manifest-builds": {
+      "item_id": "candidate_directive-do-not-add-the-stdenv-compiler-to-manifest-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TYQG-do-not-add-the-stdenv-compiler-to-manifest-builds.md",
+      "title": "do not add the stdenv compiler to manifest builds",
+      "repository": "flox/flox",
+      "source_version": "dbdd59a1",
+      "content_hash": "d0e2fcbabf61ff558e2bc2bbed396fe084f64e4ca2716a4a85b86288d2fa0523",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:07:57.593Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-flox-flox-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flox-flox-technical-construction-intelligence-flox-flox-core-invariants.md",
+      "title": "Technical Construction Intelligence: flox/flox Core Invariants",
+      "repository": "flox/flox",
+      "source_version": "dbdd59a1",
+      "content_hash": "50ec1bff58324c60f4c77679de52bb3f1cc59cb9d9aed8497845c9c063592d03",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:07:58.176Z"
+    },
+    "rule-15681": {
+      "learning_id": "rule-15681",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15681,
+      "title": "move release tag on push, publish in run",
+      "source_url": "https://github.com/openreplay/openreplay",
+      "source_version": "4d851ebd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:08:02.285Z"
+    },
+    "candidate_directive-move-release-tag-on-push-publish-in-run": {
+      "item_id": "candidate_directive-move-release-tag-on-push-publish-in-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U357-move-release-tag-on-push-publish-in-run.md",
+      "title": "move release tag on push, publish in run",
+      "repository": "openreplay/openreplay",
+      "source_version": "4d851ebd",
+      "content_hash": "d733ceac26831f20f992a3c8c84965fe8135c746e3439d2179d9964586d66de4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:03.309Z"
+    },
+    "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-openreplay-openreplay-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openreplay-openreplay-architecture-intelligence-openreplay-openreplay-core-invar.md",
+      "title": "Architecture Intelligence: openreplay/openreplay Core Invariants",
+      "repository": "openreplay/openreplay",
+      "source_version": "4d851ebd",
+      "content_hash": "187bc5710eb48bc129af36b06c8d5a8e96207a4ab82e882e8e3301c5a60f802e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:03.817Z"
+    },
+    "candidate_directive-bound-revision-history-memory-growth": {
+      "item_id": "candidate_directive-bound-revision-history-memory-growth",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U553-bound-revision-history-memory-growth.md",
+      "title": "bound revision-history memory growth",
+      "repository": "authzed/spicedb",
+      "source_version": "66f8a10e",
+      "content_hash": "f28a48fb6be071a33223dcbe62951cb5deee945caf5b1d76db16a27902b70d5c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:08:05.896Z"
+    },
+    "rule-15683": {
+      "learning_id": "rule-15683",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15683,
+      "title": "preserve secondary index entries across COPY",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "cb6e9706",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:08:08.659Z"
+    },
+    "candidate_directive-preserve-secondary-index-entries-across-copy": {
+      "item_id": "candidate_directive-preserve-secondary-index-entries-across-copy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U82I-preserve-secondary-index-entries-across-copy.md",
+      "title": "preserve secondary index entries across COPY",
+      "repository": "infiniflow/infinity",
+      "source_version": "cb6e9706",
+      "content_hash": "60f49bee9365925376346d7f042b5ab7f3f9ebd2a99f00edbe819e1c16200bfe",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T23:08:09.691Z"
+    },
+    "candidate_directive-package-builder-do-not-add-the-stdenv-compiler-to-manifest-builds": {
+      "item_id": "candidate_directive-package-builder-do-not-add-the-stdenv-compiler-to-manifest-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UCSC-package-builder-do-not-add-the-stdenv-compiler-to-manifest-builds.md",
+      "title": "package-builder): do not add the stdenv compiler to manifest builds",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c80ead2cb3e2be6d72abed990fdfbf0a8c98e147f33896d5c115937eea394d9c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:08:15.805Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-flox-flox-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-flox-flox-learnings-technical-construction-intelligence-flox-flox-learnings-core.md",
+      "title": "Technical Construction Intelligence: flox-flox-learnings Core Invariants",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70211ba1eaf621e8960119b3cc29c83512a5cd92bb58822b132c8fef86c79aa4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:08:16.225Z"
+    },
+    "candidate_directive-ci-move-release-tag-on-push-publish-in-run": {
+      "item_id": "candidate_directive-ci-move-release-tag-on-push-publish-in-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UF6T-ci-move-release-tag-on-push-publish-in-run.md",
+      "title": "ci): move release tag on push, publish in run",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7564e3340573128264865ea521dafff7437a575ee713e7471e00422eccf35bfb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:18.918Z"
+    },
+    "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-openreplay-openreplay-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-openreplay-openreplay-learnings-architecture-intelligence-openreplay-openreplay-.md",
+      "title": "Architecture Intelligence: openreplay-openreplay-learnings Core Invariants",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8c04a8b41406632ce089c80f32fb56aa745b7aaf3a22496baca718c1782086d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T23:08:19.430Z"
     }
   },
   "ai-builder-brain": {

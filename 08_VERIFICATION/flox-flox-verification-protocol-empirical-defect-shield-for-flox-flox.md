@@ -4,22 +4,22 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "bcd64cfc",
+  "source_version": "dbdd59a1",
   "license": "GPL-2.0",
-  "timestamp": "2026-12-23T06:29:17.244Z",
+  "timestamp": "2026-12-23T23:07:57.593Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `bcd64cfc`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-12-23T06:29:17.244Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `dbdd59a1`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-23T23:07:57.593Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `flox/flox` (Commit: `bcd64cfc`)
+- **Target Repository**: `flox/flox` (Commit: `dbdd59a1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:29:14.631Z  
+> **Harvest Timestamp**: 2026-12-23T23:07:54.912Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1453,213 +1453,269 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59182f15` (2026-12-21)
-**Commit Message**: fix(nix): adjust prefetch and path-info calls for Nix 2.35 (#5009)
+### Incident Patch 1: `5383c9ab` (2026-12-23)
+**Commit Message**: fix(package-builder): do not add the stdenv compiler to manifest builds (#5014)
 
-Stacked on flox/flox#4809, which moves flox to Nix 2.36.1. This adapts
-two Nix calls to behaviour that changed in Nix 2.35.
+## Proposed Changes
 
-**Builds no longer copy nixpkgs into the store.** `flox build`, `flox
-develop` and `flox publish` still download nixpkgs up front, under the
-"Downloading Nix build tools" message, but only into Nix's fetcher
-cache. Since Nix 2.35, evaluating a flake reads its source without
-copying it into the store. `nix flake prefetch` still copies, so each
-prefetch put about 173 MiB (41,588 files) of nixpkgs into the store that
-nothing read, once per nixpkgs revision and again after garbage
-collection. `nix flake metadata` downloads the same tree without the
-copy. With Nix 2.36.0 on a nixpkgs ref not fetched before, it took 1.8 s
-and left nothing in the store, and a `getFlake` evaluation afterwards
-took 150 ms, against 1.8 s with no metadata call first.
+Since v1.4.2 (bcfa3e9a04), `build-manifest.nix` has added
+`pkgs.stdenv.defaultNativeBuildInputs` to pure manifest builds to get
+the stdenv setup hooks. That list ends with the stdenv's compiler, so
+every pure build also ran the setup hooks of the compiler from flox's
+bundled nixpkgs. Those hooks add that compiler's libc++ to
+`NIX_CFLAGS_COMPILE` and `NIX_LDFLAGS`. They also set the wrapper role
+variables, which make a compiler installed by the manifest read those
+flags.
 
-**`nix path-info` calls name their JSON format.** Nix 2.35 and later
-print a warning when `--json` comes without `--json-format`, and say the
-flag will become required. Two callers parse the output: the buildenv
-check for unregistered store paths, and the 
+Since #4809 that compiler is clang 21 with
+`libcxx-22.1.6+apple-sdk-27.0` on darwin. A manifest that installs clang
+19 links with ld64-954.16, which cannot read that `libc++.tbd`, so every
+libc++ symbol is undefined. This breaks `quotes-app-cpp-pure` in
+flox/flox-build-examples on macOS
+([run](https://github.com/flox/flox-build-examples/actions/runs/50822805382)).
 
-**File**: `cli/flox-rust-sdk/src/providers/buildenv.rs` (modified, +1/-1)
+This PR uses `stdenvNoCC.defaultNativeBuildInputs`, which has the same
+hooks without a compiler. Pure builds then get the same compiler
+environment as local builds (`sandbox = "off"`) and `flox activate`: no
+nixpkgs compiler setup hooks run. Manifest bui
+
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +42/-0)
 ```diff
-@@ -1307,7 +1307,7 @@ fn nix_path_info_null_paths(paths: &[String]) -> Result<Vec<String>, std::io::Er
-     let mut cmd = nix_base_command();
-     apply_nix_store_url(&mut cmd);
-     let output = cmd
--        .args(["path-info", "--json", "--"])
-+        .args(["path-info", "--json", "--json-format", "1", "--"])
-         .args(paths)
-         .output()?;
-     if !output.status.success() {
+@@ -2300,6 +2300,48 @@ mod tests {
+         assert!(!dir.exists());
+     }
+ 
++    /// A pure build gets only the compilers that the manifest installs.
++    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
++    /// to the link flags of the manifest's compiler. When the two toolchains
++    /// differ, the manifest's linker can fail to read that libc++.
++    /// A manifest that compiles C without installing a compiler fails.
++    #[test]
++    fn build_sandbox_pure_requires_installed_cc() {
++        let package_name = String::from("foo");
++        let source_name = String::from("hello.c");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.{package_name}]
++            sandbox = "pure"
++            command = """
++                cc -o hello {source_name}
++                mkdir -p $out/bin
++                cp hello $out/bin/hello
++            """
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++
++        let source_code = indoc! {r#"
++            int main(void) { return 0; }
++        "#};
++        fs::write(env_path.join(&source_name), source_code).unwrap();
++
++        let git = GitCommandProvider::init(&env_path, false).unwrap();
++        git.add(&[&PathBuf::from(&source_name)]).unwrap();
++
++        let output = assert_build_status(&flox, &mut env, &package_name, None, false);
++        assert!(
++            output.stderr.contains("cc: command not found"),
++            "expected cc to be missing, stderr: {}",
++            output.stderr
++        );
++    }
++
+     /// A pure build reads its source only through the tarball's contents, so
+     /// the path of the tarball under `$TMPDIR` must stay out of the
+     /// derivation. The build cache is off because a new cache is stamped
 ```
 
-**File**: `cli/flox-rust-sdk/src/providers/publish.rs` (modified, +8/-1)
+**File**: `package-builder/build-manifest.nix` (modified, +2/-2)
 ```diff
-@@ -638,7 +638,14 @@ impl ClientSideCatalogStoreConfig {
-         if let Some(netrc) = auth_netrc_path {
-             cmd.arg("--netrc-file").arg(netrc);
-         }
--        cmd.args(["path-info", "--recursive", "--closure-size", "--json"]);
-+        cmd.args([
-+            "path-info",
-+            "--recursive",
-+            "--closure-size",
-+            "--json",
-+            "--json-format",
-+            "1",
-+        ]);
-         // Only pass --store when an explicit store URL is provided. Omitting it
-         // lets nix honor NIX_REMOTE (or its own config), which is required for
-         // environments that use a remote store rather than a local daemon.
-```
-
-**File**: `cli/flox/src/commands/build.rs` (modified, +10/-5)
-```diff
-@@ -971,20 +971,25 @@ pub(crate) fn check_git_tracking_for_expression_builds<'p>(
-     Ok(Some(expression_git_ref))
- }
- 
--/// Download the source tree denoted by a flake reference into the Nix store.
-+/// Download the source tree denoted by a flake reference into Nix's fetcher
-+/// cache.
- ///
- /// This is used to download the nixpkgs we depend on during a flox build
- /// at a known time i.e. within the cli/rust context.
- /// We do this to a) avoid silent delays during the actual build execution,
- /// due to nixpkgs downloads, and b) provide better messaging
- /// about what flox spends time on during the build.
-+///
-+/// `nix flake prefetch` would download the same tree but also copy it into the
-+/// store, about 170 MiB for nixpkgs, which evaluation no longer needs since
-+/// Nix 2.35 reads flake sources without copying them.
- #[instrument(skip_all, fields(%flakeref, progress = format!("Downloading Nix build tools from '{flakeref}'")))]
- pub(crate) fn prefetch_flake_ref(flakeref: &Url) -> Result<(), PrefetchError> {
-     let mut cmd = nix::nix_base_command();
--    cmd.args(["flake", "prefetch", flakeref.as_str()]);
-+    cmd.args(["flake", "metadata", flakeref.as_str()]);
- 
-     debug!(cmd = %cmd.display(), "running prefetch command");
--    let output = cmd.output().map_err(PrefetchError::CallNixFlakePrefetch)?;
-+    let output = cmd.output().map_err(PrefetchError::CallNixFlakeMetadata)?;
- 
-     if !output.status.success() {
-         return Err(PrefetchError::PrefetchFailed {
-@@ -1013,8 +1018,8 @@ pub(crate) fn prefetch_expression_build_flake_ref<'p>(
- 
- #[derive(Debug, Error)]
- pub(crate) enum PrefetchError {
--    #[error("Failed to call 'nix flake prefetch'")]
--    CallNixFlakePrefetch(#[source] std::io::Error),
-+    #[error("Failed to call 'nix flake metadata'")]
-+    CallNixFlakeMetadata(#[source] std::io::Error),
-     #[error(
-         "Failed to download Nix build tools from '{flakeref}'\n\
-         {stderr}"
-```
-
----
-
-### Incident Patch 2: `bcd64cfc` (2026-12-22)
-**Commit Message**: fix(ci): build the installers on push to main again (#5008)
-
-## Why
-
-The "Build installers" job (`trigger-flox-installers-workflow`) has been
-skipped on every push to `main` since #4558 merged on 10 Aug. In that
-time, flox-installers hasn't built installers for any flox commit.
-floxbot's last dispatch to flox-installers `ci.yml` was on 10 Aug at
-15:09 UTC, two minutes after #4558 merged. The job was skipped on all 92
-pushes to `main` since 20 Oct.
-
-The job's `if:` has no status function, so GitHub adds an implicit
-`success()`. That `success()` counts every upstream job, not only the
-ones in `needs`. #4558 put `scope` upstream of `nix-build`, and `scope`
-is skipped on push (its `if:` only allows `pull_request` and
-`merge_group`). So `success()` is false even though `nix-build`
-succeeds.
-
-#4558's review covered this job but missed this. It said that
-"`trigger-flox-installers-workflow` depends only on `nix-build`", and it
-noted that `failure()` is transitive but not that `success()` is too.
-The four jobs that #4558 gated got `!cancelled()` for this reason; this
-one didn't.
-
-## What changed
-
-- `if:` now starts with `!cancelled() && needs.nix-build.result ==
-'success'`, as on the jobs #
-
-**File**: `.github/workflows/ci.yml` (modified, +4/-1)
-```diff
-@@ -735,7 +735,10 @@ jobs:
- 
-   trigger-flox-installers-workflow:
-     name: "Build installers"
--    if: ${{ (github.base_ref == 'refs/heads/main' || github.ref == 'refs/heads/main') && github.event_name == 'push' }}
-+    # `scope` is skipped on push and the implicit `success()` counts every
-+    # upstream job, not just `needs`, so without `!cancelled()` this job
-+    # would be skipped on every push to main.
-+    if: ${{ !cancelled() && needs.nix-build.result == 'success' && (github.base_ref == 'refs/heads/main' || github.ref == 'refs/heads/main') && github.event_name == 'push' }}
-     runs-on: "blacksmith-2vcpu-ubuntu-2404"
-     timeout-minutes: 120
- 
+@@ -75,7 +75,7 @@ in
+ pkgs.runCommand name
+   {
+     inherit
+-      buildInputs # required to include build wrapper environment in NIX_LDFLAGS
++      buildInputs # adds the build wrapper environment's bin to PATH
+       flox-env-package # required to bring in all dependencies
+       develop-copy-env-package # shallow copy with no dependencies
+       buildDepInputs
+@@ -92,7 +92,7 @@ pkgs.runCommand name
+         makeWrapper
+         t3
+       ]
+-      ++ pkgs.stdenv.defaultNativeBuildInputs
++      ++ pkgs.stdenvNoCC.defaultNativeBuildInputs
+       ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+     outputs = [
+       "out"
 ```
 
 ---
 
-### Incident Patch 3: `1ad4385d` (2026-12-18)
-**Commit Message**: fix(nix): request JSON format 1 from nix path-info
+### Incident Patch 2: `dbdd59a1` (2026-12-23)
+**Commit Message**: fix(containerize): add /usr/bin/env to container images (#5005)
 
-Nix 2.35 and later warn when `nix path-info --json` runs without
-`--json-format`, and say the flag will become required:
+## Proposed Changes
 
-    warning: '--json' without '--json-format' is deprecated; please specify '--json-format 1' or '--json-format 2'. This will become an error in a future release.
+Container images built with `flox containerize` now provide
+`/usr/bin/env`. Before this change, images had `/bin/env` from
+`coreutils` but no `/usr/bin/env`, so scripts starting with
+`#!/usr/bin/env bash` (or any other interpreter) failed with `bad
+interpreter: No such file or directory`.
 
-Both callers parse format 1, which keys entries by full store path: the
-buildenv check for unregistered paths and the NAR info lookup in
-publish. Format 2 nests entries under `info`, keyed by base name, so a
-Nix that changed the default would break both. Passing `--json-format 1`
-keeps the current output and silences the warning.
+- Add `(lowPrio containerPkgs.dockerTools.usrBinEnv)` to `contents` in
+`mkContainer/mkContainer.nix`.
+- Using `buildEnv` with `lowPrio` instead of creating the link in
+`extraCommands` lets an environment-provided `/usr/bin/env` take
+precedence and merges cleanly when a package in the environment already
+ships files under `/usr`.
 
-Forge-Agent: interactive (7fbb8f9c)
+Fixes #4128
+
+### Verification
+
+Built a containerized Flox environment from `main` and from this branch
+and ran a script with a `#!/usr/bin/env bash` shebang in rootless
+Podman.
+
+Before (`main`):
+
+<img width="1000" height="315" alt="pr1-before"
+src="https://github.com/user-attachments/assets/b6b981a3-eeb8-4932-ac03-4da7bcb6c55c"
+/>
+
+After (this branch):
+
+<img width="1000" height="336" alt="pr1-after"
+src="https://github.com/user-attachments/assets/9d0d0f42-865e-49e4-b7d9-5464caa61413"
+/>
+
+**File**: `mkContainer/mkContainer.nix` (modified, +1/-0)
+```diff
+@@ -196,6 +196,7 @@ let
+           environment
+           (lowPrio containerPkgs.bash) # for a usable shell
+           (lowPrio containerPkgs.coreutils) # for just the basic utils
++          (lowPrio containerPkgs.dockerTools.usrBinEnv) # for '#!/usr/bin/env' shebangs
+           # A system trust store at /etc/ssl/certs. The activation exports
+           # NIX_SSL_CERT_FILE for Nix software, and never SSL_CERT_FILE;
+           # software that reads only the system locations (Go, rustls) has
+```
+
+---
+
+### Incident Patch 3: `a3b1aaa8` (2026-12-21)
+**Commit Message**: fix(package-builder): do not add the stdenv compiler to manifest builds
+
+build-manifest.nix appended pkgs.stdenv.defaultNativeBuildInputs to get
+the stdenv setup hooks (bcfa3e9a04, first released in v1.4.2). That list
+ends with the stdenv's cc, so every pure manifest build also ran the setup
+hooks of a compiler from flox's bundled nixpkgs. Those hooks add the
+compiler's libc++ to NIX_CFLAGS_COMPILE and NIX_LDFLAGS and set the
+wrapper role variables, which make a compiler installed by the manifest
+read those flags as well.
+
+After the nixpkgs bump in #4809 that compiler is clang 21 with
+libcxx-22.1.6+apple-sdk-27.0 on darwin. A manifest that locks clang 19
+links with ld64-954.16, which rejects the arm64e.x1 target in that
+libc++.tbd and then reports every libc++ symbol as undefined.
+
+Use stdenvNoCC.defaultNativeBuildInputs instead. It has the same hooks
+without the compiler. Pure builds then get the same compiler environment
+as local builds and flox activate, where no compiler setup hooks run.
+
+The buildInputs comment is updated: without a compiler hook the build
+wrapper environment no longer ends up in NIX_LDFLAGS.
+
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: 
 
-**File**: `cli/flox-rust-sdk/src/providers/buildenv.rs` (modified, +1/-1)
+**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +42/-0)
 ```diff
-@@ -1307,7 +1307,7 @@ fn nix_path_info_null_paths(paths: &[String]) -> Result<Vec<String>, std::io::Er
-     let mut cmd = nix_base_command();
-     apply_nix_store_url(&mut cmd);
-     let output = cmd
--        .args(["path-info", "--json", "--"])
-+        .args(["path-info", "--json", "--json-format", "1", "--"])
-         .args(paths)
-         .output()?;
-     if !output.status.success() {
+@@ -2300,6 +2300,48 @@ mod tests {
+         assert!(!dir.exists());
+     }
+ 
++    /// A pure build gets only the compilers that the manifest installs.
++    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
++    /// to the link flags of the manifest's compiler. When the two toolchains
++    /// differ, the manifest's linker can fail to read that libc++.
++    /// A manifest that compiles C without installing a compiler fails.
++    #[test]
++    fn build_sandbox_pure_requires_installed_cc() {
++        let package_name = String::from("foo");
++        let source_name = String::from("hello.c");
++
++        let manifest = formatdoc! {r#"
++            version = 1
++
++            [build.{package_name}]
++            sandbox = "pure"
++            command = """
++                cc -o hello {source_name}
++                mkdir -p $out/bin
++                cp hello $out/bin/hello
++            """
++        "#};
++
++        let (flox, _temp_dir_handle) = flox_instance();
++        let mut env = new_path_environment(&flox, &manifest);
++        let env_path = env.parent_path().unwrap();
++
++        let source_code = indoc! {r#"
++            int main(void) { return 0; }
++        "#};
++        fs::write(env_path.join(&source_name), source_code).unwrap();
++
++        let git = GitCommandProvider::init(&env_path, false).unwrap();
++        git.add(&[&PathBuf::from(&source_name)]).unwrap();
++
++        let output = assert_build_status(&flox, &mut env, &package_name, None, false);
++        assert!(
++            output.stderr.contains("cc: command not found"),
++            "expected cc to be missing, stderr: {}",
++            output.stderr
++        );
++    }
++
+     /// A pure build reads its source only through the tarball's contents, so
+     /// the path of the tarball under `$TMPDIR` must stay out of the
+     /// derivation. The build cache is off because a new cache is stamped
 ```
 
-**File**: `cli/flox-rust-sdk/src/providers/publish.rs` (modified, +8/-1)
+**File**: `package-builder/build-manifest.nix` (modified, +2/-2)
 ```diff
-@@ -638,7 +638,14 @@ impl ClientSideCatalogStoreConfig {
-         if let Some(netrc) = auth_netrc_path {
-             cmd.arg("--netrc-file").arg(netrc);
-         }
--        cmd.args(["path-info", "--recursive", "--closure-size", "--json"]);
-+        cmd.args([
-+            "path-info",
-+            "--recursive",
-+            "--closure-size",
-+            "--json",
-+            "--json-format",
-+            "1",
-+        ]);
-         // Only pass --store when an explicit store URL is provided. Omitting it
-         // lets nix honor NIX_REMOTE (or its own config), which is required for
-         // environments that use a remote store rather than a local daemon.
+@@ -75,7 +75,7 @@ in
+ pkgs.runCommand name
+   {
+     inherit
+-      buildInputs # required to include build wrapper environment in NIX_LDFLAGS
++      buildInputs # adds the build wrapper environment's bin to PATH
+       flox-env-package # required to bring in all dependencies
+       develop-copy-env-package # shallow copy with no dependencies
+       buildDepInputs
+@@ -92,7 +92,7 @@ pkgs.runCommand name
+         makeWrapper
+         t3
+       ]
+-      ++ pkgs.stdenv.defaultNativeBuildInputs
++      ++ pkgs.stdenvNoCC.defaultNativeBuildInputs
+       ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+     outputs = [
+       "out"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5020** (closed): ci: run the darwin !containerize bats tests on a Blacksmith macOS runner (@garbas)
-- **PR #5019** (closed): fix(github): match the Feature label in the issue template (@mkenigs)
-- **PR #5015** (2026-12-21): test: re-record show mocks with systems in catalog order (@stephenyeargin)
-- **PR #5010** (2026-12-21): build: Update FloxHub API schemas to a0fc61a7 (@floxbot)
-- **PR #5009** (2026-12-21): fix(nix): adjust prefetch and path-info calls for Nix 2.35 (@mkenigs-agent[bot])
-- **PR #5008** (2026-12-22): fix(ci): build the installers on push to main again (@garbas)
+- **PR #5032** (2026-12-23): ci: run community CI for #5005 (@mkenigs-agent[bot])
+- **PR #5025** (closed): feat(config): default to remote sync for the bundled private hub (@gilmishal)
+- **PR #5024** (closed): feat(remote): synchronize mutations and recover rejected changes (@gilmishal)
+- **PR #5023** (closed): feat(push): validate online publications and record the preflight ID (@gilmishal)
+- **PR #5022** (closed): feat(floxhub-client): validate proposed lockfiles with FloxEM (@gilmishal)
+- **PR #5021** (closed): fix(push): verify publication after an interrupted response (@gilmishal)
 
 ---
 
@@ -1679,31 +1735,62 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nix): adjust prefetch and path-info calls for Nix 2.35
+## X. package-builder): do not add the stdenv compiler to manifest builds
 
 **RULE**:
-When implementing operations in `cli/flox-rust-sdk/src/providers/buildenv.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox-rust-sdk/src/providers/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59182f15`: nix): adjust prefetch and path-info calls for Nix 2.35. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5383c9ab`: package-builder): do not add the stdenv compiler to manifest builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/buildenv.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-rust-sdk/src/providers/build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        .args(["path-info", "--json", "--json-format", "1", "--"])
+    /// A pure build gets only the compilers that the manifest installs.
+    /// A compiler from the stdenv of flox's bundled nixpkgs adds its libc++
+    /// to the link flags of the manifest's compiler. When the two toolchains
+    /// differ, the manifest's linker can fail to read that libc++.
+    /// A manifest that compiles C without installing a compiler fails.
+    #[test]
+    fn build_sandbox_pure_requires_installed_cc() {
+        let package_name = String::from("foo");
+        let source_name = String::from("hello.c");
+
+        let manifest = formatdoc! {r#"
+            version = 1
+
+            [build.{package_name}]
+            sandbox = "pure"
+            command = """
+                cc -o hello {source_name}
+                mkdir -p $out/bin
+                cp hello $out/bin/hello
+            """
+        "#};
+
+        let (flox, _temp_dir_handle) = flox_instance();
+        let mut env = new_path_environment(&flox, &manifest);
+        let env_path = env.parent_path().unwrap();
+
+        let source_code = indoc! {r#"
+            int main(void) { return 0; }
+        "#};
+        fs::write(env_path.join(&source_name), source_code).unwrap();
+
+        let git = GitCommandProvide
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        .args(["path-info", "--json", "--"])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59182f15` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5383c9ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
