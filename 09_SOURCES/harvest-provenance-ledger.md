@@ -21254,3 +21254,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-23T05:07:26.335Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `7af8b57a` | Multi-dimensional audit evidence | 2026-12-23T05:07:39.062Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `6d2577f1` | Multi-dimensional audit evidence | 2026-12-23T05:07:42.885Z |
+| `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-23T05:20:48.593Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `c1b110a2` | Multi-dimensional audit evidence | 2026-12-23T05:20:50.223Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `cde6d19f` | Multi-dimensional audit evidence | 2026-12-23T05:20:55.546Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `f6fdc5f5` | Multi-dimensional audit evidence | 2026-12-23T05:20:59.059Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `61631b66` | Multi-dimensional audit evidence | 2026-12-23T05:21:04.206Z |
+| `learn-dom-d-d8aa1251` | `project://metalbear-co-mirrord` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | 2026-12-23T05:21:40.880Z |
+| `learn-dom-d-26603ed5` | `project://kianuni-erosion-cn` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md` | 2026-12-23T05:22:21.757Z |

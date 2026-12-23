@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T05:07:42.899Z",
+  "last_updated": "2026-12-23T05:21:04.216Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2198,14 +2198,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "2a190214d962b419895b7ef987a8bcefaa17b7a8dbaefe45b3f576fdf354be6f",
-      "verified_at": "2026-12-21T21:50:47.042Z",
+      "content_hash": "c5238eea9d0fb27d824f2de75f33ae21d1b5d6d52e827721264d04425ae17d21",
+      "verified_at": "2026-12-23T05:21:04.216Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:50:47.042Z"
+      "last_updated": "2026-12-23T05:21:04.216Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
-      "verified_at": "2026-12-21T13:00:05.235Z",
+      "content_hash": "fbe5c9eacbab5e09866144aa9c83183fd97b93b85d0d0e971bbf128d197c4e1c",
+      "verified_at": "2026-12-23T05:20:50.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:00:05.235Z"
+      "last_updated": "2026-12-23T05:20:50.232Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
-      "verified_at": "2026-12-22T00:27:03.642Z",
+      "content_hash": "8c0d5294e867364c96c1f2b4e266f49858266a95ef27c8e9bbe44ae772edbfcf",
+      "verified_at": "2026-12-23T05:20:59.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T00:27:03.642Z"
+      "last_updated": "2026-12-23T05:20:59.068Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -18786,14 +18786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "content_hash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
-      "verified_at": "2026-12-17T06:31:18.784Z",
+      "content_hash": "c8be7668574e256e1ea1c6818ab4fed2c3334cb6133c0d7c396c3057d6276bfc",
+      "verified_at": "2026-12-23T05:20:48.603Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:31:18.784Z"
+      "last_updated": "2026-12-23T05:20:48.603Z"
     },
     "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized": {
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -19611,14 +19611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kianuni-erosion-cn",
-      "content_hash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
-      "verified_at": "2026-12-19T17:40:34.775Z",
+      "content_hash": "37402299f7e11c01b72e622f95beeeb01381e471cabddde5c20466bc30eeb6ed",
+      "verified_at": "2026-12-23T05:20:55.556Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T17:40:34.775Z"
+      "last_updated": "2026-12-23T05:20:55.556Z"
     },
     "tencent/Hy4": {
       "repository": "tencent/Hy4",

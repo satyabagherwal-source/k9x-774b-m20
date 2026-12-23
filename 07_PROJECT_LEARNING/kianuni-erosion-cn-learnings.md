@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source**: github ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
-> **Source Version**: `0ca2f2b1`  
+> **Source Version**: `cde6d19f`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T17:40:32.695Z  
+> **Timestamp**: 2026-12-23T05:20:54.566Z  
 > **Learning ID**: `learn-github-kianuni-erosion-cn`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:40:32.687Z  
+> **Harvest Timestamp**: 2026-12-23T05:20:54.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3707 stars
+- **Stars / Engagement**: 3761 stars
 
 ---
 
@@ -552,6 +552,8 @@ struct SettingsView: View {
                     LinkCreditCell(image: Image("rooootdev"), name: "rooootdev", description: "多项后端组件支持", url: "https://github.com/rooootdev")
                     LinkCreditCell(image: Image("neonmodder123"), name: "neonmodder123", description: "WebView 免越狱注销方案作者", url: "https://github.com/neonmodder123")
                     LinkCreditCell(name: "huamidev — GestaltX", description: "本机系统库动态缓存偏移解析、变更对比预览、写后校验与重签 App Group 探测等优秀设计参考", url: "https://github.com/huamidev/GestaltX")
+                    LinkCreditCell(name: "lostfnm — hotd0g", description: Bi("iOS 15–27.3+ 沙盒逃逸（VoiceShortcuts 书签解析）作者", "Author of the hotd0g sandbox escape (VoiceShortcuts bookmark resolve)"), url: "https://github.com/lostfnm/hotd0g")
+                    LinkCreditCell(name: "huami1314 — Splork", description: Bi("基于 hotd0g 的统一 MobileGestalt 读写通道（iOS 27.3+ / 27.4 beta）", "Unified MobileGestalt cache route on top of hotd0g (iOS 27.3+ / 27.4 beta)"), url: "https://github.com/huami1314/splork")
                     LinkCreditCell(name: "kolbicz — WQFiles", description: "LaunchServices CSStore2 (bdsl) 容器快速映射与跨容器只读遥测架构设计参考", url: "https://github.com/kolbicz/WQFiles")
                     LinkCreditCell(name: "KirbySD", description: "MobileGestalt CacheData 布尔槽位偏移研究思路分享", url: "https://www.v2ex.com/t/1246550")
                     LinkCreditCell(name: "PoomSmart — MGKeys", description: "MobileGestalt 混淆键值映射表维护与整理", url: "https://github.com/PoomSmart/MGKeys")
@@ -598,30 +600,14 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
-                if isWorseQueryPatchedOS() {
-                    Section {
-                        CompactAlert(
-                            title: Bi("当前系统不支持", "Unsupported iOS Version"),
-                            symbol: "exclamationmark.octagon.fill",
-                            text: Bi(
-                                "iOS 27.3 beta 2+（及 26.7.3+）已修复沙盒漏洞，最高支持至 iOS 27.3 beta 1（推荐 27.2.1）。",
-                                "iOS 27.3 beta 2+ (and 26.7.3+) patched the sandbox exploit. Supported up to iOS 27.3 beta 1 (27.2.1 recommended)."
-                            ),
-                            color: .red
-                        )
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                    }
-                }
-
                 if isRunningInLiveContainer() {
                     Section {
                         CompactAlert(
                             title: Bi("运行于 LiveContainer", "Running in LiveContainer"),
                             symbol: "shippingbox.circle.fill",
                             text: Bi(
-                                "若遇到授权失败，请在 LiveContainer 设置中检查宿主 App Group，或改为独立侧载。",
-                                "If authorization fails, verify host App Group settings in LiveContainer or install standalone."
+                                "若遇到授权失败，请在 LiveContainer 设置中检查宿主 App Group，或改为独立侧载。iOS 27.3+ 需额外准备一个空的非活动 App Group（Splork 会保护 LiveContainer 当前活动容器）。",
+                                "If authorization fails, verify host App Group settings in LiveContainer or install standalone. On iOS 27.3+, Splork also needs an extra empty, non-active App Group (the active LiveContainer container is protected)."
                             ),
                             color: .orange
                         )
@@ -854,6 +840,15 @@ struct ErosionApp: App {
                 }
                 group = wq.getAppGroup()
                 print(L("(wq) 当前使用 App Group：\(group)"))
+                if isSplorkRouteActive() {
+                    print(LocalizationManager.isEnglish
+                        ? "[*] (splork) worse_query is patched on this OS build; sandbox access uses the Splork (hotd0g) route."
+                        : "[*] (splork) 当前系统已修复 worse_query，沙盒授权自动切换至 Splork (hotd0g) 兼容通道。")
+                } else {
+                    print(LocalizationManager.isEnglish
+                        ? "[*] (wq) Sandbox access uses the legacy worse_query route."
+                        : "[*] (wq) 沙盒授权使用 worse_query 通道。")
+                }
                 if isRunningInLiveContainer() {
                     print(LocalizationManager.isEnglish
                         ? "[!] (lc) Currently running inside LiveContainer: if container authorization fails, check host App Group settings in LiveContainer or install standalone."
@@ -968,229 +963,60 @@ NS_ASSUME_NONNULL_END
 
 ```
 
-### Core Architecture Module: `Erosion/Exploits/WorseQuerySwift.swift`
+### Core Architecture Module: `Erosion/Exploits/CacheTokenAccess.h`
 ```
+// SPDX-License-Identifier: GPL-3.0-only
 //
-//  BadQuerySwift.swift
-//  Erosion
+//  CacheTokenAccess.h
+//  Splork
 //
-//  Created by lunginspector on 8/14/26.
-//  Made Worse by Skadz on 11/7/26.
+//  Unified MobileGestalt cache access built on top of the upstream hotd0g PoC.
+//  Works with a single ordinary App Group:
 //
+//  iOS <= 27.2: symlink the App Group's Library/Caches to the MobileGestalt Caches
+//               directory, then issue class 7 / part 3 with type3 flags
+//               (0x8100000000) and consume the returned scope.
+//
+//  iOS 27.3+:  hotd0g PhotosFileProvider grants write access to
+//               /private/var/mobile/Containers/Shared/AppGroup. During a single
+//               class 7 / part 3 query (0xA300000000), swap the App Group
+//               container root to a symlink pointing at the MobileGestalt container after
+//               verify and before token encoding. The resulting type3 token
+//               covers the MobileGestalt Caches directory. No private entitlements.
+//
+//  Both paths produce the same handle: com.apple.app-sandbox.read-write over
+//  .../systemgroup.com.apple.mobilegestaltcache/Library/Caches.
 
-import Foundation
-import MachO
+#ifndef CacheTokenAccess_h
+#define CacheTokenAccess_h
 
-let wq = WorseQuery()
-var group = "group.com.jbdotparty.Erosion.WQ"
+#import <Foundation/Foundation.h>
 
-class WorseQuery {
-    func getAppGroup() -> String {
-        let defaultGroup = "group.com.jbdotparty.Erosion.WQ"
-        var signedGroups: [String] = []
+NSDictionary *hd_cache_read_info(void);
+NSDictionary *hd_cache_rw_test(void);
+NSDictionary *hd_cache_write_region(NSString *code);
+NSDictionary *hd_cache_restore_backup(void);
 
-        if let task = SecTaskCreateFromSelf(nil),
-           let value = SecTaskCopyValueForEntitlement(task, "com.apple.security.application-groups" as CFString, nil),
-           let groups = value as? [String], !groups.isEmpty {
-            signedGroups = groups
-            print(L("(wq) SecTask 读取到 \(groups.count) 个已签名 App Group"))
-        } else if let fallbackGroups = Self.readMachOAppGroups(), !fallbackGroups.isEmpty {
-            signedGroups = fallbackGroups
-            print(L("(wq) Mach-O 签名段解析到 \(fallbackGroups.count) 个 App Group"))
-        }
+/// Unified sandbox-grant entry point used by Erosion-CN when worse_query is patched
+/// (iOS 27.3 beta 2+, 27.4+, and 26.7.3+).
+///
+/// - MobileGestalt cache container paths: hotd0g parent grant + single-App-Group
+///   race (27.3 beta 2+ / 27.3 final / 27.4+ / 26.7.3+) or legacy Library/Caches
+///   symlink query (27.3 beta 1 and older).
+/// - Paths under /private/var/mobile/Containers or /private/var/mobile/Media:
+///   hotd0g PhotosFileProvider relative traversal.
+/// - Other paths: bookmark resolve via hotd0g, then LocalStorage fid=<inode>.
+///
+/// Returns @{ @"ok": @(BOOL), @"handle": @(int64_t consumed scope handle),
+///             @"route": @"mg-race" | @"mg-legacy" | @"photos" | @"bookmark" | @"fid",
+///             @"code": @(negative error code, on failure),
+///             @"error": @"...", @"lines": @[@"..."] }.
+/// The caller owns the handle and releases it with sandbox_extension_release /
+/// worse_query_release.
+NSDictionary *splork_grant_access(NSString *path);
 
-        var candidates: [String] = []
-        let bundleGroup = "group." + (Bundle.main.bundleIdentifier ?? "")
-        for preferred in [bundleGroup, defaultGroup] {
-            if signedGroups.contains(preferred) && !candidates.contains(preferred) {
-                candidates.append(preferred)
-            }
-        }
-        for item in signedGroups where item.hasPrefix("group.") && !candidates.contains(item) {
-            candidates.append(item)
-        }
+#endif /* CacheTokenAccess_h */
 
-        for candidate in candidates {
-            if fm.containerURL(forSecurityApplicationGroupIdentifier: candidate) != nil {
-                return candidate
-            }
-        }
-
-        if let first = candidates.first {
-            print(L("(wq) 未找到可直接打开的 App Group 容器，回退使用首个签名项：\(first)"))
-            return first
-        }
-        return defaultGroup
-    }
-
-    // MARK: - Mach-O Embedded Entitlements Fallback (for third-party resigners)
-
-    private static func readMachOAppGroups() -> [String]? {
-        let execPath: String?
-        if let cPath = _dyld_get_image_name(0) {
-            execPath = String(cString: cPath)
-        } else {
-            execPath = Bundle.main.executablePath
-        }
-        guard let path = execPath,
-              let data = try? Data(contentsOf: URL(fileURLWithPath: path), options: .mappedIfSafe),
-              let entitlements = parseEntitlements(in: data) else {
-            return nil
-        }
-        return entitlements["com.apple.security.application-groups"] as? [String]
-    }
-
-    private static func inRange(_ offset: Int, _ length: Int, _ total: Int) -> Bool {
-        return offset >= 0 && length >= 0 && offset <= total && length <= total - offset
-    }
-
-    private static func readU32(_ buf: UnsafeRawBufferPointer, _ offset: Int) -> UInt32? {
-        guard inRange(offset, 4, buf.count), let base = buf.baseAddress else { return nil }
-        var value: UInt32 = 0
-        memcpy(&value, base.advanced(by: offset), 4)
-        return value
-    }
-
-    private static func readU64(_ buf: UnsafeRawBufferPointer, _ offset: Int) -> UInt64? {
-        guard inRange(offset, 8, buf.count), let base = buf.baseAddress else { return nil }
-        var value: UInt64 = 0
-        memcpy(&value, base.advanced(by: offset), 8)
-        return value
-    }
-
-    private static func parseCSBlob(_ buf: UnsafeRawBufferPointer) -> [String: Any]? {
-        guard let magicBE = readU32(buf, 0), UInt32(bigEndian: magicBE) == 0xfade0cc0,
-              let totalBE = readU32(buf, 4),
-              let countBE = readU32(buf, 8) else { return nil }
-        let total = Int(UInt32(bigEndian: totalBE))
-        let count = Int(UInt32(bigEndian: countBE))
-        guard total >= 12, total <= buf.count, count >= 0, count <= (total - 12) / 8,
-              let base = buf.baseAddress else { return nil }
-
-        for i in 0..<count {
-            guard let offBE = readU32(buf, 12 + i * 8 + 4) else { continue }
-            let blobOffset = Int(UInt32(bigEndian: offBE))
-            guard inRange(blobOffset, 8, total),
-                  let blobMagicBE = readU32(buf, blobOffset),
-                  let blobLenBE = readU32(buf, blobOffset + 4) else { continue }
-            let blobMagic = UInt32(bigEndian: blobMagicBE)
-            let blobLen = Int(UInt32(bigEndian: blobLenBE))
-            guard blobMagic == 0xfade7171, blobLen > 8, inRange(blobOffset, blobLen, total) else { continue }
-            let plistData = Data(bytes: base.advanced(by: blobOffset + 8), count: blobLen - 8)
-            if let dict = (try? PropertyListSerialization.propertyList(from: plistData, options: [], format: nil)) as? [String: Any] {
-                return dict
-            }
-        }
-        return nil
-    }
-
-    private static func parseThinMachO(_ buf: UnsafeRawBufferPointer) -> [String: Any]? {
-        guard let magic = readU32(buf, 0) else { return nil }
-        let is64 = (magic == MH_MAGIC_64)
-        guard is64 || magic == MH_MAGIC else { return nil }
-        let headerSize = is64 ? MemoryLayout<mach_header_64>.size : MemoryLayout<mach_header>.size
-        guard buf.count >= headerSize,
-              let ncmds = readU32(buf, 16),
-              let sizeofcmds = readU32(buf, 20) else { return nil }
-        let cmdBytes = Int(sizeofcmds)
-        let cmdCount = Int(ncmds)
-        guard inRange(headerSize, cmdBytes, buf.count),
-              cmdCount <= cmdBytes / MemoryLayout<load_command>.size,
-              let base = buf.baseAddress else { return nil }
-
-        var cursor = headerSize
-        let end = headerSize + cmdBytes
-        for _ in 0..<cmdCount {
-            guard inRange(cursor, MemoryLayout<load_command>.size, end),
-                  let cmd = readU32(buf, cursor),
-                  let cmdsize = readU32(buf, cursor + 4) else { return nil }
-            let step = Int(cmdsize)
-            guard step >= MemoryLayout<load_command>.size, inRange(cursor, step, end) else { return nil }
-            if cmd == UInt32(LC_CODE_SIGNATURE) {
-                guard step >= MemoryLayout<linkedit_data_command>.size,
-                      let dataoff = readU32(buf, cursor + 8),
-                      let datasize = readU32(buf, cursor + 12) else { return nil }
-                let sigOff = Int(dataoff)
-                let sigSize = Int(datasize)
-                guard inRange(sigOff, sigSize, buf.count) else { return nil }
-                let slice = UnsafeRawBufferPointer(start: base.advanced(by: sigOff), count: sigSize)
-                return parseCSBlob(slice)
-            }
-            cursor += step
-        }
-        return nil
-    }
-
-    private static func parseEntitlements(in data: Data) -> [String: Any]? {
-        return data.withUnsafeBytes { (buf: UnsafeRawBufferPointer) -> [String: Any]? in
-            if let thin = parseThinMachO(buf) {
-                return thin
-            }
-            guard buf.count >= MemoryLayout<fat_header>.size,
-                  let magicBE = readU32(buf, 0),
-                  let nfatBE = readU32(buf, 4),
-                  let base = buf.baseAddress else { return nil }
-            let magic = UInt32(bigEndian: magicBE)
-            let isFat64 = (magic == FAT_MAGIC_64)
-            guard isFat64 || magic == FAT_MAGIC else { return nil }
-            let archCount = Int(UInt32(bigEndian: nfatBE))
-            let stride = isFat64 ? MemoryLayout<fat_arch_64>.size : MemoryLayout<fat_arch>.size
-            guard archCount >= 0, archCount <= (buf.count - MemoryLayout<fat_header>.size) / stride else { return nil }
-
-            let loadedHeader = _dyld_get_image_header(0)
-            for i in 0..<archCount {
-                let item = MemoryLayout<fat_header>.size + i * stride
-                guard let cpuBE = readU32(buf, item),
-                      let subBE = readU32(buf, item + 4) else { continue }
-                let cpu = cpu_type_t(Int32(bitPattern: UInt32(bigEndian: cpuBE)))
-                let sub = cpu_subtype_t(Int32(bitPattern: UInt32(bigEndian: subBE)))
-                if let loaded = loadedHeader {
-                    let subMasked = UInt32(bitPattern: sub) & ~CPU_SUBTYPE_MASK
-                    let loadedSubMasked = UInt32(bitPattern: loaded.pointee.cpusubtype) & ~CPU_SUBTYPE_MASK
-                    if cpu != loaded.pointee.cputype || subMasked != loadedSubMasked {
-                        continue
-                    }
-                }
-                let sliceOff: Int
-                let sliceLen: Int
-                if isFat64 {
-                    guard let offBE = readU64(buf, item + 8), let lenBE = readU64(buf, item + 16),
-                          let o = Int(exactly: UInt64(bigEndian: offBE)),
-                          let l = Int(exactly: UInt64(bigEndian: lenBE)) else { continue }
-                    sliceOff = o
-                    sliceLen = l
-                } else {
-                    guard let offBE = readU32(buf, item + 8), let lenBE = readU32(buf, item + 12) else { continue }
-                    sliceOff = Int(UInt32(bigEndian: offBE))
-                    sliceLen = Int(UInt32(bigEndian: lenBE))
-                }
-                guard inRange(sliceOff, sliceLen, buf.count) else { continue }
-                let slice = UnsafeRawBufferPointer(start: base.advanced(by: sliceOff), count: sliceLen)
-                if let parsed = parseThinMachO(slice) {
-                    return parsed
-                }
-            }
-            return nil
-        }
-    }
-    
-    private let handleLock = NSLock()
-    private let exploitLock = NSLock()
-    private var activeHandles: [String: Int64] = [:]
-
-    func grantAccess(path: String, requireWrite: Bool = true) -> (Bool, Int64, String) {
-        if path.isEmpty {
-            return (false, 0, L("目标路径为空"))
-        }
-        let canonical = (path as NSString).standardizingPath
-
-        handleLock.lock()
-        if let existing = activeHandles[canonical],
-           fm.isReadableFile(atPath: canonical) && (!requireWrite || fm.isWritableFile(atPath: canonical)) {
-            handleLock.unlock()
-            return (true, existing, "succeeded")
-        }
-        handleLock.u
 ```
 
 
@@ -1226,99 +1052,12 @@ class WorseQuery {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f449d101` (2026-12-16)
-**Commit Message**: security(wifi-share): add HTTP security headers and sync AppGroupHub rules with AppleFlow v1.0.3
+### Incident Patch 1: `3b6946cb` (2026-12-23)
+**Commit Message**: feat: add iOS 27.3+ compatibility route, 27.3 CSStore2 layout, and file manager enhancements (v1.0.12)
 
-**File**: `Erosion/FileManager/Sharing/WiFiShareServer.swift` (modified, +21/-0)
-```diff
-@@ -1298,6 +1298,10 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
-         Content-Length: \(fileSize)\r
-         Content-Disposition: attachment; filename="\(asciiSafe)"; filename*=UTF-8''\(encodedName)\r
-         Cache-Control: no-store\r
-+        X-Content-Type-Options: nosniff\r
-+        X-Frame-Options: DENY\r
-+        Referrer-Policy: no-referrer\r
-+        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-         Connection: close\r
-         \r
- 
-@@ -1653,6 +1657,11 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
-         WWW-Authenticate: Basic realm="Erosion Wi-Fi Share", charset="UTF-8"\r
-         Content-Type: text/plain; charset=utf-8\r
-         Content-Length: \(bodyData.count)\r
-+        Cache-Control: no-store\r
-+        X-Content-Type-Options: nosniff\r
-+        X-Frame-Options: DENY\r
-+        Referrer-Policy: no-referrer\r
-+        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-         Connection: close\r
-         \r
- 
-@@ -1667,6 +1676,10 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
-         Content-Type: text/html; charset=utf-8\r
-         Content-Length: \(bodyData.count)\r
-         Cache-Control: no-store\r
-+        X-Content-Type-Options: nosniff\r
-+        X-Frame-Options: DENY\r
-+        Referrer-Policy: no-referrer\r
-+        Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'\r
-         Connection: close\r
-         \r
- 
-@@ -1681,6 +1694,10 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
-         Content-Type: application/json; charset=utf-8\r
-         Content-Length: \(bodyData.count)\r
-         Cache-Control: no-store\r
-+        X-Content-Type-Options: nosniff\r
-+        X-Frame-Options: DENY\r
-+        Referrer-Policy: no-referrer\r
-+        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-         Connection: close\r
-         \r
- 
-@@ -1695,6 +1712,10 @@ private nonisolated final class ConnectionSession: @unchecked Sendable {
-         Content-Type: text/plain; charset=utf-8\r
-         Content-Length: \(bodyData.count)\r
-         Cache-Control: no-store\r
-+        X-Content-Type-Options: nosniff\r
-+        X-Frame-Options: DENY\r
-+        Referrer-Policy: no-referrer\r
-+        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-         Connection: close\r
-         \r
- 
-```
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `Erosion/Tweaks/CrossContainer/AppGroupHubView.swift` (modified, +6/-0)
-```diff
-@@ -332,6 +332,8 @@ struct AppGroupHubView: View {
-         DOMAIN-SUFFIX,anthropic.com,\(policy)
-         DOMAIN-SUFFIX,claude.ai,\(policy)
-         DOMAIN-SUFFIX,claudeusercontent.com,\(policy)
-+        DOMAIN-SUFFIX,x.ai,\(policy)
-+        DOMAIN-SUFFIX,grok.com,\(policy)
-         """
-     }
- 
-@@ -357,6 +359,8 @@ struct AppGroupHubView: View {
-             - "+.push.apple.com"
-             - "gspe1-ssl.ls.apple.com"
-             - "api-siri-prod.apple.com"
-+            - "+.issuer.apple.com"
-+            - "+.ropes.apple.com"
-             - "mask-api.icloud.com"
-             - "mask.icloud.com"
-             - "mask-h2.icloud.com"
-@@ -403,6 +407,8 @@ struct AppGroupHubView: View {
-           - DOMAIN-SUFFIX,anthropic.com,\(policy)
-           - DOMAIN-SUFFIX,claude.ai,\(policy)
-           - DOMAIN-SUFFIX,claudeusercontent.com,\(policy)
-+          - DOMAIN-SUFFIX,x.ai,\(policy)
-+          - DOMAIN-SUFFIX,grok.com,\(policy)
-         """
-     }
- 
-```
+
 
 #### Recent Merged Pull Requests:
 - *No recent PR discussions fetched.*
@@ -1335,54 +1074,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. security(wifi-share): add HTTP security headers and sync AppGroupHub rules with 
-
-**RULE**:
-When implementing operations in `Erosion/FileManager/Sharing/WiFiShareServer.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f449d101`: security(wifi-share): add HTTP security headers and sync AppGroupHub rules with AppleFlow v1.0.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Erosion/FileManager/Sharing/WiFiShareServer.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-        X-Content-Type-Options: nosniff\r
-        X-Frame-Options: DENY\r
-        Referrer-Policy: no-referrer\r
-        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-        Cache-Control: no-store\r
-        X-Content-Type-Options: nosniff\r
-        X-Frame-Options: DENY\r
-        Referrer-Policy: no-referrer\r
-        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-        X-Content-Type-Options: nosniff\r
-        X-Frame-Options: DENY\r
-        Referrer-Policy: no-referrer\r
-        Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'\r
-        X-Content-Type-Options: nosniff\r
-        X-Frame-Options: DENY\r
-        Referrer-Policy: no-referrer\r
-        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-        X-Content-Type-Options: nosniff\r
-        X-Frame-Options: DENY\r
-        Referrer-Policy: no-referrer\r
-        Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\r
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f449d101` are properly handled with clean fallback behavior.

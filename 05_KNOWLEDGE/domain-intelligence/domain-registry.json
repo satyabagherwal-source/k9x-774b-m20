@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T05:07:58.139Z",
-  "total_records": 4663,
+  "last_updated": "2026-12-23T05:22:24.422Z",
+  "total_records": 4665,
   "domains": {
     "A": {
       "total": 58,
@@ -141,7 +141,7 @@
       ]
     },
     "D": {
-      "total": 1505,
+      "total": 1507,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1647,7 +1647,9 @@
         "DOM-D-F6A08263",
         "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari",
         "DOM-D-100DBB6E",
-        "DOM-D-81F1136A"
+        "DOM-D-81F1136A",
+        "DOM-D-D8AA1251",
+        "DOM-D-26603ED5"
       ]
     },
     "E": {
@@ -11057,8 +11059,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "b5f8f89c93678d579ab530fb2d16b83cdb65877690be58640a8bb9ba19e6acb2",
-      "created_at": "2026-12-22T00:27:04.695Z"
+      "content_hash": "01926cc490347ee39737e023ae0cde6c114d3305a010be24f4997bbe062533dc",
+      "created_at": "2026-12-23T05:20:59.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -15059,8 +15061,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-research-knowledge-intelligence-meituan-longcat-l.md",
       "repository": "meituan-longcat/LongCat-2.5",
-      "content_hash": "3f18a346e11639f4ff6da22b50a00f8b621f5e9382ba8a75710cfcd7540b311e",
-      "created_at": "2026-12-17T06:31:19.129Z"
+      "content_hash": "0593db94fe0291e940718ae2287a72937ba2489894396add4a2dc5ff6d4b96c9",
+      "created_at": "2026-12-23T05:20:48.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants",
@@ -15128,8 +15130,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-learnings-research-knowledge-intelligence-hf-meit.md",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
-      "content_hash": "400d0212e3173093bb33f800085db924cab59b773a7c5e9330fce8d443394888",
-      "created_at": "2026-12-17T06:31:39.336Z"
+      "content_hash": "8e74024c669a5dee123d15619c87b4113c81d7d7b83db67be7d145ec9c69f982",
+      "created_at": "2026-12-23T05:21:43.878Z"
     },
     "DOM-D-0D55DB0B": {
       "record_id": "DOM-D-0D55DB0B",
@@ -21652,8 +21654,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "5483690da880fd65a03645626481321334195cb69c718c8d762e2b577ffc8dab",
-      "created_at": "2026-12-21T13:00:06.151Z"
+      "content_hash": "df7f485cca50ef99f71b0ced2690d4ac847ab928d25a09857b8d4a33cc3d9b88",
+      "created_at": "2026-12-23T05:20:50.625Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21679,8 +21681,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "c08d1e47062d823f6d4e6803823f0c23448210cdbad8ae4ac70396ac90278d38",
-      "created_at": "2026-12-21T13:00:16.375Z"
+      "content_hash": "a8888cb2faa1c768d4ef4ff849907c04b56202c1b6e6260c59b964e5608c4980",
+      "created_at": "2026-12-23T05:21:42.643Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -30436,8 +30438,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "732c3414dc9d4169a97a942745e4cd2dea8e3b109ee2a673e6fcee7dbef1b8bb",
-      "created_at": "2026-12-21T21:50:47.796Z"
+      "content_hash": "840b6a241fc6f5b6e70d8a6023b0e2129ef7c4360a84bef84fe98c11f90185ce",
+      "created_at": "2026-12-23T05:21:04.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -47332,8 +47334,8 @@
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "repository": "Kianuni/Erosion-CN",
-      "content_hash": "6767ca711ce3f6f51a348d3094988ee5b6ab87f71af666b27f08f09e403de9bf",
-      "created_at": "2026-12-19T17:40:35.612Z"
+      "content_hash": "cdd5d16caf4398148fe88f68426645cda743f812c32cc828ff4ead25ff029f6a",
+      "created_at": "2026-12-23T05:20:55.938Z"
     },
     "DOM-D-760DF4AB": {
       "record_id": "DOM-D-760DF4AB",
@@ -47383,8 +47385,8 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-learnings-architecture-intelligence-kianuni-erosion-cn-learni.md",
       "repository": "kianuni-erosion-cn-learnings",
-      "content_hash": "cd2d487bf6c39d5ab446b1deada0d50ff9c94fc27282e2d968923e291460c21e",
-      "created_at": "2026-12-19T17:40:42.360Z"
+      "content_hash": "8c875a2b98b2307debf76d01d678bd3ff3e76553152ff3bde0789b1f7ddc8815",
+      "created_at": "2026-12-23T05:22:24.422Z"
     },
     "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants",
@@ -84360,6 +84362,90 @@
       "repository": "chocoford-excalidrawz-learnings",
       "content_hash": "4ee9979a7bf232863d953b0be7a628276f0ecc7485fca58ab4dd972da6aa571f",
       "created_at": "2026-12-23T04:35:58.278Z"
+    },
+    "DOM-D-D8AA1251": {
+      "record_id": "DOM-D-D8AA1251",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): metalbear-co/mirrord",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  \n> **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  \n> **Source Version**: `c1b110a2`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural",
+      "content_hash": "ab20f1ced5f4cf05f8013fa083a2504bae5450bdd7d31092b7b60396b8a0ce76",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  \n> **Source**: github ([https://github.com/metal -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  \n> **Source**: github ([https://github.com/metal",
+      "provenance": {
+        "source_uri": "project://metalbear-co-mirrord/metalbear-co-mirrord-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T05:21:08.289Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (metalbear-co-mirrord)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of metalbear-co-mirrord"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T05:21:40.819Z"
+    },
+    "DOM-D-26603ED5": {
+      "record_id": "DOM-D-26603ED5",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Kianuni/Erosion-CN",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  \n> **Source**: github ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  \n> **Source Version**: `cde6d19f`  \n> **License**: GPL-3.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "75f57b9ffd7e10e8cc512ab36bd6acaef9c3dceb8ad84323413379cc2d0e366d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  \n> **Source**: github ([https://github.com/Kianuni -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  \n> **Source**: github ([https://github.com/Kianuni",
+      "provenance": {
+        "source_uri": "project://kianuni-erosion-cn/kianuni-erosion-cn-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T05:21:44.235Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kianuni-erosion-cn)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kianuni-erosion-cn"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T05:22:21.696Z"
     }
   }
 }

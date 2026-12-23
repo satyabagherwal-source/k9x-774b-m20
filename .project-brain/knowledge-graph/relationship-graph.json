@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T02:59:33.508Z",
+  "updated_at": "2026-12-23T05:22:21.752Z",
   "statistics": {
-    "total_nodes": 1179,
+    "total_nodes": 1181,
     "total_edges": 412,
     "domain_distribution": {
-      "D": 563,
+      "D": 565,
       "M": 1,
       "H": 314,
       "J": 41,
@@ -26278,6 +26278,50 @@
       ],
       "created_at": "2026-12-23T02:59:33.508Z",
       "updated_at": "2026-12-23T02:59:33.508Z"
+    },
+    "DOM-D-D8AA1251": {
+      "id": "DOM-D-D8AA1251",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): metalbear-co/mirrord",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  \n> **Source**: github ([https://github.com/metal -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  \n> **Source**: github ([https://github.com/metal",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://metalbear-co-mirrord/metalbear-co-mirrord-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T05:21:08.289Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (metalbear-co-mirrord)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-23T05:21:40.874Z",
+      "updated_at": "2026-12-23T05:21:40.874Z"
+    },
+    "DOM-D-26603ED5": {
+      "id": "DOM-D-26603ED5",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Kianuni/Erosion-CN",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  \n> **Source**: github ([https://github.com/Kianuni -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  \n> **Source**: github ([https://github.com/Kianuni",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kianuni-erosion-cn/kianuni-erosion-cn-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T05:21:44.235Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kianuni-erosion-cn)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-23T05:22:21.752Z",
+      "updated_at": "2026-12-23T05:22:21.752Z"
     }
   },
   "edges": [

@@ -20,7 +20,7 @@
     "policy": "ALL_HARVESTED_REPOSITORIES_ENQUEUED_FOR_NEXT_LEARNING",
     "description": "All 1,423 harvested repositories placed in continuous FIFO line for upstream upgrades and differential learning."
   },
-  "lastUpdated": "2026-12-23T05:07:38.261Z",
+  "lastUpdated": "2026-12-23T05:21:00.334Z",
   "updatedBy": "agent:auto-healer",
   "compliance": {
     "rateLimitStrategy": "RESPECTFUL_EXPONENTIAL_BACKOFF",
@@ -188,7 +188,7 @@
         "domain": "ai-agents",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:19.556Z",
+        "lastActiveAt": "2026-12-23T05:20:42.085Z",
         "lastHarvestedAt": "2026-12-20T18:24:25.983Z",
         "totalHarvested": 1217,
         "lastError": null
@@ -198,7 +198,7 @@
         "domain": "fullstack-ui",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:22.184Z",
+        "lastActiveAt": "2026-12-23T05:20:44.654Z",
         "lastHarvestedAt": "2026-12-20T14:03:38.840Z",
         "totalHarvested": 1444,
         "lastError": null
@@ -208,9 +208,9 @@
         "domain": "high-perf-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:22.063Z",
-        "lastHarvestedAt": "2026-12-23T04:51:53.136Z",
-        "totalHarvested": 3934,
+        "lastActiveAt": "2026-12-23T05:20:53.731Z",
+        "lastHarvestedAt": "2026-12-23T05:20:53.731Z",
+        "totalHarvested": 3935,
         "lastError": null
       },
       {
@@ -218,9 +218,9 @@
         "domain": "huggingface-ai-models",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:29.894Z",
-        "lastHarvestedAt": "2026-12-23T05:07:29.894Z",
-        "totalHarvested": 9482,
+        "lastActiveAt": "2026-12-23T05:20:52.058Z",
+        "lastHarvestedAt": "2026-12-23T05:20:52.058Z",
+        "totalHarvested": 9483,
         "lastError": null
       },
       {
@@ -228,9 +228,9 @@
         "domain": "mobile-cross-platform",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:27.761Z",
-        "lastHarvestedAt": "2026-12-23T04:51:57.866Z",
-        "totalHarvested": 3250,
+        "lastActiveAt": "2026-12-23T05:20:58.795Z",
+        "lastHarvestedAt": "2026-12-23T05:20:58.795Z",
+        "totalHarvested": 3251,
         "lastError": null
       },
       {
@@ -238,9 +238,9 @@
         "domain": "devops-cloud-infrastructure",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:29.805Z",
-        "lastHarvestedAt": "2026-12-23T04:35:54.555Z",
-        "totalHarvested": 3412,
+        "lastActiveAt": "2026-12-23T05:21:02.944Z",
+        "lastHarvestedAt": "2026-12-23T05:21:02.944Z",
+        "totalHarvested": 3413,
         "lastError": null
       },
       {
@@ -248,7 +248,7 @@
         "domain": "cybersecurity-defenses",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:43.472Z",
+        "lastActiveAt": "2026-12-23T05:20:54.728Z",
         "lastHarvestedAt": "2026-12-23T05:07:43.472Z",
         "totalHarvested": 2448,
         "lastError": null
@@ -258,9 +258,9 @@
         "domain": "database-storage-engines",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:47.250Z",
-        "lastHarvestedAt": "2026-12-23T05:07:47.250Z",
-        "totalHarvested": 3802,
+        "lastActiveAt": "2026-12-23T05:21:08.089Z",
+        "lastHarvestedAt": "2026-12-23T05:21:08.089Z",
+        "totalHarvested": 3803,
         "lastError": null
       },
       {
@@ -268,7 +268,7 @@
         "domain": "cognitive-neuroscience-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-23T05:07:37.058Z",
+        "lastActiveAt": "2026-12-23T05:20:59.954Z",
         "lastHarvestedAt": "2026-12-23T02:32:25.219Z",
         "totalHarvested": 1824,
         "lastError": null
@@ -294,7 +294,7 @@
     "GITHUB_REST_API": {
       "service": "GITHUB_REST_API",
       "status": "HEALTHY",
-      "remaining": 4992,
+      "remaining": 4974,
       "resetEpoch": 0,
       "resetAt": null,
       "trippedAt": null,

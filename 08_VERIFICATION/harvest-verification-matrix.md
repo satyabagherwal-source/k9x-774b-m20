@@ -21221,3 +21221,10 @@
 | `CYCLE-20261223-8EM1` | `2026-12-23T05:07:26.329Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c0a19b42...`) |
 | `CYCLE-20261223-8OFK` | `2026-12-23T05:07:39.056Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15540` | Yes (`33dcf0ec...`) |
 | `CYCLE-20261223-8RDQ` | `2026-12-23T05:07:42.878Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15572` | Yes (`e5b9463c...`) |
+| `CYCLE-20261223-PLMY` | `2026-12-23T05:20:48.586Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`c8be7668...`) |
+| `CYCLE-20261223-PMW8` | `2026-12-23T05:20:50.217Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | Yes (`fbe5c9ea...`) |
+| `CYCLE-20261223-PR02` | `2026-12-23T05:20:55.538Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md` | Yes (`37402299...`) |
+| `CYCLE-20261223-PTPO` | `2026-12-23T05:20:59.052Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 4898` | Yes (`8c0d5294...`) |
+| `CYCLE-20261223-PXON` | `2026-12-23T05:21:04.199Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15573` | Yes (`c5238eea...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:21:40.880Z` | `metalbear-co-mirrord` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D8AA1251` [Domain D] | Yes (`ab20f1ce...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T05:22:21.757Z` | `kianuni-erosion-cn` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-26603ED5` [Domain D] | Yes (`75f57b9f...`) |

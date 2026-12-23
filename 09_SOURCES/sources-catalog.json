@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "9555e5ab",
+    "sourceVersion": "61631b66",
     "license": "MIT",
-    "contentHash": "2a190214d962b419895b7ef987a8bcefaa17b7a8dbaefe45b3f576fdf354be6f",
-    "lastHarvestedAt": "2026-12-21T21:50:47.035Z",
+    "contentHash": "c5238eea9d0fb27d824f2de75f33ae21d1b5d6d52e827721264d04425ae17d21",
+    "lastHarvestedAt": "2026-12-23T05:21:04.206Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "dd62fe75",
+    "sourceVersion": "c1b110a2",
     "license": "MIT",
-    "contentHash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
-    "lastHarvestedAt": "2026-12-21T13:00:05.224Z",
+    "contentHash": "fbe5c9eacbab5e09866144aa9c83183fd97b93b85d0d0e971bbf128d197c4e1c",
+    "lastHarvestedAt": "2026-12-23T05:20:50.223Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "b8d10bd0",
+    "sourceVersion": "f6fdc5f5",
     "license": "Apache-2.0",
-    "contentHash": "6bf771b2e0c6dd9c26dc2d5a319a750a454155465407559a167002e60cf48d34",
-    "lastHarvestedAt": "2026-12-22T00:27:03.629Z",
+    "contentHash": "8c0d5294e867364c96c1f2b4e266f49858266a95ef27c8e9bbe44ae772edbfcf",
+    "lastHarvestedAt": "2026-12-23T05:20:59.059Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -12485,8 +12485,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
     "sourceVersion": "hf-meituan-longcat-longcat-2.5",
     "license": "Open-Source",
-    "contentHash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
-    "lastHarvestedAt": "2026-12-17T06:31:18.767Z",
+    "contentHash": "c8be7668574e256e1ea1c6818ab4fed2c3334cb6133c0d7c396c3057d6276bfc",
+    "lastHarvestedAt": "2026-12-23T05:20:48.593Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-2-5"
   },
   "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized": {
@@ -13013,10 +13013,10 @@
     "repository": "Kianuni/Erosion-CN",
     "platform": "github",
     "sourceUrl": "https://github.com/Kianuni/Erosion-CN",
-    "sourceVersion": "0ca2f2b1",
+    "sourceVersion": "cde6d19f",
     "license": "GPL-3.0",
-    "contentHash": "f9b432617c47e16903d4483091754538c9686bcc2ed6dbce174c2a4248b22f0e",
-    "lastHarvestedAt": "2026-12-19T17:40:34.763Z",
+    "contentHash": "37402299f7e11c01b72e622f95beeeb01381e471cabddde5c20466bc30eeb6ed",
+    "lastHarvestedAt": "2026-12-23T05:20:55.546Z",
     "learningId": "learn-github-kianuni-erosion-cn"
   },
   "hf-tencent-hy4": {
