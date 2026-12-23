@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-QMNT",
-    "timestamp": "2026-12-21T02:02:18.809Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "70ea20e0bbcf57d7f578e122a00f028cf97511575f32ad1615d1236a98b4b865",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-QWUO",
-    "timestamp": "2026-12-21T02:02:32.016Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "e4efd5adae4c07d26b6adfbc540f6125e669fb0af45104b9354ac67fadc169c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-7G2J",
-    "timestamp": "2026-12-21T02:15:23.419Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-0BI3",
     "timestamp": "2026-12-21T02:37:50.523Z",
     "repository": "tw93/Mole",
@@ -7492,6 +7447,51 @@
     "contentHash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-KLBZ",
+    "timestamp": "2026-12-23T04:20:55.679Z",
+    "repository": "jithin-sabu/purge-app",
+    "learningId": "learn-github-jithin-sabu-purge-app",
+    "contentHash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-KTDV",
+    "timestamp": "2026-12-23T04:21:06.115Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-LX39",
+    "timestamp": "2026-12-23T04:21:57.573Z",
+    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+    "contentHash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

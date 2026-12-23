@@ -21240,3 +21240,6 @@ Every entry in this ledger must capture:
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `365bfd42` | Multi-dimensional audit evidence | 2026-12-23T04:05:36.473Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0051d02f` | Multi-dimensional audit evidence | 2026-12-23T04:05:38.968Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `fb14e859` | Multi-dimensional audit evidence | 2026-12-23T04:05:42.354Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `80d85c5e` | Multi-dimensional audit evidence | 2026-12-23T04:20:55.686Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `2da943a6` | Multi-dimensional audit evidence | 2026-12-23T04:21:06.122Z |
+| `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-23T04:21:57.580Z |

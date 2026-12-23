@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T03:50:39.333Z",
+  "updated_at": "2026-12-23T04:22:09.542Z",
   "stats": {
-    "total_discovered": 21892,
-    "approved_pending_harvest": 20820,
+    "total_discovered": 21896,
+    "approved_pending_harvest": 20824,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20771,
+      "COMMUNITY_AND_EXPERT": 20775,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -474152,6 +474152,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-1DC4554A865C": {
+      "id": "SRC-1DC4554A865C",
+      "url": "https://huggingface.co/api/models/%7Brepo_id",
+      "title": "https://huggingface.co/api/models/%7Brepo_id",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:22:03.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
+        "fileName": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md"
+      }
+    },
+    "SRC-F92249DC35A0": {
+      "id": "SRC-F92249DC35A0",
+      "url": "https://huggingface.co/%7Brepo_id",
+      "title": "https://huggingface.co/%7Brepo_id",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:22:03.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
+        "fileName": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md"
+      }
+    },
+    "SRC-9E1F0E62BEF4": {
+      "id": "SRC-9E1F0E62BEF4",
+      "url": "https://github.com/ClickHouse/ClickHouse/pull/144083",
+      "title": "https://github.com/ClickHouse/ClickHouse/pull/144083",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:22:09.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-ED326EF7BB0D": {
+      "id": "SRC-ED326EF7BB0D",
+      "url": "https://github.com/ClickHouse/ClickHous",
+      "title": "https://github.com/ClickHouse/ClickHous",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T04:22:09.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T04:05:42.367Z",
+  "last_updated": "2026-12-23T04:21:57.594Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
-      "verified_at": "2026-12-21T20:56:55.925Z",
+      "content_hash": "7f60c7d9fdb2d9c8667571fd2b44ba20d2986fa4d73aa7683178a84263ed688b",
+      "verified_at": "2026-12-23T04:21:06.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:56:55.925Z"
+      "last_updated": "2026-12-23T04:21:06.134Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -18651,14 +18651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "68cef39e9997552f4916d833ad82f3a25d400bd6b876e74a371b6aea823320f6",
-      "verified_at": "2026-12-17T05:41:45.956Z",
+      "content_hash": "b5a54d8f2dc668cc4e43d126aaeaf470c96859f7c8fb6a50a9fd9f7ab9116006",
+      "verified_at": "2026-12-23T04:21:57.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:41:45.956Z"
+      "last_updated": "2026-12-23T04:21:57.593Z"
     },
     "tonhowtf/omniget": {
       "repository": "tonhowtf/omniget",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "901243123cb25a83e2fcee21c4ce9ffcac97b29e542aa2d1b1f6cb77b63a7ee5",
-      "verified_at": "2026-12-19T16:42:59.930Z",
+      "content_hash": "59b17ff3832b0b39114ea1a83b293585436efe6a8d18924fbb2aec470b38e8c1",
+      "verified_at": "2026-12-23T04:20:55.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:42:59.930Z"
+      "last_updated": "2026-12-23T04:20:55.698Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

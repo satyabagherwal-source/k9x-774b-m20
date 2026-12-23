@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T04:05:51.611Z",
-  "total_records": 4658,
+  "last_updated": "2026-12-23T04:22:10.654Z",
+  "total_records": 4661,
   "domains": {
     "A": {
-      "total": 57,
+      "total": 58,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -63,7 +63,8 @@
         "domain_intelligence-human-need-intelligence-archivebox-archivebox-core-invariants",
         "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-temporalio-temporal-core-invariants",
-        "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-temporalio-temporal-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants"
       ]
     },
     "B": {
@@ -2588,7 +2589,7 @@
       ]
     },
     "H": {
-      "total": 1267,
+      "total": 1269,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3856,7 +3857,9 @@
         "domain_intelligence-technical-construction-intelligence-okteto-okteto-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-core-invariants",
         "domain_intelligence-technical-construction-intelligence-indexable-inc-blaze-learnings-core-invariant",
-        "DOM-H-1AA7F0F5"
+        "DOM-H-1AA7F0F5",
+        "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor",
+        "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-"
       ]
     },
     "I": {
@@ -31716,8 +31719,8 @@
       "title": "Technical Construction Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jithin-sabu-purge-app-learnings-technical-construction-intelligence-jithin-sabu-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "8929be246dd1229b52785f491cc388ba820127dea57da9c6b9d9a0b84bc22c37",
-      "created_at": "2026-12-19T16:43:14.323Z"
+      "content_hash": "41823de16a1fce2fe4d817727f2031a8a8acf13b8b528f7783d19ed544920a06",
+      "created_at": "2026-12-23T04:22:07.643Z"
     },
     "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stabilityai-stable-diffusion-xl-base-1-0-cor",
@@ -43333,8 +43336,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "086b1dd94f6028a039018c2c8e4975d652a4c5c88d515beeb8b5832fb90ab379",
-      "created_at": "2026-12-21T20:56:56.952Z"
+      "content_hash": "27196c7a964861f8fa3f65a9153cc35c1b3223667a0389efbb90dbca20da5690",
+      "created_at": "2026-12-23T04:21:07.120Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -60994,8 +60997,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "09b1a0f0e9035e606d79330e617e19de3662886f00687fc5298574b281b84338",
-      "created_at": "2026-12-21T20:57:04.195Z"
+      "content_hash": "a570b1e313b564c1c89e2959400b8fac17b4cc2ec28ece6a8ca3fe327e6713f8",
+      "created_at": "2026-12-23T04:22:10.654Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",
@@ -84310,6 +84313,33 @@
       "repository": "mahmud0808-teledrive-learnings",
       "content_hash": "6aed3ef608d4c471f6556a1eefbf0cde64788456987bc8f15607067e3e289d5a",
       "created_at": "2026-12-23T03:37:05.397Z"
+    },
+    "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-jithin-sabu-purge-app-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: jithin-sabu/purge-app Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-jithin-sabu-purge-app-human-need-intelligence-jithin-sabu-purge-app-core-invaria.md",
+      "repository": "jithin-sabu/purge-app",
+      "content_hash": "1a19bb4df9f032e4d4c52ac724e17b3add0a24af1c7a85a618f357402e4a6ffc",
+      "created_at": "2026-12-23T04:20:56.705Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: facebook/dinov3-vitl16-pretrain-lvd1689m Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-technical-construction-intelligence-.md",
+      "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "content_hash": "8496b7771a3eea3342e9edc9530f024e9372e5c912fa938d6e59c88adba37752",
+      "created_at": "2026-12-23T04:21:58.675Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings-technical-construction-int.md",
+      "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
+      "content_hash": "b613ba20220c348f66d490481fa5aa51abf8fde3818b9307226ccf851f6278b8",
+      "created_at": "2026-12-23T04:22:05.632Z"
     }
   }
 }
