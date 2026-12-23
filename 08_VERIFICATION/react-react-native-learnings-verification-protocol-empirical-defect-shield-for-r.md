@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T21:21:34.477Z",
+  "timestamp": "2026-12-23T10:16:06.809Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-react-native-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T21:21:34.477Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T10:16:06.809Z`  
 > **Learning ID**: `LEARN-EVO-react-react-native-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `5ada800f`  
+> **Source Version**: `c0ae58a0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T21:21:25.113Z  
+> **Timestamp**: 2026-12-23T10:15:26.408Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:21:25.108Z  
+> **Harvest Timestamp**: 2026-12-23T10:15:26.404Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127170 stars
+- **Stars / Engagement**: 127222 stars
 
 ---
 
@@ -98,23 +98,25 @@ export const drawableFileTypes: Set<string>;
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
+ * @check-jsdoc
  * @flow strict
  * @format
  */
 
 'use strict';
 
-/*::
-// Conforms to the `PackagerAsset` type from `react-native`.
-export type PackagerAsset = Readonly<{
-  httpServerLocation: string,
-  name: string,
-  type: string,
-  ...
-}>;
-*/
+/**
+ * Conforms to the `PackagerAsset` type from `react-native`.
+ * @typedef {Readonly<{
+ *   httpServerLocation: string,
+ *   name: string,
+ *   type: string,
+ *   ...
+ * }>} PackagerAsset
+ */
 
-const androidScaleSuffix /*: {[key: string]: string} */ = {
+/** @type {{[key: string]: string}} */
+const androidScaleSuffix = {
   '0.75': 'ldpi',
   '1': 'mdpi',
   '1.5': 'hdpi',
@@ -127,7 +129,8 @@ const ANDROID_BASE_DENSITY = 160;
 
 // FIXME: Using number to represent discrete scale numbers is fragile in
 // essence because of floating point number imprecision.
-function getAndroidAssetSuffix(scale /*: number */) /*: string */ {
+/** @type {(scale: number) => string} */
+function getAndroidAssetSuffix(scale) {
   if (scale.toString() in androidScaleSuffix) {
     return androidScaleSuffix[scale.toString()];
   }
@@ -145,7 +148,8 @@ function getAndroidAssetSuffix(scale /*: number */) /*: string */ {
 // HEIC and HEIF are absent because the Android Gradle plugin fails the build on
 // such a file in a drawable folder, so those images are packaged as raw
 // resources.
-const drawableFileTypes /*: Set<string> */ = new Set([
+/** @type {Set<string>} */
+const drawableFileTypes = new Set([
   'gif',
   'jpeg',
   'jpg',
@@ -155,10 +159,8 @@ const drawableFileTypes /*: Set<string> */ = new Set([
   'xml',
 ]);
 
-function getAndroidResourceFolderName(
-  asset /*: PackagerAsset */,
-  scale /*: number */,
-) /*: string */ {
+/** @type {(asset: PackagerAsset, scale: number) => string} */
+function getAndroidResourceFolderName(asset, scale) {
   if (!drawableFileTypes.has(asset.type)) {
     return 'raw';
   }
@@ -166,9 +168,8 @@ function getAndroidResourceFolderName(
   return 'drawable-' + getAndroidAssetSuffix(scale);
 }
 
-function getAndroidResourceIdentifier(
-  asset /*: PackagerAsset */,
-) /*: string */ {
+/** @type {(asset: PackagerAsset) => string} */
+function getAndroidResourceIdentifier(asset) {
   return (getBasePath(asset) + '/' + asset.name)
     .toLowerCase()
     .replace(/\//g, '_') // Encode folder structure in file name
@@ -176,7 +177,8 @@ function getAndroidResourceIdentifier(
     .replace(/^(?:assets|assetsunstable_path)_/, ''); // Remove "assets_" or "assetsunstable_path_" prefix
 }
 
-function getBasePath(asset /*: PackagerAsset */) /*: string */ {
+/** @type {(asset: PackagerAsset) => string} */
+function getBasePath(asset) {
   const basePath = asset.httpServerLocation;
   return basePath.startsWith('/') ? basePath.slice(1) : basePath;
 }
@@ -212,15 +214,14 @@ export * from './AndroidPathUtils';
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
+ * @check-jsdoc
  * @flow strict
  * @format
  */
 
 'use strict';
 
-/*::
-export type {PackagerAsset} from './AndroidPathUtils';
-*/
+/** @typedef {import('./AndroidPathUtils').PackagerAsset} PackagerAsset */
 
 module.exports = require('./AndroidPathUtils');
 
@@ -648,602 +649,738 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b614430` (2026-12-18)
-**Commit Message**: [CI] Make E2E reporting non-blocking and require Fantom (#61139)
+### Incident Patch 1: `60ca47a8` (2026-12-23)
+**Commit Message**: Fix `Pressable` dropping `onPress` on views moved by native animations
 
-* [CI] Separate advisory test reporting from the native gate
+> [!NOTE]
+> This pull request was authored by AI on behalf of @tomekzaw.
 
-Signed-off-by: Rubén Norte <[REDACTED_EMAIL]>
+## Summary:
 
-* [CI] Cover Fantom gating and advisory E2E reporting
+**Problem.** Native-driven animations apply non-layout props, such as `transform`, to the mounted views without a ShadowTree commit. While a `transform` animates, the committed tree lags behind the screen. Native hit-testing uses the live view hierarchy, but the layout queries (`measure`, `measureInWindow`, `getBoundingClientRect`, `UIManager::getRelativeLayoutMetrics`, `findNodeAtPoint`) read the committed `transform`. `Pressability` mixes the two: it `measure()`s the responder region when the press starts and compares it with the native touch coordinates on every move. So a press with a small finger movement on a moving view fires `onPressIn` but drops `onPress`. This reproduces with plain `Animated` on a device. It is the root cause of #51621, #36504 and #44768, and of the `passthroughAnimatedPropExplicitValues` workaround in `createAnimatedComponent.js`.
 
-Signed-off-by: Rubén Norte <[REDACTED_EMAIL]>
+**Change.** With the shared Animation Backend, the live animated values are already in `AnimatedPropsRegistry`. The backend writes every update there before it applies i
 
-* [CI] Clarify final diagnostic job documentation
-
-Signed-off-by: Rubén Norte <[REDACTED_EMAIL]>
-
-* [CI] Clarify advisory Fantom diagnostics test
-
-Signed-off-by: Rubén Norte <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Rubén Norte <[REDACTED_EMAIL]>
-
-**File**: `.github/workflow-scripts/__tests__/release-ci-test.js` (modified, +152/-46)
+**File**: `__docs__/README.md` (modified, +1/-0)
 ```diff
-@@ -35,7 +35,7 @@ function reportJobs(filename, prefix = '') {
- }
- 
- describe('complete native release inputs', () => {
--  it('has no reporting jobs in the complete expanded Test All graph', () => {
-+  it('has no per-suite reporting jobs in the expanded Test All graph', () => {
-     expect(reportJobs('test-all.yml')).toEqual([]);
-   });
- 
-@@ -84,8 +84,15 @@ describe('complete native release inputs', () => {
-   });
- });
- 
--describe('release build gate', () => {
--  const script = workflow.jobs.native_builds_gate.steps[0].run;
-+const fantomAttempts = {
-+  FANTOM: 'run_fantom_tests',
-+  FANTOM_RETRY_1: 'run_fantom_tests_retry_1',
-+  FANTOM_RETRY_2: 'run_fantom_tests_retry_2',
-+};
+@@ -52,6 +52,7 @@ TODO: Explain the different components of React Native at a high level.
+       - Layout
+       - Mounting
+       - [Animation Backend](../packages/react-native/ReactCommon/react/renderer/animationbackend/__docs__/AnimationBackend.md)
++        - [Animated transforms in layout queries](../packages/react-native/ReactCommon/react/renderer/animationbackend/__docs__/AnimatedTransformsInLayoutQueries.md)
+       - [Native Animated](../packages/react-native/ReactCommon/react/renderer/animated/__docs__/NativeAnimated.md)
+     - Native Modules / TurboModules
+     - JS Runtime
+```
+
+**File**: `packages/react-native/Libraries/Animated/__tests__/AnimatedTransformsInLayoutQueries-itest.js` (added, +330/-0)
+```diff
+@@ -0,0 +1,330 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @fantom_flags enableAnimatedTransformsInLayoutQueries:* useSharedAnimatedBackend:* animatedDeferStartOfTimingAnimations:*
++ * @flow strict-local
++ * @format
++ */
 +
-+describe('native builds gate', () => {
-+  const gateJob = workflow.jobs.native_builds_gate;
-+  const [releaseStep, fantomStep] = gateJob.steps;
-   const resultVariables = [
-     'HERMES_RESULT',
-     'ANDROID_RESULT',
-@@ -95,29 +102,40 @@ describe('release build gate', () => {
-     'IOS_RESULT',
-   ];
- 
--  it('maps every release prerequisite to its own job result', () => {
--    const gateJob = workflow.jobs.native_builds_gate;
-+  it('waits for release prerequisites and Fantom but not E2E', () => {
-     const jobs = {
-       CODE_CHANGES_RESULT: 'check_code_changes',
-+      HERMES_RESULT: 'resolve_hermes_version',
-       ANDROID_RESULT: 'build_android',
-       APPLE_DEPENDENCIES_RESULT: 'prebuild_apple_dependencies',
-       APPLE_CORE_RESULT: 'prebuild_react_native_core',
-       PACKAGE_RESULT: 'build_npm_package',
-       IOS_RESULT: 'test_ios_rntester',
-     };
--    expect(gateJob.needs).toEqual(expect.arrayContaining(Object.values(jobs)));
-+    expect([...gateJob.needs].sort()).toEqual(
-+      [...Object.values(jobs), ...Object.values(fantomAttempts)].sort(),
-+    );
-     for (const [variable, job] of Object.entries(jobs)) {
--      expect(gateJob.steps[0].env[variable]).toBe(
--        `\${{ needs.${job}.result }}`,
--      );
-+      expect(releaseStep.env[variable]).toBe(`\${{ needs.${job}.result }}`);
-     }
--    expect(gateJob.steps[0].env.ANY_CODE_CHANGE).toBe(
-+    expect(releaseStep.env.ANY_CODE_CHANGE).toBe(
-       '${{ needs.check_code_changes.outputs.any_code_change }}',
-     );
-+    expect(fantomStep.env.SHOULD_TEST_FANTOM).toBe(
-+      '${{ needs.check_code_changes.outputs.should_test_fantom }}',
-+    );
-+    for (const [variable, job] of Object.entries(fantomAttempts)) {
-+      expect(fantomStep.env[`${variable}_RESULT`]).toBe(
-+        `\${{ needs.${job}.result }}`,
-+      );
-+      expect(fantomStep.env[`${variable}_STATUS`]).toBe(
-+        `\${{ needs.${job}.outputs.status }}`,
-+      );
-+    }
-   });
- 
-   function gate(overrides = {}) {
--    return spawnSync('/bin/bash', ['-e', '-c', script], {
-+    return spawnSync('/bin/bash', ['-e', '-c', releaseStep.run], {
-       encoding: 'utf8',
-       env: {
-         ...process.env,
-@@ -158,6 +176,53 @@ describe('release build gate', () => {
-       expect(gate({CODE_CHANGES_RESULT: result}).status).toBe(1);
-     },
-   );
++import '@react-native/fantom/src/setUpDefaultReactNativeEnvironment';
 +
-+  function fantomGate(attempts, required = 'true') {
-+    const env = {SHOULD_TEST_FANTOM: required};
-+    Object.keys(fantomAttempts).forEach((key, index) => {
-+      const [result, status] = attempts[index] ?? ['skipped', ''];
-+      env[`${key}_RESULT`] = result;
-+      env[`${key}_STATUS`] = status;
-+    });
-+    return spawnSync('/bin/bash', ['-e', '-c', fantomStep.run], {
-+      encoding: 'utf8',
-+      env: {...process.env, ...env},
-+    });
++import type {HostInstance} from 'react-native';
++
++import * as ReactNativeFeatureFlags from '../../../src/private/featureflags/ReactNativeFeatureFlags';
++import * as Fantom from '@react-native/fantom';
++import nullthrows from 'nullthrows';
++import * as React from 'react';
++import {createRef} from 'react';
++import {Animated, Easing, View, useAnimatedValue} from 'react-native';
++
++// Deferred start outputs the initial value on the first animation frame and
++// re-anchors timing on the second. This delays animation progress by one
++// frame interval (~16ms at 60 fps).
++const DEFERRED_START_MS =
++  ReactNativeFeatureFlags.animatedDeferStartOfTimingAnimations() ? 16 : 0;
++
++function measure(instance: HostInstance): {pageX: number, pageY: number} {
++  let result = {pageX: NaN, pageY: NaN};
++  instance.measure((x, y, width, height, pageX, pageY) => {
++    result = {pageX, pageY};
++  });
++  return result;
++}
++
++function measureInWindow(instance: HostInstance): {x: number, y: number} {
++  let result = {x: NaN, y: NaN};
++  instance.measureInWindow((x, y) => {
++    result = {x, y};
++  });
++  return result;
++}
++
++/**
++ * Native-driven animations write non-layout props like `transform` directly
++ * to the mounted views, without committing to the shadow tree. With the
++ * `enableAnimatedTransformsInLayoutQueries` flag, layout queries take the transforms
++ * that the Animation Backend applied into account, so they match what is on
++ * the screen (which is what e.g. `Pressable` relies on to validate presses).
++ */
++test('layout queries reflect a natively-driven transform mid-animation', () => {
++  let _translateX;
++  const viewRef = createRef<HostInstance>();
++  const childRef = createRef<HostInstance>();
++
++  function MyApp() {
++    const translateX = useAnimatedValue(0);
++    _translateX = translateX;
++    return (
++      <Animated.View
++        ref={viewRef}
++        style={[{width: 100, height: 100}, {transform: [{translateX}]}]}>
++        <View ref={childRef} style={{marginLeft: 10, width: 50, height: 50}} />
++      </Animated.View>
++    );
 +  }
 +
-+  it('allows Fantom to be intentionally skipped by the path filter', () => {
-+    expect(fantomGate([], 'false').status).toBe(0);
++  const root = Fantom.createRoot();
++
++  Fantom.runTask(() => {
++    root.render(<MyApp />);
 +  });
 +
-+  it('rejects a missing Fantom path-filter result', () => {
-+    expect(fantomGate([], '').status).toBe(1);
++  const viewElement = nullthrows(viewRef.current);
++  const childElement = nullthrows(childRef.current);
++
++  expect(viewElement.getBoundingClientRect().x).toBe(0);
++  expect(childElement.getBoundingClientRect().x).toBe(10);
++
++  Fantom.runTask(() => {
++    Animated.timing(_translateX, {
++      toValue: 100,
++      duration: 1000,
++      easing: Easing.linear,
++      useNativeDriver: true,
++    }).start();
 +  });
 +
-+  it('rejects missing attempts when Fantom is required', () => {
-+    expect(fantomGate([]).stdout).toContain('Fantom was required');
-+    expect(fantomGate([]).status).toBe(1);
-+  });
++  Fantom.unstable_produceFramesForDuration(500 + DEFERRED_START_MS);
 +
-+  it.each([0, 1, 2])('accepts a pass on Fantom attempt %i', retry => {
-+    const attempts = Array.from({length: retry}, () => ['success', 'failure']);
-+    expect(fantomGate([...attempts, ['success', 'success']]).status).toBe(0);
-+  });
++  // The view was moved through the synchronous path only.
++  const transform =
++    // $FlowFixMe[incompatible-use]
++    Fantom.unstable_getDirectManipulationProps(viewElement).transform[0];
++  expect(transform.translateX).toBeCloseTo(50, 0.001);
 +
-+  it.each([
-+    ['failure', 'failure'],
-+    ['success', 'failure'],
-+    ['success', ''],
-+    ['failure', 'success'],
-+    ['cancelled', 'success'],
-+  ])('rejects final Fantom job %s with test status %s', (result, status) => {
-+    const final = fantomGate([
-+      ['success', 'failure'],
-+      ['failure', 'failure'],
-+      [result, status],
-+    ]);
-+    expect(final.status).toBe(1);
-+    expect(final.stdout).toContain('Fantom did not pass');
-+  });
- });
- 
- describe('CI credential isolation', () => {
-@@ -251,40 +316,81 @@ it.each(['prebuild-ios-dependencies.yml', 'prebuild-ios-core.yml'])(
-   },
- );
- 
--it('waits for every Fantom attempt before final fallback diagnostics', () => {
--  expect(workflow.jobs.native_builds_gate.needs).toEqual(
--    expect.arrayContaining([
--      'run_fantom_tests',
--      'run_fantom_tests_retry_
++  // Otherwise the shadow tree is not synchronised yet and the queries still
++  // report the committed position. With the flag and the shared backend they
++  // report the position of the mounted view, for the animated view itself
++  // and for its descendants alike.
++  // Layout queries read the animated transforms from the Animation Backend,
++  // so they only see them when Animated uses the shared backend.
++  const overlayEnabled =
++    ReactNativeFeatureFlags.enableAnimatedTransformsInLayoutQueries() &&
++    ReactNativeFeatureFlags.useSharedAnimatedBackend();
++  const expectedX = overlayEnabled ? 50 : 0;
++
++  expect(viewElement.getBoundingClientRect().x).toBeCloseTo(expectedX, 0.001);
++  expect(measure(viewElement).pageX).toBeCloseTo(expectedX, 0.001);
++  expect(measureInWindow(viewElement).x).toBeCloseTo(expectedX, 0.001);
++
++  expect(childElement.getBoundingClientRect().x).toBeCloseTo(
++    expectedX + 10,
++    0.001,
++  );
++  expect(measure(childElement).pageX).toBeCloseTo(expectedX + 10, 0.001);
++
++  Fantom.unstable_produceFramesForDuration(500);
++
++  // Animation is completed now. C++ Animated commits the final position to
++  // the shadow tree, and the queries agree with the committed tree.
++  Fantom.runWorkLoop();
++  expect(viewElement.getBoundingClientRect().x).toBe(100);
++  expect(childElement.getBoundingClientRect().x).toBe(110);
++});
++
++test('layout queries compose natively-driven transforms of nested views', () => {
++  let _outerTranslateX;
++  let _innerTranslateY;
++  const leafRef = createRef<HostInstance>();
++  const innerRef = createRef<HostInstance>();
++
++  function MyApp() {
+
 ```
 
-**File**: `.github/workflow-scripts/__tests__/report-test-results-test.js` (modified, +1/-1)
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlags.kt` (modified, +7/-1)
 ```diff
-@@ -614,7 +614,7 @@ describe('terminal gate diagnostics', () => {
- });
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<75a8680fc0eb9b5ce7f409e7848ab16d>>
++ * @generated SignedSource<<3e1e978babd9f1776a4e8bbb4854a39a>>
+  */
  
- it.each([{}, {status: 'success'}])(
--  'warns for a final Fantom loss without changing the release gate (%s)',
-+  'warns for a final Fantom loss without failing the reporting job (%s)',
-   async outputs => {
-     const core = createCore();
-     await reportFinalAttemptResults({
+ /**
+@@ -96,6 +96,12 @@ public object ReactNativeFeatureFlags {
+   @JvmStatic
+   public fun enableAliasedTextRoleInheritance(): Boolean = accessor.enableAliasedTextRoleInheritance()
+ 
++  /**
++   * When enabled, layout queries (measure, measureInWindow, getBoundingClientRect, findNodeAtPoint) take into account the transforms that the Animation Backend applied to the mounted views without a ShadowTree commit, so that they match the mounted views.
++   */
++  @JvmStatic
++  public fun enableAnimatedTransformsInLayoutQueries(): Boolean = accessor.enableAnimatedTransformsInLayoutQueries()
++
+   /**
+    * Runs multi-source image disk-cache checks asynchronously on Android.
+    */
 ```
 
-**File**: `.github/workflow-scripts/report-test-results.js` (modified, +1/-1)
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxAccessor.kt` (modified, +11/-1)
 ```diff
-@@ -198,7 +198,7 @@ async function reportTestResults({
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<1b0b17c5fb2506de087c2a81eaf50834>>
++ * @generated SignedSource<<149a5e97105a90be98685f1776f25637>>
+  */
+ 
+ /**
+@@ -31,6 +31,7 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
+   private var enableAccessibilityOrderCache: Boolean? = null
+   private var enableAccumulatedUpdatesInRawPropsAndroidCache: Boolean? = null
+   private var enableAliasedTextRoleInheritanceCache: Boolean? = null
++  private var enableAnimatedTransformsInLayoutQueriesCache: Boolean? = null
+   private var enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache: Boolean? = null
+   private var enableBridgelessArchitectureCache: Boolean? = null
+   private var enableCppPropsIteratorSetterCache: Boolean? = null
+@@ -229,6 +230,15 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
+     return cached
    }
- }
  
--// The existing terminal gate sees losses and post-job failures after inline reporting.
-+// The advisory reporting job sees losses and post-job failures after inline reporting.
- async function reportFinalAttemptResults({needs, ...args}) {
-   const finalAttempts = new Map();
-   for (const [name, job] of Object.entries(needs)) {
-```
-
-**File**: `.github/workflows/test-all.yml` (modified, +61/-16)
-```diff
-@@ -603,9 +603,8 @@ jobs:
-         shell: bash
-         run: node scripts/debugger-shell/build-binary.js
- 
--  # Require this stable check in branch protection. Every code PR must produce
--  # Android artifacts, Apple dependencies/core, the npm package and RNTester.
--  # Final test-chain diagnostics are warnings and do not broaden this gate.
-+  # Branch protection requires this check for native release inputs and Fantom.
-+  # Keep advisory E2E reporting out of this check's dependency chain.
-   native_builds_gate:
-     runs-on: ubuntu-latest
-     needs:
-@@ -620,19 +619,6 @@ jobs:
-         run_fantom_tests,
-         run_fantom_tests_retry_1,
-         run_fantom_tests_retry_2,
--        test_e2e_ios_rntester,
--        test_e2e_ios_rntester_retry_1,
--        test_e2e_ios_rntester_retry_2,
--        test_e2e_ios_templateapp,
--        test_e2e_ios_templateapp_retry_1,
--        test_e2e_ios_templateapp_retry_2,
--        test_e2e_android_rntester,
--        test_e2e_android_rntester_retry_1,
--        test_e2e_android_rntester_retry_2,
--        test_e2e_android_templateapp,
--        test_e2e_android_templateapp_retry_1,
--        test_e2e_android_templateapp_retry_2,
--        build_ios_templateapp,
-       ]
-     if: ${{ always() && github.repository == 'react/react-native' }}
-     steps:
-@@ -672,6 +658,65 @@ jobs:
-           check_build 'Apple core' "$APPLE_CORE_RESULT"
-           check_build 'npm package' "$PACKAGE_RESULT"
-           check_build 'iOS RNTester' "$IOS_RESULT"
-+      - name: Verify Fantom tests
-+        shell: bash
-+        env:
-+          SHOULD_TEST_FANTOM: ${{ needs.check_code_changes.outputs.should_test_fantom }}
-+          FANTOM_RESULT: ${{ needs.run_fantom_tests.result }}
-+          FANTOM_STATUS: ${{ needs.run_fantom_tests.outputs.status }}
-+          FANTOM_RETRY_1_RESULT: ${{ needs.run_fantom_tests_retry_1.result }}
-+          FANTOM_RETRY_1_STATUS: ${{ needs.run_fantom_tests_retry_1.outputs.status }}
-+          FANTOM_RETRY_2_RESULT: ${{ needs.run_fantom_tests_retry_2.result }}
-+          FANTOM_RETRY_2_STATUS: ${{ needs.run_fantom_tests_retry_2.outputs.status }}
-+        run: |
-+          case "$SHOULD_TEST_FANTOM" in
-+            false) exit 0 ;;
-+            true) ;;
-+            *) echo '::error::Could not determine whether Fantom is required'; exit 1 ;;
-+          esac
-+
-+          # Use the last attempt that ran, not an earlier failure a retry fixed.
-+          for attempt in FANTOM_RETRY_2 FANTOM_RETRY_1 FANTOM; do
-+            result_var="${attempt}_RESULT"
-+            status_var="${attempt}_STATUS"
-+            result="${!result_var}"
-+            status="${!status_var}"
-+            if [[ "$result" == skipped ]]; then
-+              continue
-+            fi
-+            if [[ "$result" == success && "$status" == success ]]; then
-+              exit 0
-+            fi
-+            echo "::error::Fantom did not pass ($attempt: job ${result:-missing}, tests ${status:-missing})"
-+            exit 1
-+          done
-+          echo '::error::Fantom was required but no attempt ran'
-+          exit 1
-+
-+  # Advisory check: do not require it in branch protection or via the build gate.
-+  report_native_test_results:
-+    runs-on: ubuntu-latest
-+    needs:
-+      [
-+        run_fantom_tests,
-+        run_fantom_tests_retry_1,
-+        run_fantom_tests_retry_2,
-+        test_e2e_ios_rntester,
-+        test_e2e_ios_rntester_retry_1,
-+        test_e2e_ios_rntester_retry_2,
-+        test_e2e_ios_templateapp,
-+        test_e2e_ios_templateapp_retry_1,
-+        test_e2e_ios_templateapp_retry_2,
-+        test_e2e_android_rntester,
-+        test_e2e_android_rntester_retry_1,
-+        test_e2e_android_rntester_retry_2,
-+        test_e2e_android_templateapp,
-+        test_e2e_android_templateapp_retry_1,
-+        test_e2e_android_templateapp_retry_2,
-+        build_ios_templateapp,
-+      ]
-+    if: ${{ !cancelled() && github.repository == 'react/react-native' }}
-+    steps:
-       - name: Checkout for final diagnostics
-         id: diagnostics-checkout
-         if: ${{ !cancelled() }}
-```
-
----
-
-### Incident Patch 2: `9cd4e57f` (2026-12-18)
-**Commit Message**: Fix ScrollView callback ref cleanup (#60139)
-
-**File**: `packages/react-native/Libraries/Components/ScrollView/ScrollView.js` (modified, +23/-7)
-```diff
-@@ -2025,7 +2025,7 @@ const styles = StyleSheet.create({
- type RefForwarder<TNativeInstance, TPublicInstance> = {
-   getForwardingRef: (
-     v: ?React.RefSetter<TPublicInstance>,
--  ) => (v: TNativeInstance | null) => void,
-+  ) => (v: TNativeInstance | null) => () => void,
-   nativeInstance: TNativeInstance | null,
-   publicInstance: TPublicInstance | null,
- };
-@@ -2039,20 +2039,36 @@ function createRefForwarder<TNativeInstance, TPublicInstance>(
- ): RefForwarder<TNativeInstance, TPublicInstance> {
-   const state: RefForwarder<TNativeInstance, TPublicInstance> = {
-     getForwardingRef: memoize(forwardedRef => {
--      return (nativeInstance: TNativeInstance | null): void => {
-+      return (nativeInstance: TNativeInstance | null): (() => void) => {
-         const publicInstance =
-           nativeInstance == null ? null : mutator(nativeInstance);
- 
-         state.nativeInstance = nativeInstance;
-         state.publicInstance = publicInstance;
- 
-+        if (typeof forwardedRef === 'function') {
-+          const cleanup = forwardedRef(publicInstance);
-+          return () => {
-+            state.nativeInstance = null;
-+            state.publicInstance = null;
-+            if (typeof cleanup === 'function') {
-+              cleanup();
-+            } else {
-+              forwardedRef(null);
-+            }
-+          };
-+        }
-+
-         if (forwardedRef != null) {
--          if (typeof forwardedRef === 'function') {
--            forwardedRef(publicInstance);
--          } else {
--            forwardedRef.current = publicInstance;
--          }
-+          forwardedRef.current = publicInstance;
-         }
-+        return () => {
-+          state.nativeInstance = null;
-+          state.publicInstance = null;
-+          if (forwardedRef != null) {
-+            forwardedRef.current = null;
-+          }
-+        };
-       };
-     }),
-     nativeInstance: null,
-```
-
-**File**: `packages/react-native/Libraries/Components/ScrollView/__tests__/ScrollView-itest.js` (modified, +118/-0)
-```diff
-@@ -12,6 +12,7 @@ import '@react-native/fantom/src/setUpDefaultReactNativeEnvironment';
- 
- import type {HostInstance} from 'react-native';
- 
-+import useMergeRefs from '../../../Utilities/useMergeRefs';
- import * as Fantom from '@react-native/fantom';
- import nullthrows from 'nullthrows';
- import * as React from 'react';
-@@ -286,6 +287,123 @@ describe('<ScrollView>', () => {
-     });
-   });
- 
-+  describe('React 19 ref cleanup', () => {
-+    for (const refProp of ['ref', 'innerViewRef']) {
-+      it(`calls the ${refProp} cleanup instead of passing null on unmount`, () => {
-+        const root = Fantom.createRoot();
-+        const cleanup = jest.fn();
-+        const ref = jest.fn((_instance: HostInstance | null) => cleanup);
-+
-+        Fantom.runTask(() => {
-+          root.render(
-+            refProp === 'ref' ? (
-+              <ScrollView ref={ref} />
-+            ) : (
-+              <ScrollView innerViewRef={ref} />
-+            ),
-+          );
-+        });
-+
-+        expect(ref).toHaveBeenCalledTimes(1);
-+        expect(ref.mock.calls[0][0]).not.toBe(null);
-+        expect(cleanup).not.toHaveBeenCalled();
-+
-+        Fantom.runTask(() => {
-+          root.render(<></>);
-+        });
-+
-+        expect(cleanup).toHaveBeenCalledTimes(1);
-+        expect(ref).toHaveBeenCalledTimes(1);
-+      });
-+
-+      it(`composes cleanup, legacy and object refs through ${refProp}`, () => {
-+        const root = Fantom.createRoot();
-+        const cleanup = jest.fn();
-+        const cleanupRef = jest.fn((_instance: HostInstance | null) => cleanup);
-+        const legacyRef = jest.fn();
-+        const objectRef = createRef<HostInstance>();
-+        function Example(): React.Node {
-+          const ref = useMergeRefs(cleanupRef, legacyRef, objectRef);
-+          return refProp === 'ref' ? (
-+            <ScrollView ref={ref} />
-+          ) : (
-+            <ScrollView innerViewRef={ref} />
-+          );
-+        }
-+
-+        Fantom.runTask(() => root.render(<Example />));
-+        const instance = objectRef.current;
-+        expect(instance).not.toBe(null);
-+        expect(cleanupRef.mock.lastCall[0]).toBe(instance);
-+        expect(legacyRef.mock.lastCall[0]).toBe(instance);
-+
-+        Fantom.runTask(() => root.render(<Example />));
-+        expect(cleanupRef).toHaveBeenCalledTimes(1);
-+        expect(legacyRef).toHaveBeenCalledTimes(1);
-+        expect(cleanup).not.toHaveBeenCalled();
-+
-+        Fantom.runTask(() => root.render(<></>));
-+        expect(cleanup).toHaveBeenCalledTimes(1);
-+        expect(cleanupRef).toHaveBeenCalledTimes(1);
-+        expect(legacyRef).toHaveBeenCalledTimes(2);
-+        expect(legacyRef.mock.lastCall[0]).toBe(null);
-+        expect(objectRef.current).toBe(null);
-+      });
-+
-+      it(`cleans up the previous ${refProp} before attaching its replacement`, () => {
-+        const root = Fantom.createRoot();
-+        const calls = [];
-+        const refA = jest.fn((_instance: HostInstance | null) => {
-+          calls.push('attach A');
-+          return () => {
-+            calls.push('cleanup A');
-+          };
-+        });
-+        const refB = jest.fn((_instance: HostInstance | null) => {
-+          calls.push('attach B');
-+          return () => {
-+            calls.push('cleanup B');
-+          };
-+        });
-+        const renderScrollView = (ref: React.RefSetter<HostInstance>) => {
-+          root.render(
-+            refProp === 'ref' ? (
-+              <ScrollView ref={ref} />
-+            ) : (
-+              <ScrollView innerViewRef={ref} />
-+            ),
-+          );
-+        };
-+
-+        Fantom.runTask(() => renderScrollView(refA));
-+        Fantom.runTask(() => renderScrollView(refB));
-+        expect(calls).toEqual(['attach A', 'cleanup A', 'attach B']);
-+        expect(refA).toHaveBeenCalledTimes(1);
-+        expect(refB).toHaveBeenCalledTimes(1);
-+
-+        Fantom.runTask(() => renderScrollView(refA));
-+        expect(calls).toEqual([
-+          'attach A',
-+          'cleanup A',
-+          'attach B',
-+          'cleanup B',
-+          'attach A',
-+        ]);
-+        expect(refA).toHaveBeenCalledTimes(2);
-+
-+        Fantom.runTask(() => root.render(<></>));
-+        expect(calls).toEqual([
-+          'attach A',
-+          'cleanup A',
-+          'attach B',
-+          'cleanup B',
-+          'attach A',
-+          'cleanup A',
-+        ]);
-+      });
++  override fun enableAnimatedTransformsInLayoutQueries(): Boolean {
++    var cached = enableAnimatedTransformsInLayoutQueriesCache
++    if (cached == null) {
++      cached = ReactNativeFeatureFlagsCxxInterop.enableAnimatedTransformsInLayoutQueries()
++      enableAnimatedTransformsInLayoutQueriesCache = cached
 +    }
-+  });
++    return cached
++  }
 +
-   describe('getInnerViewRef', () => {
-     it('returns a host instance', () => {
-       const ref = createRef<React.ElementRef<typeof ScrollView>>();
+   override fun enableAsyncDiskCacheCheckInMultiSourceImageAndroid(): Boolean {
+     var cached = enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache
+     if (cached == null) {
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxInterop.kt` (modified, +3/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<73737122d66b3b32fe15457f136c4661>>
++ * @generated SignedSource<<1401e80541df2d2966ba7b55f6a3b862>>
+  */
+ 
+ /**
+@@ -50,6 +50,8 @@ public object ReactNativeFeatureFlagsCxxInterop {
+ 
+   @DoNotStrip @JvmStatic public external fun enableAliasedTextRoleInheritance(): Boolean
+ 
++  @DoNotStrip @JvmStatic public external fun enableAnimatedTransformsInLayoutQueries(): Boolean
++
+   @DoNotStrip @JvmStatic public external fun enableAsyncDiskCacheCheckInMultiSourceImageAndroid(): Boolean
+ 
+   @DoNotStrip @JvmStatic public external fun enableBridgelessArchitecture(): Boolean
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsDefaults.kt` (modified, +3/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<7ea6318fba05c43a8a724b64f2758d3c>>
++ * @generated SignedSource<<a191e654e1dddacabf7bcfd1366908df>>
+  */
+ 
+ /**
+@@ -45,6 +45,8 @@ public open class ReactNativeFeatureFlagsDefaults : ReactNativeFeatureFlagsProvi
+ 
+   override fun enableAliasedTextRoleInheritance(): Boolean = false
+ 
++  override fun enableAnimatedTransformsInLayoutQueries(): Boolean = false
++
+   override fun enableAsyncDiskCacheCheckInMultiSourceImageAndroid(): Boolean = true
+ 
+   override fun enableBridgelessArchitecture(): Boolean = true
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsLocalAccessor.kt` (modified, +12/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<01c242483fe3461f9dcc6298b8e3f94f>>
++ * @generated SignedSource<<612c404a7aa5c32b392ba9f2012c88f4>>
+  */
+ 
+ /**
+@@ -35,6 +35,7 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
+   private var enableAccessibilityOrderCache: Boolean? = null
+   private var enableAccumulatedUpdatesInRawPropsAndroidCache: Boolean? = null
+   private var enableAliasedTextRoleInheritanceCache: Boolean? = null
++  private var enableAnimatedTransformsInLayoutQueriesCache: Boolean? = null
+   private var enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache: Boolean? = null
+   private var enableBridgelessArchitectureCache: Boolean? = null
+   private var enableCppPropsIteratorSetterCache: Boolean? = null
+@@ -244,6 +245,16 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
+     return cached
+   }
+ 
++  override fun enableAnimatedTransformsInLayoutQueries(): Boolean {
++    var cached = enableAnimatedTransformsInLayoutQueriesCache
++    if (cached == null) {
++      cached = currentProvider.enableAnimatedTransformsInLayoutQueries()
++      accessedFeatureFlags.add("enableAnimatedTransformsInLayoutQueries")
++      enableAnimatedTransformsInLayoutQueriesCache = cached
++    }
++    return cached
++  }
++
+   override fun enableAsyncDiskCacheCheckInMultiSourceImageAndroid(): Boolean {
+     var cached = enableAsyncDiskCacheCheckInMultiSourceImageAndroidCache
+     if (cached == null) {
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsProvider.kt` (modified, +3/-1)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<2cdb25a77e7e0c9d3f458a4e0aac57dc>>
++ * @generated SignedSource<<cf28c45d6e34275b231f85ec133842b4>>
+  */
+ 
+ /**
+@@ -45,6 +45,8 @@ public interface ReactNativeFeatureFlagsProvider {
+ 
+   @DoNotStrip public fun enableAliasedTextRoleInheritance(): Boolean
+ 
++  @DoNotStrip public fun enableAnimatedTransformsInLayoutQueries(): Boolean
++
+   @DoNotStrip public fun enableAsyncDiskCacheCheckInMultiSourceImageAndroid(): Boolean
+ 
+   @DoNotStrip public fun enableBridgelessArchitecture(): Boolean
 ```
 
 ---
 
-### Incident Patch 3: `aacc7d9f` (2026-12-18)
-**Commit Message**: Fix Flow annotations in `JSTimers` and `WebSocketInterceptor`
+### Incident Patch 2: `3d29da86` (2026-12-22)
+**Commit Message**: Add regression test for off-main RCTDevMenu setup in RCTInstanceTests (#61221)
 
 Summary:
-Adds missing Flow type annotations and removes 6 `$FlowFixMe` suppressions in `JSTimers.js` and `WebSocketInterceptor.js` with no runtime changes
+
+Add a regression test in `RCTInstanceTests` covering off-main `RCTInstance` startup in `RCT_DEV` builds when `RCTDevMenu` requires main-queue setup while the main thread is blocked waiting for instance construction to return. The test verifies that off-main construction completes without deadlocking, and that `RCTDevMenu` still initializes on the main thread before the JS bundle finishes loading.
+
+Changelog:
+[Internal]
+
+Reviewed By: christophpurrer
+
+Differential Revision: D137458294
+
+Pull Request resolved: https://github.com/react/react-native/pull/61221
+
+Signed-off-by: Peter Abbondanzo <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native/ReactCommon/react/runtime/iostests/RCTInstanceTests.mm` (modified, +94/-0)
+```diff
+@@ -7,9 +7,15 @@
+ 
+ #import <XCTest/XCTest.h>
+ 
++#import <chrono>
++#import <condition_variable>
++#import <memory>
++#import <mutex>
++
+ #import <OCMock/OCMock.h>
+ #import <React/RCTBridgeModule.h>
+ #import <React/RCTBundleManager.h>
++#import <React/RCTDefines.h>
+ #import <React/RCTJavaScriptLoader.h>
+ #import <React/RCTSurfacePresenter.h>
+ #import <ReactCommon/RCTHermesInstance.h>
+@@ -273,4 +279,92 @@ - (void)testInvalidateDoesNotDeadlockWhenSuspendCallsIntoJS
+   [presenterMock stopMocking];
+ }
+ 
++#if RCT_DEV
++- (void)testOffMainStartDoesNotDeadlockOnDevMenuMainQueueSetup
++{
++  OCMStub([_mockDelegate unstableModulesRequiringMainQueueSetup]).andReturn(@[]);
++
++  _mockTMMDelegate = OCMProtocolMock(@protocol(RCTTurboModuleManagerDelegate));
++  OCMStub([_mockTMMDelegate getModuleClassFromName:nullptr]).ignoringNonObjectArgs().andDo(^(NSInvocation *invocation) {
++    const char *requestedName = nullptr;
++    [invocation getArgument:&requestedName atIndex:2];
++    Class result = (requestedName != nullptr && strcmp(requestedName, "DevMenu") == 0) ? [FakeEagerModule class] : Nil;
++    [invocation setReturnValue:&result];
++  });
++
++  RCTSource *emptySource = OCMClassMock([RCTSource class]);
++  OCMStub([emptySource url]).andReturn([NSURL URLWithString:@"file:///empty.bundle"]);
++  OCMStub([emptySource data]).andReturn([NSData data]);
++  OCMStub([_mockDelegate instance:[OCMArg any] resolveBundleURL:[OCMArg any]]).andDo(^(NSInvocation *invocation) {
++    __unsafe_unretained void (^completion)(NSURL *);
++    [invocation getArgument:&completion atIndex:3];
++    completion([NSURL URLWithString:@"file:///empty.bundle"]);
++  });
++  OCMStub([_mockDelegate loadBundleAtURL:[OCMArg any] onProgress:[OCMArg any] onComplete:[OCMArg any]])
++      .andDo(^(NSInvocation *invocation) {
++        __unsafe_unretained RCTSourceLoadBlock onComplete;
++        [invocation getArgument:&onComplete atIndex:4];
++        onComplete(nil, emptySource);
++      });
++
++  __block BOOL initializedOnMainThread = NO;
++  FakeEagerModule.onInit = ^{
++    initializedOnMainThread = [NSThread isMainThread];
++  };
++
++  XCTestExpectation *bundleLoaded = [self expectationWithDescription:@"RCTInstanceDidLoadBundle"];
++  __block NSUInteger initCountAtBundleLoad = 0;
++  _bundleLoadObserver = [[NSNotificationCenter defaultCenter]
++      addObserverForName:@"RCTInstanceDidLoadBundle"
++                  object:nil
++                   queue:nil
++              usingBlock:^(NSNotification *_) {
++                initCountAtBundleLoad = [FakeEagerModule.initCounts countForObject:FakeEagerModule.moduleName];
++                [bundleLoaded fulfill];
++              }];
++
++  // Block the main thread waiting for off-main instance construction to return,
++  // reproducing a host that holds a mutex across start while main waits on it.
++  struct WaitState {
++    std::mutex mutex;
++    std::condition_variable cv;
++    bool done{false};
++  };
++  auto waitState = std::make_shared<WaitState>();
++  __block RCTInstance *instance = nil;
++  dispatch_queue_t offMainQueue = dispatch_queue_create(
++      "com.facebook.react.RCTInstanceTests.offMain",
++      dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
++  dispatch_async(offMainQueue, ^{
++    instance = [self makeInstance];
++    {
++      std::lock_guard<std::mutex> lock(waitState->mutex);
++      waitState->done = true;
++    }
++    waitState->cv.notify_one();
++  });
++
++  bool createdInTime = false;
++  {
++    std::unique_lock<std::mutex> lock(waitState->mutex);
++    createdInTime = waitState->cv.wait_for(lock, std::chrono::seconds(5), [&] { return waitState->done; });
++  }
++  // XCTest assertion macros expand to C varargs calls and catch-by-value handlers.
++  // NOLINTBEGIN(cppcoreguidelines-pro-type-vararg,misc-throw-by-value-catch-by-reference)
++  XCTAssertTrue(createdInTime, @"Off-main RCTInstance init deadlocked waiting for main-queue RCTDevMenu setup");
++
++  if (!createdInTime) {
++    return;
++  }
++
++  [self waitForExpectations:@[ bundleLoaded ] timeout:10.0];
++  [instance invalidate];
++
++  XCTAssertTrue(initializedOnMainThread, @"RCTDevMenu must still be initialized on the main thread");
++  XCTAssertEqual(
++      initCountAtBundleLoad, 1u, @"RCTDevMenu must finish initializing before the JS bundle finishes loading");
++  // NOLINTEND(cppcoreguidelines-pro-type-vararg,misc-throw-by-value-catch-by-reference)
++}
++#endif // RCT_DEV
++
+ @end
+```
+
+---
+
+### Incident Patch 3: `643bbe24` (2026-12-22)
+**Commit Message**: Replace Flow comment syntax in CJS entry wrappers, asset-utils, debugger-shell, and core-cli-utils
+
+Summary:
+Remove remaining Flow comment syntax from 8 package entry and utility files:
+- Drop redundant `/*:: export type * from './index.flow'; */` in 3 CJS `.flow.js` entry wrappers (`packages/community-cli-plugin/src/index.js`, `packages/debugger-shell/src/electron/index.js`, `packages/metro-config/src/index.js`), where `module.exports = require('./index.flow')` already forwards all value and type exports in Flow.
+- Convert `packages/asset-utils/src/AndroidPathUtils.js`, `packages/asset-utils/src/index.js`, `packages/debugger-shell/src/index.js`, and `private/core-cli-utils/src/index.js` to `check-jsdoc` with `typedef`/`template`/`type` (keeping `packages/debugger-shell/src/index.js` compatible with both plain Node and `flow-api-translator`).
+- Remove redundant `/*: unknown */` catch-variable comments in `private/core-cli-utils/src/private/apple.js`.
 
 Changelog: [Internal]
 
-Differential Revision: D139841835
+Differential Revision: D140467841
 
-Pull Request resolved: https://github.com/react/react-native/pull/61155
+Pull Request resolved: https://github.com/react/react-native/pull/61228
 
 Signed-off-by: Sam Zhou <[REDACTED_EMAIL]>
 
-**File**: `packages/react-native/Libraries/Core/Timers/JSTimers.js` (modified, +2/-4)
+**File**: `packages/asset-utils/src/AndroidPathUtils.js` (modified, +22/-20)
 ```diff
-@@ -464,14 +464,14 @@ function setSendIdleEvents(sendIdleEvents: boolean): void {
- 
- let ExportedJSTimers: {
-   callIdleCallbacks: (frameTime: number) => void,
--  callReactNativeMicrotasks: () => void,
-+  readonly callReactNativeMicrotasks: () => void,
-   callTimers: (timersToCall: Array<number>) => void,
-   cancelAnimationFrame: (timerID: number) => void,
-   cancelIdleCallback: (timerID: number) => void,
-   clearReactNativeMicrotask: (timerID: number) => void,
-   clearInterval: (timerID: number) => void,
-   clearTimeout: (timerID: number) => void,
--  emitTimeDriftWarning: (warningMessage: string) => void,
-+  readonly emitTimeDriftWarning: (warningMessage: string) => void,
-   requestAnimationFrame: (func: TimerFunc) => number,
-   requestIdleCallback: (
-     func: TimerFunc,
-@@ -499,10 +499,8 @@ if (!NativeTiming) {
-   ExportedJSTimers = {
-     callReactNativeMicrotasks: JSTimers.callReactNativeMicrotasks,
-     queueReactNativeMicrotask: JSTimers.queueReactNativeMicrotask,
--    // $FlowFixMe[incompatible-variance]
-   } as typeof JSTimers;
- } else {
--  // $FlowFixMe[incompatible-variance]
-   ExportedJSTimers = JSTimers;
- }
- 
-```
-
-**File**: `packages/react-native/Libraries/WebSocket/WebSocketInterceptor.js` (modified, +3/-5)
-```diff
-@@ -8,6 +8,8 @@
+@@ -4,23 +4,25 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @check-jsdoc
+  * @flow strict
   * @format
   */
  
-+import type {EventSubscription} from '../EventEmitter/NativeEventEmitter';
-+
- import NativeEventEmitter from '../EventEmitter/NativeEventEmitter';
- import Platform from '../Utilities/Platform';
- import NativeWebSocketModule from './NativeWebSocketModule';
-@@ -19,7 +21,7 @@ const originalRCTWebSocketSendBinary = NativeWebSocketModule.sendBinary;
- const originalRCTWebSocketClose = NativeWebSocketModule.close;
+ 'use strict';
  
- let eventEmitter;
--let subscriptions;
-+let subscriptions: Array<EventSubscription>;
+-/*::
+-// Conforms to the `PackagerAsset` type from `react-native`.
+-export type PackagerAsset = Readonly<{
+-  httpServerLocation: string,
+-  name: string,
+-  type: string,
+-  ...
+-}>;
+-*/
++/**
++ * Conforms to the `PackagerAsset` type from `react-native`.
++ * @typedef {Readonly<{
++ *   httpServerLocation: string,
++ *   name: string,
++ *   type: string,
++ *   ...
++ * }>} PackagerAsset
++ */
  
- let closeCallback;
- let sendCallback;
-@@ -138,7 +140,6 @@ const WebSocketInterceptor = {
-    */
-   _registerEvents() {
-     subscriptions = [
--      // $FlowFixMe[incompatible-type]
-       eventEmitter.addListener('websocketMessage', ev => {
-         if (onMessageCallback) {
-           onMessageCallback(
-@@ -149,19 +150,16 @@ const WebSocketInterceptor = {
-           );
-         }
-       }),
--      // $FlowFixMe[incompatible-type]
-       eventEmitter.addListener('websocketOpen', ev => {
-         if (onOpenCallback) {
-           onOpenCallback(ev.id);
-         }
-       }),
--      // $FlowFixMe[incompatible-type]
-       eventEmitter.addListener('websocketClosed', ev => {
-         if (onCloseCallback) {
-           onCloseCallback({code: ev.code, reason: ev.reason}, ev.id);
-         }
-       }),
--      // $FlowFixMe[incompatible-type]
-       eventEmitter.addListener('websocketFailed', ev => {
-         if (onErrorCallback) {
-           onErrorCallback({message: ev.message}, ev.id);
+-const androidScaleSuffix /*: {[key: string]: string} */ = {
++/** @type {{[key: string]: string}} */
++const androidScaleSuffix = {
+   '0.75': 'ldpi',
+   '1': 'mdpi',
+   '1.5': 'hdpi',
+@@ -33,7 +35,8 @@ const ANDROID_BASE_DENSITY = 160;
+ 
+ // FIXME: Using number to represent discrete scale numbers is fragile in
+ // essence because of floating point number imprecision.
+-function getAndroidAssetSuffix(scale /*: number */) /*: string */ {
++/** @type {(scale: number) => string} */
++function getAndroidAssetSuffix(scale) {
+   if (scale.toString() in androidScaleSuffix) {
+     return androidScaleSuffix[scale.toString()];
+   }
+@@ -51,7 +54,8 @@ function getAndroidAssetSuffix(scale /*: number */) /*: string */ {
+ // HEIC and HEIF are absent because the Android Gradle plugin fails the build on
+ // such a file in a drawable folder, so those images are packaged as raw
+ // resources.
+-const drawableFileTypes /*: Set<string> */ = new Set([
++/** @type {Set<string>} */
++const drawableFileTypes = new Set([
+   'gif',
+   'jpeg',
+   'jpg',
+@@ -61,28 +65,26 @@ const drawableFileTypes /*: Set<string> */ = new Set([
+   'xml',
+ ]);
+ 
+-function getAndroidResourceFolderName(
+-  asset /*: PackagerAsset */,
+-  scale /*: number */,
+-) /*: string */ {
++/** @type {(asset: PackagerAsset, scale: number) => string} */
++function getAndroidResourceFolderName(asset, scale) {
+   if (!drawableFileTypes.has(asset.type)) {
+     return 'raw';
+   }
+ 
+   return 'drawable-' + getAndroidAssetSuffix(scale);
+ }
+ 
+-function getAndroidResourceIdentifier(
+-  asset /*: PackagerAsset */,
+-) /*: string */ {
++/** @type {(asset: PackagerAsset) => string} */
++function getAndroidResourceIdentifier(asset) {
+   return (getBasePath(asset) + '/' + asset.name)
+     .toLowerCase()
+     .replace(/\//g, '_') // Encode folder structure in file name
+     .replace(/([^a-z0-9_])/g, '') // Remove illegal chars
+     .replace(/^(?:assets|assetsunstable_path)_/, ''); // Remove "assets_" or "assetsunstable_path_" prefix
+ }
+ 
+-function getBasePath(asset /*: PackagerAsset */) /*: string */ {
++/** @type {(asset: PackagerAsset) => string} */
++function getBasePath(asset) {
+   const basePath = asset.httpServerLocation;
+   return basePath.startsWith('/') ? basePath.slice(1) : basePath;
+ }
+```
+
+**File**: `packages/asset-utils/src/index.js` (modified, +2/-3)
+```diff
+@@ -4,14 +4,13 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @check-jsdoc
+  * @flow strict
+  * @format
+  */
+ 
+ 'use strict';
+ 
+-/*::
+-export type {PackagerAsset} from './AndroidPathUtils';
+-*/
++/** @typedef {import('./AndroidPathUtils').PackagerAsset} PackagerAsset */
+ 
+ module.exports = require('./AndroidPathUtils');
+```
+
+**File**: `packages/community-cli-plugin/src/index.js` (modified, +0/-4)
+```diff
+@@ -8,10 +8,6 @@
+  * @format
+  */
+ 
+-/*::
+-export type * from './index.flow';
+-*/
+-
+ if (!process.env.BUILD_EXCLUDE_BABEL_REGISTER) {
+   require('../../../scripts/shared/babelRegister').registerForMonorepo();
+ }
+```
+
+**File**: `packages/debugger-shell/src/electron/index.js` (modified, +0/-4)
+```diff
+@@ -8,10 +8,6 @@
+  * @format
+  */
+ 
+-/*::
+-export type * from './index.flow';
+-*/
+-
+ if (!Boolean(process.env.BUILD_EXCLUDE_BABEL_REGISTER)) {
+   require('../../../../scripts/shared/babelRegister').registerForMonorepo();
+ }
+```
+
+**File**: `packages/debugger-shell/src/index.js` (modified, +8/-12)
+```diff
+@@ -4,23 +4,19 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @check-jsdoc
+  * @flow strict-local
+  * @format
+  */
+ 
+ // As far as Flow is concerned, this package is Node-only.
+-/*::
+-export type * from './node';
+-const Node = require('./node');
+-declare module.exports: typeof Node;
+-*/
++/** @typedef {import('./node').DebuggerShellPreparationResult} DebuggerShellPreparationResult */
+ 
+ // Because Electron doesn't support package.json `exports`, we need to
+ // switch at runtime.
+-if ('electron' in process.versions) {
+-  // $FlowFixMe[invalid-export]
+-  module.exports = require('./electron');
+-} else {
+-  // $FlowFixMe[invalid-export]
+-  module.exports = require('./node');
+-}
++/** @type {typeof import('./node')} */
++module.exports =
++  'electron' in process.versions
++    ? // $FlowFixMe[incompatible-type]
++      require('./electron')
++    : require('./node');
+```
+
+**File**: `packages/metro-config/src/index.js` (modified, +0/-4)
+```diff
+@@ -8,10 +8,6 @@
+  * @format
+  */
+ 
+-/*::
+-export type * from './index.flow';
+-*/
+-
+ if (!process.env.BUILD_EXCLUDE_BABEL_REGISTER) {
+   require('../../../scripts/shared/babelRegister').registerForMonorepo();
+ }
+```
+
+**File**: `private/core-cli-utils/src/index.js` (modified, +5/-3)
+```diff
+@@ -4,13 +4,15 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
++ * @check-jsdoc
+  * @flow strict-local
+  * @format
+  */
+ 
+-/*::
+-export type {Task} from './private/types';
+-*/
++/**
++ * @template [R=unknown]
++ * @typedef {import('./private/types').Task<R>} Task
++ */
+ 
+ const {tasks: android} = require('./private/android.js');
+ const {tasks: app} = require('./private/app.js');
+```
+
+**File**: `private/core-cli-utils/src/private/apple.js` (modified, +2/-2)
+```diff
+@@ -24,7 +24,7 @@ function checkPodfileInSyncWithManifest(lockfilePath, manifestLockfilePath) {
+         'Please run: yarn bootstrap ios, Podfile.lock and Pods/Manifest.lock are out of sync',
+       );
+     }
+-  } catch (e /*: unknown */) {
++  } catch (e) {
+     throw new Error('Please run: yarn run bootstrap ios: ' + String(e));
+   }
+ }
+@@ -52,7 +52,7 @@ function assertReadable(cwd, files, fix) {
+         /* eslint-disable-next-line no-bitwise */
+         fs.constants.F_OK | fs.constants.R_OK,
+       );
+-    } catch (e /*: unknown */) {
++    } catch (e) {
+       throw new Error(`Please run: ${fix}: ` + String(e));
+     }
+   }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61172** (2026-12-19): Prepare for typed method statics in Flow (@SamChou19815)
-- **PR #61171** (2026-12-19): Bump flow-remove-types to 2.348.0 (@SamChou19815)
-- **PR #61169** (2026-12-19): Skip unset padding, border and position edges in style queries (#2218) (@javache)
-- **PR #61168** (2026-12-18): Round only the root when its layout is answered from the cache (#2216) (@javache)
-- **PR #61165** (2026-12-18): Honor flex factors that sum below one (#2192) (@javache)
-- **PR #61163** (2026-12-18): Stretch auto grid tracks by default (#2199) (@javache)
+- **PR #61259** (2026-12-23): Drop redundant `?` on defaulted function and hook parameters (@SamChou19815)
+- **PR #61258** (2026-12-23): Remove invalid `out` variance annotations on function type parameters (@SamChou19815)
+- **PR #61257** (2026-12-23): Escape bare `>` and `}` in JSX text (@SamChou19815)
+- **PR #61256** (2026-12-23): Annotate tuple literals in Text and core-cli-utils (@SamChou19815)
+- **PR #61255** (2026-12-23): Enable experimental.object_this in xplat/js (@SamChou19815)
+- **PR #61254** (2026-12-23): Annotate array literals used as tuples in react-native-github (@SamChou19815)
 
 ---
 
@@ -1263,74 +1400,31 @@ Signed-off-by: Sam Zhou <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [CI] Make E2E reporting non-blocking and require Fantom
+## X. `Pressable` dropping `onPress` on views moved by native animations
 
 **RULE**:
-When implementing operations in `.github/workflow-scripts/__tests__/release-ci-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `__docs__/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b614430`: [CI] Make E2E reporting non-blocking and require Fantom. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60ca47a8`: `Pressable` dropping `onPress` on views moved by native animations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflow-scripts/__tests__/release-ci-test.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `__docs__/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  it('has no per-suite reporting jobs in the expanded Test All graph', () => {
-const fantomAttempts = {
-  FANTOM: 'run_fantom_tests',
-  FANTOM_RETRY_1: 'run_fantom_tests_retry_1',
-  FANTOM_RETRY_2: 'run_fantom_tests_retry_2',
-};
-
-describe('native builds gate', () => {
-  const gateJob = workflow.jobs.native_builds_gate;
-  const [releaseStep, fantomStep] = gateJob.steps;
-  it('waits for release prerequisites and Fantom but not E2E', () => {
-      HERMES_RESULT: 'resolve_hermes_version',
-    expect([...gateJob.needs].sort()).toEqual(
-      [...Object.values(jobs), ...Object.values(fantomAttempts)].sort(),
-    );
-      expect(releaseStep.env[variable]).toBe(`\${{ needs.${job}.result }}`);
-    expect(releaseStep.env.ANY_CODE_CHANGE).toBe(
-    expect(fantomStep.env.SHOULD_TEST_FANTOM).toBe(
-      '${{ needs.check_code_changes.outputs.should_test_fantom }}',
-    );
-    for (const [variable, job] of Object.entries(fantomAttempts)) {
-      expect(fantomStep.env[`${variable}_RESULT`]).toBe(
-        `\${{ needs.${job}.result }}`,
-      );
-      expect(fantomStep.env[`${variable}_STATUS`]).toBe(
-        `\${{ needs.${job}.outputs.status }}`,
-      );
-    }
-    return spawnSync('/bin/bash', ['-
+        - [Animated transforms in layout queries](../packages/react-native/ReactCommon/react/renderer/animationbackend/__docs__/AnimatedTransformsInLayoutQueries.md)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  it('has no reporting jobs in the complete expanded Test All graph', () => {
-describe('release build gate', () => {
-  const script = workflow.jobs.native_builds_gate.steps[0].run;
-  it('maps every release prerequisite to its own job result', () => {
-    const gateJob = workflow.jobs.native_builds_gate;
-    expect(gateJob.needs).toEqual(expect.arrayContaining(Object.values(jobs)));
-      expect(gateJob.steps[0].env[variable]).toBe(
-        `\${{ needs.${job}.result }}`,
-      );
-    expect(gateJob.steps[0].env.ANY_CODE_CHANGE).toBe(
-    return spawnSync('/bin/bash', ['-e', '-c', script], {
-it('waits for every Fantom attempt before final fallback diagnostics', () => {
-  expect(workflow.jobs.native_builds_gate.needs).toEqual(
-    expect.arrayContaining([
-      'run_fantom_tests',
-      'run_fantom_tests_retry_
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b614430` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60ca47a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

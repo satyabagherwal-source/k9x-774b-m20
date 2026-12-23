@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T10:01:16.470Z",
-  "total_records": 4671,
+  "last_updated": "2026-12-23T10:16:07.394Z",
+  "total_records": 4672,
   "domains": {
     "A": {
       "total": 58,
@@ -2593,7 +2593,7 @@
       ]
     },
     "H": {
-      "total": 1271,
+      "total": 1272,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3865,7 +3865,8 @@
         "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor",
         "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-",
         "DOM-H-B0E8C3F7",
-        "DOM-H-83DF609C"
+        "DOM-H-83DF609C",
+        "DOM-H-C010FC98"
       ]
     },
     "I": {
@@ -11620,8 +11621,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "8543ed7142ee6061a1d2ac68cc95ac064553b58f0f84235452a3d34546ae45dc",
-      "created_at": "2026-12-19T21:21:27.516Z"
+      "content_hash": "9f31f603c283f53b85977e4c86900e23c7e323cc78b305d742f345f3116d4ced",
+      "created_at": "2026-12-23T10:15:28.580Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -22833,8 +22834,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "24fb36f91e0b40f9ba63e88cf202e4080e99be8a8d096c51cbd70c259ccab790",
-      "created_at": "2026-12-21T17:06:47.674Z"
+      "content_hash": "b4c7f15fdea9fe0c74f7a14211c76a0b5dd5557d9702f80ea8bcfae80a10fa15",
+      "created_at": "2026-12-23T10:15:22.653Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -22842,8 +22843,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "5739d1531c63b48965d3931a08918226cb514c38be4244f6ce4a1840dfef6f28",
-      "created_at": "2026-12-21T17:07:08.261Z"
+      "content_hash": "fd77032ed84561d7f38300154acf0df3fa4f343b128daef0d193919c8bf7d92c",
+      "created_at": "2026-12-23T10:15:36.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -28747,8 +28748,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "c9e219df805a45f33caa049a2dae2377cc7d9ff85d468b310503c729f222a21a",
-      "created_at": "2026-12-19T21:21:34.980Z"
+      "content_hash": "d2b80772a5fa244c62352a240aaf2f6a08481c0b20ccb3a27b4b77354f4ac49a",
+      "created_at": "2026-12-23T10:16:07.394Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -29676,8 +29677,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "65688de97c2cde0f7d9c23098e4823d459136b2de465df57c63aa3e875f93e95",
-      "created_at": "2026-12-17T10:48:02.577Z"
+      "content_hash": "5f97a5f3ee6fc64f4f578b8f52baf8149238bfb0352d21b3c1ef375fdf2286d7",
+      "created_at": "2026-12-23T10:15:18.888Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -29745,8 +29746,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "b88ea0317e33486e7b16fce2c89e90b6706aaa2390da0a50afe35d3170f3c867",
-      "created_at": "2026-12-17T10:48:21.922Z"
+      "content_hash": "cc5931338a0063d60e83b7623afdc8a0bf747d4ef8f520f4b6758fd5839ccc63",
+      "created_at": "2026-12-23T10:15:37.725Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",
@@ -84595,6 +84596,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T08:17:10.639Z"
+    },
+    "DOM-H-C010FC98": {
+      "record_id": "DOM-H-C010FC98",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "`Pressable` dropping `onPress` on views moved by native animations",
+      "content": "When implementing operations in `__docs__/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "26e9d6afedb944439dfc69cf7f98bb9314be3fd2b11f5af8f64d9e8260a2d0c7",
+      "summary": "Prevents defects observed in production commit `60ca47a8`: `Pressable` dropping `onPress` on views moved by native animations. Unvalidated e -> When implementing operations in `__docs__/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memor",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "c0ae58a0",
+        "observed_at": "2026-12-23T10:15:26.408Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T10:16:05.106Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T08:17:10.690Z",
+  "updated_at": "2026-12-23T10:16:05.173Z",
   "statistics": {
-    "total_nodes": 1184,
+    "total_nodes": 1185,
     "total_edges": 414,
     "domain_distribution": {
       "D": 565,
       "M": 1,
-      "H": 316,
+      "H": 317,
       "J": 42,
       "K": 106,
       "L": 34,
@@ -26390,6 +26390,28 @@
       ],
       "created_at": "2026-12-23T08:17:10.690Z",
       "updated_at": "2026-12-23T08:17:10.690Z"
+    },
+    "DOM-H-C010FC98": {
+      "id": "DOM-H-C010FC98",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`Pressable` dropping `onPress` on views moved by native animations",
+      "summary": "Prevents defects observed in production commit `60ca47a8`: `Pressable` dropping `onPress` on views moved by native animations. Unvalidated e -> When implementing operations in `__docs__/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memor",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "c0ae58a0",
+        "observed_at": "2026-12-23T10:15:26.408Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-23T10:16:05.173Z",
+      "updated_at": "2026-12-23T10:16:05.173Z"
     }
   },
   "edges": [

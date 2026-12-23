@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "bbdb65d5",
+    "sourceVersion": "2dcc8f09",
     "license": "MIT",
-    "contentHash": "e6269ff00785b47c7db12d59455aec8f5256123bf3ab1e6f074c4327dbca96c9",
-    "lastHarvestedAt": "2026-12-21T17:06:46.697Z",
+    "contentHash": "dfcb2b25891d4915f21a94cda77ebfb444b7b5297e4a62a0a7c483984e1b3f43",
+    "lastHarvestedAt": "2026-12-23T10:15:21.952Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "5ada800f",
+    "sourceVersion": "c0ae58a0",
     "license": "MIT",
-    "contentHash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
-    "lastHarvestedAt": "2026-12-19T21:21:26.849Z",
+    "contentHash": "aa813417a9d6d44305b5153ad42e41a387cd4ac21ab52b93b4a3e0f74db85d3e",
+    "lastHarvestedAt": "2026-12-23T10:15:27.863Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -12745,8 +12745,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
     "sourceVersion": "hf-meituan-longcat-longcat-video-avatar-1.6",
     "license": "Open-Source",
-    "contentHash": "7b34ff7eb88a4eef032164200351060c87bac77996b0495d1af05da3beff72bd",
-    "lastHarvestedAt": "2026-12-17T10:48:02.132Z",
+    "contentHash": "6996d7265ff4a13854e4e2367dbad8730d8295abf0eebcb495fae7a4813230b3",
+    "lastHarvestedAt": "2026-12-23T10:15:18.495Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6"
   },
   "hf-nex-agi-nex-n2.6": {

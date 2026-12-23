@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T10:01:05.270Z",
-  "total_cycles_completed": 19970,
-  "total_learnings_persisted": 19970,
-  "total_rules_promoted": 16866,
+  "last_updated": "2026-12-23T10:15:27.869Z",
+  "total_cycles_completed": 19973,
+  "total_learnings_persisted": 19973,
+  "total_rules_promoted": 16868,
   "history": [
-    {
-      "timestamp": "2026-12-22T17:27:48.043Z",
-      "repository": "HelixDB/helix-db",
-      "learningId": "learn-github-helixdb-helix-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T17:46:05.391Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T17:46:14.677Z",
-      "repository": "bee-san/Ciphey",
-      "learningId": "learn-github-bee-san-ciphey",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T17:50:39.803Z",
       "repository": "burner22/numbat",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T10:01:05.270Z",
       "repository": "pierridotite/mobile-agent-testers",
       "learningId": "learn-github-pierridotite-mobile-agent-testers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:15:18.502Z",
+      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:15:21.958Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:15:27.869Z",
+      "repository": "react/react-native",
+      "learningId": "learn-github-react-react-native",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

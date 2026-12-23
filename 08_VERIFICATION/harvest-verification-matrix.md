@@ -21274,3 +21274,7 @@
 | `CYCLE-20261223-FBQL` | `2026-12-23T09:52:45.357Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15598` | Yes (`820882c1...`) |
 | `CYCLE-20261223-LG10` | `2026-12-23T09:57:30.852Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`13edf425...`) |
 | `CYCLE-20261223-Q1GO` | `2026-12-23T10:01:05.256Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15599` | Yes (`7bade37b...`) |
+| `CYCLE-20261223-8BTM` | `2026-12-23T10:15:18.490Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`6996d726...`) |
+| `CYCLE-20261223-8EHO` | `2026-12-23T10:15:21.948Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15600` | Yes (`dfcb2b25...`) |
+| `CYCLE-20261223-8J1V` | `2026-12-23T10:15:27.859Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15601` | Yes (`aa813417...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T10:16:05.177Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C010FC98` [Domain H] | Yes (`26e9d6af...`) |

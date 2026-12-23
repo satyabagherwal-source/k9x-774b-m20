@@ -21307,3 +21307,7 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `77789b22` | Multi-dimensional audit evidence | 2026-12-23T09:52:45.363Z |
 | `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-23T09:57:30.857Z |
 | `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `5ade1d31` | Multi-dimensional audit evidence | 2026-12-23T10:01:05.262Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-23T10:15:18.495Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `2dcc8f09` | Multi-dimensional audit evidence | 2026-12-23T10:15:21.952Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `c0ae58a0` | Multi-dimensional audit evidence | 2026-12-23T10:15:27.863Z |
+| `learn-dom-h-c010fc98` | `project://react-react-native` | `c0ae58a0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-23T10:16:05.177Z |

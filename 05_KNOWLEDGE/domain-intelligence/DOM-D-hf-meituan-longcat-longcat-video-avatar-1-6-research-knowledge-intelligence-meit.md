@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
   "source_version": "hf-meituan-longcat-longcat-video-avatar-1.6",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T10:48:02.575Z",
+  "timestamp": "2026-12-23T10:15:18.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meituan-longcat/LongCat-Video-Avatar-1.6](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6) (Revision: `hf-meituan`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T10:48:02.575Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T10:15:18.887Z`  
 > **Learning ID**: `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T10:47:59.008Z  
+> **Harvest Timestamp**: 2026-12-23T10:15:17.463Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 13088 downloads | 393 likes
+- **Stars / Engagement**: 12007 downloads | 402 likes
 
 ---
 

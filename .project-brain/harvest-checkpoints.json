@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T10:01:05.274Z",
+  "last_updated": "2026-12-23T10:15:27.872Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "e6269ff00785b47c7db12d59455aec8f5256123bf3ab1e6f074c4327dbca96c9",
-      "verified_at": "2026-12-21T17:06:46.709Z",
+      "content_hash": "dfcb2b25891d4915f21a94cda77ebfb444b7b5297e4a62a0a7c483984e1b3f43",
+      "verified_at": "2026-12-23T10:15:21.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:06:46.709Z"
+      "last_updated": "2026-12-23T10:15:21.960Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "7fb633c87a13229ea127e0258da285aefd24c28bcf4020801ffb94154cedacce",
-      "verified_at": "2026-12-19T21:21:26.858Z",
+      "content_hash": "aa813417a9d6d44305b5153ad42e41a387cd4ac21ab52b93b4a3e0f74db85d3e",
+      "verified_at": "2026-12-23T10:15:27.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:21:26.858Z"
+      "last_updated": "2026-12-23T10:15:27.871Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -19206,14 +19206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "content_hash": "7b34ff7eb88a4eef032164200351060c87bac77996b0495d1af05da3beff72bd",
-      "verified_at": "2026-12-17T10:48:02.150Z",
+      "content_hash": "6996d7265ff4a13854e4e2367dbad8730d8295abf0eebcb495fae7a4813230b3",
+      "verified_at": "2026-12-23T10:15:18.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:48:02.150Z"
+      "last_updated": "2026-12-23T10:15:18.505Z"
     },
     "nex-agi/Nex-N2.6": {
       "repository": "nex-agi/Nex-N2.6",

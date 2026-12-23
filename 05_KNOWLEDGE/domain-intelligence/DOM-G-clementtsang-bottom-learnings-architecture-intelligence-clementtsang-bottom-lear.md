@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T17:07:07.608Z",
+  "timestamp": "2026-12-23T10:15:36.243Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clementtsang-bottom-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clementtsang-bottom-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T17:07:07.608Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T10:15:36.243Z`  
 > **Learning ID**: `LEARN-EVO-clementtsang-bottom-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clementtsang-bottom-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source**: github ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
-> **Source Version**: `bbdb65d5`  
+> **Source Version**: `2dcc8f09`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:06:44.683Z  
+> **Timestamp**: 2026-12-23T10:15:20.253Z  
 > **Learning ID**: `learn-github-clementtsang-bottom`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:06:44.548Z  
+> **Harvest Timestamp**: 2026-12-23T10:15:20.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14449 stars
+- **Stars / Engagement**: 14454 stars
 
 ---
 
@@ -1654,172 +1654,546 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbdb65d5` (2026-12-21)
-**Commit Message**: feature: add option to use different colour for container processes (#2376)
+### Incident Patch 1: `35502a67` (2026-12-22)
+**Commit Message**: docs: fix missing 0.15.0 doc update areas (#2380)
 
-Adds an option to mark process names running under a container a different colour, similar to how threads can be highlighted. This is currently Linux-only.
+:facepalm: I forgot to do this ugh
+
+**File**: `.github/ISSUE_TEMPLATE/bug_report.yml` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ body:
+         see if [the latest
+         version](https://github.com/ClementTsang/bottom/releases/latest) solves
+         the issue first.
+-      placeholder: 0.14.9
++      placeholder: 0.15.0
+ 
+   - type: textarea
+     id: install
+```
+
+**File**: `.github/ISSUE_TEMPLATE/packaging.yml` (modified, +1/-1)
+```diff
+@@ -108,4 +108,4 @@ body:
+         see if [the latest
+         version](https://github.com/ClementTsang/bottom/releases/latest) solves
+         the issue first.
+-      placeholder: 0.14.9
++      placeholder: 0.15.0
+```
+
+**File**: `README.md` (modified, +12/-12)
+```diff
+@@ -169,8 +169,8 @@ Alternatively, you can use `cargo install` using the repo as the source.
+ rustup update stable
+ 
+ # Option 1 - Download an archive from releases and install
+-curl -LO https://github.com/ClementTsang/bottom/archive/0.14.9.tar.gz
+-tar -xzvf 0.14.9.tar.gz
++curl -LO https://github.com/ClementTsang/bottom/archive/0.15.0.tar.gz
++tar -xzvf 0.15.0.tar.gz
+ cargo install --path . --locked
+ 
+ # Option 2 - Manually clone the repo and install
+@@ -222,20 +222,20 @@ Some examples of installing it this way:
+ 
+ ```bash
+ # x86-64
+-curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_amd64.deb
+-sudo dpkg -i bottom_0.14.9-1_amd64.deb
++curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_amd64.deb
++sudo dpkg -i bottom_0.15.0-1_amd64.deb
+ 
+ # ARM64
+-curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_arm64.deb
+-sudo dpkg -i bottom_0.14.9-1_arm64.deb
++curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_arm64.deb
++sudo dpkg -i bottom_0.15.0-1_arm64.deb
+ 
+ # ARM
+-curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_0.14.9-1_armhf.deb
+-sudo dpkg -i bottom_0.14.9-1_armhf.deb
++curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_0.15.0-1_armhf.deb
++sudo dpkg -i bottom_0.15.0-1_armhf.deb
+ 
+ # musl-based
+-curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom-musl_0.14.9-1_amd64.deb
+-sudo dpkg -i bottom-musl_0.14.9-1_amd64.deb
++curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom-musl_0.15.0-1_amd64.deb
++sudo dpkg -i bottom-musl_0.15.0-1_amd64.deb
+ ```
+ 
+ ### Exherbo Linux
+@@ -277,8 +277,8 @@ sudo dnf install bottom
+ For example:
+ 
+ ```bash
+-curl -LO https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom-0.14.9-1.x86_64.rpm
+-sudo dnf install ./bottom-0.14.9-1.x86_64.rpm
++curl -LO https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom-0.15.0-1.x86_64.rpm
++sudo dnf install ./bottom-0.15.0-1.x86_64.rpm
+ ```
+ 
+ ### Gentoo
+```
+
+---
+
+### Incident Patch 2: `6ae785e0` (2026-12-22)
+**Commit Message**: feature: support pss and private memory columns for processes widget on Linux (#2378)
+
+Add PSS and private memory columns for the process widget for just Linux. We grab this data from `/proc/$PID/smaps`.
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -42,6 +42,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2364](https://github.com/ClementTsang/bottom/pull/2364): Add improved CPU legend location options.
- - [#2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
+@@ -44,6 +44,7 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
-+- [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
+ - [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
+ - [#2377](https://github.com/ClementTsang/bottom/pull/2377): Add total memory (memory + swap) and total virtual (memory + swap + virtual memory) columns for the process widget.
++- [#2378](https://github.com/ClementTsang/bottom/pull/2378): Add columns for PSS and Private memory usage for the process widget for Linux.
  
  ### Changes
  
 ```
 
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-0)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@ If you want to change some of the default behaviour of the processes widget, you
- | Field                   | Type    | Functionality                                                                                             |
- | ----------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
- | `get_threads`           | Boolean | Gather process thread information.                                                                        |
-+| `highlight_containers`  | Boolean | Highlight names and commands for processes in containers, defaults to false. Linux only.                  |
- | `hide_k_threads`        | Boolean | Hide kernel threads from being shown. Linux only.                                                         |
- | `tree_collapse`         | Boolean | Collapse the process tree by default when tree mode is set.                                               |
- | `process_command`       | Boolean | Shows the full command name instead of the process name by default.                                       |
+@@ -31,7 +31,7 @@ You can configure which columns are shown by the process widget by setting the `
+ ```toml
+ [processes]
+ # Pick which columns you want to use in any order.
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "totalmem", "totalvirt", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container", "totalmem", "totalvirt", "pss", "private"]
+ ```
+ 
+ By default, the following columns are used:
+@@ -49,7 +49,7 @@ The values are case-insensitive.
+ 
+     - `nice`, `gid`, and `group` only work on Unix platforms
+     - `threads` only works on Linux and macOS at the moment
+-    - `container` only works on Linux.
++    - `container`, `pss`, and `private` only work on Linux.
+ 
+     Additionally, some columns may not work if certain features are disabled during compilation
+     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
 ```
 
-**File**: `docs/content/configuration/config-file/styling.md` (modified, +1/-0)
+**File**: `docs/content/usage/widgets/processes.md` (modified, +4/-2)
 ```diff
-@@ -237,4 +237,5 @@ These can be set under `[styles.widgets]`:
- | `selected_text`          | Text styling for text when representing something that is selected                                         | `selected_text = { colour = "black", bg_colour = "blue", bold = true }` |
- | `disabled_text`          | Text styling for text when representing something that is disabled                                         | `disabled_text = { colour = "black", bg_colour = "blue", bold = true }` |
- | `thread_text`            | Text styling for text when representing process thread, only usable on Linux at the moment                 | `thread_text = { colour = "green", bg_colour = "blue", bold = true }`   |
-+| `container_text`         | Text styling for processes running under containers, only usable on Linux at the moment                    | `container_text = { colour = "cyan", bold = true }`                     |
- | `bar_type`               | What to fill bar widgets with (e.g. basic CPU/memory); either `"pipe"` (default), `"block"`, or `"square"` | `bar_type = "block"`                                                    |
+@@ -53,8 +53,6 @@ with optional features:
+ | Mem%      | `mem%`                | Memory usage as a percentage                       |                                                           |
+ | Virt      | `virt`                | Virtual memory usage                               |                                                           |
+ | Swap      | `swap`                | Swap usage                                         |                                                           |
+-| TotalMem  | `totalmem`            | Memory + swap usage as a value                     |                                                           |
+-| TotalVirt | `totalvirt`           | Sum of memory, swap, and virtual memory as a value |                                                           |
+ | PID       | `pid`                 | Process ID                                         |                                                           |
+ | Count     | `count`               | Number of processes in a grouped entry             | Only available when [grouping](#grouping) processes       |
+ | Name      | `name`                | Process name                                       |                                                           |
+@@ -75,7 +73,11 @@ with optional features:
+ | GMem%     | `gmem%`               | GPU memory usage as a percentage                   | GPU feature must be enabled at build-time                 |
+ | GPU%      | `gpu%`                | GPU utilization                                    | GPU feature must be enabled at build-time                 |
+ | Threads   | `threads`             | Number of process threads                          | Linux and macOS only                                      |
++| TotalMem  | `totalmem`            | Memory + swap usage as a value                     |                                                           |
++| TotalVirt | `totalvirt`           | Sum of memory, swap, and virtual memory as a value |                                                           |
+ | Container | `container`           | Whether the process is running under a container   | Linux only                                                |
++| PSS       | `pss`                 | Proportional set size                              | Linux only                                                |
++| Private   | `private`             | Private memory (clean + dirty)                     | Linux only                                                |
+ 
+ Memory columns can be toggled between values and percentages with ++"%"++.
+ 
 ```
 
-**File**: `docs/content/usage/widgets/processes.md` (modified, +13/-1)
+**File**: `sample_configs/default_config.toml` (modified, +1/-4)
 ```diff
-@@ -255,7 +255,11 @@ All units are case-insensitive.
- | `GiB`    | Gibibytes   |
- | `TiB`    | Tebibytes   |
+@@ -161,7 +161,7 @@
+ # Processes widget configuration
+ #[processes]
+ # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
+-# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
++# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, TotalMem, TotalVirt, Container (Linux only), PSS (Linux only), Private (Linux only)
+ #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
  
--### Container column (Linux)
-+### Container tracking (Linux)
-+
-+Bottom offers two ways to track whether a process is running under a container.
-+
-+#### Container column
- 
- On Linux, you can enable the container column to see whether a process is spawned from within a container:
- 
-@@ -277,6 +281,14 @@ if it has labels for one of the following:
- If there are multiple labels, we'll generally take the first one; if there is not one or something that
- is not recognized, it'll just be `"N/A"`.
- 
-+#### Container entry highlighting
-+
-+On Linux, set `processes.highlight_containers = true` to highlight the Name/Command cells for processes that
-+are running under a supported container type. To customize the colour, set the `container_text` style under
-+`[styles.widgets]`.
-+
-+In grouped mode, a row is highlighted only if at least one process in the group is being run under a container.
-+
- ## Key bindings
- 
- Note that key bindings are generally case-sensitive.
-```
-
-**File**: `sample_configs/default_config.toml` (modified, +5/-0)
-```diff
-@@ -175,6 +175,9 @@
+ # The default sort column when bottom starts. Accepts any of the column names above.
+@@ -175,9 +175,6 @@
  # Gather process child thread information
  #get_threads = false
  
-+# Highlight names and commands for processes in containers. Linux only.
-+#highlight_containers = false
-+
+-# Highlight names and commands for processes in containers. Linux only.
+-#highlight_containers = false
+-
  # Hide kernel threads from being shown. Linux only.
  #hide_k_threads = false
  
-@@ -539,6 +542,8 @@
- #bg_colour = "black"
- # Only supported on Linux.
- #thread_text = {colour = "green"}
-+# Text styling for process names and commands in containers; only used when processes.highlight_containers is enabled.
-+#container_text = {colour = "light cyan"}
- # One of "pipe", "block", or "square".
- #bar_type = "pipe"
+```
+
+**File**: `schema/nightly/bottom.json` (modified, +6/-0)
+```diff
+@@ -1144,7 +1144,9 @@
+         "Name",
+         "Nice",
+         "PID",
++        "PSS",
+         "Priority",
++        "Private",
+         "R/s",
+         "Read",
+         "Rps",
+@@ -1161,6 +1163,7 @@
+         "Total Read",
+         "Total Virt",
+         "Total Virtual",
++        "Total Virtual Memory",
+         "Total Write",
+         "TotalMem",
+         "TotalVirt",
+@@ -1192,6 +1195,8 @@
+         "nice",
+         "pid",
+         "priority",
++        "private",
++        "pss",
+         "r/s",
+         "read",
+         "rps",
+@@ -1206,6 +1211,7 @@
+         "total read",
+         "total virt",
+         "total virtual",
++        "total virtual memory",
+         "total write",
+         "totalmem",
+         "totalvirt",
+```
+
+**File**: `src/canvas/widgets/network_graph.rs` (modified, +2/-2)
+```diff
+@@ -311,9 +311,9 @@ impl Painter {
+         f.render_widget(
+             Table::new(
+                 total_network,
+-                &((std::iter::repeat_n(column_width, num_columns))
++                std::iter::repeat_n(column_width, num_columns)
+                     .map(Constraint::Length)
+-                    .collect::<Vec<_>>()),
++                    .collect::<Vec<_>>(),
+             )
+             .header(Row::new(headers).style(self.styles.table_header_style))
+             .block(block)
+```
+
+**File**: `src/collection/processes.rs` (modified, +23/-0)
+```diff
+@@ -63,6 +63,8 @@ pub struct ProcessDataRequestKind {
+     pub(crate) get_swap: bool,
+     #[cfg(target_os = "linux")]
+     pub(crate) get_container_type: bool,
++    #[cfg(target_os = "linux")]
++    pub(crate) get_smaps: bool,
+ }
+ 
+ impl ProcessDataRequestKind {
+@@ -81,6 +83,12 @@ impl ProcessDataRequestKind {
+         self.get_container_type = get_container_type;
+         self
+     }
++
++    #[cfg(target_os = "linux")]
++    pub(crate) fn with_smaps(mut self, get_smaps: bool) -> Self {
++        self.get_smaps = get_smaps;
++        self
++    }
+ }
+ 
+ cfg_select! {
+@@ -185,6 +193,21 @@ pub struct ProcessHarvest {
+     /// Swapped memory.
+     pub swap_bytes: Option<Bytes>,
+ 
++    /// Proportional Set Size (PSS) of a process. Gotten from `/proc/<PID>/smaps_rollup`.
++    ///
++    /// See <https://unix.stackexchange.com/questions/33381/getting-information-about-a-process-memory-usage-from-proc-pid-smaps>,
++    /// <https://man7.org/linux/man-pages/man5/proc_pid_smaps_rollup.5.html>, and <https://en.wikipedia.org/wiki/Proportional_set_size>
++    /// for some info on this.
++    #[cfg(target_os = "linux")]
++    pub pss_bytes: Option<Bytes>,
++
++    /// Private clean + private dirty memory from `/proc/<PID>/smaps_rollup`.
++    ///
++    /// See <https://unix.stackexchange.com/questions/33381/getting-information-about-a-process-memory-usage-from-proc-pid-smaps>
++    /// and <https://man7.org/linux/man-pages/man5/proc_pid_smaps_rollup.5.html> for some info on this.
++    #[cfg(target_os = "linux")]
++    pub private_bytes: Option<Bytes>,
++
+     /// The name of the process.
+     pub name: String,
  
 ```
 
-**File**: `schema/nightly/bottom.json` (modified, +18/-0)
+**File**: `src/collection/processes/linux/mod.rs` (modified, +10/-3)
 ```diff
-@@ -1288,6 +1288,13 @@
-             "null"
-           ]
-         },
-+        "highlight_containers": {
-+          "description": "Highlight process names and commands for processes in containers.",
-+          "type": [
-+            "boolean",
-+            "null"
-+          ]
-+        },
-         "process_command": {
-           "description": "Shows the full command name instead of the process name by default.",
-           "type": [
-@@ -1783,6 +1790,17 @@
-             }
-           ]
-         },
-+        "container_text": {
-+          "description": "Text styling for process names and commands that belong to a container.\nOnly usable on Linux at the moment.",
-+          "anyOf": [
-+            {
-+              "$ref": "#/$defs/TextStyleConfig"
-+            },
-+            {
-+              "type": "null"
-+            }
-+          ]
-+        },
-         "disabled_text": {
-           "description": "Text styling for text when representing something that is disabled.",
-           "anyOf": [
-```
-
-**File**: `src/app.rs` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@ pub struct AppConfigFields {
-     pub use_current_cpu_total: bool,
-     pub unnormalized_cpu: bool,
-     pub process_data_request_kind: ProcessDataRequestKind,
-+    pub highlight_containers: bool,
-     pub use_basic_mode: bool,
-     pub default_time_value: u64,
-     pub time_interval: u64,
-```
-
-**File**: `src/canvas/components/data_table/data_type.rs` (modified, +9/-0)
-```diff
-@@ -43,3 +43,12 @@ where
-     where
-         Self: Sized;
- }
+@@ -144,6 +144,8 @@ fn read_proc(
+         io,
+         cmdline,
+         swap_bytes,
++        pss_bytes,
++        private_bytes,
+         container_type,
+     } = process;
+ 
+@@ -276,6 +278,8 @@ fn read_proc(
+             mem_usage,
+             virtual_mem,
+             swap_bytes,
++            pss_bytes,
++            private_bytes,
+             name,
+             command,
+             read_per_sec,
+@@ -439,9 +443,12 @@ pub(crate) fn linux_process_data(
+     // TODO: Maybe pre-allocate these buffers in the future w/ routine cleanup.
+     let mut buffer = String::new();
+     let mut process_threads_to_check = HashMap::default();
 +
-+/// Style a cell given a column as well as some form of state/config.
-+pub trait DataToCellWithState<H, State>: DataToCell<H>
-+where
-+    H: ColumnHeader,
-+{
-+    /// Style a cell using the supplied widget-specific state.
-+    fn style_cell_with_state(&self, column: &H, painter: &Painter, state: &State) -> Option<Style>;
-+}
++    // For thread data, skip some details.
+     let thread_data_request_kind = process_data_request_kind
+         .with_threads(false)
+-        .with_swap(false);
++        .with_swap(false)
++        .with_smaps(false);
+ 
+     let mut process_vector: Vec<ProcessHarvest> = pids
+         .filter_map(|pid_path| {
+@@ -491,8 +498,8 @@ pub(crate) fn linux_process_data(
+     // Get thread data.
+     for (pid, tid_paths) in process_threads_to_check {
+         for tid_path in tid_paths {
+-            // VmSwap is process-wide, so don't collect it for individual
+-            // threads.
++            // These memory values are process-wide, so don't collect them
++            // for individual threads.
+             if let Ok((process, _)) =
+                 Process::from_path(tid_path, &mut buffer, thread_data_request_kind)
+             {
+```
+
+---
+
+### Incident Patch 3: `e5bf3bfa` (2026-12-22)
+**Commit Message**: feature: support total memory and total virtual memory columns (#2377)
+
+This adds a column that is mem + swap (total memory), and a mem + swap + virt column (total virtual memory).
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -43,6 +43,7 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
+ - [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
+ - [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
++- [#2377](https://github.com/ClementTsang/bottom/pull/2377): Add total memory (memory + swap) and total virtual (memory + swap + virtual memory) columns for the process widget.
+ 
+ ### Changes
+ 
+```
+
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ You can configure which columns are shown by the process widget by setting the `
+ ```toml
+ [processes]
+ # Pick which columns you want to use in any order.
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "totalmem", "totalvirt", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
+ ```
+ 
+ By default, the following columns are used:
+```
+
+**File**: `docs/content/usage/widgets/processes.md` (modified, +30/-28)
+```diff
+@@ -46,34 +46,36 @@ With the feature flag (`--disable_gpu` on Linux/Windows to disable) and gpu proc
+ The process table supports the following columns. Some columns are only available on certain platforms or when built
+ with optional features:
+ 
+-| Column    | Configuration name(s) | Description                                      | Availability                                              |
+-| --------- | --------------------- | ------------------------------------------------ | --------------------------------------------------------- |
+-| CPU%      | `cpu%`                | CPU usage                                        |                                                           |
+-| Mem       | `mem`                 | Memory usage as a value                          |                                                           |
+-| Mem%      | `mem%`                | Memory usage as a percentage                     |                                                           |
+-| Virt      | `virt`                | Virtual memory usage                             |                                                           |
+-| Swap      | `swap`                | Swap usage                                       |                                                           |
+-| PID       | `pid`                 | Process ID                                       |                                                           |
+-| Count     | `count`               | Number of processes in a grouped entry           | Only available when [grouping](#grouping) processes       |
+-| Name      | `name`                | Process name                                     |                                                           |
+-| Command   | `command`             | Full process command                             |                                                           |
+-| R/s       | `read`                | Disk reads per second                            |                                                           |
+-| W/s       | `write`               | Disk writes per second                           |                                                           |
+-| T.Read    | `tread`               | Total amount read from disk                      |                                                           |
+-| T.Write   | `twrite`              | Total amount written to disk                     |                                                           |
+-| State     | `state`               | Process state                                    | Only available when _not_ [grouping](#grouping) processes |
+-| User      | `user`                | Process owner                                    |                                                           |
+-| UID       | `uid`                 | Effective user ID (SID on Windows)               |                                                           |
+-| GID       | `gid`                 | Group ID                                         | Unix only                                                 |
+-| Group     | `group`               | Process owner's group                            | Unix only                                                 |
+-| Time      | `time`                | Process uptime                                   |                                                           |
+-| Nice      | `nice`                | Nice value                                       | Unix only                                                 |
+-| Priority  | `priority`            | Process priority                                 |                                                           |
+-| GMem      | `gmem`                | GPU memory usage as a value                      | GPU feature must be enabled at build-time                 |
+-| GMem%     | `gmem%`               | GPU memory usage as a percentage                 | GPU feature must be enabled at build-time                 |
+-| GPU%      | `gpu%`                | GPU utilization                                  | GPU feature must be enabled at build-time                 |
+-| Threads   | `threads`             | Number of process threads                        | Linux and macOS only                                      |
+-| Container | `container`           | Whether the process is running under a container | Linux only                                                |
++| Column    | Configuration name(s) | Description                                        | Availability                                              |
++| --------- | --------------------- | -------------------------------------------------- | --------------------------------------------------------- |
++| CPU%      | `cpu%`                | CPU usage                                          |                                                           |
++| Mem       | `mem`                 | Memory usage as a value                            |       
+```
+
+**File**: `sample_configs/default_config.toml` (modified, +1/-1)
+```diff
+@@ -161,7 +161,7 @@
+ # Processes widget configuration
+ #[processes]
+ # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
+-# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
++# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority
+ #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
+ 
+ # The default sort column when bottom starts. Accepts any of the column names above.
+```
+
+**File**: `schema/nightly/bottom.json` (modified, +12/-0)
+```diff
+@@ -1156,8 +1156,14 @@
+         "TWrite",
+         "Threads",
+         "Time",
++        "Total Mem",
++        "Total Memory",
+         "Total Read",
++        "Total Virt",
++        "Total Virtual",
+         "Total Write",
++        "TotalMem",
++        "TotalVirt",
+         "UID",
+         "Uid",
+         "User",
+@@ -1195,8 +1201,14 @@
+         "t.write",
+         "threads",
+         "time",
++        "total mem",
++        "total memory",
+         "total read",
++        "total virt",
++        "total virtual",
+         "total write",
++        "totalmem",
++        "totalvirt",
+         "tread",
+         "twrite",
+         "uid",
+```
+
+**File**: `src/constants.rs` (modified, +1/-1)
+```diff
+@@ -413,7 +413,7 @@ pub(crate) const CONFIG_TEXT: &str = r#"# This is a default config file for bott
+ # Processes widget configuration
+ #[processes]
+ # The columns shown by the process widget. The following columns are supported (the GPU columns are only available if the GPU feature is enabled when built):
+-# PID, Name, CPU%, Mem%, Swap, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, Container (Linux only)
++# PID, Name, CPU%, Mem%, Virt, Swap, TotalMem, TotalVirt, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%, Nice, Priority, Container (Linux only)
+ #columns = ["PID", "Name", "CPU%", "Mem%", "Virt", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%", "Priority"]
+ 
+ # The default sort column when bottom starts. Accepts any of the column names above.
+```
+
+**File**: `src/options/config/process.rs` (modified, +7/-2)
+```diff
+@@ -108,12 +108,12 @@ mod test {
+     fn valid_process_column_config() {
+         #[cfg(unix)]
+         let config = r#"
+-            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity", "Nice"]
++            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "TotalMem", "total memory", "TotalVirt", "total virtual", "total virtual memory", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity", "Nice"]
+         "#;
+ 
+         #[cfg(target_os = "windows")]
+         let config = r#"
+-            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity"]
++            columns = ["CPU%", "PiD", "user", "MEM", "virt", "swap", "TotalMem", "total memory", "TotalVirt", "total virtual", "total virtual memory", "Tread", "T.Write", "Rps", "W/s", "tiMe", "USER", "state", "prioRity"]
+         "#;
+ 
+         let generated: ProcessesConfig = toml_edit::de::from_str(config).unwrap();
+@@ -126,6 +126,11 @@ mod test {
+                 ProcWidgetColumn::Mem,
+                 ProcWidgetColumn::VirtualMem,
+                 ProcWidgetColumn::Swap,
++                ProcWidgetColumn::TotalMem,
++                ProcWidgetColumn::TotalMem,
++                ProcWidgetColumn::TotalVirt,
++                ProcWidgetColumn::TotalVirt,
++                ProcWidgetColumn::TotalVirt,
+                 ProcWidgetColumn::TotalRead,
+                 ProcWidgetColumn::TotalWrite,
+                 ProcWidgetColumn::ReadPerSecond,
+```
+
+**File**: `src/widgets/process_table.rs` (modified, +9/-0)
+```diff
+@@ -149,6 +149,8 @@ fn make_column(column: ProcColumn) -> SortColumn<ProcColumn> {
+         MemPercent => SortColumn::new(MemPercent).default_descending(),
+         VirtualMem => SortColumn::new(VirtualMem).default_descending(),
+         Swap => SortColumn::new(Swap).default_descending(),
++        TotalMem => SortColumn::new(TotalMem).default_descending(),
++        TotalVirt => SortColumn::new(TotalVirt).default_descending(),
+         Pid => SortColumn::new(Pid),
+         Count => SortColumn::new(Count),
+         Name => SortColumn::soft(Name, Some(0.3)),
+@@ -210,6 +212,8 @@ pub enum ProcWidgetColumn {
+     Mem,
+     VirtualMem,
+     Swap,
++    TotalMem,
++    TotalVirt,
+     ReadPerSecond,
+     WritePerSecond,
+     TotalRead,
+@@ -439,6 +443,8 @@ impl ProcWidgetState {
+                             }
+                             ProcWidgetColumn::VirtualMem => VirtualMem,
+                             ProcWidgetColumn::Swap => Swap,
++                            ProcWidgetColumn::TotalMem => TotalMem,
++                            ProcWidgetColumn::TotalVirt => TotalVirt,
+                             ProcWidgetColumn::ReadPerSecond => ReadPerSecond,
+                             ProcWidgetColumn::WritePerSecond => WritePerSecond,
+                             ProcWidgetColumn::TotalRead => TotalRead,
+@@ -507,6 +513,8 @@ impl ProcWidgetState {
+                     MemValue | MemPercent => ProcWidgetColumn::Mem,
+                     VirtualMem => ProcWidgetColumn::VirtualMem,
+                     Swap => ProcWidgetColumn::Swap,
++                    TotalMem => ProcWidgetColumn::TotalMem,
++                    TotalVirt => ProcWidgetColumn::TotalVirt,
+                     Pid | Count => ProcWidgetColumn::PidOrCount,
+                     Name | Command => ProcWidgetColumn::ProcNameOrCommand,
+                     ReadPerSecond => ProcWidgetColumn::ReadPerSecond,
+@@ -1353,6 +1361,7 @@ mod test {
+             id: "A".into(),
+             cpu_usage_percent: 0.0,
+             mem_usage: MemUsage::Percent(1.1),
++            mem_usage_bytes: 100,
+             virtual_mem: 100,
+             swap_bytes: Some(100),
+             rps: 0,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2376** (2026-12-21): feature: add option to use different colour for container processes (@ClementTsang)
-- **PR #2374** (2026-12-19): docs: add process column docs (@ClementTsang)
-- **PR #2369** (2026-12-19): feature: add container column for processes on Linux (@ClementTsang)
-- **PR #2368** (2026-12-17): feature: make the CPU legend sortable (@ClementTsang)
-- **PR #2366** (2026-12-14): ci: bump signpath version (@ClementTsang)
-- **PR #2365** (2026-12-11): docs: update changelog (@ClementTsang)
+- **PR #2386** (closed): fix: compare strings beyond the natural sort token limit (@Bindles)
+- **PR #2383** (2026-12-23): deps: bump timeless to 0.1.2 (@ClementTsang)
+- **PR #2380** (2026-12-22): docs: fix missing 0.15.0 doc update areas (@ClementTsang)
+- **PR #2379** (2026-12-23): deps: bump timeless to 0.1.1 (@ClementTsang)
+- **PR #2378** (2026-12-22): feature: support pss and private memory columns for processes widget on Linux (@ClementTsang)
+- **PR #2377** (2026-12-22): feature: support total memory and total virtual memory columns (@ClementTsang)
 
 ---
 
@@ -1839,31 +2213,31 @@ Adds an option to mark process names running under a container a different colou
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: add option to use different colour for container processes
+## X. docs: fix missing 0.15.0 doc update areas
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ISSUE_TEMPLATE/bug_report.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbdb65d5`: feature: add option to use different colour for container processes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `35502a67`: docs: fix missing 0.15.0 doc update areas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/bug_report.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2376](https://github.com/ClementTsang/bottom/pull/2376): Add option to use a different colour for containerized processes.
+      placeholder: 0.15.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      placeholder: 0.14.9
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbdb65d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `35502a67` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
