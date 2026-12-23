@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T01:48:20.185Z",
+  "updated_at": "2026-12-23T02:04:52.539Z",
   "stats": {
-    "total_discovered": 21859,
-    "approved_pending_harvest": 20789,
+    "total_discovered": 21862,
+    "approved_pending_harvest": 20792,
     "harvested_count": 0,
     "rejected_count": 1070,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20738,
+      "COMMUNITY_AND_EXPERT": 20741,
       "OFFICIAL_DOCUMENTATION": 665,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
@@ -473440,6 +473440,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-1A8640ED1E69": {
+      "id": "SRC-1A8640ED1E69",
+      "url": "https://github.com/iii-hq/iii/compare/iii%2Fv0.28.0...iii%2Fv0.28.1",
+      "title": "https://github.com/iii-hq/iii/compare/iii%2Fv0.28.0...iii%2Fv0.28.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T02:04:49.113Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-E2B24F1501A7": {
+      "id": "SRC-E2B24F1501A7",
+      "url": "https://freenet.org/open",
+      "title": "https://freenet.org/open",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T02:04:52.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-F1F782CE32C5": {
+      "id": "SRC-F1F782CE32C5",
+      "url": "https://public.example/",
+      "title": "https://public.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T02:04:52.539Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
+        "fileName": "freenet-freenet-core-learnings.md"
       }
     }
   }

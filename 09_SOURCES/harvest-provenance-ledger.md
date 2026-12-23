@@ -21202,3 +21202,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-23T01:47:53.017Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7af8b57a` | Multi-dimensional audit evidence | 2026-12-23T01:48:07.122Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `bf26938c` | Multi-dimensional audit evidence | 2026-12-23T01:48:10.502Z |
+| `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-23T02:04:31.329Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `cf91ac0f` | Multi-dimensional audit evidence | 2026-12-23T02:04:34.036Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b8a01d71` | Multi-dimensional audit evidence | 2026-12-23T02:04:44.291Z |

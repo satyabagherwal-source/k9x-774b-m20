@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-XB74",
-    "timestamp": "2026-12-20T20:03:35.536Z",
-    "repository": "jesdga/Mistral-5-Nano-Basalt",
-    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
-    "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-XKS5",
-    "timestamp": "2026-12-20T20:03:47.957Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-2A2C",
-    "timestamp": "2026-12-20T20:35:26.964Z",
-    "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
-    "contentHash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-2HLL",
     "timestamp": "2026-12-20T20:35:36.729Z",
     "repository": "goss-org/goss",
@@ -7490,6 +7445,51 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "b12383db4dfb82ec1c6f46eed71a9b87ff7f2f7c0aa108ea4b1f02dadfb438da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-P68Q",
+    "timestamp": "2026-12-23T02:04:31.322Z",
+    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+    "contentHash": "02d8796bfeaef6c6b23276f3965bb2fe23b5b94163ddf106ebfe364fdf383956",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-P8BX",
+    "timestamp": "2026-12-23T02:04:34.029Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-PG8S",
+    "timestamp": "2026-12-23T02:04:44.284Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

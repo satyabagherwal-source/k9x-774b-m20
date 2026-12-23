@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T01:48:21.693Z",
+  "last_updated": "2026-12-23T02:04:53.739Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39901,
+  "total_items": 39906,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "70384ed8",
-      "content_hash": "cec3f1e03fb0e9373c92f2db1878ce2264870139c46bd3f4b8ca154fc5f136ea",
+      "source_version": "b8a01d71",
+      "content_hash": "69bedc09e6d4c4dd6da8542533ebd1b80c03f227ba42c0cfc5ac754b34e5d466",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:48:45.391Z"
+      "persisted_at": "2026-12-23T02:04:45.073Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "70384ed8",
-      "content_hash": "519255a91768f1cc5a9711ed24714120482a532fbddff9f67edb918542ef4870",
+      "source_version": "b8a01d71",
+      "content_hash": "e051c8af27c94b04b56fbb19358a7d510a3fb88980ccafdf5960c2722e7dd762",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:48:45.746Z"
+      "persisted_at": "2026-12-23T02:04:45.443Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "c42bfdfe63cff3cace19a61fae52d310125d0668831c9cf02044d0173032f440",
+      "content_hash": "fa2bae79334eec0653a8485ba143490373c758dd03666ec6fe15ff7a75ff2512",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T18:49:25.531Z"
+      "persisted_at": "2026-12-23T02:04:53.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4508f3c592c7ef6135a11f9f4ff0144dcdec5c3a4b1b85c9fc26b325ea0fab6",
+      "content_hash": "2fd531fdb1585a407116c0ef8bb449bbe719833b7f1b13644803d991bb217759",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T18:49:25.834Z"
+      "persisted_at": "2026-12-23T02:04:53.739Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225415,8 +225415,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "70384ed8",
-      "content_hash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
+      "source_version": "b8a01d71",
+      "content_hash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -226009,6 +226009,11 @@
           "number": 15490,
           "title": "fail fast with EmptyRing when no gateways are reachable",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15543,
+          "title": "say why a service report has no logs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226016,7 +226021,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T18:48:44.147Z",
+      "verified_at": "2026-12-23T02:04:43.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251786,7 +251791,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "e3a2de8b127f4f6282feda2b811ecf12a1cb5aba34f06fa04e24a351c513ae84",
+      "content_hash": "02d8796bfeaef6c6b23276f3965bb2fe23b5b94163ddf106ebfe364fdf383956",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "promoted_rules": [],
@@ -251795,7 +251800,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:28:48.600Z",
+      "verified_at": "2026-12-23T02:04:30.908Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251812,9 +251817,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "a3eebde9d9c99c551a85d0a3bc047ae14e58558cfaaccfab2a2e5081885da8ed",
+      "content_hash": "283ccf31bf12651d115b82344de9a3f0685e7a9ba07fb870a7412012d4be0db1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T03:28:49.349Z"
+      "persisted_at": "2026-12-23T02:04:31.714Z"
     },
     "learn-github-iii-hq-iii": {
       "learning_id": "learn-github-iii-hq-iii",
@@ -251824,8 +251829,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "3e1e4e9b",
-      "content_hash": "4b7b7a44e8038c616a95008d79e1b867022c6ffc97038ad53956bab1c1f6a14f",
+      "source_version": "cf91ac0f",
+      "content_hash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -251923,6 +251928,11 @@
           "number": 14693,
           "title": "name the origin of each edge in an update's dependency cycle",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15542,
+          "title": "one download_clicked event for every download",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251930,7 +251940,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T23:30:15.662Z",
+      "verified_at": "2026-12-23T02:04:33.554Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251972,10 +251982,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "3e1e4e9b",
-      "content_hash": "01e334a50873d24c6e65d66be0a405b2833707a2d01fbcb391a469adc6ead2d9",
+      "source_version": "cf91ac0f",
+      "content_hash": "1783ccf16bf716e3184e00cf91ad999718e8fa39fb43d158cd934c26967b425f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T23:30:17.196Z"
+      "persisted_at": "2026-12-23T02:04:34.791Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -251996,10 +252006,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "3e1e4e9b",
-      "content_hash": "21a5df9eca8dde272ed1e4ee0cfcf2cd468f100c6177933e7c768a1fba310db5",
+      "source_version": "cf91ac0f",
+      "content_hash": "a75a94c3808828e731b4be4ec47547766a0dc6e66bee4305ecc96cd2833738f7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:30:18.072Z"
+      "persisted_at": "2026-12-23T02:04:35.531Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -252294,9 +252304,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "78ba3f33b7652fb3f629fcd5590d234f6a01d80bd78d4d05304e8d1ce6f19063",
+      "content_hash": "4dc122493b8b1b28af40b54502d7fe20c6a756bb9130e122390ab1857973f2ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T23:30:36.086Z"
+      "persisted_at": "2026-12-23T02:04:50.017Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -252318,9 +252328,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "9423ce7329a8270fc1eb936ff6e2fb3e52c2191c41a558d99003a80f4bafd96a",
+      "content_hash": "db22af77673f20e90a3c380cd9525c085ad6a9732caf54da2dde677e5333c4f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T23:30:36.938Z"
+      "persisted_at": "2026-12-23T02:04:50.621Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -252330,9 +252340,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cb2536d70d749e27157cc01c476394e4ac8f7e4cc580f246c2451dee22f7edb",
+      "content_hash": "db7c64ef6639ed78d5909170f7de6928414bc54f4b88c21b182e37122b532883",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T03:29:09.823Z"
+      "persisted_at": "2026-12-23T02:04:51.368Z"
     },
     "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators": {
       "item_id": "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators",
@@ -479383,10 +479393,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "3e1e4e9b",
-      "content_hash": "6078c5313b1b2c393b93b09027191e44412bb5f6305c3993a6c731efbc640720",
+      "source_version": "cf91ac0f",
+      "content_hash": "00964114bc93d5a0d2d57136355e6d06e29e1b71c1eb5441213950d890d8208e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T23:30:17.703Z"
+      "persisted_at": "2026-12-23T02:04:35.181Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -479486,9 +479496,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2d49befcd0021ae4e1742c9c2fb6a3eecb47209167b76e3de1b804c197ddeb2",
+      "content_hash": "aa2b48d03fc932edf987049f4e1d9422fe4276ac0270ed51b50f4cc53f710f45",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T23:30:36.515Z"
+      "persisted_at": "2026-12-23T02:04:50.359Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -561101,6 +561111,70 @@
       "content_hash": "ae881915f0a68ae0a8268236fa491386c2942aed4202745be01dcccea550f31a",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T01:48:20.935Z"
+    },
+    "rule-15542": {
+      "learning_id": "rule-15542",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15542,
+      "title": "one download_clicked event for every download",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "cf91ac0f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T02:04:33.554Z"
+    },
+    "candidate_directive-one-download_clicked-event-for-every-download": {
+      "item_id": "candidate_directive-one-download_clicked-event-for-every-download",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P8MW-one-download_clicked-event-for-every-download.md",
+      "title": "one download_clicked event for every download",
+      "repository": "iii-hq/iii",
+      "source_version": "cf91ac0f",
+      "content_hash": "a946f08ccf856099094d2a1dcb032991447f068fc2ec0bce7aecab83bda8c960",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T02:04:34.426Z"
+    },
+    "rule-15543": {
+      "learning_id": "rule-15543",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15543,
+      "title": "say why a service report has no logs",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "b8a01d71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T02:04:43.810Z"
+    },
+    "candidate_directive-say-why-a-service-report-has-no-logs": {
+      "item_id": "candidate_directive-say-why-a-service-report-has-no-logs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PMZH-say-why-a-service-report-has-no-logs.md",
+      "title": "say why a service report has no logs",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1e2f7899a81bfaacd5a8011f0d3470f59be43249423af94544ff5033fa6ca23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T02:04:53.021Z"
+    },
+    "candidate_directive-website-one-download_clicked-event-for-every-download": {
+      "item_id": "candidate_directive-website-one-download_clicked-event-for-every-download",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PKCK-website-one-download_clicked-event-for-every-download.md",
+      "title": "website): one download_clicked event for every download",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8543168ce7bb17404909e6fcc73565cc84d651dfc050bdde784981a4424047e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T02:04:49.606Z"
     }
   },
   "ai-builder-brain": {

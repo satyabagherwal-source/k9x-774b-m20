@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "3e1e4e9b",
+    "sourceVersion": "cf91ac0f",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "4b7b7a44e8038c616a95008d79e1b867022c6ffc97038ad53956bab1c1f6a14f",
-    "lastHarvestedAt": "2026-12-17T23:30:16.205Z",
+    "contentHash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
+    "lastHarvestedAt": "2026-12-23T02:04:34.036Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "70384ed8",
+    "sourceVersion": "b8a01d71",
     "license": "NOASSERTION",
-    "contentHash": "53337809bd52c28ff4d480abf86477e70e70eaf1bdd4945e023ca6df97bbfdc7",
-    "lastHarvestedAt": "2026-12-22T18:48:44.646Z",
+    "contentHash": "a1d01cd08d3e9f8ce83600a18ea9ab3ea4e2e429fe471d9f93915b89c73e7ac1",
+    "lastHarvestedAt": "2026-12-23T02:04:44.291Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "e3a2de8b127f4f6282feda2b811ecf12a1cb5aba34f06fa04e24a351c513ae84",
-    "lastHarvestedAt": "2026-12-17T03:28:48.964Z",
+    "contentHash": "02d8796bfeaef6c6b23276f3965bb2fe23b5b94163ddf106ebfe364fdf383956",
+    "lastHarvestedAt": "2026-12-23T02:04:31.329Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {

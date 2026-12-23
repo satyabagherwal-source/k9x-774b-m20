@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T01:48:21.334Z",
+  "last_updated": "2026-12-23T02:04:53.374Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -12020,8 +12020,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "cec3f1e03fb0e9373c92f2db1878ce2264870139c46bd3f4b8ca154fc5f136ea",
-      "created_at": "2026-12-22T18:48:45.391Z"
+      "content_hash": "69bedc09e6d4c4dd6da8542533ebd1b80c03f227ba42c0cfc5ac754b34e5d466",
+      "created_at": "2026-12-23T02:04:45.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12098,8 +12098,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "c42bfdfe63cff3cace19a61fae52d310125d0668831c9cf02044d0173032f440",
-      "created_at": "2026-12-22T18:49:25.531Z"
+      "content_hash": "fa2bae79334eec0653a8485ba143490373c758dd03666ec6fe15ff7a75ff2512",
+      "created_at": "2026-12-23T02:04:53.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -20419,8 +20419,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "a3eebde9d9c99c551a85d0a3bc047ae14e58558cfaaccfab2a2e5081885da8ed",
-      "created_at": "2026-12-17T03:28:49.349Z"
+      "content_hash": "283ccf31bf12651d115b82344de9a3f0685e7a9ba07fb870a7412012d4be0db1",
+      "created_at": "2026-12-23T02:04:31.714Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -20428,8 +20428,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "01e334a50873d24c6e65d66be0a405b2833707a2d01fbcb391a469adc6ead2d9",
-      "created_at": "2026-12-17T23:30:17.196Z"
+      "content_hash": "1783ccf16bf716e3184e00cf91ad999718e8fa39fb43d158cd934c26967b425f",
+      "created_at": "2026-12-23T02:04:34.791Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -20437,8 +20437,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "78ba3f33b7652fb3f629fcd5590d234f6a01d80bd78d4d05304e8d1ce6f19063",
-      "created_at": "2026-12-17T23:30:36.086Z"
+      "content_hash": "4dc122493b8b1b28af40b54502d7fe20c6a756bb9130e122390ab1857973f2ad",
+      "created_at": "2026-12-23T02:04:50.017Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -20488,8 +20488,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "2cb2536d70d749e27157cc01c476394e4ac8f7e4cc580f246c2451dee22f7edb",
-      "created_at": "2026-12-17T03:29:09.823Z"
+      "content_hash": "db7c64ef6639ed78d5909170f7de6928414bc54f4b88c21b182e37122b532883",
+      "created_at": "2026-12-23T02:04:51.368Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
