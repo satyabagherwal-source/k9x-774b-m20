@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T17:46:03.881Z",
+  "last_updated": "2026-12-23T18:00:22.756Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-23T15:29:00.500Z",
+      "processed_at": "2026-12-23T18:00:20.318Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1773,7 +1773,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flux.1-dev-learnings.md": {
-      "processed_at": "2026-12-18T20:48:20.434Z",
+      "processed_at": "2026-12-23T18:00:19.288Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5241,9 +5241,14 @@
       "processed_at": "2026-12-23T15:41:40.934Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "jordond-materialkolor-learnings.md": {
+      "processed_at": "2026-12-23T18:00:09.426Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13242,
+  "total_dossiers_evaluated": 13245,
   "total_canonical_promoted": 1179,
-  "total_staged_for_review": 9792
+  "total_staged_for_review": 9794
 }

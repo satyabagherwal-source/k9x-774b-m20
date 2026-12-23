@@ -2,9 +2,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T16:56:06.527Z",
+    "lastChecked": "2026-12-23T18:00:09.136Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T16:56:06.527Z"
+    "lastVerified": "2026-12-23T18:00:09.136Z"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T17:45:56.335Z",
-    "lastVerified": "2026-12-23T17:45:56.335Z",
+    "lastChecked": "2026-12-23T18:00:09.142Z",
+    "lastVerified": "2026-12-23T18:00:09.142Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -529,5 +529,67 @@
     "lastChecked": "2026-12-23T17:45:43.414Z",
     "revisionIdentifier": "59dc45d1",
     "lastVerified": "2026-12-23T17:45:43.414Z"
+  },
+  "hf-black-forest-labs-flux.1-dev": {
+    "name": "black-forest-labs/FLUX.1-dev",
+    "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T17:59:56.693Z",
+    "lastVerified": "2026-12-23T17:59:56.693Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dkhamsing-open-source-ios-apps": {
+    "name": "open-source-ios-apps",
+    "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+    "lastChecked": "2026-12-23T17:59:59.389Z",
+    "revisionIdentifier": "93939b03",
+    "lastVerified": "2026-12-23T17:59:59.389Z"
+  },
+  "jordond-materialkolor": {
+    "name": "jordond/MaterialKolor",
+    "officialUrl": "https://github.com/jordond/MaterialKolor",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-23T17:59:57.966Z",
+    "lastVerified": "2026-12-23T17:59:57.966Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jordond-materialkolor",
+    "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kube-rs-kube": {
+    "name": "kube",
+    "officialUrl": "https://github.com/kube-rs/kube",
+    "lastChecked": "2026-12-23T18:00:02.109Z",
+    "revisionIdentifier": "3dfbbd50",
+    "lastVerified": "2026-12-23T18:00:02.109Z"
+  },
+  "defguard-defguard": {
+    "name": "defguard",
+    "officialUrl": "https://github.com/DefGuard/defguard",
+    "lastChecked": "2026-12-23T18:00:04.338Z",
+    "revisionIdentifier": "c95311cb",
+    "lastVerified": "2026-12-23T18:00:04.338Z"
+  },
+  "topoteretes-cognee": {
+    "name": "cognee",
+    "officialUrl": "https://github.com/topoteretes/cognee",
+    "lastChecked": "2026-12-23T18:00:06.683Z",
+    "revisionIdentifier": "ca35e580",
+    "lastVerified": "2026-12-23T18:00:06.683Z"
   }
 }

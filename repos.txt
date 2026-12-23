@@ -6160,3 +6160,7 @@ https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4
 # --- Automatically Discovered by AI Scout Engine [2026-12-23T15:40:44.620Z] ---
 # [HUGGINGFACE-AI-MODELS] zai-org/GLM-5.4 (2358 score) - Verified Hugging Face Model: zai-org/GLM-5.4 (203 likes, 328 downloads)
 https://huggingface.co/zai-org/GLM-5.4
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-23T17:59:48.564Z] ---
+# [MOBILE-CROSS-PLATFORM] jordond/MaterialKolor (778 score) - 🎨 Generate a dynamic Material3 color scheme from a seed color
+https://github.com/jordond/MaterialKolor

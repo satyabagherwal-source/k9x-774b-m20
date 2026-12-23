@@ -24826,5 +24826,20 @@
     "downloads": 328,
     "qualityScore": 2358,
     "discoveredAt": "2026-12-23T15:38:36.617Z"
+  },
+  {
+    "name": "MaterialKolor",
+    "fullName": "jordond/MaterialKolor",
+    "url": "https://github.com/jordond/MaterialKolor",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "🎨 Generate a dynamic Material3 color scheme from a seed color",
+    "stars": 1001,
+    "forks": 37,
+    "openIssues": 8,
+    "language": "Kotlin",
+    "qualityScore": 778,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-23T17:57:44.562Z"
   }
 ]

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-8I3L",
-    "timestamp": "2026-12-21T19:31:58.497Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "24e0edd8325199bfb86bd726c4bd9d1d569965703ba3f70344ccab1a47fd64d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-P0WF",
-    "timestamp": "2026-12-21T19:44:49.359Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-605H",
     "timestamp": "2026-12-21T19:58:01.541Z",
     "repository": "mswjs/msw",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-TVO8",
+    "timestamp": "2026-12-23T17:59:57.848Z",
+    "repository": "black-forest-labs/FLUX.1-dev",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-TXE3",
+    "timestamp": "2026-12-23T18:00:00.075Z",
+    "repository": "jordond/MaterialKolor",
+    "learningId": "learn-github-jordond-materialkolor",
+    "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

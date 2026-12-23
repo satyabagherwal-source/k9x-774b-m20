@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T17:46:03.100Z",
-  "total_records": 4690,
+  "last_updated": "2026-12-23T18:00:21.920Z",
+  "total_records": 4692,
   "domains": {
     "A": {
       "total": 60,
@@ -1672,7 +1672,7 @@
       ]
     },
     "F": {
-      "total": 219,
+      "total": 221,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1892,7 +1892,9 @@
         "DOM-F-1FDCF823",
         "DOM-F-A6779D38",
         "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",
-        "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-veirt-weathr-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-jordond-materialkolor-core-invariants",
+        "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants"
       ]
     },
     "G": {
@@ -29677,8 +29679,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fb3ecafa5b8e77b3ebd0b63d8548d9e41a190ce5398053ad8324093af3169db6",
-      "created_at": "2026-12-23T15:29:01.997Z"
+      "content_hash": "d12083695f1398f6b60d26cc6c4f2e404b65bda07db1ab503aeeb89472604a0b",
+      "created_at": "2026-12-23T18:00:21.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -31676,8 +31678,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "f443b671ced7f8c91c219b47cea539b04dd48791139b16da04cab3991f813e28",
-      "created_at": "2026-12-18T20:48:03.560Z"
+      "content_hash": "b6900e92f1f633dbc63d8b215fe06312f0957617f376ee1bee1bcaf4dfdeee95",
+      "created_at": "2026-12-23T17:59:58.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -31685,8 +31687,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "aac2bd208208feacfde2ef008f6a19a04149981b052d4e9151c0f72d2088f695",
-      "created_at": "2026-12-18T20:48:20.928Z"
+      "content_hash": "0031d97ac50317e6c7224ebf10252896caac612767176ff2532cafce577d1d59",
+      "created_at": "2026-12-23T18:00:19.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -85124,6 +85126,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T15:59:11.121Z"
+    },
+    "domain_intelligence-design-intelligence-jordond-materialkolor-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-jordond-materialkolor-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: jordond/MaterialKolor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jordond-materialkolor-design-intelligence-jordond-materialkolor-core-invariants.md",
+      "repository": "jordond/MaterialKolor",
+      "content_hash": "afd1dcc2926bb63a49a5a1969b791efa0db0cf4fdd05654c0157e23e7c7aa615",
+      "created_at": "2026-12-23T18:00:01.025Z"
+    },
+    "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-jordond-materialkolor-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: jordond-materialkolor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-jordond-materialkolor-learnings-design-intelligence-jordond-materialkolor-learni.md",
+      "repository": "jordond-materialkolor-learnings",
+      "content_hash": "a7c49dba0fff46ef277be6e562804ed130321f65ac0e34661750555f9ae6c472",
+      "created_at": "2026-12-23T18:00:18.454Z"
     }
   }
 }

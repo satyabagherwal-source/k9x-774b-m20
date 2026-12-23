@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "0192fa99e7e7909bbd7cc3f81f499f7580a904a3f3b0ba0db6a4cb0c65c8fcf0",
-    "lastHarvestedAt": "2026-12-18T20:48:03.105Z",
+    "contentHash": "7eed673070e8e02c28a510ef9b95020c389617decd92566fc2100b4ad31b5558",
+    "lastHarvestedAt": "2026-12-23T17:59:57.854Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -15368,5 +15368,15 @@
     "contentHash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
     "lastHarvestedAt": "2026-12-23T15:40:51.460Z",
     "learningId": "learn-huggingface-zai-org-glm-5-4"
+  },
+  "jordond-materialkolor": {
+    "repository": "jordond/MaterialKolor",
+    "platform": "github",
+    "sourceUrl": "https://github.com/jordond/MaterialKolor",
+    "sourceVersion": "dad9b242",
+    "license": "MIT",
+    "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
+    "lastHarvestedAt": "2026-12-23T18:00:00.081Z",
+    "learningId": "learn-github-jordond-materialkolor"
   }
 }

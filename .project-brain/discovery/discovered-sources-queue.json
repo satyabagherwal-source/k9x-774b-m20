@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T17:45:58.130Z",
+  "updated_at": "2026-12-23T18:00:17.450Z",
   "stats": {
-    "total_discovered": 22164,
-    "approved_pending_harvest": 21085,
+    "total_discovered": 22199,
+    "approved_pending_harvest": 21119,
     "harvested_count": 0,
-    "rejected_count": 1079,
+    "rejected_count": 1080,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21034,
+      "COMMUNITY_AND_EXPERT": 21067,
       "OFFICIAL_DOCUMENTATION": 673,
-      "STANDARDS_AND_SPECIFICATIONS": 255,
+      "STANDARDS_AND_SPECIFICATIONS": 256,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
-      "LEGAL_AND_REGULATORY": 5,
+      "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 17
     }
   },
@@ -480087,6 +480087,769 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
         "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-08D569C26ACF": {
+      "id": "SRC-08D569C26ACF",
+      "url": "https://github.com/jordond/MaterialKolor",
+      "title": "https://github.com/jordond/MaterialKolor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:09.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-EFF9DCB0D1D9": {
+      "id": "SRC-EFF9DCB0D1D9",
+      "url": "https://github.com/ajalt/colormath/blob/master/extensions/colormath-ext-jetpack-compose/src/commonMain/kotlin/com/github/ajalt/colormath/extensions/android/composecolor/ComposeColorExtensions.kt",
+      "title": "https://github.com/ajalt/colormath/blob/master/extensions/colormath-ext-jetpack-compose/src/commonMain/kotlin/com/github/ajalt/colormath/extensions/android/composecolor/ComposeColorExtensions.kt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:09.807Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-A8B747843D26": {
+      "id": "SRC-A8B747843D26",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag",
+      "title": "https://www.w3.org/WAI/standards-guidelines/wcag",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:10.086Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-0E6992089DF8": {
+      "id": "SRC-0E6992089DF8",
+      "url": "https://github.com/jordond/MaterialKolor/issues/493",
+      "title": "https://github.com/jordond/MaterialKolor/issues/493",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:10.368Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-0D645145777A": {
+      "id": "SRC-0D645145777A",
+      "url": "https://img.shields.io/maven-central/v/com.materialkolor/material-kolor-core",
+      "title": "https://img.shields.io/maven-central/v/com.materialkolor/material-kolor-core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:10.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-116E2DC0C2CA": {
+      "id": "SRC-116E2DC0C2CA",
+      "url": "https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin",
+      "title": "https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:10.823Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-2C21D8CF4CE2": {
+      "id": "SRC-2C21D8CF4CE2",
+      "url": "http://kotlinlang.org/",
+      "title": "http://kotlinlang.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T18:00:11.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-A8585868F888": {
+      "id": "SRC-A8585868F888",
+      "url": "https://img.shields.io/badge/mcu-bd811e4-blue",
+      "title": "https://img.shields.io/badge/mcu-bd811e4-blue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:11.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-39DAF4E377CD": {
+      "id": "SRC-39DAF4E377CD",
+      "url": "https://github.com/material-foundation/material-color-utilities/tree/bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3",
+      "title": "https://github.com/material-foundation/material-color-utilities/tree/bd811e4ca2ab94c4ce3cadc89c19b1820b9704b3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:11.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-DDF8FD13BB40": {
+      "id": "SRC-DDF8FD13BB40",
+      "url": "https://img.shields.io/badge/mcu-0f07b68-blue",
+      "title": "https://img.shields.io/badge/mcu-0f07b68-blue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:11.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-7E9085856541": {
+      "id": "SRC-7E9085856541",
+      "url": "https://github.com/material-foundation/material-color-utilities/tree/0f07b68759989d4e065b806229daba6ad000695d",
+      "title": "https://github.com/material-foundation/material-color-utilities/tree/0f07b68759989d4e065b806229daba6ad000695d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:11.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-FF1F1E54A3AA": {
+      "id": "SRC-FF1F1E54A3AA",
+      "url": "https://github.com/jordond/materialkolor/actions/workflows/ci.yml/badge.svg",
+      "title": "https://github.com/jordond/materialkolor/actions/workflows/ci.yml/badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:12.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-467E281FACE8": {
+      "id": "SRC-467E281FACE8",
+      "url": "https://github.com/jordond/materialkolor/actions/workflows/ci.yml",
+      "title": "https://github.com/jordond/materialkolor/actions/workflows/ci.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:12.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-84E77A2DCA5B": {
+      "id": "SRC-84E77A2DCA5B",
+      "url": "https://img.shields.io/github/license/jordond/MaterialKolor",
+      "title": "https://img.shields.io/github/license/jordond/MaterialKolor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:12.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-3C2DB7EC3521": {
+      "id": "SRC-3C2DB7EC3521",
+      "url": "https://opensource.org/license/mit",
+      "title": "https://opensource.org/license/mit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "LEGAL_AND_REGULATORY",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.95,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:12.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-4332B65D355C": {
+      "id": "SRC-4332B65D355C",
+      "url": "https://registry.npmjs.org/@playwright/test/-/test-1.65.2.tgz",
+      "title": "https://registry.npmjs.org/@playwright/test/-/test-1.65.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:13.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-B76B66DDA673": {
+      "id": "SRC-B76B66DDA673",
+      "url": "https://registry.npmjs.org/@playwright/test/-/test-1.66.1.tgz",
+      "title": "https://registry.npmjs.org/@playwright/test/-/test-1.66.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:13.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-F0CDB76D7244": {
+      "id": "SRC-F0CDB76D7244",
+      "url": "https://registry.npmjs.org/@types/node/-/node-24.19.4.tgz",
+      "title": "https://registry.npmjs.org/@types/node/-/node-24.19.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:13.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-9A05602532F3": {
+      "id": "SRC-9A05602532F3",
+      "url": "https://registry.npmjs.org/@types/node/-/node-24.19.5.tgz",
+      "title": "https://registry.npmjs.org/@types/node/-/node-24.19.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:13.823Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-133DD425A4ED": {
+      "id": "SRC-133DD425A4ED",
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
+      "title": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:14.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-872ED943A3BA": {
+      "id": "SRC-872ED943A3BA",
+      "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz",
+      "title": "https://registry.npmjs.org/playwright/-/playwright-1.66.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:14.251Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-1275CC6722CD": {
+      "id": "SRC-1275CC6722CD",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+      "title": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:14.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-431A8276A9FF": {
+      "id": "SRC-431A8276A9FF",
+      "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+      "title": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:14.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-7E637394C1FB": {
+      "id": "SRC-7E637394C1FB",
+      "url": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261202.1.tgz",
+      "title": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261202.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:14.956Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-823B30911A70": {
+      "id": "SRC-823B30911A70",
+      "url": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261216.1.tgz",
+      "title": "https://registry.npmjs.org/@cloudflare/workers-types/-/workers-types-5.20261216.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:15.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-35C42C48E397": {
+      "id": "SRC-35C42C48E397",
+      "url": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.61.0.tgz",
+      "title": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.61.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:15.401Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-D1CDA16A9412": {
+      "id": "SRC-D1CDA16A9412",
+      "url": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.67.0.tgz",
+      "title": "https://registry.npmjs.org/@cloudflare/workers-utils/-/workers-utils-0.67.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:15.618Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-5AF96917D811": {
+      "id": "SRC-5AF96917D811",
+      "url": "https://registry.npmjs.org/undici/-/undici-7.30.2.tgz",
+      "title": "https://registry.npmjs.org/undici/-/undici-7.30.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:15.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-D2142577035C": {
+      "id": "SRC-D2142577035C",
+      "url": "https://registry.npmjs.org/undici/-/undici-8.13.1.tgz",
+      "title": "https://registry.npmjs.org/undici/-/undici-8.13.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:16.067Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-52E0C1E6419D": {
+      "id": "SRC-52E0C1E6419D",
+      "url": "https://registry.npmjs.org/@types/ws/-/ws-8.5.10.tgz",
+      "title": "https://registry.npmjs.org/@types/ws/-/ws-8.5.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:16.285Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-B62C4F26BD32": {
+      "id": "SRC-B62C4F26BD32",
+      "url": "https://registry.npmjs.org/@types/yargs/-/yargs-17.0.24.tgz",
+      "title": "https://registry.npmjs.org/@types/yargs/-/yargs-17.0.24.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:16.517Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-A6A85D8DFF58": {
+      "id": "SRC-A6A85D8DFF58",
+      "url": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz",
+      "title": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:16.786Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-B9E9CBD71FAB": {
+      "id": "SRC-B9E9CBD71FAB",
+      "url": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
+      "title": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:17.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-147C0FBAF701": {
+      "id": "SRC-147C0FBAF701",
+      "url": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
+      "title": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:17.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
+      }
+    },
+    "SRC-6BFC5E932BAF": {
+      "id": "SRC-6BFC5E932BAF",
+      "url": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz",
+      "title": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T18:00:17.450Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jordond-materialkolor-learnings.md",
+        "fileName": "jordond-materialkolor-learnings.md"
       }
     }
   }

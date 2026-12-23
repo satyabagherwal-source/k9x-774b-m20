@@ -21401,3 +21401,5 @@ Every entry in this ledger must capture:
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `6e9aec54` | Multi-dimensional audit evidence | 2026-12-23T17:45:37.376Z |
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `c12cbfd2` | Multi-dimensional audit evidence | 2026-12-23T17:45:43.731Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f7384233` | Multi-dimensional audit evidence | 2026-12-23T17:45:51.592Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-23T17:59:57.854Z |
+| `learn-github-jordond-materialkolor` | `https://github.com/jordond/MaterialKolor` | `dad9b242` | Multi-dimensional audit evidence | 2026-12-23T18:00:00.081Z |
