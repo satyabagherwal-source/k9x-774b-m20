@@ -21369,3 +21369,5 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `9498c7d6` | Multi-dimensional audit evidence | 2026-12-23T14:58:11.600Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `e134b7a9` | Multi-dimensional audit evidence | 2026-12-23T14:58:17.316Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a92b23c2` | Multi-dimensional audit evidence | 2026-12-23T14:58:20.323Z |
+| `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-23T15:10:00.420Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `98f6254e` | Multi-dimensional audit evidence | 2026-12-23T15:10:16.065Z |

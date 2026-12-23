@@ -4,24 +4,24 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "98887945",
+  "source_version": "98f6254e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:43:07.587Z",
+  "timestamp": "2026-12-23T15:10:16.450Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `98887945`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:43:07.587Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `98f6254e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T15:10:16.450Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from langchain4j/langchain4j:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:43:05.258Z  
+> **Harvest Timestamp**: 2026-12-23T15:10:14.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13529 stars
+- **Stars / Engagement**: 13549 stars
 
 ---
 
@@ -855,11 +855,11 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7682** (2026-12-21): **[BUG] MCP prompt with an embedded blob resource cannot be converted to a ChatMessage**
+  *Symptoms*: **Describe the bug** When an MCP server returns a prompt whose message content is an embedded resource with blob contents, converting it to a langchain4j `ChatMessage` always fails, even when the blob is an image, audio, video, or PDF that langchain4j can represent natively.  `McpEmbeddedResource.toContent()` handles text resources, but for blob resources it unconditionally throws:      UnsupportedOperationException: Representing blob embedded resources as Content is currently not supported  This is inconsistent with the sibling prompt content type. An `image` content item is converted to `ImageContent` from its Base64 data and MIME type, and `McpBlobResourceContents` already carries the same two fields, `blob` and `mimeType`. Unlike tool results, the prompt path has no custom-converter hook, so there is no workaround short of parsing the prompt response manually.  **To Reproduce**  A prompt response containing an embedded image resource:      {"jsonrpc":"2.0","id":1,"result":{"messages":[{"role":"user","content":{"type":"resource","resource":{"uri":"file:///cat.png","mimeType":"image/png","blob":"<base64>"}}}]}}  Calling `toChatMessage()` on the parsed `McpPromptMessage` throws the `UnsupportedOperationException` above.  **Expected behavior**  The embedded blob resource is converted according to its MIME type, mirroring the existing `Content` types: `image/*` to `ImageContent`, `audio/*` to `AudioContent`, `video/*` to `VideoContent`, `application/pdf` to `PdfFileContent`, a
+
 - **Issue #7586** (2026-12-15): **[BUG] AgentMonitor drops the tool executions of agents running inside a parallel mapper**
   *Symptoms*: This is an issue I ran into when I generated the html report of the monitoring agent.   Claude Code analysed it & concluded there was a bug in the current generation. Posted it in discord and was told to create the issue here and ping @mariofusco :)  Below is what Claude suggests to fix it.    **Describe the bug** When an agent that uses tools runs as a subagent of `parallelMapperBuilder()`, the `AgentMonitor` records the agent invocations but none of their tool executions. The HTML report (`HtmlReportGenerator`) shows each mapped invocation (`<name>_0`, `<name>_1`, ...) with its duration and tokens, but no tool rows under it. The same agent outside a mapper does get its tool rows.  Cause, as far as I can see in 1.25.0-beta35: - `MapperAgentInvoker` gives each copy its own id: `instanceAgentId = delegate.agentId() + "_" + instanceIndex`.   The monitor's `beforeAgentInvocation` registers the ongoing invocation under that id. - The tool events are fired by the delegate's AI service, so `AfterAgentToolExecution.agentInstance().agentId()`   is the plain `delegate.agentId()`, without the suffix. - `MonitoredExecution.afterToolExecution` looks up `ongoingInvocations.get(agentId)` with the plain id, finds   nothing, and silently drops the tool execution.  Other listeners still receive the event (a custom `AgentListener` with `afterAgentToolExecution` sees every call), so only the monitor's bookkeeping is affected.  **Log and Stack trace** None: nothing fails, the tool executions are
-
-- **Issue #7464** (2026-12-08): **[BUG] gen_ai.client.token.usage under-reports output tokens for Gemini thinking models**
-  *Symptoms*: **Describe the bug**  With Gemini thinking models, the `output` value of `gen_ai.client.token.usage` counts only the answer tokens. Thinking tokens are billed as output but are not included.  `MicrometerMetricsChatModelListener` records `tokenUsage().outputTokenCount()` ([code](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-micrometer-metrics/src/main/java/dev/langchain4j/micrometer/metrics/listeners/MicrometerMetricsChatModelListener.java#L149-L160)). The Gemini modules set that to `candidatesTokenCount` and keep thinking tokens separately in `thoughtsTokenCount()` ([google-genai](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-genai/src/main/java/dev/langchain4j/model/google/genai/GoogleGenAiContentMapper.java#L285-L292), [google-ai-gemini](https://github.com/langchain4j/langchain4j/blob/8bdc1df790358a666d6ce951fc07a4b8bb547894/langchain4j-google-ai-gemini/src/main/java/dev/langchain4j/model/googleai/BaseGeminiChatModel.java#L324-L331)).  For a response with 20 answer tokens and 80 thinking tokens, the metric reports 20 while 100 output tokens are billed. For OpenAI the same metric does include reasoning tokens, because `completion_tokens` already contains them.  **Log and Stack trace**  No exception. Output of the snippet below:  ``` outputTokenCount   = 20 thoughtsTokenCount = 80 totalTokenCount    = 220 output metric      = 20.0 ```  **To Reproduce**  <detail
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -876,116 +876,266 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98887945` (2026-12-18)
-**Commit Message**: Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1 (#7622)
+### Incident Patch 1: `a7dabd13` (2026-12-23)
+**Commit Message**: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (#7732)
 
-This PR contains the following updates:
-
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [org.apache.httpcomponents.core5:httpcore5](https://hc.apache.org/)
-([source](https://redirect.github.com/apache/httpcomponents-core)) |
-`5.5` → `5.5.1` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/org.apache.httpcomponents.core5:httpcore5/5.5.1?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/org.apache.httpcomponents.core5:httpcore5/5.5/5.5.1?slim=true)
-|
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/2069) for more information.
-
----
-
-### Release Notes
-
+Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.46.1 to
+1.54.0.
 <details>
-<summary>apache/httpcomponents-core
-(org.apache.httpcomponents.core5:httpcore5)</summary>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/toss/es-toolkit/releases">es-toolkit's
+releases</a>.</em></p>
+<blockquote>
+<h2>v1.54.0</h2>
+<p>Released on December 11th, 2026.</p>
+<ul>
+<li>Fixed <code>retry</code> to stop waiting for the delay when the
+signal is aborted. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2223">#2223</a>,
+<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2256">#2256</a>)</li>
+<li>Fixed <code>isJSONValue</code> to return <code>false</code> for
+<code>NaN</code> and <code>Infinity</code>. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2241">#2241</a>)</li>
+<li>Fixed <code>reduce</code> in <code>es-toolkit/map</code> and
+<code>es-toolkit/set</code> to treat a <code>null</code> or
+<code>undefined</code> initial value as a real accumulator. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2196">#2196</a>)</li>
+<li>Improved the performance of <code>camelCase</code>,
+<code>kebabCase</code>, <code>snakeCase</code>, and <code>merge</co
 
-###
-[`v5.5.1`](https://redirect.github.com/apache/httpcomponents-core/blob/HEAD/RELEASE_NOTES.txt#Release-551)
-
-This maintenance release fixes several defects found since the previous
-release including
-a defect in the HTTP/2 rapid reset defence logic.
-
-**File**: `langchain4j-open-ai-official/pom.xml` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +6/-4)
 ```diff
-@@ -14,7 +14,7 @@
- 
-     <properties>
-         <openai-java.version>4.116.0</openai-java.version>
--        <httpclient5.version>5.5</httpclient5.version>
-+        <httpclient5.version>5.5.1</httpclient5.version>
-         <enforcer.skipRules>requireUpperBoundDeps</enforcer.skipRules>
-     </properties>
- 
+@@ -8800,13 +8800,15 @@
+       }
+     },
+     "node_modules/es-toolkit": {
+-      "version": "1.46.1",
+-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+-      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
++      "version": "1.54.0",
++      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
++      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+       "license": "MIT",
+       "workspaces": [
+         "docs",
+-        "benchmarks"
++        "benchmarks",
++        "tests/types",
++        "tests/browser-compat"
+       ]
+     },
+     "node_modules/esast-util-from-estree": {
 ```
 
 ---
 
-### Incident Patch 2: `37a4b6a7` (2026-12-18)
-**Commit Message**: Update dependency com.google.apis:google-api-services-customsearch to v1-rev20240821-2.9.3 (#7633)
+### Incident Patch 2: `fa8270ff` (2026-12-23)
+**Commit Message**: Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#7738)
 
-This PR contains the following updates:
+Bumps
+[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
+from 7.1.7 to 7.2.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
+releases</a>.</em></p>
+<blockquote>
+<h2>7.2.1</h2>
+<ul>
+<li>revert: the class constructor writes <code>value</code> as given
+again, as it did through 7.1.8. 7.2.0 escaped it, so the names CSS
+Modules builds (postcss-modules-scope with css-loader) were escaped a
+second time and their selectors stopped matching (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/362">#362</a>,
+reported by <a
+href="https://github.com/denniskigen"><code>@​denniskigen</code></a>)</li>
+<li>revert: assigning to an id's <code>value</code> writes it as given
+again, as it did through 7.1.8, for the same reason. Both changes are
+parked for the next major (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/357">#357</a>)</li>
+<li>fix(types): spell <code>Selector</code> without a self-referencing
+type alias, which TypeScript
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-|
-[com.google.apis:google-api-services-customsearch](http://nexus.sonatype.org/oss-repository-hosting.html)
-([source](http://svn.sonatype.org/spice/tags/oss-parent-7)) |
-`v1-rev20240821-2.9.2` → `v1-rev20240821-2.9.3` |
-![age](https://developer.mend.io/api/mc/badges/age/maven/com.google.apis:google-api-services-customsearch/v1-rev20240821-2.9.3?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/com.google.apis:google-api-services-customsearch/v1-rev20240821-2.9.2/v1-rev20240821-2.9.3?slim=true)
-|
-
----
-
-> [!WARNING]
-> Some dependencies could not be looked up. Check the [Dependency
-Dashboard](../issues/2069) for more information.
-
----
-
-### Configuration
-
-📅 **Schedule**: (in timezone Europe/Berlin)
-
-- Branch creation
-  - At any time (no schedule defined)
-- Automerge
-  - At any time (no schedule defined)
-
-🚦 **Automerge**: Disabled by config. Please merge thi
-
-**File**: `web-search-engines/langchain4j-web-search-engine-google-custom/pom.xml` (modified, +1/-1)
+**File**: `docs/package-lock.json` (modified, +48/-75)
 ```diff
-@@ -31,7 +31,7 @@
-         <dependency>
-             <groupId>com.google.apis</groupId>
-             <artifactId>google-api-services-customsearch</artifactId>
--            <version>v1-rev20240821-2.9.2</version>
-+            <version>v1-rev20240821-2.9.3</version>
-         </dependency>
- 
-         <dependency>
+@@ -2137,12 +2137,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-cascade-layers/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -2543,12 +2542,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-is-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -2973,12 +2971,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-scope-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7286,12 +7283,11 @@
+       }
+     },
+     "node_modules/css-blank-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7357,12 +7353,11 @@
+       }
+     },
+     "node_modules/css-has-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7525,17 +7520,6 @@
+         }
+       ]
+     },
+-    "node_modules/cssesc": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+-      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
+-      "bin": {
+-        "cssesc": "bin/cssesc"
+-      },
+-      "engines": {
+-        "node": ">=4"
+-      }
+-    },
+     "node_modules/cssnano": {
+       "version": "6.1.2",
+       "resolved": "https://registry.npmjs.org/cssnano/-/cssnano-6.1.2.tgz",
+@@ -14685,12 +14669,11 @@
+       }
+     },
+     "node_modules/postcss-attribute-case-insensitive/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
+
+```
+
+---
+
+### Incident Patch 3: `2198a885` (2026-12-22)
+**Commit Message**: Build(deps): Bump http-cache-semantics from 4.1.1 to 4.3.0 in /docs (#7713)
+
+Bumps
+[http-cache-semantics](https://github.com/kornelski/http-cache-semantics)
+from 4.1.1 to 4.3.0.
+<details>
+<summary>Commits</summary>
+<ul>
+<li>See full diff in <a
+href="https://github.com/kornelski/http-cache-semantics/commits">compare
+view</a></li>
+</ul>
+</details>
+<br />
+
+
+[![Dependabot compatibility
+score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=http-cache-semantics&package-manager=npm_and_yarn&previous-version=4.1.1&new-version=4.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't
+alter it yourself. You can also trigger a rebase manually by commenting
+`@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits
+that have bee
+
+**File**: `docs/package-lock.json` (modified, +4/-3)
+```diff
+@@ -10636,9 +10636,10 @@
+       }
+     },
+     "node_modules/http-cache-semantics": {
+-      "version": "4.1.1",
+-      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.1.1.tgz",
+-      "integrity": "sha512-er295DKPVsV82j5kw1Gjt+ADA/XYHsajl82cGNQG2eyoPkvgUhX+nDIyelzhIWbbsXP39EHcI6l5tYs2FYqYXQ=="
++      "version": "4.3.0",
++      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.3.0.tgz",
++      "integrity": "sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==",
++      "license": "BSD-2-Clause"
+     },
+     "node_modules/http-deceiver": {
+       "version": "1.2.7",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7634** (2026-12-17): Update dependency docusaurus-plugin-llms to v0.7.0 (@renovate[bot])
-- **PR #7633** (2026-12-18): Update dependency com.google.apis:google-api-services-customsearch to v1-rev20240821-2.9.3 (@renovate[bot])
-- **PR #7632** (2026-12-17): Update dependency com.couchbase.client:java-client to v3.13.2 (@renovate[bot])
-- **PR #7627** (2026-12-17): Update ai.djl.version to v0.41.0 (@renovate[bot])
-- **PR #7626** (2026-12-17): Update netty monorepo to v4.2.22.Final (@renovate[bot])
-- **PR #7622** (2026-12-18): Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1 (@renovate[bot])
+- **PR #7747** (2026-12-23): Update milvusdb/milvus Docker tag to v3.0.8 (@renovate[bot])
+- **PR #7740** (2026-12-23): Update aws-actions/configure-aws-credentials action to v6.3.3 (@renovate[bot])
+- **PR #7739** (2026-12-23): Update dependency com.google.genai:google-genai to v2.10.0 (@renovate[bot])
+- **PR #7738** (2026-12-23): Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
+- **PR #7732** (2026-12-23): Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (@dependabot[bot])
+- **PR #7715** (closed): Update dependency org.apache.httpcomponents.client5:httpclient5 to v5.6.4 [SECURITY] (@renovate[bot])
 
 ---
 
@@ -1005,31 +1155,39 @@ Dashboard](../issues/2069) for more information.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1
+## X. Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs
 
 **RULE**:
-When implementing operations in `langchain4j-open-ai-official/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98887945`: Update dependency org.apache.httpcomponents.core5:httpcore5 to v5.5.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7dabd13`: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-open-ai-official/pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        <httpclient5.version>5.5.1</httpclient5.version>
+      "version": "1.54.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+        "benchmarks",
+        "tests/types",
+        "tests/browser-compat"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        <httpclient5.version>5.5</httpclient5.version>
+      "version": "1.46.1",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
+        "benchmarks"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98887945` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7dabd13` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T14:58:30.712Z",
+  "last_updated": "2026-12-23T15:10:27.685Z",
   "total_verified_learnings": 9393,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40148,
+  "total_items": 40150,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218687,8 +218687,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "c732e6e7",
-      "content_hash": "0df8a72fe628161f2ad2d95e2bf54b0cae60b25fe224f0abb0be2033bb8d619f",
+      "source_version": "98f6254e",
+      "content_hash": "b08da3f2c5663073c92b05820f263e0d360258e33eee2c7cc5c6a3a7e355a891",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -218826,6 +218826,11 @@
           "number": 15398,
           "title": "cancel pending operations and clear connection on WebSocket error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15638,
+          "title": "Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218833,7 +218838,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:27:48.531Z",
+      "verified_at": "2026-12-23T15:10:15.568Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218875,10 +218880,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "98887945",
-      "content_hash": "5a036f3693058ea2307df34e9e72bf1c42db71cd1b19877967b570e634feaee0",
+      "source_version": "98f6254e",
+      "content_hash": "e6b7783699aed51f00a1fd7b9a7db62c2047771c04a53e9e2e27c05c9fc62423",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T16:43:07.960Z"
+      "persisted_at": "2026-12-23T15:10:16.853Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -218887,10 +218892,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "c732e6e7",
-      "content_hash": "b31f83bd5759f77b76a164da39fdf9d46417d519f9a4a4a250474f1c49143aa7",
+      "source_version": "98f6254e",
+      "content_hash": "06126ceeeb1ad68fa3e857e711af0071e175b71f07c7bfb894479f55f6820dec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:27:50.503Z"
+      "persisted_at": "2026-12-23T15:10:17.146Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -223140,9 +223145,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3e526806fbd72f11241e994860a8ff1f192b48b5b66624cd7966acf713cac8d",
+      "content_hash": "3c54549b9d59815b4ae65021a0181ba3437cbb32ec6ba7ac0e5dd0f2fcd62e94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T11:37:40.314Z"
+      "persisted_at": "2026-12-23T15:10:27.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223152,9 +223157,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0607c92233ecc6ab6c39606078a0b27f94609487136c0a65fec55f7cb711a77",
+      "content_hash": "8d76e7d47e364edbde3deade6bb9866edefce4b2bd28acf9a10bd8f83a571730",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T11:37:40.783Z"
+      "persisted_at": "2026-12-23T15:10:27.685Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -303242,9 +303247,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc20f36a1c4ae43da239dad4e831004dd78ce001d441931488e9dda0e4b87996",
+      "content_hash": "b4bdcf4e9adac59b91efa435ed613d8a29c4fc0df3d9d71c89d4c36e41008098",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T16:43:18.053Z"
+      "persisted_at": "2026-12-23T15:10:25.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -303254,9 +303259,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "372d654126eba9f086469bff47a8a23c480bb357f7652ecbc1323e362f11c7ed",
+      "content_hash": "aecf563958dc441ba4af66d4da22da4c240267769a2183e7bf0f2ec9cdf511c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:27:56.250Z"
+      "persisted_at": "2026-12-23T15:10:25.980Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -320323,7 +320328,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
+      "content_hash": "c0254ed0df85cc04fbeea467a75dc70f4dd3651ebffbe48eafb66b0139b40234",
       "dossier_path": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "promoted_rules": [],
@@ -320332,7 +320337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T15:42:03.262Z",
+      "verified_at": "2026-12-23T15:09:59.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320349,9 +320354,9 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "repository": "Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "ef838c6d8b7bf8a69746fa455ae6dc83c2304036db1d8aefec23d1befb04939a",
+      "content_hash": "537150917e36619e22656f3fe813ee8b8219455ec75315d70a80a66599e89a45",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:42:04.128Z"
+      "persisted_at": "2026-12-23T15:10:00.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian",
@@ -320361,9 +320366,9 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "repository": "hf-reson8-rumble-2-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "90dcb510961bcc4202593eec3b360b52a71b0ca530f00d76e5f5dfd08b1b14ab",
+      "content_hash": "c16e8bf2b076198b9bda3aa4635cf23fca614d8a1d6e704317c5b2c8fed17d0c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T15:42:22.310Z"
+      "persisted_at": "2026-12-23T15:10:20.772Z"
     },
     "rule-9346": {
       "learning_id": "rule-9346",
@@ -484471,13 +484476,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-68L1-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVSA-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "21f3d179e8300df1605f18cf13b491c996875fe8d15fde88c9abc24c2aa72026",
+      "content_hash": "5aa34e73dc655308f6636dd847085e5facd4dbe165fe9c721e271b784431d27d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-23T11:37:39.830Z"
+      "persisted_at": "2026-12-23T15:10:26.993Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -564761,6 +564766,32 @@
       "content_hash": "d4118fa07da97ebdb1a967d615e03da0a1ddaaf6cd0dff276c3fb408cb105c0a",
       "domain_letter": "K",
       "persisted_at": "2026-12-23T14:58:26.951Z"
+    },
+    "rule-15638": {
+      "learning_id": "rule-15638",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15638,
+      "title": "Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "98f6254e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T15:10:15.568Z"
+    },
+    "candidate_directive-build-deps-bump-es-toolkit-from-1-46-1-to-1-54-0-in-docs": {
+      "item_id": "candidate_directive-build-deps-bump-es-toolkit-from-1-46-1-to-1-54-0-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RUJK-build-deps-bump-es-toolkit-from-1-46-1-to-1-54-0-in-docs.md",
+      "title": "Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de3e2e76a41ebc5f8ccc25ae3281d539c49912a10388c2ba63750ebbba0ed457",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T15:10:25.377Z"
     }
   },
   "ai-builder-brain": {

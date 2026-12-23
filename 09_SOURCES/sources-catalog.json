@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "c732e6e7",
+    "sourceVersion": "98f6254e",
     "license": "Apache-2.0",
-    "contentHash": "0df8a72fe628161f2ad2d95e2bf54b0cae60b25fe224f0abb0be2033bb8d619f",
-    "lastHarvestedAt": "2026-12-22T05:27:49.084Z",
+    "contentHash": "b08da3f2c5663073c92b05820f263e0d360258e33eee2c7cc5c6a3a7e355a891",
+    "lastHarvestedAt": "2026-12-23T15:10:16.065Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -12945,8 +12945,8 @@
     "sourceUrl": "https://huggingface.co/Reson8/Rumble-2-Flash",
     "sourceVersion": "hf-reson8-rumble-2-flash",
     "license": "Open-Source",
-    "contentHash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
-    "lastHarvestedAt": "2026-12-17T15:42:03.708Z",
+    "contentHash": "c0254ed0df85cc04fbeea467a75dc70f4dd3651ebffbe48eafb66b0139b40234",
+    "lastHarvestedAt": "2026-12-23T15:10:00.420Z",
     "learningId": "learn-huggingface-reson8-rumble-2-flash"
   },
   "vcaesar-riot": {

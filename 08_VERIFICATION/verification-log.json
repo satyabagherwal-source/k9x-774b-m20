@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-1WRL",
-    "timestamp": "2026-12-21T17:06:52.833Z",
-    "repository": "nsh07/Tomato",
-    "learningId": "learn-github-nsh07-tomato",
-    "contentHash": "ffdc4b9ad62b8f5c8a29fc1d21c40752447766f95ebb8af8a5df9f323ac8c950",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1YJD",
-    "timestamp": "2026-12-21T17:06:55.129Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "f0f747b2fb7de8e0857d4df385718fc07b12b012db62b4a095a45b1b7e74f224",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-23KR",
     "timestamp": "2026-12-21T17:07:01.659Z",
     "repository": "GreptimeTeam/greptimedb",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "87fd76425a30972cddc5a537a39af56d687f7ad6ffdfeed24789fad2d3a2eda6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-RBA5",
+    "timestamp": "2026-12-23T15:10:00.413Z",
+    "repository": "Reson8/Rumble-2-Flash",
+    "learningId": "learn-huggingface-reson8-rumble-2-flash",
+    "contentHash": "c0254ed0df85cc04fbeea467a75dc70f4dd3651ebffbe48eafb66b0139b40234",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-RNCS",
+    "timestamp": "2026-12-23T15:10:16.060Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "b08da3f2c5663073c92b05820f263e0d360258e33eee2c7cc5c6a3a7e355a891",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

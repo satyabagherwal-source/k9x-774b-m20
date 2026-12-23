@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T14:58:29.883Z",
+  "last_updated": "2026-12-23T15:10:26.993Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-68L1",
+      "id": "CD-RVSA",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-68L1-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RVSA-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -183544,6 +183544,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3CC579-importer-slack-fix-crash-and-misplaced-r.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-RUJK",
+      "directive_title": "Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RUJK-build-deps-bump-es-toolkit-from-1-46-1-to-1-54-0-in-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-659A58",
+      "directive_title": "Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "langchain4j-langchain4j",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-659A58-build-deps-bump-es-toolkit-from-1-46-1-t.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-FA6C85",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FA6C85-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-23"
     }
   ]

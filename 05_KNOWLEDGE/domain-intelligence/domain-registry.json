@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T14:58:30.293Z",
+  "last_updated": "2026-12-23T15:10:27.393Z",
   "total_records": 4684,
   "domains": {
     "A": {
@@ -13145,8 +13145,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "5a036f3693058ea2307df34e9e72bf1c42db71cd1b19877967b570e634feaee0",
-      "created_at": "2026-12-19T16:43:07.960Z"
+      "content_hash": "e6b7783699aed51f00a1fd7b9a7db62c2047771c04a53e9e2e27c05c9fc62423",
+      "created_at": "2026-12-23T15:10:16.853Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -14075,8 +14075,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "f3e526806fbd72f11241e994860a8ff1f192b48b5b66624cd7966acf713cac8d",
-      "created_at": "2026-12-23T11:37:40.314Z"
+      "content_hash": "3c54549b9d59815b4ae65021a0181ba3437cbb32ec6ba7ac0e5dd0f2fcd62e94",
+      "created_at": "2026-12-23T15:10:27.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -31226,8 +31226,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "dc20f36a1c4ae43da239dad4e831004dd78ce001d441931488e9dda0e4b87996",
-      "created_at": "2026-12-19T16:43:18.053Z"
+      "content_hash": "b4bdcf4e9adac59b91efa435ed613d8a29c4fc0df3d9d71c89d4c36e41008098",
+      "created_at": "2026-12-23T15:10:25.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -35479,8 +35479,8 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-research-knowledge-intelligence-reson8-rumble-2-flash-c.md",
       "repository": "Reson8/Rumble-2-Flash",
-      "content_hash": "ef838c6d8b7bf8a69746fa455ae6dc83c2304036db1d8aefec23d1befb04939a",
-      "created_at": "2026-12-17T15:42:04.128Z"
+      "content_hash": "537150917e36619e22656f3fe813ee8b8219455ec75315d70a80a66599e89a45",
+      "created_at": "2026-12-23T15:10:00.820Z"
     },
     "DOM-D-28CD838B": {
       "record_id": "DOM-D-28CD838B",
@@ -35530,8 +35530,8 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-learnings-research-knowledge-intelligence-hf-reson8-rum.md",
       "repository": "hf-reson8-rumble-2-flash-learnings",
-      "content_hash": "90dcb510961bcc4202593eec3b360b52a71b0ca530f00d76e5f5dfd08b1b14ab",
-      "created_at": "2026-12-17T15:42:22.310Z"
+      "content_hash": "c16e8bf2b076198b9bda3aa4635cf23fca614d8a1d6e704317c5b2c8fed17d0c",
+      "created_at": "2026-12-23T15:10:20.772Z"
     },
     "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants",

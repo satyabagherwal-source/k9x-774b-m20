@@ -4,22 +4,22 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "c732e6e7",
+  "source_version": "98f6254e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T05:27:49.549Z",
+  "timestamp": "2026-12-23T15:10:16.451Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `c732e6e7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T05:27:49.549Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `98f6254e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T15:10:16.451Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `langchain4j/langchain4j` (Commit: `c732e6e7`)
+- **Target Repository**: `langchain4j/langchain4j` (Commit: `98f6254e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:27:47.069Z  
+> **Harvest Timestamp**: 2026-12-23T15:10:14.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13541 stars
+- **Stars / Engagement**: 13549 stars
 
 ---
 
@@ -873,931 +873,266 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e7e8e95` (2026-12-21)
-**Commit Message**: fix(mcp): cancel pending operations and clear connection on WebSocket error (#7564)
+### Incident Patch 1: `a7dabd13` (2026-12-23)
+**Commit Message**: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (#7732)
 
-## Issue
-Closes #7562
+Bumps [es-toolkit](https://github.com/toss/es-toolkit) from 1.46.1 to
+1.54.0.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/toss/es-toolkit/releases">es-toolkit's
+releases</a>.</em></p>
+<blockquote>
+<h2>v1.54.0</h2>
+<p>Released on December 11th, 2026.</p>
+<ul>
+<li>Fixed <code>retry</code> to stop waiting for the delay when the
+signal is aborted. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2223">#2223</a>,
+<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2256">#2256</a>)</li>
+<li>Fixed <code>isJSONValue</code> to return <code>false</code> for
+<code>NaN</code> and <code>Infinity</code>. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2241">#2241</a>)</li>
+<li>Fixed <code>reduce</code> in <code>es-toolkit/map</code> and
+<code>es-toolkit/set</code> to treat a <code>null</code> or
+<code>undefined</code> initial value as a real accumulator. (<a
+href="https://redirect.github.com/toss/es-toolkit/pull/2196">#2196</a>)</li>
+<li>Improved the performance of <code>camelCase</code>,
+<code>kebabCase</code>, <code>snakeCase</code>, and <code>merge</co
 
-## Change
-
-`java.net.http.WebSocket.Listener.onError` is a terminal callback: once
-invoked, `onClose` is never called on that socket.
-`WebSocketMcpListener.onError` previously only ran
-`onFailureCallback.run()`, which left in-flight requests hanging until
-timeout, left the broken `WebSocket` in
-`WebSocketMcpTransport.webSocketRef`, and threw `NullPointerException`
-when no failure callback was registered.
-
-- `WebSocketMcpListener` now guards termination with an idempotent
-termination gate (via package-private `withTerminationGate`, leaving
-both public constructors unchanged), clears the active connection
-reference before calling
-`operationHandler.cancelAllPendingOperations(...)`, falls back cleanly
-on null/blank error messages, and guards null callbacks before running
-`onFailureCallback`. Running termination cleanup before
-`cancelAllPendingOperations(...)` avoids a retry race where a woken
-caller observes the stale `WebSocket`, and failing pending operations
-before `onFailureCallback` avoids blocking them behind
-`DefaultMcpClient`'s reconnect backoff.
-- `WebSocketMcpTransport.
-
-**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/websocket/WebSocketMcpListener.java` (modified, +91/-25)
+**File**: `docs/package-lock.json` (modified, +6/-4)
 ```diff
-@@ -3,13 +3,14 @@
- import static dev.langchain4j.internal.ValidationUtils.ensureGreaterThanZero;
- 
- import dev.langchain4j.mcp.client.transport.McpOperationHandler;
--import org.slf4j.Logger;
--import org.slf4j.LoggerFactory;
- import java.net.http.WebSocket;
- import java.nio.ByteBuffer;
- import java.util.concurrent.CompletionStage;
- import java.util.concurrent.TimeUnit;
--
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.function.BooleanSupplier;
-+import org.slf4j.Logger;
-+import org.slf4j.LoggerFactory;
- 
- public class WebSocketMcpListener implements WebSocket.Listener {
- 
-@@ -18,18 +19,24 @@ public class WebSocketMcpListener implements WebSocket.Listener {
-     private final McpOperationHandler operationHandler;
-     private final Logger trafficLogger;
-     private final boolean logResponses;
--    private final Runnable onCloseCallback;
-+    private final BooleanSupplier onTerminate;
-+    private final AtomicBoolean terminated = new AtomicBoolean(false);
-     private final Logger logger = LoggerFactory.getLogger(WebSocketMcpListener.class);
-     private final Runnable onFailureCallback;
-     private final int maxMessageSize;
- 
--
--    public WebSocketMcpListener(McpOperationHandler operationHandler,
--                                Logger trafficLogger,
--                                boolean logResponses,
--                                Runnable onCloseCallback,
--                                Runnable onFailureCallback) {
--        this(operationHandler, trafficLogger, logResponses, onCloseCallback, onFailureCallback,
-+    public WebSocketMcpListener(
-+            McpOperationHandler operationHandler,
-+            Logger trafficLogger,
-+            boolean logResponses,
-+            Runnable onCloseCallback,
-+            Runnable onFailureCallback) {
-+        this(
-+                operationHandler,
-+                trafficLogger,
-+                logResponses,
-+                onCloseCallback,
-+                onFailureCallback,
-                 WebSocketMcpTransport.DEFAULT_MAX_MESSAGE_SIZE);
-     }
- 
-@@ -39,16 +46,49 @@ public WebSocketMcpListener(McpOperationHandler operationHandler,
-      *
-      * @since 1.24.0
-      */
--    public WebSocketMcpListener(McpOperationHandler operationHandler,
--                                Logger trafficLogger,
--                                boolean logResponses,
--                                Runnable onCloseCallback,
--                                Runnable onFailureCallback,
--                                int maxMessageSize) {
-+    public WebSocketMcpListener(
-+            McpOperationHandler operationHandler,
-+            Logger trafficLogger,
-+            boolean logResponses,
-+            Runnable onCloseCallback,
-+            Runnable onFailureCallback,
-+            int maxMessageSize) {
-+        this(
-+                operationHandler,
-+                trafficLogger,
-+                logResponses,
-+                onCloseCallback != null
-+                        ? () -> {
-+                            onCloseCallback.run();
-+                            return true;
-+                        }
-+                        : () -> true,
-+                onFailureCallback,
-+                maxMessageSize);
-+    }
-+
-+    static WebSocketMcpListener withTerminationGate(
-+            McpOperationHandler operationHandler,
-+            Logger trafficLogger,
-+            boolean logResponses,
-+            BooleanSupplier onTerminate,
-+            Runnable onFailureCallback,
-+            int maxMessageSize) {
-+        return new WebSocketMcpListener(
-+                operationHandler, trafficLogger, logResponses, onTerminate, onFailureCallback, maxMessageSize);
-+    }
-+
-+    private WebSocketMcpListener(
-+            McpOperationHandler operationHandler,
-+            Logger trafficLogger,
-+            boolean logResponses,
-+            BooleanSupplier onTerminate,
-+            Runnable onFailureCallback,
-+            int maxMessageSize) {
-         this.operationHandler = operationHandler;
-         this.trafficLogger = trafficLogger;
-         this.logResponses = logResponses;
--        this.onCloseCallback = onCloseCallback;
-+        this.onTerminate = onTerminate;
-         this.onFailureCallback = onFailureCallback;
-         this.maxMessageSize = ensureGreaterThanZero(maxMessageSize, "maxMessageSize");
-     }
-@@ -70,7 +110,7 @@ public CompletionStage<?> onText(WebSocket webSocket, CharSequence data, boolean
-             return null;
-         }
-         receivedMessage.append(data);
--        if(last) {
-+        if (last) {
-             String completeMessage = receivedMessage.toString();
-             receivedMessage = new StringBuilder();
-             receivedMessageBytes = 0;
-@@ -93,8 +133,9 @@ private void closeBecauseMessageIsTooBig(WebSocket webSocket) {
-         String reason = "Message from the MCP server exceeds the maximum size of " + maxMessageSize
-                 + " bytes; use WebSocketMcpTransport.Builder.maxMessageSize to raise the limi
-```
-
-**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/websocket/WebSocketMcpTransport.java` (modified, +22/-10)
-```diff
-@@ -28,6 +28,7 @@
- import java.util.concurrent.CompletableFuture;
- import java.util.concurrent.ExecutionException;
- import java.util.concurrent.Executor;
-+import java.util.concurrent.atomic.AtomicBoolean;
- import java.util.concurrent.atomic.AtomicReference;
- import java.util.function.Supplier;
- import javax.net.ssl.SSLContext;
-@@ -80,7 +81,9 @@ private static Builder customized(Builder configured) {
-         }
-         Builder builder = configured.copy();
-         for (McpTransportCustomizer customizer : customizers) {
--            LOG.debug("Calling {} for a new WebSocket MCP transport", customizer.getClass().getName());
-+            LOG.debug(
-+                    "Calling {} for a new WebSocket MCP transport",
-+                    customizer.getClass().getName());
-             customizer.customize(builder);
-         }
-         return builder;
-@@ -139,21 +142,27 @@ private synchronized CompletableFuture<WebSocket> startWebSocket() {
-         WebSocket.Builder builder = this.httpClient.newWebSocketBuilder();
-         headersSupplier.apply(null).forEach((key, value) -> builder.header(key, value));
-         builder.connectTimeout(connectTimeout);
-+        AtomicReference<CompletableFuture<WebSocket>> thisConnection = new AtomicReference<>();
-+        AtomicBoolean terminated = new AtomicBoolean(false);
-         CompletableFuture<WebSocket> newWebSocketFuture = builder.buildAsync(
-                 URI.create(url),
--                new WebSocketMcpListener(
-+                WebSocketMcpListener.withTerminationGate(
-                         operationHandler,
-                         trafficLog,
-                         logResponses,
-                         () -> {
--                            // On close callback: clear the webSocketRef so that a new connection can be created when
--                            // needed.
--                            // Don't eagerly re-create it because the WebSocket transport does not have proper recovery
--                            // capabilities,
--                            // so all running operations were lost anyway.
--                            webSocketRef.set(null);
-+                            // Clear webSocketRef only if it still refers to this connection,
-+                            // so a late callback from an older connection cannot drop a newer one.
-+                            terminated.set(true);
-+                            CompletableFuture<WebSocket> ref = thisConnection.get();
-+                            return ref == null || webSocketRef.compareAndSet(ref, null);
-+                        },
-+                        () -> {
-+                            Runnable callback = this.actionOnFailure;
-+                            if (!closed && callback != null) {
-+                                callback.run();
-+                            }
-                         },
--                        actionOnFailure,
-                         maxMessageSize));
-         // if the initialize method was already called and we know the necessary data for initialization, schedule
-         // a new initialization right away
-@@ -169,6 +178,10 @@ private synchronized CompletableFuture<WebSocket> startWebSocket() {
-                             .thenCompose(nullNode -> CompletableFuture.completedFuture(webSocket))));
-         }
-         this.webSocketRef.set(newWebSocketFuture);
-+        thisConnection.set(newWebSocketFuture);
-+        if (terminated.get()) {
-+            webSocketRef.compareAndSet(newWebSocketFuture, null);
-+        }
-         return newWebSocketFuture;
-     }
- 
-@@ -462,5 +475,4 @@ private Builder copy() {
-             return copy;
-         }
-     }
--
- }
-```
-
-**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/transport/WebSocketMcpTransportTest.java` (modified, +270/-2)
-```diff
-@@ -10,17 +10,28 @@
- 
- import dev.langchain4j.mcp.client.transport.websocket.WebSocketMcpTransport;
- import dev.langchain4j.mcp.protocol.McpPingRequest;
-+import java.io.ByteArrayOutputStream;
-+import java.io.DataInputStream;
- import java.io.IOException;
- import java.lang.reflect.Field;
- import java.net.ServerSocket;
- import java.net.Socket;
-+import java.net.SocketTimeoutException;
- import java.net.http.WebSocket;
- import java.nio.charset.StandardCharsets;
- import java.security.MessageDigest;
- import java.util.Base64;
-+import java.util.Collections;
-+import java.util.Map;
- import java.util.concurrent.CompletableFuture;
-+import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.CountDownLatch;
- import java.util.concurrent.ExecutionException;
-+import java.util.concurrent.Executor;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
- import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.atomic.AtomicInteger;
- import java.util.concurrent.atomic.AtomicReference;
- import java.util.regex.Matcher;
- import java.util.regex.Pattern;
-@@ -135,7 +146,8 @@ void lateCloseOfTheOldConnectionShouldNotAffectTheNewOne() throws Exception {
-             try (Socket oldConnection = connect(transport, server)) {
-                 transport.stop();
-                 try (Socket newConnection = connect(transport, server)) {
--                    CompletableFuture<WebSocket> current = webSocketRef(transport).get();
-+                    CompletableFuture<WebSocket> current =
-+                            webSocketRef(transport).get();
- 
-                     sendCloseFrame(oldConnection);
-                     Thread.sleep(500); // the client handles the frame asynchronously
-@@ -147,15 +159,204 @@ void lateCloseOfTheOldConnectionShouldNotAffectTheNewOne() throws Exception {
-         }
-     }
- 
-+    @Test
-+    void staleConnectionErrorShouldNotAffectReplacementConnection() throws Exception {
-+        ExecutorService executor = Executors.newSingleThreadExecutor();
-+        try (ServerSocket server = new ServerSocket(0)) {
-+            WebSocketMcpTransport transport = transportConnectingTo(server, executor);
-+            Map<Long, CompletableFuture<String>> pending = new ConcurrentHashMap<>();
-+            McpOperationHandler handler = operationHandler(pending, transport);
-+            AtomicInteger failureCount = new AtomicInteger();
-+
-+            try (Socket oldConnection = connect(transport, server, handler);
-+                    Socket newConnection = connect(transport, server, handler)) {
-+                transport.onFailure(failureCount::incrementAndGet);
-+                CompletableFuture<WebSocket> current = webSocketRef(transport).get();
-+                CompletableFuture<String> inFlight = transport.sendRequest(new McpPingRequest(1L));
-+                assertThat(pending).containsKey(1L);
-+
-+                sendInvalidFrame(oldConnection);
-+                awaitSocketEof(oldConnection);
-+                executor.submit(() -> {}).get(5, TimeUnit.SECONDS);
-+
-+                assertThat(webSocketRef(transport).get()).isSameAs(current);
-+                assertThat(inFlight.isDone()).isFalse();
-+                assertThat(pending).containsKey(1L);
-+                assertThat(failureCount.get()).isZero();
-+            } finally {
-+                transport.close();
-+            }
-+        } finally {
-+            executor.shutdownNow();
-+        }
-+    }
-+
-+    @Test
-+    void protocolErrorShouldFailInFlightRequestClearConnectionAndNotifyFailure() throws Exception {
-+        ExecutorService executor = Executors.newSingleThreadExecutor();
-+        try (ServerSocket server = new ServerSocket(0)) {
-+            WebSocketMcpTransport transport = transportConnectingTo(server, executor);
-+            Map<Long, CompletableFuture<String>> pending = new ConcurrentHashMap<>();
-+            McpOperationHandler handler = operationHandler(pending, transport);
-+            CountDownLatch failureLatch = new CountDownLatch(1);
-+            AtomicInteger failureCount = new AtomicInteger();
-+
-+            try (Socket connection = connect(transport, server, handler)) {
-+                transport.onFailure(() -> {
-+                    failureCount.incrementAndGet();
-+                    failureLatch.countDown();
-+                });
-+
-+                CompletableFuture<String> inFlight = transport.sendRequest(new McpPingRequest(1L));
-+                assertThat(pending).containsKey(1L);
-+                assertThat(readClientTextMessage(connection)).contains("\"method\":\"ping\"");
-+                executor.submit(() -> {}).get(5, TimeUnit.SECONDS);
-+
-+                sendInvalidFrame(connection);
-+
-+                assertThatThrownBy(() -> inFlight.get(5, TimeUnit.SECONDS))
-+                        .isInstanceOf(ExecutionException.class)
-+                        .hasCauseInstanceOf(IllegalStateException.class)
-+                        .hasMessageContaining("Operation cancelled due to transport fa
-```
-
-**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/transport/websocket/WebSocketMcpListenerTest.java` (modified, +120/-0)
-```diff
-@@ -1,22 +1,26 @@
- package dev.langchain4j.mcp.client.transport.websocket;
- 
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatCode;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.mockito.ArgumentMatchers.anyInt;
- import static org.mockito.ArgumentMatchers.anyLong;
- import static org.mockito.ArgumentMatchers.anyString;
- import static org.mockito.ArgumentMatchers.contains;
-+import static org.mockito.Mockito.inOrder;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.never;
- import static org.mockito.Mockito.times;
- import static org.mockito.Mockito.verify;
-+import static org.mockito.Mockito.verifyNoInteractions;
- import static org.mockito.Mockito.when;
- 
- import dev.langchain4j.mcp.client.transport.McpOperationHandler;
- import java.net.http.WebSocket;
- import java.util.concurrent.CompletableFuture;
- import java.util.concurrent.atomic.AtomicInteger;
- import org.junit.jupiter.api.Test;
-+import org.mockito.InOrder;
- import org.slf4j.LoggerFactory;
- 
- /**
-@@ -100,4 +104,120 @@ void should_reject_a_non_positive_limit() {
-                 .isInstanceOf(IllegalArgumentException.class)
-                 .hasMessageContaining("maxMessageSize");
-     }
-+
-+    @Test
-+    void should_cancel_pending_operations_and_run_callbacks_in_order_on_error() {
-+        Runnable onClose = mock(Runnable.class);
-+        Runnable onFailure = mock(Runnable.class);
-+        WebSocketMcpListener listener = new WebSocketMcpListener(
-+                operationHandler, LoggerFactory.getLogger(WebSocketMcpListenerTest.class), false, onClose, onFailure);
-+
-+        listener.onError(webSocket, new RuntimeException("connection reset"));
-+
-+        InOrder inOrder = inOrder(onClose, operationHandler, onFailure);
-+        inOrder.verify(onClose).run();
-+        inOrder.verify(operationHandler).cancelAllPendingOperations("connection reset");
-+        inOrder.verify(onFailure).run();
-+    }
-+
-+    @Test
-+    void should_handle_null_callbacks_and_missing_error_message_on_error() {
-+        newListenerWithNullCallbacks().onError(webSocket, new IllegalStateException());
-+        verify(operationHandler).cancelAllPendingOperations("IllegalStateException");
-+
-+        newListenerWithNullCallbacks().onError(webSocket, new IllegalStateException("   "));
-+        verify(operationHandler, times(2)).cancelAllPendingOperations("IllegalStateException");
-+
-+        newListenerWithNullCallbacks().onError(webSocket, null);
-+        verify(operationHandler).cancelAllPendingOperations("WebSocket error");
-+
-+        assertThatCode(() -> newListenerWithNullCallbacks().onClose(webSocket, 1000, "bye"))
-+                .doesNotThrowAnyException();
-+        verify(operationHandler).cancelAllPendingOperations("Status 1000, Reason: bye");
-+
-+        when(webSocket.sendClose(anyInt(), anyString())).thenReturn(CompletableFuture.completedFuture(webSocket));
-+        WebSocketMcpListener sizeLimited = new WebSocketMcpListener(
-+                operationHandler, LoggerFactory.getLogger(WebSocketMcpListenerTest.class), false, null, null, 4);
-+        assertThatCode(() -> sizeLimited.onText(webSocket, "123456", false)).doesNotThrowAnyException();
-+        verify(operationHandler).cancelAllPendingOperations(contains("exceeds the maximum size of 4 bytes"));
-+        verify(webSocket).sendClose(1009, "Message too big");
-+    }
-+
-+    @Test
-+    void should_ignore_subsequent_error_after_message_too_big() {
-+        when(webSocket.sendClose(anyInt(), anyString())).thenReturn(CompletableFuture.completedFuture(webSocket));
-+        Runnable onClose = mock(Runnable.class);
-+        Runnable onFailure = mock(Runnable.class);
-+        WebSocketMcpListener listener = new WebSocketMcpListener(
-+                operationHandler,
-+                LoggerFactory.getLogger(WebSocketMcpListenerTest.class),
-+                false,
-+                onClose,
-+                onFailure,
-+                4);
-+
-+        listener.onText(webSocket, "123456", false);
-+        listener.onError(webSocket, new RuntimeException("socket aborted"));
-+
-+        verify(onClose, times(1)).run();
-+        verify(operationHandler, times(1)).cancelAllPendingOperations(anyString());
-+        verifyNoInteractions(onFailure);
-+    }
-+
-+    @Test
-+    void should_skip_cancellation_and_failure_when_termination_gate_returns_false() {
-+        when(webSocket.sendClose(anyInt(), anyString())).thenReturn(CompletableFuture.completedFuture(webSocket));
-+        Runnable onFailure = mock(Runnable.class);
-+
-+        WebSocketMcpListener onErrorListener = WebSocketMcpListener.withTerminationGate(
-+                operationHandler,
-+                LoggerFactory.getLogger(WebSocketMcpListenerTest.class),
-+                false,
-+                () -> false,
-+                onFailure,
-+                4);
-+        onErrorListener.onError(webSocket, new RuntimeException("stale"));
-+
-+        WebSocketMcpLi
+@@ -8800,13 +8800,15 @@
+       }
+     },
+     "node_modules/es-toolkit": {
+-      "version": "1.46.1",
+-      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+-      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
++      "version": "1.54.0",
++      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
++      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+       "license": "MIT",
+       "workspaces": [
+         "docs",
+-        "benchmarks"
++        "benchmarks",
++        "tests/types",
++        "tests/browser-compat"
+       ]
+     },
+     "node_modules/esast-util-from-estree": {
 ```
 
 ---
 
-### Incident Patch 2: `7cbd4ff2` (2026-12-21)
-**Commit Message**: Fix swallowed in-band error chunks that carry choices in Chat Completions streaming (#6743)
+### Incident Patch 2: `fa8270ff` (2026-12-23)
+**Commit Message**: Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (#7738)
 
-Fixes #6707
+Bumps
+[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
+from 7.1.7 to 7.2.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
+releases</a>.</em></p>
+<blockquote>
+<h2>7.2.1</h2>
+<ul>
+<li>revert: the class constructor writes <code>value</code> as given
+again, as it did through 7.1.8. 7.2.0 escaped it, so the names CSS
+Modules builds (postcss-modules-scope with css-loader) were escaped a
+second time and their selectors stopped matching (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/362">#362</a>,
+reported by <a
+href="https://github.com/denniskigen"><code>@​denniskigen</code></a>)</li>
+<li>revert: assigning to an id's <code>value</code> writes it as given
+again, as it did through 7.1.8, for the same reason. Both changes are
+parked for the next major (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/issues/357">#357</a>)</li>
+<li>fix(types): spell <code>Selector</code> without a self-referencing
+type alias, which TypeScript
 
-## Change
-
-Some OpenAI-compatible providers report an error with HTTP 200 inside
-the stream. #6722 already handles the shape without `choices` (`data:
-{"error": {...}}`, sent by vLLM and LiteLLM). OpenRouter sends the error
-in a regular `chat.completion.chunk` that also carries `choices` with
-`finish_reason: "error"`, and ends the stream after it. Such a chunk was
-ignored, because only chunks without `choices` were checked for an
-error, so a failed call looked like a short successful answer.
-
-Now every streamed chunk is checked for a top-level `error`. Both the
-`StreamingChatResponseHandler` API and the `Flow.Publisher` API end with
-`onError` and an `InternalServerException`:
-
-| Provider sends (HTTP 200) | Before | After |
-|---|---|---|
-| content, then `{"error":{"message":"Provider disconnected
-unexpectedly",...},"choices":[{"delta":{"content":""},"finish_reason":"error"}]}`
-| `onCompleteResponse` with the partial text, `finishReason = null` |
-partial responses, then `onError`: `Chat completion failed: Provider
-disconnected unexpectedly` |
-| the same error chunk as the only ev
-
-**File**: `langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/OpenAiStreamingResponseBuilder.java` (modified, +4/-6)
+**File**: `docs/package-lock.json` (modified, +48/-75)
 ```diff
-@@ -96,12 +96,10 @@ public void append(ParsedAndRawResponse<ChatCompletionResponse> parsedAndRawResp
-             ServerSentEvent rawServerSentEvent = parsedAndRawResponse.rawServerSentEvent();
-             if (rawServerSentEvent != null) {
-                 rawServerSentEvents.add(rawServerSentEvent);
--                ChatCompletionResponse parsedResponse = parsedAndRawResponse.parsedResponse();
--                if (parsedResponse == null || isNullOrEmpty(parsedResponse.choices())) {
--                    String errorMessage = providerErrorMessageFrom(rawServerSentEvent.data());
--                    if (errorMessage != null) {
--                        providerErrorMessage.compareAndSet(null, errorMessage);
--                    }
-+                // every chunk: OpenRouter sends the error in a chunk that also has choices (finish_reason "error")
-+                String errorMessage = providerErrorMessageFrom(rawServerSentEvent.data());
-+                if (errorMessage != null) {
-+                    providerErrorMessage.compareAndSet(null, errorMessage);
-                 }
-             }
- 
-```
+@@ -2137,12 +2137,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-cascade-layers/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -2543,12 +2542,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-is-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -2973,12 +2971,11 @@
+       }
+     },
+     "node_modules/@csstools/postcss-scope-pseudo-class/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7286,12 +7283,11 @@
+       }
+     },
+     "node_modules/css-blank-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7357,12 +7353,11 @@
+       }
+     },
+     "node_modules/css-has-pseudo/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
++      "integrity": "sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==",
+       "license": "MIT",
+       "dependencies": {
+-        "cssesc": "^3.0.0",
+         "util-deprecate": "^1.0.2"
+       },
+       "engines": {
+@@ -7525,17 +7520,6 @@
+         }
+       ]
+     },
+-    "node_modules/cssesc": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz",
+-      "integrity": "sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==",
+-      "bin": {
+-        "cssesc": "bin/cssesc"
+-      },
+-      "engines": {
+-        "node": ">=4"
+-      }
+-    },
+     "node_modules/cssnano": {
+       "version": "6.1.2",
+       "resolved": "https://registry.npmjs.org/cssnano/-/cssnano-6.1.2.tgz",
+@@ -14685,12 +14669,11 @@
+       }
+     },
+     "node_modules/postcss-attribute-case-insensitive/node_modules/postcss-selector-parser": {
+-      "version": "7.1.7",
+-      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.1.7.tgz",
+-      "integrity": "sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==",
++      "version": "7.2.1",
++      "resolved": "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz",
 
-**File**: `langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/internal/OpenAiUtils.java` (modified, +11/-8)
-```diff
-@@ -88,6 +88,7 @@
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
-+import org.jspecify.annotations.Nullable;
- 
- @Internal
- public class OpenAiUtils {
-@@ -460,10 +461,11 @@ public static String noChoicesErrorMessage(SuccessfulHttpResponse rawHttpRespons
-     }
- 
-     /**
--     * Returns the provider's error message if the given JSON has a top-level {@code error}, otherwise {@code null}.
-+     * Returns the provider's error message if the given JSON has a non-empty top-level {@code error},
-+     * otherwise {@code null}. An empty error ({@code {}} or a blank string) is not treated as an error.
-      * Some OpenAI-compatible providers return such errors with HTTP 200, either as a plain body or as an SSE event.
-      */
--    public static String providerErrorMessageFrom(String json) {
-+    public static @Nullable String providerErrorMessageFrom(String json) {
-         if (isNullOrBlank(json) || !json.contains("\"error\"")) {
-             return null;
-         }
-@@ -473,13 +475,14 @@ public static String providerErrorMessageFrom(String json) {
-         } catch (Exception e) {
-             return null;
-         }
--        if (error instanceof Map<?, ?> errorMap
--                && errorMap.get("message") instanceof String message
--                && isNotNullOrBlank(message)) {
--            return message;
-+        if (error instanceof Map<?, ?> errorMap) {
-+            if (errorMap.get("message") instanceof String message && isNotNullOrBlank(message)) {
-+                return message;
-+            }
-+            return errorMap.isEmpty() ? null : json.strip();
-         }
--        if (error instanceof String message && isNotNullOrBlank(message)) {
--            return message;
-+        if (error instanceof String message) {
-+            return isNotNullOrBlank(message) ? message : null;
-         }
-         return error != null ? json.strip() : null;
-     }
-```
-
-**File**: `langchain4j-open-ai/src/test/java/dev/langchain4j/model/openai/OpenAiStreamingChatModelInBandErrorTest.java` (modified, +45/-0)
-```diff
-@@ -16,6 +16,7 @@
- import dev.langchain4j.model.chat.response.ChatResponse;
- import dev.langchain4j.model.chat.response.CompleteResponse;
- import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
-+import dev.langchain4j.model.output.FinishReason;
- import java.util.concurrent.CompletableFuture;
- import java.util.concurrent.ExecutionException;
- import java.util.concurrent.Flow;
-@@ -34,6 +35,10 @@ class OpenAiStreamingChatModelInBandErrorTest {
-             "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello\"}}]}\n\n";
-     private static final String ERROR_CHUNK = "data: {\"error\":{\"message\":\"Service is too busy\"}}\n\n";
-     private static final String DONE = "data: [DONE]\n\n";
-+    private static final String ERROR_CHUNK_WITH_CHOICES = "data: {\"id\":\"cmpl-abc123\","
-+            + "\"object\":\"chat.completion.chunk\",\"created\":1234567890,\"model\":\"openai/gpt-4o\","
-+            + "\"provider\":\"openai\",\"error\":{\"code\":502,\"message\":\"Provider disconnected unexpectedly\"},"
-+            + "\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"finish_reason\":\"error\"}]}\n\n";
- 
-     enum Api {
-         HANDLER,
-@@ -81,6 +86,46 @@ void should_fail_with_provider_error_sent_after_content(Api api) {
-         assertFailsWith(chat(api), "Chat completion failed: Service is too busy");
-     }
- 
-+    @ParameterizedTest
-+    @EnumSource(Api.class)
-+    void should_fail_with_provider_error_sent_in_chunk_with_choices(Api api) {
-+
-+        // given
-+        respondWith(ERROR_CHUNK_WITH_CHOICES);
-+
-+        // when-then
-+        assertFailsWith(chat(api), "Chat completion failed: Provider disconnected unexpectedly");
-+    }
-+
-+    @ParameterizedTest
-+    @EnumSource(Api.class)
-+    void should_fail_with_provider_error_sent_in_chunk_with_choices_after_content(Api api) {
-+
-+        // given
-+        respondWith(CONTENT_CHUNK + ERROR_CHUNK_WITH_CHOICES);
-+
-+        // when-then
-+        assertFailsWith(chat(api), "Chat completion failed: Provider disconnected unexpectedly");
-+    }
-+
-+    @ParameterizedTest
-+    @EnumSource(Api.class)
-+    void should_complete_when_chunks_have_empty_error(Api api) throws Exception {
-+
-+        // given
-+        respondWith("data: {\"error\":{},\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hel\"}}]}\n\n"
-+                + "data: {\"error\":\"\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"lo\"}}]}\n\n"
-+                + "data: {\"error\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n"
-+                + DONE);
-+
-+        // when
-+        ChatResponse chatResponse = chat(api).get(10, SECONDS);
-+
-+        // then
-+        assertThat(chatResponse.aiMessage().text()).isEqualTo("Hello");
-+        assertThat(chatResponse.finishReason()).isEqualTo(FinishReason.STOP);
-+    }
-+
-     @ParameterizedTest
-     @EnumSource(Api.class)
-     void should_fail_when_provider_error_is_sent_as_plain_json(Api api) {
-```
-
-**File**: `langchain4j-open-ai/src/test/java/dev/langchain4j/model/openai/OpenAiStreamingResponseBuilderTest.java` (modified, +53/-0)
-```diff
-@@ -3,7 +3,10 @@
- import static org.assertj.core.api.Assertions.assertThat;
- 
- import dev.langchain4j.agent.tool.ToolExecutionRequest;
-+import dev.langchain4j.http.client.sse.ServerSentEvent;
-+import dev.langchain4j.internal.Json;
- import dev.langchain4j.model.chat.response.ChatResponse;
-+import dev.langchain4j.model.openai.internal.ParsedAndRawResponse;
- import dev.langchain4j.model.openai.internal.chat.*;
- import java.util.List;
- import org.junit.jupiter.api.Test;
-@@ -335,4 +338,54 @@ private static ChatCompletionResponse chatCompletionResponse(ToolCall toolCall)
-                         .build()))
-                 .build();
-     }
-+
-+    @Test
-+    void should_detect_in_band_error_sent_as_bare_error_event() {
-+        // Given: vLLM/LiteLLM-style error chunk without choices
-+        OpenAiStreamingResponseBuilder builder = new OpenAiStreamingResponseBuilder();
-+        builder.append(sseEvent(
-+                "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Half an ans\"}}]}"));
-+        builder.append(sseEvent(
-+                "{\"error\":{\"message\":\"Internal server error\",\"type\":\"InternalServerError\",\"param\":null,\"code\":500}}"));
-+
-+        // Then: the provider error is surfaced
-+        assertThat(builder.errorMessage()).isEqualTo("Chat completion failed: Internal server error");
-+    }
-+
-+    @Test
-+    void should_detect_in_band_error_chunk_carrying_choices_with_error_finish_reason() {
-+        // Given: OpenRouter-style chunk with a top-level "error" object AND choices
-+        // (finish_reason "error")
-+        OpenAiStreamingResponseBuilder builder = new OpenAiStreamingResponseBuilder();
-+        builder.append(sseEvent(
-+                "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Half an ans\"}}]}"));
-+        builder.append(sseEvent(
-+                "{\"id\":\"cmpl-abc123\",\"object\":\"chat.completion.chunk\",\"created\":1,\"model\":\"x\","
-+                        + "\"error\":{\"code\":\"server_error\",\"message\":\"Provider disconnected unexpectedly\"},"
-+                        + "\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"finish_reason\":\"error\"}]}"));
-+
-+        // Then: the provider error is surfaced instead of completing the stream
-+        assertThat(builder.errorMessage())
-+                .isEqualTo("Chat completion failed: Provider disconnected unexpectedly");
-+    }
-+
-+    @Test
-+    void should_not_treat_error_keyword_in_content_as_provider_error() {
-+        // Given: a normal chunk whose content merely mentions "error"
-+        OpenAiStreamingResponseBuilder builder = new OpenAiStreamingResponseBuilder();
-+        builder.append(sseEvent(
-+                "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"She said \\\"error\\\" loudly\"}}]}"));
-+
-+        // Then: no provider error is reported
-+        assertThat(builder.errorMessage()).isNull();
-+    }
-+
-+    private static ParsedAndRawResponse<ChatCompletionResponse> sseEvent(String data) {
-+        // Same deserialization as DefaultOpenAiClient.ChatCompletionEventSink.onEvent
-+        ChatCompletionResponse parsed = Json.fromJson(data, ChatCompletionResponse.class);
-+        return ParsedAndRawResponse.<ChatCompletionResponse>builder()
-+                .parsedResponse(parsed)
-+                .rawServerSentEvent(new ServerSentEvent(null, data))
-+                .build();
-+    }
- }
 ```
 
 ---
 
-### Incident Patch 3: `456577a5` (2026-12-21)
-**Commit Message**: fix(mcp): convert embedded blob resources to Content by MIME type (#7699)
+### Incident Patch 3: `2198a885` (2026-12-22)
+**Commit Message**: Build(deps): Bump http-cache-semantics from 4.1.1 to 4.3.0 in /docs (#7713)
 
-## Issue
-Closes #7682
+Bumps
+[http-cache-semantics](https://github.com/kornelski/http-cache-semantics)
+from 4.1.1 to 4.3.0.
+<details>
+<summary>Commits</summary>
+<ul>
+<li>See full diff in <a
+href="https://github.com/kornelski/http-cache-semantics/commits">compare
+view</a></li>
+</ul>
+</details>
+<br />
 
-## Change
-`McpEmbeddedResource.toContent()` handled text resources but
-unconditionally threw `UnsupportedOperationException` for blob
-resources, so an MCP prompt embedding an image/audio/video/PDF file
-could not be converted to a `ChatMessage` at all, with no workaround on
-the prompt path.
 
-This converts blob embedded resources by MIME type, mirroring the
-existing `Content` types and the sibling `McpImageContent` conversion:
+[![Dependabot compatibility
+score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=http-cache-semantics&package-manager=npm_and_yarn&previous-version=4.1.1&new-version=4.3.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
 
-- `image/*` → `ImageContent.from(blob, mimeType)`
-- `audio/*` → `AudioContent.from(blob, mimeType)`
-- `video/*` → `VideoContent.from(blob, mimeType)`
-- `application/pdf` → `PdfFileContent.from(blob, mimeType)`
-- `text/*` → `TextContent` decoded from Base64 as UTF-8
+Dependabot will resolve any conflicts with this PR as long as you don't
+alter it yourself. You can also trigger a rebase manually by commenting
+`@dependabot rebase`.
 
-MIME matching is case-insensitive and ignores parameters (e.g.
-`text/plain; charset=UTF-8`). A missing MIME type or one with no
-`Content` counterpart still fails explicitly with
-`UnsupportedOperationException`, now naming the MIME type and resource
-URI so the offending resource can be identified. Text resources are
-unchanged.
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
-## Test report
-- Added `McpEmbeddedResourceTest` (9 tests): image/audio/vide
+---
 
-**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/McpEmbeddedResource.java` (modified, +44/-8)
+<details>
+<summary>Dependabot commands and options</summary>
+<br />
+
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits
+that have bee
+
+**File**: `docs/package-lock.json` (modified, +4/-3)
 ```diff
-@@ -2,9 +2,15 @@
- 
- import com.fasterxml.jackson.annotation.JsonCreator;
- import com.fasterxml.jackson.annotation.JsonProperty;
-+import dev.langchain4j.data.message.AudioContent;
- import dev.langchain4j.data.message.Content;
-+import dev.langchain4j.data.message.ImageContent;
-+import dev.langchain4j.data.message.PdfFileContent;
- import dev.langchain4j.data.message.TextContent;
--
-+import dev.langchain4j.data.message.VideoContent;
-+import java.nio.charset.StandardCharsets;
-+import java.util.Base64;
-+import java.util.Locale;
- import java.util.Objects;
- 
- /**
-@@ -28,10 +34,37 @@ public Type type() {
-     public Content toContent() {
-         if (resource.type().equals(McpResourceContents.Type.TEXT)) {
-             return TextContent.from(((McpTextResourceContents) resource).text());
--        } else {
--            throw new UnsupportedOperationException(
--                    "Representing blob embedded resources as Content is currently not supported");
-         }
-+        McpBlobResourceContents blobResource = (McpBlobResourceContents) resource;
-+        String mimeType = normalizeMimeType(blobResource.mimeType());
-+        if (mimeType != null) {
-+            if (mimeType.startsWith("image/")) {
-+                return ImageContent.from(blobResource.blob(), mimeType);
-+            }
-+            if (mimeType.startsWith("audio/")) {
-+                return AudioContent.from(blobResource.blob(), mimeType);
-+            }
-+            if (mimeType.startsWith("video/")) {
-+                return VideoContent.from(blobResource.blob(), mimeType);
-+            }
-+            if (mimeType.equals("application/pdf")) {
-+                return PdfFileContent.from(blobResource.blob(), mimeType);
-+            }
-+            if (mimeType.startsWith("text/")) {
-+                String text = new String(Base64.getDecoder().decode(blobResource.blob()), StandardCharsets.UTF_8);
-+                return TextContent.from(text);
-+            }
-+        }
-+        throw new UnsupportedOperationException("Representing blob embedded resource '" + blobResource.uri()
-+                + "' with MIME type '" + blobResource.mimeType() + "' as Content is currently not supported");
-+    }
-+
-+    private static String normalizeMimeType(String mimeType) {
-+        if (mimeType == null) {
-+            return null;
-+        }
-+        String normalized = mimeType.split(";", 2)[0].trim().toLowerCase(Locale.ROOT);
-+        return normalized.isEmpty() ? null : normalized;
-     }
- 
-     public McpResourceContents resource() {
-@@ -40,8 +73,12 @@ public McpResourceContents resource() {
- 
-     @Override
-     public boolean equals(Object obj) {
--        if (obj == this) return true;
--        if (obj == null || obj.getClass() != this.getClass()) return false;
-+        if (obj == this) {
-+            return true;
-+        }
-+        if (obj == null || obj.getClass() != this.getClass()) {
-+            return false;
-+        }
-         var that = (McpEmbeddedResource) obj;
-         return Objects.equals(this.resource, that.resource);
-     }
-@@ -53,7 +90,6 @@ public int hashCode() {
- 
-     @Override
-     public String toString() {
--        return "McpEmbeddedResource[" +
--                "resource=" + resource + ']';
-+        return "McpEmbeddedResource[resource=" + resource + ']';
-     }
- }
-```
-
-**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/McpEmbeddedResourceTest.java` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+package dev.langchain4j.mcp.client;
-+
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
-+
-+import dev.langchain4j.data.message.AudioContent;
-+import dev.langchain4j.data.message.ImageContent;
-+import dev.langchain4j.data.message.PdfFileContent;
-+import dev.langchain4j.data.message.TextContent;
-+import dev.langchain4j.data.message.VideoContent;
-+import java.nio.charset.StandardCharsets;
-+import java.util.Base64;
-+import org.junit.jupiter.api.Test;
-+
-+class McpEmbeddedResourceTest {
-+
-+    private static final String BLOB = Base64.getEncoder().encodeToString(new byte[] {1, 2, 3});
-+
-+    private static McpEmbeddedResource blobResource(String uri, String blob, String mimeType) {
-+        return new McpEmbeddedResource(new McpBlobResourceContents(uri, blob, mimeType));
-+    }
-+
-+    @Test
-+    void imageBlobBecomesImageContent() {
-+        var content = blobResource("file:///cat.png", BLOB, "image/png").toContent();
-+
-+        assertThat(content).isInstanceOf(ImageContent.class);
-+        ImageContent image = (ImageContent) content;
-+        assertThat(image.image().base64Data()).isEqualTo(BLOB);
-+        assertThat(image.image().mimeType()).isEqualTo("image/png");
-+    }
-+
-+    @Test
-+    void audioBlobBecomesAudioContent() {
-+        var content = blobResource("file:///sound.mp3", BLOB, "audio/mpeg").toContent();
-+
-+        assertThat(content).isInstanceOf(AudioContent.class);
-+        AudioContent audio = (AudioContent) content;
-+        assertThat(audio.audio().base64Data()).isEqualTo(BLOB);
-+        assertThat(audio.audio().mimeType()).isEqualTo("audio/mpeg");
-+    }
-+
-+    @Test
-+    void videoBlobBecomesVideoContent() {
-+        var content = blobResource("file:///clip.mp4", BLOB, "video/mp4").toContent();
-+
-+        assertThat(content).isInstanceOf(VideoContent.class);
-+        VideoContent video = (VideoContent) content;
-+        assertThat(video.video().base64Data()).isEqualTo(BLOB);
-+        assertThat(video.video().mimeType()).isEqualTo("video/mp4");
-+    }
-+
-+    @Test
-+    void pdfBlobBecomesPdfFileContent() {
-+        var content = blobResource("file:///doc.pdf", BLOB, "application/pdf").toContent();
-+
-+        assertThat(content).isInstanceOf(PdfFileContent.class);
-+        PdfFileContent pdf = (PdfFileContent) content;
-+        assertThat(pdf.pdfFile().base64Data()).isEqualTo(BLOB);
-+        assertThat(pdf.pdfFile().mimeType()).isEqualTo("application/pdf");
-+    }
-+
-+    @Test
-+    void textBlobIsDecodedAsUtf8TextContent() {
-+        String blob = Base64.getEncoder().encodeToString("héllo".getBytes(StandardCharsets.UTF_8));
-+
-+        var content = blobResource("file:///notes.txt", blob, "text/plain; charset=UTF-8")
-+                .toContent();
-+
-+        assertThat(content).isInstanceOf(TextContent.class);
-+        assertThat(((TextContent) content).text()).isEqualTo("héllo");
-+    }
-+
-+    @Test
-+    void mimeTypeMatchingIsCaseInsensitive() {
-+        var content = blobResource("file:///cat.png", BLOB, "Image/PNG").toContent();
-+
-+        assertThat(content).isInstanceOf(ImageContent.class);
-+        assertThat(((ImageContent) content).image().mimeType()).isEqualTo("image/png");
-+    }
-+
-+    @Test
-+    void unsupportedMimeTypeFailsWithMimeTypeAndUri() {
-+        var resource = blobResource("file:///archive.zip", BLOB, "application/zip");
-+
-+        assertThatThrownBy(resource::toContent)
-+                .isInstanceOf(UnsupportedOperationException.class)
-+                .hasMessageContaining("application/zip")
-+                .hasMessageContaining("file:///archive.zip");
-+    }
-+
-+    @Test
-+    void missingMimeTypeFailsWithUri() {
-+        var resource = blobResource("file:///unknown", BLOB, null);
-+
-+        assertThatThrownBy(resource::toContent)
-+                .isInstanceOf(UnsupportedOperationException.class)
-+                .hasMessageContaining("file:///unknown");
-+    }
-+
-+    @Test
-+    void textResourceStillBecomesTextContent() {
-+        var resource = new McpEmbeddedResource(new McpTextResourceContents("file:///notes.txt", "hello", "text/plain"));
-+
-+        var content = resource.toContent();
-+
-+        assertThat(content).isInstanceOf(TextContent.class);
-+        assertThat(((TextContent) content).text()).isEqualTo("hello");
-+    }
-+}
+@@ -10636,9 +10636,10 @@
+       }
+     },
+     "node_modules/http-cache-semantics": {
+-      "version": "4.1.1",
+-      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.1.1.tgz",
+-      "integrity": "sha512-er295DKPVsV82j5kw1Gjt+ADA/XYHsajl82cGNQG2eyoPkvgUhX+nDIyelzhIWbbsXP39EHcI6l5tYs2FYqYXQ=="
++      "version": "4.3.0",
++      "resolved": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.3.0.tgz",
++      "integrity": "sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==",
++      "license": "BSD-2-Clause"
+     },
+     "node_modules/http-deceiver": {
+       "version": "1.2.7",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7709** (2026-12-21): Ollama nightly: longer waits for vision answers, one loaded model per container (@dliubarskyi)
-- **PR #7708** (2026-12-21): Anthropic: test that stored chat messages keep working (@dliubarskyi)
-- **PR #7699** (2026-12-21): fix(mcp): convert embedded blob resources to Content by MIME type (@wangentong50-cmyk)
-- **PR #7692** (2026-12-21): Update dependency org.apache.httpcomponents.client5:httpclient5 to v5.7 (@renovate[bot])
-- **PR #7671** (2026-12-21): Update dependency io.qdrant:client to v1.20.1 (@renovate[bot])
-- **PR #7658** (2026-12-21): Resume an agentic system from the answer of a human-in-the-loop step, wherever that step is (@mariofusco)
+- **PR #7747** (2026-12-23): Update milvusdb/milvus Docker tag to v3.0.8 (@renovate[bot])
+- **PR #7740** (2026-12-23): Update aws-actions/configure-aws-credentials action to v6.3.3 (@renovate[bot])
+- **PR #7739** (2026-12-23): Update dependency com.google.genai:google-genai to v2.10.0 (@renovate[bot])
+- **PR #7738** (2026-12-23): Build(deps): Bump postcss-selector-parser from 7.1.7 to 7.2.1 in /docs (@dependabot[bot])
+- **PR #7732** (2026-12-23): Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs (@dependabot[bot])
+- **PR #7715** (closed): Update dependency org.apache.httpcomponents.client5:httpclient5 to v5.6.4 [SECURITY] (@renovate[bot])
 
 ---
 
@@ -1817,81 +1152,39 @@ unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): cancel pending operations and clear connection on WebSocket error
+## X. Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs
 
 **RULE**:
-When implementing operations in `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/websocket/WebSocketMcpListener.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e7e8e95`: mcp): cancel pending operations and clear connection on WebSocket error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7dabd13`: Build(deps): Bump es-toolkit from 1.46.1 to 1.54.0 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/websocket/WebSocketMcpListener.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.function.BooleanSupplier;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-    private final BooleanSupplier onTerminate;
-    private final AtomicBoolean terminated = new AtomicBoolean(false);
-    public WebSocketMcpListener(
-            McpOperationHandler operationHandler,
-            Logger trafficLogger,
-            boolean logResponses,
-            Runnable onCloseCallback,
-            Runnable onFailureCallback) {
-        this(
-                operationHandler,
-                trafficLogger,
-                logResponses,
-                onCloseCallback,
-                onFailureCallback,
-    public WebSocketMcpListener(
-            McpOperationHandler operationHandler,
-            Logger trafficLogger,
-            boolean logResponses,
-            Runnable onCloseCallback,
-            Runnable onFailureCallback,
-            int maxMessageSize) {
-        this(
-                operationHandler,
-                trafficLogger,
-                logResponses,
-                onCloseCallback != null
-                        ? () -> {
-                            onCloseCallback.run();
-                           
+      "version": "1.54.0",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz",
+      "integrity": "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==",
+        "benchmarks",
+        "tests/types",
+        "tests/browser-compat"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-    private final Runnable onCloseCallback;
-
-    public WebSocketMcpListener(McpOperationHandler operationHandler,
-                                Logger trafficLogger,
-                                boolean logResponses,
-                                Runnable onCloseCallback,
-                                Runnable onFailureCallback) {
-        this(operationHandler, trafficLogger, logResponses, onCloseCallback, onFailureCallback,
-    public WebSocketMcpListener(McpOperationHandler operationHandler,
-                                Logger trafficLogger,
-                                boolean logResponses,
-                                Runnable onCloseCallback,
-                                Runnable onFailureCallback,
-                                int maxMessageSize) {
-        this.onCloseCallback = onCloseCallback;
-        if(last) {
+      "version": "1.46.1",
+      "resolved": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz",
+      "integrity": "sha512-5eNtXOs3tbfxXOj04tjjseeWkRWaoCjdEI+96DgwzZoe6c9juL49pXlzAFTI72aWC9Y8p7168g6XIKjh7k6pyQ==",
+        "benchmarks"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e7e8e95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7dabd13` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

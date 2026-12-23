@@ -3,7 +3,7 @@
 > **Source Version**: `hf-reson8-ru`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T15:42:02.763Z  
+> **Timestamp**: 2026-12-23T15:09:59.495Z  
 > **Learning ID**: `learn-huggingface-reson8-rumble-2-flash`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Reson8/Rumble-2-Flash](https://huggingface.co/Reson8/Rumble-2-Flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T15:42:02.635Z  
+> **Harvest Timestamp**: 2026-12-23T15:09:59.352Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6529 downloads | 204 likes
+- **Stars / Engagement**: 4105 downloads | 203 likes
 
 ---
 

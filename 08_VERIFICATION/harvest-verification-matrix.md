@@ -21336,3 +21336,5 @@
 | `CYCLE-20261223-C4CP` | `2026-12-23T14:58:11.593Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15635` | Yes (`1729d244...`) |
 | `CYCLE-20261223-C8RH` | `2026-12-23T14:58:17.309Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15636` | Yes (`451fe052...`) |
 | `CYCLE-20261223-CB31` | `2026-12-23T14:58:20.317Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15637` | Yes (`87fd7642...`) |
+| `CYCLE-20261223-RBA5` | `2026-12-23T15:10:00.413Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`c0254ed0...`) |
+| `CYCLE-20261223-RNCS` | `2026-12-23T15:10:16.060Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15638` | Yes (`b08da3f2...`) |
