@@ -21244,3 +21244,6 @@
 | `CYCLE-20261223-5NIV` | `2026-12-23T06:29:16.759Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15580` | Yes (`cf9ee359...`) |
 | `CYCLE-20261223-P1AC` | `2026-12-23T06:44:21.060Z` | `laion/clap-htsat-fused` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md` | Yes (`6e664477...`) |
 | `CYCLE-20261223-PCF7` | `2026-12-23T06:44:35.491Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15581` | Yes (`a82f5428...`) |
+| `CYCLE-20261223-6E93` | `2026-12-23T06:57:51.015Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`3ed3c7a9...`) |
+| `CYCLE-20261223-6FDT` | `2026-12-23T06:57:52.481Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`8d68c90c...`) |
+| `CYCLE-20261223-6KPC` | `2026-12-23T06:57:59.376Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15582` | Yes (`7bfc711f...`) |

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-MWG1",
-    "timestamp": "2026-12-21T05:43:21.793Z",
-    "repository": "pointfreeco/swift-composable-architecture",
-    "learningId": "learn-github-pointfreeco-swift-composable-architecture",
-    "contentHash": "9de5adfca9a47f3135ba34dc1d3a775df7f8b8d8c183432551efa13f1cc94833",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1DJ1",
-    "timestamp": "2026-12-21T05:54:37.117Z",
-    "repository": "kubai087/kubai-icons",
-    "learningId": "learn-github-kubai087-kubai-icons",
-    "contentHash": "776c84ede9e91ea5299388277c57cb417807a4a4e4d85ee00c0d777885155a9a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-1GWS",
-    "timestamp": "2026-12-21T05:54:41.500Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-HJT7",
     "timestamp": "2026-12-21T06:07:11.755Z",
     "repository": "fb55/htmlparser2",
@@ -7490,6 +7445,51 @@
     "repository": "kividbio/kividb",
     "learningId": "learn-github-kividbio-kividb",
     "contentHash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6E93",
+    "timestamp": "2026-12-23T06:57:51.015Z",
+    "repository": "adventists-ai/Sophon-Realtime-v1",
+    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+    "contentHash": "3ed3c7a9a17ba44dd1c6c3f23da1a9ca5f93f490bfb211e7b738602f5c85c57b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6FDT",
+    "timestamp": "2026-12-23T06:57:52.481Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-6KPC",
+    "timestamp": "2026-12-23T06:57:59.376Z",
+    "repository": "GeoPortApp/geoport-desktop",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

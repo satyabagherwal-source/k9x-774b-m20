@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T14:46:06.183Z",
+  "timestamp": "2026-12-23T06:58:04.564Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T14:46:06.183Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T06:58:04.564Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `949db6c2`  
+> **Source Version**: `d466fbc4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T14:45:46.257Z  
+> **Timestamp**: 2026-12-23T06:57:51.226Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T14:45:45.669Z  
+> **Harvest Timestamp**: 2026-12-23T06:57:51.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4151 stars
+- **Stars / Engagement**: 4157 stars
 
 ---
 
@@ -431,1114 +431,842 @@ internal object NativeBridge {
 
 ```
 
-### Core Architecture Module: `mobile/relay/loopback-proxy.mjs`
+### Core Architecture Module: `mobile/ios/PebrelCore/Package.swift`
 ```
-import net from 'node:net';
+// swift-tools-version: 5.9
+import PackageDescription
 
-const MAX_PROXY_CONNECTIONS = 2;
-const MAX_PROXY_CHUNK = 2 * 1024 * 1024 + 1024;
+let package = Package(
+    name: "PebrelCore",
+    platforms: [.iOS(.v17), .macOS(.v13)],
+    products: [.library(name: "PebrelCore", targets: ["PebrelCore"])],
+    targets: [.target(name: "PebrelCore"), .testTarget(name: "PebrelCoreTests", dependencies: ["PebrelCore"])]
+)
 
-/**
- * Forward encrypted bytes from a loopback-only socket to the LAN relay. The
- * desktop connector therefore has a private wss://127.0.0.1 entry while the
- * phone uses the separately bound HTTPS/WSS listener.
- */
-export async function startLoopbackProxy(targetHost, targetPort) {
-  const sockets = new Set();
-  const connections = new Set();
-  const server = net.createServer(socket => {
-    if (connections.size >= MAX_PROXY_CONNECTIONS) { socket.destroy(); return; }
-    connections.add(socket);
-    sockets.add(socket);
-    socket.setNoDelay(true);
-    const upstream = net.createConnection({ host: targetHost, port: targetPort });
-    sockets.add(upstream);
-    upstream.setNoDelay(true);
-    const close = () => {
-      socket.destroy(); upstream.destroy(); connections.delete(socket);
-      sockets.delete(socket); sockets.delete(upstream);
-    };
-    socket.on('data', bytes => {
-      if (bytes.length > MAX_PROXY_CHUNK) { close(); return; }
-      if (!upstream.write(bytes)) socket.pause();
-    });
-    upstream.on('drain', () => socket.resume());
-    upstream.on('data', bytes => {
-      if (bytes.length > MAX_PROXY_CHUNK) { close(); return; }
-      if (!socket.write(bytes)) upstream.pause();
-    });
-    socket.on('drain', () => upstream.resume());
-    socket.on('error', close); upstream.on('error', close);
-    socket.on('close', close); upstream.on('close', close);
-  });
-  server.maxConnections = MAX_PROXY_CONNECTIONS;
-  await new Promise((resolve, reject) => {
-    const fail = error => { server.off('listening', resolve); reject(error); };
-    server.once('error', fail);
-    server.listen(0, '127.0.0.1', () => { server.off('error', fail); resolve(); });
-  });
-  return {
-    server,
-    port: server.address().port,
-    close: async () => {
-      for (const socket of sockets) socket.destroy();
-      await new Promise(resolve => server.close(() => resolve()));
-    },
-  };
+```
+
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/DemoWorkspace.swift`
+```
+import Foundation
+
+public struct DemoSessionFixture: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let title: String
+    public let subtitle: String
+    public let cwd: String
+    public let state: SessionConnectionState
+    public let previewLines: [String]
+    public let transcript: [String]
+
+    public init(
+        id: String,
+        title: String,
+        subtitle: String,
+        cwd: String,
+        state: SessionConnectionState,
+        previewLines: [String],
+        transcript: [String]
+    ) {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.cwd = cwd
+        self.state = state
+        self.previewLines = previewLines
+        self.transcript = transcript
+    }
+}
+
+public enum DemoWorkspace {
+    public static func sampleWorkspace() -> PersistedWorkspace {
+        let hosts = [
+            HostProfile(
+                id: UUID(uuidString: "11111111-2222-3333-4444-555555555551")!,
+                name: "atlas",
+                host: "10.0.4.18",
+                port: 22,
+                username: "dev",
+                icon: "ubuntu",
+                authMethod: .privateKey,
+                fingerprint: "SHA256:9xK2pLm8QvR4nT1wY6bF3cH7jD5sA0eU2gV8zN4mP1q",
+                sessionMode: .persistentTmux
+            ),
+            HostProfile(
+                id: UUID(uuidString: "11111111-2222-3333-4444-555555555552")!,
+                name: "build-arm64",
+                host: "arm1.internal",
+                port: 2222,
+                username: "ops",
+                icon: "debian",
+                authMethod: .password,
+                fingerprint: "SHA256:4mP1q9xK2pLm8QvR4nT1wY6bF3cH7jD5sA0eU2gV8zN",
+                sessionMode: .standard
+            )
+        ]
+        let computers = [
+            PairedComputer(id: "mac-studio", name: "Mac Studio", address: "192.168.1.24", online: true, sessionCount: 2),
+            PairedComputer(id: "dev-win", name: "Workstation", address: "Relay · Tokyo", online: false, sessionCount: 0)
+        ]
+        return PersistedWorkspace(hosts: hosts, computers: computers, settings: AppSettings(), connectionOnboardingCompleted: true)
+    }
+
+    public static func sampleSessions(defaultTranscript: [String]) -> [DemoSessionFixture] {
+        [
+            DemoSessionFixture(
+                id: "demo-atlas",
+                title: "atlas",
+                subtitle: "dev@10.0.4.18",
+                cwd: "~/pebrel",
+                state: .connected,
+                previewLines: [
+                    "dev@atlas ~/pebrel $ ls -la",
+                    "Cargo.toml  pebrel_app  mobile",
+                    "dev@atlas ~/pebrel $ git status -sb",
+                    "## main...origin/main"
+                ],
+                transcript: defaultTranscript
+            ),
+            DemoSessionFixture(
+                id: "demo-build",
+                title: "build-arm64",
+                subtitle: "ops@arm1.internal:2222",
+                cwd: "/srv/builds",
+                state: .reconnecting,
+                previewLines: [
+                    "ops@build-arm64 /srv/builds $ cargo test",
+                    "   Compiling pebrel_ssh v0.1.0",
+                    "test result: ok. 24 passed; 0 failed",
+                    "waiting for network..."
+                ],
+                transcript: [
+                    "\u{1b}[32mops@build-arm64\u{1b}[0m \u{1b}[34m/srv/builds\u{1b}[0m $ cargo test\r\n",
+                    "   Compiling pebrel_ssh v0.1.0\r\n",
+                    "test result: \u{1b}[32mok\u{1b}[0m. 24 passed; 0 failed\r\n"
+                ]
+            )
+        ]
+    }
 }
 
 ```
 
-### Core Architecture Module: `pebrel_app/res/hooks/opencode.js`
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/HostIcons.swift`
 ```
-// Pebrel ↔ opencode bridge — AUTO-GENERATED by Pebrel, do not edit.
-// Forwards turn lifecycle to Pebrel's sidebar (icon + spinner + toasts).
-// Inert outside Pebrel (no PEBREL_HOOK_EXE or legacy alias in the environment).
-import { execFile } from "node:child_process"
+import Foundation
 
-const REPLIES = ["permission.replied", "question.replied", "question.rejected"]
+public struct HostIconSpec: Codable, Identifiable, Equatable, Hashable, Sendable {
+    public let id: String
+    public let glyph: String
+    public let zh: String
+    public let en: String
+    public let inkEm: Double
 
-const PebrelNotify = async ({ directory, worktree }) => {
-  const hook = process.env.PEBREL_HOOK_EXE ?? process.env.NEBULA_HOOK_EXE
-  if (!hook) return {}
-  const controller = new AbortController()
-  // Provider events interleave sessions. Permission waits keep a turn active;
-  // a child session's idle must not consume the primary session's completion.
-  const turns = new Map()
-  const turnFor = (id) => {
-    const key = id || "pending"
-    const turn = turns.get(key) || { active: false, lastUser: "", waiting: false }
-    turns.delete(key)
-    if (turns.size >= 512) turns.delete(turns.keys().next().value)
-    turns.set(key, turn)
-    return turn
-  }
-  let sessionId = ""
-  let sequence = 0
-  const sequenceEpoch = BigInt(Date.now()) * 1000000n
-  let sendChain = Promise.resolve()
-  const WATCHDOG_MS = 3000
-  const send = (obj) => {
-    // Serialize helper processes. opencode may publish busy → idle → idle in
-    // one tick; detached children can otherwise reach Pebrel out of order.
-    try {
-      if (sessionId) obj.session_id = sessionId
-      if (!obj.cwd && (directory || worktree)) obj.cwd = directory || worktree
-      const bridgeSequence = (sequenceEpoch + BigInt(++sequence)).toString()
-      obj.bridge_sequence = bridgeSequence
-      if (!obj.event_id) obj.event_id = `${sessionId || "pending"}:${bridgeSequence}`
-      const payload = JSON.stringify(obj)
-      // Run without a shell and bound a stuck helper so it cannot block idle.
-      sendChain = sendChain
-        .then(() => {
-          if (controller.signal.aborted) return
-          let watchdog
-          return Promise.race([
-            new Promise((resolve) => {
-              execFile(hook, ["opencode", payload], {
-                timeout: WATCHDOG_MS,
-                killSignal: "SIGKILL",
-                windowsHide: true,
-                signal: controller.signal,
-              }, () => resolve())
-            }),
-            new Promise((resolve) => { watchdog = setTimeout(resolve, WATCHDOG_MS) }),
-          ]).finally(() => clearTimeout(watchdog))
-        })
-        .catch(() => {})
+    enum CodingKeys: String, CodingKey {
+        case id
+        case glyph
+        case zh
+        case en
+        case inkEm = "ink_em"
     }
-    catch (_) {}
-  }
-  const reportPermission = (input) => {
-    const request = input || {}
-    const candidate = request.sessionID || request.sessionId || (request.session && request.session.id)
-    if (candidate) sessionId = candidate
-    turnFor(sessionId).waiting = true
-    const permission = request.permission
-    const permissionType = typeof permission === "string"
-      ? permission
-      : permission && (permission.type || permission.name)
-    const requestId = request.id || request.permissionID || request.permissionId || request.callID || request.callId
-    send({
-      kind: "attention",
-      event_id: requestId ? `${sessionId || "pending"}:permission:${requestId}` : undefined,
-      message: request.title || request.message || request.reason || request.description || "",
-      permission_or_tool: permissionType || request.action || request.type || request.tool || "permission",
-      cwd: request.directory || request.cwd || "",
-      context: request,
-    })
-  }
-  return {
-    dispose: async () => {
-      controller.abort()
-      await sendChain
-    },
-    event: async ({ event }) => {
-      const t = event && event.type
-      const props = (event && event.properties) || {}
-      const info = props.info || {}
-      // Root session only: subagents carry parentID and must not steal the
-      // pane's resume identity.
-      const candidate = props.sessionID || info.sessionID || (!info.parentID && info.id)
-      // A reply to a request this bridge never reported is not lifecycle evidence.
-      if (REPLIES.includes(t) && !turns.get(candidate || sessionId || "pending")?.waiting) return
-      if (candidate) {
-        const first = !sessionId
-        sessionId = candidate
-        if (first) send({ kind: "session-start" })
-      }
-      const turn = turnFor(sessionId)
-      if (t === "message.updated") {
-        if (info && info.role === "user" && info.id !== turn.lastUser) {
-          turn.lastUser = info.id
-          turn.active = true
-          send({ kind: "prompt" })
+
+    public init(id: String, glyph: String, zh: String, en: String, inkEm: Double = 1.0) {
+        self.id = id
+        self.glyph = glyph
+        self.zh = zh
+        self.en = en
+        self.inkEm = inkEm
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        glyph = try container.decode(String.self, forKey: .glyph)
+        zh = try container.decode(String.self, forKey: .zh)
+        en = try container.decode(String.self, forKey: .en)
+        inkEm = try container.decodeIfPresent(Double.self, forKey: .inkEm) ?? 1.0
+    }
+
+    public func label(chinese: Bool) -> String {
+        chinese ? zh : en
+    }
+}
+
+public struct HostIconCatalog: Sendable, Equatable {
+    public static let defaultID = "term"
+    public static let autoID = "auto"
+
+    public static let linuxIconIDs: Set<String> = [
+        "linux", "ubuntu", "debian", "centos", "rhel", "fedora", "rocky",
+        "alpine", "arch", "suse", "nixos", "kali", "freebsd",
+    ]
+
+    public let icons: [HostIconSpec]
+
+    public init(icons: [HostIconSpec]) {
+        self.icons = icons.isEmpty ? Self.fallbackIcons : icons
+    }
+
+    public var linuxIcons: [HostIconSpec] {
+        icons.filter { Self.linuxIconIDs.contains($0.id) }
+    }
+
+    public var platformIcons: [HostIconSpec] {
+        icons.filter { !Self.linuxIconIDs.contains($0.id) }
+    }
+
+    public func resolve(_ id: String?) -> HostIconSpec {
+        let trimmed = id?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let effective = (trimmed.isEmpty || trimmed == Self.autoID) ? Self.defaultID : trimmed
+        if let found = icons.first(where: { $0.id == effective }) {
+            return found
         }
-      } else if (t === "session.status" && ["busy", "retry"].includes(props.status?.type)) {
-        if (!turn.active) { turn.active = true; send({ kind: "prompt" }) }
-      } else if (t === "session.finished" || t === "session.error") {
-        // A repeated execution result must not finish the same turn twice.
-        if (!turn.active) return
-        turn.active = false
-        turn.waiting = false
-        const outcome = t === "session.error"
-          ? (props.error?.name === "MessageAbortedError" ? "cancelled" : "failed")
-          : props.outcome
-        send({ kind: "done", outcome })
-      } else if (t === "session.idle" || (t === "session.status" && props.status?.type === "idle")) {
-        // Dedupe opencode's spurious idles (startup/cancel): only a turn
-        // that actually started reports done.
-        if (turn.active) { turn.active = false; turn.waiting = false; send({ kind: "done" }) }
-      } else if (["permission.updated", "permission.ask", "permission.asked", "question.asked"].includes(t)) {
-        // Compatibility path for OpenCode builds that also publish permission
-        // changes on the generic event bus.
-        reportPermission(props)
-      } else if (REPLIES.includes(t)) {
-        turn.waiting = false
-        send({ kind: "tool-complete" })
-      } else if (t === "tool.execute.after") {
-        send({ kind: "tool-complete" })
-      } else if (t === "session.deleted") {
-        turns.delete(sessionId || "pending")
-        send({ kind: "session-end" })
-      }
-    },
-    // OpenCode exposes a named permission hook. Keeping
-    // this separate callback is what guarantees delivery of the full request
-    // context; merely looking for an event named permission.ask is insufficient.
-    "permission.ask": async (input) => {
-      reportPermission(input)
-    },
-  }
-}
+        return icons.first(where: { $0.id == Self.defaultID }) ?? Self.fallbackIcons.last!
+    }
 
-// The shared object entrypoint is supported by OpenCode >= 1.18.29 and V2.
-// Keep only one export: V1 loaders otherwise initialize the bridge twice.
-export default {
-  id: "pebrel",
-  server: PebrelNotify,
-  async setup(ctx) {
-    const bridge = await PebrelNotify(ctx.location)
-    if (!bridge.event) return
-    const controller = new AbortController()
-    const consume = (async () => {
-      for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
-        if (controller.signal.aborted) break
-        // OpenCode routes unlocated session events to their owning location.
-        // Reject explicitly foreign events without dropping those lifecycles.
-        if (event.location && event.location.directory !== ctx.location.directory) continue
-        const data = event.data
-        let type
-        let properties = data
-        switch (event.type) {
-          case "session.execution.started":
-            type = "message.updated"
-            properties = { info: { role: "user", sessionID: data.sessionID, id: event.id } }
-            break
-          case "session.execution.succeeded":
-          case "session.execution.failed":
-          case "session.execution.interrupted":
-            type = "session.finished"
-            properties = { ...data, outcome: event.type === "session.execution.succeeded"
-              ? "succeeded" : event.type === "session.execution.failed" ? "failed" : "cancelled" }
-            break
-          case "permission.asked":
-          case "question.asked":
-            type = "permission.ask"
-            break
-          case "permission.replied":
-          case "question.replied":
-          case "question.rejected":
-            type = "permission.replied"
-            break
-          case "session.tool.success":
-          case "session.tool.failed":
-            type = "tool.execute.after"
-            break
-          case "session.deleted":
-            type = "session.deleted"
-            break
-          default:
-            continue
+    public static func load(_ data: Data) throws -> HostIconCatalog {
+        let decoded = try JSONDecoder().decode([HostIconSpec].self, from: data)
+        guard decoded.contains(where: { $0.id == defaultID }) else {
+            throw DecodingError.dataCorrupted(
+                .init(codingPath: [], debugDescription: "Missing default host icon 'term'")
+            )
         }
-        await bridge.event({ event: { type, properties } })
-      }
-    })().catch(() => {}) // Notification failures must not fail the Agent.
-    return async () => {
-      controller.abort()
-      await bridge.dispose()
-      await consume
+        return HostIconCatalog(icons: decoded)
     }
-  },
+
+    public static let fallback = HostIconCatalog(icons: fallbackIcons)
+
+    private static let fallbackIcons: [HostIconSpec] = [
+        HostIconSpec(id: "linux", glyph: "\u{f17c}", zh: "通用 Linux", en: "Linux", inkEm: 0.76),
+        HostIconSpec(id: "ubuntu", glyph: "\u{f31b}", zh: "Ubuntu", en: "Ubuntu", inkEm: 0.94),
+        HostIconSpec(id: "debian", glyph: "\u{f306}", zh: "Debian", en: "Debian", inkEm: 0.80),
+        HostIconSpec(id: "centos", glyph: "\u{f304}", zh: "CentOS", en: "CentOS", inkEm: 1.00),
+        HostIconSpec(id: "rhel", glyph: "\u{f316}", zh: "Red Hat", en: "Red Hat", inkEm: 1.00),
+        HostIconSpec(id: "fedora", glyph: "\u{f30a}", zh: "Fedora", en: "Fedora", inkEm: 1.00),
+        HostIconSpec(id: "rocky", glyph: "\u{f32b}", zh: "Rocky", en: "Rocky", inkEm: 1.00),
+        HostIconSpec(id: "alpine", glyph: "\u{f300}", zh: "Alpine", en: "Alpine", inkEm: 0.95),
+        HostIconSpec(id: "arch", glyph: "\u{f303}", zh: "Arch", en: "Arch", inkEm: 1.00),
+        HostIconSpec(id: "suse", glyph: "\u{f314}", zh: "openSUSE", en: "openSUSE", inkEm: 1.00),
+        HostIconSpec(id: "nixos", glyph: "\u{f313}", zh: "NixOS", en: "NixOS", inkEm: 1.00),
+        HostIconSpec(id: "kali", glyph: "\u{f327}", zh: "Kali", en: "Kali", inkEm: 1.20),
+        HostIconSpec(id: "freebsd", glyph: "\u{f30c}", zh: "FreeBSD", en: "FreeBSD", inkEm: 0.88),
+        HostIconSpec(id: "macos", glyph: "\u{f302}", zh: "macOS", en: "macOS", inkEm: 0.84),
+        HostIconSpec(id: "windows", glyph: "\u{f17a}", zh: "Windows", en: "Windows", inkEm: 0.81),
+        HostIconSpec(id: "rpi", glyph: "\u{f315}", zh: "树莓派", en: "Raspberry Pi", inkEm: 0.78),
+        HostIconSpec(id: "docker", glyph: "\u{f308}", zh: "容器", en: "Container", inkEm: 0.99),
+        HostIconSpec(id: "server", glyph: "\u{eb50}", zh: "机架 / 裸金属", en: "Rack", inkEm: 0.75),
+        HostIconSpec(id: "cloud", glyph: "\u{f0163}", zh: "云主机", en: "Cloud", inkEm: 1.00),
+        HostIconSpec(id: "term", glyph: "\u{f489}", zh: "通用终端", en: "Terminal", inkEm: 1.00),
+    ]
 }
 
 ```
 
-### Core Architecture Module: `pebrel_app/res/hooks/pi.ts`
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/HostStore.swift`
 ```
-// Pebrel ↔ Pi bridge — AUTO-GENERATED by Pebrel, do not edit.
-import { spawn } from "node:child_process";
-import { openSync, readSync, closeSync } from "node:fs";
-import { randomUUID } from "node:crypto";
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import Foundation
 
-const SOURCE: string = "pi";
+public final class WorkspaceStore {
+    private let fileURL: URL
+    private let encoder: JSONEncoder
+    private let decoder: JSONDecoder
 
-async function supportsSettled(): Promise<boolean> {
-  // OMP 的版本号不对应 Pi 的事件合同，不能据此等待不存在的 settled。
-  if (SOURCE !== "pi") return false;
-  // Pi's loader supplies either package alias (or a bundled virtual module).
-  // A static runtime import of the renamed package prevents old Pi from loading
-  // this extension at all, before any agent_end fallback can be registered.
-  for (const name of ["@earendil-works/pi-coding-agent", "@mariozechner/pi-coding-agent"]) {
-    try {
-      const sdk = await import(name);
-      const version = sdk.VERSION ?? sdk.default?.VERSION;
-      const match = typeof version === "string" && /^(\d+)\.(\d+)\.(\d+)(?:$|[-+])/.exec(version);
-      if (match) {
-        const [, major, minor, patch] = match.map(Number);
-        return major > 0 || minor > 80 || (minor === 80 && patch >= 4);
-      }
-    } catch (_) {}
-  }
-  return false;
-}
+    public init(directory: URL) {
+        self.fileURL = directory.appendingPathComponent("workspace.json", isDirectory: false)
+        let enc = JSONEncoder()
+        enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        enc.dateEncodingStrategy = .iso8601
+        self.encoder = enc
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .iso8601
+        self.decoder = dec
+    }
 
-// Only provider IDs and the native session header are recovery identities.
-// A timestamped basename or a process ID cannot be handed to pi --session.
-function sessionFor(ctx: any): { session_id?: string; session_file?: string } {
-  let direct: string | undefined;
-  let file: string | undefined;
-  try { direct = ctx?.sessionManager?.getSessionId?.() || undefined; } catch (_) {}
-  try { file = ctx?.sessionManager?.getSessionFile?.() || undefined; } catch (_) {}
-  let fd: number | undefined;
-  try {
-    if (typeof file === "string" && file.endsWith(".jsonl")) {
-      fd = openSync(file, "r");
-      const buffer = Buffer.alloc(16384);
-      const length = readSync(fd, buffer, 0, buffer.length, 0);
-      const prefix = buffer.subarray(0, length);
-      const end = prefix.indexOf(10);
-      if (end >= 0) {
-        let header = JSON.parse(prefix.subarray(0, end).toString("utf8"));
-        // OMP 18 writes a fixed-width title record before its session header.
-        if (SOURCE === "omp" && end === 255 && header.type === "title" && header.v === 1) {
-          const next = prefix.indexOf(10, end + 1);
-          if (next > end) header = JSON.parse(prefix.subarray(end + 1, next).toString("utf8"));
+    public static func defaultDirectory() -> URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return base.appendingPathComponent("Pebrel", isDirectory: true)
+    }
+
+    public func load() -> PersistedWorkspace {
+        guard let data = try? Data(contentsOf: fileURL),
+              let workspace = try? decoder.decode(PersistedWorkspace.self, from: data) else {
+            return PersistedWorkspace()
         }
-        if (header.type === "session" && typeof header.id === "string" && header.id
-            && (!direct || direct === header.id)) {
-          return { session_id: header.id, session_file: file };
-        }
-      }
+        return workspace
     }
-  } catch (_) {} finally { if (fd !== undefined) try { closeSync(fd); } catch (_) {} }
-  return typeof direct === "string" && direct ? { session_id: direct } : {};
-}
 
-export default async function (pi: ExtensionAPI) {
-  let active = false;
-  let stopReason = "unknown";
-  // agent_end ends one attempt; agent_settled (Pi 0.80.4+) includes retries.
-  let hasSettled = await supportsSettled();
-  let sequence = 0;
-  const sequenceEpoch = BigInt(Date.now()) * 1000000n;
-  const bridge_instance = randomUUID();
-  const send = (kind: "session-start" | "prompt" | "tool-complete" | "done" | "session-end", ctx?: any, result: { stop_reason?: string } = {}) => {
-    const hook = process.env.PEBREL_HOOK_EXE ?? process.env.NEBULA_HOOK_EXE;
-    if (!hook) return;
-    try {
-      const identity = sessionFor(ctx);
-      const bridge_sequence = (sequenceEpoch + BigInt(++sequence)).toString();
-      const event_id = `${bridge_instance}:${bridge_sequence}`;
-      const child = spawn(hook, [SOURCE, JSON.stringify({
-        kind,
-        ...identity,
-        bridge_instance,
-        bridge_sequence,
-        event_id,
-        cwd: ctx?.cwd || "",
-        ...result,
-      })], {
-        // POSIX 脱离会话会丢失 /dev/tty，使 SSH 的 OSC 传输静默失效。
-        detached: process.platform === "win32",
-        stdio: "ignore",
-        windowsHide: true,
-      });
-      // spawn 的 ENOENT 通过异步事件报告，不能让缺失 helper 终止 Agent。
-      child.on("error", () => {});
-      child.unref();
-    } catch (_) {}
-  };
-
-  const finish = (ctx: any) => {
-    if (!active) return;
-    active = false;
-    send("done", ctx, { stop_reason: stopReason });
-  };
-  pi.on("agent_start", async (_event, ctx) => {
-    active = true;
-    stopReason = "unknown";
-    send("prompt", ctx);
-  });
-  pi.on("agent_end", async (event, ctx) => {
-    if (!active) return;
-    const last = [...(event.messages ?? [])].reverse().find(message => message.role === "assistant");
-    // Never forward provider errors: they may contain requests or credentials.
-    stopReason = last?.role === "assistant" ? last.stopReason ?? "unknown" : "unknown";
-    if (!hasSettled) finish(ctx);
-  });
-  if (hasSettled) {
-    try { pi.on("agent_settled", async (_event, ctx) => finish(ctx)); }
-    catch (_) { hasSettled = false; }
-  }
-  try { pi.on("session_start", async (_event, ctx) => {
-    active = false;
-    stopReason = "unknown";
-    send("session-start", ctx);
-  }); } catch (_) {}
-  try { pi.on("tool_result", async (_event, ctx) => send("tool-complete", ctx)); } catch (_) {}
-  try { pi.on("session_shutdown", async (_event, ctx) => {
-    active = false;
-    send("session-end", ctx);
-  }); } catch (_) {}
+    public func save(_ workspace: PersistedWorkspace) throws {
+        let dir = fileURL.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let data = try encoder.encode(workspace)
+        try data.write(to: fileURL, options: [.atomic])
+    }
 }
 
 ```
 
-### Core Architecture Module: `pebrel_app/res/hooks/remote_bridge.py`
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/Models.swift`
 ```
-"""Bounded, fail-open provider hook delivery to the owning SSH terminal."""
-import base64
-import errno
-from contextlib import contextmanager
-import fcntl
-import hashlib
-import json
-import os
-from pathlib import Path
-import re
-import select
-import shlex
-import stat
-import subprocess
-import sys
-import time
+import Foundation
 
-MAX_PAYLOAD = 1024 * 1024
-MAX_ENVELOPE = 64 * 1024
-MAX_STREAM_FILES = 4096
+public enum AuthMethod: String, Codable, CaseIterable, Sendable {
+    case password
+    case privateKey
+}
 
+public enum SshSessionMode: String, Codable, CaseIterable, Sendable {
+    case standard
+    case persistentTmux
+}
 
-def provider_argv_matches(source, argv):
-    arguments = argv[:3]
-    provider_paths = {"claude": "@anthropic-ai/claude-code/", "pi": "/pi-coding-agent/"}
-    path_match = source in provider_paths and any(provider_paths[source] in arg for arg in arguments)
-    return path_match or any(os.path.basename(arg) in (source, source + ".js", source + ".exe") for arg in arguments)
+public struct HostProfile: Codable, Identifiable, Equatable, Hashable, Sendable {
+    public var id: UUID
+    public var name: String
+    public var host: String
+    public var port: UInt16
+    public var username: String
+    public var icon: String
+    public var authMethod: AuthMethod
+    public var fingerprint: String?
+    public var sessionMode: SshSessionMode
+    public var saveCredential: Bool
+    public var lastConnectedAt: Date?
 
-
-def process_identity(source):
-    """Resolve ancestry here, never accept a PID claimed by provider JSON."""
-    pid = os.getppid()
-    for _ in range(48):
-        try:
-            stat = Path(f"/proc/{pid}/stat").read_text()
-            fields = stat[stat.rfind(")") + 2:].split()
-            argv = [arg.decode("utf-8", "replace") for arg in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")[:3]]
-            if provider_argv_matches(source, argv):
-                return f"{pid}:{fields[19]}"
-            parent = int(fields[1])
-            if parent <= 1 or parent == pid:
-                break
-            pid = parent
-        except (OSError, ValueError, IndexError):
-            break
-    # macOS/BSD: ps supplies the process epoch. No local-host PID is fabricated.
-    pid = os.getppid()
-    for _ in range(24):
-        try:
-            row = subprocess.check_output(
-                ["ps", "-ww", "-p", str(pid), "-o", "ppid=", "-o", "lstart=", "-o", "args="],
-                stderr=subprocess.DEVNULL, timeout=0.15,
-            ).decode().strip().split(None, 6)
-            if len(row) != 7:
-                break
-            # Interpreted providers report the interpreter as comm. Apply the
-            # same bounded argument-position rules as the native process table.
-            if provider_argv_matches(source, shlex.split(row[6])):
-                epoch = hashlib.sha256(" ".join(row[1:6]).encode()).hexdigest()[:16]
-                return f"{pid}:{epoch}"
-            parent = int(row[0])
-            if parent <= 1 or parent == pid:
-                break
-            pid = parent
-        except (OSError, ValueError, subprocess.SubprocessError):
-            break
-    return None
-
-
-def bounded_payload(args):
-    native = args[0] == "codex" and len(args) > 1 and args[1] in ("--hooks=turns", "--hooks=full")
-    if args[0] == "claude" or native:
-        raw = sys.stdin.buffer.read(MAX_PAYLOAD + 1)
-        if len(raw) > MAX_PAYLOAD:
-            while sys.stdin.buffer.read(65536):
-                pass
-            return None, native
-    else:
-        raw = args[-1].encode("utf-8") if len(args) > 1 else b""
-    if len(raw) > MAX_PAYLOAD:
-        return None, native
-    payload = json.loads(raw)
-    return payload if isinstance(payload, dict) else None, native
-
-
-@contextmanager
-def stream_state(token, identity):
-    root = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "pebrel/hooks"
-    root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    if any(parent.is_symlink() for parent in [root, *root.parents]):
-        raise ValueError("hook cache contains a symbolic link")
-    stream = hashlib.sha256((token + ":" + identity).encode()).hexdigest()
-    path = root / stream
-    if not path.exists():
-        count = 0
-        for scanned, old in enumerate(root.iterdir()):
-            if scanned >= MAX_STREAM_FILES:
-                raise ValueError("hook cache cleanup reached its scan budget")
-            count += 1
-            if re.fullmatch(r"[a-f0-9]{64}", old.name) and not old.is_symlink():
-                try:
-                    if time.time() - old.stat().st_mtime > 7 * 86400:
-                        old.unlink()
-                        count -= 1
-                except OSError:
-                    pass
-            if count >= MAX_STREAM_FILES - 2:
-                raise ValueError("hook cache is full")
-    # Serialize every writer to this terminal, including child Agent processes.
-    # Sequence identity remains per process; two OSC frames must never interleave.
-    lock_name = hashlib.sha256((token + ":channel").encode()).hexdigest()
-    lock_fd = os.open(root / lock_name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(lock_fd, "a+b") as lock:
-        deadline = time.monotonic() + 0.3
-        while True:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
-                if time.monotonic() >= deadline:
-                    raise TimeoutError("hook channel is busy")
-                time.sleep(0.005)
-        os.utime(root / lock_name, None)
-        state_fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-        with os.fdopen(state_fd, "a+b") as state:
-            yield state
-
-
-def completion_field(source, native, payload):
-    if (source == "claude" or native) and payload.get("hook_event_name") == "Stop":
-        return "last_assistant_message"
-    if source == "codex" and not native and payload.get("type") == "agent-turn-complete":
-        return "last-assistant-message"
-    if source in ("opencode", "pi") and payload.get("kind") == "done":
-        return "message"
-    return None
-
-
-def encode_envelope(header, payload):
-    return header.encode() + b"\n" + json.dumps(
-        payload, separators=(",", ":"), ensure_ascii=False
-    ).encode("utf-8")
-
-
-def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
-    payload.pop("pebrel_truncated_output", None)
-    owner = owner or process_identity(source)
-    with stream_state(token, owner or source) as state:
-        state.seek(0)
-        previous = state.read(32)
-        sequence = int(previous or b"0") + 1
-        if sequence > 2**64 - 1:
-            return
-        state.seek(0)
-        state.truncate()
-        state.write(str(sequence).encode())
-        state.flush()
-        payload["bridge_sequence"] = sequence
-        header = f"nebula-hook/1 source={source}"
-        if owner:
-            header += " process=" + owner
-        if route:
-            header += " tmux=" + route["context"]
-        if native:
-            header += " codex_hooks=" + mode.split("=", 1)[1]
-        envelope = encode_envelope(header, payload)
-        if len(envelope) > MAX_ENVELOPE:
-            keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
-            compact = {key: payload[key] for key in keep if key in payload}
-            prompt_id = payload.get("prompt_id")
-            if source == "claude" and isinstance(prompt_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", prompt_id):
-                compact["prompt_id"] = prompt_id
-            if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
-                compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
-            if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
-                compact["outcome"] = payload["outcome"]
-            envelope = encode_envelope(header, compact)
-            if len(envelope) > MAX_ENVELOPE and compact.get("hook_event_name") == "StopFailure":
-                # StopFailure alone signals failure. Never lose the turn boundary
-                # because the optional provider diagnostic filled the frame.
-                error = compact.pop("error", None)
-                envelope = encode_envelope(header, compact)
-                if isinstance(error, str) and len(error) > 512:
-                    preview = encode_envelope(header, {**compact, "error": error[:512] + " [truncated]"})
-                    if len(preview) <= MAX_ENVELOPE:
-                        envelope = preview
-            field = completion_field(source, native, payload)
-            answer = payload.get(field)
-            if field and isinstance(answer, str):
-                with_answer = None
-                if len(answer) <= MAX_ENVELOPE - len(envelope):
-                    with_answer = encode_envelope(header, {**compact, field: answer})
-                if with_answer and len(with_answer) <= MAX_ENVELOPE:
-                    envelope = with_answer
-                elif len(answer) > 4000:
-                    # Never put a prefix in a field consumed as the complete answer.
-                    preview = encode_envelope(header, {**compact, "pebrel_truncated_output": answer[:4000]})
-                    if len(preview) <= MAX_ENVELOPE:
-                        envelope = preview
-        if len(envelope) > MAX_ENVELOPE:
-            return
-        osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
-        recover = source == "codex" or (source == "claude" and payload.get("hook_event_name") == "SessionEnd")
-        write_terminal(osc, source, route, deadline, terminal_owner=owner if recover else None)
-
-
-def open_foreground_terminal(source, owner, flags):
-    """Recover a detached hook's foreground Linux PTY, never a payload-supplied PID."""
-    if sys.platform != "linux" or source not in ("claude", "codex") or not owner:
-        return None
-    pid, _, epoch = owner.partition(":")
-    if not pid.isdecimal() or not epoch.isdecimal():
-        return None
-    proc = Path("/proc") / pid
-    stdin = proc / "fd/0"
-    try:
-        if source == "codex":
-            # Only the installed native binary can use this fallback. An argv
-            # match alone also finds wrappers and unrelated commands.
-            ins
-```
-
-### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
-```
-"""SSH file adapter. Policy and provider configuration are supplied by Rust.
-
-The script is sent over an authenticated exec channel, never typed into the
-interactive shell. No credentials or hook tokens are stored by this adapter.
-"""
-import base64
-import fcntl
-import hashlib
-import json
-import os
-from pathlib import Path
-import re
-import shutil
-import subprocess
-import sys
-import tempfile
-
-MAX_FILE = 1024 * 1024
-
-
-def read_file(path):
-    if path.is_symlink():
-        raise ValueError("integration file is a symbolic link")
-    try:
-        with path.open("rb") as stream:
-            content = stream.read(MAX_FILE + 1)
-    except FileNotFoundError:
-        return None
-    if len(content) > MAX_FILE:
-        raise ValueError("integration file exceeds size limit")
-    return content
-
-
-def digest(content):
-    return hashlib.sha256(content).hexdigest() if content is not None else None
-
-
-def capture(program, *args):
-    if not program:
-        return ""
-    try:
-        with tempfile.TemporaryFile() as output:
-            env = dict(os.environ)
-            # Node-managed launchers use /usr/bin/env node. The interpreter
-            # beside the discovered launcher must be reachable too.
-            env["PATH"] = str(Path(program).parent) + os.pathsep + env.get("PATH", "")
-            subprocess.run([program, *args], stdin=subprocess.DEVNULL,
-                           stdout=output, stderr=subprocess.DEVNULL,
-                           timeout=2, check=True, env=env)
-            output.seek(0)
-            return output.read(65536).decode("utf-8", "replace")
-    except (OSError, subprocess.SubprocessError):
-        return ""
-
-
-def find_program(name):
-    found = shutil.which(name)
-    if found:
-        return found
-    home = Path.home()
-    candidates = [home / ".local/bin" / name, home / ".npm-global/bin" / name]
-    nvm = Path(os.environ.get("NVM_DIR", home / ".nvm"))
-    candidates.append(nvm / "current/bin" / name)
-    # Noninteractive login shells commonly skip nvm initialization. Probe
-    # executable files, not shell output, with a bounded version-directory scan.
-    versions = nvm / "versions/node"
-    try:
-        entries = []
-        for i, entry in enumerate(versions.iterdir()):
-            if i >= 128:
-                break
-            version = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", entry.name)
-            if version:
-                entries.append((tuple(map(int, version.groups())), entry))
-        candidates.extend(entry / "bin" / name for _, entry in sorted(entries, reverse=True))
-    except OSError:
-        pass
-    return next((str(path) for path in candidates if path.is_file() and os.access(path, os.X_OK)), None)
-
-
-def locations():
-    home = Path.home()
-    root = Path(os.environ.get("XDG_DATA_HOME", home / ".local/share")) / "pebrel/ai"
-    paths = {
-        "claude": Path(os.environ.get("CLAUDE_CONFIG_DIR", home / ".claude")) / "settings.json",
-        "codex": Path(os.environ.get("CODEX_HOME", home / ".codex")) / "hooks.json",
-        "codex_config": Path(os.environ.get("CODEX_HOME", home / ".codex")) / "config.toml",
-        "opencode": Path(os.environ.get("XDG_CONFIG_HOME", home / ".config")) / "opencode/plugins/pebrel.js",
-        "pi": home / ".pi/agent/extensions/pebrel.ts",
-        "manifest": root / "manifest.json",
-        "disabled": root / "disabled",
-    }
-    for name in ("pebrel-hook", "bridge.py", "remote_tmux.py", "shell.py", "bashrc", ".zshenv", ".zprofile", ".zshrc"):
-        paths[name] = root / name
-    return root, paths
-
-
-def snapshot(detect_codex=False, automatic=False):
-    if sys.version_info < (3, 8):
-        raise ValueError("Python 3.8 or later is required")
-    root, paths = locations()
-    files = {}
-    result = {
-        "version": 1, "root": str(root), "python": sys.executable,
-        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
-        "providers": {}, "codex_version": "", "codex_features": "",
+    enum CodingKeys: String, CodingKey {
+        case id, name, host, port, username, icon, authMethod, fingerprint, sessionMode, saveCredential, lastConnectedAt
     }
 
-    def record(name, path):
-        content = read_file(path)
-        files[name] = {
-            "path": str(path), "sha256": digest(content),
-            "content": content.decode("utf-8") if content is not None else None,
+    public init(
+        id: UUID = UUID(),
+        name: String,
+        host: String,
+        port: UInt16 = 22,
+        username: String,
+        icon: String = HostIconCatalog.defaultID,
+        authMethod: AuthMethod = .password,
+        fingerprint: String? = nil,
+        sessionMode: SshSessionMode = .persistentTmux,
+        saveCredential: Bool = true,
+        lastConnectedAt: Date? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.host = host
+        self.port = port
+        self.username = username
+        self.icon = icon.isEmpty ? HostIconCatalog.defaultID : icon
+        self.authMethod = authMethod
+        self.fingerprint = fingerprint
+        self.sessionMode = sessionMode
+        self.saveCredential = saveCredential
+        self.lastConnectedAt = lastConnectedAt
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        name = try c.decode(String.self, forKey: .name)
+        host = try c.decode(String.self, forKey: .host)
+        port = try c.decode(UInt16.self, forKey: .port)
+        username = try c.decode(String.self, forKey: .username)
+        let decodedIcon = try c.decodeIfPresent(String.self, forKey: .icon) ?? HostIconCatalog.defaultID
+        icon = decodedIcon.isEmpty ? HostIconCatalog.defaultID : decodedIcon
+        authMethod = try c.decode(AuthMethod.self, forKey: .authMethod)
+        fingerprint = try c.decodeIfPresent(String.self, forKey: .fingerprint)
+        sessionMode = try c.decode(SshSessionMode.self, forKey: .sessionMode)
+        saveCredential = try c.decode(Bool.self, forKey: .saveCredential)
+        lastConnectedAt = try c.decodeIfPresent(Date.self, forKey: .lastConnectedAt)
+    }
+
+    public var displayTitle: String {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? host : trimmed
+    }
+
+    public var endpointLabel: String {
+        port == 22 ? "\(username)@\(host)" : "\(username)@\(host):\(port)"
+    }
+}
+
+public struct PairedComputer: Codable, Identifiable, Equatable, Hashable, Sendable {
+    public var id: String
+    public var name: String
+    public var address: String
+    public var online: Bool
+    public var sessionCount: Int
+
+    public init(id: String, name: String, address: String, online: Bool = false, sessionCount: Int = 0) {
+        self.id = id
+        self.name = name
+        self.address = address
+        self.online = online
+        self.sessionCount = sessionCount
+    }
+}
+
+public enum SessionConnectionState: String, Codable, Equatable, Sendable {
+    case connecting
+    case awaitingHostKey
+    case connected
+    case reconnecting
+    case disconnected
+}
+
+public struct ShortcutKey: Codable, Identifiable, Equatable, Hashable, Sendable {
+    public var id: String
+    public var label: String
+    public var hid: UInt16
+    public var modifiers: UInt16
+    public var text: String
+
+    public init(id: String, label: String, hid: UInt16 = 0, modifiers: UInt16 = 0, text: String = "") {
+        self.id = id
+        self.label = label
+        self.hid = hid
+        self.modifiers = modifiers
+        self.text = text
+    }
+
+    public static let defaultAccessoryKeys: [ShortcutKey] = [
+        ShortcutKey(id: "esc", label: "Esc", hid: 0x29),
+        ShortcutKey(id: "tab", label: "Tab", hid: 0x2B),
+        ShortcutKey(id: "up", label: "↑", hid: 0x52),
+        ShortcutKey(id: "down", label: "↓", hid: 0x51),
+        ShortcutKey(id: "left", label: "←", hid: 0x50),
+        ShortcutKey(id: "right", label: "→", hid: 0x4F),
+        ShortcutKey(id: "pipe", label: "|", text: "|"),
+        ShortcutKey(id: "slash", label: "/", text: "/"),
+        ShortcutKey(id: "dash", label: "-", text: "-"),
+        ShortcutKey(id: "tilde", label: "~", text: "~"),
+        ShortcutKey(id: "ctrl-c", label: "^C", hid: 0x06, modifiers: 2),
+        ShortcutKey(id: "ctrl-d", label: "^D", hid: 0x07, modifiers: 2),
+        ShortcutKey(id: "ctrl-l", label: "^L", hid: 0x0F, modifiers: 2)
+    ]
+}
+
+public enum TerminalFontChoice: String, Codable, CaseIterable, Sendable {
+    case jetBrainsMono = "JetBrainsMono-Regular"
+    case mapleMono = "MapleMono-NF-CN-Regular"
+
+    public var displayName: String {
+        switch self {
+        case .jetBrainsMono: return "JetBrains Mono"
+        case .mapleMono: return "Maple Mono NF CN"
         }
-
-    record("disabled", paths.pop("disabled"))
-    if automatic and files["disabled"]["content"] is not None:
-        return result
-    for name, path in paths.items():
-        record(name, path)
-    configured = paths["codex"].parent.is_dir()
-    codex = find_program("codex") if configured or detect_codex else None
-    result["providers"] = {
-        "claude": paths["claude"].parent.is_dir(),
-        "codex": configured or (detect_codex and codex is not None),
-        "opencode": paths["opencode"].parent.parent.is_dir(),
-        "pi": paths["pi"].parent.parent.is_dir(),
     }
-    if codex:
-        result["codex_version"] = capture(codex, "--version")
-        result["codex_features"] = capture(codex, "features", "list")
-    return result
+}
 
+public struct AppSettings: Codable, Equatable, Sendable {
+    public var themeName: String
+    public var followSystem: Bool
+    public var font: TerminalFontChoice
+    public var fontSize: Int
+    public var scrollbackLines: Int
+    public var useCommandComposer: Bool
+    public var customShortcuts: [ShortcutKey]
 
-def replace(path, content, executable=False):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # Refuse symlinked parents as well as the leaf: managed integration files
-    # must not overwrite an unrelated file through a redirection.
-    if any(parent.is_symlink() for parent in [path, *path.parents]):
-        raise ValueError("integration path contains a symbolic link")
-    if content is None:
-        path.unlink(missing_ok=True)
-        return
-    fd, temporary = tempfile.mkstemp(prefix=".pebrel-", dir=path.parent)
-    try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(content)
-            stream.flush()
-            os.fsync(stream.fileno())
-        mode = path.stat().st_mode & 0o777 if path.exists() else (0o700 if executable else 0o600)
-        os.chmod(temporary, mode)
-        os.replace(temporary, path)
-    finally:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
+    public static let minFontSize = 10
+    public static let maxFontSize = 28
+    public static let minScrollbackLines = 500
+    public static let maxScrollbackLines = 5000
 
+    public init(
+        themeName: String = ThemeCatalog.defaultLight,
+        followSystem: Bool = false,
+        font: TerminalFontChoice = .jetBrainsMono,
+        fontSize: Int = 14,
+        scrollbackLines: Int = 2000,
+        useCommandComposer: Bool = false,
+        customShortcuts: [ShortcutKey] = []
+    ) {
+        self.themeName = themeName
+        self.followSystem = followSystem
+        self.font = font
+        self.fontSize = Self.clampFontSize(fontSize)
+        self.scrollbackLines = Self.clampScrollbackLines(scrollbackLines)
+        self.useCommandComposer = useCommandComposer
+        self.customShortcuts = customShortcuts
+    }
 
-def apply(plan):
-    root, paths = locations()
-    root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    if any(parent.is_symlink() for parent in [root, *root.parents]):
-        raise ValueError("integration root contains a symbolic link")
-    lock_fd = os.open(root / ".install.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(lock_fd, "a+b") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        originals = {}
-        for item in plan:
-            name = item["name"]
-            if name not in paths or name in originals:
-                raise ValueError("invalid integration file identity")
-            content = read_file(paths[name])
-            if digest(content) != item["expected"]:
-                raise ValueError("integration file changed during setup")
-            originals[name] = content
-        written = []
-        try:
-            for item in plan:
-                name = item["name"]
-                if digest(read_file(paths[name])) != item["expected"]:
-                    raise ValueError("integration file changed during setup")
-                content = item["content"].encode("utf-8") if item["content"] is not None else None
-                if content is not None and len(content) > MAX_FILE:
-                    raise ValueError("integration file exceeds size limit")
-                if content == originals[name]:
-                    continue
-                replace(paths[name], content, name == "pebrel-hook")
-                written.append((name, digest(content)))
-        except Exception:
-            for name, expected in reversed(written):
-                if digest(read_file(paths[name])) == expected:
-                    replace(paths[name], originals[name], name == "pebrel-hook")
-            raise
-    return {"version": 1, "applied": True}
+    public static func clampFontSize(_ value: Int) -> Int {
+        max(minFontSize, min(maxFontSize, value))
+    }
 
+    public static func clampScrollbackLines(_ value: Int) -> Int {
+        max(minScrollbackLines, min(maxScrollbackLines, value))
+    }
+}
 
-def run(request):
-    try:
-        action = request.get("action", "snapshot")
-        if action == "snapshot":
-            result = snapshot(detect_codex=request.get("detect_codex") is True,
-                              automatic=request.get("automatic") is True)
-        elif action == "apply":
-            result = apply(request["files"])
-        else:
-            raise ValueError("unknown integration action")
-    except Exception as error:
-        # Do not put config contents, command arguments or secrets in diagnostics.
-        result = {"version": 1, "error": type(error).__name__}
-    print("PEBREL_INTEGRATION=" + json.dumps(result, separators=(",", ":")))
+public struct PersistedWorkspace: Codable, Equatable, Sendable {
+    public var hosts: [HostProfile]
+    public var computers: [PairedComputer]
+    public var settings: AppSettings
+    public var connectionOnboardingCompleted: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case hosts, computers, settings, connectionOnboardingCompleted
+    }
+
+    public init(
+        hosts: [HostProfile] = [],
+        computers: [PairedComputer] = [],
+        settings: AppSettings = AppSettings(),
+        connectionOnboardingCompleted: Bool = false
+    ) {
+        self.hosts = hosts
+        self.computers = computers
+        self.settings = settings
+        self.connectionOnboardingCompleted = connectionOnboardingCompleted
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        hosts = try c.decodeIfPresent([HostProfile].self, forKey: .hosts) ?? []
+        computers = try c.decodeIfPresent([PairedComputer].self, forKey: .computers) ?? []
+        settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
+        connectionOnboardingCompleted = try c.decodeIfPresent(Bool.self, forKey: .connectionOnboardingCompleted) ?? false
+    }
+}
 
 ```
 
-### Core Architecture Module: `pebrel_app/res/hooks/remote_shell.py`
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/Palette.swift`
 ```
-"""Start the requested login shell with per-channel integration environment."""
-import os
-from pathlib import Path
-import re
-import sys
+import Foundation
 
+public struct RGB: Decodable, Equatable, Hashable, Sendable {
+    public let packed: UInt32
 
-def main():
-    token = sys.argv[1]
-    if not re.fullmatch(r"[a-fA-F0-9]{32}", token):
-        raise ValueError("invalid channel token")
-    root = str(Path(__file__).resolve().parent)
-    env = os.environ.copy()
-    env.update(PEBREL_REMOTE_HOOK_TOKEN=token, NEBULA_REMOTE_HOOK_TOKEN=token,
-               PEBREL_PANE_REMOTE="1", NEBULA_PANE_REMOTE="1",
-               PEBREL_HOOK_EXE=root + "/pebrel-hook", NEBULA_HOOK_EXE=root + "/pebrel-hook")
-    shell = env.get("SHELL") or "/bin/sh"
-    name = os.path.basename(shell)
-    if name == "bash":
-        env["PEBREL_REMOTE_LOGIN"] = "1"
-        args = [shell, "--rcfile", root + "/bashrc", "-i"]
-    elif name == "zsh":
-        env["NEBULA_ZDOTDIR_WAS_SET"] = "1" if "ZDOTDIR" in env else "0"
-        env["NEBULA_ORIGINAL_ZDOTDIR"] = env.get("ZDOTDIR", "")
-        env["NEBULA_ZSH_INTEGRATION"] = root
-        env["ZDOTDIR"] = root
-        args = [shell, "-il"]
-    else:
-        args = ["-" + name]
-    os.execvpe(shell, args, env)
+    public init(packed: UInt32) {
+        self.packed = packed & 0x00FF_FFFF
+    }
 
+    public init(red: UInt8, green: UInt8, blue: UInt8) {
+        self.packed = UInt32(red) << 16 | UInt32(green) << 8 | UInt32(blue)
+    }
 
-if __name__ == "__main__":
-    main()
+    public init(from decoder: Decoder) throws {
+        var components = try decoder.unkeyedContainer()
+        let red = try components.decode(UInt8.self)
+        let green = try components.decode(UInt8.self)
+        let blue = try components.decode(UInt8.self)
+        packed = UInt32(red) << 16 | UInt32(green) << 8 | UInt32(blue)
+    }
+
+    public var red: Double { Double((packed >> 16) & 0xFF) / 255.0 }
+    public var green: Double { Double((packed >> 8) & 0xFF) / 255.0 }
+    public var blue: Double { Double(packed & 0xFF) / 255.0 }
+
+    public var isDark: Bool {
+        (0.2126 * red + 0.7152 * green + 0.0722 * blue) < 0.5
+    }
+}
+
+public struct Palette: Decodable, Equatable, Sendable {
+    public let shell: RGB?
+    public let background, foreground, muted, accent, selected, line, red: RGB
+    public let green, yellow, blue, purple, cyan: RGB?
+    public let ansi: [RGB]
+
+    public init(
+        shell: RGB? = nil,
+        background: RGB,
+        foreground: RGB,
+        muted: RGB,
+        accent: RGB,
+        selected: RGB,
+        line: RGB,
+        red: RGB,
+        green: RGB? = nil,
+        yellow: RGB? = nil,
+        blue: RGB? = nil,
+        purple: RGB? = nil,
+        cyan: RGB? = nil,
+        ansi: [RGB]
+    ) {
+        self.shell = shell
+        self.background = background
+        self.foreground = foreground
+        self.muted = muted
+        self.accent = accent
+        self.selected = selected
+        self.line = line
+        self.red = red
+        self.green = green
+        self.yellow = yellow
+        self.blue = blue
+        self.purple = purple
+        self.cyan = cyan
+        self.ansi = ansi
+    }
+
+    public var pageBackground: RGB { shell ?? background }
+    public var isDark: Bool { background.isDark }
+    public var statusGreen: RGB { green ?? accent }
+    public var statusYellow: RGB { yellow ?? accent }
+
+    public static func load(_ data: Data) throws -> [String: Palette] {
+        let catalog = try JSONDecoder().decode([String: Palette].self, from: data)
+        guard catalog["MintLight"] != nil, catalog.values.allSatisfy({ $0.ansi.count == 16 }) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        return catalog
+    }
+}
+
+public struct ThemeCatalog: Sendable {
+    public static let defaultLight = "MintLight"
+    public static let defaultDark = "MintDark"
+
+    public let palettes: [String: Palette]
+
+    public init(palettes: [String: Palette]) {
+        self.palettes = palettes
+    }
+
+    public var orderedNames: [String] {
+        let preferred = [
+            "MintLight", "MintDark", "GlassLight", "GlassDark",
+            "BreezeLight", "BreezeDark", "Paper", "Nord", "NordLight",
+            "CatppuccinLatte", "CatppuccinFrappe", "CatppuccinMacchiato", "CatppuccinMocha",
+            "LimestoneLight", "LinenLight", "SilverLight"
+        ]
+        let existing = preferred.filter { palettes[$0] != nil }
+        let rest = palettes.keys.filter { !existing.contains($0) }.sorted()
+        return existing + rest
+    }
+
+    public func resolve(themeName: String, followSystem: Bool, systemIsDark: Bool) -> (name: String, palette: Palette) {
+        if followSystem {
+            let preferred = systemIsDark ? Self.defaultDark : Self.defaultLight
+            if let palette = palettes[preferred] {
+                return (preferred, palette)
+            }
+            if let fallback = orderedNames.first(where: { palettes[$0]?.isDark == systemIsDark }),
+               let palette = palettes[fallback] {
+                return (fallback, palette)
+            }
+        }
+        if let palette = palettes[themeName] {
+            return (themeName, palette)
+        }
+        if let fallback = palettes[Self.defaultLight] {
+            return (Self.defaultLight, fallback)
+        }
+        let first = orderedNames[0]
+        return (first, palettes[first]!)
+    }
+
+    public static func displayName(for key: String) -> String {
+        switch key {
+        case "MintLight": return "Mint Light"
+        case "MintDark": return "Mint Dark"
+        case "GlassLight": return "Glass Light"
+        case "GlassDark": return "Glass Dark"
+        case "BreezeLight": return "Breeze Light"
+        case "BreezeDark": return "Breeze Dark"
+        case "NordLight": return "Nord Light"
+        case "CatppuccinLatte": return "Catppuccin Latte"
+        case "CatppuccinFrappe": return "Catppuccin Frappe"
+        case "CatppuccinMacchiato": return "Catppuccin Macchiato"
+        case "CatppuccinMocha": return "Catppuccin Mocha"
+        case "LimestoneLight": return "Limestone Light"
+        case "LinenLight": return "Linen Light"
+        case "SilverLight": return "Silver Light"
+        default: return key
+        }
+    }
+}
 
 ```
 
-### Core Architecture Module: `pebrel_app/res/hooks/remote_tmux.py`
+### Core Architecture Module: `mobile/ios/PebrelCore/Sources/PebrelCore/TerminalInput.swift`
 ```
-"""Short-lived routes from an active remote pane to its owning SSH PTY.
+import Foundation
 
-Called over authenticated exec for observations; imported by the hook bridge for
-delivery. No server options, pane input, daemon or transcript files are involved.
-"""
-import hashlib
-import json
-import os
-from pathlib import Path
-import re
-import select
-import shlex
-import stat
-import subprocess
-import sys
-import tempfile
-import time
+public enum ModifierLatch: Equatable, Sendable {
+    case off
+    case once
+    case locked
 
-TTL = 10
-MAX_ROUTES = 128
-CLIENT_FORMAT = "#{client_tty}\t#{session_id}\t#{session_created}:#{pid}\t#{window_id}\t#{pane_id}"
-PANE_FORMAT = "#{pane_pid}\t#{pane_tty}\t#{pane_current_command}\t#{pane_title}"
+    public var isActive: Bool { self != .off }
 
+    public mutating func tap() {
+        switch self {
+        case .off: self = .once
+        case .once, .locked: self = .off
+        }
+    }
 
-def capture(argv, deadline, limit=65536):
-    """Bound both child lifetime and stdout, including malformed remote pane formats."""
-    with subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL) as child:
-        output = bytearray()
-        try:
-            while True:
-                remaining = deadline - time.monotonic()
-                if remaining <= 0 or not select.select([child.stdout], [], [], remaining)[0]:
-                    raise TimeoutError("remote pane observation expired")
-                chunk = os.read(child.stdout.fileno(), min(8192, limit + 1 - len(output)))
-                if not chunk:
-                    if child.wait(timeout=max(0.001, deadline - time.monotonic())):
-                        raise ValueError("remote pane query failed")
-                    return output.decode("utf-8", "replace")
-                output.extend(chunk)
-                if len(output) > limit:
-                    raise ValueError("remote pane output exceeds budget")
-        finally:
-            if child.poll() is None:
-                child.kill()
-                child.wait()
+    public mutating func doubleTap() {
+        self = (self == .locked) ? .off : .locked
+    }
 
+    public mutating func consumeIfOnce() {
+        if self == .once {
+            self = .off
+        }
+    }
+}
 
-def process(pid, deadline):
-    pid = int(pid)
-    if pid <= 0 or time.monotonic() >= deadline:
-        raise ValueError("invalid process identity")
-    try:
-        raw = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8")
-        fields = raw[raw.rfind(")") + 2:].split()
-        with open(f"/proc/{pid}/cmdline", "rb") as source:
-            argv = source.read(4096).split(b"\0")[:3]
-        return dict(pid=pid, parent=int(fields[1]), group=int(fields[2]),
-                    foreground=int(fields[5]), device=int(fields[4]) & 0xffffffff,
-                    epoch=fields[19], argv=[arg.decode("utf-8", "replace") for arg in argv])
-    except FileNotFoundError:
-        if Path("/proc/self/stat").exists():
-            raise
-    # BSD/macOS expose the same identity through ps. Unknown fields fail closed.
-    row = capture(["ps", "-ww", "-p", str(pid), "-o", "ppid=", "-o", "pgid=",
-                   "-o", "tpgid=", "-o", "tty=", "-o", "lstart=", "-o", "args="],
-                  min(deadline, time.monotonic() + 0.15), 8192).strip().split(None, 9)
-    if len(row) != 10:
-        raise ValueError("process identity is unavailable")
-    tty = row[3] if row[3].startswith("/") else "/dev/" + row[3]
-    return dict(pid=pid, parent=int(row[0]), group=int(row[1]), foreground=int(row[2]),
-                device=os.stat(tty).st_rdev,
-                epoch=hashlib.sha256(" ".join(row[4:9]).encode()).hexdigest()[:16],
-                argv=shlex.split(row[9])[:3])
+public struct TerminalModifierState: Equatable, Sendable {
+    public var ctrl: ModifierLatch = .off
+    public var alt: ModifierLatch = .off
 
+    public init(ctrl: ModifierLatch = .off, alt: ModifierLatch = .off) {
+        self.ctrl = ctrl
+        self.alt = alt
+    }
 
-def process_key(value):
-    return f"{value['pid']}:{value['epoch']}"
+    public var mask: UInt16 {
+        var value: UInt16 = 0
+        if ctrl.isActive { value |= 2 }
+        if alt.isActive { value |= 4 }
+        return value
+    }
 
+    public mutating func consumeOnce() {
+        ctrl.consumeIfOnce()
+        alt.consumeIfOnce()
+    }
+}
 
-def owns_tty(value, tty):
-    info = os.stat(tty, follow_symlinks=False)
-    return stat.S_ISCHR(info.st_mode) and info.st_uid == os.getuid() and value["device"] == info.st_rdev
+public enum HostValidationError: Error, Equatable, Sendable {
+    case emptyHost
+    case invalidPort
+    case emptyUsername
+}
 
+public enum InputValidation {
+    public static func validateHost(host: String, portText: String, username: String) -> Result<UInt16, HostValidationError> {
+        let trimmedHost = host.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedHost.isEmpty, !trimmedHost.contains(where: \.isWhitespace) else {
+            return .failure(.emptyHost)
+        }
+        let trimmedPort = portText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let portNumber: UInt16
+        if trimmedPort.isEmpty {
+            portNumber = 22
+        } else if let parsed = UInt16(trimmedPort), parsed > 0 {
+            portNumber = parsed
+        } else {
+            return .failure(.invalidPort)
+        }
+        guard !username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return .failure(.emptyUsername)
+        }
+        return .success(portNumber)
+    }
 
-def query(route, *args, deadline):
-    command = [route["executable"], "-u"]
-    if route["socket"]:
-        command += ["-S", route["socket"]]
-    return capture(command + list(args), min(deadline, time.monotonic() + 0.5))
+    /// Strips non-digits, truncates to 8 digits, and formats as `1234-5678`.
+    public static func formatPairingCode(_ raw: String) -> String {
+        let digits = String(raw.filter(\.isASCII).filter(\.isNumber).prefix(8))
+        if digits.count <= 4 {
+            return digits
+        }
+        let split = digits.index(digits.startIndex, offsetBy: 4)
+        return "\(digits[..<split])-\(digits[split...])"
+    }
 
+    public static func pairingDigits(_ raw: String) -> String {
+        String(raw.filter(\.isASCII).filter(\.isNumber).prefix(8))
+    }
 
-def clients(route, deadline):
-    rows = query(route, "list-clients", "-F", CLIENT_FORMAT, deadline=deadline)
-    return [line.split("\t") for line in rows.splitlines() if len(line.split("\t")) == 5]
+    /// Maps an ASCII character to its USB HID keyboard usage ID and unshifted codepoint
+    /// (for Ctrl/Alt encoding via `pebrel_vt_key` / `ghostty_key_event_set_utf8`).
+    public static func hidUsage(for scalar: UnicodeScalar) -> (hid: UInt16, shifted: Bool, unshifted: UInt32)? {
+        let value = scalar.value
+        if value >= 0x61 && value <= 0x7A { // a-z
+            return (UInt16(0x04 + (value - 0x61)), false, value)
+        }
+        if value >= 0x41 && value <= 0x5A { // A-Z -> unshifted lowercase
+            return (UInt16(0x04 + (value - 0x41)), true, value + 0x20)
+        }
+        switch value {
+        case 0x0D, 0x0A: return (0x28, false, 0)     // Return
+        case 0x1B: return (0x29, false, 0)           // Escape
+        case 0x08, 0x7F: return (0x2A, false, 0)     // Backspace
+        case 0x09: return (0x2B, false, 0)           // Tab
+        case 0x20: return (0x2C, false, 0x20)        // Space
+        case 0x31...0x39: return (UInt16(0x1E + (value - 0x31)), false, value) // 1-9
+        case 0x30: return (0x27, false, 0x30)        // 0
+        case 0x2D: return (0x2D, false, 0x2D)        // -
+        case 0x5F: return (0x2D, true, 0x2D)         // _
+        case 0x3D: return (0x2E, false, 0x3D)        // =
+        case 0x2B: return (0x2E, true, 0x3D)         // +
+        case 0x5B: return (0x2F, false, 0x5B)        // [
+        case 0x7B: return (0x2F, true, 0x5B)         // {
+        case 0x5D: return (0x30, false, 0x5D)        // ]
+        case 0x7D: return (0x30, true, 0x5D)         // }
+        case 0x5C: return (0x31, false, 0x5C)        // \
+        case 0x7C: return (0x31, true, 0x5C)         // |
+        case 0x3B: return (0x33, false, 0x3B)        // ;
+        case 0x3A: return (0x33, true, 0x3B)         // :
+        case 0x27: return (0x34, false, 0x27)        // '
+        case 0x22: return (0x34, true, 0x27)         // "
+        case 0x60: return (0x35, false, 0x60)        // `
+        case 0x7E: return (0x35, true, 0x60)         // ~
+        case 0x2C: return (0x36, false, 0x2C)        // ,
+        case 0x3C: return (0x36, true, 0x2C)         // <
+        case 0x2E: return (0x37, false, 0x2E)        // .
+        case 0x3E: return (0x37, true, 0x2E)         // >
+        case 0x2F: return (0x38, false, 0x2F)        // /
+        case 0x3F: return (0x38, true, 0x2F)         // ?
+        case 0x5E: return (0x23, true, 0x36)         // ^ (Shift+6)
+        case 0x40: return (0x1F, true, 0x32)         // @ (Shift+2)
+        default: return nil
+        }
+    }
 
+    /// Returns true if a string is safe to pass to `ghostty_key_event_set_utf8`:
+    /// non-empty, not a UIKit symbolic key name ("UIKeyInput..."), and contains
+    /// no C0/DEL control codes or Apple PUA function-key scalars (U+F700..U+F8FF).
+    public static func isPrintableKeyText(_ text: String) -> Bool {
+        guard !text.isEmpty, !text.hasPrefix("UIKeyInput") else { return false }
+        return text.unicodeScalars.allSatisfy { s in
+            s.value >= 0x20 && s.value != 0x7F && !(s.value >= 0xF700 && s.value <= 0xF8FF)
+        }
+    }
 
-def client_matches(route, rows):
-    expected = [route[key] for key in ("tty", "session", "identity", "window", "pane")]
-    return sum(row[0] == route["tty"] for row in rows) == 1 and expected in rows
+    public static func sshErrorSummary(_ code: String, chinese: Bool) -> String {
+        switch code {
+        case "AUTH":
+            return chinese ? "认证失败，请检查用户名、密码或私钥" : "Authentication failed. Check username, password, or private key."
+        case "KEY":
+            return chinese ? "私钥格式无效或需要解密" : "Private key is invalid or unsupported."
+        case "HOST_KEY_CHANGED":
+            return chinese ? "主机指纹已变更，已阻止连接" : "Host fingerprint changed; connection blocked."
+        case "TRUST_REJECTED":
+            return chinese ? "已拒绝未知主机指纹" : "Host fingerprint rejected."
+        case "UNKNOWN_HOST":
+            return chinese ? "无法解析主机地址" : "Could not resolve host address."
+        case "NETWORK":
+            return chinese ? "网络连接中断或无法到达主机" : "Network error or host unreachable."
+        case "TIMEOUT":
+            return chinese ? "连接超时" : "Connection timed out."
+        case "CHANNEL":
+            return chinese ? "远端终端通道已关闭" : "Remote terminal channel closed."
+        case "CLOSED":
+            return chinese ? "SSH 连接已断开" : "SSH connection closed."
+        case "INVALID_INPUT":
+            return chinese ? "主机或凭据参数无效" : "Invalid host or credential parameters."
+        default:
+            return code
+        }
+    }
 
+    /// Returns false for authentication, key, host-trust, or parameter errors
+    /// that require explicit user action instead of silent foreground reconnect.
+    public static func allowsAutoReconnect(forSshError code: String) -> Bool {
+        switch code {
+        case "AUTH", "KEY", "HOST_KEY_CHANGED", "TRUST_REJECTED", "INVALID_INPUT":
+            return false
+        default:
+            return true
+        }
+    }
+}
 
-def pane(route, deadline):
-    target = f"{route['session']}:{route['window']}.{route['pane']}"
-    fields = query(route, "display-message", "-p", "-t", target, PANE_FORMAT,
-                  deadline=deadline).rstrip("\n").split("\t", 3)
-    if len(fields) != 4:
-        raise ValueError("invalid pane metadata")
-    root = process(fields[0], deadline)
-    if not owns_tty(root, fields[1]):
-        raise ValueError("pane no longer owns its terminal")
-    foreground = process(root["foreground"], deadline)
-    if not owns_tty(foreground, fields[1]):
-        raise ValueError("foreground process left the pane")
-    return dict(root=root, foreground=foreground, tty=fields[1],
-                command=fields[2][:256], title=fields[3][:4096])
-
-
-def route_directory():
-    # The installed bridge path is stable even when an old server inherited
-    # a different XDG_CACHE_HOME or no Pebrel environment at all.
-    root = Path(__file__).absolute().parent / "tmux-routes"
-    if any(path.is_symlink() for path in (root, *root.parents)):
-        raise ValueError("remote pane route directory contains a symbolic link")
-    root.mkdir(mode=0o700, exist_ok=True)
-    info = root.stat()
-    if info.st_uid != os.getuid() or info.st_mode & 0o077:
-        raise ValueError("remote pane route directory is not private")
-    return root
-
-
-def route_paths(root):
-    found = []
-    for index, entry in enumerate(root.iterdir()):
-        if index >= MAX_ROUTES * 2:
-            raise ValueError("remote pane route scan exceeds budget")
-        if re.fullmatch(r"[a-f0-9]{64}\.json", entry.name):
-            found.append(entry)
-    return found
-
-
-def read_route(path):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(fd, "rb") as source:
-        info = os.fstat(source.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
-            raise ValueError("remote pane route is not private")
-        raw = source.read(16385)
-    if len(raw) > 16384:
-        raise ValueError("remote pane route exceeds budget")
-    route = json.loads(raw)
-    if route.get("version") != 1 or not 0 <= time.time() - route["updated"] <= TTL:
-        return None
-    return route
-
-
-def register(route):
-    root = route_directory()
-    paths = route_paths(root)
-    for path in paths:
-        try:
-            if read_route(path) is None:
-                path.unlink()
-        except (OSError, ValueError, KeyError):
-            pass
-    name = hashlib.sha256(route["token"].encode()).hexdigest() + ".json"
-    if len(route_paths(root)) >= MAX_ROUTES and not (root / name).exists():
-        raise ValueError("remote pane route directory is full")
-    path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root, delete=False) as output:
-            path = Path(output.name)
-            json.dump(route, output, ensure_ascii=False, separators=(",", ":"))
-        os.replace(path, root / name)
-    finally:
-        if path is not None:
-            path.unlink(missing_ok=True)
-
-
-def observe(route):
-    deadline = time.monotonic() + 2
-    if not re.fullmatch(r"[a-fA-F0-9]{32}", route["token"]):
-        raise ValueError("invalid channel token")
-    outer = process(route["pid"], deadline)
-    if not owns_tty(outer, route["tty"]) or not client_matches(route, clients(route, deadline)):
-        raise ValueError("SSH client no longer owns this pane")
-    current = pane(route, deadline)
-    server = process(route["identity"].split(":")[1], deadline)
-    socket = query(route, "display-message", "-p", "#{socket_path}", deadline=deadline).strip()
-    if not socket.startswith("/") or any(ord(char) < 32 for char in socket):
-        raise ValueError("invalid remote pane socket")
-    route["socket"] = socket
-    screen = query(route, "capture-pane", "-p", "-t", route["pane"], deadline=deadline)
-    # A switched pane or foreground job must not inherit the preceding snapshot.
-    if not client_matches(route, clients(route, deadline)):
-        raise ValueError("remote pane client switched panes")
-    latest = pane(route, deadline)
-    if process_key(current["foreground"]) != process_key(latest["foreground"]):
-        raise ValueError("remote pane foreground job changed")
-    route.update(version=1, updated=time.time(), outer=process_key(outer),
-                 server=process_key(server), foreground=process_key(current["foreground"]),
-                 pane_pid=current["root"]["pid"], pane_tty=current["tty"],
-                 program=current["foreground"]["argv"])
-    scope = [route[key] for key in ("token", "tty", "outer", "socket", "server", "session",
-                                    "identity", "window", "pane", "foreground", "program")]
-    route["context"] = hashlib.sha256(json.dumps(scope, separators=(",", ":")).encode()).hexdigest()
-    register(route)
-    return dict(context=route["context"], command=current["command"], title=current["title"],
-                argv=current["foreground"]["argv"], screen="\n".join(screen.splitlines()[-24:])[-32768:])
-
-
-def descendant(child, root_pid, deadline):
-    for _ in range(48):
-        if child["pid"] == root_pid:
-            return True
-        if child["parent"] <= 1 or child["parent"] == child["pid"]:
-            break
-        child = process(child["parent"], deadline)
-    return False
-
-
-def destinations(owner, deadline):
-    """Never fall back to writing an unscoped OSC inside a remote pane."""
-    if not owner or not re.fullmatch(r"%\d+", os.environ.get("TMUX_PANE", "")):
-        return []
-    environment = os.environ.get("TMUX", "").rsplit(",", 2)
-    if len(environment) != 3:
-        return []
-    socket, server_pid, _ = environment
-    routes = []
-    for path in route_paths(route_directory()):
-        try:
-            route = read_route(path)
-            if (route and rout
 ```
 
 
@@ -1568,58 +1296,79 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96acb446` (2026-12-21)
-**Commit Message**: Merge pull request #1303 from Kuddev/fix/ctrl-wheel-gesture-origin
+### Incident Patch 1: `ba65f970` (2026-12-22)
+**Commit Message**: Merge pull request #1324 from Kuddev/fix/windows-reuse-conpty-drain
 
-fix(terminal): prevent scroll momentum from becoming Ctrl-wheel font zoom
+fix(pty): reuse the ConPTY reader to drain output during shutdown
 
-**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md` (added, +53/-0)
+**File**: `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md` (added, +74/-0)
 ```diff
-@@ -0,0 +1,53 @@
-+# Ctrl must not convert a scroll tail into font zoom
+@@ -0,0 +1,74 @@
++# Reuse the ConPTY reader during close
 +
 +## Status
 +
-+Implemented for GPUI terminal wheel events.
++Implemented; Windows native verification outstanding.
 +
 +## Context
 +
-+A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
-+The font changed many steps despite no new zoom gesture.
++`ClosePseudoConsole` can wait for the host to flush output after the event loop
++has stopped consuming it. If the bounded forwarding pipe fills, the native
++reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
++and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
++need a consumer before backend destruction.
 +
 +## Evidence
 +
-+The old path consulted the modifiers of each delta and persisted one font step
-+for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
-+and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
-+`Ended` phase; the latter can have zero delta and precede momentum.
++The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
++expects thread creation to succeed, so resource exhaustion could panic during
++cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
++does not identify the failing call site.
++
++In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
++stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
++registers the waker and rechecks closure before returning Pending. An unpark
++before park leaves a token. A native read already in progress is **not**
++cancelled: it can finish on output or EOF. Its poll may still return a positive
++count, but the next fill observes closure. A zero count alone does not identify
++which side ended.
 +
 +## Decision
 +
-+Keep one timestamp per terminal view. A physical scroll without the zoom chord
-+blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
-+extends the interval. An explicit start resets the decision immediately. End
-+and cancellation cannot zoom. Consume rejected events before application mouse
-+reporting, history scrolling, resizing or settings writes. Runtime scroll
-+requests do not enter the gesture guard.
++[UnblockedReader](../../../../../pebrel_terminal/src/tty/windows/blocking.rs) publishes
++explicit teardown before taking and dropping the consumer. On zero, the original
++worker checks `Writer::is_closed` (acquiring the close store) and the teardown
++flag. Only then does it release the forwarding buffer and copy native output to
++`io::sink()` until EOF or a terminal error. `Read::chain(io::empty())` remembers
++native EOF even if it arrived during close or after earlier bytes in one fill;
++a zero-length destination at the ring boundary does not latch EOF. Interrupted
++reads retry; Windows broken pipe ends normally.
 +
 +## Rejected alternatives
 +
-+Waiting a fixed time after the first delta admits the end of a long fling.
-+Requiring an explicit start breaks wheels that never send one. Turning zoom
-+off would discard intentional shortcuts.
++- Ignoring thread creation failure can leave the host without a drain.
++- Draining or joining synchronously can wait for EOF that requires the caller
++  to enter console close first.
++- Draining on every consumer drop would retain arbitrary sources unnecessarily.
 +
 +## Consequences
 +
-+No timer, allocation or additional I/O. On devices without phases a deliberate
-+Ctrl-wheel burst immediately after ordinary scrolling is indistinguishable from
-+momentum and may require a short pause. A fresh Ctrl gesture is not delayed.
++One shared flag per reader at construction; no extra thread, replacement pipe,
++join or native read in the teardown request. Normal reads still fill piper
++in place. The existing native close may itself block; this does not add a
++close timeout or change worker creation at PTY startup. Native EOF still
++requires releasing the parent's copy of the host output writer.
 +
 +## Validation
 +
-+`wheel_zoom.rs` exercises 120 consecutive tail events and explicit phase changes
-+using controlled timestamps. The pointer test sends a scroll, zero-delta end,
-+Ctrl tail and fresh Ctrl start through GPUI, checking font and scroll position.
++The controlled-source tests in `blocking.rs` cover full and idle pipes, worker
++identity, interruption, EOF racing close, terminal errors, ordinary drop and
++buffered delivery. A Linux arm64 rustc probe using the locked piper source and
++an IOCP substitute counted one `spawn_named` at reader creation and zero at
++teardown (previously one at teardown). With a 1 MiB pipe, 8 MiB + 13 bytes
++matched byte-for-byte normally and were consumed through EOF on teardown.
++This is not a Windows host test. The [native lifecycle test](../../../../../pebrel_terminal/tests/windows_pty_lifecycle.rs)
++remains necessary for host shutdown and handle recovery.
 +
 +## Supersedes
 +
@@ -1627,637 +1376,474 @@ fix(terminal): prevent scroll momentum from becoming Ctrl-wheel font zoom
 +
 +## Revisit when
 +
-+Prefer platform momentum metadata if GPUI exposes it consistently, or revisit
-+the gap if input traces show missed intentional zoom gestures.
++Recheck the wake, closure ordering and zero-count contracts on piper changes,
++or remove this handoff if native output no longer uses a blocking reader.
 ```
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +2/-0)
+**File**: `pebrel_terminal/src/tty/windows/blocking.rs` (modified, +177/-65)
 ```diff
-@@ -39,6 +39,7 @@ mod startup_command;
- pub(super) mod startup_tests;
- mod tab_identity;
- mod typography;
-+mod wheel_zoom;
+@@ -2,6 +2,7 @@
  
- pub use broadcast::TerminalInput;
- pub use runtime::InputOrigin;
-@@ -478,6 +479,7 @@ pub struct TerminalView {
-     /// Invalidates older settle timers when a newer layout observation wins.
-     resize_epoch: u64,
-     scroll_px: f32,
-+    wheel_zoom: wheel_zoom::WheelZoom,
-     selecting: bool,
-     /// 拖选越界后的自动回滚 tick 世代：停止或重开一轮就 +1，让在途的旧
-     /// 定时器链自行失效（同 `cursor_blink_epoch` 的模式）。
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +7/-0)
-```diff
-@@ -977,6 +977,13 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        // Only physical events own the gesture. Runtime scroll requests go
-+        // straight to on_scroll_target and cannot suppress a user's next zoom.
-+        let ctrl = event.modifiers.control && !event.modifiers.alt;
-+        if self.wheel_zoom.suppress_tail(event.touch_phase, ctrl, std::time::Instant::now()) {
-+            cx.stop_propagation();
-+            return;
-+        }
-         self.on_scroll_target(event, false, window, cx);
-     }
+ use std::io::prelude::*;
+ use std::marker::PhantomData;
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Mutex};
+ use std::task::{Context, Poll, Wake, Waker};
+ use std::{io, thread};
+@@ -39,8 +40,11 @@ pub struct UnblockedReader<R> {
+     /// The event to send about completion.
+     interest: Arc<Registration>,
  
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +38/-0)
-```diff
-@@ -744,6 +744,44 @@ fn pi_wheel_pages_remote_fullscreen_without_mouse_reporting(cx: &mut TestAppCont
-     assert!(!receiver.try_iter().any(|message| matches!(message, Msg::Input(_))));
- }
+-    /// The pipe that we are reading from.
+-    pipe: Reader,
++    /// Taken only when the terminal stops consuming output for good.
++    pipe: Option<Reader>,
++
++    /// Only explicit ConPTY teardown needs reads to outlive the consumer.
++    drain: Arc<AtomicBool>,
  
-+#[gpui::test]
-+fn pressing_ctrl_after_scrolling_drops_momentum_without_changing_font(cx: &mut TestAppContext) {
-+    use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
-+    use gpui::TouchPhase;
-+
-+    let _fixture_guard = lock_theme_studio();
-+    let _guard = SettingsBytesGuard::capture();
-+    let (terminal, mut cx) = terminal_with_history(cx);
-+    cx.update(|_, cx| {
-+        let settings = cx.global_mut::<Settings>();
-+        settings.font_size_px = 15.0;
-+        settings.ctrl_wheel_font_zoom = true;
-+    });
-+    let position = cx.debug_bounds("mouse-terminal").unwrap().center();
-+    cx.simulate_mouse_move(position, None, Modifiers::default());
-+    let wheel = |cx: &mut VisualTestContext, phase, delta, control| {
-+        cx.simulate_event(gpui::ScrollWheelEvent {
-+            position,
-+            delta: gpui::ScrollDelta::Pixels(point(px(0.0), px(delta))),
-+            modifiers: Modifiers { control, ..Modifiers::default() },
-+            touch_phase: phase,
-+        });
-+    };
-+    wheel(&mut cx, TouchPhase::Moved, 60.0, false);
-+    let state = |cx: &VisualTestContext| {
-+        terminal.read_with(cx, |view, _| (view.font_size, view.scroll_state().0))
-+    };
-+    let before = state(&cx);
-+    assert!(before.1 > 0);
-+    wheel(&mut cx, TouchPhase::Ended, 0.0, false);
-+    for delta in [14.0, 8.0, 3.0, 0.5, -0.25] {
-+        wheel(&mut cx, TouchPhase::Moved, delta, true);
-+        assert_eq!(state(&cx), before);
-+    }
-+    wheel(&mut cx, TouchPhase::Started, 60.0, true);
-+    assert_eq!(state(&cx).0, px(16.0));
-+}
-+
- #[gpui::test]
- fn ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll(cx: &mut TestAppContext) {
-     use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/startup.rs` (modified, +1/-0)
-```diff
-@@ -510,6 +510,7 @@ impl TerminalView {
-             structural_resize: false,
-             resize_epoch: 0,
-             scroll_px: 0.0,
-+            wheel_zoom: Default::default(),
-             selecting: false,
-             selection_scroll_epoch: 0,
-             selection_scroll_active: false,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/wheel_zoom.rs` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+//! Keep control pressed during an existing scroll from turning its tail into zoom.
-+use gpui::TouchPhase;
-+use std::time::{Duration, Instant};
-+
-+/// Wheels on Windows/X11/Wayland can report only `Moved`. Count a quiet gap,
-+/// not a fixed timeout from the first event: momentum can last several seconds.
-+const WHEEL_GAP: Duration = Duration::from_millis(180);
-+
-+#[derive(Default)]
-+pub(super) struct WheelZoom {
-+    last_scroll: Option<Instant>,
-+}
-+
-+impl WheelZoom {
-+    /// A new explicit gesture wins immediately, even within the quiet gap.
-+    /// Some trackpads send Ended (zero delta), then momentum as more Moved events.
-+    pub(super) fn suppress_tail(&mut self, phase: TouchPhase, ctrl: bool, now: Instant) -> bool {
-+        match phase {
-+            TouchPhase::Started => {
-+                self.last_scroll = (!ctrl).then_some(now);
-+                false
-+            },
-+            TouchPhase::Ended | TouchPhase::Cancelled => {
-+                self.last_scroll = Some(now);
-+                ctrl || phase == TouchPhase::Cancelled
-+            },
-+            TouchPhase::Moved => {
-+                let continuing = self
-+                    .last_scroll
-+                    .is_some_and(|last| now.saturating_duration_since(last) < WHEEL_GAP);
-+                self.last_scroll = (!ctrl || continuing).then_some(now);
-+                ctrl && continuing
-+            },
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use TouchPhase::*;
-+
-+    #[test]
-+    fn moved_only_scroll_never_turns_into_zoom_mid_burst() {
-+        let mut gate = WheelZoom::default();
-+        let mut now = Instant::now();
-+        assert!(!gate.suppress_tail(Moved, false, now));
-+        for _ in 0..120 {
-+            now += Duration::from_millis(16);
-+            assert!(gate.suppress_tail(Moved, true, now));
-+        }
-+        now += WHEEL_GAP;
-+        assert!(!gate.suppress_tail(Moved, true, now));
-+        assert!(!gate.suppress_tail(Moved, true, now + Duration::from_millis(10)));
-+    }
-+
-+    #[test]
-+    fn explicit_start_overrides_a_scroll_tail_but_termination_cannot_zoom() {
-+        let mut gate = WheelZoom::default();
-+        let now = Instant::now();
-+        assert!(!gate.suppress_tail(Started, false, now));
-+        assert!(gate.suppress_tail(Moved, true, now));
-+        assert!(gate.suppress_tail(Ended, true, now));
-+        assert!(gate.suppress_tail(Moved, true, now));
-+        assert!(!gate.suppress_tail(Started, true, now));
-+        assert!(!gate.suppress_tail(Moved, true, now));
-+        assert!(gate.suppress_tail(Cancelled, true, now));
-+        assert!(!gate.suppress_tail(Moved, false, now));
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `8855d699` (2026-12-21)
-**Commit Message**: fix(terminal): ignore Ctrl zoom during trailing scroll momentum
-
-**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+# Ctrl must not convert a scroll tail into font zoom
-+
-+## Status
-+
-+Implemented for GPUI terminal wheel events.
-+
-+## Context
-+
-+A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
-+The font changed many steps despite no new zoom gesture.
-+
-+## Evidence
-+
-+The old path consulted the modifiers of each delta and persisted one font step
-+for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
-+and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
-+`Ended` phase; the latter can have zero delta and precede momentum.
-+
-+## Decision
-+
-+Keep one timestamp per terminal view. A physical scroll without the zoom chord
-+blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
-+extends the interval. An explicit start resets the decision immediately. End
-+and cancellation cannot zoom. Consume rejected events before application mouse
-+reporting, history scrolling, resizing or settings writes. Runtime scroll
-+requests do not enter the gesture guard.
-+
-+## Rejected alternatives
-+
-+Waiting a fixed time after the first delta admits the end of a long fling.
-+Requiring an explicit start breaks wheels that never send one. Turning zoom
-+off would discard intentional shortcuts.
-+
-+## Consequences
-+
-+No timer, allocation or additional I/O. On devices without phases a deliberate
-+Ctrl-wheel burst immediately after ordinary scrolling is indistinguishable from
-+momentum and may require a short pause. A fresh Ctrl gesture is not delayed.
-+
-+## Validation
-+
-+`wheel_zoom.rs` exercises 120 consecutive tail events and explicit phase changes
-+using controlled timestamps. The pointer test sends a scroll, zero-delta end,
-+Ctrl tail and fresh Ctrl start through GPUI, checking font and scroll position.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+Prefer platform momentum metadata if GPUI exposes it consistently, or revisit
-+the gap if input traces show missed intentional zoom gestures.
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +2/-0)
-```diff
-@@ -39,6 +39,7 @@ mod startup_command;
- pub(super) mod startup_tests;
- mod tab_identity;
- mod typography;
-+mod wheel_zoom;
+     /// Is this the first time registering?
+     first_register: bool,
+@@ -51,9 +55,10 @@ pub struct UnblockedReader<R> {
  
- pub use broadcast::TerminalInput;
- pub use runtime::InputOrigin;
-@@ -478,6 +479,7 @@ pub struct TerminalView {
-     /// Invalidates older settle timers when a newer layout observation wins.
-     resize_epoch: u64,
-     scroll_px: f32,
-+    wheel_zoom: wheel_zoom::WheelZoom,
-     selecting: bool,
-     /// 拖选越界后的自动回滚 tick 世代：停止或重开一轮就 +1，让在途的旧
-     /// 定时器链自行失效（同 `cursor_blink_epoch` 的模式）。
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +7/-0)
-```diff
-@@ -977,6 +977,13 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        // Only physical events own the gesture. Runtime scroll requests go
-+        // straight to on_scroll_target and cannot suppress a user's next zoom.
-+        let ctrl = event.modifiers.control && !event.modifiers.alt;
-+        if self.wheel_zoom.suppress_tail(event.touch_phase, ctrl, std::time::Instant::now()) {
-+            cx.stop_propagation();
-+            return;
-+        }
-         self.on_scroll_target(event, false, window, cx);
-     }
+ impl<R: Read + Send + 'static> UnblockedReader<R> {
+     /// Spawn a new unblocked reader.
+-    pub fn new(mut source: R, pipe_capacity: usize) -> Self {
+-        // Create a new pipe.
++    pub fn new(source: R, pipe_capacity: usize) -> Self {
+         let (reader, mut writer) = pipe(pipe_capacity);
++        let drain = Arc::new(AtomicBool::new(false));
++        let drain_requested = drain.clone();
+         let interest = Arc::new(Registration {
+             interest: Mutex::<Option<Interest>>::new(None),
+             end: PipeEnd::Reader,
+@@ -64,57 +69,51 @@ impl<R: Read + Send + 'static> UnblockedReader<R> {
+             let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));
+             let mut context = Context::from_waker(&waker);
  
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +38/-0)
-```diff
-@@ -744,6 +744,44 @@ fn pi_wheel_pages_remote_fullscreen_without_mouse_reporting(cx: &mut TestAppCont
-     assert!(!receiver.try_iter().any(|message| matches!(message, Msg::Input(_))));
- }
- 
-+#[gpui::test]
-+fn pressing_ctrl_after_scrolling_drops_momentum_without_changing_font(cx: &mut TestAppContext) {
-+    use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
-+    use gpui::TouchPhase;
-+
-+    let _fixture_guard = lock_theme_studio();
-+    let _guard = SettingsBytesGuard::capture();
-+    let (terminal, mut cx) = terminal_with_history(cx);
-+    cx.update(|_, cx| {
-+        let settings = cx.global_mut::<Settings>();
-+        settings.font_size_px = 15.0;
-+        settings.ctrl_wheel_font_zoom = true;
-+    });
-+    let position = cx.debug_bounds("mouse-terminal").unwrap().center();
-+    cx.simulate_mouse_move(position, None, Modifiers::default());
-+    let wheel = |cx: &mut VisualTestContext, phase, delta, control| {
-+        cx.simulate_event(gpui::ScrollWheelEvent {
-+            position,
-+            delta: gpui::ScrollDelta::Pixels(point(px(0.0), px(delta))),
-+            modifiers: Modifiers { control, ..Modifiers::default() },
-+            touch_phase: phase,
-+        });
-+    };
-+    wheel(&mut cx, TouchPhase::Moved, 60.0, false);
-+    let state = |cx: &VisualTestContext| {
-+        terminal.read_with(cx, |view, _| (view.font_size, view.scroll_state().0))
-+    };
-+    let before = state(&cx);
-+    assert!(before.1 > 0);
-+    wheel(&mut cx, TouchPhase::Ended, 0.0, false);
-+    for delta in [14.0, 8.0, 3.0, 0.5, -0.25] {
-+        wheel(&mut cx, TouchPhase::Moved, delta, true);
-+        assert_eq!(state(&cx), before);
-+    }
-+    wheel(&mut cx, TouchPhase::Started, 60.0, true);
-+    assert_eq!(state(&cx).0, px(16.0));
-+}
-+
- #[gpui::test]
- fn ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll(cx: &mut TestAppContext) {
-     use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/startup.rs` (modified, +1/-0)
-```diff
-@@ -510,6 +510,7 @@ impl TerminalView {
-             structural_resize: false,
-             resize_epoch: 0,
-             scroll_px: 0.0,
-+            wheel_zoom: Default::default(),
-             selecting: false,
-             selection_scroll_epoch: 0,
-             selection_scroll_active: false,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/wheel_zoom.rs` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+//! Keep control pressed during an existing scroll from turning its tail into zoom.
-+use gpui::TouchPhase;
-+use std::time::{Duration, Instant};
-+
-+/// Wheels on Windows/X11/Wayland can report only `Moved`. Count a quiet gap,
-+/// not a fixed timeout from the first event: momentum can last several seconds.
-+const WHEEL_GAP: Duration = Duration::from_millis(180);
-+
-+#[derive(Default)]
-+pub(super) struct WheelZoom {
-+    last_scroll: Option<Instant>,
-+}
-+
-+impl WheelZoom {
-+    /// A new explicit gesture wins immediately, even within the quiet gap.
-+    /// Some trackpads send Ended (zero delta), then momentum as more Moved events.
-+    pub(super) fn suppress_tail(&mut self, phase: TouchPhase, ctrl: bool, now: Instant) -> bool {
-+        match phase {
-+            TouchPhase::Started => {
-+                self.last_scroll = (!ctrl).then_some(now);
-+                false
-+            },
-+            TouchPhase::Ended | TouchPhase::Cancelled => {
-+                self.last_scroll = Some(now);
-+                ctrl || phase == TouchPhase::Cancelled
-+            },
-+            TouchPhase::Moved => {
-+                let continuing = self
-+                    .last_scroll
-+                    .is_some_and(|last| now.saturating_duration_since(last) < WHEEL_GAP);
-+                self.last_scroll = (!ctrl || continuing).then_some(now);
-+                ctrl && continuing
-+            },
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use TouchPhase::*;
-+
-+    #[test]
-+    fn moved_only_scroll_never_turns_into_zoom_mid_burst() {
-+        let mut gate = WheelZoom::default();
-+        let mut now = Instant::now();
-+        assert!(!gate.suppress_tail(Moved, false, now));
-+        for _ in 0..120 {
-+            now += Duration::from_millis(16);
-+            assert!(gate.suppress_tail(Moved, true, now));
-+        }
-+        now += WHEEL_GAP;
-+        assert!(!gate.suppress_tail(Moved, true, now));
-+        assert!(!gate.suppress_tail(Moved, true, now + Duration::from_millis(10)));
-+    }
-+
-+    #[test]
-+    fn explicit_start_overrides_a_scroll_tail_but_termination_cannot_zoom() {
-+        let mut gate = WheelZoom::default();
-+        let now = Instant::now();
-+        assert!(!gate.suppress_tail(Started, false, now));
-+        assert!(gate.suppress_tail(Moved, true, now));
-+        assert!(gate.suppress_tail(Ended, true, now));
-+        assert!(gate.suppress_tail(Moved, true, now));
-+        assert!(!gate.suppress_tail(Started, true, now));
-+        assert!(!gate.suppress_tail(Moved, true, now));
-+        assert!(gate.suppress_tail(Cancelled, true, now));
-+        assert!(!gate.suppress_tail(Moved, false, now));
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `949db6c2` (2026-12-21)
-**Commit Message**: Merge pull request #1302 from Kuddev/fix/issue-1005-mouse-dispatch
-
-fix(terminal): discard stale mouse reports when PTY tracking changes
-
-**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-mouse-report-enqueue.md` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+# Order mouse report submission with PTY mode changes
-+
-+## Status
-+
-+Implemented in the GPUI terminal. Windows incident reproduction is outstanding.
-+
-+## Context
-+
-+[Issue #1005](https://github.com/Kuddev/pebrel/issues/1005) reports mouse text
-+in shell history and multiple pane closures. Shell cleanup resets tracking, but
-+an event can already have passed the view's routing check when the reset arrives.
-+
-+## Evidence
-+
-+On `c751788a4`, hover checked all-motion tracking, mapped the point, then mapped
-+it again and used the latest mode only to choose an encoding. With `1003l`
-+between those steps, `1006h` still selected SGR even though tracking had stopped.
-+A full disable/enable cycle can also leave identical bits but different coordinates.
-+Button gestures checked generation but released the terminal lock before enqueue.
-+None of these paths requests a pane close.
-+
-+## Decision
-+
-+Sample the existing mouse generation before mapping a hover. Check both generation
-+and all-motion tracking under the terminal lock through input enqueue. Do not mark
-+a rejected cell as reported. Keep press, drag and release enqueue inside their
-+existing critical sections, as for wheel reports. The notifier queues bytes; it
-+does not wait for a PTY write.
-+
-+## Rejected alternatives
-+
-+Mode bits alone miss a reset followed by re-enabling. Generation alone misses a
-+change to drag-only tracking. Filtering text that looks like mouse input would
-+also discard legitimate typed or pasted text.
-+
-+## Consequences
-+
-+A changed-cell hover now maps the point once rather than twice. No new locks,
-+workers or persistent state. This orders admission, not delivery: it cannot
-+recall bytes already queued or detect a consumer change with no mode transition.
-+
-+## Validation
-+
-+`hover_rechecks_tracking_and_generation_before_enqueue` injects tracking
-+shutdown, downgrade, tracking restart and encoding restart between mapping and
-+dispatch. It checks for no stale input followed by a real move in the same cell.
-+This does not establish the cause of the reported Windows bulk closures.
-+
-+## Supersedes
-+
-+None. Extends [application gesture lifetime](2026-10-28-application-mouse-gesture-lifetime.md).
-+
-+## Revisit when
-+
-+If input submission starts waiting for transport I/O, move the generation check
-+to a bounded queue boundary instead of waiting while holding the terminal lock.
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/application_mouse.rs` (modified, +3/-2)
-```diff
-@@ -50,11 +50,12 @@ impl TerminalView {
-         if event.button == MouseButton::Left {
-             term.selection = None;
-         }
-+        // As with wheel reports, keep PTY mode changes ordered after enqueue.
-+        self.write_bytes(bytes);
-         drop(term);
-         self.selecting = false;
-         self.stop_selection_scroll();
-         self.last_report_point = Some(point);
--        self.write_bytes(bytes);
-         cx.notify();
-     }
- 
-@@ -143,13 +144,13 @@ impl TerminalView {
-             },
-             None => return,
-         };
-+        self.write_bytes(bytes);
-         drop(term);
-         if let Some(gesture) = self.application_mouse.as_mut() {
-             gesture.point = point;
-             gesture.modifiers = modifiers;
-         }
-         self.last_report_point = Some(point);
--        self.write_bytes(bytes);
-     }
- 
-     pub(super) fn cancel_pointer_gesture(&mut self) {
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +25/-24)
-```diff
-@@ -301,21 +301,24 @@ impl TerminalView {
-         !mods.shift && self.term_mode().intersects(TermMode::MOUSE_MODE)
-     }
- 
--    /// 把一次鼠标事件按当前协议（SGR/normal/UTF-8）编码上报给应用。
--    pub(super) fn send_mouse_report(
--        &mut self,
--        position: Point<Pixels>,
--        button: u8,
--        pressed: bool,
--        mods: &gpui::Modifiers,
--    ) {
--        let (point, _) = self.grid_point(position);
--        self.last_report_point = Some(point);
--        let mode = self.term_mode();
-+    /// Only unbuttoned motion reaches this path. The PTY can change tracking
-+    /// or switch screens while the view maps the pointer to a grid cell.
-+    fn send_hover_report(&mut self, point: TermPoint, generation: u64, mods: &gpui::Modifiers) {
-+        let Some(session) = self.session.as_ref() else { return };
-+        let term = session.term.lock();
-+        if self.exited.is_some()
-+            || term.mouse_input_generation() != generation
-+            || !term.mode().contains(TermMode::MOUSE_MOTION)
-+        {
-+            return;
-+        }
-         let mods =
-             mouse_protocol::ReportMods { shift: mods.shift, alt: mods.alt, control: mods.control };
--        if let Some(bytes) = mouse_protocol::report(&mode, point, button, pressed, mods) {
-+        if let Some(bytes) =
-+            mouse_protocol::report(term.mode(), point, mouse_protocol::MOTION_ONLY, true, mods)
-+        {
-             self.write_bytes(bytes);
-+            self.last_report_point = Some(point);
-         }
-     }
- 
-@@ -691,20 +694,18 @@ impl TerminalView {
-             self.clear_link_hover(cx);
-             // Held buttons are handled by their gesture owner in capture phase.
-             // Hover reports require all-motion tracking; unchanged cells are skipped.
--            let mode = self.term_mode();
--            if !mode.contains(TermMode::MOUSE_MOTION) {
--                return;
--            }
-+            let Some(session) = self.session.as_ref() else { return };
-+            let generation = {
-+                let term = session.term.lock();
-+                if !term.mode().contains(TermMode::MOUSE_MOTION) {
-+                    return;
-+                }
-+                term.mouse_input_generation()
+-            loop {
+-                // Read from the reader into the pipe.
++            // poll_fill can report a byte count even when its last read hit EOF.
++            // Fuse native EOF across polls and a concurrent switch to draining.
++            let mut source = source.chain(io::empty());
++            let result = loop {
+                 match writer.poll_fill(&mut context, &mut source) {
+                     Poll::Ready(Ok(0)) => {
+-                        // Either the pipe is closed or the reader is at its EOF.
+-                        // In any case, we are done.
+-                        crate::pty_trace("conout reader thread: EOF");
+-                        return;
+-                    },
+-
+-                    Poll::Ready(Ok(_)) => {
+-                        // Keep reading.
+-                        continue;
+-                    },
+-
+-                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => {
+-                        // We were interrupted; continue.
+-                        continue;
+-                    },
+-
+-                    // Windows reports normal anonymous-pipe EOF this way.
+-                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::BrokenPipe => {
+-                        crate::pty_trace("conout reader thread: broken pipe");
+-                        return;
+-                    },
+-
+-                    Poll::Ready(Err(e)) => {
+-                        log::error!("error writing to pipe: {}", e);
+-                        crate::pty_trace("conout reader thread: read error");
+-                        return;
+-                    },
+-
+-                    Poll::Pending => {
+-                        // We are now waiting on the other end to advance. Park the
+-                        // thread until they do.
+-                        thread::park();
++                        // poll_fill also returns zero on consumer close. is_closed
++                        // acquires piper's close before we check the teardown flag.
++                        if writer.is_closed() && drain_requested.load(Ordering::Acquire) {
++                            drop(writer);
++                            break io::copy(&mut source, &mut io::sink()).map(|_| ());
++                        }
++                        break Ok(());
+                     },
++                    Poll::Ready(Ok(_)) => continue,
++                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => continue,
++                    Poll::Ready(Err(e)) => break Err(e),
++                    Poll::Pending => thread::park(),
+                 }
 +            };
-             let (point, _) = self.grid_point(event.position);
--            if self.last_report_point == Some(point) {
--                return;
-+            if self.last_report_point != Some(point) {
-+                self.send_hover_report(point, generation, &event.modifiers);
++
++            match result {
++                Ok(()) => crate::pty_trace("conout reader thread: EOF"),
++                // Windows reports normal anonymous-pipe EOF this way.
++                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => {
++                    crate::pty_trace("conout reader thread: broken pipe");
++                },
++                Err(e) => {
++                    log::error!("error reading conout: {}", e);
++                    crate::pty_trace("conout reader thread: read error");
++                },
              }
--            self.send_mouse_report(
--                event.position,
--                mouse_protocol::MOTION_ONLY,
--                true,
--                &event.modifiers,
--            );
-             return;
-         }
-         self.update_link_hover(event.position, &event.modifiers, cx);
+         });
+ 
+-        Self { interest, pipe: reader, first_register: true, _reader: PhantomData }
++        Self { interest, pipe: Some(reader), drain, first_register: true, _reader: PhantomData }
+     }
+ 
+     /// Register interest in the reader.
+     pub fn register(&mut self, poller: &Arc<Poller>, event: Event, mode: 
 ```
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests/application_mouse.rs` (modified, +25/-0)
+**File**: `pebrel_terminal/src/tty/windows/conpty.rs` (modified, +2/-2)
 ```diff
-@@ -13,6 +13,31 @@ fn input(receiver: &std::sync::mpsc::Receiver<Msg>) -> Vec<Vec<u8>> {
-         .collect()
+@@ -266,7 +266,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
+ 
+     // ConPTY duplicates these handles; it does not take ownership of ours.
+     // Retaining our output writer prevents EOF even after the host exits,
+-    // stranding both the reader/drain threads and their bounded pipe buffer.
++    // stranding the native reader thread.
+     drop(conin_pty_handle);
+     drop(conout_pty_handle);
+ 
+@@ -281,7 +281,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
+     let child_watcher = match spawn_shell(config, &shell, &conpty) {
+         Ok(watcher) => watcher,
+         Err(error) => {
+-            conout.drain_detached();
++            conout.drain_on_teardown();
+             return Err(error);
+         },
+     };
+```
+
+**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +3/-4)
+```diff
+@@ -77,10 +77,9 @@ impl Drop for Pty {
+         // `backend` drops right after this body, and its ClosePseudoConsole
+         // blocks until the host has flushed conout. Nothing polls the
+         // terminal anymore at that point: a full pipe would park the reader
+-        // thread forever and deadlock the close — the "window closed but
+-        // nebula.exe lingers in task manager" failure. Hand conout to a
+-        // detached drain thread so the flush always has a consumer.
+-        self.conout.drain_detached();
++        // thread forever and deadlock the close. Switch the existing native
++        // reader to discard mode before the backend starts closing.
++        self.conout.drain_on_teardown();
+     }
  }
  
-+#[gpui::test]
-+fn hover_rechecks_tracking_and_generation_before_enqueue(cx: &mut TestAppContext) {
-+    let (view, mut window, receiver) = link_fixture(cx, b"\x1b[?1003h\x1b[?1006h");
-+    let position = cell(&view, &window, 2);
-+    for transition in [
-+        b"\x1b[?1003l".as_slice(),
-+        b"\x1b[?1002h", // Drag-only tracking keeps the generation but disallows hover.
-+        b"\x1b[?1003l\x1b[?1003h",
-+        b"\x1b[?1006l\x1b[?1006h",
-+    ] {
-+        view.update(&mut window, |view, _| {
-+            let generation = view.session.as_ref().unwrap().term.lock().mouse_input_generation();
-+            let (point, _) = view.grid_point(position);
-+            // Deterministically interleave PTY output with the in-flight move.
-+            super::super::super::startup_tests::feed(view, transition);
-+            view.send_hover_report(point, generation, &Modifiers::default());
-+            assert!(input(&receiver).is_empty(), "stale hover survived {transition:?}");
-+            super::super::super::startup_tests::feed(view, b"\x1b[?1003h");
-+        });
-+    }
-+    // Dropping a stale event must not consume the first real move in that cell.
-+    window.simulate_mouse_move(position, None, Modifiers::default());
-+    assert_eq!(input(&receiver), vec![b"\x1b[<35;3;1M".to_vec()]);
-+}
+```
+
+---
+
+### Incident Patch 2: `57773a00` (2026-12-22)
+**Commit Message**: fix(pty): reuse the ConPTY reader to drain output during shutdown
+
+Refs #1198
+
+**File**: `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++# Reuse the ConPTY reader during close
 +
- #[gpui::test]
- fn application_drag_releases_outside_the_pane(cx: &mut TestAppContext) {
-     let (view, mut window, receiver) = link_fixture(cx, FULLSCREEN);
++## Status
++
++Implemented; Windows native verification outstanding.
++
++## Context
++
++`ClosePseudoConsole` can wait for the host to flush output after the event loop
++has stopped consuming it. If the bounded forwarding pipe fills, the native
++reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
++and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
++need a consumer before backend destruction.
++
++## Evidence
++
++The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
++expects thread creation to succeed, so resource exhaustion could panic during
++cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
++does not identify the failing call site.
++
++In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
++stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
++registers the waker and rechecks closure before returning Pending. An unpark
++before park leaves a token. A native read already in progress is **not**
++cancelled: it can finish on output or EOF. Its poll may still return a positive
++count, but the next fill observes closure. A zero count alone does not identify
++which side ended.
++
++## Decision
++
++[UnblockedReader](../../../../../pebrel_terminal/src/tty/windows/blocking.rs) publishes
++explicit teardown before taking and dropping the consumer. On zero, the original
++worker checks `Writer::is_closed` (acquiring the close store) and the teardown
++flag. Only then does it release the forwarding buffer and copy native output to
++`io::sink()` until EOF or a terminal error. `Read::chain(io::empty())` remembers
++native EOF even if it arrived during close or after earlier bytes in one fill;
++a zero-length destination at the ring boundary does not latch EOF. Interrupted
++reads retry; Windows broken pipe ends normally.
++
++## Rejected alternatives
++
++- Ignoring thread creation failure can leave the host without a drain.
++- Draining or joining synchronously can wait for EOF that requires the caller
++  to enter console close first.
++- Draining on every consumer drop would retain arbitrary sources unnecessarily.
++
++## Consequences
++
++One shared flag per reader at construction; no extra thread, replacement pipe,
++join or native read in the teardown request. Normal reads still fill piper
++in place. The existing native close may itself block; this does not add a
++close timeout or change worker creation at PTY startup. Native EOF still
++requires releasing the parent's copy of the host output writer.
++
++## Validation
++
++The controlled-source tests in `blocking.rs` cover full and idle pipes, worker
++identity, interruption, EOF racing close, terminal errors, ordinary drop and
++buffered delivery. A Linux arm64 rustc probe using the locked piper source and
++an IOCP substitute counted one `spawn_named` at reader creation and zero at
++teardown (previously one at teardown). With a 1 MiB pipe, 8 MiB + 13 bytes
++matched byte-for-byte normally and were consumed through EOF on teardown.
++This is not a Windows host test. The [native lifecycle test](../../../../../pebrel_terminal/tests/windows_pty_lifecycle.rs)
++remains necessary for host shutdown and handle recovery.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++Recheck the wake, closure ordering and zero-count contracts on piper changes,
++or remove this handoff if native output no longer uses a blocking reader.
+```
+
+**File**: `pebrel_terminal/src/tty/windows/blocking.rs` (modified, +177/-65)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ use std::io::prelude::*;
+ use std::marker::PhantomData;
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Mutex};
+ use std::task::{Context, Poll, Wake, Waker};
+ use std::{io, thread};
+@@ -39,8 +40,11 @@ pub struct UnblockedReader<R> {
+     /// The event to send about completion.
+     interest: Arc<Registration>,
+ 
+-    /// The pipe that we are reading from.
+-    pipe: Reader,
++    /// Taken only when the terminal stops consuming output for good.
++    pipe: Option<Reader>,
++
++    /// Only explicit ConPTY teardown needs reads to outlive the consumer.
++    drain: Arc<AtomicBool>,
+ 
+     /// Is this the first time registering?
+     first_register: bool,
+@@ -51,9 +55,10 @@ pub struct UnblockedReader<R> {
+ 
+ impl<R: Read + Send + 'static> UnblockedReader<R> {
+     /// Spawn a new unblocked reader.
+-    pub fn new(mut source: R, pipe_capacity: usize) -> Self {
+-        // Create a new pipe.
++    pub fn new(source: R, pipe_capacity: usize) -> Self {
+         let (reader, mut writer) = pipe(pipe_capacity);
++        let drain = Arc::new(AtomicBool::new(false));
++        let drain_requested = drain.clone();
+         let interest = Arc::new(Registration {
+             interest: Mutex::<Option<Interest>>::new(None),
+             end: PipeEnd::Reader,
+@@ -64,57 +69,51 @@ impl<R: Read + Send + 'static> UnblockedReader<R> {
+             let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));
+             let mut context = Context::from_waker(&waker);
+ 
+-            loop {
+-                // Read from the reader into the pipe.
++            // poll_fill can report a byte count even when its last read hit EOF.
++            // Fuse native EOF across polls and a concurrent switch to draining.
++            let mut source = source.chain(io::empty());
++            let result = loop {
+                 match writer.poll_fill(&mut context, &mut source) {
+                     Poll::Ready(Ok(0)) => {
+-                        // Either the pipe is closed or the reader is at its EOF.
+-                        // In any case, we are done.
+-                        crate::pty_trace("conout reader thread: EOF");
+-                        return;
+-                    },
+-
+-                    Poll::Ready(Ok(_)) => {
+-                        // Keep reading.
+-                        continue;
+-                    },
+-
+-                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => {
+-                        // We were interrupted; continue.
+-                        continue;
+-                    },
+-
+-                    // Windows reports normal anonymous-pipe EOF this way.
+-                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::BrokenPipe => {
+-                        crate::pty_trace("conout reader thread: broken pipe");
+-                        return;
+-                    },
+-
+-                    Poll::Ready(Err(e)) => {
+-                        log::error!("error writing to pipe: {}", e);
+-                        crate::pty_trace("conout reader thread: read error");
+-                        return;
+-                    },
+-
+-                    Poll::Pending => {
+-                        // We are now waiting on the other end to advance. Park the
+-                        // thread until they do.
+-                        thread::park();
++                        // poll_fill also returns zero on consumer close. is_closed
++                        // acquires piper's close before we check the teardown flag.
++                        if writer.is_closed() && drain_requested.load(Ordering::Acquire) {
++                            drop(writer);
++                            break io::copy(&mut source, &mut io::sink()).map(|_| ());
++                        }
++                        break Ok(());
+                     },
++                    Poll::Ready(Ok(_)) => continue,
++                    Poll::Ready(Err(e)) if e.kind() == io::ErrorKind::Interrupted => continue,
++                    Poll::Ready(Err(e)) => break Err(e),
++                    Poll::Pending => thread::park(),
+                 }
++            };
++
++            match result {
++                Ok(()) => crate::pty_trace("conout reader thread: EOF"),
++                // Windows reports normal anonymous-pipe EOF this way.
++                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => {
++                    crate::pty_trace("conout reader thread: broken pipe");
++                },
++                Err(e) => {
++                    log::error!("error reading conout: {}", e);
++                    crate::pty_trace("conout reader thread: read error");
++                },
+             }
+         });
+ 
+-        Self { interest, pipe: reader, first_register: true, _reader: PhantomData }
++        Self { interest, pipe: Some(reader), drain, first_register: true, _reader: PhantomData }
+     }
+ 
+     /// Register interest in the reader.
+     pub fn register(&mut self, poller: &Arc<Poller>, event: Event, mode: 
+```
+
+**File**: `pebrel_terminal/src/tty/windows/conpty.rs` (modified, +2/-2)
+```diff
+@@ -266,7 +266,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
+ 
+     // ConPTY duplicates these handles; it does not take ownership of ours.
+     // Retaining our output writer prevents EOF even after the host exits,
+-    // stranding both the reader/drain threads and their bounded pipe buffer.
++    // stranding the native reader thread.
+     drop(conin_pty_handle);
+     drop(conout_pty_handle);
+ 
+@@ -281,7 +281,7 @@ pub fn new(config: &Options, window_size: WindowSize) -> Result<Pty> {
+     let child_watcher = match spawn_shell(config, &shell, &conpty) {
+         Ok(watcher) => watcher,
+         Err(error) => {
+-            conout.drain_detached();
++            conout.drain_on_teardown();
+             return Err(error);
+         },
+     };
+```
+
+**File**: `pebrel_terminal/src/tty/windows/mod.rs` (modified, +3/-4)
+```diff
+@@ -77,10 +77,9 @@ impl Drop for Pty {
+         // `backend` drops right after this body, and its ClosePseudoConsole
+         // blocks until the host has flushed conout. Nothing polls the
+         // terminal anymore at that point: a full pipe would park the reader
+-        // thread forever and deadlock the close — the "window closed but
+-        // nebula.exe lingers in task manager" failure. Hand conout to a
+-        // detached drain thread so the flush always has a consumer.
+-        self.conout.drain_detached();
++        // thread forever and deadlock the close. Switch the existing native
++        // reader to discard mode before the backend starts closing.
++        self.conout.drain_on_teardown();
+     }
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `d466fbc4` (2026-12-22)
+**Commit Message**: Merge pull request #1333 from Kuddev/fix/guest-path-completion-at-root
+
+fix(completion): resolve relative SSH and WSL paths from the root directory
+
+**File**: `pebrel_app/src/remote_dirs.rs` (modified, +23/-0)
+```diff
+@@ -173,6 +173,8 @@ pub fn path_request(token: &str, cwd: &str) -> Option<PathRequest> {
+         // 绝对路径：`/usr/` → `/usr`，`/` → `/`。
+         let trimmed = dir_part.trim_end_matches('/');
+         if trimmed.is_empty() { "/".to_owned() } else { trimmed.to_owned() }
++    } else if cwd == "/" {
++        format!("/{}", dir_part.trim_end_matches('/'))
+     } else {
+         let cwd = cwd.trim_end_matches('/');
+         if cwd.is_empty() || !cwd.starts_with('/') {
+@@ -239,6 +241,22 @@ mod tests {
+         assert_eq!(request.dir_part, "src/", "拼回候选时要带上已打的路径段");
+     }
+ 
++    #[test]
++    fn a_bare_token_at_root_asks_the_root_directory() {
++        let request = path_request("us", "/").unwrap();
++        assert_eq!(request.dir, "/");
++        assert_eq!(request.prefix, "us");
++        assert_eq!(request.dir_part, "");
++    }
++
++    #[test]
++    fn a_relative_path_at_root_uses_one_leading_slash() {
++        let request = path_request("usr/lo", "/").unwrap();
++        assert_eq!(request.dir, "/usr");
++        assert_eq!(request.prefix, "lo");
++        assert_eq!(request.dir_part, "usr/");
++    }
++
+     #[test]
+     fn an_absolute_token_ignores_the_working_directory() {
+         let request = path_request("/us", "/home/kud").unwrap();
+@@ -256,8 +274,13 @@ mod tests {
+     fn a_windows_working_directory_yields_no_request() {
+         assert_eq!(path_request("ma", "D:\\temp_build"), None);
+         assert_eq!(path_request("ma", ""), None);
++        assert_eq!(path_request("usr/lo", "D:\\temp_build"), None);
++        assert_eq!(path_request("usr/lo", ""), None);
+         // 绝对 token 不依赖 cwd，照样成立。
+         assert!(path_request("/us", "D:\\temp_build").is_some());
++        let request = path_request("/usr/lo", "").unwrap();
++        assert_eq!(request.dir, "/usr");
++        assert_eq!(request.dir_part, "/usr/");
+     }
+ 
+     /// `~` 只有来宾自己知道展开成什么。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1303** (2026-12-21): fix(terminal): prevent scroll momentum from becoming Ctrl-wheel font zoom (@Kuddev)
-- **PR #1302** (2026-12-21): fix(terminal): discard stale mouse reports when PTY tracking changes (@Kuddev)
-- **PR #1299** (2026-12-19): chore(history): record archived superseded PRs (#418, #625, #902) without changing main (@Kuddev)
-- **PR #1298** (2026-12-19): chore(history): record 28 archived legacy PRs without changing main (@Kuddev)
-- **PR #1297** (2026-12-19): chore(history): preserve merged archive history for #580, #598, #603, #604 (no-op tree) (@Kuddev)
-- **PR #1296** (2026-12-19): chore(history): preserve merged archive history for #591 (no-op tree) (@Kuddev)
+- **PR #1333** (2026-12-22): fix(completion): resolve relative SSH and WSL paths from the root directory (@Kuddev)
+- **PR #1331** (2026-12-22): fix(pty): wake the Windows poller when a child exits before registration (@Kuddev)
+- **PR #1330** (2026-12-22): fix(terminal): release expired command results in hidden panes without repainting (@Kuddev)
+- **PR #1329** (2026-12-22): Bind SSH completion to the active pane instead of reconnecting by alias (@Kuddev)
+- **PR #1328** (2026-12-22): feat(ssh): scope opt-in ForwardAgent requests to dedicated interactive shells (@Kuddev)
+- **PR #1327** (2026-12-22): feat(completion): let Inline leave Tab to the shell and accept history with Right (@Kuddev)
 
 ---
 
@@ -2277,52 +1863,46 @@ fix(terminal): discard stale mouse reports when PTY tracking changes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 2026-12-21-ctrl-wheel-gesture-origin.md
+## X. Empirical Invariant Guard in 2026-12-22-conpty-reader-teardown.md
 
 **RULE**:
-When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96acb446`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba65f970`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_terminal/tty/windows/2026-12-22-conpty-reader-teardown.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Ctrl must not convert a scroll tail into font zoom
+# Reuse the ConPTY reader during close
 
 ## Status
 
-Implemented for GPUI terminal wheel events.
+Implemented; Windows native verification outstanding.
 
 ## Context
 
-A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
-The font changed many steps despite no new zoom gesture.
+`ClosePseudoConsole` can wait for the host to flush output after the event loop
+has stopped consuming it. If the bounded forwarding pipe fills, the native
+reader parks and the host cannot flush. Both [PTY drop](../../../../../pebrel_terminal/src/tty/windows/mod.rs)
+and [failed shell startup](../../../../../pebrel_terminal/src/tty/windows/conpty.rs)
+need a consumer before backend destruction.
 
 ## Evidence
 
-The old path consulted the modifiers of each delta and persisted one font step
-for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
-and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
-`Ended` phase; the latter can have zero delta and precede momentum.
+The old handoff created a second pipe and a drain thread. [spawn_named](../../../../../pebrel_terminal/src/thread.rs)
+expects thread creation to succeed, so resource exhaustion could panic during
+cleanup. This is a concrete failure path, not a diagnosis of #1198: the report
+does not identify the failing call site.
 
-## Decision
-
-Keep one timestamp per terminal view. A physical scroll without the zoom chord
-blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
-extends the interval. An explicit start resets the decision immediately. End
-and cancellation cannot zoom. Consume rejected events before application mouse
-reporting, history scrolling, resizing or settings writes. Runtime scroll
-requests do not enter the gesture guard.
-
-## Rejected alternatives
-
-Waiting a fixed time after the first delta admits the end of a long fling.
-Requiring an explicit start breaks wheels that never send one. Turning zoom
-off woul
+In [piper 0.2.4](https://docs.rs/crate/piper/0.2.4/source/src/lib.rs), `Reader::drop`
+stores `closed` with SeqCst and wakes the writer. On a full pipe `fill_inner`
+registers the waker and rechecks closure before returning Pending. An unpark
+before park leaves a token. A native read already in progress is **not**
+cancelled: it can finish on output or EOF.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2332,7 +1912,7 @@ off woul
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96acb446` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba65f970` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

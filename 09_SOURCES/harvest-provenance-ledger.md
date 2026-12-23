@@ -21277,3 +21277,6 @@ Every entry in this ledger must capture:
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `bcd64cfc` | Multi-dimensional audit evidence | 2026-12-23T06:29:16.764Z |
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-23T06:44:21.066Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `b21d8866` | Multi-dimensional audit evidence | 2026-12-23T06:44:35.497Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-23T06:57:51.021Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `d466fbc4` | Multi-dimensional audit evidence | 2026-12-23T06:57:52.487Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `1b3ee15f` | Multi-dimensional audit evidence | 2026-12-23T06:57:59.382Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T06:44:35.506Z",
-  "total_cycles_completed": 19942,
-  "total_learnings_persisted": 19942,
-  "total_rules_promoted": 16848,
+  "last_updated": "2026-12-23T06:57:59.389Z",
+  "total_cycles_completed": 19945,
+  "total_learnings_persisted": 19945,
+  "total_rules_promoted": 16849,
   "history": [
-    {
-      "timestamp": "2026-12-22T15:25:52.164Z",
-      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T15:25:54.715Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T15:26:04.121Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T15:40:44.375Z",
       "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T06:44:35.506Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T06:57:51.030Z",
+      "repository": "adventists-ai/Sophon-Realtime-v1",
+      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T06:57:52.672Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T06:57:59.389Z",
+      "repository": "GeoPortApp/geoport-desktop",
+      "learningId": "learn-github-geoportapp-geoport-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

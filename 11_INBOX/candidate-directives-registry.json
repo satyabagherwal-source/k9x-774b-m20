@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T06:44:44.768Z",
+  "last_updated": "2026-12-23T06:58:07.687Z",
   "directives": [
     {
       "id": "CD-001",
@@ -182422,6 +182422,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-37F28A-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-6OUL",
+      "directive_title": "Empirical Invariant Guard in 2026-12-22-conpty-reader-teardown.md",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OUL-empirical-invariant-guard-in-2026-12-22-conpty-reader-teardown-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-6R46",
+      "directive_title": "bump CURRENT_VERSION to 5.4.4 (min_version=5.4.4)",
+      "source_repo": "geoportapp-geoport-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6R46-bump-current_version-to-5-4-4-min_version-5-4-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5D689D",
+      "directive_title": "Empirical Invariant Guard in 2026-12-22-conpty-reader-teardown.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kuddev-pebrel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5D689D-empirical-invariant-guard-in-2026-12-22-.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-52340D",
+      "directive_title": "bump CURRENT_VERSION to 5.4.4 (min_version=5.4.4)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "geoportapp-geoport",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-52340D-bump-current-version-to-5-4-4-min-versio.md",
       "staged_date": "2026-12-23"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T06:44:35.510Z",
+  "last_updated": "2026-12-23T06:57:59.394Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
-      "verified_at": "2026-12-21T14:45:47.474Z",
+      "content_hash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
+      "verified_at": "2026-12-23T06:57:52.675Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T14:45:47.474Z"
+      "last_updated": "2026-12-23T06:57:52.675Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -18891,14 +18891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "content_hash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
-      "verified_at": "2026-12-17T07:34:18.618Z",
+      "content_hash": "3ed3c7a9a17ba44dd1c6c3f23da1a9ca5f93f490bfb211e7b738602f5c85c57b",
+      "verified_at": "2026-12-23T06:57:51.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:34:18.618Z"
+      "last_updated": "2026-12-23T06:57:51.034Z"
     },
     "deepseek-ai/DeepSeek-V3.2": {
       "repository": "deepseek-ai/DeepSeek-V3.2",
@@ -20661,14 +20661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-geoportapp-geoport-desktop",
-      "content_hash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
-      "verified_at": "2026-12-19T19:06:44.102Z",
+      "content_hash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
+      "verified_at": "2026-12-23T06:57:59.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T19:06:44.102Z"
+      "last_updated": "2026-12-23T06:57:59.393Z"
     },
     "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF": {
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",

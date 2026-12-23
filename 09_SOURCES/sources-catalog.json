@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "949db6c2",
+    "sourceVersion": "d466fbc4",
     "license": "GPL-3.0",
-    "contentHash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
-    "lastHarvestedAt": "2026-12-21T14:45:47.343Z",
+    "contentHash": "8d68c90c56b53954a88a88cf7ebe3e6873d606ab89719d6687a55596e95b571e",
+    "lastHarvestedAt": "2026-12-23T06:57:52.487Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
-    "lastHarvestedAt": "2026-12-17T07:34:18.603Z",
+    "contentHash": "3ed3c7a9a17ba44dd1c6c3f23da1a9ca5f93f490bfb211e7b738602f5c85c57b",
+    "lastHarvestedAt": "2026-12-23T06:57:51.021Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "7c711512",
-    "license": "GPL-3.0",
-    "contentHash": "4323a8ea0e4be3c0cbf10d6f924f88f501aa1f165696bb530fe765bcfbdebc28",
-    "lastHarvestedAt": "2026-12-19T19:06:43.950Z",
+    "sourceVersion": "1b3ee15f",
+    "license": "NOASSERTION",
+    "contentHash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
+    "lastHarvestedAt": "2026-12-23T06:57:59.382Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {

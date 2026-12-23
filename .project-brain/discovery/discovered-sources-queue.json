@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T06:04:29.543Z",
+  "updated_at": "2026-12-23T06:58:04.176Z",
   "stats": {
-    "total_discovered": 21945,
-    "approved_pending_harvest": 20873,
+    "total_discovered": 21946,
+    "approved_pending_harvest": 20874,
     "harvested_count": 0,
     "rejected_count": 1072,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 20822,
-      "OFFICIAL_DOCUMENTATION": 667,
+      "OFFICIAL_DOCUMENTATION": 668,
       "STANDARDS_AND_SPECIFICATIONS": 254,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 168,
@@ -475318,6 +475318,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
         "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-5F810869D05A": {
+      "id": "SRC-5F810869D05A",
+      "url": "https://docs.rs/crate/piper/0.2.4/source/src/lib.rs",
+      "title": "https://docs.rs/crate/piper/0.2.4/source/src/lib.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T06:58:04.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
+        "fileName": "kuddev-pebrel-learnings.md"
       }
     }
   }

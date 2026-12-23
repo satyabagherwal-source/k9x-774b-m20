@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T06:44:45.222Z",
+  "last_updated": "2026-12-23T06:58:08.092Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -17475,8 +17475,8 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-research-knowledge-intelligence-adventists-a.md",
       "repository": "adventists-ai/Sophon-Realtime-v1",
-      "content_hash": "5fe567294e0ea847eaf08b5d364cfe68c4bcad17074003e1d8876d17f268b3ec",
-      "created_at": "2026-12-17T07:34:18.923Z"
+      "content_hash": "935d008b9a373c3c5e54d82b3128a4c815122927b2fadba4590b16975ecbb1c0",
+      "created_at": "2026-12-23T06:57:51.503Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv",
@@ -17553,8 +17553,8 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
-      "content_hash": "b69a4ddc9ecd44e71aab925eab7fb5506ba9030297dfa4e8255fec62f66bc6ff",
-      "created_at": "2026-12-17T07:34:40.759Z"
+      "content_hash": "11f7c5b8b145669ff23d960a376ccef9cbbea98f14e679adbb6b95645d8a1c29",
+      "created_at": "2026-12-23T06:58:06.539Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -22105,8 +22105,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "b7ae6896df7ba3b547f073df9fe26282df36629d10704c1a35eb791e2025a4b0",
-      "created_at": "2026-12-21T14:45:48.458Z"
+      "content_hash": "dcaedae990b6dde281bd14cfb54560b8175c3f5f0a375cc40d763e2cc3dec196",
+      "created_at": "2026-12-23T06:57:54.136Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22114,8 +22114,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "dc5d86f0f459e1c0cc852346d3e2d7cfcaffea6305a605f5b3fb6d8ae35f3e3c",
-      "created_at": "2026-12-21T14:46:06.820Z"
+      "content_hash": "3ee8a2d85ab34aa28a9fa054faef78298a2dd2bab59e6fac5cfe8c310b6b3b23",
+      "created_at": "2026-12-23T06:58:05.229Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -52244,8 +52244,8 @@
       "title": "Technical Construction Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-technical-construction-intelligence-geoportapp-geoport-deskto.md",
       "repository": "GeoPortApp/geoport-desktop",
-      "content_hash": "8dfa0b8ec101059fad787725ecf1eaccf66b6ee5f93a319f807cd70e4af33272",
-      "created_at": "2026-12-19T19:06:45.156Z"
+      "content_hash": "edaf09da9c9a3cdce498154357e710b3b51dd422247db8c857acabf043529482",
+      "created_at": "2026-12-23T06:58:00.327Z"
     },
     "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
@@ -52253,8 +52253,8 @@
       "title": "Technical Construction Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-geoportapp-geoport-learnings-technical-construction-intelligence-geoportapp-geop.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "451ec4fc410cfba6e4927e5e3a427c2b9cb9276fc63235c504bc4b0a14ff8dec",
-      "created_at": "2026-12-19T19:07:02.628Z"
+      "content_hash": "334b8f8f6fa0100c745a6b4b516cbf52045fdd11829284a0379422c3a42446c6",
+      "created_at": "2026-12-23T06:58:08.092Z"
     },
     "DOM-K-E8AAC15D": {
       "record_id": "DOM-K-E8AAC15D",
