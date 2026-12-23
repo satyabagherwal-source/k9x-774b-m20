@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "382e03f7",
+    "sourceVersion": "e9ae6fe5",
     "license": "AGPL-3.0",
-    "contentHash": "7a12cfd5ec8757c2b1673612ce244696db16f62b12c10dae040031787a12b036",
-    "lastHarvestedAt": "2026-12-20T00:41:10.316Z",
+    "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
+    "lastHarvestedAt": "2026-12-23T14:43:28.148Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -4543,10 +4543,10 @@
     "repository": "svenstaro/miniserve",
     "platform": "github",
     "sourceUrl": "https://github.com/svenstaro/miniserve",
-    "sourceVersion": "e62a928e",
+    "sourceVersion": "5a3544d0",
     "license": "MIT",
-    "contentHash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
-    "lastHarvestedAt": "2026-12-02T22:26:16.318Z",
+    "contentHash": "33b4a7f4f5fbf08c04b1dccaad6850c12f404421918aa91e549d691a6db4bae5",
+    "lastHarvestedAt": "2026-12-23T14:43:24.288Z",
     "learningId": "learn-github-svenstaro-miniserve"
   },
   "founded-labs-react-native-reusables": {

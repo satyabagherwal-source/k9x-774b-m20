@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T14:26:41.111Z",
-    "lastVerified": "2026-12-23T14:26:41.111Z",
+    "lastChecked": "2026-12-23T14:43:33.032Z",
+    "lastVerified": "2026-12-23T14:43:33.032Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -101,9 +101,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-22T07:35:18.500Z",
+    "lastChecked": "2026-12-23T14:43:26.254Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-22T07:35:18.500Z"
+    "lastVerified": "2026-12-23T14:43:26.254Z"
   },
   "gravitl-netmaker": {
     "name": "netmaker",
@@ -246,9 +246,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T13:44:16.125Z",
+    "lastChecked": "2026-12-23T14:43:33.019Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T13:44:16.125Z"
+    "lastVerified": "2026-12-23T14:43:33.019Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -310,12 +310,12 @@
     "revisionIdentifier": "98a91128"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "microsoft/agent-governance-toolkit",
+    "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-23T05:47:51.131Z",
-    "lastVerified": "2026-12-23T05:47:51.131Z",
+    "lastChecked": "2026-12-23T14:43:28.492Z",
+    "lastVerified": "2026-12-23T14:43:28.492Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -324,7 +324,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fff735d1"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1375,14 +1376,14 @@
     "officialUrl": "https://github.com/maotoumao/MusicFree",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T00:41:08.142Z",
-    "lastVerified": "2026-12-20T00:41:08.142Z",
+    "lastChecked": "2026-12-23T14:43:26.957Z",
+    "lastVerified": "2026-12-23T14:43:26.957Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "7a12cfd5ec8757c2b1673612ce244696db16f62b12c10dae040031787a12b036",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1757,9 +1758,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-22T04:59:41.628Z",
+    "lastChecked": "2026-12-23T14:43:30.941Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-22T04:59:41.628Z"
+    "lastVerified": "2026-12-23T14:43:30.941Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -3873,11 +3874,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "svenstaro-miniserve": {
-    "name": "miniserve",
+    "name": "svenstaro/miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-21T20:30:17.565Z",
-    "revisionIdentifier": "e62a928e",
-    "lastVerified": "2026-12-21T20:30:17.565Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T14:43:22.366Z",
+    "lastVerified": "2026-12-23T14:43:22.366Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-svenstaro-miniserve",
+    "contentHash": "33b4a7f4f5fbf08c04b1dccaad6850c12f404421918aa91e549d691a6db4bae5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -15301,12 +15312,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {
-    "name": "akhaliq/MiniMax-H3-Image-Character-Swap",
+    "name": "MiniMax-H3-Image-Character-Swap",
     "officialUrl": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T15:07:44.088Z",
-    "lastVerified": "2026-12-17T15:07:44.088Z",
+    "lastChecked": "2026-12-23T14:43:20.386Z",
+    "lastVerified": "2026-12-23T14:43:20.386Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
@@ -15315,7 +15326,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "hf-akhaliq-m"
   },
   "hf-inworld-voice-isolator": {
     "name": "inworld/voice-isolator",

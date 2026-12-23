@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T14:26:36.683Z",
-  "total_cycles_completed": 20018,
-  "total_learnings_persisted": 20018,
-  "total_rules_promoted": 16903,
+  "last_updated": "2026-12-23T14:43:28.346Z",
+  "total_cycles_completed": 20020,
+  "total_learnings_persisted": 20020,
+  "total_rules_promoted": 16904,
   "history": [
-    {
-      "timestamp": "2026-12-22T21:38:22.652Z",
-      "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T21:38:34.845Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T21:38:36.481Z",
       "repository": "tailscale/tailscale",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:43:24.297Z",
+      "repository": "svenstaro/miniserve",
+      "learningId": "learn-github-svenstaro-miniserve",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T14:43:28.346Z",
+      "repository": "maotoumao/MusicFree",
+      "learningId": "learn-github-maotoumao-musicfree",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

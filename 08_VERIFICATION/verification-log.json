@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-JYUH",
-    "timestamp": "2026-12-21T16:24:56.105Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-0AXG",
-    "timestamp": "2026-12-21T16:37:38.260Z",
-    "repository": "solidjs/solid",
-    "learningId": "learn-github-solidjs-solid",
-    "contentHash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-0KC5",
     "timestamp": "2026-12-21T16:37:50.453Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7462,36 @@
     "contentHash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-T3P4",
+    "timestamp": "2026-12-23T14:43:24.280Z",
+    "repository": "svenstaro/miniserve",
+    "learningId": "learn-github-svenstaro-miniserve",
+    "contentHash": "33b4a7f4f5fbf08c04b1dccaad6850c12f404421918aa91e549d691a6db4bae5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-T6OB",
+    "timestamp": "2026-12-23T14:43:28.139Z",
+    "repository": "maotoumao/MusicFree",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

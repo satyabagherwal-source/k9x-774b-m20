@@ -21362,3 +21362,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `338caa96` | Multi-dimensional audit evidence | 2026-12-23T14:26:27.925Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `883a0729` | Multi-dimensional audit evidence | 2026-12-23T14:26:36.675Z |
 | `learn-dom-d-41548f99` | `project://dosco-deeporg` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | 2026-12-23T14:27:27.117Z |
+| `learn-github-svenstaro-miniserve` | `https://github.com/svenstaro/miniserve` | `5a3544d0` | Multi-dimensional audit evidence | 2026-12-23T14:43:24.288Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `e9ae6fe5` | Multi-dimensional audit evidence | 2026-12-23T14:43:28.148Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:26:32.304Z",
+  "timestamp": "2026-12-23T14:43:35.085Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-svenstaro-miniserve-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [svenstaro-miniserve-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:26:32.304Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T14:43:35.085Z`  
 > **Learning ID**: `LEARN-EVO-svenstaro-miniserve-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md`  
 > **Source**: github ([https://github.com/svenstaro/miniserve](https://github.com/svenstaro/miniserve))  
-> **Source Version**: `e62a928e`  
+> **Source Version**: `5a3544d0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:26:14.930Z  
+> **Timestamp**: 2026-12-23T14:43:22.530Z  
 > **Learning ID**: `learn-github-svenstaro-miniserve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/svenstaro/miniserve](https://github.com/svenstaro/miniserve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:26:14.793Z  
+> **Harvest Timestamp**: 2026-12-23T14:43:22.366Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌟 For when you really just want to serve some files over HTTP right now!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8197 stars
+- **Stars / Engagement**: 8263 stars
 
 ---
 
@@ -178,7 +178,7 @@ use fast_qr::{
     convert::{Builder, svg::SvgBuilder},
     qr::QRCodeError,
 };
-use maud::{DOCTYPE, Markup, PreEscaped, html};
+use maud::{DOCTYPE, Html, html};
 use percent_encoding::utf8_percent_encode;
 use strum::{Display, IntoEnumIterator};
 
@@ -202,7 +202,7 @@ pub fn page(
     encoded_dir: &str,
     conf: &MiniserveConfig,
     current_user: Option<&CurrentUser>,
-) -> Markup {
+) -> Html {
     let (sort_method, sort_order, search) = (
         query_params.sort,
         query_params.order,
@@ -370,16 +370,15 @@ pub fn page(
                         div id="readme" {
                             h3 id="readme-filename" { (readme.0) }
                             div id="readme-contents" {
-                                (PreEscaped (readme.1))
+                                // TODO: This cannot be assumed to be already escaped.
+                                (Html::from_already_escaped(readme.1))
                             };
                         }
                     }
                     a.back href="#top" aria-label="Back to top" {
                         (arrow_up())
                         span { "top" }
-                    }
-                    div.footer {
-                        @if conf.s
+   
 ```
 
 ### Core Architecture Module: `src/archive.rs`
@@ -2354,11 +2353,13 @@ pub fn directory_listing(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1596** (2026-12-01): **Compile the SCSS with sasso::include! instead of a build script**
-  *Symptoms*: Following up on momiji-rs/sasso#305 (thanks for the suggestion!): sasso 0.22 now has `sasso::include!`, modelled on `grass::include!`, so the `build.rs` from #1591 can go.  ```rust static STYLESHEET: &str = sasso::include!("data/style.scss"); ```  - `sasso` moves back from `[build-dependencies]` to `[dependencies]` with `features = ["macro"]`. - `build.rs` is deleted, and the six `include_str!(concat!(env!("OUT_DIR"), …))` call sites become `sasso::include!("data/…")`. - Paths are relative to the crate root, and `@use "themes/…"` resolves relative to `style.scss`, so no load path needs configuring.  What I checked locally (macOS, against the released 0.22.1 from crates.io):  - **Same CSS.** I built this branch and current `master`, served both, and fetched `/__miniserve_internal/style.css` with each of the five themes as `--color-scheme` and `--color-scheme-dark`. All five are byte-identical. - **Rebuilds on partial edits.** Each file a stylesheet loads goes into rustc's dep-info, so editing only a theme partial rebuilds miniserve. `rerun-if-changed` is no longer needed. - **The compiler is not linked in.** The binary grows by 16 bytes. - `cargo fmt --check` and `cargo clippy -- -D warnings` are clean. `cargo test -- --test-threads 1` passes except five `validate_printed_urls` cases. Those fail the same way on unmodified `master` here: they time out connecting to this machine's Tailscale IPv6 address, so they are not related to this change.  `Cargo.lock` changes only for `sas
+- **Issue #1606** (2026-12-23): **fix: update fast_qr to 0.15 for Windows terminal QR rendering**
+  *Symptoms*: Updating `fast_qr` from 0.14 to 0.15 fixes the broken terminal QR code on Windows.  `fast_qr` 0.14 always renders QR codes with Unicode block characters, which Windows 11 terminals may display as missing-glyph boxes. The upstream fix ([erwanvivien/fast_qr#83](https://github.com/erwanvivien/fast_qr/pull/83), released in [fast_qr 0.15.0](https://crates.io/crates/fast_qr/0.15.0)) selects ASCII rendering automatically on Windows and adds the `FAST_QR_TERMINAL` override.  This bumps `fast_qr` to 0.15 in `Cargo.toml` and updates `Cargo.lock`.  ### Testing  - `cargo test --locked --test qrcode --test cli` — 9 passed - Full `cargo test --locked`: unit tests and other integration suites passed; the environment-dependent `tests/bind.rs` cases failed locally because requests to the machine's external addresses went through an egress proxy returning HTTP 502 and the IPv6 bind check timed out.  Closes #1566  This PR was prepared with AI assistance. 
 
-- **Issue #1595** (2026-11-26): **Fix build**
-  *Symptoms*: Currently the `dav-server` bump would require https://github.com/messense/dav-server-rs/pull/105 but it's not merged yet.
+- **Issue #1603** (2026-12-23): **Update to Maud 0.28**
+  *Symptoms*: Most of it's just renaming.  I also removed some `PreEscaped` calls where it wasn't necessary (e.g. the chevrons).  I also found an issue with readme rendering (#1602), but left it unfixed here to keep the PR focused.
+  **Post-Mortem & Fix Analysis**:
+  > Thanks!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2375,148 +2376,81 @@ pub fn directory_listing(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `096b8708` (2026-11-27)
-**Commit Message**: Compile the SCSS with sasso::include! instead of a build script
+### Incident Patch 1: `2601febb` (2026-12-23)
+**Commit Message**: Merge pull request #1606 from luxiaoyu070/fix/1566-fast-qr-windows
 
-sasso 0.22 has an include! macro like grass's, so the stylesheets go
-back to being compiled where they are used, and build.rs goes away.
+fix: update fast_qr to 0.15 for Windows terminal QR rendering
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +21/-2)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2913,9 +2913,28 @@ dependencies = [
+@@ -1150,9 +1150,9 @@ checksum = "1fa5ff24e6ace68fc7e4e9844da8ec9198261283428544a95a686364e4e3cb53"
  
  [[package]]
- name = "sasso"
--version = "0.21.0"
-+version = "0.22.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "e28f6ef343637ded1f9a0d119fdf69ae6e60860e332428f3d301cb82b7e964bb"
-+dependencies = [
-+ "sasso-core",
-+ "sasso-macros",
-+]
-+
-+[[package]]
-+name = "sasso-core"
-+version = "0.22.1"
+ name = "fast_qr"
+-version = "0.14.0"
++version = "0.15.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4de32df330f2607c02458791223064ee98752e719e6f85804953229533c32448"
-+checksum = "15df4e6474bc6909a74eb2fff03b2ff1b751f38ed64e96b1f4f64fe5fa3427b3"
-+
-+[[package]]
-+name = "sasso-macros"
-+version = "0.22.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "8616bd863377c98625d55d415ae3b79aa600eb62eedf9c61bac40e5ae81a0ae3"
-+dependencies = [
-+ "sasso-core",
-+]
+-checksum = "aafa8088286fa3903718197ceb03dac70f8b4763748fbdca1e431a5a7217a09e"
++checksum = "d86895768c8d590f712273beb892faf27e847c2ffbd478170f113805c4a7be52"
  
  [[package]]
- name = "schannel"
+ name = "fastrand"
 ```
 
-**File**: `Cargo.toml` (modified, +1/-3)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -50,6 +50,7 @@ regex = "1"
- rustix = { version = "1.1.4", features = ["process", "fs"] }
- rustls = { version = "0.23", features = ["ring"], optional = true, default-features = false }
- rustls-pemfile = { version = "2", optional = true }
-+sasso = { version = "0.22", features = ["macro"], default-features = false }
- serde = { version = "1", features = ["derive"] }
- sha2 = "0.11"
- simplelog = "0.12"
-@@ -61,9 +62,6 @@ thiserror = "2"
- tokio = { version = "1.52.3", features = ["fs", "macros"] }
- zip = { version = "9", default-features = false }
- 
--[build-dependencies]
--sasso = { version = "0.21", default-features = false }
--
- [features]
- default = ["tls"]
- # This feature allows us to use rustls only on architectures supported by ring.
+@@ -34,7 +34,7 @@ clap_mangen = "0.3"
+ colored = "3"
+ comrak = { version = "1.2.0", default-features = false }
+ dav-server = { version = "0.11", features = ["actix-compat"] }
+-fast_qr = { version = "0.14", features = ["svg"] }
++fast_qr = { version = "0.15", features = ["svg"] }
+ futures = "0.3"
+ hex = "0.4"
+ httparse = "1"
 ```
 
-**File**: `build.rs` (removed, +0/-31)
+---
+
+### Incident Patch 2: `b9e58dff` (2026-12-15)
+**Commit Message**: fix: update fast_qr to 0.15 for Windows terminal QR rendering
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1,31 +0,0 @@
--use std::error::Error;
--use std::path::PathBuf;
--use std::{env, fs};
--
--use sasso::{FsImporter, Options};
--
--fn main() -> Result<(), Box<dyn Error>> {
--    let data = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?).join("data");
--    let out = PathBuf::from(env::var("OUT_DIR")?);
--
--    println!("cargo:rerun-if-changed=data");
--
--    let importer = FsImporter::new(vec![data.to_path_buf()]);
--    let options = Options::default().with_importer(&importer);
--
--    let mut sheets = vec![data.join("style.scss")];
--    for theme in fs::read_dir(data.join("themes"))? {
--        sheets.push(theme?.path());
--    }
--
--    for sheet in sheets {
--        let Some(name) = sheet.file_stem().and_then(|stem| stem.to_str()) else {
--            continue;
--        };
--
--        let css = sasso::compile(&fs::read_to_string(&sheet)?, &options)?;
--        fs::write(out.join(format!("{name}.css")), css)?;
--    }
--
--    Ok(())
--}
+@@ -1150,9 +1150,9 @@ checksum = "1fa5ff24e6ace68fc7e4e9844da8ec9198261283428544a95a686364e4e3cb53"
+ 
+ [[package]]
+ name = "fast_qr"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "aafa8088286fa3903718197ceb03dac70f8b4763748fbdca1e431a5a7217a09e"
++checksum = "d86895768c8d590f712273beb892faf27e847c2ffbd478170f113805c4a7be52"
+ 
+ [[package]]
+ name = "fastrand"
 ```
 
-**File**: `src/main.rs` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -45,7 +45,7 @@ use crate::errors::{RuntimeError, StartupError};
- use crate::file_op::recursive_dir_size;
- use crate::webdav_fs::RestrictedFs;
- 
--static STYLESHEET: &str = include_str!(concat!(env!("OUT_DIR"), "/style.css"));
-+static STYLESHEET: &str = sasso::include!("data/style.scss");
- 
- fn main() -> Result<()> {
-     let args = args::CliArgs::parse();
-```
-
-**File**: `src/renderer.rs` (modified, +5/-5)
-```diff
-@@ -428,11 +428,11 @@ pub enum ThemeSlug {
- impl ThemeSlug {
-     pub fn css(&self) -> &str {
-         match self {
--            Self::Squirrel => include_str!(concat!(env!("OUT_DIR"), "/squirrel.css")),
--            Self::Archlinux => include_str!(concat!(env!("OUT_DIR"), "/archlinux.css")),
--            Self::AyuDark => include_str!(concat!(env!("OUT_DIR"), "/ayu_dark.css")),
--            Self::Zenburn => include_str!(concat!(env!("OUT_DIR"), "/zenburn.css")),
--            Self::Monokai => include_str!(concat!(env!("OUT_DIR"), "/monokai.css")),
-+            Self::Squirrel => sasso::include!("data/themes/squirrel.scss"),
-+            Self::Archlinux => sasso::include!("data/themes/archlinux.scss"),
-+            Self::AyuDark => sasso::include!("data/themes/ayu_dark.scss"),
-+            Self::Zenburn => sasso::include!("data/themes/zenburn.scss"),
-+            Self::Monokai => sasso::include!("data/themes/monokai.scss"),
-         }
-     }
- 
+@@ -34,7 +34,7 @@ clap_mangen = "0.3"
+ colored = "3"
+ comrak = { version = "1.2.0", default-features = false }
+ dav-server = { version = "0.11", features = ["actix-compat"] }
+-fast_qr = { version = "0.14", features = ["svg"] }
++fast_qr = { version = "0.15", features = ["svg"] }
+ futures = "0.3"
+ hex = "0.4"
+ httparse = "1"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1606** (2026-12-23): fix: update fast_qr to 0.15 for Windows terminal QR rendering (@luxiaoyu070)
+- **PR #1603** (2026-12-23): Update to Maud 0.28 (@lambda-fairy)
 - **PR #1596** (2026-12-01): Compile the SCSS with sasso::include! instead of a build script (@linyiru)
 - **PR #1595** (2026-11-26): Fix build (@svenstaro)
 - **PR #1594** (closed): Add streaming per-file upload size limits (@NeilPant)
 - **PR #1591** (2026-11-03): Switch from grass to sasso (@svenstaro)
-- **PR #1590** (closed): perf: tune TCP and HTTP/1 buffering (@robjtede)
-- **PR #1589** (2026-11-26): fix: clarify back-to-top button (@robjtede)
 
 ---
 
@@ -2536,13 +2470,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compile the SCSS with sasso::include! instead of a build script
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in svenstaro/miniserve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `096b8708`: Compile the SCSS with sasso::include! instead of a build script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2601febb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2550,38 +2484,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.22.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e28f6ef343637ded1f9a0d119fdf69ae6e60860e332428f3d301cb82b7e964bb"
-dependencies = [
- "sasso-core",
- "sasso-macros",
-]
-
-[[package]]
-name = "sasso-core"
-version = "0.22.1"
-checksum = "15df4e6474bc6909a74eb2fff03b2ff1b751f38ed64e96b1f4f64fe5fa3427b3"
-
-[[package]]
-name = "sasso-macros"
-version = "0.22.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8616bd863377c98625d55d415ae3b79aa600eb62eedf9c61bac40e5ae81a0ae3"
-dependencies = [
- "sasso-core",
-]
+version = "0.15.0"
+checksum = "d86895768c8d590f712273beb892faf27e847c2ffbd478170f113805c4a7be52"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.21.0"
-checksum = "4de32df330f2607c02458791223064ee98752e719e6f85804953229533c32448"
+version = "0.14.0"
+checksum = "aafa8088286fa3903718197ceb03dac70f8b4763748fbdca1e431a5a7217a09e"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `096b8708` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2601febb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

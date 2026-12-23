@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T14:27:28.012Z",
+  "last_updated": "2026-12-23T14:43:42.760Z",
   "total_records": 4682,
   "domains": {
     "A": {
@@ -20332,8 +20332,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f0e4c82d54b0cc7ded1e240125982f5e6e96d3d61484e71d329d138d89cf6d80",
-      "created_at": "2026-12-23T14:10:36.202Z"
+      "content_hash": "1f4bf2de237c382a64e8e5dd3be04da2031bfa34223ea7272d937aa7228a5cec",
+      "created_at": "2026-12-23T14:43:42.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -48836,8 +48836,8 @@
       "title": "Architecture Intelligence: svenstaro/miniserve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-architecture-intelligence-svenstaro-miniserve-core-invariant.md",
       "repository": "svenstaro/miniserve",
-      "content_hash": "cd61717037a56511fbc66fdb42a8b1bf5046faf48527700e8692ca1f8e26f334",
-      "created_at": "2026-12-02T22:26:16.839Z"
+      "content_hash": "5c5c8b87e6be4ae4c9195d97fdd1399c2edb05f48242d6103a6e57d7a12eb66f",
+      "created_at": "2026-12-23T14:43:25.255Z"
     },
     "domain_intelligence-architecture-intelligence-svenstaro-miniserve-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-svenstaro-miniserve-learnings-core-invariants",
@@ -48845,8 +48845,8 @@
       "title": "Architecture Intelligence: svenstaro-miniserve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-learnings-architecture-intelligence-svenstaro-miniserve-lear.md",
       "repository": "svenstaro-miniserve-learnings",
-      "content_hash": "745fcbdc2d2558106084a148b2888928561123b5cbd7563a55c1cb097b90881b",
-      "created_at": "2026-12-02T22:26:32.715Z"
+      "content_hash": "41bc659fa5d1eb8e1c78b2021ee7f7d90fab696968aa99f0e4370f546b4e5d7d",
+      "created_at": "2026-12-23T14:43:35.863Z"
     },
     "domain_intelligence-technical-construction-intelligence-arxhr007-aliens_eye-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arxhr007-aliens_eye-core-invariants",
@@ -57396,8 +57396,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "25e3979ed40e1121e47bf3163664b599e965a4d5e789eb45242cf3de1fe051a2",
-      "created_at": "2026-12-20T00:41:11.269Z"
+      "content_hash": "54e40d7c310780d9520e4740f44f8d5ae57c30141f47f671e5befe871db6d2fc",
+      "created_at": "2026-12-23T14:43:29.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -57405,8 +57405,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "1e7f51bb0ccc174b7bd8b069c6da079eb5bcd19bf1ed8fc1c1350f4d7a98730e",
-      "created_at": "2026-12-20T00:41:27.821Z"
+      "content_hash": "2e16437d264b156f0ea69e8f2f7f27e39a9da971a28a1748843303c9c8924639",
+      "created_at": "2026-12-23T14:43:38.103Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",

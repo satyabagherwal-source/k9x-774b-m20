@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T14:27:28.012Z",
+  "last_updated": "2026-12-23T14:43:42.760Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40133,
+  "total_items": 40134,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218648,26 +218648,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/lapce/lapce",
-      "source_version": "fb9151b0",
+      "source_url": "https://github.com/svenstaro/miniserve",
+      "source_version": "5a3544d0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T01:34:20.967Z"
+      "verified_at": "2026-12-23T14:43:23.692Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MOUW-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TC8R-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "lapce-lapce-learnings",
+      "repository": "svenstaro-miniserve-learnings",
       "source_version": "HEAD",
-      "content_hash": "a79ab3a80aa807471fabeebaf7a8aa991ec720957ac91b93ac633d68c4799020",
+      "content_hash": "6b283dce050b53b47bc7eeae8490fe937c6062684ca86e62b0df4bcf1986d48a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T01:34:35.866Z"
+      "persisted_at": "2026-12-23T14:43:35.357Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -251295,9 +251295,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0e4c82d54b0cc7ded1e240125982f5e6e96d3d61484e71d329d138d89cf6d80",
+      "content_hash": "1f4bf2de237c382a64e8e5dd3be04da2031bfa34223ea7272d937aa7228a5cec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T14:10:36.202Z"
+      "persisted_at": "2026-12-23T14:43:42.760Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -304419,13 +304419,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MK85-.md",
-      "title": "网页端任务列表实时更新",
-      "repository": "makecindy/cindy",
-      "source_version": "ce6fe1f2",
-      "content_hash": "7947bf976a7dfb7d38a6d57b068cfc5080ee93e65d3bff10bdee6a8e6009c53d",
+      "relative_path": "11_INBOX/candidate-directives/CD-T77L-.md",
+      "title": "修复暂停调节与旋钮回跳",
+      "repository": "maotoumao/MusicFree",
+      "source_version": "e9ae6fe5",
+      "content_hash": "31505618393a1f48e28df610dbdf9e9fb186732e1213f9e0f525440d4211e792",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T01:34:29.863Z"
+      "persisted_at": "2026-12-23T14:43:28.835Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -381655,11 +381655,16 @@
       "slug": "svenstaro-miniserve",
       "platform": "github",
       "source_url": "https://github.com/svenstaro/miniserve",
-      "source_version": "e62a928e",
-      "content_hash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
+      "source_version": "5a3544d0",
+      "content_hash": "33b4a7f4f5fbf08c04b1dccaad6850c12f404421918aa91e549d691a6db4bae5",
       "dossier_path": "07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/svenstaro-miniserve-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 10776,
           "title": "Empirical Invariant Guard in style.scss",
@@ -381676,7 +381681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:26:16.025Z",
+      "verified_at": "2026-12-23T14:43:23.692Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -381718,10 +381723,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-svenstaro-miniserve-architecture-intelligence-svenstaro-miniserve-core-invariant.md",
       "title": "Architecture Intelligence: svenstaro/miniserve Core Invariants",
       "repository": "svenstaro/miniserve",
-      "source_version": "e62a928e",
-      "content_hash": "cd61717037a56511fbc66fdb42a8b1bf5046faf48527700e8692ca1f8e26f334",
+      "source_version": "5a3544d0",
+      "content_hash": "5c5c8b87e6be4ae4c9195d97fdd1399c2edb05f48242d6103a6e57d7a12eb66f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:26:16.839Z"
+      "persisted_at": "2026-12-23T14:43:25.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve",
@@ -381730,10 +381735,10 @@
       "relative_path": "08_VERIFICATION/svenstaro-miniserve-verification-protocol-empirical-defect-shield-for-svenstaro-.md",
       "title": "Verification Protocol: Empirical Defect Shield for svenstaro/miniserve",
       "repository": "svenstaro/miniserve",
-      "source_version": "e62a928e",
-      "content_hash": "fd32914daed7607148712f7971f8a8d5ae0a72d1ff3b1df16429488876953971",
+      "source_version": "5a3544d0",
+      "content_hash": "6092de31650358e6fe9f446a75d182c7c8771f0a6f8dd4998c7739c27fab7795",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:26:17.078Z"
+      "persisted_at": "2026-12-23T14:43:25.823Z"
     },
     "rule-10777": {
       "learning_id": "rule-10777",
@@ -381769,9 +381774,9 @@
       "title": "Architecture Intelligence: svenstaro-miniserve-learnings Core Invariants",
       "repository": "svenstaro-miniserve-learnings",
       "source_version": "HEAD",
-      "content_hash": "745fcbdc2d2558106084a148b2888928561123b5cbd7563a55c1cb097b90881b",
+      "content_hash": "41bc659fa5d1eb8e1c78b2021ee7f7d90fab696968aa99f0e4370f546b4e5d7d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:26:32.715Z"
+      "persisted_at": "2026-12-23T14:43:35.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-svenstaro-miniserve-learnings",
@@ -381781,9 +381786,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for svenstaro-miniserve-learnings",
       "repository": "svenstaro-miniserve-learnings",
       "source_version": "HEAD",
-      "content_hash": "694d8aa17b294a3f2f912f53287b83df8fc22835ddf6b40c5c788b48f86634d0",
+      "content_hash": "2e488479465ac645f1afb4c0cab41584547e953a00a7f2a382b65df4f6f768ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:26:32.949Z"
+      "persisted_at": "2026-12-23T14:43:36.393Z"
     },
     "candidate_directive-query-detect-string-boolean-values-in-docker-compose-privileged-containers-en": {
       "item_id": "candidate_directive-query-detect-string-boolean-values-in-docker-compose-privileged-containers-en",
@@ -430837,8 +430842,8 @@
       "slug": "maotoumao-musicfree",
       "platform": "github",
       "source_url": "https://github.com/maotoumao/MusicFree",
-      "source_version": "382e03f7",
-      "content_hash": "7a12cfd5ec8757c2b1673612ce244696db16f62b12c10dae040031787a12b036",
+      "source_version": "e9ae6fe5",
+      "content_hash": "3aa3e5b644cb82f1a245ab1a15283e277c4b3a8138c77d98b00bfc79809147f6",
       "dossier_path": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
       "promoted_rules": [
@@ -430883,7 +430888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:41:09.831Z",
+      "verified_at": "2026-12-23T14:43:27.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -430925,10 +430930,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "repository": "maotoumao/MusicFree",
-      "source_version": "382e03f7",
-      "content_hash": "25e3979ed40e1121e47bf3163664b599e965a4d5e789eb45242cf3de1fe051a2",
+      "source_version": "e9ae6fe5",
+      "content_hash": "54e40d7c310780d9520e4740f44f8d5ae57c30141f47f671e5befe871db6d2fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T00:41:11.269Z"
+      "persisted_at": "2026-12-23T14:43:29.341Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree",
@@ -430937,10 +430942,10 @@
       "relative_path": "08_VERIFICATION/maotoumao-musicfree-verification-protocol-empirical-defect-shield-for-maotoumao-.md",
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao/MusicFree",
       "repository": "maotoumao/MusicFree",
-      "source_version": "382e03f7",
-      "content_hash": "ecf4aa97d59a9fec8081ca616412ed102a8e51f7be28079148d97adf4735ec99",
+      "source_version": "e9ae6fe5",
+      "content_hash": "e69b5df03d79831bae619791900b4ea982db065e99b44e03fb654c44904efcff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:41:11.779Z"
+      "persisted_at": "2026-12-23T14:43:29.904Z"
     },
     "rule-12086": {
       "learning_id": "rule-12086",
@@ -430976,9 +430981,9 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e7f51bb0ccc174b7bd8b069c6da079eb5bcd19bf1ed8fc1c1350f4d7a98730e",
+      "content_hash": "2e16437d264b156f0ea69e8f2f7f27e39a9da971a28a1748843303c9c8924639",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T00:41:27.821Z"
+      "persisted_at": "2026-12-23T14:43:38.103Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maotoumao-musicfree-learnings",
@@ -430988,9 +430993,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maotoumao-musicfree-learnings",
       "repository": "maotoumao-musicfree-learnings",
       "source_version": "HEAD",
-      "content_hash": "127958c1ccd05e5123eb4794c8e9c0bb60b9b50fc9dc7b2dff890fe5836dafcc",
+      "content_hash": "20bea68cd9533cd4597704244ba36e11170a51b2896f95f92a84a3b364063d66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:41:28.208Z"
+      "persisted_at": "2026-12-23T14:43:38.593Z"
     },
     "rule-12087": {
       "learning_id": "rule-12087",
@@ -564532,6 +564537,18 @@
       "content_hash": "7b84b4a324ac3ef72ec73cd565849d80dba5088016f912cd16ae8c634c9e5a91",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T14:26:44.738Z"
+    },
+    "candidate_directive-audioeffect": {
+      "item_id": "candidate_directive-audioeffect",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TDZ1-audioeffect.md",
+      "title": "audioEffect): 修复暂停调节与旋钮回跳",
+      "repository": "maotoumao-musicfree-learnings",
+      "source_version": "HEAD",
+      "content_hash": "284c2ac2b006aeaec61a7d665df54e52011e54cbbcd2d73b358106b8aaca0d1d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T14:43:37.598Z"
     }
   },
   "ai-builder-brain": {

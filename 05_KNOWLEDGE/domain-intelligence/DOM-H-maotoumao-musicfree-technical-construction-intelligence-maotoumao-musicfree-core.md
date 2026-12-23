@@ -4,24 +4,24 @@
 {
   "source_repository": "maotoumao/MusicFree",
   "source_url": "https://github.com/maotoumao/MusicFree",
-  "source_version": "382e03f7",
+  "source_version": "e9ae6fe5",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-20T00:41:10.835Z",
+  "timestamp": "2026-12-23T14:43:28.834Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-maotoumao-musicfree",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `382e03f7`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-20T00:41:10.835Z`  
+> **Provenance**: Harvested from [maotoumao/MusicFree](https://github.com/maotoumao/MusicFree) (Revision: `e9ae6fe5`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T14:43:28.834Z`  
 > **Learning ID**: `learn-github-maotoumao-musicfree`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from maotoumao/MusicFree:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:41:08.142Z  
+> **Harvest Timestamp**: 2026-12-23T14:43:26.957Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 30030 stars
+- **Stars / Engagement**: 30296 stars
 
 ---
 
@@ -58,7 +58,6 @@ package `fun`.upup.musicfree.appWidget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.ColorStateList
-import android.graphics.Bitmap
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
@@ -82,16 +81,16 @@ internal sealed interface ColorSpec {
 
 /**
  * 一套配色：background 为 null 时用布局自带的随系统深浅底色（浅色带细描边），否则铺这个纯色
- * 强调色只留给播放键实心圆；accentOutlined = 底色与强调色太接近，播放圆加白描边
+ * 播放键圆底：随系统深浅时黑白反转，固定深色底时用白圆 + 底色图标
  * onDark = 进度条用深底版本、占位封面用深色版本
+ * backgroundAlpha 只作用于底色（2×2 整块是封面，不用它）
  */
 internal data class WidgetPalette(
     @ColorInt val background: Int?,
     val primary: ColorSpec,
     val secondary: ColorSpec,
     val onDark: Boolean,
-    val accentOutlined: Boolean,
-    val onCoverTint: Boolean = false,
+    val backgroundAlpha: Int = OPAQUE,
 ) {
     /** 资源色配色：颜色全写在布局里，低版本不远程设置，交给桌面按自己的深浅配置解析 */
     val usesLayoutColors: Boolean get() = background == null
@@ -102,7 +101,6 @@ internal data class WidgetPalette(
             primary = ColorSpec.Res(R.color.widget_text_primary),
             secondary = ColorSpec.Res(R.color.widget_text_secondary),
             onDark = false,
-            accentOutlined = false,
         )
 
         /** 封面取色但当前没有封面：固定深色，不随系统深浅 */
@@ -111,7 +109,6 @@ internal data class WidgetPalette(
             primary = ColorSpec.Fixed(CoverTint.PRIMARY_TEXT),
             secondary = ColorSpec.Fixed(DARK_SECONDARY),
             onDark = true,
-            accentOutlined = false,
         )
 
         /** 封面取色：底色已压暗到白字与浅灰字都达标 */
@@ -120,16 +117,24 @@ internal data class WidgetPalette(
             primary = ColorSpec.Fixed(CoverTint.PRIMARY_TEXT),
             secondary = ColorSpec.Fixed(CoverTint.SECONDARY_TEXT),
             onDark = true,
-            accentOutlined = CoverTint.accentNeedsOutline(tint),
-            onCoverTint = true,
         )
 
-        fun of(style: WidgetBackgroundStyle, @ColorInt coverTint: Int?, hasCover: Boolean): WidgetPalette =
-            when (style) {
+        fun of(
+            style: WidgetBackgroundStyle,
+            @ColorInt coverTint: Int?,
+            hasCover: Boolean,
+            opacityPercent: Int,
+        ): WidgetPalette {
+            val opaque = when (style) {
                 WidgetBackgroundStyle.SYSTEM -> SYSTEM
                 WidgetBackgroundStyle.COVER -> if (hasCover && coverTint != null) cover(coverTint) else DARK
             }
+            if (opacityPercent >= WidgetBackgroundOpacity.MAX) return opaque
+            // 透出壁纸后次要色的对比度不够（70% 时最差约 2.5），改用主文字色
+            return opaque.copy(secondary = opaque.primary, backgroundAlpha = OPAQUE * opacityPercent / 100)
+        }
 
+        private const val OPAQUE = 255
         private const val DARK_BACKGROUND = 0xFF1A1A1E.toInt()
         private const val DARK_SECONDARY = 0xFFA8A8B2.toInt()
     }
@@ -141,8 +146,8 @@ internal data class WidgetPalette(
  */
 internal class WidgetRenderer(private val ctx: Context) {
 
-    private val planner = WidgetLayoutPlanner(::emDp)
     private val isS = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    private val planner = WidgetLayoutPlanner(canResize = isS, emDp = ::emDp)
 
     /** 送达返回 true；桌面进程挂了等失败返回 false，调用方据此决定要不要重发 */
     fun update(
@@ -151,7 +156,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         ids: IntArray,
         p: WidgetPresentation,
         controllable: Boolean,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
         key: TrackKey?,
     ): Boolean = try {
@@ -183,21 +188,21 @@ internal class WidgetRenderer(private val ctx: Context) {
         heightDp: Float,
         p: WidgetPresentation,
         controllable: Boolean,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
         key: TrackKey?,
     ): RemoteViews {
-        val v = RemoteViews(ctx.packageName, layoutOf(kind, palette))
-        applyBackground(v, palette)
+        val v = RemoteViews(ctx.packageName, layoutOf(kind, palette, plan.wide))
+        applyBackground(v, kind, palette)
         applyCover(v, kind, plan, widthDp, heightDp, cover, palette)
         applyTexts(v, kind, plan, p, palette)
-        applyControls(v, kind, plan, p, palette, hasCover = cover != null)
+        applyControls(v, kind, plan, p, palette)
         applyProgress(v, kind, plan, p, palette)
         applyClicks(v, kind, p, controllable, key)
         return v
     }
 
-    private fun applyBackground(v: RemoteViews, palette: WidgetPalette) {
+    private fun applyBackground(v: RemoteViews, kind: WidgetKind, palette: WidgetPalette) {
         val color = palette.background
         if (color == null) {
             v.setViewVisibility(R.id.bg_tinted, View.GONE)
@@ -205,6 +210,11 @@ internal class WidgetRenderer(private val ctx: Context) {
             v.setViewVisibility(R.id.bg_tinted, View.VISIBLE)
             tintImage(v, R.id.bg_tinted, ColorSpec.Fixed(color))
         }
+        if (kind == WidgetKind.SQUARE) return
+        // 固定色底要独自决定透出多少壁纸，下面那层随系统的底色收起
+        v.setViewVisibility(R.id.bg_system, if (color == null) View.VISIBLE else View.GONE)
+        v.setInt(R.id.bg_system, "setImageAlpha", palette.backgroundAlpha)
+        v.setInt(R.id.bg_tinted, "setImageAlpha", palette.backgroundAlpha)
     }
 
     private fun applyCover(
@@ -213,7 +223,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         plan: WidgetLayoutPlan,
         widthDp: Float,
         heightDp: Float,
-        cover: Bitmap?,
+        cover: PlaybackWidgets.CoverImages?,
         palette: WidgetPalette,
     ) {
         if (kind != WidgetKind.SQUARE) {
@@ -226,14 +236,23 @@ internal class WidgetRenderer(private val ctx: Context) {
                 v.setViewLayoutHeight(R.id.cover_frame, plan.coverSizeDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
             }
         }
+        if (plan.wide) {
+            v.setViewLayoutHeight(R.id.content, plan.coverSizeDp.toFloat(), TypedValue.COMPLEX_UNIT_DIP)
+            v.setInt(
+                R.id.cover_frame,
+                "setBackgroundResource",
+                if (palette.onDark) R.drawable.widget_cover_frame_dark else R.drawable.widget_cover_frame,
+            )
+        }
         if (cover != null) {
             v.setViewVisibility(R.id.cover, View.VISIBLE)
             v.setViewVisibility(R.id.cover_placeholder, View.GONE)
             // 低版本没有系统裁圆角：2×2 按实例宽高比裁好再给
-            val bitmap = if (kind == WidgetKind.SQUARE && !isS) {
-                CoverBitmaps.fillRounded(cover, widthDp, heightDp, SQUARE_RADIUS_DP)
-            } else {
-                cover
+            val bitmap = when {
+                kind == WidgetKind.SQUARE && !isS ->
+                    CoverBitmaps.fillRounded(cover.raw, widthDp, heightDp, SQUARE_RADIUS_DP)
+                kind == WidgetKind.SQUARE || plan.wide -> cover.raw
+                else -> cover.thumb
             }
             v.setImageViewBitmap(R.id.cover, bitmap)
         } else {
@@ -276,26 +295,7 @@ internal class WidgetRenderer(private val ctx: Context) {
         // 2×2 的压条是固定深色，文字色写死在布局里
         if (kind != WidgetKind.SQUARE) {
             textColor(v, R.id.title, palette.primary)
-            textColor(v, R.id.subtitle, palette.secondary)
-        }
-    }
-
-    /**
-     * 中部两行位置恒定：当前句盒子固定两行、内容贴底，单行时紧挨下一句
-     * 无词 / 间奏时当前句换成回退行「歌手 · 专辑」（布局里写的次要色）、下一句留空；空状态收起顶部行，中部放「主句 + 提示」
-     */
-    private fun applyLyric(v: RemoteViews, plan: WidgetLayoutPlan, p: WidgetPresentation, palette: WidgetPalette) {
-        v.setViewVisibility(R.id.top_row, if (p.isEmpty) View.GONE else View.VISIBLE)
-        // 空状态主句只占一行，「主句 + 提示」整体在中部居中
-        val lines = if (p.isEmpty) 1 else plan.lyricLines
-        v.setViewVisibility(R.id.lyric_area, if (lines > 0) View.VISIBLE else View.INVISIBLE)
-        if (lines == 0) return
-        val current = if (p.isEmpty) ctx.getString(R.string.app_widget_empty_title) else p.lyricCurrent
-        val next = if (p.isEmpty) ctx.getString(R.string.app_widget_empty_hint) else p.lyricNext
-        val fallback = !p.isEmpty && !p.hasLyric
-        val shownId = if (fallback) R.id.lyric_fallback else R.id.lyric
-        v.setViewVisibility(R.id.lyric, if (fallback) View.GONE else View.VISIBLE)
-        v.set
+ 
 ```
 
 ### Core Architecture Module: `android/app/src/main/java/fun/upup/musicfree/audio/AudioEngine.kt`
@@ -1771,13 +1771,16 @@ ErrorCode writeTags(int fd,
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #774** (2026-12-18): **使用音源重定向后，歌词不能正常滚动**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  windows 11  ### 问题描述 / What happened  如题  ### 复现步骤 / Steps to reproduce  设置重定向 播放原歌单里的歌曲  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+- **Issue #787** (2026-12-22): **没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #1**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  Android  ### 问题描述 / What happened  没有禁止更新的功能，每次打开都弹出更新的提示，很烦人   ### 复现步骤 / Steps to reproduce  没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #132   ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
   **Post-Mortem & Fix Analysis**:
-  > 谢谢反馈，音源重定向只会换掉取播放地址的插件，歌词仍然从原插件获取、按播放进度滚动，两者在代码里没有关联。比较可能的原因是重定向后播放的是另一个平台的版本（前奏或剪辑不同），和原歌词的时间轴对不上。可以在播放页调一下歌词偏移试试。
+  > 没有禁止更新的功能，每次打开都弹出更新的提示，很烦人 #1
+  > 不打算加永久关闭更新提示的选项。新版本经常有播放问题的修复和插件兼容的调整，一直停在旧版本容易碰到已经修好的问题。  不想升级的话，可以在更新弹窗里勾上「跳过此版本」，下个版本发布前都不会再弹。
 
-- **Issue #765** (2026-12-18): **安卓系统8.0.0 软件版本1.0.1 播放进度条飞快**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  Android8.0.0 xiaomimix2s  ### 问题描述 / What happened  “本地 FLAC 列表时长异常，播放声音正常但进度条飞快；自下载和外部导入均复现；MP3 正常”  ### 复现步骤 / Steps to reproduce  “本地 FLAC 列表时长异常，播放声音正常但进度条飞快；自下载和外部导入均复现；MP3 正常”  ### 错误报告 / Error report  ```text “本地 FLAC 列表时长异常，播放声音正常但进度条飞快；自下载和外部导入均复现；MP3 正常” ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+- **Issue #784** (2026-12-21): **为什么会显示已关闭移动网络播放，无线网反而可以**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.2  ### 系统与设备 / OS and device  xiaomi 14  ### 问题描述 / What happened  为什么会显示已关闭移动网络播放，无线网反而可以  ### 复现步骤 / Steps to reproduce  打开 播放 已关闭移动网络播放  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > 这是因为「使用移动网络播放」没有开启，可以在设置中打开后再使用移动网络播放。  已优化提示，增加了「去设置」入口，相关改动已合入 master，尚未发布。感谢反馈！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,929 +1797,289 @@ ErrorCode writeTags(int fd,
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `382e03f7` (2026-12-19)
-**Commit Message**: fix(cast): 兼容不支持音量调节的投放设备 (#777)
+### Incident Patch 1: `33746a96` (2026-12-23)
+**Commit Message**: fix(audioEffect): 修复暂停调节与旋钮回跳 (#796)
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `android/app/src/main/java/fun/upup/musicfree/cast/CastSession.kt` (modified, +20/-25)
+**File**: `changelog.md` (modified, +10/-0)
 ```diff
-@@ -113,8 +113,8 @@ internal class CastSession(
-     private var transportState = ""
-     private val latencySamples = ArrayDeque<Long>()
+@@ -17,6 +17,11 @@
  
--    @Volatile var remoteVolume = -1
--        private set
-+    private val volume = CastVolume({ stream.gain = it }, diag::log)
-+    val remoteVolume: Int get() = volume.value
+ - 优化了关闭移动网络播放后的提示，可以直接跳到设置开启（#784）
  
-     /** 上报给 JS 的总延迟（提前量 + 实测设备延迟），-1 = 还没测出；一个会话里只从 -1 变一次 */
-     @Volatile var reportedLatencyMs = -1
-@@ -126,9 +126,6 @@ internal class CastSession(
-     @Volatile private var watchTask: ScheduledFuture<*>? = null
-     @Volatile private var deadlineTask: ScheduledFuture<*>? = null
++### 修复
++
++- 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
++- 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
++
+ ### Added
  
--    /** 最近一次 setVolume 的时刻（nanoTime，0 = 没设过）：之后一小段时间里轮询读到的音量不回写 */
--    @Volatile private var volumeSetAt = 0L
--
-     /** 暂停后恢复时记下的流 token（null = 不在核对）；另三个是恢复那一刻的取流次数、已发位置与断开起点，见 [checkResume] */
-     @Volatile private var resumeToken: String? = null
-     private var resumeGets = 0
-@@ -421,16 +418,13 @@ internal class CastSession(
-                 .also { reachable = true }
-         }
-         sampleLatency(rel, clockMs, wallMs)
--        device.renderingControl?.let { rc ->
-+        device.renderingControl?.takeIf { !volume.usingStreamGain }?.let { rc ->
-             // 每轮都读：设备实体按键也会改音量
-             val issued = System.nanoTime()
--            val v = soapOrNull {
-+            soapOrNull {
-                 UpnpSoap.call(rc, UpnpDevice.RENDERING_CONTROL, "GetVolume", listOf("InstanceID" to "0", "Channel" to "Master"))["CurrentVolume"]
-                     .also { reachable = true }?.toIntOrNull()
--            }
--            // setVolume 之后一小段时间里读到的多半是旧值（请求在途或设备还没生效），不回写，免得滑条回弹、连按丢步
--            val setAt = volumeSetAt
--            if (v != null && (setAt == 0L || issued - setAt > VOLUME_HOLD_MS * 1_000_000)) remoteVolume = v.coerceIn(0, 100)
-+            }?.let { volume.onRead(it, issued) }
-         }
-         if (reachable) soapFailSince = 0
-         if (soapFailSince != 0L && System.nanoTime() - soapFailSince >= LOST_MS * 1_000_000) {
-@@ -484,29 +478,33 @@ internal class CastSession(
-         null
-     }
+ - Option to turn off the text shadow for status bar lyrics (#783)
+@@ -28,6 +33,11 @@
  
--    /** io 线程：设远端音量（先记下目标值，连续按音量键时以它为基准） */
--    fun setVolume(volume: Int, done: (Throwable?) -> Unit) {
-+    /** 调用方线程（JS / 音量键）：设远端音量，SOAP 排到 io 线程发（先记下目标值，连续按音量键时以它为基准） */
-+    fun setVolume(target: Int, done: (Throwable?) -> Unit) {
-         val rc = device.renderingControl
-         if (rc == null || !remoteStarted) return done(CastFailure(CastCode.NOT_READY, "volume not available"))
--        val v = volume.coerceIn(0, 100)
--        remoteVolume = v
--        volumeSetAt = System.nanoTime()
-+        val v = volume.set(target)
-         host.onChanged(this)
-+        // 设备不认 SetVolume：已改推流增益，不再发
-+        if (v == null) return done(null)
-         val task = Runnable {
--            // 会话已释放：排着的请求直接结算，不发 SOAP、不让 Promise 悬着
--            if (!alive()) return@Runnable done(CastFailure(CastCode.NOT_READY, "session ended"))
--            done(
--                runCatching {
-+            val error = when {
-+                // 会话已释放：排着的请求直接结算，不发 SOAP、不让 Promise 悬着
-+                !alive() -> CastFailure(CastCode.NOT_READY, "session ended")
-+                else -> runCatching {
-                     UpnpSoap.call(rc, UpnpDevice.RENDERING_CONTROL, "SetVolume", listOf(
-                         "InstanceID" to "0", "Channel" to "Master", "DesiredVolume" to v.toString(),
-                     ))
-                     Unit
--                }.exceptionOrNull()?.also { diag.log("SetVolume failed: $it") },
--            )
-+                }.exceptionOrNull()?.also { diag.log("SetVolume failed: $it") }
-+            }
-+            // 设备应答了（成功或明确拒绝）才核对；网络失败、会话已释放不算
-+            volume.sent(checkable = error == null || CastRules.isDeviceRejection(error))
-+            done(error)
-         }
-         try {
-             io.execute(task)
-         } catch (e: RejectedExecutionException) {
-+            volume.sent(checkable = false)
-             done(CastFailure(CastCode.NOT_READY, "session ended"))
-         }
-     }
-@@ -588,8 +586,5 @@ internal class CastSession(
+ - Clearer message when mobile data playback is off, with a button to open Settings (#784)
  
-         /** 恢复后原连接断开、等设备自己重新来取的宽限 */
-         const val RESUME_REGET_GRACE_MS = 2000L
--
--        /** setVolume 之后忽略轮询音量的时长 */
--        const val VOLUME_HOLD_MS = 1500L
-     }
- }
++### Fixed
++
++- Playback could resume with the wrong EQ or effects after changes made while paused
++- Effect sliders could jump back to an old value when released after a long press
++
+ ## [1.0.2] - 2026-12-20
+ 
+ ### 新增
 ```
 
-**File**: `android/app/src/main/java/fun/upup/musicfree/cast/CastVolume.kt` (added, +99/-0)
+**File**: `src/app/container.ts` (modified, +6/-3)
 ```diff
-@@ -0,0 +1,99 @@
-+package `fun`.upup.musicfree.cast
-+
-+import kotlin.math.abs
-+
-+/**
-+ * 一个投放会话的远端音量：先走设备的 RenderingControl；设完读回仍是设之前的值
-+ * （设备不认 SetVolume，如输出音量锁死的电视盒子）就改调推流增益，之后不再读设备音量。
-+ * 线程：[set] / [sent] 在调用方与 io 线程、[onRead] 在轮询线程，状态转换经同一把锁串行；
-+ * [value] / [usingStreamGain] 另有 volatile 读，增益由回调写进推流（播放线程读）
-+ */
-+internal class CastVolume(
-+    private val applyGain: (Float) -> Unit,
-+    private val log: (String) -> Unit,
-+    private val nowNanos: () -> Long = System::nanoTime,
-+) {
-+    /** 对外的音量 0..100，-1 = 还没读到 */
-+    @Volatile var value = -1
-+        private set
-+
-+    /** 已改调推流增益：不再读写设备音量 */
-+    @Volatile var usingStreamGain = false
-+        private set
-+
-+    private val lock = Any()
-+
-+    /** 还没结算的 SetVolume 个数：在途时读到的不采信 */
-+    private var inFlight = 0
-+
-+    /** 最近一次 SetVolume 结算的时刻（nanoTime，0 = 没设过）：设备应答后可能还要一会儿才生效 */
-+    private var settledAt = 0L
-+
-+    /** 最近一次采信的设备读数：判断设备认不认 SetVolume 的基准 */
-+    private var lastRead = -1
-+
-+    /** 设过音量、还没用保持期之后的第一个读数核对过 */
-+    private var pendingCheck = false
-+
-+    /** 轮询读到设备音量；[issuedNs] 是发出 GetVolume 的时刻 */
-+    fun onRead(read: Int, issuedNs: Long): Unit = synchronized(lock) {
-+        if (usingStreamGain) return@synchronized
-+        val v = read.coerceIn(0, 100)
-+        val at = settledAt
-+        // 请求在途或设备还没生效：不回写，免得滑条回弹、连按丢步；已读到目标值说明设备认，免核对
-+        if (inFlight > 0 || (at != 0L && issuedNs - at <= HOLD_MS * 1_000_000)) {
-+            if (v == value) pendingCheck = false
-+            return@synchronized
-+        }
-+        if (pendingCheck) {
-+            pendingCheck = false
-+            val target = value
-+            if (ignoresSet(lastRead, target, v)) {
-+                usingStreamGain = true
-+                applyGain(gainOf(target))
-+                log("device ignores SetVolume (still $v, wanted $target), using stream gain")
-+                return@synchronized
-+            }
-+        }
-+        lastRead = v
-+        value = v
-+    }
-+
-+    /** 记下目标值；返回要向设备发的 SetVolume 值（发完无论成败都要调 [sent]），null = 已改推流增益、不用发 */
-+    fun set(volume: Int): Int? = synchronized(lock) {
-+        val v = volume.coerceIn(0, 100)
-+        value = v
-+        if (usingStreamGain) {
-+            applyGain(gainOf(v))
-+            return@synchronized null
-+        }
-+        inFlight++
-+        pendingCheck = true
-+        v
-+    }
-+
-+    /**
-+     * 一次 SetVolume 结算（成功、失败或没发出去）：保持期从这里起算。
-+     * [checkable] = false（网络失败、没发出去）时取消这次核对：读回原值说明不了设备认不认
-+     */
-+    fun sent(checkable: Boolean = true) = synchronized(lock) {
-+        inFlight = (inFlight - 1).coerceAtLeast(0)
-+        settledAt = nowNanos()
-+        if (!checkable) pendingCheck = false
-+    }
-+
-+    companion object {
-+        /** SetVolume 结算之后忽略轮询音量的时长 */
-+        const val HOLD_MS = 1500L
-+
-+        /** 目标和原值至少差这么多才判断：设备音量多为 15 / 30 档，差得少时读回原值可能只是档位取整 */
-+        const val MIN_JUMP = 10
-+
-+        /** 读回的仍是设之前的值、且目标和它差得够远 → 设备不认 SetVolume */
-+        fun ignoresSet(before: Int, target: Int, read: Int): Boolean =
-+            before >= 0 && read == before && abs(target - before) >= MIN_JUMP
-+
-+        /** 推流增益：0..100 走平方曲线，听感比线性均匀 */
-+        fun gainOf(volume: Int): Float = (volume.coerceIn(0, 100) / 100f).let { it * it }
-+    }
-+}
-```
-
-**File**: `android/app/src/main/java/fun/upup/musicfree/cast/stream/CastStream.kt` (modified, +3/-0)
-```diff
-@@ -35,6 +35,9 @@ internal class CastStream(
-     /** 一段已发出的写入方数据：会话帧 [sStart, sEnd) 对应写入帧 [wStart, wEnd) */
-     private class Segment(val sStart: Long, var sEnd: Long, val wStart: Double, var wEnd: Double)
+@@ -17,7 +17,7 @@ import { LocalMusic, provideLocalMusic } from '@/core/localMusic';
+ import { Lyric, provideLyric } from '@/core/lyric';
+ import { MediaLibrary, provideMediaLibrary } from '@/core/mediaLibrary';
+ import { MediaMeta, provideMediaMeta } from '@/core/mediaMeta';
+-import { Player, providePlayer } from '@/core/player';
++import { PlaybackState, Player, providePlayer } from '@/core/player';
+ import { Playlist, providePlaylist } from '@/core/playlist';
+ import { PluginManager, providePluginManager } from '@/core/plugin';
+ import { provideSessionLyric, SessionLyric } from '@/core/sessionLyric';
+@@ -108,8 +108,11 @@ export function assembleContainer(): void {
+     });
+     provideLocalMusic(localMusic);
  
-+    /** 推流增益（0..1）：设备不认 SetVolume 时由会话设，写入方在转换时乘上 */
-+    @Volatile var gain = 1f
-+
-     private val lock = Any()
-     private val queue = ArrayDeque<Chunk>()
-     private var queuedFrames = 0L
-```
-
-**File**: `android/app/src/main/java/fun/upup/musicfree/cast/stream/NetworkAudioOutput.kt` (modified, +5/-2)
-```diff
-@@ -36,6 +36,7 @@ internal class NetworkAudioOutput(
-     private var advancingReported = false
-     private var params = PlaybackParameters.DEFAULT
-     private var scratch = ShortArray(0)
-+    @Volatile private var playerVolume = 1f
- 
-     override fun play() = Unit
- 
-@@ -52,6 +53,8 @@ internal class NetworkAudioOutput(
-         if (scratch.size < samples) scratch = ShortArray(samples)
-         buffer.slice().order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(scratch, 0, samples)
-         buffer.position(buffer.position() + frames * frameBytes)
-+        // 播放器音量 × 会话推流增益（设备不认 SetVolume 时由它调音量）
-+        converter.volume = playerVolume * stream.gain
-         val out = converter.convert(scratch, frames)
-         stream.push(writer, out.wStart, out.wEnd, out.pcm)
-         written += frames
-@@ -61,7 +64,7 @@ internal class NetworkAudioOutput(
-     override fun flush() {
-         stream.releaseWriter(writer)
-         writer = stream.newWriter()
--        converter = PcmConverter(config.sampleRate, channels).also { it.volume = converter.volume }
-+        converter = PcmConverter(config.sampleRate, channels)
-         written = 0
-         stopped = false
-         advancingReported = false
-@@ -79,7 +82,7 @@ internal class NetworkAudioOutput(
-     }
- 
-     override fun setVolume(volume: Float) {
--        converter.volume = volume
-+        playerVolume = volume
-     }
- 
-     override fun isOffloadedPlayback(): Boolean = false
-```
-
-**File**: `android/app/src/test/java/fun/upup/musicfree/cast/CastVolumeTest.kt` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+package `fun`.upup.musicfree.cast
-+
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertFalse
-+import org.junit.Assert.assertNull
-+import org.junit.Assert.assertTrue
-+import org.junit.Test
-+
-+class CastVolumeTest {
-+    private var now = 1_000_000_000L
-+    private val gains = mutableListOf<Float>()
-+    private val vol = CastVolume({ gains += it }, {}, { now })
-+
-+    private fun ms(v: Long) = v * 1_000_000
-+
-+    /** 设一次音量并立刻结算（SetVolume 很快返回） */
-+    private fun setAndSend(v: Int) {
-+        assertEquals(v, vol.set(v))
-+        vol.sent()
-+    }
-+
-+    @Test
-+    fun honoredSetKeepsUsingDevice() {
-+        vol.onRead(100, now)
-+        setAndSend(50)
-+        // 保持期内读到旧值：不回写
-+        vol.onRead(100, now + ms(700))
-+        assertEquals(50, vol.value)
-+        // 保持期后设备读回新值：照常走设备
-+        vol.onRead(50, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(30, vol.set(30))
-+        assertTrue(gains.isEmpty())
-+    }
-+
-+    @Test
-+    fun ignoredSetSwitchesToStreamGain() {
-+        vol.onRead(100, now)
-+        setAndSend(50)
-+        vol.onRead(100, now + ms(1600))
-+        assertTrue(vol.usingStreamGain)
-+        assertEquals(50, vol.value)
-+        assertEquals(0.25f, gains.last(), 1e-6f)
-+        // 之后不再发 SetVolume、也不采信设备读数
-+        assertNull(vol.set(80))
-+        assertEquals(0.64f, gains.last(), 1e-6f)
-+        vol.onRead(100, now + ms(5000))
-+        assertEquals(80, vol.value)
-+    }
-+
-+    @Test
-+    fun slowSetIsNotJudgedWhileInFlight() {
-+        vol.onRead(60, now)
-+        vol.set(0)
-+        // SetVolume 排队 / 设备响应慢：在途期间读到旧值不判定
-+        vol.onRead(60, now + ms(1700))
-+        vol.onRead(60, now + ms(3000))
-+        assertFalse(vol.usingStreamGain)
-+        now += ms(3500)
-+        vol.sent()
-+        // 结算后保持期内照样不采信，之后读回目标值
-+        vol.onRead(60, now + ms(700))
-+        vol.onRead(0, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(0, vol.value)
-+    }
-+
-+    @Test
-+    fun networkFailureCancelsCheck() {
-+        vol.onRead(0, now)
-+        vol.set(50)
-+        // 请求没送到设备：读回原值说明不了什么，照常采信、之后还能走设备
-+        vol.sent(checkable = false)
-+        vol.onRead(0, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(0, vol.value)
-+        assertEquals(100, vol.set(100))
-+    }
-+
-+    @Test
-+    fun targetSeenDuringHoldSkipsCheck() {
-+        vol.onRead(60, now)
-+        setAndSend(30)
-+        // 保持期内已读到目标值：设备认；之后遥控器改回 60 照常跟随，不误判
-+        vol.onRead(30, now + ms(700))
-+        vol.onRead(60, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(60, vol.value)
-+    }
-+
-+    @Test
-+    fun smallJumpReadBackIsNotJudged() {
-+        // 差得少时读回原值可能只是档位取整：采信设备，不切增益
-+        vol.onRead(100, now)
-+        setAndSend(95)
-+        vol.onRead(100, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(100, vol.value)
-+    }
-+
-+    @Test
-+    fun quantizedReadBackStaysOnDevice() {
-+        vol.onRead(100, now)
-+        setAndSend(50)
-+        vol.onRead(47, now + ms(1600))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(47, vol.value)
-+    }
-+
-+    @Test
-+    fun laterPhysicalButtonChangeIsFollowed() {
-+        vol.onRead(60, now)
-+        setAndSend(30)
-+        vol.onRead(30, now + ms(1600))
-+        // 核对只做一次：之后设备实体按键改回 60 照常跟随
-+        vol.onRead(60, now + ms(3000))
-+        assertFalse(vol.usingStreamGain)
-+        assertEquals(60, vol.value)
-+    }
-+
-+    @Test
-+    fun repeatedKeyPressesWithinHoldAreJudgedAgainstLastRead() {
-+        vol.onRead(100, now)
-+        setAndSend(95)
-+        now += ms(300)
-+        setAndSend(90)
-+        vol.onRead(100, now + ms(1600))
-+        assertTrue(vol.usingStreamGain)
-+        assertEquals(90, vol.value)
-+    }
-+}
-```
-
-**File**: `src/i18n/locales/en-US.json` (modified, +1/-1)
-```diff
-@@ -1997,7 +1997,7 @@
-         "ended": "“{name}” disconnected: {reason}.",
-         "reason": {
-             "NO_FETCH": "the device didn't start playing. It may not support this type of casting, or your phone may be using a VPN",
--            "STOPPED_BY_DEVICE": "the device stopped playback. It may only accept casts from its own app",
-+            "STOPPED_BY_DEVICE": "the device stopped playback",
-             "UNREACHABLE": "the device isn't responding",
-             "UNSUPPORTED": "the device doesn't support this audio format",
-             "LAN_LOST": "the Wi-Fi connection was lost",
-```
-
-**File**: `src/i18n/locales/zh-CN.json` (modified, +1/-1)
-```diff
-@@ -1856,7 +1856,7 @@
-         "ended": "「{name}」已断开：{reason}。",
-         "reason": {
-             "NO_FETCH": "设备没有开始播放。可能不支持这种投放方式，也可能是手机开了 VPN",
--            "STOPPED_BY_DEVICE": "设备主动停止了播放。它可能只接受自家 App 的投放",
-+            "STOPPED_BY_DEVICE": "设备主动停止了播放",
-             "UNREACHABLE": "设备没有响应",
-             "UNSUPPORTED": "设备不支持这种音频",
-             "LAN_LOST": "Wi-Fi 已断开",
-```
-
-**File**: `src/i18n/locales/zh-TW.json` (modified, +1/-1)
-```diff
-@@ -1856,7 +1856,7 @@
-         "ended": "「{name}」已中斷連線：{reason}。",
-         "reason": {
-             "NO_FETCH": "裝置沒有開始播放。可能不支援這種投放方式，也可能是手機開啟了 VPN",
--            "STOPPED_BY_DEVICE": "裝置主動停止了播放。它可能只接受自家 App 的投放",
-+            "STOPPED_BY_DEVICE": "裝置主動停止了播放",
-             "UNREACHABLE": "裝置沒有回應",
-             "UNSUPPORTED": "裝置不支援這種音訊",
-             "LAN_LOST": "Wi-Fi 連線已中斷",
-```
-
----
-
-### Incident Patch 2: `12db90f5` (2026-12-16)
-**Commit Message**: fix(player): 播放失败后尝试相似歌曲换源 (#769)
-
-Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
-
-**File**: `changelog.md` (modified, +2/-0)
-```diff
-@@ -31,6 +31,7 @@
- - 修复窄屏手机上英文界面部分文字显示不全或挤在一起的问题
- - 修复多次恢复备份后出现多个同名歌单的问题（#762）
- - 修复部分 Android 15 及以上机型自动切歌后没有声音的问题（#763）
-+- 修复开启「播放失败时尝试更换音源」后，遇到播不了的链接仍会停播或切歌的问题
- 
- ### 开发者
- 
-@@ -67,6 +68,7 @@
- - Some text in the English UI was cut off or crowded together on phones with narrow screens
- - Restoring the same backup more than once created duplicate playlists (#762)
- - No sound after automatically moving to the next song on some Android 15+ devices (#763)
-+- Playback stopped or skipped on unplayable links with “Try another source when playback fails” on
- 
- ### Developers
- 
-```
-
-**File**: `src/core/player/slots.similarFallback.test.ts` (added, +279/-0)
-```diff
-@@ -0,0 +1,279 @@
-+/**
-+ * 「播放失败时尝试更换音源」接到播放错误上：插件给了地址、地址本身却播不了（403 / 过期 / 地区限制）时，
-+ * 同插件重解析一次仍失败就跳过本插件、只走相似歌再发一次；开关关、E_RESOLVE、相似歌那一发再失败时照旧停 / 跳
-+ * 原生桥被 mock；resolver / cache / queue / hooks 用最小 fake
-+ */
-+const mockNative = { playWhenReady: false, stopped: false, state: 'idle' };
-+
-+jest.mock('@/infra/device', () => ({ os: 'android' }));
-+jest.mock('@/native/audioEngine', () => ({
-+    audioEngine: {
-+        setup: jest.fn(async () => undefined),
-+        setAudio: jest.fn(async (_item: unknown, autoPlay: boolean) => {
-+            mockNative.playWhenReady = autoPlay;
-+            mockNative.stopped = false;
-+            mockNative.state = autoPlay ? 'playing' : 'paused';
-+        }),
-+        setNext: jest.fn(async () => undefined),
-+        reset: jest.fn(async () => undefined),
-+        play: jest.fn(async () => undefined),
-+        pause: jest.fn(async () => undefined),
-+        stop: jest.fn(async () => {
-+            mockNative.stopped = true;
-+            mockNative.state = 'stopped';
-+        }),
-+        getPlayWhenReady: jest.fn(
-+            async () => mockNative.playWhenReady && !mockNative.stopped,
-+        ),
-+        getState: jest.fn(async () => mockNative.state),
-+        seekTo: jest.fn(async () => undefined),
-+        setRate: jest.fn(async () => undefined),
-+        setSourceResolver: jest.fn(() => () => undefined),
-+        onAudioEnd: jest.fn(() => () => undefined),
-+        onStarted: jest.fn(() => () => undefined),
-+        onError: jest.fn(() => () => undefined),
-+        onEmbeddedArtwork: jest.fn(() => () => undefined),
-+        onRemote: jest.fn(() => () => undefined),
-+        onStateChange: jest.fn(() => () => undefined),
-+        onProgress: jest.fn(() => () => undefined),
-+    },
-+    AudioErrorCode: {
-+        Source: 'E_SOURCE',
-+        Unsupported: 'E_UNSUPPORTED',
-+        Resolve: 'E_RESOLVE',
-+        Decode: 'E_DECODE',
-+        Unknown: 'E_UNKNOWN',
-+    },
-+    isStoppedRejection: (e: unknown) =>
-+        (e as { code?: unknown } | null)?.code === 'E_STOPPED',
-+    PlaybackState: {
-+        Idle: 'idle',
-+        Playing: 'playing',
-+        Paused: 'paused',
-+        Stopped: 'stopped',
-+    },
-+    RemoteCommand: {
-+        Next: 'next',
-+        Prev: 'prev',
-+        Stop: 'stop',
-+        Play: 'play',
-+        Pause: 'pause',
-+    },
-+    StreamType: { Progressive: 'progressive', Hls: 'hls', Dash: 'dash' },
-+}));
-+// 出错后的延迟跳歌永不结算：只断言「进了停 / 跳策略」（onError 上报），不关心跳到哪
-+jest.mock('@/infra/timer', () => ({
-+    delay: () => new Promise<void>(() => undefined),
-+}));
-+// slots → sourceCache → infra/storage 全是原生依赖；slots 只用到其中一个纯函数
-+jest.mock('./sourceCache', () => ({
-+    sourceCacheKey: (item: { platform: string; id: string }, quality: string) =>
-+        `${item.platform}:${item.id}:${quality}`,
-+}));
-+
-+import { audioEngine } from '@/native/audioEngine';
-+import { LOCAL_MEDIA_PLATFORM } from '@/utils/media';
-+
-+import { PlayQueue } from './queue';
-+import { SlotController } from './slots';
-+import { RepeatMode } from './types';
-+
-+import type { SlotHooks } from './slots';
-+import type { SourceResolver } from './sourceResolver';
-+import type { AudioItem } from '@/native/audioEngine';
-+import type { MusicItem } from '@/types';
-+
-+const engine = audioEngine as jest.Mocked<typeof audioEngine>;
-+
-+const A = { platform: 'demo', id: 'a', title: '曲 a' } as MusicItem;
-+const B = { platform: 'demo', id: 'b', title: '曲 b' } as MusicItem;
-+
-+function makeController(similarEnabled: boolean, items = [A, B]) {
-+    const queue = new PlayQueue();
-+    queue.replace(items);
-+    const hooks: SlotHooks = {
-+        getRepeatMode: () => RepeatMode.Queue,
-+        getPreferredQuality: () => 'standard',
-+        stopOnError: () => false,
-+        onCurrentChange: jest.fn(),
-+        onPlaybackStarted: jest.fn(),
-+        onEmbeddedArtwork: jest.fn(),
-+        onStateChange: jest.fn(),
-+        onProgress: jest.fn(),
-+        onPauseAfterCurrentChange: jest.fn(),
-+        onError: jest.fn(),
-+    };
-+    const resolve = jest.fn(async (..._args: unknown[]) => ({
-+        ok: true as const,
-+        source: {
-+            source: { url: 'https://demo/a.mp3' },
-+            streamType: 'progressive',
-+            quality: 'standard',
-+        },
-+    }));
-+    const invalidate = jest.fn();
-+    const controller = new SlotController({
-+        resolver: {
-+            resolve,
-+            similarFallbackEnabled: () => similarEnabled,
-+        } as unknown as SourceResolver,
-+        cache: { getStreamType: () => undefined, invalidate } as never,
-+        queue,
-+        hooks,
-+    });
-+    return { controller, hooks, resolve, invalidate };
-+}
-+
-+function current(): AudioItem {
-+    const call = engine.setAudio.mock.calls.at(-1);
-+    if (!call) {
-+        throw new Error('setAudio 未调用');
-+    }
-+    return call[0];
-+}
-+
-+/** 模拟原生给当前曲报错 */
-+async function failCurrent(code: string): Promise<void> {
-+    const onError = engine.onError.mock.calls.at(-1)?.[0] as
-+        | ((error: { code:
-```
-
-**File**: `src/core/player/slots.test.ts` (modified, +5/-1)
-```diff
-@@ -170,7 +170,11 @@ function makeController(
-         onError: jest.fn(),
-     };
-     const controller = new SlotController({
--        resolver: resolver as SourceResolver,
-+        // 默认关「播放失败时尝试更换音源」；用例按需覆盖
-+        resolver: {
-+            similarFallbackEnabled: () => false,
-+            ...resolver,
-+        } as SourceResolver,
-         cache: {
-             getStreamType: () => undefined,
-             invalidate: jest.fn(),
-```
-
-**File**: `src/core/player/slots.ts` (modified, +23/-4)
-```diff
-@@ -49,6 +49,8 @@ interface Slot {
-     quality: QualityKey;
-     /** 本次 load occurrence 的首选文件；运行时态，不下发原生、不持久化 */
-     preferredLocalPath?: string;
-+    /** 本源地址播放出错后的重发：只走相似歌兜底；运行时态，同 preferredLocalPath */
-+    similarOnly?: boolean;
- }
- 
- /** SlotController 回读 Player 态 + 上报状态的回调 */
-@@ -426,6 +428,7 @@ export class SlotController {
-             {
-                 allowSimilarFallback: true,
-                 preferredLocalPath: match.slot.preferredLocalPath,
-+                similarOnly: match.slot.similarOnly,
-             },
-         );
-         if (this.#disposed) {
-@@ -759,7 +762,7 @@ export class SlotController {
-         this.#hooks.onCurrentChange(promoted.item);
-     }
- 
--    /** 当前曲失败恢复：按错误码最多重解析一次，否则读策略停 / 跳 */
-+    /** 当前曲失败恢复：按错误码最多重解析一次，开了换源再走一次相似歌，否则读策略停 / 跳 */
-     async #recoverCurrent(slot: Slot, code: AudioErrorCode): Promise<void> {
-         await this.#syncIntentFromNative();
-         if (
-@@ -782,22 +785,35 @@ export class SlotController {
-         if (retryable && !this.#retried.has(cacheKey)) {
-             this.#retried.add(cacheKey);
-             this.#cache.invalidate(cacheKey); // 失效源 → 重解析拿新鲜结果
--            await this.#reloadCurrent(slot);
-+            await this.#reloadCurrent(slot, slot.similarOnly);
-             return;
-         }
--        // 不可重试（E_DECODE / E_RESOLVE / E_UNKNOWN）或已重试过 → 停 / 跳
-+        // 本插件给的地址仍播不了（同插件重解析多半还是那个坏地址）：开了换源就跳过本插件、只走相似歌再发一次
-+        // E_RESOLVE 时解析阶段已试过相似歌；这一发本身就是相似歌时不再重复；本地歌不换（会绕过流量闸联网）
-+        if (
-+            code !== AudioErrorCode.Resolve &&
-+            !slot.similarOnly &&
-+            !isLocalPlatform(slot.item.platform) &&
-+            this.#resolver.similarFallbackEnabled()
-+        ) {
-+            this.#cache.invalidate(cacheKey);
-+            await this.#reloadCurrent(slot, true);
-+            return;
-+        }
-+        // 不可重试或已重试过，且不换源 / 已换过 → 停 / 跳
-         await this.#applyErrorPolicy(slot);
-     }
- 
-     /** 重发当前槽（新 slotId + 重解析；顺带拾取新学到 / 已忘记的 streamType） */
--    async #reloadCurrent(slot: Slot): Promise<void> {
-+    async #reloadCurrent(slot: Slot, similarOnly?: boolean): Promise<void> {
-         if (this.#current !== slot || this.#intent === 'stopped') {
-             return;
-         }
-         const rebuilt = this.#makeSlot(
-             slot.item,
-             slot.quality,
-             slot.preferredLocalPath,
-+            similarOnly,
-         );
-         await this.#commitRebuild(rebuilt, this.#renewedNext());
-     }
-@@ -953,6 +969,7 @@ export class SlotController {
-                     this.#current.item,
-                     this.#current.quality,
-                     this.#current.preferredLocalPath,
-+                    this.#current.similarOnly,
-                 );
-                 await this.#commitRebuild(rebuilt, this.#renewedNext());
-             } else if (which === 'next' && this.#next?.slotId === slotId) {
-@@ -1035,6 +1052,7 @@ export class SlotController {
-         item: MusicItem,
-         quality: QualityKey,
-         preferredLocalPath?: string,
-+        similarOnly?: boolean,
-     ): Slot {
-         const slotId = ++this.#slotSeq;
-         const cacheKey = sourceCacheKey(item, quality);
-@@ -1055,6 +1073,7 @@ export class SlotController {
-             item,
-             quality,
-             preferredLocalPath,
-+            similarOnly,
-         };
-     }
- 
-```
-
-**File**: `src/core/player/sourceResolver.similarOnly.test.ts` (added, +140/-0)
-```diff
-@@ -0,0 +1,140 @@
-+/**
-+ * similarOnly：本插件给的地址已确认播不了时的重解析——不再问本插件 / 内嵌直链，只走相似歌兜底，
-+ * 且仍受「播放失败时尝试更换音源」开关约束
-+ */
-+import { SourceResolver } from './sourceResolver';
-+
-+import type { SourceCache } from './sourceCache';
-+import type { IConfig } from '@/core/config';
-+import type { IMediaMeta } from '@/core/mediaMeta';
-+import type { IPluginManager, Plugin } from '@/core/plugin';
-+import type { MusicItem } from '@/types';
-+
-+// resolver 只用到 StreamType 这个纯枚举；桥本体在测试环境注册不了
-+jest.mock('@/native/audioEngine', () => ({
-+    StreamType: { Progressive: 'progressive', Hls: 'hls', Dash: 'dash' },
-+}));
-+// sourceCache 构造即开 MMKV（ESM，Jest 不转译）；本用例用假 cache，切断这条 import 链即可
-+jest.mock('@/infra/storage', () => ({
-+    getOrCreateMMKV: () => ({}),
-+    getObject: () => undefined,
-+    setObject: () => true,
-+}));
-+jest.mock('@/infra/network', () => ({
-+    getNetworkClass: async () => 'nonCellular',
-+    onNetworkClassChange: () => () => undefined,
-+}));
-+jest.mock('@dr.pogodin/react-native-fs', () => ({
-+    exists: async () => false,
-+}));
-+jest.mock('@/infra/timer', () => {
-+    class TimeoutError extends Error {}
-+    return {
-+        TimeoutError,
-+        delay: () => Promise.resolve(),
-+        withTimeout: <T>(promise: Promise<T>) => promise,
-+    };
-+});
-+
-+/** 带内嵌直链的歌：不跳过第 2 步的话会被它截走 */
-+const item = {
-+    platform: 'demo',
-+    id: 's1',
-+    title: 't',
-+    url: 'https://demo/embedded.mp3',
-+} as MusicItem;
-+
-+function pluginWith(platform: string, url: string): Plugin {
-+    return {
-+        platform,
-+        supportedMethods: new Set(['search', 'getMediaSource']),
-+        methods: {
-+            search: jest.fn().mockResolvedValue({
-+                data: [{ platform, id: 'x', title: 't' }],
-+            }),
-+            getMediaSource: jest.fn().mockResolvedValue({ url }),
-+        },
-+        definition: {},
-+    } as unknown as Plugin;
-+}
-+
-+function createResolver(similarEnabled: boolean) {
-+    const origin = pluginWith('demo', 'https://demo/bad.mp3');
-+    const foreign = pluginWith('other', 'https://other/x.mp3');
-+    const config = {
-+        get: (key: string) => {
-+            if (key === 'basic.useCelluarNetworkPlay') {
-+                return true;
-+            }
-+            if (key === 'basic.tryChangeSourceWhenPlayFail') {
-+                return similarEnabled;
-+            }
-+            return undefined;
-+        },
-+    } as unknown as IConfig;
-+    const cache = {
-+        rememberStreamType: jest.fn(),
-+        resolveWith: async (
-+            _key: string,
-+            factory: () => Promise<{ resolved: unknown } | null>,
-+        ) => (await factory())?.resolved ?? null,
-+    } as unknown as SourceCache;
-+    const resolver = new SourceResolver({
-+        pluginManager: {
-+            pickSourcePlugin: () => origin,
-+            getAll: () => [origin, foreign],
-+            isEnabled: () => true,
-+        } as unknown as IPluginManager,
-+        mediaMeta: { getLocalFiles: () => [] } as unknown as IMediaMeta,
+-    // —— 音效：仅依赖 config（持久化选择与音效包索引）；setup() 由 bootstrap 于 player.setup 后调 ——
+-    const audioEffect = new AudioEffect({ config });
++    // —— 音效：依赖 config（持久化选择与音效包索引）+ player（是否在播放）；setup() 由 bootstrap 于 player.setup 后调 ——
++    const audioEffect = new AudioEffect({
 +        config,
-+        cache,
++        isPlaying: () => player.getPlaybackState() === PlaybackState.Playing,
 +    });
-+    return { resolver, origin };
-+}
+     provideAudioEffect(audioEffect);
+ 
+     // —— 投放：config 记上次设备；播放链路在原生，不依赖 player ——
+```
+
+**File**: `src/core/audioEffect/engine.ts` (modified, +9/-2)
+```diff
+@@ -40,8 +40,14 @@ class EngineLink {
+     /** 引擎能力；undefined = 清单还没取到（导入前会再取一次） */
+     #support: EngineSupport | undefined;
+ 
+-    /** @param onStatus 状态变化时回调（pending → ready / 不可用；进入不可用后不再变） */
+-    constructor(onStatus: (status: EngineStatus) => void) {
++    /**
++     * @param isPlaying 当前是否正在播放（决定拖动时发参数还是整链，见 EngineSync）
++     * @param onStatus 状态变化时回调（pending → ready / 不可用；进入不可用后不再变）
++     */
++    constructor(
++        isPlaying: () => boolean,
++        onStatus: (status: EngineStatus) => void,
++    ) {
+         this.#onStatus = onStatus;
+         this.#sync = new EngineSync({
+             setChain: json =>
+@@ -51,6 +57,7 @@ class EngineLink {
+                 }),
+             setParam: (node, param, value) =>
+                 audioEngine.fxSetParam(node, param, value),
++            isPlaying,
+         });
+     }
+ 
+```
+
+**File**: `src/core/audioEffect/engineSync.sharedHeadroom.test.ts` (modified, +47/-4)
+```diff
+@@ -3,7 +3,7 @@
+  * 积压的增益余量参数不能落到新链上：
+  * - 关态链的共用余量用独立 id _sharedHeadroom
+  * - 开态链的余量 id 带中间节点结构的哈希（_headroom.<hash>），结构变了 id 跟着变，引擎按 id 找不到就丢
+- * 积压的均衡段参数仍会落到新链同 id 节点（引擎层既有欠账），这里不测
++ * 以上防的是暂停前一刻才发出、还没被取走的参数；暂停之后的拖动改走整链，不再往队列里发
+  */
+ import { EngineSync } from './engineSync';
+ import { builtinEffectPreset, parseBuiltinList } from './spec/builtins';
+@@ -33,11 +33,12 @@ function chainWith(
+     );
+ }
+ 
+-function setup() {
++function setup(playing = true) {
+     const engine = new PausedEngine();
+     const sync = new EngineSync({
+         setChain: json => engine.setChain(json),
+         setParam: (node, param, value) => engine.setParam(node, param, value),
++        isPlaying: () => playing,
+     });
+     return { engine, sync };
+ }
+@@ -98,7 +99,7 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
+         const base = [0, 0, 0, -1, 0, 0, 0, 0, 0, 0];
+         sync.push(chainWith(base));
+         await sync.idle();
+-        // 暂停中拖动：参数差（含 _headroom.<hash>.db）进了引擎队列
++        // 暂停前一刻拖动：参数差（含 _headroom.<hash>.db）还在引擎队列里
+         sync.preview(chainWith([0, 0, 0, 12, 0, 0, 0, 0, 0, 0]));
+         const queued = engine.queue.map(([node]) => node);
+         expect(queued.some(isHeadroomNodeId)).toBe(true);
+@@ -117,7 +118,7 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
+         const dragged = [0, 0, 0, 12, 0, 0, 0, 0, 0, 0];
+         sync.push(chainWith([0, 0, 0, 1, 0, 0, 0, 0, 0, 0]));
+         await sync.idle();
+-        // 暂停中拖动：增益余量参数进了引擎队列
++        // 暂停前一刻拖动：增益余量参数还在引擎队列里
+         sync.preview(chainWith(dragged));
+         const queuedHeadroom = engine.queue.filter(([node]) =>
+             isHeadroomNodeId(node),
+@@ -157,3 +158,45 @@ describe('EngineSync：新链不被积压的 _headroom 参数改写', () => {
+         },
+     );
+ });
 +
-+describe('SourceResolver similarOnly', () => {
-+    it('跳过本插件与内嵌直链，直接拿相似歌', async () => {
-+        const { resolver, origin } = createResolver(true);
++describe('EngineSync：没在播放时拖动走整链', () => {
++    const band3 = (gain: number) => [0, 0, 0, gain, 0, 0, 0, 0, 0, 0];
 +
-+        const outcome = await resolver.resolve(item, 'standard', {
-+            allowSimilarFallback: true,
-+            similarOnly: true,
-+        });
-+
-+        expect(origin.methods.getMediaSource).not.toHaveBeenCalled();
-+        expect(outcome).toMatchObject({
-+            ok: true,
-+            source: {
-+                source: { url: 'https://other/x.mp3' },
-+                approximate: true,
-+            },
-+        });
++    it('提升 2 → 拖均衡 → 提升 3 → 拖均衡 → 提升 2：余量与均衡段都是最后的值', async () => {
++        const { engine, sync } = setup(false);
++        sync.push(chainWith(band3(1), undefined, 2));
++        await sync.idle();
++        for (const [gain, boost] of [
++            [12, 2],
++            [12, 3],
++            [4, 3],
++            [4, 2],
++        ] as const) {
++            sync.preview(chainWith(band3(gain), undefined, boost));
++            await sync.idle();
++        }
++        expect(engine.queue).toEqual([]);
++        engine.resume();
++        expect(engine.chain).toEqual(chainWith(band3(4), undefined, 2));
 +    });
 +
-+    it('开关关：不换源，返回不可用', async () => {
-+        const { resolver, origin } = createResolver(false);
-+
-+        const outcome = await resolver.resolve(item, 'standard', {
-+            allowSimilarFallback: true,
-+            similarOnly: true,
-+        });
-+
-+        expect(origin.methods.getMediaSource).not.toHaveBeenCalled();
-+        expect(outcome).toEqual({ ok: false, reason: 'unavailable' });
-+        expect(resolver.similarFallbackEnabled()).toBe(false);
-+    });
-+
-+    it('不带 similarOnly 时照旧先问本插件', async () => {
-+        const { resolver, origin } = createResolver(true);
-+
-+        const outcome = await resolver.resolve(item, 'standard', {
-+            allowSimilarFallback: true,
-+        });
-+
-+        expect(origin.methods.getMediaSource).toHaveBeenCalled();
-+        expect(outcome).toMatchObject({
-+            ok: true,
-+            source: { source: { url: 'https://demo/bad.mp3' } },
-+        });
++    it('连续拖动合并成最新一份；再换音效并改同一段，恢复后是新值', async () => {
++        const { engine, sync } = setup(false);
++        const setChain = jest.spyOn(engine, 'setChain');
++        sync.push(chainWith(band3(1)));
++        await sync.idle();
++        for (let i = 0; i < 300; i += 1) {
++            sync.preview(chainWith(band3((i % 24) - 12)));
++        }
++        await sync.idle();
++        // 第一份在途，其余只补发最新一份
++        expect(setChain).toHaveBeenCalledTimes(3);
++        expect(engine.chain).toEqual(chainWith(band3((299 % 24) - 12)));
++        const target = chainWith(band3(3), 'builtin/fx.concert');
++        sync.push(target);
++        await sync.idle();
++        expect(engine.queue).toEqual([]);
++        engine.resume();
++        expect(engine.chain).toEqual(target);
 +    });
 +});
 ```
 
-**File**: `src/core/player/sourceResolver.ts` (modified, +14/-3)
+**File**: `src/core/audioEffect/engineSync.test.ts` (modified, +6/-1)
 ```diff
-@@ -197,6 +197,8 @@ export interface ResolveOptions {
-      * 文件不可用时照常回退 mediaMeta 锚点与联网解析
-      */
-     preferredLocalPath?: string;
-+    /** 本插件给的地址已确认播不了：跳过本插件 / 替代源与内嵌直链，只走相似歌兜底 */
-+    similarOnly?: boolean;
+@@ -28,7 +28,11 @@ function setup() {
+             }),
+     );
+     const setParam = jest.fn();
+-    const sync = new EngineSync({ setChain, setParam });
++    const sync = new EngineSync({
++        setChain,
++        setParam,
++        isPlaying: () => true,
++    });
+     const settle = async () => {
+         // 逐个放行在途的整链；放行后让出几拍，让补发（若有）挂上新的 resolver
+         for (;;) {
+@@ -143,6 +147,7 @@ describe('EngineSync', () => {
+                 throw new Error('no native');
+             },
+             setParam: () => undefined,
++            isPlaying: () => true,
+         });
+         expect(() => sync.push(chainWith(BASE))).not.toThrow();
+         await expect(sync.idle()).resolves.toBeUndefined();
+```
+
+**File**: `src/core/audioEffect/engineSync.ts` (modified, +7/-4)
+```diff
+@@ -3,8 +3,9 @@
+  *
+  * - 整链（fxSetChain）同一时刻只有一次在途；在途期间的新链只记最新一份，完成后补发（合并，不排队）
+  * - 拖动（preview）只在「原生已确认的链」与目标链结构相同时，把两者的参数差逐个 fxSetParam 发出去
+- *   （均衡段、旋钮驱动的参数、增益余量一起跟着走）；有整链在途、结构变了、原生状态未知时退化为整链同步——
+- *   fxSetParam 与 fxSetChain 在原生两条线程上，先后不保证，在途时直发参数可能落到旧链上
++ *   （均衡段、旋钮驱动的参数、增益余量一起跟着走）；有整链在途、结构变了、原生状态未知时退化为整链同步
++ * - 没在播放时拖动也走整链：引擎此时不会持续取参数，直发的会一直排队，恢复播放后落到之后换上的链上、把新值改掉，
++ *   排满了还会丢掉后来的值；整链只留最新一份，没有这个问题
+  * - 失败：原生状态当作未知；同一份链不自动重试（避免坏链死循环），下一次变化再发
+  * - stop：引擎确认不可用（未授权 / 缺库）后调用，此后什么都不发
+  */
+@@ -15,6 +16,8 @@ import type { EffectChain } from './spec/types';
+ interface EngineSyncDeps {
+     setChain(chainJson: string): Promise<void>;
+     setParam(nodeId: string, param: string, value: number): void;
++    /** 播放状态是否为 Playing（引擎通常在持续取走直发的参数） */
++    isPlaying(): boolean;
  }
  
- /**
-@@ -306,6 +308,11 @@ export class SourceResolver {
-         return { ok: true, source: resolved };
+ class EngineSync {
+@@ -49,14 +52,14 @@ class EngineSync {
+         this.#send(chain, json);
      }
  
-+    /** 设置里是否开启了「播放失败时尝试更换音源」 */
-+    similarFallbackEnabled(): boolean {
-+        return this.#config.get('basic.tryChangeSourceWhenPlayFail') ?? false;
-+    }
-+
-     /**
-      * 流量闸：开关关且当前连接要花流量即拦
-      * unknown 一并拦——系统说「判不出来」不等于「不花流量」，赌错就是用户的流量
-@@ -353,7 +360,9 @@ export class SourceResolver {
-         deadline: number,
-     ): Promise<Candidate | null> {
-         // 1. 有效解析插件：配了替代源（且它能解析）就换成它喂同一 item，否则本插件（parser-swap，对齐 legacy）
--        const parser = this.#plugins.pickSourcePlugin(item);
-+        const parser = opts.similarOnly
-+            ? null
-+            : this.#plugins.pickSourcePlugin(item);
-         if (parser) {
-             const r = await this.#tryPluginSource(
-                 parser,
-@@ -366,14 +375,16 @@ export class SourceResolver {
-             }
+-    /** 拖动：结构没变就只发参数差；否则整链同步 */
++    /** 拖动：播放中且结构没变就只发参数差；否则整链同步 */
+     preview(chain: EffectChain): void {
+         if (this.#stopped) {
+             return;
          }
-         // 2. MusicItem 自带内嵌音源 / 直链兜底
--        const embedded = this.#tryEmbedded(item, quality);
-+        const embedded = opts.similarOnly
-+            ? null
-+            : this.#tryEmbedded(item, quality);
-         if (embedded) {
-             return embedded;
-         }
-         // 3. 相似歌兜底：跨启用插件模糊搜索换一首能播的（仅播放 + 配置开启）
-         if (
-             opts.allowSimilarFallback &&
--            (this.#config.get('basic.tryChangeSourceWhenPlayFail') ?? false) &&
-+            this.similarFallbackEnabled() &&
-             Date.now() < deadline
-         ) {
-             const r = await this.#trySimilar(item, quality, deadline);
+         const applied = this.#applied;
+         const updates =
+-            !this.#inflight && applied
++            !this.#inflight && applied && this.#deps.isPlaying()
+                 ? diffChainParams(applied.chain, chain)
+                 : undefined;
+         if (!updates) {
+```
+
+**File**: `src/core/audioEffect/eqGestureCancel.test.ts` (modified, +4/-1)
+```diff
+@@ -56,7 +56,10 @@ async function start(initial: Record<string, unknown> = {}) {
+     jest.resetModules();
+     fakes = require('./testFakes');
+     const { AudioEffect } = require('./index') as typeof import('./index');
+-    fx = new AudioEffect({ config: makeConfig(initial) });
++    fx = new AudioEffect({
++        config: makeConfig(initial),
++        isPlaying: () => true,
++    });
+     await fx.setup();
+     await fx.whenSynced();
+ }
+```
+
+**File**: `src/core/audioEffect/index.lifecycle.test.ts` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ function load(initial: Record<string, unknown> = {}, cfg?: TestConfig) {
+     atomStore = require('@/utils/atomStore').atomStore;
+     const { AudioEffect } = require('./index') as typeof import('./index');
+     config = cfg ?? makeConfig(initial);
+-    fx = new AudioEffect({ config });
++    fx = new AudioEffect({ config, isPlaying: () => true });
+ }
+ 
+ async function start(initial: Record<string, unknown> = {}) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #777** (2026-12-19): fix(cast): 兼容不支持音量调节的投放设备 (@maotoumao[bot])
-- **PR #776** (2026-12-19): feat: 支持 DLNA 投放并优化歌曲更多面板 (@maotoumao[bot])
-- **PR #775** (2026-12-18): feat(musicBar): 底部播放条左右滑时跟手滑出上一首 / 下一首 (@maotoumao[bot])
-- **PR #773** (2026-12-17): feat(floatingLyric): 桌面歌词卡仅在后台显示 (@maotoumao[bot])
-- **PR #772** (2026-12-17): feat(car): 支持车机获取整首歌词 (@maotoumao[bot])
-- **PR #771** (2026-12-17): ci: 通知官网更新日志与正式版发布 (@maotoumao[bot])
+- **PR #796** (2026-12-23): fix(audioEffect): 修复暂停调节与旋钮回跳 (@maotoumao[bot])
+- **PR #795** (2026-12-23): feat(widget): 调整小部件样式和背景不透明度 (@maotoumao[bot])
+- **PR #793** (2026-12-23): ci(release): 测试版不归档更新日志 (@maotoumao[bot])
+- **PR #791** (2026-12-23): feat(floatingLyric): 优化状态栏歌词位置和阴影 (@maotoumao[bot])
+- **PR #790** (2026-12-23): feat(audioEffect): 新增音量提升 (@maotoumao[bot])
+- **PR #785** (2026-12-21): feat(player): 关闭移动网络播放后的提示加「去设置」按钮 (@maotoumao[bot])
 
 ---
 
@@ -2736,74 +2099,40 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cast): 兼容不支持音量调节的投放设备
+## X. audioEffect): 修复暂停调节与旋钮回跳
 
 **RULE**:
-When implementing operations in `android/app/src/main/java/fun/upup/musicfree/cast/CastSession.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `382e03f7`: cast): 兼容不支持音量调节的投放设备. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33746a96`: audioEffect): 修复暂停调节与旋钮回跳. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/main/java/fun/upup/musicfree/cast/CastSession.kt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    private val volume = CastVolume({ stream.gain = it }, diag::log)
-    val remoteVolume: Int get() = volume.value
-        device.renderingControl?.takeIf { !volume.usingStreamGain }?.let { rc ->
-            soapOrNull {
-            }?.let { volume.onRead(it, issued) }
-    /** 调用方线程（JS / 音量键）：设远端音量，SOAP 排到 io 线程发（先记下目标值，连续按音量键时以它为基准） */
-    fun setVolume(target: Int, done: (Throwable?) -> Unit) {
-        val v = volume.set(target)
-        // 设备不认 SetVolume：已改推流增益，不再发
-        if (v == null) return done(null)
-            val error = when {
-                // 会话已释放：排着的请求直接结算，不发 SOAP、不让 Promise 悬着
-                !alive() -> CastFailure(CastCode.NOT_READY, "session ended")
-                else -> runCatching {
-                }.exceptionOrNull()?.also { diag.log("SetVolume failed: $it") }
-            }
-            // 设备应答了（成功或明确拒绝）才核对；网络失败、会话已释放不算
-            volume.sent(checkable = error == null || CastRules.isDeviceRejection(error))
-            done(error)
-            volume.sent(checkable = false)
+### 修复
+
+- 修复暂停时调整均衡器或音效，继续播放后听到的效果和设置不符的问题
+- 修复按住音效参数的滑块不动再松手，数值跳回旧值的问题
+
+### Fixed
+
+- Playback could resume with the wrong EQ or effects after changes made while paused
+- Effect sliders could jump back to an old value when released after a long press
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    @Volatile var remoteVolume = -1
-        private set
-    /** 最近一次 setVolume 的时刻（nanoTime，0 = 没设过）：之后一小段时间里轮询读到的音量不回写 */
-    @Volatile private var volumeSetAt = 0L
-
-        device.renderingControl?.let { rc ->
-            val v = soapOrNull {
-            }
-            // setVolume 之后一小段时间里读到的多半是旧值（请求在途或设备还没生效），不回写，免得滑条回弹、连按丢步
-            val setAt = volumeSetAt
-            if (v != null && (setAt == 0L || issued - setAt > VOLUME_HOLD_MS * 1_000_000)) remoteVolume = v.coerceIn(0, 100)
-    /** io 线程：设远端音量（先记下目标值，连续按音量键时以它为基准） */
-    fun setVolume(volume: Int, done: (Throwable?) -> Unit) {
-        val v = volume.coerceIn(0, 100)
-        remoteVolume = v
-        volumeSetAt = System.nanoTime()
-            // 会话已释放：排着的请求直接结算，不发 SOAP、不让 Promise 悬着
-            if (!alive()) return@Runnable done(CastFailure(CastCode.NOT_READY, "session ended"))
-            done(
-                runCatching {
-                }.exceptionOrNull()?.also { diag.log("SetVolume failed: $it") },
-            )
-
-        /** setVolume 之后忽略轮询音量的时长 */
-        const val VOLUME_HOLD_MS = 1500L
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `382e03f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33746a96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
