@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T03:50:40.858Z",
+  "last_updated": "2026-12-23T04:05:52.022Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39945,
+  "total_items": 39952,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "13df7d0b",
-      "content_hash": "9182e707ececc78141ca9ad3c5904b376e9ee98db981cf53461402606c387501",
+      "source_version": "365bfd42",
+      "content_hash": "5cb954b12a050f651798e7647875fc697b390f7ce1ac0ce0a59180e767a1f02a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:18:12.644Z"
+      "persisted_at": "2026-12-23T04:05:37.870Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "13df7d0b",
-      "content_hash": "66f107206c06484874a1e93006f9fbe9517a4fdbc0389ee87ce804e847e09d5a",
+      "source_version": "365bfd42",
+      "content_hash": "2cb3425ec19b411bfa66ac4dafc915248dde388aee03cf5fe6776b95bcf31031",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:18:12.966Z"
+      "persisted_at": "2026-12-23T04:05:38.384Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "1855fd57",
-      "content_hash": "8e2fbcbc310976ca22765b3017e45ea9c2e8fc5c39e5f1051aba308d3c8ea5b2",
+      "source_version": "fb14e859",
+      "content_hash": "6454f1ff7c3dbbd25bf5787557bb29e89193d4b605fea449d9cb95366d00fd9a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T20:43:24.800Z"
+      "persisted_at": "2026-12-23T04:05:43.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "1855fd57",
-      "content_hash": "3355c229060bcad1a926bf65cd56bfe9856eb59bdde563af7da565e63ed89434",
+      "source_version": "fb14e859",
+      "content_hash": "a4277723c94af8e38479ae3d2baf8e73cae31791854dd627efaa138e7cf47985",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T20:43:25.103Z"
+      "persisted_at": "2026-12-23T04:05:43.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "21be56479c593490f8a825153743b646f6e5eab589705bda2338cdaf27bf81b2",
+      "content_hash": "2f10a721f9da068c501460ad8539a08a4facf343c92efa9521972918b5709fcb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T23:18:25.750Z"
+      "persisted_at": "2026-12-23T04:05:51.611Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9993a0de3e1578342c286124c2ddfc0b1e9b8c57222ae802f1fa48da9956e4a",
+      "content_hash": "e1b2a7bb9a5c3cec2a5f0f74c7960cbcf1acdfcaa5d81d427a68491e5d47adf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:18:26.055Z"
+      "persisted_at": "2026-12-23T04:05:52.022Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -236011,8 +236011,8 @@
       "slug": "lingyired-status-trio",
       "platform": "github",
       "source_url": "https://github.com/lingyired/status-trio",
-      "source_version": "9b19c7c7",
-      "content_hash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
+      "source_version": "4a735f1e",
+      "content_hash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
       "dossier_path": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingyired-status-trio-learnings.md",
       "promoted_rules": [
@@ -236075,6 +236075,11 @@
           "number": 15006,
           "title": "disable state colours when state colouring is off",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15559,
+          "title": "Merge origin/main into visibility compatibility fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236082,7 +236087,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:25:26.318Z",
+      "verified_at": "2026-12-23T04:05:34.229Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236282,9 +236287,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lingyired-status-trio-learnings",
       "repository": "lingyired-status-trio-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc8518d0a9bd05a6ab0636f454e92792f222bb63a22d631274e436e6e1cf92ba",
+      "content_hash": "ea315a80646799472f6616110ac07adce15d4ed93c9f02b4f907bb2bf24a8b9f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:26:02.689Z"
+      "persisted_at": "2026-12-23T04:05:49.765Z"
     },
     "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers": {
       "item_id": "candidate_directive-dual-frequency-context-decoupling-for-hybrid-local-sparse-transformer-layers",
@@ -241305,10 +241310,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "cc37f381",
-      "content_hash": "a7e27c38385d8c182f88f84952aa1c3f2c48fc14ce7ffd7633df9f864f34c5e5",
+      "source_version": "0051d02f",
+      "content_hash": "79497c98504892023122bd00b263bb2eb79ceff63554bdb05cb5ba6c7a101514",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T13:26:03.958Z"
+      "persisted_at": "2026-12-23T04:05:40.405Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -254129,8 +254134,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "1855fd57",
-      "content_hash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
+      "source_version": "fb14e859",
+      "content_hash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -254283,6 +254288,11 @@
           "number": 15330,
           "title": "Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15562,
+          "title": "a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254290,7 +254300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T20:43:23.653Z",
+      "verified_at": "2026-12-23T04:05:41.854Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279682,7 +279692,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
+      "content_hash": "ba7a25fde21f99beccb2fb347f51f7c9241e2cc260cd194e89deda718753302d",
       "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "promoted_rules": [],
@@ -279691,7 +279701,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T05:26:34.811Z",
+      "verified_at": "2026-12-23T04:05:25.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279708,9 +279718,9 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "repository": "Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "029a6008dea9292d4c5aece40ee4a2c886813e5dd51c7070eb06ec8ab5735ebe",
+      "content_hash": "238e3a90ebf80dd8aa391b929e1861c2a8811c43027925364305f102f2962798",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:26:35.758Z"
+      "persisted_at": "2026-12-23T04:05:26.929Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -279720,9 +279730,9 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "repository": "hf-zyphra-zonos3-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca38c3738e049139ba6e66b3367068a61fd5537686cda33308dbc0afa62abc4",
+      "content_hash": "ab7024b763c01a8438f645372820ba198be20196f79b2d658d2dc4ac4dd8a50c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T05:26:50.099Z"
+      "persisted_at": "2026-12-23T04:05:47.737Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -428494,10 +428504,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
       "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
       "repository": "lingyired/status-trio",
-      "source_version": "9b19c7c7",
-      "content_hash": "e261791dffc182a92b99ec1ec771ff56686045f2d773cccf03c5a2ad6d030906",
+      "source_version": "4a735f1e",
+      "content_hash": "07182bc3a9d73b031ce85517426535a8bf407a839c50277a403daaff41c037ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T16:25:27.296Z"
+      "persisted_at": "2026-12-23T04:05:36.114Z"
     },
     "rule-12027": {
       "learning_id": "rule-12027",
@@ -428545,9 +428555,9 @@
       "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
       "repository": "lingyired-status-trio-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc324dd26d2b4a177712db07695d4b3121321cabf3df0ad0cf84148214baeff0",
+      "content_hash": "7eaa4e0811bfa33a5493ad8bbc5ed7e7de0e69ec86dcafae4a0a92212e1f61f6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T16:26:02.407Z"
+      "persisted_at": "2026-12-23T04:05:49.349Z"
     },
     "candidate_directive-ipsec-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay": {
       "item_id": "candidate_directive-ipsec-fix-ipv6-mask-and-wildcard-cidr-in-ipsec-encrypted-overlay",
@@ -555802,10 +555812,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-technical-construction-intelligence-projectdiscovery-nuc.md",
       "title": "Technical Construction Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "8850e878",
-      "content_hash": "b107098bd2a9f67bef41b6a80422ae7e0d09d0625f380f3a66730f49a6193f96",
+      "source_version": "0051d02f",
+      "content_hash": "fc2558265cca66ca20ebc571fd58e69e5fac91c3dccf95c4e20acc6dfcd2ab08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:34:23.947Z"
+      "persisted_at": "2026-12-23T04:05:39.968Z"
     },
     "candidate_directive-bytes-accept-js-arrays-and-arraybuffer-in-buffer-constructor-and-copy-input": {
       "item_id": "candidate_directive-bytes-accept-js-arrays-and-arraybuffer-in-buffer-constructor-and-copy-input",
@@ -561748,6 +561758,94 @@
       "content_hash": "4464cd45e00e634dcc51874db3e8466b2ce91ffeb2d9e22f0b369865e8d0964d",
       "domain_letter": "B",
       "persisted_at": "2026-12-23T03:50:39.905Z"
+    },
+    "rule-15559": {
+      "learning_id": "rule-15559",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15559,
+      "title": "Merge origin/main into visibility compatibility fix",
+      "source_url": "https://github.com/lingyired/status-trio",
+      "source_version": "4a735f1e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T04:05:34.229Z"
+    },
+    "candidate_directive-merge-origin-main-into-visibility-compatibility-fix": {
+      "item_id": "candidate_directive-merge-origin-main-into-visibility-compatibility-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-15NB-merge-origin-main-into-visibility-compatibility-fix.md",
+      "title": "Merge origin/main into visibility compatibility fix",
+      "repository": "lingyired-status-trio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a442f379b12269cfbc0054443c283bf28aaa46de3535510130cba757ec2eaf7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T04:05:48.888Z"
+    },
+    "candidate_directive-build-a-workspace-s-rust-services-with-one-cargo-build": {
+      "item_id": "candidate_directive-build-a-workspace-s-rust-services-with-one-cargo-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0WMX-build-a-workspace-s-rust-services-with-one-cargo-build.md",
+      "title": "build a workspace's Rust services with one cargo build",
+      "repository": "encoredev/encore",
+      "source_version": "365bfd42",
+      "content_hash": "a09f393b2f546dfff6af83591aa7fd4144708a6fb709dff8e58ea0b9cefb3608",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T04:05:37.211Z"
+    },
+    "candidate_directive-report-a-rejected-promise-as-the-script-s-error": {
+      "item_id": "candidate_directive-report-a-rejected-promise-as-the-script-s-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0YEE-report-a-rejected-promise-as-the-script-s-error.md",
+      "title": "report a rejected promise as the script's error",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "0051d02f",
+      "content_hash": "6246193ca123d994b901ae4288c0880b4c8ce6a1ce17521299c74ad9d1f767df",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T04:05:39.496Z"
+    },
+    "rule-15562": {
+      "learning_id": "rule-15562",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15562,
+      "title": "a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "fb14e859",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T04:05:41.854Z"
+    },
+    "candidate_directive-a-use-after-free-in-match_recognize-define-conditions": {
+      "item_id": "candidate_directive-a-use-after-free-in-match_recognize-define-conditions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1116-a-use-after-free-in-match_recognize-define-conditions.md",
+      "title": "a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions",
+      "repository": "duckdb/duckdb",
+      "source_version": "fb14e859",
+      "content_hash": "b9d4f515071b2a6fea279dcd3af11fe38e3e259e2ca924a76119bf3bd3e1ab03",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T04:05:42.908Z"
+    },
+    "candidate_directive-cli-build-a-workspace-s-rust-services-with-one-cargo-build": {
+      "item_id": "candidate_directive-cli-build-a-workspace-s-rust-services-with-one-cargo-build",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-17D5-cli-build-a-workspace-s-rust-services-with-one-cargo-build.md",
+      "title": "cli: build a workspace's Rust services with one cargo build",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33fe374744e9b09fa5c6ab1250359180187c3e9e7d6c2c4bc2bc7a4d3471f13d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T04:05:51.114Z"
     }
   },
   "ai-builder-brain": {

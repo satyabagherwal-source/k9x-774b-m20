@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `1855fd57`  
+> **Source Version**: `fb14e859`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T20:43:22.309Z  
+> **Timestamp**: 2026-12-23T04:05:40.104Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T20:43:22.176Z  
+> **Harvest Timestamp**: 2026-12-23T04:05:40.094Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44216 stars
+- **Stars / Engagement**: 44304 stars
 
 ---
 
@@ -205,6 +205,8 @@ FINISH_BENCHMARK(ConcurrentCommits32Threads10ms)
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/avg.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/sum_helpers.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -486,14 +488,12 @@ struct TimestampNSAverageOperation : public DiscreteAverageOperation {
 	}
 
 	template <class STATE, class OP>
-	static void RepeatedCombine(const STATE &source, STATE &target, AggregateInputData &input, idx_t count) {
-		if (source.count == INFINITE_COUNT) {
-			if (count > 0) {
-				AddInfinit
+	static void RepeatedCombine(const STATE &source, STATE &target, Ag
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/corr.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/algebraic/covar.hpp"
 #include "core_functions/aggregate/algebraic/stddev.hpp"
@@ -515,6 +515,7 @@ AggregateFunction CorrFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/covar.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "core_functions/aggregate/algebraic/covar.hpp"
 
@@ -542,6 +543,7 @@ AggregateFunction CovarSampFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/algebraic/stddev.cpp`
 ```
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/algebraic_functions.hpp"
 #include "duckdb/function/function_set.hpp"
 #include "core_functions/aggregate/algebraic/stddev.hpp"
@@ -589,6 +591,9 @@ AggregateFunction StandardErrorOfTheMeanFun::GetFunction() {
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approx_top_k.cpp`
 ```
+#include "duckdb/planner/expression.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/vector/flat_vector.hpp"
 #include "duckdb/common/vector/vector_iterator.hpp"
 #include "duckdb/common/vector/list_vector.hpp"
@@ -860,16 +865,14 @@ struct ApproxTopKOperation {
 			// the input is monitored - increment the count
 			state.IncrementCount(*entry);
 		} else if (!state.FilterInput(topk_string)) {
-			// the input is not monitored and passes the filter - start monitoring it
-			state.InsertOrReplaceEntry(topk_string, aggr_input);
-		}
-	}
 
-	template <cla
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/approximate_quantile.cpp`
 ```
+#include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "duckdb/common/operator/add.hpp"
 #include "duckdb/common/types/bignum_decimal.hpp"
 #include "duckdb/common/types/decimal.hpp"
@@ -1119,13 +1122,14 @@ struct ApproxQuantileOperation {
 		auto &allocator = aggr_input_data.allocator;
 		if (!target.h) {
 			target.h = allocator.Make<duckdb_tdigest::TDigest>(allocator, 100);
-		} else if (&target.h->getAllocator() != &allocator) {
-			// Copied states can share a sink arena across partitions being combined in parallel.
-			target.h = allocator.Make<duckdb_tdigest::TDige
+		} else if (&target.h->g
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/lttb.cpp`
 ```
+#include "duckdb/common/exception/binder_exception.hpp"
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "duckdb/common/exception.hpp"
 #include "duckdb/common/limits.hpp"
@@ -1386,16 +1390,12 @@ auto LTTBFinalize(Vector &vec, AggregateFinalizeInputData &data, Vector &result,
 			sel[0] = 0;
 			sel[1] = v - 1;
 			ListVector::Append(result, points, sel, 2);
-			list_entries[rid] = list_entry_t(old_size, 2);
-			continue;
-		}
-
-		// Downsample the v points into n buckets: the first point, n - 2 "middle" buckets, and the last point
-		// Functors to normalize 
+			list_entries[rid] = list_en
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mad.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "core_functions/aggregate/quantile_state.hpp"
 #include "duckdb/common/bignum.hpp"
@@ -1654,12 +1654,13 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 
 				if (included.AllValid()) {
 					for (const auto &frame : frames) {
-						for (auto i = frame.start; i < frame.end; ++i) {
-							deviations.push_
+						for (auto i = fr
 ```
 
 ### Core Architecture Module: `extension/core_functions/aggregate/holistic/mode.cpp`
 ```
+#include "duckdb/function/aggregate_function_input.hpp"
+#include "duckdb/function/aggregate_function_helpers.hpp"
 #include "core_functions/aggregate/distributive_functions.hpp"
 #include "core_functions/aggregate/holistic_functions.hpp"
 #include "duckdb/catalog/catalog.hpp"
@@ -1934,10 +1935,6 @@ struct ModeState {
 		count = 0;
 		valid = false;
 	}
-
-	void ModeAdd(idx_t row, AggregateInputData &aggr_input_data) {
-		const auto &key = GetCell(row);
-		auto &attr =
 ```
 
 
@@ -1946,14 +1943,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30599** (2026-12-21): **Fix vertex_extract example (issue #30598); add test including the example.**
-  *Symptoms*: - The example for `vertex_extract` in functions.json now tags the point with `Z`: `vertex_extract('POINT Z(1 2 3)', 'Z')`; the original example lacks the Z and fails because of that.  - A test is added with the example so future breakage can be caught from there. - `geometry_functions.hpp` is regenerated from `functions.json`.
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the review @duckdb-bot   - The explicit `::GEOMETRY` cast is gone: the example now reads `vertex_extract('POINT Z(1 2 3)', 'Z')`, as before apart from the `Z` tag. - The new test is in `test/sql/types/geo/geometry_vertex_extract.test`. That file has all the other tests of `vertex_extract`, and the geometry functions are tested in `test/sql/types/geo/`; there is no geometry folder under `test/sql/function/`.
-  > Both changes check out in a5b381f: `vertex_extract('POINT Z(1 2 3)', 'Z')` still binds to the `GEOMETRY` overload without the cast (an untyped string literal costs 20 for `GEOMETRY` versus 21 for `GEOGRAPHY` in `src/function/cast_rules.cpp:429`) and returns 3, and `test/sql/types/geo/geometry_vertex_extract.test` is the right test file. The remaining point is non-blocking: the new query tests its own copy, so it would still pass if the published example in `functions.json` broke again; the `duckdb_functions()` query in the [latest review](https://github.com/duckdb/duckdb/pull/30599#pullrequestreview-6430579401) would catch that. The PR description could also drop `::GEOMETRY` and the claim that it selects the overload to match.  <!-- duckdb-bot reply 7886375558-1 --> agent_version:c4c3e3a0b16b4501a80eab950c94aab499b766de 
+- **Issue #30703** (2026-12-22): **Set native platform for macOS Debug CI**
+  *Symptoms*: Closing as unnecessary: main now checks sanitizer startup and disables ASan for affected runs when it hangs. The explicit-platform workaround is independent of the function-header migration.  Supply the native platform from the macOS runner architecture before the Debug build and tests. This uses CMake's existing explicit-platform path instead of running the build-time platform executable, which stalled in earlier sanitized builds. Main's sanitizer startup checks and fallback remain in place.  Independent CI fix extracted from #29852. Validation: workflow YAML parses; prior local explicit-platform configuration produced the expected platform and retained Debug assertions and enabled sanitizer flags. 
 
-- **Issue #30597** (2026-12-21): **Update Postgres, MySQL and SQLite**
-  *Symptoms*: This PR updates scanner extensions applying all patches.
+- **Issue #30700** (2026-12-22): **Declare in-tree extension implementation header dependencies**
+  *Symptoms*: Give the core_functions, JSON, and Parquet implementations direct includes for the function inputs, execution helpers, and utilities they use. Preserve each source's own header as its first include.  Independent preparation for #29852. Validation: all 124 changed C++ sources compile individually against current main with their normal CMake compilation flags; whitespace checks pass.  Integration validation: the assembled seven-part change builds in Release and passes all 1,362 C API/C++ API tests. This branch also retains its independent standalone-source compile coverage. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1970,931 +1964,343 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d5d26e3` (2026-12-21)
-**Commit Message**: Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing, open path resolution, top-key filter on dictionaries (#30539)
+### Incident Patch 1: `9d9dcbb1` (2026-12-22)
+**Commit Message**: Fix a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions (#30663)
 
-Five independent fixes that came out of updating DuckLake to main
-(duckdb/ducklake#2067).
+A `MATCH_RECOGNIZE DEFINE` condition reads each row through a one-row
+view over the cursor's chunk. The view is a dictionary that moves to the
+next row by rewriting its selection. A `DEFINE` aggregate or the cast of
+its argument can replace that view, for example a cast that flattens its
+input. The next row is then written into the freed dictionary. ASan
+reports a heap-use-after-free and release builds find wrong matches or
+crash.
 
-### Partitioned COPY with VARIANT keys hangs
+The view now remembers the dictionary it was built as. If a reader
+replaced the view, the next read puts that dictionary back first.
 
-```sql
-COPY (SELECT 1 AS id, 1::VARIANT AS v UNION ALL SELECT 2, '1'::VARIANT)
-TO 'dir' (FORMAT parquet, PARTITION_BY (v));
+`STRUCT`, `ARRAY`, `UNION` and `VARIANT` values in a `DEFINE` still
+raise the `INTERNAL error` they raise on main. Their fixes should come
+in separate PRs.
+
+**File**: `src/function/window/window_match_recognize.cpp` (modified, +6/-1)
+```diff
+@@ -892,7 +892,7 @@ class RowConditions {
+ 
+ 	//! One row of one column of a cursor, read where it lies rather than copied out. The row is a
+ 	//! dictionary over the chunk the cursor holds, so stepping to another row of that chunk writes a
+-	//! single index; seeking can replace the chunk, and a view whose chunk has moved is built again.
++	//! single index. A view is built again when seeking moved its chunk, and put back when a reader replaced it.
+ 	struct CursorRow {
+ 		explicit CursorRow(const LogicalType &type) : view(type, 1U), flat(type, 1U) {
+ 			// the view is built over a chunk before it selects a row, so it starts on a row it has
+@@ -907,7 +907,10 @@ class RowConditions {
+ 				auto &dictionary = source.GetVectorType() == VectorType::FLAT_VECTOR ? source : Flatten(source);
+ 				view.Dictionary(dictionary, dictionary.size(), one, 1);
+ 				base = cursor.state.current_row_index;
++				slice = view.GetBufferRef();
+ 				sel = &DictionaryVector::SelVector(view);
++			} else if (view.GetBufferRef() != slice) {
++				view.SetBuffer(slice);
+ 			}
+ 			sel->set_index(0, UnsafeNumericCast<sel_t>(index));
+ 			return view;
+@@ -926,6 +929,8 @@ class RowConditions {
+ 		//! The entry the view selects, which the view holds its own copy of once it is built
+ 		SelectionVector one {1};
+ 		optional_ptr<SelectionVector> sel;
++		//! The dictionary the view was built as, owned so that a view a reader replaced is noticed and put back
++		buffer_ptr<VectorBuffer> slice;
+ 		//! The chunk the view was built over, so that a cursor moving off it is noticed
+ 		idx_t base = DConstants::INVALID_INDEX;
+ 	};
 ```
 
-never finishes. `DelayedPartitionBuffers` keeps the drainable partitions
-as a set of keys next to the map of partitions. Two partitions whose
-keys compare equal are one element of the set, so one of them is never
-drained and `PartitionedCopyFinalizeTask` keeps rescheduling. The set
-now refers to the partitions and orders equal keys by when they were
-first buffered.
-
-`Value` comparison of VARIANT cast one side to the type of the other,
-which is not transitive (`2 < 10 < '1a' < 2`) and corrupted the set with
-mixed keys (crash). VARIANT values now compare by their
-`variant_comparator` keys, as they do in a vector.
-
-Without the hang, the two partitions of the example share the directory
-`v=1`. File offsets were counted per partition, so both wrote
-`data_0.parquet`: the second one ei
-
-**File**: `.github/config/extensions/postgres_scanner.cmake` (modified, +1/-0)
+**File**: `test/optimizer/unchecked_cast.cpp` (modified, +25/-0)
 ```diff
-@@ -4,6 +4,7 @@ if (NOT MINGW AND NOT ${WASM_ENABLED})
-     duckdb_extension_load(postgres_scanner
-             GIT_URL https://github.com/duckdb/duckdb-postgres
-             GIT_TAG a179fcad0e5278b44ea314bcb298134f0541a393
-+            APPLY_PATCHES
-             SUBMODULES database-connector
-             )
-  endif()
-```
-
-**File**: `.github/config/extensions/sqlite_scanner.cmake` (modified, +1/-0)
-```diff
-@@ -3,5 +3,6 @@ duckdb_extension_load(sqlite_scanner
-         LOAD_TESTS
-         GIT_URL https://github.com/duckdb/duckdb-sqlite
-         GIT_TAG fe7d285096a101f0e2a57c1be5146460191aa6f9
-+        APPLY_PATCHES
-         SUBMODULES database-connector
-         )
-```
-
-**File**: `.github/patches/extensions/postgres_scanner/0010-simple-case-remote-pushdown.patch` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+diff --git a/src/postgres_sql_writer.cpp b/src/postgres_sql_writer.cpp
-+index c3f4b93..6752a2a 100644
-+--- a/src/postgres_sql_writer.cpp
-++++ b/src/postgres_sql_writer.cpp
-+@@ -2240,6 +2240,13 @@ string PostgresSQLWriter::WriteOperator(const OperatorExpression &op) {
-+ }
-+ 
-+ string PostgresSQLWriter::WriteCase(const CaseExpression &case_expr) {
-++	if (case_expr.CaseOperand()) {
-++		// a simple CASE is written as the searched CASE it stands for
-++		auto searched = case_expr.Copy();
-++		auto &searched_case = searched->Cast<CaseExpression>();
-++		searched_case.ConvertToSearched();
-++		return WriteCase(searched_case);
-++	}
-+ 	string result = "CASE";
-+ 	for (auto &check : case_expr.CaseChecks()) {
-+ 		result += " WHEN " + WriteExpression(*check.when_expr);
-+diff --git a/test/sql/remote_pushdown/remote_pushdown_case.test b/test/sql/remote_pushdown/remote_pushdown_case.test
-+new file mode 100644
-+index 0000000..86bdd0d
-+--- /dev/null
-++++ b/test/sql/remote_pushdown/remote_pushdown_case.test
-+@@ -0,0 +1,58 @@
-++# name: test/sql/remote_pushdown/remote_pushdown_case.test
-++# description: Test a simple CASE in a query that is pushed down into Postgres
-++# group: [remote_pushdown]
-++
-++require postgres_scanner
-++
-++require-env POSTGRES_TEST_DATABASE_AVAILABLE
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++CREATE SCHEMA d
-++
-++# the same table in DuckDB and in Postgres
-++foreach db d s
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_case (k INTEGER)
-++
-++statement ok
-++INSERT INTO {db}.rp_case VALUES (1), (2), (3), (NULL)
-++
-++endloop
-++
-++statement ok
-++SET pg_enable_remote_pushdown = false
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s_local (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++RESET pg_enable_remote_pushdown
-++
-++# the DuckDB table, the Postgres table with the remote pushdown and without it
-++foreach db d s s_local
-++
-++# two WHEN arms, because a simple CASE with one WHEN of one value is parsed as a searched CASE
-++query II
-++SELECT k, CASE k WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS c
-++FROM {db}.rp_case ORDER BY k NULLS LAST
-++----
-++1	one
-++2	two
-++3	other
-++NULL	other
-++
-++endloop
-++
-++# with the remote pushdown the CASE is executed by Postgres
-++query II
-++EXPLAIN SELECT k, CASE k WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'other' END AS c
-++FROM s.rp_case ORDER BY k NULLS LAST
-++----
-++physical_plan	<REGEX>:(?s).*Postgres Query.*CASE.*WHEN.*'one'.*WHEN.*'two'.*ELSE.*'other'.*END.*
-++
-++statement ok
-++DROP TABLE s.rp_case
-```
-
-**File**: `.github/patches/extensions/postgres_scanner/0011-cte-reference-lookup-remote-pushdown.patch` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+diff --git a/src/include/postgres_sql_writer.hpp b/src/include/postgres_sql_writer.hpp
-+index f982a6e..ec8272c 100644
-+--- a/src/include/postgres_sql_writer.hpp
-++++ b/src/include/postgres_sql_writer.hpp
-+@@ -11,6 +11,7 @@
-+ #include "duckdb.hpp"
-+ #include "duckdb/common/case_insensitive_map.hpp"
-+ #include "duckdb/common/optional_ptr.hpp"
-++#include "duckdb/common/reference_map.hpp"
-+ #include "duckdb/main/client_context.hpp"
-+ #include "duckdb/parser/parsed_expression.hpp"
-+ #include "duckdb/parser/query_node.hpp"
-+@@ -231,6 +232,12 @@ private:
-+ 	case_insensitive_set_t ambiguous_identifiers;
-+ 	//! The CTE names visible at the current position in the query
-+ 	vector<reference<const CommonTableExpressionMap>> cte_scopes;
-++	//! The base table references of the statement that are not references to a CTE
-++	reference_set_t<const BaseTableRef> catalog_table_refs;
-++	//! The names of the CTEs of the statement
-++	identifier_set_t cte_names;
-++	//! The depth of the query node that CollectNames is collecting the names of
-++	idx_t collect_depth = 0;
-+ 	//! The tables in scope at the current position in the query (e.g. the FROM clause of the enclosing SELECT,
-+ 	//! or the target and FROM clause of an UPDATE)
-+ 	vector<vector<reference<const unique_ptr<TableRef>>>> table_scopes;
-+diff --git a/src/postgres_sql_writer.cpp b/src/postgres_sql_writer.cpp
-+index 6752a2a..ab4f9a7 100644
-+--- a/src/postgres_sql_writer.cpp
-++++ b/src/postgres_sql_writer.cpp
-+@@ -636,10 +636,14 @@ void PostgresSQLWriter::CollectNames(TableRef &ref) {
-+ 		table_function_aliases[ref.alias.GetIdentifierName()] = function_name.GetIdentifierName();
-+ 	}
-+ 	if (ref.type == TableReferenceType::BASE_TABLE) {
-+-		auto table = LookupTable(ref.Cast<BaseTableRef>());
-++		auto &base = ref.Cast<BaseTableRef>();
-++		// a reference to a CTE has no table to look up, Postgres would be queried for a table of its name
-++		bool is_cte = base.GetQualifiedName().Path().size() == 1 && cte_names.count(base.Table()) > 0 &&
-++		              catalog_table_refs.count(base) == 0;
-++		auto table = is_cte ? optional_ptr<TableCatalogEntry>() : LookupTable(base);
-+ 		if (table) {
-+ 			AddTableNames(*table);
-+-			auto binding = ref.alias.empty() ? ref.Cast<BaseTableRef>().Table() : ref.alias;
-++			auto binding = ref.alias.empty() ? base.Table() : ref.alias;
-+ 			binding_tables.emplace(binding.GetIdentifierName(), *table);
-+ 		}
-+ 	}
-+@@ -705,6 +709,16 @@ string PostgresSQLWriter::WriteColumnName(TableCatalogEntry &table, const Column
-+ }
-+ 
-+ void PostgresSQLWriter::CollectNames(QueryNode &node) {
-++	if (collect_depth == 0) {
-++		// classify the table references of the statement, with the CTEs that are visible at each of them
-++		EnumerateTables(node, [&](BaseTableRef &ref) { catalog_table_refs.insert(ref); });
-++		ParsedExpressionIterator::EnumerateQueryNodes(node, [&](QueryNode &child) {
-++			for (auto &cte : child.cte_map.map) {
-++				cte_names.insert(cte.first);
-++			}
-++		});
-++	}
-++	collect_depth++;
-+ 	if (node.type == QueryNodeType::INSERT_QUERY_NODE) {
-+ 		auto table = LookupTable(node.Cast<InsertQueryNode>().qualified_name);
-+ 		if (table) {
-+@@ -723,6 +737,7 @@ void PostgresSQLWriter::CollectNames(QueryNode &node) {
-+ 	ParsedExpressionIterator::EnumerateQueryNodeChildren(
-+ 	    node, [&](unique_ptr<ParsedExpression> &child) { CollectNames(*child); },
-+ 	    [&](TableRef &ref) { CollectNames(ref); });
-++	collect_depth--;
-+ }
-+ 
-+ string PostgresSQLWriter::WriteIdentifier(const string &identifier) {
-+diff --git a/test/sql/remote_pushdown/remote_pushdown_scope.test b/test/sql/remote_pushdown/remote_pushdown_scope.test
-+new file mode 100644
-+index 0000000..54ce410
-+--- /dev/null
-++++ b/test/sql/remote_pushdown/remote_pushdown_scope.test
-+@@ -0,0 +1,101 @@
-++# name: test/sql/remote_pushdown/remote_pushdown_scope.test
-++# description: Test the scope of a CTE with the name of a table in a query that is pushed down into Postgres
-++# group: [remote_pushdown]
-++
-++require postgres_scanner
-++
-++require-env POSTGRES_TEST_DATABASE_AVAILABLE
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++CREATE SCHEMA d
-++
-++# the same tables in DuckDB and in Postgres
-++foreach db d s
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_scope ("X" INTEGER)
-++
-++statement ok
-++INSERT INTO {db}.rp_scope VALUES (1), (2), (3)
-++
-++statement ok
-++CREATE OR REPLACE TABLE {db}.rp_scope2 AS SELECT 42 AS x
-++
-++endloop
-++
-++statement ok
-++SET pg_enable_remote_pushdown = false
-++
-++statement ok
-++ATTACH 'dbname=postgresscanner' AS s_local (TYPE POSTGRES, SCHEMA 'public')
-++
-++statement ok
-++RESET pg_enable_remote_pushdown
-++
-++# the DuckDB tables, the Postgres tables with the remote pushdown and without it
-++foreach db d s s_local
-++
-++# a CTE shadows the table of its name
-++query I
-++WITH rp_scope AS (SELECT x FROM {db}.rp_scope2) SELECT x FROM rp_scope
-++----
-++42
-++
-++# the table outside the scope of a CTE of its name
-+
-```
-
-**File**: `.github/patches/extensions/sqlite_scanner/0007-quote-empty-identifier.patch` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+diff --git a/src/sqlite_utils.cpp b/src/sqlite_utils.cpp
-+index 6827800..d1560ee 100644
-+--- a/src/sqlite_utils.cpp
-++++ b/src/sqlite_utils.cpp
-+@@ -166,7 +166,7 @@ string SQLiteUtils::WriteQuotedAndEscaped(const string &text, char quote) {
-+ 
-+ string SQLiteUtils::WriteOptionallyQuoted(const string &text, char quote, bool allow_caps) {
-+ 	// SQLite has keywords that DuckDB does not, such as autoincrement
-+-	if (!KeywordHelper::RequiresQuotes(text, allow_caps) &&
-++	if (!text.empty() && !KeywordHelper::RequiresQuotes(text, allow_caps) &&
-+ 	    !sqlite3_keyword_check(text.c_str(), UnsafeNumericCast<int>(text.size()))) {
-+ 		return text;
-+ 	}
-+diff --git a/test/sql/storage/attach_empty_column_name.test b/test/sql/storage/attach_empty_column_name.test
-+new file mode 100644
-+index 0000000..513d2ed
-+--- /dev/null
-++++ b/test/sql/storage/attach_empty_column_name.test
-+@@ -0,0 +1,58 @@
-++# name: test/sql/storage/attach_empty_column_name.test
-++# description: A column with an empty name
-++# group: [storage]
-++
-++require sqlite_scanner
-++
-++statement ok
-++ATTACH '{TEST_DIR}/attach_empty_column_name.db' AS s (TYPE SQLITE)
-++
-++statement ok
-++CREATE TABLE s.t("" INTEGER, a INTEGER)
-++
-++statement ok
-++INSERT INTO s.t VALUES (1, 2)
-++
-++query II
-++SELECT "", a FROM s.t
-++----
-++1	2
-++
-++statement ok
-++UPDATE s.t SET "" = 3 WHERE a = 2
-++
-++statement ok
-++ALTER TABLE s.t RENAME COLUMN "" TO b
-++
-++statement ok
-++ALTER TABLE s.t RENAME COLUMN a TO ""
-++
-++statement ok
-++ALTER TABLE s.t ADD COLUMN c INTEGER
-++
-++query III
-++SELECT b, "", c FROM s.t
-++----
-++3	2	NULL
-++
-++statement ok
-++CREATE TABLE s.u AS SELECT 4 AS "", 5 AS d
-++
-++query II
-++SELECT "", d FROM s.u
-++----
-++4	5
-++
-++statement ok
-++CREATE TABLE s.v(a INTEGER)
-++
-++statement ok
-++ALTER TABLE s.v ADD COLUMN "" INTEGER
-++
-++statement ok
-++INSERT INTO s.v VALUES (1, 2)
-++
-++query II
-++SELECT a, "" FROM s.v
-++----
-++1	2
-```
-
-**File**: `.github/regression/micro.csv` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ benchmark/micro/logger/storage/file/log_message_size/huge_string.benchmark
- benchmark/micro/logger/storage/file/log_message_size/small_string.benchmark
- benchmark/micro/filter/choose_correct_filter_function.benchmark
- benchmark/micro/optimizer/topn_window_elimination.benchmark
-+benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark
- benchmark/micro/window/window_streamed_sum.benchmark
- benchmark/micro/optimizer/count_not_null_column_prune.benchmark
- benchmark/micro/optimizer/removed_filter_column_prune.benchmark
-```
-
-**File**: `benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+# name: benchmark/micro/optimizer/group_by_top_key_join_dictionary.benchmark
-+# description: ORDER BY ... LIMIT on a group key of the build side of a join, which the top-key filter reads as a dictionary
-+# group: [optimizer]
-+
-+name Group By Top Key Join Dictionary
-+group micro
-+subgroup optimizer
-+
-+load
-+CREATE TABLE fact AS SELECT (i % 100)::INTEGER AS k, i % 1000 AS v FROM range(50000000) t(i);
-+COPY (SELECT i::INTEGER AS k, 'name' || i AS name FROM range(100) t(i)) TO '${BENCHMARK_DIR}/group_by_top_key_dim.parquet' (FORMAT parquet);
-+
-+run
-+SELECT d.name, count(*), sum(f.v)
-+FROM fact f
-+JOIN read_parquet('${BENCHMARK_DIR}/group_by_top_key_dim.parquet') d ON f.k = d.k
-+GROUP BY 1
-+ORDER BY 1
-+LIMIT 2;
-+
-+result III
-+name0	500000	225000000
-+name1	500000	225500000
-```
-
-**File**: `extension/icu/icu-strtime.cpp` (modified, +5/-2)
-```diff
-@@ -519,8 +519,12 @@ static bool TryParseUTCOffset(const char *str, idx_t &pos, idx_t len, int32_t &h
- 		curpos++;
- 	}
- 	if (curpos + 2 > len || !StringUtil::CharacterIsDigit(str[curpos])) {
-+		if (colons_used) {
-+			// a trailing colon is not an offset, so the position stays where it was for the caller
-+			return false;
-+		}
- 		pos = curpos;
--		return !colons_used;
-+		return true;
- 	}
- 	if (!StringUtil::CharacterIsDigit(str[curpos + 1])) {
- 		return false;
-@@ -536,7 +540,6 @@ static bool TryParseUTCOffset(const char *str, idx_t &pos, idx_t len, int32_t &h
- 	}
- 	curpos++;
- 	if (curpos + 2 > len || !StringUtil::CharacterIsDigit(str[curpos])) {
--		pos = curpos;
- 		return false;
- 	}
- 	if (!StringUtil::CharacterIsDigit(str[curpos + 1])) {
-```
-
----
-
-### Incident Patch 2: `2ba68e22` (2026-12-21)
-**Commit Message**: Fix nextval corrupting memory once the sequence's undo entry is evicted (#29763)
-
-A transaction that writes undo data (for example an UPDATE) before its
-first `nextval` and keeps calling `nextval` under memory pressure can
-corrupt memory of other buffers. Depending on what reuses the memory,
-COMMIT crashes, committed rows get wrong values, or the sequence goes
-back to the value of the first `nextval` after the WAL is replayed and
-hands out duplicates. On v1.x the crash at COMMIT also leaves a WAL
-whose replay fails with "Corrupt WAL: column index for update out of
-bounds".
-
-`PushSequenceUsage` creates the `SEQUENCE_VALUE` undo entry on the first
-use of a sequence and keeps a raw reference to it in `sequence_usage`,
-but the pin on its undo block is released right away. Once the block is
-evicted and its memory handed to another buffer, every later `nextval`
-writes `usage_count` and `counter` through that stale reference, and at
-commit the WAL logs the value of the reloaded entry, which still holds
-the value of the first call.
-
-This PR keeps the value of each used sequence in `sequence_usage` and
-lets the undo entry point to it, so later `nextval` calls only update
-transaction memory 
-
-**File**: `src/include/duckdb/transaction/duck_transaction.hpp` (modified, +2/-2)
-```diff
-@@ -143,8 +143,8 @@ class DuckTransaction : public Transaction {
- 	StorageLockKey vacuum_lock;
- 	//! Lock for accessing sequence_usage
- 	mutex sequence_lock;
--	//! Map of all sequences that were used during the transaction and the value they had in this transaction
--	reference_map_t<SequenceCatalogEntry, reference<SequenceValue>> sequence_usage;
-+	//! The value of each sequence used in this transaction, which the sequence's undo entry points to
-+	reference_map_t<SequenceCatalogEntry, unique_ptr<SequenceValue>> sequence_usage;
- 	//! Flag to prevent auto-checkpointing inside a checkpoint transaction.
- 	atomic<bool> is_checkpoint_transaction {false};
- };
-```
-
-**File**: `src/transaction/duck_transaction.cpp` (modified, +10/-16)
-```diff
-@@ -146,25 +146,19 @@ UndoBufferReference DuckTransaction::CreateUpdateInfo(DuckTableEntry &table_entr
+@@ -190,6 +190,16 @@ static bool IntegerToAbsBigintCast(Vector &source, Vector &result, idx_t count,
+ 	return true;
  }
  
- void DuckTransaction::PushSequenceUsage(SequenceCatalogEntry &sequence, const SequenceData &data) {
-+	SequenceValue value {&sequence, data.usage_count, data.counter, data.last_value.has_value(),
-+	                     data.last_value.value_or(0)};
- 	lock_guard<mutex> l(sequence_lock);
- 	auto entry = sequence_usage.find(sequence);
--	if (entry == sequence_usage.end()) {
--		auto undo_entry = undo_buffer.CreateEntry(UndoFlags::SEQUENCE_VALUE, sizeof(SequenceValue));
--		auto sequence_info = reinterpret_cast<SequenceValue *>(undo_entry.GetDataMutable());
--		sequence_info->entry = &sequence;
--		sequence_info->usage_count = data.usage_count;
--		sequence_info->counter = data.counter;
--		sequence_info->has_last_value = data.last_value.has_value();
--		sequence_info->last_value = data.last_value.value_or(0);
--		sequence_usage.emplace(sequence, *sequence_info);
--	} else {
--		auto &sequence_info = entry->second.get();
--		D_ASSERT(RefersToSameObject(*sequence_info.entry, sequence));
--		sequence_info.usage_count = data.usage_count;
--		sequence_info.counter = data.counter;
--		sequence_info.has_last_value = data.last_value.has_value();
--		sequence_info.last_value = data.last_value.value_or(0);
-+	if (entry != sequence_usage.end()) {
-+		*entry->second = value;
-+		return;
- 	}
-+	// the undo block can be evicted, so the undo entry points to the value kept in sequence_usage
-+	auto undo_entry = undo_buffer.CreateEntry(UndoFlags::SEQUENCE_VALUE, sizeof(SequenceValue *));
-+	auto stored_value = make_uniq<SequenceValue>(value);
-+	Store<SequenceValue *>(stored_value.get(), undo_entry.GetDataMutable());
-+	sequence_usage.emplace(sequence, std::move(stored_value));
- }
- 
- bool DuckTransaction::ChangesMade() {
-```
-
-**File**: `src/transaction/wal_write_state.cpp` (modified, +1/-1)
-```diff
-@@ -311,7 +311,7 @@ void WALWriteState::CommitEntry(UndoFlags type, data_ptr_t data) {
- 	case UndoFlags::UPDATE_ROWS:
- 		break;
- 	case UndoFlags::SEQUENCE_VALUE: {
--		auto info = reinterpret_cast<SequenceValue *>(data);
-+		auto info = Load<SequenceValue *>(data);
- 		if (!SequenceIsDropped(transaction, *info->entry)) {
- 			log.WriteSequenceValue(*info);
- 		}
-```
-
-**File**: `test/sql/storage/wal/wal_sequence_evicted_undo_entry.test` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+# name: test/sql/storage/wal/wal_sequence_evicted_undo_entry.test
-+# description: nextval after the undo block holding the sequence entry was evicted, and the WAL keeps the latest value
-+# group: [wal]
-+
-+require vector_size 2048
-+
-+require block_size 262144
-+
-+load {TEST_DIR}/sequence_evicted_undo_entry.db
-+
-+statement ok
-+PRAGMA disable_checkpoint_on_shutdown
-+
-+statement ok
-+SET wal_autocheckpoint='1TB';
-+
-+statement ok
-+SET threads=1;
-+
-+statement ok
-+SET memory_limit='16MB';
-+
-+statement ok
-+CREATE SEQUENCE seq
-+
-+statement ok
-+CREATE TABLE t AS SELECT i::BIGINT AS id, i::BIGINT AS v FROM range(1000000) r(i)
-+
-+statement ok
-+CHECKPOINT
-+
-+statement ok
-+BEGIN
-+
-+# the update entries do not fit the tiny first undo block, so the sequence entry lands in a regular, evictable one
-+statement ok
-+UPDATE t SET v = v + 1 WHERE id < 10000
-+
-+query I
-+SELECT nextval('seq')
-+----
-+1
-+
-+# the undo blocks of this update evict the block that holds the sequence entry
-+statement ok
-+UPDATE t SET v = v + 1 WHERE id >= 10000
-+
-+query I
-+SELECT temporary_storage_bytes > 0 FROM duckdb_memory() WHERE tag = 'TRANSACTION'
-+----
-+true
-+
-+query I
-+SELECT max(nextval('seq')) FROM range(1000)
-+----
-+1001
-+
-+statement ok
-+COMMIT
-+
-+restart
-+
-+query I
-+SELECT nextval('seq')
-+----
-+1002
-+
-+query I
-+SELECT count(*) FROM t WHERE v <> id + 1
-+----
-+0
-```
-
----
-
-### Incident Patch 3: `1855fd57` (2026-12-21)
-**Commit Message**: count_if returns 0 instead of NULL for empty and all-NULL groups (#30283)
-
-count_if was registered as the boolean sum aggregate, so an empty or
-all-NULL group returned NULL:
-```
-SELECT count_if(x) FROM (VALUES (NULL::BOOLEAN)) t(x); -- NULL
-```
-A count of zero matching rows should be 0, consistent with count(*)
-FILTER (WHERE ...) and with COUNT_IF in other systems. count_if now uses
-its own finalize that returns 0 when no TRUE or FALSE value was seen,
-and is marked with the same special NULL handling as count so that
-decorrelated subqueries substitute the empty-input value for missing
-groups. The return type stays HUGEINT.
-
-This is a behaviour change for empty and all-NULL inputs; non-empty
-inputs are unaffected.
-
-**File**: `benchmark/micro/aggregate/count_if.benchmark` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+# name: benchmark/micro/aggregate/count_if.benchmark
-+# description: COUNT_IF(b) over a BOOLEAN column
-+# group: [aggregate]
-+
-+name Boolean COUNT_IF (Ungrouped)
-+group aggregate
-+
-+init
-+SET threads=8;
-+
-+load
-+CREATE TABLE bt AS SELECT (i % 7 = 0) AS b, CASE WHEN i % 5 = 0 THEN NULL ELSE i % 3 = 0 END AS bn FROM range(100_000_000) t(i);
-+
-+run
-+SELECT count_if(b) FROM bt
-+
-+result I
-+14285715
-```
-
-**File**: `extension/core_functions/aggregate/distributive/sum.cpp` (modified, +67/-1)
-```diff
-@@ -239,6 +239,51 @@ struct IntegerSumOperation
- 	}
- };
- 
-+//! Counts TRUE values with count semantics: a plain counter state, like count, so that an empty or
-+//! all-NULL group holds (and exports) a non-NULL zero state that finalizes to 0 rather than NULL
-+struct CountIfOperation : public ClusteredStateCopy {
-+	template <class INPUT_TYPE, class STATE>
-+	static void UpdateClusteredLocal(STATE &local, const INPUT_TYPE &input) {
-+		local += input;
-+	}
-+
-+	template <class INPUT_TYPE, class STATE>
-+	static void UpdateClusteredLocal(STATE &local, const INPUT_TYPE &input, idx_t count) {
-+		if (input) {
-+			local += UnsafeNumericCast<STATE>(count);
-+		}
-+	}
-+
-+	template <class INPUT_TYPE, class STATE, class OP>
-+	static void Operation(STATE &state, const INPUT_TYPE &input, AggregateUnaryInput &) {
-+		UpdateClusteredLocal<INPUT_TYPE, STATE>(state, input);
-+	}
-+
-+	template <class INPUT_TYPE, class STATE, class OP>
-+	static void ConstantOperation(STATE &state, const INPUT_TYPE &input, AggregateUnaryInput &, idx_t count) {
-+		UpdateClusteredLocal<INPUT_TYPE, STATE>(state, input, count);
-+	}
-+
-+	template <class STATE, class OP>
-+	static void Combine(const STATE &source, STATE &target, AggregateInputData &) {
-+		target += source;
-+	}
-+
-+	template <class STATE, class OP>
-+	static void RepeatedCombine(const STATE &source, STATE &target, AggregateInputData &, idx_t count) {
-+		RepeatedStateValue::Add(target, RepeatedStateValue::Multiply(source, count));
-+	}
-+
-+	template <class T, class STATE>
-+	static void Finalize(STATE &state, T &target, AggregateFinalizeData &) {
-+		target = Hugeint::Convert(state);
-+	}
-+
-+	static bool IgnoreNull() {
-+		return true;
-+	}
-+};
-+
- //! Adds to an int64 accumulator, throwing instead of wrapping when the sum does not fit
- struct CheckedInt64Add {
- 	static void Add(int64_t &target, int64_t input) {
-@@ -577,6 +622,20 @@ unique_ptr<BaseStatistics> SumPropagateStats(ClientContext &context, BoundAggreg
- 	return result;
- }
- 
-+unique_ptr<BaseStatistics> CountIfPropagateStats(ClientContext &context, BoundAggregateExpression &expr,
-+                                                 AggregateStatisticsInput &input) {
-+	auto bounds = SumAccumulatorBounds::TryGet(input);
-+	if (!bounds) {
-+		return nullptr;
-+	}
-+	// a count: empty, all-NULL and all-FALSE groups count 0, so the lower bound is always 0
-+	auto result = NumericStats::CreateEmpty(expr.GetReturnType()).ToUnique();
-+	NumericStats::SetMin(*result, Value::HUGEINT(0));
-+	NumericStats::SetMax(*result, Value::HUGEINT(MaxValue(bounds->max, hugeint_t(0))));
-+	result->Set(StatsInfo::CAN_HAVE_NULL_AND_VALID_VALUES);
-+	return result;
++// Converts INTEGER to DOUBLE, then turns its source into a dictionary over a flat copy of itself
++static bool IntegerToDoubleSlicingSourceCast(Vector &source, Vector &result, idx_t count, CastParameters &parameters) {
++	VectorCastHelpers::TemplatedCastLoop<int32_t, double, Cast>(source, result, count, parameters);
++	// slicing a constant vector keeps it constant
++	source.Flatten();
++	auto sel = SelectionVector::Incremental(count);
++	source.Slice(sel, count);
++	return true;
 +}
 +
- AggregateFunction GetSumAggregate(PhysicalType type) {
- 	switch (type) {
- 	case PhysicalType::BOOL: {
-@@ -940,7 +999,14 @@ AggregateFunctionSet SumFun::GetFunctions() {
+ #if DUCKDB_SMALLER_BINARY(unchecked_numeric_casts)
+ static constexpr bool UNCHECKED_CASTS_ENABLED = false;
+ #else
+@@ -694,6 +704,21 @@ TEST_CASE("Comparisons keep registered widening integer casts", "[optimizer][cas
+ 	check_count("SELECT count(*) FROM ints WHERE i::BIGINT IN (7, 3)", 3);
  }
  
- AggregateFunction CountIfFun::GetFunction() {
--	return GetSumAggregate(PhysicalType::BOOL);
-+	auto function = AggregateFunction::UnaryAggregate<int64_t, bool, hugeint_t, CountIfOperation>(LogicalType::BOOLEAN,
-+	                                                                                              LogicalType::HUGEINT);
-+	function.GetSignature().GetParameter(0).SetName("arg");
-+	function.SetStatisticsCallback(CountIfPropagateStats);
-+	function.SetOrderDependent(AggregateOrderDependent::NOT_ORDER_DEPENDENT);
-+	// like count, the result on empty input is 0 rather than NULL
-+	function.SetNullHandling(FunctionNullHandling::SPECIAL_HANDLING);
-+	return function;
- }
- 
- AggregateFunctionSet SumNoOverflowFun::GetFunctions() {
++TEST_CASE("MATCH_RECOGNIZE reads each row through a registered cast that replaces its source", "[optimizer][cast]") {
++	DuckDB db;
++	Connection connection(db);
++	// fsum takes a DOUBLE, so each INTEGER row a DEFINE folds goes through the registered cast
++	CastFunctionSet::Get(*connection.context)
++	    .RegisterCastFunction(LogicalType::INTEGER, LogicalType::DOUBLE,
++	                          BoundCastInfo(IntegerToDoubleSlicingSourceCast), 1);
++	// the running sums 1, 3, 6, 10 and 15 equal i * (i + 1) / 2, so all five rows form one match
++	auto result =
++	    connection.Query("SELECT count(*) FROM (SELECT i::INTEGER AS i FROM range(1, 6) t(i)) MATCH_RECOGNIZE "
++	                     "(ORDER BY i ALL ROWS PER MATCH PATTERN (A+) DEFINE A AS fsum(A.i) = (i * (i + 1)) // 2)");
++	REQUIRE_NO_FAIL(*result);
++	REQUIRE(CHECK_COLUMN(result, 0, {5}));
++}
++
+ TEST_CASE("Parquet Bloom filters keep registered casts to VARCHAR", "[optimizer][cast][parquet]") {
+ 	DuckDB db;
+ 	if (ExtensionHelper::LoadExtension(db, "parquet") != ExtensionLoadResult::LOADED_EXTENSION) {
 ```
 
-**File**: `test/issues/general/test_24049.test` (modified, +2/-2)
+---
+
+### Incident Patch 2: `14e1aaaa` (2026-12-22)
+**Commit Message**: Declare built-in function implementation header dependencies (#30699)
+
+Declare the callback-input, state, executor, and utility headers used by
+aggregate, scalar, table, and window implementations. This changes
+includes only and lets shared declaration headers be narrowed
+separately.
+
+Independent preparation for #29852. Validation: all 159 changed C++
+sources compile individually against current main with their normal
+CMake compilation flags; whitespace checks pass.
+
+Integration validation: the assembled seven-part change builds in
+Release and passes all 1,362 C API/C++ API tests. This branch also
+retains its independent standalone-source compile coverage.
+
+**File**: `src/function/aggregate/distributive/count.cpp` (modified, +2/-0)
 ```diff
-@@ -17,7 +17,7 @@ ORDER BY id;
- 33	3	3	1.584963
- 44	0	0	0.0
+@@ -1,3 +1,5 @@
++#include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/common/clustered_aggregate.hpp"
+ #include "duckdb/common/exception.hpp"
+ #include "duckdb/common/operator/add.hpp"
+```
+
+**File**: `src/function/aggregate/distributive/decimal_avg.cpp` (modified, +2/-0)
+```diff
+@@ -1,3 +1,5 @@
++#include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/common/bignum.hpp"
+ #include "duckdb/common/exception.hpp"
+ #include "duckdb/common/hugeint.hpp"
+```
+
+**File**: `src/function/aggregate/distributive/first_last_any.cpp` (modified, +2/-0)
+```diff
+@@ -1,3 +1,5 @@
++#include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/common/clustered_aggregate.hpp"
+ #include "duckdb/common/exception.hpp"
+ #include "duckdb/catalog/catalog.hpp"
+```
+
+**File**: `src/function/aggregate/distributive/minmax.cpp` (modified, +2/-0)
+```diff
+@@ -1,3 +1,5 @@
++#include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/parser/expression/function_expression.hpp"
+ #include "duckdb/catalog/catalog_entry/aggregate_function_catalog_entry.hpp"
+ #include "duckdb/catalog/catalog.hpp"
+```
+
+**File**: `src/function/aggregate/sorted_aggregate_function.cpp` (modified, +3/-0)
+```diff
+@@ -1,3 +1,6 @@
++#include "duckdb/common/exception/binder_exception.hpp"
++#include "duckdb/function/aggregate_function_input.hpp"
++#include "duckdb/function/aggregate_function_helpers.hpp"
+ #include "duckdb/common/clustered_aggregate.hpp"
+ #include "duckdb/common/numeric_utils.hpp"
+ #include "duckdb/common/sorting/sort.hpp"
+```
+
+**File**: `src/function/aggregate_state_serialization.cpp` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ #include "duckdb/function/aggregate_state_serialization.hpp"
++#include "duckdb/function/aggregate_function_input.hpp"
  
--# Existing NULL-on-empty and count semantics must remain unchanged.
-+# countif counts (0 on empty input) while sum keeps its NULL-on-empty semantics.
- query III
- WITH outer_t(k) AS (VALUES (1), (2)),
-      inner_t(k, v) AS (VALUES (1, 10))
-@@ -28,7 +28,7 @@ FROM outer_t
- ORDER BY k;
+ #include "duckdb/catalog/catalog_entry/aggregate_function_catalog_entry.hpp"
+ #include "duckdb/common/types/list_segment.hpp"
+```
+
+**File**: `src/function/built_in_functions.cpp` (modified, +2/-0)
+```diff
+@@ -1,4 +1,6 @@
+ #include "duckdb/function/built_in_functions.hpp"
++#include "duckdb/common/exception/binder_exception.hpp"
++#include "duckdb/function/scalar_function_input.hpp"
+ 
+ #include "duckdb/catalog/catalog.hpp"
+ #include "duckdb/catalog/catalog_entry/scalar_function_catalog_entry.hpp"
+```
+
+**File**: `src/function/cast/union_casts.cpp` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++#include "duckdb/common/error_data.hpp"
+ #include "duckdb/common/vector_operations/vector_operations.hpp"
+ #include "duckdb/common/operator/cast_operators.hpp"
+ #include "duckdb/common/vector_operations/vector_operations.hpp"
+```
+
+---
+
+### Incident Patch 3: `9fcb9b72` (2026-12-22)
+**Commit Message**: Fix #30626: accept ESCAPE with the !~~ and !~~* operators (#30679)
+
+`x !~~ p ESCAPE e` and `x !~~* p ESCAPE e` were parsed but failed in the
+binder with "No function matches ... '!~~(STRING_LITERAL,
+STRING_LITERAL, STRING_LITERAL)'". The keyword forms `NOT LIKE ...
+ESCAPE` and `NOT ILIKE ... ESCAPE` worked.
+
+Cause: `TransformLikeClause` renames `~~` and `~~*` to `like_escape` /
+`ilike_escape` when there is an ESCAPE clause, but left `!~~` and `!~~*`
+as they were, so the escape string became a third argument to a
+two-argument function.
+
+Fix: map `!~~` to `not_like_escape` and `!~~*` to `not_ilike_escape` in
+the same place. Both functions already exist.
+
+Test: `test/sql/function/string/test_not_like_operator_escape.test`
+checks results against `NOT LIKE` / `NOT ILIKE` with ESCAPE, case
+sensitivity, NULL in each argument, a leading `NOT`, the two escape
+errors, and a table comparison.
+
+AI-assisted (code and tests), reviewed by me.
+
+**File**: `src/parser/peg/transformer/transform_expression.cpp` (modified, +6/-1)
+```diff
+@@ -1323,7 +1323,8 @@ PEGTransformerFactory::TransformBetweenLikeOp(PEGTransformer &transformer, const
+                                               unique_ptr<ParsedExpression> between_like_op_expression) {
+ 	if (has_result && between_like_op_expression->GetExpressionClass() == ExpressionClass::FUNCTION) {
+ 		auto &function_name = between_like_op_expression->Cast<FunctionExpression>().FunctionName();
+-		if (StringUtil::StartsWith(function_name.GetIdentifierName(), "!")) {
++		if (StringUtil::StartsWith(function_name.GetIdentifierName(), "!") || function_name == "not_like_escape" ||
++		    function_name == "not_ilike_escape") {
+ 			throw ParserException("NOT cannot precede an operator that is already negated (!~~, !~~*, !~ or !~*)");
+ 		}
+ 	}
+@@ -1403,6 +1404,10 @@ PEGTransformerFactory::TransformLikeClause(PEGTransformer &transformer, const st
+ 			like_variation = "like_escape";
+ 		} else if (like_variation == "~~*") {
+ 			like_variation = "ilike_escape";
++		} else if (like_variation == "!~~") {
++			like_variation = "not_like_escape";
++		} else if (like_variation == "!~~*") {
++			like_variation = "not_ilike_escape";
+ 		}
+ 		like_children.push_back(std::move(*escape_clause));
+ 	}
+```
+
+**File**: `test/sql/function/string/test_not_like_operator_escape.test` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++# name: test/sql/function/string/test_not_like_operator_escape.test
++# description: The !~~ and !~~* operators accept an ESCAPE clause, like NOT LIKE and NOT ILIKE
++# group: [string]
++
++query IIII
++SELECT 'prefix_x' !~~ 'prefix%' ESCAPE '!', 'prefix_x' NOT LIKE 'prefix%' ESCAPE '!', 'prefix_x' !~~* 'PREFIX%' ESCAPE '!', 'prefix_x' NOT ILIKE 'PREFIX%' ESCAPE '!';
++----
++false	false	false	false
++
++# the escape character is applied, so '*%' only matches a literal '%'
++query IIII
++SELECT '%++' !~~ '*%++' ESCAPE '*', 'a++' !~~ '*%++' ESCAPE '*', '%++' !~~* '*%++' ESCAPE '*', 'a++' !~~* '*%++' ESCAPE '*';
++----
++false	true	false	true
++
++# !~~ is case sensitive, !~~* is not
++query II
++SELECT 'A%C' !~~ 'a$%c' ESCAPE '$', 'A%C' !~~* 'a$%c' ESCAPE '$';
++----
++true	false
++
++# NULL in any argument
++query IIIIII
++SELECT NULL !~~ 'a' ESCAPE '$', 'a' !~~ NULL ESCAPE '$', 'a' !~~ 'a' ESCAPE NULL, NULL !~~* 'a' ESCAPE '$', 'a' !~~* NULL ESCAPE '$', 'a' !~~* 'a' ESCAPE NULL;
++----
++NULL	NULL	NULL	NULL	NULL	NULL
++
++# NOT in front of an operator that is already negated is rejected, as without ESCAPE
++statement error
++SELECT 'abc' NOT !~~ 'a*bc' ESCAPE '*';
++----
++already negated
++
++statement error
++SELECT 'ABC' NOT !~~* 'a*bc' ESCAPE '*';
++----
++already negated
++
++# same errors as NOT LIKE ... ESCAPE
++statement error
++SELECT 'a' !~~ 'a*' ESCAPE '*';
++----
++Like pattern must not end with escape character
++
++statement error
++SELECT 'a' !~~* 'a' ESCAPE '**';
++----
++Invalid escape string
++
++# matches NOT LIKE / NOT ILIKE over a table
++statement ok
++CREATE TABLE strings AS SELECT * FROM (VALUES ('a%c'), ('A%C'), ('abc'), ('a_c'), (NULL)) t(s);
++
++query IIIII
++SELECT s, s !~~ 'a#%c' ESCAPE '#', s NOT LIKE 'a#%c' ESCAPE '#', s !~~* 'a#%c' ESCAPE '#', s NOT ILIKE 'a#%c' ESCAPE '#' FROM strings ORDER BY s;
++----
++A%C	true	true	false	false
++a%c	false	false	false	false
++a_c	true	true	true	true
++abc	true	true	true	true
++NULL	NULL	NULL	NULL	NULL
+```
+
+**File**: `test/sql/projection/select_star_like.test` (modified, +10/-0)
+```diff
+@@ -79,6 +79,16 @@ SELECT * NOT ILIKE '\_NUM%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _n
  ----
- 1	1	10
--2	NULL	NULL
-+2	0	NULL
+ 1
  
- # State-export aggregates retain their bound state type and empty result.
- query II
-```
-
-**File**: `test/sql/aggregate/aggregates/test_count_if.test` (added, +168/-0)
-```diff
-@@ -0,0 +1,168 @@
-+# name: test/sql/aggregate/aggregates/test_count_if.test
-+# description: count_if returns 0 for empty and all-NULL groups
-+# group: [aggregates]
-+
-+statement ok
-+CREATE TABLE bools(g INTEGER, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO bools VALUES (1, true), (1, false), (1, true), (2, NULL), (2, NULL), (3, false);
-+
-+# a count returns 0 on empty input, not NULL
 +query I
-+SELECT count_if(b) FROM bools WHERE false
-+----
-+0
-+
-+# all-NULL group
-+query I
-+SELECT count_if(b) FROM bools WHERE g = 2
-+----
-+0
-+
-+query I
-+SELECT countif(b) FROM bools WHERE g = 2
-+----
-+0
-+
-+# grouped: NULLs are ignored, empty groups count 0
-+query II
-+SELECT g, count_if(b) FROM bools GROUP BY g ORDER BY g
-+----
-+1	2
-+2	0
-+3	0
-+
-+# the result type stays HUGEINT
-+query I
-+SELECT typeof(count_if(b)) FROM bools
-+----
-+HUGEINT
-+
-+# matches count(*) FILTER semantics
-+query II
-+SELECT count_if(b), count(*) FILTER (WHERE b) FROM bools WHERE g = 2
-+----
-+0	0
-+
-+# FILTER that rejects every row
-+query I
-+SELECT count_if(b) FILTER (WHERE false) FROM bools
-+----
-+0
-+
-+# DISTINCT over an all-NULL group
-+query I
-+SELECT count_if(DISTINCT b) FROM bools WHERE g = 2
-+----
-+0
-+
-+query I
-+SELECT count_if(DISTINCT b) FROM bools WHERE g = 1
++SELECT * !~~ '\_%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _number2)
 +----
 +1
 +
-+# window: empty and all-NULL frames count 0
-+query II
-+SELECT g, count_if(b) OVER (PARTITION BY g) FROM bools WHERE g IN (2, 3) ORDER BY g, 2
-+----
-+2	0
-+2	0
-+3	0
-+
 +query I
-+SELECT count_if(b) OVER (ORDER BY g ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM bools WHERE g = 3
++SELECT * !~~* '\_NUM%' ESCAPE '\' AS val FROM (SELECT 1 AS number1, 2 AS _number2)
 +----
-+0
++1
 +
-+# correlated scalar subquery over a missing group
-+query II
-+WITH outer_t(k) AS (VALUES (1), (2)),
-+     inner_t(k, v) AS (VALUES (1, 10))
-+SELECT k, (SELECT count_if(v > 0) FROM inner_t WHERE inner_t.k = outer_t.k)
-+FROM outer_t
-+ORDER BY k;
-+----
-+1	1
-+2	0
-+
-+# non-empty groups are unchanged
-+query III
-+SELECT count_if(true), count_if(false), count_if(NULL)
-+----
-+1	0	0
-+
-+# the exported state of an empty group is a non-NULL zero count, not a NULL state
-+query I
-+SELECT (count_if(b) EXPORT_STATE)::BIGINT FROM bools WHERE false
-+----
-+0
-+
-+# explicit EXPORT_STATE + finalize keeps the count semantics
-+query I
-+SELECT finalize(count_if(b) EXPORT_STATE) FROM bools
-+----
-+2
-+
-+query I
-+SELECT finalize(count_if(b) EXPORT_STATE) FROM bools WHERE false
-+----
-+0
-+
-+query II
-+SELECT g, finalize(count_if(b) EXPORT_STATE) FROM bools GROUP BY g ORDER BY g
-+----
-+1	2
-+2	0
-+3	0
-+
-+# combining exported states adds the counts
-+query I
-+SELECT finalize(combine_aggr(s)) FROM (SELECT count_if(b) EXPORT_STATE s FROM bools GROUP BY g)
-+----
-+2
-+
-+# combining a state with a multiplicity multiplies the count
-+query I
-+WITH states AS (SELECT count_if(true) EXPORT_STATE AS state FROM range(2))
-+SELECT finalize(combine_aggr(state, 3)) FROM states
-+----
-+6
-+
-+# a multiplicity that overflows the counter throws
-+statement error
-+WITH states AS (SELECT count_if(true) EXPORT_STATE AS state FROM range(2))
-+SELECT finalize(combine_aggr(state, 4611686018427387904)) FROM states
-+----
-+Overflow in repeated aggregate state combine
-+
-+# the propagated lower bound is 0 even when every non-NULL value is TRUE
-+statement ok
-+CREATE TABLE all_true(g INTEGER, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO all_true VALUES (1, true), (2, NULL);
-+
-+query I
-+SELECT g FROM all_true GROUP BY g HAVING count_if(b) = 0
-+----
-+2
-+
-+# the list aggregate of an empty list counts 0
-+query I
-+SELECT list_aggr([]::BOOLEAN[], 'count_if')
-+----
-+0
-+
-+# PIVOT cells without matching rows count 0
-+statement ok
-+CREATE TABLE pivot_t(k INTEGER, cat VARCHAR, b BOOLEAN);
-+
-+statement ok
-+INSERT INTO pivot_t VALUES (1, 'x', true), (1, 'x', false), (2, 'y', true);
-+
-+query III
-+PIVOT pivot_t ON cat USING count_if(b) GROUP BY k ORDER BY k
-+----
-+1	1	0
-+2	0	1
+ # non-constant pattern
+ statement error
+ SELECT * SIMILAR TO pattern FROM integers, (SELECT '.*col.*') t(pattern)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30599** (2026-12-21): Fix vertex_extract example (issue #30598); add test including the example. (@rpbouman)
-- **PR #30597** (2026-12-21): Update Postgres, MySQL and SQLite (@staticlibs)
-- **PR #30562** (2026-12-21): Fix CI: https://github.com/duckdb/duckdb/pull/30550's httpfs + avoid LOAD_TESTS in ducklake (@carlopi)
-- **PR #30555** (closed): [Created by mistake, sorry] (@DNikolaevAtRocket)
-- **PR #30550** (2026-12-21): httpfs: read a public S3 object that is not rotated in the connection caching test (@Robinho-MR)
-- **PR #30549** (closed): [probe, do not merge] MinGW DuckLake checksum failures: revert #29393 (@Robinho-MR)
+- **PR #30703** (closed): Set native platform for macOS Debug CI (@smvv)
+- **PR #30700** (2026-12-22): Declare in-tree extension implementation header dependencies (@smvv)
+- **PR #30699** (2026-12-22): Declare built-in function implementation header dependencies (@smvv)
+- **PR #30698** (2026-12-22): Declare core runtime and test header dependencies explicitly (@smvv)
+- **PR #30679** (2026-12-22): Fix #30626: accept ESCAPE with the !~~ and !~~* operators (@Mukunth1004)
+- **PR #30663** (2026-12-22): Fix a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions (@DinosL)
 
 ---
 
@@ -2914,28 +2320,33 @@ inputs are unaffected.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing
+## X. a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions
 
 **RULE**:
-When implementing operations in `.github/config/extensions/postgres_scanner.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/function/window/window_match_recognize.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d5d26e3`: Fixes from updating DuckLake to main: VARIANT partition hang, ICU offset parsing, open path resolution, top-key filter on dictionaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d9dcbb1`: a use-after-free in `MATCH_RECOGNIZE DEFINE` conditions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/extensions/postgres_scanner.cmake`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/function/window/window_match_recognize.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            APPLY_PATCHES
+	//! single index. A view is built again when seeking moved its chunk, and put back when a reader replaced it.
+				slice = view.GetBufferRef();
+			} else if (view.GetBufferRef() != slice) {
+				view.SetBuffer(slice);
+		//! The dictionary the view was built as, owned so that a view a reader replaced is noticed and put back
+		buffer_ptr<VectorBuffer> slice;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	//! single index; seeking can replace the chunk, and a view whose chunk has moved is built again.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d5d26e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d9dcbb1` are properly handled with clean fallback behavior.

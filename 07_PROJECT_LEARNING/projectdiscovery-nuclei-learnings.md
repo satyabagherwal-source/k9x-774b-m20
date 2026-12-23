@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `109286dc`  
+> **Source Version**: `0051d02f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T21:12:20.234Z  
+> **Timestamp**: 2026-12-23T04:05:35.786Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T21:12:20.227Z  
+> **Harvest Timestamp**: 2026-12-23T04:05:35.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33966 stars
+- **Stars / Engagement**: 33972 stars
 
 ---
 
@@ -1999,855 +1999,630 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `109286dc` (2026-12-22)
-**Commit Message**: fix(generators): read the environment once under a guard (#9095)
+### Incident Patch 1: `13e22891` (2026-12-22)
+**Commit Message**: fix(js): report a rejected promise as the script's error (#9097)
 
-**File**: `pkg/protocols/common/generators/env.go` (modified, +13/-4)
+**File**: `pkg/js/compiler/compiler.go` (modified, +54/-0)
 ```diff
-@@ -2,11 +2,15 @@ package generators
- 
+@@ -4,6 +4,7 @@ package compiler
  import (
- 	"os"
-+	"sync"
- 
- 	stringsutil "github.com/projectdiscovery/utils/strings"
- )
- 
--var envVars map[string]interface{}
-+var (
-+	envVars     map[string]interface{}
-+	envVarsOnce sync.Once
-+)
- 
- func parseEnvVars() map[string]interface{} {
- 	sliceEnvVars := os.Environ()
-@@ -19,11 +23,16 @@ func parseEnvVars() map[string]interface{} {
- 	return parsedEnvVars
- }
- 
--// EnvVars returns a map with all environment variables into a map
-+// EnvVars returns a map with all environment variables into a map.
-+//
-+// The environment is read once, on first use. The read is guarded because the
-+// payload that carries it is built per request, and two requests - or two
-+// engines - reach it at the same time; the callers only read the map it
-+// returns.
- func EnvVars() map[string]interface{} {
--	if envVars == nil {
-+	envVarsOnce.Do(func() {
- 		envVars = parseEnvVars()
--	}
-+	})
- 
- 	return envVars
- }
-```
-
-**File**: `pkg/protocols/common/generators/env_race_test.go` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+package generators
-+
-+import (
-+	"sync"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The protocol layer builds this payload per request, so two requests in one
-+// scan reach it at the same time, and with -environment-variables the first of
-+// them fills the package's environment map. Reading and writing that map from
-+// several goroutines at once is a data race, which this test runs under -race.
-+func TestBuildPayloadFromOptionsReadsTheEnvironmentConcurrently(t *testing.T) {
-+	// Start from an unread environment, so the first call in this test is the
-+	// one that fills it. The reset makes the test repeatable under -count.
-+	envVars = nil
-+	envVarsOnce = sync.Once{}
-+	t.Cleanup(func() {
-+		envVars = nil
-+		envVarsOnce = sync.Once{}
-+	})
-+	t.Setenv("NUCLEI_ENV_RACE_TEST", "value")
-+
-+	const requests = 8
-+	// One engine's options per request: the payload cache is keyed by the
-+	// options pointer, so distinct engines compute it independently, which is
-+	// the case the cache's comment says it supports.
-+	options := make([]*types.Options, requests)
-+	for i := range options {
-+		options[i] = &types.Options{EnvironmentVariables: true}
-+		t.Cleanup(func() { ClearOptionsPayloadMap(options[i]) })
-+	}
-+
-+	var wg sync.WaitGroup
-+	start := make(chan struct{})
-+	results := make([]map[string]interface{}, requests)
-+	for i := 0; i < requests; i++ {
-+		wg.Add(1)
-+		go func(i int) {
-+			defer wg.Done()
-+			<-start
-+			results[i] = BuildPayloadFromOptions(options[i])
-+		}(i)
-+	}
-+	close(start)
-+	wg.Wait()
-+
-+	for _, payload := range results {
-+		require.Equal(t, "value", payload["NUCLEI_ENV_RACE_TEST"], "every request sees the environment")
-+	}
-+}
-```
-
-**File**: `pkg/protocols/common/generators/env_test.go` (modified, +9/-2)
-```diff
-@@ -2,6 +2,7 @@ package generators
- 
- import (
- 	"os"
-+	"sync"
- 	"testing"
- )
- 
-@@ -24,8 +25,14 @@ func TestParseEnvVars(t *testing.T) {
- }
- 
- func TestEnvVarsMemoization(t *testing.T) {
--	// reset memoized map
--	envVars = nil
-+	// reset the memoized map and the guard that fills it: a run that repeats
-+	// this test would otherwise find the guard spent and read a nil map.
-+	resetEnvVars := func() {
-+		envVars = nil
-+		envVarsOnce = sync.Once{}
-+	}
-+	resetEnvVars()
-+	t.Cleanup(resetEnvVars)
- 	_ = os.Setenv("NUCLEI_TEST_MEMO", "A")
- 	t.Cleanup(func() { _ = os.Unsetenv("NUCLEI_TEST_MEMO") })
- 	v1 := EnvVars()["NUCLEI_TEST_MEMO"]
-```
-
----
-
-### Incident Patch 2: `35d3473d` (2026-12-22)
-**Commit Message**: fix(js): reject a byte input element that is not a byte (#9100)
-
-**File**: `pkg/js/generated/ts/bytes.ts` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ export class Buffer {
-     * buffer.Write([1, 2, 3]);
-     * ```
-     */
--    public Write(data: Uint8Array): Buffer {
-+    public Write(data: any): Buffer {
-         return this;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/compress.ts` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ export class Decoder {
-     * const out = d.Write(chunk);
-     * ```
-     */
--    public Write(chunk: Uint8Array): Uint8Array | null {
-+    public Write(chunk: any): Uint8Array | null {
-         return null;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/hash.ts` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ export class Hash {
-     * h.Write([104, 105]);
-     * ```
-     */
--    public Write(data: Uint8Array): void {
-+    public Write(data: any): void {
-         return;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/ipmi.ts` (modified, +1/-1)
-```diff
-@@ -159,7 +159,7 @@ export class Client {
-     * client.Close();
-     * ```
-     */
--    public Command(netFn: number, cmd: number, data: Uint8Array): CommandResponse | null {
-+    public Command(netFn: number, cmd: number, data: any): CommandResponse | null {
-         return null;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/kerberos.ts` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ export function ASRepToHashcat(asrep: any): string | null {
- /**
-  * CheckKrbError checks if the response bytes from the KDC are a KRBError.
-  */
--export function CheckKrbError(b: Uint8Array): Uint8Array | null {
-+export function CheckKrbError(b: any): Uint8Array | null {
-     return null;
- }
- 
-```
-
-**File**: `pkg/js/generated/ts/smtp.ts` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ export class SMTPMessage {
-     * message.Body('hello');
-     * ```
-     */
--    public Body(msg: Uint8Array): SMTPMessage {
-+    public Body(msg: any): SMTPMessage {
-         return this;
-     }
-     
-```
-
-**File**: `pkg/js/generated/ts/structs.ts` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ export function StructsCalcSize(format: string): number | null {
-  * const result = structs.Unpack('H', [0]);
-  * ```
-  */
--export function Unpack(format: string, msg: Uint8Array): any | null {
-+export function Unpack(format: string, msg: any): any | null {
-     return null;
- }
- 
-```
-
-**File**: `pkg/js/libs/bytes/buffer.go` (modified, +28/-94)
-```diff
-@@ -2,12 +2,11 @@ package bytes
- 
- import (
- 	"encoding/hex"
--	"fmt"
--	"math"
+ 	"context"
+ 	"fmt"
++	"reflect"
  
  	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/libs/structs"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/js/utils/byteconv"
- )
- 
- type (
-@@ -33,108 +32,37 @@ func NewBuffer(call goja.ConstructorCall, runtime *goja.Runtime) *goja.Object {
- 	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
- 		return utils.LinkConstructor(call, runtime, &Buffer{})
- 	}
--	buf, err := toBytes(call.Argument(0).Export())
-+	exported := call.Argument(0).Export()
-+	// The constructor takes bytes, not text: a string is rejected here rather
-+	// than converted, which is the contract its callers already rely on.
-+	if _, isText := exported.(string); isText {
-+		utils.NewNucleiJS(runtime).Throw("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got string")
-+	}
-+	buf, err := byteconv.ToBytes(call.Argument(0))
- 	if err != nil {
- 		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
- 	}
- 	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
+ 	"github.com/projectdiscovery/utils/errkit"
+@@ -147,6 +148,59 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
+ 	return res, nil
  }
  
--func toBytes(v any) ([]byte, error) {
--	switch data := v.(type) {
--	case []byte:
--		out := make([]byte, len(data))
--		copy(out, data)
--		return out, nil
--	case goja.ArrayBuffer:
--		src := data.Bytes()
--		out := make([]byte, len(src))
--		copy(out, src)
--		return out, nil
--	case []interface{}:
--		out := make([]byte, len(data))
--		for i, elem := range data {
--			b, ok := toByte(elem)
--			if !ok {
--				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
--			}
--			out[i] = b
--		}
--		return out, nil
--	default:
--		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
--	}
--}
--
--func toByte(v any) (byte, bool) {
--	switch n := v.(type) {
--	case int64:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int8:
--		if n < 0 {
--			return 0, false
--		}
--		return byte(n), true
--	case int16:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case int32:
--		if n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint8:
--		return byte(n), true
--	case uint16:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint32:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case uint64:
--		if n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	case float64:
--		if math.IsNaN(n) || math.IsInf(n, 0) || n != math.Trunc(n) || n < 0 || n > 255 {
--			return 0, false
--		}
--		return byte(n), true
--	default:
--		return 0, false
--	}
--}
--
- // Write appends the given data to the buffer.
-+//
-+// It accepts what the constructor accepts - a byte array, Uint8Array,
-+// ArrayBuffer or string - and validates it the same way, so a value that is not
-+// a byte is an error here too instead of being wrapped to one silently.
- // @example
- // ```javascript
- // const bytes = require('nuclei/bytes');
- // const buffer = new bytes.Buffer();
- // buffer.Write([1, 2, 3]);
- // ```
--func (b *Buffer) Write(data []byte) *Buffer {
--	b.buf = append(b.buf, data...)
--	return b
-+func (b *Buffer) Write(data goja.Value) (*Buffer, error) {
-+	buf, err := byteconv.ToBytes(data)
++// settleScriptResult resolves the value a script returned when that value is a
++// promise: a rejection becomes the execution error, a promise that never
++// settled is an error of its own, and a fulfilled promise contributes the value
++// it was fulfilled with. Any other value is returned unchanged.
++func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
++	if value == nil || value.ExportType() != promiseType {
++		return value, nil
++	}
++	promise, ok := value.Export().(*goja.Promise)
++	if !ok {
++		return value, nil
++	}
++	switch promise.State() {
++	case goja.PromiseStateRejected:
++		return nil, rejectedPromiseError(runtime, promise.Result())
++	case goja.PromiseStatePending:
++		return nil, fmt.Errorf("script returned a promise that never settled")
++	}
++	if settled := promise.Result(); settled != nil {
++		return settled, nil
++	}
++	return goja.Undefined(), nil
++}
++
++var promiseType = reflect.TypeOf((*goja.Promise)(nil))
++
++func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
++	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
++}
++
++// promiseReason renders the reason a promise was rejected with, using the
++// value's string form so a rejected Error keeps its message. Converting the
++// reason runs user code (toString/valueOf), so it must go through Runtime.Try
++// and stay inside the session while the runtime is still usable.
++func promiseReason(runtime *goja.Runtime, reason goja.Value) string {
++	if reason == nil || goja.IsNull(reason) || goja.IsUndefined(reason) {
++		return "no reason given"
++	}
++	var rendered string
++	if ex := runtime.Try(func() {
++		rendered = reason.String()
++	}); ex != nil {
++		// Formatting the exception itself runs user code on its value, which
++		// can throw again, so keep that conversion inside Try too.
++		if formatErr := runtime.Try(func() {
++			rendered = ex.Error()
++		}); formatErr != nil {
++			return "unprintable rejection reason"
++		}
++	}
++	return rendered
++}
++
+ // if the script uses export/ExportAS tokens then we can run it in IIFE mode
+ // but if not we can't run it
+ func CanRunAsIIFE(script string) bool {
+```
+
+**File**: `pkg/js/compiler/pool.go` (modified, +9/-3)
+```diff
+@@ -173,9 +173,10 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
+ 			_ = runtime.GlobalObject().Delete(exportToken)
+ 		},
+ 		finalizeResult: func(runtime *goja.Runtime, val goja.Value) (goja.Value, error) {
+-			if val.Export() != nil {
++			exported := val.Export()
++			if exported != nil {
+ 				// append last value to output
+-				buff.WriteString(stringify(val, runtime))
++				buff.WriteString(stringifyExported(val, exported, runtime))
+ 			}
+ 			// and return it as result
+ 			return runtime.ToValue(buff.String()), nil
+@@ -440,7 +441,12 @@ func newRuntimeBase() *goja.Runtime {
+ // stringify converts a given value to string
+ // if its a struct it will be marshalled to json
+ func stringify(gojaValue goja.Value, runtime *goja.Runtime) string {
+-	value := gojaValue.Export()
++	return stringifyExported(gojaValue, gojaValue.Export(), runtime)
++}
++
++// stringifyExported converts an already exported value to string, so callers
++// that inspected the exported value do not export it a second time and run getters twice.
++func stringifyExported(gojaValue goja.Value, value interface{}, runtime *goja.Runtime) string {
+ 	if value == nil {
+ 		return ""
+ 	}
+```
+
+**File**: `pkg/js/compiler/promise_result_test.go` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++package compiler
++
++import (
++	"context"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/projectdiscovery/goja"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++)
++
++// A rejected promise is the script's error, not a value. Before this fix the
++// execution reported success with the promise object itself as the response, so
++// a template matching on success reported a finding for a call that failed.
++func TestRejectedPromiseIsAnError(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++		want   string
++	}{
++		{"error-object", `Promise.reject(new Error("boom"))`, "boom"},
++		{"string-reason", `Promise.reject("boom")`, "boom"},
++		{"async-throw", `async function f(){ throw new Error("boom") } f()`, "boom"},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			result, err := executeScript(t, t.Name(), false, tc.script)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), tc.want)
++			require.Equal(t, err.Error(), result["error"])
++		})
++	}
++}
++
++// A promise that never settles has produced no result. Reporting it beats
++// handing the template a pending promise it reads as a successful response.
++func TestUnsettledPromiseIsAnError(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `new Promise(function(){})`)
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "never settled")
++	require.Equal(t, err.Error(), result["error"])
++}
++
++// A fulfilled promise contributes the value it was fulfilled with, so a script
++// that ends on an async call keeps returning its data.
++func TestFulfilledPromiseIsUnwrapped(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Promise.resolve(42)`)
++	require.NoError(t, err)
++	require.EqualValues(t, 42, result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// A script that uses Export or ExportAs runs wrapped in an IIFE on the pooled
++// runtime. Its rejected promise is as much an error as one returned directly,
++// whether the script returns it or leaves it unhandled.
++func TestRejectedPromiseIsAnErrorInPooledScript(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++		want   string
++	}{
++		{"export-unhandled", `Export("ok"); Promise.reject(new Error("boom"))`, "boom"},
++		{"export-returned", `Export("ok"); return Promise.reject(new Error("boom"))`, "boom"},
++		{"export-as-unhandled", `ExportAs("ok", "1"); Promise.reject(new Error("boom"))`, "boom"},
++		{"export-async", `Export("ok"); async function f(){ throw new Error("boom") } f()`, "boom"},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			result, err := executeScript(t, t.Name(), false, tc.script)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), tc.want)
++			require.Equal(t, err.Error(), result["error"])
++			require.False(t, result.GetSuccess())
++		})
++	}
++}
++
++// A fulfilled promise from a pooled script contributes its value to the
++// exported response like any other script result.
++func TestFulfilledPromiseInPooledScriptIsUnwrapped(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Export("ok"); return Promise.resolve(42)`)
++	require.NoError(t, err)
++	require.Equal(t, "ok42", result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// A rejection the script handled is not an error.
++func TestHandledPromiseRejectionIsNotAnError(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Export("ok"); Promise.reject("boom").catch(function(){});`)
++	require.NoError(t, err)
++	require.Equal(t, "ok", result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// Converting a rejection reason to a string runs user code, which must not
++// panic the scan or escape the runtime.
++func TestRejectedPromiseReasonConversionDoesNotPanic(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++	}{
++		{"no-prototype", `Promise.reject(Object.create(null))`},
++		{"throwing-toString", `Promise.reject({toString(){ throw new Error("x") }})`},
++		{"throwing-toString-object", `var o = {}; o.toString = function(){ throw o }; Promise.reject(o)`},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			result, err := executeScript(t, t.Name(), false, tc.script)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), "script returned a rejected promise")
++			require.NotContains(t, err.Error(), "panic:")
++			require.Equal(t, err.Error(), result["error"])
++		})
++	}
++}
++
++// Converting the reason runs user code under the execution timeout, not after
++// the session has returned.
++func TestRejectedPromiseReasonConversionRespectsTimeout(t *testing.T) {
++	script := `Promise.reject({toString(){ while(true){} }})`
++	compiled, err := SourceAutoMode(script, false)
++	require.NoError(t, err)
++	started := time.Now()
++	result, err := New().ExecuteWithOptions(t.Context(), compiled, NewExecuteArgs(), &ExecuteOptions{
++		ExecutionId: t.Name(),
++		Source:      &
+```
+
+**File**: `pkg/js/compiler/session.go` (modified, +62/-0)
+```diff
+@@ -56,6 +56,9 @@ type session struct {
+ 
+ 	previousGlobals map[string]savedGlobal
+ 
++	unhandledRejections map[*goja.Promise]goja.Value
++	unhandledOrder      []*goja.Promise
++
+ 	resultChan chan gojaRunResult
+ 	state      sessionState
+ 
+@@ -211,6 +214,7 @@ func (s *session) prepareCommon() {
+ 	s.commonPrepared = true
+ 
+ 	s.config.runtime.ClearInterrupt()
++	s.config.runtime.SetPromiseRejectionTracker(s.trackPromiseRejection)
+ 	saved, ok := defineExecutionGlobal(s.config.runtime, "template", s.config.args.TemplateCtx)
+ 	s.rememberPreviousGlobal("template", saved, ok)
+ 	for k, v := range s.config.args.Args {
+@@ -244,15 +248,38 @@ func (s *session) start() {
+ 	go func() {
+ 		defer func() {
+ 			if r := recover(); r != nil {
++				if interrupted, ok := r.(*goja.InterruptedError); ok {
++					s.resultChan <- gojaRunResult{err: interrupted}
++					return
++				}
+ 				s.resultChan <- gojaRunResult{err: fmt.Errorf("panic: %s", r)}
+ 			}
+ 		}()
+ 
+ 		result, err := s.config.runtime.RunProgram(s.config.program)
++		if err == nil {
++			// A script may end on a promise, or leave a rejected one behind
++			// when its value is discarded (the IIFE mode used by pooled
++			// scripts does this). goja drains its job queue before the run
++			// returns, so settle the returned promise and report any
++			// rejection no handler observed.
++			result, err = s.settleResult(result)
++		}
+ 		s.resultChan <- gojaRunResult{result: result, err: err}
+ 	}()
+ }
+ 
++func (s *session) settleResult(value goja.Value) (goja.Value, error) {
++	settled, err := settleScriptResult(s.config.runtime, value)
 +	if err != nil {
-+		return b, err
++		return nil, err
 +	}
-+	b.buf = append(b.buf, buf...)
-+	return b, nil
- }
- 
- // WriteString appends the given string data to the buffer.
-@@ -149,7 +77,8 @@ func (b *Buffer) WriteString(data string) *Buffer {
- 	return b
- }
- 
--// Bytes returns the byte representation of the buffer.
-+// Bytes returns a copy of the buffer's bytes, so a caller that changes them
-+// cannot rewrite the buffer behind it.
- // @example
- // ```javascript
- // const bytes = require('nuclei/bytes');
-@@ -158,7 +87,12 @@ func (b *Buffer) WriteString(data string) *Buffer {
- // log(buffer.Bytes());
- // ```
- func (b *Buffer) Bytes() []byte {
--	return b.buf
-+	if b.buf == nil {
-+		return nil
++	if reason, ok := s.unhandledRejection(); ok {
++		return nil, rejectedPromiseError(s.config.runtime, reason)
 +	}
-+	out := make([]byte, len(b.buf))
-+	copy(out, b.buf)
-+	return out
- }
- 
- // String returns the string representation of the buffer.
-@@ -222,6 +156,6 @@ func (b *Buffer) Pack(formatStr string, msg any) error {
- 	if err != nil {
- 		return err
++	return settled, nil
++}
++
+ func (s *session) wait() (gojaRunResult, error) {
+ 	select {
+ 	case <-s.config.ctx.Done():
+@@ -295,6 +322,7 @@ func (s *session) cleanupCommon() {
+ 		return
  	}
--	b.Write(bin)
-+	b.buf = append(b.buf, bin...)
- 	return nil
+ 	s.commonCleaned = true
++	s.config.runtime.SetPromiseRejectionTracker(nil)
+ 
+ 	for name, saved := range s.previousGlobals {
+ 		// restore only a stale lexical binding the argument still holds: a
+@@ -321,6 +349,40 @@ func (s *session) cleanupCommon() {
+ 	s.config.runtime.RemoveContextValue("customHeaders")
  }
+ 
++func (s *session) trackPromiseRejection(promise *goja.Promise, operation goja.PromiseRejectionOperation) {
++	switch operation {
++	case goja.PromiseRejectionReject:
++		if s.unhandledRejections == nil {
++			s.unhandledRejections = make(map[*goja.Promise]goja.Value)
++		}
++		if _, exists := s.unhandledRejections[promise]; !exists {
++			s.unhandledRejections[promise] = promise.Result()
++			s.unhandledOrder = append(s.unhandledOrder, promise)
++		}
++	case goja.PromiseRejectionHandle:
++		delete(s.unhandledRejections, promise)
++		for i, ordered := range s.unhandledOrder {
++			if ordered == promise {
++				copy(s.unhandledOrder[i:], s.unhandledOrder[i+1:])
++				s.unhandledOrder[len(s.unhandledOrder)-1] = nil
++				s.unhandledOrder = s.unhandledOrder[:len(s.unhandledOrder)-1]
++				break
++			}
++		}
++	}
++}
++
++// unhandledRejection returns the reason of the first rejected promise the
++// script never attached a handler to, if any.
++func (s *session) unhandledRejection() (goja.Value, bool) {
++	for _, promise := range s.unhandledOrder {
++		if reason, ok := s.unhandledRejections[promise]; ok {
++			return reason, true
++		}
++	}
++	return nil, false
++}
++
+ func (s *session) cleanupPath() {
+ 	if s.state == sessionAbandoned || !s.pathPrepared || s.pathCleaned {
+ 		return
 ```
 
 ---
 
-### Incident Patch 3: `c860be59` (2026-12-22)
-**Commit Message**: fix(matchers): decide a needle call from one table checked against the dsl registry (#9102)
+### Incident Patch 2: `22ab20a3` (2026-12-22)
+**Commit Message**: fix(js/ftp): decide a reply by its finality, in one place (#9096)
 
-**File**: `pkg/operators/common/dslmarkers/empty_needle.go` (modified, +261/-81)
+**File**: `pkg/js/libs/ftp/ftp.go` (modified, +36/-11)
 ```diff
-@@ -1,14 +1,17 @@
- package dslmarkers
+@@ -139,7 +139,7 @@ func probeFTPCommand(ctx context.Context, conn net.Conn, reader *bufio.Reader, c
+ 	if _, err := fmt.Fprintf(conn, "%s\r\n", cmd); err != nil {
+ 		return 0, err
+ 	}
+-	code, _, _, err := readResponse(reader)
++	code, _, _, err := readFinalResponse(reader)
+ 	return code, err
+ }
  
--import "strings"
--
--// checksWithEmptyNeedle reports whether the expression does its check with one of
--// the empty literals. Only a call that is the whole expression, under at most one
--// leading "!", checks with its arguments: there an empty needle makes the call
--// true for every response. Everywhere else the empty value is a value like any
--// other, so '{{empty}}' == "" is an intentional empty-value comparison and the
--// other terms of a compound expression still decide the match.
--func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
-+import (
-+	"regexp"
-+	"strings"
-+)
+@@ -307,6 +307,31 @@ func formatMultiLineMessage(code int, lines []string) string {
+ 	return strings.Join(stripped, "\n")
+ }
+ 
++// isPreliminaryReply reports whether a reply is a 1yz preliminary one. It only
++// says that the final reply follows it (RFC 959 section 4.2), so a caller that
++// acts on it acts before the server has answered.
++func isPreliminaryReply(code int) bool {
++	return code >= 100 && code < 200
++}
 +
-+// checksWithEmptyNeedleResolved reports whether the expression does its check
-+// with one of the empty literals. Only a call that is the whole expression, under
-+// at most one leading "!", checks with its arguments: there an empty needle makes
-+// the call true for every response. Everywhere else the empty value is a value
-+// like any other, so '{{empty}}' == "" is an intentional empty-value comparison
-+// and the other terms of a compound expression still decide the match.
-+func checksWithEmptyNeedleResolved(expression, resolved string, emptySpans []textSpan) bool {
- 	if len(emptySpans) == 0 {
- 		return false
- 	}
-@@ -24,7 +27,7 @@ func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
- 		return false
- 	}
- 
--	for _, index := range emptyLiteralArguments(expression, arguments, emptySpans) {
-+	for _, index := range emptyNeedleArgumentIndexes(arguments, resolved, emptySpans) {
- 		if index < len(needles) && needles[index] {
- 			return true
- 		}
-@@ -36,83 +39,109 @@ func checksWithEmptyNeedle(expression string, emptySpans []textSpan) bool {
- // dropEmptyNeedles removes the arguments of a variadic needle call that rendered
- // empty, so the needles that are still there decide the call, and reports whether
- // the expression is left with nothing to check. A call that still has one needle
--// left is a real check and is evaluated as written. It also returns source with
--// the same arguments removed, so its literals stay paired with the resolved ones.
--func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan) (string, string, bool) {
-+// left is a real check and is evaluated as written.
-+func dropEmptyNeedles(expression, resolved string, emptySpans []textSpan, data map[string]interface{}) (string, bool) {
- 	if len(emptySpans) == 0 {
--		return resolved, expression, false
-+		return resolved, false
++// isCompleteReply reports whether a reply says the command finished: 2yz. A 3yz
++// reply asks for more information (331 wants the password), so the command it
++// answers has not completed.
++func isCompleteReply(code int) bool {
++	return code >= 200 && code < 300
++}
++
++// readFinalResponse reads replies until one is not preliminary, so every caller
++// that decides on a code decides on the server's final answer. A server may send
++// 120 before its 220 greeting.
++func readFinalResponse(r *bufio.Reader) (int, string, []string, error) {
++	code, msg, lines, err := readResponse(r)
++	for err == nil && isPreliminaryReply(code) {
++		code, msg, lines, err = readResponse(r)
 +	}
++	return code, msg, lines, err
++}
 +
-+	// The analysis reads both texts with the names that resolve from the data
-+	// masked, so only a name nothing resolves counts as missing. The masks keep
-+	// every offset, and the returned expression is built from the original text.
-+	output := resolved
-+	expression = maskResolvableNames(expression, data)
-+	resolved = maskResolvableNames(resolved, data)
-+
-+	// Resolve the call's argument values before deciding whether any of them is
-+	// an empty needle.
-+	checksWithEmptyNeedle := func(expression string, emptySpans []textSpan) bool {
-+		return checksWithEmptyNeedleResolved(expression, resolved, emptySpans)
- 	}
- 
- 	function, open, close, ok := soleCallParens(expression)
- 	if !ok || !hasVariadicNeedles(function) {
--		return resolved, expression, checksWithEmptyNeedle(expression, emptySpans)
-+		return output, checksWithEmptyNeedle(expression, emptySpans)
- 	}
- 
- 	drop := make(map[int]struct{})
--	for _, index := range emptyLiteralArguments(expression, callArguments(expression, open, close), emptySpans) {
-+	for _, index := range emptyNeedleArgumentIndexes(callArguments(expression, open, close), resolved, emptySpans) {
- 		if index > 0 {
- 			drop[index] = struct{}{}
+ // IsFTP checks whether the target host:port is running an FTP service.
+ // @example
+ // ```javascript
+@@ -327,7 +352,7 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
+ 	// One deadline bounds the greeting and every probe together.
+ 	deadline := time.Now().Add(defaultTimeout)
+ 	stop := armDeadline(ctx, conn, defaultTimeout)
+-	code, _, _, err := readResponse(reader)
++	code, _, _, err := readFinalResponse(reader)
+ 	stop()
+ 	if err != nil {
+ 		if ctx != nil && ctx.Err() != nil {
+@@ -362,7 +387,10 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
+ 		if probeCode == p.wantCode {
+ 			return true, nil
+ 		}
+-		if probeCode != 500 && probeCode != 502 && probeCode != 530 {
++		// 202/500/501/502/504 all say this command is not usable here:
++		// superfluous, syntax, parameter, or not implemented. The next probe
++		// still may be.
++		if probeCode != 202 && probeCode != 500 && probeCode != 501 && probeCode != 502 && probeCode != 504 && probeCode != 530 {
+ 			return false, nil
  		}
  	}
- 	if len(drop) == 0 {
--		return resolved, expression, false
-+		return output, false
- 	}
+@@ -458,7 +486,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
  
- 	_, resolvedOpen, resolvedClose, ok := soleCallParens(resolved)
- 	if !ok {
--		return resolved, expression, false
-+		return output, false
- 	}
- 
- 	kept := 0
- 	var builder strings.Builder
--	builder.WriteString(resolved[:resolvedOpen+1])
-+	builder.WriteString(output[:resolvedOpen+1])
- 	for index, argument := range callArguments(resolved, resolvedOpen, resolvedClose) {
- 		if _, dropped := drop[index]; dropped {
- 			continue
+ 	reader := bufio.NewReaderSize(conn, 4096)
+ 	stop := armDeadline(ctx, conn, timeout)
+-	code, msg, _, err := readResponse(reader)
++	code, msg, _, err := readFinalResponse(reader)
+ 	stop()
+ 	if err != nil {
+ 		_ = conn.Close()
+@@ -483,7 +511,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
+ 		var authCode int
+ 		var authMsg string
+ 		if writeErr == nil {
+-			authCode, authMsg, _, err = readResponse(reader)
++			authCode, authMsg, _, err = readFinalResponse(reader)
  		}
- 		if kept > 0 {
- 			builder.WriteString(", ")
- 		}
--		builder.WriteString(strings.TrimSpace(resolved[argument.start:argument.end]))
-+		builder.WriteString(strings.TrimSpace(output[argument.start:argument.end]))
- 		kept++
+ 		stop()
+ 		if writeErr != nil {
+@@ -549,11 +577,7 @@ func (c *Client) sendAndReadLocked(ctx context.Context, cmd string) (int, string
+ 		c.invalidateLocked()
+ 		return 0, "", nil, contextErr(ctx, err)
  	}
--	builder.WriteString(resolved[resolvedClose:])
-+	builder.WriteString(output[resolvedClose:])
- 
- 	// Every needle went: the call has nothing to check, and the answer it gives
- 	// with the empty value in place is the one it keeps. Rewriting it to a call
- 	// without arguments would change that answer, and a negative matcher, which
- 	// is not skipped, would invert the wrong one.
- 	if kept <= 1 {
--		return resolved, expression, true
-+		return output, true
+-	code, msg, lines, err := readResponse(c.reader)
+-	// A 1yz reply is preliminary (RFC 959 4.2); the final reply follows it.
+-	for err == nil && code >= 100 && code < 200 {
+-		code, msg, lines, err = readResponse(c.reader)
+-	}
++	code, msg, lines, err := readFinalResponse(c.reader)
+ 	if err != nil {
+ 		c.invalidateLocked()
+ 		return 0, "", nil, contextErr(ctx, err)
+@@ -683,7 +707,8 @@ func (c *Client) Command(ctx context.Context, cmd string) (ConnectResult, error)
+ 		return ConnectResult{}, err
  	}
- 
--	kept = 0
--	var source strings.Builder
--	source.WriteString(expression[:open+1])
--	
+ 	return ConnectResult{
+-		Success:    code >= 200 && code < 400,
++		// 350 is the positive reply to RNFR and REST: the command was accepted.
++		Success:    isCompleteReply(code) || code == 350,
+ 		Code:       code,
+ 		Message:    msg,
+ 		TLSEnabled: c.tlsEnabled,
 ```
 
-**File**: `pkg/operators/common/dslmarkers/empty_needle_mask.go` (added, +53/-0)
+**File**: `pkg/js/libs/ftp/ftp_reply_finality_test.go` (added, +177/-0)
 ```diff
-@@ -0,0 +1,53 @@
-+package dslmarkers
+@@ -0,0 +1,177 @@
++package ftp
 +
-+// maskResolvableNames replaces every bare name outside a string literal that the
-+// data resolves, and that is not a call, with a same-length placeholder the name
-+// scan skips and no value reader takes for a literal, so offsets stay the same.
-+func maskResolvableNames(expression string, data map[string]interface{}) string {
-+	if len(data) == 0 {
-+		return expression
-+	}
++import (
++	"bufio"
++	"net"
++	"strings"
++	"testing"
 +
-+	literals := findStringLiteralSpans(expression)
-+	inLiteral := func(index int) bool {
-+		for _, literal := range literals {
-+			if index >= literal.start-1 && index <= literal.end {
-+				return true
++	"github.com/stretchr/testify/require"
++)
++
++// serveReplies runs one scripted conversation: the greeting is written as soon
++// as the connection arrives, and each command is answered with the reply the
++// script gives it. An unknown command is refused, so a test that forgets one
++// fails on the refusal instead of hanging.
++func serveReplies(t *testing.T, greeting []string, answers map[string]string) int {
++	t.Helper()
++
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = listener.Close() })
++
++	go func() {
++		conn, err := listener.Accept()
++		if err != nil {
++			return
++		}
++		defer func() { _ = conn.Close() }()
++
++		for _, line := range greeting {
++			if _, err := conn.Write([]byte(line + "\r\n")); err != nil {
++				return
 +			}
 +		}
-+		return false
-+	}
 +
-+	masked := []byte(expression)
-+	for index := 0; index < len(masked); {
-+		if !isIdentifierByte(masked[index]) || inLiteral(index) {
-+			index++
-+			continue
++		reader := bufio.NewReader(conn)
++		for {
++			line, err := reader.ReadString('\n')
++			if err != nil {
++				return
++			}
++			reply, ok := answers[strings.TrimRight(line, "\r\n")]
++			if !ok {
++				reply = "500 command not understood"
++			}
++			if _, err := conn.Write([]byte(reply + "\r\n")); err != nil {
++				return
++			}
 +		}
-+		start := index
-+		for index < len(masked) && isIdentifierByte(masked[index]) {
-+			index++
-+		}
-+		next := index
-+		for next < len(masked) && isSpaceByte(masked[next]) {
-+			next++
-+		}
-+		if masked[start] >= '0' && masked[start] <= '9' || next < len(masked) && masked[next] == '(' {
-+			continue
-+		}
-+		if _, ok := data[string(masked[start:index])]; !ok {
-+			continue
-+		}
-+		if index-start == 1 {
-+			masked[start] = '~'
-+			continue
-+		}
-+		masked[start] = '['
-+		for fill := start + 1; fill < index-1; fill++ {
-+			masked[fill] = '.'
-+		}
-+		masked[index-1] = ']'
-+	}
++	}()
 +
-+	return string(masked)
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_registry_test.go` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+package dslmarkers
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/projectdiscovery/dsl"
-+)
-+
-+// TestNeedleTableCoversDSLRegistry walks every function dsl registers and fails
-+// when one that takes a needle is missing from needleTable, so a helper added to
-+// dsl cannot reopen the hole the icontains spellings left open.
-+func TestNeedleTableCoversDSLRegistry(t *testing.T) {
-+	registered := make(map[string]struct{}, len(dsl.FunctionNames))
-+	for _, name := range dsl.FunctionNames {
-+		registered[normalizeFunctionName(name)] = struct{}{}
-+	}
-+	if len(registered) == 0 {
-+		t.Fatal("dsl registers no functions, so this walk checks nothing")
-+	}
-+
-+	for name := range registered {
-+		if !takesNeedleByName(name) {
-+			continue
-+		}
-+		_, inTable := needleTable[name]
-+		_, lookalike := needleLookalikes[name]
-+		if !inTable && !lookalike {
-+			t.Errorf("dsl function %q carries a needle family name and is classified as neither a needle nor a lookalike", name)
-+		}
-+		if inTable && lookalike {
-+			t.Errorf("dsl function %q is classified both as a needle and as a lookalike", name)
-+		}
-+	}
-+
-+	for name := range needleTable {
-+		if _, ok := registered[name]; !ok {
-+			t.Errorf("needleTable names %q, which dsl does not register", name)
-+		}
-+	}
++	return listener.Addr().(*net.TCPAddr).Port
 +}
 +
-+// needleLookalikes are the registered functions whose name carries a needle
-+// family stem but whose arguments are not needles: an empty value there changes
-+// what the call returns instead of making it true for every response. Each one
-+// carries the reason, so classifying it is a decision and not a silence.
-+var needleLookalikes = map[string]string{
-+	"replaceregex": "replace_regex(input, pattern, replacement) with an empty pattern inserts the replacement between every character; the call returns a changed string, not a match",
-+}
++// A server that sends 120 before its 220 greeting has not answered yet: the
++// connection is established by the 220 that follows it (RFC 959 4.2).
++func TestConnectReadsTheGreetingAfterAPreliminaryReply(t *testing.T) {
++	port := serveReplies(t, []string{"120 service ready in 2 minutes", "220 mock ftp"}, nil)
++	ctx := initFTPTestContext(t, "exec-ftp-120-connect")
 +
-+// needleFamilyStems are the name stems a needle-taking dsl function carries, so
-+// the registry walk can tell which registered names the table has to hold.
-+var needleFamilyStems = []string{"contains", "startswith", "endswith", "regex"}
++	client := &Client{}
++	t.Cleanup(func() { _ = client.Close() })
 +
-+// takesNeedleByName reports whether a dsl function name carries a needle family
-+// stem, which is the test's own rule for which registered names the table must
-+// hold. It is deliberately broader than the table: a new icontains_* or regex_*
-+// spelling lands here and fails the walk until the table names it.
-+func takesNeedleByName(name string) bool {
-+	for _, stem := range needleFamilyStems {
-+		if strings.Contains(name, stem) {
-+			return true
-+		}
-+	}
-+
-+	return false
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_source.go` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+package dslmarkers
-+
-+import "strings"
-+
-+// dropEmptySource returns the source expression with the arguments that
-+// dropEmptyNeedles removes from the resolved one, so a source literal stays
-+// paired with its resolved literal. A call that keeps nothing to drop, or
-+// nothing to check, comes back as written.
-+func dropEmptySource(expression, resolved string, emptySpans []textSpan, data map[string]interface{}) string {
-+	if len(emptySpans) == 0 {
-+		return expression
-+	}
-+
-+	source := expression
-+	expression = maskResolvableNames(expression, data)
-+	resolved = maskResolvableNames(resolved, data)
-+
-+	function, open, close, ok := soleCallParens(expression)
-+	if !ok || !hasVariadicNeedles(function) {
-+		return source
-+	}
-+
-+	arguments := callArguments(expression, open, close)
-+	drop := make(map[int]struct{})
-+	for _, index := range emptyNeedleArgumentIndexes(arguments, resolved, emptySpans) {
-+		if index > 0 {
-+			drop[index] = struct{}{}
-+		}
-+	}
-+	if len(drop) == 0 || len(arguments)-len(drop) <= 1 {
-+		return source
-+	}
-+
-+	kept := 0
-+	var builder strings.Builder
-+	builder.WriteString(source[:open+1])
-+	for index, argument := range arguments {
-+		if _, dropped := drop[index]; dropped {
-+			continue
-+		}
-+		if kept > 0 {
-+			builder.WriteString(", ")
-+		}
-+		builder.WriteString(strings.TrimSpace(source[argument.start:argument.end]))
-+		kept++
-+	}
-+	builder.WriteString(source[close:])
-+
-+	return builder.String()
-+}
-```
-
-**File**: `pkg/operators/common/dslmarkers/empty_needle_source_test.go` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+package dslmarkers
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The names that resolve from the data are masked only while the call is read:
-+// the expressions that come back keep them as written.
-+func TestResolveForMatchWithSourceKeepsDataNames(t *testing.T) {
-+	data := map[string]interface{}{"body": "hit", "empty": ""}
-+
-+	resolved, source, emptyNeedle, err := ResolveForMatchWithSource(
-+		`contains_any(body, '{{empty}}', 'a', 'b')`, data, nil)
++	res, err := client.Connect(ctx, "127.0.0.1", port)
 +	require.NoError(t, err)
-+	require.False(t, emptyNeedle)
-+	require.Equal(t, `contains_any(body, 'a', 'b')`, resolved)
-+	require.Equal(t, `contains_any(body, 'a', 'b')`, source)
++	require.True(t, res.Success, "the 220 after the 120 is the greeting")
++	require.Equal(t, 220, res.Code)
++	require.Equal(t, "mock ftp", res.Banner)
 +}
-```
-
-**File**: `pkg/operators/common/dslmarkers/markers.go` (modified, +2/-1)
-```diff
-@@ -123,7 +123,8 @@ func ResolveForMatchWithSource(expression string, data map[string]interface{}, c
- 		return "", "", false, err
- 	}
- 
--	rewritten, source, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans)
-+	rewritten, emptyNeedle := dropEmptyNeedles(expression, resolved, emptySpans, data)
-+	source := dropEmptySource(expression, resolved, emptySpans, data)
- 
- 	return rewritten, source, emptyNeedle, nil
- }
-```
-
-**File**: `pkg/operators/matchers/match_dsl_empty_needle_data_names_test.go` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+package matchers
 +
-+import (
-+	"testing"
++// IsFTP reads past a preliminary greeting too: a 120 followed by 220 is an FTP
++// server, and the probe that follows decides it.
++func TestIsFTPReadsPastAPreliminaryGreeting(t *testing.T) {
++	port := serveReplies(t, []string{"120 service ready", "220 mock ftp"}, map[string]string{
++		"SYST": "215 UNIX Type: L8",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-120-isfp")
 +
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestMatchDSLEmptyNeedleResolvableNames covers helper arguments that name data
-+// the matcher resolves: such a name is a value, not a missing one, so the empty
-+// needle is still dropped instead of matching every response.
-+func TestMatchDSLEmptyNeedleResolvableNames(t *testing.T) {
-+	data := map[string]interface{}{"body": "hit", "empty": ""}
-+
-+	for _, expression := range []string{
-+		`contains(body, replace('{{empty}}', 'a', body))`,
-+		`contains(body, trim('{{empty}}', 'x' + body))`,
-+		`contains(body, repeat('{{empty}}', 1 + 2))`,
-+		`contains(body, repeat('{{empty}}', (1 + 2) * 2))`,
-+	} {
-+		t.Run(expression, func(t *testing.T) {
-+			matcher := compileDSLMatcher(t, "or", false, expression)
-+			require.False(t, matcher.MatchDSL(data), "an empty value here is an empty needle")
-+		})
-+	}
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "the 220 after the 120 is the greeting, and SYST answers 215")
 +}
-```
-
-**File**: `pkg/operators/matchers/match_dsl_empty_needle_families_test.go` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+package matchers
 +
-+import (
-+	"testing"
++// A probe refused with "not implemented here" says nothing about the next one:
++// SYST answered 504 still leaves FEAT to answer 211.
++func TestIsFTPTriesTheNextProbeAfterASyntaxError(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"SYST": "504 command not implemented",
++		"FEAT": "211-Features:\r\n UTF8\r\n211 End",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-501-probes")
 +
-+	"github.com/stretchr/testify/require"
-+)
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "FEAT answers 211 after SYST is refused")
++}
 +
-+// TestMatchDSLEmptyNeedleEveryFamily covers one expression per family the needle
-+// table knows, through the spelling the templates use. A marker that rendered
-+// empty must not turn the call into one that is true for every response.
-+func TestMatchDSLEmptyNeedleEveryFamily(t *testing.T) {
-+	data := map[string]interface{}{"body": "nothing to see here", "empty": ""}
-+
-+	for _, expression := range []string{
-+		`contains(body, '{{empty}}')`,
-+		`icontains(body, '{{empty}}')`,
-+		`contains_all(body, '{{empty}}')`,
-+		`contains_any(body, '{{empty}}')`,
-+		`icontains_all(body, '{{empty}}')`,
-+		`icontains_any(body, '{{empty}}')`,
-+		`starts_with(body, '{{empty}}')`,
-+		`ends_with(body, '{{empty}}')`,
-+		`line_starts_with(body, '{{empty}}')`,
-+		`line_ends_with(body, '{{empty}}')`,
-+		`regex('{{empty}}', body)`,
-+		`regex_all('{{empty}}', body)`,
-+		`regex_any('{{empty}}', body)`,
++// Every "this command is not usable here" reply moves on to the next probe:
++// 202 superfluous, 501 parameter error, 504 not implemented.
++func TestIsFTPTriesTheNextProbeAfterAnUnusableReply(t *testing.T) {
++	for _, reply := range []string{
++		"202 Command not implemented, superfluous at this site",
++		"501 syntax error in parameters",
++		"504 command not implemented for that parameter",
 +	} {
-+		t.Run(expression, func(t *testing.T) {
-+			matcher := compileDSLMatcher(t, "or", false, expression)
-+			require.False(t, matcher.MatchDSL(data), "an empty needle must not match every response")
++		t.Run(reply[:3], func(t *testing.T) {
++			port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++				"SYST": reply,
++				"FEAT": "211-Features:\r\n UTF8\r\n211 End",
++			})
++			ctx := initFTPTestContext(t, "exec-ftp-unusable-"+reply[:3])
++
++			ok, err := IsFTP(ctx, "127.0.0.1", port)
++			require.NoError(t, err)
++			require.True(t, ok, "FEAT answers 211 after SYST answers %s", reply[:3])
 +		})
 +	}
 +}
 +
-+// TestMatchDSLEmptyNeedleVariadicKeepsTheOtherNeedles covers a variadic call with
-+// an empty needle next to a real one: the empty argument is dropped and the
-+// needle that is left decides the call.
-+func TestMatchDSLEmptyNeedleVariadicKeepsTheOtherNeedles(t *testing.T) {
-+	data := map[string]interface{}{"body": "nothing to see here", "empty": ""}
++// A probe answered 120 before its final reply is decided on the final reply.
++func TestIsFTPReadsPastAPreliminaryProbeReply(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"SYST": "120 wait\r\n215 UNIX Type: L8",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-120-probe")
 +
-+	present := compileDSLMatcher(t, "or", false, `icontains_any(body, '{{empty}}', 'see')`)
-+	require.True(t, present.MatchDSL(data), "the needle that is left decides the call")
-+
-+	absent := compileDSLMatcher(t, "or", false, `icontains_any(body, '{{empty}}', 'absent')`)
-+	require.False(t, absent.MatchDSL(data), "the needle that is left decides the call")
-+
-+	all := compileDSLMatcher(t, "or", false, `icontains_all(body, '{{empty}}', 'nothing')`)
-+	require.True(t, all.MatchDSL(data), "the needle that is left decides the call")
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "the 215 after the 120 answers SYST")
 +}
++
++// RNFR is answered 350 when accepted: the command succeeded, RNTO follows.
++func TestCommandReportsRNFRAcceptedAsSuccess(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"RNFR /old": "350 ready for RNTO",
++		"RNFR /bad": "550 no such file",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-350-command")
++
++	client := &Client{}
++	t.Cleanup(func() { _ = client.Close() })
++	_, err := client.Connect(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++
++	ok, err := client.Command(ctx, "RNFR /old")
++	require.NoError(t, err)
++	require.True(t, ok.Success)
++
++	bad, err := client.Command(ctx, "RNFR /bad")
++	require.NoError(t, err)
++	require.Fal
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9125** (closed): fix(js): a script that ends on a promise reports what it settles on (@hakarrr)
+- **PR #9123** (closed): fix(js/ftp): decide on the server's final reply, not a preliminary one (@hakarrr)
 - **PR #9113** (closed): fix(integration): report what a failed case wrote to stderr (@hakarrr)
 - **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
 - **PR #9102** (2026-12-22): fix(matchers): decide a needle call from one table checked against the dsl registry (@hakarrr)
 - **PR #9100** (2026-12-22): fix(js): reject a byte input element that is not a byte (@hakarrr)
-- **PR #9099** (2026-12-22): perf(http): merge the header values once per request, not once per header (@hakarrr)
-- **PR #9098** (2026-12-22): fix(js/ftp): offer the scan's SNI in the explicit TLS handshake (@hakarrr)
 
 ---
 
@@ -2867,43 +2642,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. generators): read the environment once under a guard
+## X. js): report a rejected promise as the script's error
 
 **RULE**:
-When implementing operations in `pkg/protocols/common/generators/env.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `109286dc`: generators): read the environment once under a guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13e22891`: js): report a rejected promise as the script's error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/generators/env.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/compiler.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-var (
-	envVars     map[string]interface{}
-	envVarsOnce sync.Once
-)
-// EnvVars returns a map with all environment variables into a map.
-//
-// The environment is read once, on first use. The read is guarded because the
-// payload that carries it is built per request, and two requests - or two
-// engines - reach it at the same time; the callers only read the map it
-// returns.
-	envVarsOnce.Do(func() {
-	})
+	"reflect"
+// settleScriptResult resolves the value a script returned when that value is a
+// promise: a rejection becomes the execution error, a promise that never
+// settled is an error of its own, and a fulfilled promise contributes the value
+// it was fulfilled with. Any other value is returned unchanged.
+func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
+	if value == nil || value.ExportType() != promiseType {
+		return value, nil
+	}
+	promise, ok := value.Export().(*goja.Promise)
+	if !ok {
+		return value, nil
+	}
+	switch promise.State() {
+	case goja.PromiseStateRejected:
+		return nil, rejectedPromiseError(runtime, promise.Result())
+	case goja.PromiseStatePending:
+		return nil, fmt.Errorf("script returned a promise that never settled")
+	}
+	if settled := promise.Result(); settled != nil {
+		return settled, nil
+	}
+	return goja.Undefined(), nil
+}
+
+var promiseType = reflect.TypeOf((*goja.Promise)(nil))
+
+func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
+	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
+}
+
+// promiseReason renders the reason a promise was rejected with, using the
+// 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-var envVars map[string]interface{}
-// EnvVars returns a map with all environment variables into a map
-	if envVars == nil {
-	}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `109286dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13e22891` are properly handled with clean fallback behavior.

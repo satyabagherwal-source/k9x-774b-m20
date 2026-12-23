@@ -4,24 +4,24 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "8850e878",
+  "source_version": "0051d02f",
   "license": "MIT",
-  "timestamp": "2026-12-22T04:34:23.631Z",
+  "timestamp": "2026-12-23T04:05:39.495Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `8850e878`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T04:34:23.631Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `0051d02f`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T04:05:39.495Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery/nuclei:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:34:21.400Z  
+> **Harvest Timestamp**: 2026-12-23T04:05:35.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33945 stars
+- **Stars / Engagement**: 33972 stars
 
 ---
 
@@ -2013,1017 +2013,630 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8850e878` (2026-12-22)
-**Commit Message**: fix(bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input (#9049)
+### Incident Patch 1: `13e22891` (2026-12-22)
+**Commit Message**: fix(js): report a rejected promise as the script's error (#9097)
 
-**File**: `pkg/js/libs/bytes/buffer.go` (modified, +94/-7)
+**File**: `pkg/js/compiler/compiler.go` (modified, +54/-0)
 ```diff
-@@ -2,6 +2,8 @@ package bytes
- 
+@@ -4,6 +4,7 @@ package compiler
  import (
- 	"encoding/hex"
-+	"fmt"
-+	"math"
+ 	"context"
+ 	"fmt"
++	"reflect"
  
  	"github.com/projectdiscovery/goja"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/js/libs/structs"
-@@ -26,16 +28,101 @@ type (
- 	}
- )
- 
--// NewBuffer creates a new buffer from a byte slice.
-+// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
- func NewBuffer(call goja.ConstructorCall, runtime *goja.Runtime) *goja.Object {
--	if len(call.Arguments) > 0 {
--		if arg, ok := call.Argument(0).Export().([]byte); ok {
--			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
--		} else {
--			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
-+	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
-+		return utils.LinkConstructor(call, runtime, &Buffer{})
-+	}
-+	buf, err := toBytes(call.Argument(0).Export())
-+	if err != nil {
-+		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
-+	}
-+	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
-+}
-+
-+func toBytes(v any) ([]byte, error) {
-+	switch data := v.(type) {
-+	case []byte:
-+		out := make([]byte, len(data))
-+		copy(out, data)
-+		return out, nil
-+	case goja.ArrayBuffer:
-+		src := data.Bytes()
-+		out := make([]byte, len(src))
-+		copy(out, src)
-+		return out, nil
-+	case []interface{}:
-+		out := make([]byte, len(data))
-+		for i, elem := range data {
-+			b, ok := toByte(elem)
-+			if !ok {
-+				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
-+			}
-+			out[i] = b
-+		}
-+		return out, nil
-+	default:
-+		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
-+	}
-+}
-+
-+func toByte(v any) (byte, bool) {
-+	switch n := v.(type) {
-+	case int64:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int8:
-+		if n < 0 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int16:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case int32:
-+		if n < 0 || n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint8:
-+		return byte(n), true
-+	case uint16:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint32:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case uint64:
-+		if n > 255 {
-+			return 0, false
-+		}
-+		return byte(n), true
-+	case float64:
-+		if math.IsNaN(n) || math.IsInf(n, 0) || n != math.Trunc(n) || n < 0 || n > 255 {
-+			return 0, false
- 		}
-+		return byte(n), true
-+	default:
-+		return 0, false
- 	}
--	return utils.LinkConstructor(call, runtime, &Buffer{})
+ 	"github.com/projectdiscovery/utils/errkit"
+@@ -147,6 +148,59 @@ func (c *Compiler) ExecuteWithOptions(ctx context.Context, program *goja.Program
+ 	return res, nil
  }
  
- // Write appends the given data to the buffer.
++// settleScriptResult resolves the value a script returned when that value is a
++// promise: a rejection becomes the execution error, a promise that never
++// settled is an error of its own, and a fulfilled promise contributes the value
++// it was fulfilled with. Any other value is returned unchanged.
++func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
++	if value == nil || value.ExportType() != promiseType {
++		return value, nil
++	}
++	promise, ok := value.Export().(*goja.Promise)
++	if !ok {
++		return value, nil
++	}
++	switch promise.State() {
++	case goja.PromiseStateRejected:
++		return nil, rejectedPromiseError(runtime, promise.Result())
++	case goja.PromiseStatePending:
++		return nil, fmt.Errorf("script returned a promise that never settled")
++	}
++	if settled := promise.Result(); settled != nil {
++		return settled, nil
++	}
++	return goja.Undefined(), nil
++}
++
++var promiseType = reflect.TypeOf((*goja.Promise)(nil))
++
++func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
++	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
++}
++
++// promiseReason renders the reason a promise was rejected with, using the
++// value's string form so a rejected Error keeps its message. Converting the
++// reason runs user code (toString/valueOf), so it must go through Runtime.Try
++// and stay inside the session while the runtime is still usable.
++func promiseReason(runtime *goja.Runtime, reason goja.Value) string {
++	if reason == nil || goja.IsNull(reason) || goja.IsUndefined(reason) {
++		return "no reason given"
++	}
++	var rendered string
++	if ex := runtime.Try(func() {
++		rendered = reason.String()
++	}); ex != nil {
++		// Formatting the exception itself runs user code on its value, which
++		// can throw again, so keep that conversion inside Try too.
++		if formatErr := runtime.Try(func() {
++			rendered = ex.Error()
++		}); formatErr != nil {
++			return "unprintable rejection reason"
++		}
++	}
++	return rendered
++}
++
+ // if the script uses export/ExportAS tokens then we can run it in IIFE mode
+ // but if not we can't run it
+ func CanRunAsIIFE(script string) bool {
 ```
 
-**File**: `pkg/js/libs/bytes/buffer_test.go` (added, +175/-0)
+**File**: `pkg/js/compiler/pool.go` (modified, +9/-3)
 ```diff
-@@ -0,0 +1,175 @@
-+package bytes
+@@ -173,9 +173,10 @@ func executeWithPoolingProgram(ctx context.Context, p *goja.Program, args *Execu
+ 			_ = runtime.GlobalObject().Delete(exportToken)
+ 		},
+ 		finalizeResult: func(runtime *goja.Runtime, val goja.Value) (goja.Value, error) {
+-			if val.Export() != nil {
++			exported := val.Export()
++			if exported != nil {
+ 				// append last value to output
+-				buff.WriteString(stringify(val, runtime))
++				buff.WriteString(stringifyExported(val, exported, runtime))
+ 			}
+ 			// and return it as result
+ 			return runtime.ToValue(buff.String()), nil
+@@ -440,7 +441,12 @@ func newRuntimeBase() *goja.Runtime {
+ // stringify converts a given value to string
+ // if its a struct it will be marshalled to json
+ func stringify(gojaValue goja.Value, runtime *goja.Runtime) string {
+-	value := gojaValue.Export()
++	return stringifyExported(gojaValue, gojaValue.Export(), runtime)
++}
++
++// stringifyExported converts an already exported value to string, so callers
++// that inspected the exported value do not export it a second time and run getters twice.
++func stringifyExported(gojaValue goja.Value, value interface{}, runtime *goja.Runtime) string {
+ 	if value == nil {
+ 		return ""
+ 	}
+```
+
+**File**: `pkg/js/compiler/promise_result_test.go` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++package compiler
 +
 +import (
++	"context"
 +	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/goja"
-+	"github.com/stretchr/testify/require"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
 +)
 +
-+func newTestRuntime(t *testing.T) *goja.Runtime {
-+	t.Helper()
-+	rt := goja.New()
-+	require.NoError(t, rt.Set("Buffer", NewBuffer))
-+	return rt
-+}
-+
-+func TestNewBufferAcceptsJSByteInputs(t *testing.T) {
++// A rejected promise is the script's error, not a value. Before this fix the
++// execution reported success with the promise object itself as the response, so
++// a template matching on success reported a finding for a call that failed.
++func TestRejectedPromiseIsAnError(t *testing.T) {
 +	tests := []struct {
 +		name   string
 +		script string
-+		want   []byte
++		want   string
 +	}{
-+		{
-+			name:   "no arguments",
-+			script: `new Buffer()`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "undefined argument",
-+			script: `new Buffer(undefined)`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "null argument",
-+			script: `new Buffer(null)`,
-+			want:   nil,
-+		},
-+		{
-+			name:   "js array of bytes",
-+			script: `new Buffer([1, 2, 3, 255])`,
-+			want:   []byte{1, 2, 3, 255},
-+		},
-+		{
-+			name:   "js array lower bound",
-+			script: `new Buffer([0])`,
-+			want:   []byte{0},
-+		},
-+		{
-+			name:   "empty js array",
-+			script: `new Buffer([])`,
-+			want:   []byte{},
-+		},
-+		{
-+			name:   "Uint8Array",
-+			script: `new Buffer(new Uint8Array([4, 5, 6]))`,
-+			want:   []byte{4, 5, 6},
-+		},
-+		{
-+			name:   "ArrayBuffer",
-+			script: `new Buffer(new Uint8Array([7, 8, 9]).buffer)`,
-+			want:   []byte{7, 8, 9},
-+		},
++		{"error-object", `Promise.reject(new Error("boom"))`, "boom"},
++		{"string-reason", `Promise.reject("boom")`, "boom"},
++		{"async-throw", `async function f(){ throw new Error("boom") } f()`, "boom"},
 +	}
-+
 +	for _, tc := range tests {
 +		t.Run(tc.name, func(t *testing.T) {
-+			rt := newTestRuntime(t)
-+			val, err := rt.RunString(tc.script)
-+			require.NoError(t, err)
-+			buf, ok := val.Export().(*Buffer)
-+			require.True(t, ok, "expected *Buffer, got %T", val.Export())
-+			require.Equal(t, tc.want, buf.Bytes())
-+		})
-+	}
-+}
-+
-+func TestNewBufferCopiesInputSlice(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	val, err := rt.RunString(`
-+		const view = new Uint8Array([1, 2, 3]);
-+		const buf = new Buffer(view);
-+		view[0] = 42;
-+		buf.Hex();
-+	`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010203", val.String(), "mutating caller Uint8Array must not corrupt Buffer")
-+}
-+
-+func TestNewBufferCopiesArrayBuffer(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	val, err := rt.RunString(`
-+		const ab = new ArrayBuffer(3);
-+		const view = new Uint8Array(ab);
-+		view[0] = 1;
-+		const buf = new Buffer(ab);
-+		view[0] = 42;
-+		buf.Hex();
-+	`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010000", val.String(), "mutating caller ArrayBuffer must not corrupt Buffer")
-+}
-+
-+func TestNewBufferAcceptsGoIntegerArray(t *testing.T) {
-+	rt := newTestRuntime(t)
-+	require.NoError(t, rt.Set("goByteArray", func() []interface{} {
-+		return []interface{}{int(1), int8(2), int16(3), int32(4), uint(5), uint8(6), uint16(7), uint32(8), uint64(9)}
-+	}))
-+	val, err := rt.RunString(`new Buffer(goByteArray()).Hex()`)
-+	require.NoError(t, err)
-+	require.Equal(t, "010203040506070809", val.String())
-+
-+	require.NoError(t, rt.Set("goOutOfRange", func() []interface{} {
-+		return []interface{}{int(256)}
-+	}))
-+	_, err = rt.RunString(`new Buffer(goOutOfRange())`)
-+	require.Error(t, err)
-+}
-+
-+func TestToByteGoIntegerTypes(t *testing.T) {
-+	valid := []struct {
-+		v    any
-+		want byte
-+	}{
-+		{int(0), 0}, {int(255), 255},
-+		{int8(0), 0}, {int8(127), 127},
-+		{int16(255), 255},
-+		{int32(255), 255},
-+		{uint(255), 255},
-+		{uint8(255), 255},
-+		{uint16(255), 255},
-+		{uint32(255), 255},
-+		{uint64(255), 255},
-+	}
-+	for _, tc := range valid {
-+		b, ok := toByte(tc.v)
-+		require.True(t, ok, "expected %T(%v) to be accepted", tc.v, tc.v)
-+		require.Equal(t, tc.want, b)
-+	}
-+
-+	invalid := []any{
-+		int(-1), int8(-1), int16(-1), int16(256), int32(-1), int32(256),
-+		uint(256), uint16(256), uint32(256), uint64(256),
-+	}
-+	for _, v := range invalid {
-+		_, ok := toByte(v)
-+		require.False(t, ok, "expected %T(%v) to be rejected", v, v)
-+	}
-+}
-+
-+func TestNewBufferRejectsInvalidInputs(t *testing.T) {
-+	tests := []struct {
-+		name   string
-+		script string
-+	}{
-+		{"string", `new Buffer("hello")`},
-+		{"number", `new Buffer(123)`},
-+		{"object", `new Buffer({})`},
-+		{"array negative byte", `new Buffer([-1])`},
-+		{"array byte overflow", `new Buffer([256])`},
-+		{"array fractional number", `new Buffer([1.5])`},
-+		{"array negative fractional number", `new Buffer([-1.5])`},
-+		{"array NaN", `new Buffer([NaN])`},
-+		{"array Infinity", `new Buffer([Infinity])`},
-+		{"array non-numeric element", `new Buffer(["a"])`},
-+		{"cyclic array", `const a = []; a[0] = a; new Buffer(a)`},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rt := newTestRuntime(t)
-+			_, err := rt.RunString(tc.script)
++			result, err := executeScript(t, t.Name(), false, tc.script)
 +			require.Error(t, err)
++			require.Contains(t, err.Error(), tc.want)
++			require.Equal(t, err.Error(), result["error"])
 +		})
 +	}
 +}
++
++// A promise that never settles has produced no result. Reporting it beats
++// handing the template a pending promise it reads as a successful response.
++func TestUnsettledPromiseIsAnError(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `new Promise(function(){})`)
++	require.Error(t, err)
++	require.Contains(t, err.Error(), "never settled")
++	require.Equal(t, err.Error(), result["error"])
++}
++
++// A fulfilled promise contributes the value it was fulfilled with, so a script
++// that ends on an async call keeps returning its data.
++func TestFulfilledPromiseIsUnwrapped(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Promise.resolve(42)`)
++	require.NoError(t, err)
++	require.EqualValues(t, 42, result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// A script that uses Export or ExportAs runs wrapped in an IIFE on the pooled
++// runtime. Its rejected promise is as much an error as one returned directly,
++// whether the script returns it or leaves it unhandled.
++func TestRejectedPromiseIsAnErrorInPooledScript(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++		want   string
++	}{
++		{"export-unhandled", `Export("ok"); Promise.reject(new Error("boom"))`, "boom"},
++		{"export-returned", `Export("ok"); return Promise.reject(new Error("boom"))`, "boom"},
++		{"export-as-unhandled", `ExportAs("ok", "1"); Promise.reject(new Error("boom"))`, "boom"},
++		{"export-async", `Export("ok"); async function f(){ throw new Error("boom") } f()`, "boom"},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			result, err := executeScript(t, t.Name(), false, tc.script)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), tc.want)
++			require.Equal(t, err.Error(), result["error"])
++			require.False(t, result.GetSuccess())
++		})
++	}
++}
++
++// A fulfilled promise from a pooled script contributes its value to the
++// exported response like any other script result.
++func TestFulfilledPromiseInPooledScriptIsUnwrapped(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Export("ok"); return Promise.resolve(42)`)
++	require.NoError(t, err)
++	require.Equal(t, "ok42", result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// A rejection the script handled is not an error.
++func TestHandledPromiseRejectionIsNotAnError(t *testing.T) {
++	result, err := executeScript(t, t.Name(), false, `Export("ok"); Promise.reject("boom").catch(function(){});`)
++	require.NoError(t, err)
++	require.Equal(t, "ok", result["response"])
++	require.Equal(t, true, result["success"])
++}
++
++// Converting a rejection reason to a string runs user code, which must not
++// panic the scan or escape the runtime.
++func TestRejectedPromiseReasonConversionDoesNotPanic(t *testing.T) {
++	tests := []struct {
++		name   string
++		script string
++	}{
++		{"no-prototype", `Promise.reject(Object.create(null))`},
++		{"throwing-toString", `Promise.reject({toString(){ throw new Error("x") }})`},
++		{"throwing-toString-object", `var o = {}; o.toString = function(){ throw o }; Promise.reject(o)`},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			result, err := executeScript(t, t.Name(), false, tc.script)
++			require.Error(t, err)
++			require.Contains(t, err.Error(), "script returned a rejected promise")
++			require.NotContains(t, err.Error(), "panic:")
++			require.Equal(t, err.Error(), result["error"])
++		})
++	}
++}
++
++// Converting the reason runs user code under the execution timeout, not after
++// the session has returned.
++func TestRejectedPromiseReasonConversionRespectsTimeout(t *testing.T) {
++	script := `Promise.reject({toString(){ while(true){} }})`
++	compiled, err := SourceAutoMode(script, false)
++	require.NoError(t, err)
++	started := time.Now()
++	result, err := New().ExecuteWithOptions(t.Context(), compiled, NewExecuteArgs(), &ExecuteOptions{
++		ExecutionId: t.Name(),
++		Source:      &
+```
+
+**File**: `pkg/js/compiler/session.go` (modified, +62/-0)
+```diff
+@@ -56,6 +56,9 @@ type session struct {
+ 
+ 	previousGlobals map[string]savedGlobal
+ 
++	unhandledRejections map[*goja.Promise]goja.Value
++	unhandledOrder      []*goja.Promise
++
+ 	resultChan chan gojaRunResult
+ 	state      sessionState
+ 
+@@ -211,6 +214,7 @@ func (s *session) prepareCommon() {
+ 	s.commonPrepared = true
+ 
+ 	s.config.runtime.ClearInterrupt()
++	s.config.runtime.SetPromiseRejectionTracker(s.trackPromiseRejection)
+ 	saved, ok := defineExecutionGlobal(s.config.runtime, "template", s.config.args.TemplateCtx)
+ 	s.rememberPreviousGlobal("template", saved, ok)
+ 	for k, v := range s.config.args.Args {
+@@ -244,15 +248,38 @@ func (s *session) start() {
+ 	go func() {
+ 		defer func() {
+ 			if r := recover(); r != nil {
++				if interrupted, ok := r.(*goja.InterruptedError); ok {
++					s.resultChan <- gojaRunResult{err: interrupted}
++					return
++				}
+ 				s.resultChan <- gojaRunResult{err: fmt.Errorf("panic: %s", r)}
+ 			}
+ 		}()
+ 
+ 		result, err := s.config.runtime.RunProgram(s.config.program)
++		if err == nil {
++			// A script may end on a promise, or leave a rejected one behind
++			// when its value is discarded (the IIFE mode used by pooled
++			// scripts does this). goja drains its job queue before the run
++			// returns, so settle the returned promise and report any
++			// rejection no handler observed.
++			result, err = s.settleResult(result)
++		}
+ 		s.resultChan <- gojaRunResult{result: result, err: err}
+ 	}()
+ }
+ 
++func (s *session) settleResult(value goja.Value) (goja.Value, error) {
++	settled, err := settleScriptResult(s.config.runtime, value)
++	if err != nil {
++		return nil, err
++	}
++	if reason, ok := s.unhandledRejection(); ok {
++		return nil, rejectedPromiseError(s.config.runtime, reason)
++	}
++	return settled, nil
++}
++
+ func (s *session) wait() (gojaRunResult, error) {
+ 	select {
+ 	case <-s.config.ctx.Done():
+@@ -295,6 +322,7 @@ func (s *session) cleanupCommon() {
+ 		return
+ 	}
+ 	s.commonCleaned = true
++	s.config.runtime.SetPromiseRejectionTracker(nil)
+ 
+ 	for name, saved := range s.previousGlobals {
+ 		// restore only a stale lexical binding the argument still holds: a
+@@ -321,6 +349,40 @@ func (s *session) cleanupCommon() {
+ 	s.config.runtime.RemoveContextValue("customHeaders")
+ }
+ 
++func (s *session) trackPromiseRejection(promise *goja.Promise, operation goja.PromiseRejectionOperation) {
++	switch operation {
++	case goja.PromiseRejectionReject:
++		if s.unhandledRejections == nil {
++			s.unhandledRejections = make(map[*goja.Promise]goja.Value)
++		}
++		if _, exists := s.unhandledRejections[promise]; !exists {
++			s.unhandledRejections[promise] = promise.Result()
++			s.unhandledOrder = append(s.unhandledOrder, promise)
++		}
++	case goja.PromiseRejectionHandle:
++		delete(s.unhandledRejections, promise)
++		for i, ordered := range s.unhandledOrder {
++			if ordered == promise {
++				copy(s.unhandledOrder[i:], s.unhandledOrder[i+1:])
++				s.unhandledOrder[len(s.unhandledOrder)-1] = nil
++				s.unhandledOrder = s.unhandledOrder[:len(s.unhandledOrder)-1]
++				break
++			}
++		}
++	}
++}
++
++// unhandledRejection returns the reason of the first rejected promise the
++// script never attached a handler to, if any.
++func (s *session) unhandledRejection() (goja.Value, bool) {
++	for _, promise := range s.unhandledOrder {
++		if reason, ok := s.unhandledRejections[promise]; ok {
++			return reason, true
++		}
++	}
++	return nil, false
++}
++
+ func (s *session) cleanupPath() {
+ 	if s.state == sessionAbandoned || !s.pathPrepared || s.pathCleaned {
+ 		return
 ```
 
 ---
 
-### Incident Patch 2: `aed8b552` (2026-12-21)
-**Commit Message**: fix(workflows): enforce remote-template-domain allowlist on workflow step URLs (#9028)
+### Incident Patch 2: `22ab20a3` (2026-12-22)
+**Commit Message**: fix(js/ftp): decide a reply by its finality, in one place (#9096)
 
-**File**: `internal/runner/runner.go` (modified, +2/-2)
+**File**: `pkg/js/libs/ftp/ftp.go` (modified, +36/-11)
 ```diff
-@@ -1098,10 +1098,10 @@ func (r *Runner) executeSmartWorkflowInput(executorOpts *protocols.ExecutorOptio
- func (r *Runner) executeTemplatesInput(store *loader.Store, engine *core.Engine) (*atomic.Bool, error) {
- 	if r.options.VerboseVerbose {
- 		for _, template := range store.Templates() {
--			r.logAvailableTemplate(template.Path)
-+			r.verboseTemplate(template)
+@@ -139,7 +139,7 @@ func probeFTPCommand(ctx context.Context, conn net.Conn, reader *bufio.Reader, c
+ 	if _, err := fmt.Fprintf(conn, "%s\r\n", cmd); err != nil {
+ 		return 0, err
+ 	}
+-	code, _, _, err := readResponse(reader)
++	code, _, _, err := readFinalResponse(reader)
+ 	return code, err
+ }
+ 
+@@ -307,6 +307,31 @@ func formatMultiLineMessage(code int, lines []string) string {
+ 	return strings.Join(stripped, "\n")
+ }
+ 
++// isPreliminaryReply reports whether a reply is a 1yz preliminary one. It only
++// says that the final reply follows it (RFC 959 section 4.2), so a caller that
++// acts on it acts before the server has answered.
++func isPreliminaryReply(code int) bool {
++	return code >= 100 && code < 200
++}
++
++// isCompleteReply reports whether a reply says the command finished: 2yz. A 3yz
++// reply asks for more information (331 wants the password), so the command it
++// answers has not completed.
++func isCompleteReply(code int) bool {
++	return code >= 200 && code < 300
++}
++
++// readFinalResponse reads replies until one is not preliminary, so every caller
++// that decides on a code decides on the server's final answer. A server may send
++// 120 before its 220 greeting.
++func readFinalResponse(r *bufio.Reader) (int, string, []string, error) {
++	code, msg, lines, err := readResponse(r)
++	for err == nil && isPreliminaryReply(code) {
++		code, msg, lines, err = readResponse(r)
++	}
++	return code, msg, lines, err
++}
++
+ // IsFTP checks whether the target host:port is running an FTP service.
+ // @example
+ // ```javascript
+@@ -327,7 +352,7 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
+ 	// One deadline bounds the greeting and every probe together.
+ 	deadline := time.Now().Add(defaultTimeout)
+ 	stop := armDeadline(ctx, conn, defaultTimeout)
+-	code, _, _, err := readResponse(reader)
++	code, _, _, err := readFinalResponse(reader)
+ 	stop()
+ 	if err != nil {
+ 		if ctx != nil && ctx.Err() != nil {
+@@ -362,7 +387,10 @@ func IsFTP(ctx context.Context, host string, port int) (bool, error) {
+ 		if probeCode == p.wantCode {
+ 			return true, nil
  		}
- 		for _, template := range store.Workflows() {
--			r.logAvailableTemplate(template.Path)
-+			r.verboseTemplate(template)
+-		if probeCode != 500 && probeCode != 502 && probeCode != 530 {
++		// 202/500/501/502/504 all say this command is not usable here:
++		// superfluous, syntax, parameter, or not implemented. The next probe
++		// still may be.
++		if probeCode != 202 && probeCode != 500 && probeCode != 501 && probeCode != 502 && probeCode != 504 && probeCode != 530 {
+ 			return false, nil
  		}
  	}
+@@ -458,7 +486,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
  
+ 	reader := bufio.NewReaderSize(conn, 4096)
+ 	stop := armDeadline(ctx, conn, timeout)
+-	code, msg, _, err := readResponse(reader)
++	code, msg, _, err := readFinalResponse(reader)
+ 	stop()
+ 	if err != nil {
+ 		_ = conn.Close()
+@@ -483,7 +511,7 @@ func (c *Client) Connect(ctx context.Context, host string, port int, opts ...Con
+ 		var authCode int
+ 		var authMsg string
+ 		if writeErr == nil {
+-			authCode, authMsg, _, err = readResponse(reader)
++			authCode, authMsg, _, err = readFinalResponse(reader)
+ 		}
+ 		stop()
+ 		if writeErr != nil {
+@@ -549,11 +577,7 @@ func (c *Client) sendAndReadLocked(ctx context.Context, cmd string) (int, string
+ 		c.invalidateLocked()
+ 		return 0, "", nil, contextErr(ctx, err)
+ 	}
+-	code, msg, lines, err := readResponse(c.reader)
+-	// A 1yz reply is preliminary (RFC 959 4.2); the final reply follows it.
+-	for err == nil && code >= 100 && code < 200 {
+-		code, msg, lines, err = readResponse(c.reader)
+-	}
++	code, msg, lines, err := readFinalResponse(c.reader)
+ 	if err != nil {
+ 		c.invalidateLocked()
+ 		return 0, "", nil, contextErr(ctx, err)
+@@ -683,7 +707,8 @@ func (c *Client) Command(ctx context.Context, cmd string) (ConnectResult, error)
+ 		return ConnectResult{}, err
+ 	}
+ 	return ConnectResult{
+-		Success:    code >= 200 && code < 400,
++		// 350 is the positive reply to RNFR and REST: the command was accepted.
++		Success:    isCompleteReply(code) || code == 350,
+ 		Code:       code,
+ 		Message:    msg,
+ 		TLSEnabled: c.tlsEnabled,
 ```
 
-**File**: `internal/runner/templates.go` (modified, +0/-14)
+**File**: `pkg/js/libs/ftp/ftp_reply_finality_test.go` (added, +177/-0)
 ```diff
-@@ -18,20 +18,6 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
- )
- 
--// log available templates for verbose (-vv)
--func (r *Runner) logAvailableTemplate(tplPath string) {
--	t, err := r.parser.ParseTemplate(tplPath, r.catalog)
--	tpl, ok := t.(*templates.Template)
--	if !ok {
--		panic("not a template")
--	}
--	if err != nil {
--		r.Logger.Error().Msgf("Could not parse file '%s': %s\n", tplPath, err)
--	} else {
--		r.verboseTemplate(tpl)
--	}
--}
--
- // log available templates for verbose (-vv)
- func (r *Runner) verboseTemplate(tpl *templates.Template) {
- 	r.Logger.Print().Msgf("%s\n", templates.TemplateLogMessage(tpl.ID,
-```
-
-**File**: `pkg/catalog/config/template.go` (modified, +94/-0)
-```diff
-@@ -4,6 +4,7 @@ import (
- 	"encoding/csv"
- 	"fmt"
- 	"io"
+@@ -0,0 +1,177 @@
++package ftp
++
++import (
++	"bufio"
 +	"net"
- 	"net/url"
- 	"os"
- 	"path/filepath"
-@@ -19,6 +20,8 @@ import (
- var (
- 	knownConfigFiles     = []string{"cves.json", "contributors.json", "TEMPLATES-STATS.json"}
- 	knownMiscDirectories = []string{".git", ".github", "helpers"}
-+	// TrustedTemplateDomains lists remote hosts allowed for remote templates without extra config.
-+	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
- )
- 
- // TemplateFormat
-@@ -104,6 +107,97 @@ func IsTemplateURL(rawURL string) bool {
- 	return slices.Contains(GetSupportTemplateFileExtensions(), templateExtension(rawURL))
- }
- 
-+// IsRemoteTemplateURL reports whether rawURL is an http(s) URL targeting a supported template file.
-+func IsRemoteTemplateURL(rawURL string) bool {
-+	parsed, err := url.Parse(rawURL)
-+	if err != nil {
-+		return false
-+	}
-+	if !strings.EqualFold(parsed.Scheme, "http") && !strings.EqualFold(parsed.Scheme, "https") {
-+		return false
-+	}
-+	return IsTemplateURL(rawURL)
-+}
++	"strings"
++	"testing"
 +
-+// EffectiveRemoteTemplateDomains returns configured domains combined with built-in trusted domains.
-+func EffectiveRemoteTemplateDomains(configured []string) []string {
-+	return slices.Concat(configured, TrustedTemplateDomains)
-+}
++	"github.com/stretchr/testify/require"
++)
 +
-+// ValidateRemoteTemplateURL validates that rawURL uses http(s) and targets
-+// a host present in remoteTemplateDomainList.
-+func ValidateRemoteTemplateURL(rawURL string, remoteTemplateDomainList []string) error {
-+	parsedURL, err := url.Parse(rawURL)
-+	if err != nil {
-+		return err
-+	}
-+	if !strings.EqualFold(parsedURL.Scheme, "http") && !strings.EqualFold(parsedURL.Scheme, "https") {
-+		return fmt.Errorf("remote template URL %s has an unsupported scheme %q", rawURL, parsedURL.Scheme)
-+	}
-+	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
-+		return fmt.Errorf("remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
-+	}
-+	return nil
-+}
-+
-+// ValidateRemoteTemplateStepURL validates that rawURL targets an http(s) template file
-+// hosted on an allowlisted remote template domain.
-+func ValidateRemoteTemplateStepURL(rawURL string, remoteTemplateDomainList []string) error {
-+	if !IsRemoteTemplateURL(rawURL) {
-+		return fmt.Errorf("remote template URL %s has an unsupported scheme or format", rawURL)
-+	}
-+	return ValidateRemoteTemplateURL(rawURL, remoteTemplateDomainList)
-+}
-+
-+// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
-+// allowlist. Host names are case-insensitive. An entry without a port admits
-+// only the scheme's default port, so another service on the same host needs
-+// its own entry; an entry with a port admits exactly that port.
-+func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
-+	hostname := parsedURL.Hostname()
-+	port := parsedURL.Port()
-+	if port == "" {
-+		port = defaultRemoteTemplatePort(parsedURL.Scheme)
-+	}
-+	for _, entry := range remoteTemplateDomainList {
-+		entry = strings.TrimSpace(entry)
-+		if entry == "" {
-+			continue
-+		}
-+		entryHost, entryPort := splitAllowlistEntry(entry)
-+		if !strings.EqualFold(entryHost, hostname) {
-+			continue
-+		}
-+		if entryPort == "" {
-+			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
-+				return true
-+			}
-+			continue
-+		}
-+		if entryPort == port {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// defaultRemoteTemplatePort returns the default port for an http(s) scheme.
-+func defaultRemoteTemplatePort(scheme string) string {
-+	if strings.EqualFold(scheme, "http") {
-+		return "80"
-+	}
-+	return "443"
-+}
-+
-+// splitAllowlistEntry splits a host or host:port allowlist entry into host and
-+// optional port, stripping brackets from bare IPv6 literals.
-+func splitAllowlistEntry(entry string) (string, string) {
-+	if host, port, err := net.SplitHostPort(entry); err == nil {
-+		return host, port
-+	}
-+	return strings.Trim(entry, "[]"), ""
-+}
-+
- // IsTemplate returns true if the file is a template based on its path.
- // It used by goflags and other places to filter out non-template files.
- func IsTemplate(fpath string) bool {
-```
-
-**File**: `pkg/catalog/disk/find.go` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ func (c *DiskCatalog) GetTemplatesPath(definitions []string) ([]string, map[stri
- 		if config.IsKnownConfigFile(t) {
- 			continue
- 		}
--		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsTemplateURL(t) {
-+		if strings.Contains(t, urlutil.SchemeSeparator) && config.IsRemoteTemplateURL(t) {
- 			if _, ok := processed[t]; !ok {
- 				processed[t] = true
- 				allTemplates = append(allTemplates, t)
-```
-
-**File**: `pkg/catalog/loader/loader.go` (modified, +87/-32)
-```diff
-@@ -26,9 +26,9 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
--	"github.com/projectdiscovery/retryablehttp-go"
- 	"github.com/projectdiscovery/utils/errkit"
- 	mapsutil "github.com/projectdiscovery/utils/maps"
- 	sliceutil "github.com/projectdiscovery/utils/slice"
-@@ -45,7 +45,7 @@ const (
- )
- 
- var (
--	TrustedTemplateDomains = []string{"cloud.projectdiscovery.io"}
-+	TrustedTemplateDomains = config.TrustedTemplateDomains
- )
- 
- // Config contains the configuration options for the loader
-@@ -144,7 +144,7 @@ func NewConfig(options *types.Options, catalog catalog.Catalog, executerOpts *pr
- 		AITemplatePrompt:         options.AITemplatePrompt,
- 		Logger:                   options.Logger,
- 	}
--	loaderConfig.RemoteTemplateDomainList = append(loaderConfig.RemoteTemplateDomainList, TrustedTemplateDomains...)
-+	loaderConfig.RemoteTemplateDomainList = config.EffectiveRemoteTemplateDomains(options.RemoteTemplateDomainList)
- 	return &loaderConfig
- }
- 
-@@ -160,6 +160,22 @@ func New(cfg *Config) (*Store, error) {
- 		return nil, err
- 	}
- 
-+	effectiveDomains := config.EffectiveRemoteTemplateDomains(cfg.RemoteTemplateDomainList)
-+	validateRemoteURL := func(rawURL string) error {
-+		return config.ValidateRemoteTemplateURL(rawURL, effectiveDomains)
-+	}
-+	var snapshots *utils.RemoteTemplateSnapshots
-+	if cfg.ExecutorOptions != nil {
-+		if parser, ok := cfg.ExecutorOptions.Parser.(*templates.Parser); ok && parser != nil && !cfg.ExecutorOptions.DoNotCache {
-+			snapshots = parser.RemoteSnapshots(utils.RemoteTemplatePolicyKey(effectiveDomains))
-+		}
-+	}
-+	if cfg.Catalog != nil {
-+		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.Catalog, validateRemoteURL, snapshots)
-+	} else if cfg.ExecutorOptions != nil && cfg.ExecutorOptions.Catalog != nil {
-+		cfg.Catalog = utils.WithRemoteURLValidatorSnapshots(cfg.ExecutorOptions.Catalog, validateRemoteURL, snapshots)
-+	}
-+
- 	store := &Store{
- 		id:             cfg.StoreId,
- 		config:         cfg,
-@@ -320,7 +336,14 @@ func (store *Store) ReadTemplateFromURI(uri string, remote bool) ([]byte, error)
- 			return nil, errkit.Wrapf(err, "Could not load template %s: got %v", uri, remoteTemplates)
- 		}
- 
--		resp, err := retryablehttp.Get(remoteTemplates[0])
-+		effectiveDomains := config.EffectiveRemoteTemplateDomains(store.config.RemoteTemplateDomainList)
-+		client := utils.NewRemoteRetryableHTTPClient(func(target string) error {
-+			return config.ValidateRemoteTemplateURL(target, effectiveDomains)
-+		})
-+		if client == nil {
-+			return nil, errors.New("could not create remote HTTP client")
-+		}
-+		resp, err := client.Get(remoteTemplates[0])
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -520,7 +543,7 @@ func (store *Store) LoadTemplateTags() (map[string]int, error) {
- 			continue
- 		}
- 
--		template, _, _ := templatesCache.Has(templatePath)
-+		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
- 		if template == nil {
- 			continue
- 		}
-@@ -595,20 +618,17 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
- 		}
- 
- 		if cachedMetadata == nil {
--			templatesCache := store.parserCacheOnce()
--			if templatesCache != nil {
--				if template, _, _ := templatesCache.Has(templatePath); template != nil {
--					var metadata *index.Metadata
-+			if template := store.cachedOrRemoteTemplate(templatePath, store.parserCacheOnce()); template != nil {
-+				var metadata *index.Metadata
- 
--					if store.metadataIndex != nil {
--						metadata = store.cacheValidatedMetadata(templatePath, template)
--					} else {
--						metadata = index.NewMetadataFromTemplate(templatePath, template)
--					}
-+				if store.metadataIndex != nil {
-+					metadata = store.cacheValidatedMetadata(templatePath, template)
-+				} else {
-+					metadata = index.NewMetadataFromTemplate(templatePath, template)
-+				}
- 
--					if !indexFilter.Matches(metadata) {
--						continue
--					}
-+				if !indexFilter.Matches(metadata) {
-+					continue
- 				}
- 			}
- 		}
-@@ -629,7 +649,7 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
- 	// Path order decides which file is kept when two share a template ID, so
- 	// the kept file doesn't depend on map iteration order.
- 	for _, templatePath := range slices.SortedFunc(maps.Keys(validPaths), comparePaths) {
--		template, _, _ := templatesCache.Has(templatePath)
-+		template := store.cachedOrRemoteTemplate(templatePath, templatesCache)
- 		if template == nil {
- 			continue
- 		}
-@@ -716,7 +736,7 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
- 		// The load step validates the parsed definition and filters templates.
- 		// FYI parse must still run because protocol compilation can surface
- 		// additional validation errors.
--		template, err := te
-```
-
-**File**: `pkg/catalog/loader/loader_test.go` (modified, +104/-11)
-```diff
-@@ -1388,17 +1388,60 @@ info:
- 	}
- }
- 
-+// newValidateStoreWithDomains builds a validation store with explicit RemoteTemplateDomainList entries.
-+func newValidateStoreWithDomains(t *testing.T, executionID string, templatePaths, workflowPaths, domains []string) (*Store, *bytes.Buffer) {
++// serveReplies runs one scripted conversation: the greeting is written as soon
++// as the connection arrives, and each command is answered with the reply the
++// script gives it. An unknown command is refused, so a test that forgets one
++// fails on the refusal instead of hanging.
++func serveReplies(t *testing.T, greeting []string, answers map[string]string) int {
 +	t.Helper()
 +
-+	options := testutils.DefaultOptions.Copy()
-+	var output bytes.Buffer
-+	logger := &gologger.Logger{}
-+	logger.SetFormatter(formatter.NewCLI(false))
-+	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
-+	logger.SetMaxLevel(levels.LevelDebug)
-+	options.Logger = logger
-+	options.ExecutionId = executionID
-+	options.Templates = templatePaths
-+	options.Workflows = workflowPaths
-+	options.Validate = true
-+	options.TemplateLoadingConcurrency = 1
-+	options.RemoteTemplateDomainList = append([]string(nil), domains...)
-+	testutils.Init(options)
-+	t.Cleanup(func() {
-+		testutils.Cleanup(options)
-+	})
-+
-+	cat := disk.NewCatalog("")
-+	executerOpts := testutils.NewMockExecuterOptions(options, nil)
-+	executerOpts.Catalog = cat
-+	parser := templates.NewParser()
-+	parser.ShouldValidate = true
-+	executerOpts.Parser = parser
-+	executerOpts.Logger = options.Logger
-+
-+	workflowLoader, err := workflow.NewLoader(executerOpts)
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
 +	require.NoError(t, err)
-+	executerOpts.WorkflowLoader = workflowLoader
++	t.Cleanup(func() { _ = listener.Close() })
 +
-+	store, err := New(NewConfig(options, cat, executerOpts))
-+	require.NoError(t, err)
-+	return store, &output
++	go func() {
++		conn, err := listener.Accept()
++		if err != nil {
++			return
++		}
++		defer func() { _ = conn.Close() }()
++
++		for _, line := range greeting {
++			if _, err := conn.Write([]byte(line + "\r\n")); err != nil {
++				return
++			}
++		}
++
++		reader := bufio.NewReader(conn)
++		for {
++			line, err := reader.ReadString('\n')
++			if err != nil {
++				return
++			}
++			reply, ok := answers[strings.TrimRight(line, "\r\n")]
++			if !ok {
++				reply = "500 command not understood"
++			}
++			if _, err := conn.Write([]byte(reply + "\r\n")); err != nil {
++				return
++			}
++		}
++	}()
++
++	return listener.Addr().(*net.TCPAddr).Port
 +}
 +
- // TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL covers a step
--// that names its template by URL. The workflow loader fetches it when the
--// workflow loads, so there is no path to resolve and validation accepts it,
--// whichever flag hands the workflow over.
-+// that names its template by URL when its scheme is http(s) and its host is
-+// allowlisted (built-in trusted domain or configured RemoteTemplateDomainList).
- func TestValidateTemplatesAcceptsWorkflowStepNamingATemplateByURL(t *testing.T) {
--	cases := map[string]string{
--		"lowercase-scheme": "https://example.com/templates/base.yaml",
--		"uppercase-scheme": "HTTPS://example.com/templates/base.yaml",
-+	cases := []struct {
-+		name         string
-+		stepTemplate string
-+		domains      []string
-+	}{
-+		{"trusted-lowercase-scheme", "https://cloud.projectdiscovery.io/templates/base.yaml", nil},
-+		{"trusted-uppercase-scheme", "HTTPS://cloud.projectdiscovery.io/templates/base.yaml", nil},
-+		{"configured-allowlist", "https://example.com/templates/base.yaml", []string{"example.com"}},
- 	}
--	for name, stepTemplate := range cases {
--		t.Run(name, func(t *testing.T) {
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
- 			workflowPath := writeValidateFile(t, filepath.Join(t.TempDir(), "url-step.yaml"), `id: url-step-workflow
- 
- info:
-@@ -1407,22 +1450,72 @@ info:
-   severity: info
- 
- workflows:
--  - template: `+stepTemplate+`
-+  - template: `+tc.stepTemplate+`
- `)
- 
- 			t.Run("workflows-flag", func(t *testing.T) {
--				store, output := newWorkflowValidateStore(t, "loader-validate-url-step-w", []string{workflowPath})
-+				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-w-"+tc.name, nil, []string{workflowPath}, tc.domains)
- 				require.NoError(t, store.ValidateTemplates(), output.String())
- 			})
- 
- 			t.Run("templates-flag", func(t *testing.T) {
--				store, output := newValidateStore(t, "loader-validate-url-step-t", workflowPath)
-+				store, output := newValidateStoreWithDomains(t, "loader-validate-url-step-t-"+tc.name, []string{workflowPath}, nil, tc.domains)
- 				require.NoError(t, store.ValidateTemplates(), output.String())
- 			})
- 		})
- 	}
- }
- 
-+func TestValidateTemplatesRejectsWorkflowStepURLOutsideAllowlist(t *testing.T) {
-+	base := writeValidateFile(t, filepath.Join(t.TempDir(), "base.yaml"), validateWorkflowBaseTemplate)
-+	cases := []struct {
-+		name         string
-+		stepTemplate string
-+		domains      []string
-+	}{
-+		{"unlisted-https-host", "https://attacker.example/step.yaml", nil},
-+		{"unsupported-ftp-scheme", "ftp://example.com/step.yaml", []string{"example.com"}},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			rootStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "root-url-step.yaml"), `id: root-disallowed-url
++// A server that sends 120 before its 220 greeting has not answered yet: the
++// connection is established by the 220 that follows it (RFC 959 4.2).
++func TestConnectReadsTheGreetingAfterAPreliminaryReply(t *testing.T) {
++	port := serveReplies(t, []string{"120 service ready in 2 minutes", "220 mock ftp"}, nil)
++	ctx := initFTPTestContext(t, "exec-ftp-120-connect")
 +
-+info:
-+  name: Root Disallowed URL
-+  author: pdteam
-+  severity: info
++	client := &Client{}
++	t.Cleanup(func() { _ = client.Close() })
 +
-+workflows:
-+  - template: `+tc.stepTemplate+`
-+`)
-+			subStepWF := writeValidateFile(t, filepath.Join(t.TempDir(), "sub-url-step.yaml"), `id: sub-disallowed-url
++	res, err := client.Connect(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, res.Success, "the 220 after the 120 is the greeting")
++	require.Equal(t, 220, res.Code)
++	require.Equal(t, "mock ftp", res.Banner)
++}
 +
-+info:
-+  name: Subtemplate Disallowed URL
-+  author: pdteam
-+  severity: info
++// IsFTP reads past a preliminary greeting too: a 120 followed by 220 is an FTP
++// server, and the probe that follows decides it.
++func TestIsFTPReadsPastAPreliminaryGreeting(t *testing.T) {
++	port := serveReplies(t, []string{"120 service ready", "220 mock ftp"}, map[string]string{
++		"SYST": "215 UNIX Type: L8",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-120-isfp")
 +
-+workflows:
-+  - template: `+base+`
-+    subtemplates:
-+      - template: `+tc.stepTemplate+`
-+`)
-+			t.Run("root-workflows-flag", func(t *testing.T) {
-+				store, output := newValidateStoreWithDomains(t, "loader-reject-url-w-"+tc.name, nil, []string{rootStepWF}, tc.domains)
-+				require.Error(t, store.ValidateTemplates(), output.String())
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "the 220 after the 120 is the greeting, and SYST answers 215")
++}
++
++// A probe refused with "not implemented here" says nothing about the next one:
++// SYST answered 504 still leaves FEAT to answer 211.
++func TestIsFTPTriesTheNextProbeAfterASyntaxError(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"SYST": "504 command not implemented",
++		"FEAT": "211-Features:\r\n UTF8\r\n211 End",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-501-probes")
++
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "FEAT answers 211 after SYST is refused")
++}
++
++// Every "this command is not usable here" reply moves on to the next probe:
++// 202 superfluous, 501 parameter error, 504 not implemented.
++func TestIsFTPTriesTheNextProbeAfterAnUnusableReply(t *testing.T) {
++	for _, reply := range []string{
++		"202 Command not implemented, superfluous at this site",
++		"501 syntax error in parameters",
++		"504 command not implemented for that parameter",
++	} {
++		t.Run(reply[:3], func(t *testing.T) {
++			port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++				"SYST": reply,
++				"FEAT": "211-Features:\r\n UTF8\r\n211 End",
 +			})
-+			t.Run("root-templates-flag", func(t *testing.T) {
-+				store, output := newValidateStoreWithDomai
-```
-
-**File**: `pkg/catalog/loader/remote_loader.go` (modified, +9/-76)
-```diff
-@@ -3,16 +3,13 @@ package loader
- import (
- 	"bufio"
- 	"fmt"
--	"net"
--	"net/url"
- 	"strings"
- 	"sync"
- 
- 	"github.com/pkg/errors"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
--	"github.com/projectdiscovery/retryablehttp-go"
- 	sliceutil "github.com/projectdiscovery/utils/slice"
- 	syncutil "github.com/projectdiscovery/utils/sync"
- )
-@@ -89,7 +86,11 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
- 			Type:    contentType,
- 		}
- 	}
--	response, err := retryablehttp.DefaultClient().Get(URL)
-+	effectiveDomains := config.EffectiveRemoteTemplateDomains(remoteTemplateDomainList)
-+	client := utils.NewRemoteHTTPClient(func(target string) error {
-+		return config.ValidateRemoteTemplateURL(target, effectiveDomains)
-+	})
-+	response, err := client.Get(URL)
- 	if err != nil {
- 		return RemoteContent{Error: err}
- 	}
-@@ -125,80 +126,12 @@ func getRemoteContent(URL string, remoteTemplateDomainList []string, contentType
- 	}
- }
- 
--// isTemplateFileURL reports whether the URL points at a template file. The
--// extension is read from the URL path, so a template URL that carries a query
--// string or an upper-case extension is loaded as a template instead of being
--// fetched and read as a list of URLs.
-+// isTemplateFileURL reports whether rawURL points to a template file based on
-+// the URL path extension (ignoring query strings and fragments).
- func isTemplateFileURL(rawURL string) bool {
--	parsed, err := url.Parse(rawURL)
--	if err != nil {
--		return false
--	}
--	switch strings.ToLower(parsed.Scheme) {
--	case "http", "https":
--	default:
--		return false
--	}
--	return config.IsTemplateURL(rawURL)
-+	return config.IsRemoteTemplateURL(rawURL)
- }
- 
- func validateRemoteTemplateURL(inputURL string, remoteTemplateDomainList []string) error {
--	parsedURL, err := url.Parse(inputURL)
--	if err != nil {
--		return err
--	}
--	if !isAllowedRemoteTemplateHost(parsedURL, remoteTemplateDomainList) {
--		return errors.Errorf("Remote template URL host (%s) is not present in the `remote-template-domain` list in nuclei config", parsedURL.Host)
--	}
--	return nil
--}
--
--// isAllowedRemoteTemplateHost reports whether the host of the URL is in the
--// allowlist. Host names are case-insensitive. An entry without a port admits
--// only the scheme's default port, so another service on the same host needs
--// its own entry; an entry with a port admits exactly that port.
--func isAllowedRemoteTemplateHost(parsedURL *url.URL, remoteTemplateDomainList []string) bool {
--	hostname := parsedURL.Hostname()
--	port := parsedURL.Port()
--	if port == "" {
--		port = defaultRemoteTemplatePort(parsedURL.Scheme)
--	}
--	for _, entry := range remoteTemplateDomainList {
--		entry = strings.TrimSpace(entry)
--		if entry == "" {
--			continue
--		}
--		entryHost, entryPort := splitAllowlistEntry(entry)
--		if !strings.EqualFold(entryHost, hostname) {
--			continue
--		}
--		if entryPort == "" {
--			if port == defaultRemoteTemplatePort(parsedURL.Scheme) {
--				return true
--			}
--			continue
--		}
--		if entryPort == port {
--			return true
--		}
--	}
--	return false
--}
--
--// defaultRemoteTemplatePort is the port a URL of this scheme uses when it
--// carries none.
--func defaultRemoteTemplatePort(scheme string) string {
--	if strings.EqualFold(scheme, "http") {
--		return "80"
--	}
--	return "443"
--}
--
--// splitAllowlistEntry splits an allowlist entry into its host and port. An
--// entry without a port keeps an empty port.
--func splitAllowlistEntry(entry string) (string, string) {
--	if host, port, err := net.SplitHostPort(entry); err == nil {
--		return host, port
--	}
--	return strings.Trim(entry, "[]"), ""
-+	return config.ValidateRemoteTemplateURL(inputURL, remoteTemplateDomainList)
- }
-```
-
-**File**: `pkg/catalog/loader/remote_loader_test.go` (modified, +460/-0)
-```diff
-@@ -7,6 +7,9 @@ import (
- 	"strings"
- 	"sync/atomic"
- 	"testing"
-+	"time"
++			ctx := initFTPTestContext(t, "exec-ftp-unusable-"+reply[:3])
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
- )
- 
- func serverHost(t *testing.T, raw string) string {
-@@ -109,3 +112,460 @@ func TestRemoteContentLoadsTemplateURLAsTemplate(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestLoaderNewWrapsCatalogWithRemoteRedirectValidator(t *testing.T) {
-+	const validTemplate = `id: loader-redirect-template
-+info:
-+  name: Loader Redirect Template
-+  author: tester
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+`
-+	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer unlistedSrv.Close()
-+
-+	entrySrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		http.Redirect(w, r, unlistedSrv.URL+"/target.yaml", http.StatusFound)
-+	}))
-+	defer entrySrv.Close()
-+
-+	store, _ := newWorkflowValidateStore(t, "loader-remote-redirect-check", nil)
-+	store.config.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	store.config.Catalog = nil
-+
-+	options := store.config.ExecutorOptions.Options.Copy()
-+	options.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	options.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	cfg := NewConfig(options, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
-+	cfg.StoreId = "loader-remote-redirect-check-2"
-+	wrappedStore, err := New(cfg)
-+	if err != nil {
-+		t.Fatalf("unexpected New error: %v", err)
-+	}
-+	if wrappedStore.config.ExecutorOptions != store.config.ExecutorOptions {
-+		t.Fatalf("expected New to preserve caller ExecutorOptions pointer")
-+	}
-+
-+	if err := wrappedStore.Load(); err != nil {
-+		t.Fatalf("unexpected Load error: %v", err)
-+	}
-+	if len(wrappedStore.Templates()) != 0 {
-+		t.Fatalf("expected redirect to unlisted host to be rejected, got %d template(s)", len(wrappedStore.Templates()))
-+	}
-+
-+	// Reusing a broader-allowlist store's wrapped catalog/options in a narrower
-+	// store must rebind to the narrower allowlist and reject the redirect.
-+	broadOpts := store.config.ExecutorOptions.Options.Copy()
-+	broadOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL), serverHost(t, unlistedSrv.URL)}
-+	broadOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	broadCfg := NewConfig(broadOpts, store.config.ExecutorOptions.Catalog, store.config.ExecutorOptions)
-+	broadCfg.StoreId = "loader-remote-redirect-broad"
-+	broadStore, err := New(broadCfg)
-+	if err != nil {
-+		t.Fatalf("unexpected broad New error: %v", err)
-+	}
-+
-+	narrowOpts := store.config.ExecutorOptions.Options.Copy()
-+	narrowOpts.RemoteTemplateDomainList = []string{serverHost(t, entrySrv.URL)}
-+	narrowOpts.Templates = []string{entrySrv.URL + "/entry.yaml"}
-+	narrowCfg := NewConfig(narrowOpts, broadStore.config.Catalog, broadStore.config.ExecutorOptions)
-+	narrowCfg.StoreId = "loader-remote-redirect-narrow"
-+	narrowStore, err := New(narrowCfg)
-+	if err != nil {
-+		t.Fatalf("unexpected narrow New error: %v", err)
-+	}
-+	if err := narrowStore.Load(); err != nil {
-+		t.Fatalf("unexpected narrow Load error: %v", err)
-+	}
-+	if len(narrowStore.Templates()) != 0 {
-+		t.Fatalf("expected rebound narrower allowlist to reject redirect, got %d template(s)", len(narrowStore.Templates()))
++			ok, err := IsFTP(ctx, "127.0.0.1", port)
++			require.NoError(t, err)
++			require.True(t, ok, "FEAT answers 211 after SYST answers %s", reply[:3])
++		})
 +	}
 +}
 +
-+func TestRemoteTemplateMetadataTagsAndSingleFetch(t *testing.T) {
-+	const validTemplate = `id: remote-meta-template
-+info:
-+  name: Remote Meta Template
-+  author: tester
-+  severity: info
-+  tags: remotetag
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}"
-+`
-+	var allowedHits atomic.Int32
-+	allowedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		allowedHits.Add(1)
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer allowedSrv.Close()
++// A probe answered 120 before its final reply is decided on the final reply.
++func TestIsFTPReadsPastAPreliminaryProbeReply(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"SYST": "120 wait\r\n215 UNIX Type: L8",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-120-probe")
 +
-+	var unlistedHits atomic.Int32
-+	unlistedSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		unlistedHits.Add(1)
-+		_, _ = w.Write([]byte(validTemplate))
-+	}))
-+	defer unlistedSrv.Close()
++	ok, err := IsFTP(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
++	require.True(t, ok, "the 215 after the 120 answers SYST")
++}
 +
-+	baseStore, _ := newWorkflowValidateStore(t, "remote-meta-base", nil)
-+	options := baseStore.config.ExecutorOptions.Options.Copy()
-+	options.RemoteTemplateDomainList = []string{serverHost(t, allowedSrv.URL)}
-+	tplURL := allowedSrv.URL + "/meta.yaml"
-+	options.Templates = []string{tplURL}
-+	cfg := NewConfig(options, baseStore.config.ExecutorOptions.Catalog, baseStore.config.ExecutorOptions)
-+	cfg.StoreId = "remote-meta-store"
-+	store, err := New(cfg)
-+	if err != nil {
-+		t.Fatalf("unexpected New error: %v", err)
-+	}
++// RNFR is answered 350 when accepted: the command succeeded, RNTO follows.
++func TestCommandReportsRNFRAcceptedAsSuccess(t *testing.T) {
++	port := serveReplies(t, []string{"220 mock ftp"}, map[string]string{
++		"RNFR /old": "350 ready for RNTO",
++		"RNFR /bad": "550 no such file",
++	})
++	ctx := initFTPTestContext(t, "exec-ftp-350-command")
 +
-+	// Direct ReaderFromPathOrURL must reject unlisted initial URL before fetching.
-+	if _, err := utils.ReaderFromPathOrURL(unlistedSrv.URL+"/workflow.yaml", store.config.Catalog); err == nil {
-+		t.Fatalf("expected unlisted initial URL to be rejected")
-+	}
-+	if got := unlistedHits.Load(); got != 0 {
-+		t.Fatalf("expected 0 requests to unlisted server, got %d", got)
-+	}
++	client := &Client{}
++	t.Cleanup(func() { _ = client.Close() })
++	_, err := client.Connect(ctx, "127.0.0.1", port)
++	require.NoError(t, err)
 +
-+	// First a
++	ok, err := client.Command(ctx, "RNFR /old")
++	require.NoError(t, err)
++	require.True(t, ok.Success)
++
++	bad, err := client.Command(ctx, "RNFR /bad")
++	require.NoError(t, err)
++	require.Fal
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9081** (closed): fix(hostratelimit): keep a returning host's spent budget across eviction (@hakarrr)
-- **PR #9079** (closed): fix(templates): parse a template from a reader with the strict syntax setting (@hakarrr)
-- **PR #9078** (closed): fix(reporting/sarif): clear the report of an earlier scan on open (@hakarrr)
-- **PR #9072** (2026-12-21): chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 in the workflows group (@dependabot[bot])
-- **PR #9071** (2026-12-21): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
-- **PR #9059** (2026-12-21): docs: add Arabic translation for README (@moamen-ui)
+- **PR #9125** (closed): fix(js): a script that ends on a promise reports what it settles on (@hakarrr)
+- **PR #9123** (closed): fix(js/ftp): decide on the server's final reply, not a preliminary one (@hakarrr)
+- **PR #9113** (closed): fix(integration): report what a failed case wrote to stderr (@hakarrr)
+- **PR #9104** (closed): perf(automaticscan): load a tag set's templates once per scan, not once per host (@hakarrr)
+- **PR #9102** (2026-12-22): fix(matchers): decide a needle call from one table checked against the dsl registry (@hakarrr)
+- **PR #9100** (2026-12-22): fix(js): reject a byte input element that is not a byte (@hakarrr)
 
 ---
 
@@ -3043,80 +2656,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input
+## X. js): report a rejected promise as the script's error
 
 **RULE**:
-When implementing operations in `pkg/js/libs/bytes/buffer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/compiler/compiler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8850e878`: bytes): accept JS arrays and ArrayBuffer in Buffer constructor and copy input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13e22891`: js): report a rejected promise as the script's error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/libs/bytes/buffer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/compiler/compiler.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"fmt"
-	"math"
-// NewBuffer creates a new buffer from a byte slice, Uint8Array, ArrayBuffer, or JS byte array.
-	if len(call.Arguments) == 0 || goja.IsUndefined(call.Argument(0)) || goja.IsNull(call.Argument(0)) {
-		return utils.LinkConstructor(call, runtime, &Buffer{})
+	"reflect"
+// settleScriptResult resolves the value a script returned when that value is a
+// promise: a rejection becomes the execution error, a promise that never
+// settled is an error of its own, and a fulfilled promise contributes the value
+// it was fulfilled with. Any other value is returned unchanged.
+func settleScriptResult(runtime *goja.Runtime, value goja.Value) (goja.Value, error) {
+	if value == nil || value.ExportType() != promiseType {
+		return value, nil
 	}
-	buf, err := toBytes(call.Argument(0).Export())
-	if err != nil {
-		utils.NewNucleiJS(runtime).Throw("%s", err.Error())
+	promise, ok := value.Export().(*goja.Promise)
+	if !ok {
+		return value, nil
 	}
-	return utils.LinkConstructor(call, runtime, &Buffer{buf: buf})
+	switch promise.State() {
+	case goja.PromiseStateRejected:
+		return nil, rejectedPromiseError(runtime, promise.Result())
+	case goja.PromiseStatePending:
+		return nil, fmt.Errorf("script returned a promise that never settled")
+	}
+	if settled := promise.Result(); settled != nil {
+		return settled, nil
+	}
+	return goja.Undefined(), nil
 }
 
-func toBytes(v any) ([]byte, error) {
-	switch data := v.(type) {
-	case []byte:
-		out := make([]byte, len(data))
-		copy(out, data)
-		return out, nil
-	case goja.ArrayBuffer:
-		src := data.Bytes()
-		out := make([]byte, len(src))
-		copy(out, src)
-		return out, nil
-	case []interface{}:
-		out := make([]byte, len(data))
-		for i, elem := range data {
-			b, ok := toByte(elem)
-			if !ok {
-				return nil, fmt.Errorf("invalid byte value at index %d (%T)", i, elem)
-			}
-			out[i] = b
-		}
-		return out, nil
-	default:
-		return nil, fmt.Errorf("invalid argument type: expected an array of bytes, Uint8Array or ArrayBuffer, got %T", v)
-	}
+var promiseType = reflect.TypeOf((*goja.Promise)(nil))
+
+func rejectedPromiseError(runtime *goja.Runtime, reason goja.Value) error {
+	return fmt.Errorf("script returned a rejected promise: %s", promiseReason(runtime, reason))
 }
 
-func toByte(v any) (byte, bool) {
-	switch n := v.(type) {
-	case int64:
-		if n < 0 || n > 255 {
-			return 0, 
+// promiseReason renders the reason a promise was rejected with, using the
+// 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// NewBuffer creates a new buffer from a byte slice.
-	if len(call.Arguments) > 0 {
-		if arg, ok := call.Argument(0).Export().([]byte); ok {
-			return utils.LinkConstructor(call, runtime, &Buffer{buf: arg})
-		} else {
-			utils.NewNucleiJS(runtime).Throw("Invalid argument type. Expected bytes/Uint8Array as input but got %T", call.Argument(0).Export())
-	return utils.LinkConstructor(call, runtime, &Buffer{})
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8850e878` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13e22891` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

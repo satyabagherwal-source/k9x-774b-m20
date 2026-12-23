@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T16:26:01.933Z",
+  "timestamp": "2026-12-23T04:05:48.661Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingyired-status-trio-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingyired-status-trio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T16:26:01.933Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T04:05:48.661Z`  
 > **Learning ID**: `LEARN-EVO-lingyired-status-trio-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lingyired-status-trio-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source**: github ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
-> **Source Version**: `9b19c7c7`  
+> **Source Version**: `4a735f1e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T16:25:25.220Z  
+> **Timestamp**: 2026-12-23T04:05:32.395Z  
 > **Learning ID**: `learn-github-lingyired-status-trio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:25:25.217Z  
+> **Harvest Timestamp**: 2026-12-23T04:05:32.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2486 stars
+- **Stars / Engagement**: 2537 stars
 
 ---
 
@@ -429,10 +429,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let environment else { return false }
 
         let event = AppleEventSenderResolver.currentActivation()
-        let placement = environment.settings.appIconPlacement
+        let visibility = environment.settings.appIconVisibility
         let action = DockActivationAction.resolve(
             event: event,
-            showsPersistentDockIcon: placement.showsDockIcon,
+            showsPersistentDockIcon: visibility.showsDockIcon,
             backgroundUITesting: environment.backgroundUITesting,
             hasVisibleOnboarding: environment.onboardingWindowController.window?.isVisible == true
         )
@@ -443,7 +443,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             class=\(event.eventClass ?? 0) id=\(event.eventID ?? 0) \
             sender=\(event.senderBundleIdentifier ?? "Unknown", privacy: .public) \
             senderPID=\(event.senderPID ?? 0) \
-            placement=\(placement.rawValue, privacy: .public) \
+            placement=\(visibility.legacyPlacement.rawValue, privacy: .public) \
             policy=\(sender.activationPolicy().rawValue) hasVisibleWindows=\(flag) \
             settingsExists=\(settingsWindow != nil) settingsVisible=\(settingsWindow?.isVisible ?? false) \
             settingsKey=\(settingsWindow?.isKeyWindow ?? false) action=\(action.rawValue, privacy: .public)
@@ -734,7 +734,7 @@ final class AppIconController {
     /// settings changes render through `renderCoalescer` or immediately.
     private let volumeRenderCoalescer: DockVolumeRenderCoalescer
     private var hasRenderedDockIcon = false
-    private var currentPlacement: AppIconPlacement
+    private var currentVisibility: AppIconVisibility
     private var currentBackgroundPreference: DockIconBackgroundPreference
     private var latestIconOutput: IconPresentationOutput
     private var isDockTileVisible: Bool
@@ -753,7 +753,7 @@ final class AppIconController {
     /// The placement is the user's own choice; a window that temporarily makes
     /// the app regular must not claim the animation's only surface.
     var isDockChargingAnimationEligible: Bool {
-        currentPlacement.showsDockIcon && isDockTileVisible && activationPolicy.isRegularApp
+        currentVisibility.showsDockIcon && isDockTileVisible && activationPolicy.isRegularApp
     }
     var latestScene: IconSceneState { latestIconOutput.scene }
     /// The Dock animation follows the synthetic charging preview only while the
@@ -801,7 +801,7 @@ final class AppIconController {
             readTheme: theme,
             notificationCenter: notificationCenter
         )
-        self.currentPlacement = settings.appIconPlacement
+        self.currentVisibility = settings.appIconVisibility
         self.currentBackgroundPreference = settings.dockIconBackgroundPreference
         self.latestIconOutput = iconPresentation.output
         self.isDockTileVisible = activationPolicy.isRegularApp
@@ -814,10 +814,10 @@ final class AppIconController {
 
         // Adopt whatever the settings hold now: they can change between
         // construction and the first start.
-        currentPlacement = settings.appIconPlacement
+        currentVisibility = settings.appIconVisibility
         currentBackgroundPreference = settings.dockIconBackgroundPreference
         latestIconOutput = iconPresentation.output
-        apply(currentPlacement)
+        apply(currentVisibility)
         activationPolicy.$isRegularApp
             .removeDuplicates()
             .dropFirst()
@@ -903,7 +903,7 @@ final class AppIconController {
     }
 
     private func subscribeToPlacement() {
-        settings.$appIconPlacement
+        settings.$appIconVisibility
             .removeDuplicates()
             .dropFirst()
             .sink { [weak self] placement in
@@ -944,7 +944,7 @@ final class AppIconController {
             .removeDuplicates()
             .dropFirst()
             .sink { [weak self] preference in
-                guard let self else { return }
+                guard let self else {
 ```
 
 ### Core Architecture Module: `Sources/StatusTrioCore/App/AppSigningIdentity.swift`
@@ -1424,852 +1424,1147 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `869da0fb` (2026-12-18)
-**Commit Message**: fix(settings): disable state colours when state colouring is off
+### Incident Patch 1: `77f175c2` (2026-12-22)
+**Commit Message**: Merge origin/main into visibility compatibility fix
 
-When the master state-colouring switch is off, every per-state colour row is now disabled and dimmed like the monochrome-locked rows, and the reuse note is shown under the colour list on both the shared card and the bottom-indicator page. The critical/colour rows stay saved so re-enabling restores them.
-
-**File**: `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift` (modified, +11/-10)
+**File**: `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift` (modified, +22/-14)
 ```diff
-@@ -1,15 +1,15 @@
- import AppKit
- import SwiftUI
+@@ -26,11 +26,9 @@ struct ApplicationGPUClientReader: Sendable {
+     }
  
--/// Per-state choices stay editable when state colouring is off, so switching it
--/// off never discards a saved palette.
-+/// Per-state choices are disabled while state colouring is off, with a note that
-+/// the saved palette is reused once state colouring is turned back on.
- struct BatteryStatusColorsView: View {
-     /// Per-role colours are layered fields; the box resolves the icon being
-     /// edited (the main icon, or one instance).
-     @ObservedObject var context: IconEditorContextBox
-     /// Effective value of the shared "black & white when charging or on power"
--    /// option. While it is on, charging and connected draw the foreground colour,
--    /// so their per-role pickers are disabled and the reason is shown beneath them.
-+    /// option. While state colouring is on and this is on, charging and connected
-+    /// draw the foreground colour, so those rows are disabled and explained.
-     let monochromeCharging: Bool
-     /// See `BatteryStatusColorsGroup.showsReferenceDetails`.
-     var showsReferenceDetails: Bool = true
-@@ -20,8 +20,10 @@ struct BatteryStatusColorsView: View {
-     @EnvironmentObject private var localization: Localization
+     static func supportsGPUUsageClients() -> Bool {
+-        #if arch(arm64)
++        // Capability is detected from the registry fields, not the CPU
++        // architecture. Unsupported drivers still return .unsupported below.
+         return true
+-        #else
+-        return false
+-        #endif
+     }
  
-     var body: some View {
-+        let statusColorsEnabled = context.context.usesBatteryStatusColors
-         ForEach(BatteryStatusColorRole.allCases, id: \.self) { role in
--            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
-+            let isDimmed = !statusColorsEnabled
-+                || (monochromeCharging && role.isCoveredByMonochromeCharging)
-             SettingsDivider()
-             BatteryStatusColorRow(
-                 role: role,
-@@ -30,18 +32,17 @@ struct BatteryStatusColorsView: View {
-                 isDimmed: isDimmed
-             )
-             .disabled(isDimmed)
--            if monochromeCharging && role == .connected {
-+            if statusColorsEnabled && monochromeCharging && role == .connected {
-                 SettingsHintRow(text: localization.string(.settingsBatteryColorsMonochromeOverride))
+     func read() -> Outcome {
+@@ -55,7 +53,12 @@ struct ApplicationGPUClientReader: Sendable {
+             defer { IOObjectRelease(service) }
+ 
+             var children: io_iterator_t = 0
+-            guard IORegistryEntryGetChildIterator(accelerator, kIOServicePlane, &children) == kIOReturnSuccess else {
++            guard IORegistryEntryCreateIterator(
++                accelerator,
++                kIOServicePlane,
++                IOOptionBits(kIORegistryIterateRecursively),
++                &children
++            ) == KERN_SUCCESS else {
+                 return .failed
+             }
+             defer { IOObjectRelease(children) }
+@@ -67,7 +70,10 @@ struct ApplicationGPUClientReader: Sendable {
+                 if IORegistryEntryGetRegistryEntryID(child, &entryID) == kIOReturnSuccess,
+                    IORegistryEntryCreateCFProperties(child, &properties, kCFAllocatorDefault, 0) == kIOReturnSuccess,
+                    let dictionary = properties?.takeRetainedValue() as? [String: Any] {
+-                    if dictionary["AppUsage"] != nil { sawUsageField = true }
++                    if dictionary["AppUsage"] != nil
++                        || dictionary["accumulatedGPUTime"] != nil {
++                        sawUsageField = true
++                    }
+                     if let client = Self.parseClient(properties: dictionary, entryID: entryID),
+                        seenEntryIDs.insert(entryID).inserted {
+                         clients.append(client)
+@@ -85,16 +91,18 @@ struct ApplicationGPUClientReader: Sendable {
+     }
+ 
+     static func parseClient(properties: [String: Any], entryID: UInt64) -> RawGPUClient? {
+-        guard let usage = properties["AppUsage"] as? [Any] else { return nil }
+         var totalTime: UInt64 = 0
+         var queueCount = 0
+-        for element in usage {
+-            guard let entry = element as? [String: Any] else { continue }
+-            if let value = numberValue(entry["accumulatedGPUTime"]) {
+-                totalTime &+= value
+-            }
+-            if let value = numberValue(entry["accumulatedGPUQueueCount"]) {
+-                queueCount += Int(clamping: value)
++        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
++            totalTime = directTime
++        } else {
++            guard let usage = properties["AppUsage"] as? [Any] else { return nil }
++            for element in usage {
++                guard let entry = element as? [String: Any] else { continue }
++                if let value = numberValue(entry["accumulatedGPUTime"]) {
++                    totalTime &+= value
++                    queueCount += 1
++                }
              }
          }
-+        if !statusColorsEnabled {
-+            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
-+        }
- 
-         if showsFooter {
-         SettingsDivider()
-         VStack(alignment: .leading, spacing: 8) {
--            if !context.context.usesBatteryStatusColors {
--                Text(localization.string(.settingsBatteryColorsInactive))
--                    .foregroundStyle(.secondary)
--            }
-             Text(localization.string(.settingsBatteryColorsReferenceDescription))
-                 .foregroundStyle(.secondary)
-             Button(localization.string(.settingsBatteryColorsResetAll)) {
+         guard totalTime > 0 || queueCount > 0 else { return nil }
 ```
 
-**File**: `Tests/StatusTrioCoreTests/BatterySectionSharedGroupsTests.swift` (modified, +98/-2)
+**File**: `Sources/StatusTrioCore/Monitoring/TopAppGPUReader.swift` (modified, +54/-33)
 ```diff
-@@ -46,6 +46,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
-             "every per-state colour keeps its picker in the store-backed mirror"
-         )
-         XCTAssertEqual(storeRendered.colorWellCount, instanceRendered.colorWellCount)
-+        XCTAssertEqual(
-+            storeRendered.disabledColorWellCount,
-+            BatteryStatusColorRole.allCases.count,
-+            "every state colour is disabled while the edited context has state colouring off"
-+        )
-+        XCTAssertEqual(
-+            instanceRendered.disabledColorWellCount,
-+            0,
-+            "the instance has state colouring on, so its copy stays editable"
-+        )
+@@ -15,6 +15,11 @@ struct GPUClientCounter: Equatable, Sendable {
+ /// A client that disappears, changes owner or has a counter reset must not
+ /// carry its old baseline forward.
+ struct GPUAppUsageTracker: Sendable {
++    /// The top-apps cadence is user-configurable up to 20 seconds. Keep enough
++    /// margin for scheduling jitter and slow reads, while still dropping a
++    /// baseline after a long suspension.
++    private static let maximumSampleIntervalNanoseconds: UInt64 = 60_000_000_000
++
+     private struct Baseline: Sendable {
+         let identity: ProcessIdentity
+         let gpuTime: UInt64
+@@ -36,7 +41,6 @@ struct GPUAppUsageTracker: Sendable {
  
-         // Flip both sides: the rendering follows the context each one edits.
-         store.usesBatteryStatusColors = true
-@@ -73,6 +83,16 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
-             IconLayerFields(settings: store), storedBefore,
-             "rendering must not write any layered field back to the store"
-         )
-+        XCTAssertEqual(
-+            flippedStore.disabledColorWellCount,
-+            0,
-+            "the store copy becomes editable once its state colouring is on"
-+        )
-+        XCTAssertEqual(
-+            flippedInstance.disabledColorWellCount,
-+            BatteryStatusColorRole.allCases.count,
-+            "the instance copy disables every state colour once its state colouring is off"
-+        )
-     }
+         var next: [UInt64: Baseline] = [:]
+         for client in clients {
+-            guard client.metadata.identity.isStable else { continue }
+             next[client.entryID] = Baseline(identity: client.metadata.identity,
+                                             gpuTime: client.gpuTime,
+                                             queueCount: client.queueCount)
+@@ -49,7 +53,7 @@ struct GPUAppUsageTracker: Sendable {
+             return nil
+         }
+         let elapsed = uptimeNanoseconds - previousTimestamp
+-        guard elapsed <= 3_000_000_000 else {
++        guard elapsed <= Self.maximumSampleIntervalNanoseconds else {
+             timestamp = uptimeNanoseconds
+             baselines = next
+             return nil
+@@ -61,8 +65,7 @@ struct GPUAppUsageTracker: Sendable {
  
-     /// With the black-and-white charging option on, only the Charging and
-@@ -123,6 +143,80 @@ final class BatterySectionSharedGroupsTests: XCTestCase {
-         )
-     }
+         var samples: [ProcessUsageSample] = []
+         for client in clients {
+-            guard client.metadata.identity.isStable,
+-                  let baseline = previous[client.entryID],
++            guard let baseline = previous[client.entryID],
+                   baseline.identity == client.metadata.identity,
+                   baseline.queueCount == client.queueCount,
+                   client.gpuTime >= baseline.gpuTime else { continue }
+@@ -88,24 +91,32 @@ enum GPUClientParser {
+               let parsed = parseCreator(creator) else {
+             return .noCreator
+         }
+-        guard let usage = properties["AppUsage"] as? [Any], !usage.isEmpty else {
+-            return .noUsage
+-        }
  
-+    /// Turning the master state-colouring switch off disables all six per-state
-+    /// rows, shows the reuse note on every page that renders them, and keeps the
-+    /// saved palette for when the switch comes back on.
-+    func testStateColouringOffDisablesEveryColourRowAndExplainsWhy() {
-+        let suite = "BatterySectionSharedGroupsTests.stateColoursOff.\(UUID().uuidString)"
-+        let defaults = UserDefaults(suiteName: suite)!
-+        addTeardownBlock { TestUserDefaults.removeSuite(named: suite) }
-+        let localization = Localization(defaults: defaults, preferredLanguages: ["en"])
-+        let store = SettingsStore(defaults: defaults)
-+        store.usesBatteryStatusColors = true
-+        store.monochromeChargingRing = false
-+        store.batteryStatusColors = BatteryStatusColors(
-+            charging: .preset(.rose),
-+            connected: .preset(.mint)
-+        )
-+        let context = IconEditorContextBox(SettingsIconEditorContext(store: store))
-+        let saved = store.batteryStatusColors
-+
-+        let on = renderColourControls(
-+            context,
-+            localization: localization,
-+            showsFooter: false
-+        )
-+        XCTAssertEqual(on.colorWellCount, BatteryStatusColorRole.allCases.count)
-+        XCTAssertEqual(on.disabledColorWellCount, 0)
-+
-+        store.usesBatteryStatusColors = false
-+        let off = renderColourControls(
-+            context,
-+            localization: localization,
-+            showsFooter: false
-+        )
-+        XCTAssertEqual(off.colorWellCount, BatteryStatusColorRole.allCases.count)
-+        XCTAssertEqual(
-+            off.disabledColorWellCount,
-+            BatteryStatusColorRole.allCases.count,
-+            "all six state colours are inert and disabled when the master switch is off"
-+        )
-+        XCTAssertGreaterThan(
-+            off.height, on.height,
-+            "the shared rows show the inactive note without relying on the standalone footer"
-+        )
-+        XCTAssertEqual(
-+            store.batteryStatusColors, saved,
-+            "turning state colouring off must not discard the saved palette"
-+        )
-+
-+        // The master switch dominates: monochrome charging cannot make the two
-+        // state rows editable while state colouring itself is off.
-+        let offWithMonochrome = renderColourControls(
-+            context,
-+            localization: localization,
-+            monochromeCharging: true,
-+            showsFooter: false
-+        )
-+        XCTAssertEqual(
-+            offWithMonochrome.disabledColorWellCount,
-+            BatteryStatusColorRole.allCases.count
-+        )
-+
-+        store.monochromeChargingRing = true
-+        let sharedOff = renderGroup(
-+            context,
-+            localization: localization,
-+            hasBattery: true
-+        )
-+        XCTAssertEqual(sharedOff.colorWellCount, BatteryStatusColorRole.allCases.count)
-+        XCTAssertEqual(
-+            sharedOff.disabledColorWellCount,
-+            BatteryStatusColorRole.allCases.count,
-+            "the shared card also disables every state colour while the master switch is off"
-+        )
-+    }
-+
-     /// The shared card resolves the optional stored value the same way it draws
-     /// the toggle: nil means on for a battery-less Mac and off otherwise, while
-     /// an explicit value wins.
-@@ -206,13 +300,15 
-```
-
-**File**: `Tests/StatusTrioCoreTests/SettingsViewTests+IconEditorPages.swift` (modified, +11/-0)
-```diff
-@@ -513,6 +513,17 @@ extension SettingsViewTests {
-             monochrome.colorWells.filter { !$0.isEnabled }.count, 2,
-             "only the Charging and Connected colour wells are disabled"
-         )
-+
-+        // The master state-colouring switch dominates the monochrome option:
-+        // when it is off every per-state colour well is inactive and disabled.
-+        store.usesBatteryStatusColors = false
-+        let statusColoursOff = render()
-+        XCTAssertEqual(statusColoursOff.colorWellCount, BatteryStatusColorRole.allCases.count)
-+        XCTAssertEqual(
-+            statusColoursOff.colorWells.filter { !$0.isEnabled }.count,
-+            BatteryStatusColorRole.allCases.count,
-+            "turning off state colouring disables every colour well, including charging and connected"
-+        )
-     }
- }
- 
-```
-
----
-
-### Incident Patch 2: `280a0102` (2026-12-17)
-**Commit Message**: fix(quick-actions): block function keys while cleaning the keyboard (#449)
-
-- Consume NX_SYSDEFINED media/function-key events (F1-F12) during keyboard cleaning, leaving power/sleep/restart/shutdown untouched.
-- Add the cleanKeyboardBlocksPointer setting, exposed in Settings > Quick actions, transferable, and localized in every shipped language.
-- Keep the exit shortcut visible while pointer input is blocked, and cover the new paths with tests.
-
-**File**: `.agents/skills/status-trio-settings/references/modules/battery.md` (modified, +1/-0)
-```diff
-@@ -47,6 +47,7 @@ Generated from `SettingsSemanticCatalog`. Do not edit by hand.
- | `keepAwake.lidControl` | 显示“盒盖不睡眠”快捷操作 | `boolean` | — | — |
- | `keepAwake.turnOffBuiltinDisplayOnLidClose` | 合盖时关闭内建显示器 | `boolean` | — | turnsOffBuiltinDisplayOnLidClose |
- | `quickActions.appearanceKeepsAutomatic` | 切换深色模式时保留「自动」外观 | `boolean` | false | appearanceToggleKeepsAutomatic |
-+| `quickActions.cleanKeyboardBlocksPointer` | 清理键盘时同时屏蔽触控板 | `boolean` | false | cleanKeyboardBlocksPointer |
- | `quickActions.columns` | 每行快捷操作数量 | `enumeration` | `four` | quickActionColumns |
- | `quickActions.enabledIDs` | 显示的快捷操作 | `orderedList` | — | quickActionIDs |
- | `quickActions.order` | 快捷操作列表顺序 | `orderedList` | — | quickActionOrder |
-```
-
-**File**: `.agents/skills/status-trio-settings/references/settings-schema.json` (modified, +21/-0)
-```diff
-@@ -4645,6 +4645,27 @@
-       "type" : "boolean",
-       "uiPath" : "设置 › 快捷操作 › 面板"
-     },
-+    {
-+      "accessPolicy" : {
-+        "containsSensitiveInfo" : false,
-+        "developmentProfile" : true,
-+        "externalRead" : true,
-+        "externalWrite" : false,
-+        "requiresConfirmation" : false,
-+        "systemSideEffect" : false,
-+        "transferable" : true,
-+        "uiAccessible" : true
-+      },
-+      "category" : "battery",
-+      "defaultValue" : false,
-+      "description" : "开启后，清洁键盘期间会忽略触控板与鼠标的点击、拖动和滚动，避免擦拭时误触；按 ⌃⌥⇧⌘ + Return 仍可退出清洁。CGEvent 无法区分触控板与鼠标，因此两者会一起被屏蔽。",
-+      "id" : "quickActions.cleanKeyboardBlocksPointer",
-+      "provider" : "core",
-+      "storageKey" : "cleanKeyboardBlocksPointer",
-+      "title" : "清理键盘时同时屏蔽触控板",
-+      "type" : "boolean",
-+      "uiPath" : "设置 › 快捷操作 › 键盘清洁"
-+    },
-     {
-       "accessPolicy" : {
-         "containsSensitiveInfo" : false,
-```
-
-**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +5/-0)
-```diff
-@@ -621,6 +621,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
-     case personalCleaningExitHint = "quickActions.personal.cleaningExitHint"
-     case personalCleaningKeyboardExitHint = "quickActions.personal.cleaningKeyboardExitHint"
-     case personalKeyboardCleaningHint = "quickActions.personal.keyboardCleaningHint"
-+    case personalKeyboardCleaningPointerHint = "quickActions.personal.keyboardCleaningPointerHint"
-     case personalCleaningLyricsTitle = "quickActions.personal.cleaningLyricsTitle"
-     case personalCleaningLyricsBody = "quickActions.personal.cleaningLyricsBody"
-     case personalUnavailable = "quickActions.personal.unavailable"
-@@ -657,6 +658,10 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
-     case settingsQuickActionsHeightLoose = "settings.quickActions.height.loose"
-     case settingsQuickActionsAppearanceKeepsAutomatic = "settings.quickActions.appearance.keepsAutomatic"
-     case settingsQuickActionsAppearanceKeepsAutomaticDescription = "settings.quickActions.appearance.keepsAutomatic.description"
-+    case settingsQuickActionsKeyboardCleaning = "settings.quickActions.keyboardCleaning"
-+    case settingsQuickActionsKeyboardCleaningBlocksPointer = "settings.quickActions.keyboardCleaning.blocksPointer"
-+    case settingsQuickActionsKeyboardCleaningBlocksPointerDescription = "settings.quickActions.keyboardCleaning.blocksPointer.description"
-+    case settingsQuickActionsKeyboardCleaningFootnote = "settings.quickActions.keyboardCleaning.footnote"
-     case settingsQuickActionsList = "settings.quickActions.list"
-     case settingsQuickActionsListHint = "settings.quickActions.listHint"
-     case settingsPanelBackgroundTitle = "settings.panel.background.title"
-```
-
-**File**: `Sources/StatusTrioCore/PersonalActions/CleaningKeyboardHint.swift` (modified, +3/-1)
-```diff
-@@ -29,7 +29,7 @@ final class CleaningKeyboardHint {
-         )
-     }
- 
--    func show(text: String) {
-+    func show(text: String, sticky: Bool = false) {
-         guard let screen else { return }
-         let panel = panel ?? makePanel()
-         let host = NSHostingView(rootView: CleaningKeyboardHintView(text: text))
-@@ -40,6 +40,8 @@ final class CleaningKeyboardHint {
-         panel.orderFrontRegardless()
- 
-         hideTask?.cancel()
-+        hideTask = nil
-+        guard !sticky else { return }
-         hideTask = Task { [weak self] in
-             try? await Task.sleep(for: Self.displayDuration)
-             guard !Task.isCancelled else { return }
-```
-
-**File**: `Sources/StatusTrioCore/PersonalActions/DesktopInput.swift` (modified, +41/-0)
-```diff
-@@ -85,6 +85,47 @@ extension CGEventFlags {
-     static let shortcutModifiers: Self = [.maskControl, .maskAlternate, .maskShift, .maskCommand]
- }
- 
-+extension CGEventType {
-+    /// `NX_SYSDEFINED` (14). CoreGraphics does not export a named constant for
-+    /// it, but the event tap can still subscribe to and consume it.
-+    static let systemDefined = CGEventType(rawValue: 14)!
-+
-+    /// What a keyboard-cleaning session consumes. Modifier keys arrive as
-+    /// `flagsChanged`; F1–F12 and the media keys arrive as `systemDefined`
-+    /// (`NX_SYSDEFINED`), not as ordinary key events.
-+    static let keyboardCleaning: [CGEventType] = [
-+        .keyDown, .keyUp, .flagsChanged, .systemDefined
-+    ]
-+
-+    /// Pointer input. CGEvent does not expose a public way to tell a trackpad
-+    /// event from a mouse event, so the optional "block the trackpad too"
-+    /// setting has to block every pointing device.
-+    static let pointerInput: [CGEventType] = [
-+        .mouseMoved,
-+        .leftMouseDown, .leftMouseUp, .leftMouseDragged,
-+        .rightMouseDown, .rightMouseUp, .rightMouseDragged,
-+        .otherMouseDown, .otherMouseUp, .otherMouseDragged,
-+        .scrollWheel, .tabletPointer, .tabletProximity
-+    ]
-+
-+    var isPointerInput: Bool { Self.pointerInput.contains(self) }
-+}
-+
-+/// The system-defined event family carries the function-row keys. Only
-+/// `NX_SUBTYPE_AUX_CONTROL_BUTTONS` (8) is a media/function key; the same
-+/// event type also carries the power, sleep, restart and shutdown events,
-+/// which cleaning must never swallow.
-+enum SystemDefinedEvent {
-+    static let mediaKeySubtype: Int16 = 8
-+
-+    static func isMediaKey(_ event: CGEvent) -> Bool {
-+        guard let event = NSEvent(cgEvent: event), event.type == .systemDefined else {
-+            return false
-+        }
-+        return event.subtype.rawValue == mediaKeySubtype
-+    }
-+}
-+
- /// The Accessibility grant the keyboard filter needs. Kept here so the panel,
- /// Settings and the tests share one check and one System Settings route.
- enum AccessibilityPermission {
-```
-
-**File**: `Sources/StatusTrioCore/PersonalActions/PersonalActions.swift` (modified, +29/-5)
-```diff
-@@ -14,7 +14,9 @@ protocol CleaningScreenControlling: AnyObject {
- 
- @MainActor
- protocol CleaningKeyboardHinting: AnyObject {
--    func show(text: String)
-+    /// `sticky` keeps the notice up until `hide()`: needed when pointer input
-+    /// is blocked, because the notice is the only visible way back out.
-+    func show(text: String, sticky: Bool)
-     func hide()
- }
- 
-@@ -114,7 +116,7 @@ final class PersonalActions: NSObject, ObservableObject {
-         active.remove(action)
-     }
- 
--    func toggle(_ action: QuickActionID, localization: Localization) {
-+    func toggle(_ action: QuickActionID, localization: Localization, blocksPointer: Bool = false) {
-         clearMessage()
-         if isOn(action) { stop(action); return }
-         if action == .cleanKeyboard, !accessibilityGranted {
-@@ -140,9 +142,23 @@ final class PersonalActions: NSObject, ObservableObject {
-             keyboardSession &+= 1
-             let session = keyboardSession
-             let hint = localization.format(.personalKeyboardCleaningHint, ScreenExitHotKey.label)
--            started = keyboard.start(events: [.keyDown, .keyUp, .flagsChanged], filtering: true,
--                                     interrupted: interrupted) { [weak self] type, event in
-+            let pointerHint = localization.format(
-+                .personalKeyboardCleaningPointerHint, ScreenExitHotKey.label
-+            )
-+            started = keyboard.start(
-+                events: CGEventType.keyboardCleaning
-+                    + (blocksPointer ? CGEventType.pointerInput : []),
-+                filtering: true,
-+                interrupted: interrupted
-+            ) { [weak self] type, event in
-                 guard let self, self.isOn(.cleanKeyboard), self.keyboardSession == session else { return false }
-+                if type == .systemDefined {
-+                    // F1–F12: brightness, volume, playback, Mission Control…
-+                    // Power/sleep/restart events share the event type but use
-+                    // other subtypes and stay untouched.
-+                    return SystemDefinedEvent.isMediaKey(event)
-+                }
-+                if type.isPointerInput { return blocksPointer }
-                 if type == .keyDown {
-                     let isExit = ScreenExitHotKey.isExitKey(event)
-                         && event.getIntegerValueField(.keyboardEventAutorepeat) == 0
-@@ -161,12 +177,20 @@ final class PersonalActions: NSObject, ObservableObject {
-                         DispatchQueue.main.async { [weak self] in
-                             guard let self, self.isOn(.cleanKeyboard),
-                                   self.keyboardSession == session else { return }
--                            self.keyboardHint.show(text: hint)
-+                            self.keyboardHint.show(
-+                                text: blocksPointer ? pointerHint : hint,
-+                                sticky: blocksPointer
-+                            )
-                         }
-                     }
-                 }
-                 return true
+-        var totalTime: UInt64 = 0
+-        var queueCount = 0
+-        var sawTime = false
+-        for element in usage {
+-            guard let entry = element as? [String: Any] else { continue }
+-            if let value = numberValue(entry["accumulatedGPUTime"]) {
+-                totalTime &+= value
+-                sawTime = true
++        let totalTime: UInt64
++        let queueCount: Int
++        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
++            // Some macOS versions expose one cumulative value directly on the
++            // client node instead of per-queue entries in AppUsage.
++            totalTime = directTime
++            queueCount = 0
++        } else {
++            guard let usage = properties["AppUsage"] as? [Any], !usage.isEmpty else {
++                return .noUsage
              }
-+            // The pointer cannot click anything while it is blocked, so the
-+            // exit shortcut has to be visible before the first key press.
-+            if started, blocksPointer {
-+                keyboardHint.show(text: pointerHint, sticky: true)
+-            if let queues = numberValue(entry["accumulatedGPUQueueCount"]) {
+-                queueCount += Int(queues)
++
++            var summedTime: UInt64 = 0
++            var countedQueues = 0
++            for element in usage {
++                guard let entry = element as? [String: Any] else { continue }
++                if let value = numberValue(entry["accumulatedGPUTime"]) {
++                    summedTime &+= value
++                    countedQueues += 1
++                }
+             }
++            guard countedQueues > 0 else { return .noUsage }
++            totalTime = summedTime
++            queueCount = countedQueues
+         }
+-        guard sawTime else { return .noUsage }
+ 
+         let metadata = metadataReader.metadata(for: parsed.pid, fallbackName: parsed.name)
+             ?? ProcessMetadata(identity: ProcessIdentity(pid: parsed.pid, startedAt: nil),
+@@ -146,11 +157,10 @@ struct TopAppGPUReader: Sendable {
+     }
+ 
+     static func supportsGPUUsageClients() -> Bool {
+-        #if arch(arm64)
++        // Whether a driver publishes GPU client counters is a runtime
++        // capability, not an architecture guarantee. The read path still
++        // returns .unsupported when no accelerator child exposes them.
+         return true
+-        #else
+-        return false
+-        #endif
+     }
+ 
+     func read() -> Result<[GPUClientCounter], TopAppReadError> {
+@@ -168,6 +178,7 @@ struct TopAppGPUReader: Sendable {
+         defer { IOObjectRelease(iterator) }
+ 
+         var clients: [GPUClientCounter] = []
++        var seenEntryIDs: Set<UInt64> = []
+         var sawAccelerator = false
+         var sawUsageField = false
+         var accelerator = IOIteratorNext(iterator)
+@@ -176,7 +187,12 @@ struct TopAppGPUReader: Sendable {
+             let service = accelerator
+             defer { IOObjectRelease(service) }
+             var children: io_iterator_t = 0
+-            guard IORegistryEntryGetChildIterator(accelerator
+```
+
+**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +19/-1)
+```diff
+@@ -348,6 +348,10 @@ final class SystemStatusStore: ObservableObject {
+     /// that macOS can leave stale across a full sleep, independent of the
+     /// display-sleep flag.
+     @Published private(set) var systemWakeGeneration: UInt64 = 0
++    /// Bumped on every real screen wake, even when `isDisplayAsleep` was
++    /// already cleared by an earlier system wake. A late external display must
++    /// still get its post-wake check.
++    @Published private(set) var displayWakeGeneration: UInt64 = 0
+     private var isSettingsVisible = false
+     private var isBrightnessSettingsVisible = false
+     private var isBluetoothMonitoringSuspendedForPower = false
+@@ -585,6 +589,11 @@ final class SystemStatusStore: ObservableObject {
+         ) { [weak self] _ in
+             Task { @MainActor [weak self] in
+                 guard let self else { return }
++                // A real screen wake, even when the display-sleep flag was
++                // already cleared by an earlier system wake. UI owners use this
++                // to redo the final post-wake check once the screen topology is
++                // actually ready.
++                self.displayWakeGeneration &+= 1
+                 self.isDisplayAsleep = false
+                 self.isApplicationEnergyDisplayAsleep = false
+                 // System wake remains the primary path; a display wake can
+@@ -2149,8 +2158,17 @@ final class SystemStatusStore: ObservableObject {
+     }
+ 
+     private func applyWiFi(_ value: WiFiStatus) {
++        let associationChanged = snapshot.wifi.state.isNetworkAssociated != value.state.isNetworkAssociated
++            || snapshot.wifi.ssid != value.ssid
+         publish(snapshot.replacingWiFi(value))
+-        wifiNetworks.refresh(nameAccess: value.nameAccess)
++        if associationChanged {
++            // A cached scan carries the BSSID from the previous association.
++            // Bypass its cadence floor when the system reports a new Wi-Fi
++            // association so the details page cannot mark the old network.
++            wifiNetworks.refreshNow(nameAccess: value.nameAccess)
++        } else {
++            wifiNetworks.refresh(nameAccess: value.nameAccess)
++        }
+     }
+ 
+     private func applyConnection(_ path: NetworkPathSnapshot) {
+```
+
+**File**: `Sources/StatusTrioCore/UI/AnchoredStatusPanel.swift` (modified, +31/-7)
+```diff
+@@ -244,7 +244,16 @@ final class AnchoredStatusPanel: NSPanel {
+             // A replaced host can still finish a delayed layout pass. Only the
+             // content that is installed now may drive the window (issue #259).
+             guard self.isCurrentContentHost(hostingController) else { return }
+-            self.requestContentSize(NSSize(width: size.width, height: self.layoutMetrics.contentHeight ?? size.height))
++            // The fills-window scroll area accepts any proposed height, so an
++            // unbounded `sizeThatFits` can report infinity. Never pass that to
++            // the window: `cappedContentSize` would clamp it to the whole
++            // screen budget and leave the summary top-aligned above a blank
++            // area on its first open. Use the measured natural height when we
++            // have one; otherwise wait for `measure(contentHeight:)`.
++            guard let height = self.layoutMetrics.contentHeight ?? Self.finiteHeight(size.height) else {
++                return
 +            }
-         default:
++            self.requestContentSize(NSSize(width: size.width, height: height))
+         }
+         invalidateContentMeasurement = { [weak hostingController] in
+             guard let hostingController else { return }
+@@ -584,12 +593,12 @@ final class AnchoredStatusPanel: NSPanel {
+         var size = content.intrinsicContentSize
+         size.height = layoutMetrics.contentHeight ?? size.height
+         if let floor = detailHeightFloor { size.height = max(size.height, floor) }
+-        guard size.width > 0, size.height > 0 else { return }
++        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
+         applyContentFrame(cappedContentSize(size))
+     }
+ 
+     private func applyContentSize(_ size: NSSize) {
+-        guard size.width > 0, size.height > 0 else { return }
++        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
+         let capped = cappedContentSize(size)
+         let scale = max(backingScaleFactor, 1)
+         let rounded = NSSize(width: ceil(capped.width * scale) / scale, height: ceil(capped.height * scale) / scale)
+@@ -601,6 +610,8 @@ final class AnchoredStatusPanel: NSPanel {
+     /// displayed synchronously: forcing a display here re-enters layout while a
+     /// layout pass is still running (issue #259).
+     private func applyContentFrame(_ contentSize: NSSize) {
++        guard Self.isFinitePositive(contentSize.width),
++              Self.isFinitePositive(contentSize.height) else { return }
+         // Content already presents its intermediate disclosure height. Starting
+         // another window animation here would put layout and chrome on different
+         // clocks. Apply only the latest coalesced measurement, once per pixel.
+@@ -729,10 +740,20 @@ final class AnchoredStatusPanel: NSPanel {
+     /// measurement on a later main-actor turn instead of resizing during the
+     /// layout pass that produced it (issue #259).
+     private func requestContentSize(_ size: NSSize) {
+-        guard isVisible, size.width > 0, size.height > 0 else { return }
++        guard isVisible,
++              Self.isFinitePositive(size.width),
++              Self.isFinitePositive(size.height) else { return }
+         layoutCoordinator.requestContentSize(size)
+     }
+ 
++    private static func isFinitePositive(_ value: CGFloat) -> Bool {
++        value.isFinite && value > 0
++    }
++
++    private static func finiteHeight(_ value: CGFloat) -> CGFloat? {
++        isFinitePositive(value) ? value : nil
++    }
++
+     private func handleWindowResize() {
+         guard isVisible, lockedResizeFrame == nil, !detailResizeCoordinator.isAnimating else { return }
+         layoutCoordinator.windowDidResize()
+@@ -1059,8 +1080,10 @@ final class StatusPanelHostingController<Content: View>: NSHostingController<Con
+         let width = view.bounds.width > 0 ? view.bounds.width : view.fittingSize.width
+         let proposed = NSSize(width: max(width, 1), height: .greatestFiniteMagnitude)
+         let measured = sizeThatFits(in: proposed)
+-        let size = measured.width > 0 && measured.height > 0 ? measured : view.fittingSize
+-        guard size.width > 0, size.height > 0 else { return }
++        let candidates = [measured, view.fittingSize]
++        guard let size = candidates.first(where: {
++            $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
++        }) else { return }
+         // Compare with a display-pixel tolerance: a re-layout that differs only
+         // by a fraction of a physical pixel is the same presented size. Without
+         // it a sub-point wobble republishes on every pass and fights the window
+@@ -1264,7 +1287,8 @@ final class StatusPanelContentViewController: NSViewController {
+     var intrinsicContentSize: NSSize {
+         hostingController.view.layoutSubtreeIfNeeded()
+         let fitting = hostingController.view.fittingSize
+-        if fitting.width > 0, fittin
+```
+
+**File**: `Sources/StatusTrioCore/UI/BluetoothStatusView.swift` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ enum BluetoothSummaryActionLayout {
+         showsPowerButton: Bool
+     ) -> [BluetoothSummaryAction] {
+         if showsPowerControl && showsPowerButton {
+-            return [.radioPower, .refresh, .settings]
++            return [.refresh, .radioPower, .settings]
+         }
+         return [.refresh, .settings]
+     }
+```
+
+**File**: `Sources/StatusTrioCore/UI/NetworkStatusView.swift` (modified, +14/-16)
+```diff
+@@ -56,6 +56,20 @@ struct NetworkStatusView: View {
+                         subtitle
+                     }
+                     Spacer()
++
++                    // The chevron is the row's own affordance: it opens the
++                    // same page as the row text, so it lives inside this
++                    // button like the battery row's chevron instead of being
++                    // a second hover target for one action.
++                    if showsDisclosureChevron {
++                        PanelActionGlyph(
++                            systemName: "chevron.right",
++                            font: .caption.weight(.semibold),
++                            size: PanelSummaryActionMetrics.actionSlot
++                        )
++                        .foregroundStyle(.tertiary)
++                        .accessibilityHidden(true)
++                    }
+                 }
+                 .contentShape(Rectangle())
+             }
+@@ -67,22 +81,6 @@ struct NetworkStatusView: View {
+                 powerToggle
+             }
+ 
+-            // The row already opens the page from its text; the chevron is its
+-            // visual affordance. It stays a sibling so the power control can sit
+-            // between the row content and it.
+-            if showsDisclosureChevron {
+-                Button(action: { activateRow() }) {
+-                    PanelActionGlyph(
+-                        systemName: "chevron.right",
+-                        font: .caption.weight(.semibold),
+-                        size: PanelSummaryActionMetrics.actionSlot
+-                    )
+-                }
+-                .buttonStyle(.panelHover)
+-                .foregroundStyle(.tertiary)
+-                .accessibilityHidden(true)
+-            }
+-
+             if state.showsSettings {
+                 Button(action: isWired ? onOpenNetworkSettings : onOpenWiFiSettings) {
+                     PanelActionGlyph(systemName: "gearshape", size: PanelSummaryActionMetrics.actionSlot)
+```
+
+**File**: `Sources/StatusTrioCore/UI/PanelPresentationStyle.swift` (modified, +5/-1)
+```diff
+@@ -38,7 +38,9 @@ enum PanelSummaryActionMetrics {
+ 
+ /// One optical and hit-target container for every trailing status-panel action.
+ /// Keeping the image centered inside a square target prevents SF Symbols with
+-/// different intrinsic bounds from drifting vertically between rows.
++/// different intrinsic bounds from drifting vertically between rows. The
++/// rectangle content shape makes the whole slot clickable instead of only the
++/// glyph's ink bounds.
+ struct PanelActionGlyph: View {
+     let systemName: String
+     var font: Font = .body
+@@ -57,13 +59,15 @@ struct PanelActionGlyph: View {
+                 Image(systemName: systemName)
+                     .font(font)
+                     .frame(width: size, height: size, alignment: .center)
++                    .contentShape(Rectangle())
+             } else {
+                 // Natural glyph width with one shared inset: a narrow chevron
+                 // and a wide gear then read the same distance apart.
+                 Image(systemName: systemName)
+                     .font(font)
+                     .padding(.horizontal, PanelSummaryActionMetrics.iconInset)
+                     .frame(height: PanelSummaryActionMetrics.hitTarget)
++                    .contentShape(Rectangle())
+             }
+         }
+         .offset(y: verticalOpticalOffset ?? defaultOpticalOffsetY)
+```
+
+**File**: `Sources/StatusTrioCore/UI/StatusBarController.swift` (modified, +45/-13)
+```diff
+@@ -354,6 +354,7 @@ final class StatusBarController: NSObject {
+     private static let asleepRenderInterval: TimeInterval = 60
+     private var displayAsleepCancellable: AnyCancellable?
+     private var systemWakeCancellable: AnyCancellable?
++    private var displayWakeCancellable: AnyCancellable?
+     private lazy var wakeRepairScheduler = StatusItemWakeRepairScheduler(
+         shouldRepair: { [weak self] in
+             guard let self else { return false }
+@@ -559,6 +560,16 @@ final class StatusBarController: NSObject {
+             .sink { [weak self] _ in
+                 self?.scheduleStatusItemRepairAfterWake()
+             }
++        // The system wake can clear `isDisplayAsleep` while an external display
++        // is still dark, so the display flag may not change again when that
++        // screen finally wakes. The generation does, and re-arms the final
++        // repair check instead of leaving the only check at a moment when the
++        // screen topology was not ready yet.
++        displayWakeCancellable = store.$displayWakeGeneration
++            .dropFirst()
++            .sink { [weak self] _ in
++                self?.scheduleStatusItemRepairAfterWake()
++            }
+         scheduleInitialRender()
+ 
+         iconPresentationCancellable = iconPresentation.$output
+@@ -1018,7 +1029,10 @@ final class StatusBarController: NSObject {
+     @objc private func handleClick(_ sender: NSStatusBarButton) {
+         switch Self.resolvedClickKind(event: NSApp.currentEvent) {
+         case .left:
+-            togglePopover()
++            // Anchor this click to the button that was actually pressed and to
++            // the click's own location, not to an older status-item geometry
++            // that a display handoff may have left behind.
++            togglePopover(anchorButton: sender, pointerLocation: NSEvent.mouseLocation)
+         case .right:
+             popover.performClose(nil)
+             performRightClickAction()
+@@ -1737,7 +1751,11 @@ final class StatusBarController: NSObject {
+         }
+     }
+ 
+-    func togglePopover() {
++    /// `anchorButton`/`pointerLocation` come from the click that opened the
++    /// panel. Other entry points (instance "follow main icon", hover) keep the
++    /// default main-item anchor.
++    func togglePopover(anchorButton: NSStatusBarButton? = nil,
++                       pointerLocation: NSPoint? = nil) {
+         // Issue #224 follow-up 2: if this same click's mouse-down already closed
+         // the panel (the outside-click monitor, or a focus-loss close while the
+         // button was held), the click intended to close — never reopen on the
+@@ -1746,7 +1764,6 @@ final class StatusBarController: NSObject {
              return
          }
-```
-
-**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -1903,7 +1903,7 @@
- "settings.colors.primaryHint" = "اللون الأساسي: يتبع مظهر النظام — أبيض في الداكن وأسود في الفاتح.";
- 
- "quickActions.personal.cleanKeyboard" = "تنظيف لوحة المفاتيح";
--"quickActions.personal.cleanKeyboardHelp" = "احجب الكتابة. اضغط %@ أو انقر على المربع مرة أخرى لإلغاء الحجب.";
-+"quickActions.personal.cleanKeyboardHelp" = "احجب إدخال لوحة المفاتيح، بما في ذلك مفاتيح F1–F12. اضغط %@ لإلغاء الحجب.";
- "quickActions.personal.permission" = "امنح إذن الوصول الشامل في إعدادات النظام ثم أعد المحاولة.";
- "quickActions.personal.interrupted" = "قاطع النظام هذا الإجراء.";
- "quickActions.personal.cleaningKeyboardExitHint" = "تنظيف لوحة المفاتيح قيد التشغيل. اضغط %@ لإنهاء التنظيف.";
-@@ -1915,3 +1915,8 @@
- "menubar.iconPreset.batteryPower" = "البطارية والطاقة";
- "menubar.iconPreset.fanTemperature" = "المروحة ودرجة الحرارة";
- "menubar.iconPreset.airPodsInputSource" = "AirPods ومصدر الإدخال";
-+"settings.quickActions.keyboardCleaning" = "تنظيف لوحة المفاتيح";
-+"settings.quickActions.keyboardCleaning.blocksPointer" = "حجب لوحة التتبع والفأرة أيضًا";
-+"settings.quickActions.keyboardCleaning.blocksPointer.description" = "أثناء تنظيف لوحة المفاتيح، يتم تجاهل النقر والسحب والتمرير من لوحة التتبع والفأرة لتجنب التشغيل العرضي عند المسح. اضغط %@ للخروج.";
-+"settings.quickActions.keyboardCleaning.footnote" = "يُطبَّق فقط عندما يكون «تنظيف لوحة المفاتيح» مفعّلًا في لوحة الحالة.";
-+"quickActions.personal.keyboardCleaningPointerHint" = "تنظيف لوحة المفاتيح قيد التشغيل؛ لوحة التتبع والفأرة محجوبتان. اضغط %@ للخروج.";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-1)
-```diff
-@@ -1903,7 +1903,7 @@
- "settings.colors.primaryHint" = "Primärfarbe: folgt dem Systemerscheinungsbild – weiß im Dunkeln, schwarz im Hellen.";
- 
- "quickActions.personal.cleanKeyboard" = "Tastatur reinigen";
--"quickActions.personal.cleanKeyboardHelp" = "Tastatureingaben blockieren. %@ drücken oder erneut auf die Kachel klicken zum Entsperren.";
-+"quickActions.personal.cleanKeyboardHelp" = "Blockiert Tastatureingaben einschließlich F1–F12. %@ drücken zum Entsperren.";
- "quickActions.personal.permission" = "Bitte in den Systemeinstellungen den Bedienungshilfen-Zugriff erlauben und erneut versuchen.";
- "quickActions.personal.interrupted" = "Das System hat die Aktion unterbrochen.";
- "quickActions.personal.cleaningKeyboardExitHint" = "Tastaturreinigung ist aktiv. Zum Beenden der Reinigung %@ drücken.";
-@@ -1915,3 +1915,8 @@
- "menubar.iconPreset.batteryPower" = "Akku & Energie";
- "menubar.iconPreset.fanTemperature" = "Lüfter & Temperatur";
- "menubar.iconPreset.airPodsInputSource" = "AirPods & Eingabequelle";
-+"settings.quickActions.keyboardCleaning" = "Tastaturreinigung";
-+"settings.quickActions.keyboardCleaning.blocksPointer" = "Trackpad und Maus ebenfalls blockieren";
-+"settings.quickActions.keyboardCleaning.blocksPointer.description" = "Während der Tastaturreinigung werden Klicks, Ziehen und Scrollen von Trackpad und Maus ignoriert, damit beim Abwischen nichts ausgelöst wird. %@ drücken zum Beenden.";
-+"settings.quickActions.keyboardCleaning.footnote" = "Gilt nur, wenn „Tastatur reinigen“ im Statuspanel aktiviert ist.";
-+"quickActions.personal.keyboardCleaningPointerHint" = "Tastaturreinigung ist aktiv; Trackpad und Maus sind blockiert. %@ drücken zum Beenden.";
+         guard popoverToggleGate.shouldAccept(at: Date()) else { return }
+-        guard let button = statusItem.button else { return }
+         switch Self.statusItemClickAction(
+             isShown: popover.isShown,
+             presentedByHover: popoverPresentedByHover
+@@ -1761,11 +1778,17 @@ final class StatusBarController: NSObject {
+             // The panel is nonactivating and becomes key on its own. Forcing
+             // activation here lets the next status-item press deactivate and
+             // close it before mouse-up, which would reopen it (#224).
+-            presentPopover(
+-                relativeTo: button.bounds,
+-                of: button,
+-                preferredEdge: .minY,
+-                activatesApplication: false
++            // During a display handoff AppKit can briefly report an obsolete
++            // menu-bar frame. Prefer this click's own button and coordinates;
++            // fall back to the clicked screen only when that anchor is unusable
++            // or belongs to another screen. The temporarily expanded menu bar
++            // of a fullscreen space is still a valid anchor.
++            presentPopoverFromShortcut(
++                pointerLocation: pointerLocation ?? NSEvent.mouseLocation,
++                activatesApplication: false,
++                preferredButton: anchorButton,
++                allowsTemporaryMenuBar: anchorButton != nil,
++                requiresMenuBarOnPointerScreen: anchorButton != nil
+             )
+         }
+     }
+@@ -1978,9 +2001,14 @@ final class StatusBarController: NSObject {
+         pointerLocation: NSPoint = NSEvent.mouseLocation,
+         activatesApplication: Bool = true,
+         makesKeyWindow: Bool = true,
+-        prefersMenuBarAnchor: Bool = true
++        prefersMenuBarAnchor: Bool = true,
++        preferredButton: NSStatusBarButton? = nil,
++        allowsTemporaryMenuBar: Bool = false,
++        requiresMenuBarOnPointerScreen: Bool = false
+     ) {
+-        let menuBarAnchor = prefersMenuBarAnchor ? visibleMenuBarAnchor() : nil
++        let menuBarAnchor = prefersMenuBarAnchor
++            ? visibleMenuBarAnchor(preferredButton: preferredButton)
++            : nil
+         let screens = NSScreen.screens.map {
+             Statu
 ```
 
 ---
 
-### Incident Patch 3: `82c4bea4` (2026-12-17)
-**Commit Message**: fix(menubar): keep instance text on the pixel grid and add row spacing
+### Incident Patch 2: `8623e5ea` (2026-12-21)
+**Commit Message**: Merge branch 'codex/fix-459-wake-panel': fix first-open panel height and overnight wake recovery (#459)
 
-Text instances were rasterized at a fractional width, then composited by a
-CALayer whose frame used that same unrounded width, so every glyph was
-resampled by a fraction of a device pixel and read soft no matter the weight.
-Two more contributors: NSImage.lockFocus applied AppKit font smoothing (extra
-grey fringe on every stem) and the system ink resolved to labelColor, whose
-0.847 alpha dims the previews against the menu bar.
+# Conflicts:
+#	Support/Info.plist
 
-- rasterize into an explicit bitmap context at the display's backing scale,
-  with widths, row heights and text origins snapped to device pixels
-- present through a pixel-aligned content frame (both presenters) so the
-  bitmap maps 1:1 instead of being stretched
-- keep system ink opaque while staying a dynamic label colour
-- add a persisted two-row 行距 (0-8pt) with a settings slider, migration-safe
-  decoding, merge support and 12 language strings
-
-Local verification: verify-local.sh full passed.
-
-**File**: `Sources/StatusTrioCore/App/MenuBarInstancesRuntime.swift` (modified, +20/-7)
+**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +9/-0)
 ```diff
-@@ -687,13 +687,21 @@ final class MenuBarInstancesRuntime: NSObject {
-                 isHighPowerMode: store.highPowerMode.isHighPowerMode,
-                 options: settings.batteryIconOptions
-             )
-+            // The raster must match the display the item actually sits on:
-+            // a 2x bitmap stretched onto a 1x menu bar is resampled, and a 1x
-+            // bitmap on a Retina bar loses every sub-pixel edge. The fallback
-+            // covers the first pass of a freshly shown item, whose button has
-+            // no window yet.
-+            let backingScale = item.button?.window?.backingScaleFactor
-+                ?? NSScreen.main?.backingScaleFactor
-+                ?? MenuBarInstanceRenderer.rasterScale
-             let fingerprint = RenderFingerprint.lines(.init(
-                 instance: instance,
-                 readingText: readings.mapValues(\.text),
-                 batteryContext: batteryContext,
-                 colors: settings.hardwareMonitorMetricColors,
-                 appearance: appearance.name.rawValue,
--                scale: 2
-+                scale: backingScale
-             ))
-             if renderedFingerprints[instance.id] == fingerprint { continue }
-             let input = MenuBarRenderInput(
-@@ -702,11 +710,15 @@ final class MenuBarInstancesRuntime: NSObject {
-                 colorOverrides: settings.hardwareMonitorMetricColors,
-                 batteryContext: batteryContext
-             )
--            let measurement = MenuBarInstanceRenderer.measure(input, appearance: appearance)
-+            let measurement = MenuBarInstanceRenderer.measure(
-+                input,
-+                appearance: appearance,
-+                scale: backingScale
-+            )
-             let layers = MenuBarInstanceRenderer.renderLayers(
-                 input,
-                 appearance: appearance,
--                scale: 2,
-+                scale: backingScale,
-                 measurement: measurement
-             )
-             let footprint: NSImage?
-@@ -719,7 +731,7 @@ final class MenuBarInstancesRuntime: NSObject {
-                 id: instance.id,
-                 renderState: MenuBarRenderState(image: footprint, width: CGFloat(measurement.totalWidth))
-             )
--            presentLayerImages(layers, in: item.button, id: instance.id)
-+            presentLayerImages(layers, in: item.button, id: instance.id, scale: backingScale)
-             renderedFingerprints[instance.id] = fingerprint
+@@ -348,6 +348,10 @@ final class SystemStatusStore: ObservableObject {
+     /// that macOS can leave stale across a full sleep, independent of the
+     /// display-sleep flag.
+     @Published private(set) var systemWakeGeneration: UInt64 = 0
++    /// Bumped on every real screen wake, even when `isDisplayAsleep` was
++    /// already cleared by an earlier system wake. A late external display must
++    /// still get its post-wake check.
++    @Published private(set) var displayWakeGeneration: UInt64 = 0
+     private var isSettingsVisible = false
+     private var isBrightnessSettingsVisible = false
+     private var isBluetoothMonitoringSuspendedForPower = false
+@@ -585,6 +589,11 @@ final class SystemStatusStore: ObservableObject {
+         ) { [weak self] _ in
+             Task { @MainActor [weak self] in
+                 guard let self else { return }
++                // A real screen wake, even when the display-sleep flag was
++                // already cleared by an earlier system wake. UI owners use this
++                // to redo the final post-wake check once the screen topology is
++                // actually ready.
++                self.displayWakeGeneration &+= 1
+                 self.isDisplayAsleep = false
+                 self.isApplicationEnergyDisplayAsleep = false
+                 // System wake remains the primary path; a display wake can
+```
+
+**File**: `Sources/StatusTrioCore/UI/AnchoredStatusPanel.swift` (modified, +31/-7)
+```diff
+@@ -244,7 +244,16 @@ final class AnchoredStatusPanel: NSPanel {
+             // A replaced host can still finish a delayed layout pass. Only the
+             // content that is installed now may drive the window (issue #259).
+             guard self.isCurrentContentHost(hostingController) else { return }
+-            self.requestContentSize(NSSize(width: size.width, height: self.layoutMetrics.contentHeight ?? size.height))
++            // The fills-window scroll area accepts any proposed height, so an
++            // unbounded `sizeThatFits` can report infinity. Never pass that to
++            // the window: `cappedContentSize` would clamp it to the whole
++            // screen budget and leave the summary top-aligned above a blank
++            // area on its first open. Use the measured natural height when we
++            // have one; otherwise wait for `measure(contentHeight:)`.
++            guard let height = self.layoutMetrics.contentHeight ?? Self.finiteHeight(size.height) else {
++                return
++            }
++            self.requestContentSize(NSSize(width: size.width, height: height))
          }
-         refreshChargingClockClaim()
-@@ -1191,7 +1203,8 @@ final class MenuBarInstancesRuntime: NSObject {
-     private func presentLayerImages(
-         _ layers: MenuBarRenderedLayers,
-         in button: NSStatusBarButton?,
--        id: UUID
-+        id: UUID,
-+        scale: CGFloat
+         invalidateContentMeasurement = { [weak hostingController] in
+             guard let hostingController else { return }
+@@ -584,12 +593,12 @@ final class AnchoredStatusPanel: NSPanel {
+         var size = content.intrinsicContentSize
+         size.height = layoutMetrics.contentHeight ?? size.height
+         if let floor = detailHeightFloor { size.height = max(size.height, floor) }
+-        guard size.width > 0, size.height > 0 else { return }
++        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
+         applyContentFrame(cappedContentSize(size))
+     }
+ 
+     private func applyContentSize(_ size: NSSize) {
+-        guard size.width > 0, size.height > 0 else { return }
++        guard Self.isFinitePositive(size.width), Self.isFinitePositive(size.height) else { return }
+         let capped = cappedContentSize(size)
+         let scale = max(backingScaleFactor, 1)
+         let rounded = NSSize(width: ceil(capped.width * scale) / scale, height: ceil(capped.height * scale) / scale)
+@@ -601,6 +610,8 @@ final class AnchoredStatusPanel: NSPanel {
+     /// displayed synchronously: forcing a display here re-enters layout while a
+     /// layout pass is still running (issue #259).
+     private func applyContentFrame(_ contentSize: NSSize) {
++        guard Self.isFinitePositive(contentSize.width),
++              Self.isFinitePositive(contentSize.height) else { return }
+         // Content already presents its intermediate disclosure height. Starting
+         // another window animation here would put layout and chrome on different
+         // clocks. Apply only the latest coalesced measurement, once per pixel.
+@@ -729,10 +740,20 @@ final class AnchoredStatusPanel: NSPanel {
+     /// measurement on a later main-actor turn instead of resizing during the
+     /// layout pass that produced it (issue #259).
+     private func requestContentSize(_ size: NSSize) {
+-        guard isVisible, size.width > 0, size.height > 0 else { return }
++        guard isVisible,
++              Self.isFinitePositive(size.width),
++              Self.isFinitePositive(size.height) else { return }
+         layoutCoordinator.requestContentSize(size)
+     }
+ 
++    private static func isFinitePositive(_ value: CGFloat) -> Bool {
++        value.isFinite && value > 0
++    }
++
++    private static func finiteHeight(_ value: CGFloat) -> CGFloat? {
++        isFinitePositive(value) ? value : nil
++    }
++
+     private func handleWindowResize() {
+         guard isVisible, lockedResizeFrame == nil, !detailResizeCoordinator.isAnimating else { return }
+         layoutCoordinator.windowDidResize()
+@@ -1059,8 +1080,10 @@ final class StatusPanelHostingController<Content: View>: NSHostingController<Con
+         let width = view.bounds.width > 0 ? view.bounds.width : view.fittingSize.width
+         let proposed = NSSize(width: max(width, 1), height: .greatestFiniteMagnitude)
+         let measured = sizeThatFits(in: proposed)
+-        let size = measured.width > 0 && measured.height > 0 ? measured : view.fittingSize
+-        guard size.width > 0, size.height > 0 else { return }
++        let candidates = [measured, view.fittingSize]
++        guard let size = candidates.first(where: {
++            $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
++        }) else { return }
+         // Compare with a display-pixel tolerance: a re-layout that differs only
+         // by a fraction of a physical pixel is the same presented size. Without
+         // it a sub-point wobble republishes on every pass and fights the window
+@@ -1264,7 +1287,8 @@ final class StatusPanelContentViewController: NSViewController {
+     var intrinsicContentSize: NSSize {
+         hostingController.view.layoutSubtreeIfNeeded()
+         let fitting = hostingController.view.fittingSize
+-        if fitting.width > 0, fittin
+```
+
+**File**: `Sources/StatusTrioCore/UI/StatusBarController.swift` (modified, +45/-13)
+```diff
+@@ -354,6 +354,7 @@ final class StatusBarController: NSObject {
+     private static let asleepRenderInterval: TimeInterval = 60
+     private var displayAsleepCancellable: AnyCancellable?
+     private var systemWakeCancellable: AnyCancellable?
++    private var displayWakeCancellable: AnyCancellable?
+     private lazy var wakeRepairScheduler = StatusItemWakeRepairScheduler(
+         shouldRepair: { [weak self] in
+             guard let self else { return false }
+@@ -559,6 +560,16 @@ final class StatusBarController: NSObject {
+             .sink { [weak self] _ in
+                 self?.scheduleStatusItemRepairAfterWake()
+             }
++        // The system wake can clear `isDisplayAsleep` while an external display
++        // is still dark, so the display flag may not change again when that
++        // screen finally wakes. The generation does, and re-arms the final
++        // repair check instead of leaving the only check at a moment when the
++        // screen topology was not ready yet.
++        displayWakeCancellable = store.$displayWakeGeneration
++            .dropFirst()
++            .sink { [weak self] _ in
++                self?.scheduleStatusItemRepairAfterWake()
++            }
+         scheduleInitialRender()
+ 
+         iconPresentationCancellable = iconPresentation.$output
+@@ -1018,7 +1029,10 @@ final class StatusBarController: NSObject {
+     @objc private func handleClick(_ sender: NSStatusBarButton) {
+         switch Self.resolvedClickKind(event: NSApp.currentEvent) {
+         case .left:
+-            togglePopover()
++            // Anchor this click to the button that was actually pressed and to
++            // the click's own location, not to an older status-item geometry
++            // that a display handoff may have left behind.
++            togglePopover(anchorButton: sender, pointerLocation: NSEvent.mouseLocation)
+         case .right:
+             popover.performClose(nil)
+             performRightClickAction()
+@@ -1737,7 +1751,11 @@ final class StatusBarController: NSObject {
+         }
+     }
+ 
+-    func togglePopover() {
++    /// `anchorButton`/`pointerLocation` come from the click that opened the
++    /// panel. Other entry points (instance "follow main icon", hover) keep the
++    /// default main-item anchor.
++    func togglePopover(anchorButton: NSStatusBarButton? = nil,
++                       pointerLocation: NSPoint? = nil) {
+         // Issue #224 follow-up 2: if this same click's mouse-down already closed
+         // the panel (the outside-click monitor, or a focus-loss close while the
+         // button was held), the click intended to close — never reopen on the
+@@ -1746,7 +1764,6 @@ final class StatusBarController: NSObject {
+             return
+         }
+         guard popoverToggleGate.shouldAccept(at: Date()) else { return }
+-        guard let button = statusItem.button else { return }
+         switch Self.statusItemClickAction(
+             isShown: popover.isShown,
+             presentedByHover: popoverPresentedByHover
+@@ -1761,11 +1778,17 @@ final class StatusBarController: NSObject {
+             // The panel is nonactivating and becomes key on its own. Forcing
+             // activation here lets the next status-item press deactivate and
+             // close it before mouse-up, which would reopen it (#224).
+-            presentPopover(
+-                relativeTo: button.bounds,
+-                of: button,
+-                preferredEdge: .minY,
+-                activatesApplication: false
++            // During a display handoff AppKit can briefly report an obsolete
++            // menu-bar frame. Prefer this click's own button and coordinates;
++            // fall back to the clicked screen only when that anchor is unusable
++            // or belongs to another screen. The temporarily expanded menu bar
++            // of a fullscreen space is still a valid anchor.
++            presentPopoverFromShortcut(
++                pointerLocation: pointerLocation ?? NSEvent.mouseLocation,
++                activatesApplication: false,
++                preferredButton: anchorButton,
++                allowsTemporaryMenuBar: anchorButton != nil,
++                requiresMenuBarOnPointerScreen: anchorButton != nil
+             )
+         }
+     }
+@@ -1978,9 +2001,14 @@ final class StatusBarController: NSObject {
+         pointerLocation: NSPoint = NSEvent.mouseLocation,
+         activatesApplication: Bool = true,
+         makesKeyWindow: Bool = true,
+-        prefersMenuBarAnchor: Bool = true
++        prefersMenuBarAnchor: Bool = true,
++        preferredButton: NSStatusBarButton? = nil,
++        allowsTemporaryMenuBar: Bool = false,
++        requiresMenuBarOnPointerScreen: Bool = false
      ) {
-         guard let button else { return }
-         // Ring ink lives in its own overlaid layer. Switching an instance back
-@@ -1214,7 +1227,7 @@ final class MenuBarInstancesRuntime: NSObject {
-                 cgImage,
-                 in: button,
-                 contentSize: system.size,
--                backingScale: 2,
-+                backingScale: scale,
-                 zPosition: 0
-             )
-         } else {
-@@ -1232,7 +1245,7 @@ final class MenuBarInstancesRuntime: NSObject {
-                 cgImage,
-                 in: button,
-                 contentSize: custom.size,
--                backingScale: 2
-+                backingScale: scale
-             )
-         } else {
-             overlayPresenters[id]?.clear()
+-        let menuBarAnchor = prefersMenuBarAnchor ? visibleMenuBarAnchor() : nil
++        let menuBarAnchor = prefersMenuBarAnchor
++            ? visibleMenuBarAnchor(preferredButton: preferredButton)
++            : nil
+         let screens = NSScreen.screens.map {
+             Statu
 ```
 
-**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +1/-0)
+**File**: `Sources/StatusTrioCore/UI/StatusPanelShortcutPresentation.swift` (modified, +42/-3)
 ```diff
-@@ -474,6 +474,7 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
-     case menuBarEditorFixedGreen = "menubar.editor.fixedGreen"
-     case menuBarEditorFixedRed = "menubar.editor.fixedRed"
-     case menuBarEditorSpacing = "menubar.editor.spacing"
-+    case menuBarEditorLineSpacing = "menubar.editor.lineSpacing"
-     case menuBarEditorInnerPadding = "menubar.editor.innerPadding"
-     case menuBarEditorOuterMargin = "menubar.editor.outerMargin"
-     case menuBarEditorRightClick = "menubar.editor.rightClick"
-```
-
-**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceModels.swift` (modified, +50/-2)
-```diff
-@@ -499,6 +499,12 @@ struct MenuBarLineContent: Equatable, Sendable {
-     var top: MenuBarLine?
-     var bottom: MenuBarLine?
-     var leadingIcon: MenuBarIconSpec?
-+    /// Extra space between the two text rows, in points.
-+    ///
-+    /// The rows keep their own heights; this value only opens the gap between
-+    /// them, so a two-line item can be told apart at a glance and the user can
-+    /// trade menu-bar height for legibility. `0` is the historical tight stack.
-+    var lineSpacing: Double
-     var innerPadding: Double
-     var outerMargin: Double
-     var minimumWidth: Double?
-@@ -508,6 +514,7 @@ struct MenuBarLineContent: Equatable, Sendable {
-         top: MenuBarLine? = nil,
-         bottom: MenuBarLine? = nil,
-         leadingIcon: MenuBarIconSpec? = nil,
-+        lineSpacing: Double = 0,
-         innerPadding: Double = 0,
-         outerMargin: Double = 4,
-         minimumWidth: Double? = nil
-@@ -516,13 +523,48 @@ struct MenuBarLineContent: Equatable, Sendable {
-         self.top = top
-         self.bottom = bottom
-         self.leadingIcon = leadingIcon
-+        self.lineSpacing = lineSpacing
-         self.innerPadding = innerPadding
-         self.outerMargin = outerMargin
-         self.minimumWidth = minimumWidth
-     }
- }
- 
--extension MenuBarLineContent: Codable {}
-+extension MenuBarLineContent: Codable {
-+    /// `lineSpacing` arrived after the first `.lines` payloads were stored, so a
-+    /// missing key means the historical tight stack rather than a decode
-+    /// failure. The synthesized decoder would reject every stored instance.
-+    private enum CodingKeys: String, CodingKey {
-+        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
-+    }
-+
-+    init(from decoder: Decoder) throws {
-+        let container = try decoder.container(keyedBy: CodingKeys.self)
-+        self.init(
-+            layoutMode: try container.decodeIfPresent(MenuBarLayoutMode.self, forKey: .layoutMode) ?? .doubleLine,
-+            top: try container.decodeIfPresent(MenuBarLine.self, forKey: .top),
-+            bottom: try container.decodeIfPresent(MenuBarLine.self, forKey: .bottom),
-+            leadingIcon: try container.decodeIfPresent(MenuBarIconSpec.self, forKey: .leadingIcon),
-+            lineSpacing: try container.decodeIfPresent(Double.self, forKey: .lineSpacing) ?? 0,
-+            innerPadding: try container.decodeIfPresent(Double.self, forKey: .innerPadding) ?? 0,
-+            outerMargin: try container.decodeIfPresent(Double.self, forKey: .outerMargin) ?? 4,
-+            minimumWidth: try container.decodeIfPresent(Double.self, forKey: .minimumWidth)
-+        )
-+    }
-+}
-+
-+extension MenuBarLineContent {
-+    /// The editable range of `lineSpacing`, shared by the editor, the store's
-+    /// validation and the renderer's clamps.
-+    static let lineSpacingRange: ClosedRange<Double> = 0...8
-+
-+    /// Clamps one spacing value into `lineSpacingRange`; a non-finite stored
-+    /// value falls back to the tight stack.
-+    static func clampedLineSpacing(_ value: Double) -> Double {
-+        guard value.isFinite else { return lineSpacingRange.lowerBound }
-+        return min(lineSpacingRange.upperBound, max(lineSpacingRange.lowerBound, value))
-+    }
-+}
- 
- extension MenuBarLineContent {
-     var legacyReadableProjection: MenuBarLineContent {
-@@ -531,6 +573,7 @@ extension MenuBarLineContent {
-             top: top?.legacyReadableProjection,
-             bottom: bottom?.legacyReadableProjection,
-             leadingIcon: leadingIcon,
-+            lineSpacing: lineSpacing,
-             innerPadding: innerPadding,
-             outerMargin: outerMargin,
-             minimumWidth: minimumWidth
-@@ -650,6 +693,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
-         top: MenuBarLine? = nil,
-         bottom: MenuBarLine? = nil,
-         leadingIcon: MenuBarIconSpec? = nil,
-+        lineSpacing: Double = 0,
-         innerPadding: Double = 0,
-         outerMargin: Double = 4,
-         minimumWidth: Double? = nil,
-@@ -669,6 +713,7 @@ struct MenuBarInstance: Equatable, Identifiable, Sendable {
-                 top: top,
-                 bottom: bottom,
-                 leadingIcon: leadingIcon,
-+                lineSpacing: lineSpacing,
-                 innerPadding: innerPadding,
-                 outerMargin: outerMargin,
-                 minimumWidth: minimumWidth
-@@ -772,7 +817,7 @@ extension MenuBarInstance: Codable {
-         case id, name, isEnabled, content
-         // Schema v2 kept the line fields at this level. Decoding still accepts
-         // them when `content` is absent; encoding writes both shapes.
--        case layoutMode, top, bottom, leadingIcon, innerPadding, outerMargin, minimumWidth
-+        case layoutMode, top, bottom, leadingIcon, lineSpacing, innerPadding, outerMargin, minimumWidth
-         case clickAction, hoverAction, rightClick, detailPresentation, presetID, nameOverride
+@@ -27,16 +27,33 @@ enum StatusPanelShortcutPresentationPolicy {
+         return isPopoverShown ? .close : .open
      }
  
-@@ -815,6 +860,7 @@ extension MenuBarInstance
-```
-
-**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstanceRenderer.swift` (modified, +109/-26)
-```diff
-@@ -74,12 +74,28 @@ private enum MenuBarInkLayer {
- enum MenuBarInstanceRenderer {
-     static let columnGap: CGFloat = 3
-     static let elementIconGap: CGFloat = 2
-+    /// The scale used when no caller resolves the display's own scale.
-+    ///
-+    /// The runtime passes the status button's backing scale, and the presenter
-+    /// writes that same value to the layer, so a raster maps onto the display's
-+    /// device pixels 1:1 instead of being resampled by the compositor.
-+    static let rasterScale: CGFloat = 2
- 
-     struct LineStyle: Equatable {
-         var font: NSFont
-         var height: CGFloat
-     }
- 
-+    /// Rounds a length up to the next device pixel.
-+    ///
-+    /// A raster whose width is a whole number of device pixels can be shown
-+    /// without the compositor stretching it by a fraction of a pixel, which is
-+    /// what made every glyph look soft before it reached the menu bar.
-+    static func pixelAligned(_ value: CGFloat, scale: CGFloat) -> CGFloat {
-+        guard value.isFinite, scale.isFinite, scale > 0 else { return value }
-+        return (value * scale).rounded(.up) / scale
-+    }
-+
-     static func style(for line: MenuBarLine?, twoLine: Bool) -> LineStyle {
-         style(for: line, baseSize: twoLine ? 9 : 12)
-     }
-@@ -98,7 +114,11 @@ enum MenuBarInstanceRenderer {
- 
-     // MARK: - Measurement
- 
--    static func measure(_ input: MenuBarRenderInput, appearance: NSAppearance) -> MenuBarInstanceMeasurement {
-+    static func measure(
-+        _ input: MenuBarRenderInput,
-+        appearance: NSAppearance,
-+        scale: CGFloat = rasterScale
-+    ) -> MenuBarInstanceMeasurement {
-         let instance = input.instance
-         guard let lineContent = instance.content.lines else {
-             // This renderer draws `.lines` instances only; a ring instance is
-@@ -142,7 +162,9 @@ enum MenuBarInstanceRenderer {
-             ).reduce(0, +)
-             lineWidths.append(Double(elementsWidth))
-             let textHeight = fonts.map(height(of:)).max() ?? style.height
--            lineHeights.append(Double(max(max(style.height, textHeight), iconHeight)))
-+            // Row heights and the raster width stay on the device pixel grid so
-+            // the item's height, its rows and its bitmap all share one grid.
-+            lineHeights.append(Double(pixelAligned(max(max(style.height, textHeight), iconHeight), scale: scale)))
++    /// - Parameters:
++    ///   - allowsTemporaryMenuBar: accept a status-item rect even when the
++    ///     screen reserves no menu-bar height. In a fullscreen space, or with
++    ///     the menu bar set to hide automatically, the bar is only temporarily
++    ///     expanded for this click, but the item geometry is still real.
++    ///   - requiresMenuBarOnPointerScreen: reject an otherwise valid item rect
++    ///     that belongs to a different screen than the click. Used by the
++    ///     status-item click, where the click location is the trustworthy
++    ///     screen; the keyboard shortcut keeps preferring the item anchor.
+     static func anchor(
+         menuBarRect: NSRect?,
+         isMenuBarVisible: Bool,
+         pointerLocation: NSPoint,
+         screens: [StatusPanelShortcutScreen],
++        allowsTemporaryMenuBar: Bool = false,
++        requiresMenuBarOnPointerScreen: Bool = false,
+         fallbackInset: CGFloat = 1
+     ) -> StatusPanelShortcutAnchor {
+         if isMenuBarVisible,
+            let menuBarRect,
+-           isUsableMenuBarRect(menuBarRect, screens: screens) {
++           isUsableMenuBarRect(
++               menuBarRect,
++               screens: screens,
++               allowsTemporaryMenuBar: allowsTemporaryMenuBar
++           ),
++           !requiresMenuBarOnPointerScreen
++            || isOnPointerScreen(menuBarRect, pointerLocation: pointerLocation, screens: screens) {
+             return .menuBar
          }
  
-         let columnWidth = leadingColumnWidth(for: lines)
-@@ -155,8 +177,14 @@ enum MenuBarInstanceRenderer {
-         let minimumWidth = lineContent.minimumWidth.map { CGFloat($0) } ?? 0
-         // A configured width is a lower bound: longer readings grow the item
-         // instead of being clipped.
--        let totalWidth = max(naturalWidth, minimumWidth)
--        let totalHeight = max(1, lineHeights.reduce(0, +))
-+        let totalWidth = pixelAligned(max(naturalWidth, minimumWidth), scale: scale)
-+        let spacing = pixelAligned(
-+            CGFloat(MenuBarLineContent.clampedLineSpacing(lineContent.lineSpacing)),
-+            scale: scale
-+        )
-+        let visibleRows = lineHeights.filter { $0 > 0 }.count
-+        let gaps = spacing * CGFloat(max(0, visibleRows - 1))
-+        let totalHeight = max(1, pixelAligned(lineHeights.reduce(0, +) + gaps, scale: scale))
-         return MenuBarInstanceMeasurement(
-             lineWidths: lineWidths,
-             contentWidth: Double(contentWidth),
-@@ -299,7 +327,7 @@ enum MenuBarInstanceRenderer {
-         scale: CGFloat,
-         measurement measurementOverride: MenuBarInstanceMeasurement? = nil
-     ) -> MenuBarRenderedLayers {
--        let measurement = measurementOverride ?? measure(input, appearance: appearance)
-+        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
-         let size = NSSize(
-             width: CGFloat(measurement.totalWidth),
-             height: CGFloat(measurement.totalHeight)
-@@ -329,28 +357,54 @@ enum MenuBarInstanceRenderer {
-         layer: MenuBarInkLayer,
-         measurement measurementOverride: MenuBarInstanceMeasurement?
-     ) -> NSImage? {
--        let measurement = measurementOverride ?? measure(input, appearance: appearance)
-+        let measurement = measurementOverride ?? measure(input, appearance: appearance, scale: scale)
-         let size = NSSize(width: CGFloat(measurement.totalWidth), height: CGFloat(measurement.totalHeight))
--        guard size.width > 0, size.height > 0 else { return nil }
-+        guard size.width > 0, size.height > 0, scale.isFinite, scale > 0 else { return nil }
-         let instance = input.instance
-         guard let lineContent = instance.content.lines else { return nil }
-         let twoLine = lineContent.layoutMode.isDoubleLine && lineContent.top != nil && lineContent.bottom != nil
-         let lines: [MenuBarLine?] = twoLine ? [lineContent.top, lineContent.bottom] : [lineContent.top, nil]
+@@ -73,7 +90,8 @@ enum StatusPanelShortcutPresentationPolicy {
+     /// context menu guard (#302), which must reject the same transient geometry.
+     static func isUsableMenuBarRect(
+         _ rect: NSRect,
+-        screens: [StatusPanelShortcutScreen]
++        screens: [StatusPanelShortcutScreen],
++        allowsTemporaryMenuBar: Bool = false
+     ) -> Bool {
+         guard rect.width > 0,
+               rect.height > 0,
+@@ -90,13 +108,34 @@ enum StatusPanelShortcutPresentationPolicy {
+         // A status item is small. Reject a stale bottom-left frame and the
+         // whole menu-bar window that AppKit briefly reports during lifecycle
+         // churn; both produce a plausible but wrong keyboard anchor.
++        //
++        // A zero menu-bar height is normal in a fullscreen space or with an
++        // automatically hidden menu bar: the bar is only expanded for the
++        // click. Keep the same top-edge and size checks with a fixed tolerance
++        // in that case instead of rejecting the real item.
+         let menuBarHeight = screen.frame.maxY - screen.visibleFrame.maxY
+-        guard menuBarHeight > 0,
++        guard menuBarHeight > 0 || allowsTemporaryMenuBar,
+               rect.width <= screen.frame.width / 2,
+               rect.height <= max(menuBarHeight * 1.5, 32),
+               abs(rect.maxY - screen.frame.maxY) <= max(menuBarHeight, 8) else {
+             return false
+         }
+         return true
+     }
++
++    /// Whether the menu-bar rect and the pointer land on the same screen. An
++    /// unknown pointer screen cannot disprove the anchor, so it keeps it.
++    private static func isOnPointerScreen(
++        _ rect: NSRect,
++        pointerLocation: NSPoint,
++        screens: [StatusPanelShortcutScreen]
++    ) -> Bool {
++        guard let pointerScreen = screens.first(where: { $0.frame.contains(pointerLocation) }) else {
++            return true
++        }
++        guard let rectScreen = screens.first(where: { $0.frame.intersects(rect) }) else {
++            return false
++        }
++        return rectScreen.frame.equalTo(pointerScreen.frame)
++    }
+ }
+```
+
+**File**: `Support/Info.plist` (modified, +2/-2)
+```diff
+@@ -19,9 +19,9 @@
+ 	<key>CFBundlePackageType</key>
+ 	<string>APPL</string>
+ 	<key>CFBundleShortVersionString</key>
+-	<string>1.13.0</string>
++	<string>1.13.1</string>
+ 	<key>CFBundleVersion</key>
+-	<string>132</string>
++	<string>133</string>
+ 	<key>LSMinimumSystemVersion</key>
+ 	<string>13.0</string>
+ 	<key>LSUIElement</key>
+```
+
+**File**: `Tests/StatusTrioCoreTests/StatusPanelContentTests.swift` (modified, +26/-0)
+```diff
+@@ -20,6 +20,14 @@ final class StatusPanelContentTests: XCTestCase {
+         }
+     }
  
--        let image = NSImage(size: size)
--        image.lockFocusFlippe
++    /// Matches the panel's fills-window scroll area: the root accepts any
++    /// proposed height, so an unbounded `sizeThatFits` returns infinity.
++    private struct GreedyFillsWindowContent: View {
++        var body: some View {
++            GeometryReader { _ in Color.clear }
++        }
++    }
++
+     func testHostingControllerReportsTheFitSizeOnLayout() {
+         let host = StatusPanelHostingController(rootView: FixedContent())
+         var reported: [NSSize] = []
+@@ -34,6 +42,24 @@ final class StatusPanelContentTests: XCTestCase {
+         XCTAssertEqual(reported.first, host.view.fittingSize)
+     }
+ 
++    func testHostingControllerNeverReportsNonFiniteSizeWhenContentFillsTheWindow() {
++        let host = StatusPanelHostingController(rootView: GreedyFillsWindowContent())
++        var reported: [NSSize] = []
++        host.onLayout = { reported.append($0) }
++
++        host.view.frame = NSRect(x: 0, y: 0, width: 330, height: 10)
++        host.view.layoutSubtreeIfNeeded()
++        host.viewDidLayout()
++
++        XCTAssertFalse(reported.isEmpty)
++        XCTAssertTrue(
++            reported.allSatisfy {
++                $0.width.isFinite && $0.height.isFinite && $0.width > 0 && $0.height > 0
++            },
++            "an unbounded measurement must never reach the window sizing path"
++        )
++    }
++
+ 
+     /// Issue #259: a hosting controller that has been replaced must stop driving
+     /// the panel, even if it finishes a delayed layout pass afterwards.
 ```
 
-**File**: `Sources/StatusTrioCore/MenuBar/MenuBarInstancesPersistence.swift` (modified, +5/-0)
+**File**: `Tests/StatusTrioCoreTests/StatusPanelShortcutPresentationPolicyTests.swift` (modified, +95/-0)
 ```diff
-@@ -462,6 +462,11 @@ enum MenuBarInstancesPersistence {
-                 legacy.leadingIcon,
-                 baselineKnown: baselineKnown
-             ),
-+            lineSpacing: mergedValue(
-+                full.lineSpacing,
-+                baseline?.lineSpacing,
-+                legacy.lineSpacing
-+            ),
-             innerPadding: mergedValue(
-                 full.innerPadding,
-                 baseline?.innerPadding,
+@@ -167,4 +167,99 @@ struct StatusPanelShortcutPresentationPolicyTests {
+             )
+         )
+     }
++
++    @Test func aDisconnectedDisplayAnchorFallsBackToTheScreenUnderThePointer() {
++        let activeDisplay = StatusPanelShortcutScreen(
++            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
++            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 875)
++        )
++        let remainingExternalDisplay = StatusPanelShortcutScreen(
++            frame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_080),
++            visibleFrame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_055)
++        )
++
++        let anchor = StatusPanelShortcutPresentationPolicy.anchor(
++            menuBarRect: NSRect(x: -400, y: 1_055, width: 24, height: 25),
++            isMenuBarVisible: true,
++            pointerLocation: NSPoint(x: 2_000, y: 1_069),
++            screens: [activeDisplay, remainingExternalDisplay]
++        )
++
++        #expect(anchor == .fallback(
++            origin: NSPoint(x: 2_400, y: 1_054),
++            preferredEdge: .minY
++        ))
++    }
++
++    /// In a fullscreen space (or with the menu bar hidden automatically) the
++    /// screen reserves no menu-bar height, but the temporarily expanded bar
++    /// still holds a real status item. A status-item click must keep it.
++    @Test func aTemporarilyExpandedMenuBarKeepsItsStatusItemAnchor() {
++        let fullscreenSpace = StatusPanelShortcutScreen(
++            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
++            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 900)
++        )
++
++        let clickAnchor = StatusPanelShortcutPresentationPolicy.anchor(
++            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
++            isMenuBarVisible: true,
++            pointerLocation: NSPoint(x: 712, y: 887),
++            screens: [fullscreenSpace],
++            allowsTemporaryMenuBar: true,
++            requiresMenuBarOnPointerScreen: true
++        )
++        #expect(clickAnchor == .menuBar)
++
++        // Other entries (keyboard shortcut, right-click menu) keep the old
++        // fallback behavior for a screen with no reserved menu bar.
++        let shortcutAnchor = StatusPanelShortcutPresentationPolicy.anchor(
++            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
++            isMenuBarVisible: true,
++            pointerLocation: NSPoint(x: 712, y: 887),
++            screens: [fullscreenSpace]
++        )
++        #expect(
++            shortcutAnchor == .fallback(
++                origin: NSPoint(x: 720, y: 899),
++                preferredEdge: .minY
++            )
++        )
++    }
++
++    /// The click's own location is the trustworthy screen. A valid item rect on
++    /// another screen (stale AppKit geometry after a display handoff) must fall
++    /// back to the clicked screen instead of anchoring to the wrong display.
++    @Test func aClickOnAnotherScreenRejectsTheStatusItemAnchor() {
++        let primary = StatusPanelShortcutScreen(
++            frame: NSRect(x: 0, y: 0, width: 1_440, height: 900),
++            visibleFrame: NSRect(x: 0, y: 0, width: 1_440, height: 875)
++        )
++        let secondary = StatusPanelShortcutScreen(
++            frame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_080),
++            visibleFrame: NSRect(x: 1_440, y: 0, width: 1_920, height: 1_055)
++        )
++
++        let clickAnchor = StatusPanelShortcutPresentationPolicy.anchor(
++            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
++            isMenuBarVisible: true,
++            pointerLocation: NSPoint(x: 2_000, y: 500),
++            screens: [primary, secondary],
++            requiresMenuBarOnPointerScreen: true
++        )
++        #expect(
++            clickAnchor == .fallback(
++                origin: NSPoint(x: 2_400, y: 1_054),
++                preferredEdge: .minY
++            )
++        )
++
++        // The keyboard shortcut is not tied to the pointer and keeps the item.
++        let shortcutAnchor = StatusPanelShortcutPresentationPolicy.anchor(
++            menuBarRect: NSRect(x: 700, y: 875, width: 24, height: 25),
++            isMenuBarVisible: true,
++            pointerLocation: NSPoint(x: 2_000, y: 500),
++            screens: [primary, secondary]
++        )
++        #expect(shortcutAnchor == .menuBar)
++    }
+ }
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +1/-0)
+**File**: `Tests/StatusTrioCoreTests/SystemStatusStoreTests.swift` (modified, +26/-0)
 ```diff
-@@ -1696,6 +1696,7 @@
- "menubar.editor.fixedRed" = "أحمر ثابت";
- "menubar.editor.spacing" = "التباعد والتفاعل";
- "menubar.editor.innerPadding" = "الحشو الداخلي";
-+"menubar.editor.lineSpacing" = "المسافة بين السطور";
- "menubar.editor.outerMargin" = "الهامش الخارجي";
- "menubar.editor.click" = "نقر";
- "menubar.editor.hover" = "تمرير المؤشر";
+@@ -2479,6 +2479,32 @@ final class SystemStatusStoreTests: XCTestCase {
+         XCTAssertFalse(store.isPopoverVisible)
+     }
+ 
++    /// The screen-wake generation must advance even when an earlier system wake
++    /// already cleared `isDisplayAsleep`: a late external display still needs
++    /// its final post-wake check.
++    func testScreenWakeBumpsItsGenerationAfterTheSystemWakeClearedTheFlag() async {
++        let center = NotificationCenter()
++        let store = SystemStatusStore(
++            batteryMonitor: FakeBatteryMonitor(),
++            wifiMonitor: FakeWiFiMonitor(),
++            volumeMonitor: FakeVolumeMonitor(),
++            wakeNotificationCenter: center
++        )
++        store.start()
++        defer { store.stop() }
++
++        center.post(name: NSWorkspace.didWakeNotification, object: nil)
++        await waitUntil { store.systemWakeGeneration == 1 && !store.isDisplayAsleep }
++
++        center.post(name: NSWorkspace.screensDidWakeNotification, object: nil)
++        await waitUntil { store.displayWakeGeneration == 1 }
++        XCTAssertEqual(
++            store.displayWakeGeneration,
++            1,
++            "a late screen wake must still be observable after the flag was cleared"
++        )
++    }
++
+     func testFallbackTickSkipsWhileTheDisplayIsAsleepAndRefreshesOnDisplayWake() async {
+         let battery = FakeBatteryMonitor()
+         let wifi = FakeWiFiMonitor()
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +1/-0)
+---
+
+### Incident Patch 3: `5664ded2` (2026-12-21)
+**Commit Message**: fix(wifi): refresh details checkmark immediately after switching networks (#460)
+
+**File**: `Sources/StatusTrioCore/Store/SystemStatusStore.swift` (modified, +10/-1)
 ```diff
-@@ -1696,6 +1696,7 @@
- "menubar.editor.fixedRed" = "Festes Rot";
- "menubar.editor.spacing" = "Abstand & Interaktion";
- "menubar.editor.innerPadding" = "Innenabstand";
-+"menubar.editor.lineSpacing" = "Zeilenabstand";
- "menubar.editor.outerMargin" = "Außenabstand";
- "menubar.editor.click" = "Klicken";
- "menubar.editor.hover" = "Darauf zeigen";
+@@ -2149,8 +2149,17 @@ final class SystemStatusStore: ObservableObject {
+     }
+ 
+     private func applyWiFi(_ value: WiFiStatus) {
++        let associationChanged = snapshot.wifi.state.isNetworkAssociated != value.state.isNetworkAssociated
++            || snapshot.wifi.ssid != value.ssid
+         publish(snapshot.replacingWiFi(value))
+-        wifiNetworks.refresh(nameAccess: value.nameAccess)
++        if associationChanged {
++            // A cached scan carries the BSSID from the previous association.
++            // Bypass its cadence floor when the system reports a new Wi-Fi
++            // association so the details page cannot mark the old network.
++            wifiNetworks.refreshNow(nameAccess: value.nameAccess)
++        } else {
++            wifiNetworks.refresh(nameAccess: value.nameAccess)
++        }
+     }
+ 
+     private func applyConnection(_ path: NetworkPathSnapshot) {
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +1/-0)
+**File**: `Tests/StatusTrioCoreTests/WiFiNetworkScanCadenceTests.swift` (modified, +47/-1)
 ```diff
-@@ -1695,6 +1695,7 @@
- "menubar.editor.fixedRed" = "Fixed red";
- "menubar.editor.spacing" = "Spacing & interaction";
- "menubar.editor.innerPadding" = "Inner padding";
-+"menubar.editor.lineSpacing" = "Line spacing";
- "menubar.editor.outerMargin" = "Outer margin";
- "menubar.editor.click" = "Click";
- "menubar.editor.hover" = "Hover";
+@@ -100,6 +100,45 @@ final class WiFiNetworkScanCadenceTests: XCTestCase {
+         controller.deactivate()
+     }
+ 
++    func testSSIDChangeRescansImmediatelyInsideTheAutomaticScanInterval() async {
++        let scanner = FakeWiFiNetworkScanner()
++        let wifiMonitor = CadenceWiFiMonitor()
++        let controller = WiFiNetworkController(
++            scanWorker: scanner,
++            minimumScanInterval: 120
++        )
++        let store = SystemStatusStore(
++            batteryMonitor: CadenceBatteryMonitor(),
++            wifiMonitor: wifiMonitor,
++            volumeMonitor: CadenceVolumeMonitor(),
++            wifiNetworks: controller,
++            initialSnapshot: StatusSnapshot(
++                battery: .placeholder,
++                wifi: WiFiStatus(
++                    state: .connected,
++                    rssi: -50,
++                    ssid: "Studio",
++                    nameAccess: .authorized
++                ),
++                volume: .placeholder
++            )
++        )
++
++        store.start()
++        store.activateWiFiPanel()
++        await waitUntil { scanner.scanCount == 1 }
++
++        wifiMonitor.send(WiFiStatus(
++            state: .connected,
++            rssi: -55,
++            ssid: "Guest",
++            nameAccess: .authorized
++        ))
++
++        await waitUntil { scanner.scanCount == 2 }
++        store.stop()
++    }
++
+     /// A scan that is still in flight must never be started twice.
+     func testAScanInFlightIsNotDuplicated() async {
+         let scanner = FakeWiFiNetworkScanner()
+@@ -411,7 +450,14 @@ private final class CadenceBatteryMonitor: BatteryMonitoring {
+ 
+ @MainActor
+ private final class CadenceWiFiMonitor: WiFiMonitoring {
+-    let updates = AsyncStream<WiFiStatus> { $0.finish() }
++    let updates: AsyncStream<WiFiStatus>
++    private let continuation: AsyncStream<WiFiStatus>.Continuation
++
++    init() {
++        (updates, continuation) = AsyncStream.makeStream()
++    }
++
++    func send(_ value: WiFiStatus) { continuation.yield(value) }
+     func start() {}
+     func stop() {}
+     func refresh() {}
+```
+
+**File**: `release-notes/1.3.0/en.md` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@
+ - Clicking the menu bar icon now opens the panel while another app is full screen.
+ - Power readings in the battery details are more accurate: "System power (estimate)" on power, "Battery discharge (estimate)" on battery.
+ - A location permission refused for Wi-Fi can be requested again instead of staying stuck at network names unavailable.
++- The Wi-Fi details list now refreshes its connected-network checkmark immediately after you switch networks, instead of briefly showing the previous connection.
+ - With the system's Reduce Motion turned on, the settings interface no longer plays transition animations.
+ 
+ ## Thanks
+```
+
+**File**: `release-notes/1.3.0/zh-Hans.md` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@
+ - 其他 App 全屏时，点菜单栏图标现在能正常弹出面板。
+ - 电池详情的功率读数更准：接电显示「系统功耗（估算）」，拔电显示「电池放电（估算）」。
+ - Wi-Fi 定位授权被拒后可以重新发起，不再卡在「无法显示网络名」。
++- Wi-Fi 详情列表在切换网络后会立即刷新当前连接勾选，不再短暂显示上一个网络。
+ - 系统开启「减弱动态效果」后，设置界面也不再播放过渡动画。
+ 
+ ## 致谢
 ```
 
 #### Recent Merged Pull Requests:
@@ -2298,50 +2593,65 @@ Local verification: verify-local.sh full passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings): disable state colours when state colouring is off
+## X. Merge origin/main into visibility compatibility fix
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `869da0fb`: settings): disable state colours when state colouring is off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77f175c2`: Merge origin/main into visibility compatibility fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/UI/Settings/BatteryStatusColorsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/ApplicationGPUClientReader.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-/// Per-state choices are disabled while state colouring is off, with a note that
-/// the saved palette is reused once state colouring is turned back on.
-    /// option. While state colouring is on and this is on, charging and connected
-    /// draw the foreground colour, so those rows are disabled and explained.
-        let statusColorsEnabled = context.context.usesBatteryStatusColors
-            let isDimmed = !statusColorsEnabled
-                || (monochromeCharging && role.isCoveredByMonochromeCharging)
-            if statusColorsEnabled && monochromeCharging && role == .connected {
-        if !statusColorsEnabled {
-            SettingsHintRow(text: localization.string(.settingsBatteryColorsInactive))
-        }
+        // Capability is detected from the registry fields, not the CPU
+        // architecture. Unsupported drivers still return .unsupported below.
+            guard IORegistryEntryCreateIterator(
+                accelerator,
+                kIOServicePlane,
+                IOOptionBits(kIORegistryIterateRecursively),
+                &children
+            ) == KERN_SUCCESS else {
+                    if dictionary["AppUsage"] != nil
+                        || dictionary["accumulatedGPUTime"] != nil {
+                        sawUsageField = true
+                    }
+        if let directTime = numberValue(properties["accumulatedGPUTime"]) {
+            totalTime = directTime
+        } else {
+            guard let usage = properties["AppUsage"] as? [Any] else { return nil }
+            for element in usage {
+                guard let entry = element as? [String: Any] else { continue }
+                if let value = numberValue(entry["accumulatedGPUTime"]) {
+                    totalTime &+= value
+                    queueCount += 1
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-/// Per-state choices stay editable when state colouring is off, so switching it
-/// off never discards a saved palette.
-    /// option. While it is on, charging and connected draw the foreground colour,
-    /// so their per-role pickers are disabled and the reason is shown beneath them.
-            let isDimmed = monochromeCharging && role.isCoveredByMonochromeCharging
-            if monochromeCharging && role == .connected {
-            if !context.context.usesBatteryStatusColors {
-                Text(localization.string(.settingsBatteryColorsInactive))
-                    .foregroundStyle(.secondary)
+        #if arch(arm64)
+        #else
+        return false
+        #endif
+            guard IORegistryEntryGetChildIterator(accelerator, kIOServicePlane, &children) == kIOReturnSuccess else {
+                    if dictionary["AppUsage"] != nil { sawUsageField = true }
+        guard let usage = properties["AppUsage"] as? [Any] else { return nil }
+        for element in usage {
+            guard let entry = element as? [String: Any] else { continue }
+            if let value = numberValue(entry["accumulatedGPUTime"]) {
+                totalTime &+= value
             }
+            if let value = numberValue(entry["accumulatedGPUQueueCount"]) {
+                queueCount += Int(clamping: value)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `869da0fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77f175c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

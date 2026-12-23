@@ -21235,3 +21235,8 @@ Every entry in this ledger must capture:
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `23631bd2` | Multi-dimensional audit evidence | 2026-12-23T03:50:21.931Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9680a313` | Multi-dimensional audit evidence | 2026-12-23T03:50:27.413Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `41b9897d` | Multi-dimensional audit evidence | 2026-12-23T03:50:29.489Z |
+| `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-23T04:05:26.367Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `4a735f1e` | Multi-dimensional audit evidence | 2026-12-23T04:05:34.778Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `365bfd42` | Multi-dimensional audit evidence | 2026-12-23T04:05:36.473Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `0051d02f` | Multi-dimensional audit evidence | 2026-12-23T04:05:38.968Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `fb14e859` | Multi-dimensional audit evidence | 2026-12-23T04:05:42.354Z |

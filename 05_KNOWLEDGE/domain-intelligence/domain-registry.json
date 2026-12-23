@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T03:50:40.392Z",
+  "last_updated": "2026-12-23T04:05:51.611Z",
   "total_records": 4658,
   "domains": {
     "A": {
@@ -10536,8 +10536,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "9182e707ececc78141ca9ad3c5904b376e9ee98db981cf53461402606c387501",
-      "created_at": "2026-12-21T23:18:12.644Z"
+      "content_hash": "5cb954b12a050f651798e7647875fc697b390f7ce1ac0ce0a59180e767a1f02a",
+      "created_at": "2026-12-23T04:05:37.870Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10554,8 +10554,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "8e2fbcbc310976ca22765b3017e45ea9c2e8fc5c39e5f1051aba308d3c8ea5b2",
-      "created_at": "2026-12-21T20:43:24.800Z"
+      "content_hash": "6454f1ff7c3dbbd25bf5787557bb29e89193d4b605fea449d9cb95366d00fd9a",
+      "created_at": "2026-12-23T04:05:43.374Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -10623,8 +10623,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "21be56479c593490f8a825153743b646f6e5eab589705bda2338cdaf27bf81b2",
-      "created_at": "2026-12-21T23:18:25.750Z"
+      "content_hash": "2f10a721f9da068c501460ad8539a08a4facf343c92efa9521972918b5709fcb",
+      "created_at": "2026-12-23T04:05:51.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -26694,8 +26694,8 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-research-knowledge-intelligence-zyphra-zonos3-mini-core-in.md",
       "repository": "Zyphra/ZONOS3-Mini",
-      "content_hash": "029a6008dea9292d4c5aece40ee4a2c886813e5dd51c7070eb06ec8ab5735ebe",
-      "created_at": "2026-12-17T05:26:35.758Z"
+      "content_hash": "238e3a90ebf80dd8aa391b929e1861c2a8811c43027925364305f102f2962798",
+      "created_at": "2026-12-23T04:05:26.929Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -26703,8 +26703,8 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-learnings-research-knowledge-intelligence-hf-zyphra-zonos3.md",
       "repository": "hf-zyphra-zonos3-mini-learnings",
-      "content_hash": "fca38c3738e049139ba6e66b3367068a61fd5537686cda33308dbc0afa62abc4",
-      "created_at": "2026-12-17T05:26:50.099Z"
+      "content_hash": "ab7024b763c01a8438f645372820ba198be20196f79b2d658d2dc4ac4dd8a50c",
+      "created_at": "2026-12-23T04:05:47.737Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -57095,8 +57095,8 @@
       "title": "Architecture Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-architecture-intelligence-lingyired-status-trio-core-invar.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "e261791dffc182a92b99ec1ec771ff56686045f2d773cccf03c5a2ad6d030906",
-      "created_at": "2026-12-19T16:25:27.296Z"
+      "content_hash": "07182bc3a9d73b031ce85517426535a8bf407a839c50277a403daaff41c037ec",
+      "created_at": "2026-12-23T04:05:36.114Z"
     },
     "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
@@ -57104,8 +57104,8 @@
       "title": "Architecture Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingyired-status-trio-learnings-architecture-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "dc324dd26d2b4a177712db07695d4b3121321cabf3df0ad0cf84148214baeff0",
-      "created_at": "2026-12-19T16:26:02.407Z"
+      "content_hash": "7eaa4e0811bfa33a5493ad8bbc5ed7e7de0e69ec86dcafae4a0a92212e1f61f6",
+      "created_at": "2026-12-23T04:05:49.349Z"
     },
     "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants",
@@ -83053,8 +83053,8 @@
       "title": "Technical Construction Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-projectdiscovery-nuclei-technical-construction-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "b107098bd2a9f67bef41b6a80422ae7e0d09d0625f380f3a66730f49a6193f96",
-      "created_at": "2026-12-22T04:34:23.947Z"
+      "content_hash": "fc2558265cca66ca20ebc571fd58e69e5fac91c3dccf95c4e20acc6dfcd2ab08",
+      "created_at": "2026-12-23T04:05:39.968Z"
     },
     "DOM-H-58831AD2": {
       "record_id": "DOM-H-58831AD2",

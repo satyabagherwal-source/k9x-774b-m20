@@ -21202,3 +21202,8 @@
 | `CYCLE-20261223-HAEE` | `2026-12-23T03:50:21.926Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15556` | Yes (`e054b917...`) |
 | `CYCLE-20261223-HEMO` | `2026-12-23T03:50:27.408Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15557` | Yes (`f0accea0...`) |
 | `CYCLE-20261223-HG8C` | `2026-12-23T03:50:29.484Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15558` | Yes (`1c1d9b6d...`) |
+| `CYCLE-20261223-0O9L` | `2026-12-23T04:05:26.361Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`ba7a25fd...`) |
+| `CYCLE-20261223-0UR6` | `2026-12-23T04:05:34.770Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15559` | Yes (`a894d13c...`) |
+| `CYCLE-20261223-0W28` | `2026-12-23T04:05:36.464Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15560` | Yes (`bbeec282...`) |
+| `CYCLE-20261223-0XZM` | `2026-12-23T04:05:38.962Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15561` | Yes (`4199c9d3...`) |
+| `CYCLE-20261223-10LO` | `2026-12-23T04:05:42.348Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15562` | Yes (`dff5008d...`) |

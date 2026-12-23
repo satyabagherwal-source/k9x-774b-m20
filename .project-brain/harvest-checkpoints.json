@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T03:50:29.501Z",
+  "last_updated": "2026-12-23T04:05:42.367Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
-      "verified_at": "2026-12-22T21:12:22.512Z",
+      "content_hash": "4199c9d31fcda769cd8820344ad4ca4a7871fbe20ad178bc00e8e6f886328b44",
+      "verified_at": "2026-12-23T04:05:38.981Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T21:12:22.512Z"
+      "last_updated": "2026-12-23T04:05:38.981Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
-      "verified_at": "2026-12-21T23:18:11.910Z",
+      "content_hash": "bbeec282bf85561405c8e8171cc7e2fc0d39560f51aaa6d0f4fc2b64ef2fc381",
+      "verified_at": "2026-12-23T04:05:36.495Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:18:11.910Z"
+      "last_updated": "2026-12-23T04:05:36.495Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
-      "verified_at": "2026-12-21T20:43:24.095Z",
+      "content_hash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
+      "verified_at": "2026-12-23T04:05:42.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:43:24.095Z"
+      "last_updated": "2026-12-23T04:05:42.366Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -18621,14 +18621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-mini",
-      "content_hash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
-      "verified_at": "2026-12-17T05:26:35.279Z",
+      "content_hash": "ba7a25fde21f99beccb2fb347f51f7c9241e2cc260cd194e89deda718753302d",
+      "verified_at": "2026-12-23T04:05:26.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:26:35.279Z"
+      "last_updated": "2026-12-23T04:05:26.381Z"
     },
     "unovue/reka-ui": {
       "repository": "unovue/reka-ui",
@@ -18831,14 +18831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingyired-status-trio",
-      "content_hash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
-      "verified_at": "2026-12-19T16:25:26.686Z",
+      "content_hash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
+      "verified_at": "2026-12-23T04:05:34.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:25:26.686Z"
+      "last_updated": "2026-12-23T04:05:34.792Z"
     },
     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",

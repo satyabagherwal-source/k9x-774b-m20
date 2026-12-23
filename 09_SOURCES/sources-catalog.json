@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "109286dc",
+    "sourceVersion": "0051d02f",
     "license": "MIT",
-    "contentHash": "faa03312f50be4667ad47698718ae22be024f3f94898ade756bdf90c21414e0d",
-    "lastHarvestedAt": "2026-12-22T21:12:22.501Z",
+    "contentHash": "4199c9d31fcda769cd8820344ad4ca4a7871fbe20ad178bc00e8e6f886328b44",
+    "lastHarvestedAt": "2026-12-23T04:05:38.968Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "13df7d0b",
+    "sourceVersion": "365bfd42",
     "license": "MPL-2.0",
-    "contentHash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
-    "lastHarvestedAt": "2026-12-21T23:18:11.900Z",
+    "contentHash": "bbeec282bf85561405c8e8171cc7e2fc0d39560f51aaa6d0f4fc2b64ef2fc381",
+    "lastHarvestedAt": "2026-12-23T04:05:36.473Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "1855fd57",
+    "sourceVersion": "fb14e859",
     "license": "MIT",
-    "contentHash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
-    "lastHarvestedAt": "2026-12-21T20:43:24.086Z",
+    "contentHash": "dff5008d449c9ec041328d143c62c0e7d121c0b7089d68683230691890733e6e",
+    "lastHarvestedAt": "2026-12-23T04:05:42.354Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -12375,8 +12375,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
     "sourceVersion": "hf-zyphra-zonos3-mini",
     "license": "Open-Source",
-    "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
-    "lastHarvestedAt": "2026-12-17T05:26:35.258Z",
+    "contentHash": "ba7a25fde21f99beccb2fb347f51f7c9241e2cc260cd194e89deda718753302d",
+    "lastHarvestedAt": "2026-12-23T04:05:26.367Z",
     "learningId": "learn-huggingface-zyphra-zonos3-mini"
   },
   "unovue-reka-ui": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "9b19c7c7",
+    "sourceVersion": "4a735f1e",
     "license": "Apache-2.0",
-    "contentHash": "59b7c9441d996ec70048d45b917b9561c71f27c87b95e4efd40cd3c9485276c5",
-    "lastHarvestedAt": "2026-12-19T16:25:26.678Z",
+    "contentHash": "a894d13ca4fa06c9e2d5db85626e023ad425b800df8c1405318ae4a3f2d4c7a7",
+    "lastHarvestedAt": "2026-12-23T04:05:34.778Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {

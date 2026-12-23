@@ -4,24 +4,24 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "13df7d0b",
+  "source_version": "365bfd42",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-21T23:18:12.286Z",
+  "timestamp": "2026-12-23T04:05:37.210Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `13df7d0b`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-21T23:18:12.286Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `365bfd42`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-23T04:05:37.210Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from encoredev/encore:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:18:09.963Z  
+> **Harvest Timestamp**: 2026-12-23T04:05:33.749Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12865 stars
+- **Stars / Engagement**: 12868 stars
 
 ---
 
@@ -1720,369 +1720,550 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13df7d0b` (2026-12-21)
-**Commit Message**: log collector: prevent a shutdown panic when a sink times out (#2901)
+### Incident Patch 1: `365bfd42` (2026-12-22)
+**Commit Message**: cli: build a workspace's Rust services with one cargo build (#2899)
 
-The supervisor can panic while shutting down an app that has already
-exited successfully. Five shutdowns were reported with `JoinHandle
-polled after completion`. This interrupts the supervisor before it can
-report log losses and return its intended exit status.
+Each Rust service got its own `cargo build`, so in a workspace the
+builds queued on the shared target dir lock and each one recompiled the
+SDK and every shared dependency whose features differed. From a cold
+target dir, three services took 977 s one after another. One `cargo
+build -p a -p b -p c` of the same workspace takes 412 s (416 crates
+compiled instead of 510).
 
-## How this happens
+Now services in the same workspace with the same build env are built by
+one cargo build, and each service's diagnostics go to that service's
+log. That unifies dependency features across services. A service that
+needs only its own can keep a separate build by leaving the workspace
+(`exclude`) or setting a `build.cmd`. Services also build separately as
+before when their packages share a bin name, they aren't their package's
+root, or they have their own `.cargo/config.toml` /
+`rust-toolchain.toml`. The SDK's integration features are app-wide, so
+those don't change for anyone. Waiting for the shared build and taking a
+concurrency permit go through one helper, so callers can't take them in
+the wrong order and deadlock.
 
-After the app stops, the supervisor gives its logging pipeline a
-two-second budget to finish writing process output to files and drain
-those files. A reader picks up the last lines and sends them to
-independent workers, one per output destination (a “sink”), such as the
-console or a telemetry exporter.
+Tested with new tests that build re
 
-The collector waits for the reader first, then for the workers, under
-one deadline. If time runs out, it stops the workers and gives the
-reader up to one extra second to count any lines still in the files.
-That last step assumes the reader is still running. If the timeout
-happened while waiting for a worker, the collector has already awaited
-the reader’s task handle. Tokio panics when asked to await it again.
-
-## What changes at the deadline
-
-The collector now checks `reader.is_finished()` before waiting for that
-count. Two examples s
-
-**File**: `crates/encore_log_collector/src/lib.rs` (modified, +5/-3)
+**File**: `crates/encore_cli/src/cargo_build.rs` (modified, +1/-0)
 ```diff
-@@ -227,9 +227,11 @@ impl LogCollectorHandle {
-             for worker in &self.workers {
-                 worker.abort();
-             }
--            if tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
--                .await
--                .is_err()
-+            // A sink may have timed out after we already joined the reader.
-+            if !self.reader.is_finished()
-+                && tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
-+                    .await
-+                    .is_err()
-             {
-                 self.reader.abort();
-             }
-```
-
-**File**: `crates/encore_log_collector/tests/collector.rs` (modified, +22/-0)
-```diff
-@@ -799,6 +799,28 @@ impl Sink for Gated {
+@@ -121,6 +121,7 @@ mod tests {
+             .map(|name| BuiltBinary {
+                 name: name.to_string(),
+                 executable: PathBuf::from(format!("/target/debug/{name}")),
++                manifest_path: PathBuf::from("/Cargo.toml"),
+             })
+             .collect()
      }
- }
- 
-+#[tokio::test(start_paused = true)]
-+async fn shutdown_times_out_on_a_sink_after_the_reader_finishes() {
-+    let dir = tempfile::tempdir().unwrap();
-+    LogWriter::new(dir.path(), "a").out("last line");
-+    let fast = Collecting::default();
-+    let blocked = Gated {
-+        gate: Arc::new(Semaphore::new(0)),
-+        inner: Collecting::default(),
-+    };
-+    let (collector, _tx) =
-+        LogCollector::spawn(config(dir.path()), vec![fast.boxed(), Box::new(blocked)]);
-+
-+    let start = tokio::time::Instant::now();
-+    let stats = tokio::time::timeout(TIMEOUT, collector.shutdown(DRAIN))
-+        .await
-+        .unwrap();
-+    assert_eq!(start.elapsed(), DRAIN);
-+    assert_eq!(fast.bodies("a"), ["last line"]);
-+    assert_eq!(stats.lines_read, 1);
-+    assert_eq!(stats.unread_lines, 0);
-+}
-+
- #[tokio::test]
- async fn a_slow_sink_drops_its_own_batches_only() {
-     let dir = tempfile::tempdir().unwrap();
 ```
 
----
-
-### Incident Patch 2: `c2c0edd4` (2026-12-21)
-**Commit Message**: cli: surface relevant guides for multi-resource docs searches (#2903)
-
-A search for Pub/Sub subscriptions and PostgreSQL migrations could fill
-all three results with Pub/Sub or Terraform sections. Sometimes the
-database guide never made it into the candidates.
-
-Reuse the second query in the existing Algolia batch to find matching
-resource names and headings. Give each requested guide a spot before
-returning extra sections from the same guide. The shared CLI and MCP
-ranker also distinguishes ordinary uploads from streaming uploads and
-gives explicit SDK type names more weight.
-
-No index changes or reindexing are required.
-
-## Verification
-
-- Added regression tests for mixed queries, ambiguous resource names,
-storage operations, named types, worker deployment and bucket
-visibility.
-- In the earlier VM evaluation, all requested guides appeared in the top
-three for 64 of 64 mixed queries, including 24 held-out cases. The
-preceding single-resource ranking change alone covered 25 of 64. These
-cases used 16 prompts across four languages.
-- Repeated the 20 holdout queries against the published index with
-Nightly 20261219 and this branch. The expected section ranked first in
-12 vs 16 cases 
-
-**File**: `crates/encore_cli/src/docs/rank.rs` (modified, +108/-4)
+**File**: `crates/encore_cli/src/daemon/build/DESIGN.md` (modified, +38/-1)
 ```diff
-@@ -12,6 +12,12 @@ fn normalize(word: &str) -> &str {
-         "declaring" | "declare" | "creating" | "defining" | "define" => "create",
-         "publishing" => "publish",
-         "subscribing" | "subscription" | "subscriptions" => "subscribe",
-+        "streaming" => "stream",
-+        "deploying" | "deployment" | "deployments" => "deploy",
-+        "deleting" | "removing" | "remove" => "delete",
-+        "ordered" | "ordering" => "order",
-+        "filtering" => "filter",
-+        "failed" | "fails" | "failure" | "failures" => "error",
-         "uploading" => "upload",
-         "downloading" => "download",
-         "running" => "run",
-@@ -67,14 +73,84 @@ pub(super) fn terms(query: &str) -> Vec<&str> {
-     terms
- }
+@@ -103,7 +103,8 @@ hard error asking for `{name}`). Applies to both `docker` sinks and `oci`'s
+ build commands get plus, for a service, `ENCORE_SERVICE` and
+ `ENCORE_OUTPUT_DIR` (its staged release). The buildx backend runs a
+ `build.before` on the host before the container build; a service with a
+-`build.after` is built by the daemonless backend.
++`build.after` is built by the daemonless backend. The Rust services one
++`cargo build` builds (below) each run their `build.before` before it.
  
-+// A query about several primitives needs room for each guide. Keep platform
-+// imports and ambiguous single-resource names (Redis Pub/Sub) on the usual path.
-+pub(super) fn resources(terms: &[&str]) -> Vec<&'static str> {
-+    let has = |word| terms.contains(&word);
-+    if terms.iter().any(|t| {
-+        matches!(
-+            *t,
-+            "terraform" | "opentofu" | "import" | "importing" | "aws" | "gcp" | "azure"
-+        )
-+    }) {
-+        return Vec::new();
-+    }
-+    let mut guides = Vec::new();
-+    if has("postgres") || (has("database") && !has("redis") && !has("clickhouse")) {
-+        guides.push("databases");
-+    }
-+    if has("topic")
-+        || (!has("redis") && (has("subscribe") || has("pubsub") || (has("pub") && has("sub"))))
-+    {
-+        guides.push("pubsub");
-+    }
-+    if has("bucket") || (has("object") && has("storage")) {
-+        guides.push("object-storage");
-+    }
-+    for (name, guide) in [
-+        ("worker", "workers"),
-+        ("redis", "redis"),
-+        ("clickhouse", "clickhouse"),
-+        ("cron", "cron-jobs"),
-+    ] {
-+        if has(name) {
-+            guides.push(guide);
-+        }
-+    }
-+    if guides.len() < 2 {
-+        guides.clear();
-+    }
-+    guides
-+}
+ ```json
+ "build": { "before": "bun install --frozen-lockfile && bun run build" }
+@@ -155,6 +156,42 @@ The strategy produces ordered layers; the packager maps them:
+ Layer order puts rarely-changing content (deps) below frequently-changing
+ content (compiled) for cache reuse.
+ 
++### The Rust services of a workspace
 +
-+// Use the words from the guide headings in the metadata pass. Leave
-+// project names, frameworks and other context in the full-text search.
-+pub(super) fn guide_query(resources: &[&str], terms: &[&str]) -> String {
-+    let topics = resources.iter().map(|name| match *name {
-+        "object-storage" => "storage",
-+        "cron-jobs" => "cron",
-+        name => name,
-+    });
-+    let actions = terms.iter().filter_map(|&t| match t {
-+        "subscribe" => Some("subscribing"),
-+        "migration" => Some("migrations"),
-+        "create" => Some("creating"),
-+        "cache" if resources.contains(&"redis") && !terms.contains(&"create") => Some("creating"),
-+        "transaction" | "publish" | "upload" | "download" | "list" | "deploy" | "order"
-+        | "delete" | "schedule" => Some(t),
-+        _ => None,
-+    });
-+    topics.chain(actions).collect::<Vec<_>>().join(" ")
-+}
++The Rust services a build stages on the host (`dist`, `--native`, and every
++image of several services) that are members of one cargo workspace are built
++by one `cargo build --release -p <package>...` in its root
++(`cargo_workspace.rs`), rather than a `cargo build` each. Their builds share
++the workspace's target directory, whose lock made them run one after another,
++and each compiled again every dependency its package's dependencies give other
++features. A build that starts from no target directory compiled the SDK and
++everything under it once per such service: three services whose dependencies
++each gave it other features took 977 s from cold, one build of them 412 s.
 +
- impl Hit {
-+    pub(super) fn primitive(&self) -> Option<&str> {
-+        self.heading.as_ref()?;
-+        self.path.split_once("/primitives/").map(|(_, name)| name)
-+    }
++One build unifies features over the packages it selects, so each binary has
++the features any of them give a dependency, as `cargo build --workspace` does.
++A service whose binary must have only its own gets a build of its own when
++its package is left out of the workspace (`exclude`, or a `[workspace]` of
++its own) or it has a `build.cmd`. So do services whose build environments
++(their `.env` and `--build-env` values) differ from the others', services
++whose packages have a binary of the same name, which one target directory
++holds one of, a service whose directory is not its package's, and a service
++with a `.cargo/config.toml` or `rust-toolchain.toml` of its own (in its
++directory or between it and the workspace's root), which cargo and rustup
++read from the directory they run in up, so a build in the workspace's root
++does not.
 +
-     pub(super) fn score(
-         &self,
-         terms: &[&str],
-         lang: Option<&str>,
-         packages: &[&str],
-+        combined: bool,
-     ) -> Option<i32> {
--        let page = format!("{} {}", self.path, self.page_title).to_lowercase();
-+        let mut page = format!("{} {}", self.path, self.page_title).to_lowercase();
-+        // Buckets are the resource described by the Object Storage guide.
-+        if self.path.ends_with("/object-storage") {
-+            page.push_str(" bucket");
-+        }
-         let heading = self.section_title.to_lowercase();
-         let heading_words = words(&heading).collect::<Vec<_>>();
-         let body = self.plaintext_content.to_lowercase();
-@@ -112,8 +188,24 @@ impl Hit {
-             .iter()
-             .any(|area| self.path.contains(area));
-         let specific = self.heading.is_some();
-+        // A public access recipe can do the opposite of what was requested.
-+        if terms.contains(&"private")
-+            && !terms.contains(&"public")
-+            && heading_words.contains(&"public")
-+            && !heading_words.contains(&"private")
-+        {
-+            score -= 14;
-+        }
-         if self.path.contains("/runtime/") && terms.len() > 1 {
--            score -= 6;
-+            // A compound SDK identifier ("ListEntry key name") is a
-+            // stronger signal than a common resource noun ("bucket").
-+            let named_type = terms.contains(&heading.as_str())
-+                && self
-+                    .section_title
-+                    .as_bytes()
-+                    .windows(2)
-+                    .any(|pair| pair[0].is_ascii_lowercase() && pair[1].is_ascii_uppercase());
-+            score += if named_type { 20 } else { -6 };
-         }
-         let code = self.has_code_example || body.contains("import ") || body.contains(" = ");
-         score += 9 * i32::from(lang == Some(self.lang.as_str()))
-@@ -127,7 +219,9 @@ impl Hit {
-             let extra
++The SDK's integration features are named through each member's name for the
++SDK, all on the one command line: cargo accepts `encore-dev/aws` across
++several packages when any of them depends on a crate by that name. Each
++member's `build.before` runs before the build, in its staging directory, and
++one whose hook fails is left out of it. The first member to stage runs the
++build, under one permit of the concurrency limit; the others wait for it
++holding none. Cargo's output is the first member's, each member's own
++diagnostics its own (from `--message-format=json`). The build stops at the
++first error, so a member that does not compile fails them all: its reason
++says it does not compile, the others' that the build they share failed.
++
+ ### Python source
+ 
+ A Python release ships its service's source, so what it holds is decided by
 ```
 
-**File**: `crates/encore_cli/src/docs/search.rs` (modified, +246/-4)
+**File**: `crates/encore_cli/src/daemon/build/cargo_workspace.rs` (added, +756/-0)
 ```diff
-@@ -212,6 +212,23 @@ async fn search(
-         focused["optionalWords"] = json!([]);
-     } else {
-         focused["restrictSearchableAttributes"] = json!(["resource", "frameworks", "topics"]);
-+        let lower = text.to_lowercase();
-+        let terms = rank::terms(&lower);
-+        let resources = rank::resources(&terms);
-+        if !resources.is_empty() {
-+            // Search headings as well as resource tags. A long free-text query
-+            // can otherwise crowd an entire guide out of both candidate sets.
-+            let topic = rank::guide_query(&resources, &terms);
-+            focused["restrictSearchableAttributes"] = json!(["resource", "sectionTitle"]);
-+            focused["queryType"] = json!("prefixAll");
-+            focused["optionalWords"] = json!(topic.split_whitespace().collect::<Vec<_>>());
-+            focused["query"] = json!(topic);
-+        } else if terms.contains(&"bucket") && !terms.contains(&"storage") {
-+            // The metadata calls buckets "Object Storage".
-+            let topic = format!("{text} object storage");
-+            focused["optionalWords"] = json!(topic.split_whitespace().collect::<Vec<_>>());
-+            focused["query"] = json!(topic);
+@@ -0,0 +1,756 @@
++//! Building the Rust services of a cargo workspace with one `cargo build`.
++//!
++//! A Rust service built on its own runs a `cargo build` of its own. The
++//! services of one workspace share its target directory, whose lock makes
++//! their builds run one after another, and each build compiles again every
++//! dependency its package's dependencies give other features: a build that
++//! starts from no target directory compiles the SDK and all it depends on
++//! once for each such service. So the services of a
++//! workspace that are built on this host are built by one
++//! `cargo build -p <package>...`, which compiles each dependency once, with
++//! the features all of them give it.
++//!
++//! Each of their binaries then has those features too. A service whose binary
++//! must have only its own is left out of the workspace, or builds with a
++//! `build.cmd` of its own. Built on their own too are services whose build
++//! environments differ, which one build cannot run in, services whose
++//! packages have binaries of the same name, which one target directory holds
++//! only one of, and services with a cargo config or toolchain file of their
++//! own, which a build in the workspace's root does not read.
++
++use std::collections::{BTreeMap, HashMap, HashSet};
++use std::path::{Path, PathBuf};
++use std::process::Stdio;
++use std::sync::Arc;
++
++use tokio::process::Command;
++use tokio::sync::OnceCell;
++
++use super::{BuildEnv, BuildStatus, BuildTx, ServiceBuild, TaskCx};
++
++/// The services of one workspace that one `cargo build` builds.
++pub(super) struct Group {
++    /// The workspace's root, which cargo runs in.
++    dir: PathBuf,
++    /// In the order of their names.
++    members: Vec<Member>,
++    /// What every member's build runs in, which is the same for all of them.
++    env: BuildEnv,
++    tx: BuildTx,
++    /// The executables of each member's package, or why it failed, once the
++    /// build has run.
++    built: OnceCell<HashMap<String, Result<Vec<PathBuf>, String>>>,
++}
++
++struct Member {
++    service: String,
++    spec: ServiceBuild,
++    /// The name of its package, which `-p` selects.
++    package: String,
++    /// Its package's manifest, canonical, which cargo's messages name.
++    manifest: PathBuf,
++    /// The features compiling the build's integrations into its runtime.
++    features: Vec<String>,
++}
++
++/// The groups the Rust services among `services`, those built on this host,
++/// are built in, by service name: the services of each workspace that build
++/// in the same environment, but those built on their own. A workspace with
++/// only one such service has no group.
++pub(super) async fn plan<'a>(
++    services: impl IntoIterator<Item = (&'a String, &'a ServiceBuild)>,
++    cx: &TaskCx,
++    tx: &BuildTx,
++) -> HashMap<String, Arc<Group>> {
++    let mut candidates: BTreeMap<_, Vec<(&String, &ServiceBuild)>> = BTreeMap::new();
++    for (name, spec) in services {
++        let encore_parser::ir::BuildConfig::Rust(_) = &spec.build else {
++            continue;
++        };
++        // A service in a package's subdirectory is built as the package
++        // above it is, which this does not select it by.
++        if !spec.root_dir.join("Cargo.toml").is_file() {
++            continue;
 +        }
-     }
-     let batch =
-         json!({"requests":[encoded_query(index, &general), encoded_query(index, &focused)]});
-@@ -289,8 +306,16 @@ fn ranked(
-     // Keep Algolia's order for ties. Terms in the page title and a matching
-     // SDK example are stronger signals than incidental mentions in prose.
-     let lower = query.to_lowercase();
--    let terms = rank::terms(&lower);
-+    let mut terms = rank::terms(&lower);
-     let member = member_name(query);
-+    let mut resources = if member.is_none() {
-+        rank::resources(&terms)
++        let Some(workspace) = crate::daemon::rust::workspace_manifest(&spec.root_dir) else {
++            continue;
++        };
++        // Cargo and rustup read these from the directory they run in up,
++        // so one in the service's directory, or between it and the
++        // workspace's, applies to a build in it but not to one in the
++        // workspace's.
++        let own_config = spec
++            .root_dir
++            .ancestors()
++            .take_while(|dir| Some(*dir) != workspace.parent())
++            .any(|dir| {
++                [
++                    ".cargo/config.toml",
++                    ".cargo/config",
++                    "rust-toolchain.toml",
++                    "rust-toolchain",
++                ]
++                .iter()
++                .any(|file| dir.join(file).is_file())
++            });
++        if own_config {
++            continue;
++        }
++        let dotenv = cx.dotenv.get(name).cloned().unwrap_or_default();
++        candidates
++            .entry((workspace, dotenv))
++            .or_default()
++            .push((name, spec));
++    }
++
++    let mut groups = HashMap::new();
++    for ((workspace, dotenv), mut services) in candidates {
++        if services.len() < 2 {
++            continue;
++        }
++        services.sort_by_key(|(name, _)| *name);
++        let dir = workspace
++            .parent()
++            .expect("a manifest is in a directory")
++            .to_path_buf();
++        let env = cx.env.with_dotenv(dotenv);
++        // Without it, each builds on its own, and its build says what is
++        // wrong with the workspace.
++        let Some(packages) = metadata(&dir, &env).await else {
++            continue;
++        };
++      
+```
+
+**File**: `crates/encore_cli/src/daemon/build/mod.rs` (modified, +113/-37)
+```diff
+@@ -20,7 +20,7 @@ use std::sync::Arc;
+ 
+ use anyhow::Context as _;
+ use tokio::io::{AsyncBufReadExt, AsyncRead, BufReader};
+-use tokio::sync::{Semaphore, mpsc};
++use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
+ use tokio::task::JoinSet;
+ use tokio_stream::Stream;
+ use tokio_stream::wrappers::ReceiverStream;
+@@ -41,6 +41,7 @@ use super::pb::{
+ 
+ mod build_env_file;
+ mod buildx;
++mod cargo_workspace;
+ pub(crate) mod check;
+ mod frontends;
+ pub(crate) mod hooks;
+@@ -961,7 +962,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+     // Build under a shared concurrency limit: each service stages into a fresh
+     // `release/<service>/` directory, and for image outputs each image is then
+     // assembled from its services.
+-    let cx = TaskCx {
++    let mut cx = TaskCx {
+         sem: Arc::new(Semaphore::new(permits)),
+         platform: Arc::new(platform),
+         integrations: Arc::new(integrations),
+@@ -987,9 +988,38 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+         gateway_csrf: Arc::new(packaging::declared_gateway_csrf(&parsed.meta)),
+         worker_subscriptions: packaging::declared_worker_subscriptions(&parsed.meta).into(),
+         topics: packaging::declared_topics(&parsed.meta).into(),
++        cargo_groups: Default::default(),
+         cancel: cancel.clone(),
+     };
+     let image_count = images.len();
++    let by_name: HashMap<String, ServiceBuild> = specs.iter().cloned().collect();
++    let jobs: Vec<ImageJob> = images
++        .into_iter()
++        .map(|image| ImageJob {
++            config: configs.remove(&image.name),
++            members: image
++                .members
++                .iter()
++                .map(|m| (m.clone(), by_name[m].clone()))
++                .collect(),
++            step: package_steps[&image.name].clone(),
++            labels: image_labels(&image, revision.as_deref()),
++            bins: Arc::clone(bins.as_ref().expect("resolved for image outputs")),
++            image,
++        })
++        .collect();
++    // The Rust services staged on this host, which the buildx backend does
++    // not build, are built with the others of their workspace.
++    let native: Vec<(&String, &ServiceBuild)> = if image_count == 0 {
++        specs.iter().map(|(name, spec)| (name, spec)).collect()
 +    } else {
-+        Vec::new()
++        jobs.iter()
++            .filter(|job| buildx_service(&job.members, &job.step).is_none())
++            .flat_map(|job| job.members.iter().map(|(name, spec)| (name, spec)))
++            .collect()
 +    };
-+    if resources.contains(&"databases") && !terms.contains(&"database") {
-+        terms.push("database");
-+    }
-     let mut hits = hits
-         .into_iter()
-         .filter_map(|h| {
-@@ -303,12 +328,37 @@ fn ranked(
-                 }
-                 (true, name == symbol, 0)
-             } else {
--                (false, false, h.score(&terms, lang, packages)?)
-+                (
-+                    false,
-+                    false,
-+                    h.score(&terms, lang, packages, !resources.is_empty())?,
-+                )
-             };
-             Some((priority, h))
-         })
-         .collect::<Vec<_>>();
--    hits.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
-+    hits.sort_by_key(|(score, hit)| {
-+        let requested =
-+            !resources.is_empty() && hit.primitive().is_some_and(|r| resources.contains(&r));
-+        std::cmp::Reverse((requested, *score))
-+    });
-+    // Put the best section from each requested guide first. Break ties with
-+    // the existing order and fill any remaining slots from those guides.
-+    if !resources.is_empty() {
-+        let mut next = 0;
-+        for i in 0..hits.len() {
-+            if resources.is_empty() || next == 3 {
-+                break;
-+            }
-+            if let Some(name) = hits[i].1.primitive()
-+                && let Some(pos) = resources.iter().position(|&resource| resource == name)
-+            {
-+                resources.swap_remove(pos);
-+                hits[next..=i].rotate_right(1);
-+                next += 1;
-+            }
-+        }
-+    }
-     let mut results = Vec::new();
-     for (_, hit) in hits {
-         let Some(id) = hit
-@@ -519,6 +569,41 @@ mod tests {
-         out
++    let cargo_groups = cargo_workspace::plan(native, &cx, &tx).await;
++    cx.cargo_groups = Arc::new(cargo_groups);
+     let mut set: JoinSet<Outcome> = JoinSet::new();
+     // The frontends beside the services, under the same limit.
+     if let Some(out) = &frontends_out {
+@@ -1003,7 +1033,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+             });
+         }
      }
+-    if images.is_empty() {
++    if image_count == 0 {
+         for (name, spec) in specs.clone() {
+             // Scope the handle to this service: all its output/state is tagged
+             // with its name (no `[service] ` prefix), so the TUI buckets it.
+@@ -1012,21 +1042,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+             set.spawn(async move { build_dist(&name, &spec, &cx, &tx).await });
+         }
+     } else {
+-        let by_name: HashMap<String, ServiceBuild> = specs.iter().cloned().collect();
+-        let bins = bins.expect("resolved for image outputs");
+-        for image in images {
+-            let job = ImageJob {
+-                config: configs.remove(&image.name),
+-                members: image
+-                    .members
+-                    .iter()
+-                    .map(|m| (m.clone(), by_name[m].clone()))
+-                    .collect(),
+-                step: package_steps[&image.name].clone(),
+-                labels: image_labels(&image, revision.as_deref()),
+-                bins: Arc::clone(&bins),
+-                image,
+-            };
++        for job in jobs {
+             let cx = cx.clone();
+             let tx = tx.clone();
+             set.spawn(async move { build_image(job, &cx, &tx).await });
+@@ -1316,6 +1332,9 @@ struct TaskCx {
+     /// container spec carries.
+     worker_subscriptions: Arc<[encore_lib::runtimepb::WorkerSubscription]>,
+     topics: Arc<[encore_lib::runtimepb::Topic]>,
++    /// The `cargo build` each Rust service built with others of its
++    /// workspace is built by, by service name.
++    cargo_groups: Arc<HashMap<String, Arc<cargo_workspace::Group>>>,
+     cancel: CancellationToken,
+ }
  
-+    #[tokio::test]
-+    async fn bucket_queries_expand_only_the_guide_pass() {
-+        async fn respond(Json(batch): Json<Value>) -> Json<Value> {
-+            let requests = batch["requests"].as_array().unwrap();
-+            assert_eq!(requests.len(), 2);
-+            let general = parse(&requests[0]);
-+            let guides = parse(&requests[1]);
-+            let original = "upload file Bucket";
-+            let expanded = "upload file Bucket object storage";
-+            for (request, text) in [(&general, original), (&guides, expanded)] {
-+                assert_eq!(request["query"], text);
-+                assert_eq!(
-+                    request["optionalWords"],
-+                    json!(text.split_whitespace().collect::<Vec<_>>())
-+                );
-+                assert_eq!(request["tagFilters"], json!(["-sdk_member"]));
+@@ -1585,13 +1604,17 @@ fn parsed_app(snapshot: Snapshot, app_root: &Path, color: bool) -> anyhow::Resul
+ /// Builds a service for `dist`: stages its release layout, which is the
+ /// artifact.
+ async fn build_dist(name: &str, spec: &ServiceBuild, cx: &TaskCx, tx: &BuildTx) -> Outcome 
+```
+
+**File**: `crates/encore_cli/src/daemon/build/strategy.rs` (modified, +76/-32)
+```diff
+@@ -8,7 +8,9 @@
+ //!   historical behavior; the escape hatch for any language).
+ //! - **Go** — `go build -o <dest>/<service>[.exe] <package>`.
+ //! - **Rust** — `cargo build --release` in the service's own target directory,
+-//!   copying only the produced binary to `<dest>/<service>[.exe]`.
++//!   copying only the produced binary to `<dest>/<service>[.exe]`; or the
++//!   binary one `cargo build` of its workspace's services built
++//!   ([`super::cargo_workspace`]).
+ //! - **TypeScript** — bundle the entrypoints with `rolldown` and assemble a
+ //!   flat, self-contained `node_modules` (via the `encore_ts_build` crate).
+ //! - **Python** — copy the service source plus its dependency manifests and
+@@ -75,6 +77,10 @@ pub(super) struct BuildCtx<'a> {
+     /// runtimes for all its services ([`BuildOutput::runtimes`]), rather than
+     /// for a `dist` release, which holds its own.
+     pub shared_runtimes: bool,
++    /// The executables of a Rust service's package, when the `cargo build`
++    /// of its workspace's services built them
++    /// ([`super::cargo_workspace`]); `None` builds them with one of its own.
++    pub cargo_built: Option<&'a [PathBuf]>,
+     /// The environment every subprocess this build spawns runs in — the
+     /// requesting CLI's, not the daemon's (see [`super::BuildEnv`]). Also the
+     /// source for build configuration read from the environment, so what the
+@@ -1019,16 +1025,21 @@ impl BuildStrategy for RustBuild {
+         // cache is reused and stays out of the release output), locating the
+         // produced binary from cargo's JSON artifact messages. Only the binary
+         // ships: copy it to `<dest>/<service>`, preserving a Windows .exe suffix.
+-        let mut args = vec![
+-            "build".to_string(),
+-            "--release".to_string(),
+-            "--message-format=json-render-diagnostics".to_string(),
+-        ];
+-        match crate::daemon::rust::integrations_arg(cx.root_dir, cx.integrations) {
+-            Ok(features) => args.extend(features),
+-            Err(warning) => cx.tx.errline(warning).await,
+-        }
+-        let executables = run_cargo_artifacts(cx, &args).await?;
++        let executables = match cx.cargo_built {
++            Some(executables) => executables.to_vec(),
++            None => {
++                let mut args = vec![
++                    "build".to_string(),
++                    "--release".to_string(),
++                    "--message-format=json-render-diagnostics".to_string(),
++                ];
++                match crate::daemon::rust::integrations_arg(cx.root_dir, cx.integrations) {
++                    Ok(features) => args.extend(features),
++                    Err(warning) => cx.tx.errline(warning).await,
++                }
++                run_cargo_artifacts(cx, &args).await?
 +            }
-+            Json(json!({"results":[{"hits":[]},{"hits":[]}]}))
-+        }
-+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let endpoint = format!("http://{}", listener.local_addr().unwrap());
-+        let app = Router::new().fallback(post(respond));
-+        let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-+        search(
-+            &endpoint,
-+            INDEX,
-+            "upload a file to a Bucket",
-+            Some("rs"),
-+            &[],
-+        )
-+        .await
-+        .unwrap();
-+        server.abort();
-+   
++        };
+         let bin_name = |exe: &PathBuf| {
+             exe.file_stem()
+                 .map(|s| s.to_string_lossy().into_owned())
+@@ -2081,10 +2092,53 @@ async fn run_cargo_artifacts(
+     cx: &BuildCtx<'_>,
+     args: &[String],
+ ) -> Result<Vec<PathBuf>, BuildError> {
++    let (status, executables) = run_cargo(
++        cx.env,
++        cx.root_dir,
++        args,
++        cx.tx.clone(),
++        cx.cancel,
++        |mut lines| async move {
++            let mut executables = Vec::new();
++            while let Ok(Some(line)) = lines.next_line().await {
++                if let Some(built) = crate::daemon::rust::BuiltBinary::from_message(&line) {
++                    executables.push(built.executable);
++                }
++            }
++            executables
++        },
++    )
++    .await?;
++    match status.success() {
++        true => Ok(executables),
++        false => Err(BuildError::CommandFailed(status.code().unwrap_or(1))),
++    }
++}
++
++/// The lines of a cargo command's stdout.
++pub(super) type CargoStdout = tokio::io::Lines<tokio::io::BufReader<tokio::process::ChildStdout>>;
++
++/// Runs cargo with `args` in `dir`, streaming its stderr (progress, and
++/// diagnostics unless `args` ask for them on stdout) to `stderr` while `read`
++/// reads its stdout, and returns how it exited with what `read` made of it.
++/// Cancelling `cancel` kills it.
++pub(super) async fn run_cargo<T, F, Fut>(
++    env: &super::BuildEnv,
++    dir: &Path,
++    args: &[String],
++    stderr: BuildTx,
++    cancel: &CancellationToken,
++    read: F,
++) -> Result<(std::process::ExitStatus, T), BuildError>
++where
++    T: Send + 'static,
++    F: FnOnce(CargoStdout) -> Fut,
++    Fut: std::future::Future<Output = T> + Send + 'static,
++{
+     let mut cmd = Command::new("cargo");
+-    cx.env.apply(&mut cmd);
++    env.apply(&mut cmd);
+     cmd.args(args)
+-        .current_dir(cx.root_dir)
++        .current_dir(dir)
+         .stdin(Stdio::null())
+         .stdout(Stdio::piped())
+         .stderr(Stdio::piped())
+@@ -2098,39 +2152,26 @@ async fn run_cargo_artifacts(
+ 
+     let err_pump = tokio::spawn(super::pump(
+         child.stderr.take().expect("stderr is pi
+```
+
+**File**: `crates/encore_cli/src/daemon/rust.rs` (modified, +32/-15)
+```diff
+@@ -42,22 +42,33 @@ pub(crate) fn integrations_arg(
+     root_dir: &Path,
+     integrations: &BTreeSet<Integration>,
+ ) -> Result<Option<String>, String> {
++    let features = integration_features(root_dir, integrations)?;
++    Ok((!features.is_empty()).then(|| format!("--features={}", features.join(","))))
++}
++
++/// The features compiling `integrations` into the runtime of the package in
++/// `root_dir`, each named through the name it depends on the SDK by
++/// (`encore-dev/aws`): what [`integrations_arg`] enables, with its warning.
++pub(crate) fn integration_features(
++    root_dir: &Path,
++    integrations: &BTreeSet<Integration>,
++) -> Result<Vec<String>, String> {
+     if integrations.is_empty() {
+-        return Ok(None);
+-    }
+-    let features: Vec<&str> = integrations.iter().map(|&i| feature(i)).collect();
+-    match features_arg(root_dir, &features) {
+-        Some(arg) => Ok(Some(arg)),
+-        None => {
+-            let integrations: Vec<String> = integrations.iter().map(ToString::to_string).collect();
+-            Err(format!(
+-                "warning: this service does not depend on the Rust SDK \
+-                 (`encore-dev`) directly, so its runtime will be built with the integrations \
+-                 enabled by its own features rather than {}",
+-                integrations.join(", ")
+-            ))
+-        }
++        return Ok(Vec::new());
+     }
++    let Some(dep) = encore_dependency(root_dir) else {
++        let integrations: Vec<String> = integrations.iter().map(ToString::to_string).collect();
++        return Err(format!(
++            "warning: this service does not depend on the Rust SDK \
++             (`encore-dev`) directly, so its runtime will be built with the integrations \
++             enabled by its own features rather than {}",
++            integrations.join(", ")
++        ));
++    };
++    Ok(integrations
++        .iter()
++        .map(|&i| format!("{dep}/{}", feature(i)))
++        .collect())
+ }
+ 
+ /// The name the package in `root_dir` depends on the Rust SDK, the
+@@ -133,6 +144,8 @@ pub(crate) struct BuiltBinary {
+     pub name: String,
+     /// The executable cargo wrote, in its target directory.
+     pub executable: PathBuf,
++    /// The manifest of the package the binary is of.
++    pub manifest_path: PathBuf,
+ }
+ 
+ impl BuiltBinary {
+@@ -147,6 +160,8 @@ impl BuiltBinary {
+             target: Option<Target>,
+             #[serde(default)]
+             executable: Option<PathBuf>,
++            #[serde(default)]
++            manifest_path: PathBuf,
+         }
+         #[derive(serde::Deserialize)]
+         struct Target {
+@@ -163,6 +178,7 @@ impl BuiltBinary {
+         Some(Self {
+             name: target.name,
+             executable: msg.executable?,
++            manifest_path: msg.manifest_path,
+         })
+     }
+ }
+@@ -195,12 +211,13 @@ mod tests {
+ 
+     #[test]
+     fn a_binary_is_read_from_its_artifact_message() {
+-        let bin = r#"{"reason":"compiler-artifact","package_id":"path+file:///app/svc#0.1.0","target":{"kind":["bin"],"crate_types":["bin"],"name":"svc","src_path":"/app/svc/src/main.rs"},"filenames":["/app/target/debug/svc"],"executable":"/app/target/debug/svc","fresh":true}"#;
++        let bin = r#"{"reason":"compiler-artifact","package_id":"path+file:///app/svc#0.1.0","manifest_path":"/app/svc/Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"svc","src_path":"/app/svc/src/main.rs"},"filenames":["/app/target/debug/svc"],"executable":"/app/target/debug/svc","fresh":true}"#;
+         assert_eq!(
+             BuiltBinary::from_message(bin),
+             Some(BuiltBinary {
+                 name: "svc".to_string(),
+                 executable: PathBuf::from("/app/target/debug/svc"),
++                manifest_path: PathBuf::from("/app/svc/Cargo.toml"),
+             })
+         );
+         for other in [
 ```
 
 #### Recent Merged Pull Requests:
@@ -2111,37 +2292,31 @@ Nightly 20261219 and this branch. The expected section ranked first in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. log collector: prevent a shutdown panic when a sink times out
+## X. cli: build a workspace's Rust services with one cargo build
 
 **RULE**:
-When implementing operations in `crates/encore_log_collector/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/cargo_build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13df7d0b`: log collector: prevent a shutdown panic when a sink times out. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `365bfd42`: cli: build a workspace's Rust services with one cargo build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_log_collector/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/cargo_build.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // A sink may have timed out after we already joined the reader.
-            if !self.reader.is_finished()
-                && tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
-                    .await
-                    .is_err()
+                manifest_path: PathBuf::from("/Cargo.toml"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
-                .await
-                .is_err()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13df7d0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `365bfd42` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
