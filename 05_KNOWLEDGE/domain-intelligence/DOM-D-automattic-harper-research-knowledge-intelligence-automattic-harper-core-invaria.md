@@ -4,24 +4,24 @@
 {
   "source_repository": "Automattic/harper",
   "source_url": "https://github.com/Automattic/harper",
-  "source_version": "2d242eb1",
+  "source_version": "0fac90b7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:58:48.190Z",
+  "timestamp": "2026-12-23T02:19:46.231Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-automattic-harper",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `2d242eb1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:58:48.190Z`  
+> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `0fac90b7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T02:19:46.231Z`  
 > **Learning ID**: `learn-github-automattic-harper`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Automattic/harper:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:58:45.348Z  
+> **Harvest Timestamp**: 2026-12-23T02:19:44.374Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18518 stars
+- **Stars / Engagement**: 18580 stars
 
 ---
 
@@ -1422,13 +1422,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5296** (2026-12-22): **False positive with `WrongNegative` linter**
+  *Symptoms*: <img width="492" height="273" alt="image" src="https://github.com/user-attachments/assets/1705638a-a2aa-4452-b578-9ee488d0318b" />
+
 - **Issue #5261** (2026-12-19): **False positive with `ToTwoToo` lint**
   *Symptoms*: ## What got flagged?  Once dutch oven is hot enough, add short ribs and increase heat to medium.  ## Why is this incorrect?  Harper suggests: "Use `too` here to mean ‘also’ or an excessive degree."  However, "increase heat too medium" is incorrect and the original sentence should have been accepted. 
   **Post-Mortem & Fix Analysis**:
   > Confirmed. Thank you.  <img width="677" height="255" alt="image" src="https://github.com/user-attachments/assets/a786141f-e103-4ae1-b375-294889e7ea89" />
-
-- **Issue #5251** (2026-12-17): **The `WrongNegative` rule is getting triggered by "deprecations", which should be silently accepted.**
-  *Symptoms*: <img width="565" height="291" alt="image" src="https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8" />  I suspect it may simply be "deprecation" marked as `/m` (mass noun only) rather than as `/w` (mass _and_ count noun) in the dictionary?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1445,61 +1445,167 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d242eb1` (2026-12-19)
-**Commit Message**: fix(core): stop flagging "to medium" as "too" (#5272)
+### Incident Patch 1: `ec67d796` (2026-12-22)
+**Commit Message**: fix: remove forgotten debug printf from `LookingForwardTo` (#5319)
 
-**File**: `harper-core/src/linting/to_two_too/mod.rs` (modified, +8/-0)
+This was pointed out in https://github.com/gaurabh-pei/nogrammerly/pull/42
+
+**File**: `harper-core/src/linting/looking_forward_to.rs` (modified, +0/-1)
 ```diff
-@@ -71,6 +71,14 @@ mod tests {
-         assert_no_lints("I am too hungry.", test_linter());
-     }
+@@ -68,7 +68,6 @@ impl ExprLinter for LookingForwardTo {
+                 format!("{verb}ing")
+             };
  
+-        println!("gerund_form: -{gerund_form}- -- verb: -{verb}-");
+         Some(Lint {
+             span,
+             lint_kind: LintKind::WordChoice,
+```
+
+---
+
+### Incident Patch 2: `e5ec7db4` (2026-12-22)
+**Commit Message**: fix(core): don't flag `uni` as a wrong negative (#5316)
+
+`WrongNegative` suggested "dei" for "uni" (short for "university") because
+"un" is a negative prefix and "DEI" is in the dictionary.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `harper-core/src/linting/wrong_negative.rs` (modified, +9/-1)
+```diff
+@@ -14,7 +14,7 @@ fn looks_negative_but_oov(token: &Token, source: &[char]) -> bool {
+             .starts_with_any_ignore_ascii_case_str(NEGATIVE_PREFIXES)
+         && !token
+             .get_ch(source)
+-            .eq_any_ignore_ascii_case_str(&["una", "defo", "deque", "deus"])
++            .eq_any_ignore_ascii_case_str(&["una", "uni", "defo", "deque", "deus"])
+ }
+ 
+ pub struct WrongNegative<D: Dictionary + 'static> {
+@@ -205,4 +205,12 @@ mod tests {
+             WrongNegative::new(FstDictionary::curated()),
+         );
+     }
++
 +    #[test]
-+    fn no_lint_on_to_medium() {
++    fn dont_flag_uni_issue_5296() {
 +        assert_no_lints(
-+            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
-+            test_linter(),
++            "We met at uni and stayed friends after graduating.",
++            WrongNegative::new(FstDictionary::curated()),
 +        );
 +    }
+ }
+```
+
+---
+
+### Incident Patch 3: `30375efd` (2026-12-21)
+**Commit Message**: fix(ls): expose the workspace dictionary action as a quick fix (#5021)
+
+* fix(ls): expose the workspace dictionary action as a quick fix
+
+* fix(ls): expose all dictionary actions as quick fixes
+
+**File**: `harper-ls/src/diagnostics.rs` (modified, +59/-18)
+```diff
+@@ -91,24 +91,25 @@ pub fn lint_to_code_actions<'a>(
+ 
+     if lint.lint_kind.is_spelling() {
+         let orig = lint.get_str(source);
+-
+-        results.push(CodeActionOrCommand::Command(Command::new(
+-            format!("Add \"{orig}\" to the user dictionary."),
+-            "HarperAddToUserDict".to_string(),
+-            Some(vec![orig.clone().into(), uri.to_string().into()]),
+-        )));
+-
+-        results.push(CodeActionOrCommand::Command(Command::new(
+-            format!("Add \"{orig}\" to the workspace dictionary."),
+-            "HarperAddToWSDict".to_string(),
+-            Some(vec![orig.clone().into(), uri.to_string().into()]),
+-        )));
+-
+-        results.push(CodeActionOrCommand::Command(Command::new(
+-            format!("Add \"{orig}\" to the file dictionary."),
+-            "HarperAddToFileDict".to_string(),
+-            Some(vec![orig.into(), uri.to_string().into()]),
+-        )));
++        let uri = uri.to_string();
 +
-     #[test]
-     fn flags_to_with_irregular_whitespace() {
-         assert_lint_count("She was to\t   tired.", test_linter(), 1);
-```
-
-**File**: `harper-core/src/linting/to_two_too/to_too_adjective_end.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ impl Default for ToTooAdjectiveEnd {
-             .then_kind_is_but_is_not_except(
-                 TokenKind::is_adjective,
-                 TokenKind::is_verb,
--                &["standard", "only"],
-+                &["standard", "only", "medium"],
-             )
-             .then_optional_whitespace()
-             .then_optional(SequenceExpr::any_word())
-```
-
-**File**: `harper-core/src/linting/to_two_too/to_too_adjective_punct.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ impl Default for ToTooAdjectivePunct {
-             .then_kind_is_but_is_not_except(
-                 TokenKind::is_adjective,
-                 TokenKind::is_verb,
--                &["standard", "only"],
-+                &["standard", "only", "medium"],
-             )
-             .then_optional_whitespace()
-             .then_sentence_terminator();
++        for (scope, command) in [
++            ("user", "HarperAddToUserDict"),
++            ("workspace", "HarperAddToWSDict"),
++            ("file", "HarperAddToFileDict"),
++        ] {
++            let title = format!("Add \"{orig}\" to the {scope} dictionary.");
++            results.push(CodeActionOrCommand::CodeAction(CodeAction {
++                title: title.clone(),
++                kind: Some(CodeActionKind::QUICKFIX),
++                command: Some(Command::new(
++                    title,
++                    command.to_string(),
++                    Some(vec![orig.clone().into(), uri.clone().into()]),
++                )),
++                ..CodeAction::default()
++            }));
++        }
+     }
+ 
+     if config.force_stable {
+@@ -138,3 +139,43 @@ fn lint_to_diagnostic(
+         data: None,
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use harper_core::{Span, linting::LintKind};
++
++    #[test]
++    fn spelling_lint_offers_all_dictionary_quick_fixes() {
++        let word = "mispelt";
++        let document = Document::new_markdown_default_curated(word);
++        let uri: Uri = "file:///example.md".parse().unwrap();
++        let lint = Lint {
++            span: Span::new(0, word.len()),
++            lint_kind: LintKind::Spelling,
++            ..Lint::default()
++        };
++
++        let actions = lint_to_code_actions(&lint, &uri, &document, &CodeActionConfig::default());
++        let quick_fixes: Vec<_> = actions
++            .into_iter()
++            .filter_map(|action| match action {
++                CodeActionOrCommand::CodeAction(action)
++                    if action.kind == Some(CodeActionKind::QUICKFIX) =>
++                {
++                    action.command.map(|command| command.command)
++                }
++                _ => None,
++            })
++            .collect();
++
++        assert_eq!(
++            quick_fixes,
++            [
++                "HarperAddToUserDict",
++                "HarperAddToWSDict",
++                "HarperAddToFileDict"
++            ]
++        );
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5321** (2026-12-22): Feat/desktop apple mail (@elijah-potter)
+- **PR #5319** (2026-12-22): fix: remove forgotten debug printf from `LookingForwardTo` (@hippietrail)
+- **PR #5316** (2026-12-22): fix(core): don't flag `uni` as a wrong negative (@NINJA981)
+- **PR #5312** (2026-12-21): refactor: move iteration out of `ExprLinter::preceded_by_word()` (@hippietrail)
 - **PR #5275** (2026-12-18): feat: two fold→twofold (@hippietrail)
 - **PR #5272** (2026-12-19): fix(core): stop flagging "to medium" as "too" (@azharpratama)
-- **PR #5270** (2026-12-17): fix(core): don't flag text a Weir rule's replacement leaves unchanged (@JasonTheAdams)
-- **PR #5265** (2026-12-17): feat: death kneel/nail/nell/null→death knell (@hippietrail)
-- **PR #5264** (2026-12-17): fix: `just grep-config-settings` broke on `OneOfMany` entries (@hippietrail)
-- **PR #5263** (2026-12-17): chore: add "time-frame" and "timeframe" to dictionary (@hippietrail)
 
 ---
 
@@ -1513,44 +1619,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. core): stop flagging "to medium" as "too"
-
-**RULE**:
-When implementing operations in `harper-core/src/linting/to_two_too/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2d242eb1`: core): stop flagging "to medium" as "too". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/to_two_too/mod.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    #[test]
-    fn no_lint_on_to_medium() {
-        assert_no_lints(
-            "Once dutch oven is hot enough, add short ribs and increase heat to medium.",
-            test_linter(),
-        );
-    }
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d242eb1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

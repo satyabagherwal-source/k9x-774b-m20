@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T02:04:53.021Z",
+  "last_updated": "2026-12-23T02:20:48.866Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181585,6 +181585,26 @@
       "source_repo": "freenet-freenet-core",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4D0FC9-say-why-a-service-report-has-no-logs.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-A4IP",
+      "directive_title": "ci(security): scan pinned uv.lock with OSV-Scanner",
+      "source_repo": "startrail-org-leann-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A4IP-ci-security-scan-pinned-uv-lock-with-osv-scanner.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4467D7",
+      "directive_title": "ci(security): scan pinned uv.lock with OSV-Scanner",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "startrail-org-leann",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4467D7-ci-security-scan-pinned-uv-lock-with-osv.md",
       "staged_date": "2026-12-23"
     }
   ]

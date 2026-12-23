@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T02:04:53.374Z",
-  "total_records": 4654,
+  "last_updated": "2026-12-23T02:20:49.362Z",
+  "total_records": 4655,
   "domains": {
     "A": {
       "total": 57,
@@ -140,7 +140,7 @@
       ]
     },
     "D": {
-      "total": 1503,
+      "total": 1504,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1644,7 +1644,8 @@
         "DOM-D-87C65ED4",
         "domain_intelligence-research-knowledge-intelligence-kingnish-chotu-tts-v0-3-core-invariants",
         "DOM-D-F6A08263",
-        "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-kingnish-chotu-tts-v0-3-learnings-core-invari",
+        "DOM-D-100DBB6E"
       ]
     },
     "E": {
@@ -23314,8 +23315,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Qwen3.8-27B-DSpine-b16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-research-knowledge-intelligence-tencent-qwen3-.md",
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "content_hash": "20e23eb4d1959aaa063caa71cea78edb157f667fcf295309061023ea751173e4",
-      "created_at": "2026-12-17T03:44:25.903Z"
+      "content_hash": "c62d59a6b7d0ebc6f7bbae5f358fb9598b6916644a1e5075ab979916a5c80324",
+      "created_at": "2026-12-23T02:19:44.995Z"
     },
     "DOM-D-B5A599C0": {
       "record_id": "DOM-D-B5A599C0",
@@ -23365,8 +23366,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-qwen3.8-27b-dspine-b16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-qwen3-8-27b-dspine-b16-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-qwen3.8-27b-dspine-b16-learnings",
-      "content_hash": "c1c4361a98d9d78e16677b9eec808be835923cdc526ee784ace3168ae0c5170c",
-      "created_at": "2026-12-17T03:44:50.145Z"
+      "content_hash": "b9f54c6ecf9a14f584deab9c4480c24505c0829969e92fa4fe43633a5d212d86",
+      "created_at": "2026-12-23T02:20:45.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fusioncow-sulphur-3-core-invariants",
@@ -30073,8 +30074,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "55536b2e0905770772ec3fd3e563bfd72a74e5b32b8ad98d2cdcc2811c9143e4",
-      "created_at": "2026-12-10T04:51:41.130Z"
+      "content_hash": "e099e759a35fbc1df27e6d2d59a1e65525b042c92f0e2bbb337a71e31a490537",
+      "created_at": "2026-12-23T02:19:59.748Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -30082,8 +30083,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "1df73ba6551914a620ffa2079a4cd833a62478c0b2a5e4dcfe4541825648a892",
-      "created_at": "2026-12-10T04:51:47.329Z"
+      "content_hash": "dc9cc6b3a77627602430712cf9415329ddc67c4aae73f820e0063fbb30b96c7b",
+      "created_at": "2026-12-23T02:20:49.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",
@@ -33519,8 +33520,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "f80dd3687dcb5a97c0edac100cdfe255602ba5e5331bea4e93ca305d965ada06",
-      "created_at": "2026-12-19T16:58:48.635Z"
+      "content_hash": "6c39e3eeeec7830220540d581e7ee774f1cf9463b86a45ff7a2eede4802c9305",
+      "created_at": "2026-12-23T02:19:46.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -33537,8 +33538,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "c7d1224b3d70e3afc65362c1f34325e7dce47cb21f14f644d758bfd3e36879fc",
-      "created_at": "2026-12-19T16:59:02.960Z"
+      "content_hash": "8cdda75ea156e8bbddf761a26451a22b0a70614cbfe19e62bcdf57779314a2dc",
+      "created_at": "2026-12-23T02:20:44.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -84204,6 +84205,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-22T23:41:37.878Z"
+    },
+    "DOM-D-100DBB6E": {
+      "record_id": "DOM-D-100DBB6E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Automattic/harper",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  \n> **Source Version**: `0fac90b7`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "e239743ce6f583522d5bec2d6c93b9d8dc7bc88418fd6a404607d0a70517f569",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automatt -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  \n> **Source**: github ([https://github.com/Automatt",
+      "provenance": {
+        "source_uri": "project://automattic-harper/automattic-harper-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T02:20:03.395Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (automattic-harper)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of automattic-harper"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T02:20:43.076Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T07:37:17.576Z",
+  "timestamp": "2026-12-23T02:20:48.635Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-startrail-org-leann-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [startrail-org-leann-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T07:37:17.576Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T02:20:48.635Z`  
 > **Learning ID**: `LEARN-EVO-startrail-org-leann-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `235f84c6`  
+> **Source Version**: `b013ea11`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T07:37:08.060Z  
+> **Timestamp**: 2026-12-23T02:19:56.543Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:37:08.055Z  
+> **Harvest Timestamp**: 2026-12-23T02:19:56.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13872 stars
+- **Stars / Engagement**: 13878 stars
 
 ---
 
@@ -410,6 +410,7 @@ from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from .api import LeannBuilder, LeannChat, LeannSearcher
+    from .chat import ChatError
     from .react_agent import ReActAgent, create_react_agent
     from .registry import BACKEND_REGISTRY
 
@@ -425,10 +426,12 @@ _LAZY_ATTRS = {
     "ReActAgent": ".react_agent",
     "create_react_agent": ".react_agent",
     "BACKEND_REGISTRY": ".registry",
+    "ChatError": ".chat",
 }
 
 __all__ = [
     "BACKEND_REGISTRY",
+    "ChatError",
     "LeannBuilder",
     "LeannChat",
     "LeannSearcher",
@@ -478,6 +481,7 @@ import pickle
 import re
 import threading
 import time
+import unicodedata
 import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -548,6 +552,11 @@ def _load_embeddings_pickle(path: str) -> tuple[Any, np.ndarray]:
 PASSAGE_ID_SCHEME_SEQUENTIAL = "sequential"
 PASSAGE_ID_SCHEME_CONTENT_HASH = "content-hash"
 
+# Hybrid search fuses the best _HYBRID_POOL passages of each list: never fewer than top_k, and
+# never more than the search's complexity (the candidate list the vector search keeps) or the
+# number of passages. 50 fits under the default complexity of 64.
+_HYBRID_POOL = 50
+
 _CJK_CHARACTERS = "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af"
 _CJK_RUN = re.compile(f"[{_CJK_CHARACTERS}]+")
 
@@ -562,6 +571,8 @@ def _fts5_cjk_ngrams(match: re.Match[str]) -> str:
 
 def _fts5_cjk_query(query: str) -> str:
     """Build a safe FTS5 query that requires every CJK bigram in each term."""
+    # Compose accents before splitting so a combining mark cannot break a word in two.
+    query = unicodedata.normalize("NFC", query)
     # Unicode \w includes CJK, so exclude it from the non-CJK alternative.
     tokens = re.findall(rf"[{_CJK_CHARACTERS}]+|[^\W{_CJK_CHARACTERS}]+", query.lower())
     terms = []
@@ -579,13 +590,19 @@ def _fts5_cjk_query(query: str) -> str:
 def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
     """Whether a backend's returned 'distances' are lower-is-better.
 
-    faiss (HNSW/IVF) and DiskANN return raw inner product for the
-    inner-product metrics ("mips"/"cosine") — higher is better — but L2
-    distance for "l2". flashlib* backends always return kneighbors L2
+    faiss (HNSW/IVF) returns raw inner product for the inner-product
+    metrics ("mips"/"cosine") — higher is better — but L2 distance for
+    "l2", which IVF uses when the index records no metric. DiskANN returns
+    inner product for "mips" but L2 distance between the normalized
+    vectors for "cosine". flashlib* backends always return kneighbors L2
     distance regardless of the configured metric.
     """
-    metric = (distance_metric or "mips").lower()
-    return metric == "l2" or backend_name.startswith("flashlib")
+    metric = (distance_metric or ("l2" if backend_name == "ivf" else "mips")).lower()
+    return (
+        metric == "l2"
+        or (backend_name == "diskann" and metric == "cosine")
+        or backend_name.startswith("flashlib")
+    )
 
 
 def get_registered_backends() -> list[str]:
@@ -723,17 +740,7 @@ class PassageManager:
                 # 1) Primary path
                 if primary:
                     p = Path(primary)
-                    if p.is_absolute():
-                        candidates.append(p)
-                    else:
-                        # Prefer metadata-relative resolution for relative paths
-                        if metadata_file_path:
-                            candidates.append(Path(metadata_file_path).parent / p)
-                        # Also consider CWD-relative as a fallback for legacy layouts
-                        candidates.append(Path.cwd() / p)
-                # 2) metadata-relative explicit relative key (if present)
-                if metadata_file_path and source_dict.get(relative_key):
-                    candidates.append(Path(metadata_file_path).parent / source_dict[relative_
+       
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1299,6 +1306,7 @@ import contextlib
 import hashlib
 import io
 import json
+import logging
 import os
 import pickle
 import re
@@ -1313,6 +1321,7 @@ from llama_index.core.node_parser import SentenceSplitter
 from tqdm import tqdm
 
 from .api import Fts5BM25Index, LeannBuilder, LeannChat, LeannSearcher
+from .chat import ChatError
 from .embedding_server_manager import EmbeddingServerManager
 from .index_offsets import load_offset_map
 from .interactive_utils import create_cli_session
@@ -1369,12 +1378,14 @@ def parse_metadata_filters(raw_filters: Optional[str]) -> Optional[dict[str, dic
     return filters
 
 
-def _build_text_file_extractor() -> dict[str, FallbackTextReader]:
+def _build_text_file_extractor(
+    extensions: list[str] | None = None,
+) -> dict[str, FallbackTextReader]:
     """Map plain-text extensions to a reader that preserves non-UTF-8 text.
 
     llama-index ships dedicated readers for a few extensions (e.g. .pdf,
     .docx, .pptx, .ipynb); those keep their default reader. Every other
-    extension in DEFAULT_INDEX_EXTENSIONS is plain text and would otherwise
+    selected extension uses the generic text reader and would otherwise
     go through SimpleDirectoryReader's standard read, which decodes with
     errors="ignore" and silently drops undecodable bytes ("crème brûlée"
     becomes "crme brle", issue #483). Deriving the already-covered set
@@ -1382,9 +1393,9 @@ def _build_text_file_extractor() -> dict[str, FallbackTextReader]:
     versions. file_extractor values must be reader instances, not classes.
     """
     covered = set(SimpleDirectoryReader.supported_suffix_fn())
-    return {
-        ext: FallbackTextReader() for ext in DEFAULT_INDEX_EXTENSIONS if ext.lower() not in covered
-    }
+    if extensions is None:
+        extensions = DEFAULT_INDEX_EXTENSIONS
+    return {ext: FallbackTextReader() for ext in extensions if ext.lower() not in covered}
 
 
 class _CaseInsensitiveExtensions(frozenset):
@@ -1452,6 +1463,25 @@ def _existing_index_artifacts(index_dir: Path) -> bool:
     )
 
 
+# Files that the ID map and the HNSW, IVF and FlashLib backends name by an index's stem.
+_STEM_FILE_SUFFIXES = (
+    ".ids.txt",
+    ".index",
+    ".ivf_id_map.json",
+    ".flashlib.npy",
+    ".flashlib_id_map.json",
+    ".flashlib_ivf.pt",
+    ".flashlib_ivf_id_map.json",
+)
+
+
+def _app_index_files(index_dir: Path, file_base: str) -> list[Path]:
+    """Files of the app index <file_base>.leann. The stem files are listed by name: a
+    <file_base>.* glob would also catch another index's or the user's own files."""
+    stem_files = [index_dir / f"{file_base}{suffix}" for suffix in _STEM_FILE_SUFFIXES]
+    return [*index_dir.glob(f"{file_base}.leann*"), *(f for f in stem_files if f.is_file())]
+
+
 def _publish_rebuilt_index(staging_dir: Path, index_dir: Path) -> None:
     """Publish a staged full rebuild, restoring the previous directory if publish fails."""
     backup_dir = index_dir.with_name(f".{index_dir.name}.backup-{uuid.uuid4().hex}")
@@ -1511,6 +1541,20 @@ def suppress_cpp_output(suppress: bool = True):
     old_sys_stdout = sys.stdout
     old_sys_stderr = sys.stderr
 
+    # Logging handlers keep the stream they were created with, and the old sys.stderr
+    # writes to fd 2, so move them to the real stderr too, or library warnings vanish.
+    loggers = [logging.getLogger()] + [
+        candidate
+        for candidate in logging.Logger.manager.loggerDict.values()
+        if isinstance(candidate, logging.Logger)
+    ]
+    stderr_handlers: list[logging.StreamHandler[Any]] = [
+        handler
+        for logger in loggers
+        for handler in logger.handlers
+        if isinstance(handler, logging.StreamHandler) and handler.stream is old_sys_stderr
+    ]
+
     try:
         # 3. Redirect OS-level fds to /dev/null → silences C++ output
         devnull = os.open(os.devnull, os.O_WRONLY)
@@ -1521,77 +1565,25 @@ def suppress_cpp_output(suppress: bool = True):
         # 4. Point Python's sys.stdout/stderr at the real terminal
         sys.stdout = py_stdout
         sys.stderr = py_stderr
+        for handler in stderr_handlers:
+            handler.setStream(py_stderr)
 
         yield
     finally:
         # 5. Restore everything
-        #    Flush wrappers first (they still need the saved fds to be open)
+        #    sys.stderr goes before the handlers: a logging._StderrHandler (dill has one, and torch
+        #    imports dill if it is installed) always uses sys.stderr and refuses another stream.
+        sys.stdout = old_sys_stdout
+        sys.stderr = old_sys_stderr
+        for handler in stderr_handlers:
+            handler.setStream(old_sys_stderr)
+
+        #    Flush the wrappers while the saved fds are still open
         py_stdout.flush()
         py_stderr.flush()
 
-        sys.stdout = old_sys_stdout
-        sys.stderr = old_sys_stderr
-
         os.dup2(saved_stdout_fd, 1)
-        os.dup2(saved_stderr_fd, 2)
-        os.close(saved_stdout_fd)
-        os.close(saved_stderr_fd)
-
-
-def extract_pdf_text_with_pymupdf(file_path: str) -> str | None:
-    """Extract text from PDF using PyMuPDF for better quality."""
-    try:
-        if os.path.getsize(file_path) == 0:
-            # Empty file: nothing to extract, skip instead of letting
-            # fitz.EmptyFileError abort the whole build.
-            return ""
-
-        import fitz  # PyMuPDF
-
-        doc = fitz.open(file_path)
-        text = ""
-        for page in doc:
-            text += page.get_text()
-        doc.close()
-        return text
-    except ImportError:
-        # Fallback to default reader
-        return None
-    except Exception:
-        # Skip corrupted PDFs instead of aborting the whole build
-        return ""
-
-
-def extract_pdf_text_with_pdfplumber(file_path: str) -> str | None:
-    """Extract text from PDF using pdfplumber for better quality."""
-    try:
-        if os.path.getsize(file_path) == 0:
-            # Empty file: nothing to extract, skip instead of aborting the build.
-            return ""
-
-        import pdfplumber
-
-        text = ""
-        with pdfplumber.open(file_path) as pdf:
-            for page in pdf.pages:
-                text += page.extract_text() or ""
-        return text
-    except ImportError:
-        # Fallback to default reader
-        return None
-    except Exception:
-        # Skip corrupted PDFs instead of aborting the whole build
-        return ""
-
-
-class LeannCLI:
-    def __init__(self):
-        # Always use project-local .leann directory (like .git)
-        self.indexes_dir = Path.cwd() / ".leann" / "indexes"
-        self.indexes_dir.mkdir(parents=True, exist_ok=True)
-
-        # Default parser for documents
-        self.node_parser = SentenceSplitte
+        os.dup2(saved_stderr_
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2249,400 +2241,381 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `318f50d6` (2026-12-14)
-**Commit Message**: fix(hnsw): give the bundled FAISS bindings their own SWIG type table (#519)
+### Incident Patch 1: `98f590e0` (2026-12-21)
+**Commit Message**: ci(security): scan pinned uv.lock with OSV-Scanner (#578)
 
-* fix(hnsw): give the bundled FAISS bindings their own SWIG type table
-
-The HNSW backend builds its own FAISS Python bindings, and the IVF
-backend imports faiss-cpu. Both SWIG modules were compiled without
-SWIG_TYPE_TABLE, so both register SWIG's default type table (the
-type_pointer_capsule of swig_runtime_data5). The module loaded second
-adopts the type records already in that table and stores its own proxy
-classes in them, so FAISS objects that either library returns, such as
-an index from read_index(), come back as the classes of the module
-imported last, whose methods call into the other library.
-
-Importing leann.api loads faiss-cpu (backend autodiscovery imports the
-IVF backend) and the HNSW bindings load on first use. After any HNSW
-build or search in a process, IVF search, add_vectors() and remove_ids()
-therefore raised TypeError. With the HNSW bindings imported first, HNSW
-search and update_index() failed instead.
-
-Compile the bundled bindings with SWIG_TYPE_TABLE=leann_backend_hnsw so
-that they keep a table of their own. Only the SWIG wrappers read the
-macro; the faiss library itself compiles to t
-
-**File**: `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md` (added, +13/-0)
+**File**: `.github/workflows/osv-scanner.yml` (added, +30/-0)
 ```diff
-@@ -0,0 +1,13 @@
-+## 2026-12-04: HNSW and IVF indexes work in one process
+@@ -0,0 +1,30 @@
++name: OSV Scanner
 +
-+- The HNSW backend builds its own FAISS Python bindings, and the IVF backend uses faiss-cpu.
-+  Both are SWIG modules on SWIG's default type table, so in one process the FAISS objects
-+  either of them returned, such as an index from `read_index()`, were wrapped in the classes
-+  of the module imported last. Importing `leann.api` loads faiss-cpu and the HNSW bindings
-+  load on first use, so after any HNSW build or search, IVF search, `add_vectors()` and
-+  `remove_ids()` raised `TypeError` ("IndexIVF.search() missing 3 required positional
-+  arguments"). With the HNSW bindings imported first, HNSW search and `update_index()`
-+  failed instead.
-+- The HNSW bindings now have a type table of their own (`SWIG_TYPE_TABLE=leann_backend_hnsw`
-+  in the backend's CMake build), so each module wraps only its own objects. A process that
-+  uses one of the two backends is unchanged.
++on:
++  push:
++    branches: [ main, master ]
++    paths:
++      - uv.lock
++      - .github/workflows/osv-scanner.yml
++  pull_request:
++    paths:
++      - uv.lock
++      - .github/workflows/osv-scanner.yml
++  schedule:
++    - cron: "0 4 * * 1"
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  scan-uv-lock:
++    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
++    permissions:
++      actions: read
++      contents: read
++      security-events: write
++    with:
++      scan-args: "--lockfile=uv.lock"
++      upload-sarif: false
++      fail-on-vuln: false
 ```
 
-**File**: `packages/leann-backend-hnsw/CMakeLists.txt` (modified, +4/-0)
+**File**: `SECURITY.md` (modified, +12/-0)
 ```diff
-@@ -111,4 +111,8 @@ set(FAISS_BUILD_AVX512 OFF CACHE BOOL "" FORCE)
- # IMPORTANT: Disable building AVX versions to speed up compilation
- set(FAISS_BUILD_AVX_VERSIONS OFF CACHE BOOL "" FORCE)
+@@ -46,6 +46,18 @@ internet), and vulnerabilities in third-party dependencies that are already
+ public — please report those upstream, though we do want to know if LEANN
+ pins an affected version.
  
-+# faiss-cpu (used by the IVF backend) registers its SWIG types in the default type table. Give
-+# these bindings their own table so neither module wraps the other's objects in one process.
-+add_compile_definitions(SWIG_TYPE_TABLE=leann_backend_hnsw)
++## Pinned dependencies (`uv.lock`)
 +
- add_subdirectory(third_party/faiss)
-```
-
-**File**: `tests/test_hnsw_and_ivf_in_one_process.py` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+"""HNSW and IVF indexes must both work in one process, whichever FAISS bindings load first.
++`pyproject.toml` declares compatible version ranges for library consumers. The
++canonical pinned dependency set (with exact versions and hashes) is
++[`uv.lock`](uv.lock).
 +
-+The HNSW backend ships its own FAISS bindings (``leann_backend_hnsw.faiss``) and the IVF backend
-+uses faiss-cpu. While both SWIG modules used SWIG's default type table, FAISS objects that either
-+of them returned were wrapped in the classes of the module imported last: IVF search after an
-+HNSW build raised "IndexIVF.search() missing 3 required positional arguments", and HNSW search
-+raised a TypeError when the HNSW bindings were imported first. Each order runs in its own
-+interpreter, since a loaded extension module stays loaded for the life of the process.
-+"""
++- Install the exact locked environment: `uv sync --frozen`
++- Export a pinned requirements file for external scanners or tooling:
++  `uv export --frozen --no-emit-project -o requirements.lock.txt`
++- Automated OSV vulnerability scans run against `uv.lock` via
++  [`.github/workflows/osv-scanner.yml`](.github/workflows/osv-scanner.yml).
 +
-+import subprocess
-+import sys
-+import textwrap
-+
-+import pytest
-+
-+BUILD_AND_SEARCH_BOTH = textwrap.dedent(
-+    """
-+    import sys
-+    from pathlib import Path
-+    from unittest.mock import patch
-+
-+    if sys.argv[2] == "hnsw-bindings-first":
-+        from leann_backend_hnsw import faiss  # noqa: F401
-+
-+    import leann.api as api
-+    import numpy as np
-+    from leann.api import LeannBuilder
-+    from leann_backend_hnsw.hnsw_backend import HNSWSearcher
-+    from leann_backend_ivf.ivf_backend import IVFSearcher
-+
-+    vectors = {
-+        t: np.random.default_rng(ord(t)).standard_normal(8).astype(np.float32) for t in "abc"
-+    }
-+    embed = lambda texts, *args, **kwargs: np.stack([vectors[t] for t in texts])
-+    backends = (
-+        ("hnsw", HNSWSearcher, {"is_compact": False, "is_recompute": False}),
-+        ("ivf", IVFSearcher, {"nlist": 2}),
-+    )
-+    for name, searcher, options in backends:
-+        index = str(Path(sys.argv[1]) / f"{name}.leann")
-+        with patch.object(api, "compute_embeddings", side_effect=embed):
-+            builder = LeannBuilder(
-+                backend_name=name, dimensions=8, distance_metric="l2", **options
-+            )
-+            for text in "abc":
-+                builder.add_text(text, metadata={"id": text})
-+            builder.build_index(index)
-+        result = searcher(index).search(
-+            vectors["b"][None, :], top_k=3, recompute_embeddings=False
-+        )
-+        print(f"{name.upper()}_LABELS=" + ",".join(result["labels"][0]))
-+    """
-+)
-+
-+
-+# Importing leann.api, as the CLI does, imports the IVF backend and with it faiss-cpu; the HNSW
-+# backend loads its bindings on first use. A script can import them before leann.
-+@pytest.mark.parametrize("first", ["faiss-cpu-first", "hnsw-bindings-first"])
-+def test_hnsw_and_ivf_indexes_build_and_search_in_one_process(tmp_path, first):
-+    result = subprocess.run(
-+        [sys.executable, "-c", BUILD_AND_SEARCH_BOTH, str(tmp_path), first],
-+        capture_output=True,
-+        text=True,
-+        timeout=300,
-+    )
-+
-+    assert result.returncode == 0, result.stderr
-+    for name in ("HNSW", "IVF"):
-+        labels = result.stdout.split(f"{name}_LABELS=")[-1].split()[0].split(",")
-+        assert labels[0] == "b"
-+        assert sorted(labels) == ["a", "b", "c"]
+ ## Supported versions
+ 
+ Fixes land on `main` and ship in the next release. If you are on an older
 ```
 
 ---
 
-### Incident Patch 2: `20422a2d` (2026-12-15)
-**Commit Message**: fix(readers): decode BOM-marked text files with their declared encoding (#551)
+### Incident Patch 2: `2ef709c4` (2026-12-21)
+**Commit Message**: fix(core): chunk the text without reserving room for metadata (#523)
 
-* fix(readers): decode BOM-marked text files with their declared encoding
+* fix(core): chunk the text without reserving room for metadata
 
-* fix(readers): keep malformed BOM-marked files in their declared encoding
+`leann build` and `create_text_chunks()` split documents with
+`SentenceSplitter.get_nodes_from_documents`, which subtracts the token
+length of each document's metadata string from the chunk size so that
+text and metadata fit in one embedding. LEANN embeds only the chunk text
+and keeps the metadata beside it, so the file path (twice in `leann
+build`, as `file_path` and `source`) took room that never held text, and
+more of it the deeper the folder: the same 12 files gave 268 chunks
+under a short folder and 397 six folders deeper, and `--doc-chunk-size
+64` failed there with "Metadata length (86) is longer than chunk size
+(64)".
 
-A marked file that fails to decode (one stray trailing byte, an unpaired
-surrogate) previously returned None and fell through to cp1252, which
-accepts UTF-16 and UTF-32 bytes and indexes the whole document as
-mojibake. The mark is strong evidence: decode with the declared encoding
-and errors="replace" instead, losing only the bad bytes, and warn.
+Split the document text with `split_text` in both places, so every chunk
+can reach the configured size wherever the files are.
 
-The test now uses the real sentence plus one trailing byte and asserts
-the sentence survives, rather than only that the text is non-empty.
+* test(core): build the folder-path test from short paragraphs
 
-**File**: `docs/changelog.d/2026-12-11-bom-text-decoding.md` (added, +15/-0)
+The test's one long paragraph made the splitter load NLTK's sentence
+tokenizer, whose stopwords file nltk 3.10 refuses to read when it is
+hard-linked (nltk/nltk#4034). uv installs packages by hard link on Linux
+and Windows, so the test sto
+
+**File**: `docs/changelog.d/2026-12-05-chunk-size-independent-of-path.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1,15 @@
-+## 2026-12-11: Decode BOM-marked text files with their declared encoding
+@@ -0,0 +1,6 @@
++## 2026-12-05: Chunk sizes no longer depend on where the files are
 +
-+- `FallbackTextReader` tried UTF-8, then cp1252, then UTF-8 with replacement characters. A UTF-16
-+  or UTF-32 file is also valid cp1252, so the fallback accepted it and indexed the whole document
-+  as mojibake (`ÿþh\x00e\x00l\x00l\x00o\x00`) instead of its text. Files that start with a
-+  byte-order mark now decode with the encoding that mark declares, before the UTF-8/cp1252 chain
-+  runs; files without one keep the existing behaviour.
-+- A UTF-8 byte-order mark also leaked into the index: `utf-8` decoding succeeds but keeps the mark,
-+  so the first chunk of every such file began with U+FEFF. Decoding UTF-8 with a BOM as
-+  `utf-8-sig` drops it.
-+- A marked file that does not decode cleanly (a truncated export, one stray trailing byte) is still
-+  read with its declared encoding: only the bad bytes become U+FFFD, with a warning, instead of the
-+  whole document falling through to cp1252 as mojibake to save a single character.
-+- This matters for files other tools write by default: Windows Notepad's "Unicode" save, Excel's
-+  "Unicode Text" export and PowerShell `Out-File -Encoding Unicode` all produce UTF-16.
++- `leann build` and `create_text_chunks()` split documents with LlamaIndex's `get_nodes_from_documents`, which subtracts the token length of each document's metadata from the chunk size so that text and metadata can be embedded together. LEANN embeds only the chunk text and keeps the metadata beside it, so the file path (twice in `leann build`, as `file_path` and `source`) took room that never held text, and more of it the deeper the folder. With `all-MiniLM-L6-v2` (chunks capped at 179 tokens), the same 12 files gave 268 chunks of at most 136 tokens under a short folder and 397 chunks of at most 101 tokens six folders deeper; with `--doc-chunk-size 64`, the deeper build failed with "Metadata length (86) is longer than chunk size (64)".
++- Both now split the document text alone (`split_text`), so a chunk holds up to the configured size wherever the files are: 180 chunks for those 12 files under any folder. With the defaults and MiniLM a chunk now holds up to 179 tokens of text, where a shallow folder used to leave about 130, so new indexes have fewer, longer chunks. On `leann-core`'s own sources a build gives 1,257 chunks instead of 1,850. On BEIR SciFact (MiniLM, 300 queries, exact search over the stored embeddings) it gives 16,300 chunks instead of 27,633, nDCG@10 0.675 instead of 0.694 and recall@100 0.919 instead of 0.910. `--doc-chunk-size 131 --doc-chunk-overlap 89 --code-chunk-size 179` gives back the earlier chunks for that folder; `--doc-chunk-size 131` alone does not, because the capped code chunk size also halves the overlap.
++- Longer chunks mean a chunk can now exceed the embedding model's limit, since the splitter counts tiktoken tokens and #434's 70% cap leaves room for most but not all of the difference; the excess is truncated when the chunk is embedded. On `leann-core`'s own sources 2 of the 1,257 chunks exceed MiniLM's 256 tokens (0.01% of the text); on SciFact none does.
++- Existing indexes are unchanged; rebuild with `--force` to re-chunk.
 ```
 
-**File**: `packages/leann-core/src/leann/readers.py` (modified, +45/-0)
+**File**: `packages/leann-core/src/leann/chunking_utils.py` (modified, +4/-4)
 ```diff
-@@ -1,13 +1,48 @@
- import os
- import shutil
- import sqlite3
-+from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_BE, BOM_UTF32_LE
- from datetime import datetime
- from pathlib import Path
- from typing import Any
+@@ -426,10 +426,10 @@ def create_traditional_chunks(
+         doc_metadata.setdefault("source", "")
  
- from llama_index.core import Document
- from llama_index.core.readers.base import BaseReader
- 
-+# Byte-order marks that make a text file describe its own encoding. UTF-32 is
-+# checked before UTF-16 because the little-endian UTF-32 mark starts with the
-+# UTF-16 little-endian one.
-+_TEXT_BOMS = (
-+    (BOM_UTF32_LE, "utf-32"),
-+    (BOM_UTF32_BE, "utf-32"),
-+    (BOM_UTF16_LE, "utf-16"),
-+    (BOM_UTF16_BE, "utf-16"),
-+    (BOM_UTF8, "utf-8-sig"),
-+)
-+
-+
-+def _decode_bom_marked(raw: bytes, path: Path) -> str | None:
-+    """Decode ``raw`` with the encoding declared by its byte-order mark.
-+
-+    Returns ``None`` when the bytes do not start with a known mark, so the
-+    caller falls back to its UTF-8 / Windows-1252 chain. A marked file that
-+    does not decode cleanly (a truncated or otherwise malformed export) is
-+    still read with its declared encoding, replacing only the bad bytes: the
-+    mark is strong evidence, and handing UTF-16 or UTF-32 bytes to the cp1252
-+    fallback would index the whole document as mojibake to save one character.
-+    """
-+    for bom, encoding in _TEXT_BOMS:
-+        if raw.startswith(bom):
-+            try:
-+                return raw.decode(encoding)
-+            except UnicodeDecodeError:
-+                print(
-+                    f"⚠️  {path} has a {encoding} byte-order mark but is not valid "
-+                    "in that encoding; reading it with replacement characters."
-+                )
-+                return raw.decode(encoding, errors="replace")
-+    return None
-+
- 
- class ChromeHistoryReader(BaseReader):
-     """
-@@ -594,13 +629,23 @@ class FallbackTextReader(BaseReader):
-     — the encoding most Latin-1-era editors actually wrote — and finally
-     to UTF-8 with replacement characters, so it never raises on
-     undecodable bytes and never silently loses text.
-+
-+    A file that starts with a byte-order mark declares its own encoding, so
-+    that declaration is honoured before the UTF-8/cp1252 chain is tried. The
-+    chain cannot handle it: UTF-16 and UTF-32 exports (Windows Notepad's
-+    "Unicode", Excel's "Unicode Text") are accepted by the cp1252 guess and
-+    indexed as mojibake, and a UTF-8 BOM survives UTF-8 decoding as a leading
-+    U+FEFF in the first chunk.
-     """
- 
-     def load_data(
-         self, file_path: str | Path, extra_info: dict | None = None, **kwargs: Any
-     ) -> list[Document]:
-         path = Path(file_path)
-         raw = path.read_bytes()
-+        text = _decode_bom_marked(raw, path)
-+        if text is not None:
-+            return [Document(text=text, metadata=dict(extra_info or {}))]
          try:
-             text = raw.decode("utf-8")
-         except UnicodeDecodeError:
+-            nodes = node_parser.get_nodes_from_documents([doc])
+-            if nodes:
+-                for node in nodes:
+-                    result.append({"text": node.get_content(), "metadata": doc_metadata})
++            # Only the text is embedded, so it gets the whole chunk size
++            # (get_nodes_from_documents would reserve room for the metadata).
++            for text in node_parser.split_text(doc.get_content()):
++                result.append({"text": text, "metadata": doc_metadata})
+         except Exception as e:
+             logger.error(f"Traditional chunking failed for document: {e}")
+             content = doc.get_content()
 ```
 
-**File**: `tests/test_latin1_encoding_fallback.py` (modified, +50/-0)
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +3/-3)
 ```diff
-@@ -9,6 +9,9 @@
- Offline: no network, no model downloads.
- """
+@@ -2105,10 +2105,10 @@ def file_filter(
  
-+from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_LE
+                 # Use appropriate parser based on file type
+                 parser = self.code_parser if is_code_file else self.node_parser
+-                nodes = parser.get_nodes_from_documents([doc])
+ 
+-                for node in nodes:
+-                    text = node.get_content()
++                # Only the text is embedded, so it gets the whole chunk size
++                # (get_nodes_from_documents would reserve room for the metadata).
++                for text in parser.split_text(doc.get_content()):
+                     # For code chunks, trim a partial first line left by overlap
+                     # (a valid line starts with digits followed by '|')
+                     if is_code_file and text:
+```
+
+**File**: `tests/test_chunk_size_cap.py` (modified, +29/-2)
+```diff
+@@ -5,7 +5,8 @@
+ import pytest
+ from leann import chunking_utils, embedding_compute
+ from leann.chunking_utils import cap_chunk_size, create_text_chunks
+-from llama_index.core import Document
++from leann.cli import LeannCLI
++from llama_index.core import Document, SimpleDirectoryReader
+ 
+ 
+ @pytest.fixture(autouse=True)
+@@ -39,7 +40,7 @@ class RecordingSplitter:
+         def __init__(self, chunk_size, chunk_overlap, **kwargs):
+             used.append((chunk_size, chunk_overlap))
+ 
+-        def get_nodes_from_documents(self, docs):
++        def split_text(self, text):
+             return []
+ 
+     monkeypatch.setattr(chunking_utils, "SentenceSplitter", RecordingSplitter)
+@@ -50,6 +51,32 @@ def get_nodes_from_documents(self, docs):
+     assert used == [expected]
+ 
+ 
++def _chunks_from_leann_build(docs_dir):
++    return [chunk["text"] for chunk in LeannCLI().load_documents([str(docs_dir)])]
 +
-+import pytest
- from leann.cli import TEXT_FILE_EXTRACTOR
- from leann.readers import FallbackTextReader
- from llama_index.core import SimpleDirectoryReader
-@@ -73,3 +76,50 @@ def test_text_file_extractor_covers_plain_text_extensions():
-     for ext in (".txt", ".md", ".py", ".json", ".yaml", ".html", ".sh"):
-         assert ext in TEXT_FILE_EXTRACTOR
-         assert isinstance(TEXT_FILE_EXTRACTOR[ext], FallbackTextReader)
++
++def _chunks_from_create_text_chunks(docs_dir):
++    docs = SimpleDirectoryReader(str(docs_dir)).load_data()
++    return [chunk["text"] for chunk in create_text_chunks(docs)]
 +
 +
-+def test_utf16le_with_bom_decodes_as_utf16(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF16_LE + TEXT.encode("utf-16-le"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
++@pytest.mark.parametrize("chunk", [_chunks_from_leann_build, _chunks_from_create_text_chunks])
++def test_chunks_do_not_depend_on_the_folder_path(tmp_path, chunk):
++    # The file's path is metadata: it is stored beside each chunk but never embedded,
++    # so it must not take room from the chunk text.
++    # Short paragraphs keep the splitter off NLTK's sentence tokenizer, whose data nltk 3.10
++    # refuses to read when the installer hard-links it, as uv does (nltk/nltk#4034). They are
++    # written with "\n" on every platform, since `leann build` reads the bytes as they are.
++    text = "\n\n".join(f"Sentence {i} is about vector search." for i in range(300))
++    short_dir = tmp_path / "a"
++    deep_dir = tmp_path.joinpath(*["nested_folder"] * 12)
++    for docs_dir in (short_dir, deep_dir):
++        docs_dir.mkdir(parents=True)
++        (docs_dir / "notes.txt").write_text(text, encoding="utf-8", newline="\n")
++
++    assert chunk(deep_dir) == chunk(short_dir)
 +
 +
-+def test_utf16be_with_bom_decodes_as_utf16(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF16_BE + TEXT.encode("utf-16-be"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
-+
-+
-+def test_utf32le_with_bom_decodes_as_utf32(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF32_LE + TEXT.encode("utf-32-le"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
-+
-+
-+def test_utf8_with_bom_strips_the_mark(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF8 + TEXT.encode("utf-8"), capsys)
-+    assert doc.text == TEXT
-+    assert not doc.text.startswith("\ufeff")
-+    assert "not valid UTF-8" not in out
-+
-+
-+@pytest.mark.parametrize(
-+    "raw",
-+    [
-+        BOM_UTF16_LE + TEXT.encode("utf-16-le") + b"\x00",  # one stray trailing byte
-+        BOM_UTF16_LE + b"\x00\xd8" + TEXT.encode("utf-16-le"),  # unpaired surrogate
-+        BOM_UTF8 + TEXT.encode("utf-8") + b"\x80\x81",  # invalid UTF-8 continuation
-+        BOM_UTF32_LE + TEXT.encode("utf-32-le") + b"\x00",  # odd tail after the text
-+    ],
-+    ids=["utf16-odd-tail", "utf16-unpaired-surrogate", "utf8-malformed", "utf32-odd-tail"],
-+)
-+def test_malformed_bom_keeps_the_text_with_replacement(tmp_path, capsys, raw):
-+    # A marked file that does not decode cleanly must keep its text: the
-+    # declared encoding is honoured with only the bad bytes replaced. Falling
-+    # through to cp1252 would turn the whole UTF-16 / UTF-32 document into
-+    # mojibake to save one character.
-+    doc, out = _load(tmp_path, "broken.txt", raw, capsys)
-+    assert TEXT in doc.text
-+    assert "\ufffd" in doc.text
-+    assert "not valid UTF-8" not in out
-+    assert "byte-order mark" in out
+ def test_huggingface_seq_limit_discovery(monkeypatch, tmp_path):
+     config = tmp_path / "sentence_bert_config.json"
+     config.write_text(json.dumps({"max_seq_length": 256}))
 ```
 
 ---
 
-### Incident Patch 3: `235f84c6` (2026-12-15)
-**Commit Message**: fix(cli): keep the passage id scheme when rebuild and watch replay a build (#550)
+### Incident Patch 3: `f372d6e9` (2026-12-23)
+**Commit Message**: fix(metadata): make float/int equality agree with ordering (#577)
 
-**File**: `docs/changelog.d/2026-12-09-rebuild-keep-id-scheme.md` (added, +11/-0)
+* fix(metadata): make float/int equality agree with ordering
+
+_as_decimal read floats through Decimal(str(value)), which rounds
+1e30 to 10**30, so == matched while > also held. Read floats as
+their exact binary value, keep both-strings non-finite readings
+exact (ordering compares those lexicographically), and let pairs
+ordering routes through float() use that reading for equality.
+
+Branch built on the fork tip (fork sync via API is blocked by the
+workflow-scope limit); the _values_equal/_as_decimal hunks conflict
+with main's #564 versions of the same helpers - keep this branch's
+version of both hunks when resolving.
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+* fix(metadata): resolve conflict with #564 on current main
+
+Bring metadata_filter.py up to date with main after #564 merged:
+keep main's mixed-integer ordering and filter-spec guard, and apply
+this PR's exact-binary float reading, non-finite string exactness,
+and float/Decimal equality fallback on top. The test file now
+carries both #564's and this PR's regression tests (13 total).
+
+Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+
+---------
+
+Signed
+
+**File**: `packages/leann-core/src/leann/metadata_filter.py` (modified, +41/-13)
 ```diff
-@@ -0,0 +1,11 @@
-+## 2026-12-09: `leann rebuild` and `leann watch` keep an index's passage ID scheme
+@@ -298,25 +298,49 @@ def _values_equal(self, field_value: Any, expected_value: Any) -> bool:
+         expected_decimal = self._as_decimal(expected_value)
+         if field_decimal is None or expected_decimal is None:
+             return False
 +
-+- `leann rebuild` and `leann watch` re-run `leann build` with arguments rebuilt from the
-+  index's stored config, but those arguments left out `--id-scheme`. A rebuild therefore
-+  used the parser default, `sequential`, so an index built with `--id-scheme content-hash`
-+  (or converted by `leann migrate-ids`) was renumbered `0, 1, 2, ...` the first time a
-+  rebuild fell back to a full build (a modified or removed file, or any change to a compact
-+  index). Every passage ID changed, including those of untouched files, which breaks any
-+  stored reference to a passage, the reason content-hash IDs exist.
-+- The rebuilt arguments now pass the `passage_id_scheme` recorded in the index's
-+  `meta.json`. Indexes from before that field was recorded stay sequential, as before.
++        if isinstance(field_value, str) and isinstance(expected_value, str):
++            # Ordering falls back to lexicographic comparison when a
++            # string's Decimal reading is not finite ("inf" vs
++            # "Infinity"), so equality stays exact for those readings;
++            # identical strings already matched above.
++            return (
++                field_decimal.is_finite()
++                and expected_decimal.is_finite()
++                and field_decimal == expected_decimal
++            )
++
++        if not (field_decimal.is_finite() and expected_decimal.is_finite()):
++            return field_decimal == expected_decimal
++
+         if field_decimal == expected_decimal:
+             return True
+ 
+-        # A float filter against a numeric string: also accept exact binary
+-        # float equality (e.g. the decimal expansion of 0.1), which the
+-        # Decimal(str(float)) reading above would miss. Finite values only,
+-        # so "1e999" does not collapse into infinity.
+-        if (isinstance(field_value, float) and isinstance(expected_value, str)) or (
+-            isinstance(field_value, str) and isinstance(expected_value, float)
++        # Pairs the ordering operators route through float() (anything
++        # involving a float or a Decimal) also accept equality under
++        # that same reading, e.g. "0.1" against the float 0.1, whose
++        # exact binary value is not the Decimal 0.1. The conversion
++        # mirrors _numeric_compare (int/float values pass through, so
++        # int/float comparison stays exact). Finite values only, so
++        # "1e999" does not collapse into infinity.
++        if isinstance(field_value, (float, Decimal)) or isinstance(
++            expected_value, (float, Decimal)
+         ):
+             try:
+-                field_float = float(field_value)
+-                expected_float = float(expected_value)
+-            except (OverflowError, ValueError):
++                field_num = (
++                    field_value if isinstance(field_value, (int, float)) else float(field_value)
++                )
++                expected_num = (
++                    expected_value
++                    if isinstance(expected_value, (int, float))
++                    else float(expected_value)
++                )
++            except (OverflowError, ValueError, TypeError):
+                 return False
+             return (
+-                math.isfinite(field_float)
+-                and math.isfinite(expected_float)
+-                and field_float == expected_float
++                math.isfinite(field_num)
++                and math.isfinite(expected_num)
++                and field_num == expected_num
+             )
+         return False
+ 
+@@ -330,7 +354,11 @@ def _as_decimal(value: Any) -> Optional[Decimal]:
+         if isinstance(value, int):
+             return Decimal(value)
+         if isinstance(value, float):
+-            return Decimal(str(value))
++            # Exact binary value, not Decimal(str(value)): the str
++            # reading rounds 1e30 to 10**30, which would call
++            # 1e30 == 10**30 while the ordering operators (exact
++            # int/float comparison) say 1e30 > 10**30.
++            return Decimal(value)
+         if isinstance(value, str):
+             try:
+                 return Decimal(value)
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +2/-0)
+**File**: `tests/test_metadata_filter_numeric_strings.py` (modified, +49/-0)
 ```diff
-@@ -3166,6 +3166,8 @@ def config_or_backend(config_key: str, backend_key: str) -> Any:
-         add_option("--graph-degree", config_or_backend("graph_degree", "graph_degree"))
-         add_option("--complexity", config_or_backend("complexity", "complexity"))
-         add_option("--num-threads", config_or_backend("num_threads", "num_threads"))
-+        # Indexes from before passage_id_scheme was recorded are sequential, the parser default.
-+        add_option("--id-scheme", meta.get("passage_id_scheme"))
+@@ -1,8 +1,57 @@
+ """Regression tests for comparisons of metadata stored as strings."""
  
-         compact = (
-             build_config["compact"]
-```
-
-**File**: `tests/test_rebuild_cli.py` (modified, +26/-0)
-```diff
-@@ -148,6 +148,8 @@ def test_reconstruct_build_args_falls_back_to_metadata_and_sync_config(tmp_path,
-     assert parsed.compact is True
-     assert parsed.recompute is False
-     assert parsed.embedding_host == "http://ollama.example:11434"
-+    # No recorded passage_id_scheme: the replayed build keeps the sequential default.
-+    assert parsed.id_scheme == "sequential"
-     assert parsed.embedding_prompt_template == "passage: "
++from decimal import Decimal
++
+ from leann.metadata_filter import MetadataFilterEngine
  
  
-@@ -369,3 +371,27 @@ def build_index(self, index_path):
-         path: path.read_bytes() for path in (meta_path, passages_file, offset_file)
-     } == original_artifacts
-     assert not list(index_dir.parent.glob(".sample.rebuild-*"))
++def _matches(metadata, spec):
++    results = [{"id": "doc", "metadata": metadata}]
++    return bool(MetadataFilterEngine().apply_filters(results, spec))
 +
 +
-+@pytest.mark.parametrize("scheme", ["content-hash", "sequential"])
-+def test_reconstruct_build_args_keeps_passage_id_scheme(tmp_path, monkeypatch, scheme):
-+    # `leann rebuild` and `leann watch` replay the build through these args; without
-+    # --id-scheme the parser default (sequential) renumbered a content-hash index.
-+    monkeypatch.chdir(tmp_path)
-+    docs_root = tmp_path / "docs"
-+    docs_root.mkdir()
++def test_float_equality_agrees_with_ordering_against_ints():
++    # 1e30 is exactly 1000000000000000019884624838656 as a float, so it
++    # is greater than 10**30: == must be false while > is true.
++    assert _matches({"score": 1e30}, {"score": {">": 10**30}})
++    assert not _matches({"score": 1e30}, {"score": {"==": 10**30}})
++    assert _matches({"score": 1e30}, {"score": {"!=": 10**30}})
 +
-+    cli = LeannCLI()
-+    index_dir = tmp_path / ".leann" / "indexes" / "hashed"
-+    index_dir.mkdir(parents=True)
-+    (index_dir / "documents.leann.meta.json").write_text(
-+        json.dumps({"backend_name": "hnsw", "passage_id_scheme": scheme}), encoding="utf-8"
++    # 1e23 is exactly 99999999999999991611392 as a float, below 10**23.
++    assert _matches({"score": 1e23}, {"score": {"<": 10**23}})
++    assert not _matches({"score": 1e23}, {"score": {"==": 10**23}})
++
++    # Symmetric: integer metadata against a float filter.
++    assert _matches({"count": 10**30}, {"count": {"<": 1e30}})
++    assert not _matches({"count": 10**30}, {"count": {"==": 1e30}})
++
++
++def test_float_equality_against_ints_in_membership():
++    assert not _matches({"score": 1e30}, {"score": {"in": [10**30]}})
++    assert _matches({"score": 1e30}, {"score": {"not_in": [10**30]}})
++    assert _matches({"score": 2.0}, {"score": {"in": [2]}})
++
++
++def test_non_finite_string_readings_keep_exact_equality():
++    # Ordering compares "inf" and "Infinity" lexicographically, so
++    # equality must not call them equal.
++    assert _matches({"label": "Infinity"}, {"label": {"<": "inf"}})
++    assert not _matches({"label": "Infinity"}, {"label": {"==": "inf"}})
++    assert _matches({"label": "inf"}, {"label": {"==": "inf"}})
++
++
++def test_decimal_metadata_agrees_with_ordering():
++    assert _matches({"score": Decimal("0.1")}, {"score": {"==": 0.1}})
++    assert _matches(
++        {"timestamp": Decimal("9007199254740993")},
++        {"timestamp": {"==": 9007199254740992}},
 +    )
-+    (index_dir / "sync_roots.json").write_text(
-+        json.dumps({"roots": [str(docs_root)]}), encoding="utf-8"
++    assert not _matches(
++        {"timestamp": Decimal("9007199254740992")},
++        {"timestamp": {"==": 9007199254740993}},
 +    )
 +
-+    reconstructed = cli._reconstruct_build_args("hashed", force=True)
 +
-+    assert reconstructed is not None
-+    assert cli.create_parser().parse_args(reconstructed).id_scheme == scheme
+ def test_numeric_strings_compare_by_value():
+     results = [
+         {"id": "ten", "metadata": {"chapter": "10"}},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #551** (2026-12-15): fix(readers): decode BOM-marked text files with their declared encoding (@SuperMarioYL)
-- **PR #550** (2026-12-15): fix(cli): keep the passage id scheme when rebuild and watch replay a build (@MaiAditya)
-- **PR #543** (2026-12-14): test(cli): exercise the real --metadata-filters parser, not a copy of it (@ASuresh0524)
-- **PR #541** (2026-12-09): fix(metadata): reject non-dict per-field specs in --metadata-filters instead of crashing (@rtmalikian)
-- **PR #539** (2026-12-09): fix(apps): honor --force-export in the WeChat RAG example (@pcbeingused33)
-- **PR #538** (2026-12-09): fix: peer-review blockers — hybrid fusion score direction, IVF backend resolution (@tommyalba)
+- **PR #601** (2026-12-23): fix(cli): index files named on --docs whatever their extension (@arturict)
+- **PR #596** (2026-12-23): fix(core): keep decomposed accents inside FTS5 query terms (@leo-chen-ai)
+- **PR #592** (2026-12-23): fix(chat): keep the question when HFChat truncates a long prompt (@pcbeingused33)
+- **PR #591** (2026-12-23): fix(email): decode non-ASCII Apple Mail messages (@pcbeingused33)
+- **PR #590** (2026-12-23): fix(apps): use a UTC Cocoa epoch and keep NULL-date messages in the iMessage reader (@pcbeingused33)
+- **PR #589** (2026-12-23): fix(api): write the BM25 index in build_index_from_arrays (@tushar-mahalya)
 
 ---
 
@@ -2662,33 +2635,50 @@ the sentence survives, rather than only that the text is non-empty.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hnsw): give the bundled FAISS bindings their own SWIG type table
+## X. ci(security): scan pinned uv.lock with OSV-Scanner
 
 **RULE**:
-When implementing operations in `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/osv-scanner.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `318f50d6`: hnsw): give the bundled FAISS bindings their own SWIG type table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98f590e0`: ci(security): scan pinned uv.lock with OSV-Scanner. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/osv-scanner.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 2026-12-04: HNSW and IVF indexes work in one process
+name: OSV Scanner
 
-- The HNSW backend builds its own FAISS Python bindings, and the IVF backend uses faiss-cpu.
-  Both are SWIG modules on SWIG's default type table, so in one process the FAISS objects
-  either of them returned, such as an index from `read_index()`, were wrapped in the classes
-  of the module imported last. Importing `leann.api` loads faiss-cpu and the HNSW bindings
-  load on first use, so after any HNSW build or search, IVF search, `add_vectors()` and
-  `remove_ids()` raised `TypeError` ("IndexIVF.search() missing 3 required positional
-  arguments"). With the HNSW bindings imported first, HNSW search and `update_index()`
-  failed instead.
-- The HNSW bindings now have a type table of their own (`SWIG_TYPE_TABLE=leann_backend_hnsw`
-  in the backend's CMake build), so each module wraps only its own objects. A process that
-  uses one of the two backends is unchanged.
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - uv.lock
+      - .github/workflows/osv-scanner.yml
+  pull_request:
+    paths:
+      - uv.lock
+      - .github/workflows/osv-scanner.yml
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan-uv-lock:
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    with:
+      scan-args: "--lockfile=uv.lock"
+      upload-sarif: false
+      fail-on-vuln: false
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2698,7 +2688,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `318f50d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98f590e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T02:04:48.241Z",
-    "lastVerified": "2026-12-23T02:04:48.241Z",
+    "lastChecked": "2026-12-23T02:20:03.168Z",
+    "lastVerified": "2026-12-23T02:20:03.168Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T01:19:23.803Z",
-    "lastVerified": "2026-12-23T01:19:23.803Z",
+    "lastChecked": "2026-12-23T02:19:55.794Z",
+    "lastVerified": "2026-12-23T02:19:55.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -724,22 +724,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
-    "name": "harper",
+    "name": "Automattic/harper",
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T08:21:07.102Z",
-    "lastVerified": "2026-12-21T08:21:07.102Z",
+    "lastChecked": "2026-12-23T02:19:44.374Z",
+    "lastVerified": "2026-12-23T02:19:44.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "22b5ad2d12d55ce43ef691b5c38ac6ba50865ea395d22c80cc2ce04314b5f30a",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "541758efd5f954ec4ebbf3de9da5c044207b841773e55cb5f1e611f426333aca",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2d242eb1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -1397,9 +1396,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-22T19:08:08.640Z",
+    "lastChecked": "2026-12-23T02:19:50.553Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-22T19:08:08.640Z"
+    "lastVerified": "2026-12-23T02:19:50.553Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4832,9 +4831,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-21T21:25:52.818Z",
+    "lastChecked": "2026-12-23T02:19:48.281Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-21T21:25:52.818Z"
+    "lastVerified": "2026-12-23T02:19:48.281Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -6699,14 +6698,14 @@
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T18:40:01.162Z",
-    "lastVerified": "2026-12-21T18:40:01.162Z",
+    "lastChecked": "2026-12-23T02:19:56.535Z",
+    "lastVerified": "2026-12-23T02:19:56.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
+    "contentHash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12509,12 +12508,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kirillzyusko-react-native-keyboard-controller": {
-    "name": "kirillzyusko/react-native-keyboard-controller",
+    "name": "react-native-keyboard-controller",
     "officialUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T13:58:40.871Z",
-    "lastVerified": "2026-12-19T13:58:40.871Z",
+    "lastChecked": "2026-12-23T02:19:46.164Z",
+    "lastVerified": "2026-12-23T02:19:46.164Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
@@ -12523,7 +12522,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3f90ecb0"
   },
   "expressjs-express": {
     "name": "express",
@@ -14535,12 +14535,12 @@
     "officialUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T03:44:24.170Z",
-    "lastVerified": "2026-12-17T03:44:24.170Z",
+    "lastChecked": "2026-12-23T02:19:43.193Z",
+    "lastVerified": "2026-12-23T02:19:43.193Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
+    "contentHash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

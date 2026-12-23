@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T02:04:44.301Z",
+  "last_updated": "2026-12-23T02:19:58.773Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "22b5ad2d12d55ce43ef691b5c38ac6ba50865ea395d22c80cc2ce04314b5f30a",
-      "verified_at": "2026-12-19T16:58:47.653Z",
+      "content_hash": "541758efd5f954ec4ebbf3de9da5c044207b841773e55cb5f1e611f426333aca",
+      "verified_at": "2026-12-23T02:19:45.656Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:58:47.653Z"
+      "last_updated": "2026-12-23T02:19:45.656Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
-      "verified_at": "2026-12-21T18:40:02.664Z",
+      "content_hash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
+      "verified_at": "2026-12-23T02:19:58.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T18:40:02.664Z"
+      "last_updated": "2026-12-23T02:19:58.772Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -18456,14 +18456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "content_hash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
-      "verified_at": "2026-12-17T03:44:25.492Z",
+      "content_hash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
+      "verified_at": "2026-12-23T02:19:44.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:44:25.492Z"
+      "last_updated": "2026-12-23T02:19:44.413Z"
     },
     "VideoRebirthAI/hyperflow-h3-flash": {
       "repository": "VideoRebirthAI/hyperflow-h3-flash",

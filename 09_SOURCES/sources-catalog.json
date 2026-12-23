@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "2d242eb1",
+    "sourceVersion": "0fac90b7",
     "license": "Apache-2.0",
-    "contentHash": "22b5ad2d12d55ce43ef691b5c38ac6ba50865ea395d22c80cc2ce04314b5f30a",
-    "lastHarvestedAt": "2026-12-19T16:58:47.640Z",
+    "contentHash": "541758efd5f954ec4ebbf3de9da5c044207b841773e55cb5f1e611f426333aca",
+    "lastHarvestedAt": "2026-12-23T02:19:45.643Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "01e3b252",
+    "sourceVersion": "b013ea11",
     "license": "MIT",
-    "contentHash": "7c7eac2247564319fdf9d756f0d42e4e553a16832eb0c20da75a710bd87024aa",
-    "lastHarvestedAt": "2026-12-21T18:40:02.656Z",
+    "contentHash": "9b613040d3f39535abd0b34211f09e0821263f23270aaa6cb8655358cea31deb",
+    "lastHarvestedAt": "2026-12-23T02:19:58.759Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -12265,8 +12265,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
     "sourceVersion": "hf-tencent-qwen3.8-27b-dspine-b16",
     "license": "Open-Source",
-    "contentHash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
-    "lastHarvestedAt": "2026-12-17T03:44:25.472Z",
+    "contentHash": "d57473393499edf885dab89f169fc3d113c6795109cf82e0c3a06784e301737a",
+    "lastHarvestedAt": "2026-12-23T02:19:44.399Z",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16"
   },
   "hf-videorebirthai-hyperflow-h3-flash": {

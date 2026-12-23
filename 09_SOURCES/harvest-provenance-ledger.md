@@ -21205,3 +21205,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-23T02:04:31.329Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `cf91ac0f` | Multi-dimensional audit evidence | 2026-12-23T02:04:34.036Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b8a01d71` | Multi-dimensional audit evidence | 2026-12-23T02:04:44.291Z |
+| `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-23T02:19:44.399Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `0fac90b7` | Multi-dimensional audit evidence | 2026-12-23T02:19:45.643Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `b013ea11` | Multi-dimensional audit evidence | 2026-12-23T02:19:58.759Z |
+| `learn-dom-d-100dbb6e` | `project://automattic-harper` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md` | 2026-12-23T02:20:43.155Z |

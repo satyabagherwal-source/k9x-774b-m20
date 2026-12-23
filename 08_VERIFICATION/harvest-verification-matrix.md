@@ -21172,3 +21172,7 @@
 | `CYCLE-20261223-P68Q` | `2026-12-23T02:04:31.322Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`02d8796b...`) |
 | `CYCLE-20261223-P8BX` | `2026-12-23T02:04:34.029Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15542` | Yes (`8522e499...`) |
 | `CYCLE-20261223-PG8S` | `2026-12-23T02:04:44.284Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15543` | Yes (`a1d01cd0...`) |
+| `CYCLE-20261223-8QRT` | `2026-12-23T02:19:44.393Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`d5747339...`) |
+| `CYCLE-20261223-8RQB` | `2026-12-23T02:19:45.635Z` | `Automattic/harper` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/automattic-harper-learnings.md` | Yes (`541758ef...`) |
+| `CYCLE-20261223-91UP` | `2026-12-23T02:19:58.753Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15544` | Yes (`9b613040...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T02:20:43.155Z` | `automattic-harper` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-100DBB6E` [Domain D] | Yes (`e239743c...`) |
