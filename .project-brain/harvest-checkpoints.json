@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T08:16:35.164Z",
+  "last_updated": "2026-12-23T08:44:58.974Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "7f6aa97250d914fb2e3479c98b1a1b497c48499f015c6db7cd9a4f0c14c75cde",
-      "verified_at": "2026-12-19T21:46:05.155Z",
+      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
+      "verified_at": "2026-12-23T08:44:58.973Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:46:05.155Z"
+      "last_updated": "2026-12-23T08:44:58.973Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

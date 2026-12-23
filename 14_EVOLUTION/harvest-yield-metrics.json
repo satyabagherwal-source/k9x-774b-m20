@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T08:16:35.161Z",
-  "total_cycles_completed": 19961,
-  "total_learnings_persisted": 19961,
+  "last_updated": "2026-12-23T08:44:58.969Z",
+  "total_cycles_completed": 19962,
+  "total_learnings_persisted": 19962,
   "total_rules_promoted": 16861,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:55:54.054Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:55:58.523Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T08:44:58.969Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

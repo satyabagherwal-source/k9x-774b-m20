@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T08:17:16.301Z",
+  "last_updated": "2026-12-23T08:45:13.439Z",
   "total_records": 4671,
   "domains": {
     "A": {
@@ -19239,10 +19239,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "e5557dbd6a886e5d12f9bfb3b749d21f7820eefe749813902ed05c2f41f1964a",
-      "created_at": "2026-12-19T21:46:05.700Z"
+      "content_hash": "1f954b9f350c4aa93c0a8f255fe06d2dd1d25edda5652d1aae132569f28c3e82",
+      "created_at": "2026-12-23T08:44:59.470Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -20321,8 +20321,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9d3ca9cf8c0d9ffebfb0ad1e337b997c536c08f66071e0f3dd477aa082546d4c",
-      "created_at": "2026-12-22T16:40:48.940Z"
+      "content_hash": "56150d59e1f2a45c48ef99b32e407d7239961a083b616456be2228d68cb3c50b",
+      "created_at": "2026-12-23T08:45:13.439Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24214,8 +24214,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-research-knowledge-intel.md",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
-      "content_hash": "ee5e22f5947d1e725512f1a9ff102805ca4b21b2d4ce2ba5fb76340f347ef5c2",
-      "created_at": "2026-12-17T09:21:17.808Z"
+      "content_hash": "90a6ee8bd0b9f171203feee8033768ea4981271d24b66f54725361137827507c",
+      "created_at": "2026-12-23T08:45:05.402Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -35801,8 +35801,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8b53e1c9b0e6b04e4601a74777fd29aa6c738e887e23a8b01ab256fdaf26a810",
-      "created_at": "2026-12-23T01:06:09.803Z"
+      "content_hash": "b36c5fc1fa99cba8ce1b791ffaa217bd1cd203ee35b01521e3b3db3403cbb3e1",
+      "created_at": "2026-12-23T08:45:08.338Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

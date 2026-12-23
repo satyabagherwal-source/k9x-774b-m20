@@ -3,7 +3,7 @@
 > **Source Version**: `hf-autotrust`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T09:15:32.330Z  
+> **Timestamp**: 2026-12-23T08:44:57.690Z  
 > **Learning ID**: `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T09:15:31.247Z  
+> **Harvest Timestamp**: 2026-12-23T08:44:52.080Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3890 downloads | 555 likes
+- **Stars / Engagement**: 2749 downloads | 553 likes
 
 ---
 

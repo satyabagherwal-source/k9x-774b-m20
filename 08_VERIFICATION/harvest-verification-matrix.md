@@ -21265,3 +21265,4 @@
 | `CYCLE-20261223-XZ97` | `2026-12-23T08:15:17.179Z` | `Sandflow/dust-research-v1-9b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | Yes (`ff63fdd7...`) |
 | `CYCLE-20261223-ZNF2` | `2026-12-23T08:16:35.150Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15592, Rule 15593, Rule 15594` | Yes (`87b46965...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T08:17:10.695Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-83DF609C` [Domain H] | Yes (`13f85e7f...`) |
+| `CYCLE-20261223-062X` | `2026-12-23T08:44:58.953Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`adab1905...`) |

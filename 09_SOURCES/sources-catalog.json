@@ -12635,8 +12635,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
     "sourceVersion": "hf-autotrust-autotrust-decider-pro-vision-27b",
     "license": "Open-Source",
-    "contentHash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
-    "lastHarvestedAt": "2026-12-17T09:15:33.396Z",
+    "contentHash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
+    "lastHarvestedAt": "2026-12-23T08:44:58.961Z",
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b"
   },
   "chocoford-excalidrawz": {

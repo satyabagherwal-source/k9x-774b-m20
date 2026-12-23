@@ -21298,3 +21298,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sandflow-dust-research-v1-9b` | `https://huggingface.co/Sandflow/dust-research-v1-9b` | `hf-sandflo` | Multi-dimensional audit evidence | 2026-12-23T08:15:17.184Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `a3071040` | Multi-dimensional audit evidence | 2026-12-23T08:16:35.155Z |
 | `learn-dom-h-83df609c` | `project://1jehuang-jcode` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-23T08:17:10.695Z |
+| `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-23T08:44:58.961Z |

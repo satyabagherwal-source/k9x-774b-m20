@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-23T07:31:24.496Z",
-    "lastVerified": "2026-12-23T07:31:24.496Z",
+    "lastChecked": "2026-12-23T08:45:04.506Z",
+    "lastVerified": "2026-12-23T08:45:04.506Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T08:16:40.511Z",
-    "lastVerified": "2026-12-23T08:16:40.511Z",
+    "lastChecked": "2026-12-23T08:45:04.521Z",
+    "lastVerified": "2026-12-23T08:45:04.521Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -227,12 +227,12 @@
     "revisionIdentifier": "c0b437cb"
   },
   "meilisearch-meilisearch": {
-    "name": "meilisearch/meilisearch",
+    "name": "meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T00:41:24.330Z",
-    "lastVerified": "2026-12-22T00:41:24.330Z",
+    "lastChecked": "2026-12-23T08:45:02.260Z",
+    "lastVerified": "2026-12-23T08:45:02.260Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meilisearch-meilisearch",
@@ -241,7 +241,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0c7f8f47"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
@@ -1149,9 +1150,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-23T01:34:26.526Z",
+    "lastChecked": "2026-12-23T08:44:59.779Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-23T01:34:26.526Z"
+    "lastVerified": "2026-12-23T08:44:59.779Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2746,9 +2747,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-21T16:11:33.076Z",
+    "lastChecked": "2026-12-23T08:44:49.496Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-21T16:11:33.076Z"
+    "lastVerified": "2026-12-23T08:44:49.496Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -6462,9 +6463,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-22T03:21:40.490Z",
+    "lastChecked": "2026-12-23T08:44:56.977Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-22T03:21:40.490Z"
+    "lastVerified": "2026-12-23T08:44:56.977Z"
   },
   "olric-data-olric": {
     "name": "olric-data/olric",
@@ -13306,9 +13307,9 @@
   "jonnyoo-glance": {
     "name": "glance",
     "officialUrl": "https://github.com/jonnyoo/glance",
-    "lastChecked": "2026-12-19T20:29:32.029Z",
+    "lastChecked": "2026-12-23T08:44:54.496Z",
     "revisionIdentifier": "2e85c532",
-    "lastVerified": "2026-12-19T20:29:32.029Z"
+    "lastVerified": "2026-12-23T08:44:54.496Z"
   },
   "hf-minimaxai-minimax-m3.1-flash": {
     "name": "MiniMaxAI/MiniMax-M3.1-Flash",
@@ -14971,12 +14972,12 @@
     "officialUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T09:15:31.247Z",
-    "lastVerified": "2026-12-17T09:15:31.247Z",
+    "lastChecked": "2026-12-23T08:44:52.080Z",
+    "lastVerified": "2026-12-23T08:44:52.080Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-    "contentHash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
+    "contentHash": "adab1905fe634f8e471beaa671528fe87d03d09e91a027ed0a0c8af26bf5693b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

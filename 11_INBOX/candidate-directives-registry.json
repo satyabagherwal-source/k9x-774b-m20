@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T08:17:15.879Z",
+  "last_updated": "2026-12-23T08:45:09.724Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179397,11 +179397,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-M41V",
+      "id": "CD-0CW2",
       "directive_title": "daemon): reconcile watcher after saved scan rules change",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-M41V-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0CW2-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -182674,6 +182674,24 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-717782-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-CF54BD",
+      "directive_title": "daemon): reconcile watcher after saved scan rules change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF54BD-daemon-reconcile-watcher-after-saved-sca.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-C89CEA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C89CEA-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-23"
     }
   ]
