@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/olric-data-olric-learnings.md`  
 > **Source**: github ([https://github.com/olric-data/olric](https://github.com/olric-data/olric))  
-> **Source Version**: `12e0d17e`  
+> **Source Version**: `f38ce84e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:48:00.874Z  
+> **Timestamp**: 2026-12-23T01:19:24.758Z  
 > **Learning ID**: `learn-github-olric-data-olric`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/olric-data-olric-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/olric-data/olric](https://github.com/olric-data/olric))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:48:00.867Z  
+> **Harvest Timestamp**: 2026-12-23T01:19:24.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1644,14 +1644,11 @@ func (i *ClusterIterator) Close() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #297** (2026-12-21): **routingtable: don't add to the WaitGroup after Shutdown starts waiting**
+  *Symptoms*: This was all written by Claude (I've attached the patch to this, I can turn it into a full fledged MR if that's better). Feel free to take the patch as-is or change it, but it might be neat to include running the tests with the race detector as part of regular CI.  ## Problem  `updateRoutingCommandHandler` (internal/cluster/routingtable/operations.go) starts the routing table callbacks with `r.wg.Add(1)` and `go r.runCallbacks()`. Command handlers run on the RESP server's goroutines, which `r.wg` doesn't track. If a node shuts down while a peer pushes it a routing table, the handler can call `r.wg.Add` after `RoutingTable.Shutdown` has started `r.wg.Wait()`. `sync.WaitGroup` doesn't allow an `Add` from zero concurrently with `Wait`, and the race detector reports it:  ``` WARNING: DATA RACE Read at ... by goroutine ...:   github.com/olric-data/olric/internal/cluster/routingtable.(*RoutingTable).updateRoutingCommandHandler-fm()   github.com/olric-data/olric/internal/server.Handler.ServeRESP()   ... Previous write at ... by goroutine ...:   runtime.racewrite() Goroutine ... (finished) created at:   github.com/olric-data/olric/internal/cluster/routingtable.(*RoutingTable).Shutdown()       internal/cluster/routingtable/routingtable.go:468   github.com/olric-data/olric.(*Olric).Shutdown()       olric.go:438 ```  We hit it in a downstream multi-node test that shuts nodes down while the coordinator keeps pushing routing tables. It's present in v0.8.0 and on `master` (f70c157).  ## Fi
+
 - **Issue #292** (2026-12-04): **Routing table should only be read while lock is held**
   *Symptoms*: Olric's routing table (ClusterIterator) is protected by a mutex, but there are two cases where it's read without the lock being held:  - `getOwners()` indexes `i.routingTable[i.partID]` - `next()` compares `i.partID` with `i.partitionCount`  This causes panics when the race detector is turned on:  ``` WARNING: DATA RACE Write at ... by goroutine N:   github.com/olric-data/olric.(*ClusterIterator).fetchRoutingTable()       cluster_iterator.go:292   github.com/olric-data/olric.(*ClusterIterator).fetchRoutingTablePeriodically()       cluster_iterator.go:275 Previous read at ... by goroutine M:   github.com/olric-data/olric.(*ClusterIterator).getOwners()       cluster_iterator.go:117   ...   github.com/olric-data/olric.(*ClusterIterator).Next()       cluster_iterator.go:252 ```  ## Fix  - `getOwners()` copies the partition's `Route` under `routingTableMtx`, then   reads its owners from the copy. - `next()` reads `partitionCount` under `routingTableMtx`.  `loadRoute()` and `fetchRoutingTable()` already take the lock, so every access to these two fields is now guarded.  ## Test  `TestClusterIterator_ScanWhileRefreshingRoutingTable` scans 100 keys on a two-member cluster with `Count(5)`, pausing 1.1s every 25 keys so background refreshes overlap the scan. Without the fix, `go test -race` reports the race above. With it, the test passes. It takes about 4.5s because of the pauses.  ## Notes  We found this running Olric v0.7.4 embedded in a service whose tests run under the race detect
-
-- **Issue #269** (2025-11-26): **Config: Sanitize unexpectedly mutates custom logger**
-  *Symptoms*: The following code exists in [config.go](https://github.com/olric-data/olric/blob/23297a60229b70fa5188ec5c4cc61668573e03ea/config/config.go#L394-L411): ```golang func (c *Config) Sanitize() error { 	if c.LogOutput == nil { 		c.LogOutput = os.Stderr 	}  	if c.LogLevel == "" { 		c.LogLevel = DefaultLogLevel 	}  	if c.LogVerbosity <= 0 { 		c.LogVerbosity = DefaultLogVerbosity 	}  	if c.Logger == nil { 		c.Logger = log.New(c.LogOutput, "", log.LstdFlags) 	} else { 		c.Logger.SetOutput(c.LogOutput) // <-- ! 	}         // ... ```  If you provide a custom logger, the else branch *overrides* that logger's output. That's very unexpected behaviour, as it is mutating the logger for all its users.  I think you can remove the else branch and things will work as expected?
-  **Post-Mortem & Fix Analysis**:
-  > @buraksezer Can we set both c.Logger & c.LogOutput as workaround for this bug ?   My use case is I want to send logs to syslog, when I set c.Logger with custom logger which sends log to syslog, Sanitize overrides c.LogOutput to os.Stderr  Please let me know if it is okay to assign both c.Logger & c.LogOutput until this bug gets resolved 
-  > The issue is now resolved. When a custom Logger is provided, Olric no longer modifies its output or attempts to apply LogOutput. The else branch in Sanitize() has been removed, so a user-supplied logger is used exactly as given. This eliminates the unintended mutation and makes the configuration semantics consistent and predictable.  Please switch to `v0.7.2` to get the fix.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1668,808 +1665,93 @@ func (i *ClusterIterator) Close() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f2978c7` (2026-12-14)
-**Commit Message**: routingtable: consolidate busy fragment regression tests
+### Incident Patch 1: `68a9a7ff` (2026-12-21)
+**Commit Message**: fix(#289): return local errors unchanged in ConvertError
 
-Exercise probes and ownership reports through the same test cluster.
-Reuse the partition and DMap fixtures for lock checks and keep the
-replacement bootstrap test for primary and backup fragments.
-
-**File**: `internal/cluster/partitions/partition_test.go` (modified, +9/-32)
+**File**: `internal/protocol/errors.go` (modified, +8/-0)
 ```diff
-@@ -33,10 +33,7 @@ func (tf *testFragment) Stats() storage.Stats {
- }
+@@ -20,6 +20,7 @@ import (
+ 	"strings"
+ 	"sync"
  
- func (tf *testFragment) TryStats() (storage.Stats, bool) {
--	if tf.busy {
--		return storage.Stats{}, false
--	}
--	return tf.Stats(), true
-+	return tf.Stats(), !tf.busy
- }
- 
- func (tf *testFragment) Name() string {
-@@ -93,33 +90,13 @@ func TestPartition(t *testing.T) {
- 		p.Map().Store("s2", s2)
- 		length := p.Length()
- 		require.Equal(t, 30, length)
--	})
--}
- 
--func TestPartition_TryLength(t *testing.T) {
--	tests := []struct {
--		name      string
--		fragments []testFragment
--		length    int
--		available bool
--	}{
--		{name: "no fragments", available: true},
--		{name: "empty fragments", fragments: []testFragment{{}, {}}, available: true},
--		{name: "multiple fragments", fragments: []testFragment{{length: 10}, {length: 20}}, length: 30, available: true},
--		{name: "busy empty fragment", fragments: []testFragment{{busy: true}}},
--		{name: "busy populated fragment", fragments: []testFragment{{length: 10, busy: true}, {length: 20}}},
--	}
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			p := New(1, PRIMARY).PartitionByID(0)
--			for i := range tt.fragments {
--				p.Map().Store(i, &tt.fragments[i])
--			}
--			length, available := p.TryLength()
--			require.Equal(t, tt.available, available)
--			if available {
--				require.Equal(t, tt.length, length)
--			}
--		})
--	}
-+		length, ok := p.TryLength()
-+		require.True(t, ok)
-+		require.Equal(t, 30, length)
-+
-+		s2.busy = true
-+		_, ok = p.TryLength()
-+		require.False(t, ok)
-+	})
- }
-```
-
-**File**: `internal/cluster/routingtable/left_over_data_test.go` (modified, +80/-0)
-```diff
-@@ -15,10 +15,12 @@
- package routingtable
- 
- import (
-+	"context"
- 	"errors"
- 	"testing"
- 	"time"
- 
-+	"github.com/olric-data/olric/internal/cluster/partitions"
- 	"github.com/olric-data/olric/internal/testutil"
- 	"github.com/olric-data/olric/internal/testutil/mockfragment"
- 	"github.com/stretchr/testify/require"
-@@ -72,3 +74,81 @@ func TestRoutingTable_LeftOverData(t *testing.T) {
- 	}
- 
- }
-+
-+func TestRoutingTable_BusyFragments(t *testing.T) {
-+	cluster := newTestCluster()
-+	defer func() { require.NoError(t, cluster.shutdown()) }()
-+	r, err := cluster.addNode(nil)
-+	require.NoError(t, err)
-+
-+	r.Lock()
-+	defer r.Unlock()
-+	primary, backup := mockfragment.New(), mockfragment.New()
-+	r.primary.PartitionByID(0).Map().Store("busy", primary)
-+	r.backup.PartitionByID(1).Map().Store("busy", backup)
-+	unreachable := newUnreachableOwners()
-+
-+	// Busy fragments must be reported even when empty. Other probes still work.
-+	primary.Lock()
-+	backup.Lock()
-+	_, primaryKnown := r.partitionKeyCount(0, r.This(), false, unreachable)
-+	_, backupKnown := r.partitionKeyCount(1, r.This(), true, unreachable)
-+	count, known := r.partitionKeyCount(2, r.This(), false, unreachable)
-+	reports, err := r.updateRoutingTableOnCluster()
-+	backup.Unlock()
-+	primary.Unlock()
-+	require.NoError(t, err)
-+	require.False(t, primaryKnown)
-+	require.False(t, backupKnown)
-+	require.True(t, known)
-+	require.Zero(t, count)
-+	require.Equal(t, &leftOverDataReport{Partitions: []uint64{0}, Backups: []uint64{1}}, reports[r.This()])
-+
-+	reports, err = r.updateRoutingTableOnCluster()
-+	require.NoError(t, err)
-+	require.Equal(t, &leftOverDataReport{}, reports[r.This()])
-+
-+	for id, f := range []*mockfragment.MockFragment{primary, backup} {
-+		f.Put("key", "value")
-+		count, known := r.partitionKeyCount(uint64(id), r.This(), f == backup, unreachable)
-+		require.True(t, known)
-+		require.Equal(t, int64(1), count)
-+	}
-+}
-+
-+func TestRoutingTable_BootstrapWithBusyFragment(t *testing.T) {
-+	for _, kind := range []partitions.Kind{partitions.PRIMARY, partitions.BACKUP} {
-+		t.Run(kind.String(), func(t *testing.T) {
-+			cluster := newTestCluster()
-+			defer func() { require.NoError(t, cluster.shutdown()) }()
-+			addNode := func() *RoutingTable {
-+				t.Helper()
-+				c := testutil.NewConfig()
-+				if kind == partitions.BACKUP {
-+					c.ReplicaCount = 2
-+				}
-+				c.BootstrapTimeout = time.Second
-+				r, err := cluster.addNode(c)
-+				require.NoError(t, err)
-+				return r
-+			}
-+			first, leaving := addNode(), addNode()
-+			require.NoError(t, leaving.CheckBootstrap())
-+
-+			ps := first.primary
-+			if kind == partitions.BACKUP {
-+				ps = first.backup
-+			}
-+			f := mockfragment.New()
-+			f.Put("key", "value")
-+			ps.PartitionByID(0).Map().Store("dmap.busy", f)
-+			f.Lock()
-+			defer f.Unlock()
-+
-+			// The replacement must bootstrap before eviction or migration releases the lock.
-+			require.NoError(t, leaving.Shutdown(context.Background()))
-+			replacement := addNode()
-+			require.NoError(t, replacement.CheckBootstrap())
-+		})
-+	}
-+}
-```
-
-**File**: `internal/cluster/routingtable/recovery_test.go` (removed, +0/-145)
-```diff
-@@ -1,145 +0,0 @@
--// Copyright 2018-2026 The Olric Authors
--//
--// Licensed under the Apache License, Version 2.0 (the "License");
--// you may not use this file except in compliance with the License.
--// You may obtain a copy of the License at
--//
--//     http://www.apache.org/licenses/LICENSE-2.0
--//
--// Unless required by applicable law or agreed to in writing, software
--// distributed under the License is distributed on an "AS IS" BASIS,
--// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--// See the License for the specific language governing permissions and
--// limitations under the License.
--
--package routingtable
--
--import (
--	"context"
--	"testing"
--	"time"
--
--	"github.com/olric-data/olric/internal/cluster/partitions"
--	"github.com/olric-data/olric/internal/testutil"
--	"github.com/olric-data/olric/internal/testutil/mockfragment"
--	"github.com/stretchr/testify/require"
--	"github.com/vmihailenco/msgpack/v5"
--)
--
--func TestRoutingTable_BusyPartitionProbe(t *testing.T) {
--	cluster := newTestCluster()
--	defer func() { require.NoError(t, cluster.shutdown()) }()
--	r, err := cluster.addNode(nil)
--	require.NoError(t, err)
--
--	for _, kind := range []partitions.Kind{partitions.PRIMARY, partitions.BACKUP} {
--		t.Run(kind.String(), func(t *testing.T) {
--			replica := kind == partitions.BACKUP
--			ps := r.primary
--			if replica {
--				ps = r.backup
--			}
--			f := mockfragment.New()
--			f.Put("key", "value")
--			ps.PartitionByID(0).Map().Store("dmap.busy", f)
--
--			// All probes in a routing pass share the same set of unreachable owners.
--			unreachable := newUnreachableOwners()
--			f.Lock()
--			_, known := r.partitionKeyCount(0, r.This(), replica, unreachable)
--			f.Unlock()
--			require.False(t, known)
--
--			n, known := r.partitionKeyCount(1, r.This(), replica, unreachable)
--			require.True(t, known, "one busy partition suppressed an unrelated probe")
--			require.Zero(t, n)
--
--			n, known = r.partitionKeyCount(0, r.This(), replica, unreachable)
--			require.True(t, known)
--			require.Equal(t, int64(1), n)
--		})
--	}
--}
--
--func TestRoutingTable_ReportBusyFragment(t *testing.T) {
--	c := testutil.NewConfig()
--	c.PartitionCount = 2
--	r := &RoutingTable{
--		config:  c,
--		primary: partitions.New(c.PartitionCount, partitions.PRIMARY),
--		backup:  partitions.New(c.PartitionCount, partitions.BACKUP),
--	}
--	primary, backup := mockfragment.New(), mockfragment.New()
--	r.primary.PartitionByID(0).Map().Store("dmap.busy", primary)
--	r.backup.PartitionByID(1).Map().Store("dmap.busy", backup)
--
--	// Even empty fragments must be retained if they cannot be inspected.
--	primary.Lock()
--	backup.Lock()
--	done := make(chan struct{})
--	var data []byte
--	var err error
--	go func() {
--		defer close(done)
--		data, err = r.prepareLeftOverDataReport()
--	}()
--	select {
--	case <-done:
--		primary.Unlock()
--		backup.Unlock()
--	case <-time.After(time.Second):
--		primary.Unlock()
--		backup.Unlock()
--		<-done
--		t.Fatal("ownership report blocked on a busy fragment")
--	}
--	require.NoError(t, err)
--	var report leftOverDataReport
--	require.NoError(t, msgpack.Unmarshal(data, &report))
--	require.Equal(t, []uint64{0}, report.Partitions)
--	require.Equal(t, []uint64{1}, report.Backups)
--
--	data, err = r.prepareLeftOverDataReport()
--	require.NoError(t, err)
--	var next leftOverDataReport
--	require.NoError(t, msgpack.Unmarshal(data, &next))
--	require.Empty(t, next.Partitions)
--	require.Empty(t, next.Backups)
--}
--
--func TestRoutingTable_BootstrapWithBusyFragment(t *testing.T) {
--	for _, kind := range []partitions.Kind{partitions.PRIMARY, partitions.BACKUP} {
--		t.Run(kind.String(), func(t *testing.T) {
--			cluster := newTestCluster()
--			defer func() { require.NoError(t, cluster.shutdown()) }()
--			addNode := func() *RoutingTable {
--				t.Helper()
--				c := testutil.NewConfig()
--				if kind == partitions.BACKUP {
--					c.ReplicaCount = 2
--				}
--				c.BootstrapTimeout = time.Second
--				r, err := cluster.addNode(c)
--				require.NoError(t, err)
--				return r
--			}
--			first, leaving := addNode(), addNode()
--			require.NoError(t, leaving.CheckBootstrap())
--
--			ps := first.primary
--			if kind == partitions.BACKUP {
--				ps = first.backup
--			}
--			f := mockfragment.New()
--			f.Put("key", "value")
--			ps.PartitionByID(0).Map().Store("dmap.busy", f)
--			f.Lock()
--			defer f.Unlock()
--
--			// The replacement must bootstrap before eviction or migration releases the lock.
--			require.NoError(t, leaving.Shutdown(context.Background()))
--			replacement := addNode()
--			require.NoError(t, replacement.CheckBootstrap())
--		})
--	}
--}
-```
-
-**File**: `internal/dmap/fragment_test.go` (modified, +9/-20)
-```diff
-@@ -42,10 +42,18 @@ func TestDMap_Fragment(t *testing.T) {
- 	})
- 
- 	t.Run("newFragment", func(t *testing.T) {
--		_, err := dm.newFragment()
-+		f, err := dm.newFragment()
- 		if err != nil {
- 			t.Fatalf("Expected nil. Got: %v", err)
- 		}
-+
-+		f.Lock()
-+		_, ok := f.TryStats()
-+		f.Unlock()
-+		require.False(t, ok)
-+		stats, ok := f.TryStats()
-+		require.True(t, ok)
-+		require.Equal(t, f.Stats(), stats)
- 	})
- 
- 	t.Run("loadFragment -- errFragmentNotFound", func(t *testing.T) {
-@@ -70,25 +78,6 @@ func TestDMap_Fragment(t *testing.T) {
- 	})
- }
- 
--func TestDMap_Fragment_TryStats(t *testing.T) {
--	cluster := testcluster.New(NewService)
--	defer cluster.Shutdown()
--	s := cluster.AddMember(nil).(*Service)
--	dm, err := s.NewDMap("mydmap")
--	require.NoError(t, err)
--	f, err := dm.loadOrCreateFragment(s.primary.PartitionByID(0))
--	require.NoError(t, err)
--
--	f.Lock()
--	_, available := f.TryStats()
--	f.Unlock()
--	require.False(t, available)
--
--	stats, available := f.TryStats()
--	require.True(t, available)
--	require.Equal(t, f.Stats(), stats)
--}
--
- func TestDMap_Fragment_Concurrent_Access(t *testing.T) {
- 	cluster := testcluster.New(NewService)
- 	s := cluster.AddMember(nil).(*Service)
-```
-
----
-
-### Incident Patch 2: `12e0d17e` (2026-12-21)
-**Commit Message**: ci(#299): run the tests only with the race detector
-
-**File**: `.github/workflows/ci.yml` (modified, +0/-3)
-```diff
-@@ -40,8 +40,5 @@ jobs:
-       run: |
-         go mod download
- 
--    - name: Run tests
--      run: make test
--
-     - name: Run tests with the race detector
-       run: make test-race
-```
-
----
-
-### Incident Patch 3: `5055af02` (2026-12-21)
-**Commit Message**: fix(#299): fix data races found by the race detector
-
-**File**: `Makefile` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ test-nocache:
- 	go test -p 1 -count=1 ./...
- 
- test-race:
--	go test -p 1 -race ./...
-+	go test -p 1 -race -count=1 ./...
- 
- format:
- 	go fmt ./...
-```
-
-**File**: `cluster_client_test.go` (modified, +4/-4)
-```diff
-@@ -236,9 +236,9 @@ func TestClusterClient_Incr(t *testing.T) {
- 	require.NoError(t, err)
- 
- 	var errGr errgroup.Group
--	for i := 0; i < 10; i++ {
-+	for range 10 {
- 		errGr.Go(func() error {
--			_, err = dm.Incr(ctx, "mykey", 1)
-+			_, err := dm.Incr(ctx, "mykey", 1)
- 			return err
- 		})
- 	}
-@@ -267,7 +267,7 @@ func TestClusterClient_IncrByFloat(t *testing.T) {
- 	var errGr errgroup.Group
- 	for i := 0; i < 10; i++ {
- 		errGr.Go(func() error {
--			_, err = dm.IncrByFloat(ctx, "mykey", 1.2)
-+			_, err := dm.IncrByFloat(ctx, "mykey", 1.2)
- 			return err
- 		})
- 	}
-@@ -299,7 +299,7 @@ func TestClusterClient_Decr(t *testing.T) {
- 	var errGr errgroup.Group
- 	for i := 0; i < 10; i++ {
- 		errGr.Go(func() error {
--			_, err = dm.Decr(ctx, "mykey", 1)
-+			_, err := dm.Decr(ctx, "mykey", 1)
- 			return err
- 		})
- 	}
-```
-
-**File**: `embedded_client_test.go` (modified, +3/-3)
-```diff
-@@ -222,7 +222,7 @@ func TestEmbeddedClient_DMap_Atomic_Incr(t *testing.T) {
- 	var errGr errgroup.Group
- 	for i := 0; i < 100; i++ {
- 		errGr.Go(func() error {
--			_, err = dm.Incr(ctx, "mykey", 1)
-+			_, err := dm.Incr(ctx, "mykey", 1)
- 			return err
- 		})
- 	}
-@@ -249,7 +249,7 @@ func TestEmbeddedClient_DMap_Atomic_Decr(t *testing.T) {
- 	var errGr errgroup.Group
- 	for i := 0; i < 100; i++ {
- 		errGr.Go(func() error {
--			_, err = dm.Decr(ctx, "mykey", 1)
-+			_, err := dm.Decr(ctx, "mykey", 1)
- 			return err
- 		})
- 	}
-@@ -295,7 +295,7 @@ func TestEmbeddedClient_DMap_Atomic_IncrByFloat(t *testing.T) {
- 	var errGr errgroup.Group
- 	for i := 0; i < 100; i++ {
- 		errGr.Go(func() error {
--			_, err = dm.IncrByFloat(ctx, "mykey", 1.2)
-+			_, err := dm.IncrByFloat(ctx, "mykey", 1.2)
- 			return err
- 		})
- 	}
-```
-
-**File**: `internal/cluster/routingtable/routingtable_test.go` (modified, +4/-2)
-```diff
-@@ -351,10 +351,12 @@ func TestRoutingTable_NodeUpdate(t *testing.T) {
- 	}
- 	n.Meta = meta
- 	event := memberlist.NodeEvent{Event: memberlist.NodeUpdate, Node: n}
--	rt2.Discovery().ClusterEvents <- discovery.ToClusterEvent(event)
-+	rt1.Discovery().ClusterEvents <- discovery.ToClusterEvent(event)
- 
- 	err = testutil.TryWithInterval(10, 100*time.Millisecond, func() error {
--		_, err = rt1.Members().Get(rt2.This().ID)
-+		rt1.Members().RLock()
-+		_, err := rt1.Members().Get(rt2.This().ID)
-+		rt1.Members().RUnlock()
- 		if err == nil {
- 			// node id is updated.
- 			return errors.New("rt2 could not be updated")
-```
-
-**File**: `internal/discovery/discovery.go` (modified, +8/-11)
-```diff
-@@ -67,6 +67,7 @@ type Discovery struct {
- 	// To manage Join/Leave/Update events
- 	clusterEventsMtx sync.RWMutex
- 	ClusterEvents    chan *ClusterEvent
-+	events           *eventDelegate
- 
- 	// Try to reconnect dead members
- 	eventSubscribers []chan *ClusterEvent
-@@ -86,6 +87,7 @@ func New(log *flog.Logger, c *config.Config) *Discovery {
- 		member: &member,
- 		config: c,
- 		log:    log,
-+		events: newEventDelegate(),
- 		ctx:    ctx,
- 		cancel: cancel,
- 	}
-@@ -165,9 +167,8 @@ func (d *Discovery) Start() error {
- 	eventsCh := make(chan memberlist.NodeEvent, eventChanCapacity)
- 	d.config.MemberlistConfig.Delegate = dl
- 	d.config.MemberlistConfig.Logger = d.config.Logger
--	d.config.MemberlistConfig.Events = &memberlist.ChannelEventDelegate{
--		Ch: eventsCh,
--	}
-+	d.events.Ch = eventsCh
-+	d.config.MemberlistConfig.Events = d.events
- 	list, err := memberlist.Create(d.config.MemberlistConfig)
- 	if err != nil {
- 		return err
-@@ -210,12 +211,7 @@ func (d *Discovery) Rejoin(peers []string) (int, error) {
- 
- // GetMembers returns a full list of known alive nodes.
- func (d *Discovery) GetMembers() []Member {
--	var members []Member
--	nodes := d.memberlist.Members()
--	for _, node := range nodes {
--		member, _ := NewMemberFromMetadata(node.Meta)
--		members = append(members, member)
--	}
-+	members := d.events.aliveMembers()
- 
- 	// sort members by birthdate
- 	sort.Slice(members, func(i int, j int) bool {
-@@ -265,9 +261,10 @@ func (d *Discovery) IsCoordinator() bool {
- 	return d.GetCoordinator().ID == d.member.ID
- }
- 
--// LocalNode is used to return the local Node
-+// LocalNode returns a copy of the local node.
- func (d *Discovery) LocalNode() *memberlist.Node {
--	return d.memberlist.LocalNode()
-+	node := *d.memberlist.LocalNode()
-+	return &node
- }
- 
- // Shutdown will stop any background maintenance of network activity
-```
-
-**File**: `internal/discovery/discovery_test.go` (modified, +91/-0)
-```diff
-@@ -15,6 +15,7 @@
- package discovery
- 
- import (
-+	"errors"
- 	"fmt"
- 	"log"
- 	"net"
-@@ -279,3 +280,93 @@ loop:
- 	require.Contains(t, members, net.JoinHostPort(d2.config.MemberlistConfig.BindAddr, strconv.Itoa(d2.config.MemberlistConfig.BindPort)))
- 	require.Contains(t, members, net.JoinHostPort(d3.config.MemberlistConfig.BindAddr, strconv.Itoa(d3.config.MemberlistConfig.BindPort)))
- }
-+
-+func newTestNode(t *testing.T, name string, birthdate int64) (Member, *memberlist.Node) {
-+	m := Member{Name: name, ID: MemberID(name, birthdate), Birthdate: birthdate}
-+	meta, err := m.Encode()
-+	require.NoError(t, err)
-+	return m, &memberlist.Node{Name: name, Meta: meta}
-+}
-+
-+func TestDiscovery_eventDelegate(t *testing.T) {
-+	ch := make(chan memberlist.NodeEvent, 4)
-+	e := newEventDelegate()
-+	e.Ch = ch
-+
-+	m1, n1 := newTestNode(t, "node-1", 1)
-+	m2, n2 := newTestNode(t, "node-2", 2)
-+	e.NotifyJoin(n1)
-+	e.NotifyJoin(n2)
-+	require.ElementsMatch(t, []Member{m1, m2}, e.aliveMembers())
-+
-+	// The same node with a new birthdate replaces the previous one.
-+	updated, n2 := newTestNode(t, "node-2", 3)
-+	e.NotifyUpdate(n2)
-+	require.ElementsMatch(t, []Member{m1, updated}, e.aliveMembers())
-+
-+	e.NotifyLeave(n1)
-+	require.Equal(t, []Member{updated}, e.aliveMembers())
-+
-+	for _, expected := range []memberlist.NodeEvent{
-+		{Event: memberlist.NodeJoin, Node: &memberlist.Node{Name: "node-1"}},
-+		{Event: memberlist.NodeJoin, Node: &memberlist.Node{Name: "node-2"}},
-+		{Event: memberlist.NodeUpdate, Node: &memberlist.Node{Name: "node-2"}},
-+		{Event: memberlist.NodeLeave, Node: &memberlist.Node{Name: "node-1"}},
-+	} {
-+		event := <-ch
-+		require.Equal(t, expected.Event, event.Event)
-+		require.Equal(t, expected.Node.Name, event.Node.Name)
-+	}
-+}
-+
-+// memberlist updates a node in place, then notifies the delegate. The race detector catches an unsafe read here.
-+func TestDiscovery_eventDelegate_ConcurrentUpdate(t *testing.T) {
-+	const updates = 1000
-+
-+	e := newEventDelegate()
-+	e.Ch = make(chan memberlist.NodeEvent, updates+1)
-+
-+	_, live := newTestNode(t, "node", 0)
-+	e.NotifyJoin(live)
-+
-+	metas := make([][]byte, updates)
-+	for i := range metas {
-+		_, n := newTestNode(t, "node", int64(i+1))
-+		metas[i] = n.Meta
-+	}
-+
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		for _, meta := range metas {
-+			live.Meta = meta
-+			e.NotifyUpdate(live)
-+		}
-+	}()
-+
-+	for running := true; running; {
-+		select {
-+		case <-done:
-+			running = false
-+		default:
-+		}
-+		require.Len(t, e.aliveMembers(), 1)
-+	}
-+	require.Equal(t, int64(updates), e.aliveMembers()[0].Birthdate)
-+}
-+
-+func TestDiscovery_GetMembers_AfterLeave(t *testing.T) {
-+	c := newTestCluster(t)
-+	d1 := c.addNewMember(t)
-+	d2 := c.addNewMember(t)
-+	d3 := c.addNewMember(t)
-+	require.Len(t, d1.GetMembers(), 3)
-+
-+	require.NoError(t, d3.Shutdown())
-+	for _, d := range []*Discovery{d1, d2} {
-+		require.Eventually(t, func() bool {
-+			_, err := d.FindMemberByID(d3.member.ID)
-+			return len(d.GetMembers()) == 2 && errors.Is(err, ErrMemberNotFound)
-+		}, 5*time.Second, 50*time.Millisecond)
-+	}
-+}
-```
-
-**File**: `internal/discovery/event_delegate.go` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+// Copyright 2018-2026 The Olric Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package discovery
-+
-+import (
-+	"sync"
-+
-+	"github.com/hashicorp/memberlist"
-+)
-+
-+// eventDelegate keeps its own list of alive members and forwards the events to a channel.
-+//
-+// memberlist.Members returns pointers to the internal node structures, and memberlist
-+// updates them under its own lock. Reading a node's Meta through those pointers is a data
-+// race. memberlist calls the Notify* methods with that lock held, so it's safe to read
-+// the node there.
-+type eventDelegate struct {
-+	memberlist.ChannelEventDelegate
-+
-+	mtx     sync.RWMutex
-+	members map[string]Member
-+}
-+
-+func newEventDelegate() *eventDelegate {
-+	return &eventDelegate{
-+		members: make(map[string]Member),
-+	}
-+}
-+
-+func (e *eventDelegate) store(n *memberlist.Node) {
-+	member, _ := NewMemberFromMetadata(n.Meta)
-+
-+	e.mtx.Lock()
-+	defer e.mtx.Unlock()
-+	e.members[n.Name] = member
-+}
-+
-+func (e *eventDelegate) remove(n *memberlist.Node) {
-+	e.mtx.Lock()
-+	defer e.mtx.Unlock()
-+	delete(e.members, n.Name)
-+}
-+
-+// aliveMembers returns a copy of the alive members in no particular order.
-+func (e *eventDelegate) aliveMembers() []Member {
-+	e.mtx.RLock()
-+	defer e.mtx.RUnlock()
-+
-+	members := make([]Member, 0, len(e.members))
-+	for _, member := range e.members {
-+		members = append(members, member)
-+	}
-+	return members
-+}
-+
-+// Sending to the channel may block, so the Notify* methods release mtx before they send.
-+
-+// NotifyJoin records the new member and forwards the event.
-+func (e *eventDelegate) NotifyJoin(n *memberlist.Node) {
-+	e.store(n)
-+	e.ChannelEventDelegate.NotifyJoin(n)
-+}
-+
-+// NotifyLeave removes the member and forwards the event.
-+func (e *eventDelegate) NotifyLeave(n *memberlist.Node) {
-+	e.remove(n)
-+	e.ChannelEventDelegate.NotifyLeave(n)
-+}
-+
-+// NotifyUpdate replaces the member with its new metadata and forwards the event.
-+func (e *eventDelegate) NotifyUpdate(n *memberlist.Node) {
-+	e.store(n)
-+	e.ChannelEventDelegate.NotifyUpdate(n)
-+}
-+
-+var _ memberlist.EventDelegate = (*eventDelegate)(nil)
-```
-
-**File**: `internal/pubsub/pubsub_test.go` (modified, +16/-6)
-```diff
-@@ -35,7 +35,8 @@ import (
++	"github.com/redis/go-redis/v9"
  	"github.com/tidwall/redcon"
  )
  
--func testPubSubServer(addr string, done chan bool) {
-+// testPubSubServer starts a server on addr and closes it when the test ends.
-+func testPubSubServer(t *testing.T, addr string, done chan bool) {
- 	var ps PubSub
- 	go func() {
- 		tch := time.NewTicker(time.Millisecond * 5)
-@@ -68,7 +69,7 @@ func testPubSubServer(addr string, done chan bool) {
- 			ps.Publish(channel, message)
- 		}
- 	}()
--	panic(redcon.ListenAndServe(addr, func(conn redcon.Conn, cmd redcon.Command) {
-+	srv := redcon.NewServer(addr, func(conn redcon.Conn, cmd redcon.Command) {
- 		switch strings.ToLower(string(cmd.Args[0])) {
- 		default:
- 			conn.WriteError("ERR unknown command '" +
-@@ -96,13 +97,22 @@ func testPubSubServer(addr string, done chan bool) {
- 				}
- 			}
- 		}
--	}, nil, nil))
-+	}, nil, nil)
+@@ -83,6 +84,13 @@ func ConvertError(err error) error {
+ 		return nil
+ 	}
+ 
++	// Only errors received from a RESP server carry a "PREFIX message" form.
++	// Local errors, such as context or network errors, are returned as they are.
++	var rerr redis.Error
++	if !errors.As(err, &rerr) {
++		return err
++	}
 +
-+	signal := make(chan error, 1)
-+	go func() {
-+		_ = srv.ListenServeAndSignal(signal)
-+	}()
-+	require.NoError(t, <-signal)
-+	t.Cleanup(func() {
-+		require.NoError(t, srv.Close())
-+	})
+ 	parsed := strings.SplitN(err.Error(), " ", 2)
+ 	if perr := GetError(parsed[0]); perr != nil {
+ 		return perr
+```
+
+**File**: `internal/protocol/errors_test.go` (modified, +39/-1)
+```diff
+@@ -18,6 +18,8 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"net"
++	"syscall"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+@@ -45,9 +47,45 @@ func TestProtocol_GetError(t *testing.T) {
+ 	require.ErrorIs(t, err, errSomethingWentWrong)
  }
  
- func TestPubSub(t *testing.T) {
- 	addr := ":12346"
- 	done := make(chan bool)
--	go testPubSubServer(addr, done)
-+	testPubSubServer(t, addr, done)
- 
- 	final := make(chan bool)
- 	go func() {
-@@ -117,11 +127,11 @@ func TestPubSub(t *testing.T) {
- 	// create 10 connections
- 	var wg sync.WaitGroup
- 	wg.Add(10)
--	for i := 0; i < 10; i++ {
-+	for i := range 10 {
- 		go func(i int) {
- 			defer wg.Done()
- 			var conn net.Conn
--			for i := 0; i < 5; i++ {
-+			for range 5 {
- 				var err error
- 				conn, err = net.Dial("tcp", addr)
- 				if err != nil {
++// respError mimics an error returned by a RESP server. It implements redis.Error.
++type respError string
++
++func (e respError) Error() string { return string(e) }
++
++func (respError) RedisError() {}
++
+ func TestProtocol_ConvertError(t *testing.T) {
+ 	SetError("WRONG", errSomethingWentWrong)
+-	err := fmt.Errorf("WRONG %s", errSomethingWentWrong.Error())
++	err := respError(fmt.Sprintf("WRONG %s", errSomethingWentWrong.Error()))
+ 	cerr := ConvertError(err)
+ 	require.ErrorIs(t, cerr, errSomethingWentWrong)
+ }
++
++func TestProtocol_ConvertError_PreservesLocalErrors(t *testing.T) {
++	opErr := &net.OpError{Op: "dial", Net: "tcp", Err: syscall.ECONNREFUSED}
++
++	tests := []struct {
++		name   string
++		err    error
++		target error
++	}{
++		{name: "DeadlineExceeded", err: context.DeadlineExceeded, target: context.DeadlineExceeded},
++		{name: "Canceled", err: context.Canceled, target: context.Canceled},
++		{name: "Wrapped DeadlineExceeded", err: fmt.Errorf("op failed: %w", context.DeadlineExceeded), target: context.DeadlineExceeded},
++		{name: "net.OpError", err: opErr, target: syscall.ECONNREFUSED},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			cerr := ConvertError(tc.err)
++			require.Equal(t, tc.err, cerr)
++			require.Equal(t, tc.err.Error(), cerr.Error())
++			require.ErrorIs(t, cerr, tc.target)
++		})
++	}
++}
++
++func TestProtocol_ConvertError_GenericError(t *testing.T) {
++	cerr := ConvertError(respError("ERR something"))
++	require.EqualError(t, cerr, "something")
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2498,67 +1780,35 @@ replacement bootstrap test for primary and backup fragments.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. routingtable: consolidate busy fragment regression tests
+## X. #289): return local errors unchanged in ConvertError
 
 **RULE**:
-When implementing operations in `internal/cluster/partitions/partition_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in olric-data/olric. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/protocol/errors.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in olric-data/olric. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f2978c7`: routingtable: consolidate busy fragment regression tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `68a9a7ff`: #289): return local errors unchanged in ConvertError. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/cluster/partitions/partition_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/protocol/errors.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	return tf.Stats(), !tf.busy
-		length, ok := p.TryLength()
-		require.True(t, ok)
-		require.Equal(t, 30, length)
+	"github.com/redis/go-redis/v9"
+	// Only errors received from a RESP server carry a "PREFIX message" form.
+	// Local errors, such as context or network errors, are returned as they are.
+	var rerr redis.Error
+	if !errors.As(err, &rerr) {
+		return err
+	}
 
-		s2.busy = true
-		_, ok = p.TryLength()
-		require.False(t, ok)
-	})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if tf.busy {
-		return storage.Stats{}, false
-	}
-	return tf.Stats(), true
-	})
-}
-func TestPartition_TryLength(t *testing.T) {
-	tests := []struct {
-		name      string
-		fragments []testFragment
-		length    int
-		available bool
-	}{
-		{name: "no fragments", available: true},
-		{name: "empty fragments", fragments: []testFragment{{}, {}}, available: true},
-		{name: "multiple fragments", fragments: []testFragment{{length: 10}, {length: 20}}, length: 30, available: true},
-		{name: "busy empty fragment", fragments: []testFragment{{busy: true}}},
-		{name: "busy populated fragment", fragments: []testFragment{{length: 10, busy: true}, {length: 20}}},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			p := New(1, PRIMARY).PartitionByID(0)
-			for i := range tt.fragments {
-				p.Map().Store(i, &tt.fragments[i])
-			}
-			length, available := p.TryLength()
-			require.Equal(t, tt.available, available)
-			if available {
-				require.Equal(t, tt.length, length)
-			}
-		})
-	}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f2978c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `68a9a7ff` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T01:06:09.803Z",
+  "last_updated": "2026-12-23T01:19:36.337Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -31622,8 +31622,8 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-research-knowledge-intelligence-audio-cpp-audio-cpp-.md",
       "repository": "audio-cpp/audio.cpp-gguf",
-      "content_hash": "3e62d365a0ac8a743be2bfa76bf92f107f1bd56cf2575a33b29ea14c3ec3ecac",
-      "created_at": "2026-12-17T02:49:16.967Z"
+      "content_hash": "8d71cf7280d60412abb88c7873f1557e494514f603cd18c4413e390f9fce2b54",
+      "created_at": "2026-12-23T01:19:13.020Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar",
@@ -31631,8 +31631,8 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-learnings-research-knowledge-intelligence-hf-audio-c.md",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
-      "content_hash": "931dc224a800f80804163ef16994bdd2de15476f3a0ccefe59d5f89350b66304",
-      "created_at": "2026-12-17T02:49:39.329Z"
+      "content_hash": "36b144d3979ba384d34a2e5eadd35e0a72aea0e017676e58a4b9f897c23e0f70",
+      "created_at": "2026-12-23T01:19:31.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants",
@@ -59142,8 +59142,8 @@
       "title": "Architecture Intelligence: olric-data/olric Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
       "repository": "olric-data/olric",
-      "content_hash": "54d84757e73244ff2586a36bdcc59eac8f66b89289a9df01084b8d429bb354f7",
-      "created_at": "2026-12-21T17:48:04.086Z"
+      "content_hash": "dfb6d6555f2ea5446f00f40e7b8242ccc3a095ffe307b1e0b58d7abe3eb22c08",
+      "created_at": "2026-12-23T01:19:27.682Z"
     },
     "DOM-D-0B0F6B5F": {
       "record_id": "DOM-D-0B0F6B5F",
@@ -81061,8 +81061,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "93d02e9ab7ef9eab482c05143795c5ac5fd5f7ac0046fda7cff69922a085e158",
-      "created_at": "2026-12-23T00:46:59.428Z"
+      "content_hash": "c4cf1c747cbad3ab9f251ad97fc78cdfac0d8b7d181d4aa741141802900f6e46",
+      "created_at": "2026-12-23T01:19:36.337Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82546,8 +82546,8 @@
       "title": "Architecture Intelligence: olric-data-olric-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-learnings-architecture-intelligence-olric-data-olric-learnings-.md",
       "repository": "olric-data-olric-learnings",
-      "content_hash": "4e0e66cbe036b6e18c3b5bcf12cb5b7a51d62d6fe3d9e22d2eeac67fd3cea37a",
-      "created_at": "2026-12-21T17:48:13.613Z"
+      "content_hash": "b5681e8fd90e7bb568061eabd936b0433776d510751e0e2972ca5961c41c6b06",
+      "created_at": "2026-12-23T01:19:33.704Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-core-invariants",

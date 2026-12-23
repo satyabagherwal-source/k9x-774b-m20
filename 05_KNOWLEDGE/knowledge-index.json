@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T01:06:10.632Z",
+  "last_updated": "2026-12-23T01:19:36.763Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39890,
+  "total_items": 39892,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -304972,7 +304972,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "3cfeb7b54e51272e59c1f5fe99436bfe04c31b128a9b24ca29ca47263073e507",
+      "content_hash": "884f35ffad81df815409a863c5b995cf29213f3971bd62de2a96adfea775e784",
       "dossier_path": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -304981,7 +304981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:49:15.995Z",
+      "verified_at": "2026-12-23T01:19:12.015Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304998,9 +304998,9 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "repository": "audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "3e62d365a0ac8a743be2bfa76bf92f107f1bd56cf2575a33b29ea14c3ec3ecac",
+      "content_hash": "8d71cf7280d60412abb88c7873f1557e494514f603cd18c4413e390f9fce2b54",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:49:16.967Z"
+      "persisted_at": "2026-12-23T01:19:13.020Z"
     },
     "rule-9075": {
       "learning_id": "rule-9075",
@@ -305074,9 +305074,9 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "931dc224a800f80804163ef16994bdd2de15476f3a0ccefe59d5f89350b66304",
+      "content_hash": "36b144d3979ba384d34a2e5eadd35e0a72aea0e017676e58a4b9f897c23e0f70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:49:39.329Z"
+      "persisted_at": "2026-12-23T01:19:31.956Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-dev": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
@@ -438317,8 +438317,8 @@
       "slug": "olric-data-olric",
       "platform": "github",
       "source_url": "https://github.com/olric-data/olric",
-      "source_version": "12e0d17e",
-      "content_hash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
+      "source_version": "f38ce84e",
+      "content_hash": "b521f8b689d79e2c818817cb871e3ac36c7e3acb13751f868d47aeb52e376bd8",
       "dossier_path": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "promoted_rules": [
@@ -438336,6 +438336,11 @@
           "number": 15309,
           "title": "consolidate busy fragment regression tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15538,
+          "title": "#289): return local errors unchanged in ConvertError",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -438343,7 +438348,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:48:02.563Z",
+      "verified_at": "2026-12-23T01:19:26.212Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -438385,10 +438390,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
       "title": "Architecture Intelligence: olric-data/olric Core Invariants",
       "repository": "olric-data/olric",
-      "source_version": "12e0d17e",
-      "content_hash": "54d84757e73244ff2586a36bdcc59eac8f66b89289a9df01084b8d429bb354f7",
+      "source_version": "f38ce84e",
+      "content_hash": "dfb6d6555f2ea5446f00f40e7b8242ccc3a095ffe307b1e0b58d7abe3eb22c08",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T17:48:04.086Z"
+      "persisted_at": "2026-12-23T01:19:27.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric",
@@ -438397,10 +438402,10 @@
       "relative_path": "08_VERIFICATION/olric-data-olric-verification-protocol-empirical-defect-shield-for-olric-data-ol.md",
       "title": "Verification Protocol: Empirical Defect Shield for olric-data/olric",
       "repository": "olric-data/olric",
-      "source_version": "12e0d17e",
-      "content_hash": "2b708943b735778eb53f1e87fcefe2280d9599cda5000f528207fe60330ef3e5",
+      "source_version": "f38ce84e",
+      "content_hash": "82d7a627f3ffb705d29607bc902d34a294c566b0c1aab7c0e90f7dfe887b35ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:48:04.483Z"
+      "persisted_at": "2026-12-23T01:19:28.138Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
@@ -544230,13 +544235,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XGH0-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3EEW-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "68fe5b8018ed9c9ef73c3893cf20e83480f923a61e364e9807800cce41d923f3",
+      "content_hash": "aa5fbc075f06e56661dc6c5d5bdb378819d880b8b4ac05a658405db3e62eb4ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T00:46:58.980Z"
+      "persisted_at": "2026-12-23T01:19:35.865Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544246,9 +544251,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "93d02e9ab7ef9eab482c05143795c5ac5fd5f7ac0046fda7cff69922a085e158",
+      "content_hash": "c4cf1c747cbad3ab9f251ad97fc78cdfac0d8b7d181d4aa741141802900f6e46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T00:46:59.428Z"
+      "persisted_at": "2026-12-23T01:19:36.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544258,9 +544263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5070c035ca7464d41d9b76917457dc8d2e3a2aa9a379329202a56e6c58767e73",
+      "content_hash": "fd4fed553a272cd36f9779de40b7c7370ec7b73a2df97701e363fd09e144dfe8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T00:46:59.829Z"
+      "persisted_at": "2026-12-23T01:19:36.763Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -552717,9 +552722,9 @@
       "title": "Architecture Intelligence: olric-data-olric-learnings Core Invariants",
       "repository": "olric-data-olric-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e0e66cbe036b6e18c3b5bcf12cb5b7a51d62d6fe3d9e22d2eeac67fd3cea37a",
+      "content_hash": "b5681e8fd90e7bb568061eabd936b0433776d510751e0e2972ca5961c41c6b06",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T17:48:13.613Z"
+      "persisted_at": "2026-12-23T01:19:33.704Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric-learnings",
@@ -552729,9 +552734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for olric-data-olric-learnings",
       "repository": "olric-data-olric-learnings",
       "source_version": "HEAD",
-      "content_hash": "94cd0e761f4663e7bbdc7acd0557246d3389e7829d4f3ae422620bfd58e22713",
+      "content_hash": "512dfa721423cfe05d81e77c0220c5ce61897737a7e9684656d8af4b9ed21176",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:48:13.994Z"
+      "persisted_at": "2026-12-23T01:19:34.129Z"
     },
     "rule-15310": {
       "learning_id": "rule-15310",
@@ -560936,6 +560941,32 @@
       "content_hash": "0d4160aee7200d34c683dd3b66a2d4c15a2e23c4e6753d4bb1502be3ff93eece",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T01:06:06.419Z"
+    },
+    "rule-15538": {
+      "learning_id": "rule-15538",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15538,
+      "title": "#289): return local errors unchanged in ConvertError",
+      "source_url": "https://github.com/olric-data/olric",
+      "source_version": "f38ce84e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T01:19:26.212Z"
+    },
+    "candidate_directive-289-return-local-errors-unchanged-in-converterror": {
+      "item_id": "candidate_directive-289-return-local-errors-unchanged-in-converterror",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3CE7-289-return-local-errors-unchanged-in-converterror.md",
+      "title": "#289): return local errors unchanged in ConvertError",
+      "repository": "olric-data-olric-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dff281bfa85421a03f0673fc16eda1754bf2c3dd1577e4296670fe7f86d11d3e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T01:19:33.248Z"
     }
   },
   "ai-builder-brain": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T01:05:57.837Z",
-  "total_cycles_completed": 19864,
-  "total_learnings_persisted": 19864,
-  "total_rules_promoted": 16797,
+  "last_updated": "2026-12-23T01:19:26.782Z",
+  "total_cycles_completed": 19866,
+  "total_learnings_persisted": 19866,
+  "total_rules_promoted": 16798,
   "history": [
-    {
-      "timestamp": "2026-12-22T05:54:18.649Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T05:54:22.869Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T06:09:10.405Z",
       "repository": "fishaudio/realtime1-mini-thinker",
@@ -1403,6 +1389,20 @@
       "repository": "bee-san/Ciphey",
       "learningId": "learn-github-bee-san-ciphey",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T01:19:12.552Z",
+      "repository": "audio-cpp/audio.cpp-gguf",
+      "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T01:19:26.782Z",
+      "repository": "olric-data/olric",
+      "learningId": "learn-github-olric-data-olric",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

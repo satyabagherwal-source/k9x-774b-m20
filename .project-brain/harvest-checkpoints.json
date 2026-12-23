@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T01:05:57.842Z",
+  "last_updated": "2026-12-23T01:19:26.786Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8391,14 +8391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-olric-data-olric",
-      "content_hash": "a01375817cb9050abe386e30eca17d9185f76ebe0547b771c840f34ab1dfa360",
-      "verified_at": "2026-12-21T17:48:03.125Z",
+      "content_hash": "b521f8b689d79e2c818817cb871e3ac36c7e3acb13751f868d47aeb52e376bd8",
+      "verified_at": "2026-12-23T01:19:26.785Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:48:03.125Z"
+      "last_updated": "2026-12-23T01:19:26.785Z"
     },
     "carbon-design-system/carbon-components-svelte": {
       "repository": "carbon-design-system/carbon-components-svelte",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "3cfeb7b54e51272e59c1f5fe99436bfe04c31b128a9b24ca29ca47263073e507",
-      "verified_at": "2026-12-17T02:49:16.490Z",
+      "content_hash": "884f35ffad81df815409a863c5b995cf29213f3971bd62de2a96adfea775e784",
+      "verified_at": "2026-12-23T01:19:12.556Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:49:16.490Z"
+      "last_updated": "2026-12-23T01:19:12.556Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",

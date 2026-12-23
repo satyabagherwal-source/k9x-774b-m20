@@ -21194,3 +21194,5 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b809d5f4` | Multi-dimensional audit evidence | 2026-12-23T00:46:49.758Z |
 | `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-23T01:05:46.736Z |
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `bc05ce9d` | Multi-dimensional audit evidence | 2026-12-23T01:05:57.710Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-23T01:19:12.545Z |
+| `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `f38ce84e` | Multi-dimensional audit evidence | 2026-12-23T01:19:26.774Z |

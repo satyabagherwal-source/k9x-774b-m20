@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261220-DP37",
-    "timestamp": "2026-12-20T18:24:21.571Z",
-    "repository": "chen9965/shift",
-    "learningId": "learn-github-chen9965-shift",
-    "contentHash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261220-DZZP",
-    "timestamp": "2026-12-20T18:24:35.701Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261220-E3M0",
     "timestamp": "2026-12-20T18:24:40.392Z",
     "repository": "milvus-io/milvus",
@@ -7492,6 +7462,36 @@
     "contentHash": "eadde12dccb9021caa6f3ce9894040b069316c00571bb26eb640b724a379e894",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-2WEZ",
+    "timestamp": "2026-12-23T01:19:12.539Z",
+    "repository": "audio-cpp/audio.cpp-gguf",
+    "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
+    "contentHash": "884f35ffad81df815409a863c5b995cf29213f3971bd62de2a96adfea775e784",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-37E9",
+    "timestamp": "2026-12-23T01:19:26.769Z",
+    "repository": "olric-data/olric",
+    "learningId": "learn-github-olric-data-olric",
+    "contentHash": "b521f8b689d79e2c818817cb871e3ac36c7e3acb13751f868d47aeb52e376bd8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
