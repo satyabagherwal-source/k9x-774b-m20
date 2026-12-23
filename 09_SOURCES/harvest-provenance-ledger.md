@@ -21280,3 +21280,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-23T06:57:51.021Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `d466fbc4` | Multi-dimensional audit evidence | 2026-12-23T06:57:52.487Z |
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `1b3ee15f` | Multi-dimensional audit evidence | 2026-12-23T06:57:59.382Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-23T07:11:04.183Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `1b961e63` | Multi-dimensional audit evidence | 2026-12-23T07:11:05.950Z |
+| `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `048f9c5c` | Multi-dimensional audit evidence | 2026-12-23T07:11:11.241Z |

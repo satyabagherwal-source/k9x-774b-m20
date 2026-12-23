@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T06:58:07.687Z",
+  "last_updated": "2026-12-23T07:11:19.860Z",
   "directives": [
     {
       "id": "CD-001",
@@ -182463,6 +182463,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-52340D-bump-current-version-to-5-4-4-min-versio.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-NG07",
+      "directive_title": "a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+      "source_repo": "zeronsh/zeron",
+      "source_commit": "1b961e63",
+      "staged_file": "11_INBOX/candidate-directives/CD-NG07-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NK2D",
+      "directive_title": "leave images alone in JSX and lit style blocks in focus-removed",
+      "source_repo": "erkamyaman/unslop-anything",
+      "source_commit": "048f9c5c",
+      "staged_file": "11_INBOX/candidate-directives/CD-NK2D-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-NOBY",
+      "directive_title": "zgx: a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+      "source_repo": "zeronsh-zeron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NOBY-zgx-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NQCZ",
+      "directive_title": "detect): leave images alone in JSX and lit style blocks in focus-removed",
+      "source_repo": "erkamyaman-unslop-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NQCZ-detect-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
     }
   ]
 }

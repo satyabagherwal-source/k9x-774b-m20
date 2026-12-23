@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-HJT7",
-    "timestamp": "2026-12-21T06:07:11.755Z",
-    "repository": "fb55/htmlparser2",
-    "learningId": "learn-github-fb55-htmlparser2",
-    "contentHash": "2b488b2104ac46b9fd7cff60396fa4418d061fc4d6d1c953e4913501715c9ce5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-HLND",
-    "timestamp": "2026-12-21T06:07:14.137Z",
-    "repository": "mrkai77/Loop",
-    "learningId": "learn-github-mrkai77-loop",
-    "contentHash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-HPEV",
-    "timestamp": "2026-12-21T06:07:19.015Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-447A",
     "timestamp": "2026-12-21T06:24:44.614Z",
     "repository": "inikulin/parse5",
@@ -7490,6 +7445,51 @@
     "repository": "GeoPortApp/geoport-desktop",
     "learningId": "learn-github-geoportapp-geoport-desktop",
     "contentHash": "7bfc711fef2f88c08a8c8ebf5b60667aabdd5bfd5d54d5830c4bbdaaff7e5497",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-NE9D",
+    "timestamp": "2026-12-23T07:11:04.177Z",
+    "repository": "deepseek-ai/DeepSeek-V3.2",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "e25fb56ebe136c6cf048d06e3d4fb75c63c5031ac705030072871ff8b0744a27",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-NFMH",
+    "timestamp": "2026-12-23T07:11:05.945Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "5049f28cce293bacde7ebee3b7920d1caaf8159593f20d616365c23df5fb2a89",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-NJPF",
+    "timestamp": "2026-12-23T07:11:11.235Z",
+    "repository": "erkamyaman/unslop-anything",
+    "learningId": "learn-github-erkamyaman-unslop-anything",
+    "contentHash": "d71cec60ee6e8fe67188bc25570c2c10309e5288d16b925745e01575aa142013",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

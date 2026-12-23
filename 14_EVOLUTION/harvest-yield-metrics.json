@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T06:57:59.389Z",
-  "total_cycles_completed": 19945,
-  "total_learnings_persisted": 19945,
-  "total_rules_promoted": 16849,
+  "last_updated": "2026-12-23T07:11:11.248Z",
+  "total_cycles_completed": 19948,
+  "total_learnings_persisted": 19948,
+  "total_rules_promoted": 16851,
   "history": [
-    {
-      "timestamp": "2026-12-22T15:40:44.375Z",
-      "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T15:40:45.591Z",
-      "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T15:40:56.312Z",
-      "repository": "fission/fission",
-      "learningId": "learn-github-fission-fission",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:01:33.902Z",
       "repository": "speridlabs/idol",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T06:57:59.389Z",
       "repository": "GeoPortApp/geoport-desktop",
       "learningId": "learn-github-geoportapp-geoport-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:11:04.192Z",
+      "repository": "deepseek-ai/DeepSeek-V3.2",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:11:05.957Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T07:11:11.248Z",
+      "repository": "erkamyaman/unslop-anything",
+      "learningId": "learn-github-erkamyaman-unslop-anything",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

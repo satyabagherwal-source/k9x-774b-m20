@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T06:58:08.506Z",
+  "last_updated": "2026-12-23T07:11:20.685Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40007,
+  "total_items": 40013,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237969,7 +237969,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
       "source_version": "hf-deepseek-ai-deepseek-v3.2",
-      "content_hash": "9c81c68422b85c9d4e9f1c5cbcc3210692e30aa16d4643cbc213e97c56f48e03",
+      "content_hash": "e25fb56ebe136c6cf048d06e3d4fb75c63c5031ac705030072871ff8b0744a27",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md",
       "promoted_rules": [
@@ -237994,7 +237994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:49:32.270Z",
+      "verified_at": "2026-12-23T07:11:03.669Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238011,9 +238011,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V3.2",
       "source_version": "hf-deepseek-ai-deepseek-v3.2",
-      "content_hash": "8fd20f6a91eaa665ee5be88c6af6da37055a491472c62fc93fba51522ff16ea3",
+      "content_hash": "cc0a2e15d2311f56cb79399938b38b09336fdaacd8c952cc452238aadfaef5a1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:49:33.266Z"
+      "persisted_at": "2026-12-23T07:11:04.690Z"
     },
     "learn-huggingface-openai-community-gpt2": {
       "learning_id": "learn-huggingface-openai-community-gpt2",
@@ -238315,9 +238315,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v3.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "78d41d469cd91135351d13e73d0a59c77e160c32fec35c19aab86b5ce8a12388",
+      "content_hash": "bdbc76555b08b7539b37afe8e06e4571758178a24d817c839a026c873f2b1eec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:49:46.966Z"
+      "persisted_at": "2026-12-23T07:11:18.927Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-community-gpt2-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-community-gpt2-learnings-core-invarian",
@@ -260256,8 +260256,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "a9a9e969",
-      "content_hash": "effcd40ef6ea75a5af438d64f0f6e4e33851e667ac045c3b9dad1569a8f0b3ed",
+      "source_version": "1b961e63",
+      "content_hash": "5049f28cce293bacde7ebee3b7920d1caaf8159593f20d616365c23df5fb2a89",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -260385,6 +260385,11 @@
           "number": 15048,
           "title": "Zeron 0.3.33",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15583,
+          "title": "a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260392,7 +260397,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T15:03:10.560Z",
+      "verified_at": "2026-12-23T07:11:05.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260446,10 +260451,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "e981fe43",
-      "content_hash": "f976f4b7eba2a9022db9086d9c71434b25b18091c456330de55b790e1fb4e9fc",
+      "source_version": "1b961e63",
+      "content_hash": "fa0772d4fd3caeb3dfd9557a8178efe7bb9e9278ae54adbbac1ad4ad17d98a2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:59:09.156Z"
+      "persisted_at": "2026-12-23T07:11:07.309Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -260617,9 +260622,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b1ef348b131e7378a47fcaf01f31ada19f7c10b2af9792d4984861f838c6d99",
+      "content_hash": "1099b2a8c4e4e622cc5f039418a0c286c4e12c80dcf7bef545e5c49779585cea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:59:18.180Z"
+      "persisted_at": "2026-12-23T07:11:18.054Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -417230,8 +417235,8 @@
       "slug": "erkamyaman-unslop-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/unslop-anything",
-      "source_version": "04f98ea6",
-      "content_hash": "e6ce5d8472d9bbc12247970c3327d49ce67456712263df4009371dce69c070dc",
+      "source_version": "048f9c5c",
+      "content_hash": "d71cec60ee6e8fe67188bc25570c2c10309e5288d16b925745e01575aa142013",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md",
       "promoted_rules": [
@@ -417264,6 +417269,11 @@
           "number": 15028,
           "title": "check token boundaries in motionInfiniteLoops skeleton check",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15584,
+          "title": "leave images alone in JSX and lit style blocks in focus-removed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -417271,7 +417281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T19:19:56.009Z",
+      "verified_at": "2026-12-23T07:11:10.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -417325,10 +417335,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-unslop-anything-verification-protocol-empirical-defect-shield-for-erk.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/unslop-anything",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "04f98ea6",
-      "content_hash": "5b77b5866bc29b3d7293d1657c5c9b7c937ac62f423de77e93523f6f98abfbf2",
+      "source_version": "048f9c5c",
+      "content_hash": "56d1f109a6918d072f20b614d0954581adcc9e35fa7bf09221ac2ced52989ff7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:19:57.730Z"
+      "persisted_at": "2026-12-23T07:11:12.558Z"
     },
     "rule-11726": {
       "learning_id": "rule-11726",
@@ -417388,9 +417398,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-unslop-anything-learnings",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aa089ad2afeb6200ef17bdd741a33c9a014389a3249ff4cd0681be6b85dd5e3",
+      "content_hash": "6885768f823d51b69a165ebaa0d242c2ad93b60a8b5299f1965e4d90aee7cd10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:20:13.072Z"
+      "persisted_at": "2026-12-23T07:11:20.685Z"
     },
     "rule-11727": {
       "learning_id": "rule-11727",
@@ -437603,10 +437613,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-quality-verification-intelligence-erkamyaman-unslop-a.md",
       "title": "Quality & Verification Intelligence: erkamyaman/unslop-anything Core Invariants",
       "repository": "erkamyaman/unslop-anything",
-      "source_version": "04f98ea6",
-      "content_hash": "1c5cc0f124eb2e12f5f0d840c51e96cd49471bc8700eb6321353d6c96db644e0",
+      "source_version": "048f9c5c",
+      "content_hash": "529ef29e85c02d522dedb2fe4e9297bc1953f92104a4e34e63bded2c54526dc7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:19:57.329Z"
+      "persisted_at": "2026-12-23T07:11:12.114Z"
     },
     "rule-12269": {
       "learning_id": "rule-12269",
@@ -437666,9 +437676,9 @@
       "title": "Quality & Verification Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "repository": "erkamyaman-unslop-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "7105db891c83982205661489d719948dbe30372886b93ee7f198b2a4b82ce76c",
+      "content_hash": "ee21a32705cd4553251a354bc7b6ec7296b6b843fe992334d5e0f928114e8dcd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T19:20:12.697Z"
+      "persisted_at": "2026-12-23T07:11:20.297Z"
     },
     "rule-12270": {
       "learning_id": "rule-12270",
@@ -481261,10 +481271,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zeronsh-zeron-research-knowledge-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Research & Knowledge Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "63316a82",
-      "content_hash": "b6a222cc0da462efc93ae8b0d52a3254cf4c716bf13e940014779f3472808d19",
+      "source_version": "1b961e63",
+      "content_hash": "f385d496597b7ea412c305c29d473a81fcdfc08f395c1e2988c001e06f58cec0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:07:08.608Z"
+      "persisted_at": "2026-12-23T07:11:06.836Z"
     },
     "rule-13411": {
       "learning_id": "rule-13411",
@@ -481324,9 +481334,9 @@
       "title": "Research & Knowledge Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "48a64fc15827e43949d36c0cc5a590ae11732937e501e2157dc59bff1c04100c",
+      "content_hash": "2a30c4d4d73c84682f64a8106cb210fad20070f551bd5a5207deed48a8168bb0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T06:07:19.418Z"
+      "persisted_at": "2026-12-23T07:11:17.627Z"
     },
     "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-": {
       "item_id": "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-",
@@ -562650,6 +562660,82 @@
       "content_hash": "4f42af84fadeb03a75270243de4c75e70fefc54c48d78848492163aa7411a22f",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T06:58:07.687Z"
+    },
+    "rule-15583": {
+      "learning_id": "rule-15583",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15583,
+      "title": "a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "1b961e63",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:11:05.407Z"
+    },
+    "candidate_directive-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma": {
+      "item_id": "candidate_directive-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NG07-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma.md",
+      "title": "a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+      "repository": "zeronsh/zeron",
+      "source_version": "1b961e63",
+      "content_hash": "ddaa8c60b1323cdda6f75a483a0fbaa3c90e9f206f610cfe19552b37c08d9393",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T07:11:06.441Z"
+    },
+    "rule-15584": {
+      "learning_id": "rule-15584",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15584,
+      "title": "leave images alone in JSX and lit style blocks in focus-removed",
+      "source_url": "https://github.com/erkamyaman/unslop-anything",
+      "source_version": "048f9c5c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T07:11:10.820Z"
+    },
+    "candidate_directive-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed": {
+      "item_id": "candidate_directive-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NK2D-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed.md",
+      "title": "leave images alone in JSX and lit style blocks in focus-removed",
+      "repository": "erkamyaman/unslop-anything",
+      "source_version": "048f9c5c",
+      "content_hash": "df617056b8d87fdcf40d913b06d422b9ce35f0287ed67dabdeb1489bd5ae920d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T07:11:11.702Z"
+    },
+    "candidate_directive-zgx-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma": {
+      "item_id": "candidate_directive-zgx-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NOBY-zgx-a-glyph-batch-holds-its-fonts-until-it-s-drawn-no-freed-ctfont-crash-on-ma.md",
+      "title": "zgx: a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "baabed1cb8b66396335de6ff628de9955f85ee7eebf48727b28c13f289c0101f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T07:11:17.231Z"
+    },
+    "candidate_directive-detect-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed": {
+      "item_id": "candidate_directive-detect-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQCZ-detect-leave-images-alone-in-jsx-and-lit-style-blocks-in-focus-removed.md",
+      "title": "detect): leave images alone in JSX and lit style blocks in focus-removed",
+      "repository": "erkamyaman-unslop-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e1f1914af63083af060b8807b6fd39e1ff9f7bf331779746c1d658ff77b28bb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T07:11:19.860Z"
     }
   },
   "ai-builder-brain": {

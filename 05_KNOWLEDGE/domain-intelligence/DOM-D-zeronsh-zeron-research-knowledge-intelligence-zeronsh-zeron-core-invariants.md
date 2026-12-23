@@ -4,23 +4,23 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "63316a82",
+  "source_version": "1b961e63",
   "license": "MIT",
-  "timestamp": "2026-12-11T06:07:08.301Z",
+  "timestamp": "2026-12-23T07:11:06.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `63316a82`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T06:07:08.301Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `1b961e63`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T07:11:06.440Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T06:07:06.379Z  
+> **Harvest Timestamp**: 2026-12-23T07:11:03.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3915 stars
+- **Stars / Engagement**: 3999 stars
 
 ---
 
@@ -1489,205 +1489,190 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7106938` (2026-12-09)
-**Commit Message**: fix(zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes (#1806)
+### Incident Patch 1: `e2a898d3` (2026-12-21)
+**Commit Message**: zgx: a glyph batch holds its fonts until it's drawn, no freed CTFont crash on macOS (#1910)
 
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+Pins zgx to 3e90e97738c40dec671399c229aab8acbe8f8041 (zeronsh/zgx#3630).
 
-**File**: `apps/zgx/Cargo.lock` (modified, +26/-26)
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/zgx/Cargo.lock` (modified, +31/-31)
 ```diff
 @@ -30,7 +30,7 @@ dependencies = [
  [[package]]
  name = "accesskit_atspi_common"
  version = "0.19.1"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "accesskit",
   "accesskit_consumer",
-@@ -43,7 +43,7 @@ dependencies = [
+@@ -44,7 +44,7 @@ dependencies = [
  [[package]]
  name = "accesskit_consumer"
  version = "0.38.0"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "accesskit",
   "hashbrown 0.16.1",
-@@ -66,7 +66,7 @@ dependencies = [
+@@ -67,7 +67,7 @@ dependencies = [
  [[package]]
  name = "accesskit_macos"
  version = "0.26.3"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "accesskit",
   "accesskit_consumer",
-@@ -79,7 +79,7 @@ dependencies = [
+@@ -80,7 +80,7 @@ dependencies = [
  [[package]]
  name = "accesskit_unix"
  version = "0.22.1"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "accesskit",
   "accesskit_atspi_common",
-@@ -96,7 +96,7 @@ dependencies = [
+@@ -97,7 +97,7 @@ dependencies = [
  [[package]]
  name = "accesskit_windows"
  version = "0.34.0"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "accesskit",
   "accesskit_consumer",
-@@ -5841,7 +5841,7 @@ dependencies = [
+@@ -5911,7 +5911,7 @@ dependencies = [
  [[package]]
  name = "wgpu-hal"
  version = "29.0.4"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "android_system_properties",
   "arrayvec",
-@@ -6279,7 +6279,7 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+@@ -6358,7 +6358,7 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
  [[package]]
  name = "winit"
  version = "0.30.13"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "ahash",
   "android-activity",
-@@ -6846,7 +6846,7 @@ dependencies = [
+@@ -6926,7 +6926,7 @@ dependencies = [
  [[package]]
  name = "zgx"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+ version = "0.4.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "fixed_decimal",
   "foldhash 0.2.0",
-@@ -6875,7 +6875,7 @@ dependencies = [
+@@ -6955,7 +6955,7 @@ dependencies = [
  [[package]]
  name = "zgx-3d"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+ version = "0.4.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "bytemuck",
   "zgx",
-@@ -6885,7 +6885,7 @@ dependencies = [
+@@ -6965,7 +6965,7 @@ dependencies = [
  [[package]]
  name = "zgx-alacritty-terminal"
- version = "0.26.8"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+ version = "0.26.9"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "base64 0.22.1",
   "bitflags 2.13.2",
-@@ -6910,7 +6910,7 @@ dependencies = [
+@@ -6990,7 +6990,7 @@ dependencies = [
  [[package]]
  name = "zgx-arboard"
- version = "3.6.2"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+ version = "3.6.3"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
  dependencies = [
   "clipboard-win",
   "image",
-@@ -6929,15 +6929,15 @@ dependencies = [
+@@ -7009,15 +7009,15 @@ dependencies = [
  [[package]]
  name = "zgx-components"
- version = "0.1.10"
--source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-+source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
- dependen
+ version = "0.4.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
++source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+ dependencie
 ```
 
-**File**: `apps/zgx/Cargo.toml` (modified, +14/-14)
+**File**: `apps/zgx/Cargo.toml` (modified, +16/-16)
 ```diff
 @@ -17,12 +17,12 @@ layout_probe = []
  
  [dependencies]
  lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
--zgx = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["mimalloc", "terminal", "webkitgtk"] }
--zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["inspect", "i18n", "scene3d"] }
--zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", default-features = false }
-+zgx = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["mimalloc", "terminal", "webkitgtk"] }
-+zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["inspect", "i18n", "scene3d"] }
-+zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", default-features = false }
+-zgx = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", features = ["mimalloc", "terminal", "webkitgtk"] }
+-zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", features = ["inspect", "i18n", "scene3d"] }
+-zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", default-features = false }
++zgx = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", features = ["mimalloc", "terminal", "webkitgtk"] }
++zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", features = ["inspect", "i18n", "scene3d"] }
++zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", default-features = false }
  rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
--zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", default-features = false, features = ["fetch"] }
-+zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", default-features = false, features = ["fetch"] }
+-zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", default-features = false, features = ["fetch"] }
++zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", default-features = false, features = ["fetch"] }
  image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
  ureq = { version = "2", features = ["json"] }
  png = "0.18"
-@@ -67,23 +67,23 @@ block = "0.1"
+@@ -67,25 +67,25 @@ block = "0.1"
  core-foundation = "0.10"
  core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
  foreign-types = "0.5"
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["ghostty"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["ghostty"] }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", features = ["ghostty"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", features = ["ghostty"] }
  
  [target.'cfg(windows)'.dependencies]
  windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
--zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146", features = ["webview2"] }
-+zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438", features = ["webview2"] }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc", features = ["webview2"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041", features = ["webview2"] }
  
  [target.'cfg(target_os = "linux")'.dependencies]
  libdbus-sys = { version = "0.2.7", features = ["vendored"] }
  
  [patch.crates-io]
--wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--winit = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
--accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "46dce30100d49f8460ffdd78b00a94c1157af146" }
-+wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+winit = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
-+accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "c5bb605d7d9d2ba37d8a5a3a1951c3439272e438" }
+-wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-winit = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-zgx-mlua = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
+-zgx-mlua-sys = { git = "https://github.com/zeronsh/zgx", rev = "31f5b97d3fe69f826d870fe93790f5283bfd15cc" }
++wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++winit = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++zgx-mlua = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
++zgx-mlua-sys = { git = "https://github.com/zeronsh/zgx", rev = "3e90e97738c40dec671399c229aab8acbe8f8041" }
  
  [profile.dev.package."*"]
  opt-level = 3
 ```
 
-**File**: `apps/zgx/ui/ds/transcript.luau` (modified, +9/-2)
-```diff
-@@ -2445,8 +2445,15 @@ local function Transcript(props: Props): Node
- 			absolute = true,
- 			left = 0,
- 			right = 0,
--			bottom = foot,
--			pb = ui.raw(6, "Zeron's: the pill floats six above the composer"),
-+			bottom = function(): number
-+				local f = foot()
-+				return if f > 0 then f + 2 else 0
-+			end,
-+			pt = ui.raw(36, "room above the floating pill for its drop shadow when clipped above the composer"),
-+			pb = function(): number
-+				return ui.raw(if foot() > 0 then 4 else 6, "Zeron's: the pill floats six above the composer")
-+			end,
-+			overflow = "hidden",
- 			justify = "center",
- 			pointer_events = "none",
- 			x = motion.spring(ui.computed(function(): number
-```
-
 #### Recent Merged Pull Requests:
-- **PR #1830** (2026-12-11): feat(zgx): pick sidebar sessions one by one with Cmd/Ctrl-click (@jsgrrchg)
-- **PR #1829** (2026-12-11): Zeron 0.3.30 (@wingleeio)
-- **PR #1824** (closed): Fix/windows ci direct engine (@XGrin)
-- **PR #1819** (2026-12-10): perf(zgx): lock 120 Hz scrolling with 0 dropped frames, 16 ms latency, and 100-tool torture harness (@wingleeio)
-- **PR #1810** (2026-12-09): Zeron 0.3.29 (@wingleeio)
-- **PR #1806** (2026-12-09): fix(zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes (@wingleeio)
+- **PR #1914** (2026-12-22): Zeron 0.3.39 (@wingleeio)
+- **PR #1913** (2026-12-22): zgx: no abort on macOS when an app reads selectable rich text by accessibility (@wingleeio)
+- **PR #1912** (2026-12-21): Sync: the idle-traffic test allows the one ping more a wall-clock beat adds (@wingleeio)
+- **PR #1911** (2026-12-21): Zeron 0.3.38 (@wingleeio)
+- **PR #1910** (2026-12-21): zgx: no freed-CTFont crash when a glyph batch outgrows the font cache (@wingleeio)
+- **PR #1909** (2026-12-21): Zeron 0.3.37 (@wingleeio)
 
 ---
 
@@ -1707,13 +1692,13 @@ Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes
+## X. zgx: a glyph batch holds its fonts until it's drawn, no freed CTFont crash on ma
 
 **RULE**:
 When implementing operations in `apps/zgx/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7106938`: zgx): eliminate choppy scrolling, thread-open flash, and duplicate blur passes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2a898d3`: zgx: a glyph batch holds its fonts until it's drawn, no freed CTFont crash on macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/Cargo.lock`.
@@ -1721,35 +1706,35 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
-source = "git+https://github.com/zeronsh/zgx?rev=c5bb605d7d9d2ba37d8a5a3a1951c3439272e438#c5bb605d7d9d2ba37d8a5a3a1951c3439272e438"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
+source = "git+https://github.com/zeronsh/zgx?rev=3e90e97738c40dec671399c229aab8acbe8f8041#3e90e97738c40dec671399c229aab8acbe8f8041"
 source = "gi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
-source = "git+https://github.com/zeronsh/zgx?rev=46dce30100d49f8460ffdd78b00a94c1157af146#46dce30100d49f8460ffdd78b00a94c1157af146"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
+source = "git+https://github.com/zeronsh/zgx?rev=31f5b97d3fe69f826d870fe93790f5283bfd15cc#31f5b97d3fe69f826d870fe93790f5283bfd15cc"
 source = "gi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7106938` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2a898d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

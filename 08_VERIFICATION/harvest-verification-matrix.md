@@ -21247,3 +21247,6 @@
 | `CYCLE-20261223-6E93` | `2026-12-23T06:57:51.015Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`3ed3c7a9...`) |
 | `CYCLE-20261223-6FDT` | `2026-12-23T06:57:52.481Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`8d68c90c...`) |
 | `CYCLE-20261223-6KPC` | `2026-12-23T06:57:59.376Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15582` | Yes (`7bfc711f...`) |
+| `CYCLE-20261223-NE9D` | `2026-12-23T07:11:04.177Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`e25fb56e...`) |
+| `CYCLE-20261223-NFMH` | `2026-12-23T07:11:05.945Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15583` | Yes (`5049f28c...`) |
+| `CYCLE-20261223-NJPF` | `2026-12-23T07:11:11.235Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15584` | Yes (`d71cec60...`) |

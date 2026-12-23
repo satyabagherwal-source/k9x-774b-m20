@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T06:58:08.092Z",
+  "last_updated": "2026-12-23T07:11:20.297Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -17571,8 +17571,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-research-knowledge-intelligence-deepseek-ai-deepsee.md",
       "repository": "deepseek-ai/DeepSeek-V3.2",
-      "content_hash": "8fd20f6a91eaa665ee5be88c6af6da37055a491472c62fc93fba51522ff16ea3",
-      "created_at": "2026-12-17T07:49:33.266Z"
+      "content_hash": "cc0a2e15d2311f56cb79399938b38b09336fdaacd8c952cc452238aadfaef5a1",
+      "created_at": "2026-12-23T07:11:04.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants",
@@ -17640,8 +17640,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-learnings-research-knowledge-intelligence-hf-deepse.md",
       "repository": "hf-deepseek-ai-deepseek-v3.2-learnings",
-      "content_hash": "78d41d469cd91135351d13e73d0a59c77e160c32fec35c19aab86b5ce8a12388",
-      "created_at": "2026-12-17T07:49:46.966Z"
+      "content_hash": "bdbc76555b08b7539b37afe8e06e4571758178a24d817c839a026c873f2b1eec",
+      "created_at": "2026-12-23T07:11:18.927Z"
     },
     "DOM-D-E4E3EE21": {
       "record_id": "DOM-D-E4E3EE21",
@@ -58929,8 +58929,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman/unslop-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-quality-verification-intelligence-erkamyaman-unslop-a.md",
       "repository": "erkamyaman/unslop-anything",
-      "content_hash": "1c5cc0f124eb2e12f5f0d840c51e96cd49471bc8700eb6321353d6c96db644e0",
-      "created_at": "2026-12-19T19:19:57.329Z"
+      "content_hash": "529ef29e85c02d522dedb2fe4e9297bc1953f92104a4e34e63bded2c54526dc7",
+      "created_at": "2026-12-23T07:11:12.114Z"
     },
     "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
@@ -58947,8 +58947,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman-unslop-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-unslop-anything-learnings-quality-verification-intelligence-erkamyama.md",
       "repository": "erkamyaman-unslop-anything-learnings",
-      "content_hash": "7105db891c83982205661489d719948dbe30372886b93ee7f198b2a4b82ce76c",
-      "created_at": "2026-12-19T19:20:12.697Z"
+      "content_hash": "ee21a32705cd4553251a354bc7b6ec7296b6b843fe992334d5e0f928114e8dcd",
+      "created_at": "2026-12-23T07:11:20.297Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants",
@@ -67429,8 +67429,8 @@
       "title": "Research & Knowledge Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zeronsh-zeron-research-knowledge-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "b6a222cc0da462efc93ae8b0d52a3254cf4c716bf13e940014779f3472808d19",
-      "created_at": "2026-12-11T06:07:08.608Z"
+      "content_hash": "f385d496597b7ea412c305c29d473a81fcdfc08f395c1e2988c001e06f58cec0",
+      "created_at": "2026-12-23T07:11:06.836Z"
     },
     "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-core-invariants",
@@ -67447,8 +67447,8 @@
       "title": "Research & Knowledge Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zeronsh-zeron-learnings-research-knowledge-intelligence-zeronsh-zeron-learnings-.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "48a64fc15827e43949d36c0cc5a590ae11732937e501e2157dc59bff1c04100c",
-      "created_at": "2026-12-11T06:07:19.418Z"
+      "content_hash": "2a30c4d4d73c84682f64a8106cb210fad20070f551bd5a5207deed48a8168bb0",
+      "created_at": "2026-12-23T07:11:17.627Z"
     },
     "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-core-",

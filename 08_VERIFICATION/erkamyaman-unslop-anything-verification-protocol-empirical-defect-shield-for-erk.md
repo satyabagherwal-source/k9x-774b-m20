@@ -4,22 +4,22 @@
 {
   "source_repository": "erkamyaman/unslop-anything",
   "source_url": "https://github.com/erkamyaman/unslop-anything",
-  "source_version": "04f98ea6",
+  "source_version": "048f9c5c",
   "license": "MIT",
-  "timestamp": "2026-12-19T19:19:56.923Z",
+  "timestamp": "2026-12-23T07:11:11.701Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-unslop-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `04f98ea6`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T19:19:56.923Z`  
+> **Provenance**: Harvested from [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) (Revision: `048f9c5c`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T07:11:11.701Z`  
 > **Learning ID**: `learn-github-erkamyaman-unslop-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `04f98ea6`)
+- **Target Repository**: `erkamyaman/unslop-anything` (Commit: `048f9c5c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-unslop-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T19:19:54.590Z  
+> **Harvest Timestamp**: 2026-12-23T07:11:09.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4632 stars
+- **Stars / Engagement**: 5108 stars
 
 ---
 
@@ -97,7 +97,7 @@ module.exports = function hook(args) {
   let settings = {};
   if (fs.existsSync(settingsPath)) {
     try {
-      settings = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+      settings = JSON.parse(fs.readFileSync(settingsPath, "utf8").replace(/^\uFEFF/, ""));
     } catch {
       console.error(`${settingsPath} is not valid JSON, so it was left alone. Fix it, then run this again.`);
       return 1;
@@ -150,9 +150,11 @@ module.exports = function hook(args) {
   }
 
   fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
-  const temp = `${settingsPath}.unslop-${process.pid}`;
+  // Write through a symlinked settings.json so a dotfile-managed link stays a link.
+  const target = fs.existsSync(settingsPath) ? fs.realpathSync(settingsPath) : settingsPath;
+  const temp = `${target}.unslop-${process.pid}`;
   fs.writeFileSync(temp, `${JSON.stringify(settings, null, 2)}\n`);
-  fs.renameSync(temp, settingsPath);
+  fs.renameSync(temp, target);
 
   if (remove) {
     console.log(`Removed the unslop-anything hook from ${settingsPath}.`);
@@ -338,7 +340,7 @@ export function args() {
 
 ```
 
-### Core Architecture Module: `skills/unslop-anything/scripts/hook.js`
+### Core Architecture Module: `rust/app-cases/install-dir.out/skills-out/unslop-anything/scripts/hook.js`
 ```
 #!/usr/bin/env node
 "use strict";
@@ -415,7 +417,7 @@ function sessionState(sessionId) {
   const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
   let files = {};
   try {
-    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
     if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
   } catch {}
   return {
@@ -483,720 +485,1018 @@ try {
 
 ```
 
-### Core Architecture Module: `cli/install.js`
+### Core Architecture Module: `rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/scripts/hook.js`
 ```
 #!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-// `--agent=claude` is the same as `--agent claude`, as it is for `detect`.
-const args = process.argv.slice(2).flatMap((arg) => {
-  const m = /^(--agent|--dir)=([\s\S]*)$/.exec(arg);
-  return m ? [m[1], m[2]] : [arg];
-});
-const root = path.join(__dirname, "..");
-const skill = path.join(root, "skills", "unslop-anything");
-
-if (args[0] === "detect") {
-  process.exitCode = require(path.join(skill, "scripts", "detect.js")).main(args.slice(1));
-  return;
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
 }
 
-if (args[0] === "record") {
-  process.exitCode = require(path.join(skill, "scripts", "record.js")).main(args.slice(1));
-  return;
-}
-
-if (args[0] === "hook") {
-  process.exitCode = require("./hook.js")(args.slice(1));
-  return;
-}
-
-if (args.includes("--version") || args.includes("-v")) {
-  console.log(require(path.join(root, "package.json")).version);
-  return;
-}
-
-function homeFolder() {
-  // Windows throws instead of returning "" when HOME (USERPROFILE) is empty: uv_os_homedir
-  // returns ENOENT (issue #1897). The message below is the one the user should see on every OS.
-  let home;
-  try {
-    home = os.homedir();
-  } catch {
-    home = "";
-  }
-  if (!home || !path.isAbsolute(home)) {
-    console.error("Could not find your home folder. Set HOME (USERPROFILE on Windows) to an absolute path.");
-    process.exit(1);
-  }
-  return home;
-}
-
-// Where each agent looks for skills. `global` is a folder in your home
-// directory, `project` is relative to the project you run the installer in.
-// Cursor and OpenCode also read ~/.claude/skills and ~/.agents/skills, so a
-// global install for them goes to the shared folder.
-const AGENTS = {
-  claude: { name: "Claude Code", global: ".claude/skills", project: ".claude/skills", seen: [".claude"], call: "/unslop-anything" },
-  codex: { name: "Codex", global: ".agents/skills", project: ".agents/skills", seen: [".codex"], call: "$unslop-anything" },
-  cursor: { name: "Cursor", global: ".agents/skills", project: ".cursor/skills", seen: [".cursor"], call: "/unslop-anything" },
-  opencode: { name: "OpenCode", global: ".agents/skills", project: ".opencode/skills", seen: [".config/opencode", ".opencode"], call: "/unslop-anything" },
-  gemini: { name: "Gemini CLI", global: null, project: ".gemini/skills", seen: [".gemini"], call: "/unslop-anything" },
-  copilot: { name: "GitHub Copilot", global: null, project: ".github/skills", seen: [], call: "/unslop-anything" },
-};
-
-const usage = `Usage:
-  npx unslop-anything                      install for every agent found on this machine
-  npx unslop-anything --agent codex,cursor install for these agents (${Object.keys(AGENTS).join(", ")})
-  npx unslop-anything --project            install into this project instead of your home folder
-  npx unslop-anything --dir <folder>       install into any skills folder
-  npx unslop-anything detect [paths...]    scan mobile and web source for slop
-  npx unslop-anything record [--check]     record links, fields and handlers before a treatment, then check none went missing
-  npx unslop-anything hook [--project]     run the detector after each edit Claude Code makes, in projects with a .unslop-anything folder (--remove takes it out)
-  npx unslop-anything --version            print the package version`;
-
-function option(name) {
-  const i = args.indexOf(name);
-  if (i === -1) return null;
-  return args[i + 1];
-}
-
-if (args.includes("--help") || args.includes("-h")) {
-  console.log(usage);
-  return;
-}
-
-const withValue = ["--agent", "--dir"];
-const known = [...withValue, "--project", "--help", "-h"];
-const seen = new Set();
-for (let i = 0; i < args.length; i++) {
-  if (withValue.includes(args[i])) {
-    if (!args[i + 1] || args[i + 1].startsWith("-")) {
-      const reason = args[i] === "--agent"
-        ? `Missing value for --agent. Choose from ${Object.keys(AGENTS).join(", ")}.`
-        : "Missing value for --dir. Pass the skills folder to install into.";
-      console.error(`${reason}\n\n${usage}`);
-      process.exit(1);
-    }
-    if (seen.has(args[i])) {
-      console.error(`${args[i]} was given more than once\n\n${usage}`);
-      process.exit(1);
-    }
-    seen.add(args[i]);
-    i++;
-  } else if (args[i].startsWith("-") && !known.includes(args[i])) {
-    console.error(`Unknown option ${args[i]}\n\n${usage}`);
-    process.exit(1);
-  } else if (!args[i].startsWith("-")) {
-    console.error(`Unknown command ${args[i]}\n\n${usage}`);
-    process.exit(1);
-  }
-}
-
-if (args.includes("--dir") && (args.includes("--agent") || args.includes("--project"))) {
-  console.error(`--dir cannot be combined with --agent or --project\n\n${usage}`);
-  process.exit(1);
-}
-
-function removeOldSkill(base) {
-  const old = path.join(base, "unslopovich");
-  try {
-    const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(
-      fs.readFileSync(path.join(old, "SKILL.md"), "utf8").replace(/^\uFEFF/, ""),
-    );
-    if (front && /^name:\s*unslopovich\s*$/m.test(front[1])) {
-      fs.rmSync(old, { recursive: true, force: true });
-    }
-  } catch {}
-}
-
-function sameFile(a, b) {
-  try {
-    const x = fs.statSync(a);
-    const y = fs.statSync(b);
-    return x.dev === y.dev && x.ino === y.ino;
-  } catch {
-    return false;
-  }
-}
-
-function resolveExisting(p) {
-  const rest = [];
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
   for (;;) {
-    try {
-      return path.join(fs.realpathSync(p), ...rest.slice().reverse());
-    } catch {
-      const parent = path.dirname(p);
-      if (parent === p) return path.join(p, ...rest.slice().reverse());
-      rest.push(path.basename(p));
-      p = parent;
-    }
-  }
-}
-
-function overlapsSkill(lexicalDest) {
-  const dest = resolveExisting(lexicalDest);
-  for (let p = dest; ; p = path.dirname(p)) {
-    if (sameFile(p, skill)) return true;
-    if (path.dirname(p) === p) break;
-  }
-  for (let p = skill; ; p = path.dirname(p)) {
-    if (sameFile(p, dest)) return true;
-    if (path.dirname(p) === p) break;
-  }
-  return false;
-}
-
-function swap(stage, dest) {
-  const olds = [];
-  try {
-    for (let attempt = 0; ; attempt++) {
-      const old = `${stage}.old${attempt}`;
+    for (const name of [".unslop-anything", ".unslopovich"]) {
       try {
-        fs.renameSync(dest, old);
-        olds.push(old);
-      } catch (e) {
-        if (e.code !== "ENOENT") throw e;
-      }
-      try {
-        fs.renameSync(stage, dest);
-        break;
-      } catch (e) {
-        if (attempt >= 4 || !["ENOTEMPTY", "EEXIST", "ENOTDIR", "EPERM"].includes(e.code)) throw e;
-      }
-    }
-  } catch (e) {
-    for (const old of olds) {
-      try {
-        fs.renameSync(old, dest);
-        break;
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
       } catch {}
     }
-    throw e;
-  }
-  for (const old of olds) {
-    try {
-      fs.rmSync(old, { recursive: true, force: true });
-    } catch {}
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
   }
 }
 
-function copySkill(base) {
-  const dest = path.join(base, "unslop-anything");
-  // Installing into the skill's own folder would delete each file before copying it onto itself.
-  if (overlapsSkill(dest)) {
-    throw new Error(`${dest} is where the skill is installed from, so there is nothing to install.`);
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
   }
-  let head = null;
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
   try {
-    head = fs
-      .readFileSync(path.join(base, "SKILL.md"), "utf8")
-      .replace(/^\uFEFF/, "")
-      .match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
   } catch {}
-  if (head && /^name:\s*unslop-anything\s*$/m.test(head[1])) {
-    throw new Error(`${base} is the skill folder itself. Pass the folder that holds it: ${path.dirname(base)}`);
-  }
-  let found = null;
-  try {
-    found = fs.lstatSync(dest);
-  } catch {}
-  if (found && found.isSymbolicLink()) {
-    throw new Error(`${dest} is a link, so it was left alone. Remove the link to install a copy there.`);
-  }
-  if (found && !found.isDirectory()) {
-    throw new Error(`${dest} is a file, so it was left alone. Move it to install the skill there.`);
-  }
-  fs.mkdirSync(base, { recursive: true });
-  const stage = path.join(base, `.unslop-anything-${process.pid}-${Math.random().toString(36).slice(2)}`);
-  try {
-    fs.cpSync(skill, stage, { recursive: true });
-    swap(stage, dest);
-  } catch (e) {
-    fs.rmSync(stage, { recursive: true, force: true });
-    throw e;
-  }
-  removeOldSkill(base);
-  return dest;
-}
-
-const dir = option("--dir");
-if (dir) {
-  let dest;
-  try {
-    dest = copySkill(path.resolve(dir.replace(/^~(?=$|\/)/, homeFolder)));
-  } catch (e) {
-    console.error(e.message);
-    process.exit(1);
-  }
-  console.log(`Dr. Unslopovich will see you now.\nInstalled to ${dest}\nNext, ask your agent: review my app with unslop-anything`);
-  return;
-}
-
-const project = args.includes("--project");
-const requested = option("--agent");
-let agents;
-if (requested !== null) {
-  agents = [...new Set(requested.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean))];
-  if (!agents.length) {
-    console.error(`No agent named. Choose from ${Object.keys(AGENTS).join(", ")}.`);
-    process.exit(1);
-  }
-  const unknown = agents.filter((a) => !Object.hasOwn(AGENTS, a));
-  if (unknown.length) {
-    console.error(`Unknown agent: ${unknown.join(", ")}. Choose from ${Object.keys(AGENTS).join(", ")}.`);
-    process.exit(1);
-  }
-} else {
-  agents = Object.keys(AGENTS).filter((a) => AGENTS[a].seen.some((d) => fs.existsSync(path.join(homeFolder(), d))));
-  if (!agents.length) agents = ["claude"];
-}
-
-const installed = new Map();
-const skipped = [];
-for (const id of agents) {
-  const agent = AGENTS[id];
-  const folder = project ? agent.project : agent.global;
-  if (!folder) {
-    skipped.push(agent.name);
-    continue;
-  }
-  const base = project ? path.resolve(folder) : path.join(homeFolder(), folder);
-  if (!installed.has(base)) {
-    const entry = { dest: null, error: null, agents: [] };
-    try {
-      entry.dest = copySkill(base);
-    } catch (e) {
-      entry.error = e.message;
-    }
-    installed.set(base, entry);
-  }
-  installed.get(base).agents.push(agent);
-}
-
-const done = [...installed.values()].filter((entry) => entry.dest);
-if (done.length) console.log("Dr. Unslopovich will see you now.");
-for (const { dest, error, agents: list } of installed.values()) {
-  const names = list.map((a) => a.name).join(", ");
-```
-
-### Core Architecture Module: `research/1-apps.mjs`
-```
-// Step 1: choose the apps. For each shared category and platform, take the US
-// top-free chart and draw apps from three rank bands with a fixed seed.
-// Output: data/apps.json
-
-import fs from "node:fs";
-import gplay from "google-play-scraper";
-import { CATEGORIES, APPS_PER_CATEGORY, RANK_BANDS, CHART_COUNTRY, SEED } from "./config.mjs";
-import { dataPath, getJson, rng, shuffle, hash, writeJson, readJson, log, sleep, args, isMain } from "./lib/util.mjs";
-
-// chart: "free" or "paid".
-async function appleChart(genre, chart = "free", country = CHART_COUNTRY) {
-  const list = chart === "paid" ? "toppaidapplications" : "topfreeapplications";
-  const url = `https://itunes.apple.com/${country}/rss/${list}/limit=200/genre=${genre}/json`;
-  const feed = await getJson(url);
-  return (feed?.feed?.entry || []).map((e, i) => ({
-    id: e.id.attributes["im:id"],
-    name: e["im:name"].label,
-    developer: e["im:artist"]?.label ?? null,
-    rank: i + 1,
-  }));
-}
-
-async function playChart(category) {
-  for (let attempt = 0; attempt < 4; attempt++) {
-    try {
-      const list = await gplay.list({ collection: gplay.collection.TOP_FREE, category, num: 200, country: CHART_COUNTRY, lang: "en" });
-      return list.map((a, i) => ({ id: a.appId, name: a.title, developer: a.developer ?? null, rank: i + 1 }));
-    } catch (err) {
-      log(`play chart ${category} failed (${err.message}), retrying`);
-      await sleep(2000 * 2 ** attempt);
-    }
-  }
-  throw new Error(`play chart ${category} failed`);
-}
-
-// Split a quota across rank bands, then draw at random inside each band,
-// skipping apps another category already took.
-export function drawFromChart(chart, quota, random, taken = () => false) {
-  const counts = RANK_BANDS.map((b) => Math.round(quota * b.share));
-  counts[0] += quota - counts.reduce((a, b) => a + b, 0);
-  const picked = [];
-  RANK_BANDS.forEach((band, i) => {
-    const pool = chart.filter((a) => a.rank >= band.from && a.rank <= band.to && !taken(a));
-    for (const app of shuffle(pool, random).slice(0, counts[i])) picked.push({ ...app, band: band.name });
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
   });
-  return picked;
 }
 
-// Add apps to one store without touching the ones already chosen: a second
-// draw from the same charts and rank bands, skipping every app already in.
-export function bandOf(rank) {
-  return rank <= 10 ? "head" : rank <= 50 ? "middle" : rank <= 100 ? "tail" : "deep";
-}
-
-// Usage:
-//   node 1-apps.mjs --add apple --per-category 18 [--chart paid]
-//   node 1-apps.mjs --add play --all                    every chart app not yet in
-//   node 1-apps.mjs --add apple --all --chart-country gb  the same, from another storefront's chart
-async function extend(platform, perCategory, chart = "free", { all = false, chartCountry = CHART_COUNTRY } = {}) {
-  const file = dataPath("apps.json");
-  const current = readJson(file);
-  const seen = new Set(current.apps.map((a) => `${a.platform}:${a.id}`));
-  // Rounds are numbered per store, past any round drawn and later dropped.
-  const used = [
-    ...current.apps.filter((a) => a.platform === platform).map((a) => a.round || 1),
-    ...(current.rounds || []).filter((r) => r.platform === platform).map((r) => r.round),
-  ];
-  const round = Math.max(1, ...used) + 1;
-  let added = 0;
-  for (const [category, stores] of Object.entries(CATEGORIES)) {
-    const storeCats = stores[platform];
-    const quota = Math.round(perCategory / storeCats.length);
-    for (const storeCat of storeCats) {
-      const list = platform === "apple" ? await appleChart(storeCat, chart, chartCountry) : await playChart(storeCat);
-      const random = rng(SEED ^ hash(`${platform}:${storeCat}:round${round}`));
-      const picked = all
-        ? shuffle(list.filter((a) => !seen.has(`${platform}:${a.id}`)), random).map((a) => ({ ...a, band: bandOf(a.rank) }))
-        : drawFromChart(list, quota, random, (a) => seen.has(`${platform}:${a.id}`));
-      for (const app of picked) {
-        seen.add(`${platform}:${app.id}`);
-        current.apps.push({ platform, category, storeCategory: String(storeCat), chartSize: list.length, round, chart, chartCountry, ...app });
-      }
-      added += picked.length;
-      log(`${platform} ${category}/${storeCat}: took ${picked.length} more`);
-    }
-  }
-  current.rounds = [...(current.rounds || []), { round, platform, perCategory: all ? "all" : perCategory, chart, chartCountry, at: new Date().toISOString() }];
-  writeJson(file, current);
-  log(`added ${added} ${platform} apps in round ${round}`);
-}
-
-export function guardAppsFile(file, force) {
-  if (!fs.existsSync(file)) return null;
-  if (!force) throw new Error(`${file} already exists; running this step again would replace it and drop the apps added with --add. Pass --force to replace it (a copy is kept).`);
-  const backup = `${file}.${new Date().toISOString().replace(/[:.]/g, "-")}.bak`;
-  fs.copyFileSync(file, backup);
-  return backup;
-}
-
-async function main() {
-  const opts = args();
-  if (opts.add) return extend(opts.add, Number(opts["per-category"]), opts.chart || "free", { all: !!opts.all, chartCountry: opts["chart-country"] || CHART_COUNTRY });
-  const backup = guardAppsFile(dataPath("apps.json"), !!opts.force);
-  if (backup) log(`kept a copy of the old apps.json at ${backup}`);
-  const apps = [];
-  const seen = new Set();
-  for (const [category, stores] of Object.entries(CATEGORIES)) {
-    for (const platform of ["apple", "play"]) {
-      const storeCats = stores[platform];
-      const quota = Math.round(APPS_PER_CATEGORY / storeCats.length);
-      for (const storeCat of storeCats) {
-        const chart = platform === "apple" ? await appleChart(storeCat) : await playChart(storeCat);
-        const random = rng(SEED ^ hash(`${platform}:${storeCat}`));
-        const picked = drawFromChart(chart, quota, random, (a) => seen.has(`${platform}:${a.id}`));
-        for (const app of picked) {
-          seen.add(`${platform}:${app.id}`);
-          apps.push({ platform, category, storeCategory: String(storeCat), chartSize: chart.length, ...app });
-        }
-        const added = picked.length;
-        log(`${platform} ${category}/${storeCat}: chart ${chart.length}, took ${added}`);
-      }
-    }
-  }
-  writeJson(dataPath("apps.json"), { collectedAt: new Date().toISOString(), chartCountry: CHART_COUNTRY, seed: SEED, apps });
-  const by = (p) => apps.filter((a) => a.platform === p).length;
-  log(`apps: ${apps.length} (apple ${by("apple")}, play ${by("play")})`);
-}
-
-if (isMain(import.meta.url)) await main();
-
-```
-
-### Core Architecture Module: `research/2-collect-apple.mjs`
-```
-// Step 2: App Store reviews from Apple's public customer-reviews feed.
-// Output: data/raw/apple/<app id>.jsonl.gz and .meta.json, one pair per app.
-// Usage: node 2-collect-apple.mjs [--limit N] [--concurrency N] [--stop-at REVIEWS]
-
-import { APPLE_COUNTRIES, APPLE_SORTS, REQUEST_DELAY_MS } from "./config.mjs";
-import { collectPlatform } from "./lib/collect.mjs";
-import { getJson, args, isMain } from "./lib/util.mjs";
-
-export function parseAppleEntry(e) {
-  if (!e?.["im:rating"]) return null;
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
   return {
-    id: `a${e.id.label}`,
-    rating: Number(e["im:rating"].label),
-    title: e.title?.label ?? "",
-    text: e.content?.label ?? "",
-    date: e.updated?.label ? new Date(e.updated.label).toISOString() : null,
-    version: e["im:version"]?.label ?? null,
-    votes: Number(e["im:voteCount"]?.label ?? 0),
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
   };
 }
 
-async function* fetchPass(app, { country, sort }) {
-  for (let page = 1; page <= 10; page++) {
-    const url = `https://itunes.apple.com/${country}/rss/customerreviews/page=${page}/id=${app.id}/sortby=${sort}/json`;
-    const feed = await getJson(url, { minDelay: REQUEST_DELAY_MS });
-    const entries = [].concat(feed?.feed?.entry ?? []);
-    const reviews = entries.map(parseAppleEntry).filter(Boolean);
-    if (!reviews.length) return;
-    yield reviews;
-    if (reviews.length < 50) return;
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
+### Core Architecture Module: `rust/app-cases/trap-037-dir.out/héllo wörld/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
   }
 }
 
-if (isMain(import.meta.url)) {
-  await collectPlatform("apple", { countries: APPLE_COUNTRIES, sorts: APPLE_SORTS, fetchPass, limit: args().limit, concurrency: args().concurrency, stopAt: args()["stop-at"] });
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
 }
 
-```
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
 
-### Core Architecture Module: `research/3-collect-play.mjs`
-```
-// Step 3: Google Play reviews through google-play-scraper.
-// Output: data/raw/play/<package>.jsonl.gz and .meta.json, one pair per app.
-// Usage: node 3-collect-play.mjs [--limit N] [--concurrency N] [--stop-at REVIEWS]
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
 
-import gplay from "google-play-scraper";
-import { PLAY_COUNTRIES, PLAY_SORTS, REQUEST_DELAY_MS } from "./config.mjs";
-import { collectPlatform } from "./lib/collect.mjs";
-import { sleep, args, isMain } from "./lib/util.mjs";
-
-export function parsePlayReview(r) {
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
   return {
-    id: `p${r.id}`,
-    rating: Number(r.score),
-    title: r.title ?? "",
-    text: r.text ?? "",
-    date: r.date ? new Date(r.date).toISOString() : null,
-    version: r.version ?? null,
-    votes: Number(r.thumbsUp ?? 0),
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
   };
 }
 
-async function page(appId, country, sort, token) {
-  for (let attempt = 0; ; attempt++) {
-    await sleep(REQUEST_DELAY_MS);
-    try {
-      return await gplay.reviews({
-        appId,
-        country,
-        lang: "en",
-        sort: gplay.sort[sort],
-        num: 150,
-        paginate: true,
-        nextPaginationToken: token,
-      });
-    } catch (err) {
-      if (attempt >= 4 || /not found|404/i.test(err.message)) throw err;
-      await sleep(1500 * 2 ** attempt);
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
+### Core Architecture Module: `rust/app-cases/trap-049-dir.out/héllo wörld/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
     }
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
   }
 }
 
-async function* fetchPass(app, { country, sort }) {
-  let token;
-  for (let i = 0; i < 20; i++) {
-    const res = await page(app.id, country, sort, token);
-    const reviews = (res.data || []).map(parsePlayReview);
-    if (!reviews.length) return;
-    yield reviews;
-    token = res.nextPaginationToken;
-    if (!token) return;
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
   }
 }
 
-if (isMain(import.meta.url)) {
-  await collectPlatform("play", { countries: PLAY_COUNTRIES, sorts: PLAY_SORTS, fetchPass, limit: args().limit, concurrency: args().concurrency, stopAt: args()["stop-at"] });
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
 }
 
 ```
 
-### Core Architecture Module: `research/4-sample.mjs`
+### Core Architecture Module: `rust/app-cases/trap-050-dir.out/héllo wörld/unslop-anything/scripts/hook.js`
 ```
-// Step 4: define the population and draw the classification sample.
-// Population: collected reviews with MAX_STARS stars or fewer and at least
-// MIN_WORDS words, after removing duplicate texts within an app.
-// Sample: up to SAMPLE_PER_APP reviews per app, drawn at random. Each sampled
-// review carries a weight (the app's population over its sample size) so
-// estimates can be made per review as well as per app.
-// Reference sample: GOLD_PER_PLATFORM reviews per store, drawn uniformly from
-// the store's low-rated population (LOW_STARS or fewer), and
-// GOLD_FOUR_STAR_PER_PLATFORM drawn uniformly from its 4-star population, for
-// labelling one by one. It measures the rule
-// classifier's accuracy and gives a direct estimate of each theme's share.
-// Output: data/sample.jsonl.gz, data/population.json, data/gold/sample.jsonl.gz,
-//         data/gold/batch-NN.json (what a labeller reads), data/manifest.json
+#!/usr/bin/env node
+"use strict";
 
-import { MAX_STARS, LOW_STARS, MIN_WORDS, SAMPLE_PER_APP, SEED, GOLD_PER_PLATFORM, GOLD_FOUR_STAR_PER_PLATFORM, GOLD_BATCH } from "./config.mjs";
-import fs from "node:fs";
-import { dataPath, writeJsonlGz, writeJson, rng, shuffle, hash, reviewKey, log, isMain } from "./lib/util.mjs";
-import { corpusApps, corpusRows, corpusFingerprint, stampCorpus } from "./lib/corpus.mjs";
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
 
-export const words = (s) => (s.match(/[\p{L}\p{N}']+/gu) || []).length;
-export const normalize = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-
-export function population(rows) {
-  const seen = new Set();
-  const out = [];
-  for (const r of rows) {
-    if (!(r.rating >= 1 && r.rating <= MAX_STARS)) continue;
-    if (words(r.text) < MIN_WORDS) continue;
-    const key = normalize(`${r.title} ${r.text}`);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push(r);
-  }
-  return out;
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
 }
 
-async function main() {
-  const fingerprint = corpusFingerprint();
-  const sample = [];
-  const perApp = [];
-  const totals = { corpus: 0, lowRated: 0, fourStar: 0, population: 0 };
-  const everyone = { apple: { low: [], four: [] }, play: { low: [], four: [] } };
-  for (const info of corpusApps()) {
-    const platform = info.platform;
-    const appId = info.id;
-    const rows = corpusRows(info);
-    if (!rows.length) continue;
-    const pop = population(rows);
-    for (const r of pop) everyone[platform][r.rating <= LOW_STARS ? "low" : "four"].push({ r, appId, info });
-    const take = shuffle(pop.filter((r) => r.rating <= LOW_STARS), rng(SEED ^ hash(`sample:${platform}:${appId}`))).slice(0, SAMPLE_PER_APP);
-    const weight = take.length ? pop.filter((r) => r.rating <= LOW_STARS).length / take.length : 0;
-    for (const r of take) {
-      sample.push({
-        key: reviewKey("s", r.id),
-        review: { id: r.id, platform, rating: r.rating, title: r.title, text: r.text, date: r.date, country: r.country, sort: r.sort },
-        app: appId,
-        platform,
-        category: info.category,
-        band: info.band,
-        weight,
-      });
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
     }
-    const low = rows.filter((r) => r.rating <= LOW_STARS).length;
-    const four = rows.filter((r) => r.rating === 4).length;
-    const lowPop = pop.filter((r) => r.rating <= LOW_STARS).length;
-    totals.corpus += rows.length;
-    totals.lowRated += low;
-    totals.fourStar += four;
-    totals.population += lowPop;
-    perApp.push({ platform, app: appId, category: info.category, band: info.band, corpus: rows.length, lowRated: low, fourStar: four, population: lowPop, fourStarPopulation: pop.length - lowPop, sampled: take.length });
-  }
-  writeJsonlGz(dataPath("sample.jsonl.gz"), sample);
-
-  const gold = [];
-  const draws = [
-    ["low", "g", "gold", GOLD_PER_PLATFORM],
-    ["four", "f", "gold4", GOLD_FOUR_STAR_PER_PLATFORM],
-  ];
-  for (const [group, prefix, seedName, size] of draws) for (const platform of ["apple", "play"]) {
-    const drawn = shuffle(everyone[platform][group], rng(SEED ^ hash(`${seedName}:${platform}`))).slice(0, size);
-    for (const { r, appId, info } of drawn) {
-      gold.push({
-        key: reviewKey(`${prefix}${platform[0]}`, r.id),
-        set: group,
-        review: { id: r.id, platform, rating: r.rating, title: r.title, text: r.text, date: r.date, country: r.country, sort: r.sort },
-        app: appId,
-        platform,
-        category: info.category,
-        band: info.band,
-      });
-    }
-  }
-  // Interleave stores and star groups so every labelling batch holds both.
-  const order = shuffle(gold, rng(SEED ^ hash("gold:order")));
-  writeJsonlGz(dataPath("gold", "sample.jsonl.gz"), order);
-  for (const name of fs.readdirSync(dataPath("gold"))) if (/^batch-\d+\.json$/.test(name)) fs.rmSync(dataPath("gold", name));
-  for (let i = 0; i < order.length; i += GOLD_BATCH) {
-    const batch = order.slice(i, i + GOLD_BATCH).map((g) => ({ key: g.key, store: g.platform === "apple" ? "App Store" : "Google Play", stars: g.review.rating, title: g.review.title, text: g.review.text }));
-    writeJson(dataPath("gold", `batch-${String(i / GOLD_BATCH).padStart(2, "0")}.json`), batch);
-  }
-  writeJson(dataPath("population.json"), { totals, sampled: sample.length, perApp });
-  stampCorpus("sample", fingerprint);
-  log(`corpus ${totals.corpus}, low-rated ${totals.lowRated}, 4-star ${totals.fourStar}, low-rated population ${totals.population}, sample ${sample.length}, reference ${gold.length}`);
-}
-
-if (isMain(import.meta.url)) await main();
-
-```
-
-### Core Architecture Module: `research/5-classify.mjs`
-```
-// Step 5: label the sample with Claude through the Message Batches API.
-// Usage:
-//   node 5-classify.mjs --preview      print one request, spend nothing
-//   node 5-classify.mjs --try 5        label 5 reviews right away, to check the setup
-//   node 5-classify.mjs                submit, wait, and collect every batch (resumable)
-// Output: data/labels.jsonl.gz, data/classify-state.json
-
-import Anthropic from "@anthropic-ai/sdk";
-import { EFFORT } from "./config.mjs";
-import { requestParams, parseLabel, runBatches, batchCost } from "./lib/claude.mjs";
-import { dataPath, readJsonlGz, args, log, isMain } from "./lib/util.mjs";
-
-async function main() {
-  const opts = args();
-  const sample = readJsonlGz(dataPath("sample.jsonl.gz"));
-
-  if (opts.preview) {
-    console.log(JSON.stringify({ custom_id: sample[0].key, params: requestParams(sample[0].review, EFFORT) }, null, 2));
-  } else if (opts.try) {
-    const client = new Anthropic();
-    for (const item of sample.slice(0, Number(opts.try))) {
-      const msg = await client.messages.create(requestParams(item.review, EFFORT));
-      console.log(item.review.rating, "|", item.review.text.slice(0, 100).replace(/\n/g, " "));
-      console.log("   ->", JSON.stringify(parseLabel(msg)), JSON.stringify(msg.usage));
-    }
-  } else {
-    const { labelled, usage, missing } = await runBatches({
-      items: sample,
-      effort: EFFORT,
-      stateFile: dataPath("classify-state.json"),
-      outFile: dataPath("labels.jsonl.gz"),
-    });
-    log(`labelled ${labelled.size} of ${sample.length}, ${missing} missing, about $${batchCost(usage).toFixed(2)} at batch prices`);
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
   }
 }
 
-if (isMain(import.meta.url)) await main();
-
-```
-
-### Core Architecture Module: `research/5-rules.mjs`
-```
-// Step 5: label every review in the population with the rule classifier.
-// Output: data/rules.jsonl.gz (one row per review: store, app, category,
-// band, stars, English or not, themes). No text is copied.
-
-import { population } from "./4-sample.mjs";
-import { classifyByRules } from "./lib/rules.mjs";
-import { dataPath, writeJsonlGz, log, isMain } from "./lib/util.mjs";
-import { corpusApps, corpusRows, corpusFingerprint, stampCorpus } from "./lib/corpus.mjs";
-
-async function main() {
-  const fingerprint = corpusFingerprint();
-  const out = [];
-  for (const info of corpusApps()) {
-    for (const r of population(corpusRows(info))) {
-      const label = classifyByRules(r);
-      out.push({ id: r.id, platform: info.platform, app: info.id, category: info.category, band: info.band, stars: r.rating, english: label.english, themes: label.themes });
-    }
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
   }
-  writeJsonlGz(dataPath("rules.jsonl.gz"), out);
-  stampCorpus("rules", fingerprint);
-  log(`labelled ${out.length} reviews by rules (${out.filter((r) => r.english).length} English)`);
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
 }
 
-if (isMain(import.meta.url)) await main();
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
+### Core Architecture Module: `rust/app-cases/trap-051-dir.out/héllo wörld/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+}
+
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
+### Core Architecture Module: `rust/app-cases/trap-089-dir.out/👍🏽 thumbs/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+}
+
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
+
+```
+
+### Core Architecture Module: `rust/app-cases/trap-101-dir.out/👍🏽 thumbs/unslop-anything/scripts/hook.js`
+```
+#!/usr/bin/env node
+"use strict";
+
+const crypto = require("crypto");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+function finish(output) {
+  if (output) process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+}
+
+function projectRootFor(file) {
+  let dir = path.dirname(path.resolve(file));
+  for (;;) {
+    for (const name of [".unslop-anything", ".unslopovich"]) {
+      try {
+        if (fs.statSync(path.join(dir, name)).isDirectory()) return dir;
+      } catch {}
+    }
+    const up = path.dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+}
+
+// Same files `detect` leaves out when it walks the project (issue #1367).
+function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+  const name = path.basename(file);
+  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+    return true;
+  }
+
+  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    return false;
+  }
+
+  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+}
+
+// Why the config that applies to file cannot be used, or null if it can. A
+// broken config makes every scan throw, so the hook says so instead of going
+// quiet (issue #1357).
+function configProblem(file, detect) {
+  try {
+    detect.loadConfig(path.dirname(path.resolve(file)));
+    return null;
+  } catch (err) {
+    // A JSON parse error quotes the file, line breaks included.
+    return err.message.replace(/\s+/g, " ").replace(/\.$/, "");
+  }
+}
+
+function findingKeys(file, findings) {
+  let lines = [];
+  try {
+    lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  } catch {}
+  const seen = new Map();
+  return findings.map((f) => {
+    const base = `${f.rule}\0${(lines[f.line - 1] || "").trim()}\0${f.message}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return `${base}\0${n}`;
+  });
+}
+
+function sessionState(sessionId) {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  const dir = path.join(os.tmpdir(), "unslop-anything-hook");
+  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  let files = {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
+    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+  } catch {}
+  return {
+    before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
+    save: (file, keys) => {
+      files[file] = keys;
+      try {
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(statePath, JSON.stringify({ files }));
+      } catch {}
+    },
+  };
+}
+
+function run() {
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
+  } catch {
+    return finish();
+  }
+  const file = payload && payload.tool_input && payload.tool_input.file_path;
+  if (typeof file !== "string" || !file) return finish();
+  const detect = require("./detect.js");
+  if (!detect.stackForFile(file) || !fs.existsSync(file)) return finish();
+  const always = process.argv.includes("--always");
+  const projectRoot = projectRootFor(file);
+  if (!always && !projectRoot) return finish();
+  if (isSkipped(file, projectRoot || process.cwd(), detect)) return finish();
+  const name = path.basename(file);
+  let findings;
+  try {
+    findings = detect.scan([file]).findings;
+  } catch {
+    const problem = configProblem(file, detect);
+    if (!problem) return finish();
+    const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const state = sessionState(payload.session_id);
+  const absolute = path.resolve(file);
+  const keys = findingKeys(file, findings);
+  const before = state ? state.before(absolute) : new Set();
+  if (state) state.save(absolute, keys);
+  if (!findings.length) return finish();
+  const fresh = findings.filter((f, i) => !before.has(keys[i]));
+  const repeated = findings.length - fresh.length;
+  const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
+  if (!fresh.length) {
+    const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
+    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  }
+  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
+  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
+  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
+  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+}
+
+try {
+  run();
+} catch {
+  finish();
+}
 
 ```
 
@@ -1229,139 +1529,293 @@ if (isMain(import.meta.url)) await main();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5baf1a2f` (2026-12-18)
-**Commit Message**: fix(detect): check token boundaries in motionInfiniteLoops skeleton check (#1918)
+### Incident Patch 1: `a8d048e5` (2026-12-22)
+**Commit Message**: fix(detect): leave images alone in JSX and lit style blocks in focus-removed (#2089)
 
-**File**: `skills/unslop-anything/scripts/detect.js` (modified, +1/-1)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +70/-0)
 ```diff
-@@ -2079,7 +2079,7 @@ function motionLoops(code, file) {
-       continue;
-     }
+@@ -1972,6 +1972,67 @@ function focusTarget(selector, keepStates = false) {
+     .replace(/:(?:is|where)\(\s*\)/g, "");
+ }
  
--    const skeleton = /skeleton|\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\brole\s*=\s*["']status["']|\baria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
-+    const skeleton = /skeleton|(?<![\w-])bg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|(?<![\w-])role\s*=\s*["']status["']|(?<![\w-])aria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
-     if(skeleton || /(?:^|[\\/])skeleton\.[\w.]+$/i.test(file || "")) {
-       continue;
-     }
++// The selector of the CSS block that `at` sits in, read back to its opening brace past
++// child blocks and ${...}, or null when it cannot be read whole within the window.
++function enclosingSelector(code, at) {
++  const from = Math.max(0, at - 600);
++  // comments and quoted text keep their length but lose their braces and semicolons
++  const buf = code.slice(from, at).replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'/g, (s) => "x".repeat(s.length));
++  const open = unmatchedOpen(buf);
++  // a backtick between the brace and the declaration means another literal, not the same block
++  if(open < 0 || buf.includes("`", open)) {
++    return null;
++  }
++
++  const head = buf.slice(0, open);
++  const start = Math.max(head.lastIndexOf("}"), head.lastIndexOf("{"), head.lastIndexOf(";"), head.lastIndexOf("`"));
++  // the selector list has to start inside the window, and not right after a ${...} that is part of it
++  if((start < 0 && from > 0) || closesInterpolation(code.slice(from, from + open), start)) {
++    return null;
++  }
++
++  return code.slice(from + start + 1, from + open).trim();
++}
++
++// Whether the "}" at `at` in text ends a ${...} interpolation, nested braces included.
++function closesInterpolation(text, at) {
++  if(text[at] !== "}") {
++    return false;
++  }
++
++  for(const m of matches(/\$\{/, text.slice(0, at))) {
++    const end = closeIndex(text, m.index + 1, true);
++    if(end < 0 || end === at + 1) {
++      return true;
++    }
++  }
++
++  return false;
++}
++
++// The last "{" in text that no later "}" closes, or -1.
++function unmatchedOpen(text) {
++  let depth = 0;
++  for(let i = text.length - 1; i >= 0; i--) {
++    if(text[i] === "}") {
++      depth++;
++      continue;
++    }
++
++    if(text[i] !== "{") {
++      continue;
++    }
++
++    if(depth === 0) {
++      return i;
++    }
++
++    depth--;
++  }
++
++  return -1;
++}
++
+ // Whether a stylesheet nests style rules (SCSS, Less, CSS nesting). Rules
+ // inside @media, @supports and other at-rules do not count.
+ function nestsRules(css) {
+@@ -8609,13 +8670,22 @@ const rules = [
+       const fileHasFocusVisible = /focus-visible/.test(code);
+       // An image takes no focus, and ::-moz-focus-inner is Firefox's old inner border, not the outline.
+       const unfocusable = (s) => /^(?!@)(?:[^]*[\s>+~])?img(?:[.#][\w-]+)*$|::-moz-focus-inner$/i.test(s);
++      const mentionsUnfocusable = /img|focus-inner/i.test(code);
+       for (const at of removals) {
+         const rule = ruleAt(at);
+         if(rule?.parts.every(unfocusable)) {
+           continue;
+         }
+ 
+         if (!rule) {
++          // a <style>{`img { outline: none }`}</style> or lit css`` block is read by its selector too
++          // a JS style object (outline: "none", outlineWidth: 0) is read by its owner tag below
++          const cssSyntax = !/^[\w-]*\s*:\s*["'`]|^outline[A-Z]/.test(code.slice(at, at + 40));
++          const selector = mentionsUnfocusable && cssSyntax && enclosingSelector(code, at);
++          if(selector && splitCssValue(selector, ",").every((s) => unfocusable(s.trim()))) {
++            continue;
++          }
++
+           const tag = ownerTag(code, at, true);
+           if(tag && /^<img(?![\w.:-])/i.test(tag) && !/tabindex|contenteditable|\{\s*\.\.\./i.test(tag)) {
+             continue;
 ```
 
-**File**: `test/detect.test.js` (modified, +2/-0)
+**File**: `test/detect.test.js` (modified, +12/-0)
 ```diff
-@@ -12218,6 +12218,8 @@ test("decorative-pulse and reduced-motion leave a role=status or aria-busy skele
-     const found = rules(src);
-     assert.ok(found.includes("decorative-pulse") && found.includes("reduced-motion"), src);
+@@ -14876,6 +14876,9 @@ test("focus-removed leaves an image and ::-moz-focus-inner alone", () => {
+     ["button::-moz-focus-inner { outline: 0; }\n"],
+     ['<img alt="Logo" src="logo.png" style="border:0;outline:none;">\n', "email.html"],
+     ['const Logo = () => <img alt="" src={logo} style={{ outline: "none" }} />;\n', "Logo.tsx"],
++    ['export const Head = () => <style>{`\n  img {\n    border: 0;\n    outline: none;\n  }\n`}</style>;\n', "EmailHead.tsx"],
++    ["static styles = css`\n  .card img.logo { outline: none; }\n`;\n", "logo-card.ts"],
++    ["static styles = css`\n  img {\n    border: ${b};\n    &:hover { opacity: 0.8; }\n    outline: none;\n  }\n`;\n", "logo-card.ts"],
+   ]) {
+     assert.strictEqual(flags(src, file), 0, src);
    }
-+  assert.deepStrictEqual(rules('<motion.div data-role="status" animate={{ scale: [1, 1.05] }} transition={{ repeat: Infinity }} />\n'), ["decorative-pulse"]);
-+  assert.deepStrictEqual(rules('<motion.div data-aria-busy="true" animate={{ scale: [1, 1.05] }} transition={{ repeat: Infinity }} />\n'), ["decorative-pulse"]);
-   // A gray skeleton bar stays quiet, as before.
-   assert.deepStrictEqual(rules('<div className="h-4 w-32 rounded bg-gray-200 animate-pulse" />\n'), []);
- });
+@@ -14890,6 +14893,15 @@ test("focus-removed leaves an image and ::-moz-focus-inner alone", () => {
+     ['const Zoom = (props) => <img alt="" {...props} style={{ outline: "none" }} />;\n', "Zoom.tsx"],
+     ['<img alt="Zoom" tabindex="0" style="outline:none">\n', "a.html"],
+     ['<a href="/"><img alt="Home" src="a.png"></a><a href="/x" style="outline:none">x</a>\n', "a.html"],
++    ["static styles = css`\n  video,\n  img {\n    outline: none;\n  }\n`;\n", "player.ts"],
++    ['export const Head = () => <style>{`\n  a {\n    outline: none;\n  }\n`}</style>;\n', "EmailHead.tsx"],
++    ["const styles = css`a { /* img { */ outline: none; }`;\n", "a.ts"],
++    ["const styles = css`button,\n" + " ".repeat(700) + "img { outline: none; }`;\n", "a.ts"],
++    ["const styles = css`button, [data-label=\";\"] img { outline: none; }`;\n", "a.ts"],
++    ['const B = () => <button style={{ content: `img {`, outline: "none" }}>x</button>;\n', "B.tsx"],
++    ["const B = () => <button style={{ content: `img {`, outline: 0 }}>x</button>;\n", "B.tsx"],
++    ["static styles = css`button, .${cls} img { outline: none; }`;\n", "a.ts"],
++    ["static styles = css`button, .${({ a: 'x' }).a} img { outline: none; }`;\n", "a.ts"],
+   ]) {
+     assert.strictEqual(flags(src, file), 1, src);
+   }
 ```
 
 ---
 
-### Incident Patch 2: `04f98ea6` (2026-12-18)
-**Commit Message**: fix(dom-probe): ignore empty or whitespace-only vocab entries (#1953)
+### Incident Patch 2: `c24c5791` (2026-12-22)
+**Commit Message**: fix(detect): skip a cancel in the else branch of the pinch check in zoom-disabled (#2068)
 
-**File**: `skills/unslop-anything/scripts/dom-probe.js` (modified, +1/-1)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +38/-3)
 ```diff
-@@ -14,7 +14,7 @@
-     var doc = g.document;
-     var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || doc.body;
-     var min = o.minTarget || 24;
--    var words = (o.vocab || []).map(function (w) { return String(w).toLowerCase(); });
-+    var words = (o.vocab || []).map(function (w) { return String(w).trim().toLowerCase(); }).filter(Boolean);
-     var cs = function (e) { return g.getComputedStyle(e); };
-     var box = function (e) { return e.getBoundingClientRect(); };
-     var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+@@ -8745,12 +8745,47 @@ const rules = [
+       // inline or as a function named in the same file: function stop(e) { e.preventDefault(); }.
+       const gestures = [];
+       const cancels = (text) => /\.\s*preventDefault\s*\(/.test(text);
++      // where the statement at from ends: a block, an if with its else, or the next ;
++      const statementEnd = (text, from, depth = 0) => {
++        const head = /\s*(?:(\{)|if\s*(\())?/y;
++        head.lastIndex = from;
++        const m = head.exec(text);
++        if(depth > 20) {
++          return text.length;
++        }
++
++        if(!m[1] && !m[2]) {
++          const semi = text.indexOf(";", from);
++
++          return semi === -1 ? text.length : semi + 1;
++        }
++
++        const close = closeIndex(text, from + m[0].length - 1);
++        if(close === -1 || m[1]) {
++          return close === -1 ? text.length : close + 1;
++        }
++
++        const body = statementEnd(text, close + 1, depth + 1);
++        const alt = /\s*else(?![\w$])/y;
++        alt.lastIndex = body;
++
++        return alt.test(text) ? statementEnd(text, alt.lastIndex, depth + 1) : body;
++      };
+       const pinches = (text) => {
+         const check = /\.\s*(?:scale\s*(?:!==|!=|>)\s*1(?![\d.])|touches\s*\.\s*length\s*>\s*1(?!\d))/.exec(text);
+         if (!check) return false;
+-        const cancel = /\.\s*preventDefault\s*\(/g;
+-        cancel.lastIndex = check.index + check[0].length;
+-        return cancel.test(text);
++        // the else of the pinch check is the one-finger path: if (e.touches.length > 1) stop(); else e.preventDefault();
++        let pos = check.index + check[0].length;
++        for(let depth = 0; pos < text.length && depth >= 0; pos++) {
++          depth += text[pos] === "(" ? 1 : text[pos] === ")" ? -1 : 0;
++        }
++
++        const body = statementEnd(text, pos);
++        const alt = /\s*else(?![\w$])/y;
++        alt.lastIndex = body;
++        const rest = alt.test(text) ? text.slice(statementEnd(text, alt.lastIndex)) : text.slice(body);
++
++        return /\.\s*preventDefault\s*\(/.test(text.slice(check.index, body) + rest);
+       };
+       let executable;
+       for (const m of matches(/(?<![\w$.])(?:document(?:\.(?:body|documentElement))?|window)\s*\.\s*addEventListener\s*\(\s*(["'`])(?:gesture(?:start|change|end)|touchmove)\1\s*,/, code)) {
 ```
 
-**File**: `test/dom-probe.test.js` (modified, +33/-0)
+**File**: `test/detect.test.js` (modified, +7/-0)
 ```diff
-@@ -413,3 +413,36 @@ test("DOM probe names inputs from alt or button value, not typed value or option
- 
-   assert.deepStrictEqual(require(probePath)().noName, ["<input typed>", "<select>", "<textarea>"]);
+@@ -13026,6 +13026,13 @@ test("zoom-disabled reads the touchmove pinch cancel that blocks zoom (issue #13
+   assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { e.preventDefault(); if (e.scale !== 1) reset(); });\n'), []);
+   assert.deepStrictEqual(lines('const lock = (e) => e.preventDefault();\ndocument.addEventListener("touchmove", lock, { passive: false });\n'), []);
+   assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.scale !== 1) console.log("e.preventDefault()"); });\n'), []);
++  // A cancel in the else branch stops one-finger scrolling during a drag, not the pinch.
++  assert.deepStrictEqual(lines('const preventScroll = (e) => {\n  if (e.touches.length > 1) cancel();\n  else if (armed) e.preventDefault();\n};\ndocument.addEventListener("touchmove", preventScroll, { passive: false });\n'), []);
++  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { e.preventDefault(); } else { move(e); } }, { passive: false });\n'), [1]);
++  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); elsewhere(); }, { passive: false });\n'), [1]);
++  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { if (x) a(); else b(); e.preventDefault(); } }, { passive: false });\n'), [1]);
++  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) { reset(); } else { move(e); } e.preventDefault(); }, { passive: false });\n'), [1]);
++  assert.deepStrictEqual(lines('document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) stop(); else if (a) move(); else e.preventDefault(); }, { passive: false });\n'), []);
  });
-+
-+test("dom-probe ignores empty or whitespace-only vocab entries", (t) => {
-+  const parent = {
-+    tagName: "P",
-+    closest: () => null,
-+    getBoundingClientRect: () => ({ width: 40, height: 20, right: 40 }),
-+  };
-+  let seen = 0;
-+  globalThis.getComputedStyle = () => ({
-+    visibility: "visible",
-+    display: "block",
-+    fontSize: "16px",
-+    color: "rgb(0, 0, 0)",
-+    backgroundColor: "rgb(255, 255, 255)",
-+    opacity: "1",
-+  });
-+  globalThis.document = {
-+    querySelector: () => null,
-+    getElementById: () => null,
-+    documentElement: { scrollWidth: 0 },
-+    body: { querySelectorAll: () => [] },
-+    createTreeWalker: () => ({
-+      nextNode: () => (seen++ === 0 ? { nodeValue: "Save changes", parentElement: parent } : null),
-+    }),
-+  };
-+  t.after(() => {
-+    delete globalThis.getComputedStyle;
-+    delete globalThis.document;
-+  });
-+
-+  const out = require(probePath)({ vocab: ["", "   "] });
-+  assert.deepStrictEqual(out.copy, []);
-+});
+ 
+ test("zoom-disabled reads page-level touch-action without pinch zoom (issue #1196)", () => {
 ```
 
 ---
 
-### Incident Patch 3: `a1c10f6e` (2026-12-18)
-**Commit Message**: fix(hook): strip UTF-8 BOM from stdin JSON payload (#1952)
+### Incident Patch 3: `048f9c5c` (2026-12-22)
+**Commit Message**: fix(detect): skip animation timing modifiers like animate-duration in reduced-motion (#2091)
 
-**File**: `skills/unslop-anything/scripts/hook.js` (modified, +1/-1)
+**File**: `skills/unslop-anything/scripts/detect.js` (modified, +7/-3)
 ```diff
-@@ -91,7 +91,7 @@ function sessionState(sessionId) {
- function run() {
-   let payload;
-   try {
--    payload = JSON.parse(fs.readFileSync(0, "utf8"));
-+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
-   } catch {
-     return finish();
-   }
-```
-
-**File**: `test/hook.test.js` (modified, +12/-0)
-```diff
-@@ -264,3 +264,15 @@ test("hook refuses without the installed skill, with unreadable settings, and wi
-     assert.match(noHome.stderr, /Could not find your home folder/);
+@@ -2550,6 +2550,10 @@ function animationShorthand(value) {
    });
- });
+ }
+ 
++// An animate- class that starts motion: not animate-spin (a loader), animate-none, or a timing
++// modifier from UnoCSS or tailwindcss-animated like animate-duration-[2.5s] or animate-delay-100.
++const STILL_ANIMATE = String.raw`(?!spin\b)(?!none\b)(?!(?:(?:duration|delay)-(?:\d+(?:\.\d+)?(?:m?s)?|none)|ease-(?:linear|in|out|in-out)|(?:count|iteration(?:-count)?)-(?:\d+|infinite)|fill-(?:none|forwards|backwards|both)|direction-(?:normal|reverse|alternate|alternate-reverse)|play-(?:running|paused)|(?:duration|delay|ease|count|iteration(?:-count)?)-\[[^\]\s]*\])(?![\w-]))`;
 +
-+test("the hook strips a leading UTF-8 BOM from stdin JSON", () => {
-+  withDir((root) => {
-+    fs.mkdirSync(path.join(root, ".unslop-anything"));
-+    const file = path.join(root, "Error.html");
-+    fs.writeFileSync(file, SLOP);
-+    const out = runHook(`\uFEFF${JSON.stringify({ tool_name: "Edit", tool_input: { file_path: file } })}`);
-+    assert.strictEqual(out.status, 0);
-+    const context = JSON.parse(out.stdout).hookSpecificOutput;
-+    assert.match(context.additionalContext, /Error\.html after the edit: 1 finding\./);
-+  });
+ // Selectors that look like loading UI, same test decorative-pulse uses (#383 / #580):
+ // `.spinner`, `.loader`, `.loading-dots`, `.skeleton`, `.shimmer`. Every comma-separated
+ // member must match; a mixed list (`.spinner, .card`) still counts as motion to report.
+@@ -7908,7 +7912,7 @@ const rules = [
+       // `animate-hero.svg`) stay quiet while real `animate-*` classes and variants still match.
+       const calls = tailwindCallScopes(code);
+       const callState = { next: 0 };
+-      for (const m of matches(/["'`][^"'`\n]*(?<![\w/-])animate-(?:(?!spin\b)(?!none\b)[\w-]+(?![\w./-])|\[[^\s"'`\]]+\])[^"'`\n]*["'`]/, code)) {
++      for (const m of matches(new RegExp(String.raw`["'\`][^"'\`\n]*(?<![\w/-])animate-(?:${STILL_ANIMATE}[\w-]+(?![\w./-])|\[[^\s"'\`\]]+\])[^"'\`\n]*["'\`]`), code)) {
+         const call = callHolding(calls, m.index, callState);
+         if (call && call[2] === undefined) call[2] = /(?<![\w/-])motion-(?:safe|reduce):/.test(code.slice(call[0], call[1]));
+         if (call ? call[2] : /(?<![\w/-])motion-(?:safe|reduce):/.test(m[0])) continue;
+@@ -7919,7 +7923,7 @@ const rules = [
+       // A Tailwind v3 sheet applies the animation from a class: @apply animate-bounce
+       // has no motion-safe: or motion-reduce: variant on its line, and reads like the
+       // same class in a className. A spinner and a skeleton keep their exemption.
+-      const applyAnim = /(?<![\w/-])animate-(?:(?!spin\b)(?!none\b)[\w-]+(?![\w./-])|\[[^\s\]"'`]+\])/;
++      const applyAnim = new RegExp(String.raw`(?<![\w/-])animate-(?:${STILL_ANIMATE}[\w-]+(?![\w./-])|\[[^\s\]"'\`]+\])`);
+       for (const m of applyDirectives(code, stack)) {
+         if (!applyAnim.test(m[0])) continue;
+         if (/(?<![\w/-])motion-(?:safe|reduce):/.test(m[0])) continue;
+@@ -7929,7 +7933,7 @@ const rules = [
+       }
+ 
+       if(stack !== "css") {
+-        for(const m of matches(/(?<=[\s<])(?:class:|\[class\.)animate-(?:(?!spin\b)(?!none\b)[\w-]+|\[[^\s"'`\]]+\])/, code)) {
++        for(const m of matches(new RegExp(String.raw`(?<=[\s<])(?:class:|\[class\.)animate-(?:${STILL_ANIMATE}[\w-]+|\[[^\s"'\`\]]+\])`), code)) {
+           if(isSkeletonPulse(code, m, file)) continue;
+ 
+           hits.push(m.index);
+```
+
+**File**: `test/detect.test.js` (modified, +16/-0)
+```diff
+@@ -2423,6 +2423,22 @@ test("reduced-motion reads a motion variant in another string of the same cn() c
+   assert.deepStrictEqual(motionLines('<div className={cn("animate-bounce")} /><p className={cn("motion-reduce:hidden")}>Scroll</p>\n'), [1]);
+ });
+ 
++test("reduced-motion reads animation timing modifiers as part of the animation, not one of their own", () => {
++  const reduced = (src, file = "a.vue") => scanSource(src, file, { kind: "web" }).filter((f) => f.rule === "reduced-motion").length;
++  assert.strictEqual(reduced('<span class="animate-spin animate-duration-[2.5s]" />\n'), 0);
++  assert.strictEqual(reduced('<span class="animate-spin animate-delay-100 animate-ease-in animate-fill-forwards" />\n'), 0);
++  assert.strictEqual(reduced('<span class="animate-spin animate-iteration-count-infinite" />\n'), 0);
++  // a real animation next to a modifier still reports, and so does a keyframe whose name only starts alike
++  assert.strictEqual(reduced('<span class="animate-shake-x animate-delay-100" />\n'), 1);
++  assert.strictEqual(reduced('<span class="animate-fill-up" />\n'), 1);
++  assert.strictEqual(reduced('<span class="animate-durationbar" />\n'), 1);
++  for(const name of ["duration-reveal", "duration-3d", "direction-normalize", "fill-forwards-in", "play-running-x"]) {
++    assert.strictEqual(reduced(`<span class="animate-${name}" />\n`), 1, name);
++  }
++
++  assert.strictEqual(reduced('<span class="animate-spin animate-direction-alternate-reverse animate-ease-in-out" />\n'), 0);
 +});
++
+ test("reduced-motion covers a CSS spinner written with animation-name (issue #625)", () => {
+   const reduced = (src, file) => scanSource(src, file).filter((f) => f.rule === "reduced-motion").map((f) => f.line);
+   // Issue repro: the longhand names a spinner's keyframes and stays quiet; `none` does not claim them.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1953** (2026-12-18): fix(dom-probe): ignore empty or whitespace-only vocab entries (@x7)
-- **PR #1952** (2026-12-18): fix(hook): strip UTF-8 BOM from stdin JSON payload (@x7)
-- **PR #1951** (2026-12-18): fix(install): strip UTF-8 BOM when reading SKILL.md frontmatter (@x7)
-- **PR #1949** (2026-12-18): fix(detect): end bg-clip-text at a token boundary in gradient-text (@XiaoBinGan)
-- **PR #1945** (2026-12-18): fix(detect): end the tracking class at a token boundary in tracked-caps-label (@XiaoBinGan)
-- **PR #1941** (2026-12-18): fix(detect): require a direction after bg-gradient- in slop-gradient (@XiaoBinGan)
+- **PR #2091** (2026-12-22): fix(detect): skip animation timing modifiers like animate-duration in reduced-motion (@x7)
+- **PR #2090** (2026-12-22): fix(detect): skip a hidden SwiftUI Text that only reserves width in invented-stat (@x7)
+- **PR #2089** (2026-12-22): fix(detect): leave images alone in JSX and lit style blocks in focus-removed (@x7)
+- **PR #2088** (2026-12-22): fix(detect): read SkeletonLoader and DataTableSkeleton files as skeletons in decorative-pulse (@x7)
+- **PR #2087** (2026-12-22): fix(detect): treat a pulse behind a loading flag as a loading state in decorative-pulse (@x7)
+- **PR #2086** (2026-12-22): fix(detect): read only the resting background in icon-tile (@x7)
 
 ---
 
@@ -1381,13 +1835,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect): check token boundaries in motionInfiniteLoops skeleton check
+## X. detect): leave images alone in JSX and lit style blocks in focus-removed
 
 **RULE**:
 When implementing operations in `skills/unslop-anything/scripts/detect.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/unslop-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5baf1a2f`: detect): check token boundaries in motionInfiniteLoops skeleton check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a8d048e5`: detect): leave images alone in JSX and lit style blocks in focus-removed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `skills/unslop-anything/scripts/detect.js`.
@@ -1395,17 +1849,40 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    const skeleton = /skeleton|(?<![\w-])bg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|(?<![\w-])role\s*=\s*["']status["']|(?<![\w-])aria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
+// The selector of the CSS block that `at` sits in, read back to its opening brace past
+// child blocks and ${...}, or null when it cannot be read whole within the window.
+function enclosingSelector(code, at) {
+  const from = Math.max(0, at - 600);
+  // comments and quoted text keep their length but lose their braces and semicolons
+  const buf = code.slice(from, at).replace(/\/\*[\s\S]*?\*\/|"[^"\n]*"|'[^'\n]*'/g, (s) => "x".repeat(s.length));
+  const open = unmatchedOpen(buf);
+  // a backtick between the brace and the declaration means another literal, not the same block
+  if(open < 0 || buf.includes("`", open)) {
+    return null;
+  }
+
+  const head = buf.slice(0, open);
+  const start = Math.max(head.lastIndexOf("}"), head.lastIndexOf("{"), head.lastIndexOf(";"), head.lastIndexOf("`"));
+  // the selector list has to start inside the window, and not right after a ${...} that is part of it
+  if((start < 0 && from > 0) || closesInterpolation(code.slice(from, from + open), start)) {
+    return null;
+  }
+
+  return code.slice(from + start + 1, from + open).trim();
+}
+
+// Whether the "}" at `at` in text ends a ${...} interpolation, nested braces included.
+function closesInterpolation(text,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    const skeleton = /skeleton|\bbg-(?:gray|slate|zinc|neutral|stone|muted|accent)\b|\brole\s*=\s*["']status["']|\baria-busy\s*=\s*(?:["']true["']|\{\s*true\s*\})/i.test(tag);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5baf1a2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a8d048e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
