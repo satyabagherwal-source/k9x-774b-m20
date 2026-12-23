@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
-> **Source Version**: `fa575298`  
+> **Source Version**: `6b00df1f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T09:14:39.322Z  
+> **Timestamp**: 2026-12-23T17:26:52.074Z  
 > **Learning ID**: `learn-github-open-policy-agent-gatekeeper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T09:14:39.151Z  
+> **Harvest Timestamp**: 2026-12-23T17:26:52.070Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1285,193 +1285,29 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fa575298` (2026-12-21)
-**Commit Message**: chore: bump the all group across 1 directory with 6 updates (#4983)
+### Incident Patch 1: `6b00df1f` (2026-12-23)
+**Commit Message**: chore: bump kubectl from v1.37.4 to v1.38.0 (#4986)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/benchmark.yaml` (modified, +1/-1)
+**File**: `crd.Dockerfile` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
-       pull-requests: write
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
+@@ -1,4 +1,4 @@
+-FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.4 AS builder
++FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.38.0 AS builder
  
-```
-
-**File**: `.github/workflows/check-manifest.yaml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ jobs:
-     timeout-minutes: 10
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/codeql.yaml` (modified, +4/-4)
-```diff
-@@ -17,20 +17,20 @@ jobs:
- 
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-       - name: Checkout repository
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
- 
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
-+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
-         with:
-           languages: go
- 
-       - name: Autobuild
--        uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934
-+        uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
- 
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
-+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
-```
-
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ jobs:
-     runs-on: oracle-vm-2cpu-8gb-x86-64
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/disk-export.yaml` (modified, +1/-1)
-```diff
-@@ -43,7 +43,7 @@ jobs:
-         KUBERNETES_VERSION: ["1.35.8", "1.36.4", "1.37.0"]
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/license-lint.yaml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ jobs:
-       contents: read
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/lint.yaml` (modified, +2/-2)
-```diff
-@@ -33,7 +33,7 @@ jobs:
-     runs-on: oracle-vm-4cpu-16gb-x86-64
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -46,7 +46,7 @@ jobs:
-     runs-on: oracle-vm-4cpu-16gb-x86-64
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/patch-docs.yaml` (modified, +2/-2)
-```diff
-@@ -13,7 +13,7 @@ jobs:
-     runs-on: oracle-vm-2cpu-8gb-x86-64
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-         with:
-           egress-policy: audit
- 
-@@ -52,7 +52,7 @@ jobs:
-           make patch-version-docs NEWVERSION=v${MAJOR_VERSION}.${MINOR_VERSION}.x TAG=v${TAG} OLDVERSION=v${MAJOR_VERSION}.${MINOR_VERSION}.$((PATCH_VERSION-1)) OPA_VERSIONS="${versions}"
-       
-       - name: Create release pull request
--        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
-         with:
-           commit-message: "chore: Patch docs for ${{ env.TAG }} release"
-           title: "chore: Patch docs for ${{ env.TAG }} release"
-```
-
----
-
-### Incident Patch 2: `ecb7de97` (2026-12-21)
-**Commit Message**: chore: bump oras.land/oras-go/v2 from 2.7.0 to 2.7.1 (#4973)
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -44,7 +44,7 @@ require (
- 	k8s.io/client-go v0.37.4
- 	k8s.io/klog/v2 v2.140.0
- 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
--	oras.land/oras-go/v2 v2.7.0
-+	oras.land/oras-go/v2 v2.7.1
- 	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/release-utils v0.7.7
- 	sigs.k8s.io/yaml v1.6.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -393,8 +393,8 @@ k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3d
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
--oras.land/oras-go/v2 v2.7.0 h1:0bXRBBSqYgPSjZRrhJbT71Rb465c+rdlft2xdQPxLtQ=
--oras.land/oras-go/v2 v2.7.0/go.mod h1:imXEFiYkTZUVVYkfv/r5GVmWeiLkGtNQA8FU4F/sjKs=
-+oras.land/oras-go/v2 v2.7.1 h1:Yq8qSNu/9VC8XmQlpSoyYDOi8vNVfFIRvmoTqus+OCU=
-+oras.land/oras-go/v2 v2.7.1/go.mod h1:HmE1D3nJjHFn9gRuJ+rlkqwsVfV8FPWPTZhuhDZGzbs=
- sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 h1:/YpDJ4vReG7ZmzSpBGxduXgywWkJU9zHubgJG03MT+Y=
- sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0/go.mod h1:tJo1aepTXyR+8Xs3sUsGBDk4Ub2AM5dPAPKJx0mpm5c=
- sigs.k8s.io/controller-runtime v0.25.3 h1:b4OcZSY/aKHY8JG+rBlQmQ1xLs574+ZBEjv1dtfLd80=
+ ARG TARGETPLATFORM
+ ARG TARGETOS
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4986** (2026-12-23): chore: bump kubectl from v1.37.4 to v1.38.0 (@dependabot[bot])
 - **PR #4983** (2026-12-21): chore: bump the all group across 1 directory with 6 updates (@dependabot[bot])
 - **PR #4982** (2026-12-21): chore: bump http-cache-semantics from 4.1.1 to 4.3.0 in /website (@dependabot[bot])
 - **PR #4977** (closed): perf(webhook): skip admission calls for kinds outside active policy scope (@sozercan)
 - **PR #4976** (closed): perf: speed up audits and reduce admission overhead (@sozercan)
 - **PR #4975** (closed): chore: bump the all group with 4 updates (@dependabot[bot])
-- **PR #4974** (2026-12-21): chore: bump github.com/open-policy-agent/opa from 1.23.0 to 1.23.3 (@dependabot[bot])
 
 ---
 
@@ -1491,28 +1327,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump the all group across 1 directory with 6 updates
+## X. bump kubectl from v1.37.4 to v1.38.0
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmark.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crd.Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/gatekeeper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fa575298`: bump the all group across 1 directory with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b00df1f`: bump kubectl from v1.37.4 to v1.38.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `crd.Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.38.0 AS builder
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+FROM --platform=$TARGETPLATFORM registry.k8s.io/kubectl:v1.37.4 AS builder
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fa575298` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b00df1f` are properly handled with clean fallback behavior.

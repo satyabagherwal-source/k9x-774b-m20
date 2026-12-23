@@ -21393,3 +21393,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-23T17:08:59.648Z |
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `300e8c5d` | Multi-dimensional audit evidence | 2026-12-23T17:09:08.301Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `29bef916` | Multi-dimensional audit evidence | 2026-12-23T17:09:17.489Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-23T17:26:44.841Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `745a3c7a` | Multi-dimensional audit evidence | 2026-12-23T17:26:51.470Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `6b00df1f` | Multi-dimensional audit evidence | 2026-12-23T17:26:53.710Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2363bb29` | Multi-dimensional audit evidence | 2026-12-23T17:27:00.864Z |

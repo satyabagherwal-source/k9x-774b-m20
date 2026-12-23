@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `883a0729`  
+> **Source Version**: `2363bb29`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T14:26:34.402Z  
+> **Timestamp**: 2026-12-23T17:26:59.332Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T14:26:34.395Z  
+> **Harvest Timestamp**: 2026-12-23T17:26:59.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2225,495 +2225,237 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1af662d1` (2026-12-23)
-**Commit Message**: fix(stats): keep the stats cache from destroying data or serving wrong results (#5237)
+### Incident Patch 1: `f71c08ae` (2026-12-23)
+**Commit Message**: fix(diff): reject key and sort column indices that are out of range (#5239)
 
-* fix(stats): keep the stats cache from destroying or misreporting data
+`diff -k 5` on a 2-column file ignored the key column, reported no
+differences and exited 0. `-k 0,5` matched on column 0 only, and panicked
+with --drop-equal-fields. An out-of-range --sort-columns index was ignored
+too.
 
-- don't truncate the input when the cache sidecar path links to it, and
-  refuse an input that links to its own cache path
-- don't empty the cached CSV when --output is an alias of it, and refuse
-  to write JSON over it
-- compare QSV_COMMENT_CHAR and the input's extension before reusing a cache
-- don't serve --median from an --everything cache, which lacks the column
+Check both against the header width, and move the csv-diff pin to a
+revision that returns an error for a key column missing from a record.
+csv-diff can't catch it in a file with only a header.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+json_house_diff used -k 2 on a 2-column file, so it never compared
+anything. It now keys on the date column.
 
-* fix(stats): check QSV_COMMENT_CHAR in every stats cache consumer
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-sortcheck and other readers of the stats JSONL cache accepted one built
-under another comment character, so sortcheck could report an unsorted
-file as sorted. Also assert the exit status in the rejection tests, and
-note in the CHANGELOG that --median replaces an --everything cache.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(stats): guard the remaining stats cache files against bad reuse and overwrites
-
-- sortcheck and extsort no longer trust a .stats.csv.data.jsonl older than
-  its metadata, which vouches for a later run's par
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -66,6 +66,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-+  - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
-+  - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
-+  - A cache is no longer reused after `QSV_COMMENT_CHAR` changes, by `stats` or by the commands that check its metadata (`sortcheck` could report an unsorted file as sorted), or, for an `--everything` cache, for an input that differs only in extension (`data.tsv` and `data.tab`).
-+  - `stats` and the commands that check the metadata refuse a stats cache from an earlier release, which did not record `QSV_COMMENT_CHAR`. It is regenerated once; extra columns `moarstats` added to its `.stats.csv.data.jsonl` are lost until you run `moarstats` again.
-+  - `sortcheck` and `extsort` no longer trust a `.stats.csv.data.jsonl` older than the metadata beside it, which a later `stats` run without `--stats-jsonl` leaves behind.
-+  - `--median` after `--everything` returns its `median` column again, instead of only the cached `q2_median`. It now recomputes and replaces the `--everything` cache, as `--round` or `--nulls` already do, so the next `--everything` run recomputes too.
+@@ -76,6 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `validate` handles more JavaScript (ECMA 262) regex syntax in `pattern` and `patternProperties`, with `jsonschema` 0.67 ([release notes](https://github.com/Stranger6667/jsonschema/releases/tag/rust-v0.67.0), [#5236](https://github.com/dathere/qsv/pull/5236)):
    - Schemas using `[^]` (any character), `[]` (no character) or surrogate escapes such as `\uD83D\uDE00` no longer fail to compile.
    - **Rows can change between valid and invalid** for a character class where a range ending in an escape is followed by a doubled hyphen, such as `[a-\x7A--a]`. The `--a` was read as a class difference instead of the range `-` to `a`, so values such as `_` were wrongly rejected.
++- `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
+ - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
+ - `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
+ - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
 ```
 
-**File**: `src/cmd/stats.rs` (modified, +83/-6)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -632,6 +632,12 @@ struct StatsArgs {
-     // default keeps a cache written before this field existed matching runs without the env var.
-     #[serde(default = "default_stats_separator")]
-     stats_separator: String,
-+    // the comment character the input was READ with, from QSV_COMMENT_CHAR: it decides which rows
-+    // are skipped. Empty when unset. A cache without this field may have been read with one, so
-+    // it never matches: stats must refuse what util::stats_cache_parsing_opts_match refuses, or
-+    // the consumers would keep rejecting a cache that stats keeps.
-+    #[serde(default = "unrecorded_comment_char")]
-+    comment_char: String,
-     flag_output_snappy: bool,
-     canonical_input_path: String,
-     canonical_stats_path: String,
-@@ -651,6 +657,10 @@ fn default_stats_quote() -> String {
-     "\"".to_string()
+@@ -1929,7 +1929,7 @@ dependencies = [
+ [[package]]
+ name = "csv-diff"
+ version = "0.1.2"
+-source = "git+https://github.com/dathere/csv-diff?rev=ef7a4f5c48361f6475faf7dd0a1db7676f36c25d#ef7a4f5c48361f6475faf7dd0a1db7676f36c25d"
++source = "git+https://github.com/dathere/csv-diff?rev=95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1#95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1"
+ dependencies = [
+  "ahash",
+  "crossbeam-channel",
+```
+
+**File**: `Cargo.toml` (modified, +2/-1)
+```diff
+@@ -559,7 +559,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
+ # csv-diff 0.1.2 + field-boundary-aware hashing: `1,23` and `12,3` hashed the same,
+ # so `diff` reported real changes as equal (#5221). Upstream MR:
+ # https://gitlab.com/janriemer/csv-diff/-/merge_requests/42
+-csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "ef7a4f5c48361f6475faf7dd0a1db7676f36c25d" }
++# Also returns an error for a key column missing from a record (dathere/csv-diff#3).
++csv-diff = { git = "https://github.com/dathere/csv-diff", rev = "95995ad1fbf369ec4f96fd5aeb1376cef3a79cd1" }
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+ polars-core  = { git = "https://github.com/pola-rs/polars", rev = "fb0949a5fa9a057e08b95692af0e17594c4268a6" }
+```
+
+**File**: `src/clitypes.rs` (modified, +12/-0)
+```diff
+@@ -404,6 +404,18 @@ impl From<csv::Error> for CliError {
+     }
  }
  
-+fn unrecorded_comment_char() -> String {
-+    UNRECORDED_COMMENT_CHAR.to_string()
++impl From<csv_diff::CsvDiffError> for CliError {
++    fn from(err: csv_diff::CsvDiffError) -> CliError {
++        match err {
++            csv_diff::CsvDiffError::Csv(e) => From::from(e),
++            csv_diff::CsvDiffError::KeyColumnOutOfRange { .. } => {
++                CliError::IncorrectUsage(err.to_string())
++            },
++            _ => CliError::Other(err.to_string()),
++        }
++    }
 +}
 +
- fn default_stats_separator() -> String {
-     DEFAULT_STATS_SEPARATOR.to_string()
- }
-@@ -740,6 +750,7 @@ impl StatsArgs {
-             flag_no_quoting: get_bool("flag_no_quoting"),
-             preamble_rows: get_u64("preamble_rows"),
-             stats_separator: get_str_or("stats_separator", DEFAULT_STATS_SEPARATOR),
-+            comment_char: get_str_or("comment_char", UNRECORDED_COMMENT_CHAR),
-             flag_output_snappy: get_bool("flag_output_snappy"),
-             canonical_input_path: get_str("canonical_input_path"),
-             canonical_stats_path: get_str("canonical_stats_path"),
-@@ -1333,6 +1344,9 @@ const MAX_ANTIMODES: usize = 10;
- // default length of antimode string before truncating and appending "..."
- const DEFAULT_ANTIMODES_LEN: usize = 100;
+ impl From<io::Error> for CliError {
+     fn from(err: io::Error) -> CliError {
+         CliError::Io(err)
+```
+
+**File**: `src/cmd/diff.rs` (modified, +18/-4)
+```diff
+@@ -184,8 +184,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let headers_left = csv_rdr_left.byte_headers()?;
+     let headers_right = csv_rdr_right.byte_headers()?;
  
-+// longer than one character, so it equals no comment character a run can have
-+const UNRECORDED_COMMENT_CHAR: &str = "unrecorded";
+-    // csv-diff compares rows field by field only up to the shorter row, so a
+-    // width mismatch would hide an extra column or fail mid-output
++    // CsvDiffWriter needs rows of equal width: a width mismatch would fail
++    // mid-output or index past the end of the shorter row
+     if !headers_left.is_empty()
+         && !headers_right.is_empty()
+         && headers_left.len() != headers_right.len()
+@@ -327,13 +327,27 @@ fn parse_indices_or_colnames(
+     kind: &str,
+ ) -> Result<Vec<usize>, CliError> {
+     if s.chars().all(|c| c.is_ascii_digit() || c == ',') {
+-        return s
++        let indices = s
+             .split(',')
+             .map(str::parse::<usize>)
+             .collect::<Result<Vec<_>, _>>()
+             .map_err(|err| {
+                 CliError::IncorrectUsage(format!("Invalid {kind} column index list '{s}': {err}"))
+-            });
++            })?;
 +
- // the default separator we use for stats that have multiple values
- // in one column, i.e. antimodes/modes & percentiles
- pub const DEFAULT_STATS_SEPARATOR: &str = "|";
-@@ -1906,6 +1920,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         // set from the resolved rconfig below
-         preamble_rows: 0,
-         stats_separator: stats_separator_from_env(),
-+        // set from the resolved rconfig below
-+        comment_char: String::new(),
-         // when we write to stdout, we don't use snappy compression
-         // when we write to a file with the --output option, we use
-         // snappy compression if the file ends with ".sz"
-@@ -1957,6 +1973,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         return fail_incorrectusage_clierror!("{format_error}");
-     }
-     current_stats_args.preamble_rows = rconfig.preamble_rows;
-+    current_stats_args.comment_char = rconfig.comment.map_or_default(|c| (c as char).to_string());
-     // the RESOLVED setting, not the flag: QSV_NO_HEADERS turns the header row into data too, and
-     // a cache keyed on the flag alone was served across that change.
-     current_stats_args.flag_no_headers = rconfig.no_headers;
-@@ -2120,6 +2137,24 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         //safety: we know the path is a valid PathBuf, so we can use unwrap
-         let path_file_stem = path.file_stem().unwrap().to_str().unwrap();
-         let stats_file = stats_path(&path, args.flag_weight.is_some())?;
-+        // An input that links to one of its own cache paths (data.csv -> data.stats.csv) would have
-+        // its data removed or replaced. The reverse link is fine: only the link is replaced.
-+        if path.is_symlink() {
-+            for cache_file in [
-+                stats_file.clone(),
-+                stats_file.with_extension("csv.json"),
-+                stats_file.with_extension("csv.data.jsonl"),
-+            ] {
-+                if same_file::is_same_file(&path, &cache_file).unwrap_or(false) {
-+                    return fail_clierror!(
-+                        "{} links to {}, where its stats cache would be written. Rename one of \
-+                         them.",
-+                        path.display(),
-+                        cache_file.display()
-+                    );
-+                }
++        // an empty CSV has no columns to check against
++        for num_cols in [headers_left.len(), headers_right.len()] {
++            if num_cols > 0
++                && let Some(idx) = indices.iter().find(|&&idx| idx >= num_cols)
++            {
++                return fail_incorrectusage_clierror!(
++                    "The {kind} column index {idx} is out of range. Indices are 0-based, so the \
++                     last column is {}.",
++                    num_cols - 1
++                );
 +            }
 +        }
-         // check if <FILESTEM>.stats.csv file already exists.
-         // If it does, check if it was compiled using the same args.
-         // However, if the --force flag is set,
-@@ -2232,6 +2267,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 if stats_file_modified > input_file_modified
-                     && (existing_stats_args_json == current_stats_args
-                         || existing_stats_args_json.flag_everything
-+                            // --everything has q2_median (blank for very few values) instead
-+                            // of the `median` column that --median alone produces
-+                            && (!current_stats_args.flag_median
-+                                || current_stats_args.flag_quartiles
-+                                || current_stats_args.
-```
-
-**File**: `src/config.rs` (modified, +8/-3)
-```diff
-@@ -108,6 +108,13 @@ impl io::Seek for HeaderStart {
-     }
- }
- 
-+/// The comment character `QSV_COMMENT_CHAR` sets, as `Config::new` reads it.
-+pub fn env_comment_char() -> Option<u8> {
-+    env::var("QSV_COMMENT_CHAR")
-+        .ok()
-+        .and_then(|s| s.as_bytes().first().copied())
-+}
-+
- /// The no-headers setting a `Config` resolves from a command's `--no-headers` flag: the flag
- /// (flipped by `QSV_TOGGLE_HEADERS`) or `QSV_NO_HEADERS`. Mirrors `Config::new` followed by
- /// `Config::no_headers_flag`, for code that must agree with a Config it does not hold - the
-@@ -498,9 +505,7 @@ impl Config {
-                 (Some(path), delim, snappy, special_format)
-             },
-         };
--        let comment: Option<u8> = env::var("QSV_COMMENT_CHAR")
--            .ok()
--            .and_then(|s| s.as_bytes().first().copied());
-+        let comment = env_comment_char();
-         let no_headers = util::get_envvar_flag("QSV_NO_HEADERS");
-         let write_delimiter = delim;
-         let mut preamble = 0_u64;
-```
-
-**File**: `src/util/stats_cache.rs` (modified, +22/-0)
-```diff
-@@ -130,6 +130,20 @@ pub(super) fn stats_cache_parsing_opts_match(
-         return false;
++        return Ok(indices);
      }
  
-+    // QSV_COMMENT_CHAR decides which rows are skipped. A cache written before it was recorded is
-+    // refused: there is no telling whether it was set.
-+    if metadata
-+        .get("comment_char")
-+        .and_then(serde_json::Value::as_str)
-+        != Some(
-+            crate::config::env_comment_char()
-+                .map_or_default(|c| (c as char).to_string())
-+                .as_str(),
-+        )
-+    {
-+        return false;
-+    }
-+
-     // --no-headers determines whether the header row is part of the data (and therefore whether
-     // field names are real or positional), so it must match the consuming command.
-     if metadata
-@@ -1134,6 +1148,14 @@ pub fn get_stats_records_readonly(
-     let metadata: serde_json::Value =
-         serde_json::from_str(&std::fs::read_to_string(&metadata_path).ok()?).ok()?;
- 
-+    // metadata newer than the JSONL describes a later stats run, not the one the JSONL is from
-+    if stats_jsonl_predates_stats_cache(
-+        &statsdata_path,
-+        [Path::new(&input_path_owned), &canonical_input_path],
-+    ) {
-+        return None;
-+    }
-+
-     // only a full-file stats cache can be trusted for positional column mapping
-     // (a `--select`ed cache may drop or reorder columns relative to the header)
-     if metadata.get("flag_select").and_then(|v| v.as_str()) != Some("<All>") {
+     let left_indices = s.col_names_to_indices(',', headers_left, "left")?;
 ```
 
-**File**: `src/util/tests.rs` (modified, +38/-15)
+**File**: `tests/test_diff.rs` (modified, +73/-0)
 ```diff
-@@ -225,7 +225,8 @@ fn set_mtime(path: impl AsRef<Path>, mtime: SystemTime) {
- #[test]
- fn stats_cache_parsing_opts_match_rejects_mismatched_no_headers() {
-     let input = Path::new("data.csv");
--    let meta = serde_json::json!({"flag_no_headers": true, "flag_delimiter": ","});
-+    let meta =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","});
-     // cache built headerless, consumer wants headers -> reject
-     assert!(!stats_cache_parsing_opts_match(
-         &meta, input, false, None, None, false
-@@ -241,7 +242,8 @@ fn stats_cache_parsing_opts_match_rejects_mismatched_no_headers() {
- #[test]
- fn stats_cache_parsing_opts_match_rejects_non_default_quoting() {
-     let input = Path::new("data.csv");
--    let base = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ","});
-+    let base =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","});
-     let matches = |extra: serde_json::Value| {
-         let mut meta = base.clone();
-         meta.as_object_mut()
-@@ -262,7 +264,8 @@ fn stats_cache_parsing_opts_match_rejects_non_default_quoting() {
- #[test]
- fn stats_cache_parsing_opts_match_rejects_mismatched_delimiter() {
-     let input = Path::new("data.csv");
--    let meta = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ";"});
-+    let meta =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ";"});
-     // cache built semicolon-delimited, consumer resolves ',' from the .csv extension
-     assert!(!stats_cache_parsing_opts_match(
-         &meta, input, false, None, None, false
-@@ -281,7 +284,8 @@ fn stats_cache_parsing_opts_match_rejects_mismatched_delimiter() {
- fn stats_cache_parsing_opts_match_resolves_unset_delimiter_from_extension() {
-     // a consumer that passed no delimiter resolves it from the file extension, and that is
-     // compared with the delimiter the cache RECORDED
--    let comma = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ","});
-+    let comma =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","});
-     assert!(stats_cache_parsing_opts_match(
-         &comma,
-         Path::new("data.csv"),
-@@ -291,7 +295,8 @@ fn stats_cache_parsing_opts_match_resolves_unset_delimiter_from_extension() {
-         false
-     ));
-     // ... and a .tsv input resolves to tab
--    let tab = serde_json::json!({"flag_no_headers": false, "flag_delimiter": "\t"});
-+    let tab =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": "\t"});
-     assert!(stats_cache_parsing_opts_match(
-         &tab,
-         Path::new("data.tsv"),
-@@ -325,8 +330,9 @@ fn stats_cache_parsing_opts_match_refuses_an_unrecorded_delimiter() {
-     // was passed: it may have been read with the extension default, or with a delimiter
-     // QSV_SNIFF_DELIMITER / QSV_DEFAULT_DELIMITER chose. It cannot be verified, so it is
-     // refused even where the extension default would have matched.
--    let empty = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ""});
--    let missing = serde_json::json!({"flag_no_headers": false});
-+    let empty =
-+        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ""});
-+    let missing = serde_json::json!({"comment_char": "", "flag_no_headers": false});
-     for meta in [&empty, &missing] {
-         for input in ["data.csv", "data.tsv"] {
-             assert!(
-@@ -354,7 +360,7 @@ fn stats_cache_parsing_opts_conflict_only_on_a_readable_mismatch() {
-     // Readable and matching: no conflict.
-     std::fs::write(
-         dir.path().join("data.stats.csv.json"),
--        br#"{"flag_no_headers": false, "flag_delimiter": ","}"#,
-+        br#"{"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","}"#,
-     )
-     .unwrap();
-     assert!(!stats_cache_parsing_opts_conflict(
-@@ -363,7 +369,7 @@ fn stats_cache_parsing_opts_conflict_only_on_a_readable_mismatch() {
-     // Readable and mismatched: the case this exists to catch.
-     std::fs::write(
-         dir.path().join("data.stats.csv.json"),
--        br#"{"flag_no_headers": true, "flag_delimiter": ","}"#,
-+        br#"{"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","}"#,
-     )
-     .unwrap();
-     assert!(stats_cache_parsing_opts_conflict(
-@@ -382,7 +388,7 @@ fn stats_cache_parsing_opts_conflict_sees_the_sidecar_beside_a_symlink() {
-     // metadata exists ONLY beside the "symlink" path, and it disagrees on --no-headers
-     std::fs::write(
-         dir.path().join("link.stats.csv.json"),
--        br#"{"flag_no_headers": true, "flag_delimiter": ","}"#,
-+        br#"{"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","}"#,
-     )
-     .unwrap();
-     assert!(stats_cache_parsing_opts_conflict(
-@@ -391,7 +397,7 @@ fn stats_cache_parsing_opts_conflict_sees_the_sidecar_beside_a_symlink() {
-     // and the agreeing c
-```
-
-**File**: `tests/test_stats.rs` (modified, +361/-0)
-```diff
-@@ -12467,3 +12467,364 @@ fn stats_unindexed_column_fanout_matches_jobs_1() {
+@@ -1138,3 +1138,76 @@ fn diff_different_column_counts_is_error() {
          );
      }
  }
 +
-+/// Backdates `name`, so a cache written next is newer even where mtimes are coarse.
-+fn backdate(wrk: &Workdir, name: &str) {
-+    crate::set_mtime(
-+        wrk.path(name),
-+        std::time::SystemTime::now() - std::time::Duration::from_secs(60),
-+    );
-+}
-+
 +#[test]
-+fn stats_output_to_an_alias_of_the_cache_keeps_it() {
-+    // `./data.stats.csv` names the cached stats CSV, and copying a file onto itself empties it
-+    let wrk = Workdir::new("stats_output_to_an_alias_of_the_cache_keeps_it");
-+    wrk.create_from_string("data.csv", "v\n1\n2\n");
-+    backdate(&wrk, "data.csv");
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--cache-threshold", "1", "data.csv"]);
-+    wrk.assert_success(&mut cmd);
-+    let cached = wrk.read_to_string("data.stats.csv").unwrap();
-+    assert!(!cached.is_empty());
++fn diff_key_index_out_of_range_is_error() {
++    for (i, key) in ["2", "5", "0,5"].into_iter().enumerate() {
++        let wrk = Workdir::new(&format!("diff_key_index_out_of_range_is_error_{i}"));
++        wrk.create("left.csv", vec![svec!["id", "v"], svec!["1", "a"]]);
++        wrk.create("right.csv", vec![svec!["id", "v"], svec!["1", "b"]]);
 +
-+    let absolute = wrk.path("data.stats.csv").to_string_lossy().to_string();
-+    for output in ["./data.stats.csv", absolute.as_str()] {
-+        let mut cmd = wrk.command("stats");
-+        cmd.args(["data.csv", "--output", output]);
-+        wrk.assert_success(&mut cmd);
-+        assert_eq!(
-+            wrk.read_to_string("data.stats.csv").unwrap(),
-+            cached,
-+            "{output}"
-+        );
++        let mut cmd = wrk.command("diff");
++        cmd.args(["--key", key, "left.csv", "right.csv"]);
++
++        let got = wrk.stderr_on_error(&mut cmd);
++        assert!(got.contains("out of range"), "key={key}: {got}");
 +    }
 +}
 +
++// csv-diff only checks records, so it can't catch this without any
 +#[test]
-+fn stats_json_output_to_the_cache_is_an_error() {
-+    // JSON written over the stats CSV would be served as the cached stats by later runs
-+    let wrk = Workdir::new("stats_json_output_to_the_cache_is_an_error");
-+    wrk.create_from_string("data.csv", "v\n1\n2\n");
-+    backdate(&wrk, "data.csv");
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--cache-threshold", "1", "data.csv"]);
-+    wrk.assert_success(&mut cmd);
-+    let cached = wrk.read_to_string("data.stats.csv").unwrap();
++fn diff_key_index_out_of_range_headers_only_is_error() {
++    let wrk = Workdir::new("diff_key_index_out_of_range_headers_only_is_error");
++    wrk.create("left.csv", vec![svec!["id", "v"]]);
++    wrk.create("right.csv", vec![svec!["id", "v"]]);
 +
-+    for format in ["--jsonl", "--pretty-json"] {
-+        // a cache hit, then a recompute
-+        for extra in ["--cache-threshold=1", "--force"] {
-+            let mut cmd = wrk.command("stats");
-+            cmd.args([format, extra, "--output", "./data.stats.csv", "data.csv"]);
-+            let stderr = wrk.stderr_on_error(&mut cmd);
-+            assert!(stderr.contains("stats cache"), "{format} {extra}: {stderr}");
-+            assert_eq!(
-+                wrk.read_to_string("data.stats.csv").unwrap(),
-+                cached,
-+                "{format} {extra}"
-+            );
-+        }
-+    }
++    let mut cmd = wrk.command("diff");
++    cmd.args(["--key", "5", "left.csv", "right.csv"]);
++
++    let got = wrk.stderr_on_error(&mut cmd);
++    assert!(got.contains("key column index 5 is out of range"), "{got}");
 +}
 +
 +#[test]
-+fn stats_cache_invalidates_on_comment_char_change() {
-+    // QSV_COMMENT_CHAR decides which rows are read, so it is part of cache validity
-+    let wrk = Workdir::new("stats_cache_invalidates_on_comment_char_change");
-+    wrk.create_from_string("data.csv", "name,v\na,1\n#b,100\n");
-+    backdate(&wrk, "data.csv");
++fn diff_sort_index_out_of_range_is_error() {
++    let wrk = Workdir::new("diff_sort_index_out_of_range_is_error");
++    wrk.create("left.csv", vec![svec!["id", "v"], svec!["1", "a"]]);
++    wrk.create("right.csv", vec![svec!["id", "v"], svec!["1", "b"]]);
 +
-+    for flag in ["--cardinality", "--everything"] {
-+        let mut cmd = wrk.command("stats");
-+        cmd.env("QSV_COMMENT_CHAR", "#").args([
-+            "--force",
-+            "--cache-threshold",
-+            "1",
-+            flag,
-+            "data.csv",
-+        ]);
-+        assert_eq!(
-+            stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 2, "sum"),
-+            "1"
-+        );
++    let mut cmd = wrk.command("diff");
++    cmd.args(["--sort-columns", "2", "left.csv", "right.csv"]);
 +
-+        let mut cmd = wrk.command("stats");
-+        cmd.args([flag, "data.csv"]);
-+        assert_eq!(
-+            stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 2, "sum"),
-+            "101",
-+            "{flag}"
-+        );
-+    }
++    let got = wrk.stderr_on_error(&mut cmd);
++    assert!(got.contains("sort column index 2 is out of range"), "{got}");
 +}
 +
 +#[test]
-+fn stats_everything_cache_is_not_shared_across_extensions() {
-+    // data.tsv and data.tab share data.stats.csv, and here their size and delimiter too
-+    let wrk = Workdir::new("stats_everything_cache_is_not_shared_across_extensions");
-+    wrk.create_from_string("data.tsv", "v\n1\n2\n");
-+    wrk.create_from_string("data.tab", "v\n8\n9\n");
-+    backdate(&wrk, "data.tsv");
-+    backdate(&wrk, "data.tab");
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--everything", "--cache-threshold", "1", "data.tsv"]);
-+    assert_eq!(
-+        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "sum"),
-+        "3"
-+    );
++fn diff_last_column_index_is_in_range() {
++    let wrk = Workdir::new("diff_last_column_index_is_in_range");
++    wrk.create("left.csv", vec![svec!["v", "id"], svec!["a", "1"]]);
++    wrk.create("right.csv", vec![svec!["v", "id"], svec!["b", "1"]]);
 +
-+    let mut cmd = wrk.command("stats");
-+    cmd.arg("data.tab");
-+    assert_eq!(
-+        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "sum"),
-+        "17"
-+    );
++    let mut cmd = wrk.command("diff");
++    cmd.args(["--key", "1", "--sort-columns", "1", "left.csv", "right.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["diffresult", "v", "id"],
++        svec!["-", "a", "1"],
++        svec!["+", "b", "1"],
++    ];
++    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn stats_median_is_not_served_from_an_everything_cache() {
-+    // --everything has q2_median (blank for two values), not the median column --median adds
-+    let wrk = Workdir::new("stats_median_is_not_served_from_an_everything_cache");
-+    wrk.create_from_string("data.csv", "v\n1\n2\n");
-+    backdate(&wrk, "data.csv");
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--everything", "--cache-threshold", "1", "data.csv"]);
-+    wrk.assert_success(&mut cmd);
++fn diff_explicit_key_index_with_empty_csvs() {
++    let wrk = Workdir::new("diff_explicit_key_index_with_empty_csvs");
++    wrk.create_from_string("left.csv", "");
++    wrk.create_from_string("right.csv", "");
 +
-+    let mut cmd = wrk.command("stats");
-+    cmd.args(["--median", "data.csv"]);
-+    assert_eq!(
-+        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "median"),
-+        "1.5"
++    let mut cmd = wrk.command("diff");
++    cmd.args(["--key", "0", "left.csv", "right.csv"]);
 +
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    assert_eq!(got, "");
++}
 ```
 
----
-
-### Incident Patch 2: `d0d5c6e7` (2026-12-23)
-**Commit Message**: build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (#5238)
-
-Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
-- [Release notes](https://github.com/honojs/hono/releases)
-- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
-
----
-updated-dependencies:
-- dependency-name: hono
-  dependency-version: 4.13.28
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.claude/skills/package-lock.json` (modified, +3/-3)
+**File**: `tests/test_json.rs` (modified, +4/-3)
 ```diff
-@@ -1238,9 +1238,9 @@
-       }
-     },
-     "node_modules/hono": {
--      "version": "4.13.18",
--      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
--      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
-+      "version": "4.13.28",
-+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
-+      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=16.9.0"
+@@ -259,10 +259,11 @@ fn json_house_diff() {
+     let enum2_output: String = wrk.stdout(&mut enum2_cmd);
+     wrk.create_from_string("House2_enum.csv", enum2_output.as_str());
+ 
+-    // qsv diff House.csv House2.csv -k 2
++    // qsv diff House.csv House2.csv -k 1
++    // key on date (0-based index 1), as id has duplicates
+     let mut diff_cmd = wrk.command("diff");
+-    diff_cmd.args(vec!["House.csv", "House2.csv", "-k", "2"]);
+-    let diff_output: String = wrk.stdout(&mut diff_cmd);
++    diff_cmd.args(vec!["House.csv", "House2.csv", "-k", "1"]);
++    let diff_output: String = wrk.stdout_on_success(&mut diff_cmd);
+ 
+     assert!(diff_output.lines().count() == 1);
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5240** (2026-12-23): feat(diff)!: add --check-keys to detect duplicate keys (@jqnatividad)
+- **PR #5239** (2026-12-23): fix(diff): reject key and sort column indices that are out of range (@jqnatividad)
 - **PR #5238** (2026-12-23): build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (@dependabot[bot])
 - **PR #5237** (2026-12-23): fix(stats): keep the stats cache from destroying data or serving wrong results (@jqnatividad)
 - **PR #5236** (2026-12-22): deps: bump jsonschema to 0.67 (@jqnatividad)
 - **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
-- **PR #5234** (2026-12-22): fix(stats): reject options that cannot refresh a required baseline (@Abitamim)
-- **PR #5231** (2026-12-22): fix(diff): detect changes that only move a field boundary (#5221) (@jqnatividad)
 
 ---
 
@@ -2733,13 +2475,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): keep the stats cache from destroying data or serving wrong results
+## X. diff): reject key and sort column indices that are out of range
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1af662d1`: stats): keep the stats cache from destroying data or serving wrong results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f71c08ae`: diff): reject key and sort column indices that are out of range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2747,11 +2489,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
-  - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
-  - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
-  - A cache is no longer reused after `QSV_COMMENT_CHAR` changes, by `stats` or by the commands that check its metadata (`sortcheck` could report an unsorted file as sorted), or, for an `--everything` cache, for an input that differs only in extension (`data.tsv` and `data.tab`).
-  - `stats` and the commands that check the metadata refuse a stats cache from an earlier release, which did not record `QSV_COMMENT_CHAR`. It is regenerated once; extra
+- `diff` rejects a `--key` or `--sort-columns` index past the last column. An out-of-range `--key` index was ignored: `diff -k 5` on a 2-column file reported no differences and exited 0, `-k 0,5` matched rows on column 0 only, and adding `--drop-equal-fields` panicked. An out-of-range `--sort-columns` index was ignored too, leaving the output unsorted. qsv's patched `csv-diff` now also returns an error for a key column missing from a record ([csv-diff#3](https://github.com/dathere/csv-diff/pull/3), [#5239](https://github.com/dathere/qsv/pull/5239)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2761,4 +2499,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1af662d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f71c08ae` are properly handled with clean fallback behavior.

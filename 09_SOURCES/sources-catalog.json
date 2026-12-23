@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "b893bf2e1621598a61167e3378bb90631c0c12fabbebb0b175f6d69b7d4c9a63",
-    "lastHarvestedAt": "2026-12-18T20:17:28.452Z",
+    "contentHash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
+    "lastHarvestedAt": "2026-12-23T17:26:44.841Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "883a0729",
+    "sourceVersion": "2363bb29",
     "license": "NOASSERTION",
-    "contentHash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
-    "lastHarvestedAt": "2026-12-23T14:26:36.675Z",
+    "contentHash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
+    "lastHarvestedAt": "2026-12-23T17:27:00.864Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "fa575298",
+    "sourceVersion": "6b00df1f",
     "license": "Apache-2.0",
-    "contentHash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
-    "lastHarvestedAt": "2026-12-22T09:14:41.322Z",
+    "contentHash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
+    "lastHarvestedAt": "2026-12-23T17:26:53.710Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "04730b93",
+    "sourceVersion": "745a3c7a",
     "license": "NOASSERTION",
-    "contentHash": "ff0d02aa041d9a67deb98e649756e5ab7abd4de7e4f9518234ad8f1d1b0d2d70",
-    "lastHarvestedAt": "2026-12-23T12:01:53.659Z",
+    "contentHash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
+    "lastHarvestedAt": "2026-12-23T17:26:51.470Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {

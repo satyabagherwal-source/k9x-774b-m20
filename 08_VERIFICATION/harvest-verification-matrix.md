@@ -21360,3 +21360,7 @@
 | `CYCLE-20261223-0BY1` | `2026-12-23T17:08:59.641Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`53102727...`) |
 | `CYCLE-20261223-0IMF` | `2026-12-23T17:09:08.295Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12563` | Yes (`9ba1ecb5...`) |
 | `CYCLE-20261223-0PPM` | `2026-12-23T17:09:17.482Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15646` | Yes (`0e77d4c8...`) |
+| `CYCLE-20261223-N5UT` | `2026-12-23T17:26:44.837Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`e532a46d...`) |
+| `CYCLE-20261223-NAYY` | `2026-12-23T17:26:51.466Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15647` | Yes (`3e965043...`) |
+| `CYCLE-20261223-NCP6` | `2026-12-23T17:26:53.706Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15648` | Yes (`6ba879bc...`) |
+| `CYCLE-20261223-NI7V` | `2026-12-23T17:27:00.859Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15649` | Yes (`86ec4625...`) |

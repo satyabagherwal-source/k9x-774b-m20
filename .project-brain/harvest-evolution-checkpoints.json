@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T17:09:26.751Z",
+  "last_updated": "2026-12-23T17:27:08.305Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T15:29:00.500Z",
@@ -1738,7 +1738,7 @@
       "staged_for_review": 0
     },
     "hf-baai-bge-small-en-v1.5-learnings.md": {
-      "processed_at": "2026-12-18T20:17:50.222Z",
+      "processed_at": "2026-12-23T17:27:04.820Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2068,9 +2068,9 @@
       "staged_for_review": 0
     },
     "laurent22-joplin-learnings.md": {
-      "processed_at": "2026-12-23T12:03:24.423Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-23T17:27:05.652Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md": {
       "processed_at": "2026-12-19T03:21:08.906Z",
@@ -2938,7 +2938,7 @@
       "staged_for_review": 0
     },
     "open-policy-agent-gatekeeper-learnings.md": {
-      "processed_at": "2026-12-22T09:17:38.305Z",
+      "processed_at": "2026-12-23T17:27:07.028Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5243,7 +5243,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13236,
+  "total_dossiers_evaluated": 13239,
   "total_canonical_promoted": 1179,
-  "total_staged_for_review": 9787
+  "total_staged_for_review": 9789
 }

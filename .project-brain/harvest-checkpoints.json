@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T17:09:17.499Z",
+  "last_updated": "2026-12-23T17:27:00.873Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "b893bf2e1621598a61167e3378bb90631c0c12fabbebb0b175f6d69b7d4c9a63",
-      "verified_at": "2026-12-18T20:17:28.467Z",
+      "content_hash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
+      "verified_at": "2026-12-23T17:26:44.851Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T20:17:28.467Z"
+      "last_updated": "2026-12-23T17:26:44.851Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
-      "verified_at": "2026-12-23T14:26:36.687Z",
+      "content_hash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
+      "verified_at": "2026-12-23T17:27:00.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T14:26:36.687Z"
+      "last_updated": "2026-12-23T17:27:00.872Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "a17115ffd1ac3ca86e7261ed1ee4d1e0ffab4f4f7b84d93b8d9cbe8724a88c70",
-      "verified_at": "2026-12-22T09:14:41.333Z",
+      "content_hash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
+      "verified_at": "2026-12-23T17:26:53.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T09:14:41.333Z"
+      "last_updated": "2026-12-23T17:26:53.719Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "ff0d02aa041d9a67deb98e649756e5ab7abd4de7e4f9518234ad8f1d1b0d2d70",
-      "verified_at": "2026-12-23T12:01:53.670Z",
+      "content_hash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
+      "verified_at": "2026-12-23T17:26:51.479Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T12:01:53.670Z"
+      "last_updated": "2026-12-23T17:26:51.479Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",

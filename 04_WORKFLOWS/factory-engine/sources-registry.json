@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T17:09:21.437Z",
-    "lastVerified": "2026-12-23T17:09:21.437Z",
+    "lastChecked": "2026-12-23T17:27:04.627Z",
+    "lastVerified": "2026-12-23T17:27:04.627Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -167,11 +167,21 @@
     "lastVerified": "2026-12-23T16:12:33.945Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
-    "lastChecked": "2026-12-23T16:12:36.471Z",
-    "revisionIdentifier": "883a0729",
-    "lastVerified": "2026-12-23T16:12:36.471Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-23T17:26:59.328Z",
+    "lastVerified": "2026-12-23T17:26:59.328Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "86ec462547db13b4a9a2b281a526622b0b23294260b87bfc11104de510518e15",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -375,5 +385,77 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "surrealdb-surrealdb": {
+    "name": "surrealdb",
+    "officialUrl": "https://github.com/surrealdb/surrealdb",
+    "lastChecked": "2026-12-23T17:26:41.183Z",
+    "revisionIdentifier": "1b73f91b",
+    "lastVerified": "2026-12-23T17:26:41.183Z"
+  },
+  "hf-baai-bge-small-en-v1.5": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T17:26:43.843Z",
+    "lastVerified": "2026-12-23T17:26:43.843Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "e532a46dd7facb1fcb9e2508b0790329075529366b3a50cd6ae88c672a0881fa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "laurent22-joplin": {
+    "name": "laurent22/joplin",
+    "officialUrl": "https://github.com/laurent22/joplin",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-23T17:26:49.937Z",
+    "lastVerified": "2026-12-23T17:26:49.937Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "3e965043e2a0e58a59ba02f576d0f9cc5caea5ef00b157f244800ca5088308c1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-policy-agent-gatekeeper": {
+    "name": "open-policy-agent/gatekeeper",
+    "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-23T17:26:52.070Z",
+    "lastVerified": "2026-12-23T17:26:52.070Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-gatekeeper",
+    "contentHash": "6ba879bcea9ad7b9365954e82a95814748b77d66e95dca7f8891eb9dbde0777b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nolabs-ai-nono": {
+    "name": "nono",
+    "officialUrl": "https://github.com/nolabs-ai/nono",
+    "lastChecked": "2026-12-23T17:26:51.195Z",
+    "revisionIdentifier": "d51bd46b",
+    "lastVerified": "2026-12-23T17:26:51.195Z"
+  },
+  "vectifyai-pageindex": {
+    "name": "PageIndex",
+    "officialUrl": "https://github.com/VectifyAI/PageIndex",
+    "lastChecked": "2026-12-23T17:26:54.011Z",
+    "revisionIdentifier": "75804be8",
+    "lastVerified": "2026-12-23T17:26:54.011Z"
   }
 }
