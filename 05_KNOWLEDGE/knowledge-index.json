@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T00:46:59.829Z",
+  "last_updated": "2026-12-23T01:06:10.632Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39888,
+  "total_items": 39890,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1495adedb4e1f59a426d5e16b9d3d75e94a86905817de99ad7a03093a3a1a5ef",
+      "content_hash": "3719c72ccc74122ba1a0c26f28dc9beaf4a9415945540a816a164eb1c263bc35",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T16:40:45.128Z"
+      "persisted_at": "2026-12-23T01:06:10.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "481d6d3261d1bb64cf396cd0b17c93906d8b35d4584ebcba3322753a96fb9af0",
+      "content_hash": "6a8c0274cb30f603370a359d2cd125d0c45eb15f220fcf4b5130bda5491328a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T16:40:45.538Z"
+      "persisted_at": "2026-12-23T01:06:10.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -287362,9 +287362,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "repository": "Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "f5504c9c3a3c4263087dd3ebe2a8236be5af657b4d673dc2b7442c6ebdd1d760",
+      "content_hash": "c0a55883150cb84ed63c50e90835c9cd3bd4795ceb03aaa6cc73d7a6fe4fc3ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:35:09.901Z"
+      "persisted_at": "2026-12-23T01:05:47.224Z"
     },
     "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -287543,9 +287543,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "repository": "hf-viggle-viggle-remake-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c684b3a763140b2be794d03b0f05efae6b511d15d195afb1f82e543658012fa",
+      "content_hash": "bca52c0250362b36895fba3f7faeb2b8d465b5004acb85fbe894a2ff2b381ced",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:35:21.241Z"
+      "persisted_at": "2026-12-23T01:06:03.026Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -320959,9 +320959,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "739017b01ead1b3c9e13089c333c019d8af542e29ad8502000db458ac9e8161c",
+      "content_hash": "8b53e1c9b0e6b04e4601a74777fd29aa6c738e887e23a8b01ab256fdaf26a810",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T16:40:44.789Z"
+      "persisted_at": "2026-12-23T01:06:09.803Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -344713,7 +344713,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "33bad18ca518204cd9a3aaf8f0b5ee2b5cf390c855aacdb82222beccfda5c824",
+      "content_hash": "b74537b0d04d34a300d01ad886db2d5a30bbb97da0342c08255c66d4ad71dbde",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "promoted_rules": [],
@@ -344722,7 +344722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:35:08.902Z",
+      "verified_at": "2026-12-23T01:05:46.197Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -552909,8 +552909,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "d1e31637",
-      "content_hash": "d53e416f5bfb8ed57b007c8de8a7edaab810b793a698e08a7c9725d6085e41d0",
+      "source_version": "bc05ce9d",
+      "content_hash": "eadde12dccb9021caa6f3ce9894040b069316c00571bb26eb640b724a379e894",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -552935,7 +552935,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:46:14.093Z",
+      "verified_at": "2026-12-23T01:05:57.180Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -552977,10 +552977,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "d1e31637",
-      "content_hash": "c5ec1bba20d78a5edd03b3471b4be1f8c9272b942b6c041c067e6ba18132065e",
+      "source_version": "bc05ce9d",
+      "content_hash": "c8aa353156fe9352d9beb6e334eaf4bdedc382a37c9c014c8289aa50ab5dd387",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T17:46:15.677Z"
+      "persisted_at": "2026-12-23T01:05:58.800Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -552989,10 +552989,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "d1e31637",
-      "content_hash": "33e224c35acc9f88fd3ca06fd36957d05321b66e5e9b42f57a025ab372fef5c3",
+      "source_version": "bc05ce9d",
+      "content_hash": "0c5185e934bf40a1731536bec317f11bb399e22dd35d6db50e1251970cb4a120",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:46:16.092Z"
+      "persisted_at": "2026-12-23T01:05:59.293Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -553040,9 +553040,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "92ae7f152a5bada94afbaa80550b80cfd538b0311eb0765ea6fc6a85f0e24438",
+      "content_hash": "da442924ca40f2e9f18e792a11d9c285fdcbdbacfc49888bd61b5f6ce0ec4a9a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T17:51:42.434Z"
+      "persisted_at": "2026-12-23T01:06:06.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -553052,9 +553052,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab5b9b82aad1a268863e64893a73d401c322b9994361cd98233a1bcbe8f3838b",
+      "content_hash": "03a091e4aad289e26a3870dbfd79e8c0e8d765c1ed04c5853c725722a952869a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:51:42.885Z"
+      "persisted_at": "2026-12-23T01:06:07.314Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -557508,13 +557508,13 @@
       "item_id": "candidate_directive-daemon-reconcile-watcher-after-saved-scan-rules-change",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K567-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M41V-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "title": "daemon): reconcile watcher after saved scan rules change",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "094e3e658041648bd7d88c2423f6ef6d582748ed65d328363acc1305fb0dfede",
+      "content_hash": "d02f24b3e0d26bed8446225ab1a09f37a8941c92cbe1880665dfbce833b8ef9e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T16:40:44.336Z"
+      "persisted_at": "2026-12-23T01:06:09.284Z"
     },
     "rule-15441": {
       "learning_id": "rule-15441",
@@ -560912,6 +560912,30 @@
       "content_hash": "48089ad30bec9eb6ae006c0df6dba6125ec24fb76a5e99db7b76e5370c353409",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T00:46:56.215Z"
+    },
+    "candidate_directive-add-tron-legacy-clu-and-encom-themes-from-tron-ui": {
+      "item_id": "candidate_directive-add-tron-legacy-clu-and-encom-themes-from-tron-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LVKM-add-tron-legacy-clu-and-encom-themes-from-tron-ui.md",
+      "title": "add Tron Legacy, CLU and ENCOM themes from tron-ui",
+      "repository": "bee-san/Ciphey",
+      "source_version": "bc05ce9d",
+      "content_hash": "d10f3470df90d92e94a14bbb27467421cd975ef6693f47c9f3b0a8dc7ba22160",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T01:05:58.295Z"
+    },
+    "candidate_directive-web-add-tron-legacy-clu-and-encom-themes-from-tron-ui": {
+      "item_id": "candidate_directive-web-add-tron-legacy-clu-and-encom-themes-from-tron-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1UA-web-add-tron-legacy-clu-and-encom-themes-from-tron-ui.md",
+      "title": "web): add Tron Legacy, CLU and ENCOM themes from tron-ui",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d4160aee7200d34c683dd3b66a2d4c15a2e23c4e6753d4bb1502be3ff93eece",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T01:06:06.419Z"
     }
   },
   "ai-builder-brain": {

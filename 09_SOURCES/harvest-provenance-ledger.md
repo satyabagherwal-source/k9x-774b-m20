@@ -21192,3 +21192,5 @@ Every entry in this ledger must capture:
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `abca41ec` | Multi-dimensional audit evidence | 2026-12-23T00:31:28.188Z |
 | `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-23T00:46:33.496Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b809d5f4` | Multi-dimensional audit evidence | 2026-12-23T00:46:49.758Z |
+| `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-23T01:05:46.736Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `bc05ce9d` | Multi-dimensional audit evidence | 2026-12-23T01:05:57.710Z |

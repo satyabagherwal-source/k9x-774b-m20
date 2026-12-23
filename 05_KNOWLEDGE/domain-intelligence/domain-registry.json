@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T00:46:59.428Z",
+  "last_updated": "2026-12-23T01:06:09.803Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -27893,8 +27893,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-research-knowledge-intelligence-viggle-viggle-remake-cor.md",
       "repository": "Viggle/Viggle-Remake",
-      "content_hash": "f5504c9c3a3c4263087dd3ebe2a8236be5af657b4d673dc2b7442c6ebdd1d760",
-      "created_at": "2026-12-17T02:35:09.901Z"
+      "content_hash": "c0a55883150cb84ed63c50e90835c9cd3bd4795ceb03aaa6cc73d7a6fe4fc3ea",
+      "created_at": "2026-12-23T01:05:47.224Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-core-invariants",
@@ -27911,8 +27911,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-viggle-remake-learnings-research-knowledge-intelligence-hf-viggle-vigg.md",
       "repository": "hf-viggle-viggle-remake-learnings",
-      "content_hash": "6c684b3a763140b2be794d03b0f05efae6b511d15d195afb1f82e543658012fa",
-      "created_at": "2026-12-17T02:35:21.241Z"
+      "content_hash": "bca52c0250362b36895fba3f7faeb2b8d465b5004acb85fbe894a2ff2b381ced",
+      "created_at": "2026-12-23T01:06:03.026Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -35784,8 +35784,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "739017b01ead1b3c9e13089c333c019d8af542e29ad8502000db458ac9e8161c",
-      "created_at": "2026-12-22T16:40:44.789Z"
+      "content_hash": "8b53e1c9b0e6b04e4601a74777fd29aa6c738e887e23a8b01ab256fdaf26a810",
+      "created_at": "2026-12-23T01:06:09.803Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -82555,8 +82555,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "c5ec1bba20d78a5edd03b3471b4be1f8c9272b942b6c041c067e6ba18132065e",
-      "created_at": "2026-12-22T17:46:15.677Z"
+      "content_hash": "c8aa353156fe9352d9beb6e334eaf4bdedc382a37c9c014c8289aa50ab5dd387",
+      "created_at": "2026-12-23T01:05:58.800Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -82564,8 +82564,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "92ae7f152a5bada94afbaa80550b80cfd538b0311eb0765ea6fc6a85f0e24438",
-      "created_at": "2026-12-22T17:51:42.434Z"
+      "content_hash": "da442924ca40f2e9f18e792a11d9c285fdcbdbacfc49888bd61b5f6ce0ec4a9a",
+      "created_at": "2026-12-23T01:06:06.876Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

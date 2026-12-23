@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T00:46:58.980Z",
+  "last_updated": "2026-12-23T01:06:09.284Z",
   "directives": [
     {
       "id": "CD-001",
@@ -179397,14 +179397,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-K567",
+      "id": "CD-M41V",
       "directive_title": "daemon): reconcile watcher after saved scan rules change",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-K567-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-M41V-daemon-reconcile-watcher-after-saved-scan-rules-change.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-22",
+      "date_staged": "2026-12-23",
       "domain_letter": "G"
     },
     {
@@ -181401,6 +181401,37 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3C0669-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-LVKM",
+      "directive_title": "add Tron Legacy, CLU and ENCOM themes from tron-ui",
+      "source_repo": "bee-san/Ciphey",
+      "source_commit": "bc05ce9d",
+      "staged_file": "11_INBOX/candidate-directives/CD-LVKM-add-tron-legacy-clu-and-encom-themes-from-tron-ui.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-M1UA",
+      "directive_title": "web): add Tron Legacy, CLU and ENCOM themes from tron-ui",
+      "source_repo": "bee-san-ciphey-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M1UA-web-add-tron-legacy-clu-and-encom-themes-from-tron-ui.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-0C2758",
+      "directive_title": "daemon): reconcile watcher after saved scan rules change",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0C2758-daemon-reconcile-watcher-after-saved-sca.md",
       "staged_date": "2026-12-23"
     }
   ]

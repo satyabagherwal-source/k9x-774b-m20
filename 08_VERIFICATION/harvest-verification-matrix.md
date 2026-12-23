@@ -21159,3 +21159,5 @@
 | `CYCLE-20261223-DI9I` | `2026-12-23T00:31:28.182Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15536` | Yes (`a2a89920...`) |
 | `CYCLE-20261223-WWSW` | `2026-12-23T00:46:33.488Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`babe6789...`) |
 | `CYCLE-20261223-X9CO` | `2026-12-23T00:46:49.752Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15537` | Yes (`dd38bf29...`) |
+| `CYCLE-20261223-LMNE` | `2026-12-23T01:05:46.730Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`b74537b0...`) |
+| `CYCLE-20261223-LV49` | `2026-12-23T01:05:57.705Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md` | Yes (`eadde12d...`) |

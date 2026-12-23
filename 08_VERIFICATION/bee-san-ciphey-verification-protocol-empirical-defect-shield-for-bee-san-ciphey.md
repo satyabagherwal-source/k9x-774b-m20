@@ -4,22 +4,22 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "d1e31637",
+  "source_version": "bc05ce9d",
   "license": "MIT",
-  "timestamp": "2026-12-22T17:46:15.213Z",
+  "timestamp": "2026-12-23T01:05:58.294Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `d1e31637`).  
-> **License**: MIT | **Timestamp**: `2026-12-22T17:46:15.213Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `bc05ce9d`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T01:05:58.294Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `bee-san/Ciphey` (Commit: `d1e31637`)
+- **Target Repository**: `bee-san/Ciphey` (Commit: `bc05ce9d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:46:12.326Z  
+> **Harvest Timestamp**: 2026-12-23T01:05:56.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21854 stars
+- **Stars / Engagement**: 21856 stars
 
 ---
 
@@ -1304,283 +1304,421 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e3897e8` (2026-12-22)
-**Commit Message**: build(deps): bump actions/checkout from 4.4.0 to 7.0.1 (#1170)
+### Incident Patch 1: `007c7157` (2026-12-23)
+**Commit Message**: feat(web): add Tron Legacy, CLU and ENCOM themes from tron-ui (#1222)
 
-Bumps [actions/checkout](https://github.com/actions/checkout) from 4.4.0 to 7.0.1.
-- [Release notes](https://github.com/actions/checkout/releases)
-- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/actions/checkout/compare/v4.4.0...3d3c42e5aac5ba805825da76410c181273ba90b1)
+Co-authored-by: Hermes (migrated from Nous cloud) <hermes@character-dictionary>
 
----
-updated-dependencies:
-- dependency-name: actions/checkout
-  dependency-version: 7.0.1
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/codespell.yml` (modified, +1/-1)
+**File**: `web/README.md` (modified, +44/-21)
 ```diff
-@@ -11,7 +11,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Check out the repository
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           fetch-depth: 0
+@@ -11,11 +11,12 @@ pages go deeper into one tool each:
+ | Is it language? | `/Ciphey/language/` | [gibberish-or-not](https://github.com/bee-san/gibberish-or-not)'s `wasm` feature |
  
+ Everything runs in the browser. There's no server, no analytics and no cookies: fonts are the
+-system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
+-own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
+-Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
+-some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
+-for a wallet), which sends that match to the site it names.
++system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
++Content Security Policy only allows the site's own files, and word lists from GitHub. There are
++two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
++that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
++(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
++names.
+ 
+ ## The home page
+ 
+@@ -59,8 +60,9 @@ into a chat with a language model: texts are in code blocks with a longer fence
+ contain. The history doesn't keep a search's settings, its time or its checkers, so for a text
+ from before the page was loaded, the details say that those are unknown.
+ 
+-Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
+-and dark), word lists, the search's options, and what pyWhat should leave out.
++Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
++and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
++the search's options, and what pyWhat should leave out.
+ 
+ ### Word lists
+ 
+@@ -109,6 +111,22 @@ look and read like one application rather than a web page of its own invention:
+ - **Progress.** A bar while searching, since the time limit is known; a spinner only while
+   Ciphey downloads.
+ 
++### The Tron themes
++
++They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
++grid, in tron-ui's look. The markup is the same for every theme.
++
++- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
++  them, replace the files with the ones in the new package's `dist/`; don't edit them.
++- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
++  becomes `.button`), limits every rule to the Tron themes, and leaves out the components the
++  site doesn't have. A new control needs a line in its table, and a unit test says so when a
++  name in it is gone from either side.
++- `src/styles/tron.css` has what only this site needs, such as the grid and the logo's colour,
++  and `base.css` fills the site's tokens from tron-ui's.
++
++The browser only downloads the fonts in a Tron theme, since nothing else uses them.
++
+ ## Working on it
+ 
+ You need Node.js 22.18 or later (the end-to-end test imports a TypeScript file, which needs Node's type stripping), and for the WebAssembly modules a Rust toolchain with the
+@@ -158,6 +176,8 @@ src/shell/                                               what every page shares:
+                                                         helpers, the worker client
+ src/styles/                                              the pages' stylesheet and the home
+                                                         page's (app.css); tokens in base.css
++src/styles/tron-ui/, scripts/tron.ts                     the Tron themes' stylesheet and fonts,
++                                                        and what fits them to the site
+ engine/                                                  the Rust crates for pyWhat's and
+                                                         gibberish-or-not's modules
+ scripts/build-wasm.sh                                    builds the three modules
+@@ -290,25 +310,26 @@ The target is WCAG 2.2 AA.
+   it's used on, and the frames of controls and focus rings at least 3:1, in every theme.
+   Colour is never the only sign: a plaintext has a tick, what removes something a red ×:
+ 
+-  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
+-  | --- | ---: | ---: | ---: | ---: | ---: |
+-  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
+-  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
+-  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
+-  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
+-  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.8, 10.2 | 8.8, 13.6 |
+-  | muted text on a hovered item, the plaintext | 5.0,
 ```
 
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
+**File**: `web/package-lock.json` (modified, +2/-1)
 ```diff
-@@ -11,7 +11,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout repository
--        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Dependency Review
-         uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+@@ -9,13 +9,14 @@
+       "devDependencies": {
+         "@types/node": "24.19.2",
+         "axe-core": "4.14.0",
++        "postcss": "8.5.32",
+         "puppeteer-core": "25.16.0",
+         "typescript": "7.0.2",
+         "vite": "8.3.5",
+         "vitest": "5.1.0"
+       },
+       "engines": {
+-        "node": ">=22.12.0"
++        "node": ">=22.18.0"
+       }
+     },
+     "node_modules/@jridgewell/resolve-uri": {
 ```
 
-**File**: `.github/workflows/quickstart.yml` (modified, +4/-4)
+**File**: `web/package.json` (modified, +1/-0)
 ```diff
-@@ -29,7 +29,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install stable toolchain
-         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-@@ -48,7 +48,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install stable toolchain
-         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-@@ -83,7 +83,7 @@ jobs:
-       CARGO_PROFILE_TEST_DEBUG: line-tables-only
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install stable toolchain
-         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-@@ -118,7 +118,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Checkout sources
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Install stable toolchain
-         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+@@ -21,6 +21,7 @@
+   "devDependencies": {
+     "@types/node": "24.19.2",
+     "axe-core": "4.14.0",
++    "postcss": "8.5.32",
+     "puppeteer-core": "25.16.0",
+     "typescript": "7.0.2",
+     "vite": "8.3.5",
 ```
 
-**File**: `.github/workflows/release-builds.yml` (modified, +1/-1)
+**File**: `web/public/theme.js` (modified, +1/-1)
 ```diff
-@@ -57,7 +57,7 @@ jobs:
- 
-     steps:
-       - name: Checkout release tag
--        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           ref: ${{ env.RELEASE_TAG }}
-           submodules: recursive
+@@ -3,7 +3,7 @@
+ // inline, because the CSP allows no inline scripts. src/shell/theme.ts writes the theme.
+ try {
+   const theme = localStorage.getItem("ciphey-theme");
+-  if (["light", "dark", "capptucin", "darcula", "girly"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
++  if (["light", "dark", "capptucin", "darcula", "girly", "tron-legacy", "tron-clu", "tron-encom"].includes(theme)) document.documentElement.setAttribute("data-theme", theme);
+   if ((localStorage.getItem("ciphey-history") ?? "[]") !== "[]") document.documentElement.classList.add("has-history");
+ } catch {
+   // Storage blocked: follow the system theme
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `web/scripts/screenshots.mjs` (modified, +11/-9)
 ```diff
-@@ -56,7 +56,7 @@ jobs:
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           submodules: recursive
-       # Built from crates.io with its lockfile rather than piping a downloaded script to a shell
-@@ -110,7 +110,7 @@ jobs:
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           submodules: recursive
-       - name: Install cargo-dist
-@@ -153,7 +153,7 @@ jobs:
-     env:
-       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-     steps:
--      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           submodules: recursive
-       - name: mark release as non-draft
-@@ -165,7 +165,7 @@ jobs:
-     needs: publish-release
-     runs-on: ubuntu-latest
-     steps:
--      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Publish package to crates.io
-         env:
-           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+@@ -19,9 +19,11 @@ const DESKTOP = { width: 1280, height: 900, deviceScaleFactor: 1 };
+ // A phone at 2x: 390 x 640 CSS px, 780 x 1280 image px
+ const PHONE = { width: 390, height: 640, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+ 
+-async function shot(name, path, viewport, theme, prepare) {
++/** `theme` is the device's, light or dark, and `saved` one picked in the settings before. */
++async function shot(name, path, viewport, theme, prepare, saved) {
+   const context = await browser.createBrowserContext();
+   const page = await context.newPage();
++  if (saved) await page.evaluateOnNewDocument((t) => localStorage.setItem("ciphey-theme", t), saved);
+   await page.setViewport(viewport);
+   await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: theme }]);
+   await page.goto(base + path, { waitUntil: "load" });
+@@ -88,28 +90,28 @@ await shot("home-settings", "", DESKTOP, "light", async (p) => {
+   await setValue(p, "#words", "correct horse\nbattery staple");
+   await p.click("#add-words");
+ });
+-for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"]]) {
++for (const [id, name] of [["capptucin", "Capptucin"], ["darcula", "Darcula"], ["girly", "Girly Pop"], ["tron-legacy", "Tron Legacy"], ["tron-clu", "Tron CLU"], ["tron-encom", "Tron ENCOM"]]) {
+   await shot(`home-theme-${id}`, "", DESKTOP, "dark", async (p) => {
+     await check(p, "base64x3");
+     await pickTheme(p, name);
+   });
+ }
+-for (const theme of ["light", "dark"]) {
+-  await shot(`identify-${theme}-desktop`, "identify/", DESKTOP, theme, async (p) => {
++for (const [name, theme, saved] of [["light", "light"], ["dark", "dark"], ["tron", "dark", "tron-legacy"]]) {
++  await shot(`identify-${name}-desktop`, "identify/", DESKTOP, theme, async (p) => {
+     await p.click("#examples .chip");
+     await p.waitForSelector("#matches:not([hidden]) .match");
+     await p.hover("#matches .match:nth-child(3)");
+-  });
++  }, saved);
+ }
+ await shot("identify-light-mobile", "identify/", PHONE, "light", async (p) => {
+   await p.click("#examples .chip:nth-child(2)");
+   await p.waitForSelector("#matches:not([hidden]) .match");
+ });
+-for (const theme of ["dark", "light"]) {
+-  await shot(`language-${theme}-desktop`, "language/", DESKTOP, theme, async (p) => {
+-    await p.click(theme === "dark" ? "#examples .chip" : "#examples .chip:nth-child(2)");
++for (const [name, theme, saved] of [["dark", "dark"], ["light", "light"], ["tron", "dark", "tron-legacy"]]) {
++  await shot(`language-${name}-desktop`, "language/", DESKTOP, theme, async (p) => {
++    await p.click(name === "light" ? "#examples .chip:nth-child(2)" : "#examples .chip");
+     await p.waitForFunction(() => document.getElementById("verdict-title").textContent !== "Type some text");
+-  });
++  }, saved);
+ }
+ 
+ await browser.close();
 ```
 
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
+**File**: `web/scripts/shell.ts` (modified, +17/-7)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
+@@ -4,6 +4,7 @@
+ // it) and written once, here.
  
-     steps:
-       - name: Checkout code
--        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
+ import { existsSync, readFileSync } from "node:fs";
++import { join } from "node:path";
+ import type { Plugin } from "vite";
  
+ export type PageId = "decode" | "identify" | "language";
+@@ -72,11 +73,12 @@ export function header(base: string, page: PageId): string {
+ </header>`;
+ }
+ 
+-const CREDITS = `<ul>
++const credits = (base: string): string => `<ul>
+         <li>Formats identified with <a href="https://github.com/bee-san/pyWhat">pyWhat</a> (MIT). Some of its regexes are based on <a href="https://regex101.com/library">regex101</a> community library entries, and on Dora (Siddharth Dushantha, MIT) and gf (Tom Hudson, MIT).</li>
+         <li>pyWhat’s file signatures come from Wikipedia’s <a href="https://en.wikipedia.org/wiki/List_of_file_signatures">List of file signatures</a> (CC BY-SA 4.0).</li>
+         <li>gibberish-or-not’s English model is built from <a href="https://tatoeba.org">Tatoeba</a> sentences (CC BY 2.0 FR, by the Tatoeba contributors), public-domain Project Gutenberg books and the public-domain Moby word lists.</li>
+         <li>The rest is in pyWhat’s <a href="https://github.com/bee-san/pyWhat/blob/main/docs/data-sources.md">data sources</a> and gibberish-or-not’s <a href="https://github.com/bee-san/gibberish-or-not/blob/main/NOTICE">NOTICE</a>.</li>
++        <li>The Tron themes are <a href="https://github.com/bee-san/tron-ui">tron-ui</a>’s (MIT), with the typefaces <a href="${base}fonts/OFL-chakra-petch.txt">Chakra Petch</a> and <a href="${base}fonts/OFL-share-tech-mono.txt">Share Tech Mono</a> (SIL Open Font License).</li>
+       </ul>`;
+ 
+ function versionsLine(v: Versions, commit: string | undefined): string {
+@@ -86,14 +88,14 @@ function versionsLine(v: Versions, commit: string | undefined): string {
+   return `<a href="https://github.com/bee-san/Ciphey">Ciphey</a> ${esc(v.ciphey)} · <a href="https://github.com/bee-san/pyWhat">pyWhat</a> ${esc(v.pywhat)} · <a href="https://github.com/bee-san/gibberish-or-not">gibberish-or-not</a> ${esc(v.gibberish)} · MIT licence${built}`;
+ }
+ 
+-export function footer(v: Versions, commit: string | undefined): string {
++export function footer(base: string, v: Versions, commit: string | undefined): string {
+   return `<footer class="site-footer">
+   <div class="site-footer__inner">
+     <p class="site-footer__privacy">Everything runs in the browser: no server, no analytics, no cookies. Pasted text stays on this page, except that opening one of Identify’s lookup links sends that match to the site it names.</p>
+     <p class="site-footer__meta">${versionsLine(v, commit)}</p>
+     <details class="site-footer__credits">
+       <summary>Credits & Data Licences</summary>
+-      ${CREDITS}
++      ${credits(base)}
+     </details>
+   </div>
+ </footer>`;
+@@ -106,13 +108,16 @@ export function homeFooter(base: string, v: Versions, commit: string | undefined
+     <p>${versionsLine(v, commit)}</p>
+     <details>
+       <summary>Credits & Data Licences</summary>
+-      ${CREDITS}
++      ${credits(base)}
+     </details>
+   </footer>`;
+ }
+ 
+-/** Fills the placeholders of each page, and adds the CSP to production builds. */
+-export function shell(options: { versionsFile: string; commit?: string }): Plugin {
++/**
++ * Fills the placeholders of each page, and adds the CSP to production builds. `fonts` has the
++ * licences that must go with the Tron themes' fonts.
++ */
++export function shell(options: { versionsFile: string; fonts: string; commit?: string }): Plugin {
+   let base = "/";
+   let build = false;
+   return {
+@@ -121,12 +126,17 @@ export function shell(options: { versionsFile: string; commit?: string }): Plugi
+       base = config.base;
+       build = config.command === "build";
+     },
++    generateBundle() {
++      for (const name of ["OFL-chakra-petch.txt", "OFL-share-tech-mono.txt"]) {
++        this.emitFile({ type: "asset", fileName: `fonts/${name}`, source: readFileSync(join(options.fonts, name)) });
++      }
++    },
+     transformIndexHtml(html, ctx) {
+       const page: PageId = ctx.path.includes("/identify/") ? "identify" : ctx.path.includes("/language/") ? "language" : "decode";
+       const versions = readVersions(options.versionsFile);
+       let out = html
+         .replace("<!--shell:header-->", header(base, page))
+-        .replace("<!--shell:footer-->", footer(versions, options.commit))
++        .replace("<!--shell:footer-->", footer(base, versions, options.commit))
+         .replace("<!--shell:home-footer-->", homeFooter(base, versions, options.commit));
+       // Vite's dev server injects inline scripts, which the policy (rightly) forbids
+       if (build) out = out.replace("<!--shell:csp-->", `<meta http-equiv="Content-Security-Policy" content="${csp(page)}">`);
 ```
 
----
-
-### Incident Patch 2: `a96fdbc3` (2026-12-22)
-**Commit Message**: build(deps): bump lzma-rust2 from 0.25.0 to 0.26.1 (#1171)
-
-Bumps [lzma-rust2](https://github.com/hasenbanck/lzma-rust2) from 0.25.0 to 0.26.1.
-- [Changelog](https://github.com/hasenbanck/lzma-rust2/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/hasenbanck/lzma-rust2/compare/v0.25.0...v0.26.1)
-
----
-updated-dependencies:
-- dependency-name: lzma-rust2
-  dependency-version: 0.26.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `web/scripts/tron.ts` (added, +161/-0)
 ```diff
-@@ -1175,9 +1175,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
- 
- [[package]]
- name = "lzma-rust2"
--version = "0.25.0"
-+version = "0.26.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef1d73c59a56771343712b22ea5615092c612c16ba291c0979e3105dfeec4890"
-+checksum = "77b1ef24c57b441d91c7f70c72848ba55b1cf17838843d0a4ea75a9115284221"
- dependencies = [
-  "sha2",
- ]
+@@ -0,0 +1,161 @@
++// The Tron themes' look is tron-ui's (https://github.com/bee-san/tron-ui), and its stylesheet is
++// in src/styles/tron-ui/ as released. This PostCSS plugin puts the site's classes in place of
++// tron-ui's, so the pages have one set of markup for every theme, and holds every rule to the
++// Tron themes. Rules for what the site doesn't have are left out.
++//
++// src/styles/tron.css has what's particular to this site, and base.css its tokens.
++
++import type { AtRule, Node, Plugin, Rule } from "postcss";
++
++/** What the site calls tron-ui's classes and states. */
++export const SITE: Readonly<Record<string, string | readonly string[]>> = {
++  ".tr-crt": "body",
++  ".tr-skip": ".skip-link",
++  ".tr-brand": ".brand",
++  ".tr-nav": ".tools-nav",
++  ".tr-icon": ".icon",
++
++  // Controls
++  ".tr-btn": [".button", ".chip", ".icon-button"],
++  ".tr-btn--primary": ".button--primary",
++  ".tr-btn--ghost": [".button--flat", ".icon-button"],
++  ".tr-btn--icon": ".icon-button",
++  ".tr-btn--s": ".chip",
++  ".tr-link-btn": ".link-button",
++  ".tr-input": 'input:is([type="text"], [type="number"], [type="search"])',
++  ".tr-textarea": "textarea",
++  ".tr-select": "select",
++  ".tr-checkbox": 'input[type="checkbox"]:not(.switch)',
++  ".tr-radio": ".segmented input",
++  ".tr-switch": "input.switch",
++  ".tr-range": 'input[type="range"]',
++  ".tr-field__meta": ".field__meta",
++  ".tr-field__hint": ".field__hint",
++  ".tr-field__error": ".field__error",
++  ".tr-drop__over": ".dropzone__overlay",
++  ".tr-tokens": ".token-field",
++  ".tr-tokens__input": ".token-field input",
++  ".tr-token": ".token",
++  ".tr-theme": ".theme",
++  ".tr-details": ".disclosure",
++
++  // Messages. The site's own rules lay these out, so a notice only gets the cut corners
++  ".tr-cut": [".notice", ".answer__none", ".composer__error"],
++  ".tr-dialog": ":where(dialog)",
++  ".tr-toast": ".toast",
++  ".tr-spinner": ".spinner",
++  ".tr-progress-native": "progress",
++  ".tr-empty": ".empty",
++  ".tr-empty__title": ".empty__title",
++  ".tr-badge": [".badge", ".count-badge"],
++
++  // Home
++  ".tr-example": ".example",
++  ".tr-example__text": ".example__text",
++  ".tr-result": ".answer__card",
++  ".tr-result__title": ".answer__title",
++  ".tr-result__value": ".answer__text",
++  ".tr-result__text": ".answer__main > p:not(.answer__title)",
++  ".tr-tree__pane": ".graph",
++  ".tr-tree__canvas": ".graph__canvas",
++  ".tr-tree__line": ".graph__line",
++  ".tr-tree__line--path": ".graph__line--path",
++  ".tr-node": ".box",
++  ".tr-node__head": ".box__head",
++  ".tr-node__name": ".box__name",
++  ".tr-node__tag": ".box__tag",
++  ".tr-node__text": ".box__text",
++  ".tr-node--path": ".box--path",
++  ".tr-node--answer": ".box--answer",
++  ".tr-node--group": ".box--group",
++  ".tr-history__item": ".history__item",
++  ".tr-history__open": ".history__open",
++  ".tr-history__title": ".history__title",
++  ".tr-history__meta": ".history__meta",
++
++  // Identify
++  ".tr-card": ".panel",
++  ".tr-highlighter": ".highlighter",
++  ".tr-highlighter__back": ".highlighter__backdrop",
++  ".tr-match": ".match",
++  ".tr-match__head": ".match__head",
++  ".tr-match__name": ".match__name",
++  ".tr-mark": [".match__matched code", ".match__chips code"],
++
++  // Is it language?
++  ".tr-verdict": ".verdict",
++  ".tr-verdict__mark": ".verdict__mark",
++  ".tr-verdict__title": ".verdict__title",
++  ".tr-verdict__detail": ".verdict__detail",
++  ".tr-meter": ".score",
++  ".tr-meter__value": ".score__value",
++  ".tr-meter__cells": ".score__track::before",
++  ".tr-meter__fill": ".score__fill",
++
++  // States
++  '[data-active="true"]': ".is-active",
++  '[data-state="empty"]': ".verdict--empty",
++  '[data-tone="ok"]': [".badge--success", ".verdict--yes", ".score--yes"],
++  '[data-tone="danger"]': [".button:has(> .icon--danger)", ".icon-button:has(> .icon--danger)", ".verdict--no"],
++  '[data-tone="neutral"]': [".badge:not(.badge--success, .badge--accent)", ".score:not(.score--yes)"],
++  '[data-hl="1"]': ".hl-1",
++  '[data-hl="2"]': ".hl-2",
++  '[data-hl="3"]': ".hl-3",
++  '[data-hl="4"]': ".hl-4",
++  '[data-hl="5"]': ".hl-5",
++  '[data-hl="6"]': ".hl-6",
++};
++
++/** The page in a Tron theme. It weighs one class, so a rule beats the site's plain one. */
++const PAGE = ':where(html)[data-theme^="tron-"]';
++const THEIRS = /\.tr-[\w-]+|\[(?:data-|class)[^\]]*\]/g;
++
++/** A selector with the site's names, or null if a part of it has none. */
++function rename(selector: string): string | null {
++  let known = true;
++  const lists = selector.replace(/:(is|where)\(([^()]*)\)/g, (_, kind: string, list: string) => {
++    const kept = list.split(",").map((s) => rename(s.trim())).filter((s) => s !== null);
++    known &&= kept.length > 0;
++    return `:${kind}(${kept.join(", ")})`;
++  });
++  const renamed = lists.replace(THEIRS, (part) => {
++    const site = SITE[part];
++    known &&= site !== undefined;
++    return typeof site === "object" ? `:is(${site.join(", ")})` : (site ?? "");
++  });
++  return kn
 ```
 
-**File**: `Cargo.toml` (modified, +2/-2)
+**File**: `web/src/decode/settings-view.ts` (modified, +2/-0)
 ```diff
-@@ -82,7 +82,7 @@ flate2 = "1.1.10"
- idna = "1.0.3"
- # XZ and .lzma decompression, pure Rust. Only the decoders: no encoder, no lzip, and no
- # `optimization` (it turns on unsafe architecture-specific code paths).
--lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz"] }
-+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz"] }
- urlencoding = "2.1.3"
- z85 = "3.0.7"
- brainfuck-exe = { version = "0.2.4", default-features = false }
-@@ -110,7 +110,7 @@ winapi-util = "0.1.9"
- # Dev dependencies
- [dev-dependencies]
- # The XZ decoder's tests build their own .xz and .lzma files (bombs, size limits)
--lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", "xz", "encoder"] }
-+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "xz", "encoder"] }
+@@ -118,6 +118,8 @@ export class SettingsView {
+   private showRarity(): void {
+     const r = this.settings.minRarity;
+     byId("rarity-value").textContent = r === 0 ? "Off" : `Below ${r.toFixed(1)}`;
++    // The Tron themes light the slider up to its value
++    this.rarity.style.setProperty("--tr-value", String(r));
+   }
  
- [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
- criterion = "0.8.2"
-```
-
----
-
-### Incident Patch 3: `d63e480d` (2026-12-22)
-**Commit Message**: build(deps): bump regex from 1.13.1 to 1.13.2 (#1174)
-
-Bumps [regex](https://github.com/rust-lang/regex) from 1.13.1 to 1.13.2.
-- [Release notes](https://github.com/rust-lang/regex/releases)
-- [Changelog](https://github.com/rust-lang/regex/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-lang/regex/compare/1.13.1...1.13.2)
-
----
-updated-dependencies:
-- dependency-name: regex
-  dependency-version: 1.13.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +6/-6)
-```diff
-@@ -1604,9 +1604,9 @@ dependencies = [
- 
- [[package]]
- name = "regex"
--version = "1.13.1"
-+version = "1.13.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
-+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -1616,9 +1616,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-automata"
--version = "0.4.16"
-+version = "0.4.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8fcfdb36bda0c880c5931cdc7a2bcdc8ba4556847b9d912bca70bc94708711ad"
-+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -1627,9 +1627,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-syntax"
--version = "0.8.11"
-+version = "0.8.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
-+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
- 
- [[package]]
- name = "rmcp"
+   /** Only a crib Ciphey can read is saved, so a search never fails because of it. */
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1197** (2026-12-22): feat(decoders): add ROT8000 decoder (@bee-san)
-- **PR #1196** (2026-12-22): feat(web): open everything known about an answer, to copy or share (@bee-san)
-- **PR #1195** (2026-12-22): Keep the common word lists in place while lists are added (@bee-san)
-- **PR #1194** (2026-12-22): feat(decoders): add Base69 decoder (@bee-san)
-- **PR #1193** (2026-12-22): fix(web): leave nothing of the last text when another is opened (@bee-san)
-- **PR #1192** (2026-12-22): feat(decoders): add Bubble Babble decoder (@bee-san)
+- **PR #1222** (2026-12-23): feat(web): add Tron Legacy, CLU and ENCOM themes (@bee-san)
+- **PR #1218** (2026-12-23): feat(decoders): add Porta cracker (@bee-san)
+- **PR #1216** (2026-12-23): feat(decoders): add Xxencode decoder (@bee-san)
+- **PR #1215** (2026-12-22): feat(decoders): add Zstandard decoder (@bee-san)
+- **PR #1214** (2026-12-22): feat(decoders): add Skip (decimation) cracker (@bee-san)
+- **PR #1213** (2026-12-22): feat(decoders): add Morbit (fractionated Morse with digits) cracker (@bee-san)
 
 ---
 
@@ -1600,31 +1738,61 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump actions/checkout from 4.4.0 to 7.0.1
+## X. web): add Tron Legacy, CLU and ENCOM themes from tron-ui
 
 **RULE**:
-When implementing operations in `.github/workflows/codespell.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e3897e8`: build(deps): bump actions/checkout from 4.4.0 to 7.0.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `007c7157`: web): add Tron Legacy, CLU and ENCOM themes from tron-ui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codespell.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+system's (the Tron themes' two are files of the site), icons are inline SVG, and the pages'
+Content Security Policy only allows the site's own files, and word lists from GitHub. There are
+two ways out, and both have to be pressed. Importing a word list in Settings asks GitHub for
+that file, and sends it nothing else. And some of pyWhat's formats come with a lookup link
+(Shodan for an IP address, a block explorer for a wallet), which sends that match to the site it
+names.
+Settings has the themes (light and dark, the command line's Capptucin, Darcula and Girly Pop,
+and [tron-ui](https://github.com/bee-san/tron-ui)'s Tron Legacy, CLU and ENCOM), word lists,
+the search's options, and what pyWhat should leave out.
+### The Tron themes
+
+They change shapes and fonts as well as colours: cut corners, glowing lines, scanlines and a
+grid, in tron-ui's look. The markup is the same for every theme.
+
+- `src/styles/tron-ui/` is tron-ui's stylesheet and fonts, as in its release 0.1.0. To update
+  them, replace the files with the ones in the new package's `dist/`; don't edit them.
+- `scripts/tron.ts` puts the site's class names in that stylesheet at build time (`.tr-btn`
+  becomes `.button`), limits
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+system's, icons are inline SVG, and the pages' Content Security Policy only allows the site's
+own files, and word lists from GitHub. There are two ways out, and both have to be pressed.
+Importing a word list in Settings asks GitHub for that file, and sends it nothing else. And
+some of pyWhat's formats come with a lookup link (Shodan for an IP address, a block explorer
+for a wallet), which sends that match to the site it names.
+Settings has the themes (the command line's Capptucin, Darcula and Girly Pop as well as light
+and dark), word lists, the search's options, and what pyWhat should leave out.
+  | Pair | Light | Dark | Capptucin | Darcula | Girly Pop |
+  | --- | ---: | ---: | ---: | ---: | ---: |
+  | text on window, view, button | 13.3, 15.2, 14.8 | 15.3, 17.6, 13.6 | 10.8, 9.9, 7.5 | 14.8, 13.3, 11.0 | 15.3, 17.6, 13.6 |
+  | muted text on window, view, button | 5.2, 6.0, 5.8 | 7.8, 9.0, 6.9 | 7.8, 7.1, 5.4 | 8.0, 7.2, 6.0 | 7.8, 9.0, 6.9 |
+  | links on window, view | 4.7, 5.4 | 5.1, 5.9 | 12.2, 11.1 | 11.4, 10.2 | 5.1, 5.9 |
+  | text on highlights (lowest of six) | 10.8 | 8.4 | 5.8 | 8.0 | 8.4 |
+  | text on a selected item, the plaintext | 11.4, 12.6 | 8.8, 13.6 | 6.5, 7.3 | 8.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e3897e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `007c7157` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

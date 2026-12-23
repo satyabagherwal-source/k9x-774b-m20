@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T00:46:54.148Z",
-    "lastVerified": "2026-12-23T00:46:54.148Z",
+    "lastChecked": "2026-12-23T01:06:02.228Z",
+    "lastVerified": "2026-12-23T01:06:02.228Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -158,12 +158,12 @@
     "revisionIdentifier": "7bc98ed0"
   },
   "sxyazi-yazi": {
-    "name": "sxyazi/yazi",
+    "name": "yazi",
     "officialUrl": "https://github.com/sxyazi/yazi",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T06:42:21.891Z",
-    "lastVerified": "2026-12-21T06:42:21.891Z",
+    "lastChecked": "2026-12-23T01:05:42.437Z",
+    "lastVerified": "2026-12-23T01:05:42.437Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sxyazi-yazi",
@@ -172,7 +172,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc02615c"
   },
   "hf-edge0-audio8-asr-infinite": {
     "name": "Edge0/Audio8-ASR-Infinite",
@@ -243,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-22T23:57:10.651Z",
+    "lastChecked": "2026-12-23T01:05:58.472Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-22T23:57:10.651Z"
+    "lastVerified": "2026-12-23T01:05:58.472Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -951,14 +952,14 @@
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T17:46:12.326Z",
-    "lastVerified": "2026-12-22T17:46:12.326Z",
+    "lastChecked": "2026-12-23T01:05:56.614Z",
+    "lastVerified": "2026-12-23T01:05:56.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "d53e416f5bfb8ed57b007c8de8a7edaab810b793a698e08a7c9725d6085e41d0",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "contentHash": "eadde12dccb9021caa6f3ce9894040b069316c00571bb26eb640b724a379e894",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4492,9 +4493,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-21T20:17:28.316Z",
+    "lastChecked": "2026-12-23T01:05:50.160Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-21T20:17:28.316Z"
+    "lastVerified": "2026-12-23T01:05:50.160Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -6398,9 +6399,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-21T17:32:56.999Z",
+    "lastChecked": "2026-12-23T01:05:54.950Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-21T17:32:56.999Z"
+    "lastVerified": "2026-12-23T01:05:54.950Z"
   },
   "graphprotocol-graph-node": {
     "name": "graph-node",
@@ -12390,8 +12391,8 @@
     "officialUrl": "https://github.com/gauthierpiarrette/highball",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-19T12:15:47.105Z",
-    "lastVerified": "2026-12-19T12:15:47.105Z",
+    "lastChecked": "2026-12-23T01:05:47.667Z",
+    "lastVerified": "2026-12-23T01:05:47.667Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gauthierpiarrette-highball",
@@ -14449,12 +14450,12 @@
     "officialUrl": "https://huggingface.co/Viggle/Viggle-Remake",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T02:35:08.147Z",
-    "lastVerified": "2026-12-17T02:35:08.147Z",
+    "lastChecked": "2026-12-23T01:05:45.366Z",
+    "lastVerified": "2026-12-23T01:05:45.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-viggle-viggle-remake",
-    "contentHash": "33bad18ca518204cd9a3aaf8f0b5ee2b5cf390c855aacdb82222beccfda5c824",
+    "contentHash": "b74537b0d04d34a300d01ad886db2d5a30bbb97da0342c08255c66d4ad71dbde",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
