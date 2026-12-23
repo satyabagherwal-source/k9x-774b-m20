@@ -21398,3 +21398,4 @@
 | `CYCLE-20261223-6RUQ` | `2026-12-23T20:01:57.890Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15666` | Yes (`6dca4903...`) |
 | `CYCLE-20261223-6U1Z` | `2026-12-23T20:02:00.743Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15667` | Yes (`1e205507...`) |
 | `CYCLE-20261223-6XP6` | `2026-12-23T20:02:05.466Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15668` | Yes (`48489523...`) |
+| `CYCLE-20261223-RASU` | `2026-12-23T20:17:55.566Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`8033647b...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-ARG3",
-    "timestamp": "2026-12-21T22:49:41.235Z",
-    "repository": "stencil-hq/tern",
-    "learningId": "learn-github-stencil-hq-tern",
-    "contentHash": "7e70c4d46ae023c79f90a30e0160d2d06d5a25ea465f37db2d061f93f96107d3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-AXT0",
     "timestamp": "2026-12-21T22:49:49.476Z",
     "repository": "aws/aws-cdk",
@@ -7492,6 +7477,21 @@
     "contentHash": "48489523429a0d0b915f9e475559bd5d82c0b3e191389f26d7623e32a1645b6f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-RASU",
+    "timestamp": "2026-12-23T20:17:55.566Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "8033647b0158b782f93422b46f791e94034652bbf2487b705afe3fc19adc8da1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

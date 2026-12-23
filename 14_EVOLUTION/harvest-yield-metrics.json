@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T20:02:05.482Z",
-  "total_cycles_completed": 20082,
-  "total_learnings_persisted": 20082,
+  "last_updated": "2026-12-23T20:17:55.581Z",
+  "total_cycles_completed": 20083,
+  "total_learnings_persisted": 20083,
   "total_rules_promoted": 16944,
   "history": [
-    {
-      "timestamp": "2026-12-23T02:45:41.247Z",
-      "repository": "ducaale/xh",
-      "learningId": "learn-github-ducaale-xh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T02:45:46.181Z",
       "repository": "Jarvis322/macos-sysdata",
@@ -1403,6 +1396,13 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T20:17:55.581Z",
+      "repository": "Lightricks/LTX-2.5",
+      "learningId": "learn-huggingface-lightricks-ltx-2-5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

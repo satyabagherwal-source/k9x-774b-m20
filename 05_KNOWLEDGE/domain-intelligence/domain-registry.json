@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T20:02:17.871Z",
+  "last_updated": "2026-12-23T20:18:12.308Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -14084,8 +14084,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "5fbf07514cca0701ad0271920cc376dc3b90a5ee50b9f7cdcfd29ef721a407ab",
-      "created_at": "2026-12-23T16:56:08.614Z"
+      "content_hash": "7c4e073db77ebaa8150f14f88ec167f35b79ed9cd8961c07651e478bc11febd2",
+      "created_at": "2026-12-23T20:18:12.308Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17484,8 +17484,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e654960fe27c931cb87471238125727dc2eb94c4aa3bc71105b05c34d1864493",
-      "created_at": "2026-12-23T06:44:45.222Z"
+      "content_hash": "e694f5b0cfa476e630d223b41a830fe0d45a8f90be19e87d835188b4ba5e2343",
+      "created_at": "2026-12-23T20:18:09.836Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -32117,8 +32117,8 @@
       "title": "Research & Knowledge Intelligence: Lightricks/LTX-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-research-knowledge-intelligence-lightricks-ltx-2-5-core-in.md",
       "repository": "Lightricks/LTX-2.5",
-      "content_hash": "11d1f0455772f62277468540701582e42a168d3c926a7732298dc542ed95fec2",
-      "created_at": "2026-12-18T23:03:15.252Z"
+      "content_hash": "6a77140d5c0f52900be5d5d977e75ff1948172f1fa131c5628a2969dc7e6ff91",
+      "created_at": "2026-12-23T20:17:56.177Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lightricks-ltx-2-5-learnings-core-invariants",
@@ -32126,8 +32126,8 @@
       "title": "Research & Knowledge Intelligence: hf-lightricks-ltx-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lightricks-ltx-2-5-learnings-research-knowledge-intelligence-hf-lightricks-lt.md",
       "repository": "hf-lightricks-ltx-2.5-learnings",
-      "content_hash": "b97f1e09c6732ee2b8f50bed59b5f7c7a5f6bf488acc4bc83ac23599d314cc4b",
-      "created_at": "2026-12-18T23:03:35.896Z"
+      "content_hash": "389bec50b8908883c070b8df44fb1f9c0c69c181535a6bff73092111a6f84994",
+      "created_at": "2026-12-23T20:18:07.582Z"
     },
     "DOM-D-B990E946": {
       "record_id": "DOM-D-B990E946",

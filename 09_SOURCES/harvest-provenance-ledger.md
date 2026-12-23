@@ -21431,3 +21431,4 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4351355c` | Multi-dimensional audit evidence | 2026-12-23T20:01:57.898Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `0bf14981` | Multi-dimensional audit evidence | 2026-12-23T20:02:01.107Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `89ad4b76` | Multi-dimensional audit evidence | 2026-12-23T20:02:05.473Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-23T20:17:55.572Z |

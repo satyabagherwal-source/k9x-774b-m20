@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T20:02:09.906Z",
-    "lastVerified": "2026-12-23T20:02:09.906Z",
+    "lastChecked": "2026-12-23T20:18:06.604Z",
+    "lastVerified": "2026-12-23T20:18:06.604Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -110,9 +110,9 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-23T19:15:47.294Z",
+    "lastChecked": "2026-12-23T20:18:06.595Z",
     "revisionIdentifier": "a397b067",
-    "lastVerified": "2026-12-23T19:15:47.294Z"
+    "lastVerified": "2026-12-23T20:18:06.595Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1199,5 +1199,57 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "googleworkspace-cli": {
+    "name": "cli",
+    "officialUrl": "https://github.com/googleworkspace/cli",
+    "lastChecked": "2026-12-23T20:17:51.616Z",
+    "revisionIdentifier": "a03c82b8",
+    "lastVerified": "2026-12-23T20:17:51.616Z"
+  },
+  "hf-lightricks-ltx-2.5": {
+    "name": "Lightricks/LTX-2.5",
+    "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T20:17:54.264Z",
+    "lastVerified": "2026-12-23T20:17:54.264Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "8033647b0158b782f93422b46f791e94034652bbf2487b705afe3fc19adc8da1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-elements-react-native-elements": {
+    "name": "react-native-elements",
+    "officialUrl": "https://github.com/react-native-elements/react-native-elements",
+    "lastChecked": "2026-12-23T20:17:56.910Z",
+    "revisionIdentifier": "4c0188e7",
+    "lastVerified": "2026-12-23T20:17:56.910Z"
+  },
+  "go-kratos-kratos": {
+    "name": "kratos",
+    "officialUrl": "https://github.com/go-kratos/kratos",
+    "lastChecked": "2026-12-23T20:17:59.408Z",
+    "revisionIdentifier": "56cfd65d",
+    "lastVerified": "2026-12-23T20:17:59.408Z"
+  },
+  "build-trust-ockam": {
+    "name": "ockam",
+    "officialUrl": "https://github.com/build-trust/ockam",
+    "lastChecked": "2026-12-23T20:18:01.766Z",
+    "revisionIdentifier": "0435d8d7",
+    "lastVerified": "2026-12-23T20:18:01.766Z"
+  },
+  "valeriansaliou-sonic": {
+    "name": "sonic",
+    "officialUrl": "https://github.com/valeriansaliou/sonic",
+    "lastChecked": "2026-12-23T20:18:04.075Z",
+    "revisionIdentifier": "45c3cffb",
+    "lastVerified": "2026-12-23T20:18:04.075Z"
   }
 }
