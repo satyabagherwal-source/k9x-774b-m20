@@ -21364,3 +21364,7 @@
 | `CYCLE-20261223-NAYY` | `2026-12-23T17:26:51.466Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15647` | Yes (`3e965043...`) |
 | `CYCLE-20261223-NCP6` | `2026-12-23T17:26:53.706Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15648` | Yes (`6ba879bc...`) |
 | `CYCLE-20261223-NI7V` | `2026-12-23T17:27:00.859Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15649` | Yes (`86ec4625...`) |
+| `CYCLE-20261223-BDMC` | `2026-12-23T17:45:34.644Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`e821d478...`) |
+| `CYCLE-20261223-BFQ1` | `2026-12-23T17:45:37.369Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15650` | Yes (`cf4a6a52...`) |
+| `CYCLE-20261223-BKML` | `2026-12-23T17:45:43.725Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15651` | Yes (`2c39b404...`) |
+| `CYCLE-20261223-BQOY` | `2026-12-23T17:45:51.586Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`f0c86749...`) |

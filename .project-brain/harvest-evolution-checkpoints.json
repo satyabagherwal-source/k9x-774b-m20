@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T17:27:08.305Z",
+  "last_updated": "2026-12-23T17:46:03.881Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T15:29:00.500Z",
@@ -273,9 +273,9 @@
       "staged_for_review": 1
     },
     "iii-hq-iii-learnings.md": {
-      "processed_at": "2026-12-23T02:04:48.551Z",
+      "processed_at": "2026-12-23T17:45:56.784Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "aquasecurity-trivy-operator-learnings.md": {
       "processed_at": "2026-11-11T12:53:40.702Z",
@@ -1748,7 +1748,7 @@
       "staged_for_review": 0
     },
     "hf-qwen-qwen3.8-27b-learnings.md": {
-      "processed_at": "2026-12-18T20:35:37.289Z",
+      "processed_at": "2026-12-23T17:46:00.429Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2078,7 +2078,7 @@
       "staged_for_review": 1
     },
     "expo-expo-learnings.md": {
-      "processed_at": "2026-12-23T12:23:03.161Z",
+      "processed_at": "2026-12-23T17:46:01.568Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5243,7 +5243,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13239,
+  "total_dossiers_evaluated": 13242,
   "total_canonical_promoted": 1179,
-  "total_staged_for_review": 9789
+  "total_staged_for_review": 9792
 }

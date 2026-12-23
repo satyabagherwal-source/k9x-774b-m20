@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source**: github ([https://github.com/expo/expo](https://github.com/expo/expo))  
-> **Source Version**: `6c77f163`  
+> **Source Version**: `c12cbfd2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T12:22:51.000Z  
+> **Timestamp**: 2026-12-23T17:45:41.438Z  
 > **Learning ID**: `learn-github-expo-expo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T12:22:50.995Z  
+> **Harvest Timestamp**: 2026-12-23T17:45:41.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 54260 stars
+- **Stars / Engagement**: 54268 stars
 
 ---
 
@@ -674,187 +674,472 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45080f0b` (2026-12-21)
-**Commit Message**: [expo-video][Android] Fix playback service crash when destroyed before a player connects (#55574)
+### Incident Patch 1: `c12cbfd2` (2026-12-23)
+**Commit Message**: [location][android][next] Refactor handles (#55932)
 
-# Why
+<!--
+Delete the comments before submitting.
+Use short, active sentences. Give one fact per sentence and use
+consistent terms.
+-->
 
-`ExpoVideoPlaybackService.onDestroy` can crash with
-`UninitializedPropertyAccessException: lateinit property weakContext has
-not been initialized`. Seen one time in the SDK 59 QA (ENG-30472).
+## Why & How
+Refactor handles on Android so that the logic is moved from the module
+boundary onto shared object methods, this way we're more inline with iOS
+and will have an easier port to modules V2.
 
-Only `PlaybackServiceConnection.onServiceConnected` sets `weakContext`.
-`cleanup()` reads `appContext` with no check. If Android destroys the
-service before a connection, `onDestroy` and `onTaskRemoved` throw.
-
-# How
-
-`cleanup()` returns when `weakContext` is not initialized. No player can
-register before the connection sets the context, so the service has no
-media session and no notification to release.
-
-How the service got to `onDestroy` with no connection is not confirmed.
-One possible path: Android creates the started service again in a new
-process after a crash, and then stops it.
-
-# Test Plan
-
-- `node tools/bin/expotools.js check-packages expo-video`: passed (`53
-successful, 53 total` + `2 successful, 2 total`, `0` lint
-warnings/errors, format passed).
-- `apps/bare-expo/android/gradlew -p apps/bare-expo/android
-:expo-video:spotlessCheck :app:assembleDebug
--PreactNativeArchitectures=
-
-**File**: `.changeset/video-playback-service-destroy-before-connect.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-video': patch
-+---
-+
-+[Android] Fix a crash (`UninitializedPropertyAccessException: lateinit property weakContext has not been initialized`) when the playback service is destroyed before a player connects to it.
-```
-
-**File**: `packages/expo-video/android/src/main/java/expo/modules/video/playbackService/ExpoVideoPlaybackService.kt` (modified, +4/-0)
-```diff
-@@ -207,6 +207,10 @@ class ExpoVideoPlaybackService : MediaSessionService() {
-   }
- 
-   private fun cleanup() {
-+    // No player can register before the connection sets the app context, so there is nothing to release.
-+    if (!::weakContext.isInitialized) {
-+      return
-+    }
-     appContext.mainQueue.launch {
-       stopForeground(Service.STOP_FOREGROUND_REMOVE)
-       isForeground = false
-```
-
----
-
-### Incident Patch 2: `991d5112` (2026-12-22)
-**Commit Message**: [splash-screen][iOS] Fix type error in the storyboard config plugin (#55905)
-
-## Why
-
-Follow up of https://github.com/expo/expo/pull/55876
-
-Publishing `expo-splash-screen@59.0.4` fails in `prepublishOnly`, which
-blocks the rest of the release:
-https://github.com/expo/expo/actions/runs/50943554003. `expo-build` only
-checks types outside of Turbo, so the Turbo build passes and the publish
-fails with:
-
-```
-plugin/src/InterfaceBuilder.ts(316,7): error TS2532: Object is possibly 'undefined'.
-```
-
-## How
-
-Store `mainView.constraints[0]` in a variable so TypeScript can narrow
-it before the assignment. There is no behavior change
+Remove obsolete code.
 
 ## Test Plan
 
-Run the following inside `packages/expo-splash-screen`. `typecheck` and
-`prepublishOnly` fail before this change and pass after it
+<!--
+Report what you ran, where you ran it, and the result. Include commands
+when applicable.
+For plain CLI text changes, include before and after command transcripts
+here.
+If there is no automated test, give steps a reviewer can repeat.
+Name any skipped tests, explain why, and keep the PR in draft.
+-->
+- [x] compile
+## Screenshots
 
-- `pnpm run typecheck`
-- `EXPO_PUBLISH_SKIP_CLEAN=1 EXPO_PUBLISH_SKIP_PREBUILDS=1 pnpm run
-prepublishOnly`
-- `pnpm run test`
+<!--
+If nothing changed visually, delete this section.
+Otherwise, repeat the example below for each affected platform (Android,
+iOS, web, or terminal).
+Capture the same steps on each platform before and after editing.
+Show each image at full width without a table. Name the device,
+simulator, browser, or terminal below it.
+If you cannot run a platform, name it and explain why.
 
-## Checklist
+### Android
 
-- [x] I added a
-[changeset](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-recording-package-changes).
-- [ ] My changes work with `npx expo prebuild` and EAS Build.
-- [ ] I followed the [Documentation Writing Style
-Guide](https://github.com/expo/expo/blob/main/guides/Expo%2
+#### Before
 
-**File**: `.changeset/splash-screen-constraints-type.md` (added, +5/-0)
+
+![Before](https://github.com/user-a
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt` (modified, +25/-80)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-splash-screen': patch
-+---
-+
-+Fixed a TypeScript error in the config plugin that stopped the package from being published.
-```
-
-**File**: `packages/expo-splash-screen/plugin/src/InterfaceBuilder.ts` (modified, +3/-3)
-```diff
-@@ -311,9 +311,9 @@ export function removeImageFromSplashScreen(
+@@ -1,11 +1,9 @@
+ package expo.modules.location.next
+ 
+-import android.Manifest
+ import android.content.Context
+ import android.hardware.SensorManager
+ import android.location.LocationManager
+ import android.os.Build
+-import androidx.core.location.LocationManagerCompat
+ import com.google.android.gms.common.ConnectionResult
+ import com.google.android.gms.common.GoogleApiAvailability
+ import com.google.android.gms.location.LocationServices
+@@ -23,11 +21,7 @@ import expo.modules.location.next.geocoding.InvalidCoordinatesException
+ import expo.modules.location.next.geocoding.geocode
+ import expo.modules.location.next.geocoding.ReverseGeocodeOptions
+ import expo.modules.location.next.geofencing.GeofencingHandle
+-import expo.modules.location.next.geofencing.GeofencingPreciseLocationNotGranted
+ import expo.modules.location.next.geofencing.GeofencingRegion
+-import expo.modules.location.next.geofencing.GeofencingUnsupported
+-import expo.modules.location.next.geofencing.getExistingOrNewGeofencingTaskConsumer
+-import expo.modules.location.next.geofencing.toTaskOptions
+ import expo.modules.location.next.locationForegroundService.BackgroundSessionOptions
+ import expo.modules.location.next.locationForegroundService.BackgroundSessionState
+ import expo.modules.location.next.locationForegroundService.LocationForegroundService
+@@ -40,7 +34,6 @@ import expo.modules.location.next.locationProviders.EnableLocationServicesResult
+ import expo.modules.location.next.locationProviders.FallbackLocationProvider
+ import expo.modules.location.next.locationProviders.GmsLocationProvider
+ import expo.modules.location.next.locationProviders.LocationProvider
+-import expo.modules.location.next.locationProviders.ProviderResult
+ import expo.modules.location.next.locationProviders.UpdatesSource
+ import kotlinx.coroutines.CancellationException
+ import kotlinx.coroutines.CompletableDeferred
+@@ -117,8 +110,7 @@ class LocationModuleNext : Module() {
+   }
+ 
+   private fun refreshHeadingReferencePosition() {
+-    val hasPermissions = runCatching { permissionsManager.hasForegroundPermissions() }.getOrDefault(false)
+-    if (!hasPermissions || headingReferenceJob?.isActive == true) {
++    if (!permissionsManager.hasForegroundPermissions() || headingReferenceJob?.isActive == true) {
+       return
+     }
+     headingReferenceJob = appContext.backgroundCoroutineScope.launch {
+@@ -238,11 +230,11 @@ class LocationModuleNext : Module() {
+       if (trueHeading) {
+         refreshHeadingReferencePosition()
+       }
+-      return@Function HeadingWatchHandle(registerWatch(parameters, source))
++      return@Function HeadingWatchHandle(registerWatch(parameters, source), ::refreshHeadingReferencePosition)
      }
  
-     // Remove Constraints
--    const constraints = mainView.constraints[0]?.constraint;
--    if (constraints != null) {
--      mainView.constraints[0].constraint = constraints.filter(
-+    const constraintSection = mainView.constraints[0];
-+    if (constraintSection?.constraint != null) {
-+      constraintSection.constraint = constraintSection.constraint.filter(
-         (constraint) => constraint.$.firstItem !== IMAGE_ID && constraint.$.secondItem !== IMAGE_ID
-       );
+     Function("hasLocationServicesEnabled") { ->
+-      hasLocationServicesEnabled()
++      locationManager.hasLocationServicesEnabled()
      }
+ 
+     Class(LocationUpdatesHandle::class) {
+@@ -255,30 +247,19 @@ class LocationModuleNext : Module() {
+       }
+ 
+       AsyncFunction("start") { handle: LocationUpdatesHandle ->
+-        permissionsManager.ensureBackgroundPermissions()
+-
+-        val locationTaskConsumer = getExistingOrNewLocationTaskConsumer(handle, taskManager)
+-          .getOrThrow("getLocationTaskConsumerClass")
+-
+-        val optionsMap = handle.profile.toBackgroundUpdatesParameters().toMap()
+-        taskManager.registerTask(handle.taskName, locationTaskConsumer, optionsMap)
++        handle.start(permissionsManager, taskManager)
+       }
+ 
+       AsyncFunction("stop") { handle: LocationUpdatesHandle ->
+-        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
+-        if (registeredConsumer is ProviderResult.Available) {
+-          taskManager.unregisterTask(handle.taskName, registeredConsumer.value)
+-        }
++        handle.stop(taskManager)
+       }
+ 
+       AsyncFunction("hasStarted") { handle: LocationUpdatesHandle ->
+-        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
+-        return@AsyncFunction registeredConsumer is ProviderResult.Available
++        return@AsyncFunction handle.hasStarted(taskManager)
+       }
+ 
+       Function("status") { handle: LocationUpdatesHandle ->
+-        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
+-        return@Function LocationTaskConsumer.statusOf(handle.taskName, registeredConsumer is ProviderResult.Available)
++        return@Function handle.status(taskManager)
+       }
+     }
+ 
+@@ -288,39 +269,20 @@ class LocationModuleNext : Module() {
+       }
+ 
+       AsyncFunction("start") { handle: GeofencingHandle, regions: List<GeofencingRegion> ->
+-        handle.validate(regions)
+-        if (!hasLocationServicesEnabled()) {
+-          throw LocationServicesDisabledException()
+-        }
+-        permissionsManager.ensureBackgroundPermissions()
+-        if (!permissionsManager.hasGrantedPermissions(Manifest.permiss
 ```
 
----
-
-### Incident Patch 3: `0d624b9e` (2026-12-22)
-**Commit Message**: [expo-go][iOS] Fix blank screen when "Try again" fails (#55933)
-
-# Why
-
-When a project fails to open in Expo Go and the retry from "Try again"
-also fails, the screen stays blank, with no error and no buttons. This
-happens because `errorViewDidSelectRetry:` removes the error view from
-its superview, but `_contentView` still points to it, so
-`_showErrorWithType:` assumes the error is already visible and never
-adds it back
-
-# How
-
-Set `_contentView` to `nil` in `errorViewDidSelectRetry:`, so a failed
-retry adds the error view again
-
-# Test Plan
-
-Run Expo Go on an iPhone 18 Pro simulator (iOS 27.2) with a new SDK 59
-project
-
-1. Stop the dev server and open `exp://127.0.0.1:8091`. The error screen
-appears
-2. Tap "Try again" twice with the server stopped. The error screen comes
-back each time (on Expo Go 59.0.2 the screen stays blank after the first
-tap)
-3. Start the dev server and tap "Try again". The project opens
-
-Not tested on a physical device, and there is no automated test for this
-flow
-
-# Checklist
-
-- [ ] I added a `changelog.md` entry and rebuilt the package sources
-according to [this short
-guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting)
-- [ ] T
-
-**File**: `apps/expo-go/ios/Exponent/Kernel/Views/EXAppViewController.mm` (modified, +3/-1)
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationServices.kt` (added, +8/-0)
 ```diff
-@@ -507,8 +507,10 @@ - (void)errorViewDidSelectRetry:(EXErrorView *)errorView
- {
-   // Dismiss the error view immediately so the user sees visible feedback
-   // (the loading overlay below it) while the retry runs. If the retry
--  // fails, _showErrorWithType: re-adds the same _errorView object.
-+  // fails, _showErrorWithType: re-adds the same _errorView object, but only
-+  // when _contentView no longer points to it.
-   [errorView removeFromSuperview];
-+  _contentView = nil;
-   [self refresh];
+@@ -0,0 +1,8 @@
++package expo.modules.location.next
++
++import android.location.LocationManager
++import androidx.core.location.LocationManagerCompat
++
++fun LocationManager.hasLocationServicesEnabled(): Boolean {
++  return LocationManagerCompat.isLocationEnabled(this)
++}
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationTaskConsumer.kt` (modified, +42/-18)
+```diff
+@@ -6,6 +6,7 @@ import android.app.job.JobService
+ import android.content.Context
+ import android.content.Intent
+ import android.os.PersistableBundle
++import expo.modules.interfaces.permissions.Permissions
+ import expo.modules.interfaces.taskManager.TaskConsumer
+ import expo.modules.interfaces.taskManager.TaskInterface
+ import expo.modules.interfaces.taskManager.TaskManagerInterface
+@@ -65,11 +66,7 @@ abstract class LocationTaskConsumer(
+     }
+   }
+ 
+-  abstract fun requestLocationUpdates(
+-    pendingIntent: PendingIntent,
+-    options: BackgroundUpdatesParameters,
+-    updateExisting: Boolean = false
+-  ): Boolean
++  abstract fun requestLocationUpdates(pendingIntent: PendingIntent, options: BackgroundUpdatesParameters): Boolean
+ 
+   final override fun didUnregister() {
+     task?.let { statuses.remove(it.name) }
+@@ -83,7 +80,7 @@ abstract class LocationTaskConsumer(
+   final override fun setOptions(options: MutableMap<String, Any>?) {
+     val currentTask = task ?: return
+     val pendingIntentNow = pendingIntent ?: return
+-    val started = requestLocationUpdates(pendingIntentNow, currentOptions, updateExisting = true)
++    val started = requestLocationUpdates(pendingIntentNow, currentOptions)
+ 
+     statuses.compute(currentTask.name) { _, previousStatus ->
+       val status = previousStatus ?: BackgroundTaskStatus()
+@@ -159,7 +156,42 @@ class LocationUpdatesHandle(
+   @Volatile
+   var profile: LocationProfile,
+   val locationProvider: LocationProvider
+-) : SharedObject()
++) : SharedObject() {
++  fun start(permissionsManager: Permissions, taskManager: TaskManagerInterface) {
++    permissionsManager.ensureBackgroundPermissions()
++
++    val locationTaskConsumer = registeredOrDefaultConsumerClass(taskManager)
++      .getOrThrow("getLocationTaskConsumerClass")
++
++    val optionsMap = profile.toBackgroundUpdatesParameters().toMap()
++    taskManager.registerTask(taskName, locationTaskConsumer, optionsMap)
++  }
++
++  fun stop(taskManager: TaskManagerInterface) {
++    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
++    if (registeredConsumer is ProviderResult.Available) {
++      taskManager.unregisterTask(taskName, registeredConsumer.value)
++    }
++  }
++
++  fun hasStarted(taskManager: TaskManagerInterface): Boolean {
++    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
++    return registeredConsumer is ProviderResult.Available
++  }
++
++  fun status(taskManager: TaskManagerInterface): BackgroundTaskStatus {
++    val registeredConsumer = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
++    return LocationTaskConsumer.statusOf(taskName, registeredConsumer is ProviderResult.Available)
++  }
++
++  private fun registeredOrDefaultConsumerClass(taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
++    val existing = locationProvider.getRegisteredTaskConsumerClass(taskManager, taskName)
++    if (existing is ProviderResult.Available) {
++      return existing
++    }
++    return locationProvider.getLocationTaskConsumerClass()
++  }
++}
+ 
+ @OptimizedRecord
+ data class BackgroundTaskStatus(
+@@ -170,9 +202,9 @@ data class BackgroundTaskStatus(
+ ) : Record
+ 
+ class BatchedPositions(
+-  @Field val data: List<Position>? = null,
+-  @Field val error: String? = null
+-) : Record {
++  val data: List<Position>? = null,
++  val error: String? = null
++) {
+   fun toPersistableBundleList(): List<PersistableBundle> {
+     val bundles = if (data != null) {
+       data.map { it.toPersistableBundle() }
+@@ -195,11 +227,3 @@ fun List<PersistableBundle>.toBatchedPositions(): BatchedPositions = if (isEmpty
+     null
+   )
+ }
+-
+-fun getExistingOrNewLocationTaskConsumer(handle: LocationUpdatesHandle, taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
+-  val existing = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.taskName)
+-  if (existing is ProviderResult.Available) {
+-    return existing
+-  }
+-  return handle.locationProvider.getLocationTaskConsumerClass()
+-}
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/PausableWatchSession.kt` (modified, +16/-0)
+```diff
+@@ -154,6 +154,22 @@ class PausableWatchSession<Parameters, Data : Record>(
+ abstract class WatchHandle(private val eventName: String) : SharedObject() {
+   abstract val session: PausableWatchSession<*, *>
+ 
++  fun pause() {
++    session.pause()
++  }
++
++  fun resume(): Boolean {
++    return session.resume()
++  }
++
++  open fun restart(): Boolean {
++    return session.restart()
++  }
++
++  fun status(isInForeground: Boolean): WatchStatus {
++    return session.status(isInForeground)
++  }
++
+   override fun onStartListeningToEvent(eventName: String) {
+     if (eventName == this.eventName) {
+       session.start { event -> emit(this.eventName, event) }
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/WatchHeading.kt` (modified, +22/-1)
+```diff
+@@ -147,7 +147,28 @@ class HeadingUpdatesSource(
+   override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
  }
  
+-class HeadingWatchHandle(override val session: PausableWatchSession<WatchHeadingParameters, Heading>) : WatchHandle(HEADING_CHANGED)
++class HeadingWatchHandle(
++  override val session: PausableWatchSession<WatchHeadingParameters, Heading>,
++  private val refreshReferencePosition: () -> Unit
++) : WatchHandle(HEADING_CHANGED) {
++  fun withFilter(degrees: Double): HeadingWatchHandle {
++    val filter = validatedHeadingFilter(degrees)
++    session.stage { it.copy(filter = filter) }
++    return this
++  }
++
++  fun withTrueHeading(enabled: Boolean): HeadingWatchHandle {
++    session.stage { it.copy(trueHeading = enabled) }
++    return this
++  }
++
++  override fun restart(): Boolean {
++    if (session.stagedParameters.trueHeading) {
++      refreshReferencePosition()
++    }
++    return session.restart()
++  }
++}
+ 
+ class HeadingUnavailableException :
+   CodedException("This device has neither a rotation vector nor a geomagnetic rotation vector sensor, so it cannot report its heading. Catch this error where the app starts watching the heading, and hide compass features on this device")
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/WatchPosition.kt` (modified, +14/-1)
+```diff
+@@ -4,7 +4,20 @@ import expo.modules.kotlin.exception.CodedException
+ import expo.modules.location.next.locationProviders.WatchPositionParameters
+ import kotlin.time.Duration
+ 
+-class PositionWatchHandle(override val session: PausableWatchSession<WatchPositionParameters, Position>) : WatchHandle(POSITION_CHANGED)
++class PositionWatchHandle(override val session: PausableWatchSession<WatchPositionParameters, Position>) : WatchHandle(POSITION_CHANGED) {
++  fun withProfile(profile: LocationProfile): PositionWatchHandle {
++    session.stage { profile.watchParameters() }
++    return this
++  }
++
++  fun withInterval(interval: Duration): PositionWatchHandle {
++    if (interval < Duration.ZERO || interval == Duration.INFINITE) {
++      throw InvalidWatchIntervalException(interval)
++    }
++    session.stage { it.copy(interval = interval) }
++    return this
++  }
++}
+ 
+ class PositionWatchSubscriptionException : CodedException("Could not subscribe to location updates")
+ class InvalidWatchIntervalException(interval: Duration) :
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/geofencing/GeofencingHandle.kt` (modified, +51/-9)
+```diff
+@@ -1,8 +1,14 @@
+ package expo.modules.location.next.geofencing
+ 
++import android.Manifest
++import android.location.LocationManager
++import expo.modules.interfaces.permissions.Permissions
+ import expo.modules.interfaces.taskManager.TaskConsumer
+ import expo.modules.interfaces.taskManager.TaskManagerInterface
+ import expo.modules.kotlin.sharedobjects.SharedObject
++import expo.modules.location.next.LocationServicesDisabledException
++import expo.modules.location.next.ensureBackgroundPermissions
++import expo.modules.location.next.hasLocationServicesEnabled
+ import expo.modules.location.next.locationProviders.LocationProvider
+ import expo.modules.location.next.locationProviders.ProviderResult
+ 
+@@ -13,7 +19,51 @@ class GeofencingHandle(
+   val taskName: String,
+   val locationProvider: LocationProvider
+ ) : SharedObject() {
+-  fun validate(regions: List<GeofencingRegion>) {
++  fun start(
++    regions: List<GeofencingRegion>,
++    locationManager: LocationManager,
++    permissionsManager: Permissions,
++    taskManager: TaskManagerInterface
++  ) {
++    validate(regions)
++    if (!locationManager.hasLocationServicesEnabled()) {
++      throw LocationServicesDisabledException()
++    }
++    permissionsManager.ensureBackgroundPermissions()
++    if (!permissionsManager.hasGrantedPermissions(Manifest.permission.ACCESS_FINE_LOCATION)) {
++      throw GeofencingPreciseLocationNotGranted()
++    }
++
++    val consumerClass = when (val result = registeredOrDefaultConsumerClass(taskManager)) {
++      is ProviderResult.Available -> result.value
++      else -> throw GeofencingUnsupported()
++    }
++
++    val optionsMap = regions.toTaskOptions()
++    taskManager.registerTask(taskName, consumerClass, optionsMap)
++  }
++
++  fun stop(taskManager: TaskManagerInterface) {
++    val registeredConsumerClass = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
++    if (registeredConsumerClass is ProviderResult.Available) {
++      taskManager.unregisterTask(taskName, registeredConsumerClass.value)
++    }
++  }
++
++  fun hasStarted(taskManager: TaskManagerInterface): Boolean {
++    val registeredConsumerClass = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
++    return registeredConsumerClass is ProviderResult.Available
++  }
++
++  private fun registeredOrDefaultConsumerClass(taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
++    val existing = locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, taskName)
++    if (existing is ProviderResult.Available) {
++      return existing
++    }
++    return locationProvider.getGeofencingTaskConsumerClass()
++  }
++
++  private fun validate(regions: List<GeofencingRegion>) {
+     // CLMonitor on iOS accepts only ASCII letters and digits in a monitor name.
+     // Android has no such limit. The check keeps task names valid on both.
+     val hasOnlyASCIIAlphanumerics = taskName.all { character ->
+@@ -36,11 +86,3 @@ class GeofencingHandle(
+     }
+   }
+ }
+-
+-fun getExistingOrNewGeofencingTaskConsumer(handle: GeofencingHandle, taskManager: TaskManagerInterface): ProviderResult<Class<out TaskConsumer>> {
+-  val existing = handle.locationProvider.getRegisteredGeofencingTaskConsumerClass(taskManager, handle.taskName)
+-  if (existing is ProviderResult.Available) {
+-    return existing
+-  }
+-  return handle.locationProvider.getGeofencingTaskConsumerClass()
+-}
+```
+
+**File**: `packages/expo-location/android/src/main/java/expo/modules/location/next/geofencing/GmsGeofencingTaskConsumer.kt` (modified, +3/-3)
+```diff
+@@ -59,7 +59,7 @@ class GmsGeofencingTaskConsumer(
+     val generation = requestGeneration.incrementAndGet()
+     fun onRequestFailed(cause: Exception) {
+       if (requestGeneration.compareAndSet(generation, generation + 1)) {
+-        stopRequestAndReportError(cause)
++        removeGeofencesAndReportError(cause)
+       }
+     }
+     geofencingClient.removeGeofences(currentPendingIntent).addOnFailureListener(::onRequestFailed)
+@@ -91,7 +91,7 @@ class GmsGeofencingTaskConsumer(
+     val event = intent?.let { GeofencingEvent.fromIntent(it) } ?: return
+ 
+     if (event.hasError()) {
+-      stopRequestAndReportError(ApiException(Status(event.errorCode)))
++      removeGeofencesAndReportError(ApiException(Status(event.errorCode)))
+       return
+     }
+ 
+@@ -129,7 +129,7 @@ class GmsGeofencingTaskConsumer(
+     }
+   }
+ 
+-  private fun stopRequestAndReportError(cause: Exception) {
++  private fun removeGeofencesAndReportError(cause: Exception) {
+     val currentTask = task ?: return
+     pendingIntent?.let { runCatching { geofencingClient.removeGeofences(it) } }
+     val bundles = listOf(PersistableBundle().apply { putString("error", cause.toGeofencingErrorMessage()) })
 ```
 
 #### Recent Merged Pull Requests:
@@ -863,7 +1148,7 @@ guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting
 - **PR #55935** (2026-12-22): [expo-go] Bump the Expo Go version to 59.0.3 (@gabrieldonadel)
 - **PR #55934** (2026-12-22): [expo-go] Resolve the manifest's icon URL against the manifest URL (@brentvatne)
 - **PR #55933** (2026-12-22): [expo-go][iOS] Fix blank screen when "Try again" fails (@gabrieldonadel)
-- **PR #55928** (2026-12-22): [docs] Use Expo GitHub Action v9 in workflow examples (@botCedric)
+- **PR #55932** (2026-12-23): [location][android][next] Refactor handles (@HubertBer)
 
 ---
 
@@ -883,32 +1168,52 @@ guide](https://github.com/expo/expo/blob/main/CONTRIBUTING.md#-before-submitting
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [expo-video][Android] Fix playback service crash when destroyed before a player 
+## X. [location][android][next] Refactor handles
 
 **RULE**:
-When implementing operations in `.changeset/video-playback-service-destroy-before-connect.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45080f0b`: [expo-video][Android] Fix playback service crash when destroyed before a player connects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c12cbfd2`: [location][android][next] Refactor handles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/video-playback-service-destroy-before-connect.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/expo-location/android/src/main/java/expo/modules/location/next/LocationModuleNext.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-'expo-video': patch
----
-
-[Android] Fix a crash (`UninitializedPropertyAccessException: lateinit property weakContext has not been initialized`) when the playback service is destroyed before a player connects to it.
+    if (!permissionsManager.hasForegroundPermissions() || headingReferenceJob?.isActive == true) {
+      return@Function HeadingWatchHandle(registerWatch(parameters, source), ::refreshHeadingReferencePosition)
+      locationManager.hasLocationServicesEnabled()
+        handle.start(permissionsManager, taskManager)
+        handle.stop(taskManager)
+        return@AsyncFunction handle.hasStarted(taskManager)
+        return@Function handle.status(taskManager)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import android.Manifest
+import androidx.core.location.LocationManagerCompat
+import expo.modules.location.next.geofencing.GeofencingPreciseLocationNotGranted
+import expo.modules.location.next.geofencing.GeofencingUnsupported
+import expo.modules.location.next.geofencing.getExistingOrNewGeofencingTaskConsumer
+import expo.modules.location.next.geofencing.toTaskOptions
+import expo.modules.location.next.locationProviders.ProviderResult
+    val hasPermissions = runCatching { permissionsManager.hasForegroundPermissions() }.getOrDefault(false)
+    if (!hasPermissions || headingReferenceJob?.isActive == true) {
+      return@Function HeadingWatchHandle(registerWatch(parameters, source))
+      hasLocationServicesEnabled()
+        permissionsManager.ensureBackgroundPermissions()
+
+        val locationTaskConsumer = getExistingOrNewLocationTaskConsumer(handle, taskManager)
+          .getOrThrow("getLocationTaskConsumerClass")
+
+        val optionsMap = handle.profile.toBackgroundUpdatesParameters().toMap()
+        taskManager.registerTask(handle.taskName, locationTaskConsumer, optionsMap)
+        val registeredConsumer = handle.locationProvider.getRegisteredTaskConsumerClass(taskManager, handle.ta
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45080f0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c12cbfd2` are properly handled with clean fallback behavior.

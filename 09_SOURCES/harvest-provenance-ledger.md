@@ -21397,3 +21397,7 @@ Every entry in this ledger must capture:
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `745a3c7a` | Multi-dimensional audit evidence | 2026-12-23T17:26:51.470Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `6b00df1f` | Multi-dimensional audit evidence | 2026-12-23T17:26:53.710Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2363bb29` | Multi-dimensional audit evidence | 2026-12-23T17:27:00.864Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-23T17:45:34.650Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `6e9aec54` | Multi-dimensional audit evidence | 2026-12-23T17:45:37.376Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `c12cbfd2` | Multi-dimensional audit evidence | 2026-12-23T17:45:43.731Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f7384233` | Multi-dimensional audit evidence | 2026-12-23T17:45:51.592Z |

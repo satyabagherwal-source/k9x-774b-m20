@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T17:09:25.286Z",
+  "updated_at": "2026-12-23T17:45:58.130Z",
   "stats": {
-    "total_discovered": 22160,
-    "approved_pending_harvest": 21081,
+    "total_discovered": 22164,
+    "approved_pending_harvest": 21085,
     "harvested_count": 0,
     "rejected_count": 1079,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21030,
+      "COMMUNITY_AND_EXPERT": 21034,
       "OFFICIAL_DOCUMENTATION": 673,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -479999,6 +479999,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
         "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-81EBE7684C88": {
+      "id": "SRC-81EBE7684C88",
+      "url": "https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md",
+      "title": "https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T17:45:57.281Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-2E468C7F9BA2": {
+      "id": "SRC-2E468C7F9BA2",
+      "url": "https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md",
+      "title": "https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T17:45:57.550Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-9B23F8E408AA": {
+      "id": "SRC-9B23F8E408AA",
+      "url": "https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md",
+      "title": "https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T17:45:57.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-236FAAFD3369": {
+      "id": "SRC-236FAAFD3369",
+      "url": "https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md",
+      "title": "https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T17:45:58.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
       }
     }
   }

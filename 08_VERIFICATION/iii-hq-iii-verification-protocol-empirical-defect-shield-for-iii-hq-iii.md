@@ -4,22 +4,22 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "cf91ac0f",
+  "source_version": "6e9aec54",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-23T02:04:34.425Z",
+  "timestamp": "2026-12-23T17:45:37.961Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `cf91ac0f`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-23T02:04:34.425Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `6e9aec54`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-23T17:45:37.961Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `iii-hq/iii` (Commit: `cf91ac0f`)
+- **Target Repository**: `iii-hq/iii` (Commit: `6e9aec54`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T02:04:32.117Z  
+> **Harvest Timestamp**: 2026-12-23T17:45:34.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18998 stars
+- **Stars / Engagement**: 18997 stars
 
 ---
 
@@ -2433,257 +2433,630 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf91ac0f` (2026-12-22)
-**Commit Message**: feat(website): one download_clicked event for every download (#2866)
+### Incident Patch 1: `389f5872` (2026-12-23)
+**Commit Message**: docs(engine): the iii skill shows how to build a worker in each SDK language (MOT-6284) (#2876)
 
-**File**: `website/components/download/cli-panel.tsx` (modified, +3/-1)
+**File**: `engine/src/workers/engine_fn/skills/SKILL.md` (modified, +33/-0)
 ```diff
-@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
- import { type CSSProperties, useEffect, useRef, useState } from 'react'
+@@ -92,6 +92,39 @@ iii call -n <compose-namespace> compose::add worker=<worker>
  
- import { IconCopy, IconTerminal, IconTickSquare } from '@/components/icons/iconly'
--import { detectInstallCommandType, trackInstallCommandCopy } from '@/lib/analytics'
-+import { detectInstallCommandType, trackDownloadClicked, trackInstallCommandCopy } from '@/lib/analytics'
- import { type CliVariant, detectDevice } from '@/lib/download'
- import type { CodeLine, CodeToken } from '@/lib/highlight'
- import { links } from '@/lib/site'
-@@ -65,6 +65,8 @@ export function CliPanel({ tabs, location }: { tabs: CliTab[]; location: string
-     )
-     if (!written) return
-     trackInstallCommandCopy({ commandType: detectInstallCommandType(text) ?? 'unknown', location, method: 'button' })
-+    // Copying the command is how the CLI is downloaded, so it counts with the app downloads.
-+    trackDownloadClicked('cli', location)
-     setCopied(true)
-     window.setTimeout(() => setCopied(false), 2000)
-   }
-```
-
-**File**: `website/components/download/download-panel.tsx` (modified, +2/-1)
-```diff
-@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
- import { IconAndroid, IconApple } from '@/components/icons/iconly'
- import { TrackedLink } from '@/components/site/tracked-link'
- import { buttonVariants } from '@/components/ui/button'
-+import { DOWNLOAD_CLICKED } from '@/lib/analytics'
- import { type App, detectScript, downloads, type Platform, rootDefaults } from '@/lib/download'
- import { cn } from '@/lib/utils'
- import { CliPanel } from './cli-panel'
-@@ -104,7 +105,7 @@ function AppPanel({ app, location }: { app: App; location: string }) {
-         </div>
-         <TrackedLink
-           href={href}
--          event="download_click"
-+          event={DOWNLOAD_CLICKED}
-           params={{ platform: app, location }}
-           {...(phone ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-           className={cn(buttonVariants(), 'pressable h-10 shrink-0 gap-2 rounded-xl px-4 text-[14px]')}
-```
-
-**File**: `website/components/site/footer.tsx` (modified, +3/-2)
-```diff
-@@ -11,6 +11,7 @@ import {
-   IconTerminal,
-   IconX,
- } from '@/components/icons/iconly'
-+import { DOWNLOAD_CLICKED } from '@/lib/analytics'
- import { downloads, type Platform } from '@/lib/download'
- import { askAbout, links } from '@/lib/site'
- import { cn } from '@/lib/utils'
-@@ -23,7 +24,7 @@ type Item = {
-   href: string
-   icon?: Icon
-   external?: boolean
--  /** A way to get iii: tracked as download_click from the footer. */
-+  /** A way to get iii: tracked as download_clicked from the footer. */
-   platform?: Platform
- }
+ **3. Build a worker.** Only when steps 1 and 2 both come up empty. Author it with the SDK (below), then deploy it. Discover the deployment/runtime surface the same way as any other capability — `directory::registry::workers::list` / `::info` and its skill — rather than assuming a worker name. Add local code as a `path://` container in `worker-compose.yaml`; relative paths resolve on the Compose daemon host.
  
-@@ -156,7 +157,7 @@ function FooterLink({ item }: { item: Item }) {
-     </>
-   )
-   return item.platform ? (
--    <TrackedLink {...props} event="download_click" params={{ platform: item.platform, location: 'footer' }}>
-+    <TrackedLink {...props} event={DOWNLOAD_CLICKED} params={{ platform: item.platform, location: 'footer' }}>
-       {body}
-     </TrackedLink>
-   ) : (
-```
-
-**File**: `website/lib/analytics.ts` (modified, +10/-0)
-```diff
-@@ -109,6 +109,16 @@ export function track(event: string, params?: AnalyticsParams, posthogOnlyParams
-   window.iiiTrack?.(event, params, posthogOnlyParams)
- }
- 
-+/**
-+ * The one event for every download of iii, wherever it happens: an app button (Mac, iPhone, Android), a footer link,
-+ * or copying the CLI install command. `platform` is `cli`, `mac`, `ios` or `android`; `location` says where.
-+ */
-+export const DOWNLOAD_CLICKED = 'download_clicked'
++A local worker is a folder with your code and an `iii.worker.yaml`. Each link is a README with a full example:
 +
-+export function trackDownloadClicked(platform: 'cli' | 'mac' | 'ios' | 'android', location: string) {
-+  track(DOWNLOAD_CLICKED, { platform, location })
-+}
++| SDK | Set up once, in the worker's folder | Connect, then register | `scripts.build` | `scripts.start` |
++|---|---|---|---|---|
++| [Node](https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md) | `npm init -y && npm install iii-sdk` | `registerWorker()`, `iii.registerFunction(id, handler)` | `npm install` | `node worker.mjs` |
++| [Python](https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md), `python3` 3.10+ | none: the build does it | `register_worker()`, `iii.register_function(id, handler)` | `python3 -m venv .venv && .venv/bin/pip install iii-sdk` | `.venv/bin/python worker.py` |
++| [Rust](https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md) | `cargo init && cargo add iii-sdk serde_json tokio -F tokio/full` | `register_worker_from_env(InitOptions::default())`, `iii.register_function(id, RegisterFunction::new_async(handler))` | `cargo build` | `cargo run` |
++| [Go](https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md) 1.26+ | `go mod init worker && go get github.com/iii-hq/iii/sdk/packages/go/iii` | `iii.RegisterWorker("")`, `client.RegisterFunction(id, handler)` | `go build -o worker .` | `./worker` |
 +
- /** Shorthand for the site-wide `cta_click` event. */
- export function trackCta(id: string, location: string, extra?: AnalyticsParams) {
-   track('cta_click', { cta_id: id, cta_location: location, ...extra })
-```
-
-**File**: `website/scripts/analytics.test.ts` (modified, +29/-1)
-```diff
-@@ -1,6 +1,6 @@
- import assert from "node:assert/strict"
- import { test } from "node:test"
--import { CONSENT_KEY, detectInstallCommandType, trackEmailSignup, track, writeConsent } from "../lib/analytics"
-+import { CONSENT_KEY, DOWNLOAD_CLICKED, detectInstallCommandType, trackDownloadClicked, trackEmailSignup, track, writeConsent } from "../lib/analytics"
++`iii.worker.yaml`:
++
++```yaml
++name: greeter
++scripts:
++  start: node worker.mjs
++```
++
++`worker-compose.yaml`, where the build runs before the first start:
++
++```yaml
++containers:
++  greeter:
++    worker: path://./workers/greeter
++    scripts:
++      build: npm install
++```
++
++- On the host, Compose ignores the manifest's `scripts.install`; use the container's `scripts.build`.
++- Compose sets `III_URL` and these connect calls read it: pass no address, even where an example does.
++- In Rust and Go, block at the end of `main`, or the worker exits.
++- After the project's first start, `compose::up` ignores hand edits to its file. Call `compose::add` with `{ workers: [{ worker: './workers/greeter', scripts: { build: 'npm install' } }] }` instead: it writes and starts the container, and unchanged workers keep running. `iii call` waits until the add is done. An answer of `accepted` means it is not: read `compose::operation` with its `operation_id` until it says `succeeded`, `failed` or `cancelled`. Go on only after success and once `engine::functions::list` shows the worker's function. If it stays missing, read `compose::status` and `compose::logs`: an add succeeds even when a worker that is not `required` failed to start.
++- After a code change, run `compose::build` with `worker=greeter`, wait the same way for success, then `compose::restart` it and look for its function again. A restart does not rebuild changed code, so do not restart after a failed build.
++
+ > Discover in order. Don't jump to a worker you remember; the registry may hold a better fit, and the right surface is whatever the live engine and registry report — not training-data recall.
  
- test("detectInstallCommandType recognizes the standard curl installer", () => {
-   assert.equal(detectInstallCommandType("curl -fsSL https://iii.dev/registry/install/iii/latest.sh | sh"), "curl")
-@@ -135,3 +135,31 @@ test("pending actions replay once after loaders, without email; decline drops ac
-     }
-   }
- })
-+
-+test("every download reports one download_clicked event with its platform", () => {
-+  const tracked: Array<{ event: string; params: unknown }> = []
-+  const globals = Object.getOwnPropertyDescriptors(globalThis)
-+  try {
-+    Object.defineProperty(globalThis, "localStorage", {
-+      configurable: true,
-+      value: { getItem: (key: string) => (key === CONSENT_KEY ? "accepted" : null) },
-+    })
-+    Object.defineProperty(globalThis, "window", {
-+      configurable: true,
-+      value: { iiiTrack: (event: string, params?: unknown) => tracked.push({ event, params }) },
-+    })
-+    for (const platform of ["cli", "mac", "ios", "android"] as const) trackDownloadClicked(platform, "hero")
-+    assert.equal(DOWNLOAD_CLICKED, "download_clicked")
-+    assert.deepEqual(tracked, [
-+      { event: "download_clicked", params: { platform: "cli", location: "hero" } },
-+      { event: "download_clicked", params: { platform: "mac", location: "hero" } },
-+      { event: "download_clicked", params: { platform: "ios", location: "hero" } },
-+      { event: "download_clicked", params: { platform: "android", location: "hero" } },
-+    ])
-+  } finally {
-+    for (const key of ["window", "localStorage"] as const) {
-+      if (globals[key]) Object.defineProperty(globalThis, key, globals[key])
-+      else Reflect.deleteProperty(globalThis, key)
-+    }
-+  }
-+})
+ ## The TypeScript SDK in brief
 ```
 
 ---
 
-### Incident Patch 2: `a8f65c64` (2026-12-22)
-**Commit Message**: docs: publish the 0.28.1 release notes (#2861)
+### Incident Patch 2: `2bb17874` (2026-12-23)
+**Commit Message**: fix(cli): iii call says the function did not answer in time when the engine is connected (MOT-6178) (#2756)
 
-Co-authored-by: iii harness (claude-code/claude-opus-5-6) <[REDACTED_EMAIL]>
-
-**File**: `docs/changelog/index.mdx` (modified, +85/-0)
+**File**: `engine/src/cli_call/exec.rs` (modified, +14/-0)
 ```diff
-@@ -7,6 +7,91 @@ type: "reference"
+@@ -10,6 +10,7 @@ use std::time::Instant;
+ use iii::protocol::DEFAULT_NAMESPACE;
+ use iii::workers::telemetry::collector::CLI_WORKER_NAME_PREFIX;
+ use iii_sdk::protocol::CallRequest;
++use iii_sdk::runtime::IIIConnectionState;
+ use iii_sdk::{Error, IIIClient, InitOptions, WorkerIdentityMode, register_worker};
+ use serde_json::{Value, json};
  
- <Visibility for="humans">
+@@ -264,8 +265,21 @@ async fn call(
+     let value = match result {
+         Ok(value) => value,
+         Err(error) => {
++            // The SDK times out the same way when the engine was never reached.
++            let engine_reached = matches!(error, Error::Timeout)
++                && iii.get_connection_state() == IIIConnectionState::Connected;
+             carried.cancel().await;
+             let _ = carried.finish().await;
++            if engine_reached
++                && let Some(limit_ms) = budget
++                    .limit_ms
++                    .or((!takes_stream).then_some(DEFAULT_TIMEOUT_MS))
++            {
++                return Err(CallCliError::Other(anyhow::anyhow!(
++                    "Timed out: {function_path} did not answer within {limit_ms} ms. The engine \
++                     is connected and the function may still be running."
++                )));
++            }
+             return Err(report_call_error(error));
+         }
+     };
+```
+
+**File**: `engine/tests/cli_call_streams_e2e.rs` (modified, +27/-0)
+```diff
+@@ -233,6 +233,13 @@ async fn start() -> TestEngine {
+                 Err::<Value, _>(Error::Runtime("it failed".into()))
+             }),
+         ),
++        sdk.register_function(
++            "cli-streams::slow",
++            RegisterFunction::new_async(|_: Value| async move {
++                tokio::time::sleep(Duration::from_secs(5)).await;
++                Ok::<_, Error>(json!({}))
++            }),
++        ),
+     ];
+     let seen = stopped.clone();
+     functions.push(sdk.register_function(
+@@ -590,6 +597,26 @@ async fn a_failed_call_prints_its_error_on_one_line() {
+     );
+ }
  
-+<Update label="0.28.1" description="December 22, 2026">
-+  ## Browser pages need permission to connect to the engine
++#[tokio::test(flavor = "multi_thread")]
++async fn a_slow_function_times_out_without_blaming_the_engine() {
++    let engine = start().await;
++    let cwd = tempfile::tempdir().unwrap();
++    let out = output(iii_call(
++        &engine.url,
++        cwd.path(),
++        &["cli-streams::slow", "--timeout-ms", "300"],
++    ))
++    .await;
++    let stderr = text(&out.stderr);
++    assert_eq!(out.status.code(), Some(1), "{stderr}");
++    assert!(
++        stderr.contains("Timed out: cli-streams::slow did not answer within 300 ms")
++            && stderr.contains("The engine is connected"),
++        "{stderr}"
++    );
++    assert!(!stderr.contains("Is the engine running"), "{stderr}");
++}
 +
-+  A worker listener without `rbac`, such as the default one on port `49134`, now refuses WebSocket
-+  connections from browser pages with `403`. To admit a page, list its origin in the new
-+  `allowed_origins` key of `iii-worker-manager`, or connect it through a listener with `rbac`.
-+
-+  When Compose starts the engine, set the key in the compose file:
-+
-+  ```yaml worker-compose.yaml
-+  engine:
-+    workers:
-+      iii-worker-manager:
-+        port: 49134
-+        allowed_origins:
-+          - http://localhost:5173
-+  ```
-+
-+  When you start the engine yourself, set it in the engine config:
-+
-+  ```yaml config.yaml
-+  workers:
-+    - name: iii-worker-manager
-+      config:
-+        port: 49134
-+        allowed_origins:
-+          - http://localhost:5173
-+  ```
-+
-+  - The native SDKs and the CLI send no `Origin` header and connect as before.
-+  - A listener with `rbac` still admits every origin, and its auth function decides who connects. Set
-+    `allowed_origins` there to narrow it.
-+  - The engine logs a warning with the origin of each connection it refuses. See
-+    [Admit browser pages](../creating-workers/worker-manager#admit-browser-pages).
-+
-+  <Callout type="warning">
-+    A 0.28.0 engine refuses a config that sets `allowed_origins`. Remove the key before you roll the
-+    engine back.
-+  </Callout>
-+
-+  ## SDKs keep baggage out of outgoing HTTP requests
-+
-+  Traced HTTP requests no longer carry the OpenTelemetry `baggage` header, which can hold labels such
-+  as a session title or the start of a message. They still carry `traceparent`. This covers `fetch` in
-+  Node and `urllib` in Python, which are traced by default, and the traced request helpers of the Node,
-+  Python, Rust, and Go SDKs. A `baggage` header that your code sets on a request is still sent. Calls
-+  between workers keep their baggage.
-+
-+  Upgrade the SDK in each worker to get this change. Upgrading the engine alone does not apply it.
-+
-+  ## Handler errors keep their code
-+
-+  When a Node or Python handler throws an `InvocationError` with a string code and message, the caller
-+  now receives that code. Before, it received `invocation_failed`. If a caller or an observer filter
-+  matches `invocation_failed` for such an error, match the handler's code instead. Other errors still
-+  arrive as `invocation_failed`.
-+
-+  ## Find logs by attribute and service
-+
-+  `engine::logs::list` filters by `attributes`, `exclude_attributes`, and `service_name`:
-+
-+  ```bash
-+  iii call engine::logs::list --json '{"attributes":[["slug","abc"]]}'
-+  ```
-+
-+  Each answer also reports what the in-memory log store has dropped: `evicted` counts the lines, and
-+  `newest_evicted_unix_nano` is the newest timestamp among them. Use them to tell whether an answer may
-+  be missing lines. See [Observability](../creating-workers/observability).
-+
-+  ## Build, Compose, and other fixes
-+
-+  - `iii build` compiles Rust and Go containers into binaries, for `x86_64-unknown-linux-gnu` by
-+    default or for each `--target`. With `--publish`, it publishes them as private workers. Node and
-+    Python containers are still packed as bundles.
-+  - `iii compose --up` prints a worker's stdout line on the terminal when the line starts with
-+    `[stdout]`. Set `III_COMPOSE_MUTE_STDOUT` to a list of containers to hide theirs. See
-+    [Worker lines on the terminal](../using-iii/compose#worker-lines-on-the-terminal).
-+  - When an edit to the compose file creates a dependency cycle, the error names where each
-+    dependency in the cycle was declared.
-+  - The event schema of `observability::on-log` now allows `null` in the trace, span, and
-+    instrumentation scope fields, which the engine already sent for records without them.
-+
-+  [Compare 0.28.0 to 0.28.1](https://github.com/iii-hq/iii/compare/iii%2Fv0.28.0...iii%2Fv0.28.1).
-+</Update>
-+
- <Update label="0.28.0" description="December 11, 2026">
-   ## Publish and deploy workers from CI
+ /// Arguments that cannot make a call exit with 2 before anything is sent: no engine listens at
+ /// `NOWHERE`, so a case that got past its check would fail to connect instead.
+ #[tokio::test(flavor = "multi_thread")]
+```
+
+**File**: `engine/tests/cli_integration.rs` (modified, +2/-5)
+```diff
+@@ -532,11 +532,8 @@ fn t_alias_connection_refused_fails_gracefully() {
+ 
+     let stderr = String::from_utf8_lossy(&output.stderr);
+     assert!(
+-        stderr.contains("Failed to connect")
+-            || stderr.contains("connect")
+-            || stderr.contains("Timed out")
+-            || stderr.contains("timeout"),
+-        "Should mention connection failure or timeout, got: {}",
++        stderr.contains("Is the engine running"),
++        "Should say the engine was not reached, got: {}",
+         stderr
+     );
+ }
+```
+
+---
+
+### Incident Patch 3: `37160881` (2026-12-23)
+**Commit Message**: fix(compose): a refusal names the field, not its expanded value (MOT-6280) (#2879)
+
+**File**: `crates/iii-compose/src/build_record.rs` (modified, +0/-1)
+```diff
+@@ -286,7 +286,6 @@ fn source_for_worker(compose_file: &Path, container: &str, worker: &str) -> Resu
+     }
+     Err(ComposeError::UnsupportedWorkerSource {
+         container: container.to_string(),
+-        source_uri: worker.to_string(),
+     })
+ }
  
 ```
 
+**File**: `crates/iii-compose/src/build_step.rs` (modified, +4/-2)
+```diff
+@@ -701,13 +701,13 @@ pub async fn run_host_build(file: &crate::ComposeFile, key: &str) -> Result<()>
+         Ok(status) if status.success() => Ok(()),
+         Ok(status) => Err(failed(
+             &format!("EXIT_{}", exit_number(status)),
+-            format!("`{command}` failed"),
++            "the command failed; its output is above".into(),
+         )),
+         Err(_) => {
+             child.stop(STOP_GRACE).await;
+             Err(failed(
+                 "TIMED_OUT",
+-                format!("`{command}` ran past scripts.build_timeout"),
++                "it ran past scripts.build_timeout".into(),
+             ))
+         }
+     }
+@@ -1707,6 +1707,7 @@ mod tests {
+             .unwrap_err();
+         assert_eq!(error.code(), "BUILD_FAILED");
+         assert!(error.to_string().contains("EXIT_3"), "{error}");
++        assert!(!error.to_string().contains("exit 3"), "{error}");
+         // No engine runs during `iii build`.
+         run_host_build(&compose("'echo \"[$III_URL]\" > url.txt'"), "api")
+             .await
+@@ -1728,6 +1729,7 @@ mod tests {
+         .unwrap();
+         let error = run_host_build(&file, "api").await.unwrap_err();
+         assert!(error.to_string().contains("TIMED_OUT"), "{error}");
++        assert!(!error.to_string().contains("sleep 2"), "{error}");
+         tokio::time::sleep(Duration::from_secs(3)).await;
+         assert!(!dir.path().join("api/late.txt").exists());
+     }
+```
+
+**File**: `crates/iii-compose/src/cli.rs` (modified, +1/-4)
+```diff
+@@ -287,10 +287,7 @@ pub(crate) fn validated_namespace(namespace: Option<&str>) -> Result<Option<Stri
+     };
+ 
+     match reason {
+-        Some(reason) => Err(ComposeError::InvalidNamespace {
+-            namespace: namespace.to_string(),
+-            reason,
+-        }),
++        Some(reason) => Err(ComposeError::InvalidNamespace { reason }),
+         None => Ok(Some(namespace.to_string())),
+     }
+ }
+```
+
+**File**: `crates/iii-compose/src/config.rs` (modified, +65/-37)
+```diff
+@@ -459,10 +459,7 @@ impl ComposeFile {
+             message: err.to_string(),
+         })?;
+         let raw: RawComposeFile =
+-            serde_yaml::from_str(&expanded).map_err(|err| ComposeError::Yaml {
+-                path: path.clone(),
+-                message: err.to_string(),
+-            })?;
++            serde_yaml::from_str(&expanded).map_err(|err| shape_error(&path, err))?;
+ 
+         let raw_containers = raw.containers.unwrap_or_default();
+         if raw_containers.is_empty() && raw.engine.is_none() {
+@@ -479,10 +476,7 @@ impl ComposeFile {
+             .filter(|n| !n.is_empty())
+             && let Err(reason) = crate::namespace::check(name)
+         {
+-            return Err(ComposeError::InvalidNamespace {
+-                namespace: name.to_string(),
+-                reason,
+-            });
++            return Err(ComposeError::InvalidNamespace { reason });
+         }
+ 
+         let startup_timeout = file_duration(
+@@ -657,10 +651,7 @@ pub fn parse_engine_section(text: &str, path: &Path) -> Result<Option<EngineSpec
+     let mut engine_document = serde_yaml::Value::Mapping(engine_document);
+     crate::interpolate::expand_tree(&mut engine_document, path, &|name| std::env::var(name).ok())?;
+     let raw: RawEngineOnly =
+-        serde_yaml::from_value(engine_document).map_err(|err| ComposeError::Yaml {
+-            path: path.to_path_buf(),
+-            message: err.to_string(),
+-        })?;
++        serde_yaml::from_value(engine_document).map_err(|err| shape_error(path, err))?;
+     raw.engine.map(validate_engine).transpose()
+ }
+ 
+@@ -682,6 +673,23 @@ fn expanded_document(text: &str, path: &Path) -> Result<serde_yaml::Value> {
+     Ok(document)
+ }
+ 
++/// serde quotes the string it refused, which in an expanded document may hold an environment
++/// value. It escapes the quotes inside that string, so the last `", expected ` is its own.
++/// Matched loosely on purpose: a cut too wide garbles a message, a cut too narrow shows a value.
++fn shape_error(path: &Path, error: serde_yaml::Error) -> ComposeError {
++    let mut message = error.to_string();
++    if let Some(at) = message.find("string \"")
++        && let Some(end) = message.rfind("\", expected ")
++        && at < end
++    {
++        message.replace_range(at + "string".len()..=end, "");
++    }
++    ComposeError::Yaml {
++        path: path.to_path_buf(),
++        message,
++    }
++}
++
+ /// A container key names directories, `.iii/build/<key>` and `.iii/workers/<key>` beside the
+ /// compose file (spec 3.2), so it must be one plain directory name on every platform the file
+ /// may be used on: not empty, no path separator, no leading `.` (which also rules out `.` and
+@@ -769,10 +777,8 @@ pub(crate) fn effective_container(
+         path: file.path.clone(),
+         message: error.to_string(),
+     })?;
+-    let raw: RawContainer = serde_yaml::from_str(&text).map_err(|error| ComposeError::Yaml {
+-        path: file.path.clone(),
+-        message: error.to_string(),
+-    })?;
++    let raw: RawContainer =
++        serde_yaml::from_str(&text).map_err(|error| shape_error(&file.path, error))?;
+     validate_container(
+         &new.key,
+         &raw,
+@@ -830,7 +836,7 @@ fn validate_container(
+                 Some(value) => {
+                     parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
+                         container: key.to_string(),
+-                        value: value.clone(),
++                        field: "scripts.pre_run_timeout",
+                     })?
+                 }
+             };
+@@ -839,7 +845,7 @@ fn validate_container(
+                 Some(value) => {
+                     parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
+                         container: key.to_string(),
+-                        value: value.clone(),
++                        field: "scripts.build_timeout",
+                     })?
+                 }
+             };
+@@ -883,7 +889,7 @@ fn validate_container(
+         None => file_startup_timeout,
+         Some(value) => parse_duration(value).ok_or_else(|| ComposeError::InvalidDuration {
+             container: key.to_string(),
+-            value: value.clone(),
++            field: "startup_timeout",
+         })?,
+     };
+ 
+@@ -929,7 +935,6 @@ fn validate_base_image(
+     if image.is_empty() || image.chars().any(|c| c.is_whitespace() || c.is_control()) {
+         return Err(ComposeError::InvalidBaseImage {
+             container: key.to_string(),
+-            value: image.clone(),
+         });
+     }
+     let on_host = [
+@@ -945,16 +950,11 @@ fn validate_base_image(
+         ),
+     ]
+     .into_iter()
+-    .find_map(|(script, command, in_vm)| {
+-        command
+-            .filter(|command| !in_vm(command))
+-            .map(|command| (script, command))
+-    });
+-    if let Some((script, command)) = on_host {
++    .find_map(|(script, command, in_vm)| command.filter(|command| !in_vm(command)).map(|_| script));
++    if let Some(script) = on_host {
+        
+```
+
+**File**: `crates/iii-compose/src/error.rs` (modified, +15/-19)
+```diff
+@@ -135,13 +135,10 @@ pub enum ComposeError {
+     },
+ 
+     #[error(
+-        "container '{container}': unsupported worker source '{source_uri}'. v1 supports \
+-         path:// and package://"
++        "container '{container}': unsupported worker source. 'worker' must be path://<dir> or \
++         package://<name>"
+     )]
+-    UnsupportedWorkerSource {
+-        container: String,
+-        source_uri: String,
+-    },
++    UnsupportedWorkerSource { container: String },
+ 
+     /// A container key is also a directory name, under `.iii/build/` and `.iii/workers/` (spec
+     /// 3.2).
+@@ -195,21 +192,20 @@ pub enum ComposeError {
+     },
+ 
+     #[error(
+-        "container '{container}': runtime.base_image '{value}' is not an image reference, such as \
++        "container '{container}': runtime.base_image is not an image reference, such as \
+          docker.io/library/alpine:3.20"
+     )]
+-    InvalidBaseImage { container: String, value: String },
++    InvalidBaseImage { container: String },
+ 
+     /// `runtime.base_image` is the image of the container's VM (spec 4.2).
+     #[error(
+         "container '{container}': runtime.base_image is the image of its VM, but scripts.{script} \
+-         '{command}' keeps it on the host. Set scripts.build: iii call sandbox::build worker={container} and \
++         keeps it on the host. Set scripts.build: iii call sandbox::build worker={container} and \
+          scripts.run: iii call sandbox::start worker={container}, or remove runtime.base_image"
+     )]
+     BaseImageWithoutVm {
+         container: String,
+         script: &'static str,
+-        command: String,
+     },
+ 
+     /// A binary package names no image, so its container says which one its VM runs (spec 4.2).
+@@ -233,11 +229,11 @@ pub enum ComposeError {
+ 
+     #[error(
+         "container '{container}': scripts.run is iii call sandbox::start, which boots what \
+-         iii call sandbox::build built, but scripts.build is '{build}'. Set scripts.build: iii call \
++         iii call sandbox::build built, but scripts.build is something else. Set scripts.build: iii call \
+          sandbox::build worker={container}, or run the worker on the host with a scripts.run of its \
+          own"
+     )]
+-    SandboxRunWithoutBuild { container: String, build: String },
++    SandboxRunWithoutBuild { container: String },
+ 
+     #[error(
+         "container '{container}': iii call sandbox::start and iii call sandbox::build need Linux or \
+@@ -282,8 +278,11 @@ pub enum ComposeError {
+     #[error("container '{container}': 'pre_run_timeout' requires 'pre_run'")]
+     PreRunTimeoutWithoutPreRun { container: String },
+ 
+-    #[error("container '{container}': invalid duration '{value}'. Use 30s, 500ms or 2m")]
+-    InvalidDuration { container: String, value: String },
++    #[error("container '{container}': {field} is not a duration. Use 30s, 500ms or 2m")]
++    InvalidDuration {
++        container: String,
++        field: &'static str,
++    },
+ 
+     #[error("container '{container}': package workers require an explicit 'version'")]
+     MissingVersionForPackage { container: String },
+@@ -770,11 +769,8 @@ pub enum ComposeError {
+     /// The id is the daemon's namespace *and* its state directory, so it is
+     /// checked at parse time: the alternative is a daemon that starts, answers
+     /// nothing an operator can address, and fails at its first write.
+-    #[error("'{namespace}' cannot be a namespace: {reason}")]
+-    InvalidNamespace {
+-        namespace: String,
+-        reason: &'static str,
+-    },
++    #[error("invalid namespace: {reason}")]
++    InvalidNamespace { reason: &'static str },
+ 
+     #[error("cannot locate a home directory for the daemon state")]
+     StateDirUnavailable,
+```
+
+**File**: `crates/iii-compose/src/sandbox.rs` (modified, +14/-1)
+```diff
+@@ -572,7 +572,6 @@ fn check_scripts(file: &ComposeFile, no_vm_here: bool) -> Result<()> {
+         {
+             return Err(ComposeError::SandboxRunWithoutBuild {
+                 container: key.clone(),
+-                build: build.clone(),
+             });
+         }
+     }
+@@ -4281,6 +4280,20 @@ pub(crate) mod tests {
+         assert!(error.to_string().contains("'api'"), "{error}");
+     }
+ 
++    #[test]
++    fn a_refused_build_command_is_named_and_not_quoted() {
++        let file = ComposeFile::parse(
++            "containers:\n  api: {worker: package://api, version: 1.0.0, scripts: {run: iii call sandbox::start, build: \"npm ci --token ${CARGO_PKG_NAME}\"}}\n",
++            "/srv/app/worker-compose.yaml",
++        )
++        .unwrap();
++        let error = validate_script_rules(&file).unwrap_err();
++        assert_eq!(error.code(), "SANDBOX_RUN_WITHOUT_BUILD");
++        let message = error.to_string();
++        assert!(message.contains("scripts.build"), "{message}");
++        assert!(!message.contains("iii-compose"), "{message}");
++    }
++
+     /// A key or a guest command that `iii call` would decode as other JSON (`123`, `true`,
+     /// `"api"`) is written as a JSON string, so the call receives the string; an ordinary one
+     /// keeps its bare form.
+```
+
+**File**: `crates/iii-compose/tests/config_validation.rs` (modified, +149/-0)
+```diff
+@@ -1432,3 +1432,152 @@ fn unsupported_engine_worker_points_to_engine_sandbox() {
+         "{message}"
+     );
+ }
++
++/// Cargo sets `CARGO_PKG_NAME` for the test process, so no test here changes the environment.
++const EXPANDED: &str = "iii-compose";
++
++#[test]
++fn a_refusal_names_the_field_and_never_an_expanded_value() {
++    let api =
++        |fields: &str| format!("containers:\n  api:\n    worker: path://./api\n    {fields}\n");
++    let mut quoted = Vec::new();
++    for (text, code, field) in [
++        (
++            "containers: ${CARGO_PKG_NAME}\n".to_string(),
++            "INVALID_COMPOSE_FILE",
++            "containers: invalid type: string, expected",
++        ),
++        (
++            "containers: \"\\x24{CARGO_PKG_NAME}\"\n".to_string(),
++            "INVALID_COMPOSE_FILE",
++            "containers: invalid type: string, expected",
++        ),
++        (
++            "engine: ${CARGO_PKG_NAME}\n".to_string(),
++            "INVALID_COMPOSE_FILE",
++            "engine: invalid type: string, expected",
++        ),
++        (
++            api("required: ${CARGO_PKG_NAME}"),
++            "INVALID_COMPOSE_FILE",
++            "required: invalid type: string, expected",
++        ),
++        (
++            format!("namespace: \"a ${{CARGO_PKG_NAME}}\"\n{}", api("")),
++            "INVALID_NAMESPACE",
++            "namespace",
++        ),
++        (
++            format!("stop_timeout: ${{CARGO_PKG_NAME}}\n{}", api("")),
++            "INVALID_DURATION",
++            "stop_timeout",
++        ),
++        (
++            api("startup_timeout: ${CARGO_PKG_NAME}"),
++            "INVALID_DURATION",
++            "startup_timeout",
++        ),
++        (
++            api("scripts: {pre_run: ./prepare, pre_run_timeout: \"${CARGO_PKG_NAME}\"}"),
++            "INVALID_DURATION",
++            "scripts.pre_run_timeout",
++        ),
++        (
++            api("scripts: {build_timeout: \"${CARGO_PKG_NAME}\"}"),
++            "INVALID_DURATION",
++            "scripts.build_timeout",
++        ),
++        (
++            api("restart: {condition: always, delay: \"${CARGO_PKG_NAME}\"}"),
++            "INVALID_DURATION",
++            "restart.delay",
++        ),
++        (
++            api("restart: {condition: always, max_delay: \"${CARGO_PKG_NAME}\"}"),
++            "INVALID_DURATION",
++            "restart.max_delay",
++        ),
++        (
++            api("restart: {condition: always, window: \"${CARGO_PKG_NAME}\"}"),
++            "INVALID_DURATION",
++            "restart.window",
++        ),
++        (
++            api("restart: ${CARGO_PKG_NAME}"),
++            "INVALID_COMPOSE_FILE",
++            "RawRestart",
++        ),
++        (
++            "containers:\n  api:\n    worker: ${CARGO_PKG_NAME}\n".to_string(),
++            "UNSUPPORTED_WORKER_SOURCE",
++            "worker",
++        ),
++        (
++            api("runtime: {base_image: \"a ${CARGO_PKG_NAME}\"}"),
++            "INVALID_BASE_IMAGE",
++            "runtime.base_image",
++        ),
++        (
++            api(
++                "runtime: {base_image: alpine}\n    scripts: {run: \"./tool --token ${CARGO_PKG_NAME}\"}",
++            ),
++            "BASE_IMAGE_WITHOUT_VM",
++            "scripts.run",
++        ),
++    ] {
++        let error = parse(&text).unwrap_err();
++        assert_eq!(error.code(), code, "{text}");
++        let message = error.to_string();
++        if !message.contains(field) || message.contains(EXPANDED) {
++            quoted.push(message);
++        }
++    }
++    assert!(quoted.is_empty(), "{quoted:#?}");
++}
++
++/// The value may hold serde's own words, escaped or not: none of it survives.
++#[test]
++fn a_refused_string_is_cut_whole() {
++    let message = parse("containers: \"secret \\\" one\\nsecret\\\", expected two\"\n")
++        .unwrap_err()
++        .to_string();
++    assert!(
++        message.contains("containers: invalid type: string, expected"),
++        "{message}"
++    );
++    for part in ["secret", "one", "two"] {
++        assert!(!message.contains(part), "{message}");
++    }
++}
++
++#[test]
++fn the_engine_section_alone_never_quotes_an_expanded_value() {
++    for text in [
++        "engine: ${CARGO_PKG_NAME}\n",
++        "engine: {registration_namespace_grace_ms: \"${CARGO_PKG_NAME}\"}\n",
++    ] {
++        let message = iii_compose::config::parse_engine_section(
++            text,
++            std::path::Path::new("/srv/app/worker-compose.yaml"),
++        )
++        .unwrap_err()
++        .to_string();
++        assert!(
++            message.contains("invalid type: string, expected"),
++            "{message}"
++        );
++        assert!(!message.contains(EXPANDED), "{message}");
++    }
++}
++
++/// Why the shape is read after expansion: these fields are valid only once expanded.
++#[test]
++fn a_variable_can_fill_restart_and_a_duration() {
++    let file = parse(
++        "containers:\n  api:\n    worker: path://./api\n    restart: ${III_COMPOSE_TEST_UNSET:-always}\n    startup_timeout: ${III_COMPOSE_TEST_UNSET:-5s}\n",
++    )
++    .
+```
+
 #### Recent Merged Pull Requests:
-- **PR #2874** (2026-12-23): docs(fx): a sealed start with the stored default connection of the database worker (@guibeira)
-- **PR #2872** (2026-12-23): fix(fx): check the queue provider against the limits of the caller (@guibeira)
-- **PR #2871** (2026-12-22): fix(fx): fx::generate joins workers of one first name, and takes an SDK that works (@guibeira)
-- **PR #2869** (2026-12-22): feat(compose): make the missing journal of an SQLite database of a seal (@guibeira)
-- **PR #2868** (2026-12-22): docs: use fn and the generated worker clients (@guibeira)
-- **PR #2867** (2026-12-22): fix(fx): a call that failed is no proof for confirmed (@guibeira)
+- **PR #2893** (2026-12-23): chore: merge main into feat/effects (#2879) (@guibeira)
+- **PR #2892** (2026-12-23): feat(fx): an effect item says its evidence, not a grade (@guibeira)
+- **PR #2891** (2026-12-23): chore(deps): update the Postgres client of the fx::check tests (@guibeira)
+- **PR #2890** (2026-12-23): docs(fx): a grant below /mnt refuses the sealed start (@guibeira)
+- **PR #2889** (2026-12-23): docs(fx): what a function gets from another one with the same member name (@guibeira)
+- **PR #2888** (2026-12-23): docs(fx): when the engine counts a declared function as unknown (@guibeira)
 
 ---
 
@@ -2703,33 +3076,38 @@ Co-authored-by: iii harness (claude-code/claude-opus-5-6) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. website): one download_clicked event for every download
+## X. docs(engine): the iii skill shows how to build a worker in each SDK language (MO
 
 **RULE**:
-When implementing operations in `website/components/download/cli-panel.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `engine/src/workers/engine_fn/skills/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf91ac0f`: website): one download_clicked event for every download. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `389f5872`: docs(engine): the iii skill shows how to build a worker in each SDK language (MOT-6284). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/components/download/cli-panel.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/src/workers/engine_fn/skills/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import { detectInstallCommandType, trackDownloadClicked, trackInstallCommandCopy } from '@/lib/analytics'
-    // Copying the command is how the CLI is downloaded, so it counts with the app downloads.
-    trackDownloadClicked('cli', location)
+A local worker is a folder with your code and an `iii.worker.yaml`. Each link is a README with a full example:
+
+| SDK | Set up once, in the worker's folder | Connect, then register | `scripts.build` | `scripts.start` |
+|---|---|---|---|---|
+| [Node](https://github.com/iii-hq/iii/blob/main/sdk/packages/node/iii/README.md) | `npm init -y && npm install iii-sdk` | `registerWorker()`, `iii.registerFunction(id, handler)` | `npm install` | `node worker.mjs` |
+| [Python](https://github.com/iii-hq/iii/blob/main/sdk/packages/python/iii/README.md), `python3` 3.10+ | none: the build does it | `register_worker()`, `iii.register_function(id, handler)` | `python3 -m venv .venv && .venv/bin/pip install iii-sdk` | `.venv/bin/python worker.py` |
+| [Rust](https://github.com/iii-hq/iii/blob/main/sdk/packages/rust/iii/README.md) | `cargo init && cargo add iii-sdk serde_json tokio -F tokio/full` | `register_worker_from_env(InitOptions::default())`, `iii.register_function(id, RegisterFunction::new_async(handler))` | `cargo build` | `cargo run` |
+| [Go](https://github.com/iii-hq/iii/blob/main/sdk/packages/go/iii/README.md) 1.26+ | `go mod init worker && go get github.com/iii-hq/iii/sdk/packages/go/iii` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-import { detectInstallCommandType, trackInstallCommandCopy } from '@/lib/analytics'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf91ac0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `389f5872` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

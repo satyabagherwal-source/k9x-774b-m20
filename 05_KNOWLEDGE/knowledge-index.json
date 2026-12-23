@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T17:27:08.079Z",
+  "last_updated": "2026-12-23T17:46:03.519Z",
   "total_verified_learnings": 9394,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40176,
+  "total_items": 40180,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -60103,13 +60103,13 @@
       "rule_number": 3556,
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "2187cd4b",
+      "source_version": "f7384233",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T21:08:30.992Z"
+      "verified_at": "2026-12-23T17:45:51.095Z"
     },
     "rule-3557": {
       "learning_id": "rule-3557",
@@ -114842,10 +114842,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "62b034e3",
-      "content_hash": "26a560f022a72954ecb15433fa4544ab61a0a5407aae7e8da6d5e752bbfb8907",
+      "source_version": "c12cbfd2",
+      "content_hash": "e06d82252584bab0f7bd77380ddff8ccbf1ac6a40dbeaaddffcb800c7a131b4f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:45:04.418Z"
+      "persisted_at": "2026-12-23T17:45:44.745Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114854,10 +114854,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "62b034e3",
-      "content_hash": "7bd1613f0d3826805c25fd85f732ef8a665d77ca3e5722c737384e459f3060db",
+      "source_version": "c12cbfd2",
+      "content_hash": "be33bf209eb023509c552532f11be84e5081f13d5cf4133d1e14ca74795fa7d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:45:04.892Z"
+      "persisted_at": "2026-12-23T17:45:45.163Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114903,9 +114903,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "e267c284d6ed9973ccca81c8254533f5ca0ccc62e225b9bf065c54bc63611177",
+      "content_hash": "4f7d7de40fb2414d7afef5912dafc463f3ca838b555d71a89f3dd5ad3eafc185",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T12:23:05.126Z"
+      "persisted_at": "2026-12-23T17:46:03.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114915,9 +114915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb08957c86c3337fdf3cd4436c8924ac42ecaa2586893ffe66462fd46c23dc1d",
+      "content_hash": "1c85233bff1d9e628ed5876658e3b83aa364d396d97e34f5be359cdd6c3df1a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T12:23:05.551Z"
+      "persisted_at": "2026-12-23T17:46:03.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -239076,8 +239076,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "8eeb9a6c",
-      "content_hash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
+      "source_version": "f7384233",
+      "content_hash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239952,7 +239952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T16:33:58.820Z",
+      "verified_at": "2026-12-23T17:45:51.095Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240006,10 +240006,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8eeb9a6c",
-      "content_hash": "6445b6c1360bf89078be19aac416a0a2daa5821b998795bec2f5177280c2954e",
+      "source_version": "f7384233",
+      "content_hash": "762bd1b4c6bebd9e75d3cd9818fac0189c7de674535d31f4237b5d02dfabb69f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T16:34:01.413Z"
+      "persisted_at": "2026-12-23T17:45:53.376Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241609,13 +241609,13 @@
       "item_id": "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BMP6-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR48-merge-branch-main-of-https-github-com-nucleoidai-nucleoid.md",
       "title": "Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid",
-      "repository": "nucleoidai-nucleoid-learnings",
-      "source_version": "HEAD",
-      "content_hash": "252d6c960c9f48b616fc981a362d2d63bb028843c964d2fd1ba55e007fdfc463",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-02T21:08:38.449Z"
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "f7384233",
+      "content_hash": "3a8912012164d87e975ffa490714c22bd3672fb2ad13f37b6a6e0b51a2212a42",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T17:45:52.138Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-argmaxinc-whisperkit-coreml-learnings-core-in",
@@ -242225,10 +242225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8eeb9a6c",
-      "content_hash": "573549edfc46e3f1ccbba19d14e54c499666ef93eabcabd25a1f5b75da37e538",
+      "source_version": "f7384233",
+      "content_hash": "36b8c3714408c846fc0bca106b42073856306dbca50d10d01959517ae3233d03",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T16:34:00.441Z"
+      "persisted_at": "2026-12-23T17:45:52.600Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -252029,8 +252029,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "cf91ac0f",
-      "content_hash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
+      "source_version": "6e9aec54",
+      "content_hash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -252133,6 +252133,11 @@
           "number": 15542,
           "title": "one download_clicked event for every download",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15650,
+          "title": "docs(engine): the iii skill shows how to build a worker in each SDK language (MO",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252140,7 +252145,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T02:04:33.554Z",
+      "verified_at": "2026-12-23T17:45:36.835Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252182,10 +252187,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "cf91ac0f",
-      "content_hash": "1783ccf16bf716e3184e00cf91ad999718e8fa39fb43d158cd934c26967b425f",
+      "source_version": "6e9aec54",
+      "content_hash": "ac1dc4c51a25cea913e34e0039d6cd5e9092e25a9bc7f0a50bcfe53574c6d75a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T02:04:34.791Z"
+      "persisted_at": "2026-12-23T17:45:38.530Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -252206,10 +252211,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "cf91ac0f",
-      "content_hash": "a75a94c3808828e731b4be4ec47547766a0dc6e66bee4305ecc96cd2833738f7",
+      "source_version": "6e9aec54",
+      "content_hash": "6ecdd4a901d18d1775970ce08057deab069e843059a2beffbf770e07e0674f77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:04:35.531Z"
+      "persisted_at": "2026-12-23T17:45:39.520Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -252509,9 +252514,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dc122493b8b1b28af40b54502d7fe20c6a756bb9130e122390ab1857973f2ad",
+      "content_hash": "1f6df0c7df3b71693cb023e05b813e1a438175415156132e8dd80618883d922b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T02:04:50.017Z"
+      "persisted_at": "2026-12-23T17:45:59.278Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -252533,9 +252538,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "db22af77673f20e90a3c380cd9525c085ad6a9732caf54da2dde677e5333c4f2",
+      "content_hash": "66c316de787027510afa9f96209a0df211bba9da43666fba9820fb9e19e0ce12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T02:04:50.621Z"
+      "persisted_at": "2026-12-23T17:46:00.045Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -294266,8 +294271,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "62b034e3",
-      "content_hash": "2e0816f1328eec6980aa72f912ebe5b9bae03f6cf47692d235c2dc5fb41f7f14",
+      "source_version": "c12cbfd2",
+      "content_hash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -294345,6 +294350,11 @@
           "number": 15055,
           "title": "[ui][web] Wrap a long Checkbox or Switch label",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15651,
+          "title": "[location][android][next] Refactor handles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -294352,7 +294362,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:45:03.004Z",
+      "verified_at": "2026-12-23T17:45:43.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305120,7 +305130,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
+      "content_hash": "e821d478eb1eb27865ed276b7ee7928d012082b651963d1fcf6b25011e9926f1",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -305129,7 +305139,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T20:35:19.701Z",
+      "verified_at": "2026-12-23T17:45:34.144Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305146,9 +305156,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "repository": "Qwen/Qwen3.8-27B",
       "source_version": "hf-qwen-qwen3.8-27b",
-      "content_hash": "a6f5783755de22e1075fc31d731210fbbacca5f5c729ddd14f2acb57e014dca7",
+      "content_hash": "0320572b54530e7256a5a227758b716392a29f80f0e0c7cf98fea8c36d4f4261",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:35:20.535Z"
+      "persisted_at": "2026-12-23T17:45:35.236Z"
     },
     "rule-9071": {
       "learning_id": "rule-9071",
@@ -305248,9 +305258,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "89a9da7fc1bf15b074eb3e84cda074c5044c2363d8a4144098cc5035c40d3b14",
+      "content_hash": "3711a40ba222c8b149b5cc33b2d083bcda51ec95b5892455f2c35e51a1b42aec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T20:35:37.791Z"
+      "persisted_at": "2026-12-23T17:46:01.075Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -374422,10 +374432,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "8eeb9a6c",
-      "content_hash": "85819324af2f91c9cda8eb14284d87e4ffbf317ebb729670f7a8c55abec1b78c",
+      "source_version": "f7384233",
+      "content_hash": "d4c49d98b589a200e6e3f4a3a44afc157adbb6d9734dfefe3debc29ce84b4bb7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T16:34:00.942Z"
+      "persisted_at": "2026-12-23T17:45:53.015Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -479890,10 +479900,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "cf91ac0f",
-      "content_hash": "00964114bc93d5a0d2d57136355e6d06e29e1b71c1eb5441213950d890d8208e",
+      "source_version": "6e9aec54",
+      "content_hash": "eb05d5ba5719134e135da8a22485bdcdba401291ea0ff0c157104c667a80dfe0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T02:04:35.181Z"
+      "persisted_at": "2026-12-23T17:45:39.150Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -479993,9 +480003,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa2b48d03fc932edf987049f4e1d9422fe4276ac0270ed51b50f4cc53f710f45",
+      "content_hash": "3d4bf8ab0df8c704788aab2f52c113574f81f5e4a711dc115463c05c3e4cab33",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T02:04:50.359Z"
+      "persisted_at": "2026-12-23T17:45:59.687Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -565196,6 +565206,58 @@
       "content_hash": "1543351b9315fca5176381895e9d9d49434fdb15e98cc8df2aff9a74da7eac27",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T17:27:01.220Z"
+    },
+    "rule-15650": {
+      "learning_id": "rule-15650",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15650,
+      "title": "docs(engine): the iii skill shows how to build a worker in each SDK language (MO",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "6e9aec54",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T17:45:36.835Z"
+    },
+    "candidate_directive-docs-engine-the-iii-skill-shows-how-to-build-a-worker-in-each-sdk-language-mo": {
+      "item_id": "candidate_directive-docs-engine-the-iii-skill-shows-how-to-build-a-worker-in-each-sdk-language-mo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BW9G-docs-engine-the-iii-skill-shows-how-to-build-a-worker-in-each-sdk-language-mo.md",
+      "title": "docs(engine): the iii skill shows how to build a worker in each SDK language (MO",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55ee7daf0f6238c7317e3b1b0eda7c801546b78f65c48988506b9328a3abbda2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T17:45:58.808Z"
+    },
+    "rule-15651": {
+      "learning_id": "rule-15651",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15651,
+      "title": "[location][android][next] Refactor handles",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "c12cbfd2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T17:45:43.156Z"
+    },
+    "candidate_directive-location-android-next-refactor-handles": {
+      "item_id": "candidate_directive-location-android-next-refactor-handles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZ88-location-android-next-refactor-handles.md",
+      "title": "[location][android][next] Refactor handles",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50a43e48846bc93e70a50923f44254a262eb95b16fb51878497be60de5f0e630",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T17:46:02.648Z"
     }
   },
   "ai-builder-brain": {

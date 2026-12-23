@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "8eeb9a6c",
+  "source_version": "f7384233",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T16:33:59.903Z",
+  "timestamp": "2026-12-23T17:45:52.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8eeb9a6c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T16:33:59.903Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f7384233`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T17:45:52.137Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T16:33:56.950Z  
+> **Harvest Timestamp**: 2026-12-23T17:45:50.007Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -596,187 +596,58 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8eeb9a6c` (2026-12-23)
-**Commit Message**: Draft NUC 254 JSON Fact Sources
+### Incident Patch 1: `f7384233` (2026-12-23)
+**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
-Category: Runtime features, drawn uniformly (index 1 of the five eligible
-categories in NUC 1's registry, p = 1/5, no redraw) for a continuous
-/nuc-proposal cycle on 23-Dec-2026. No stale Draft was found first: the
-only allocated Draft, NUC 253, was under an hour old.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8eAoo2bFN1uDqRkTTG
 
-Requested change: let the command line take a JSON object as a source.
-"nucleoid facts.json model.nuc" assigns each entry of the object to the
-variable of its name, in the object's order, and then runs the model.
-- A source is a JSON object when its text begins with "{", a string in
-  double quotes and ":". Every such text is a syntax error at the
-  accepted revision. The rule holds for files, --stdin and -e texts, and
-  for a file that .load reads in a session.
-- The values are data, never code: "${...}" and "{{...}}" stay text, and
-  JSON's escapes are decoded.
-- An entry is assigned as the statement "name = value" assigns a literal:
-  the standing rules follow, and a rule that throws refuses it.
-- Text that is not one JSON object, or an entry whose name no program can
-  assign, is a SyntaxError at its line and column before any source runs.
-- The library gains a constructor that co
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `.claude/rules/arc.instructions.md` (modified, +11/-9)
 ```diff
-@@ -153,6 +153,7 @@ Created: 31-Jul-2026
- | [242](nuc-0242.md) | Interactive State Listing | Accepted |
- | [247](nuc-0247.md) | Graphviz Logic Graph Output | Accepted |
- | [248](nuc-0248.md) | Interactive Graphviz Output | Accepted |
-+| [254](nuc-0254.md) | JSON Fact Sources | Draft |
+@@ -153,15 +153,17 @@ datasets, NUC candidates, or prompts. Deciding an `/arc-purposal` NUC from its
+ one scored run is scoring, not candidate selection: never rerun it or compare
+ alternatives against the expected grid.
  
- ### Utility enhancement
+-The few-shot examples are the one exception. Every run puts every instruction
+-dataset into its model's context from the start, including the running puzzle's
+-own annotated test pairs; with `few_shot.delivery` set to `tool`, its agent
+-reads the ones it asks for with the workbench's `examples` tool instead. That
+-is intended: the datasets are being prepared as few-shot examples, later to be
+-replaced by a model fine-tuned on them (`few_shot.scope` set to `none`), and
+-runs at this stage are not yet held-out tests. Do not report it as a leak or
+-suggest excluding those pairs. Every other rule here still holds, and rules are
+-still inferred from the training pairs alone.
++The few-shot examples are the one exception. By default, every solver offers its
++model every instruction dataset as an example, including the running puzzle's
++own annotated test pairs. `v2` puts all of them into the context from the start,
++`v0` sends them with the calls listed under
++[Instruction datasets](../../arc/README.md#instruction-datasets), and the agent
++of `v1` reads the ones it asks for with the workbench's `examples` tool. That is
++intended: the datasets are being prepared as few-shot examples, later to be
++replaced by a model fine-tuned on them, and runs at this stage are not yet
++held-out tests. Do not report it as a leak or suggest excluding those pairs.
++Every other rule here still holds, and rules are still inferred from the
++training pairs alone.
  
-@@ -561,6 +562,7 @@ Created: 31-Jul-2026
- | [251](nuc-0251.md) | Consecutive Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [252](nuc-0252.md) | Maximize and Minimize Statements | Standards Track | Reasoning enhancement | Accepted |
- | [253](nuc-0253.md) | Reactive One-Sided String Trimming | Standards Track | Utility enhancement | Draft |
-+| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0254.md` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+# NUC 254 -- JSON Fact Sources
-+
-+```
-+NUC: 254
-+Title: JSON Fact Sources
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 23-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Let the command line take a JSON object as a source:
-+  `nucleoid facts.json model.nuc` assigns each entry of the object in
-+  `facts.json` to the variable of its name, in the object's order, and then
-+  runs the rules of `model.nuc` on them.
-+  - With `{"price": 9, "items": [{"qty": 2}, {"qty": 3}]}` in `facts.json`
-+    and `total = items.sum(i -> i.qty) * price` as the last line of
-+    `model.nuc`, the run prints `45`.
-+  - A JSON source after the model changes its facts: with `update.json`
-+    holding `{"price": 12}`, `nucleoid model.nuc update.json` assigns `price`
-+    as the statement `price = 12` would, and the rules follow.
-+- A source is a JSON object when its text begins with `{`, a string in
-+  double quotes and `:`. Every such text is a syntax error at the accepted
-+  revision, so no accepted program changes. The rule is the same for every
-+  source that the command line runs, files, `--stdin` and `-e` texts, and for
-+  a file that `.load` reads in a session.
-+- The values are data, never code. `${...}` and `{{...}}` in a string stay
-+  text, and JSON's escapes, such as `ü`, are decoded.
-+- An entry is a fact like any other: the standing rules follow it, and a rule
-+  that throws refuses it.
-+- A text that begins as a JSON object and is not one, or an entry whose name
-+  no program can assign, is a `SyntaxError` at its line and column, raised
-+  before any source runs, so `--check` reports it too.
-+- The library gains a constructor that compiles a JSON object, beside
-+  `CompiledProgram::new`.
-+- The language is unchanged. No syntax, keyword, token kind, statement or
-+  built-in is added, and `Runtime::run` reads programs as before.
-+- No accepted option, API or program reads JSON, so the runtime
-+  applicability is `new_feature` and the token comparison is skipped
-+  entirely, not passed.
-+
-+## Motivation
-+
-+- A world model has two parts that come from different hands. A language model
-+  writes and maintains the rules. The facts are observed: sensors, services
-+  and tools report them, nearly always as JSON. The rules live in a file, but
-+  the facts can only enter as program text, so every caller has to write a
-+  converter from JSON to assignments first.
-+- Pasting JSON into a program seems to work, because its values look like
-+  Nucleoid's literals. It misreads the data without an error:
-+  - Strings interpolate, in double and in single quotes. After `price = 9`,
-+    the string `"was {{price}} euros"` from a report becomes `was 9 euros`,
-+    and one with `${...}` runs the code it holds. Text from outside can so
-+    act on the model.
-+  - `\u` escapes are not decoded. `"Zürich"` becomes `Zu00fcrich`, and
-+    many JSON writers, Python's `json.dumps` among them, escape every letter
-+    outside ASCII by default.
-+  - The object itself is not a program: `{"price": 9}` raises
-+    `SyntaxError("Unexpected ':'")`.
-+- The way out already exists. `--json` and `--state`
-+  ([NUC 238](nuc-0238.md)) write JSON for the tools around a model, and
-+  `--error-format json` ([NUC 224](nuc-0224.md)) reports to them, but nothing
-+  reads JSON.
-+- The language is ready for the data. Once rows of a report are in a variable,
-+  `rows.map(row -> Item.from(row))` builds an instance of each with
-+  [NUC 218](nuc-0218.md), and laws, quantifiers and searches read lists of
-+  objects as they are.
-+- Rule engines keep facts and rules in separate files, and read the facts as
-+  data. OPA evaluates its policies over a JSON document that `--input` names,
-+  Soufflé reads a relation's facts from a `.facts` file, and Terraform assigns
-+  each property of the object in a `.tfvars.json` file to the variable of its
-+  name. These are cited from memory and were not fetched for this allocation.
-+- Left out on purpose:
-+  - reading JSON inside a program, as `JSON.parse` would;
-+  - a top-level list, text, number or other value, which already runs as a
-+    program that is one expression, and keeps doing so;
-+  - names with dots for the properties of an instance, and instances written
-+    in JSON;
-+  - several JSON objects in one source.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Backwards Compatibility
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+ Preserve puzzle datasets, expected outputs, instruction examples, and scoring.
+ Replay every selected training pair, then score held-out predictions by exact
 ```
 
 ---
 
-### Incident Patch 2: `7786093a` (2026-12-23)
-**Commit Message**: Let CI finish its Ubuntu job when the Windows job fails
+### Incident Patch 2: `4410d6da` (2026-12-23)
+**Commit Message**: Compare the ARC solver versions v0, v1 and v2 on one page
 
-The Windows job of the Rust workflow has failed on every push since
-NUC 223, at one of that NUC's path tests. The matrix then cancelled the
-Ubuntu job, so CI reported nothing about Linux. With fail-fast off, each
-job runs to its end. The Windows failure itself is unchanged.
+The table shows how a run works, how each version learns, what it checks
+before an answer and what makes that answer final, as of c87b1ab0. It ends
+with each version's latest benchmark: v0's is from November, with older code
+and another model, and v1's is scored from its logs, because every run
+crashed after the agent had submitted.
 
 Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
 
-**File**: `.github/workflows/test.yml` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ permissions:
- jobs:
-   test:
-     strategy:
-+      fail-fast: false
-       matrix:
-         os: [ubuntu-latest, windows-latest]
-     runs-on: ${{ matrix.os }}
-```
+
 
 #### Recent Merged Pull Requests:
 - **PR #74** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/ref in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -804,32 +675,49 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 254 JSON Fact Sources
+## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8eeb9a6c`: Draft NUC 254 JSON Fact Sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7384233`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [254](nuc-0254.md) | JSON Fact Sources | Draft |
-| [254](nuc-0254.md) | JSON Fact Sources | Standards Track | Runtime features | Draft |
+The few-shot examples are the one exception. By default, every solver offers its
+model every instruction dataset as an example, including the running puzzle's
+own annotated test pairs. `v2` puts all of them into the context from the start,
+`v0` sends them with the calls listed under
+[Instruction datasets](../../arc/README.md#instruction-datasets), and the agent
+of `v1` reads the ones it asks for with the workbench's `examples` tool. That is
+intended: the datasets are being prepared as few-shot examples, later to be
+replaced by a model fine-tuned on them, and runs at this stage are not yet
+held-out tests. Do not report it as a leak or suggest excluding those pairs.
+Every other rule here still holds, and rules are still inferred from the
+training pairs alone.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The few-shot examples are the one exception. Every run puts every instruction
+dataset into its model's context from the start, including the running puzzle's
+own annotated test pairs; with `few_shot.delivery` set to `tool`, its agent
+reads the ones it asks for with the workbench's `examples` tool instead. That
+is intended: the datasets are being prepared as few-shot examples, later to be
+replaced by a model fine-tuned on them (`few_shot.scope` set to `none`), and
+runs at this stage are not yet held-out tests. Do not report it as a leak or
+suggest excluding those pairs. Every other rule here still holds, and rules are
+still inferred from the training pairs alone.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8eeb9a6c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7384233` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "1a6e201eb64bac8f0d834b089a5cbf78384053508864c6e77c3b1f38e85e60b9",
-    "lastHarvestedAt": "2026-12-18T20:35:20.097Z",
+    "contentHash": "e821d478eb1eb27865ed276b7ee7928d012082b651963d1fcf6b25011e9926f1",
+    "lastHarvestedAt": "2026-12-23T17:45:34.650Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "cf91ac0f",
+    "sourceVersion": "6e9aec54",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "8522e499dd968d27daf4d271d2bc04b02a6e637a3c00e73770c33dc4c61c7a8d",
-    "lastHarvestedAt": "2026-12-23T02:04:34.036Z",
+    "contentHash": "cf4a6a52757bdb04a5ebd2ee920a99d00d111396ecde385327698d03d1271305",
+    "lastHarvestedAt": "2026-12-23T17:45:37.376Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8eeb9a6c",
+    "sourceVersion": "f7384233",
     "license": "Apache-2.0",
-    "contentHash": "f00eae0e9176c3521758aac63e46c0bbe1429e90353ecc407e6b6ecbe99bf625",
-    "lastHarvestedAt": "2026-12-23T16:33:59.411Z",
+    "contentHash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
+    "lastHarvestedAt": "2026-12-23T17:45:51.592Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "6c77f163",
+    "sourceVersion": "c12cbfd2",
     "license": "MIT",
-    "contentHash": "385c5dbcfb1e3377cf7ec9a625786fed693ba110de3a557ca1872b113408243b",
-    "lastHarvestedAt": "2026-12-23T12:22:53.231Z",
+    "contentHash": "2c39b404c968e0b810d115a9205668eaa43d2fc2e26a660519e86171ae8831b4",
+    "lastHarvestedAt": "2026-12-23T17:45:43.731Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
