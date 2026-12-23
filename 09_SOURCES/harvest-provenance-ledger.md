@@ -21357,3 +21357,8 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `05650013` | Multi-dimensional audit evidence | 2026-12-23T13:55:54.358Z |
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `168d9048` | Multi-dimensional audit evidence | 2026-12-23T14:10:20.893Z |
 | `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-23T14:10:22.108Z |
+| `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-23T14:26:19.622Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `8be59b31` | Multi-dimensional audit evidence | 2026-12-23T14:26:27.726Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `338caa96` | Multi-dimensional audit evidence | 2026-12-23T14:26:27.925Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `883a0729` | Multi-dimensional audit evidence | 2026-12-23T14:26:36.675Z |
+| `learn-dom-d-41548f99` | `project://dosco-deeporg` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | 2026-12-23T14:27:27.117Z |

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-23T13:26:38.787Z",
+  "updated_at": "2026-12-23T14:27:27.110Z",
   "statistics": {
-    "total_nodes": 1190,
+    "total_nodes": 1191,
     "total_edges": 414,
     "domain_distribution": {
-      "D": 565,
+      "D": 566,
       "M": 1,
       "H": 319,
       "J": 42,
@@ -26522,6 +26522,28 @@
       ],
       "created_at": "2026-12-23T13:26:38.787Z",
       "updated_at": "2026-12-23T13:26:38.787Z"
+    },
+    "DOM-D-41548F99": {
+      "id": "DOM-D-41548F99",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): dosco/deeporg",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  \n> **Source**: github ([https://github.com/dosco/deepor -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  \n> **Source**: github ([https://github.com/dosco/deepor",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dosco-deeporg/dosco-deeporg-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T14:26:46.020Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dosco-deeporg)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-23T14:27:27.110Z",
+      "updated_at": "2026-12-23T14:27:27.110Z"
     }
   },
   "edges": [

@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "7bc98ed0",
+  "source_version": "883a0729",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-22T19:43:26.173Z",
+  "timestamp": "2026-12-23T14:26:37.221Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `7bc98ed0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-22T19:43:26.173Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `883a0729`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-23T14:26:37.221Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T19:43:23.322Z  
+> **Harvest Timestamp**: 2026-12-23T14:26:34.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,144 +2239,495 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bc98ed0` (2026-12-22)
-**Commit Message**: fix(stats): reject options that cannot refresh a required baseline (#5234)
+### Incident Patch 1: `1af662d1` (2026-12-23)
+**Commit Message**: fix(stats): keep the stats cache from destroying data or serving wrong results (#5237)
 
-* fix(stats): reject options that cannot refresh a required baseline
+* fix(stats): keep the stats cache from destroying or misreporting data
 
-Handle help, weighting and cache-discarding thresholds before modifying the cache. This keeps moarstats and pragmastat from accepting an old stats CSV after a successful child exit. Standalone stats retains its existing behavior.
-
-Refs #5222. Authored and tested autonomously by OpenAI Codex (GPT-6.3 Astra, high reasoning) for @Abitamim without human pre-review.
-
-* fix(stats): keep the get_args call the tool exporter reads
-
-mcp_skills_gen finds a command's args struct by its
-`let args: Args = util::get_args(` line, so the `match` form broke the tool
-definition export and four test_tool_defs tests. Map the error instead.
-
-Also regenerate the moarstats and pragmastat help and MCP skill JSONs, and
-cite #5234 in the CHANGELOG.
+- don't truncate the input when the cache sidecar path links to it, and
+  refuse an input that links to its own cache path
+- don't empty the cached CSV when --output is an alias of it, and refuse
+  to write JSON over it
+- compare QSV_COMMENT_CHAR and the input's extension before reusing a cache
+- don't serve --median from an --everything cache, which lacks the column
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----------
+* fix(stats): check QSV_COMMENT_CHAR in every stats cache consumer
 
-Co-authored-by: Abitamim Bharmal <[REDACTED_EMAIL]>
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+sortcheck and other readers of the stats JSONL cache accepted one built
+under another comment character, so sortcheck could report an unsorted
+file as sorted. Also assert the exit status in the rejection tests, and
+note in the CHANGELOG that --median replaces an --everything cache.
 
-**File**: `.claude/skills/qsv/qsv-moarstats.json` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(stats): guard the remaining stats cache files against bad reuse and overwrites
+
+- sortcheck and extsort no longer trust a .stats.csv.data.jsonl older than
+  its metadata, which vouches for a later run's par
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -88,7 +88,7 @@
-       {
-         "flag": "--stats-options",
-         "type": "string",
--        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
-+        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
-         "default": "--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl"
-       },
-       {
-```
-
-**File**: `.claude/skills/qsv/qsv-pragmastat.json` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@
-       {
-         "flag": "--stats-options",
-         "type": "string",
--        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
-+        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
-         "default": "--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl"
-       },
-       {
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -70,6 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -66,6 +66,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
++  - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
++  - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
++  - A cache is no longer reused after `QSV_COMMENT_CHAR` changes, by `stats` or by the commands that check its metadata (`sortcheck` could report an unsorted file as sorted), or, for an `--everything` cache, for an input that differs only in extension (`data.tsv` and `data.tab`).
++  - `stats` and the commands that check the metadata refuse a stats cache from an earlier release, which did not record `QSV_COMMENT_CHAR`. It is regenerated once; extra columns `moarstats` added to its `.stats.csv.data.jsonl` are lost until you run `moarstats` again.
++  - `sortcheck` and `extsort` no longer trust a `.stats.csv.data.jsonl` older than the metadata beside it, which a later `stats` run without `--stats-jsonl` leaves behind.
++  - `--median` after `--everything` returns its `median` column again, instead of only the cached `q2_median`. It now recomputes and replaces the `--everything` cache, as `--round` or `--nulls` already do, so the next `--everything` run recomputes too.
+ - `validate` handles more JavaScript (ECMA 262) regex syntax in `pattern` and `patternProperties`, with `jsonschema` 0.67 ([release notes](https://github.com/Stranger6667/jsonschema/releases/tag/rust-v0.67.0), [#5236](https://github.com/dathere/qsv/pull/5236)):
    - Schemas using `[^]` (any character), `[]` (no character) or surrogate escapes such as `\uD83D\uDE00` no longer fail to compile.
    - **Rows can change between valid and invalid** for a character class where a range ending in an escape is followed by a doubled hyphen, such as `[a-\x7A--a]`. The `--a` was read as a class difference instead of the range `-` to `a`, so values such as `_` were wrongly rejected.
- - `diff` no longer misses a change that only moves the boundary between fields, such as `map,1,23` → `map,12,3`. It reported the rows as equal and printed only the header. `csv-diff` hashed each record's fields joined with no separator, so both rows hashed `map123`. Compound `--key` values (`1|23` vs `12|3`) collided the same way. qsv now uses a patched `csv-diff` that also hashes the field count and each field's length. `diff` now also rejects two CSVs with different column counts up front. It used to ignore an extra all-empty column, and with a non-empty one it hid the column under `--drop-equal-columns` or failed partway through the output ([#5231](https://github.com/dathere/qsv/pull/5231), fixes [#5221](https://github.com/dathere/qsv/issues/5221)).
-+- `moarstats` and `pragmastat` now reject `--help`, `--weight` and cache-discarding `--cache-threshold` values in `--stats-options` when generating a baseline on disk. These options could leave an older stats CSV in place and cause both commands to report stale results ([#5234](https://github.com/dathere/qsv/pull/5234), fixes [#5222](https://github.com/dathere/qsv/issues/5222)).
- - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
- - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
- - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
+**File**: `src/cmd/stats.rs` (modified, +83/-6)
 ```diff
-@@ -5,7 +5,7 @@
- | `QSV_DOTENV_PATH` | The full pathname of the dotenv file to load, OVERRIDING existing environment variables. This takes precedence over any other dotenv files in the filesystem. Set to "<NONE>" to disable dotenv processing. |
- | `QSV_DEFAULT_DELIMITER` | single ascii character to use as delimiter when reading stdin or a file without a recognized extension. Files ending in `.csv`, `.tsv`/`.tab` or `.ssv` (or their `.sz` snappy variants) are always read with comma, tab or semicolon respectively, and the `--delimiter` option overrides this variable. Defaults to "," (comma) when not set. Note that this will also set the delimiter for qsv's output to stdout.<br>However, using the `--output` option, regardless of this environment variable, will automatically change the delimiter used in the generated file based on the file extension - i.e. comma for `.csv`; tab for `.tsv` & `.tab` ; and semicolon for `.ssv` files.<br>Exception: `joinp`, `sqlp`, `scoresql` and `readstat` always use tab for a `.tsv`/`.tab` path and semicolon for an `.ssv` path, whether reading it or writing it with `--output`, even when `--delimiter` is given. |
- | `QSV_STDIN_SPOOL` | Set by qsv itself, not by users: when qsv copies piped stdin to a temp `stdin.csv` and then runs qsv subprocesses on it (e.g. `describegpt`, `moarstats`, `profile`), it passes the temp file's path in this variable so the subprocesses also read it with stdin's delimiter (`QSV_DEFAULT_DELIMITER`) rather than the comma its `.csv` name implies. |
--| `QSV_STATS_CACHE_REQUIRED` | Set by qsv itself, not by users: `moarstats` and `pragmastat` read `<FILESTEM>.stats.csv` from disk, so they set this on the `stats` subprocess they run. With it, `stats` fails when it is not permitted to write its cache (e.g. a read-only directory) instead of returning its results without one. |
-+| `QSV_STATS_CACHE_REQUIRED` | `moarstats` and `pragmastat` set this internally on the `stats` subprocess because they read `<FILESTEM>.stats.csv` from disk. With it, `stats` rejects `--help`, `--weight` and cache-discarding thresholds, and fails if it cannot write the required cache (e.g. in a read-only directory). |
- | `QSV_SNIFF_DELIMITER` | if set, the delimiter is automatically detected. Overrides `QSV_DEFAULT_DELIMITER` and the file extension; the `--delimiter` option still takes precedence. Note that this does not work with stdin. Only inputs are sniffed: an existing output file being replaced doesn't set the delimiter qsv writes with. |
- | `QSV_SNIFF_PREAMBLE` | if set, qsv sniffs the preamble rows above the header (a title or a "generated on" line, say) and skips them, so the header is the first row read. It also sniffs the delimiter, as `QSV_SNIFF_DELIMITER` does. Only files are sniffed, not stdin. The Polars-based commands (`sqlp`, `joinp`, `pivotp`, `to parquet`, …) and the DuckDB queries of `scoresql` and `describegpt` skip the rows too, but Polars SQL's `read_csv()` table function reads the file as stored. A file with a preamble is never read through its index, and `qsv index` still indexes the file as stored. Stats caches and Polars schemas are kept apart for the two modes: a schema of the rows past an N-line preamble is `<file>.skip<N>.pschema.json`. |
- | `QSV_NO_HEADERS` | if set, the first row will **NOT** be interpreted as headers. Supersedes `QSV_TOGGLE_HEADERS`. |
+@@ -632,6 +632,12 @@ struct StatsArgs {
+     // default keeps a cache written before this field existed matching runs without the env var.
+     #[serde(default = "default_stats_separator")]
+     stats_separator: String,
++    // the comment character the input was READ with, from QSV_COMMENT_CHAR: it decides which rows
++    // are skipped. Empty when unset. A cache without this field may have been read with one, so
++    // it never matches: stats must refuse what util::stats_cache_parsing_opts_match refuses, or
++    // the consumers would keep rejecting a cache that stats keeps.
++    #[serde(default = "unrecorded_comment_char")]
++    comment_char: String,
+     flag_output_snappy: bool,
+     canonical_input_path: String,
+     canonical_stats_path: String,
+@@ -651,6 +657,10 @@ fn default_stats_quote() -> String {
+     "\"".to_string()
+ }
+ 
++fn unrecorded_comment_char() -> String {
++    UNRECORDED_COMMENT_CHAR.to_string()
++}
++
+ fn default_stats_separator() -> String {
+     DEFAULT_STATS_SEPARATOR.to_string()
+ }
+@@ -740,6 +750,7 @@ impl StatsArgs {
+             flag_no_quoting: get_bool("flag_no_quoting"),
+             preamble_rows: get_u64("preamble_rows"),
+             stats_separator: get_str_or("stats_separator", DEFAULT_STATS_SEPARATOR),
++            comment_char: get_str_or("comment_char", UNRECORDED_COMMENT_CHAR),
+             flag_output_snappy: get_bool("flag_output_snappy"),
+             canonical_input_path: get_str("canonical_input_path"),
+             canonical_stats_path: get_str("canonical_stats_path"),
+@@ -1333,6 +1344,9 @@ const MAX_ANTIMODES: usize = 10;
+ // default length of antimode string before truncating and appending "..."
+ const DEFAULT_ANTIMODES_LEN: usize = 100;
+ 
++// longer than one character, so it equals no comment character a run can have
++const UNRECORDED_COMMENT_CHAR: &str = "unrecorded";
++
+ // the default separator we use for stats that have multiple values
+ // in one column, i.e. antimodes/modes & percentiles
+ pub const DEFAULT_STATS_SEPARATOR: &str = "|";
+@@ -1906,6 +1920,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         // set from the resolved rconfig below
+         preamble_rows: 0,
+         stats_separator: stats_separator_from_env(),
++        // set from the resolved rconfig below
++        comment_char: String::new(),
+         // when we write to stdout, we don't use snappy compression
+         // when we write to a file with the --output option, we use
+         // snappy compression if the file ends with ".sz"
+@@ -1957,6 +1973,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         return fail_incorrectusage_clierror!("{format_error}");
+     }
+     current_stats_args.preamble_rows = rconfig.preamble_rows;
++    current_stats_args.comment_char = rconfig.comment.map_or_default(|c| (c as char).to_string());
+     // the RESOLVED setting, not the flag: QSV_NO_HEADERS turns the header row into data too, and
+     // a cache keyed on the flag alone was served across that change.
+     current_stats_args.flag_no_headers = rconfig.no_headers;
+@@ -2120,6 +2137,24 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         //safety: we know the path is a valid PathBuf, so we can use unwrap
+         let path_file_stem = path.file_stem().unwrap().to_str().unwrap();
+         let stats_file = stats_path(&path, args.flag_weight.is_some())?;
++        // An input that links to one of its own cache paths (data.csv -> data.stats.csv) would have
++        // its data removed or replaced. The reverse link is fine: only the link is replaced.
++        if path.is_symlink() {
++            for cache_file in [
++                stats_file.clone(),
++                stats_file.with_extension("csv.json"),
++                stats_file.with_extension("csv.data.jsonl"),
++            ] {
++                if same_file::is_same_file(&path, &cache_file).unwrap_or(false) {
++                    return fail_clierror!(
++                        "{} links to {}, where its stats cache would be written. Rename one of \
++                         them.",
++                        path.display(),
++                        cache_file.display()
++                    );
++                }
++            }
++        }
+         // check if <FILESTEM>.stats.csv file already exists.
+         // If it does, check if it was compiled using the same args.
+         // However, if the --force flag is set,
+@@ -2232,6 +2267,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 if stats_file_modified > input_file_modified
+                     && (existing_stats_args_json == current_stats_args
+                         || existing_stats_args_json.flag_everything
++                            // --everything has q2_median (blank for very few values) instead
++                            // of the `median` column that --median alone produces
++                            && (!current_stats_args.flag_median
++                                || current_stats_args.flag_quartiles
++                                || current_stats_args.
 ```
 
-**File**: `docs/help/moarstats.md` (modified, +1/-1)
+**File**: `src/config.rs` (modified, +8/-3)
 ```diff
-@@ -401,7 +401,7 @@ qsv moarstats --help
- |--------|------|-------------|--------|
- | &nbsp;`‑‑advanced`&nbsp; | flag | Compute Moment Skewness, Kurtosis, Shannon Entropy, Bimodality Coefficient, Jarque-Bera, Gini Coefficient, Atkinson Index, Theil Index, Mean Absolute Deviation, Hoover Index, L-moment ratios, Lag-1 Autocorrelation, Benford MAD and Simpson's Diversity Index. These advanced statistics computations require reading the original CSV file to collect all values for computation and are computationally expensive. Further, Entropy computation requires the frequency command to be run with --limit 0 to collect all frequencies. An index will be auto-created for the original CSV file if it doesn't already exist to enable parallel processing. |  |
- | &nbsp;`‑e,`<br>`‑‑epsilon`&nbsp; | float | The Atkinson Index Inequality Aversion parameter. Epsilon controls the sensitivity of the Atkinson Index to inequality. The higher the epsilon, the more sensitive the index is to inequality. Typical values are 0.5 (standard in economic research), 1.0 (natural boundary), or 2.0 (useful for poverty analysis). | `1.0` |
--| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. | `--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl` |
-+| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5. | `--infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl` |
- | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;n&gt; decimal places. Rounding follows Midpoint Nearest Even (Bankers Rounding) rule. | `4` |
- | &nbsp;`‑‑use‑percentiles`&nbsp; | flag | Use percentiles instead of Q1/Q3 for winsorization/trimming. Requires percentiles to be computed in the stats CSV. |  |
- | &nbsp;`‑‑pct‑thresholds`&nbsp; | string | Comma-separated percentile pair (e.g., "10,90") to use for winsorization/trimming when --use-percentiles is set. Both values must truncate to whole percentiles between 1 and 100, and lower < upper. The thresholds are automatically merged into the --percentile-list of the stats run, and an existing stats CSV computed with a percentile list that lacks them is recomputed. | `5,95` |
+@@ -108,6 +108,13 @@ impl io::Seek for HeaderStart {
+     }
+ }
+ 
++/// The comment character `QSV_COMMENT_CHAR` sets, as `Config::new` reads it.
++pub fn env_comment_char() -> Option<u8> {
++    env::var("QSV_COMMENT_CHAR")
++        .ok()
++        .and_then(|s| s.as_bytes().first().copied())
++}
++
+ /// The no-headers setting a `Config` resolves from a command's `--no-headers` flag: the flag
+ /// (flipped by `QSV_TOGGLE_HEADERS`) or `QSV_NO_HEADERS`. Mirrors `Config::new` followed by
+ /// `Config::no_headers_flag`, for code that must agree with a Config it does not hold - the
+@@ -498,9 +505,7 @@ impl Config {
+                 (Some(path), delim, snappy, special_format)
+             },
+         };
+-        let comment: Option<u8> = env::var("QSV_COMMENT_CHAR")
+-            .ok()
+-            .and_then(|s| s.as_bytes().first().copied());
++        let comment = env_comment_char();
+         let no_headers = util::get_envvar_flag("QSV_NO_HEADERS");
+         let write_delimiter = delim;
+         let mut preamble = 0_u64;
 ```
 
-**File**: `docs/help/pragmastat.md` (modified, +1/-1)
+**File**: `src/util/stats_cache.rs` (modified, +22/-0)
 ```diff
-@@ -207,7 +207,7 @@ qsv pragmastat --help
- | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select columns for analysis. Uses qsv's column selection syntax. Non-numeric columns appear with n=0. In two-sample mode, all pairs of selected columns are computed. |  |
- | &nbsp;`‑m,`<br>`‑‑misrate`&nbsp; | float | Probability that bounds fail to contain the true parameter. Lower values produce wider bounds. Must be achievable for the given sample size. | `0.001` |
- | &nbsp;`‑‑standalone`&nbsp; | flag | Output one-sample results as standalone CSV instead of appending to the stats cache. |  |
--| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. | `--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl` |
-+| &nbsp;`‑‑stats‑options`&nbsp; | string | Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5. | `--infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl` |
- | &nbsp;`‑‑round`&nbsp; | integer | Round statistics to &lt;n&gt; decimal places. Rounding follows Midpoint Nearest Even (Bankers Rounding) rule. | `4` |
- | &nbsp;`‑‑force`&nbsp; | flag | Force recomputing ps_* columns even if they already exist in the stats cache. |  |
- | &nbsp;`‑‑subsample`&nbsp; | integer | Randomly subsample N values per column before computing. Speeds up large datasets while maintaining statistical robustness. Recommended: 10000-50000 for exploratory analysis. |  |
+@@ -130,6 +130,20 @@ pub(super) fn stats_cache_parsing_opts_match(
+         return false;
+     }
+ 
++    // QSV_COMMENT_CHAR decides which rows are skipped. A cache written before it was recorded is
++    // refused: there is no telling whether it was set.
++    if metadata
++        .get("comment_char")
++        .and_then(serde_json::Value::as_str)
++        != Some(
++            crate::config::env_comment_char()
++                .map_or_default(|c| (c as char).to_string())
++                .as_str(),
++        )
++    {
++        return false;
++    }
++
+     // --no-headers determines whether the header row is part of the data (and therefore whether
+     // field names are real or positional), so it must match the consuming command.
+     if metadata
+@@ -1134,6 +1148,14 @@ pub fn get_stats_records_readonly(
+     let metadata: serde_json::Value =
+         serde_json::from_str(&std::fs::read_to_string(&metadata_path).ok()?).ok()?;
+ 
++    // metadata newer than the JSONL describes a later stats run, not the one the JSONL is from
++    if stats_jsonl_predates_stats_cache(
++        &statsdata_path,
++        [Path::new(&input_path_owned), &canonical_input_path],
++    ) {
++        return None;
++    }
++
+     // only a full-file stats cache can be trusted for positional column mapping
+     // (a `--select`ed cache may drop or reorder columns relative to the header)
+     if metadata.get("flag_select").and_then(|v| v.as_str()) != Some("<All>") {
 ```
 
-**File**: `src/cmd/moarstats.rs` (modified, +3/-0)
+**File**: `src/util/tests.rs` (modified, +38/-15)
 ```diff
-@@ -373,6 +373,9 @@ moarstats options:
-     --stats-options <arg>  Options to pass to the stats command if baseline stats need
-                            to be generated. The options are passed as a single string
-                            that will be split by whitespace.
-+                           For a baseline on disk, omit --help and --weight. Do
-+                           not set --cache-threshold to zero or a negative number
-+                           ending in 5.
-                            [default: --infer-dates --infer-boolean --cardinality --mode --mad --quartiles --percentiles --force --stats-jsonl]
-     --round <n>            Round statistics to <n> decimal places. Rounding follows
-                            Midpoint Nearest Even (Bankers Rounding) rule.
+@@ -225,7 +225,8 @@ fn set_mtime(path: impl AsRef<Path>, mtime: SystemTime) {
+ #[test]
+ fn stats_cache_parsing_opts_match_rejects_mismatched_no_headers() {
+     let input = Path::new("data.csv");
+-    let meta = serde_json::json!({"flag_no_headers": true, "flag_delimiter": ","});
++    let meta =
++        serde_json::json!({"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","});
+     // cache built headerless, consumer wants headers -> reject
+     assert!(!stats_cache_parsing_opts_match(
+         &meta, input, false, None, None, false
+@@ -241,7 +242,8 @@ fn stats_cache_parsing_opts_match_rejects_mismatched_no_headers() {
+ #[test]
+ fn stats_cache_parsing_opts_match_rejects_non_default_quoting() {
+     let input = Path::new("data.csv");
+-    let base = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ","});
++    let base =
++        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","});
+     let matches = |extra: serde_json::Value| {
+         let mut meta = base.clone();
+         meta.as_object_mut()
+@@ -262,7 +264,8 @@ fn stats_cache_parsing_opts_match_rejects_non_default_quoting() {
+ #[test]
+ fn stats_cache_parsing_opts_match_rejects_mismatched_delimiter() {
+     let input = Path::new("data.csv");
+-    let meta = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ";"});
++    let meta =
++        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ";"});
+     // cache built semicolon-delimited, consumer resolves ',' from the .csv extension
+     assert!(!stats_cache_parsing_opts_match(
+         &meta, input, false, None, None, false
+@@ -281,7 +284,8 @@ fn stats_cache_parsing_opts_match_rejects_mismatched_delimiter() {
+ fn stats_cache_parsing_opts_match_resolves_unset_delimiter_from_extension() {
+     // a consumer that passed no delimiter resolves it from the file extension, and that is
+     // compared with the delimiter the cache RECORDED
+-    let comma = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ","});
++    let comma =
++        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","});
+     assert!(stats_cache_parsing_opts_match(
+         &comma,
+         Path::new("data.csv"),
+@@ -291,7 +295,8 @@ fn stats_cache_parsing_opts_match_resolves_unset_delimiter_from_extension() {
+         false
+     ));
+     // ... and a .tsv input resolves to tab
+-    let tab = serde_json::json!({"flag_no_headers": false, "flag_delimiter": "\t"});
++    let tab =
++        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": "\t"});
+     assert!(stats_cache_parsing_opts_match(
+         &tab,
+         Path::new("data.tsv"),
+@@ -325,8 +330,9 @@ fn stats_cache_parsing_opts_match_refuses_an_unrecorded_delimiter() {
+     // was passed: it may have been read with the extension default, or with a delimiter
+     // QSV_SNIFF_DELIMITER / QSV_DEFAULT_DELIMITER chose. It cannot be verified, so it is
+     // refused even where the extension default would have matched.
+-    let empty = serde_json::json!({"flag_no_headers": false, "flag_delimiter": ""});
+-    let missing = serde_json::json!({"flag_no_headers": false});
++    let empty =
++        serde_json::json!({"comment_char": "", "flag_no_headers": false, "flag_delimiter": ""});
++    let missing = serde_json::json!({"comment_char": "", "flag_no_headers": false});
+     for meta in [&empty, &missing] {
+         for input in ["data.csv", "data.tsv"] {
+             assert!(
+@@ -354,7 +360,7 @@ fn stats_cache_parsing_opts_conflict_only_on_a_readable_mismatch() {
+     // Readable and matching: no conflict.
+     std::fs::write(
+         dir.path().join("data.stats.csv.json"),
+-        br#"{"flag_no_headers": false, "flag_delimiter": ","}"#,
++        br#"{"comment_char": "", "flag_no_headers": false, "flag_delimiter": ","}"#,
+     )
+     .unwrap();
+     assert!(!stats_cache_parsing_opts_conflict(
+@@ -363,7 +369,7 @@ fn stats_cache_parsing_opts_conflict_only_on_a_readable_mismatch() {
+     // Readable and mismatched: the case this exists to catch.
+     std::fs::write(
+         dir.path().join("data.stats.csv.json"),
+-        br#"{"flag_no_headers": true, "flag_delimiter": ","}"#,
++        br#"{"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","}"#,
+     )
+     .unwrap();
+     assert!(stats_cache_parsing_opts_conflict(
+@@ -382,7 +388,7 @@ fn stats_cache_parsing_opts_conflict_sees_the_sidecar_beside_a_symlink() {
+     // metadata exists ONLY beside the "symlink" path, and it disagrees on --no-headers
+     std::fs::write(
+         dir.path().join("link.stats.csv.json"),
+-        br#"{"flag_no_headers": true, "flag_delimiter": ","}"#,
++        br#"{"comment_char": "", "flag_no_headers": true, "flag_delimiter": ","}"#,
+     )
+     .unwrap();
+     assert!(stats_cache_parsing_opts_conflict(
+@@ -391,7 +397,7 @@ fn stats_cache_parsing_opts_conflict_sees_the_sidecar_beside_a_symlink() {
+     // and the agreeing c
 ```
 
-**File**: `src/cmd/pragmastat.rs` (modified, +3/-0)
+**File**: `tests/test_stats.rs` (modified, +361/-0)
 ```diff
-@@ -154,6 +154,9 @@ pragmastat options:
-         --stats-options <arg>  Options to pass to the stats command if baseline stats need
-                            to be generated. The options are passed as a single string
-                            that will be split by whitespace.
-+                           For a baseline on disk, omit --help and --weight. Do
-+                           not set --cache-threshold to zero or a negative number
-+                           ending in 5.
-                            [default: --infer-dates --infer-boolean --mad --quartiles --force --stats-jsonl]
-         --round <n>        Round statistics to <n> decimal places. Rounding follows
-                            Midpoint Nearest Even (Bankers Rounding) rule.
+@@ -12467,3 +12467,364 @@ fn stats_unindexed_column_fanout_matches_jobs_1() {
+         );
+     }
+ }
++
++/// Backdates `name`, so a cache written next is newer even where mtimes are coarse.
++fn backdate(wrk: &Workdir, name: &str) {
++    crate::set_mtime(
++        wrk.path(name),
++        std::time::SystemTime::now() - std::time::Duration::from_secs(60),
++    );
++}
++
++#[test]
++fn stats_output_to_an_alias_of_the_cache_keeps_it() {
++    // `./data.stats.csv` names the cached stats CSV, and copying a file onto itself empties it
++    let wrk = Workdir::new("stats_output_to_an_alias_of_the_cache_keeps_it");
++    wrk.create_from_string("data.csv", "v\n1\n2\n");
++    backdate(&wrk, "data.csv");
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--cache-threshold", "1", "data.csv"]);
++    wrk.assert_success(&mut cmd);
++    let cached = wrk.read_to_string("data.stats.csv").unwrap();
++    assert!(!cached.is_empty());
++
++    let absolute = wrk.path("data.stats.csv").to_string_lossy().to_string();
++    for output in ["./data.stats.csv", absolute.as_str()] {
++        let mut cmd = wrk.command("stats");
++        cmd.args(["data.csv", "--output", output]);
++        wrk.assert_success(&mut cmd);
++        assert_eq!(
++            wrk.read_to_string("data.stats.csv").unwrap(),
++            cached,
++            "{output}"
++        );
++    }
++}
++
++#[test]
++fn stats_json_output_to_the_cache_is_an_error() {
++    // JSON written over the stats CSV would be served as the cached stats by later runs
++    let wrk = Workdir::new("stats_json_output_to_the_cache_is_an_error");
++    wrk.create_from_string("data.csv", "v\n1\n2\n");
++    backdate(&wrk, "data.csv");
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--cache-threshold", "1", "data.csv"]);
++    wrk.assert_success(&mut cmd);
++    let cached = wrk.read_to_string("data.stats.csv").unwrap();
++
++    for format in ["--jsonl", "--pretty-json"] {
++        // a cache hit, then a recompute
++        for extra in ["--cache-threshold=1", "--force"] {
++            let mut cmd = wrk.command("stats");
++            cmd.args([format, extra, "--output", "./data.stats.csv", "data.csv"]);
++            let stderr = wrk.stderr_on_error(&mut cmd);
++            assert!(stderr.contains("stats cache"), "{format} {extra}: {stderr}");
++            assert_eq!(
++                wrk.read_to_string("data.stats.csv").unwrap(),
++                cached,
++                "{format} {extra}"
++            );
++        }
++    }
++}
++
++#[test]
++fn stats_cache_invalidates_on_comment_char_change() {
++    // QSV_COMMENT_CHAR decides which rows are read, so it is part of cache validity
++    let wrk = Workdir::new("stats_cache_invalidates_on_comment_char_change");
++    wrk.create_from_string("data.csv", "name,v\na,1\n#b,100\n");
++    backdate(&wrk, "data.csv");
++
++    for flag in ["--cardinality", "--everything"] {
++        let mut cmd = wrk.command("stats");
++        cmd.env("QSV_COMMENT_CHAR", "#").args([
++            "--force",
++            "--cache-threshold",
++            "1",
++            flag,
++            "data.csv",
++        ]);
++        assert_eq!(
++            stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 2, "sum"),
++            "1"
++        );
++
++        let mut cmd = wrk.command("stats");
++        cmd.args([flag, "data.csv"]);
++        assert_eq!(
++            stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 2, "sum"),
++            "101",
++            "{flag}"
++        );
++    }
++}
++
++#[test]
++fn stats_everything_cache_is_not_shared_across_extensions() {
++    // data.tsv and data.tab share data.stats.csv, and here their size and delimiter too
++    let wrk = Workdir::new("stats_everything_cache_is_not_shared_across_extensions");
++    wrk.create_from_string("data.tsv", "v\n1\n2\n");
++    wrk.create_from_string("data.tab", "v\n8\n9\n");
++    backdate(&wrk, "data.tsv");
++    backdate(&wrk, "data.tab");
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--everything", "--cache-threshold", "1", "data.tsv"]);
++    assert_eq!(
++        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "sum"),
++        "3"
++    );
++
++    let mut cmd = wrk.command("stats");
++    cmd.arg("data.tab");
++    assert_eq!(
++        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "sum"),
++        "17"
++    );
++}
++
++#[test]
++fn stats_median_is_not_served_from_an_everything_cache() {
++    // --everything has q2_median (blank for two values), not the median column --median adds
++    let wrk = Workdir::new("stats_median_is_not_served_from_an_everything_cache");
++    wrk.create_from_string("data.csv", "v\n1\n2\n");
++    backdate(&wrk, "data.csv");
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--everything", "--cache-threshold", "1", "data.csv"]);
++    wrk.assert_success(&mut cmd);
++
++    let mut cmd = wrk.command("stats");
++    cmd.args(["--median", "data.csv"]);
++    assert_eq!(
++        stats_cell(&wrk.read_stdout::<Vec<Vec<String>>>(&mut cmd), 1, "median"),
++        "1.5"
++
+```
+
+---
+
+### Incident Patch 2: `d0d5c6e7` (2026-12-23)
+**Commit Message**: build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (#5238)
+
+Bumps [hono](https://github.com/honojs/hono) from 4.13.18 to 4.13.28.
+- [Release notes](https://github.com/honojs/hono/releases)
+- [Commits](https://github.com/honojs/hono/compare/v4.13.18...v4.13.28)
+
+---
+updated-dependencies:
+- dependency-name: hono
+  dependency-version: 4.13.28
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.claude/skills/package-lock.json` (modified, +3/-3)
+```diff
+@@ -1238,9 +1238,9 @@
+       }
+     },
+     "node_modules/hono": {
+-      "version": "4.13.18",
+-      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.18.tgz",
+-      "integrity": "sha512-H9q/E1XizaWstJxUW881dmLxEj+t/TrGGnyxINkm4+sK0qUwsMtFdo2BWI9Vs3cIS19MU6b6iCijoUoEf4f3DA==",
++      "version": "4.13.28",
++      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.28.tgz",
++      "integrity": "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=16.9.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5238** (2026-12-23): build(deps): bump hono from 4.13.18 to 4.13.28 in /.claude/skills (@dependabot[bot])
+- **PR #5237** (2026-12-23): fix(stats): keep the stats cache from destroying data or serving wrong results (@jqnatividad)
 - **PR #5236** (2026-12-22): deps: bump jsonschema to 0.67 (@jqnatividad)
 - **PR #5235** (2026-12-22): docs(describegpt): list Rapid-MLX as a tested local LLM (@raullenchai)
 - **PR #5234** (2026-12-22): fix(stats): reject options that cannot refresh a required baseline (@Abitamim)
 - **PR #5231** (2026-12-22): fix(diff): detect changes that only move a field boundary (#5221) (@jqnatividad)
-- **PR #5230** (2026-12-21): docs(stats): the stats cache serves 17 smart commands, not just repeat stats runs (@jqnatividad)
-- **PR #5229** (2026-12-21): deps: bump polars to fb0949a (11 commits past 4d5208a) (@jqnatividad)
 
 ---
 
@@ -2396,31 +2747,35 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): reject options that cannot refresh a required baseline
+## X. stats): keep the stats cache from destroying data or serving wrong results
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-moarstats.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bc98ed0`: stats): reject options that cannot refresh a required baseline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1af662d1`: stats): keep the stats cache from destroying data or serving wrong results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-moarstats.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace. For a baseline on disk, omit --help and --weight. Do not set --cache-threshold to zero or a negative number ending in 5.",
+- `stats` cache fixes ([#5237](https://github.com/dathere/qsv/pull/5237)):
+  - `--output` naming the cached stats CSV by another path (`stats data.csv -o ./data.stats.csv`) no longer empties it. Later runs then returned nothing. With `--jsonl` or `--pretty-json`, that output is now an error, because the JSON would be served as cached stats. So is writing `--weight` stats over the unweighted cache, or the reverse.
+  - The input is no longer destroyed when it is linked with its own cache files. A `data.stats.csv.json` linking to `data.csv` truncated the CSV, and a `data.csv` linking to `data.stats.csv`, `data.stats.csv.json` or `data.stats.csv.data.jsonl` had its data deleted or overwritten. Linking the input to a cache file is now an error.
+  - A cache is no longer reused after `QSV_COMMENT_CHAR` changes, by `stats` or by the commands that check its metadata (`sortcheck` could report an unsorted file as sorted), or, for an `--everything` cache, for an input that differs only in extension (`data.tsv` and `data.tab`).
+  - `stats` and the commands that check the metadata refuse a stats cache from an earlier release, which did not record `QSV_COMMENT_CHAR`. It is regenerated once; extra
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Options to pass to the stats command if baseline stats need to be generated. The options are passed as a single string that will be split by whitespace.",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bc98ed0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1af662d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

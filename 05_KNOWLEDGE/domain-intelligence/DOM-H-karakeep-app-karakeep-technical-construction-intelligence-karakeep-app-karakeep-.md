@@ -4,24 +4,24 @@
 {
   "source_repository": "karakeep-app/karakeep",
   "source_url": "https://github.com/karakeep-app/karakeep",
-  "source_version": "27bf814d",
+  "source_version": "8be59b31",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-16T15:36:15.598Z",
+  "timestamp": "2026-12-23T14:26:28.536Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karakeep-app-karakeep",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) (Revision: `27bf814d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T15:36:15.598Z`  
+> **Provenance**: Harvested from [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) (Revision: `8be59b31`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-23T14:26:28.536Z`  
 > **Learning ID**: `learn-github-karakeep-app-karakeep`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karakeep-app/karakeep:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:36:12.905Z  
+> **Harvest Timestamp**: 2026-12-23T14:26:25.312Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 31281 stars
+- **Stars / Engagement**: 31389 stars
 
 ---
 
@@ -746,11 +746,11 @@ export function cleanupApiClient() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3534** (2026-12-13): **Bookmarks of WordPress posts without a featured image get a blank white banner (Jetpack's `blank.jpg`)**
-  *Symptoms*:  ### Describe the Bug  WordPress sites with Jetpack set `og:image` to `https://s0.wp.com/i/blank.jpg` on posts without a featured image. That file is a plain white 200x200 JPEG. Karakeep takes it as the bookmark's banner, so the card shows a white square, and because a banner exists, the card never falls back to the screenshot. Recrawling downloads the same placeholder again.  The metadata validator already rejects placeholder images named `spacer`, `blank`, `pixel` or `transparent` (`PLACEHOLDER_OR_ICON_IMAGE_PATTERN` in `apps/workers/workers/utils/html/htmlMetadata.ts`), but only as `.gif` or `.png`; the `1x1` rule next to it also accepts `.jpg`, `.jpeg` and `.webp`.  ### Steps to Reproduce  1. Bookmark https://blogs.gentoo.org/mgorny/2021/02/19/the-modern-packagers-security-nightmare/ 2. Wait for the crawl to finish.  ### Expected Behaviour  The placeholder is ignored and metadata extraction falls through to the next candidate (or the card shows the screenshot).  ### Screenshots or Additional Context  - The page's tags: `<meta property="og:image" content="https://s0.wp.com/i/blank.jpg" />` with `twitter:card` = `summary`. - Running the metadata parser on the page HTML returns `image: https://s0.wp.com/i/blank.jpg`. With the pattern extended to `jpe?g|webp` for those names, it falls through; on this page metascraper then picks the author's Gravatar (49px), which the card shows whole as a small image. - A fix with tests: extend the extensions of the named-placeholder rule to
+- **Issue #3588** (2026-12-22): **List bookmark count includes archived bookmarks when they are set to be hidden**
+  *Symptoms*: ## Describe the Bug  With Settings > Preferences > Archived bookmarks set to "Hide in tags and lists", a list page hides its archived bookmarks, but the count under the list name (and the count next to the list in the sidebar) still includes them. The list says "3 bookmarks" and shows 2, so it looks like a bookmark is missing.  ## Steps to Reproduce  1. In Settings > Preferences, set "Archived bookmarks" to "Hide in tags and lists". 2. Create a manual list and add three bookmarks to it. 3. Archive one of the three. 4. Open the list. The header says "3 bookmarks", but only 2 bookmarks are shown.  ## Expected Behaviour  When archived bookmarks are hidden in lists, the list count only counts the bookmarks the list shows (2 here).  ## Screenshots or Additional Context  The list header says "3 bookmarks" while two bookmarks are shown; the third is archived.  <img width="560" alt="The list header says '3 bookmarks' while two bookmarks are shown; the third is archived." src="https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/08-list-count-includes-hidden-archived--list-says-3-shows-2.png" />  Likely cause: the count comes from `lists.stats`, which calls `getSize()` in `packages/trpc/models/lists.ts:1162` (smart lists) and `:1232` (manual lists). Neither looks at the user's `archiveDisplayBehaviour`, while the list page (`apps/web/app/dashboard/lists/[listId]/page.tsx:48-51`) passes `archived: false` when it is set to hide. Likely 1 or 2 files, abou
 
-- **Issue #3476** (2026-12-05): **Bump @duckduckgo/autoconsent — DPG Media consent rule outdated, crawls of tweakers.net etc. now store the consent wall**
-  *Symptoms*: ### Describe the Bug  Since 2026-12-04, bookmarks for tweakers.net (DPG Media) end up on the DPG privacy gate (`myprivacy.dpgmedia.nl/consent?...`) instead of the article. The crawl is still marked as successful: stored HTML is ~700 bytes, title is "DPG Media Privacy Gate", screenshot/PDF show the consent wall, and AI tagging is skipped ("No content found"). The same kind of link crawled correctly on 2026-12-03 without any change on my side (no restart, same images).  ### Steps to Reproduce  1. Run Karakeep 0.35.0 with the crawler's autoconsent enabled (default). 2. Bookmark a tweakers.net page, e.g. https://tweakers.net/downloads/79290/memtest86+-910.html 3. The crawler is redirected to myprivacy.dpgmedia.nl/consent and the consent page is stored as the bookmark's content.  ### Expected Behaviour  The DPG consent dialog is rejected and the article is crawled, as it was until 2026-12-03. If the consent wall can't be passed, the crawl should not be reported as a success with the consent page as content.  ### Screenshots or Additional Context  **Likely cause** Karakeep 0.35.0 ships `@duckduckgo/autoconsent` 16.6.0. Its `dpgmedia-nl` rule still targets `#pg-root-shadow-host`. DPG has since renamed this element twice; autoconsent fixed it upstream: - `#pg-shadow-host-dom` → duckduckgo/autoconsent#2042 (v16.60.0) - `#pg-dom-shadow-host` → duckduckgo/autoconsent#2838 (v18.10.0, merged 2026-11-23)  According to #2838, without the updated rule only autoconsent's heuristic fallback ha
+- **Issue #3587** (2026-12-22): **url: and title: treat _ and % as wildcards, so smart lists match the wrong bookmarks**
+  *Symptoms*: ## Describe the Bug  The docs describe `url:<value>` and `title:<value>` as substring matches. The value is put into a SQL `LIKE` pattern without escaping, so `_` matches any single character and `%` matches anything. Searches and smart lists that contain these characters, which are common in URLs, return bookmarks that do not contain the text. The negated forms (`-url:`, `-title:`) hide those bookmarks by mistake.  ## Steps to Reproduce  1. Add two link bookmarks: `https://example.com/wiki/Hello_World` and `https://example.com/wiki/Hello-World`. 2. Create a smart list with the query `url:Hello_World`. 3. Both bookmarks are in the list, including the one with a dash. 4. Create a smart list with `-url:Hello_World`. Neither bookmark is in it. 5. Add two notes titled `100% rye bread` and `100 rye ideas`, and create a smart list `title:"100%"`. 6. Both notes are in the list.  ## Expected Behaviour  `url:` and `title:` match the literal text typed. `url:Hello_World` lists only the bookmark whose URL contains `Hello_World`, and `title:"100%"` lists only `100% rye bread`.  ## Screenshots or Additional Context  Smart list `url:Hello_World` showing the bookmark for `Hello-World` as well.  <img width="560" alt="Smart list `url:Hello_World` showing the bookmark for `Hello-World` as well." src="https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/06-url-title-search-like-wildcards--url-underscore-matches-dash.png" /> Smart list `title:"100%"` showing "100
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -767,352 +767,669 @@ export function cleanupApiClient() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7bab0f29` (2026-12-13)
-**Commit Message**: build: move to Node.js 26 (#3539)
+### Incident Patch 1: `668ffe16` (2026-12-22)
+**Commit Message**: chore(deps): fix parse5 and other dependabot alerts (#3630)
 
-* build: move the images, CI and installer to Node.js 26
+* chore(deps): fix parse5 and other dependabot alerts
 
-Node 26 is the active LTS; Node 24 entered maintenance in October 2026.
+Move cheerio to parse5 8.1.1, which fixes crashes and quadratic parse
+times on untrusted HTML. Also bump semver, protobufjs, websocket-driver
+and astro to their patched releases.
 
-- docker: track node:26-slim by default. The base image moves from
-  Debian 12 to 13, and no longer ships corepack or yarn. The builder
-  already installs corepack itself, and the runtime stages already
-  delete both if present.
-- ci: set up Node 26 in the shared setup action.
-- .nvmrc and the Linux installer's NodeSource repo: 26.x.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Native deps need no changes: better-sqlite3 13 and sharp load N-API
-prebuilds, and re2 publishes ABI 147 prebuilds for linux x64/arm64
-(glibc and musl).
+* chore(landing): pin markdown-satteri to the version astro uses
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+A caret range resolved to 0.4.10 next to astro's exact 0.4.7, which
+installed two copies.
 
-* build(dev): move the dev image and setup docs to Node.js 26
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Node 25+ no longer bundles corepack, so `corepack enable` fails in
-node:26-alpine with exit code 127. Install the same pinned corepack as the
-main Dockerfile, and tell people setting up manually to install it
-with npm.
+---------
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* build: bump @types/node to 26
-
-Match the Node.js 26 runtime. The lockfile only changes @types/node; the
-other lines are peer-dependency variants that were
-
-**File**: `.nvmrc` (modified, +1/-1)
+**File**: `apps/landing/package.json` (modified, +2/-2)
 ```diff
-@@ -1 +1 @@
--24
-+26
-```
-
-**File**: `docker/Dockerfile` (modified, +4/-5)
-```diff
-@@ -2,9 +2,9 @@
- # 1.19 for COPY --exclude, so builds don't depend on the frontend bundled with
- # the local Docker Engine.
- 
--# Tracks the latest Node.js 24 release so security fixes land on the next
-+# Tracks the latest Node.js 26 release so security fixes land on the next
- # build. Pass --build-arg NODE_VERSION=<x.y.z> to pin an exact release.
--ARG NODE_VERSION=24
-+ARG NODE_VERSION=26
- 
- ################# Monolith Builder ##############
- FROM rust:1-bookworm AS monolith_builder
-@@ -27,9 +27,8 @@ WORKDIR /app
- ENV PNPM_HOME="/pnpm"
- ENV PATH="$PNPM_HOME:$PATH"
- 
--# Keep Corepack current enough to verify modern pnpm release signatures.
--# Pinned so the build doesn't pick up whatever corepack was published last.
--RUN npm install -g corepack@0.36.0 && corepack enable pnpm
-+# pnpm switches itself to the version pinned in package.json's packageManager.
-+RUN npm install -g pnpm@11
- 
- RUN apt-get update \
-     && apt-get install --no-install-recommends -y \
-```
-
-**File**: `docker/Dockerfile.dev` (modified, +3/-2)
-```diff
-@@ -1,4 +1,4 @@
--FROM node:24-alpine
-+FROM node:26-alpine
- 
- WORKDIR /app
- ENV PNPM_HOME="/pnpm"
-@@ -7,7 +7,8 @@ ENV PATH="$PNPM_HOME:$PATH"
- # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
- RUN apk add --no-cache libc6-compat make g++ py3-pip linux-headers git
- 
--RUN corepack enable
-+# pnpm switches itself to the version pinned in package.json's packageManager.
-+RUN npm install -g pnpm@11
- 
- COPY . .
- ENV NEXT_TELEMETRY_DISABLED=1
-```
-
-**File**: `docs/docs/08-development/01-setup.md` (modified, +5/-16)
-```diff
-@@ -30,30 +30,22 @@ Alternatively, you can use Docker Compose to run the full stack in containers 
- 
- ## Manual Setup
- 
--Karakeep uses `node` version 24. To install it, you can use `nvm` [^1]
-+Karakeep uses `node` version 26. To install it, you can use `nvm` [^1]
- 
- ```
--$ nvm install 24
-+$ nvm install 26
- ```
- 
- Verify node version using this command:
- ```
- $ node --version
--v24.0.0
-+v26.0.0
- ```
- 
--Karakeep also makes use of `corepack`[^2]. If you have `node` installed, then `corepack` should already be
--installed on your machine, and you don't need to do anything. To verify the `corepack` is installed run:
-+Install `pnpm` with npm. It switches itself to the version the repository pins in `package.json`:
- 
- ```
--$ command -v corepack
--/home/<user>/.nvm/versions/node/v22.14.0/bin/corepack
--```
--
--To enable `corepack` run the following command:
--
--```
--$ corepack enable
-+$ npm install -g pnpm
- ```
- 
- Then, from the root of the repository, install the packages and dependencies using:
-@@ -240,6 +232,3 @@ You can override the default `/data` mount by editing `DATA_DIR` in `.env` and b
- 
- [^1]: [nvm](https://github.com/nvm-sh/nvm) is a node version manager. You can install it following [these
- instructions](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating).
--
--[^2]: [corepack](https://nodejs.org/api/corepack.html) is an experimental tool to help with managing versions of your
--package managers.
-```
-
-**File**: `karakeep-linux.sh` (modified, +6/-8)
-```diff
-@@ -206,11 +206,10 @@ install_karakeep() {
-   msg_start "Installing Node.js..."
-   mkdir -p /etc/apt/keyrings
-   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
--  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" >/etc/apt/sources.list.d/nodesource.list
-+  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_26.x nodistro main" >/etc/apt/sources.list.d/nodesource.list
-   $shh apt-get update
-   $shh apt-get install -y nodejs
--  # https://github.com/karakeep-app/karakeep/issues/967
--  $shh npm install -g corepack@0.36.0
-+  $shh npm install -g pnpm@11
-   msg_done "Installed Node.js"
- 
-   msg_start "Installing $(app)${CYAN}, please wait...${CLR}"
-@@ -222,7 +221,6 @@ install_karakeep() {
-   curl -fsSLO "https://github.com/karakeep-app/karakeep/archive/refs/tags/v${RELEASE}.zip"
-   unzip -q v"$RELEASE".zip
-   mv karakeep-"$RELEASE" "$INSTALL_DIR" && cd "$APP_DIR"/web
--  corepack enable
-   export NEXT_TELEMETRY_DISABLED=1
-   export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
-   export CI="true"
-@@ -433,11 +431,11 @@ update_karakeep() {
-     curl -fsSLO "https://github.com/karakeep-app/karakeep/archive/refs/tags/v${RELEASE}.zip"
-     unzip -q v"$RELEASE".zip
-     mv karakeep-"$RELEASE" "$INSTALL_DIR"
--    # https://github.com/karakeep-app/karakeep/issues/967
--    if [[ "$(corepack -v)" < "0.31.0" ]]; then
--      $shh npm install -g corepack@0.31.0
-+    # Older installs got pnpm from corepack, whose shims block installing it with npm.
-+    if command -v corepack >/dev/null; then
-+      corepack disable
-     fi
--    corepack enable
-+    $shh npm install -g pnpm@11
-     export NEXT_TELEMETRY_DISABLED=1
-     export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
-     export CI="true"
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@
-     "preflight:fix": "turbo run typecheck lint:fix format:fix"
+@@ -16,12 +16,12 @@
+     "typecheck": "astro sync && tsrs --noEmit"
    },
-   "devDependencies": {
--    "@types/node": "^24",
-+    "@types/node": "^26",
-     "husky": "^9.0.11",
-     "oxfmt": "^0.72.0",
-     "oxlint": "^1.87.0",
+   "dependencies": {
+-    "@astrojs/markdown-satteri": "^0.3.8",
++    "@astrojs/markdown-satteri": "0.4.7",
+     "@astrojs/react": "^6.0.6",
+     "@astrojs/rss": "^4.0.19",
+     "@astrojs/sitemap": "^3.7.3",
+     "@radix-ui/react-slot": "^1.2.4",
+-    "astro": "^7.2.8",
++    "astro": "^7.4.7",
+     "class-variance-authority": "^0.7.0",
+     "clsx": "^2.1.0",
+     "lucide-react": "^0.501.0",
 ```
 
-**File**: `packages/e2e_tests/package.json` (modified, +1/-1)
+**File**: `pnpm-lock.yaml` (modified, +440/-334)
 ```diff
-@@ -29,7 +29,7 @@
-     "@karakeep/tsconfig": "workspace:^0.1.0",
-     "@types/adm-zip": "^0.5.7",
-     "adm-zip": "^0.6.1",
--    "playwright": "^1.59.1",
-+    "playwright": "^1.66.0",
-     "typescript": "^7.0.2",
-     "vite-tsconfig-paths": "^6.1.1",
-     "vitest": "^4.1.11"
-```
-
-**File**: `pnpm-lock.yaml` (modified, +76/-176)
-```diff
-@@ -35,8 +35,8 @@ importers:
-   .:
-     devDependencies:
-       '@types/node':
--        specifier: ^24
--        version: 24.10.3
-+        specifier: ^26
-+        version: 26.6.1
-       husky:
-         specifier: ^9.0.11
-         version: 9.1.7
-@@ -127,7 +127,7 @@ importers:
-     devDependencies:
-       '@crxjs/vite-plugin':
-         specifier: 3.0.0
--        version: 3.0.0(supports-color@8.1.1)(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-+        version: 3.0.0(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-       '@karakeep/tailwind-config':
-         specifier: workspace:^0.1.0
-         version: link:../../tooling/tailwind
-@@ -145,7 +145,7 @@ importers:
-         version: 19.3.0(@types/react@19.3.0)
-       '@vitejs/plugin-react-swc':
-         specifier: ^4.3.3
--        version: 4.3.3(@swc/helpers@0.5.23)(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-+        version: 4.3.3(@swc/helpers@0.5.23)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-       autoprefixer:
-         specifier: ^10.4.17
-         version: 10.4.21(postcss@8.5.28)
-@@ -160,7 +160,7 @@ importers:
-         version: 7.0.2
-       vite:
-         specifier: ^8.3.0
--        version: 8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
-+        version: 8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
- 
-   apps/cli:
-     devDependencies:
-@@ -220,7 +220,7 @@ importers:
-         version: 0.3.8
+@@ -13,6 +13,9 @@ overrides:
+   serialize-javascript@>=6.0.0 <7.1.3: 7.1.4
+   '@docusaurus/core@3>tinypool': 2.2.0
+   react-native-markdown-display@7>markdown-it: 14.3.3
++  parse5@>=7.0.0 <8.1.1: 8.1.1
++  sockjs@0.3>websocket-driver: 0.8.3
++  postman-collection@5>semver: 7.8.6
+   i18next-fs-backend: 2.6.6
+   shell-quote: 1.11.0
+   react: 19.3.0
+@@ -216,8 +219,8 @@ importers:
+   apps/landing:
+     dependencies:
+       '@astrojs/markdown-satteri':
+-        specifier: ^0.3.8
+-        version: 0.3.8
++        specifier: 0.4.7
++        version: 0.4.7
        '@astrojs/react':
          specifier: ^6.0.6
--        version: 6.0.6(@types/node@24.10.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.4.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
-+        version: 6.0.6(@types/node@26.6.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.4.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
-       '@astrojs/rss':
-         specifier: ^4.0.19
-         version: 4.0.19
-@@ -330,7 +330,7 @@ importers:
-         version: 6.1.1(supports-color@8.1.1)(typescript@7.0.2)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@24.10.3)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-+        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+         version: 6.0.6(@types/node@26.6.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.4.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
+@@ -231,8 +234,8 @@ importers:
+         specifier: ^1.2.4
+         version: 1.2.4(@types/react@19.3.0)(react@19.3.0)
+       astro:
+-        specifier: ^7.2.8
+-        version: 7.2.8(@emnapi/core@1.11.1)(@emnapi/runtime@2.0.0-beta.2)(@types/node@26.6.1)(idb-keyval@6.2.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
++        specifier: ^7.4.7
++        version: 7.4.7(@types/node@26.6.1)(esbuild@0.28.2)(idb-keyval@6.2.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
+       class-variance-authority:
+         specifier: ^0.7.0
+         version: 0.7.0
+@@ -1839,89 +1842,89 @@ packages:
+     peerDependencies:
+       zod: ^4.0.0
  
-   apps/mobile:
-     dependencies:
-@@ -586,7 +586,7 @@ importers:
-         version: 7.0.2
-       vitest:
-         specifier: ^4.1.11
--        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
-+        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+-  '@astrojs/compiler-binding-android-arm64@0.4.1':
+-    resolution: {integrity: sha512-Wtx2DZORuNTLASLLZ8hlrjFaJe1LUloatcCn9EPq7knBhRpjMGXeJANIJMeBZG4igvz7x+3nyAJM2iwCSW9xog==}
++  '@astrojs/compiler-binding-android-arm64@0.5.3':
++    resolution: {integrity: sha512-ThyoCqtrdp6UwmMvScluDll4vvj4kXwUPKHYozLbXJKPH5zrJ8sr5xQJVOk0YvgBrCvGBA/lPVVLyEp1aLuBYg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
  
-   apps/web:
-     dependencies:
-@@ -718,7 +718,7 @@ importers:
-         version: 11.9.0(@tanstack/react-query@5.90.2(react@19.3.0))(@trpc/client@11.9.0(@trpc/server@11.9.0))(@trpc/server@11.9.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-       better-auth:
-         specifier: 1.7.16
--        version: 1.7.16(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.4(@opentelemetry/api@1.9.0)(@types/better-sqlite3@7.6.13)(better-sqlite3@13.0.3)(kysely@0.29.6))(next@16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@types/node@24.10.3)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)))
-+        version: 1.7.16(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.4(@opentelemetry/api@1.9.0)(@types/better-sqlite3@7.6.13)(better-sqlite3@13.0.3)(kysely@0.29.6))(next@16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(s
+-  '@astrojs/compiler-binding-darwin-arm64@0.4.1':
+-    resolution: {integrity: sha512-7iwXcU+hB60Y1SvOfnWHNioT72gDsDQKaDipXh2Onwp/TvQMozhbvhy13wJR8Af940a0h6PbddCeJFpj791UDA==}
++  '@astrojs/compiler-binding-darwin-arm64@0.5.3':
++    resolution: {integrity: sha512-zMI4ndCVCd0Wsrm8sXVcIk6uviKsgndFLnxqNd6Qx26LINSkb0lQ7SL8gKyGcTu0hJRTBwl7Y1WcpMk37aeaKQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@astrojs/compiler-binding-darwin-x64@0.4.1':
+-    resolution: {integrity: sha512-pifjICos49RXhSVKSDu5gDB0/8j0O7DmxSp1DaWW2PyLG5ekwSkcrfOZto5JqhdI7QYMZB3XOiXpsdOXpS4npA==}
++  '@astrojs/compiler-binding-darwin-x64@0.5.3':
++    resolution: {integrity: sha512-Ce51oGlDgBAwoVOy5Y4FeIqFkXbS/vJkIAPN5pXIYchn/3izF4c2t//KuUZJopwzD6Kblj46kKiqmxRUt/mAJg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@astrojs/compiler-binding-linux-arm64-gnu@0.4.1':
+-    resolution: {integrity: sha512-hsZMlNWc6LqWHh9LlSwTq1/XCY7pxA5rkkKIdZRV8mgbOz9OwLvjEoe5Jry13eIZjMUQO8XnQyzk8o/Pjw2YFA==}
++  '@astrojs/compiler-binding-linux-arm64-gnu@0.5.3':
++    resolution: {integrity: sha512-WCBGgpmUqbuWW3KAsNOKRXDeQIAeQLftZhZ+CNyl3eg4JtkfZRXHav2qItzVg6ODyzmS2e+QkpgsQuwMSInGgA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@astrojs/compiler-binding-linux-arm64-musl@0.4.1':
+-    resolution: {integrity: sha512-a3EW27f+Z9uf57vYmpLgUriA1y9wDhKz57PT8D8XlFZt2HZEWhUxKuxI1jvKVI9p8okYee11WXEm/FHY1G9yoQ==}
++  '@astrojs/compiler-binding-linux-arm64-musl@0.5.3':
++    resolution: {integrity: sha512-DRcjEOFWcMbaaTsbOEferYozr2zDUf/roDzcF6WxHSSto+rqZ1N87xxj/pjOpz0JtTBlZ3V59nZGONcNiQUSWw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@astrojs/compiler-binding-linux-x64-gnu@0.4.1':
+-    resolution: {integrity: sha512-XruPTKB/SS4DFzeAjQ1ZyM0ieHDjapHkOSnnzRApZ4FXY2YAI7UY3mETjfJiIS/acyZyrnPH5jObv1gATTdUJQ==}
++  '@astrojs/compiler-binding-linux-x64-gnu@0.5.3':
++    resolution: {integrity: sha512-8rIMmEFtuVe5mMvwBR59uSHZL7CaJ/CPm5Hh3r3Bd5JLoSPkBbl1xk8kwUkNKJ0QSbGEFdWkUnx73JRZq46i2A==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@astrojs/compiler-binding-linux-x64-musl@0.4.1':
+-    resolution: {integrity: sha512-E8j7lGanqNpudtkUbsFaOLJhmwFe4Ecqux7K9hkj4wULIPNZRM2bYZNcMSj8r1oWvaUiwZl8LaaNwv3+14jqhw==}
++  '@astrojs/compiler-binding-linux-x64-musl@0.5.3':
++    resolution: {integrity: sha512-+sZCsIXq/PQBiemALIr+GbERKQbQ82mHW2ibJUlCDtsjyFA/8Udm8WGZhS7AGjb2P9ekQ4j7Z8dbxb0f3E0oZw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@astrojs/compiler-binding-wasm32-wasi@0.4.1':
+-    resolution: {integrity: sha512-vNLxIv41ZE+nmPFtw24cRW5ZXG+ZPcAGtgigtjCP8lvcxKI7u2GrXoMsCgEH5fMw8WCEJpwLvsVBg15rJKAkyA==}
+-    engines: {node: '>=14.0.0'}
++  '@astrojs/compiler-binding-wasm32-wasi@0.5.3':
++    resolution: {integrity: sha512-cEhZ7XAoZYffJdNYb3MDWci1UKhSEjPN+DMa
+```
+
+**File**: `pnpm-workspace.yaml` (modified, +8/-2)
+```diff
+@@ -20,8 +20,6 @@ trustPolicyExclude:
+   - chokidar@4.0.3
+   # lukastaegert, a 2.x backport after 4.x moved to trusted publishing.
+   - rollup@2.80.0
+-  # lukekarrys (npm team), a 6.x backport after 7.5.1 shipped with provenance.
+-  - semver@6.3.1
+   # faisalman (the author), 1.x maintenance after 2.0 prereleases had provenance.
+   - ua-parser-js@1.0.41
+ # Only direct dependencies may come from git repos or tarball URLs. This is
+@@ -97,6 +95,14 @@ overrides:
+   # Unmaintained, and pins a markdown-it whose parsing can be made quadratic by
+   # bookmark text, which freezes the mobile app.
+   "react-native-markdown-display@7>markdown-it": 14.3.3
++  # cheerio 1.x pins parse5 7, which has no patched release. Crawled pages can
++  # crash it or keep it busy for seconds. v8 is ESM-only but keeps the API.
++  "parse5@>=7.0.0 <8.1.1": 8.1.1
++  # Only used by the docs dev server. sockjs asks for 0.7, which has no patched
++  # release, but only uses it through faye-websocket, which accepts 0.8.
++  "sockjs@0.3>websocket-driver": 0.8.3
++  # Pins semver exactly.
++  "postman-collection@5>semver": 7.8.6
+   i18next-fs-backend: 2.6.6
+   shell-quote: 1.11.0
+   # React Native vendors a renderer built against one exact React version and
 ```
 
 ---
 
-### Incident Patch 2: `aea2266f` (2026-12-13)
-**Commit Message**: ci: limit parallel unit test packages to avoid auth test timeouts
+### Incident Patch 2: `9c94e73a` (2026-12-22)
+**Commit Message**: fix: correct search pagination, scoped results, archive smart lists and backup cleanup (#3638)
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+* fix(search): rank database title matches before pagination
+
+* fix(workers): roll back backup assets when a pending backup is deleted
+
+* fix(search): refresh results when list membership or tags change
+
+* fix(lists): show archived bookmarks in smart lists that require them
+
+* fix(backups): handle uploads completed during deletion
+
+* fix(search): invalidate results after editing, merging or deleting tags and lists
+
+* fix(web): refresh the archive filter when editing a smart list
+
+**File**: `apps/mobile/app/dashboard/lists/[slug]/index.tsx` (modified, +2/-1)
 ```diff
-@@ -159,12 +159,12 @@ jobs:
-         working-directory: packages/e2e_tests
-         run: pnpm exec playwright install --with-deps chromium
+@@ -25,6 +25,7 @@ import { Ellipsis, FolderOpen, ListFilter } from "lucide-react-native";
+ import { BookmarkListContextProvider } from "@karakeep/shared-react/hooks/bookmark-list-context";
+ import { useDeleteBookmarkList } from "@karakeep/shared-react/hooks/lists";
+ import { useTRPC } from "@karakeep/shared-react/trpc";
++import { isArchiveOnlyQuery } from "@karakeep/shared/searchQueryParser";
+ import { ZBookmarkList } from "@karakeep/shared/types/lists";
  
--      # The packages' unit tests run in parallel. --log-order=grouped prints
--      # each package's output in one block once it finishes. The plugins tests
--      # aren't run, and the e2e tests run below.
-+      # Each package starts its own Vitest worker pool. Starting all eight
-+      # alongside the image build can time out the first auth test on 4 vCPUs.
-+      # The plugins tests aren't run, and the e2e tests run below.
-       - name: Unit Tests
-         run: >-
--          pnpm exec turbo run test --log-order=grouped
-+          pnpm exec turbo run test --concurrency=3 --log-order=grouped
-           --filter=@karakeep/shared
-           --filter=@karakeep/trpc
-           --filter=@karakeep/workers
+ export default function ListView() {
+@@ -67,7 +68,7 @@ export default function ListView() {
+           <UpdatingBookmarkList
+             query={{
+               listId: list.id,
+-              archived,
++              archived: isArchiveOnlyQuery(list.query) ? undefined : archived,
+             }}
+             emptyState={
+               list.type === "smart"
 ```
 
----
-
-### Incident Patch 3: `7e9d4258` (2026-12-13)
-**Commit Message**: test(e2e): give the video download test longer than vitest's default timeout (#3548)
-
-The video worker downloads one video at a time, and runs yt-dlp for every
-crawled link. Since the crawler tests run in parallel, the video test's job
-queues behind their crawls and can finish just past vitest's 60s default,
-even though the test itself waits up to 120s for the download.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/e2e_tests/tests/workers/video.test.ts` (modified, +5/-1)
+**File**: `apps/web/app/dashboard/lists/[listId]/page.tsx` (modified, +3/-1)
 ```diff
-@@ -50,6 +50,10 @@ describe.each([
-     });
+@@ -5,6 +5,7 @@ import ListHeader from "@/components/dashboard/lists/ListHeader";
+ import { getCachedList, getCachedUserSettings } from "@/server/api/client";
+ import { TRPCError } from "@trpc/server";
+ 
++import { isArchiveOnlyQuery } from "@karakeep/shared/searchQueryParser";
+ import { BookmarkListContextProvider } from "@karakeep/shared-react/hooks/bookmark-list-context";
+ 
+ export async function generateMetadata(props: {
+@@ -48,7 +49,8 @@ export default async function ListPage(props: {
+   const includeArchived =
+     searchParams?.includeArchived !== undefined
+       ? searchParams.includeArchived === "true"
+-      : userSettings.archiveDisplayBehaviour === "show";
++      : userSettings.archiveDisplayBehaviour === "show" ||
++        isArchiveOnlyQuery(list.query);
+ 
+   // Only show editor card if user is owner or editor (not viewer)
+   const canEdit = list.userRole === "owner" || list.userRole === "editor";
+```
+
+**File**: `apps/web/components/dashboard/lists/EditListModal.tsx` (modified, +11/-2)
+```diff
+@@ -56,7 +56,10 @@ import {
+   useCreateBookmarkList,
+   useEditBookmarkList,
+ } from "@karakeep/shared-react/hooks/lists";
+-import { parseSearchQuery } from "@karakeep/shared/searchQueryParser";
++import {
++  isArchiveOnlyQuery,
++  parseSearchQuery,
++} from "@karakeep/shared/searchQueryParser";
+ import {
+   ZBookmarkList,
+   zNewBookmarkListSchema,
+@@ -193,7 +196,13 @@ export function EditListModal({
    });
  
-+  // The video worker downloads one video at a time, so this job queues behind
-+  // the crawls of the tests running in parallel. The timeout is longer than the
-+  // wait below, so a slow download fails there with a clear message instead of
-+  // hitting vitest's default 60s timeout.
-   it("downloads a video attachment using yt-dlp", async () => {
-     let { data: bookmark } = await client.POST("/bookmarks", {
-       body: {
-@@ -82,5 +86,5 @@ describe.each([
-     expect(response.status).toBe(200);
-     const video = Buffer.from(await response.arrayBuffer());
-     expect(Buffer.compare(video, videoFixture)).toBe(0);
--  });
-+  }, 180000);
+   const { mutate: editList, isPending: isEditing } = useEditBookmarkList({
+-    onSuccess: () => {
++    onSuccess: (updated) => {
++      // The server page supplies the grid's default archive filter.
++      if (
++        isArchiveOnlyQuery(list?.query) !== isArchiveOnlyQuery(updated.query)
++      ) {
++        router.refresh();
++      }
+       toast({
+         description: t("toasts.lists.updated"),
+       });
+```
+
+**File**: `apps/web/components/dashboard/lists/ListOptions.tsx` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ export function ListOptions({
+   children?: React.ReactNode;
+ }) {
+   const { t } = useTranslation();
+-  const { showArchived, onClickShowArchived } = useShowArchived();
++  const { showArchived, onClickShowArchived } = useShowArchived(list.query);
+ 
+   const [deleteListDialogOpen, setDeleteListDialogOpen] = useState(false);
+   const [leaveListDialogOpen, setLeaveListDialogOpen] = useState(false);
+```
+
+**File**: `apps/web/components/utils/useShowArchived.tsx` (modified, +11/-3)
+```diff
+@@ -1,16 +1,24 @@
+-import { useCallback } from "react";
++import { useCallback, useMemo } from "react";
+ import { useUserSettings } from "@/lib/userSettings";
+ import { parseAsBoolean, useQueryState } from "nuqs";
+ 
+-export function useShowArchived() {
++import { isArchiveOnlyQuery } from "@karakeep/shared/searchQueryParser";
++
++export function useShowArchived(query?: string | null) {
+   const userSettings = useUserSettings();
++  const showByDefault = useMemo(
++    () =>
++      userSettings.archiveDisplayBehaviour === "show" ||
++      isArchiveOnlyQuery(query),
++    [userSettings.archiveDisplayBehaviour, query],
++  );
+   const [showArchived, setShowArchived] = useQueryState(
+     "includeArchived",
+     parseAsBoolean
+       .withOptions({
+         shallow: false,
+       })
+-      .withDefault(userSettings.archiveDisplayBehaviour === "show"),
++      .withDefault(showByDefault),
+   );
+ 
+   const onClickShowArchived = useCallback(() => {
+```
+
+**File**: `apps/workers/workers/backupWorker.ts` (modified, +6/-1)
+```diff
+@@ -284,7 +284,8 @@ async function run(req: DequeuedJob<ZBackupRequest>) {
+           })
+           .run();
+ 
+-        tx.update(backupsTable)
++        const result = tx
++          .update(backupsTable)
+           .set({
+             size: compressedSize,
+             bookmarkCount: bookmarkCount,
+@@ -298,6 +299,10 @@ async function run(req: DequeuedJob<ZBackupRequest>) {
+             ),
+           )
+           .run();
++        // The user can delete the pending backup while the ZIP is uploading.
++        if (result.changes !== 1) {
++          throw new Error("Backup deleted before upload finished");
++        }
+       });
+     } catch (dbError) {
+       await silentDeleteAsset(userId, assetId);
+```
+
+**File**: `packages/e2e_tests/tests/web/lists.test.ts` (modified, +36/-0)
+```diff
+@@ -272,6 +272,42 @@ it("creates a smart list that shows only matching bookmarks", async ({
+   expect(lists[0]).toMatchObject({ type: "smart", query: "tag:weekend" });
  });
+ 
++it("updates the archive filter when the open smart list is edited", async ({
++  page,
++}) => {
++  const { trpc, email } = await createWebTestUser();
++  await trpc.users.updateSettings.mutate({ archiveDisplayBehaviour: "hide" });
++  const list = await trpc.lists.create.mutate({
++    name: "Reading",
++    icon: "📚",
++    type: "smart",
++    query: "is:fav",
++  });
++  await trpc.bookmarks.createBookmark.mutate({
++    type: BookmarkTypes.TEXT,
++    text: "Archived favourite",
++    favourited: true,
++    archived: true,
++  });
++  await signIn(page, email);
++  await goto(page, `/dashboard/lists/${list.id}`);
++  const cards = bookmarkCards(page);
++  await expect(cards).toHaveCount(0);
++  for (const [query, count] of [
++    ["is:archived", 1],
++    ["is:fav", 0],
++  ] as const) {
++    await listHeaderOptions(page, list.name).click();
++    await page.getByRole("menuitem", { name: "Edit", exact: true }).click();
++    const dialog = page.getByRole("dialog", { name: "Edit list" });
++    await dialog.getByRole("button", { name: /write a search query/ }).click();
++    await dialog.getByPlaceholder("e.g. is:fav tag:docs").fill(query);
++    await dialog.getByRole("button", { name: "Save", exact: true }).click();
++    await expect(dialog).not.toBeVisible();
++    await expect(cards).toHaveCount(count);
++  }
++});
++
+ it("renames and then deletes a list from its options menu", async ({
+   page,
+ }) => {
+```
+
+**File**: `packages/e2e_tests/tests/web/search.test.ts` (modified, +47/-0)
+```diff
+@@ -224,6 +224,53 @@ it(
+   },
+ );
+ 
++it(
++  "removes results when the bookmark leaves the searched list or tag",
++  { timeout: WORKER_TEST_TIMEOUT },
++  async ({ page }) => {
++    const { list, trpc } = await seedSearchableBookmarks(page);
++    const { tags } = await trpc.tags.list.query({});
++    const urgent = tags.find((tag) => tag.name === "urgent")!;
++    const menu = bookmarkCards(page).locator('button[aria-haspopup="menu"]');
++    const dialog = page.getByRole("dialog");
++
++    await goto(page, `/dashboard/search?q=is:text&listId=${list.id}`);
++    await expectResults(page, ["Narwhal"]);
++    await menu.click();
++    await page.getByRole("menuitem", { name: "Manage lists" }).click();
++    await dialog.getByRole("option", { name: /Weekend reading/ }).click();
++    await expectResults(page, []);
++
++    await goto(page, `/dashboard/search?q=is:text&tagId=${urgent.id}`);
++    await expectResults(page, ["Quokka"]);
++    await menu.click();
++    await page.getByRole("menuitem", { name: "Edit tags" }).click();
++    await dialog.getByRole("button", { name: "Remove urgent" }).click();
++    await expectResults(page, []);
++  },
++);
++
++it(
++  "opens a saved Archive search even when archived bookmarks are hidden",
++  { timeout: WORKER_TEST_TIMEOUT },
++  async ({ page }) => {
++    const { trpc } = await seedSearchableBookmarks(page);
++    await trpc.users.updateSettings.mutate({ archiveDisplayBehaviour: "hide" });
++    await goto(page, "/dashboard/search?q=is:text&scope=archive");
++    await expectResults(page, ["Pelican"]);
++    await page
++      .locator("header")
++      .getByRole("button", { name: "Save", exact: true })
++      .click();
++    const dialog = page.getByRole("dialog");
++    await dialog.getByPlaceholder("List name").fill("Archived notes");
++    await dialog.getByRole("button", { name: "Create list" }).click();
++    await expect(page).toHaveURL(/\/dashboard\/lists\//);
++    await expectResults(page, ["Pelican"]);
++    await expect(page.getByText("1 bookmark", { exact: true })).toBeVisible();
++  },
++);
++
+ it(
+   "only offers to save a tag scope when its name identifies one tag",
+   { timeout: WORKER_TEST_TIMEOUT },
+```
+
+---
+
+### Incident Patch 3: `b190127b` (2026-12-22)
+**Commit Message**: ci: speed up the docker image builds (#3628)
+
+- Keep pnpm's registry metadata out of the shared dependencies layer.
+- Deploy the workers from the lockfile, and copy files instead of hard linking.
+- Share one build cache between the web, workers and aio images, and compress
+  build-only cache layers with zstd.
+- Pin the rust image so that a new one doesn't recompile monolith.
+- Create all the manifests in one job, and skip the builder's teardown.
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/docker.yml` (modified, +32/-48)
+```diff
+@@ -28,6 +28,9 @@ jobs:
+           persist-credentials: false
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v3.12.0
++        with:
++          # The runner is thrown away, so don't spend time removing the builder.
++          cleanup: false
+ 
+       - name: Login to Github Registry
+         uses: docker/login-action@v3.7.0
+@@ -58,65 +61,46 @@ jobs:
+     permissions:
+       packages: write
+       contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - name: karakeep-web
+-            tags_latest: ghcr.io/hoarder-app/hoarder-web:latest,ghcr.io/karakeep-app/karakeep-web:latest
+-            tags_release: ghcr.io/hoarder-app/hoarder-web:${{ github.event.release.name }},ghcr.io/karakeep-app/karakeep-web:${{ github.event.release.name }},ghcr.io/hoarder-app/hoarder-web:release,ghcr.io/karakeep-app/karakeep-web:release
+-          - name: karakeep-workers
+-            tags_latest: ghcr.io/hoarder-app/hoarder-workers:latest,ghcr.io/karakeep-app/karakeep-workers:latest
+-            tags_release: ghcr.io/hoarder-app/hoarder-workers:${{ github.event.release.name }},ghcr.io/karakeep-app/karakeep-workers:${{ github.event.release.name }},ghcr.io/hoarder-app/hoarder-workers:release,ghcr.io/karakeep-app/karakeep-workers:release
+-          - name: karakeep-cli
+-            tags_latest: ghcr.io/hoarder-app/hoarder-cli:latest,ghcr.io/karakeep-app/karakeep-cli:latest
+-            tags_release: ghcr.io/hoarder-app/hoarder-cli:${{ github.event.release.name }},ghcr.io/karakeep-app/karakeep-cli:${{ github.event.release.name }},ghcr.io/hoarder-app/hoarder-cli:release,ghcr.io/karakeep-app/karakeep-cli:release
+-          - name: karakeep-mcp
+-            tags_latest: ghcr.io/karakeep-app/karakeep-mcp:latest
+-            tags_release: ghcr.io/karakeep-app/karakeep-mcp:${{ github.event.release.name }},ghcr.io/karakeep-app/karakeep-mcp:release
+-          - name: karakeep-aio
+-            tags_latest: ghcr.io/hoarder-app/hoarder:latest,ghcr.io/karakeep-app/karakeep:latest
+-            tags_release: ghcr.io/hoarder-app/hoarder:${{ github.event.release.name }},ghcr.io/karakeep-app/karakeep:${{ github.event.release.name }},ghcr.io/hoarder-app/hoarder:release,ghcr.io/karakeep-app/karakeep:release
+     steps:
+-      - name: Set up Docker Buildx
+-        uses: docker/setup-buildx-action@v3.12.0
+-
+       - name: Login to Github Registry
+         uses: docker/login-action@v3.7.0
+         with:
+           registry: ghcr.io
+           username: ${{ github.actor }}
+           password: ${{ secrets.GHCR_GITHUB_PAT }}
+ 
+-      - name: Create manifests for ${{ matrix.name }}
++      # Pushes to main get the 'latest' manifests, releases get the
++      # release-specific ones.
++      - name: Create manifests
+         env:
+-          TAGS_LATEST: ${{ matrix.tags_latest }}
+-          TAGS_RELEASE: ${{ matrix.tags_release }}
+-          IS_RELEASE: ${{ github.event_name == 'release' }}
+-          IS_PUSH: ${{ github.event_name == 'push' }}
++          IMAGES: >-
++            ghcr.io/hoarder-app/hoarder-web
++            ghcr.io/karakeep-app/karakeep-web
++            ghcr.io/hoarder-app/hoarder-workers
++            ghcr.io/karakeep-app/karakeep-workers
++            ghcr.io/hoarder-app/hoarder-cli
++            ghcr.io/karakeep-app/karakeep-cli
++            ghcr.io/karakeep-app/karakeep-mcp
++            ghcr.io/hoarder-app/hoarder
++            ghcr.io/karakeep-app/karakeep
++          TAGS: ${{ github.event_name == 'release' && format('{0} release', github.event.release.name) || 'latest' }}
+         run: |
+           set -euo pipefail
+ 
+-          create_manifest() {
+-            local tag="$1"
+-            docker buildx imagetools create \
+-              -t "${tag}" \
+-              "${tag}-amd64" \
+-              "${tag}-arm64"
+-          }
+-
+-          # Only create 'latest' manifests on pushes to main
+-          if [[ "${IS_PUSH}" == "true" ]]; then
+-            IFS=',' read -ra latest_tags <<< "${TAGS_LATEST}"
+-            for tag in "${latest_tags[@]}"; do
+-              create_manifest "$tag"
++          pids=()
++          for image in $IMAGES; do
++            for tag in $TAGS; do
++              docker buildx imagetools create \
++                -t "${image}:${tag}" \
++                "${image}:${tag}-amd64" \
++                "${image}:${tag}-arm64" &
++              pids+=($!)
+             done
+-          fi
++          done
+ 
+-          # Only create release-specific manifests on releases
+-          if [[ "${IS_RELEASE}" == "true" ]]; then
+-            IFS=',' read -ra release_tags <<< "${TAGS_RELEASE}"
+-            for tag in "${release_tags[@]}"; do
+-              create_manifest "$tag"
+-            done
+-          fi
++          # A bare wait ignores failures, so wait for each one.
++          failed=0
++          for pid in "${pids[@]}"; do
++            wait "$pid" || failed=1
++          done
++          exit "$failed"
+```
+
+**File**: `docker/Dockerfile` (modified, +15/-3)
+```diff
+@@ -7,7 +7,9 @@
+ ARG NODE_VERSION=26
+ 
+ ################# Monolith Builder ##############
+-FROM rust:1-bookworm AS monolith_builder
++# Pinned by digest: a new image under the same tag would recompile monolith,
++# which takes minutes, for the same version. Nothing else from it is shipped.
++FROM rust:1-bookworm@sha256:ee8a3230f0354f37138a93947f3e75893448215e160623e125340aa2da114b1d AS monolith_builder
+ 
+ # Pinned so that a new (or hijacked) crates.io release doesn't silently end up
+ # in the image. Bump deliberately: https://crates.io/crates/monolith
+@@ -61,7 +63,10 @@ COPY ./patches ./patches
+ 
+ ENV NEXT_TELEMETRY_DISABLED=1
+ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+-RUN pnpm install --frozen-lockfile
++# pnpm caches over 1GB of registry metadata, to check the lockfile against the
++# trust policy. The mount keeps it out of the layer, which every build that
++# compiles an app has to pull.
++RUN --mount=type=cache,target=/root/.cache/pnpm pnpm install --frozen-lockfile
+ 
+ # `pnpm exec`/`pnpm run` first check node_modules against the workspace and
+ # install if they differ, which fails mid-way here (EXDEV across image layers).
+@@ -85,7 +90,14 @@ ENV pnpm_config_verify_deps_before_run=error
+ # this (large) layer cached across code changes.
+ FROM base AS workers_deps
+ 
+-RUN CI=true pnpm deploy --node-linker=isolated --legacy --filter @karakeep/workers --prod /prod/workers
++# inject_workspace_packages lets pnpm deploy from the lockfile instead of
++# resolving every version again. By default pnpm hard links files from its store,
++# which is slow here: overlayfs first copies each one up from the layer below.
++RUN --mount=type=cache,target=/root/.cache/pnpm \
++    CI=true \
++    pnpm_config_inject_workspace_packages=true \
++    pnpm_config_package_import_method=copy \
++    pnpm deploy --node-linker=isolated --filter @karakeep/workers --prod /prod/workers
+ 
+ ################# Server packages ##############
+ # The workspace packages shared by the web app, the workers and the cli.
+```
+
+**File**: `docker/docker-bake.hcl` (modified, +9/-6)
+```diff
+@@ -33,17 +33,22 @@ function "tags" {
+   ])
+ }
+ 
+-# Each image exports its full (mode=max) build graph to its own cache ref.
++# The web, workers and aio images are the same build except for their last step,
++# so they share the aio cache, and only aio exports it. The cli and mcp images
++# have their own. Caches hold the full (mode=max) build graph.
+ # packages/e2e_tests/docker-compose.yml imports the aio-amd64 cache, so keep it
+ # in sync when renaming the refs.
+ function "cache_from" {
+   params = [name]
+   result = ["type=registry,ref=${CACHE_REPO}:${name}-${ARCH}"]
+ }
+ 
++# zstd is much faster than gzip for the large build-only layers. It only applies
++# to layers that aren't compressed yet, so the ones that ship in the images,
++# which are exported first, stay gzip for older Docker versions.
+ function "cache_to" {
+   params = [name]
+-  result = ["type=registry,mode=max,ref=${CACHE_REPO}:${name}-${ARCH}"]
++  result = ["type=registry,mode=max,compression=zstd,ref=${CACHE_REPO}:${name}-${ARCH}"]
+ }
+ 
+ group "default" {
+@@ -63,16 +68,14 @@ target "web" {
+   inherits   = ["_common"]
+   target     = "web"
+   tags       = tags(["ghcr.io/hoarder-app/hoarder-web", "ghcr.io/karakeep-app/karakeep-web"])
+-  cache-from = cache_from("web")
+-  cache-to   = cache_to("web")
++  cache-from = cache_from("aio")
+ }
+ 
+ target "workers" {
+   inherits   = ["_common"]
+   target     = "workers"
+   tags       = tags(["ghcr.io/hoarder-app/hoarder-workers", "ghcr.io/karakeep-app/karakeep-workers"])
+-  cache-from = cache_from("workers")
+-  cache-to   = cache_to("workers")
++  cache-from = cache_from("aio")
+ }
+ 
+ target "cli" {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3555** (2026-12-14): fix(workers): render PDF screenshots with pdftoppm and check crawled file types (@MohamedBassem)
-- **PR #3553** (2026-12-13): ci: run the tests job on Blacksmith runners (@MohamedBassem)
-- **PR #3552** (2026-12-13): chore(web): upgrade Next.js to 16.5.1 (@MohamedBassem)
-- **PR #3551** (2026-12-13): chore(web): upgrade better-auth to 1.7.30 (@MohamedBassem)
-- **PR #3548** (2026-12-13): test(e2e): give the video download test longer than vitest's default timeout (@MohamedBassem)
-- **PR #3547** (2026-12-13): ci: speed up the tests job's unit and e2e tests (@MohamedBassem)
+- **PR #3648** (closed): fix(trpc): treat empty update payloads as no-op to avoid Drizzle crash (@AzwadK)
+- **PR #3647** (closed): Handle chunked message.content arrays from Mistral. (@skiman6010)
+- **PR #3646** (2026-12-23): fix(web): continue authorizing MCP clients after signing up (@MohamedBassem)
+- **PR #3645** (2026-12-23): feat(web): list and disconnect connected apps in settings (@MohamedBassem)
+- **PR #3644** (2026-12-22): deps(extension): upgrade React Router to v8 (@MohamedBassem)
+- **PR #3643** (2026-12-23): feat(mcp): serve MCP at /mcp with Karakeep sign in (@MohamedBassem)
 
 ---
 
@@ -1132,38 +1449,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: move to Node.js 26
+## X. deps): fix parse5 and other dependabot alerts
 
 **RULE**:
-When implementing operations in `docker/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/landing/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7bab0f29`: build: move to Node.js 26. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `668ffe16`: deps): fix parse5 and other dependabot alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/landing/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Tracks the latest Node.js 26 release so security fixes land on the next
-ARG NODE_VERSION=26
-# pnpm switches itself to the version pinned in package.json's packageManager.
-RUN npm install -g pnpm@11
+    "@astrojs/markdown-satteri": "0.4.7",
+    "astro": "^7.4.7",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-# Tracks the latest Node.js 24 release so security fixes land on the next
-ARG NODE_VERSION=24
-# Keep Corepack current enough to verify modern pnpm release signatures.
-# Pinned so the build doesn't pick up whatever corepack was published last.
-RUN npm install -g corepack@0.36.0 && corepack enable pnpm
+    "@astrojs/markdown-satteri": "^0.3.8",
+    "astro": "^7.2.8",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7bab0f29` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `668ffe16` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

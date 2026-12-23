@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T14:10:36.202Z",
-  "total_records": 4681,
+  "last_updated": "2026-12-23T14:27:28.012Z",
+  "total_records": 4682,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1509,
+      "total": 1510,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1654,7 +1654,8 @@
         "DOM-D-D8AA1251",
         "DOM-D-26603ED5",
         "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-nvfp4-core-inva",
-        "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learni"
+        "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learni",
+        "DOM-D-41548F99"
       ]
     },
     "E": {
@@ -12800,8 +12801,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "6eb042ba14efa3167fa64b103a6db0a341bc4bbaa793fce0a9f971e0a27a33e6",
-      "created_at": "2026-12-16T15:36:16.010Z"
+      "content_hash": "bc7286673d46d562268ff157856316ca6156262ca68addfa1467ec59cfc77b6f",
+      "created_at": "2026-12-23T14:26:29.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -12818,8 +12819,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "a941826b85f4e5ea6cf246643e4d616c08cd70113363b930d3848b185ae66d69",
-      "created_at": "2026-12-16T15:36:32.821Z"
+      "content_hash": "eb103f685a9fb10699e6ae4b3144d485ecf2187195830c01cdc75557776a86ab",
+      "created_at": "2026-12-23T14:26:45.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -14738,8 +14739,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "e174e6118788490c7cecccfd62ec43565f5db46a576060e2f7a1e4453bf038db",
-      "created_at": "2026-12-22T19:43:26.656Z"
+      "content_hash": "95f22baf22c7ae6b7be4fad58406021b4394fe908a20509204860c15dbbbd865",
+      "created_at": "2026-12-23T14:26:37.686Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -34263,8 +34264,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-research-knowledge-intelligence-hu.md",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "content_hash": "74c968be9e8439489fe9a5c67475537432b74178616c4fc4daf09eb98aec62d8",
-      "created_at": "2026-12-17T14:47:07.199Z"
+      "content_hash": "a5afd5d8d6e8d4df00f8268801f0fe19d8d6fae63912d6ffaee31de5a0675106",
+      "created_at": "2026-12-23T14:26:20.189Z"
     },
     "DOM-D-9D26CBBB": {
       "record_id": "DOM-D-9D26CBBB",
@@ -34314,8 +34315,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-research-knowledge-intel.md",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
-      "content_hash": "183f92469db050dcbbd3949a06ab67d3ac519c0e9b290e5f01a65ba672c0dab6",
-      "created_at": "2026-12-17T14:47:24.988Z"
+      "content_hash": "45738986d83477d14156918bcba4ca66e74e7f9e83c45ba0396f655959e1800a",
+      "created_at": "2026-12-23T14:26:42.084Z"
     },
     "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants",
@@ -41383,10 +41384,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "4aca9bce3a038003a4922a26f31c722da39acad0e321c2ccc486fc019f6de4d2",
-      "created_at": "2026-12-22T22:11:32.719Z"
+      "content_hash": "8aa39e7295a411f891497660f4f588852b05c972564a25b9afe7308cb5d9d73b",
+      "created_at": "2026-12-23T14:26:28.713Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -41611,8 +41612,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "05d5645480ba8d17f31ef81622934deb4eae6ca18fe470fc0c49e7b84708ec1e",
-      "created_at": "2026-12-22T07:22:07.574Z"
+      "content_hash": "0740571889ffbc657e1009bd3afe00b67bca5711bddcba98dcb688e807738e54",
+      "created_at": "2026-12-23T14:27:28.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -84869,6 +84870,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T13:26:38.734Z"
+    },
+    "DOM-D-41548F99": {
+      "record_id": "DOM-D-41548F99",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): dosco/deeporg",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  \n> **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  \n> **Source Version**: `338caa96`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "a527bc621a6b479658ebd021b3dd561d43163f268eef591a1fe5f000a69f9097",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  \n> **Source**: github ([https://github.com/dosco/deepor -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  \n> **Source**: github ([https://github.com/dosco/deepor",
+      "provenance": {
+        "source_uri": "project://dosco-deeporg/dosco-deeporg-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T14:26:46.020Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dosco-deeporg)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dosco-deeporg"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T14:27:27.028Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T14:10:22.120Z",
+  "last_updated": "2026-12-23T14:26:36.688Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0e2a91d4509c9fc7ae8b09598e0a481f8926d5bc74b9dbfcb61b9b5a2a65d381",
-      "verified_at": "2026-12-22T19:43:25.641Z",
+      "content_hash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
+      "verified_at": "2026-12-23T14:26:36.687Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T19:43:25.641Z"
+      "last_updated": "2026-12-23T14:26:36.687Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -3876,14 +3876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karakeep-app-karakeep",
-      "content_hash": "f04d323e5534bbffbacdcfd5c6957b3c2efc26f6a90bc102ba31fc24b9e2168e",
-      "verified_at": "2026-12-16T15:36:15.083Z",
+      "content_hash": "84aa9ab7da045a9b09a2dd709c192af5d9dc818ee32dc8c7949f6fd071d43bb0",
+      "verified_at": "2026-12-23T14:26:27.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:36:15.083Z"
+      "last_updated": "2026-12-23T14:26:27.742Z"
     },
     "authzed/spicedb": {
       "repository": "authzed/spicedb",
@@ -19446,14 +19446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
-      "verified_at": "2026-12-17T14:47:06.863Z",
+      "content_hash": "de9a96851b8839a4e856785f5ddf3375757f01d20728a7d6048f186c9422dbc4",
+      "verified_at": "2026-12-23T14:26:19.635Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:47:06.863Z"
+      "last_updated": "2026-12-23T14:26:19.635Z"
     },
     "erkamyaman/rust-anything": {
       "repository": "erkamyaman/rust-anything",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
-      "verified_at": "2026-12-22T22:11:31.723Z",
+      "content_hash": "ef7169fed9aeddad3ee70d3e34eb23de0b2aa3a5f4a3b9f8b14d0eba1b035d5c",
+      "verified_at": "2026-12-23T14:26:27.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:11:31.723Z"
+      "last_updated": "2026-12-23T14:26:27.944Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

@@ -21324,3 +21324,8 @@
 | `CYCLE-20261223-40OI` | `2026-12-23T13:55:54.354Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`00b62a42...`) |
 | `CYCLE-20261223-MLAU` | `2026-12-23T14:10:20.886Z` | `beautifulrem/tdl-next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md` | Yes (`a67c6d19...`) |
 | `CYCLE-20261223-MM8M` | `2026-12-23T14:10:22.102Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`7470129a...`) |
+| `CYCLE-20261223-7527` | `2026-12-23T14:26:19.615Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`de9a9685...`) |
+| `CYCLE-20261223-7BB4` | `2026-12-23T14:26:27.712Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15632` | Yes (`84aa9ab7...`) |
+| `CYCLE-20261223-7BGU` | `2026-12-23T14:26:27.918Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-deeporg-learnings.md` | Yes (`ef7169fe...`) |
+| `CYCLE-20261223-7I7X` | `2026-12-23T14:26:36.669Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15633` | Yes (`2e16ea7f...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T14:27:27.117Z` | `dosco-deeporg` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41548F99` [Domain D] | Yes (`a527bc62...`) |

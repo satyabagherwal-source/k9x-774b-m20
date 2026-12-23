@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T14:10:36.202Z",
+  "last_updated": "2026-12-23T14:27:28.012Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40129,
+  "total_items": 40133,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "7bc98ed0",
-      "content_hash": "56e3bd1d706b4409530834c99deba2277a3bb0bde64959c98802a0efc9d0f6fc",
+      "source_version": "883a0729",
+      "content_hash": "2434c36dab92105dc076b5985b7830d3a4c4e904e4f89af76ec6682c91658995",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T19:43:27.183Z"
+      "persisted_at": "2026-12-23T14:26:38.187Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -216466,10 +216466,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "repository": "karakeep-app/karakeep",
-      "source_version": "27bf814d",
-      "content_hash": "6eb042ba14efa3167fa64b103a6db0a341bc4bbaa793fce0a9f971e0a27a33e6",
+      "source_version": "8be59b31",
+      "content_hash": "bc7286673d46d562268ff157856316ca6156262ca68addfa1467ec59cfc77b6f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T15:36:16.010Z"
+      "persisted_at": "2026-12-23T14:26:29.017Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karakeep-app-karakeep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karakeep-app-karakeep",
@@ -216478,10 +216478,10 @@
       "relative_path": "08_VERIFICATION/karakeep-app-karakeep-verification-protocol-empirical-defect-shield-for-karakeep.md",
       "title": "Verification Protocol: Empirical Defect Shield for karakeep-app/karakeep",
       "repository": "karakeep-app/karakeep",
-      "source_version": "27bf814d",
-      "content_hash": "45fcd9ec3c8535ed31081ffbedfcb1d4a67629de7720440cca2b7116fa180d85",
+      "source_version": "8be59b31",
+      "content_hash": "65c8fb9b86209c1c5b4694e0351a14bff4ad271f52548bdb964d6851e352b641",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:36:16.484Z"
+      "persisted_at": "2026-12-23T14:26:29.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -216515,9 +216515,9 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "repository": "karakeep-app-karakeep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a941826b85f4e5ea6cf246643e4d616c08cd70113363b930d3848b185ae66d69",
+      "content_hash": "eb103f685a9fb10699e6ae4b3144d485ecf2187195830c01cdc75557776a86ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T15:36:32.821Z"
+      "persisted_at": "2026-12-23T14:26:45.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karakeep-app-karakeep-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karakeep-app-karakeep-learning",
@@ -216527,9 +216527,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karakeep-app-karakeep-learnings",
       "repository": "karakeep-app-karakeep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8324651a55752b75f0f3c1eac241126253b6e6e0cb8fcf3458f35c38c8cf7b58",
+      "content_hash": "810edb758c81084e9755ba8453e3493b990cd22254829b30e3fbf979e148ba08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:36:33.200Z"
+      "persisted_at": "2026-12-23T14:26:45.654Z"
     },
     "learn-huggingface-cloudflare-clef": {
       "learning_id": "learn-huggingface-cloudflare-clef",
@@ -224513,8 +224513,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "7bc98ed0",
-      "content_hash": "0e2a91d4509c9fc7ae8b09598e0a481f8926d5bc74b9dbfcb61b9b5a2a65d381",
+      "source_version": "883a0729",
+      "content_hash": "2e16ea7f2a924869f4400b9767d96ab0ac3ee45878f9cc07e93085631c842e1f",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -225122,6 +225122,11 @@
           "number": 15495,
           "title": "reject options that cannot refresh a required baseline",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15633,
+          "title": "keep the stats cache from destroying data or serving wrong results",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225129,7 +225134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T19:43:25.115Z",
+      "verified_at": "2026-12-23T14:26:36.172Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226877,10 +226882,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "7bc98ed0",
-      "content_hash": "e174e6118788490c7cecccfd62ec43565f5db46a576060e2f7a1e4453bf038db",
+      "source_version": "883a0729",
+      "content_hash": "95f22baf22c7ae6b7be4fad58406021b4394fe908a20509204860c15dbbbd865",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T19:43:26.656Z"
+      "persisted_at": "2026-12-23T14:26:37.686Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -316109,7 +316114,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
+      "content_hash": "de9a96851b8839a4e856785f5ddf3375757f01d20728a7d6048f186c9422dbc4",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "promoted_rules": [],
@@ -316118,7 +316123,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:47:06.484Z",
+      "verified_at": "2026-12-23T14:26:19.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316135,9 +316140,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "74c968be9e8439489fe9a5c67475537432b74178616c4fc4daf09eb98aec62d8",
+      "content_hash": "a5afd5d8d6e8d4df00f8268801f0fe19d8d6fae63912d6ffaee31de5a0675106",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T14:47:07.199Z"
+      "persisted_at": "2026-12-23T14:26:20.189Z"
     },
     "rule-9257": {
       "learning_id": "rule-9257",
@@ -316173,9 +316178,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "183f92469db050dcbbd3949a06ab67d3ac519c0e9b290e5f01a65ba672c0dab6",
+      "content_hash": "45738986d83477d14156918bcba4ca66e74e7f9e83c45ba0396f655959e1800a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T14:47:24.988Z"
+      "persisted_at": "2026-12-23T14:26:42.084Z"
     },
     "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed": {
       "item_id": "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed",
@@ -336141,13 +336146,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "0e710ff5",
-      "content_hash": "1e5d39fd697af489640b8b35eb31177a71f5bb893c0bfc13782676710cf8311a",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "338caa96",
+      "content_hash": "ef7169fed9aeddad3ee70d3e34eb23de0b2aa3a5f4a3b9f8b14d0eba1b035d5c",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -336330,7 +336335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:11:31.068Z",
+      "verified_at": "2026-12-23T14:26:27.391Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345136,9 +345141,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "05d5645480ba8d17f31ef81622934deb4eae6ca18fe470fc0c49e7b84708ec1e",
+      "content_hash": "0740571889ffbc657e1009bd3afe00b67bca5711bddcba98dcb688e807738e54",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:22:07.574Z"
+      "persisted_at": "2026-12-23T14:27:28.012Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -564477,6 +564482,56 @@
       "content_hash": "a940631d7a54fdbccd216f9b2e234a387d1779f397f093289ba02171a9e10369",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T14:10:31.793Z"
+    },
+    "candidate_directive-fix-parse5-and-other-dependabot-alerts": {
+      "item_id": "candidate_directive-fix-parse5-and-other-dependabot-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7BXZ-fix-parse5-and-other-dependabot-alerts.md",
+      "title": "fix parse5 and other dependabot alerts",
+      "repository": "karakeep-app/karakeep",
+      "source_version": "8be59b31",
+      "content_hash": "69e1c80adb3b260eb97ebe61d06e511fcf6750183486cd9c0a52a75cc856909d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T14:26:28.537Z"
+    },
+    "rule-15633": {
+      "learning_id": "rule-15633",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15633,
+      "title": "keep the stats cache from destroying data or serving wrong results",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "883a0729",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T14:26:36.172Z"
+    },
+    "candidate_directive-keep-the-stats-cache-from-destroying-data-or-serving-wrong-results": {
+      "item_id": "candidate_directive-keep-the-stats-cache-from-destroying-data-or-serving-wrong-results",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7IN9-keep-the-stats-cache-from-destroying-data-or-serving-wrong-results.md",
+      "title": "keep the stats cache from destroying data or serving wrong results",
+      "repository": "dathere/qsv",
+      "source_version": "883a0729",
+      "content_hash": "570ae25ecee85bbb7d75f69bddf62277d9c7ee93fe91ec9c76811f6ecb8aebf5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T14:26:37.223Z"
+    },
+    "candidate_directive-deps-fix-parse5-and-other-dependabot-alerts": {
+      "item_id": "candidate_directive-deps-fix-parse5-and-other-dependabot-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7OG1-deps-fix-parse5-and-other-dependabot-alerts.md",
+      "title": "deps): fix parse5 and other dependabot alerts",
+      "repository": "karakeep-app-karakeep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b84b4a324ac3ef72ec73cd565849d80dba5088016f912cd16ae8c634c9e5a91",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T14:26:44.738Z"
     }
   },
   "ai-builder-brain": {

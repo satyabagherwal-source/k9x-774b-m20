@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T14:10:31.308Z",
+  "updated_at": "2026-12-23T14:26:44.075Z",
   "stats": {
-    "total_discovered": 22110,
-    "approved_pending_harvest": 21032,
+    "total_discovered": 22115,
+    "approved_pending_harvest": 21037,
     "harvested_count": 0,
     "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20983,
+      "COMMUNITY_AND_EXPERT": 20988,
       "OFFICIAL_DOCUMENTATION": 670,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -478906,6 +478906,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beautifulrem-tdl-next-learnings.md",
         "fileName": "beautifulrem-tdl-next-learnings.md"
+      }
+    },
+    "SRC-BCE8738055CF": {
+      "id": "SRC-BCE8738055CF",
+      "url": "https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/08-list-count-includes-hidden-archived--list-says-3-shows-2.png",
+      "title": "https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/08-list-count-includes-hidden-archived--list-says-3-shows-2.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:26:42.937Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-D74A29A279F9": {
+      "id": "SRC-D74A29A279F9",
+      "url": "https://example.com/wiki/Hello_World%60",
+      "title": "https://example.com/wiki/Hello_World%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:26:43.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-C7E6BC9DB664": {
+      "id": "SRC-C7E6BC9DB664",
+      "url": "https://example.com/wiki/Hello-World%60",
+      "title": "https://example.com/wiki/Hello-World%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:26:43.489Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-F397D0908B97": {
+      "id": "SRC-F397D0908B97",
+      "url": "https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/06-url-title-search-like-wildcards--url-underscore-matches-dash.png",
+      "title": "https://gist.githubusercontent.com/arnavsharma93/5264fe5444f6a331fa3874a35750d12c/raw/06-url-title-search-like-wildcards--url-underscore-matches-dash.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:26:43.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-A5C848B32778": {
+      "id": "SRC-A5C848B32778",
+      "url": "https://crates.io/crates/monolith",
+      "title": "https://crates.io/crates/monolith",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T14:26:44.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
+        "fileName": "karakeep-app-karakeep-learnings.md"
       }
     }
   }
