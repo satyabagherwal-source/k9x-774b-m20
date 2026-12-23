@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T19:02:57.611Z",
+  "last_updated": "2026-12-23T19:15:52.043Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T18:00:20.318Z",
@@ -323,7 +323,7 @@
       "staged_for_review": 1
     },
     "sharkdp-bat-learnings.md": {
-      "processed_at": "2026-12-23T03:11:06.500Z",
+      "processed_at": "2026-12-23T19:15:48.097Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -393,7 +393,7 @@
       "staged_for_review": 1
     },
     "emberstack-kubernetes-reflector-learnings.md": {
-      "processed_at": "2026-12-08T21:46:43.220Z",
+      "processed_at": "2026-12-23T19:15:50.550Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1808,7 +1808,7 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-teleocr-learnings.md": {
-      "processed_at": "2026-12-18T22:03:10.756Z",
+      "processed_at": "2026-12-23T19:15:49.717Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5248,7 +5248,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13257,
+  "total_dossiers_evaluated": 13260,
   "total_canonical_promoted": 1180,
-  "total_staged_for_review": 9801
+  "total_staged_for_review": 9803
 }

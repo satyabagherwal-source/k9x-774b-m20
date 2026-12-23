@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T03:11:07.150Z",
+  "timestamp": "2026-12-23T19:15:48.539Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T03:11:07.150Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T19:15:48.539Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sharkdp-bat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `4e78c0ab`  
+> **Source Version**: `61398f03`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T03:10:51.209Z  
+> **Timestamp**: 2026-12-23T19:15:36.051Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:10:51.205Z  
+> **Harvest Timestamp**: 2026-12-23T19:15:36.045Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61949 stars
+- **Stars / Engagement**: 61888 stars
 
 ---
 
@@ -640,206 +640,76 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac697c32` (2026-12-21)
-**Commit Message**: fix(preprocessor): bound tab expansion by the terminal width
+### Incident Patch 1: `61398f03` (2026-12-23)
+**Commit Message**: Merge pull request #4313 from arturict/fix/lessopen-warning-when-disabled
 
-Without `--show-all`, a large `--tabs` value still made `expand_tabs` push that many spaces per tab, so a single tab could allocate gigabytes and get bat OOM-killed. Cap the expanded tab at the terminal width, like the `-A` placeholder bound in #4252.
+Don't warn about LESSOPEN when the preprocessor is disabled
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,7 @@
- 
+@@ -13,6 +13,7 @@
  ## Bugfixes
  
-+- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
- - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
- - Preserve leading indentation and avoid a blank first line when `--wrap=word` wraps a first word wider than the terminal, see #4270 (@BlueX888)
- - Avoid printing a body separator or orphan grid footer for empty files when `--show-all` or `--binary=as-text` is used, see #4254 (@peakoshi)
+ - Color `-h` and `--help` output when `--force-colorization` is given and stdout is not a terminal, see #4309 (@Bindles)
++- Don't warn about an invalid `$LESSOPEN` when the preprocessor is not enabled (`lessopen` feature), see #4313 (@arturict)
+ - Don't pass `--no-lessopen` to BusyBox `less` in builds with the `lessopen` feature, so the file is shown instead of the usage text of `less`, see #4311 (@arturict)
+ - Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
+ - Ignore `#` comments after an option in the config file and `BAT_OPTS` on Windows, so the words of the comment are not read as file names, see #4300 (@sevenv1)
 ```
 
-**File**: `src/preprocessor.rs` (modified, +34/-4)
+**File**: `src/controller.rs` (modified, +7/-5)
 ```diff
-@@ -27,8 +27,14 @@ fn push_repeated_dashes(buf: &mut String, mut count: usize) {
+@@ -32,7 +32,11 @@ impl Controller<'_> {
+             config,
+             assets,
+             #[cfg(feature = "lessopen")]
+-            preprocessor: LessOpenPreprocessor::new().ok(),
++            preprocessor: if config.use_lessopen {
++                LessOpenPreprocessor::new().ok()
++            } else {
++                None
++            },
+         }
+     }
+ 
+@@ -157,10 +161,8 @@ impl Controller<'_> {
+         let mut opened_input = {
+             #[cfg(feature = "lessopen")]
+             match self.preprocessor {
+-                Some(ref preprocessor) if self.config.use_lessopen => {
+-                    preprocessor.open(input, stdin, stdout_identifier)?
+-                }
+-                _ => input.open(stdin, stdout_identifier)?,
++                Some(ref preprocessor) => preprocessor.open(input, stdin, stdout_identifier)?,
++                None => input.open(stdin, stdout_identifier)?,
+             }
+ 
+             #[cfg(not(feature = "lessopen"))]
+```
+
+**File**: `tests/integration_tests.rs` (modified, +25/-0)
+```diff
+@@ -6002,6 +6002,31 @@ fn lessopen_feature_works_with_busybox_less() {
      }
  }
  
--/// Expand tabs like an ANSI-enabled expand(1).
--pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -> Cow<'a, str> {
-+/// Expand tabs like an ANSI-enabled expand(1), emitting at most `max_spaces`
-+/// spaces per tab so a huge `--tabs` value cannot allocate unbounded output.
-+pub(crate) fn expand_tabs<'a>(
-+    line: &'a str,
-+    width: usize,
-+    max_spaces: usize,
-+    cursor: &mut usize,
-+) -> Cow<'a, str> {
-     if !has_ansi_introducer(line) {
-         if !line.as_bytes().contains(&b'\t') {
-             *cursor += line.len();
-@@ -42,7 +48,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
-                 *cursor += index;
-                 buffer.push_str(&rest[..index]);
-             }
--            let spaces = width - (*cursor % width);
-+            let spaces = (width - (*cursor % width)).min(max_spaces);
-             *cursor += spaces;
-             push_repeated_spaces(&mut buffer, spaces);
-             rest = &rest[index + 1..];
-@@ -66,7 +72,7 @@ pub(crate) fn expand_tabs<'a>(line: &'a str, width: usize, cursor: &mut usize) -
-                     }
- 
-                     // Add tab.
--                    let spaces = width - (*cursor % width);
-+                    let spaces = (width - (*cursor % width)).min(max_spaces);
-                     *cursor += spaces;
-                     push_repeated_spaces(&mut buffer, spaces);
- 
-@@ -669,3 +675,27 @@ fn test_replace_nonprintable_tab_placeholder_is_bounded_by_terminal_width() {
-     let output = replace_nonprintable(b"a\tb", 4, 0, NonprintableNotation::Unicode);
-     assert_eq!(output, "a\u{21b9}b");
- }
-+
++#[cfg(unix)]
++#[cfg(feature = "lessopen")]
 +#[test]
-+fn test_expand_tabs_is_bounded_by_max_spaces() {
-+    // Tab stops are unchanged when the tab width is below the bound.
-+    let mut cursor = 0;
-+    assert_eq!(expand_tabs("a\tb", 4, 80, &mut cursor), "a   b");
-+    assert_eq!(cursor, 5);
-+
-+    // A huge tab width must not expand a single tab beyond `max_spaces`,
-+    // in both the plain and the ANSI-aware path.
-+    let mut cursor = 0;
-+    assert_eq!(
-+        expand_tabs("a\tb", 4_000_000_000, 80, &mut cursor),
-+        format!("a{}b", " ".repeat(80))
-+    );
-+    assert_eq!(cursor, 82);
-+
-+    let mut cursor = 0;
-+    assert_eq!(
-+        expand_tabs("\x1b[31ma\tb\x1b[0m", 4_000_000_000, 80, &mut cursor),
-+        format!("\x1b[31ma{}b\x1b[0m", " ".repeat(80))
-+    );
-+    assert_eq!(cursor, 82);
-+}
-```
-
-**File**: `src/printer.rs` (modified, +6/-1)
-```diff
-@@ -504,7 +504,12 @@ impl<'a> InteractivePrinter<'a> {
- 
-     fn preprocess<'b>(&self, text: &'b str, cursor: &mut usize) -> Cow<'b, str> {
-         if self.config.tab_width > 0 {
--            return expand_tabs(text, self.config.tab_width, cursor);
-+            return expand_tabs(
-+                text,
-+                self.config.tab_width,
-+                self.config.term_width.max(1),
-+                cursor,
-+            );
-         }
- 
-         *cursor += text.len();
-```
-
-**File**: `tests/integration_tests.rs` (modified, +32/-0)
-```diff
-@@ -7117,3 +7117,35 @@ fn show_all_tab_placeholder_respects_tabs_option() {
-         .success()
-         .stdout("a\u{251c}\u{2500}\u{2524}b\u{240a}\n");
- }
-+
-+#[test]
-+fn tabs_expansion_is_bounded_by_the_terminal_width() {
-+    // `--tabs` accepts a u32. Without `-A`, a tab was expanded to the full
-+    // value, so a large `--tabs` value made bat allocate gigabytes for a
-+    // single tab and get OOM-killed.
-+    let output = bat()
-+        .args([
-+            "--tabs=10000000",
-+            "--terminal-width=80",
-+            "--style=plain",
-+            "--decorations=always",
-+            "--color=never",
-+            "--wrap=never",
-+            "--paging=never",
-+        ])
-+        .write_stdin("a\tb\n")
-+        .assert()
-+        .success()
-+        .get_output()
-+        .stdout
-+        .clone();
-+
-+    assert!(
-+        output.len() < 1000,
-+        "a single tab expanded to {} bytes",
-+        output.len()
-+    );
-+    // The tab is capped at the terminal width: 'a', 80 spaces, 'b'.
-+    let text = from_utf8(&output).expect("valid UTF-8");
-+    assert_eq!(text, format!("a{}b\n", " ".repeat(80)));
-+}
-```
-
----
-
-### Incident Patch 2: `e81fe33a` (2026-12-21)
-**Commit Message**: fix: ignore empty option environment variables
-
-An exported BAT_STYLE, BAT_TABS, BAT_WIDTH or BAT_PAGING with an empty value was turned into an empty --option= argument on the command line. Clap rejects it, so every bat invocation failed until the variable was unset, even when the command line supplied a valid style.
-
-Skip empty values for these four variables while leaving BAT_PAGER empty intact, since an empty pager intentionally disables paging. Add integration coverage for each variable and for a command-line style override.
-
-Fixes https://github.com/sharkdp/bat/issues/4291
-
-Signed-off-by: Prince Eleje <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -12,6 +12,7 @@
- 
- ## Bugfixes
- 
-+- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4291 (@lejeprince)
- - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
- - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
- - Make `--help`, `-h`, `--diagnostic` and the info flags (`--config-file`, `--config-dir`, `--cache-dir`, `--acknowledgements`, `--completion`, `--generate-config-file`) work when `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` is invalid, and make the info flags work when the config file or `BAT_OPTS` is invalid, see #4274 (@BlueX888)
-```
-
-**File**: `src/bin/bat/config.rs` (modified, +8/-3)
-```diff
-@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
-     ]
-     .iter()
-     .filter_map(|(flag, key)| {
--        env::var(key)
--            .ok()
--            .map(|var| [flag.to_string(), var].join("="))
-+        let value = env::var(key).ok()?;
-+        // An empty value for these options is rejected by the argument parser, so treat it as unset.
-+        // BAT_PAGER="" deliberately disables paging and is kept.
-+        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
-+        {
-+            return None;
-+        }
-+        Some([flag.to_string(), value].join("="))
-     })
-     .map(|a| a.into())
-     .collect()
-```
-
-**File**: `tests/integration_tests.rs` (modified, +25/-0)
-```diff
-@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
-     });
- }
- 
-+#[test]
-+fn empty_selection_env_vars_are_ignored() {
-+    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++fn no_warning_about_invalid_lessopen_if_preprocessor_is_disabled() {
++    for lessopen in ["", "|echo File is test.txt"] {
 +        bat()
-+            .env(key, "")
++            .env("LESSOPEN", lessopen)
++            .arg("test.txt")
++            .assert()
++            .success()
++            .stdout("hello world\n")
++            .stderr("");
++
++        bat()
++            .env("LESSOPEN", lessopen)
++            .arg("--lessopen")
++            .arg("--no-lessopen")
 +            .arg("test.txt")
 +            .assert()
 +            .success()
@@ -848,29 +718,17 @@ Signed-off-by: Prince Eleje <[REDACTED_EMAIL]>
 +    }
 +}
 +
-+#[test]
-+fn empty_bat_style_does_not_override_command_line_style() {
-+    bat()
-+        .env("BAT_STYLE", "")
-+        .arg("--style=plain")
-+        .arg("test.txt")
-+        .assert()
-+        .success()
-+        .stdout("hello world\n")
-+        .stderr("");
-+}
-+
+ #[cfg(unix)]
+ #[cfg(feature = "lessopen")]
  #[test]
- fn basic_set_terminal_title() {
-     bat()
 ```
 
 ---
 
-### Incident Patch 3: `4e78c0ab` (2026-12-22)
-**Commit Message**: Merge pull request #4295 from lejeprince/fix/empty-option-env-vars
+### Incident Patch 2: `ba68c120` (2026-12-23)
+**Commit Message**: Merge pull request #4309 from Bindles/fix/help-force-colorization
 
-fix: ignore empty option environment variables
+fix(cli): honor --force-colorization for --help when piped
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -878,45 +736,204 @@ fix: ignore empty option environment variables
  
  ## Bugfixes
  
-+- Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
++- Color `-h` and `--help` output when `--force-colorization` is given and stdout is not a terminal, see #4309 (@Bindles)
+ - Don't pass `--no-lessopen` to BusyBox `less` in builds with the `lessopen` feature, so the file is shown instead of the usage text of `less`, see #4311 (@arturict)
+ - Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
+ - Ignore `#` comments after an option in the config file and `BAT_OPTS` on Windows, so the words of the comment are not read as file names, see #4300 (@sevenv1)
+```
+
+**File**: `src/bin/bat/app.rs` (modified, +7/-9)
+```diff
+@@ -97,15 +97,13 @@ impl App {
+ 
+             let paging_mode = Self::paging_mode_from_matches(&matches, interactive_output, &[]);
+ 
+-            let use_color = match matches.get_one::<String>("color").map(|s| s.as_str()) {
+-                Some("always") => true,
+-                Some("never") => false,
+-                // auto: use color if interactive, unless NO_COLOR is set
+-                _ => {
+-                    interactive_output
+-                        && (!env_no_color() || matches.get_flag("force-colorization"))
+-                }
+-            };
++            let use_color = matches.get_flag("force-colorization")
++                || match matches.get_one::<String>("color").map(|s| s.as_str()) {
++                    Some("always") => true,
++                    Some("never") => false,
++                    // auto: use color if interactive, unless NO_COLOR is set
++                    _ => interactive_output && !env_no_color(),
++                };
+ 
+             let pager = matches.get_one::<String>("pager").map(|s| s.as_str());
+             let theme_options = Self::theme_options_from_matches(&matches);
+```
+
+**File**: `tests/integration_tests.rs` (modified, +12/-0)
+```diff
+@@ -1449,6 +1449,18 @@ fn help_with_color_never() {
+         .stdout(predicate::str::contains("Usage:"));
+ }
+ 
++#[test]
++fn help_with_force_colorization_when_piped() {
++    for help in ["-h", "--help"] {
++        bat()
++            .args([help, "--paging=never", "--force-colorization"])
++            .assert()
++            .success()
++            .stdout(predicate::str::contains("\x1B["))
++            .stdout(predicate::str::contains("Usage:"));
++    }
++}
++
+ #[test]
+ #[serial]
+ fn help_does_not_use_pager_when_piped() {
+```
+
+---
+
+### Incident Patch 3: `5f324031` (2026-12-23)
+**Commit Message**: Merge branch 'master' into fix/help-force-colorization
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@
+ ## Bugfixes
+ 
+ - Color `-h` and `--help` output when `--force-colorization` is given and stdout is not a terminal, see #4309 (@Bindles)
++- Don't pass `--no-lessopen` to BusyBox `less` in builds with the `lessopen` feature, so the file is shown instead of the usage text of `less`, see #4311 (@arturict)
+ - Treat an empty `BAT_STYLE`, `BAT_TABS`, `BAT_WIDTH` or `BAT_PAGING` as unset instead of passing an empty option value that makes `bat` exit with an error, see #4295 (@lejeprince)
  - Ignore `#` comments after an option in the config file and `BAT_OPTS` on Windows, so the words of the comment are not read as file names, see #4300 (@sevenv1)
  - Avoid an empty leading line when a character wider than the terminal line (e.g. a double-width character at `--terminal-width=1`) wraps with `--wrap=character` or `--wrap=word`, see #4272 (@BlueX888)
- - Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
 ```
 
-**File**: `src/bin/bat/config.rs` (modified, +8/-3)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -183,9 +183,14 @@ pub fn get_args_from_env_vars() -> Vec<OsString> {
-     ]
-     .iter()
-     .filter_map(|(flag, key)| {
--        env::var(key)
--            .ok()
--            .map(|var| [flag.to_string(), var].join("="))
-+        let value = env::var(key).ok()?;
-+        // An empty value for these options is rejected by the argument parser, so treat it as unset.
-+        // BAT_PAGER="" deliberately disables paging and is kept.
-+        if value.is_empty() && matches!(*key, "BAT_TABS" | "BAT_WIDTH" | "BAT_PAGING" | "BAT_STYLE")
-+        {
-+            return None;
-+        }
-+        Some([flag.to_string(), value].join("="))
-     })
-     .map(|a| a.into())
-     .collect()
+@@ -106,7 +106,7 @@ use `bat`'s `--color=always` option to force colorized output. You can also use
+ option to restrict the load times for long files:
+ 
+ ```bash
+-fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"
++fzf --preview "bat --color=always --number --line-range=:500 {}"
+ ```
+ 
+ For more information, see [`fzf`'s `README`](https://github.com/junegunn/fzf#preview-window).
 ```
 
-**File**: `tests/integration_tests.rs` (modified, +25/-0)
+**File**: `doc/README-ja.md` (modified, +1/-1)
 ```diff
-@@ -2568,6 +2568,31 @@ fn env_var_bat_paging() {
-     });
+@@ -104,7 +104,7 @@ bat f - g  # output 'f', then stdin, then 'g'.
+ その場合、`bat` の `--color=always` オプションを用いてカラー出力を強制しなければなりません。
+ また、`--line-range` オプションを用いることで巨大なファイルの読み込み時間を制限できます:
+ ```bash
+-fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'
++fzf --preview 'bat --color=always --number --line-range=:500 {}'
+ ```
+ 
+ 詳しくは [`fzf` の `README`](https://github.com/junegunn/fzf#preview-window) を参照してください。
+```
+
+**File**: `doc/README-ko.md` (modified, +1/-1)
+```diff
+@@ -110,7 +110,7 @@ bat f - g  # output 'f', then stdin, then 'g'.
+ 합니다.
+ 또한 `--line-range` 옵션으로 긴 파일의 로드 시간을 제한할 수 있습니다:
+ ```bash
+-fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'
++fzf --preview 'bat --color=always --number --line-range=:500 {}'
+ ```
+ 더 많은 정보는
+ [`fzf`의 `README`](https://github.com/junegunn/fzf#preview-window)를 참고하세요.
+```
+
+**File**: `doc/README-ru.md` (modified, +1/-1)
+```diff
+@@ -100,7 +100,7 @@ bat f - g  # выводит 'f', потом stdin, а потом 'g'.
+ Вы можете также использовать опцию `--line-range`, чтобы уменьшить время загрузки для больших файлов:
+ 
+ ```bash
+-fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"
++fzf --preview "bat --color=always --number --line-range=:500 {}"
+ ```
+ 
+ Больше деталей смотрите в [`README` программы `fzf`](https://github.com/junegunn/fzf#preview-window).
+```
+
+**File**: `doc/README-zh.md` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ bat f - g  # 输出 f，接着是标准输入流，最后 g
+ 你可以使用`bat`作为`fzf`的预览器。这需要在`bat`后添加`--color=always`选项，以及`--line-range` 选项来限制大文件的加载次数。
+ 
+ ```bash
+-fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'
++fzf --preview 'bat --color=always --number --line-range=:500 {}'
+ ```
+ 
+ 更多信息请参阅[`fzf`的说明](https://github.com/junegunn/fzf#preview-window)。
+```
+
+**File**: `src/output.rs` (modified, +12/-4)
+```diff
+@@ -137,8 +137,15 @@ impl OutputType {
+             // We only do this for PAGER (as it is not specific to 'bat'), not for BAT_PAGER
+             // or bats '--pager' command line option.
+             let replace_arguments_to_less = pager.source == PagerSource::EnvVarPager;
++            let use_default_arguments = args.is_empty() || replace_arguments_to_less;
+ 
+-            if args.is_empty() || replace_arguments_to_less {
++            let less_version = if use_default_arguments || cfg!(feature = "lessopen") {
++                retrieve_less_version(&pager.bin)
++            } else {
++                None
++            };
++
++            if use_default_arguments {
+                 p.arg("-R"); // Short version of --RAW-CONTROL-CHARS for maximum compatibility
+                 if single_screen_action == SingleScreenAction::Quit {
+                     p.arg("-F"); // Short version of --quit-if-one-screen for compatibility
+@@ -148,8 +155,6 @@ impl OutputType {
+                     p.arg("-S"); // Short version of --chop-long-lines for compatibility
+                 }
+ 
+-                let less_version = retrieve_less_version(&pager.bin);
+-
+                 // Ensures that 'less' quits together with 'bat'
+                 // The BusyBox version of less does not support -K
+                 if less_version != Some(LessVersion::BusyBox) {
+@@ -183,7 +188,10 @@ impl OutputType {
+ 
+             #[cfg(feature = "lessopen")]
+             // Ensures that 'less' does not preprocess input again if '$LESSOPEN' is set.
+-            p.arg("--no-lessopen");
++            // The BusyBox version of less supports neither '$LESSOPEN' nor this option.
++            if less_version != Some(LessVersion::BusyBox) {
++                p.arg("--no-lessopen");
++            }
+         } else {
+             p.args(args);
+         };
+```
+
+**File**: `tests/integration_tests.rs` (modified, +20/-0)
+```diff
+@@ -5982,6 +5982,26 @@ fn do_not_use_lessopen_if_overridden() {
+         .stdout("hello world\n");
  }
  
++#[cfg(unix)]
++#[cfg(feature = "lessopen")]
 +#[test]
-+fn empty_selection_env_vars_are_ignored() {
-+    for key in ["BAT_STYLE", "BAT_TABS", "BAT_WIDTH", "BAT_PAGING"] {
++fn lessopen_feature_works_with_busybox_less() {
++    let less = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/mocked-pagers/busybox/less");
++    let less = shell_words::quote(less.to_str().unwrap()).into_owned();
++
++    // Both with the arguments chosen by bat and with custom arguments
++    for pager in [less.clone(), format!("{less} -R")] {
 +        bat()
-+            .env(key, "")
++            .env("BAT_PAGER", pager)
++            .arg("--paging=always")
 +            .arg("test.txt")
 +            .assert()
 +            .success()
@@ -925,30 +942,18 @@ fix: ignore empty option environment variables
 +    }
 +}
 +
-+#[test]
-+fn empty_bat_style_does_not_override_command_line_style() {
-+    bat()
-+        .env("BAT_STYLE", "")
-+        .arg("--style=plain")
-+        .arg("test.txt")
-+        .assert()
-+        .success()
-+        .stdout("hello world\n")
-+        .stderr("");
-+}
-+
+ #[cfg(unix)]
+ #[cfg(feature = "lessopen")]
  #[test]
- fn basic_set_terminal_title() {
-     bat()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4313** (2026-12-23): Don't warn about LESSOPEN when the preprocessor is disabled (@arturict)
+- **PR #4311** (2026-12-23): Don't pass --no-lessopen to BusyBox less (@arturict)
+- **PR #4310** (2026-12-23): Show line numbers in the fzf example again (@draarivpatel-ui)
+- **PR #4309** (2026-12-23): fix(cli): honor --force-colorization for --help when piped (@Bindles)
 - **PR #4300** (2026-12-22): Ignore inline comments in the config file on Windows (@sevenv1)
 - **PR #4295** (2026-12-22): fix: ignore empty option environment variables (@lejeprince)
-- **PR #4274** (2026-12-21): Keep help and info flags working with an invalid config or BAT_* option variables (@BlueX888)
-- **PR #4272** (2026-12-21): Avoid an empty leading line when a grapheme wider than the line wraps (@BlueX888)
-- **PR #4270** (2026-12-21): Fix --wrap=word dropping leading indentation before a wide first word (@BlueX888)
-- **PR #4269** (2026-12-21): Fix unbounded tab expansion for huge --tabs values (@BlueX888)
 
 ---
 
@@ -968,13 +973,13 @@ fix: ignore empty option environment variables
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preprocessor): bound tab expansion by the terminal width
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac697c32`: preprocessor): bound tab expansion by the terminal width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `61398f03`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -982,7 +987,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Bound tab expansion by the terminal width, so a huge `--tabs` value no longer reserves gigabytes for a single tab and gets the process OOM-killed without `-A`, see #4269 (@BlueX888)
+- Don't warn about an invalid `$LESSOPEN` when the preprocessor is not enabled (`lessopen` feature), see #4313 (@arturict)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -992,7 +997,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac697c32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `61398f03` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

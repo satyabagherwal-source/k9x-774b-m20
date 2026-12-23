@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T19:02:45.595Z",
+  "last_updated": "2026-12-23T19:15:43.931Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
-      "verified_at": "2026-12-18T22:02:49.487Z",
+      "content_hash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
+      "verified_at": "2026-12-23T19:15:35.670Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:02:49.487Z"
+      "last_updated": "2026-12-23T19:15:35.670Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
-      "verified_at": "2026-12-23T03:10:52.845Z",
+      "content_hash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
+      "verified_at": "2026-12-23T19:15:37.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:10:52.845Z"
+      "last_updated": "2026-12-23T19:15:37.389Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -10671,14 +10671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-emberstack-kubernetes-reflector",
-      "content_hash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
-      "verified_at": "2026-12-08T21:46:33.032Z",
+      "content_hash": "aea7b838b10f0b74eb6b5c682c0a2d774eb6fa71bdca5898c60db6b416783ddd",
+      "verified_at": "2026-12-23T19:15:43.930Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:46:33.032Z"
+      "last_updated": "2026-12-23T19:15:43.930Z"
     },
     "arxanas/git-branchless": {
       "repository": "arxanas/git-branchless",

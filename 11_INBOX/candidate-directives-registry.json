@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T19:02:56.112Z",
+  "last_updated": "2026-12-23T19:15:51.071Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-3XJ4",
+      "id": "CD-JF5W",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "chocoford-excalidrawz-learnings",
+      "source_repo": "sharkdp-bat-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3XJ4-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JF5W-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -29074,14 +29074,14 @@
       "staged_date": "2026-11-18"
     },
     {
-      "id": "CD-J8WL",
+      "id": "CD-JGYN",
       "directive_title": "Bump the all-dependencies group with 5 updates",
       "source_repo": "emberstack-kubernetes-reflector-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-J8WL-bump-the-all-dependencies-group-with-5-updates.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JGYN-bump-the-all-dependencies-group-with-5-updates.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-20",
+      "date_staged": "2026-12-23",
       "domain_letter": "G"
     },
     {
@@ -184040,6 +184040,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD964B",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-bat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD964B-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-887187",
+      "directive_title": "Bump the all-dependencies group with 5 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "emberstack-kubernetes-reflector",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-887187-bump-the-all-dependencies-group-with-5-u.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

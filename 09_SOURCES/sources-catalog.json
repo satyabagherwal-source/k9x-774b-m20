@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
-    "lastHarvestedAt": "2026-12-18T22:02:49.464Z",
+    "contentHash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
+    "lastHarvestedAt": "2026-12-23T19:15:35.661Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "4e78c0ab",
+    "sourceVersion": "61398f03",
     "license": "Apache-2.0",
-    "contentHash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
-    "lastHarvestedAt": "2026-12-23T03:10:52.837Z",
+    "contentHash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
+    "lastHarvestedAt": "2026-12-23T19:15:37.379Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -7083,10 +7083,10 @@
     "repository": "emberstack/kubernetes-reflector",
     "platform": "github",
     "sourceUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "sourceVersion": "0bc04b2f",
+    "sourceVersion": "584ff453",
     "license": "MIT",
-    "contentHash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
-    "lastHarvestedAt": "2026-12-08T21:46:33.025Z",
+    "contentHash": "aea7b838b10f0b74eb6b5c682c0a2d774eb6fa71bdca5898c60db6b416783ddd",
+    "lastHarvestedAt": "2026-12-23T19:15:43.921Z",
     "learningId": "learn-github-emberstack-kubernetes-reflector"
   },
   "arxanas-git-branchless": {

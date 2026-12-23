@@ -21417,3 +21417,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-23T19:02:34.668Z |
 | `learn-github-burntsushi-ripgrep` | `https://github.com/BurntSushi/ripgrep` | `496a9db8` | Multi-dimensional audit evidence | 2026-12-23T19:02:36.853Z |
 | `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `35544ff7` | Multi-dimensional audit evidence | 2026-12-23T19:02:45.581Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-23T19:15:35.661Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `61398f03` | Multi-dimensional audit evidence | 2026-12-23T19:15:37.379Z |
+| `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `584ff453` | Multi-dimensional audit evidence | 2026-12-23T19:15:43.921Z |

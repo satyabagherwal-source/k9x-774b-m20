@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T19:02:56.640Z",
+  "last_updated": "2026-12-23T19:15:51.457Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -27227,8 +27227,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "9fbea63123be3a047f7a30200dc766725500a9c7b9b7fef47dcce2aa78402a63",
-      "created_at": "2026-12-23T03:10:53.516Z"
+      "content_hash": "d354fd3ef957662d12c3df426e1cc7c6a79e366bfc12e0572908de8bc0fec645",
+      "created_at": "2026-12-23T19:15:38.124Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -27245,8 +27245,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "1be29c3ef5df4b3cc3cb57ae074d704312a7bac3df7e95c451396ac802d2b740",
-      "created_at": "2026-12-23T03:11:07.703Z"
+      "content_hash": "84282b417d964af005be6b51616c4d82ca9367e4c46a695d2ea8e7912e69842f",
+      "created_at": "2026-12-23T19:15:49.097Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -31093,8 +31093,8 @@
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "repository": "emberstack/kubernetes-reflector",
-      "content_hash": "496b8af25db01cc6890a5fe11e16e1c28369ccd030faf45624d4c73013f5fe90",
-      "created_at": "2026-12-08T21:46:33.602Z"
+      "content_hash": "c61fc3b266f8f882248f60f4dbe438ddb073e7b0998d5dead3caff3a81a72182",
+      "created_at": "2026-12-23T19:15:44.688Z"
     },
     "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
@@ -31154,8 +31154,8 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-learnings-architecture-intelligence-emberstack-k.md",
       "repository": "emberstack-kubernetes-reflector-learnings",
-      "content_hash": "f2b4a4bda0b2e592568f2c25b83a2ab782711372308f4c1f2bde57297f7d2f8c",
-      "created_at": "2026-12-08T21:46:43.804Z"
+      "content_hash": "360b1ddd3103e195d22e781b89a3493da31a6832908f1bf60c7c94601ba946ae",
+      "created_at": "2026-12-23T19:15:51.457Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants",
@@ -31864,8 +31864,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "b2b64b5b383a0bdacb7dc035a1bda4df9fcf353c8d3040179838f1cb331a3bc0",
-      "created_at": "2026-12-18T22:02:49.944Z"
+      "content_hash": "14b289044a41d6e5d64f5792ce294d0918656afcbd5888f7631be8229a6a3aaf",
+      "created_at": "2026-12-23T19:15:36.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -31873,8 +31873,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "51fabd82c13a0fb5576496967738e9d49ac68369bcbcde08bea6fc93d263b29d",
-      "created_at": "2026-12-18T22:03:11.295Z"
+      "content_hash": "237dc42501941e24c3e11d5ddd6fc7f2dccb5f34e4d0a56c3357f4055c836b6a",
+      "created_at": "2026-12-23T19:15:50.177Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",

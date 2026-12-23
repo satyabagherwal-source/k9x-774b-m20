@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T19:02:57.145Z",
+  "last_updated": "2026-12-23T19:15:51.769Z",
   "total_verified_learnings": 9395,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -105659,13 +105659,13 @@
       "rule_number": 6820,
       "title": "Bump the all-dependencies group with 5 updates",
       "source_url": "https://github.com/emberstack/kubernetes-reflector",
-      "source_version": "b26ca679",
+      "source_version": "584ff453",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-20T16:13:00.731Z"
+      "verified_at": "2026-12-23T19:15:43.514Z"
     },
     "rule-6821": {
       "learning_id": "rule-6821",
@@ -225385,13 +225385,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3XJ4-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JF5W-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "chocoford-excalidrawz-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "18306256fffdfc196352141a2a2fbb80e6b4d2d66af3f7a6ba1a6730eab2068d",
+      "content_hash": "37a641f9fe249263bb58698130ff2b4f45ef608e794eac09d8006932e7f598b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T04:35:57.952Z"
+      "persisted_at": "2026-12-23T19:15:48.741Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -255034,14 +255034,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "5d6862bc",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "61398f03",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-22T00:11:34.123Z"
+      "verified_at": "2026-12-23T19:15:36.963Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -283078,8 +283078,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "4e78c0ab",
-      "content_hash": "820cb7419db20d36be71a0558f7d791fe7ef81f659182879ab3d18ed1dbbd321",
+      "source_version": "61398f03",
+      "content_hash": "206d53702c7fc71a2724eb1ed1ac3d16131770dc1849bdb5b30b3a8957f792ec",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -283144,7 +283144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:10:52.411Z",
+      "verified_at": "2026-12-23T19:15:36.963Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283186,10 +283186,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "4e78c0ab",
-      "content_hash": "9fbea63123be3a047f7a30200dc766725500a9c7b9b7fef47dcce2aa78402a63",
+      "source_version": "61398f03",
+      "content_hash": "d354fd3ef957662d12c3df426e1cc7c6a79e366bfc12e0572908de8bc0fec645",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T03:10:53.516Z"
+      "persisted_at": "2026-12-23T19:15:38.124Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -283198,10 +283198,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "4e78c0ab",
-      "content_hash": "f8af60a36a2ed006bd97d8b09d3694a0859ad99ad611040d29ed9e63e51e5daa",
+      "source_version": "61398f03",
+      "content_hash": "b3438af71fc872a2f033806462f450774e2a874029d7d380ab6489017e30daa3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:10:53.847Z"
+      "persisted_at": "2026-12-23T19:15:38.451Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -283371,9 +283371,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "1be29c3ef5df4b3cc3cb57ae074d704312a7bac3df7e95c451396ac802d2b740",
+      "content_hash": "84282b417d964af005be6b51616c4d82ca9367e4c46a695d2ea8e7912e69842f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-23T03:11:07.703Z"
+      "persisted_at": "2026-12-23T19:15:49.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -283383,9 +283383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "c46d773aa5a78c650be389c38e873f8d682e3b0d6df925536a540f8294ce520a",
+      "content_hash": "bbbe368c36e81bf147b77cb483de0f75257a1849a0ec3cf4245ae6c7c125db60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:11:07.976Z"
+      "persisted_at": "2026-12-23T19:15:49.415Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -302719,8 +302719,8 @@
       "slug": "emberstack-kubernetes-reflector",
       "platform": "github",
       "source_url": "https://github.com/emberstack/kubernetes-reflector",
-      "source_version": "0bc04b2f",
-      "content_hash": "d285d50c1a07d5be9dabe8b11039b81ecae9370d5c9ef6690dff6ea5003d46b9",
+      "source_version": "584ff453",
+      "content_hash": "aea7b838b10f0b74eb6b5c682c0a2d774eb6fa71bdca5898c60db6b416783ddd",
       "dossier_path": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "promoted_rules": [
@@ -302755,7 +302755,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T21:46:32.747Z",
+      "verified_at": "2026-12-23T19:15:43.514Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302797,10 +302797,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "repository": "emberstack/kubernetes-reflector",
-      "source_version": "0bc04b2f",
-      "content_hash": "496b8af25db01cc6890a5fe11e16e1c28369ccd030faf45624d4c73013f5fe90",
+      "source_version": "584ff453",
+      "content_hash": "c61fc3b266f8f882248f60f4dbe438ddb073e7b0998d5dead3caff3a81a72182",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T21:46:33.602Z"
+      "persisted_at": "2026-12-23T19:15:44.688Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto",
@@ -302810,9 +302810,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for emberstack-kubernetes-reflector-learnings",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "589bfe9e2c64fe50adcc4520f52bce3cabcbfb464f30dbeb5b60fdf326663d79",
+      "content_hash": "62014334adee2aeaf1dd48ead0d5d2133ecf3e078e78056b3f9209514477edc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T21:46:44.084Z"
+      "persisted_at": "2026-12-23T19:15:51.769Z"
     },
     "rule-9031": {
       "learning_id": "rule-9031",
@@ -303030,9 +303030,9 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2b4a4bda0b2e592568f2c25b83a2ab782711372308f4c1f2bde57297f7d2f8c",
+      "content_hash": "360b1ddd3103e195d22e781b89a3493da31a6832908f1bf60c7c94601ba946ae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T21:46:43.804Z"
+      "persisted_at": "2026-12-23T19:15:51.457Z"
     },
     "learn-huggingface-briaai-fibo-2-0-dev": {
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
@@ -306309,7 +306309,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
+      "content_hash": "66d3227e8daae07b82551706029003f57a920a3894e345159930579bee6a4079",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [
@@ -306334,7 +306334,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T22:02:48.894Z",
+      "verified_at": "2026-12-23T19:15:35.248Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306351,9 +306351,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "b2b64b5b383a0bdacb7dc035a1bda4df9fcf353c8d3040179838f1cb331a3bc0",
+      "content_hash": "14b289044a41d6e5d64f5792ce294d0918656afcbd5888f7631be8229a6a3aaf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T22:02:49.944Z"
+      "persisted_at": "2026-12-23T19:15:36.054Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -306441,9 +306441,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "51fabd82c13a0fb5576496967738e9d49ac68369bcbcde08bea6fc93d263b29d",
+      "content_hash": "237dc42501941e24c3e11d5ddd6fc7f2dccb5f34e4d0a56c3357f4055c836b6a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T22:03:11.295Z"
+      "persisted_at": "2026-12-23T19:15:50.177Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -313974,13 +313974,13 @@
       "item_id": "candidate_directive-bump-the-all-dependencies-group-with-5-updates",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J8WL-bump-the-all-dependencies-group-with-5-updates.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JGYN-bump-the-all-dependencies-group-with-5-updates.md",
       "title": "Bump the all-dependencies group with 5 updates",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "85fe07641215659cb712141e3b4bf2cb7395176ac3a00399c2d00fd3ae35245b",
+      "content_hash": "c751030ab4ce16dffa7924e62f4f57e5a24826836b6e954a69fa8bea6965d1ba",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T16:14:34.965Z"
+      "persisted_at": "2026-12-23T19:15:51.071Z"
     },
     "rule-9213": {
       "learning_id": "rule-9213",

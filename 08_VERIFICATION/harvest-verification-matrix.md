@@ -21384,3 +21384,6 @@
 | `CYCLE-20261223-2EG3` | `2026-12-23T19:02:34.659Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`b91db0c4...`) |
 | `CYCLE-20261223-2G4T` | `2026-12-23T19:02:36.845Z` | `BurntSushi/ripgrep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15659` | Yes (`3c7c3e62...`) |
 | `CYCLE-20261223-2MVA` | `2026-12-23T19:02:45.574Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15660` | Yes (`c392a84a...`) |
+| `CYCLE-20261223-J52F` | `2026-12-23T19:15:35.655Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`66d3227e...`) |
+| `CYCLE-20261223-J6E5` | `2026-12-23T19:15:37.373Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`206d5370...`) |
+| `CYCLE-20261223-JBFV` | `2026-12-23T19:15:43.915Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6820` | Yes (`aea7b838...`) |
