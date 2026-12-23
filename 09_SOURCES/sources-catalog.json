@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
-    "lastHarvestedAt": "2026-12-18T23:30:08.490Z",
+    "contentHash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
+    "lastHarvestedAt": "2026-12-23T20:47:08.729Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f7384233",
+    "sourceVersion": "b1b12a48",
     "license": "Apache-2.0",
-    "contentHash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
-    "lastHarvestedAt": "2026-12-23T17:45:51.592Z",
+    "contentHash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
+    "lastHarvestedAt": "2026-12-23T20:47:26.464Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -15378,5 +15378,15 @@
     "contentHash": "0da6040c4bdf1a313a332f26b1b6deaba1e90c856c118cff74c254e5fe472a0a",
     "lastHarvestedAt": "2026-12-23T18:00:00.081Z",
     "learningId": "learn-github-jordond-materialkolor"
+  },
+  "ryze-ai-adgent-marketing-engineering-skills": {
+    "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+    "sourceVersion": "401a5701",
+    "license": "PERMISSIVE_OPEN_SOURCE",
+    "contentHash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
+    "lastHarvestedAt": "2026-12-23T20:47:05.165Z",
+    "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills"
   }
 }

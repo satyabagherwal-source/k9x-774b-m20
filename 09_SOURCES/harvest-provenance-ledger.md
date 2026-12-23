@@ -21434,3 +21434,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-23T20:17:55.572Z |
 | `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-23T20:31:43.033Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `16441874` | Multi-dimensional audit evidence | 2026-12-23T20:31:53.739Z |
+| `learn-github-ryze-ai-adgent-marketing-engineering-skills` | `https://github.com/Ryze-AI-Adgent/marketing-engineering-skills` | `401a5701` | Multi-dimensional audit evidence | 2026-12-23T20:47:05.165Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-23T20:47:08.729Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b1b12a48` | Multi-dimensional audit evidence | 2026-12-23T20:47:26.464Z |

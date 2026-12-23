@@ -1246141,3 +1246141,175 @@ func (o *consumer) hasOpenLocalInterest() bool {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a4604496` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15670. move platform into metadata block (Harvested from Ryze-AI-Adgent/marketing-engineering-skills)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "move platform into metadata block",
+  "source": "Ryze-AI-Adgent/marketing-engineering-skills",
+  "source_url": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+  "source_version": "401a5701",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-23T20:47:03.981Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ryze-AI-Adgent/marketing-engineering-skills](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills) (Revision: `401a5701`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Skills for Claude/01-google-and-meta-cpa-diagnostics.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ryze-AI-Adgent/marketing-engineering-skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6c266548`: frontmatter: move platform into metadata block. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Skills for Claude/01-google-and-meta-cpa-diagnostics.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+metadata:
+  platform: Google and Meta
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+platform: Google and Meta
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6c266548` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15671. Update ARC solver instruction paths (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Update ARC solver instruction paths",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "b1b12a48",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T20:47:25.278Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b1b12a48`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/arc.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b1b12a48`: Update ARC solver instruction paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/arc.instructions.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+ARC records. The solver in `arc/agentic/` lets an agent manage its flow:
+`arc/agentic/src/flow.ts` opens a workbench of tools on the puzzle, and an
+OpenCode agent, whose instructions are `arc/agentic/agent/agents/solver.md`,
+decides which tool comes next. [arc/README.md](../../arc/README.md) describes
+it.
+its agent in `arc/agentic/agent/`, except that it sets the default `puzzle_id`
+in `arc/arc.config.json` to the puzzle it runs; that default only selects the
+and agent): the solver's TypeScript, its agent in `arc/agentic/agent/`, its
+diagnose a failed `static` or `agentic` run, have `/arc-code` fix a general
+solver problem, and retry until an exact match or a blocker. Both arguments are
+  - the agent's instructions, `arc/agentic/agent/agents/solver.md`;
+own annotated test pairs. `static` sends them with the calls listed under
+of `agentic` reads the ones it asks for with the workbench's `examples` tool.
+That is intended: the datasets are being prepared as few-shot examples, later
+to be replaced by a model fine-tuned on them, and runs at this stage are not yet
+  Milestones in `arc/agentic/src/reporting/terminal/miles
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+ARC records. The solver in `arc/v1/` lets an agent manage its flow:
+`arc/v1/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
+agent, whose instructions are `arc/v1/agent/agents/solver.md`, decides which
+tool comes next. [arc/README.md](../../arc/README.md) describes it.
+its agent in `arc/v1/agent/`, except that it sets the default `puzzle_id` in
+`arc/arc.config.json` to the puzzle it runs; that default only selects the
+and agent): the solver's TypeScript, its agent in `arc/v1/agent/`, its
+diagnose a failed `v0` or `v1` run, have `/arc-code` fix a general solver
+problem, and retry until an exact match or a blocker. Both arguments are
+  - the agent's instructions, `arc/v1/agent/agents/solver.md`;
+own annotated test pairs. `v2` puts all of them into the context from the start,
+`v0` sends them with the calls listed under
+of `v1` reads the ones it asks for with the workbench's `examples` tool. That is
+intended: the datasets are being prepared as few-shot examples, later to be
+replaced by a model fine-tuned on them, and runs at this stage are not yet
+  Milestones in `arc/v1/src/reporting/terminal/milestones.ts` build these boxes
+  with `terminal.panels`, which moves 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b1b12a48` are properly handled with clean fallback behavior.

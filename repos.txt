@@ -6164,3 +6164,7 @@ https://huggingface.co/zai-org/GLM-5.4
 # --- Automatically Discovered by AI Scout Engine [2026-12-23T17:59:48.564Z] ---
 # [MOBILE-CROSS-PLATFORM] jordond/MaterialKolor (778 score) - 🎨 Generate a dynamic Material3 color scheme from a seed color
 https://github.com/jordond/MaterialKolor
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-23T20:46:58.225Z] ---
+# [AI-AGENTS] Ryze-AI-Adgent/marketing-engineering-skills (5369 score) - Claude skills for marketing: 49 free marketing skills for Claude Code and claude
+https://github.com/Ryze-AI-Adgent/marketing-engineering-skills

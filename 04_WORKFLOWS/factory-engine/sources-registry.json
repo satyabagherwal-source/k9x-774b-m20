@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T20:31:58.103Z",
-    "lastVerified": "2026-12-23T20:31:58.103Z",
+    "lastChecked": "2026-12-23T20:47:31.205Z",
+    "lastVerified": "2026-12-23T20:47:31.205Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,22 +247,21 @@
     "lastVerified": "2026-12-23T16:33:49.481Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T19:42:57.181Z",
-    "lastVerified": "2026-12-23T19:42:57.181Z",
+    "lastChecked": "2026-12-23T20:47:24.150Z",
+    "lastVerified": "2026-12-23T20:47:24.150Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
+    "contentHash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f7384233"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1313,5 +1312,67 @@
     "lastChecked": "2026-12-23T20:31:51.465Z",
     "revisionIdentifier": "84f933dc",
     "lastVerified": "2026-12-23T20:31:51.465Z"
+  },
+  "hf-viggle-qwen-image-2.1-viggle-turbo": {
+    "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "officialUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-23T20:47:07.614Z",
+    "lastVerified": "2026-12-23T20:47:07.614Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ryze-ai-adgent-marketing-engineering-skills": {
+    "name": "Ryze-AI-Adgent/marketing-engineering-skills",
+    "officialUrl": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-23T20:47:02.626Z",
+    "lastVerified": "2026-12-23T20:47:02.626Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+    "contentHash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pubkey-rxdb": {
+    "name": "rxdb",
+    "officialUrl": "https://github.com/pubkey/rxdb",
+    "lastChecked": "2026-12-23T20:47:09.367Z",
+    "revisionIdentifier": "dbfeb1d2",
+    "lastVerified": "2026-12-23T20:47:09.367Z"
+  },
+  "kubesphere-kubesphere": {
+    "name": "kubesphere",
+    "officialUrl": "https://github.com/kubesphere/kubesphere",
+    "lastChecked": "2026-12-23T20:47:11.769Z",
+    "revisionIdentifier": "04a29b5c",
+    "lastVerified": "2026-12-23T20:47:11.769Z"
+  },
+  "nexus-xyz-nexus-zkvm": {
+    "name": "nexus-zkvm",
+    "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
+    "lastChecked": "2026-12-23T20:47:13.985Z",
+    "revisionIdentifier": "f2ad1265",
+    "lastVerified": "2026-12-23T20:47:13.985Z"
+  },
+  "memvid-memvid": {
+    "name": "memvid",
+    "officialUrl": "https://github.com/memvid/memvid",
+    "lastChecked": "2026-12-23T20:47:16.407Z",
+    "revisionIdentifier": "e6bd9f7b",
+    "lastVerified": "2026-12-23T20:47:16.407Z"
   }
 }

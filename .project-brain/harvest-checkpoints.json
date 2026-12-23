@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T20:31:53.751Z",
+  "last_updated": "2026-12-23T20:47:26.478Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -440,14 +440,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "content_hash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
-      "verified_at": "2026-12-18T23:30:08.509Z",
+      "content_hash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
+      "verified_at": "2026-12-23T20:47:08.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:30:08.509Z"
+      "last_updated": "2026-12-23T20:47:08.741Z"
     },
     "XingChen-AGI/Xing4.0-29B-A4B": {
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
-      "verified_at": "2026-12-23T17:45:51.605Z",
+      "content_hash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
+      "verified_at": "2026-12-23T20:47:26.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T17:45:51.605Z"
+      "last_updated": "2026-12-23T20:47:26.477Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -23279,6 +23279,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-23T18:00:00.093Z"
+    },
+    "Ryze-AI-Adgent/marketing-engineering-skills": {
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+      "content_hash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
+      "verified_at": "2026-12-23T20:47:05.178Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-23T20:47:05.178Z"
     }
   },
   "repos": {

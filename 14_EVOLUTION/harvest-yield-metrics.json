@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T20:31:53.747Z",
-  "total_cycles_completed": 20085,
-  "total_learnings_persisted": 20085,
-  "total_rules_promoted": 16945,
+  "last_updated": "2026-12-23T20:47:26.473Z",
+  "total_cycles_completed": 20088,
+  "total_learnings_persisted": 20088,
+  "total_rules_promoted": 16947,
   "history": [
-    {
-      "timestamp": "2026-12-23T02:58:40.897Z",
-      "repository": "a2ui-project/a2ui",
-      "learningId": "learn-github-a2ui-project-a2ui",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T02:58:41.383Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T02:58:48.371Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T03:10:50.142Z",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T20:31:53.747Z",
       "repository": "nats-io/nats-server",
       "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T20:47:05.174Z",
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T20:47:08.737Z",
+      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T20:47:26.473Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

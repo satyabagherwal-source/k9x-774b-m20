@@ -24841,5 +24841,20 @@
     "qualityScore": 778,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-23T17:57:44.562Z"
+  },
+  {
+    "name": "marketing-engineering-skills",
+    "fullName": "Ryze-AI-Adgent/marketing-engineering-skills",
+    "url": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Claude skills for marketing: 49 free marketing skills for Claude Code and claude.ai (Google Ads, Meta Ads, SEO, AI visibility) + the Ryze Google Ads MCP / Meta Ads MCP: claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp",
+    "stars": 10144,
+    "forks": 616,
+    "openIssues": 6,
+    "language": "JavaScript",
+    "qualityScore": 5369,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-23T20:43:23.924Z"
   }
 ]

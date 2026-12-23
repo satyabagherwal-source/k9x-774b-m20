@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T20:32:05.573Z",
-  "total_verified_learnings": 9395,
+  "last_updated": "2026-12-23T20:47:39.863Z",
+  "total_verified_learnings": 9396,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40225,
+  "total_items": 40235,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111975,9 +111975,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "ab7972a13c182349e9eb27ab6dd7f66f8969bdeb8d9192ddc3344d4c852c83ad",
+      "content_hash": "a28a5be9883122d120bf8cb1d2b007403e6f9695a685f86d0eb8aeb40a8d2371",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:30:08.941Z"
+      "persisted_at": "2026-12-23T20:47:09.318Z"
     },
     "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture": {
       "item_id": "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture",
@@ -112023,9 +112023,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d83f698c4d4c97a1aadb7658f393d43a03f82da28dc338fb5d2899f1cf6af23",
+      "content_hash": "988d96760ed3985d5d7fdd3293ad8d2b2bf3d3831eb4c0ef53779630a6b0aa3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:30:28.251Z"
+      "persisted_at": "2026-12-23T20:47:35.792Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -239126,8 +239126,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
-      "content_hash": "f0c8674901ad7fde45d947acac689b069a7cdb49f835ee2a5899a0452f9cbcfa",
+      "source_version": "b1b12a48",
+      "content_hash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239995,6 +239995,11 @@
           "number": 15645,
           "title": "Draft NUC 254 JSON Fact Sources",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15671,
+          "title": "Update ARC solver instruction paths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240002,7 +240007,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T17:45:51.095Z",
+      "verified_at": "2026-12-23T20:47:25.887Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240056,10 +240061,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
-      "content_hash": "762bd1b4c6bebd9e75d3cd9818fac0189c7de674535d31f4237b5d02dfabb69f",
+      "source_version": "b1b12a48",
+      "content_hash": "183ce1f02510a0366b09f913d1a980491b524c030291f545748d6125225a055f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T17:45:53.376Z"
+      "persisted_at": "2026-12-23T20:47:28.262Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241699,9 +241704,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "aba13663b4429923e766f651eacc89fb46f4461c2c77998a4d09b7a67e8057ff",
+      "content_hash": "89d81356272e2740226660b69742cd48af44ab2e7390dbcb1e9226288443e644",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T16:34:14.018Z"
+      "persisted_at": "2026-12-23T20:47:39.863Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -242275,10 +242280,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
-      "content_hash": "36b8c3714408c846fc0bca106b42073856306dbca50d10d01959517ae3233d03",
+      "source_version": "b1b12a48",
+      "content_hash": "ca21f070f46f0bf5baf3f9f033acab57ac138a26b842b3b1bb77d634c9552d81",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:45:52.600Z"
+      "persisted_at": "2026-12-23T20:47:27.471Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -242300,9 +242305,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "98b0bd03cd4488ac7912cf8122009a19adc5d4aff744a3c72bd62677ac0789d4",
+      "content_hash": "a914d1cacca02461132ebd84fbfadb6d0182a44e1e427e79ef67579b42c15a96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T16:34:13.116Z"
+      "persisted_at": "2026-12-23T20:47:39.091Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -307523,7 +307528,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "afaa7138d171e73953bb03d209b27321e455a4ee6ded5fc5f845e7b0be7536e2",
+      "content_hash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "promoted_rules": [],
@@ -307532,7 +307537,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:30:07.977Z",
+      "verified_at": "2026-12-23T20:47:08.222Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -374507,10 +374512,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f7384233",
-      "content_hash": "d4c49d98b589a200e6e3f4a3a44afc157adbb6d9734dfefe3debc29ce84b4bb7",
+      "source_version": "b1b12a48",
+      "content_hash": "646e5ab041059514bea2b3d1f87bf5ea859762e3b6d0d51d80c79909e3ba44b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T17:45:53.015Z"
+      "persisted_at": "2026-12-23T20:47:27.891Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -544755,9 +544760,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a62a9a9966ce8a30b3ffad982ea5ad45a24da9009ee7baaabf9bf9b656cc0899",
+      "content_hash": "5a9599834533d7a16af7fd2757cb0d9cea2021f447f56a82d46eedb45b9dd6ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T16:34:13.590Z"
+      "persisted_at": "2026-12-23T20:47:39.505Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -565938,6 +565943,151 @@
       "content_hash": "26cde7b10b5a1c1b12b5362523014fd219c0a3fd3951d3e26f898516240c6568",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T20:32:01.268Z"
+    },
+    "learn-github-ryze-ai-adgent-marketing-engineering-skills": {
+      "learning_id": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "slug": "ryze-ai-adgent-marketing-engineering-skills",
+      "platform": "github",
+      "source_url": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+      "source_version": "401a5701",
+      "content_hash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
+      "dossier_path": "07_PROJECT_LEARNING/ryze-ai-adgent-marketing-engineering-skills-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ryze-ai-adgent-marketing-engineering-skills-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15670,
+          "title": "move platform into metadata block",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-23T20:47:04.601Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15670": {
+      "learning_id": "rule-15670",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15670,
+      "title": "move platform into metadata block",
+      "source_url": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+      "source_version": "401a5701",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T20:47:04.601Z"
+    },
+    "candidate_directive-move-platform-into-metadata-block": {
+      "item_id": "candidate_directive-move-platform-into-metadata-block",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ST7J-move-platform-into-metadata-block.md",
+      "title": "move platform into metadata block",
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "source_version": "401a5701",
+      "content_hash": "a30a6c3459739bf66607f33730afeb0fec10953fb03298546411f979045f22e3",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T20:47:05.697Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-marketing-engineering-skills-search-distribution-intelligence-ryz.md",
+      "title": "Search & Distribution Intelligence: Ryze-AI-Adgent/marketing-engineering-skills Core Invariants",
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "source_version": "401a5701",
+      "content_hash": "689f2ee093c71fb78098cc172eb45a145cf30391771c201887f732bcfd37fea1",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T20:47:06.171Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-ryze-ai-adgent-marketing-engineering-": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-ryze-ai-adgent-marketing-engineering-",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/ryze-ai-adgent-marketing-engineering-skills-learnings-skill-operational-integrat.md",
+      "title": "Skill: Operational & Integration Playbook for ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed1910de71667a9068cb558c33bdf6c70aee5680b14e3bc940e03508516f879d",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T20:47:34.398Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ryze-ai-adgent-marketing-engin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ryze-ai-adgent-marketing-engin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ryze-ai-adgent-marketing-engineering-skills-learnings-verification-protocol-empi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d2ee0e436da66b75d85009687cfc271b91fd5290adfbdd634878efb672a312b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T20:47:34.762Z"
+    },
+    "rule-15671": {
+      "learning_id": "rule-15671",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15671,
+      "title": "Update ARC solver instruction paths",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "b1b12a48",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T20:47:25.887Z"
+    },
+    "candidate_directive-update-arc-solver-instruction-paths": {
+      "item_id": "candidate_directive-update-arc-solver-instruction-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TILZ-update-arc-solver-instruction-paths.md",
+      "title": "Update ARC solver instruction paths",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f395084b9a64aac53d7b81f66afd9fe842ee0e6259900e949029c612f8b07e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T20:47:38.616Z"
+    },
+    "candidate_directive-frontmatter-move-platform-into-metadata-block": {
+      "item_id": "candidate_directive-frontmatter-move-platform-into-metadata-block",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TEOB-frontmatter-move-platform-into-metadata-block.md",
+      "title": "frontmatter: move platform into metadata block",
+      "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a193db0f27393f1205c6c714a262c2e7a155fe4659e83a7d36cbc6d7092a36b1",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T20:47:33.518Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-marketing-engineering-skills-learnings-search-distribution-intell.md",
+      "title": "Search & Distribution Intelligence: ryze-ai-adgent-marketing-engineering-skills-learnings Core Invariants",
+      "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc7af3e9bb7f729c8b1358fbc3e9e710d6c436b47e0b69a2601dbc2191ea8b42",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-23T20:47:33.985Z"
     }
   },
   "ai-builder-brain": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-UW70",
-    "timestamp": "2026-12-21T23:05:20.508Z",
-    "repository": "infracost/infracost",
-    "learningId": "learn-github-infracost-infracost",
-    "contentHash": "0a582deef0f253d383e8a659236c54deaa9691814381a32114e0b7649c905f96",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-V0TT",
-    "timestamp": "2026-12-21T23:05:26.513Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-V1ZQ",
-    "timestamp": "2026-12-21T23:05:28.022Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-BD2W",
     "timestamp": "2026-12-21T23:18:08.888Z",
     "repository": "fastapi/fastapi",
@@ -7490,6 +7445,51 @@
     "repository": "nats-io/nats-server",
     "learningId": "learn-github-nats-io-nats-server",
     "contentHash": "44215ae75036addc8fb9b379ccd7e091ce01844fca98cca4f01a9d7b9fc5e790",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-SSSM",
+    "timestamp": "2026-12-23T20:47:05.158Z",
+    "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+    "learningId": "learn-github-ryze-ai-adgent-marketing-engineering-skills",
+    "contentHash": "359ff0a16efb038e5486f19acf9079e2efc992077da209ef7326c0839b7f7439",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-SVJM",
+    "timestamp": "2026-12-23T20:47:08.722Z",
+    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+    "contentHash": "5289b043e735673543892fc9092eacae2e9d1d51e198269c95e4705f1f71ab9c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-T98A",
+    "timestamp": "2026-12-23T20:47:26.458Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

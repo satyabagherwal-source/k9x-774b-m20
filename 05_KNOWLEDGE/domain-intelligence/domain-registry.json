@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T20:32:04.712Z",
-  "total_records": 4693,
+  "last_updated": "2026-12-23T20:47:39.091Z",
+  "total_records": 4695,
   "domains": {
     "A": {
       "total": 60,
@@ -4174,7 +4174,7 @@
       ]
     },
     "J": {
-      "total": 103,
+      "total": 105,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4278,7 +4278,9 @@
         "DOM-J-55E6E36F",
         "DOM-J-8CBF4474",
         "DOM-J-3F2358F6",
-        "DOM-J-41E38F3B"
+        "DOM-J-41E38F3B",
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor",
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea"
       ]
     },
     "K": {
@@ -10427,8 +10429,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "ab7972a13c182349e9eb27ab6dd7f66f8969bdeb8d9192ddc3344d4c852c83ad",
-      "created_at": "2026-12-18T23:30:08.941Z"
+      "content_hash": "a28a5be9883122d120bf8cb1d2b007403e6f9695a685f86d0eb8aeb40a8d2371",
+      "created_at": "2026-12-23T20:47:09.318Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -10445,8 +10447,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "0d83f698c4d4c97a1aadb7658f393d43a03f82da28dc338fb5d2899f1cf6af23",
-      "created_at": "2026-12-18T23:30:28.251Z"
+      "content_hash": "988d96760ed3985d5d7fdd3293ad8d2b2bf3d3831eb4c0ef53779630a6b0aa3a",
+      "created_at": "2026-12-23T20:47:35.792Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -18456,8 +18458,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "36b8c3714408c846fc0bca106b42073856306dbca50d10d01959517ae3233d03",
-      "created_at": "2026-12-23T17:45:52.600Z"
+      "content_hash": "ca21f070f46f0bf5baf3f9f033acab57ac138a26b842b3b1bb77d634c9552d81",
+      "created_at": "2026-12-23T20:47:27.471Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18516,8 +18518,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "98b0bd03cd4488ac7912cf8122009a19adc5d4aff744a3c72bd62677ac0789d4",
-      "created_at": "2026-12-23T16:34:13.116Z"
+      "content_hash": "a914d1cacca02461132ebd84fbfadb6d0182a44e1e427e79ef67579b42c15a96",
+      "created_at": "2026-12-23T20:47:39.091Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -85193,6 +85195,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T18:18:33.105Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-cor",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: Ryze-AI-Adgent/marketing-engineering-skills Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-marketing-engineering-skills-search-distribution-intelligence-ryz.md",
+      "repository": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "content_hash": "689f2ee093c71fb78098cc172eb45a145cf30391771c201887f732bcfd37fea1",
+      "created_at": "2026-12-23T20:47:06.171Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-marketing-engineering-skills-lea",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: ryze-ai-adgent-marketing-engineering-skills-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-marketing-engineering-skills-learnings-search-distribution-intell.md",
+      "repository": "ryze-ai-adgent-marketing-engineering-skills-learnings",
+      "content_hash": "fc7af3e9bb7f729c8b1358fbc3e9e710d6c436b47e0b69a2601dbc2191ea8b42",
+      "created_at": "2026-12-23T20:47:33.985Z"
     }
   }
 }

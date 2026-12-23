@@ -21401,3 +21401,6 @@
 | `CYCLE-20261223-RASU` | `2026-12-23T20:17:55.566Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`8033647b...`) |
 | `CYCLE-20261223-919T` | `2026-12-23T20:31:43.025Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`770e6ec6...`) |
 | `CYCLE-20261223-99J7` | `2026-12-23T20:31:53.731Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15669` | Yes (`44215ae7...`) |
+| `CYCLE-20261223-SSSM` | `2026-12-23T20:47:05.158Z` | `Ryze-AI-Adgent/marketing-engineering-skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15670` | Yes (`359ff0a1...`) |
+| `CYCLE-20261223-SVJM` | `2026-12-23T20:47:08.722Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`5289b043...`) |
+| `CYCLE-20261223-T98A` | `2026-12-23T20:47:26.458Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15671` | Yes (`30628b5a...`) |
