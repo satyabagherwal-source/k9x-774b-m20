@@ -21433,3 +21433,6 @@
 | `CYCLE-20261223-U2RG` | `2026-12-23T23:08:02.812Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15681` | Yes (`f0670b90...`) |
 | `CYCLE-20261223-U4R7` | `2026-12-23T23:08:05.395Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15682` | Yes (`e59b16f4...`) |
 | `CYCLE-20261223-U7PL` | `2026-12-23T23:08:09.225Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15683` | Yes (`79ce219b...`) |
+| `CYCLE-20261223-FFE0` | `2026-12-23T23:24:38.952Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15684` | Yes (`04a5afde...`) |
+| `CYCLE-20261223-FJ5P` | `2026-12-23T23:24:43.837Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15685` | Yes (`0bb37c76...`) |
+| `CYCLE-20261223-GPGV` | `2026-12-23T23:25:38.671Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15686, Rule 15687` | Yes (`6368a79b...`) |

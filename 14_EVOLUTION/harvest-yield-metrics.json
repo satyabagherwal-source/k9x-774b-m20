@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T23:08:09.239Z",
-  "total_cycles_completed": 20113,
-  "total_learnings_persisted": 20113,
-  "total_rules_promoted": 16959,
+  "last_updated": "2026-12-23T23:25:38.686Z",
+  "total_cycles_completed": 20116,
+  "total_learnings_persisted": 20116,
+  "total_rules_promoted": 16963,
   "history": [
-    {
-      "timestamp": "2026-12-23T04:35:50.677Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:35:51.914Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T04:51:46.234Z",
-      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T04:51:48.884Z",
       "repository": "FalkorDB/FalkorDB",
@@ -1403,6 +1382,27 @@
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:24:38.969Z",
+      "repository": "nats-io/nats.go",
+      "learningId": "learn-github-nats-io-nats-go",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:24:43.852Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T23:25:38.686Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

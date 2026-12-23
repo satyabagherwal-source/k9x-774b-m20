@@ -21466,3 +21466,6 @@ Every entry in this ledger must capture:
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `4d851ebd` | Multi-dimensional audit evidence | 2026-12-23T23:08:02.818Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `66f8a10e` | Multi-dimensional audit evidence | 2026-12-23T23:08:05.402Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `cb6e9706` | Multi-dimensional audit evidence | 2026-12-23T23:08:09.231Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `bb9a25c9` | Multi-dimensional audit evidence | 2026-12-23T23:24:38.961Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `7355fc10` | Multi-dimensional audit evidence | 2026-12-23T23:24:43.844Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-23T23:25:38.678Z |

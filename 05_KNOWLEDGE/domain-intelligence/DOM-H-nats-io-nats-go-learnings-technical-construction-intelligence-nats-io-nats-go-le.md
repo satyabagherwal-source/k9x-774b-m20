@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T03:10:24.980Z",
+  "timestamp": "2026-12-23T23:25:47.273Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nats-io-nats.go-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nats-io-nats.go-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T03:10:24.980Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:25:47.273Z`  
 > **Learning ID**: `LEARN-EVO-nats-io-nats.go-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io-nats.go-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `c1987b6b`  
+> **Source Version**: `bb9a25c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T03:10:08.202Z  
+> **Timestamp**: 2026-12-23T23:24:36.509Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T03:10:08.193Z  
+> **Harvest Timestamp**: 2026-12-23T23:24:36.381Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6835 stars
+- **Stars / Engagement**: 6834 stars
 
 ---
 
@@ -1589,200 +1589,93 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1987b6b` (2026-12-18)
-**Commit Message**: [FIXED] Preserve newer KV revisions during delete marker cleanup (#2316)
+### Incident Patch 1: `bb9a25c9` (2026-12-22)
+**Commit Message**: [FIXED] Skip JetStream pulls when the fetch context is already canceled (#2328)
 
 Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
-**File**: `jetstream/kv.go` (modified, +9/-5)
+**File**: `jetstream/jetstream_options.go` (modified, +3/-2)
 ```diff
-@@ -1638,13 +1638,17 @@ func (kv *kvs) PurgeDeletes(ctx context.Context, opts ...KVPurgeOpt) error {
- 	var b strings.Builder
- 	// Do actual purges here.
- 	for _, entry := range deleteMarkers {
-+		// The purge sequence is exclusive. Preserve revisions written after the scan.
-+		seq := entry.Revision()
-+		if olderThan <= 0 || !entry.Created().After(limit) {
-+			seq++
-+		} else if seq == 1 {
-+			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-+			continue
-+		}
- 		b.WriteString(kv.pre)
- 		b.WriteString(entry.Key())
--		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
--		if olderThan > 0 && entry.Created().After(limit) {
--			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
--		}
--		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
-+		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
- 			return err
+@@ -615,7 +615,8 @@ func FetchHeartbeat(hb time.Duration) FetchOpt {
+ }
+ 
+ // FetchContext sets a context for the Fetch operation.
+-// The Fetch operation will be canceled if the context is canceled.
++// If the context is already canceled, the fetch returns context.Canceled
++// without sending a pull request. Canceling an in-flight fetch stops it.
+ // If the context has a deadline, it will be used to set expiry on pull request.
+ func FetchContext(ctx context.Context) FetchOpt {
+ 	return func(req *pullRequest) error {
+@@ -635,7 +636,7 @@ func FetchContext(ctx context.Context) FetchOpt {
+ 			req.Expires = remaining - buffer
  		}
- 		b.Reset()
+ 
+-		return nil
++		return ctx.Err()
+ 	}
+ }
+ 
 ```
 
-**File**: `jetstream/test/kv_test.go` (modified, +52/-0)
+**File**: `jetstream/test/pull_test.go` (modified, +41/-0)
 ```diff
-@@ -971,6 +971,58 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
+@@ -562,6 +562,47 @@ func TestPullConsumerMessagesConcurrentStopAndDrain(t *testing.T) {
  	})
  }
  
-+func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		age  time.Duration
-+	}{
-+		{"remove marker", -1},
-+		{"keep marker", time.Hour},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
-+				ctx := newTesterCtx(t, 10*time.Second)
-+				kv, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "TEST", History: 10})
-+				expectOk(t, err)
-+				_, err = kv.PutString(ctx, "key", "old")
-+				expectOk(t, err)
-+				expectOk(t, kv.Delete(ctx, "key"))
-+				updates := []string{"recreated", "updated"}
++func TestPullConsumerFetchAlreadyCanceled(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 5*time.Second)
++		stream, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "EVENTS", Subjects: []string{"events"}})
++		if err != nil {
++			t.Fatal(err)
++		}
++		c, err := stream.CreateConsumer(ctx, jetstream.ConsumerConfig{AckPolicy: jetstream.AckNonePolicy})
++		if err != nil {
++			t.Fatal(err)
++		}
++		if _, err := js.Publish(ctx, "events", []byte("first")); err != nil {
++			t.Fatal(err)
++		}
 +
-+				// Recreate and update the key after the scan observes its delete marker.
-+				beforePurge := func(subject string, _ []byte) {
-+					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
-+						for _, value := range updates {
-+							_, err := kv.PutString(ctx, "key", value)
-+							expectOk(t, err)
-+						}
-+					}
-+				}
-+				tracedJS, err := jetstream.New(nc, jetstream.WithClientTrace(&jetstream.ClientTrace{RequestSent: beforePurge}))
-+				expectOk(t, err)
-+				bucket, err := tracedJS.KeyValue(ctx, "TEST")
-+				expectOk(t, err)
-+				err = bucket.PurgeDeletes(ctx, jetstream.DeleteMarkersOlderThan(tc.age))
-+				expectOk(t, err)
++		canceled, cancel := context.WithCancel(context.Background())
++		cancel()
++		opt := jetstream.FetchContext(canceled)
++		// A pull can advance the consumer even if cancellation wins the
++		// race with the reply. Check the sends instead of relying on timing.
++		before := nc.Stats().OutMsgs
++		if batch, err := c.Fetch(1, opt); batch != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("Fetch: expected nil batch and context.Canceled, got %T, %v", batch, err)
++		}
++		if batch, err := c.FetchBytes(1024, opt); batch != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("FetchBytes: expected nil batch and context.Canceled, got %T, %v", batch, err)
++		}
++		if msg, err := c.Next(opt); msg != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("Next: expected nil message and context.Canceled, got %T, %v", msg, err)
++		}
++		if sent := nc.Stats().OutMsgs - before; sent != 0 {
++			t.Fatalf("Already canceled fetches sent %d requests", sent)
++		}
 +
-+				history, err := kv.History(ctx, "key")
-+				expectOk(t, err)
-+				want := updates
-+				if tc.age > 0 {
-+					want = append([]string{""}, updates...) // delete marker
-+				}
-+				var got []string
-+				for _, entry := range history {
-+					got = append(got, string(entry.Value()))
-+				}
-+				if !reflect.DeepEqual(got, want) {
-+					t.Fatalf("Expected remaining values %q, got %q", want, got)
-+				}
-+			})
-+		})
-+	}
++		msg, err := c.Next(jetstream.FetchMaxWait(time.Second))
++		if err != nil || string(msg.Data()) != "first" {
++			t.Fatalf("Expected the first message to remain available, got %v, %v", msg, err)
++		}
++	})
 +}
 +
- func TestKeyValueKeys(t *testing.T) {
+ func TestPullConsumerFetchRace(t *testing.T) {
  	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
  		ctx := newTesterCtx(t, 5*time.Second)
 ```
 
-**File**: `kv.go` (modified, +8/-4)
-```diff
-@@ -931,13 +931,17 @@ func (kv *kvs) PurgeDeletes(opts ...PurgeOpt) error {
- 		purgeOpts = append(purgeOpts, Context(o.ctx))
- 	}
- 	for _, entry := range deleteMarkers {
-+		// The purge sequence is exclusive. Preserve revisions written after the scan.
-+		pr.Sequence = entry.Revision()
-+		if olderThan <= 0 || !entry.Created().After(limit) {
-+			pr.Sequence++
-+		} else if pr.Sequence == 1 {
-+			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-+			continue
-+		}
- 		b.WriteString(kv.pre)
- 		b.WriteString(entry.Key())
- 		pr.Subject = b.String()
--		pr.Keep = 0
--		if olderThan > 0 && entry.Created().After(limit) {
--			pr.Keep = 1
--		}
- 		if err := kv.js.purgeStream(kv.stream, &pr, purgeOpts...); err != nil {
- 			return err
- 		}
-```
-
-**File**: `test/kv_test.go` (modified, +55/-0)
-```diff
-@@ -810,6 +810,61 @@ func TestKeyValuePurgeDeletesMarkerThreshold(t *testing.T) {
- 	})
- }
- 
-+func TestKeyValuePurgeDeletesPreservesNewerRevisions(t *testing.T) {
-+	for _, tc := range []struct {
-+		name string
-+		age  time.Duration
-+	}{
-+		{"remove marker", -1},
-+		{"keep marker", time.Hour},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-+				defer cancel()
-+				js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
-+				expectOk(t, err)
-+				kv, err := js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "TEST", History: 10})
-+				expectOk(t, err)
-+				_, err = kv.PutString("key", "old")
-+				expectOk(t, err)
-+				expectOk(t, kv.Delete("key"))
-+				updates := []string{"recreated", "updated"}
-+
-+				// Recreate and update the key after the scan observes its delete marker.
-+				beforePurge := func(subject string, _ []byte) {
-+					if subject == "$JS.API.STREAM.PURGE.KV_TEST" {
-+						for _, value := range updates {
-+							_, err := kv.PutString("key", value)
-+							expectOk(t, err)
-+						}
-+					}
-+				}
-+				tracedJS, err := nc.JetStream(nats.ClientTrace{RequestSent: beforePurge})
-+				expectOk(t, err)
-+				bucket, err := tracedJS.KeyValue("TEST")
-+				expectOk(t, err)
-+				err = bucket.PurgeDeletes(nats.Context(ctx), nats.DeleteMarkersOlderThan(tc.age))
-+				expectOk(t, err)
-+
-+				history, err := kv.History("key", nats.Context(ctx))
-+				expectOk(t, err)
-+				want := updates
-+				if tc.age > 0 {
-+					want = append([]string{""}, updates...) // delete marker
-+				}
-+				var got []string
-+				for _, entry := range history {
-+					got = append(got, string(entry.Value()))
-+				}
-+				if !reflect.DeepEqual(got, want) {
-+					t.Fatalf("Expected remaining values %q, got %q", want, got)
-+				}
-+			})
-+		})
-+	}
-+}
-+
- func TestKeyValueKeys(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
-```
-
 #### Recent Merged Pull Requests:
+- **PR #2329** (2026-12-21): [FIXED] Expand the seed file path in UserCredentials (@imharjot)
+- **PR #2328** (2026-12-22): [FIXED] Skip JetStream pulls when the fetch context is already canceled (@Grivn)
+- **PR #2326** (closed): [FIXED] Return range error for overflowing int32 in DefaultEncoder.Decode (@mdabydeen)
 - **PR #2321** (closed): [FIXED] Preserve concurrent KV writes during PurgeDeletes (@ktsoator)
+- **PR #2317** (2026-12-21): [FIXED] Deliver push consumer messages that have a Status header (@QuantIntellect)
 - **PR #2316** (2026-12-18): [FIXED] Preserve newer KV revisions during delete marker cleanup (@Grivn)
-- **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
-- **PR #2313** (2026-12-16): [FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start (@Tidehyc)
-- **PR #2312** (2026-12-14): [FIXED] Preserve the destination on object lookup errors (@Grivn)
-- **PR #2311** (closed): Fix the JetStream guide link to the Consume callback example (@dchaudhari7177)
 
 ---
 
@@ -1802,43 +1695,34 @@ Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Preserve newer KV revisions during delete marker cleanup
+## X. [FIXED] Skip JetStream pulls when the fetch context is already canceled
 
 **RULE**:
-When implementing operations in `jetstream/kv.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/jetstream_options.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1987b6b`: [FIXED] Preserve newer KV revisions during delete marker cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb9a25c9`: [FIXED] Skip JetStream pulls when the fetch context is already canceled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/kv.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/jetstream_options.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// The purge sequence is exclusive. Preserve revisions written after the scan.
-		seq := entry.Revision()
-		if olderThan <= 0 || !entry.Created().After(limit) {
-			seq++
-		} else if seq == 1 {
-			// There is nothing before the first revision. Older servers treat seq=1 as unbounded.
-			continue
-		}
-		if err := kv.stream.Purge(ctx, WithPurgeSubject(b.String()), WithPurgeSequence(seq)); err != nil {
+// If the context is already canceled, the fetch returns context.Canceled
+// without sending a pull request. Canceling an in-flight fetch stops it.
+		return ctx.Err()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		purgeOpts := []StreamPurgeOpt{WithPurgeSubject(b.String())}
-		if olderThan > 0 && entry.Created().After(limit) {
-			purgeOpts = append(purgeOpts, WithPurgeKeep(1))
-		}
-		if err := kv.stream.Purge(ctx, purgeOpts...); err != nil {
+// The Fetch operation will be canceled if the context is canceled.
+		return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1987b6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb9a25c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

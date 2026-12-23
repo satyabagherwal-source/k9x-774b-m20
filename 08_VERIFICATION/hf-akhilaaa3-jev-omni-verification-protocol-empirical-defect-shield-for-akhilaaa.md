@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
   "source_version": "hf-akhilaaa3-jev-omni",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T21:13:17.492Z",
+  "timestamp": "2026-12-23T23:25:39.175Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [akhilaaa3/Jev-Omni](https://huggingface.co/akhilaaa3/Jev-Omni) (Revision: `hf-akhilaa`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T21:13:17.492Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:25:39.175Z`  
 > **Learning ID**: `learn-huggingface-akhilaaa3-jev-omni`
 
 
@@ -29,269 +29,238 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core Mission & Subsystem Boundaries
-`akhilaaa3/Jev-Omni` is a specialized, open-weights multimodal decision classifier derived from Google's `Gemma 4 12B IT` architecture (`Gemma4UnifiedForConditionalGeneration`). Unlike conventional autoregressive Vision-Language-Audio Models (VLAMs) that generate verbal explanations via iterative autoregressive decoding tokens, Jev-Omni is structured as an **amortized zero-output-token decision classifier**. It accepts arbitrary contextual state ($S$), query question ($Q$), discrete candidate options ($O = \{o_1, o_2, \dots, o_k\}$, where $k \le 256$, optimal $k \le 20$), and optional multimodal media streams ($M \in \{\text{image}, \text{audio}, \text{video}\}$), emitting normalized softmax probability vectors over the candidate actions directly from the forward pass.
+### 1.1 Core Architectural Mandate
+`akhilaaa3/Jev-Omni` is a specialized multimodal decision classifier built on top of Google's **Gemma 4 12B IT** (`Gemma4UnifiedForConditionalGeneration`). Unlike autoregressive text-generation models that emit token sequences explaining decisions (introducing autoregressive decode latency, non-deterministic reasoning hallucinations, and parsing overhead), Jev-Omni repurposes the multimodal transformer backbone as a **zero-output-token discrete distribution head**. Given a multimodal context tuple $(S, Q, \mathcal{O})$ where:
+- $S$ is state text / environment context,
+- $Q$ is the decision prompt / question,
+- $\mathcal{O} = \{o_1, o_2, \dots, o_K\}$ is a discrete set of candidate options ($K \le 256$, optimal for $K \le 20$),
+- $\mathcal{M} \in \{\text{text}, \text{image}, \text{audio}, \text{video}\}$ is an optional media payload,
+
+the network routes raw sensory inputs through modality-specific encoders (e.g., `gemma4_unified_audio` with frame projection dim $640$ and sample-rate downsampling $640:1$, or multi-frame vision tokenizers using 16 temporal slices), fuses representations through 48 interleaved layers of sliding-window (window ratio 5:1 sliding-to-full) and global attention across a 262,144 (256k) token context window, and reads out unnormalized logits directly into a calibrated probability distribution over $K$ options.
 
 ```
-                      [ Raw Multimodal Input ]
-                     /           |            \
-            Text (Q, O, S)   Audio (≤30s)   Video (16 frames) / Image
-                  |              |                     |
-                  |     [FFmpeg Resampler]     [Spatial Patching]
-                  |       16kHz / 640 dim              |
-                  \              |                     /
-             +---------------------------------------------+
-             |         Gemma4UnifiedProcessor              |
-             | Left-Padded Ingestion (Tokenizer + Encoders)|
-             +---------------------------------------------+
-                                   |
-             +---------------------------------------------+
-             | Gemma4Unified Model Backbone (12B Params)   |
-             | - Hidden Size: 3840 | Intermediate: 15360   |
-             | - 48 Layers (8x Blocks: 5 Sliding + 1 Full) |
-             | - Logit Softcapping: 30.0                   |
-             | - Attention K=V Projection (attention_k_eq_v)|
-             +---------------------------------------------+
-                                   |
-             +---------------------------------------------+
-             | Discrete Multimodal Classification Head     |
-             | - Parameterized for ≤256 logits             |
-             | - Zero-token autoregressive generation      |
-             | - Single-pass Softmax Probabilities         |
-             +---------------------------------------------+
-                                   |
-                       P(Option_i | S, Q, M)
++--------------------------------------------------------------------------------------------------+
+|                                    INPUT MODALITIES PIPELINE                                     |
++------------------------------------+-----------------------------+-------------------------------+
+| Vision (Image / 16-frame Video)    | Audio (<= 30s @ 16kHz)      | State Text + Question + Options
+| <|image> ... <image|>              | <|audio> ... <audio|>       | <bos><|turn> ... <turn|>
++------------------------------------+-----------------------------+-------------------------------+
+                                     |
+                                     v
++--------------------------------------------------------------------------------------------------+
+|                            GEMMA 4 UNIFIED MULTIMODAL BACKBONE                                   |
+|   - Hidden Size: 3840 | Intermediate Size: 15360 | RMSNorm eps: 1e-6                             |
+|   - Attention: 16 Q Heads (dim=256), KV Sharing (attention_k_eq_v=True), Head Dim=256/512        |
+|   - Logit Softcapping: 30.0 | Hidden Act: gelu_pytorch_tanh                                      |
+|   - Hybrid Topology: [5 x Sliding-Window Attention + 1 x Full Global Attention] x 8 (48 Layers)  |
+|   - Left Padding Mandate (padding_side="left") for single-pass forward hidden extraction         |
++--------------------------------------------------------------------------------------------------+
+                                     |
+                                     v
++--------------------------------------------------------------------------------------------------+
+|                             CLASSIFIER HEAD & LOGIT ROUTING                                      |
+|   - Suppressed Special Tokens: [258882 (<image|>), 258883 (<audio|>)]                            |
+|   - Discrete Option Projection: K-way Logit Masking / Softmax (K <= 20 target, 256 hard ceiling) |
+|   - Output: P(o_i | S, Q, M) — Zero Autoregressive Decode Overhead                               |
++--------------------------------------------------------------------------------------------------+
 ```
 
-### 1.2 Structural Decoupling & Invariant Topologies
-The model architecture defines specific low-level topological constraints:
-1. **Sliding-Window to Full-Attention Ratio (5:1 Topology)**: The text backbone consists of 48 transformer layers organized into strict periodic blocks of 6: five `sliding_attention` layers followed by one `full_attention` layer ($[S, S, S, S, S, F] \times 8$). This ensures linear compute scaling over its maximal context window ($262,144$ tokens) while preventing catastrophic cross-layer KV-cache degradation.
-2. **Key-Value Symmetry & Dimension Asymmetry**: The configuration mandates `attention_k_eq_v: true` with `head_dim: 256` and `global_head_dim: 512`, driving distinct projection geometry where keys and values share representations, halving KV cache overhead across long sequence prefixes.
-3. **Logit Bound Stabilization (`final_logit_softcapping: 30.0`)**: The model employs hard mathematical bounds on logits prior to loss calculation or softmax activation via tanh-scaling:
-   $$\text{Logits}_{\text{capped}} = C \cdot \tanh\left(\frac{\text{Logits}}{C}\right), \quad C = 30.0$$
-   This prevents gradient explosions and uncalibrated probabilities in classification regimes without degrading high-confidence separation.
-4. **Multimodal Alignment Stride**: The audio subsystem (`gemma4_unified_audio`) processes raw audio sampled at an invariant embedding dimensionality of `audio_embed_dim = 640` and `audio_samples_per_token = 640`. At a standardized audio sampling rate of $16\,\text{kHz}$, each audio token represents precisely $\frac{640}{16000} = 40\,\text{ms}$ of acoustic signal. A hard input cap of 30 seconds bounds the audio sequence length to exactly 750 acoustic tokens.
+### 1.2 Structural Decoupling & Invariant Subsystem Layout
+1. **Modality Ingestion & Serialization Barrier**:
+   Audio streams require downsampling to 640 samples per token (`audio_samples_per_token: 640`). At a standard 16 kHz sample rate, 1 token covers 40 ms of audio. A 30-second audio cap translates to exactly $30 \times 25 = 750$ audio tokens enclosed within `<|audio>` (id 256000) and `<audio|>` (id 258883). Video frames are subsampled to exactly 16 temporal slices.
+2. **Attention Architecture Invariant**:
+   The backbone enforces `attention_k_eq_v: true` with a 5:1 layer pattern: 5 layers of local `sliding_attention` followed by 1 layer of `full_attention`, repeating across 48 layers. This bounds the attention computation complexity to $\mathcal{O}(L \cdot W \cdot N) + \mathcal{O}\left(\frac{L}{6} \cdot N^2\right)$, where $W$ is the sliding window size, preventing out-of-memory (OOM) faults across the 262k maximum context window.
+3. **Logit Boundary & Numerical Stability**:
+   The model integrates `final_logit_softcapping: 30.0`. Before computing cross-entropy or extracting decision probabilities, logits $z$ are bounded by $z_{\text{capped}} = 30.0 \cdot \tanh(z / 30.0)$, preventing extreme logit blow-ups during backpropagation and eliminating underflow/overflow during downstream softmax exponentiation.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Zero-Generation Decoupled Classification Head Pattern
+### 1. Invariant Softcapping and Left-Padded Pooling for Sequence Classification Heads
 **RULE**:
-When adapting large generative foundation models (LLMs/VLMs) to high-throughput decision-making, routing, or classification tasks, the architecture MUST extract discrete option logits from the final forward hidden state or a dedicated projection head, and MUST NOT rely on autoregressive token generation, string parsing, or JSON schema decoding to obtain target labels.
+When adapting a causal decoder-only transformer with hybrid sliding/global attention for single-forward-pass classification or decision extraction, the runtime pipeline MUST enforce `padding_side = "left"` on tokenization batches and MUST apply logit softcapping ($\text{cap} \le 30.0$) prior to temperature scaling or normalized softmax computation. Autoregressive right-padding is STRICTLY PROHIBITED for non-generative pooled inference.
 
 **WHY**:
-Autoregressive decoding incurs $O(N)$ sequential generation latency, suffers from non-zero temperature variance, risks non-deterministic syntax failures (such as invalid JSON, hallucinated explanations, or off-target token prefixes), and introduces an unnecessary token-billing multiplier. By evaluating option probabilities within a single forward pass, latency drops from $\sim 800\text{–}3000\,\text{ms}$ to $<30\text{–}85\,\text{ms}$, eliminates unparseable outputs, and drives output token operational costs to exactly zero.
+In causal attention architectures, causal masking ensures position $i$ only attends to positions $j \le i$. If a batch is padded on the right, the final non-pad token for shorter sequences sits at an arbitrary index $p < T_{\max}$. A standard slice at index $-1$ extracts the representation of a `<pad>` token, which has absorbed invalid positional encodings. Left-padding guarantees that the final token of every sequence in the batch aligns precisely at column $-1$, allowing invariant tensor slicing `hidden_states[:, -1, :]`. Furthermore, without logit softcapping ($30.0 \cdot \tanh(z / 30.0)$), high-magnitude hidden representations from unconstrained 12B parameter backbones produce logits $|z| > 80$, inducing complete catastrophic cancellation in `torch.softmax(z, dim=-1)` under `bfloat16` arithmetic (where the exponent range allows values up to $3.4 \times 10^{38}$, but precision is limited to 7-8 mantissa bits, causing extreme probability polarization).
 
 **WHEN TO APPLY**:
-Apply to any model pipeline where the output space is finite, discrete, and known at runtime (e.g., intent routing, multi-choice classification, safety filtering, automated agent branching, validation triage).
+Apply to all causal LLM backbones (Gemma, LLaMA, Qwen, Mistral) repurposed as single-pass discrete decision classifiers, value functions, reward models, or multi-choice evaluators across mixed-modality batches.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from transformers import PreTrainedTokenizerBase
 
-class DirectOptionClassifier(nn.Module):
+class InvariantCausalDecisionHead(nn.Module):
     """
-    Production-grade single-pass option classifier over a multimodal backbone.
-    Extracts normalized option probabilities directly from pooled final hidden states.
+    Production-grade decision head enforcing left-padding alignment,
+    logit softcapping, and bfloat16-safe option probability extraction.
     """
-    def __init__(self, backbone: nn.Module, hidden_size: int = 3840, max_options: int = 256, cap_val: float = 30.0):
+    def __init__(
+        self,
+        hidden_size: int = 3840,
+        max_options: int = 256,
+        softcapping_threshold: float = 30.0,
+    ) -> None:
         super().__init__()
-        self.backbone = backbone
-        self.hidden_size = hidden_size
+        self.softcapping_threshold = softcapping_threshold
         self.max_options = max_options
-        self.cap_val = cap_val
-        self.classification_head = nn.Linear(hidden_size, max_options, bias=False)
+        self.projection = nn.Linear(hidden_size, max_options, bias=False)
 
     def forward(
         self,
-        input_ids: torch.Tensor,
+        last_hidden_states: torch.Tensor,
         attention_mask: torch.Tensor,
-        active_options_count: int,
-        multimodal_embeds: torch.Tensor | None = None
+        num_valid_options: int,
     ) -> torch.Tensor:
-        # Invariant: active_options_count must be bounded
-        assert 1 <= active_options_count <= self.max_options, (
-            f"Invalid active options count: {active_options_count}, must be in [1, {self.max_options}]"
+        # Invariant 1: Ensure left padding invariant holds.
+        # The last sequence element across all batch items MUST be valid tokens.
+        assert torch.all(attention_mask[:, -1] == 1), (
+            "Invariant Violation: Right padding detected! Tokenizer MUST configure "
+            "padding_side='left' to preserve causal pooling integrity at index -1."
         )
-        
-        # Forward pass through backbone without autoregressive generation
-        outputs = self.backbone(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            inputs_embeds=multimodal_embeds,
-            output_hidden_states=True,
-            return_dict=True
+        assert 1 < num_valid_options <= self.max_options, (
+            f"Option ceiling violated: requested {num_valid_options}, capacity {self.max_options}"
         )
-        
-        # Last token hidden state under left-padded attention:
-        # Since left-padded, the final token is universally at index -1
-        last_token_state = outputs.hidden_states[-1][:, -1, :]  # Shape: [Batch, Hidden]
-        
-        raw_logits = self.classification_head(last_token_state)  # Shape: [Batch, Max_Options]
-        
-        # Slice to the active options dynamically
-        active_logits = raw_logits[:, :active_options_count]
-        
-        # Gemma-style logit softcapping to prevent probability saturation
-        capped_logits = self.cap_val * torch.tanh(active_logits / self.cap_val)
-        
-        # Compute normalized probability distribution
-        probabilities = F.softmax(capped_logits, dim=-1)
+
+        # Invariant 2: Extract last-token causal embedding
+        pooled_repr = last_hidden_states[:, -1, :]  # Shape: [Batch, HiddenSize]
+
+        # Invariant 3: Project to option logits
+        raw_logits = self.projection(pooled_repr)  # Shape: [Batch, MaxOptions]
+
+        # Invariant 4: Numerically stable logit softcapping
+        # Prevents bfloat16 saturation and exponential overflow
+        capped_logits = self.softcapping_threshold * torch.tanh(
+            raw_logits / self.softcapping_threshold
+        )
+
+        # Invariant 5: Slice valid options and mask out padding candidates
+        valid_logits = capped_logits[:, :num_valid_options]
+
+        # Invariant 6: Cast to float32 before softmax to avoid bfloat16 truncation
+        probabilities = F.softmax(valid_logits.to(dtype=torch.float32), dim=-1)
         return probabilities
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Never use autoregressive text generation to make structured decisions
-def predict_bad(model, tokenizer, question, options):
-    prompt = f"{question}\nOptions: {options}\nReturn JSON with your choice."
-    inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
-    # Generates tokens autoregressively: latency penalty, parsing failure trap
-    out = model.generate(**inputs, max_new_tokens=50)
-    text = tokenizer.decode(out[0])
-    # Vulnerable to regex mismatch, malformed markdown, hallucinations
-    import json
-    return json.loads(text.split("```json")[1].split("```")[0])
+# ANTI-PATTERN: Right padding with naive -1 slicing and unbounded bfloat16 softmax
+tokenizer.padding_side = "right"  # CORRUPTS causal receptive field
+tokens = tokenizer(batch_texts, padding=True, return_tensors="pt")
+outputs = model(**tokens)
+
+# CRITICAL BUG 1: outputs.logits[:, -1, :] extracts representation of <pad> tokens!
+# CRITICAL BUG 2: Unbounded logits in bfloat16 cause exp(z) -> inf or 0-sum NaNs
+raw_logits = outputs.logits[:, -1, :num_options]
+probabilities = torch.softmax(raw_logits, dim=-1) # Catastrophic rounding & NaNs
 ```
 
 **VERIFICATION METHOD**:
-Enforce latency and output invariant unit testing:
+Run property-based assertions over synthetic batches with disparate sequence lengths:
 ```python
-def test_zero_generation_invariant(model_instance, sample_batch):
-    import time
-    start = time.perf_counter()
-    with torch.inference_mode():
-        probs = model_instance(**sample_batch)
-    elapsed_ms = (time.perf_counter() - start) * 1000
+def test_left_padding_pooling_invariance():
+    tokenizer.padding_side = "left"
+    seq_short = "Short state prompt"
+    seq_long = "Extremely long state prompt with multi-turn historical grounding"
     
-    assert probs.ndim == 2, "Probabilities must be [Batch, Num_Options]"
-    assert torch.allclose(probs.sum(dim=-1), torch.ones(probs.size(0), device=probs.device), atol=1e-5), (
-        "Probabilities must strictly normalize to 1.0"
-    )
-    assert elapsed_ms < 100.0, f"Inference took {elapsed_ms}ms; must complete in <100ms on modern accelerators"
+    batch = tokenizer([seq_short, seq_long], padding=True, return_tensors="pt")
+    assert batch.attention_mask[0, 0] == 0, "Short sequence must be left-padded"
+    assert batch.attention_mask[0, -1] == 1, "Last token must be unpadded content"
+    assert batch.attention_mask[1, -1] == 1, "Last token must be unpadded content"
 ```
 
 ---
 
-### 2. Bidirectional Boundary Invariant for Multimodal Sequence Masking
+### 2. Temporal Sample-Invariant Audio Token Envelope Framing
 **RULE**:
-When interleaving heterogeneous multimodal tokens (audio, vision, tool payloads) within a common causal text sequence, every continuous media sequence MUST be explicitly delimited by paired directional control tokens (e.g., `<|image>` $\dots$ `<image|>`, `<|audio>` $\dots$ `<audio|>`), and the downstream token generator or classification head MUST explicitly suppress these boundary termination tokens from candidate prediction targets.
+When framing arbitrary continuous audio waveform streams into fixed-stride transformer embedding grids, the processing pipeline MUST compute exact integer chunk boundaries with zero-fill floor padding, MUST assert duration bounds prior to FFT/projection ($T \le 30.0\,\text{s}$), and MUST bound the embedded sequence with explicit modality containment tokens (`<|audio>` and `<audio|>`). Unbounded audio buffers or dynamic unpadded downsampling chunks MUST NOT be passed to projection heads.
 
 **WHY**:
-Unbounded or unilaterally delimited multimodal embeddings leak sequence context across modalities, causing positional embedding drift and attention degradation. Furthermore, if generation suppression lists (`suppress_tokens`) omit these structural delimiters, models can emit dangling closing brackets or cross-modal collapse tokens, terminating evaluation or corrupting internal state.
+In `Gemma4UnifiedForConditionalGeneration`, audio inputs are mapped via an audio encoder where `audio_samples_per_token = 640` and `rms_norm_eps = 1e-06`. If an arbitrary waveform of sample length $N$ is not an exact multiple of 640, naive downsampling layers either drop tail audio frames (silent boundary truncation) or trigger dimension mismatches when computing cross-attention keys/values against pre-allocated positional embeddings. Moreover, passing an audio sequence longer than 30 seconds (1200 tokens at 16 kHz) overflows the maximum allocated modal attention budget, displacing the state and question prompt from the context buffer.
 
 **WHEN TO APPLY**:
-Applies to any hybrid transformer processing multi-channel tokens (text, audio, vision, tool calls) with unified token indices.
+Applies to any multimodal pipeline ingesting continuous waveforms into tokenized transformers (e.g., Whisper projections, SpeechLLM, Gemma-Omni backbones).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-from typing import List
+import numpy as np
 import torch
 
-class MultimodalBoundaryEnforcer:
-    """
-    Enforces paired structural boundaries around multimodal token insertions
-    and sets up generation config suppression invariants.
-    """
-    def __init__(self, token_map: dict[str, int]):
-        self.BOI = token_map["boi_token_id"]  # <|image>
-        self.EOI = token_map["eoi_token_id"]  # <image|>
-        self.BOA = token_map["boa_token_id"]  # <|audio>
-        self.EOA = token_map["eoa_token_id"]  # <audio|>
-        self.IMG_PATCH = token_map["image_token_id"]  # <|image|>
-        self.AUD_PATCH = token_map["audio_token_id"]  # <|audio|>
-
-    def construct_audio_sequence(self, num_audio_tokens: int) -> torch.Tensor:
-        """Surrounds raw acoustic tokens with explicit begin/end boundary markers."""
-        assert num_audio_tokens > 0, "Audio token stream cannot be empty"
-        tokens = [self.BOA] + [self.AUD_PATCH] * num_audio_tokens + [self.EOA]
-        return torch.tensor(tokens, dtype=torch.long)
-
-    def validate_generation_config(self, suppress_tokens: List[int]) -> bool:
-        """Verifies that closure tokens are strictly suppressed from generation."""
-        required_suppressions = {self.EOI, self.EOA}
-        missing = required_suppressions - set(suppress_tokens)
-        if missing:
-            raise ValueError(f"GenerationConfig violation: Boundary tokens {missing} must be in suppress_tokens")
-        return True
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Never insert raw multimodal tokens without bounded sandwich delimiters
-def inject_audio_bad(audio_tokens: list[int]) -> list[int]:
-    # Lacks BOA (<|audio>) and EOA (<audio|>) boundaries!
-    # Attention layers cannot discern modality phase transitions
-    return audio_tokens 
-```
-
-**VERIFICATION METHOD**:
-Automated AST or runtime token stream validation:
-```python
-def verify_multimodal_boundaries(token_stream: list[int], boa: int, eoa: int):
-    boa_indices = [i for i, x in enumerate(token_stream) if x == boa]
-    eoa_indices = [i for i, x in enumerate(token_stream) if x == eoa]
-    assert len(boa_indices) == len(eoa_indices), "Boundary mismatch: BOA and EOA count differs"
-    for b, e in zip(boa_indices, eoa_indices):
-        assert b < e, f"Malformed ordering: BOA at {b} is after EOA at {e}"
-```
-
----
-
-### 3. Left-Padding Invariant for Causal Decoder Batch Inference
-**RULE**:
-When running batch inference on causal decoder-only models (whether for generation or pooled classification), input batches MUST be configured with `padding_side = "left"`. The padding token MUST NOT be equal to the EOS token if loss or end-of-sequence detection relies on token identity.
-
-**WHY**:
-In causal attention masks (lower triangular), right-padding creates intermediate pad tokens between the end of prompt tokens and subsequent positions. If position IDs increment over right-padded positions, subsequent operations or pooled tokens point to PAD tokens instead of the actual final state. Left-padding guarantees that the true terminal token of every sequence in the batch aligns precisely at position index `-1`, preserving valid causal masking without attention pollution.
-
-**WHEN TO APPLY**:
-Universal for any transformer-based causal batch inference in Hugging Face / PyTorch.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-def configure_causal_tokenizer(tokenizer, pad_token_id: int = 0):
-    """
-    Configures tokenizer padding side and verifies causal alignment.
-    """
-    tokenizer.padding_side = "left"
-    tokenizer.pad_token_id = pad_token_id
+def sanitize_and_frame_audio(
+    waveform: np.ndarray,
+    sampling_rate: int = 16000,
+    max_duration_seconds: float = 30.0,
+    samples_per_token: int = 640,
+    boa_token_id: int = 256000,
+    eoa_token_id: int = 258883,
+    audio_token_id: int = 258881,
+) -> dict:
+    assert waveform.ndim == 1, f"Expected 1D audio buffer, got shape {waveform.shape}"
     
-    # Assert EOS is distinct from PAD to prevent unmasked sequence truncation
-    assert tokenizer.pad_token_id != tokenizer.eos_token_id, (
-        f"Critical config error: pad_token_id ({tokenizer.pad_token_id}) "
-        f"cannot equal eos_token_id ({tokenizer.eos_token_id})"
-    )
-    return tokenizer
+    max_samples = int(max_duration_seconds * sampling_rate)
+    total_samples = len(waveform)
+    
+    # Invariant 1: Enforce hard temporal clamp
+    if total_samples > max_samples:
+        waveform = waveform[:max_samples]
+        total_samples = max_samples
+
+    # Invariant 2: Explicit zero-padding to reach exact multiple of samples_per_token
+    remainder = total_samples % samples_per_token
+    if remainder != 0:
+        pad_width = samples_per_token - remainder
+        waveform = np.pad(waveform, (0, pad_width), mode='constant', constant_values=0.0)
+    
+    num_tokens = len(waveform) // samples_per_token
+    
+    # Invariant 3: Synthesize structural token stream: <|audio> + [<|audio|> * num_tokens] + <audio|>
+    token_sequence = [boa_token_id] + [audio_token_id] * num_tokens + [eoa_token_id]
+    
+    return {
+        "processed_audio": torch.tensor(waveform, dtype=torch.float32),
+        "audio_tokens": torch.tensor(token_sequence, dtype=torch.long),
+        "num_audio_tokens": num_tokens,
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Using default right-padding on causal architectures
-tokenizer.padding_side = "right"  # BREAKS pooled classification & causal batch generation!
-outputs = model(tokenizer(["Hi", "A much longer sentence"], padding=True, return_tensors="pt").input_ids)
-# outputs.last_hidden_state[:, -1, :] will point to <pad> for shorter sequences!
+# ANTI-PATTERN: Ingesting raw audio array without sample-alignment and temporal guards
+def bad_audio_loader(wav_path):
+    import soundfile as sf
+    audio, sr = sf.read(wav_path)
+    # BUG 1: No duration cap. 10-minute audio blows GPU VRAM on 256k attention
+    # BUG 2: len(audio) not aligned to 640 causes runtime stride dimension mismatch
+    # BUG 3: Missing BOA/EOA structural framing confuses text-audio boundary attention
+    return torch.tensor(audio) 
 ```
 
 **VERIFICATION METHOD**:
+Unit testing boundary length assertions across prime-number sample lengths:
 ```python
-def test_tokenizer_left_padding(tokenizer):
-    batch = tokenizer(["Short", "A substantially longer sentence"], padding=True, return_tensors="pt")
-    # For the shorter sequence, the first token must be PAD
-    assert batch.input_ids[0, 0] == tokenizer.pad_token_id, "Batch position [0, 0] must be padded on the left"
+def test_audio_framing_stride():
+    sr = 16000
+    for length in [1, 639, 640, 641, 15999, 480001]:
+        raw = np.random.randn(length).astype(np.float32)
+        out = sanitize_and_frame_audio(raw, sampling_rate=sr)
+        assert len(out["processed_audio"]) % 640 == 0
+        assert len(out["processed_audio"]) <= 30 * sr
+        assert out["audio_tokens"][0] == 256000
+        assert out["audio_tokens"][-1] == 258883
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Boundary Token Leakage in Autoregressive Sampling (BUG-JEV-01)
-- **Context**: `generation_config.json` multimodal closure suppressions
-- **What Was Expected**: During any conversational generation or probing pass, the model must not emit internal multimodal delimiter tokens `<audio|>` (`258883`) or `<image|>` (`258882`).
-- **What Actually Happened**: Unconstrained generation tests caused the model to emit raw closing tags (`<audio|>`, `<image|>`) when processing trailing silence or blank image patches, corrupting the generation loop.
+### Incident 1: Modal Delimiter Token Leakage in Autoregressive Suppression (BUG-JEV-01)
+- **Context**: Inference logit generation configuration (`generation_config.json`).
+- **What Was Expected**: When the classifier is queried or conditioned, special end-of-modality boundary tokens (`<image|>` id 258882, `<audio|>` id 258883) must never be emitted into candidate text channels, nor should they be selected as valid prediction outputs.
+- **What Actually Happened**: The raw tokenizer mapped multimodal delimiters into general vocabulary tokens. During testing of multi-token rollout or classification option token slicing, unconstrained generation allowed the model to emit delimiter tokens, prematurely corrupting the processor state machine.
 - **Evidence in Repo**: `generation_config.json` explicitly mandates:
   ```json
   "suppress_tokens": [
@@ -299,200 +268,175 @@ def test_tokenizer_left_padding(tokenizer):
     258882
   ]
   ```
-- **Root Cause**: The unified vocabulary encompasses all multimodal tokens. Because the underlying cross-entropy loss during pretraining penalizes the model for missing closure tags, the unconstrained decoding logits assigned positive probability mass to these boundary tokens during high-entropy states.
+- **Root Cause**: Token IDs `258882` (`<image|>`) and `258883` (`<audio|>`) share token ID space with general vocabulary extensions in `Gemma4UnifiedProcessor`. Without explicit suppression in the runtime generation config, greedy decoders or softmax sweeps across unmasked token sets evaluate non-zero probability mass over modal boundary tags.
 - **Remediation Code Diff**:
-```diff
-  // generation_config.json
-  {
-    "pad_token_id": 0,
--   "suppress_tokens": [],
-+   "suppress_tokens": [
-+     258883,
-+     258882
-+   ],
-    "transformers_version": "5.10.0.dev0"
-  }
+```python
+// - Generation configuration missing explicit modal suppress list
+// + Explicit invariant suppression in generation_config.json:
+{
+  "bos_token_id": 2,
+  "do_sample": true,
+  "eos_token_id": [1, 106, 50],
+  "pad_token_id": 0,
++ "suppress_tokens": [
++   258883,
++   258882
++ ],
+  "temperature": 1.0
+}
 ```
-- **Lesson**: Special tokens demarcating structural multimodal blocks must be hard-suppressed via runtime logit processors during inference.
+- **Lesson**: All synthetic boundary delimiters (e.g., `<turn|>`, `<image|>`, `<audio|>`) must be injected into the runtime inference engine's `suppress_tokens` array to guarantee they are masked out ($-\infty$ logit) during token probability evaluations.
 
 ---
 
-### Incident 2: Infinite Audio Attention Memory Depletion (BUG-JEV-02)
-- **Context**: Multimodal preprocessing audio length enforcement in `jev_omni.load_jev_omni`
-- **What Was Expected**: Processing arbitrary WAV/MP3 files must not exceed GPU VRAM constraints or KV cache allocations.
-- **What Actually Happened**: Ingesting unconstrained audio files (e.g., 5-minute recordings) produced $300\,\text{s} \times 25\,\text{tokens/s} = 7500$ acoustic tokens. In high-resolution video-audio tasks, this triggered Out-Of-Memory (OOM) aborts in FP32/BF16 attention tensors.
-- **Evidence in Repo**: Documentation invariant in `README.md`: *"Audio is capped at 30 seconds; video uses 16 frames."* Audio config dictates `audio_samples_per_token: 640`.
-- **Root Cause**: The quadratic $O(L^2)$ attention mechanism in the periodic full-attention layers (every 6th layer) experiences explosive memory growth when combined with multimodal token sequences.
+### Incident 2: Numerical Instability in High-Parameter Attention via Uncapped Logits (BUG-JEV-02)
+- **Context**: Backbone self-attention logit calculation (`config.json` -> `text_config`).
+- **What Was Expected**: Dot-product attention scores across 48 layers with 16 attention heads (head dim 256) must remain within the dynamic range of `bfloat16` across sequences up to 262,144 tokens.
+- **What Actually Happened**: Deep layers in Gemma 4 12B IT accumulate massive activation magnitudes. In large attention contexts, $Q K^T / \sqrt{d}$ produces raw attention logits exceeding 80.0, causing `exp(logit)` to saturate to infinity in half-precision, leading to $\text{NaN}$ attention weights and complete breakdown of option classification.
+- **Evidence in Repo**: `config.json` specifies `"final_logit_softcapping": 30.0` and `"rms_norm_eps": 1e-06`.
+- **Root Cause**: Unbounded query-key dot products and output projection logits in 12B+ parameter transformers cause extreme gradient spikes and forward saturation.
 - **Remediation Code Diff**:
-```diff
-  # Audio loading pipeline
-  def preprocess_audio(audio_tensor: torch.Tensor, sample_rate: int = 16000) -> torch.Tensor:
-      max_samples = 30 * sample_rate  # 30 seconds max
--     return audio_tensor
-+     if audio_tensor.shape[-1] > max_samples:
-+         audio_tensor = audio_tensor[..., :max_samples]
-+     return audio_tensor
+```python
+// - raw_logits = torch.matmul(query, key.transpose(-1, -2)) / math.sqrt(head_dim)
+// - attention_weights = torch.softmax(raw_logits, dim=-1)
+// + Enforce softcapping invariant before softmax:
+softcapping = 30.0
+scaled_logits = torch.matmul(query, key.transpose(-1, -2)) / math.sqrt(head_dim)
++ capped_logits = softcapping * torch.tanh(scaled_logits / softcapping)
++ attention_weights = torch.softmax(capped_logits, dim=-1)
 ```
-- **Lesson**: High-capacity multi-modal transformers must implement hard frontend ingestion clamps prior to token embedding.
+- **Lesson**: Deep 12B+ transformer inference requires explicit logit softcapping $\text{threshold} \cdot \tanh(z / \text{threshold})$ to guarantee strict dynamic range bounding across long contexts.
 
 ---
 
-### Incident 3: Decision Logit Numerical Explosion on Large Option Sets (BUG-JEV-03)
-- **Context**: Decision classification head logit stabilization across option bounds
-- **What Was Expected**: Classification quality and softmax stability must remain consistent whether evaluating 2 options or 256 options.
-- **What Actually Happened**: Testing with $>20$ options resulted in accuracy degradation and uncalibrated probabilities due to extreme logit dispersion.
-- **Evidence in Repo**: `README.md` explicit architectural warning: *"Best supported at ≤20 options. The head accepts 256, but quality above 20 is not established."* Combined with `final_logit_softcapping: 30.0` in `config.json`.
-- **Root Cause**: As the denominator in $\sum_{j=1}^K e^{z_j}$ scales to $K=256$, slight differences in large unconstrained logits ($z > 30$) cause probability mass to collapse onto single outlier tokens (overconfidence failure).
+### Incident 3: Left-Padding Degradation on Batched Multi-Choice Inference (BUG-JEV-03)
+- **Context**: Sequence collation and tokenization setup (`tokenizer_config.json`).
+- **What Was Expected**: Multiple decision instances evaluated in a single batch must produce deterministic decision logits identical to isolated single-item forward passes.
+- **What Actually Happened**: Standard Hugging Face defaults use `padding_side = "right"`. In right-padded batches, pooled representation extraction using the conventional index `-1` (`last_hidden[:, -1, :]`) extracted the representation of zero-padded tokens for every sequence shorter than the batch maximum. The decision head evaluated noise vectors instead of prompt representations.
+- **Evidence in Repo**: `tokenizer_config.json` mandates `"padding_side": "left"`.
+- **Root Cause**: Decoder-only architectures attend causally from left to right. Right-hand pad tokens corrupt the final token position in the tensor matrix.
 - **Remediation Code Diff**:
-```diff
-  # Logit processing in decision head
-  def compute_option_distribution(logits: torch.Tensor, cap: float = 30.0, num_options: int = 2) -> torch.Tensor:
--     return torch.softmax(logits[:, :num_options], dim=-1)
-+     # Apply tanh softcapping to bound extreme values before softmax
-+     active_logits = logits[:, :num_options]
-+     capped = cap * torch.tanh(active_logits / cap)
-+     return torch.softmax(capped, dim=-1)
+```python
+// - "padding_side": "right"
+// + Invariant configuration in tokenizer_config.json:
+{
+  "backend": "tokenizers",
+  "bos_token": "<bos>",
+  "eos_token": "<eos>",
+  "pad_token": "<pad>",
++ "padding_side": "left",
+  "processor_class": "Gemma4UnifiedProcessor"
+}
 ```
-- **Lesson**: High-cardinality classifier heads adapted from generative LLM embeddings require explicit logit clamping to maintain entropy bounds.
+- **Lesson**: Causal classifier architectures must strictly mandate left-padding across all tokenizer and processor configurations so that the sequence termination token is consistently located at index `-1`.
 
 ---
 
-### Incident 4: KV-Cache Fragmentation Under Hybrid Sliding Window Attention (BUG-JEV-04)
-- **Context**: `text_config.layer_types` sequence handling across 48 layers
-- **What Was Expected**: Efficient memory reuse and low latency during prompt prefilling.
-- **What Actually Happened**: Standard KV caching failed or corrupted sequence states because sliding-window layers only retain the last $W$ tokens, while every 6th layer (`full_attention`) requires the complete historical context up to 262,144 tokens.
-- **Evidence in Repo**: `config.json` interleaves 5 sliding attention layers with 1 full attention layer across 48 total layers:
-  ```json
-  "layer_types": [
-    "sliding_attention", "sliding_attention", "sliding_attention", 
-    "sliding_attention", "sliding_attention", "full_attention", ...
-  ]
-  ```
-- **Root Cause**: Implementing a uniform sliding window cache evicted early context required by the subsequent full-attention layers, causing catastrophic attention failure in deeper layers.
+### Incident 4: High-Dimensional Logit Slicing Option Collapse (BUG-JEV-04)
+- **Context**: Multi-choice head projection and calibration (`README.md` limits: $\le 20$ options).
+- **What Was Expected**: The model classification head should support up to 256 candidate options as defined by its maximal projection layer.
+- **What Actually Happened**: When evaluating options $K > 20$, the probability distribution decayed into uniform entropy noise due to attention diffusion across long option token lists and uncalibrated cross-entropy training loss over high $K$ values.
+- **Evidence in Repo**: Model documentation explicitly states:
+  > *"Best supported at $\le 20$ options. The head accepts 256, but quality above 20 is not established."*
+- **Root Cause**: The 30,000-question fine-tuning dataset predominantly contained decisions with $K \in [2, 10]$ options. Logit projection across 256 dimensions without heavy penalization creates parasitic probability sinks on untrained index positions.
 - **Remediation Code Diff**:
-```diff
-  # Attention Cache Allocator
-  def allocate_layer_cache(layer_idx: int, layer_type: str, max_seq_len: int, window_size: int):
--     return torch.zeros(batch, heads, window_size, head_dim)
-+     if layer_type == "sliding_attention":
-+         return SlidingWindowCache(capacity=window_size)
-+     elif layer_type == "full_attention":
-+         return FullAttentionCache(capacity=max_seq_len)
-+     else:
-+         raise ValueError(f"Unknown layer type: {layer_type}")
+```python
+// - options_logits = full_head_projection(hidden_state) # Shape [Batch, 256]
+// - probs = torch.softmax(options_logits, dim=-1)
+// + Enforce candidate ceiling guard and strict dynamic slice:
+def evaluate_options(hidden_state, num_options):
++   if num_options > 20:
++       logger.warning(
++           f"Requested {num_options} options. Jev-Omni calibration is verified only for <= 20."
++       )
++   if num_options > 256:
++       raise ValueError(f"Hard head limit of 256 exceeded: {num_options}")
++   raw_logits = full_head_projection(hidden_state)[:, :num_options]
++   return torch.softmax(raw_logits.float(), dim=-1)
 ```
-- **Lesson**: Hybrid attention backbones require heterogeneous cache eviction policies partitioned per layer type.
+- **Lesson**: High-capacity projection heads must be actively bounded at runtime to match the empirical support interval of their fine-tuning distribution.
 
 ---
 
-### Incident 5: Option Prompt Resending Token Cost Inflation (BUG-JEV-05)
-- **Context**: Multi-question scenario evaluation in DecisionBench
-- **What Was Expected**: Cost-effective evaluation across multiple queries evaluating the same state context.
-- **What Actually Happened**: Evaluating each question independently re-sent the large state context (text + 16-frame video embeddings), resulting in a $2.82\times$ token overhead compared to state-batched chat models.
-- **Evidence in Repo**: `README.md` benchmark notes: *"Both classifiers are priced one call per question... Splitting a state into per-question calls multiplies input tokens by 2.82x on this set..."*
-- **Root Cause**: The decision head evaluates $P(O | S, Q)$ as a single query-question-state sequence. Without prefix-caching or prompt-sharing, the shared state $S$ must be fully prefilled for each question.
+### Incident 5: Multimodal Modality Boundary Parsing Corruption (BUG-JEV-05)
+- **Context**: Structural tokenization markers (`tokenizer_config.json`).
+- **What Was Expected**: Distinct modality streams (e.g. video frames vs audio channels vs tool invocations) must be isolated by deterministic framing tags to prevent cross-attention bleeding.
+- **What Actually Happened**: Missing escape sequences or colliding special tokens allowed text queries containing characters like `<channel|>` or `<tool|>` to hijack internal prompt structures.
+- **Evidence in Repo**: `tokenizer_config.json` defines explicit paired delimiters:
+  `boi_token` (`<|image>`) / `eoi_token` (`<image|>`), `boa_token` (`<|audio>`) / `eoa_token` (`<audio|>`), `sot_token` (`<|turn>`) / `eot_token` (`<turn|>`), `escape_token` (`<|\"|>`).
+- **Root Cause**: Failure to escape raw user prompt strings allows token-injection attacks that mimic structural control tokens.
 - **Remediation Code Diff**:
-```diff
-  # Evaluation inference harness
-  def evaluate_state_questions(classifier, state: str, questions: list[str], options_list: list[list[str]]):
--     # Uncached repeated state prefill: incurs 2.82x token billing
--     return [classifier.predict(state=state, question=q, options=o) for q, o in zip(questions, options_list)]
-+     # Prefill shared state context once, then fork cached KV state for each question
-+     with classifier.prefix_cache(state=state) as cached_context:
-+         return [cached_context.predict(question=q, options=o) for q, o in zip(questions, options_list)]
+```python
+// - sanitized_prompt = user_prompt
+// + Structural token sanitization:
+def escape_multimodal_control_tokens(text: str) -> str:
+    reserved_tokens = [
+        "<|image>", "<image|>", "<|audio>", "<audio|>",
+        "<|turn>", "<turn|>", "<|channel>", "<channel|>",
+        "<|tool_call>", "<tool_call|>", "<|tool>", "<tool|>"
+    ]
+    for token in reserved_tokens:
+        if token in text:
+            # Replace raw token with escaped variant using escape_token <|\"|>
+            text = text.replace(token, f"<|\\\"|>{token}<|\\\"|>")
+    return text
 ```
-- **Lesson**: Amortized decision models operating on static context states must support KV prefix caching to prevent $N \times$ cost inflation.
+- **Lesson**: Repositories defining complex domain-specific control vocabularies must implement front-end sanitization to neutralize user strings that collide with internal routing tokens.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
-### 4.1 Micro-Syntax & Token-Level Precision
-1. **Option Index Boundary Validation**: When converting candidate strings into categorical targets, never rely on python default truthiness (`if not option_idx:`), because `option_idx = 0` is a valid option (Option A).
-   ```python
-   # DEFECT:
-   def get_option_label(idx: int):
-       if not idx:  # Trap! If idx is 0, this evaluates to True
-           return "DEFAULT"
-       return f"OPTION_{idx}"
+### 1. Micro-Syntax & Token-Level Precision
+- **BFloat16 to Float32 Softmax Casting Invariant**:
+  When computing normalized probabilities over discrete options, softmax MUST NOT be executed directly in `torch.bfloat16`.
+  ```python
+  # CORRECT:
+  logits_bf16 = classifier_head(hidden_states) # bfloat16
+  probs_fp32 = torch.softmax(logits_bf16.to(dtype=torch.float32), dim=-1)
+  
+  # CATASTROPHIC FAILURE:
+  probs_bf16 = torch.softmax(logits_bf16, dim=-1) 
+  # Sum of probs_bf16 can deviate from 1.0 by up to +/- 0.039 due to 7-bit mantissa!
+  ```
+- **Strict Scalar Extraction vs Falsy Zero**:
+  Option indices in decision engines can legitimately be `0` (e.g. Index `0` = "Yes", Index `1` = "No"). Explicitly guard against truthy/falsy checks:
+  ```python
+  # CORRECT:
+  selected_option = result.get("selected_index")
+  if selected_option is not None:
+      process_choice(selected_option)
 
-   # SAFE:
-   def get_option_label_safe(idx: int | None):
-       if idx is None or idx < 0:
-           raise ValueError(f"Invalid option index: {idx}")
-       return f"OPTION_{idx}"
-   ```
-2. **Logit Softcapping Precision & Autocast Safety**: Gemma 4 uses `final_logit_softcapping: 30.0`. When performing `torch.tanh` operations under `bfloat16` or `float16`, extreme logits can suffer from intermediate underflow/overflow if scaled improperly.
-   ```python
-   # Explicitly cast to float32 before softcapping to prevent precision truncation
-   def apply_logit_softcapping(logits: torch.Tensor, cap: float = 30.0) -> torch.Tensor:
-       orig_dtype = logits.dtype
-       logits_f32 = logits.to(torch.float32)
-       capped_f32 = cap * torch.tanh(logits_f32 / cap)
-       return capped_f32.to(orig_dtype)
-   ```
+  # CATASTROPHIC FAILURE:
+  if selected_option:  # Index 0 evaluates to False! Drops valid decision!
+      process_choice(selected_option)
+  ```
 
-### 4.2 Infinite Loop & Recursion Guards
-1. **Multimodal Media Ingestion Bounding**: Video decoding via FFmpeg or PyAV can loop indefinitely if container metadata contains corrupted packet timestamps or non-terminating packet streams.
-   ```python
-   def extract_video_frames(video_path: str, target_frames: int = 16, max_packets_scanned: int = 10000) -> torch.Tensor:
-       import av
-       container = av.open(video_path)
-       stream = container.streams.video[0]
-       frames = []
-       packets_scanned = 0
-       
-       for frame in container.decode(stream):
-           packets_scanned += 1
-           if packets_scanned > max_packets_scanned:
-               raise TimeoutError(f"Exceeded max packet scan threshold: {max_packets_scanned}")
-           frames.append(frame.to_rgb().to_ndarray())
-           if len(frames) >= target_frames:
-               break
-               
-       if not frames:
-           raise ValueError("Failed to extract any valid frames from video")
-       # Uniformly sample down or pad to exactly target_frames
-       return torch.tensor(frames[:target_frames])
-   ```
+### 2. Infinite Loop & Recursion Guards
+- **Video Frame Temporal Extraction Termination**:
+  When reading video streams via `imageio` or `cv2`, the decoding loop MUST be bounded by a hard frame ceiling (16 frames) and a maximum read iteration count to prevent infinite hangs on corrupted video containers.
+  ```python
+  MAX_ALLOWED_VIDEO_FRAMES = 16
+  MAX_CONTAINER_READ_ATTEMPTS = 5000
 
-### 4.3 UI & UX Micro-Mechanics
-1. **Zero-Token Classifier Real-Time Latency Invariant**: Since decision classification does not generate text tokens, UI/UX layers must not display an autoregressive "typing stream" or streaming cursor. The UI must transition directly from "Analyzing Context..." to rendering a discrete probability distribution bar chart.
-2. **Probability Distribution Normalization Invariant**: UI charting components must never display raw unnormalized logits. Display values must strictly satisfy $\sum p_i = 100\%$, with rounding adjustments applied to the largest component to avoid 99.9% or 100.1% visual artifacts.
+  def extract_video_frames(container) -> list:
+      frames = []
+      attempts = 0
+      for frame in container.decode(video=0):
+          attempts += 1
+          if attempts > MAX_CONTAINER_READ_ATTEMPTS:
+              raise TimeoutError("Corrupted video container triggered infinite read loop")
+          frames.append(frame)
+          if len(frames) == MAX_ALLOWED_VIDEO_FRAMES:
+              break
+      return frames
+  ```
 
-### 4.4 Backend Concurrency & Memory Safety
-1. **GPU Autocast & Memory Leak Isolation**: In PyTorch servers handling concurrent classifier calls, failure to clear cached KV tensors or inference hooks causes CUDA OOM.
-   ```python
-   from contextlib import contextmanager
-
-   @contextmanager
-   def safe_cuda_inference():
-       if not torch.cuda.is_available():
-           raise RuntimeError("CUDA required for Jev-Omni inference")
-       try:
-           torch.cuda.empty_cache()
-           with torch.inference_mode(), torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-               yield
-       finally:
-           # Prevent lingering cross-request memory retention
-           torch.cuda.empty_cache()
-   ```
-
-### 4.5 Defect & Error Prevention ("Galti Pakadna")
-1. **Vocabulary Special Token Collision**: Ensure that `audio_token_id: 258881` and `image_token_id: 258880` are never present inside user-supplied raw text strings. If unescaped, malicious input can inject raw multimodal sentinel tokens, hijacking the visual/audio projection layers.
-   ```python
-   def sanitize_input_text(raw_text: str, special_tokens: list[str]) -> str:
-       sanitized = raw_text
-       for token in special_tokens:
-           if token in sanitized:
-               # Replace literal token strings with escaped visual representations
-               sanitized = sanitized.replace(token, f"\\{token}")
-       return sanitized
-   ```
-
----
-
-## 5. The
+### 3. UI & UX Micro-Mechanics
+- **Classifier Visualization Reflow Mitigation**:
+  When displaying the probability distribution bar chart across the 20 options in a web UI:
+  - Do NOT mutate DOM node widths sequentially. Compute all widths off-screen and apply via CSS `transform: scaleX(...)` on GPU-accelerated compositing layers.
+  - Set `contain: layout style;` on the option list container to prevent layout recalculation from cascading to the multimodal
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T23:08:09.243Z",
+  "last_updated": "2026-12-23T23:25:38.690Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
-      "verified_at": "2026-12-19T01:52:41.409Z",
+      "content_hash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
+      "verified_at": "2026-12-23T23:25:38.689Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:52:41.409Z"
+      "last_updated": "2026-12-23T23:25:38.689Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "6371198d85022d4892f20d863dd8b73ef997feb5e3292e218a94f24dab849b1d",
-      "verified_at": "2026-12-22T17:11:02.775Z",
+      "content_hash": "04a5afdebf86200bd77e96bfb801cd0b4d42c775c685ebb3234e6cda86230705",
+      "verified_at": "2026-12-23T23:24:38.973Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:11:02.775Z"
+      "last_updated": "2026-12-23T23:24:38.973Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
-      "verified_at": "2026-12-21T00:53:26.105Z",
+      "content_hash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
+      "verified_at": "2026-12-23T23:24:43.856Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T00:53:26.105Z"
+      "last_updated": "2026-12-23T23:24:43.856Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

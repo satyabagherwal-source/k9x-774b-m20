@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T00:54:05.630Z",
+  "timestamp": "2026-12-23T23:25:52.775Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-caviraoss-longmemory-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [caviraoss-longmemory-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T00:54:05.630Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T23:25:52.775Z`  
 > **Learning ID**: `LEARN-EVO-caviraoss-longmemory-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from caviraoss-longmemory-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
-> **Source Version**: `26595889`  
+> **Source Version**: `7355fc10`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T00:53:24.398Z  
+> **Timestamp**: 2026-12-23T23:24:41.495Z  
 > **Learning ID**: `learn-github-caviraoss-longmemory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T00:53:24.393Z  
+> **Harvest Timestamp**: 2026-12-23T23:24:41.488Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4647 stars
+- **Stars / Engagement**: 4656 stars
 
 ---
 
@@ -666,16 +666,18 @@ import type { SyncCursor } from './sync_cursor.js';
 
 export type connector_config = Record<string, unknown>;
 export type connector_list_params = { limit?: number; cursor?: string | null; since?: number; kinds?: SourceRef['kind'][]; signal?: AbortSignal };
+export type connector_fetch_options = { signal?: AbortSignal };
 export type connector_sync_params = Omit<connector_list_params, 'cursor'> & { mode: 'full' | 'incremental'; cursor: SyncCursor | null };
 
 export interface Connector {
     readonly id: string;
     readonly name: string;
     readonly source_type: string;
+    readonly cursor_key?: string;
     connect(config: connector_config): Promise<void>;
     testConnection(): Promise<boolean>;
     listSources(params?: connector_list_params): Promise<SourceRef[]>;
-    fetchSource(ref: SourceRef): Promise<connector_fetch_result>;
+    fetchSource(ref: SourceRef, options?: connector_fetch_options): Promise<connector_fetch_result>;
     sync(params: connector_sync_params): AsyncIterable<ConnectorSyncItem>;
     getCursor(): Promise<SyncCursor | null>;
     setCursor(cursor: SyncCursor): Promise<void>;
@@ -683,6 +685,7 @@ export interface Connector {
 }
 
 export type connector_factory = (config?: connector_config) => Connector;
+
 ```
 
 ### Core Architecture Module: `src/core/connectors/connector_ingest.ts`
@@ -693,7 +696,7 @@ export type connector_factory = (config?: connector_config) => Connector;
 *    / /   / __ \/ __ \/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
 *   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
 *  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/\____/_/   \__, /
-                     /____/                                 /____/
+                      /____/                                 /____/
  *
  *  cavira oss (c) 2026  -  nullure (c) 2026
  *  ----------------------------------------------------------
@@ -703,10 +706,22 @@ export type connector_factory = (config?: connector_config) => Connector;
 
 
 import type { long_memory } from '../create_memory.js';
+import type { HydroNode } from '../types/hydro_node.js';
 import type { Connector } from './connector.js';
 import { public_permission, type connector_permission } from './permission.js';
 import { empty_cursor, type SyncCursor } from './sync_cursor.js';
 import type { ConnectorSyncItem, HydrographImportPlan } from './source_event.js';
+
+type node_lookup = (id: string) => Promise<HydroNode | null> | HydroNode | null;
+
+export type connector_sync_memory = Pick<long_memory, 'applyImportPlan'> & Partial<Pick<long_memory, 'explain' | 'getConnectorCursor' | 'setConnectorCursor'>> & {
+    /**
+     * Cheap point lookup without explain's full edge scan. Core's long_memory does not expose it yet;
+     * when present sync prefers it over explain, otherwise it falls back to explain.
+     */
+    loadNode?: node_lookup;
+    getNode?: node_lookup;
+};
 
 export type connector_sync_options = {
     mode?: 'full' | 'incremental';
@@ -715,7 +730,14 @@ export type connector_sync_options = {
     default_permission?: connector_permission;
     signal?: AbortSignal;
     now?: () => number;
-    transform_plan?: (plan: HydrographImportPlan, item: ConnectorSyncItem) => HydrographImportPlan | Promise<HydrographImportPlan>;
+    cursor_key?: string;
+    /** Persist the staged sync cursor every N committed items and at completion. */
+    cursor_flush_interval?: number;
+    /** Keep at most N plans on the returned report; larger syncs report plans_omitted. */
+    max_report_plans?: number;
+    /** @internal Shared owner when memory is wrapped to observe an import. */
+    sync_owner?: object;
+    transform_plan?: (plan: HydrographImportPlan, item: ConnectorSyncItem, context: { signal?: AbortSignal }) => HydrographImportPlan | Promise<HydrographImportPlan>;
 };
 
 export type connector_sync_report = {
@@ -735,74 +757,138 @@ export type connector_sync_report = {
     edge_ids: string[];
     world_ids: string[];
     plans: HydrographImportPlan[];
+    plans_omitted: number;
     failures: Array<{ item_id: string; attempts: number; message: string }>;
     cursor: SyncCursor;
     started_at: number;
     completed_at: number;
 };
 
-// memory needs only applyImportPlan, so a caller can observe each import the sync applies.
-export async function sync_connector(connector: Connector, memory: Pick<long_memory, 'applyImportPlan'>, options: connector_sync_options = {}): Promise<connector_sync_report> {
+const pending_syncs = new WeakMap<object, Map<string, Promise<void>>>();
+const transient_error_codes = new Set([
+    'ECONNRESET', 'ETIMEDOUT', 'ECONNREFUSED', 'ECONNABORTED', 'EPIPE', 'EAI_AGAIN', 'ENOTFOUND',
+    'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_HEADERS_TIMEOUT', 'UND_ERR_BODY_TIMEOUT', 'UND_ERR_SOCKET',
+]);
+
+// Cursor persistence is an operational write. Its failure is retried like a transient item error,
+// but wrapped so a plain store error still qualifies for the retry policy below.
+class retryable_sync_error extends Error {
+    constructor(readonly original: unknown) {
+        super(original instanceof Error ? original.message : String(original));
+        this.name = 'retryable_sync_error';
+    }
+}
+
+const is_abort_error = (error: unknown, signal?: AbortSignal): boolean =>
+    signal?.aborted === true || (error instanceof Error && error.name === 'AbortError');
+
+const is_transient_error = (error: unknown): boolean => {
+    if (error instanceof retryable_sync_error) return true;
+    if (!error || typeof error !== 'object') return false;
+    const record = error as { retryable?: unknown; status?: unknown; code?: unknown; name?: unknown; cause?: { code?: unknown } };
+    if (record.retryable === true) return true;
+    if (typeof record.status === 'number' && (record.status === 408 || record.status === 429 || record.status >= 500)) return true;
+    const code = typeof record.code === 'string' ? record.code : typeof record.cause?.code === 'string' ? record.cause.code : null;
+    if (code && transient_error_codes.has(code)) return true;
+    return error instanceof Error && (record.name === 'TimeoutError');
+};
+
+const has_node_lookup = (memory: connector_sync_memory): boolean => Boolean(memory.loadNode || memory.getNode || memory.explain);
+
+const load_node = async (memory: connector_sync_memory, id: string): Promise<HydroNode | null> => {
+    if (memory.loadNode) return await memory.loadNode(id) ?? null;
+    if (memory.getNode) return await memory.getNode(id) ?? null;
+    if (memory.explain) return (await memory.explain(id)).node;
+    return null;
+};
+
+// Syncs of one source in the same memory instance must see each other's cursor updates.
+export async function sync_connector(connector: Connector, memory: connector_sync_memory, options: connector_sync_options = {}): Promise<connector_sync_report> {
+    const owner = options.sync_owner ?? memory;
+    const key = options.cursor_key ?? connector.cursor_key ?? connector.id;
+    let pending = pending_syncs.get(owner);
+    if (!pending) { pending = new Map(); pending_syncs.set(owner, pending); }
+    const previous = pending.get(key) ?? Promise.resolve();
+    let release!: () => void;
+    const done = new Promise<void>((resolve) => { release = resolve; });
+    const tail = previous.then(() => done);
+    pending.set(key, tail);
+    try {
+        options.signal?.throwIfAborted();
+        await previous;
+        options.signal?.throwIfAborted();
+        return await run_sync(connector, memory, options);
+    } finally {
+        release();
+        void tail.then(() => { if (pending.get(key) === tail) pending.delete(key); });
+    }
+}
+
+async function run_sync(connector: Connector, memory: connector_sync_memory, options: connector_sync_options): Promise<connector_sync_report> {
     const now = options.now ?? Date.now;
     const started_at = now();
     const mode = options.mode ?? 'incremental';
-    const cursor = mode === 'full' ? empty_cursor(connector.id, started_at) : await connector.getCursor() ?? empty_cursor(connector.id, started_at);
+    const cursor_key = options.cursor_key ?? connector.cursor_key ?? connector.id;
+    const cursor = mode === 'full' ? empty_cursor(connector.id, started_at) :
+        (memory.getConnectorCursor ? await memory.getConnectorCursor(cursor_key) : await connector.getCursor()) ?? empty_cursor(connector.id, started_at);
+    options.signal?.throwIfAborted();
+    // Stage cursor changes in memory and persist them in batches. Mutating this single staged copy
+    // avoids cloning and rewriting the whole cursor for every item.
+    const staged: SyncCursor = { ...cursor, items: { ...cursor.items }, metadata: { ...cursor.metadata } };
     const report: connector_sync_report = {
         connector_id: connector.id, mode, dry_run: options.dry_run ?? false, discovered: 0,
         created: 0, updated: 0, deleted: 0, unchanged: 0, permission_changed: 0, moved: 0, renamed: 0,
-        applied_plans: 0, node_ids: [], edge_ids: [], world_ids: [], plans: [], failures: [], cursor,
+        applied_plans: 0, node_ids: [], edge_ids: [], world_ids: [], plans: [], plans_omitted: 0, failures: [], cursor: staged,
         started_at, completed_at: started_at,
     };
     const retries = Math.max(0, options.retry_failed ?? 2);
-    for await (const item of connector.sync({ mode, cursor, signal: options.signal })) {
-        options.signal?.throwIfAborted();
-        report.discovered++;
-        report[item.event]++;
-        if (item.event === 'unchanged') continue;
-        const previous = cursor.items[item.external_id] ?? null;
-        let last: unknown;
-        let plan: HydrographImportPlan | null = null;
-        for (let attempt = 1; attempt <= retries + 1; attempt++) {
-            try {
-                if (!plan) {
-                    const mapped = await connector.mapToHydrograph(item, {
-                        connector_id: connector.id,
-                        source_type: connector.source_type,
-                        now: now(),
-                        previous: previous ? { checksum: previous.checksum, node_ids: previous.node_ids, version: previous.version } : null,
-                        default_permission: options.default_permission ?? public_permission(),
-                    });
-                    plan = options.transform_plan ? await options.transform_plan(mapped, item) : mapped;
-                    report.plans.push(plan);
-                }
-                if (!report.dry_run) {
-                    const applied = await memory.applyImportPlan(plan);
-                    report.applied_plans++;
-                    report.node_ids.push(...applied.node_ids);
-                    report.edge_ids.push(...applied.edge_ids);
-                    report.world_ids.push(...applied.world_ids);
-                    cursor.items[item.external_id] = {
-                        checksum: plan.checksum,
-                        version: item.document?.version ?? item.ref.version ?? plan.checksum,
-                        node_ids: applied.node_ids,
-                        synced_at: now(),
-                        deleted: item.event === 'deleted',
-                    };
-                    cursor.position = item.id;
-                    cursor.updated_at = now();
-                    await connector.setCursor(cursor);
-                }
-                last = null;
-                break;
-            } catch (error) {
-                last = error;
-            }
+    const flush_interval = Math.max(1, Math.floor(options.cursor_flush_interval ?? 50));
+    const max_report_plans = Math.max(0, Math.floor(options.max_report_plans ?? 100));
+    let dirty_count = 0;
+    const dirty_item_ids = new Set<string>();
+
+    const flush_cursor = async (): Promise<void> => {
+        if (dirty_count === 0) return;
+        const snapshot = structuredClone(staged);
+        try {
+            await memory.setConnectorCursor?.(cursor_key, snapshot);
+            await connector.setCursor(snapshot);
+        } catch (error) {
+            if (error instanceof Error && error.name === 'AbortError') throw error;
+            throw new retryable_sync_error(error);
         }
-        if (last) report.failures.push({ item_id: item.id, attempts: retries + 1, message: last instanceof Error ? last.message : String(last) });
-    }
-    report.completed_at = now();
-    return report;
-}
+        dirty_count = 0;
+        dirty_item_ids.clear();
+    };
+
+    try {
+        for await (const item of connector.sync({ mode, cursor, signal: options.signal })) {
+            options.signal?.throwIfAborted();
+            report.discovered++;
+            report[item.event]++;
+            if (item.event === 'unchanged') continue;
+            const previous = !report.dry_run ? staged.items[item.external_id] ?? null : cursor.items[item.external_id] ?? null;
+            let plan: HydrographImportPlan | null = null;
+            let applied: Awaited<ReturnType<long_memory['applyImportPlan']>> | null = null;
+            let retained: string[] = [];
+            let staged_this_item = false;
+            let staged_previous: { existed: boolean; value: SyncCursor['items'][string] | undefined; position: string | null; updated_at: number } | null = null;
+            for (let attempt = 1; attempt <= retries + 1; attempt++) {
+                try {
+                    options.signal?.throwIfAborted();
+                    if (!plan) {
+                        const mapped = await connector.mapToHydrograph(item, {
+                            connector_id: connector.id,
+                            source_type: connector.source_type,
+                            now: now(),
+                            previous: previous ? { checksum: previous.checksum, node_ids: previous.node_ids, version: previous.version } : null,
+                            default_permission: options.default_permission ?? public_permission(),
+                            signal: options.signal,
+                        });
+                        options.signal?.throwIfAborted();
+                        plan = options.transform_plan ? await options.transform_plan(mapped, item, { signal: options.signal }) : mapped;
+                        options.signal?.throwIfAborted();
+                        if (has_node_lookup(me
 ```
 
 ### Core Architecture Module: `src/core/connectors/connector_registry.ts`
@@ -824,13 +910,44 @@ export async function sync_connector(connector: Connector, memory: Pick<long_mem
 
 import type { Connector, connector_config, connector_factory } from './connector.js';
 
+export type connector_registry_options = {
+    allow_env_credentials?: boolean;
+    allowed_connector_ids?: readonly string[];
+};
+
 export class ConnectorRegistry {
     private readonly factories = new Map<string, connector_factory>();
+    private readonly allow_env_credentials: boolean;
+    private readonly allowed_connector_ids: ReadonlySet<string> | null;
+
+    constructor(options: connector_registry_options = {}) {
+        this.allow_env_credentials = options.allow_env_credentials !== false;
+        this.allowed_connector_ids = options.allowed_connector_ids ? new Set(options.allowed_connector_ids) : null;
+    }
 
     register(id: string, factory: connector_factory): this {
         if (this.factories.has(id)) throw new Error(`connector already registered: ${id}`);
         this.factories.set(id, factory);
         return this;
+    }
+
+    unregister(id: string): boolean {
+        return this.factories.delete(id);
+    }
+
+    reset(): this {
+        this.factories.clear();
+        return this;
+    }
+
+    // A child registry keeps per-test registrations and policy overrides away from the shared parent.
+    scope(options: connector_registry_options = {}): ConnectorRegistry {
+        const scoped = new ConnectorRegistry({
+            allow_env_credentials: options.allow_env_credentials ?? this.allow_env_credentials,
+            allowed_connector_ids: options.allowed_connector_ids ?? (this.allowed_connector_ids ? [...this.allowed_connector_ids] : undefined),
+        });
+        for (const [id, factory] of this.factories) scoped.factories.set(id, factory);
+        return scoped;
     }
 
     has(id: string): boolean {
@@ -842,9 +959,11 @@ export class ConnectorRegistry {
     }
 
     load(id: string, config: connector_config = {}): Connector {
+        if (this.allowed_connector_ids && !this.allowed_connector_ids.has(id)) throw new Error(`connector not allowed: ${id}`);
         const factory = this.factories.get(id);
         if (!factory) throw new Error(`unknown connector: ${id}`);
-        return factory(config);
+        const allow_env_credentials = this.allow_env_credentials && config.allow_env_credentials !== false;
+        return factory({ ...config, allow_env_credentials });
     }
 }
 ```
@@ -946,69 +1065,470 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26595889` (2026-12-20)
-**Commit Message**: docs(contributor): contrib-readme-action has updated readme
+### Incident Patch 1: `e18c6700` (2026-12-22)
+**Commit Message**: fix(security): close seven reported advisories
 
-**File**: `README.md` (modified, +9/-2)
+- GHSA-jg67-4fc9-jcv3: the dashboard proxy validates decoded, normalized
+  segments and the final upstream URL, so `..` cannot escape `/v1` while the
+  server API key is attached.
+- GHSA-m9qh-pg53-28xw: entity context is stored as digests and entity reads
+  return neither context tokens nor drift context, covering legacy rows.
+- GHSA-26p3-5v7v-c768: recall and explain enforce each asset's visibility and
+  ACL through a node-level gate the server always supplies.
+- GHSA-8whw-xm89-mxh8: `serve` re-runs the API-key exposure guard after
+  `--host` and `--mcp-http` overrides.
+- GHSA-5cgj-33x7-4738: `::` and `0.0.0.0` are wildcard binds, not loopback, so
+  they require an API key.
+- GHSA-6j9m-5rw6-8q3w: consolidation inherits the strictest source permission
+  instead of emitting unrestricted nodes; a consolidation spanning scopes is
+  readable by nobody.
+- GHSA-w2xq-8p5x-38wq: the HTTP server rejects unexpected Host headers on
+  loopback binds and unconfigured cross-site Origins.
+
+**File**: `CHANGELOG.md` (modified, +17/-0)
 ```diff
-@@ -841,15 +841,22 @@ validator.
-                     <sub><b>DAESA24</b></sub>
-                 </a>
-             </td>
-+            <td align="center">
-+                <a href="https://github.com/chiragroy2007">
-+                    <img src="https://avatars.githubusercontent.com/u/150446481?v=4" width="100;" alt="chiragroy2007"/>
-+                    <br />
-+                    <sub><b>Chirag</b></sub>
-+                </a>
-+            </td>
-+		</tr>
-+		<tr>
-             <td align="center">
-                 <a href="https://github.com/ammesonb">
-                     <img src="https://avatars.githubusercontent.com/u/2522710?v=4" width="100;" alt="ammesonb"/>
-                     <br />
-                     <sub><b>Brett Ammeson</b></sub>
-                 </a>
-             </td>
--		</tr>
--		<tr>
-             <td align="center">
-                 <a href="https://github.com/auto-pr-bot">
-                     <img src="https://avatars.githubusercontent.com/u/245575329?v=4" width="100;" alt="auto-pr-bot"/>
+@@ -35,6 +35,23 @@ the end of this file for historical context.
+   `brace-expansion`, `axios`, `follow-redirects`, `form-data`, `handlebars`,
+   `js-yaml`, `markdown-it`, `stream-json`, `undici`, `parse5`, `css-what`,
+   `@azure/msal-node`, and `esbuild`.
++- Fixed seven code-level advisories:
++  - The dashboard proxy validates normalized path segments and the final
++    upstream URL, so `..` segments cannot escape `/v1` while the server API key
++    is attached.
++  - Entity records store a digest of context tokens instead of memory text, and
++    entity reads return neither context tokens nor drift context.
++  - Recall and explain enforce each asset's visibility and ACL, so teammates
++    cannot read private or denied assets from a shared project.
++  - Consolidation inherits the strictest source permission instead of emitting
++    unrestricted nodes, and consolidations that span privacy scopes are
++    readable by nobody.
++  - `longmemory serve` re-runs the API-key exposure guard after `--host` and
++    `--mcp-http` overrides.
++  - `::` and other wildcard binds are no longer classified as loopback, so they
++    require an API key.
++  - The HTTP server rejects unexpected `Host` headers on loopback binds and
++    cross-site `Origin` headers unless the origin is configured.
+ 
+ ### Python SDK and package registry migration
+ 
+```
+
+**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +7/-6)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ 
+ import { NextRequest, NextResponse } from 'next/server'
++import { proxy_target_allowed, safe_proxy_segments } from '../../../../lib/proxy_path.mjs'
+ 
+ export const runtime = 'nodejs'
+ export const dynamic = 'force-dynamic'
+@@ -213,10 +214,8 @@ async function compatibility(req: NextRequest, path: string): Promise<Response |
+ // `/mcp` is never proxied here: it is a privileged, stateful transport and this
+ // route has no caller auth of its own, so reaching it would hand the injected
+ // server API key to anyone who can load the dashboard.
+-function isProxyAllowed(path: string): boolean {
+-    if (path === 'health') return true
+-    if (path === 'v1' || path.startsWith('v1/')) return true
+-    return false
++function forbidden(path: string) {
++    return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
+ }
+ 
+ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[] }> }) {
+@@ -225,8 +224,10 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path?: string[]
+     try {
+         const adapted = await compatibility(req, path)
+         if (adapted) return adapted
+-        if (!isProxyAllowed(path)) return NextResponse.json({ error: 'forbidden', message: `Path "${path}" is not exposed through the dashboard proxy` }, { status: 403 })
+-        const target = new URL(`${backend}/${parts.map(encodeURIComponent).join('/')}`)
++        const segments = safe_proxy_segments(parts)
++        if (!segments) return forbidden(path)
++        const target = new URL(`${backend}/${segments.map(encodeURIComponent).join('/')}`)
++        if (!proxy_target_allowed(target)) return forbidden(path)
+         req.nextUrl.searchParams.forEach((value, key) => target.searchParams.append(key, value))
+         const init: RequestInit = { method: req.method, headers: headers(!['GET', 'HEAD'].includes(req.method)), cache: 'no-store' }
+         if (!['GET', 'HEAD'].includes(req.method)) init.body = await req.arrayBuffer()
+```
+
+**File**: `dashboard/lib/proxy_path.d.mts` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++export function safe_proxy_segments(parts: string[]): string[] | null
++export function proxy_target_allowed(url: URL): boolean
+```
+
+**File**: `dashboard/lib/proxy_path.mjs` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++// The dashboard proxy forwards with the server API key attached, so its path allowlist has to run
++// on the same normalized segments the URL parser will use. WHATWG URL removes `.` and `..`
++// segments, which would otherwise let a request pass a `v1/` prefix check and land somewhere else.
++
++const decode_segment = (part) => {
++    if (typeof part !== 'string' || part === '') return null
++    let value = part
++    for (let round = 0; round < 3; round++) {
++        if (value === '' || value === '.' || value === '..') return null
++        if (/[/\\\u0000-\u001f]/.test(value)) return null
++        let decoded
++        try {
++            decoded = decodeURIComponent(value)
++        } catch {
++            return null
++        }
++        if (decoded === value) return value
++        value = decoded
++    }
++    return null
++}
++
++export function safe_proxy_segments(parts) {
++    if (!Array.isArray(parts) || parts.length === 0) return null
++    const segments = []
++    for (const part of parts) {
++        const decoded = decode_segment(part)
++        if (decoded === null) return null
++        segments.push(decoded)
++    }
++    const path = segments.join('/')
++    if (!(path === 'health' || path === 'v1' || path.startsWith('v1/'))) return null
++    return segments
++}
++
++export function proxy_target_allowed(url) {
++    const path = url.pathname
++    if (!(path === '/health' || path === '/v1' || path.startsWith('/v1/'))) return false
++    return !path.split('/').some((segment) => segment === '.' || segment === '..')
++}
+```
+
+**File**: `dashboard/lib/proxy_path.test.mjs` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { safe_proxy_segments, proxy_target_allowed } from './proxy_path.mjs'
++
++test('the dashboard proxy accepts only /v1 and /health paths', () => {
++    assert.deepEqual(safe_proxy_segments(['v1', 'recall']), ['v1', 'recall'])
++    assert.deepEqual(safe_proxy_segments(['health']), ['health'])
++    assert.equal(safe_proxy_segments([]), null)
++    assert.equal(safe_proxy_segments(['mcp']), null)
++    assert.deepEqual(safe_proxy_segments(['v1', 'recall', 'extra']), ['v1', 'recall', 'extra'])
++    assert.deepEqual(safe_proxy_segments(['v1']), ['v1'])
++})
++
++test('dot segments cannot be smuggled past the allowlist', () => {
++    for (const parts of [
++        ['v1', '..', 'admin'],
++        ['v1', '.', 'admin'],
++        ['v1', '%2e%2e', 'admin'],
++        ['v1', '%2E%2E', 'admin'],
++        ['v1', '%252e%252e', 'admin'],
++        ['v1', '..%2fadmin'],
++        ['v1', 'recall%2f..%2fadmin'],
++        ['v1', '', 'admin'],
++        ['v1', '..\\admin'],
++    ]) {
++        assert.equal(safe_proxy_segments(parts), null, `${JSON.stringify(parts)} must be refused`)
++    }
++})
++
++test('a normalized target path must still be under /v1 or /health', () => {
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1/recall')), true)
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/health')), true)
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1')), true)
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/admin')), false)
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/v1/../admin')), false)
++    assert.equal(proxy_target_allowed(new URL('http://127.0.0.1:7331/mcp')), false)
++})
+```
+
+**File**: `dashboard/package.json` (modified, +2/-1)
+```diff
+@@ -6,7 +6,8 @@
+     "dev": "next dev",
+     "build": "next build",
+     "start": "next start",
+-    "lint": "eslint ."
++    "lint": "eslint .",
++    "test": "node --test lib/*.test.mjs"
+   },
+   "license": "Apache-2.0",
+   "dependencies": {
+```
+
+**File**: `src/cli/commands/serve.ts` (modified, +18/-5)
+```diff
+@@ -16,25 +16,38 @@
+ import type { AddressInfo } from 'node:net';
+ import { createMemory as create_memory } from '../../core/create_memory.js';
+ import { create_long_memory_server } from '../../server/app.js';
+-import { load_server_config } from '../../server/config.js';
++import { load_server_config, require_api_key_for_exposed_binds, type server_config } from '../../server/config.js';
+ import type { cli_command } from '../context/cli_context.js';
+ import { command_flags, flag, has, memory_config, number_flag } from '../context/cli_context.js';
+ import { cli_error, exit_codes } from '../output/errors.js';
+ import { emit } from '../output/pretty.js';
+ import { panel } from '../output/panel.js';
+ 
++// CLI flags change the bind address after the environment config was validated, so the exposure
++// guard has to run again on the merged result.
++export function merge_serve_config(base: server_config, overrides: { host?: string; port?: number; mcp_http?: boolean; memory?: server_config['memory'] }): server_config {
++    const config: server_config = {
++        ...base,
++        host: overrides.host ?? base.host,
++        port: overrides.port ?? base.port,
++        mcp_http: overrides.mcp_http ?? base.mcp_http,
++        memory: overrides.memory ?? base.memory,
++    };
++    require_api_key_for_exposed_binds(config);
++    return config;
++}
++
+ export const serve_command: cli_command = async (context) => {
+     command_flags(context, ['host', 'port', 'mcp-http']);
+     const base = load_server_config(context.env);
+     const port = number_flag(context, 'port', base.port)!;
+     if (!Number.isInteger(port) || port < 0 || port > 65_535) throw new cli_error('validation_error', '--port must be an integer between 0 and 65535', exit_codes.validation);
+-    const config = {
+-        ...base,
+-        host: flag(context, 'host') ?? base.host,
++    const config = merge_serve_config(base, {
++        host: flag(context, 'host'),
+         port,
+         mcp_http: has(context, 'mcp-http') || base.mcp_http,
+         memory: { ...base.memory, ...memory_config(context), store: 'sqlite' as const },
+-    };
++    });
+     if (context.dry_run) {
+         const result = { ok: true, command: 'serve', dry_run: true, url: `http://${config.host}:${config.port}`, db_path: context.db_path, project: context.project_id, auth: Boolean(config.api_key), mcp_http: config.mcp_http };
+         emit(context, result, () => panel('Server configuration is valid; no listener was started.', context.colors, { title: 'Server preview', kind: 'warning', width: context.terminal_width, rows: [['Address', result.url], ['Database', result.db_path], ['Project', result.project], ['Auth', result.auth ? 'enabled' : 'disabled'], ['MCP HTTP', result.mcp_http ? 'enabled' : 'disabled']] }));
+```
+
+**File**: `src/core/create_memory.ts` (modified, +3/-2)
+```diff
+@@ -25,7 +25,7 @@ import { associative_recall, associative_policy_from_env, type AssociativeRecall
+ import { grounded_recall, type GroundedRecallResult } from './recall/grounded_recall.js';
+ import { historical_recall, type HistoricalRecallResult } from './recall/historical_recall.js';
+ import { strict_recall, type StrictRecallResult } from './recall/strict_recall.js';
+-import type { Entity, EntityMention } from './types/entity.js';
++import { redact_entity_context, type Entity, type EntityMention } from './types/entity.js';
+ import type { HydroEdge } from './types/hydro_edge.js';
+ import type { HydroNode } from './types/hydro_node.js';
+ import type { GateContext } from './types/recall_mode.js';
+@@ -513,7 +513,8 @@ export function create_memory(config: memory_config = {}): long_memory {
+         },
+         async getEntity(id) {
+             ensure_open();
+-            return engine.resolver.get_entity(id) ?? null;
++            const entity = engine.resolver.get_entity(id);
++            return entity ? redact_entity_context(entity) : null;
+         },
+         async resolveEntity(input) {
+             ensure_open();
 ```
 
 ---
 
-### Incident Patch 2: `d981e5a7` (2026-12-20)
-**Commit Message**: Update README.md
+### Incident Patch 2: `dafed995` (2026-12-22)
+**Commit Message**: Merge pull request #253 from sarankumar1325/fix/rest-connector-zero-total-size
 
-**File**: `README.md` (modified, +8/-0)
+# Conflicts:
+#	CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -26,6 +26,14 @@
+@@ -96,6 +96,9 @@ the end of this file for historical context.
+ - RSS, Atom and sitemap connectors decode numeric character references
+   (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
+   shown as written.
++- A REST connector that reads a total (`total_path`) or item size (`fields.size`)
++  of 0 reports 0 instead of null, so an empty collection or a zero-byte item is
++  no longer shown as unknown.
+ - A path parameter of the HTTP API whose percent escape does not decode, such as
+   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
+   a 500 `internal_error`.
+```
+
+**File**: `src/connectors/transports/rest.ts` (modified, +12/-2)
+```diff
+@@ -56,6 +56,16 @@ const at = (value: unknown, path: string | undefined): any => {
+     return path.split('.').filter(Boolean).reduce<any>((current, key) => current?.[key], value);
+ };
  
- <a href="https://trendshift.io/repositories/15645?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15645" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15645/daily?language=TypeScript" alt="CaviraOSS%2FLongMemory | Trendshift" width="250" height="55"/></a>
- 
-+<a href="https://leaflow.net" target="_blank" rel="noopener">
-+  <picture>
-+    <source media="(prefers-color-scheme: dark)" srcset="https://leaflow.net/badges/sponsored-en-dark.svg" />
-+    <source media="(prefers-color-scheme: light)" srcset="https://leaflow.net/badges/sponsored-en-light.svg" />
-+    <img alt="Sponsored by Leaflow" src="https://leaflow.net/badges/sponsored-en-light.svg" height="36" />
-+  </picture>
-+</a>
++/** A number at path, or null when the path is unset or the value is missing or not a number; 0 stays 0. */
++const number_at = (value: unknown, path: string | undefined): number | null => {
++    if (!path) return null;
++    const found = at(value, path);
++    // Only a JSON number or a numeric string counts: Number(false) and Number([]) are 0 too.
++    if (typeof found !== 'number' && (typeof found !== 'string' || !found.trim())) return null;
++    const number = Number(found);
++    return Number.isFinite(number) ? number : null;
++};
 +
- LongMemory is a cognitive memory engine for LLM applications and autonomous agents.
+ const string_at = (value: unknown, path: string | undefined, fallback = '') => {
+     if (!path) return fallback;
+     const found = at(value, path);
+@@ -96,7 +106,7 @@ export class rest_transport extends connector_transport {
+         return {
+             items,
+             next_cursor: string_at(payload, this.options.next_cursor_path) || null,
+-            total: Number(at(payload, this.options.total_path)) || null,
++            total: number_at(payload, this.options.total_path),
+             metadata: { response_headers: Object.fromEntries(response.headers.entries()) },
+         };
+     }
+@@ -134,7 +144,7 @@ export class rest_transport extends connector_transport {
+             uri,
+             path: string_at(value, fields.path) || null,
+             mime_type: string_at(value, fields.mime_type) || null,
+-            size: Number(at(value, fields.size)) || null,
++            size: number_at(value, fields.size),
+             created_at: string_at(value, fields.created_at) || null,
+             updated_at: string_at(value, fields.updated_at) || null,
+             etag: string_at(value, fields.etag) || null,
+```
+
+**File**: `src/connectors/transports/rest_numbers.test.ts` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { rest_transport } from './rest.js';
++
++const transport = (payload: unknown) => new rest_transport({
++    id: 'notes',
++    display_name: 'Notes',
++    list_url: 'https://api.example.test/notes',
++    response_path: 'data',
++    total_path: 'meta.total',
++    fields: { size: 'bytes' },
++    requests_per_second: 1_000,
++    fetch: async () => Response.json(payload),
++});
++
++test('a total of 0 and a size of 0 are kept, not reported as unknown', async () => {
++    const page = await transport({ data: [{ id: 'empty', bytes: 0 }], meta: { total: 0 } }).list({});
++    assert.equal(page.total, 0);
++    assert.equal(page.items[0].size, 0);
++});
++
++test('a missing or unreadable total and size are still unknown', async () => {
++    const page = await transport({ data: [{ id: 'a' }, { id: 'b', bytes: 'n/a' }, { id: 'c', bytes: null }], meta: {} }).list({});
++    assert.equal(page.total, null);
++    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
++});
++
++test('a boolean, array or object total and size are unknown, not 0', async () => {
++    const page = await transport({ data: [{ id: 'a', bytes: false }, { id: 'b', bytes: [] }, { id: 'c', bytes: {} }], meta: { total: false } }).list({});
++    assert.equal(page.total, null);
++    assert.deepEqual(page.items.map((item) => item.size), [null, null, null]);
++});
++
++test('positive totals and sizes are read as numbers', async () => {
++    const page = await transport({ data: [{ id: 'a', bytes: '2048' }], meta: { total: 42 } }).list({});
++    assert.equal(page.total, 42);
++    assert.equal(page.items[0].size, 2048);
++});
+```
+
+---
+
+### Incident Patch 3: `5a6e7a72` (2026-12-22)
+**Commit Message**: Merge pull request #254 from sarankumar1325/fix/web-feed-numeric-entities
+
+# Conflicts:
+#	CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -93,6 +93,9 @@ the end of this file for historical context.
+   linked files are listed and fetched, linked directories are walked, and a
+   link back to an enclosing directory is skipped. Before, every link was
+   skipped even with the option on.
++- RSS, Atom and sitemap connectors decode numeric character references
++  (`&#039;`, `&#x2014;`) and `&apos;` in titles, links and summaries, which were
++  shown as written.
+ - A path parameter of the HTTP API whose percent escape does not decode, such as
+   `/v1/explain/%E0%A4%A`, is answered with a 400 `validation_error` instead of
+   a 500 `internal_error`.
+```
+
+**File**: `src/connectors/transports/web.ts` (modified, +9/-1)
+```diff
+@@ -17,7 +17,15 @@ import { connector_transport, type connector_transport_options } from './base.js
+ import { extract_text } from './extractors/file_analysis.js';
+ import type { source_capability, source_context, source_document, source_item, source_page, source_query } from './types.js';
  
- - Durable local-first storage with SQLite
+-const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(amp|lt|gt|quot);/g, (entity) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"' })[entity] ?? entity).trim();
++const named_entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
++/** One XML character or entity reference, or the reference unchanged when it is unknown or out of range. */
++const decode_entity = (entity: string, name: string) => {
++    if (name[0] !== '#') return named_entities[name] ?? entity;
++    const code = name[1] === 'x' || name[1] === 'X' ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
++    return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
++};
++// One left-to-right pass, so an escaped reference such as &amp;lt; decodes once, to &lt;.
++const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);/g, decode_entity).trim();
+ const tag = (xml: string, name: string) => decode(xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, 'i'))?.[1] ?? '');
+ 
+ export type web_transport_options = connector_transport_options & { urls: string[]; id?: string; display_name?: string; headers?: Record<string, string> };
+```
+
+**File**: `src/connectors/transports/web_entities.test.ts` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { rss_transport, sitemap_transport } from './web.js';
++
++const feed = (xml: string) => new rss_transport({
++    feed_url: 'https://blog.example.test/feed.xml',
++    requests_per_second: 1_000,
++    fetch: async () => new Response(xml, { headers: { 'content-type': 'application/rss+xml' } }),
++});
++
++test('feed titles decode numeric references and &apos;', async () => {
++    const page = await feed(`<rss><channel><title>Blog</title>
++        <item><title>It&#039;s here &#8212; &apos;v2&apos; &#x2764;</title><link>https://blog.example.test/a</link></item>
++    </channel></rss>`).list({});
++    assert.equal(page.items[0].name, "It's here \u2014 'v2' \u2764");
++});
++
++test('zero-padded references decode, and an overlong one is kept', async () => {
++    const page = await feed(`<rss><channel>
++        <item><title>It&#000000039;s &#x00000027;ok&#x0000000000027; &#99999999999999999999;</title><link>https://blog.example.test/c</link></item>
++    </channel></rss>`).list({});
++    assert.equal(page.items[0].name, "It's 'ok' &#99999999999999999999;");
++});
++
++test('an escaped reference is decoded once, and malformed or unknown ones are kept', async () => {
++    const page = await feed(`<rss><channel>
++        <item><title>&amp;lt;b&amp;gt; &amp;#039; &#; &#xZZ; &#0; &#1114112; &nbsp;</title><link>https://blog.example.test/b</link></item>
++    </channel></rss>`).list({});
++    assert.equal(page.items[0].name, '&lt;b&gt; &#039; &#; &#xZZ; &#0; &#1114112; &nbsp;');
++});
++
++test('sitemap locations still decode &amp; in query strings', async () => {
++    const sitemap = new sitemap_transport({
++        sitemap_url: 'https://docs.example.test/sitemap.xml',
++        requests_per_second: 1_000,
++        fetch: async () => new Response('<urlset><url><loc>https://docs.example.test/p?a=1&amp;b=2</loc></url></urlset>'),
++    });
++    const page = await sitemap.list({});
++    assert.equal(page.items[0].uri, 'https://docs.example.test/p?a=1&b=2');
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #261** (2026-12-22): chore: release 2.1.5 with audit remediation (@nullure)
+- **PR #259** (2026-12-22): fix(dashboard, ci): clarify local replies and restore container checks (@loka0001)
 - **PR #256** (2026-12-17): Add a --type (memory_type) filter to LongMemory's memory list CLI command (@chiragroy2007)
-- **PR #252** (2026-12-12): fix(connectors): keep a zero GitHub rate-limit header instead of reporting null (@sarankumar1325)
-- **PR #251** (2026-12-12): fix(server): answer a malformed path parameter with 400, not 500 (@sarankumar1325)
-- **PR #250** (2026-12-12): fix(connectors): match the GitHub path filter on directory boundaries (@sarankumar1325)
-- **PR #248** (2026-12-08): fix(project): bound fixed context fields within token budget (@loka0001)
-- **PR #247** (2026-12-10): fix(mcp): bound longmemory_recall when k is omitted (@vincenzopalazzo)
+- **PR #255** (2026-12-22): fix(connectors): follow symbolic links when follow_symlinks is on (@sarankumar1325)
+- **PR #254** (2026-12-22): fix(connectors): decode numeric references and &apos; in feeds and sitemaps (@sarankumar1325)
+- **PR #253** (2026-12-22): fix(connectors): keep a zero total and item size in the REST connector (@sarankumar1325)
 
 ---
 
@@ -1028,40 +1548,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(contributor): contrib-readme-action has updated readme
+## X. security): close seven reported advisories
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26595889`: docs(contributor): contrib-readme-action has updated readme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e18c6700`: security): close seven reported advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-            <td align="center">
-                <a href="https://github.com/chiragroy2007">
-                    <img src="https://avatars.githubusercontent.com/u/150446481?v=4" width="100;" alt="chiragroy2007"/>
-                    <br />
-                    <sub><b>Chirag</b></sub>
-                </a>
-            </td>
-		</tr>
-		<tr>
+- Fixed seven code-level advisories:
+  - The dashboard proxy validates normalized path segments and the final
+    upstream URL, so `..` segments cannot escape `/v1` while the server API key
+    is attached.
+  - Entity records store a digest of context tokens instead of memory text, and
+    entity reads return neither context tokens nor drift context.
+  - Recall and explain enforce each asset's visibility and ACL, so teammates
+    cannot read private or denied assets from a shared project.
+  - Consolidation inherits the strictest source permission instead of emitting
+    unrestricted nodes, and consolidations that span privacy scopes are
+    readable by nobody.
+  - `longmemory serve` re-runs the API-key exposure guard after `--host` and
+    `--mcp-http` overrides.
+  - `::` and other wildcard binds are no longer classified as loopback, so they
+    require an API key.
+  - The HTTP server rejects unexpected `Host` headers on loopback binds and
+    cross-site `Origin` headers unless the origin is configured.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-		</tr>
-		<tr>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26595889` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e18c6700` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

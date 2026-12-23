@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T23:08:20.325Z",
+  "last_updated": "2026-12-23T23:25:53.994Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40274,
+  "total_items": 40285,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -268083,8 +268083,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "6149f9dd",
-      "content_hash": "6371198d85022d4892f20d863dd8b73ef997feb5e3292e218a94f24dab849b1d",
+      "source_version": "bb9a25c9",
+      "content_hash": "04a5afdebf86200bd77e96bfb801cd0b4d42c775c685ebb3234e6cda86230705",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -268197,6 +268197,11 @@
           "number": 15474,
           "title": "[FIXED] Expand the seed file path in UserCredentials",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15684,
+          "title": "[FIXED] Skip JetStream pulls when the fetch context is already canceled",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268204,7 +268209,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T17:11:02.301Z",
+      "verified_at": "2026-12-23T23:24:38.347Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268246,10 +268251,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "6149f9dd",
-      "content_hash": "c6662b2aefa0e7e477ec6feef75ec0d27560a69297844e2dbafe913873a7db02",
+      "source_version": "bb9a25c9",
+      "content_hash": "64eb3a3daaa68bdf8caa7bda9debc04b572d3216c205f2b6b7991dca72c11a65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T17:11:03.491Z"
+      "persisted_at": "2026-12-23T23:24:40.018Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -268258,10 +268263,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "6149f9dd",
-      "content_hash": "e135a80af81577854c878a94e3140e7496ae1c6c695279d01c1b70c59a67f604",
+      "source_version": "bb9a25c9",
+      "content_hash": "3397827bf080f3553bc510bb1370c51bbdd16238dcb441edfdb8d0f6c9daf0ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T17:11:03.803Z"
+      "persisted_at": "2026-12-23T23:24:40.571Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -268309,9 +268314,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "458956f4dc22860dacbafce54bc560a6586989491d3642e6a2fe6ada6a8802fd",
+      "content_hash": "29a639c5ad06fa0423765643eda5cdf8f55c021b19e9981f4d0d71eb921c98d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:10:25.480Z"
+      "persisted_at": "2026-12-23T23:25:48.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -268321,9 +268326,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "cacbebe8a92be0eba2f6815850dde1916d5ea6b575ce4cbfc17731ce19bb9dfe",
+      "content_hash": "5def43ab9f2e88c344e8876f4241718abedd5b9bb67f712e03ab583b1210ac43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:10:25.765Z"
+      "persisted_at": "2026-12-23T23:25:48.506Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -308963,7 +308968,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
+      "content_hash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -308981,6 +308986,16 @@
           "number": 9994,
           "title": "Left-Padding Invariant for Causal Decoder Batch Inference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15686,
+          "title": "Invariant Softcapping and Left-Padded Pooling for Sequence Classification Heads",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15687,
+          "title": "Temporal Sample-Invariant Audio Token Envelope Framing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308988,7 +309003,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:52:40.780Z",
+      "verified_at": "2026-12-23T23:25:38.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349679,9 +349694,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for akhilaaa3/Jev-Omni",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "b893fdf9d377fb8afc254083dcf947c83718ef401a619332ccead319e377c2ae",
+      "content_hash": "e0c3ec5fc59008069f3d1251de6e7ad16d0f2d8ae7f9a2233d875b22636a2052",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T21:13:18.043Z"
+      "persisted_at": "2026-12-23T23:25:40.140Z"
     },
     "candidate_directive-stream-retry-a-request-once-when-no-response-headers-arrive": {
       "item_id": "candidate_directive-stream-retry-a-request-once-when-no-response-headers-arrive",
@@ -349751,9 +349766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-akhilaaa3-jev-omni-learnings",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cac8a0bdc863c99f3559c71ecefa3b6edd0c83151c00c09bfa57f680883695e",
+      "content_hash": "ae1f12bce4e1309751cadb9c3f4bd0b8a7bfc053b2a4399a05b8d0eeb94f6b60",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T21:14:46.525Z"
+      "persisted_at": "2026-12-23T23:25:45.983Z"
     },
     "rule-9995": {
       "learning_id": "rule-9995",
@@ -381544,8 +381559,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "26595889",
-      "content_hash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
+      "source_version": "7355fc10",
+      "content_hash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -381573,6 +381588,11 @@
           "number": 15196,
           "title": "docs(contributor): contrib-readme-action has updated readme",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15685,
+          "title": "close seven reported advisories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -381580,7 +381600,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T00:53:25.744Z",
+      "verified_at": "2026-12-23T23:24:43.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -381622,10 +381642,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "26595889",
-      "content_hash": "cd44c6f926a18f86e73b1f43e0f91bbf27941c3c775c194ebed07c970fe27531",
+      "source_version": "7355fc10",
+      "content_hash": "148176c8b4ef3bb15bb5eb26fb25ca410ea4e0b7a483e00a86881edc49b459d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:53:26.764Z"
+      "persisted_at": "2026-12-23T23:24:44.864Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -381634,10 +381654,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "26595889",
-      "content_hash": "537ed00ee5b0c6def166aeeaed992087d0b77df2bf569a88f7fc72181bc5a8c0",
+      "source_version": "7355fc10",
+      "content_hash": "1253d693e56b5321451082a7060e698a6259b3dd3007408016fe52edf8653ec3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:53:27.110Z"
+      "persisted_at": "2026-12-23T23:24:45.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -381647,9 +381667,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "79930919ca61046bfc890251dadf07862064fa4fc6df4442a26c73a8177d5b62",
+      "content_hash": "bcaec7ea696d4da0ec402ee153850b615fcbc7683f46ace28ea2b2ef7bb05225",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:54:06.170Z"
+      "persisted_at": "2026-12-23T23:25:53.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -381659,9 +381679,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for caviraoss-longmemory-learnings",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "28c4f4fd66cd1002dc7ddf305a28c3b13b90ed276bb597ba4cacaa600d436f97",
+      "content_hash": "29de9ee5258bb0d933c189a971729bb116fe315e9a03acbdcd833805c631b48d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:54:06.500Z"
+      "persisted_at": "2026-12-23T23:25:53.994Z"
     },
     "rule-10770": {
       "learning_id": "rule-10770",
@@ -566648,6 +566668,146 @@
       "content_hash": "e8c04a8b41406632ce089c80f32fb56aa745b7aaf3a22496baca718c1782086d",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T23:08:19.430Z"
+    },
+    "rule-15684": {
+      "learning_id": "rule-15684",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15684,
+      "title": "[FIXED] Skip JetStream pulls when the fetch context is already canceled",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "bb9a25c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:24:38.347Z"
+    },
+    "candidate_directive-fixed-skip-jetstream-pulls-when-the-fetch-context-is-already-canceled": {
+      "item_id": "candidate_directive-fixed-skip-jetstream-pulls-when-the-fetch-context-is-already-canceled",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GWAI-fixed-skip-jetstream-pulls-when-the-fetch-context-is-already-canceled.md",
+      "title": "[FIXED] Skip JetStream pulls when the fetch context is already canceled",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "beea74a3c8305dc96ab5c26bb62714a891f59d81b9512e3d5bc5d80e5a41ff1a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:25:47.514Z"
+    },
+    "rule-15685": {
+      "learning_id": "rule-15685",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15685,
+      "title": "close seven reported advisories",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "7355fc10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:24:43.287Z"
+    },
+    "candidate_directive-close-seven-reported-advisories": {
+      "item_id": "candidate_directive-close-seven-reported-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJIZ-close-seven-reported-advisories.md",
+      "title": "close seven reported advisories",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "7355fc10",
+      "content_hash": "4615222562577cb8a08301f3ed87a04ae93036d9ea85b1e54e599e84953108e2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:24:44.316Z"
+    },
+    "rule-15686": {
+      "learning_id": "rule-15686",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15686,
+      "title": "Invariant Softcapping and Left-Padded Pooling for Sequence Classification Heads",
+      "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
+      "source_version": "hf-akhilaaa3-jev-omni",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:25:38.081Z"
+    },
+    "rule-15687": {
+      "learning_id": "rule-15687",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15687,
+      "title": "Temporal Sample-Invariant Audio Token Envelope Framing",
+      "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
+      "source_version": "hf-akhilaaa3-jev-omni",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T23:25:38.081Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-akhilaaa3-jev-omni-quality-verification-intelligence-akhilaaa3-jev-omni-core-.md",
+      "title": "Quality & Verification Intelligence: akhilaaa3/Jev-Omni Core Invariants",
+      "repository": "akhilaaa3/Jev-Omni",
+      "source_version": "hf-akhilaaa3-jev-omni",
+      "content_hash": "59adcfc2893a2a42146a1acf7fe4776263ae3419c5c67f36640661a3ad505547",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T23:25:39.584Z"
+    },
+    "candidate_directive-invariant-softcapping-and-left-padded-pooling-for-sequence-classification-heads": {
+      "item_id": "candidate_directive-invariant-softcapping-and-left-padded-pooling-for-sequence-classification-heads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTXN-invariant-softcapping-and-left-padded-pooling-for-sequence-classification-heads.md",
+      "title": "Invariant Softcapping and Left-Padded Pooling for Sequence Classification Heads",
+      "repository": "hf-akhilaaa3-jev-omni-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23765817e8c7d56d6e803d931f871e92acd0e3cb9a17b1cce61948473f9525f3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T23:25:44.461Z"
+    },
+    "candidate_directive-temporal-sample-invariant-audio-token-envelope-framing": {
+      "item_id": "candidate_directive-temporal-sample-invariant-audio-token-envelope-framing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GTXO-temporal-sample-invariant-audio-token-envelope-framing.md",
+      "title": "Temporal Sample-Invariant Audio Token Envelope Framing",
+      "repository": "hf-akhilaaa3-jev-omni-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acd9fee9570e0d371686121a282fc25985a93ee3f96e74ec224ee378278902f3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T23:25:44.998Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-akhilaaa3-jev-omni-learnings-quality-verification-intelligence-hf-akhilaaa3-j.md",
+      "title": "Quality & Verification Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
+      "repository": "hf-akhilaaa3-jev-omni-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6637ec4d188a553a3a6a3bc7409fd4c4ad4483afd606771d4461b5f82d28237",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T23:25:45.497Z"
+    },
+    "candidate_directive-security-close-seven-reported-advisories": {
+      "item_id": "candidate_directive-security-close-seven-reported-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H0JM-security-close-seven-reported-advisories.md",
+      "title": "security): close seven reported advisories",
+      "repository": "caviraoss-longmemory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a4f842678e6fa66033bb9a2928b587bf43234d5d14564d232ad5f365256ac7e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T23:25:53.027Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T23:08:18.918Z",
+  "last_updated": "2026-12-23T23:25:53.027Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184594,6 +184594,79 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-GWAI",
+      "directive_title": "[FIXED] Skip JetStream pulls when the fetch context is already canceled",
+      "source_repo": "nats-io-nats.go-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GWAI-fixed-skip-jetstream-pulls-when-the-fetch-context-is-already-canceled.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-FJIZ",
+      "directive_title": "close seven reported advisories",
+      "source_repo": "CaviraOSS/LongMemory",
+      "source_commit": "7355fc10",
+      "staged_file": "11_INBOX/candidate-directives/CD-FJIZ-close-seven-reported-advisories.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EB0ED0",
+      "directive_title": "Modal Delimiter Token Leakage in Autoregressive Suppression (BUG-JEV-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-akhilaaa3-jev-omni",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EB0ED0-modal-delimiter-token-leakage-in-autoreg.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-GTXN",
+      "directive_title": "Invariant Softcapping and Left-Padded Pooling for Sequence Classification Heads",
+      "source_repo": "hf-akhilaaa3-jev-omni-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTXN-invariant-softcapping-and-left-padded-pooling-for-sequence-classification-heads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-GTXO",
+      "directive_title": "Temporal Sample-Invariant Audio Token Envelope Framing",
+      "source_repo": "hf-akhilaaa3-jev-omni-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GTXO-temporal-sample-invariant-audio-token-envelope-framing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-B04C35",
+      "directive_title": "[FIXED] Skip JetStream pulls when the fetch context is already canceled",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats.go",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B04C35--fixed-skip-jetstream-pulls-when-the-fet.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-H0JM",
+      "directive_title": "security): close seven reported advisories",
+      "source_repo": "caviraoss-longmemory-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H0JM-security-close-seven-reported-advisories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
     }
   ]
 }

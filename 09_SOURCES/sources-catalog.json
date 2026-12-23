@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "cc0ca9bcd34e81fe86154cbba97b87bfd97e54fd671b9133527c9c1a0b9efb18",
-    "lastHarvestedAt": "2026-12-19T01:52:41.387Z",
+    "contentHash": "6368a79b74f63062b8614dd392aa778d84d7089c7a23336f1ac41f55661a47bf",
+    "lastHarvestedAt": "2026-12-23T23:25:38.678Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "6149f9dd",
+    "sourceVersion": "bb9a25c9",
     "license": "Apache-2.0",
-    "contentHash": "6371198d85022d4892f20d863dd8b73ef997feb5e3292e218a94f24dab849b1d",
-    "lastHarvestedAt": "2026-12-22T17:11:02.766Z",
+    "contentHash": "04a5afdebf86200bd77e96bfb801cd0b4d42c775c685ebb3234e6cda86230705",
+    "lastHarvestedAt": "2026-12-23T23:24:38.961Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -12353,10 +12353,10 @@
     "repository": "CaviraOSS/LongMemory",
     "platform": "github",
     "sourceUrl": "https://github.com/CaviraOSS/LongMemory",
-    "sourceVersion": "26595889",
+    "sourceVersion": "7355fc10",
     "license": "Apache-2.0",
-    "contentHash": "9940e011d674b686f552632933d5f5baf2f278640450e27bde49f204325ed126",
-    "lastHarvestedAt": "2026-12-21T00:53:26.096Z",
+    "contentHash": "0bb37c769b747d951068241f7f9ea3dd73576edc5fbec75e6cabb15d80561f1a",
+    "lastHarvestedAt": "2026-12-23T23:24:43.844Z",
     "learningId": "learn-github-caviraoss-longmemory"
   },
   "hf-comfy-org-relayvsr": {

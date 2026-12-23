@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T23:08:19.430Z",
-  "total_records": 4705,
+  "last_updated": "2026-12-23T23:25:53.529Z",
+  "total_records": 4707,
   "domains": {
     "A": {
       "total": 60,
@@ -4294,7 +4294,7 @@
       ]
     },
     "K": {
-      "total": 386,
+      "total": 388,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4681,7 +4681,9 @@
         "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv",
         "DOM-K-B5CAD322",
         "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-learning",
-        "DOM-K-5A35B881"
+        "DOM-K-5A35B881",
+        "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant"
       ]
     },
     "L": {
@@ -24353,8 +24355,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "c6662b2aefa0e7e477ec6feef75ec0d27560a69297844e2dbafe913873a7db02",
-      "created_at": "2026-12-22T17:11:03.491Z"
+      "content_hash": "64eb3a3daaa68bdf8caa7bda9debc04b572d3216c205f2b6b7991dca72c11a65",
+      "created_at": "2026-12-23T23:24:40.018Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -24362,8 +24364,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "458956f4dc22860dacbafce54bc560a6586989491d3642e6a2fe6ada6a8802fd",
-      "created_at": "2026-12-19T03:10:25.480Z"
+      "content_hash": "29a639c5ad06fa0423765643eda5cdf8f55c021b19e9981f4d0d71eb921c98d7",
+      "created_at": "2026-12-23T23:25:48.023Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -48739,8 +48741,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "cd44c6f926a18f86e73b1f43e0f91bbf27941c3c775c194ebed07c970fe27531",
-      "created_at": "2026-12-21T00:53:26.764Z"
+      "content_hash": "148176c8b4ef3bb15bb5eb26fb25ca410ea4e0b7a483e00a86881edc49b459d8",
+      "created_at": "2026-12-23T23:24:44.864Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -48748,8 +48750,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "79930919ca61046bfc890251dadf07862064fa4fc6df4442a26c73a8177d5b62",
-      "created_at": "2026-12-21T00:54:06.170Z"
+      "content_hash": "bcaec7ea696d4da0ec402ee153850b615fcbc7683f46ace28ea2b2ef7bb05225",
+      "created_at": "2026-12-23T23:25:53.529Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",
@@ -85437,6 +85439,24 @@
       "repository": "openreplay-openreplay-learnings",
       "content_hash": "e8c04a8b41406632ce089c80f32fb56aa745b7aaf3a22496baca718c1782086d",
       "created_at": "2026-12-23T23:08:19.430Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-akhilaaa3-jev-omni-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: akhilaaa3/Jev-Omni Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-akhilaaa3-jev-omni-quality-verification-intelligence-akhilaaa3-jev-omni-core-.md",
+      "repository": "akhilaaa3/Jev-Omni",
+      "content_hash": "59adcfc2893a2a42146a1acf7fe4776263ae3419c5c67f36640661a3ad505547",
+      "created_at": "2026-12-23T23:25:39.584Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariant",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-akhilaaa3-jev-omni-learnings-quality-verification-intelligence-hf-akhilaaa3-j.md",
+      "repository": "hf-akhilaaa3-jev-omni-learnings",
+      "content_hash": "c6637ec4d188a553a3a6a3bc7409fd4c4ad4483afd606771d4461b5f82d28237",
+      "created_at": "2026-12-23T23:25:45.497Z"
     }
   }
 }

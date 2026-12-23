@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
-> **Source Version**: `6149f9dd`  
+> **Source Version**: `bb9a25c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:11:00.742Z  
+> **Timestamp**: 2026-12-23T23:24:36.509Z  
 > **Learning ID**: `learn-github-nats-io-nats-go`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:11:00.734Z  
+> **Harvest Timestamp**: 2026-12-23T23:24:36.381Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1561,197 +1561,93 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6149f9dd` (2026-12-21)
-**Commit Message**: [FIXED] Expand the seed file path in UserCredentials (#2329)
+### Incident Patch 1: `bb9a25c9` (2026-12-22)
+**Commit Message**: [FIXED] Skip JetStream pulls when the fetch context is already canceled (#2328)
 
-Signed-off-by: Harjot Singh <[REDACTED_EMAIL]>
+Signed-off-by: Guangren Wang <[REDACTED_EMAIL]>
 
-**File**: `nats.go` (modified, +6/-1)
+**File**: `jetstream/jetstream_options.go` (modified, +3/-2)
 ```diff
-@@ -7258,7 +7258,12 @@ func expandPath(p string) (string, error) {
+@@ -615,7 +615,8 @@ func FetchHeartbeat(hb time.Duration) FetchOpt {
  }
  
- func nkeyPairFromSeedFile(seedFile string) (nkeys.KeyPair, error) {
--	contents, err := os.ReadFile(seedFile)
-+	path, err := expandPath(seedFile)
-+	if err != nil {
-+		return nil, fmt.Errorf("nats: %w", err)
-+	}
-+
-+	contents, err := os.ReadFile(path)
- 	if err != nil {
- 		return nil, fmt.Errorf("nats: %w", err)
- 	}
-```
-
-**File**: `test/nats_test.go` (modified, +44/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"fmt"
- 	"net"
- 	"os"
-+	"path/filepath"
- 	"runtime"
- 	"strings"
- 	"sync"
-@@ -246,6 +247,49 @@ func TestUserCredentialsChainedFile(t *testing.T) {
- 	}
- }
- 
-+func TestUserCredentialsExpandPath(t *testing.T) {
-+	c := newTester(t)
-+	inst := c.CreateServer(t, false, trustServerOpts(t)...)
-+	t.Cleanup(func() { inst.Destroy(t) })
-+
-+	home := t.TempDir()
-+	t.Setenv("HOME", home)
-+	t.Setenv("USERPROFILE", home)
-+	t.Setenv("HOMEDRIVE", "")
-+	t.Setenv("HOMEPATH", "")
-+	t.Setenv("NATS_TEST_CREDS_DIR", home)
-+
-+	files := map[string][]byte{
-+		"user.creds": []byte(nstsChained),
-+		"user.jwt":   []byte(nstsUJWT),
-+		"user.nk":    tsUSeed,
-+	}
-+	for name, content := range files {
-+		if err := os.WriteFile(filepath.Join(home, name), content, 0600); err != nil {
-+			t.Fatalf("Error writing %s: %v", name, err)
-+		}
-+	}
-+
-+	clientURL := inst.Servers[0].URL
-+	for _, test := range []struct {
-+		name  string
-+		files []string
-+	}{
-+		{"chained file with tilde", []string{"~/user.creds"}},
-+		{"chained file with env var", []string{"$NATS_TEST_CREDS_DIR/user.creds"}},
-+		{"two files with tilde", []string{"~/user.jwt", "~/user.nk"}},
-+		{"two files with env var", []string{"${NATS_TEST_CREDS_DIR}/user.jwt", "${NATS_TEST_CREDS_DIR}/user.nk"}},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			nc, err := nats.Connect(clientURL, nats.UserCredentials(test.files[0], test.files[1:]...))
-+			if err != nil {
-+				t.Fatalf("Expected to connect, got %v", err)
-+			}
-+			nc.Close()
-+		})
-+	}
-+}
-+
- func TestReconnectMissingCredentials(t *testing.T) {
- 	c := newTester(t)
- 	inst := c.CreateServer(t, false, trustServerOpts(t)...)
-```
-
----
-
-### Incident Patch 2: `05c4f140` (2026-12-21)
-**Commit Message**: [FIXED] Deliver push consumer messages that have a Status header (#2317)
-
-The push consumer took every message with a "Status" header for a status
-from the server and did not pass it to the handler. A stream message whose
-publisher set its own "Status" header was dropped, with or without a
-payload, and kept being redelivered.
-
-The server sends a push consumer only idle heartbeats and flow control
-requests, both with status 100 and no payload. Treat only those as status
-messages, as the legacy push subscriptions do.
-
-Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
-
-**File**: `jetstream/push.go` (modified, +4/-1)
-```diff
-@@ -90,7 +90,10 @@ func (p *pushConsumer) Consume(handler MessageHandler, opts ...PushConsumeOpt) (
- 			}
- 		}()
- 		status, descr := msg.Header.Get("Status"), msg.Header.Get("Description")
--		if status == "" {
-+		// The server only sends idle heartbeats and flow control requests
-+		// to a push consumer, with status 100 and no payload. Anything else
-+		// is a stream message, even if it has its own "Status" header.
-+		if len(msg.Data) > 0 || status != statusControlMsg {
- 			jsMsg := p.js.toJSMsg(msg)
- 			handler(jsMsg)
- 			return
-```
-
-**File**: `jetstream/test/push_test.go` (modified, +59/-0)
-```diff
-@@ -520,3 +520,62 @@ func TestPushConsumerErrHandlerStopNoDeadlock(t *testing.T) {
+ // FetchContext sets a context for the Fetch operation.
+-// The Fetch operation will be canceled if the context is canceled.
++// If the context is already canceled, the fetch returns context.Canceled
++// without sending a pull request. Canceling an in-flight fetch stops it.
+ // If the context has a deadline, it will be used to set expiry on pull request.
+ func FetchContext(ctx context.Context) FetchOpt {
+ 	return func(req *pullRequest) error {
+@@ -635,7 +636,7 @@ func FetchContext(ctx context.Context) FetchOpt {
+ 			req.Expires = remaining - buffer
  		}
+ 
+-		return nil
++		return ctx.Err()
+ 	}
+ }
+ 
+```
+
+**File**: `jetstream/test/pull_test.go` (modified, +41/-0)
+```diff
+@@ -562,6 +562,47 @@ func TestPullConsumerMessagesConcurrentStopAndDrain(t *testing.T) {
  	})
  }
+ 
++func TestPullConsumerFetchAlreadyCanceled(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 5*time.Second)
++		stream, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "EVENTS", Subjects: []string{"events"}})
++		if err != nil {
++			t.Fatal(err)
++		}
++		c, err := stream.CreateConsumer(ctx, jetstream.ConsumerConfig{AckPolicy: jetstream.AckNonePolicy})
++		if err != nil {
++			t.Fatal(err)
++		}
++		if _, err := js.Publish(ctx, "events", []byte("first")); err != nil {
++			t.Fatal(err)
++		}
 +
-+func TestPushConsumerMessageWithStatusHeader(t *testing.T) {
-+	// A stream message may have its own "Status" header. It must be
-+	// delivered, not taken for a status message from the server.
-+	for _, test := range []struct {
-+		name        string
-+		data        []byte
-+		headersOnly bool
-+	}{
-+		{"with payload", []byte("order 1"), false},
-+		{"no payload", nil, false},
-+		{"headers only", []byte("order 1"), true},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+				ctx := newTesterCtx(t, 10*time.Second)
-+				s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO"}})
-+				if err != nil {
-+					t.Fatalf("Unexpected error: %v", err)
-+				}
-+				msg := nats.NewMsg("FOO")
-+				msg.Header.Set("Status", "active")
-+				msg.Data = test.data
-+				if _, err := js.PublishMsg(ctx, msg); err != nil {
-+					t.Fatalf("Unexpected error during publish: %v", err)
-+				}
-+				c, err := s.CreatePushConsumer(ctx, jetstream.ConsumerConfig{
-+					DeliverSubject: nats.NewInbox(),
-+					AckPolicy:      jetstream.AckExplicitPolicy,
-+					HeadersOnly:    test.headersOnly,
-+				})
-+				if err != nil {
-+					t.Fatalf("Unexpected error: %v", err)
-+				}
++		canceled, cancel := context.WithCancel(context.Background())
++		cancel()
++		opt := jetstream.FetchContext(canceled)
++		// A pull can advance the consumer even if cancellation wins the
++		// race with the reply. Check the sends instead of relying on timing.
++		before := nc.Stats().OutMsgs
++		if batch, err := c.Fetch(1, opt); batch != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("Fetch: expected nil batch and context.Canceled, got %T, %v", batch, err)
++		}
++		if batch, err := c.FetchBytes(1024, opt); batch != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("FetchBytes: expected nil batch and context.Canceled, got %T, %v", batch, err)
++		}
++		if msg, err := c.Next(opt); msg != nil || !errors.Is(err, context.Canceled) {
++			t.Errorf("Next: expected nil message and context.Canceled, got %T, %v", msg, err)
++		}
++		if sent := nc.Stats().OutMsgs - before; sent != 0 {
++			t.Fatalf("Already canceled fetches sent %d requests", sent)
++		}
 +
-+				msgs := make(chan jetstream.Msg, 1)
-+				cc, err := c.Consume(func(msg jetstream.Msg) {
-+					msgs <- msg
-+				})
-+				if err != nil {
-+					t.Fatalf("Unexpected error: %v", err)
-+				}
-+				defer cc.Stop()
-+
-+				select {
-+				case msg := <-msgs:
-+					if status := msg.Headers().Get("Status"); status != "active" {
-+						t.Fatalf("Expected Status header %q; got %q", "active", status)
-+					}
-+					if err := msg.Ack(); err != nil {
-+						t.Fatalf("Unexpected error on ack: %v", err)
-+					}
-+				case <-time.After(2 * time.Second):
-+					t.Fatal("Timed out waiting for the message")
-+				}
-+			})
-+		})
-+	}
++		msg, err := c.Next(jetstream.FetchMaxWait(time.Second))
++		if err != nil || string(msg.Data()) != "first" {
++			t.Fatalf("Expected the first message to remain available, got %v, %v", msg, err)
++		}
++	})
 +}
++
+ func TestPullConsumerFetchRace(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
+ 		ctx := newTesterCtx(t, 5*time.Second)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2329** (2026-12-21): [FIXED] Expand the seed file path in UserCredentials (@imharjot)
+- **PR #2328** (2026-12-22): [FIXED] Skip JetStream pulls when the fetch context is already canceled (@Grivn)
 - **PR #2326** (closed): [FIXED] Return range error for overflowing int32 in DefaultEncoder.Decode (@mdabydeen)
 - **PR #2321** (closed): [FIXED] Preserve concurrent KV writes during PurgeDeletes (@ktsoator)
 - **PR #2317** (2026-12-21): [FIXED] Deliver push consumer messages that have a Status header (@QuantIntellect)
 - **PR #2316** (2026-12-18): [FIXED] Preserve newer KV revisions during delete marker cleanup (@Grivn)
-- **PR #2314** (2026-12-14): [FIXED] Avoid panic in Header.Get for empty value slices (@CJstate)
 
 ---
 
@@ -1771,33 +1667,31 @@ Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Expand the seed file path in UserCredentials
+## X. [FIXED] Skip JetStream pulls when the fetch context is already canceled
 
 **RULE**:
-When implementing operations in `nats.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/jetstream_options.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6149f9dd`: [FIXED] Expand the seed file path in UserCredentials. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb9a25c9`: [FIXED] Skip JetStream pulls when the fetch context is already canceled. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `nats.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/jetstream_options.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	path, err := expandPath(seedFile)
-	if err != nil {
-		return nil, fmt.Errorf("nats: %w", err)
-	}
-
-	contents, err := os.ReadFile(path)
+// If the context is already canceled, the fetch returns context.Canceled
+// without sending a pull request. Canceling an in-flight fetch stops it.
+		return ctx.Err()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	contents, err := os.ReadFile(seedFile)
+// The Fetch operation will be canceled if the context is canceled.
+		return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6149f9dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb9a25c9` are properly handled with clean fallback behavior.

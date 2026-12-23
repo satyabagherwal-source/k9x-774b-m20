@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T23:08:15.211Z",
+  "updated_at": "2026-12-23T23:25:52.430Z",
   "stats": {
-    "total_discovered": 22243,
-    "approved_pending_harvest": 21163,
+    "total_discovered": 22257,
+    "approved_pending_harvest": 21171,
     "harvested_count": 0,
-    "rejected_count": 1080,
+    "rejected_count": 1086,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 21110,
-      "OFFICIAL_DOCUMENTATION": 673,
+      "COMMUNITY_AND_EXPERT": 21117,
+      "OFFICIAL_DOCUMENTATION": 676,
       "STANDARDS_AND_SPECIFICATIONS": 257,
-      "ENGINEERING_BLOGS": 12,
+      "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 168,
       "LEGAL_AND_REGULATORY": 6,
       "RESEARCH_AND_ACADEMIA": 17
@@ -481818,6 +481818,272 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
         "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-7F6394819F4D": {
+      "id": "SRC-7F6394819F4D",
+      "url": "http://127.0.0.1:7331/v1/recall",
+      "title": "http://127.0.0.1:7331/v1/recall",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:49.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-43F8A97437B5": {
+      "id": "SRC-43F8A97437B5",
+      "url": "http://127.0.0.1:7331/health",
+      "title": "http://127.0.0.1:7331/health",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:49.574Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-D88AE2A0809A": {
+      "id": "SRC-D88AE2A0809A",
+      "url": "http://127.0.0.1:7331/v1",
+      "title": "http://127.0.0.1:7331/v1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:49.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-F2EDA606AC81": {
+      "id": "SRC-F2EDA606AC81",
+      "url": "http://127.0.0.1:7331/admin",
+      "title": "http://127.0.0.1:7331/admin",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:50.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-E85069710C1F": {
+      "id": "SRC-E85069710C1F",
+      "url": "http://127.0.0.1:7331/mcp",
+      "title": "http://127.0.0.1:7331/mcp",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:50.280Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-D987F7AB2CAC": {
+      "id": "SRC-D987F7AB2CAC",
+      "url": "http://${config.host/",
+      "title": "http://${config.host/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T23:25:50.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-80BD840D1241": {
+      "id": "SRC-80BD840D1241",
+      "url": "https://api.example.test/notes",
+      "title": "https://api.example.test/notes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:50.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-0416970CCBEF": {
+      "id": "SRC-0416970CCBEF",
+      "url": "https://blog.example.test/feed.xml",
+      "title": "https://blog.example.test/feed.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:50.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-91DFC7E7F385": {
+      "id": "SRC-91DFC7E7F385",
+      "url": "https://blog.example.test/a",
+      "title": "https://blog.example.test/a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:51.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-511523018F3B": {
+      "id": "SRC-511523018F3B",
+      "url": "https://blog.example.test/c",
+      "title": "https://blog.example.test/c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:51.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-112D0E4A0024": {
+      "id": "SRC-112D0E4A0024",
+      "url": "https://blog.example.test/b",
+      "title": "https://blog.example.test/b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:51.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-CAA67546A76E": {
+      "id": "SRC-CAA67546A76E",
+      "url": "https://docs.example.test/sitemap.xml",
+      "title": "https://docs.example.test/sitemap.xml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:51.973Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-338CD56AE177": {
+      "id": "SRC-338CD56AE177",
+      "url": "https://docs.example.test/p?a=1&amp%3Bb=2",
+      "title": "https://docs.example.test/p?a=1&amp%3Bb=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:52.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
+      }
+    },
+    "SRC-A16119BA37D7": {
+      "id": "SRC-A16119BA37D7",
+      "url": "https://docs.example.test/p?a=1&b=2",
+      "title": "https://docs.example.test/p?a=1&b=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T23:25:52.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
+        "fileName": "caviraoss-longmemory-learnings.md"
       }
     }
   }
