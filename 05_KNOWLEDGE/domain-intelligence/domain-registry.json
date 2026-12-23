@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T15:29:01.997Z",
-  "total_records": 4685,
+  "last_updated": "2026-12-23T15:41:49.331Z",
+  "total_records": 4688,
   "domains": {
     "A": {
       "total": 60,
@@ -144,7 +144,7 @@
       ]
     },
     "D": {
-      "total": 1510,
+      "total": 1513,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1655,7 +1655,10 @@
         "DOM-D-26603ED5",
         "domain_intelligence-research-knowledge-intelligence-meta-models-muse-glimmer-1-5-30b-nvfp4-core-inva",
         "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learni",
-        "DOM-D-41548F99"
+        "DOM-D-41548F99",
+        "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants",
+        "DOM-D-0EE80098",
+        "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants"
       ]
     },
     "E": {
@@ -13275,8 +13278,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "5fd3870df14a21268e7cdc7a581acd0b69182722eca180b9a4dd2671223e0098",
-      "created_at": "2026-12-20T01:36:27.067Z"
+      "content_hash": "f44674f1ab56fc482a23b08bcf6f72d4bdedbea671034a88917118a75d2d7d9a",
+      "created_at": "2026-12-23T15:41:02.296Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -13386,8 +13389,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "c364c1cb3f44e57d654ff04061c630aa06be7d4a35d14aff153e8019fce255ac",
-      "created_at": "2026-12-20T01:36:52.073Z"
+      "content_hash": "8cb0fc14bcf31d4bd2d1f41d9d8aa7ea845ab70e719356b2503a4c473a71cf17",
+      "created_at": "2026-12-23T15:41:49.331Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -33419,8 +33422,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "fb1051fde84380f0482f6945d2e2847971a3cbc6cf2145930866a8e01369eee4",
-      "created_at": "2026-12-15T09:56:34.045Z"
+      "content_hash": "fea4a07e795f55feb3f800bf27f6b292c40dafab50754d5f9b0891fba97dd261",
+      "created_at": "2026-12-23T15:41:04.834Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -37815,8 +37818,8 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-research-knowledge-intelligence-thejagstudio-tesse.md",
       "repository": "thejagstudio/tessera-small",
-      "content_hash": "2dd3eb2221f05f68555a6b214ae12bd88719599d70b91f4b45a6c4b18b598f33",
-      "created_at": "2026-12-17T16:16:23.346Z"
+      "content_hash": "b2f7c70fba7b22f4346b0788cb5f2c69b983026a0b56b0d7d01a450c81251598",
+      "created_at": "2026-12-23T15:40:54.618Z"
     },
     "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -37875,8 +37878,8 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thejagstudio-tessera-small-learnings-research-knowledge-intelligence-hf-theja.md",
       "repository": "hf-thejagstudio-tessera-small-learnings",
-      "content_hash": "6ff6210a9ebd69ee8462681989244586fba21d9116a29067060e261e0bda1ae8",
-      "created_at": "2026-12-17T16:16:37.049Z"
+      "content_hash": "4d49c5465900763f3854862b555433b8d23ba910ccf3135f65724343e4dfed2a",
+      "created_at": "2026-12-23T15:41:42.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-yshrsmz-buildkonfig-core-invariants",
@@ -39144,8 +39147,8 @@
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "8cedbc9875876006f1c989585f638dac64a60287e88dc0400c2264504ef9b219",
-      "created_at": "2026-12-22T05:54:23.768Z"
+      "content_hash": "2d47bdf1ded897a25e55608f823d604330604823cee6bf3fbba968c412d27bba",
+      "created_at": "2026-12-23T15:41:09.882Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -84975,6 +84978,66 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T15:28:58.389Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: zai-org/GLM-5.4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-research-knowledge-intelligence-zai-org-glm-5-4-core-invarian.md",
+      "repository": "zai-org/GLM-5.4",
+      "content_hash": "2e0ccca59c1cf5a92a1a865cf0c9260b7d4da339d18e72eda486a41b91f342bb",
+      "created_at": "2026-12-23T15:40:51.843Z"
+    },
+    "DOM-D-0EE80098": {
+      "record_id": "DOM-D-0EE80098",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): zai-org/GLM-5.4",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4))  \n> **Source Version**: `hf-zai-org-g`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clo",
+      "content_hash": "8f0d54d1dde3055ffc4ac70420ae7ab08d4e8db8906e9057ecf6179f78c23e8e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c",
+      "provenance": {
+        "source_uri": "project://hf-zai-org-glm-5.4/hf-zai-org-glm-5.4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T15:41:13.183Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-zai-org-glm-5.4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-zai-org-glm-5.4"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T15:41:40.879Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-4-.md",
+      "repository": "hf-zai-org-glm-5.4-learnings",
+      "content_hash": "196399543b349bbb3fe84fa09e81005276645cd198ca57fe391326677c75dc36",
+      "created_at": "2026-12-23T15:41:41.624Z"
     }
   }
 }

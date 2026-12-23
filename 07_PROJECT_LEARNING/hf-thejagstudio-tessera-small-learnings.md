@@ -3,7 +3,7 @@
 > **Source Version**: `hf-thejagstu`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:16:21.774Z  
+> **Timestamp**: 2026-12-23T15:40:53.430Z  
 > **Learning ID**: `learn-huggingface-thejagstudio-tessera-small`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thejagstudio/tessera-small](https://huggingface.co/thejagstudio/tessera-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:16:21.626Z  
+> **Harvest Timestamp**: 2026-12-23T15:40:53.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

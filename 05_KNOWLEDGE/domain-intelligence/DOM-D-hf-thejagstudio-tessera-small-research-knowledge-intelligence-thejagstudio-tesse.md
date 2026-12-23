@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/thejagstudio/tessera-small",
   "source_version": "hf-thejagstudio-tessera-small",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T16:16:23.344Z",
+  "timestamp": "2026-12-23T15:40:54.617Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-thejagstudio-tessera-small",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [thejagstudio/tessera-small](https://huggingface.co/thejagstudio/tessera-small) (Revision: `hf-thejags`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T16:16:23.344Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T15:40:54.617Z`  
 > **Learning ID**: `learn-huggingface-thejagstudio-tessera-small`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thejagstudio/tessera-small](https://huggingface.co/thejagstudio/tessera-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:16:21.626Z  
+> **Harvest Timestamp**: 2026-12-23T15:40:53.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---

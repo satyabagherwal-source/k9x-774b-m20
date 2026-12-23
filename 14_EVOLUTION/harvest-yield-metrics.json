@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T15:28:23.212Z",
-  "total_cycles_completed": 20029,
-  "total_learnings_persisted": 20029,
-  "total_rules_promoted": 16910,
+  "last_updated": "2026-12-23T15:41:09.152Z",
+  "total_cycles_completed": 20034,
+  "total_learnings_persisted": 20034,
+  "total_rules_promoted": 16913,
   "history": [
-    {
-      "timestamp": "2026-12-22T22:28:21.858Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:44:02.218Z",
-      "repository": "ricursiveAI/Ripple-65B-Preview",
-      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:44:05.279Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:44:16.658Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T22:57:01.862Z",
-      "repository": "KingNish/Chotu-TTS-v0.3",
-      "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T22:57:04.420Z",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-23T15:28:23.212Z",
       "repository": "react-navigation/react-navigation",
       "learningId": "learn-github-react-navigation-react-navigation",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:40:51.466Z",
+      "repository": "zai-org/GLM-5.4",
+      "learningId": "learn-huggingface-zai-org-glm-5-4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:40:54.245Z",
+      "repository": "thejagstudio/tessera-small",
+      "learningId": "learn-huggingface-thejagstudio-tessera-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:41:01.533Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:41:04.143Z",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T15:41:09.152Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

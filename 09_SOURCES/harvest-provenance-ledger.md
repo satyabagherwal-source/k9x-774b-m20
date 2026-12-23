@@ -21374,3 +21374,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-23T15:28:13.569Z |
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `e38e417d` | Multi-dimensional audit evidence | 2026-12-23T15:28:23.205Z |
 | `learn-dom-h-21156534` | `project://react-navigation-react-navigation` | `e38e417d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-23T15:28:58.450Z |
+| `learn-huggingface-zai-org-glm-5-4` | `https://huggingface.co/zai-org/GLM-5.4` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-23T15:40:51.460Z |
+| `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-23T15:40:54.239Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `dbfeb1d2` | Multi-dimensional audit evidence | 2026-12-23T15:41:01.528Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `a506c47a` | Multi-dimensional audit evidence | 2026-12-23T15:41:04.137Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `01a9fee1` | Multi-dimensional audit evidence | 2026-12-23T15:41:09.146Z |
+| `learn-dom-d-0ee80098` | `project://hf-zai-org-glm-5.4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md` | 2026-12-23T15:41:40.934Z |

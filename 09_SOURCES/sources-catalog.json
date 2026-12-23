@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "d9fec06a",
+    "sourceVersion": "dbfeb1d2",
     "license": "Apache-2.0",
-    "contentHash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
-    "lastHarvestedAt": "2026-12-20T01:36:26.167Z",
+    "contentHash": "685a6132be126b49bda1ef605e88ca36a6ba5dd3dd7cda84eead46f1f1d445be",
+    "lastHarvestedAt": "2026-12-23T15:41:01.528Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "6915c742",
+    "sourceVersion": "a506c47a",
     "license": "Apache-2.0",
-    "contentHash": "c2d06ebe8593feb016ca37bf74141997c5e42c721084ea994401e1e58556678e",
-    "lastHarvestedAt": "2026-12-16T14:21:09.815Z",
+    "contentHash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
+    "lastHarvestedAt": "2026-12-23T15:41:04.137Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "6cb4cb52",
+    "sourceVersion": "01a9fee1",
     "license": "Apache-2.0",
-    "contentHash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
-    "lastHarvestedAt": "2026-12-22T05:54:22.862Z",
+    "contentHash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
+    "lastHarvestedAt": "2026-12-23T15:41:09.146Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -12985,8 +12985,8 @@
     "sourceUrl": "https://huggingface.co/thejagstudio/tessera-small",
     "sourceVersion": "hf-thejagstudio-tessera-small",
     "license": "Open-Source",
-    "contentHash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
-    "lastHarvestedAt": "2026-12-17T16:16:22.848Z",
+    "contentHash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
+    "lastHarvestedAt": "2026-12-23T15:40:54.239Z",
     "learningId": "learn-huggingface-thejagstudio-tessera-small"
   },
   "rocketride-org-rocketride-server": {
@@ -15358,5 +15358,15 @@
     "contentHash": "1aac3c1332db2a4e4ed3371a79b316f46912177a73aea3fca8dbf2b248559fc3",
     "lastHarvestedAt": "2026-12-23T07:56:37.180Z",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4"
+  },
+  "hf-zai-org-glm-5.4": {
+    "repository": "zai-org/GLM-5.4",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/zai-org/GLM-5.4",
+    "sourceVersion": "hf-zai-org-glm-5.4",
+    "license": "Open-Source",
+    "contentHash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
+    "lastHarvestedAt": "2026-12-23T15:40:51.460Z",
+    "learningId": "learn-huggingface-zai-org-glm-5-4"
   }
 }

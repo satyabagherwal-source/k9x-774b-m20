@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `6cb4cb52`  
+> **Source Version**: `01a9fee1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T05:54:20.871Z  
+> **Timestamp**: 2026-12-23T15:41:07.555Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T05:54:20.865Z  
+> **Harvest Timestamp**: 2026-12-23T15:41:07.551Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12119 stars
+- **Stars / Engagement**: 12126 stars
 
 ---
 
@@ -886,25 +886,29 @@ class FunctionWrapper:
         self._batch_size = None
         self._progress = False
 
+    @staticmethod
+    def _batch_to_list(batch):
+        if hasattr(batch, "tolist"):
+            return batch.tolist()
+        if hasattr(batch, "to_pylist"):
+            return batch.to_pylist()
+        return list(batch)
+
     def __call__(self, text):
         # Get the embedding with retry
-        if len(self.retry_kwargs) > 0:
+        def call_batch(c):
+            return self.func(self._batch_to_list(c))
 
-            @retry(**self.retry_kwargs)
-            def embed_func(c):
-                return self.func(c.tolist())
-
-        else:
-
-            def embed_func(c):
-                return self.func(c.tolist())
+        embed_func = (
+            retry(**self.retry_kwargs)(call_batch) if self.retry_kwargs else call_batch
+        )
 
         if self.rate_limiter_kwargs:
-            limiter = RateLimiter(
-                max_calls=self.rate_limiter_kwargs["max_calls"],
-                period=self.rate_limiter_kwargs["period"],
-            )
-            embed_func = limiter(embed_func)
+            if "_limiter" not in self.__dict__:
+                self.__dict__.setdefault(
+                    "_limiter", RateLimiter(**self.rate_limiter_kwargs)
+                )
+            embed_func = self._limiter(embed_func)
         batches = self.to_batches(text)
         embeds = [emb for c in batches for emb in embed_func(c)]
         return embeds
@@ -912,7 +916,14 @@ class FunctionWrapper:
     def __repr__(self):
         return f"EmbeddingFunction(func={self.func})"
 
+    def __getstate__(self):
+        # The lock and monotonic clock window belong to this process.
+        state = self.__dict__.copy()
+        state.pop("_limiter", None)
+        return state
+
     def rate_limit(self, max_calls=0.9, period=1.0):
+        self.__dict__.pop("_limiter", None)
         self.rate_limiter_kwargs = dict(max_calls=max_calls, period=period)
         return self
 
@@ -965,7 +976,9 @@ def weak_lru(maxsize=128):
     Each live instance gets its own cache of up to ``maxsize`` results, so
     different instances never evict each other's entries. Instances that compare
     equal share one cache. A cache is dropped when the last instance sharing
-    it is garbage collected, so memory usage stays bounded.
+    it is garbage collected, so memory usage stays bounded. Concurrent calls
+    sharing a cache serialize so a missed value is computed once, while
+    distinct caches compute in parallel.
 
     Parameters
     ----------
@@ -1012,6 +1025,9 @@ def weak_lru(maxsize=128):
         class CacheGroup:
             def __init__(self):
                 self.members = {}
+                # Serialize concurrent misses within this group without blocking
+                # other groups or recursive calls on the same thread.
+                self.lock = threading.RLock()
 
                 @functools.lru_cache(maxsize)
                 def cached(key, *a, **kw):
@@ -1028,26 +1044,7 @@ def weak_lru(maxsize=128):
                     for ref in tuple(self.members.values())
                 )
 
-            def add(self, instance, instance_hash):
-                identity = id(instance)
-                if identity in self.members:
-                    return
-
-                def remove(ref):
-                    with lock:
-                        if self.members.get(identity) is ref:
-                            del self.members[identity]
-                            if not self.members:
-                                bucket = groups[instance_hash]
-                                bucket.remove(self)
-                                if not bucket:
-                                    del groups[instance_hash]
-
-                self.members[identity] = weakref.ref(instance, remove)
-
-        @functools.wraps(func)
-        def inner(self, *args, **kwargs):
- 
+          
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -1147,17 +1144,16 @@ def vector_results_to_tables(
     )
 
 
-def check_reranker_result(result):
+def check_reranker_result(result, method: str = "rerank_hybrid"):
+    """Check what a reranker returned; *method* names the reranker method."""
     if not isinstance(result, pa.Table):  # Enforce type
-        raise TypeError(
-            f"rerank_hybrid must return a pyarrow.Table, got {type(result)}"
-        )
+        raise TypeError(f"{method} must return a pyarrow.Table, got {type(result)}")
 
     # Enforce that `_relevance_score` column is present in the result of every
-    # rerank_hybrid method
+    # rerank method
     if "_relevance_score" not in result.column_names:
         raise ValueError(
-            "rerank_hybrid must return a pyarrow.Table with a column"
+            f"{method} must return a pyarrow.Table with a column "
             "named `_relevance_score`"
         )
 
@@ -1656,11 +1652,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6803** (2026-12-22): **fix(nodejs): reject queryParallelism on Enterprise before preparing embeddings**
-  *Symptoms*: A deferred vector or hybrid search on an Enterprise table could fetch the schema and compute a query embedding before reporting that `queryParallelism` is unsupported.  Check the effective setting before preparing the query. Resetting it with `null` still works, including when a query chains a promised vector.  Build, lint, test type checking and docs passed. The query parallelism and scan memory suites passed all 15 tests against a mock HTTP server and an embedding provider that counts calls. 
+- **Issue #7011** (2026-12-23): **fix(python): prevent duplicate concurrent model loading in weak_lru**
+  *Symptoms*: ### Summary  `weak_lru` releases its outer lookup lock before calling `group.cache(...)`, and `functools.lru_cache` releases its internal lock while running the wrapped function on a cache miss. When embedding functions backed by `weak_lru` run with `max_concurrency > 1` (`SentenceTransformerEmbeddings`, `GteEmbeddings` standard/MLX, and `InstructorEmbeddingFunction`), concurrent cold-start batches all miss simultaneously and load duplicate copies of the same model.  This change adds a per-`CacheGroup` `threading.RLock` in `weak_lru` and acquires it after releasing the outer lookup lock: - Concurrent calls sharing the same `CacheGroup` (same instance or equal instances) serialize so a missed value is computed once. - Distinct `CacheGroup`s still load in parallel, including hash-colliding `EmbeddingFunction` instances. - `RLock` preserves recursive and nested `@weak_lru` calls (such as `InstructorEmbeddingFunction._dimensions` calling `get_model()`), and releasing the outer lookup lock first keeps lock ordering one-way with weakref GC callbacks. - Transient load failures are not cached and release the lock cleanly for retries; model inference (`encode` / `run`) remains outside the lock so concurrent batches stay parallel.  ### Tests  Added deterministic concurrency, retry, GC, and copy/pickle regression tests in: - `python/python/tests/test_embedding_utils.py` - `python/python/tests/test_sentence_transformers_embeddings.py` - `python/python/tests/test_instructor_embeddings.py`
 
-- **Issue #6802** (2026-12-22): **fix(python): restore AsyncTable embedding functions off the event loop**
-  *Symptoms*: Calling `await table.embedding_functions()` can construct providers on the asyncio event loop. A slow constructor stalls unrelated tasks even though `search()` already uses the dedicated embedding executor (#6123).  Restore functions on that executor and keep the empty-metadata case immediate. The method still returns independently restored functions.  The recording provider ran on the event loop before the fix. Six focused tests passed afterward. Python lint passed. Root `ruff check .` reported 47 existing errors under `docs/web-tests`. Direct compilation and undefined-name checks passed for both files after a supplemental local check skipped the large table module. 
+- **Issue #7009** (2026-12-23): **fix(python): preserve session in AsyncConnection.create_materialized_view**
+  *Symptoms*: ## Summary  `AsyncConnection.create_materialized_view()` constructed `AsyncTable(inner)` without passing `session=self._session`, dropping the connection's `Session` on the returned `AsyncMaterializedView.table`. Every other `AsyncTable(...)` factory on `AsyncConnection` (`create_table`, `open_table`, and `clone_table`) passes `session=self._session`.  Without `self._session`, checks that rely on `AsyncTable._session` (such as `_check_accelerator_session_store_provider` during GPU-accelerated index creation) silently see `None`.  ## Changes  - `python/python/lancedb/db.py`: pass `session=self._session` when constructing `AsyncTable(inner, session=self._session)` in `AsyncConnection.create_materialized_view()`. - `python/python/tests/test_materialized_views.py`: add `test_async_create_materialized_view_preserves_session` verifying `mv.table._session is session` without requiring the `experimental-functions` feature build.  ## Verification  - **Before fix (red):** `python/.venv/bin/pytest python/python/tests/test_materialized_views.py -k "test_async_create_materialized_view_preserves_session" -vv`   - Failed with `AssertionError: assert None is Session(...)`. - **After fix (green):**   - `python/.venv/bin/pytest python/python/tests/test_materialized_views.py -q`: `69 passed, 49 skipped in 6.04s`. - **Format & lint:**   - `python/.venv/bin/ruff format --check python/python/lancedb/db.py python/python/tests/test_materialized_views.py`: `2 files already formatted`.   - `python/.ve
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1677,294 +1673,758 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab9e2936` (2026-12-22)
-**Commit Message**: fix(python): run namespace existence checks off the asyncio event loop (#6799)
+### Incident Patch 1: `4219d271` (2026-12-23)
+**Commit Message**: fix(python): create a fresh RRFReranker per default async rerank call (#6996)
 
-The async Python namespace client still calls synchronous `table_exists`
-and `namespace_exists` methods on the event loop. A slow lookup blocks
-other coroutines. This is another path beside the reads covered in
-#6790.
+## Summary
 
-Run both calls in worker threads. The Rust path and the mapping of
-missing tables and namespaces to False stay unchanged.
+Replace the shared mutable `RRFReranker()` default argument in
+`AsyncFTSQuery.rerank()` and `AsyncVectorQuery.rerank()` with a private
+sentinel `_DEFAULT_RERANKER`, creating a fresh `RRFReranker()` instance
+on each omitted call while preserving `rerank(None)` to disable
+reranking.
 
-The custom client test caught both calls on the event loop before the
-fix. Afterward all eight focused existence and dispatch tests passed.
-Python lint passed. Root `ruff check .` reported 47 existing errors
-under `docs/web-tests`.
+## Problem
 
-Signed-off-by: Greg Lum <[REDACTED_EMAIL]>
+Both `AsyncFTSQuery.rerank()` and `AsyncVectorQuery.rerank()` evaluated
+`RRFReranker()` once at class-definition time. Every query calling
+`.rerank()` without an explicit reranker shared the same mutable
+`RRFReranker` instance process-wide, so mutating attributes such as `K`,
+`score`, or `_concat_tables_args` on one query's reranker silently
+affected all subsequent default-reranked async full-text and vector
+queries.
 
-**File**: `python/python/lancedb/namespace.py` (modified, +3/-2)
+Note: `AsyncHybridQuery.rerank()` already creates a fresh
+`RRFReranker()` per call (using `None` as its default because it does
+not disable reranking on `None`).
+
+## Minimal reproduction
+
+```python
+f1 = (await table.search("hello", query_type="fts")).rerank()
+f1._reranker.K = 1
+f2 = (await table.search("world", query_type="fts")).rerank()
+assert f2._reranker is not f1._reranker  # fails on
+
+**File**: `python/python/lancedb/query.py` (modified, +9/-2)
 ```diff
-@@ -10,6 +10,7 @@
+@@ -1064,6 +1064,9 @@ def _hybrid_vector_ef(
+ # Number of rows a vector or full-text search returns when no limit was set on
+ # it (`DEFAULT_TOP_K` in the Rust query builder).
+ _DEFAULT_SEARCH_LIMIT = 10
++# Sentinel distinguishing an omitted reranker (fresh RRFReranker per call)
++# from explicit None (which disables reranking).
++_DEFAULT_RERANKER: Any = object()
  
- from __future__ import annotations
  
-+import asyncio
- import json
- import sys
- import warnings
-@@ -2235,7 +2236,7 @@ async def namespace_exists(self, namespace_id: List[str]) -> bool:
-             return await self._inner.namespace_exists(namespace_id)
-         request = NamespaceExistsRequest(id=namespace_id)
-         try:
--            self._namespace_client.namespace_exists(request)
-+            await asyncio.to_thread(self._namespace_client.namespace_exists, request)
-             return True
-         except NamespaceNotFoundError:
-             return False
-@@ -2259,7 +2260,7 @@ async def table_exists(self, table_id: List[str]) -> bool:
-             return await self._inner.table_exists(table_id)
-         request = TableExistsRequest(id=table_id)
-         try:
--            self._namespace_client.table_exists(request)
-+            await asyncio.to_thread(self._namespace_client.table_exists, request)
-             return True
-         except TableNotFoundError:
-             return False
+ def _single_search_rerank_page(
+@@ -9316,8 +9319,10 @@ def _reranker_query_text(self) -> str:
+ 
+     def rerank(
+         self,
+-        reranker: Optional[Reranker] = RRFReranker(),
++        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
+     ) -> AsyncFTSQuery:
++        if reranker is _DEFAULT_RERANKER:
++            reranker = RRFReranker()
+         if reranker is not None and not isinstance(reranker, Reranker):
+             raise ValueError("reranker must be an instance of Reranker class.")
+ 
+@@ -9795,9 +9800,11 @@ def _force_local_namespace_execution(self) -> "AsyncVectorQuery":
+ 
+     def rerank(
+         self,
+-        reranker: Optional[Reranker] = RRFReranker(),
++        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
+         query_string: Optional[str] = None,
+     ) -> AsyncVectorQuery:
++        if reranker is _DEFAULT_RERANKER:
++            reranker = RRFReranker()
+         if reranker is not None and not isinstance(reranker, Reranker):
+             raise ValueError("reranker must be an instance of Reranker class.")
+         if query_string is not None and not isinstance(query_string, str):
 ```
 
-**File**: `python/python/tests/test_namespace.py` (modified, +11/-0)
+**File**: `python/python/tests/test_rerankers.py` (modified, +40/-0)
 ```diff
-@@ -78,22 +78,33 @@ def describe_table(self, request):
- @pytest.mark.asyncio
- @pytest.mark.parametrize("table_id", [["events"], ["analytics", "events"], ["missing"]])
- async def test_custom_namespace_table_exists_uses_namespace_api(table_id):
-+    from threading import get_ident
-+
-+    threads = []
-+
-     class ExistenceNamespace(LanceNamespace):
-         def namespace_id(self):
-             return "existence-test"
- 
-         def table_exists(self, request):
-+            threads.append(get_ident())
-             if request.id == ["missing"]:
-                 raise TableNotFoundError("Table not found")
- 
-+        def namespace_exists(self, request):
-+            threads.append(get_ident())
-+
-         def describe_table(self, request):
-             raise AssertionError("Custom existence checks must not open tables")
- 
-     namespace = ExistenceNamespace()
-     db = LanceNamespaceDBConnection(namespace)
-     adb = lancedb.AsyncLanceNamespaceDBConnection(namespace)
-     assert db.table_exists(table_id) is (table_id != ["missing"])
-+    threads.clear()
-     assert await adb.table_exists(table_id) is (table_id != ["missing"])
-+    assert await adb.namespace_exists(["analytics"])
-+    assert len(threads) == 2 and get_ident() not in threads
- 
- 
- def test_directory_namespace_exists(tmp_path):
-```
-
----
-
-### Incident Patch 2: `d812cce0` (2026-12-22)
-**Commit Message**: fix(python): keep synchronous namespace reads off the asyncio event loop (#6790)
-
-Follow-up to #5038. With a custom Python namespace and QueryTable
-enabled, a slow synchronous client call can stall unrelated tasks on the
-caller's event loop.
-
-Run the blocking query and count helpers through `asyncio.to_thread`.
-Snapshot capture still happens before dispatch and branch validation
-still runs after the response. Sync tables and Rust dispatch are
-unchanged. Custom clients can now receive these calls on worker threads,
-and cancelling the await does not stop an in-flight synchronous request.
-
-On ee4ba1b41 the new test recorded the event loop thread inside all
-three paths (query, scalar count and QueryTable count fallback). All
-three now run off that thread. The namespace, query parallelism and
-direct sync suites passed with 297 tests and one skip. Python Ruff
-passed. Root Ruff also reports 47 existing issues on main.
-
-**File**: `python/python/lancedb/namespace.py` (modified, +8/-2)
-```diff
-@@ -1619,7 +1619,10 @@ def __init__(
-             Supported values:
- 
-             - "QueryTable": Execute queries on the namespace server via
--              namespace.query_table() instead of locally. The request
-+              ``namespace.query_table()``. Synchronous Python client calls
-+              for queries and row counts run on worker threads. Cancelling
-+              the await does not stop a request already in progress.
-+              The request
-               carries the table handle's branch and any explicitly pinned
-               version, so branch and checked-out reads run server-side on
-               the selected snapshot. Queries with a
-@@ -2548,7 +2551,10 @@ def connect_namespace_async(
-         Supported values:
- 
-         - "QueryTable": Execute queries on the namespace server via
--          namespace.query_table() instead of locally. The request carries
-+          ``namespace.query_table()``. Synchronous Python client calls
-+          for queries and row counts run on worker threads. Cancelling
-+          the await does not stop a request already in progress.
-+          The request carries
-           the table handle's branch and any explicitly pinned version, so
-           branch and checked-out reads run server-side on the selected
-           snapshot. Queries with a nonempty
-```
-
-**File**: `python/python/lancedb/table.py` (modified, +9/-3)
-```diff
-@@ -11460,7 +11460,8 @@ async def count_rows(self, filter: Optional[Union[str, Expr]] = None) -> int:
-             from lancedb.namespace import _count_via_namespace
- 
-             branch, version, guard, bounded = await self._capture_count_snapshot()
--            count = _count_via_namespace(
-+            count = await asyncio.to_thread(
-+                _count_via_namespace,
-                 self._namespace_client,
-                 self._namespace_path + [self.name],
-                 sql,
-@@ -12886,8 +12887,13 @@ async def _execute_python_query_pushdown(
-         else:
-             pinned = getattr(query, "_namespace_pinned_version", None)
-             branch, version, guard = await self._capture_snapshot_selectors(pinned)
--        reader = _execute_server_side_query(
--            self._namespace_client, table_id, query, branch=branch, version=version
-+        reader = await asyncio.to_thread(
-+            _execute_server_side_query,
-+            self._namespace_client,
-+            table_id,
-+            query,
-+            branch=branch,
-+            version=version,
-         )
-         await self._validate_snapshot_branch_guard(guard)
-         return reader
-```
-
-**File**: `python/python/tests/test_namespace.py` (modified, +22/-0)
-```diff
-@@ -4665,6 +4665,28 @@ def count_table_rows(self, request):
-         return super().count_table_rows(request)
+@@ -3291,6 +3291,46 @@ async def test_async_vector_query_rerank_none_clears_reranker_without_query_stri
+         table.vector_search([0.0, 1.0]).rerank(None, query_string=123)  # type: ignore[arg-type]
  
  
 +@pytest.mark.asyncio
-+@pytest.mark.parametrize("operation", ["query", "scalar_count", "fallback_count"])
-+async def test_async_namespace_dispatch_off_event_loop(tmp_path, operation):
-+    """A synchronous namespace request must leave the caller's loop free."""
-+    from threading import get_ident
++async def test_async_rerank_default_creates_fresh_rrf_reranker(tmp_path):
++    db = await lancedb.connect_async(tmp_path)
++    table = await db.create_table(
++        "docs",
++        [
++            {"id": 1, "text": "hello world", "vector": [0.0, 1.0]},
++            {"id": 2, "text": "world hello", "vector": [1.0, 0.0]},
++        ],
++    )
 +
-+    pytest.importorskip("lance.namespace")
-+    lancedb.connect(tmp_path).create_table("t", [{"id": 1}])
-+    ns = _HookDirectoryNamespace(tmp_path, scalar_count=operation != "fallback_count")
-+    table = await lancedb.AsyncLanceNamespaceDBConnection(
-+        ns, namespace_client_pushdown_operations=["QueryTable"]
-+    ).open_table("t")
-+    dispatch_threads = []
-+    ns.before_dispatch = lambda: dispatch_threads.append(get_ident())
++    f1 = (await table.search("hello", query_type="fts")).rerank()
++    assert isinstance(f1._reranker, RRFReranker)
++    f1._reranker.K = 1
++    f2 = (await table.search("world", query_type="fts")).rerank()
++    assert isinstance(f2._reranker, RRFReranker)
++    assert f2._reranker is not f1._reranker
++    assert f2._reranker.K == 60
 +
-+    if operation == "query":
-+        assert (await table.to_arrow())["id"].to_pylist() == [1]
-+    else:
-+        assert await table.count_rows() == 1
-+    assert dispatch_threads and get_ident() not in dispatch_threads
++    f_none = (await table.search("hello", query_type="fts")).rerank(None)
++    assert f_none._reranker is None
++
++    v1 = table.vector_search([0.0, 1.0]).rerank(query_string="hello")
++    assert isinstance(v1._reranker, RRFReranker)
++    v1._reranker.K = 2
++    v2 = table.vector_search([0.0, 1.0]).rerank(query_string="world")
++    assert isinstance(v2._reranker, RRFReranker)
++    assert v2._reranker is not v1._reranker
++    assert v2._reranker.K == 60
++    assert v2._reranker is not f2._reranker
++
++    v_missing = table.vector_search([0.0, 1.0])
++    with pytest.raises(ValueError, match="query_string must be provided"):
++        v_missing.rerank()
++    assert v_missing._reranker is None
++
++    with pytest.raises(ValueError, match="instance of Reranker"):
++        table.vector_search([0.0, 1.0]).rerank("bad", query_string="hello")  # type: ignore[arg-type]
 +
 +
- def _replace_exp_branch(source):
-     source.branches.delete("exp")
-     source.branches.create("exp", from_version=1).add([{"id": 777}, {"id": 888}])
+ def test_sync_vector_query_rerank_validation_is_atomic(tmp_path):
+     db = lancedb.connect(tmp_path)
+     table = db.create_table(
 ```
 
 ---
 
-### Incident Patch 3: `f5937204` (2026-12-22)
-**Commit Message**: fix(python): propagate attribute errors from namespace count implementations (#6789)
+### Incident Patch 2: `c969535c` (2026-12-23)
+**Commit Message**: fix(python): prevent duplicate concurrent model loading in weak_lru (#7011)
 
-Follow-up to #5038. When a custom namespace implements
-`count_table_rows` but raises `AttributeError` while reading its
-response, `table.count_rows()` silently issues a QueryTable scan and
-returns a count. This hides the original error and can transfer a column
-for every matching row.
+### Summary
 
-Look up the method separately so errors inside it reach the caller.
-Clients without the method or with an explicit unsupported response
-still get the fallback. QueryTable-only clients can inherit the default
-implementation.
+`weak_lru` releases its outer lookup lock before calling
+`group.cache(...)`, and `functools.lru_cache` releases its internal lock
+while running the wrapped function on a cache miss. When embedding
+functions backed by `weak_lru` run with `max_concurrency > 1`
+(`SentenceTransformerEmbeddings`, `GteEmbeddings` standard/MLX, and
+`InstructorEmbeddingFunction`), concurrent cold-start batches all miss
+simultaneously and load duplicate copies of the same model.
 
-The new public API test failed on ee4ba1b41 because no error reached the
-caller. It now checks the original exception and that no query was sent.
-All 244 namespace tests passed. Ruff passed for Python. Repository-wide
-Ruff reports the same 47 unrelated findings on main.
+This change adds a per-`CacheGroup` `threading.RLock` in `weak_lru` and
+acquires it after releasing the outer lookup lock:
+- Concurrent calls sharing the same `CacheGroup` (same instance or equal
+instances) serialize so a missed value is computed once.
+- Distinct `CacheGroup`s still load in parallel, including
+hash-colliding `EmbeddingFunction` instances.
+- `RLock` preserves recursive and nested `@weak_lru` calls (such as
+`InstructorEmbeddingFunction._dimensions` calling `get_model()`), and
+releasing the outer lookup lock first keeps lock ordering one-way with
+weakref GC callbacks.
+- Transient load failures are not cached and release the lock 
 
-**File**: `python/python/lancedb/namespace.py` (modified, +13/-9)
+**File**: `python/python/lancedb/embeddings/utils.py` (modified, +8/-2)
 ```diff
-@@ -539,15 +539,19 @@ def _count_via_namespace(
-         kwargs["version"] = version
-     if filter_sql is not None:
-         kwargs["predicate"] = filter_sql
--    try:
--        response = namespace_client.count_table_rows(CountTableRowsRequest(**kwargs))
--    except (AttributeError, NotImplementedError):
--        pass
--    except Exception as exc:
--        if not _is_unsupported_count_error(exc):
--            raise
--    else:
--        return _normalize_count_table_rows_response(response)
-+    # A missing method permits fallback. AttributeError inside a client
-+    # implementation is a request failure and must reach the caller.
-+    count_table_rows = getattr(namespace_client, "count_table_rows", None)
-+    if count_table_rows is not None:
-+        try:
-+            response = count_table_rows(CountTableRowsRequest(**kwargs))
-+        except NotImplementedError:
-+            pass
-+        except Exception as exc:
-+            if not _is_unsupported_count_error(exc):
-+                raise
-+        else:
-+            return _normalize_count_table_rows_response(response)
-     from lancedb.query import Query
+@@ -255,7 +255,9 @@ def weak_lru(maxsize=128):
+     Each live instance gets its own cache of up to ``maxsize`` results, so
+     different instances never evict each other's entries. Instances that compare
+     equal share one cache. A cache is dropped when the last instance sharing
+-    it is garbage collected, so memory usage stays bounded.
++    it is garbage collected, so memory usage stays bounded. Concurrent calls
++    sharing a cache serialize so a missed value is computed once, while
++    distinct caches compute in parallel.
  
-     query = Query(filter=filter_sql) if filter_sql is not None else Query()
+     Parameters
+     ----------
+@@ -302,6 +304,9 @@ def __eq__(self, other):
+         class CacheGroup:
+             def __init__(self):
+                 self.members = {}
++                # Serialize concurrent misses within this group without blocking
++                # other groups or recursive calls on the same thread.
++                self.lock = threading.RLock()
+ 
+                 @functools.lru_cache(maxsize)
+                 def cached(key, *a, **kw):
+@@ -349,7 +354,8 @@ def inner(self, *args, **kwargs):
+                 if group not in bucket:
+                     bucket.append(group)
+                 group.add(self, instance_hash)
+-            return group.cache(InstanceKey(self), *args, **kwargs)
++            with group.lock:
++                return group.cache(InstanceKey(self), *args, **kwargs)
+ 
+         return inner
+ 
 ```
 
-**File**: `python/python/tests/test_namespace.py` (modified, +18/-0)
+**File**: `python/python/tests/test_embedding_utils.py` (modified, +235/-0)
 ```diff
-@@ -4168,6 +4168,24 @@ def query_table(self, request):
-         _count_via_namespace(DeniedNamespace(), ["t"], None, bounded_column="id")
+@@ -2,8 +2,10 @@
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
+ import gc
++import threading
+ import time
+ import weakref
++from concurrent.futures import ThreadPoolExecutor
+ 
+ import pytest
+ from lancedb.embeddings.utils import RateLimiter, weak_lru
+@@ -494,6 +496,239 @@ def load(self, revision):
+     assert different.load("first") is independent
  
  
-+def test_namespace_count_rows_propagates_client_attribute_error(tmp_path):
-+    pytest.importorskip("lance.namespace")
++@pytest.mark.parametrize("shared_equal_instances", [False, True])
++def test_weak_lru_concurrent_cold_miss_computes_once(shared_equal_instances):
++    calls = []
++    calls_lock = threading.Lock()
++    start = threading.Barrier(4, timeout=5)
++    duplicate = threading.Event()
 +
-+    class BrokenCountNamespace(_RecordingDirectoryNamespace):
-+        def count_table_rows(self, request):
-+            raise AttributeError("missing count response field")
++    class Payload:
++        pass
 +
-+    lancedb.connect(tmp_path).create_table("t", [{"id": 1}])
-+    ns = BrokenCountNamespace(tmp_path)
-+    table = LanceNamespaceDBConnection(
-+        ns, namespace_client_pushdown_operations=["QueryTable"]
-+    ).open_table("t")
++    class Model:
++        def __init__(self, key):
++            self.key = key
 +
-+    with pytest.raises(AttributeError, match="missing count response field"):
-+        table.count_rows()
-+    assert not ns.requests
++        def __eq__(self, other):
++            return isinstance(other, Model) and self.key == other.key
++
++        def __hash__(self):
++            return hash(self.key)
++
++        @weak_lru(maxsize=1)
++        def load(self):
++            with calls_lock:
++                calls.append(self.key)
++                count = len(calls)
++            if count == 1:
++                duplicate.wait(timeout=0.2)
++            else:
++                duplicate.set()
++            return Payload()
++
++    models = (
++        [Model("shared") for _ in range(4)]
++        if shared_equal_instances
++        else [Model("shared")] * 4
++    )
++
++    def worker(model):
++        start.wait()
++        return model.load()
++
++    with ThreadPoolExecutor(max_workers=4) as pool:
++        futures = [pool.submit(worker, model) for model in models]
++        results = [future.result(timeout=5) for future in futures]
++
++    assert len(calls) == 1
++    assert not duplicate.is_set()
++    assert all(result is results[0] for result in results)
++    assert models[0].load() is results[0]
++    assert len(calls) == 1
++
++    model_refs = [weakref.ref(model) for model in models]
++    payload_ref = weakref.ref(results[0])
++    del models, results, futures
++    gc.collect()
++    assert all(ref() is None for ref in model_refs)
++    assert payload_ref() is None
 +
 +
- def test_namespace_count_rows_does_not_transfer_payloads(tmp_path):
-     """count_rows must not download payload columns (gatekeeper #5038)."""
-     pytest.importorskip("lance.namespace")
++def test_weak_lru_distinct_groups_load_in_parallel_even_on_hash_collision():
++    calls = []
++    calls_lock = threading.Lock()
++    both_loading = threading.Barrier(2, timeout=5)
++
++    class Model:
++        def __init__(self, key):
++            self.key = key
++
++        def __eq__(self, other):
++            return isinstance(other, Model) and self.key == other.key
++
++        def __hash__(self):
++            return 1  # force a hash collision between unequal instances
++
++        @weak_lru(maxsize=1)
++        def load(self):
++            with calls_lock:
++                calls.append(self.key)
++            both_loading.wait()
++            return (self.key, object())
++
++    first, second = Model("a"), Model("b")
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        future_a = pool.submit(first.load)
++        future_b = pool.submit(second.load)
++        result_a = future_a.result(timeout=5)
++        result_b = future_b.result(timeout=5)
++
++    assert result_a[0] == "a"
++    assert result_b[0] == "b"
++    assert result_a is not result_b
++    assert first.load() is result_a
++    assert second.load() is result_b
++    assert sorted(calls) == ["a", "b"]
++
++
++def test_weak_lru_reentrant_and_nested_calls_do_not_deadlock():
++    fib_calls = []
++    model_loads = []
++
++    class Model:
++        @weak_lru(maxsize=8)
++        def fib(self, n):
++            fib_calls.append(n)
++            if n <= 1:
++                return n
++            return self.fib(n - 1) + self.fib(n - 2)
++
++        @weak_lru(maxsize=1)
++        def load_model(self):
++            model_loads.append(1)
++            return [0.0, 1.0, 2.0]
++
++        @weak_lru(maxsize=1)
++        def dims(self):
++            return len(self.load_model())
++
++    model = Model()
++    assert model.fib(6) == 8
++    assert sorted(fib_calls) == [0, 1, 2, 3, 4, 5, 6]
++    assert model.dims() == 3
++    assert model.dims() == 3
++    assert model_loads == [1]
++
++
++def test_weak_lru_transient_failure_is_not_cached_and_allows_retry():
++    attempts = 0
++    attempts_lock = threading.Lock()
++    first_entered = threading.Event()
++    release_first = threading.Event()
++    first_exited = threading.Event()
++    second_started = threading.Event()
++    second_entered = threading.Event()
++    saw_first_exited = None
++
++    class Payload:
++        pass
++
++    class Model:
++        def __hash__(self):
++            if first_entered.is_set():
++                second_started.set()
++            return 1
++
++        @weak_lru(maxsize=1)
++        def load(self):
++            nonlocal attempts, saw_first_exited
++            with attempts_lock:
++                attempts += 1
++                attempt = attempts
++            if attempt == 1:
++                first_entered.set()
++                try:
++                    assert release_first.wait(timeout=5)
++                    raise OSError("transient load failure")
++         
+```
+
+**File**: `python/python/tests/test_instructor_embeddings.py` (modified, +149/-0)
+```diff
+@@ -1,6 +1,12 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
++import copy
++import pickle
++import sys
++import threading
++import types
++from concurrent.futures import ThreadPoolExecutor
+ from types import SimpleNamespace
+ 
+ import numpy as np
+@@ -292,3 +298,146 @@ def test_instructor_masked_output_rows(monkeypatch):
+     func = _fake_instructor(monkeypatch, results=[result])
+     with pytest.raises(ValueError, match="invalid"):
+         func.generate_embeddings(["text"])
++
++
++@pytest.mark.parametrize("retry_after_failure", [False, True])
++def test_instructor_concurrent_model_loading(monkeypatch, retry_after_failure):
++    loads = []
++    failed_attempts = 0
++    load_lock = threading.Lock()
++    duplicate = threading.Event()
++    encode_barrier = threading.Barrier(4, timeout=5)
++    fail_loads = retry_after_failure
++
++    class CountingInstructorModel:
++        def __init__(self, name, device):
++            nonlocal failed_attempts
++            if fail_loads:
++                with load_lock:
++                    failed_attempts += 1
++                raise OSError("offline")
++            with load_lock:
++                loads.append((name, device))
++                count = len(loads)
++            if count == 1:
++                duplicate.wait(timeout=0.2)
++            else:
++                duplicate.set()
++            self.include_prompt = None
++
++        def set_pooling_include_prompt(self, include_prompt):
++            self.include_prompt = include_prompt
++
++        def encode(self, texts, prompt, **kwargs):
++            encode_barrier.wait()
++            return np.array([[float(len(text)), 1.0] for text in texts])
++
++    fake_st = types.ModuleType("sentence_transformers")
++    fake_st.SentenceTransformer = CountingInstructorModel
++    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
++    monkeypatch.setitem(sys.modules, "torch", types.ModuleType("torch"))
++
++    func = (
++        get_registry()
++        .get("instructor")
++        .create(
++            name=f"org/instructor-concurrent-{retry_after_failure}",
++            batch_size=1,
++            max_concurrency=4,
++            max_retries=0,
++        )
++    )
++    texts = ["a", "bb", "ccc", "dddd"]
++    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
++
++    if retry_after_failure:
++        with pytest.raises(OSError, match="offline"):
++            func.compute_source_embeddings_with_retry(texts)
++        assert failed_attempts >= 1
++        assert loads == []
++        fail_loads = False
++
++    first = func.compute_source_embeddings_with_retry(texts)
++    second = func.compute_source_embeddings_with_retry(texts)
++
++    assert len(loads) == 1
++    assert not duplicate.is_set()
++    assert func.get_model().include_prompt is False
++    assert first == expected
++    assert second == expected
++
++    for clone in (
++        pickle.loads(pickle.dumps(func)),
++        copy.deepcopy(func),
++        func.model_copy(deep=True),
++    ):
++        assert clone.compute_source_embeddings_with_retry(texts) == expected
++    assert len(loads) == 1
++
++
++def test_instructor_concurrent_ndims_and_embedding_loads_model_once(monkeypatch):
++    loads = []
++    foo_probes = 0
++    state_lock = threading.Lock()
++    start = threading.Barrier(4, timeout=5)
++    duplicate_load = threading.Event()
++    duplicate_probe = threading.Event()
++
++    class CountingInstructorModel:
++        def __init__(self, name, device):
++            with state_lock:
++                loads.append((name, device))
++                count = len(loads)
++            if count == 1:
++                duplicate_load.wait(timeout=0.2)
++            else:
++                duplicate_load.set()
++            self.include_prompt = None
++
++        def set_pooling_include_prompt(self, include_prompt):
++            self.include_prompt = include_prompt
++
++        def encode(self, texts, prompt, **kwargs):
++            nonlocal foo_probes
++            if texts == ["foo"]:
++                with state_lock:
++                    foo_probes += 1
++                    probe_count = foo_probes
++                if probe_count == 1:
++                    duplicate_probe.wait(timeout=0.05)
++                else:
++                    duplicate_probe.set()
++            return np.array([[float(len(text)), 1.0] for text in texts])
++
++    fake_st = types.ModuleType("sentence_transformers")
++    fake_st.SentenceTransformer = CountingInstructorModel
++    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_st)
++    monkeypatch.setitem(sys.modules, "torch", types.ModuleType("torch"))
++
++    func = (
++        get_registry()
++        .get("instructor")
++        .create(name="org/instructor-concurrent-ndims", max_retries=0)
++    )
++
++    def run_ndims():
++        start.wait()
++        return func.ndims()
++
++    def run_embed():
++        start.wait()
++        return func.compute_source_embeddings(["hello"])
++
++    with ThreadPoolExecutor(max_workers=4) as po
+```
+
+**File**: `python/python/tests/test_sentence_transformers_embeddings.py` (modified, +150/-0)
+```diff
+@@ -1,8 +1,11 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
++import copy
+ import gc
++import pickle
+ import sys
++import threading
+ import types
+ import weakref
+ from typing import Any, cast
+@@ -672,3 +675,150 @@ def encode(self, texts, **kwargs):
+     changed.device = "mps"
+     assert changed.embedding_model.device == "mps"
+     assert original.embedding_model.device == "cpu"
++
++
++@pytest.mark.parametrize("provider", ["sentence-transformers", "gte-text"])
++@pytest.mark.parametrize("retry_after_failure", [False, True])
++def test_concurrent_model_loading(monkeypatch, provider, retry_after_failure):
++    loads = []
++    failed_attempts = 0
++    load_lock = threading.Lock()
++    duplicate = threading.Event()
++    encode_barrier = threading.Barrier(4, timeout=5)
++    fail_loads = retry_after_failure
++
++    class CountingModel:
++        def __init__(self, name, **kwargs):
++            nonlocal failed_attempts
++            if fail_loads:
++                with load_lock:
++                    failed_attempts += 1
++                raise OSError("offline")
++            with load_lock:
++                loads.append(name)
++                count = len(loads)
++            if count == 1:
++                duplicate.wait(timeout=0.2)
++            else:
++                duplicate.set()
++
++        def encode(self, texts, **kwargs):
++            encode_barrier.wait()
++            return np.array([[float(len(text)), 1.0] for text in texts])
++
++    fake_module = types.ModuleType("sentence_transformers")
++    fake_module.SentenceTransformer = CountingModel
++    monkeypatch.setitem(sys.modules, "sentence_transformers", fake_module)
++
++    func = (
++        get_registry()
++        .get(provider)
++        .create(
++            name=f"org/{provider}-concurrent-{retry_after_failure}",
++            batch_size=1,
++            max_concurrency=4,
++            max_retries=0,
++        )
++    )
++    texts = ["a", "bb", "ccc", "dddd"]
++    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
++
++    if retry_after_failure:
++        with pytest.raises(OSError, match="offline"):
++            func.compute_source_embeddings_with_retry(texts)
++        assert failed_attempts >= 1
++        assert loads == []
++        fail_loads = False
++
++    first = func.compute_source_embeddings_with_retry(texts)
++    second = func.compute_source_embeddings_with_retry(texts)
++
++    assert len(loads) == 1
++    assert not duplicate.is_set()
++    assert first == expected
++    assert second == expected
++
++    for clone in (
++        pickle.loads(pickle.dumps(func)),
++        copy.deepcopy(func),
++        func.model_copy(deep=True),
++    ):
++        assert clone.compute_source_embeddings_with_retry(texts) == expected
++    assert len(loads) == 1
++
++
++@pytest.mark.parametrize("retry_after_failure", [False, True])
++def test_gte_mlx_concurrent_model_loading(monkeypatch, retry_after_failure):
++    loads = []
++    failed_attempts = 0
++    load_lock = threading.Lock()
++    duplicate = threading.Event()
++    run_barrier = threading.Barrier(4, timeout=5)
++    fail_loads = retry_after_failure
++
++    class FakeMlxModel:
++        dims = 2
++
++        def __init__(self):
++            nonlocal failed_attempts
++            if fail_loads:
++                with load_lock:
++                    failed_attempts += 1
++                raise OSError("offline")
++            with load_lock:
++                loads.append("gte-mlx")
++                count = len(loads)
++            if count == 1:
++                duplicate.wait(timeout=0.2)
++            else:
++                duplicate.set()
++
++        def run(self, texts, *, normalize=True):
++            run_barrier.wait()
++            return np.array([[float(len(text)), 1.0] for text in texts])
++
++    fake_mlx_module = types.ModuleType("lancedb.embeddings.gte_mlx_model")
++    fake_mlx_module.Model = FakeMlxModel
++    monkeypatch.setitem(
++        sys.modules, "lancedb.embeddings.gte_mlx_model", fake_mlx_module
++    )
++    monkeypatch.setattr(
++        lancedb.embeddings, "gte_mlx_model", fake_mlx_module, raising=False
++    )
++
++    func = (
++        get_registry()
++        .get("gte-text")
++        .create(
++            mlx=True,
++            device="mps" if retry_after_failure else "cpu",
++            batch_size=1,
++            max_concurrency=4,
++            max_retries=0,
++        )
++    )
++    texts = ["a", "bb", "ccc", "dddd"]
++    expected = [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0], [4.0, 1.0]]
++
++    if retry_after_failure:
++        with pytest.raises(OSError, match="offline"):
++            func.compute_source_embeddings_with_retry(texts)
++        assert failed_attempts >= 1
++        assert loads == []
++        fail_loads = False
++
++    first = func.compute_source_embeddings_with_retry(texts)
++    second = func.compute_source_embeddings_with_retry(texts)
++
++    assert len(loads) == 1
++    assert not duplicate.is_set()
++    assert first == expected
++    assert second == expected
++
++   
+```
+
+---
+
+### Incident Patch 3: `da06afff` (2026-12-23)
+**Commit Message**: fix(python): keep QueryTable pushdown for PyArrow readahead on branches (#7007)
+
+## Summary
+
+`PyarrowScannerAdapter._can_forward_readahead_hints()` previously gated
+its namespace `QueryTable` pushdown guard on `current_branch() is None`
+(when `_route_pushdown_to_rust` is `False`). On non-`main` branches,
+passing `batch_readahead` or `fragment_readahead` through
+`PyarrowDatasetAdapter` forwarded those hints to the query builder,
+which triggered `_requires_local_namespace_execution()` and silently
+executed the scan in Embedded mode instead of pushing `QueryTable` to
+the namespace server.
+
+This fix returns `False` from `_can_forward_readahead_hints()` whenever
+a namespace client with `"QueryTable"` pushdown is configured, matching:
+- its own docstring ("tables with Namespace `QueryTable` pushdown keep
+the legacy debug-log ignore behavior"), and
+- `LanceTable._uses_python_query_pushdown` and
+`AsyncTable._uses_python_query_pushdown`, both of which push down branch
+and pinned-version handles so the server authorizes and reads the
+selected snapshot.
+
+## Changes
+
+- `python/python/lancedb/integrations/pyarrow.py`: return `False` in
+`PyarrowScannerAdapter._can_forward_readahead_hints()` when
+
+**File**: `python/python/lancedb/integrations/pyarrow.py` (modified, +1/-5)
+```diff
+@@ -110,11 +110,7 @@ def _can_forward_readahead_hints(self) -> bool:
+             getattr(self.table, "_namespace_client", None) is not None
+             and "QueryTable" in pushdown_ops
+         ):
+-            if getattr(self.table, "_route_pushdown_to_rust", False):
+-                return False
+-            current_branch = getattr(self.table, "current_branch", None)
+-            if current_branch is None or current_branch() is None:
+-                return False
++            return False
+         inner = self.table._table._inner
+         if hasattr(inner, "_has_rte_spec_sync") and inner._has_rte_spec_sync():
+             return False
+```
+
+**File**: `python/python/tests/test_namespace.py` (modified, +8/-1)
+```diff
+@@ -2272,12 +2272,19 @@ def test_lance_table_scan_memory_bounds_are_not_pushed_down(
+         assert sorted(result.column("id").to_pylist()) == [1, 2, 3]
+         assert namespace_client.requests == []
+ 
+-    def test_pyarrow_adapter_readahead_preserves_namespace_pushdown(self, tmp_path):
++    @pytest.mark.parametrize("branch", [None, "feat"])
++    def test_pyarrow_adapter_readahead_preserves_namespace_pushdown(
++        self, tmp_path, branch
++    ):
+         from lancedb.integrations.pyarrow import PyarrowDatasetAdapter
+ 
+         namespace_client = _NamespaceClient()
+         db = lancedb.connect(str(tmp_path / "db"))
+         table = db.create_table("hist", data=[{"id": 99}])
++        if branch is not None:
++            table.branches.create(branch)
++            table = db.open_table("hist", branch=branch)
++            assert table.current_branch() == branch
+         table._namespace_path = ["geneva"]
+         table._namespace_client = namespace_client
+         table._pushdown_operations = {"QueryTable"}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6803** (2026-12-22): fix(nodejs): reject queryParallelism on Enterprise before preparing embeddings (@greglum)
-- **PR #6802** (2026-12-22): fix(python): restore AsyncTable embedding functions off the event loop (@greglum)
-- **PR #6801** (2026-12-22): fix(python): honor embedding provider overrides during batched retries (@greglum)
-- **PR #6800** (2026-12-22): fix(nodejs): keep embedding caches warm when reusing an allowed endpoint (@greglum)
-- **PR #6799** (2026-12-22): fix(python): run namespace existence checks off the asyncio event loop (@greglum)
-- **PR #6798** (2026-12-22): fix(python): stop retrying conflicting watsonx project and space settings (@greglum)
+- **PR #7012** (2026-12-23): perf(nodejs): index batch columns once in alignBatch (@CraftCamp1)
+- **PR #7011** (2026-12-23): fix(python): prevent duplicate concurrent model loading in weak_lru (@anuidy)
+- **PR #7009** (2026-12-23): fix(python): preserve session in AsyncConnection.create_materialized_view (@Hemanth-Chilakala)
+- **PR #7007** (2026-12-23): fix(python): keep QueryTable pushdown for PyArrow readahead on branches (@Hemanth-Chilakala)
+- **PR #7006** (2026-12-23): fix(python): balance associative AND/OR chains in PyExpr (@leninworld)
+- **PR #7004** (2026-12-23): fix(nodejs): preserve timestamp and date conversion inside LargeList, Struct, and Map containers (@LeoLin990405)
 
 ---
 
@@ -1984,31 +2444,37 @@ Ruff reports the same 47 unrelated findings on main.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): run namespace existence checks off the asyncio event loop
+## X. python): create a fresh RRFReranker per default async rerank call
 
 **RULE**:
-When implementing operations in `python/python/lancedb/namespace.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab9e2936`: python): run namespace existence checks off the asyncio event loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4219d271`: python): create a fresh RRFReranker per default async rerank call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/namespace.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import asyncio
-            await asyncio.to_thread(self._namespace_client.namespace_exists, request)
-            await asyncio.to_thread(self._namespace_client.table_exists, request)
+# Sentinel distinguishing an omitted reranker (fresh RRFReranker per call)
+# from explicit None (which disables reranking).
+_DEFAULT_RERANKER: Any = object()
+        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
+        if reranker is _DEFAULT_RERANKER:
+            reranker = RRFReranker()
+        reranker: Optional[Reranker] = _DEFAULT_RERANKER,
+        if reranker is _DEFAULT_RERANKER:
+            reranker = RRFReranker()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            self._namespace_client.namespace_exists(request)
-            self._namespace_client.table_exists(request)
+        reranker: Optional[Reranker] = RRFReranker(),
+        reranker: Optional[Reranker] = RRFReranker(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab9e2936` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4219d271` are properly handled with clean fallback behavior.

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-GSZ4",
-    "timestamp": "2026-12-21T17:18:27.760Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-ZA2V",
-    "timestamp": "2026-12-21T17:32:49.735Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-ZHEH",
-    "timestamp": "2026-12-21T17:32:59.225Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "d9729328d123e8039eecc0edf6bbffef0247639e1b8549ccf9dae7d7841a7d70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-ZIH0",
-    "timestamp": "2026-12-21T17:33:00.612Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "036636b858366e85d30f1f3bf0d99d322e1dd4cb78dbdad1dd47c24cf72e1db0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-ILAI",
-    "timestamp": "2026-12-21T17:47:50.730Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-IUUB",
     "timestamp": "2026-12-21T17:48:03.107Z",
     "repository": "olric-data/olric",
@@ -7490,6 +7415,81 @@
     "repository": "react-navigation/react-navigation",
     "learningId": "learn-github-react-navigation-react-navigation",
     "contentHash": "04c945d414e58ba4c732fec5bd8d7792f85427d1cc0d00fae05442507c387835",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-UZJZ",
+    "timestamp": "2026-12-23T15:40:51.455Z",
+    "repository": "zai-org/GLM-5.4",
+    "learningId": "learn-huggingface-zai-org-glm-5-4",
+    "contentHash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-V1P6",
+    "timestamp": "2026-12-23T15:40:54.234Z",
+    "repository": "thejagstudio/tessera-small",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-V7BN",
+    "timestamp": "2026-12-23T15:41:01.523Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "685a6132be126b49bda1ef605e88ca36a6ba5dd3dd7cda84eead46f1f1d445be",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-V9C4",
+    "timestamp": "2026-12-23T15:41:04.132Z",
+    "repository": "kubernetes-sigs/aws-load-balancer-controller",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-VD7A",
+    "timestamp": "2026-12-23T15:41:09.142Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

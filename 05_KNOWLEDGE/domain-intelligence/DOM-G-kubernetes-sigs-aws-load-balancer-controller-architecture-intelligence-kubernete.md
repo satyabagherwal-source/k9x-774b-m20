@@ -4,24 +4,24 @@
 {
   "source_repository": "kubernetes-sigs/aws-load-balancer-controller",
   "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-  "source_version": "1091d982",
+  "source_version": "a506c47a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T09:56:33.774Z",
+  "timestamp": "2026-12-23T15:41:04.520Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `1091d982`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T09:56:33.774Z`  
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `a506c47a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T15:41:04.520Z`  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubernetes-sigs/aws-load-balancer-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:56:21.763Z  
+> **Harvest Timestamp**: 2026-12-23T15:41:02.308Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4349 stars
+- **Stars / Engagement**: 4350 stars
 
 ---
 
@@ -1601,17 +1601,14 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5012** (2026-12-15): **fix(docs): bump docs-publish target to v3.8**
-  *Symptoms*: ### Description  Bump the `docs-publish` mike target from `v3.6` to `v3.8`.  The target is hardcoded and was two minors behind, so `make docs-publish` from a `release-3.8` checkout published the 3.8.0 docs into the `v3.6` directory and moved the `latest` alias onto `v3.6`.  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Published documentation now targets version v3.8 instead of v3.6. The `latest` alias and existing publishing options remain unchanged.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #5016** (2026-12-15): **Update e2e test flag to accept trust store arn or name**
+  *Symptoms*: ### Description  Our ingress, service, and gateway controllers accept the ARN or name of a trust store when configuration mutual authentication. This PR refactors the end-to-end tests to accept passing in trust store ARN or name.  - Rename e2e test flag from `trust-store-arn` to `trust-store` - Rename `Options.TrustStoreARN` to `Options.TrustStoreArnOrName` - Update the AWS resource verifier   - Compare actual vs expected ARNs if the input passed in is an ARN   - If the input passed in trust store name then check that the actual ARN contains the trust store name - Update `run_trust_store_test.sh` script  Existing e2e tests with trust store pass.  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [x] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Updates**   * The mutual TLS trust-store option is now `--trust-store` and accepts either a trust-store ARN or name. The previous `--trust-store-arn` option is no longer 
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/5012#" title="Author self-approved">shraddhabang</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [shraddhabang]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5012?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5016?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > ## [Codecov](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/pull/5016?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 63.35%. Comparing base ([`e8b1497`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/e8b14970c74a72934b19161ca783f12ca43c2b5f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)) to head ([`a087b1e`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/a087b1ec0366625d86cec185243fccbf04386159?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)). :warning: Report is 21 commits behind head on main.  <details><summary>Additio
 
-- **Issue #5010** (2026-12-14): **cut v3.8.0 release**
-  *Symptoms*: ### Description  Cut v3.8.0 release.  Also bumps the `eks-distro-minimal-base-nonroot` base image to the latest AL2023 tag (`2026-12-11-1797014564.2023`) in both `Makefile` and `.ko.yaml`. These two pins had drifted apart: the v3.7.1 release commit updated `Makefile` only, so `.ko.yaml` was left on the v3.7.0 tag.  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  - **Updates**   - Updated the AWS Load Balancer Controller release to version 3.8.0 across the Helm chart and deployment options.   - Installation instructions and examples now use version 3.8.0.   - Updated the default controller and base images.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5010?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
-  > ## [Codecov](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/pull/5010?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 63.35%. Comparing base ([`e8b1497`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/e8b14970c74a72934b19161ca783f12ca43c2b5f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)) to head ([`9185fba`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/9185fbac25ab9e08821eb5575733bc73b4de3621?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)). :warning: Report is 18 commits behind head on main.  <details><summary>Additio
+- **Issue #5015** (2026-12-16): **set LeaderElectionReleaseOnCancel to true for faster lease cutover**
+  *Symptoms*: ### Issue  <!-- Please link the GitHub issues related to this PR, if available -->  ### Description  - Before: on SIGTERM (a rolling update, a drain, or a scale-down), the leader stops its controllers and exits without touching the lock (a Lease object). The lock still looks valid until it expires. LBC doesn't override controller-runtime's 15s default, so no replica reconciles for up to about 15s after the old leader stops. - After: once the manager has stopped its leader-only controllers, it clears the holder on the Lease before mgr.Start returns. A standby replica sees the free lock on its next retry, which is every 2s by default, and takes over right away.    ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * When the active controller shuts down, it now releases its leadership promptly, allowing another controller instance to take over without waiting for the usual 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1628,704 +1625,149 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77babbd1` (2026-12-14)
-**Commit Message**: feat: Support NLB QUIC connection ID (CID) encryption with automated key delivery (#5006)
+### Incident Patch 1: `a506c47a` (2026-12-22)
+**Commit Message**: fix: format LB SG and backend SG tokens as strings in logs (#5008)
 
-* feat(quiccidencryption): add annotation and Gateway TargetGroupConfiguration input
+Signed-off-by: Abhay Siri <[REDACTED_EMAIL]>
 
-Add an optional quicCidEncryption object with a required `enabled` field to the
-gateway TargetGroupConfiguration (v1 and v1beta1), and add the
-aws-load-balancer-quic-cid-encryption Service annotation constant. Regenerate
-deepcopy and gateway CRDs.
-
-* feat(quiccidencryption): wire builders for QUIC CID encryption
-
-Populate the internal TargetGroupSpec.QuicCidEncryptionEnabled from both
-surfaces and apply it only to QUIC/TCP_QUIC target groups:
-
-- Service: parse the aws-load-balancer-quic-cid-encryption annotation and set
-  it on QUIC/TCP_QUIC target groups; non-QUIC target groups are ignored so
-  mixed-protocol services still reconcile. Enabling it without any QUIC-enabled
-  port is rejected at the service level (buildListenerConfig).
-- Gateway: read quicCidEncryption from TargetGroupConfiguration via the config
-  merge and set it on QUIC/TCP_QUIC target groups; non-QUIC target groups are
-  ignored (a TargetGroupConfiguration can back multiple protocol target groups).
-
-Adds unit tests for both builder helpers
-
-**File**: `apis/elbv2/v1beta1/targetgroupbinding_types.go` (modified, +54/-0)
+**File**: `pkg/gateway/model/model_build_security_group.go` (modified, +2/-2)
 ```diff
-@@ -122,6 +122,25 @@ type TargetGroupBindingNetworking struct {
- 	Ingress []NetworkingIngressRule `json:"ingress,omitempty"`
- }
- 
-+// QuicCidEncryptionKeyDeliveryMode selects who delivers the QUIC CID encryption key to targets.
-+// +kubebuilder:validation:Enum=LBCManaged;CustomerManaged
-+type QuicCidEncryptionKeyDeliveryMode string
-+
-+const (
-+	// QuicCidEncryptionKeyDeliveryModeLBCManaged has the controller deliver the key to target pods.
-+	QuicCidEncryptionKeyDeliveryModeLBCManaged QuicCidEncryptionKeyDeliveryMode = "LBCManaged"
-+	// QuicCidEncryptionKeyDeliveryModeCustomerManaged surfaces the secret ARN and leaves delivery to the customer.
-+	QuicCidEncryptionKeyDeliveryModeCustomerManaged QuicCidEncryptionKeyDeliveryMode = "CustomerManaged"
-+)
-+
-+// QuicCidEncryptionKeyDelivery configures how the NLB-managed QUIC CID encryption key is delivered to targets.
-+type QuicCidEncryptionKeyDelivery struct {
-+	// mode selects who delivers the key. Defaults to LBCManaged when omitted.
-+	// +optional
-+	// +kubebuilder:default=LBCManaged
-+	Mode QuicCidEncryptionKeyDeliveryMode `json:"mode,omitempty"`
-+}
-+
- // TargetGroupBindingSpec defines the desired state of TargetGroupBinding
- type TargetGroupBindingSpec struct {
- 	// targetGroupARN is the Amazon Resource Name (ARN) for the TargetGroup.
-@@ -145,6 +164,15 @@ type TargetGroupBindingSpec struct {
- 	// +kubebuilder:validation:Enum=HTTP;HTTPS;TCP;TLS;UDP;TCP_UDP;QUIC;TCP_QUIC;GENEVE
- 	TargetGroupProtocol *elbv2.Protocol `json:"targetGroupProtocol,omitempty"`
- 
-+	// quicCidEncryptionKeyDelivery configures how the QUIC CID encryption key is delivered to the
-+	// target pods. It applies only to QUIC/TCP_QUIC target groups with encryption enabled. If
-+	// omitted, key delivery defaults to LBCManaged with pod mount auto-injection. For LBC-managed
-+	// TargetGroupBindings this is populated from the Service annotation or Gateway
-+	// TargetGroupConfiguration; for a TargetGroupBinding you create yourself against an externally
-+	// managed target group, set it directly here.
-+	// +optional
-+	QuicCidEncryptionKeyDelivery *QuicCidEncryptionKeyDelivery `json:"quicCidEncryptionKeyDelivery,omitempty"`
-+
- 	// serviceRef is a reference to a Kubernetes Service and ServicePort.
- 	ServiceRef ServiceReference `json:"serviceRef"`
- 
-@@ -189,6 +217,32 @@ type TargetGroupBindingStatus struct {
- 	// Conditions describe the current conditions of the TargetGroupBinding.
- 	// +optional
- 	Conditions []metav1.Condition `json:"conditions,omitempty"`
-+
-+	// QuicCidEncryption reflects the QUIC CID encryption state of the target group.
-+	// The presence of secretArn indicates QUIC CID encryption is enabled.
-+	// +optional
-+	QuicCidEncryption *TargetGroupBindingQuicCidEncryption `json:"quicCidEncryption,omitempty"`
-+}
-+
-+// TargetGroupBindingQuicCidEncryption contains the QUIC CID encryption status of the target group.
-+type TargetGroupBindingQuicCidEncryption struct {
-+	// SecretArn is the ARN of the NLB-managed Secrets Manager secret holding the QUIC CID
-+	// encryption key. Its presence indicates QUIC CID encryption is enabled on the target group.
-+	// +optional
-+	SecretArn string `json:"secretArn,omitempty"`
-+
-+	// SecretStatus reflects the health of the QUIC CID encryption secret as reported by the load
-+	// balancer. The secret is active when it is accessible and QUIC CID encryption is operating
-+	// normally, and impaired when the load balancer cannot use the secret and QUIC CID encryption
-+	// is degraded.
-+	// +optional
-+	SecretStatus string `json:"secretStatus,omitempty"`
-+
-+	// Reason describes why the QUIC CID encryption secret is impaired. It is populated only when the
-+	// secret status is impaired and identifies the underlying cause so the condition can be
-+	// diagnosed and resolved.
-+	// +optional
-+	Reason string `json:"reason,omitempty"`
- }
- 
- // +kubebuilder:object:root=true
+@@ -102,7 +102,7 @@ func (builder *securityGroupBuilderImpl) handleManagedSecurityGroup(ctx context.
+ 		backendSGAllocated = true
+ 		lbSGTokens = append(lbSGTokens, backendSecurityGroupToken)
+ 	}
+-	builder.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
++	builder.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
+ 	return securityGroupOutput{
+ 		securityGroupTokens:           lbSGTokens,
+ 		backendSecurityGroupToken:     backendSecurityGroupToken,
+@@ -134,7 +134,7 @@ func (builder *securityGroupBuilderImpl) handleExplicitSecurityGroups(ctx contex
+ 		backendSGAllocated = true
+ 		lbSGTokens = append(lbSGTokens, backendSecurityGroupToken)
+ 	}
+-	builder.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
++	builder.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
+ 	return securityGroupOutput{
+ 		securityGroupTokens:           lbSGTokens,
+ 		backendSecurityGroupToken:     backendSecurityGroupToken,
 ```
 
-**File**: `apis/elbv2/v1beta1/zz_generated.deepcopy.go` (modified, +40/-0)
+**File**: `pkg/ingress/model_build_load_balancer.go` (modified, +2/-2)
 ```diff
-@@ -455,6 +455,21 @@ func (in *NetworkingPort) DeepCopy() *NetworkingPort {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopyInto(out *QuicCidEncryptionKeyDelivery) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new QuicCidEncryptionKeyDelivery.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopy() *QuicCidEncryptionKeyDelivery {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(QuicCidEncryptionKeyDelivery)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *SecurityGroup) DeepCopyInto(out *SecurityGroup) {
- 	*out = *in
-@@ -618,6 +633,21 @@ func (in *TargetGroupBindingNetworking) DeepCopy() *TargetGroupBindingNetworking
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *TargetGroupBindingQuicCidEncryption) DeepCopyInto(out *TargetGroupBindingQuicCidEncryption) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new TargetGroupBindingQuicCidEncryption.
-+func (in *TargetGroupBindingQuicCidEncryption) DeepCopy() *TargetGroupBindingQuicCidEncryption {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(TargetGroupBindingQuicCidEncryption)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *TargetGroupBindingSpec) DeepCopyInto(out *TargetGroupBindingSpec) {
- 	*out = *in
-@@ -631,6 +661,11 @@ func (in *TargetGroupBindingSpec) DeepCopyInto(out *TargetGroupBindingSpec) {
- 		*out = new(elbv2.Protocol)
- 		**out = **in
- 	}
-+	if in.QuicCidEncryptionKeyDelivery != nil {
-+		in, out := &in.QuicCidEncryptionKeyDelivery, &out.QuicCidEncryptionKeyDelivery
-+		*out = new(QuicCidEncryptionKeyDelivery)
-+		**out = **in
-+	}
- 	out.ServiceRef = in.ServiceRef
- 	if in.Networking != nil {
- 		in, out := &in.Networking, &out.Networking
-@@ -679,6 +714,11 @@ func (in *TargetGroupBindingStatus) DeepCopyInto(out *TargetGroupBindingStatus)
- 			(*in)[i].DeepCopyInto(&(*out)[i])
+@@ -305,7 +305,7 @@ func (t *defaultModelBuildTask) buildLoadBalancerSecurityGroups(ctx context.Cont
+ 			t.backendSGAllocated = true
+ 			lbSGTokens = append(lbSGTokens, t.backendSGIDToken)
  		}
+-		t.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", t.backendSGIDToken)
++		t.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, t.backendSGIDToken))
+ 	} else {
+ 		manageBackendSGRules, err := t.buildManageSecurityGroupRulesFlag(ctx)
+ 		if err != nil {
+@@ -331,7 +331,7 @@ func (t *defaultModelBuildTask) buildLoadBalancerSecurityGroups(ctx context.Cont
+ 			t.backendSGAllocated = true
+ 			lbSGTokens = append(lbSGTokens, t.backendSGIDToken)
+ 		}
+-		t.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", t.backendSGIDToken)
++		t.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, t.backendSGIDToken))
  	}
-+	if in.QuicCidEncryption != nil {
-+		in, out := &in.QuicCidEncryption, &out.QuicCidEncryption
-+		*out = new(TargetGroupBindingQuicCidEncryption)
-+		**out = **in
-+	}
+ 	return lbSGTokens, nil
  }
- 
- // DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new TargetGroupBindingStatus.
 ```
 
-**File**: `apis/gateway/v1/targetgroupconfig_types.go` (modified, +39/-0)
+**File**: `pkg/model/core/token_log.go` (added, +40/-0)
 ```diff
-@@ -222,6 +222,17 @@ type TargetGroupProps struct {
- 	// +optional
- 	TargetControlPort *int32 `json:"targetControlPort,omitempty"`
- 
-+	// quicCidEncryption [Network Load Balancer] configures QUIC connection ID (CID) encryption for the target group.
-+	// This value can't be modified after target group creation.
-+	// +optional
-+	QuicCidEncryption *QuicCidEncryptionConfiguration `json:"quicCidEncryption,omitempty"`
+@@ -0,0 +1,40 @@
++package core
 +
-+	// quicCidEncryptionKeyDelivery [Network Load Balancer] configures how the QUIC CID encryption
-+	// key is delivered to targets. Applies only when quicCidEncryption is enabled. If omitted,
-+	// key delivery defaults to LBCManaged with pod mount auto-injection.
-+	// +optional
-+	QuicCidEncryptionKeyDelivery *QuicCidEncryptionKeyDelivery `json:"quicCidEncryptionKeyDelivery,omitempty"`
-+
- 	// EnableMultiCluster [Application / Network LoadBalancer]
- 	// Allows for multiple Clusters / Services to use the generated TargetGroup ARN
- 	// +optional
-@@ -232,6 +243,34 @@ type TargetGroupProps struct {
- 	Tags *map[string]string `json:"tags,omitempty"`
- }
- 
-+// QuicCidEncryptionConfiguration defines QUIC connection ID (CID) encryption settings for a Network Load Balancer target group.
-+type QuicCidEncryptionConfiguration struct {
-+	// enabled turns on QUIC connection ID encryption for the target group.
-+	// When enabled, NLB automatically creates and manages the encryption key in AWS Secrets Manager.
-+	// This value can't be modified after target group creation.
-+	// +kubebuilder:validation:Required
-+	Enabled bool `json:"enabled"`
-+}
-+
-+// QuicCidEncryptionKeyDeliveryMode selects who delivers the QUIC CID encryption key to targets.
-+// +kubebuilder:validation:Enum=LBCManaged;CustomerManaged
-+type QuicCidEncryptionKeyDeliveryMode string
-+
-+const (
-+	// QuicCidEncryptionKeyDeliveryModeLBCManaged has the controller deliver the key to target pods.
-+	QuicCidEncryptionKeyDeliveryModeLBCManaged QuicCidEncryptionKeyDeliveryMode = "LBCManaged"
-+	// QuicCidEncryptionKeyDeliveryModeCustomerManaged surfaces the secret ARN and leaves delivery to the customer.
-+	QuicCidEncryptionKeyDeliveryModeCustomerManaged QuicCidEncryptionKeyDeliveryMode = "CustomerManaged"
-+)
-+
-+// QuicCidEncryptionKeyDelivery defines how the NLB-managed QUIC CID encryption key is delivered to targets.
-+type QuicCidEncryptionKeyDelivery struct {
-+	// mode selects who delivers the key. Defaults to LBCManaged when omitted.
-+	// +optional
-+	// +kubebuilder:default=LBCManaged
-+	Mode QuicCidEncryptionKeyDeliveryMode `json:"mode,omitempty"`
-+}
-+
- // TargetGroupAttribute defines target group attribute.
- type TargetGroupAttribute struct {
- 	// The key of the attribute.
-```
-
-**File**: `apis/gateway/v1/zz_generated.deepcopy.go` (modified, +40/-0)
-```diff
-@@ -922,6 +922,36 @@ func (in *MutualAuthenticationAttributes) DeepCopy() *MutualAuthenticationAttrib
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *QuicCidEncryptionConfiguration) DeepCopyInto(out *QuicCidEncryptionConfiguration) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new QuicCidEncryptionConfiguration.
-+func (in *QuicCidEncryptionConfiguration) DeepCopy() *QuicCidEncryptionConfiguration {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(QuicCidEncryptionConfiguration)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopyInto(out *QuicCidEncryptionKeyDelivery) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new QuicCidEncryptionKeyDelivery.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopy() *QuicCidEncryptionKeyDelivery {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(QuicCidEncryptionKeyDelivery)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *RedirectActionConfig) DeepCopyInto(out *RedirectActionConfig) {
- 	*out = *in
-@@ -1259,6 +1289,16 @@ func (in *TargetGroupProps) DeepCopyInto(out *TargetGroupProps) {
- 		*out = new(int32)
- 		**out = **in
- 	}
-+	if in.QuicCidEncryption != nil {
-+		in, out := &in.QuicCidEncryption, &out.QuicCidEncryption
-+		*out = new(QuicCidEncryptionConfiguration)
-+		**out = **in
-+	}
-+	if in.QuicCidEncryptionKeyDelivery != nil {
-+		in, out := &in.QuicCidEncryptionKeyDelivery, &out.QuicCidEncryptionKeyDelivery
-+		*out = new(QuicCidEncryptionKeyDelivery)
-+		**out = **in
-+	}
- 	if in.EnableMultiCluster != nil {
- 		in, out := &in.EnableMultiCluster, &out.EnableMultiCluster
- 		*out = new(bool)
-```
-
-**File**: `apis/gateway/v1beta1/targetgroupconfig_types.go` (modified, +39/-0)
-```diff
-@@ -222,6 +222,17 @@ type TargetGroupProps struct {
- 	// +optional
- 	TargetControlPort *int32 `json:"targetControlPort,omitempty"`
- 
-+	// quicCidEncryption [Network Load Balancer] configures QUIC connection ID (CID) encryption for the target group.
-+	// This value can't be modified after target group creation.
-+	// +optional
-+	QuicCidEncryption *QuicCidEncryptionConfiguration `json:"quicCidEncryption,omitempty"`
-+
-+	// quicCidEncryptionKeyDelivery [Network Load Balancer] configures how the QUIC CID encryption
-+	// key is delivered to targets. Applies only when quicCidEncryption is enabled. If omitted,
-+	// key delivery defaults to LBCManaged with pod mount auto-injection.
-+	// +optional
-+	QuicCidEncryptionKeyDelivery *QuicCidEncryptionKeyDelivery `json:"quicCidEncryptionKeyDelivery,omitempty"`
-+
- 	// EnableMultiCluster [Application / Network LoadBalancer]
- 	// Allows for multiple Clusters / Services to use the generated TargetGroup ARN
- 	// +optional
-@@ -232,6 +243,34 @@ type TargetGroupProps struct {
- 	Tags *map[string]string `json:"tags,omitempty"`
- }
- 
-+// QuicCidEncryptionConfiguration defines QUIC connection ID (CID) encryption settings for a Network Load Balancer target group.
-+type QuicCidEncryptionConfiguration struct {
-+	// enabled turns on QUIC connection ID encryption for the target group.
-+	// When enabled, NLB automatically creates and manages the encryption key in AWS Secrets Manager.
-+	// This value can't be modified after target group creation.
-+	// +kubebuilder:validation:Required
-+	Enabled bool `json:"enabled"`
-+}
-+
-+// QuicCidEncryptionKeyDeliveryMode selects who delivers the QUIC CID encryption key to targets.
-+// +kubebuilder:validation:Enum=LBCManaged;CustomerManaged
-+type QuicCidEncryptionKeyDeliveryMode string
-+
-+const (
-+	// QuicCidEncryptionKeyDeliveryModeLBCManaged has the controller deliver the key to target pods.
-+	QuicCidEncryptionKeyDeliveryModeLBCManaged QuicCidEncryptionKeyDeliveryMode = "LBCManaged"
-+	// QuicCidEncryptionKeyDeliveryModeCustomerManaged surfaces the secret ARN and leaves delivery to the customer.
-+	QuicCidEncryptionKeyDeliveryModeCustomerManaged QuicCidEncryptionKeyDeliveryMode = "CustomerManaged"
-+)
-+
-+// QuicCidEncryptionKeyDelivery defines how the NLB-managed QUIC CID encryption key is delivered to targets.
-+type QuicCidEncryptionKeyDelivery struct {
-+	// mode selects who delivers the key. Defaults to LBCManaged when omitted.
-+	// +optional
-+	// +kubebuilder:default=LBCManaged
-+	Mode QuicCidEncryptionKeyDeliveryMode `json:"mode,omitempty"`
-+}
-+
- // TargetGroupAttribute defines target group attribute.
- type TargetGroupAttribute struct {
- 	// The key of the attribute.
-```
-
-**File**: `apis/gateway/v1beta1/zz_generated.deepcopy.go` (modified, +40/-0)
-```diff
-@@ -902,6 +902,36 @@ func (in *MutualAuthenticationAttributes) DeepCopy() *MutualAuthenticationAttrib
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *QuicCidEncryptionConfiguration) DeepCopyInto(out *QuicCidEncryptionConfiguration) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new QuicCidEncryptionConfiguration.
-+func (in *QuicCidEncryptionConfiguration) DeepCopy() *QuicCidEncryptionConfiguration {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(QuicCidEncryptionConfiguration)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopyInto(out *QuicCidEncryptionKeyDelivery) {
-+	*out = *in
-+}
-+
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new QuicCidEncryptionKeyDelivery.
-+func (in *QuicCidEncryptionKeyDelivery) DeepCopy() *QuicCidEncryptionKeyDelivery {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(QuicCidEncryptionKeyDelivery)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *RedirectActionConfig) DeepCopyInto(out *RedirectActionConfig) {
- 	*out = *in
-@@ -1239,6 +1269,16 @@ func (in *TargetGroupProps) DeepCopyInto(out *TargetGroupProps) {
- 		*out = new(int32)
- 		**out = **in
- 	}
-+	if in.QuicCidEncryption != nil {
-+		in, out := &in.QuicCidEncryption, &out.QuicCidEncryption
-+		*out = new(QuicCidEncryptionConfiguration)
-+		**out = **in
-+	}
-+	if in.QuicCidEncryptionKeyDelivery != nil {
-+		in, out := &in.QuicCidEncryptionKeyDelivery, &out.QuicCidEncryptionKeyDelivery
-+		*out = new(QuicCidEncryptionKeyDelivery)
-+		**out = **in
-+	}
- 	if in.EnableMultiCluster != nil {
- 		in, out := &in.EnableMultiCluster, &out.EnableMultiCluster
- 		*out = new(bool)
-```
-
-**File**: `config/crd/bases/elbv2.k8s.aws_targetgroupbindings.yaml` (modified, +42/-0)
-```diff
-@@ -404,6 +404,24 @@ spec:
-                     type: object
-                 type: object
-                 x-kubernetes-map-type: atomic
-+              quicCidEncryptionKeyDelivery:
-+                description: |-
-+                  quicCidEncryptionKeyDelivery configures how the QUIC CID encryption key is delivered to the
-+                  target pods. It applies only to QUIC/TCP_QUIC target groups with encryption enabled. If
-+                  omitted, key delivery defaults to LBCManaged with pod mount auto-injection. For LBC-managed
-+                  TargetGroupBindings this is populated from the Service annotation or Gateway
-+                  TargetGroupConfiguration; for a TargetGroupBinding you create yourself against an externally
-+                  managed target group, set it directly here.
-+                properties:
-+                  mode:
-+                    default: LBCManaged
-+                    description: mode selects who delivers the key. Defaults to LBCManaged
-+                      when omitted.
-+                    enum:
-+                    - LBCManaged
-+                    - CustomerManaged
-+                    type: string
-+                type: object
-               registerTargetsWithPodAvailabilityZone:
-                 description: |-
-                   registerTargetsWithPodAvailabilityZone specifies whether cross-account targets are registered with the
-@@ -527,6 +545,30 @@ spec:
-                 description: The generation observed by the TargetGroupBinding controller.
-                 format: int64
-                 type: integer
-+              quicCidEncryption:
-+                description: |-
-+                  QuicCidEncryption reflects the QUIC CID encryption state of the target group.
-+                  The presence of secretArn indicates QUIC CID encryption is enabled.
-+                properties:
-+                  reason:
-+                    description: |-
-+                      Reason describes why the QUIC CID encryption secret is impaired. It is populated only when the
-+                      secret status is impaired and identifies the underlying cause so the condition can be
-+                      diagnosed and resolved.
-+                    type: string
-+                  secretArn:
-+                    description: |-
-+                      SecretArn is the ARN of the NLB-managed Secrets Manager secret holding the QUIC CID
-+                      encryption key. Its presence indicates QUIC CID encryption is enabled on the target group.
-+                    type: string
-+                  secretStatus:
-+                    description: |-
-+                      SecretStatus reflects the health of the QUIC CID encryption secret as reported by the load
-+                      balancer. The secret is active when it is accessible and QUIC CID encryption is operating
-+                      normally, and impaired when the load balancer cannot use the secret and QUIC CID encryption
-+                      is degraded.
-+                    type: string
-+                type: object
-             type: object
-         type: object
-     served: true
-```
-
-**File**: `config/crd/gateway/gateway-crds.yaml` (modified, +116/-0)
-```diff
-@@ -1844,6 +1844,35 @@ spec:
-                     - HTTP2
-                     - GRPC
-                     type: string
-+                  quicCidEncryption:
-+                    description: |-
-+                      quicCidEncryption [Network Load Balancer] configures QUIC connection ID (CID) encryption for the target group.
-+                      This value can't be modified after target group creation.
-+                    properties:
-+                      enabled:
-+                        description: |-
-+                          enabled turns on QUIC connection ID encryption for the target group.
-+                          When enabled, NLB automatically creates and manages the encryption key in AWS Secrets Manager.
-+                          This value can't be modified after target group creation.
-+                        type: boolean
-+                    required:
-+                    - enabled
-+                    type: object
-+                  quicCidEncryptionKeyDelivery:
-+                    description: |-
-+                      quicCidEncryptionKeyDelivery [Network Load Balancer] configures how the QUIC CID encryption
-+                      key is delivered to targets. Applies only when quicCidEncryption is enabled. If omitted,
-+                      key delivery defaults to LBCManaged with pod mount auto-injection.
-+                    properties:
-+                      mode:
-+                        default: LBCManaged
-+                        description: mode selects who delivers the key. Defaults to
-+                          LBCManaged when omitted.
-+                        enum:
-+                        - LBCManaged
-+                        - CustomerManaged
-+                        type: string
-+                    type: object
-                   tags:
-                     additionalProperties:
-                       type: string
-@@ -2045,6 +2074,35 @@ spec:
-                           - HTTP2
-                           - GRPC
-                           type: string
-+                        quicCidEncryption:
-+                          description: |-
-+                            quicCidEncryption [Network Load Balancer] configures QUIC connection ID (CID) encryption for the target group.
-+                            This value can't be modified after target group creation.
-+                          properties:
-+                            enabled:
-+                              description: |-
-+                                enabled turns on QUIC connection ID encryption for the target group.
-+                                When enabled, NLB automatically creates and manages the encryption key in AWS Secrets Manager.
-+                                This value can't be modified after target group creation.
-+                              type: boolean
-+                          required:
-+                          - enabled
-+                          type: object
-+                        quicCidEncryptionKeyDelivery:
-+                          description: |-
-+                            quicCidEncryptionKeyDelivery [Network Load Balancer] configures how the QUIC CID encryption
-+                            key is delivered to targets. Applies only when quicCidEncryption is enabled. If omitted,
-+                            key delivery defaults to LBCManaged with pod mount auto-injection.
-+                          properties:
-+                            mode:
-+                              default: LBCManaged
-+                              description: mode selects who delivers the key. Defaults
-+                                to LBCManaged when omitted.
-+                              enum:
-+                              - LBCManaged
-+                              - CustomerManaged
-+                              type: string
-+                          type: object
-                         tags:
-                           additionalProperties:
-                             type: string
-@@ -2317,6 +2375,35 @@ spec:
-                     - HTTP2
-                     - GRPC
-                     type: string
-+                  quicCidEncryption:
-+                    description: |-
-+                      quicCidEncryption [Network Load Balancer] configures QUIC connection ID (CID) encryption for the target group.
-+                      This value can't be modified after target group creation.
-+                    properties:
-+                      enabled:
-+                        description: |-
-+                          enabled turns on QUIC connection ID encryption for the target group.
-+                          When enabled, NLB automatically creates and manages the encryption key in AWS Secrets Manager.
-+                          This value can't be modified after target group creation.
-+                        type: boolean
-+                    required:
-+                    - enabled
-+                    type: object
-+                  quicCidEncryptionKeyDelivery:
-+        
-```
-
----
-
-### Incident Patch 2: `1091d982` (2026-12-15)
-**Commit Message**: fix(docs): bump docs-publish target to v3.8 (#5012)
-
-**File**: `Makefile` (modified, +1/-1)
-```diff
-@@ -199,7 +199,7 @@ docs-preview: docs-dependencies
- 
- # publish the versioned docs using mkdocs mike util
- docs-publish: docs-dependencies
--	pipenv run mike deploy v3.6 latest -p --update-aliases
-+	pipenv run mike deploy v3.8 latest -p --update-aliases
- 
- # install dependencies needed to preview and publish docs
- docs-dependencies:
-```
-
----
-
-### Incident Patch 3: `006f89f5` (2026-12-14)
-**Commit Message**: Merge pull request #5007 from ndmxjp/fix-tgb-log-field-type
-
-fix: log tgb field as NamespacedName consistently
-
-**File**: `controllers/elbv2/targetgroupbinding_deferred_reconciler.go` (modified, +1/-1)
-```diff
-@@ -65,7 +65,7 @@ func (d *deferredTargetGroupBindingReconcilerImpl) Enqueue(tgb *elbv2api.TargetG
- 	nsn := k8s.NamespacedName(tgb)
- 	if !d.tgbInCache(tgb) {
- 		d.enqueue(nsn)
--		d.logger.Info("enqueued new deferred TGB", "tgb", nsn.Name)
-+		d.logger.Info("enqueued new deferred TGB", "tgb", nsn)
- 	}
- }
- 
-```
-
-**File**: `controllers/elbv2/targetgroupbinding_deferred_reconciler_test.go` (modified, +46/-0)
-```diff
-@@ -1,7 +1,10 @@
- package controllers
- 
- import (
-+	"bufio"
-+	"bytes"
- 	"context"
++import (
++	"context"
 +	"encoding/json"
- 	"github.com/aws/aws-sdk-go-v2/aws"
- 	"github.com/go-logr/logr"
- 	"github.com/stretchr/testify/assert"
-@@ -17,6 +20,7 @@ import (
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/k8s"
- 	testclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
- 	"sigs.k8s.io/controller-runtime/pkg/log"
-+	"sigs.k8s.io/controller-runtime/pkg/log/zap"
- 	"strconv"
- 	"testing"
- 	"time"
-@@ -369,3 +373,45 @@ func TestHandleDeferredItem(t *testing.T) {
- 		})
- 	}
- }
++)
 +
-+// The "tgb" log field must have the same JSON type in every log statement,
-+// otherwise strict-schema log backends reject the conflicting entries.
-+func TestDeferredReconcilerLogsTGBFieldConsistently(t *testing.T) {
-+	buf := &bytes.Buffer{}
-+	logger := zap.New(zap.UseDevMode(false), zap.WriteTo(buf))
-+
-+	k8sSchema := runtime.NewScheme()
-+	clientgoscheme.AddToScheme(k8sSchema)
-+	elbv2api.AddToScheme(k8sSchema)
-+
-+	tgb := &elbv2api.TargetGroupBinding{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      "name",
-+			Namespace: "ns",
-+		},
++// FormatStringTokenForLog formats a StringToken as a plain string for structured logging
++// so unresolved resource references do not serialize as JSON objects alongside string literals.
++func FormatStringTokenForLog(ctx context.Context, token StringToken) string {
++	if token == nil {
++		return ""
 +	}
-+	k8sClient := testclient.NewClientBuilder().WithScheme(k8sSchema).WithObjects(tgb).Build()
++	if resolved, err := token.Resolve(ctx); err == nil {
++		return resolved
++	}
++	raw, err := json.Marshal(token)
++	if err != nil {
++		return ""
++	}
++	var ref struct {
++		Ref string `json:"$ref"`
++	}
++	if err := json.Unmarshal(raw, &ref); err == nil && ref.Ref != "" {
++		return ref.Ref
++	}
++	return string(raw)
++}
 +
-+	dq := workqueue.NewDelayingQueue()
-+	defer dq.ShutDown()
-+	d := NewDeferredTargetGroupBindingReconciler(dq, 5*time.Minute, k8sClient, logger)
-+	impl := d.(*deferredTargetGroupBindingReconcilerImpl)
-+
-+	// logs "enqueued new deferred TGB"
-+	d.Enqueue(tgb)
-+	// logs "TGB checkpoint reset"
-+	impl.handleDeferredItem(k8s.NamespacedName(tgb))
-+
-+	expected := map[string]interface{}{"name": "name", "namespace": "ns"}
-+	entriesWithTGB := 0
-+	sc := bufio.NewScanner(buf)
-+	for sc.Scan() {
-+		var entry map[string]interface{}
-+		assert.NoError(t, json.Unmarshal(sc.Bytes(), &entry))
-+		if v, ok := entry["tgb"]; ok {
-+			entriesWithTGB++
-+			assert.Equal(t, expected, v, "unexpected tgb field in log entry %q", entry["msg"])
++// FormatStringTokensForLog formats a slice of StringTokens into plain strings for structured logging.
++func FormatStringTokensForLog(ctx context.Context, tokens []StringToken) []string {
++	formatted := make([]string, 0, len(tokens))
++	for _, token := range tokens {
++		if token == nil {
++			continue
 +		}
++		formatted = append(formatted, FormatStringTokenForLog(ctx, token))
 +	}
-+	assert.Equal(t, 2, entriesWithTGB)
++	return formatted
 +}
 ```
 
-**File**: `pkg/targetgroupbinding/resource_manager.go` (modified, +2/-2)
+**File**: `pkg/model/core/token_log_test.go` (added, +37/-0)
 ```diff
-@@ -648,7 +648,7 @@ func (m *defaultResourceManager) registerPodEndpoints(ctx context.Context, tgb *
- 	}
- 	err = m.targetsManager.RegisterTargets(ctx, tgb, sdkTargets)
- 	if err != nil && isAZValidationError(err) && !needsPodAZ && !usePodAZForCrossAccount(tgb) {
--		m.logger.Info("RegisterTargets failed with AZ validation error, retrying with pod AZs", "tgb", tgbKey)
-+		m.logger.Info("RegisterTargets failed with AZ validation error, retrying with pod AZs", "tgb", k8s.NamespacedName(tgb))
- 		m.needsPodAZCacheMutex.Lock()
- 		m.needsPodAZCache.Set(tgbKey, true, m.needsPodAZCacheTTL)
- 		m.needsPodAZCacheMutex.Unlock()
-@@ -659,7 +659,7 @@ func (m *defaultResourceManager) registerPodEndpoints(ctx context.Context, tgb *
- 		}
- 		retryErr := m.targetsManager.RegisterTargets(ctx, tgb, sdkTargets)
- 		if retryErr != nil {
--			m.logger.Error(retryErr, "Failed to register targets even with availability zone specified.", "tgb", tgbKey)
-+			m.logger.Error(retryErr, "Failed to register targets even with availability zone specified.", "tgb", k8s.NamespacedName(tgb))
- 			return retryErr
- 		}
- 		return nil
+@@ -0,0 +1,37 @@
++package core
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++)
++
++func TestFormatStringTokenForLog(t *testing.T) {
++	stack := NewDefaultStack(StackID{Namespace: "namespace", Name: "name"})
++	resWithStatus := NewFakeResource(stack, "Fake", "fulfilled", FakeResourceSpec{}, &FakeResourceStatus{FieldB: "sg-12345678"})
++	resWithoutStatus := NewFakeResource(stack, "Fake", "pending", FakeResourceSpec{}, nil)
++
++	ctx := context.Background()
++	assert.Equal(t, "", FormatStringTokenForLog(ctx, nil))
++	assert.Equal(t, "sg-literal", FormatStringTokenForLog(ctx, LiteralStringToken("sg-literal")))
++	assert.Equal(t, "sg-12345678", FormatStringTokenForLog(ctx, resWithStatus.FieldB()))
++	assert.Equal(t, "#/resources/Fake/pending/status/fieldB", FormatStringTokenForLog(ctx, resWithoutStatus.FieldB()))
++}
++
++func TestFormatStringTokensForLog(t *testing.T) {
++	stack := NewDefaultStack(StackID{Namespace: "namespace", Name: "name"})
++	resWithoutStatus := NewFakeResource(stack, "Fake", "pending", FakeResourceSpec{}, nil)
++
++	ctx := context.Background()
++	assert.Equal(t, []string{}, FormatStringTokensForLog(ctx, nil))
++	got := FormatStringTokensForLog(ctx, []StringToken{
++		resWithoutStatus.FieldB(),
++		nil,
++		LiteralStringToken("sg-backend"),
++	})
++	assert.Equal(t, []string{
++		"#/resources/Fake/pending/status/fieldB",
++		"sg-backend",
++	}, got)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5016** (2026-12-15): Update e2e test flag to accept trust store arn or name (@bobert-2)
+- **PR #5015** (2026-12-16): set LeaderElectionReleaseOnCancel to true for faster lease cutover (@cdirubbio)
 - **PR #5012** (2026-12-15): fix(docs): bump docs-publish target to v3.8 (@shraddhabang)
 - **PR #5010** (2026-12-14): cut v3.8.0 release (@shraddhabang)
+- **PR #5008** (2026-12-22): fix: format LB SG and backend SG tokens as strings in structured logs (@Abhaysiri)
 - **PR #5007** (2026-12-14): fix: log tgb field as NamespacedName consistently (@ndmxjp)
-- **PR #5006** (2026-12-14): feat: Support NLB QUIC connection ID (CID) encryption with automated key delivery (@shraddhabang)
-- **PR #5005** (2026-12-11): link to ELB for envoy (@wweiwei-li)
-- **PR #5003** (2026-12-10): fix(gateway): restrict managed SG to prefix lists when only securityGroupPrefixes is set (@shraddhabang)
 
 ---
 
@@ -2345,52 +1787,33 @@ fix: log tgb field as NamespacedName consistently
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Support NLB QUIC connection ID (CID) encryption with automated key delivery
+## X. format LB SG and backend SG tokens as strings in logs
 
 **RULE**:
-When implementing operations in `apis/elbv2/v1beta1/targetgroupbinding_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/model/model_build_security_group.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77babbd1`: Support NLB QUIC connection ID (CID) encryption with automated key delivery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a506c47a`: format LB SG and backend SG tokens as strings in logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/elbv2/v1beta1/targetgroupbinding_types.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/model/model_build_security_group.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// QuicCidEncryptionKeyDeliveryMode selects who delivers the QUIC CID encryption key to targets.
-// +kubebuilder:validation:Enum=LBCManaged;CustomerManaged
-type QuicCidEncryptionKeyDeliveryMode string
-
-const (
-	// QuicCidEncryptionKeyDeliveryModeLBCManaged has the controller deliver the key to target pods.
-	QuicCidEncryptionKeyDeliveryModeLBCManaged QuicCidEncryptionKeyDeliveryMode = "LBCManaged"
-	// QuicCidEncryptionKeyDeliveryModeCustomerManaged surfaces the secret ARN and leaves delivery to the customer.
-	QuicCidEncryptionKeyDeliveryModeCustomerManaged QuicCidEncryptionKeyDeliveryMode = "CustomerManaged"
-)
-
-// QuicCidEncryptionKeyDelivery configures how the NLB-managed QUIC CID encryption key is delivered to targets.
-type QuicCidEncryptionKeyDelivery struct {
-	// mode selects who delivers the key. Defaults to LBCManaged when omitted.
-	// +optional
-	// +kubebuilder:default=LBCManaged
-	Mode QuicCidEncryptionKeyDeliveryMode `json:"mode,omitempty"`
-}
-
-	// quicCidEncryptionKeyDelivery configures how the QUIC CID encryption key is delivered to the
-	// target pods. It applies only to QUIC/TCP_QUIC target groups with encryption enabled. If
-	// omitted, key delivery defaults to LBCManage
+	builder.logger.Info("Auto Create SG", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
+	builder.logger.Info("SG configured via annotation", "LB SGs", core.FormatStringTokensForLog(ctx, lbSGTokens), "backend SG", core.FormatStringTokenForLog(ctx, backendSecurityGroupToken))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	builder.logger.Info("Auto Create SG", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
+	builder.logger.Info("SG configured via annotation", "LB SGs", lbSGTokens, "backend SG", backendSecurityGroupToken)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77babbd1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a506c47a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

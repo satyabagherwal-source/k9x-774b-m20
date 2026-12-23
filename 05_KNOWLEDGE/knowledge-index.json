@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T15:29:02.339Z",
-  "total_verified_learnings": 9393,
+  "last_updated": "2026-12-23T15:41:49.998Z",
+  "total_verified_learnings": 9394,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40152,
+  "total_items": 40161,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218997,8 +218997,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "d9fec06a",
-      "content_hash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
+      "source_version": "dbfeb1d2",
+      "content_hash": "685a6132be126b49bda1ef605e88ca36a6ba5dd3dd7cda84eead46f1f1d445be",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -219076,6 +219076,11 @@
           "number": 15073,
           "title": "CouchDB replication pulled the design documents",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15640,
+          "title": "Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219083,7 +219088,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T01:36:25.695Z",
+      "verified_at": "2026-12-23T15:41:01.133Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219125,10 +219130,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "d9fec06a",
-      "content_hash": "5fd3870df14a21268e7cdc7a581acd0b69182722eca180b9a4dd2671223e0098",
+      "source_version": "dbfeb1d2",
+      "content_hash": "f44674f1ab56fc482a23b08bcf6f72d4bdedbea671034a88917118a75d2d7d9a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:27.067Z"
+      "persisted_at": "2026-12-23T15:41:02.296Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -219137,10 +219142,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "d9fec06a",
-      "content_hash": "88d8ae22220c6295b0c20f687086bc2c6643eecade7e65854b99534ba1e97184",
+      "source_version": "dbfeb1d2",
+      "content_hash": "3111d2695fddbaa726d5c25c257668091182cc954b7598e4a384d6b999a9821c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:27.580Z"
+      "persisted_at": "2026-12-23T15:41:02.778Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -219149,10 +219154,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "d9fec06a",
-      "content_hash": "1db68780e165a505f3ee4a3483c34481fe9e239bad63208d68784fdd822a5071",
+      "source_version": "dbfeb1d2",
+      "content_hash": "6754cfd3f4d3f6bfab7e054786ca6f4f79a50180b7ae9db9463c34314f732015",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:36:27.957Z"
+      "persisted_at": "2026-12-23T15:41:03.120Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -219344,9 +219349,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c364c1cb3f44e57d654ff04061c630aa06be7d4a35d14aff153e8019fce255ac",
+      "content_hash": "8cb0fc14bcf31d4bd2d1f41d9d8aa7ea845ab70e719356b2503a4c473a71cf17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:52.073Z"
+      "persisted_at": "2026-12-23T15:41:49.331Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -219356,9 +219361,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef80b4a8eb1ecd58f047fb38c335e921751726217100d4431e3c13b761f26539",
+      "content_hash": "bf4461758cc6419d4d1a5e0c5d91e08da5b121e9086637d7722d0a3fbb226e7b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:52.488Z"
+      "persisted_at": "2026-12-23T15:41:49.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -219368,9 +219373,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1456961510c8248cfd2e3a11d73bac335ee57b4e90e22faede0a8083fbffc26c",
+      "content_hash": "1b375abc56d7caba2ae116aca7d38accb657a3ab95b12cd1cd7b18bf979f824a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:36:52.867Z"
+      "persisted_at": "2026-12-23T15:41:49.998Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -219938,8 +219943,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "6cb4cb52",
-      "content_hash": "6c904f5940669ef5f7c64f992d1f1cf745454f18a58dbc85657a6cb7e62e5841",
+      "source_version": "01a9fee1",
+      "content_hash": "12e4a1eda2feb1d5ac089661278fe898154eb2f6832d34be8d70c0890e4bdeee",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -220142,6 +220147,11 @@
           "number": 15401,
           "title": "run namespace existence checks off the asyncio event loop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15642,
+          "title": "create a fresh RRFReranker per default async rerank call",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220149,7 +220159,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T05:54:22.332Z",
+      "verified_at": "2026-12-23T15:41:08.760Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220203,10 +220213,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "6cb4cb52",
-      "content_hash": "2201bdd85442ee8833d811ba331c915d6f429e5e668e07053b162efe0d874804",
+      "source_version": "01a9fee1",
+      "content_hash": "1b08b29b55883847677c12d006c840bea8aec76f9bebcbfc2e4bab9cca8d3573",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T05:54:24.118Z"
+      "persisted_at": "2026-12-23T15:41:10.231Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -312763,8 +312773,8 @@
       "slug": "kubernetes-sigs-aws-load-balancer-controller",
       "platform": "github",
       "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "1091d982",
-      "content_hash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
+      "source_version": "a506c47a",
+      "content_hash": "1bf2ce2197397b6984725f2e9e6cf11844a44d10869d52996de360e722d78349",
       "dossier_path": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "promoted_rules": [
@@ -312812,6 +312822,11 @@
           "number": 14149,
           "title": "Support NLB QUIC connection ID (CID) encryption with automated key delivery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15641,
+          "title": "format LB SG and backend SG tokens as strings in logs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -312819,7 +312834,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:56:33.100Z",
+      "verified_at": "2026-12-23T15:41:03.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312861,22 +312876,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "1091d982",
-      "content_hash": "fb1051fde84380f0482f6945d2e2847971a3cbc6cf2145930866a8e01369eee4",
+      "source_version": "a506c47a",
+      "content_hash": "fea4a07e795f55feb3f800bf27f6b292c40dafab50754d5f9b0891fba97dd261",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T09:56:34.045Z"
+      "persisted_at": "2026-12-23T15:41:04.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/kubernetes-sigs-aws-load-balancer-controller-learnings-verification-protocol-emp.md",
-      "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "source_version": "HEAD",
-      "content_hash": "aa559ee67dce68801d08be491c67d65ee9a9466b035427514113db3ff2138759",
+      "relative_path": "08_VERIFICATION/kubernetes-sigs-aws-load-balancer-controller-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs/aws-load-balancer-controller",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "a506c47a",
+      "content_hash": "9611388a59b806d4ae2de8fe4a4f9022435ccf87556f2bb4314fdfb52ea9d1c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T14:21:20.477Z"
+      "persisted_at": "2026-12-23T15:41:05.136Z"
     },
     "rule-9194": {
       "learning_id": "rule-9194",
@@ -328445,7 +328460,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "da51f5ee14129e3e00bc651781f78b347c9c2bc4c3e5dc126c58841670b3afaa",
+      "content_hash": "c9ed1143bc1b8751d68f8bf8a21ae8d9eeedb05e1d27fd4237aba03e8d97a37d",
       "dossier_path": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md",
       "promoted_rules": [
@@ -328470,7 +328485,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:16:22.385Z",
+      "verified_at": "2026-12-23T15:40:53.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328487,9 +328502,9 @@
       "title": "Research & Knowledge Intelligence: thejagstudio/tessera-small Core Invariants",
       "repository": "thejagstudio/tessera-small",
       "source_version": "hf-thejagstudio-tessera-small",
-      "content_hash": "2dd3eb2221f05f68555a6b214ae12bd88719599d70b91f4b45a6c4b18b598f33",
+      "content_hash": "b2f7c70fba7b22f4346b0788cb5f2c69b983026a0b56b0d7d01a450c81251598",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:16:23.346Z"
+      "persisted_at": "2026-12-23T15:40:54.618Z"
     },
     "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password": {
       "item_id": "candidate_directive-sign-local-android-release-builds-with-secrets-from-1password",
@@ -328575,9 +328590,9 @@
       "title": "Research & Knowledge Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
       "repository": "hf-thejagstudio-tessera-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ff6210a9ebd69ee8462681989244586fba21d9116a29067060e261e0bda1ae8",
+      "content_hash": "4d49c5465900763f3854862b555433b8d23ba910ccf3135f65724343e4dfed2a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:16:37.049Z"
+      "persisted_at": "2026-12-23T15:41:42.544Z"
     },
     "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384": {
       "item_id": "candidate_directive-controller-do-not-change-the-workflow-defaults-in-mergeto-fixes-17384",
@@ -333996,10 +334011,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "6cb4cb52",
-      "content_hash": "8cedbc9875876006f1c989585f638dac64a60287e88dc0400c2264504ef9b219",
+      "source_version": "01a9fee1",
+      "content_hash": "2d47bdf1ded897a25e55608f823d604330604823cee6bf3fbba968c412d27bba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T05:54:23.768Z"
+      "persisted_at": "2026-12-23T15:41:09.882Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -564823,6 +564838,135 @@
       "content_hash": "e24e2041f1544d88b9f38357076218073fccb671fc6fcdef7139a63fb343e52e",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T15:28:59.405Z"
+    },
+    "learn-huggingface-zai-org-glm-5-4": {
+      "learning_id": "learn-huggingface-zai-org-glm-5-4",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "zai-org/GLM-5.4",
+      "repository": "zai-org/GLM-5.4",
+      "slug": "hf-zai-org-glm-5.4",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.4",
+      "source_version": "hf-zai-org-glm-5.4",
+      "content_hash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
+      "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-23T15:40:51.049Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-4-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-research-knowledge-intelligence-zai-org-glm-5-4-core-invarian.md",
+      "title": "Research & Knowledge Intelligence: zai-org/GLM-5.4 Core Invariants",
+      "repository": "zai-org/GLM-5.4",
+      "source_version": "hf-zai-org-glm-5.4",
+      "content_hash": "2e0ccca59c1cf5a92a1a865cf0c9260b7d4da339d18e72eda486a41b91f342bb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T15:40:51.843Z"
+    },
+    "rule-15640": {
+      "learning_id": "rule-15640",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15640,
+      "title": "Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "dbfeb1d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T15:41:01.133Z"
+    },
+    "candidate_directive-google-drive-and-onedrive-replication-with-the-real-apis-google-drive-mock-1-3": {
+      "item_id": "candidate_directive-google-drive-and-onedrive-replication-with-the-real-apis-google-drive-mock-1-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W7WX-google-drive-and-onedrive-replication-with-the-real-apis-google-drive-mock-1-3.md",
+      "title": "Google Drive and OneDrive replication with the real APIs (google-drive-mock 1.3.",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ebdd69d3519cb7a3e8c21aa540f61c5f52f8e7add6bb054578acdb8c675f54ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T15:41:48.945Z"
+    },
+    "rule-15641": {
+      "learning_id": "rule-15641",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15641,
+      "title": "format LB SG and backend SG tokens as strings in logs",
+      "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "a506c47a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T15:41:03.732Z"
+    },
+    "candidate_directive-format-lb-sg-and-backend-sg-tokens-as-strings-in-logs": {
+      "item_id": "candidate_directive-format-lb-sg-and-backend-sg-tokens-as-strings-in-logs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V9MV-format-lb-sg-and-backend-sg-tokens-as-strings-in-logs.md",
+      "title": "format LB SG and backend SG tokens as strings in logs",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "a506c47a",
+      "content_hash": "9a8d43b3c06fe4385f19305fd0f4e602130f280ec090efd00898206102fd180e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-23T15:41:04.521Z"
+    },
+    "rule-15642": {
+      "learning_id": "rule-15642",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15642,
+      "title": "create a fresh RRFReranker per default async rerank call",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "01a9fee1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T15:41:08.760Z"
+    },
+    "candidate_directive-create-a-fresh-rrfreranker-per-default-async-rerank-call": {
+      "item_id": "candidate_directive-create-a-fresh-rrfreranker-per-default-async-rerank-call",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VDHQ-create-a-fresh-rrfreranker-per-default-async-rerank-call.md",
+      "title": "create a fresh RRFReranker per default async rerank call",
+      "repository": "lancedb/lancedb",
+      "source_version": "01a9fee1",
+      "content_hash": "1546dc642172f360b99c24dcd588392b463b362d426a5822f1d6264453fa69f7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T15:41:09.519Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-4-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-4-.md",
+      "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.4-learnings Core Invariants",
+      "repository": "hf-zai-org-glm-5.4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "196399543b349bbb3fe84fa09e81005276645cd198ca57fe391326677c75dc36",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T15:41:41.624Z"
     }
   },
   "ai-builder-brain": {

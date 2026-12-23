@@ -24814,5 +24814,17 @@
     "downloads": 18799,
     "qualityScore": 4930,
     "discoveredAt": "2026-12-23T07:54:22.054Z"
+  },
+  {
+    "name": "zai-org/GLM-5.4",
+    "fullName": "zai-org/GLM-5.4",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: zai-org/GLM-5.4 (203 likes, 328 downloads)",
+    "likes": 203,
+    "downloads": 328,
+    "qualityScore": 2358,
+    "discoveredAt": "2026-12-23T15:38:36.617Z"
   }
 ]
