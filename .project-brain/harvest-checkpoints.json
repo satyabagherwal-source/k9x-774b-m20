@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T19:29:12.725Z",
+  "last_updated": "2026-12-23T19:42:56.403Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
-      "verified_at": "2026-12-18T22:31:18.955Z",
+      "content_hash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
+      "verified_at": "2026-12-23T19:42:45.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T22:31:18.955Z"
+      "last_updated": "2026-12-23T19:42:45.764Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "84a4bead0e10bb70d84227767cebc76c28dfe3b24a29edbf18aa7ac3b608d8cb",
-      "verified_at": "2026-12-23T03:36:44.931Z",
+      "content_hash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
+      "verified_at": "2026-12-23T19:42:49.161Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T03:36:44.931Z"
+      "last_updated": "2026-12-23T19:42:49.161Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
-      "verified_at": "2026-12-22T12:55:07.826Z",
+      "content_hash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
+      "verified_at": "2026-12-23T19:42:56.402Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T12:55:07.826Z"
+      "last_updated": "2026-12-23T19:42:56.402Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T19:29:22.686Z",
+  "last_updated": "2026-12-23T19:43:07.298Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-23T18:00:20.318Z",
@@ -353,7 +353,7 @@
       "staged_for_review": 1
     },
     "hmbown-codewhale-learnings.md": {
-      "processed_at": "2026-12-23T03:37:01.188Z",
+      "processed_at": "2026-12-23T19:43:00.974Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1828,7 +1828,7 @@
       "staged_for_review": 1
     },
     "hf-contrastive-lm-clm-v0.1-8b-learnings.md": {
-      "processed_at": "2026-12-18T22:31:35.418Z",
+      "processed_at": "2026-12-23T19:43:03.524Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-22T12:55:19.998Z",
+      "processed_at": "2026-12-23T19:43:04.535Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5248,7 +5248,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 13263,
+  "total_dossiers_evaluated": 13266,
   "total_canonical_promoted": 1180,
-  "total_staged_for_review": 9805
+  "total_staged_for_review": 9807
 }

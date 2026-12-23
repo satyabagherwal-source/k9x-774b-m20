@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T19:29:12.719Z",
-  "total_cycles_completed": 20075,
-  "total_learnings_persisted": 20075,
-  "total_rules_promoted": 16939,
+  "last_updated": "2026-12-23T19:42:56.398Z",
+  "total_cycles_completed": 20078,
+  "total_learnings_persisted": 20078,
+  "total_rules_promoted": 16941,
   "history": [
-    {
-      "timestamp": "2026-12-23T02:19:44.408Z",
-      "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-      "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T02:19:45.652Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-23T02:19:58.768Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-23T02:32:04.029Z",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T19:29:12.719Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:42:45.759Z",
+      "repository": "Contrastive-LM/CLM-v0.1-8B",
+      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:42:49.157Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T19:42:56.398Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T19:29:21.851Z",
+  "last_updated": "2026-12-23T19:43:06.647Z",
   "total_records": 4693,
   "domains": {
     "A": {
@@ -14846,8 +14846,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "2db85fa20652a00b3de10c84979cd01335d1122993923b18d796e7083f7122ac",
-      "created_at": "2026-12-22T12:55:08.705Z"
+      "content_hash": "f6bd5de47572811d721bd1487a7f6b36123a8f2d173b770c2a70085095bf6ed9",
+      "created_at": "2026-12-23T19:42:57.349Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -14915,8 +14915,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "016bbb56d4f9bb4e3c5d595f581b2bb03b1f25bd170ea386a0494c9592db5b7a",
-      "created_at": "2026-12-22T12:55:22.002Z"
+      "content_hash": "169e0894e2dbc731dcf09df41cd7c7dce6482116105da79e03cc488e4242d373",
+      "created_at": "2026-12-23T19:43:06.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -18534,8 +18534,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "b60d5ec9f1fa8fcbe298cc1847c55cc682c75d401a67f83139e18f2367e21413",
-      "created_at": "2026-12-23T03:36:45.662Z"
+      "content_hash": "c6aba90dd412156205524890ccdb03501ee749ae0d9d95691363f52822f76ce5",
+      "created_at": "2026-12-23T19:42:50.157Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -21025,8 +21025,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "0aaf35941ace20465010bb26cb3a07eacc600287aef96c4e0fcc70d346ee3b4a",
-      "created_at": "2026-12-23T03:37:02.305Z"
+      "content_hash": "ec91a1a1d3da69322c858de264640edf703ecc8c277f0713f3081d09c1894a0e",
+      "created_at": "2026-12-23T19:43:02.401Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -31934,8 +31934,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "0db7c58f05b09f3f6ec5070b6df296d2f4e2db7086de44c000cc1cc5deb830fb",
-      "created_at": "2026-12-18T22:31:19.470Z"
+      "content_hash": "779348e7094a4017e2f364de4a2aea916acf1db2f12e307da0c386ed4e0df656",
+      "created_at": "2026-12-23T19:42:46.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -31943,8 +31943,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "369b683b0e650109791514c8220780b258b5b750acf58cd402240b51baa9d35b",
-      "created_at": "2026-12-18T22:31:35.994Z"
+      "content_hash": "c0daface10c443fc1bf848363fa2c5e30d8df9bb29ca34d1ed83f32486a88d32",
+      "created_at": "2026-12-23T19:43:04.061Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",

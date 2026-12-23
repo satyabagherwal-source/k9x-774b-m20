@@ -21391,3 +21391,6 @@
 | `CYCLE-20261223-0K6O` | `2026-12-23T19:29:08.400Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15661` | Yes (`759ee2ab...`) |
 | `CYCLE-20261223-0MD1` | `2026-12-23T19:29:11.221Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15662` | Yes (`6cd63d3f...`) |
 | `CYCLE-20261223-0NI5` | `2026-12-23T19:29:12.701Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15663` | Yes (`db99342a...`) |
+| `CYCLE-20261223-I2UP` | `2026-12-23T19:42:45.745Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`f164fbe6...`) |
+| `CYCLE-20261223-I5H4` | `2026-12-23T19:42:49.144Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15664` | Yes (`953ac5fd...`) |
+| `CYCLE-20261223-IB28` | `2026-12-23T19:42:56.384Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15665` | Yes (`2e5a5bc8...`) |

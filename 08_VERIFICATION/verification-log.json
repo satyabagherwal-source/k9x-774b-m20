@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-PZ5A",
-    "timestamp": "2026-12-21T22:05:31.822Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "18be77da29f45630af441f3d9ad0888db2d723b08bd404b8f7651264b755b5f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-ANRW",
-    "timestamp": "2026-12-21T22:21:36.860Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "87b5e9986cdd8518433b162dc35b38a36bafb07f20c7a4f29721d76855b5a9f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-AVGL",
-    "timestamp": "2026-12-21T22:21:46.821Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "4c0251a1e7d52ec1c41dd0cc2ae0530d0e9836a4d8255c0a93f3f0be25fc0d98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-AVWL",
     "timestamp": "2026-12-21T22:21:47.397Z",
     "repository": "tailscale/tailscale",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "db99342ab8d36a96b6aa5b5c7df4e0351dd1491c0232227642246e8577907ab5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-I2UP",
+    "timestamp": "2026-12-23T19:42:45.745Z",
+    "repository": "Contrastive-LM/CLM-v0.1-8B",
+    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+    "contentHash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-I5H4",
+    "timestamp": "2026-12-23T19:42:49.144Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-IB28",
+    "timestamp": "2026-12-23T19:42:56.384Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

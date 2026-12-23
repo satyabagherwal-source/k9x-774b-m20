@@ -21424,3 +21424,6 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `d6835d83` | Multi-dimensional audit evidence | 2026-12-23T19:29:08.406Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e472fc3d` | Multi-dimensional audit evidence | 2026-12-23T19:29:11.228Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `3f15bbdd` | Multi-dimensional audit evidence | 2026-12-23T19:29:12.709Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-23T19:42:45.751Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `f057010a` | Multi-dimensional audit evidence | 2026-12-23T19:42:49.150Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `b79cfead` | Multi-dimensional audit evidence | 2026-12-23T19:42:56.390Z |

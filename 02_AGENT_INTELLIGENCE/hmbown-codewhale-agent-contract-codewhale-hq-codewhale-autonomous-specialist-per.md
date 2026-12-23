@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/Hmbown/Codewhale",
-  "source_version": "458e0d63",
+  "source_version": "f057010a",
   "license": "MIT",
-  "timestamp": "2026-12-23T03:36:45.313Z",
+  "timestamp": "2026-12-23T19:42:49.661Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `458e0d63`).  
-> **License**: MIT | **Timestamp**: `2026-12-23T03:36:45.313Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `f057010a`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T19:42:49.661Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,17 +29,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T03:36:43.563Z  
+> **Harvest Timestamp**: 2026-12-23T19:42:47.128Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `codewhale-hq/Codewhale`
-- **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
+- **Description**: Open-source agent for terminal, web, and desktop. Contributions always welcome!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41313 stars
+- **Stars / Engagement**: 41312 stars
 
 ---
 
@@ -1886,11 +1886,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7886** (2026-12-21): **Runtime API returns 500 on session save when source costs sum one ULP above the stored total**
-  *Symptoms*: ## What happened  After a turn completed, `PUT /v1/sessions` returned HTTP 500 with this message.  ```text Failed to reconcile thread source accounting: session cost has no exact legacy/source decomposition ```  The reply was present in the runtime thread, but the saved session still ended at the previous turn. I reproduced this directly against the local Runtime API with an isolated profile, without a desktop client or a model request.  ## Reproduction  1. Resume a saved session with multiple settled primary usage sources. The session total was accumulated as the turns completed. 2. Save the resumed thread with `PUT /v1/sessions` and its `thread_id`. 3. When summing the same contributions in fingerprint order produces a slightly higher CNY subtotal, the save can fail before publication. In my isolated replay, changing only the traversal order gave HTTP 200. Raising the test total by one representable step also gave HTTP 200.  This minimal Rust example reproduces the failing comparison using synthetic values.  ```rust let total = (0.1_f64 + 0.4) + 1.8; let old = (0.1_f64 + 1.8) + 0.4; assert_eq!(old, total.next_up()); assert!(total + f64::EPSILON < old); ```  The gap is 4.44e-16. At this magnitude, adding the fixed absolute epsilon to the smaller value still leaves it below the larger one.  ## Expected behavior  A rounding difference from reordering the same nonnegative costs should allow the save to complete. Real deficits, invalid amounts and inconsistent coverage counters 
+- **Issue #7930** (2026-12-23): **Agent View keeps the default blue selection after a theme is imported**
+  *Symptoms*: After importing a theme, most of the terminal switches to the new colors, but Agent View keeps some of the default navy ones. The selected row is the most visible: it stays blue on a warm theme.  **Version:** 0.10.6 (`a09cc877ef35`), official Linux x64 build, 256-color terminal with truecolor on.  **Steps** 1. Save a warm Base16 scheme, for example `base00: "#1f1a24"`, `base02: "#3a3244"`, `base0D: "#e39a6b"`. 2. Run `/theme import <file>`. Codewhale imports it and switches to it. 3. Press `F6`.  **What happened** - The selected row is painted `#1A2C63`. The imported theme file has `selection_bg: "#3a3244"` and `elevated_bg: "#332e36"`. - The divider between the list and the conversation is also still blue. - The panel background, title and key hints do use the imported theme.  **Cause** `render_row` in `crates/tui/src/tui/agent_view/render.rs` is passed the active `theme` but styles the selected row with the constants `palette::SURFACE_ELEVATED` and `palette::TEXT_PRIMARY`. The divider uses `palette::BORDER_COLOR`. Other rows and labels in the same file use `palette::TEXT_MUTED` and `palette::TEXT_PRIMARY`.  **Done when** - Every color in Agent View comes from the active theme. - A test renders Agent View with an imported theme and fails if a default palette color appears. - Other views that still read the `palette::` constants directly are checked the same way.  --- _Generated by [Claude Code](https://claude.ai/code)_
 
-- **Issue #7755** (2026-12-10): **bug(tui): resumed sessions drop saved tool cards except plan and data**
-  *Symptoms*: ## Summary  Resuming a tool-heavy session drops most saved tool cards. The replay projection rebuilds only `update_plan` and `show_data`, so read, shell, write/edit/patch, review, MCP, image and search work disappears from the resumed transcript.  ## Evidence  - `crates/tui/src/tui/history.rs:955-989` handles only those two tool families. - PR #7745 restores the other tool cards, marks unpaired calls stopped, preserves saved failures, and restores workspace-relative labels and locale. - The PR reports 139 focused history tests passing, but no live `/resume` PTY acceptance has run.  ## Acceptance  - Merge #7745 after review. - Resume a saved 0.10.5 session containing every supported tool family. - Verify completed, failed and interrupted/unpaired calls render honestly and keep their output readable. - Verify path labels and locale remain stable after resume. 
+- **Issue #7919** (2026-12-23): **Copies of the same helper disagree: wrong MiMo key message, unclear lock error on Windows, overlong Fleet status**
+  *Symptoms*: ## What happens now - Xiaomi MiMo users on pay-as-you-go who have set only a token-plan key get a provider rejection instead of "key missing". - On Windows, opening a Chat session that another process owns shows a raw system error. - Inspecting a finished Fleet worker on the command line can print up to 4,000 characters in one status line.  ## Where (line numbers are approximate, from the 0.10.6 candidate) `crates/runtime/src/config.rs`: `xiaomi_mimo_env_api_key_for_runtime` (6557, 9314), `active_provider_env_api_key_source` (11955). `runtime/src/config/credential_resolve.rs`: `resolve_credential_source` (186). `engine/src/provider_readiness.rs`: `explicit_provider_credential_present` (470). `app-server/src/runtime_chat_relay.rs`: `RelayScopeLock` (1850). `engine/src/fleet/control.rs`: `event_label` (94). `app-server/src/runtime_api.rs`: `fleet_event_label` (7545).  ## Suggested change One commit each: 1. Use one MiMo rule that knows the billing mode, for the lookup and for every "is a key set?" check. Keep the variable name in messages. 2. Use `codewhale_util::lock` and `is_contention` in the relay. 3. Shorten the summary to 160 characters in `event_label` and delete the API copies.  ## What must not change Other providers' key lookup. Old and new versions still exclude each other through the lock. Safe file-open flags stay. API label text stays the same. The full Fleet answer stays in the event.  ## Done when The runtime has a twin of `xiaomi_mimo_pay_as_you_go_mode_never_f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1907,546 +1907,892 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6eba4a1` (2026-12-22)
-**Commit Message**: fix(security): tighten command review, path rules and session access
+### Incident Patch 1: `c85a41e1` (2026-12-23)
+**Commit Message**: fix: align MiMo key checks, relay lock contention and Fleet labels
 
-Auto-Review runs a command without a reviewer only when it recognizes the
-whole argument list. Command and file rules follow the program and file a
-call reaches. Git reads start no programs named by the repository. Sessions
-with limited access cannot hand work to a conversation that has more. Logs,
-exports and crash reports hide credentials.
+Xiaomi MiMo pay-as-you-go routes now use the billing-mode-aware env
+variable rule for key lookup and every presence check, so a token-plan
+key alone reports a missing API key instead of reaching the provider.
+The unchanged TUI doctor indicator and other providers keep their paths.
 
-Also fixes composer selection, mixed line endings in patches, the prompt
-cache after steps with many tool calls, and several smaller reports.
+The Runtime Chat owner lock now uses codewhale_util::lock contention
+and unlock, so Windows contention errors retry and report clearly while
+old and new versions still exclude each other.
 
-Credits for each report are in CHANGELOG.md and docs/CONTRIBUTORS.md.
+Fleet Completed event labels bound the summary to 160 characters in the
+engine helper, and the app-server copy is removed so both surfaces agree;
+the full answer stays in the event payload.
 
-Co-authored-by: 7jrxt42BxFZo4iAnN4CX <[REDACTED_EMAIL]>
-Co-authored-by: Android-Login-Analysis <[REDACTED_EMAIL]>
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Fixes #7919.
 
-**File**: `Cargo.lock` (modified, +3/-0)
+Checks: check-file-size-budget.py; compile-changelog.py --check; rustfmt --check;
+cargo test -p codewhale-runtime xiaomi_mimo (8 passed);
+cargo test -p codewhale-engine --lib fleet::control (17 passed);
+cargo test -p codewhale-engine --lib provider_readiness (31 passed);
+cargo test -p codewhale-app-server runtime_chat_relay (18 passed).
+
+**File**: `changes/fleet-event-label-summary.md` (added, +5/-0)
 ```diff
-@@ -1376,11 +1376,13 @@ name = "codewhale-execpolicy"
- version = "0.10.6"
- dependencies = [
-  "anyhow",
-+ "codewhale-paths",
-  "codewhale-protocol",
-  "regex",
-  "serde",
-  "serde_json",
-  "shlex 2.0.1",
-+ "tempfile",
-  "toml 1.2.1+spec-1.1.0",
- ]
+@@ -0,0 +1,5 @@
++---
++section: Fixed
++issues: #7919
++---
++Fleet worker event labels keep a long Completed summary to a short one-line excerpt while the full answer stays in the event payload.
+```
+
+**File**: `changes/runtime-chat-lock-contention.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++section: Fixed
++issues: #7919
++---
++Runtime Chat owner-lock contention on Windows is now recognized and retried like Unix contention, so a same-process reopen no longer fails spuriously.
+```
+
+**File**: `changes/xiaomi-mimo-pay-as-you-go-key.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++section: Fixed
++issues: #7919
++---
++A Xiaomi MiMo pay-as-you-go route now reports a missing API key instead of accepting a token-plan environment variable and failing at the provider.
+```
+
+**File**: `crates/app-server/src/runtime_api.rs` (modified, +3/-78)
+```diff
+@@ -110,8 +110,8 @@ use codewhale_engine::tools::subagent::{
+ pub(super) use codewhale_models::{ContentBlock, Message};
+ use codewhale_protocol::fleet::{
+     FleetArtifactKind, FleetEventReplay, FleetRun, FleetRunId, FleetRuntimeEvent,
+-    FleetRuntimeTarget, FleetSecurityPolicy, FleetTaskSpec, FleetWorkerEventPayload,
+-    FleetWorkerSpec, FleetWorkerStatus, FleetWorkflowDescriptor, FleetWorkflowKind,
++    FleetRuntimeTarget, FleetSecurityPolicy, FleetTaskSpec, FleetWorkerSpec, FleetWorkerStatus,
++    FleetWorkflowDescriptor, FleetWorkflowKind,
+ };
+ use codewhale_runtime::skill_state::SkillStateStore;
  
-@@ -2041,6 +2043,7 @@ dependencies = [
-  "codewhale-models",
-  "codewhale-paths",
-  "codewhale-protocol",
-+ "codewhale-sanitize",
-  "codewhale-telemetry",
-  "futures-util",
-  "gix",
-```
-
-**File**: `changes/ask-rules-every-spelling.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @Android-Login-Analysis
-+---
-+A command `ask` rule in `permissions.toml` now prompts for every spelling of that command, including a full path, quoting, a wrapper or a chained command, as `deny` rules already did.
-```
-
-**File**: `changes/auto-review-known-arguments.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @manus-pi, @zachary-satterly
-+---
-+Auto-Review now runs a shell command without review only when it recognizes the whole argument list. Options that run other programs, package installers such as `npm install` and `pip install`, `cmake`, `ninja`, programs named by path, commands that change shell variables or settings, and options it does not know go to the reviewer. Ordinary reads, tests, builds and simple workspace writes still run on their own.
-```
-
-**File**: `changes/auto-review-target-directory.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @yjhannis
-+---
-+Auto-Review reads the target directory of `cp`, `mv`, `ln` and `install` in every spelling the tools accept, so copies into protected folders or outside the workspace are held.
-```
-
-**File**: `changes/automation-due-trigger-retry-pause.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+When a delayed task is due but cannot start yet, Codewhale now pauses for a second before trying again instead of retrying nonstop and using a full CPU core.
-```
-
-**File**: `changes/deny-rules-run-time-subcommand.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Security
-+---
-+A `deny` or `ask` command rule such as `git push` now holds when the subcommand is a variable, substitution or glob that is only known when the command runs. Commands with run-time arguments elsewhere, such as `git log $FLAGS`, still run.
-```
-
-**File**: `changes/fix-composer-collapsed-selection.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+Text you type or paste after pressing Shift with an arrow, Home or End key that selected nothing no longer disappears on the next keystroke.
-```
-
-**File**: `changes/fix-config-edit-editor-arguments.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+section: Fixed
-+---
-+`codewhale config edit` now accepts an editor with arguments on macOS and Linux, such as `EDITOR="code --wait"`. It ignores a blank `VISUAL` and says so when the setting names no editor to run.
-```
-
----
-
-### Incident Patch 2: `c626c661` (2026-12-22)
-**Commit Message**: fix(trust): apply folder trust to Fleet selection everywhere and say so
-
-The merged fix gated a folder's Fleet at three launch sites. Sub-agents,
-app-server and the manager resolved it through load_effective_roster without
-that check. The decision now lives in resolve_selected_fleet, so every caller
-gets the same answer, and --no-project-config is honoured there too. The
-personal selection still applies in every folder.
-
-A skipped .env or Fleet was silent. Startup, exec and serve now name what was
-ignored and how to trust the folder. Choosing a Fleet for an untrusted folder
-is refused with the reason instead of saving a choice that would not apply.
-
-The .env loader moves from lib.rs to workspace_dotenv.rs unchanged apart from
-reading and applying being separate steps, which keeps lib.rs under budget.
-Tests that select a folder Fleet now trust the folder first.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `changes/fix-folder-trust-env-and-fleet.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+section: Security
-+credit: @Zechariah-0703
-+---
-+**Trust a folder before its keys and Fleet apply.** Codewhale now uses the API keys in a folder's `.env`, and the Fleet that folder selects, only when you trust the folder. This also covers sub-agents. If something was ignored, Codewhale says what and how to trust the folder: run `/trust on --save` there, then start Codewhale again. Your own keys and Fleet choice work everywhere, as before.
-```
-
-**File**: `crates/engine/src/fleet/identity.rs` (modified, +2/-0)
-```diff
-@@ -591,6 +591,7 @@ model = "qwen/qwen3.7-plus"
-         )
-         .unwrap();
-         save_fleet(&fleet, FleetScope::Workspace, workspace.path()).unwrap();
-+        crate::test_support::trust_workspace(workspace.path());
-         set_selected(&fleet.name, FleetScope::Workspace, workspace.path()).unwrap();
-         let roster = load_effective_roster(&Default::default(), workspace.path(), None);
-         assert!(
-@@ -886,6 +887,7 @@ model = "qwen/qwen3.7-plus"
-         let workspace = tempfile::TempDir::new().expect("workspace");
-         let fleets = workspace.path().join(".codewhale/fleets");
-         std::fs::create_dir_all(&fleets).unwrap();
-+        crate::test_support::trust_workspace(workspace.path());
-         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
-         std::fs::write(
-             fleets.join("broken.toml"),
-```
-
-**File**: `crates/engine/src/fleet/manager.rs` (modified, +5/-5)
-```diff
-@@ -3753,7 +3753,6 @@ mod tests {
-         provider: Option<&str>,
-     ) {
-         use crate::fleet::store::{FleetFile, FleetMember, FleetScope, save_fleet, set_selected};
+@@ -7514,7 +7514,7 @@ fn fleet_event_json(event: &codewhale_protocol::fleet::FleetWorkerEvent) -> Valu
+         "worker_id": event.worker_id.clone(),
+         "task_id": event.task_id.clone(),
+         "timestamp": event.timestamp.clone(),
+-        "label": fleet_event_label(&event.payload),
++        "label": codewhale_engine::fleet::control::event_label(&event.payload),
+         "payload": event.payload.clone(),
+     })
+ }
+@@ -7553,81 +7553,6 @@ fn artifact_kind_label(kind: &FleetArtifactKind) -> String {
+     }
+ }
+ 
+-/// Bound on the `Completed.summary` excerpt inside a lifecycle event label.
+-const FLEET_EVENT_LABEL_SUMMARY_CHARS: usize = 160;
 -
-         let mut fleet = FleetFile::new("Manager Test Fleet".to_string(), None).unwrap();
-         fleet.members = members
-             .iter()
-@@ -3770,6 +3769,7 @@ mod tests {
-             })
-             .collect();
-         save_fleet(&fleet, FleetScope::Workspace, workspace).unwrap();
-+        crate::test_support::trust_workspace(workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, workspace).unwrap();
-     }
- 
-@@ -6937,6 +6937,7 @@ esac
-         let tmp = TempDir::new().unwrap();
-         let fleets = tmp.path().join(".codewhale/fleets");
-         std::fs::create_dir_all(&fleets).unwrap();
-+        crate::test_support::trust_workspace(tmp.path());
-         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
-         std::fs::write(
-             fleets.join("broken.toml"),
-@@ -6958,11 +6959,10 @@ esac
-             )
-             .expect_err("a broken explicit Fleet must block dispatch");
- 
-+        let message = format!("{error:#}");
-         assert!(
--            error
--                .to_string()
--                .contains("Selected folder Fleet `Broken` is invalid or unreadable"),
--            "{error:#}"
-+            message.contains("Selected folder Fleet `Broken` is invalid or unreadable"),
-+            "{message}"
-         );
-         assert!(manager.rebuild_state().unwrap().runs.is_empty());
-     }
+-fn fleet_event_label(payload: &FleetWorkerEventPayload) -> String {
+-    match payload {
+-        FleetWorkerEventPayload::Queued => "queued".to_string(),
+-        FleetWorkerEventPayload::Leased { .. } => "leased".to_string(),
+-        FleetWorkerEventPayload::Starting => "starting".to_string(),
+-        FleetWorkerEventPayload::Running => "running".to_string(),
+-        FleetWorkerEventPayload::ModelWait { model } => model
+-            .as_ref()
+-            .map(|model| format!("model_wait model={model}"))
+-            .unwrap_or_else(|| "model_wait".to_string()),
+-        FleetWorkerEventPayload::RunningTool { tool, call_id } => call_id
+-            .as_ref()
+-            .map(|call_id| format!("running_tool tool={tool} call_id={call_id}"))
+-            .unwrap_or_else(|| format!("running_tool tool={tool}")),
+-        FleetWorkerEventPayload::WorkflowEvent {
+-            workflow_run_id,
+-            event,
+-        } => event
+-            .get("type")
+-            .and_then(serde_json::Value::as_str)
+-            .map(|kind| format!("workflow_event run_id={workflow_run_id} type={kind}"))
+-            .unwrap_or_else(|| format!("workflow_event run_id={workflow_run_id}")),
+-        FleetWorkerEventPayload::Heartbeat { .. } => "heartbeat".to_string(),
+-        FleetWorkerEventPayload::UsageReport {
+-            input_tokens,
+-            output_tokens,
+-        } => format!("usage_report input={input_tokens} output={output_tokens}"),
+-        FleetWorkerEventPayload::Artifact(artifact) => {
+-            format!("artifact kind={}", artifact_kind_label(&artifact.kind))
+-        }
+-        // `summary` may carry the worker's bounded final-answer excerpt (up
+-        // to a few thousand chars); the label is a one-line status surface,
+-        // so it gets a short excerpt while `payload` keeps the full text.
+-        FleetWorkerEventPayload::Completed { exit_code, summary } => match (
+-            exit_code,
+-            summary
+-                .as_deref()
+-                .map(|summary| truncate_text(summary, FLEET_EVENT_LABEL_SUMMARY_CHARS)),
+-        ) {
+-            (Some(code), Some(summary)) => format!("completed exit_code={code} {summary}"),
+-            (Some(code), None) => format!("completed exit_code={code}"),
+-            (None, Some(summary)) => format!("completed {summary}"),
+-            (None, None) => "completed".to_string(),
+-        },
+-        FleetWorkerEventPayload::Failed {
+-            reason,
+-            recoverable,
+-        } => {
+-            format!("failed recoverable={recoverable} reason={reason}")
+-        }
+-        FleetWorkerEventPayload::Cancelled { cancelled_by } => cancelled_by
+-            .as_ref()
+-            .map(|by| format!("cancelled by={by}"))
+-            .unwrap_or_else(|| "cancelled".to_string()),
+-        FleetWorkerEventPayload::Interrupted { signal } => signal
+-            .as_ref()
+-            .map(|signal| format!("interrupted signal={signal}"))
+-            .unwrap_or_else(|| "interrupted".to_string()),
+-        FleetWorkerEventPayload::Stale { last_heartbeat_at } => last_heartbeat_at
+-            .as_ref()
+-            .map(|ts| format!("stale last_heartbeat_at={ts}"))
+-            .unwrap_or_else(|| "stale".to_string()),
+-        FleetWorkerEventPayload::Restarted { restart_count } => {
+-            format!("restarted count={restart_count}")
+-        }
+-        FleetWorkerEventPayload::Escalated { channel, alert_id } => alert_id
+-            .as_ref()
+-            .map(|alert_id| format!("escalated channel={channel} alert_id={alert_id}"))
+-            .unwrap_or_else(|| format!("escalated channel={channel}")),
+-    }
+-}
+-
+ /// One entry in the served slash-command catalog (`GET /v1/commands`, #6178).
+
 ```
 
-**File**: `crates/engine/src/fleet/members.rs` (modified, +3/-0)
+**File**: `crates/app-server/src/runtime_chat_relay.rs` (modified, +16/-50)
 ```diff
-@@ -700,6 +700,7 @@ mod tests {
-         let model = "shared-wire-model";
-         let fleet = fleet_with(Some(("TeamA", model)), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "teama", model, &[]).unwrap(),
-@@ -729,6 +730,7 @@ mod tests {
-         let (_temp, _home, workspace) = isolated_workspace();
-         let fleet = fleet_with(Some(("meta", "muse-spark-1.3")), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "MUSE", "muse-spark-1.3", &[]).unwrap(),
-@@ -885,6 +887,7 @@ mod tests {
-         let lower = "preview-fixture";
-         let fleet = fleet_with(Some(("openrouter", upper)), &[]);
-         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
-+        crate::test_support::trust_workspace(&workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
-         assert!(matches!(
-             add_fleet_model(&workspace, "openrouter", lower, &[]).unwrap(),
-```
-
-**File**: `crates/engine/src/fleet/store.rs` (modified, +53/-3)
-```diff
-@@ -279,6 +279,10 @@ pub enum FleetStoreError {
-     Parse { path: String, message: String },
-     #[error("a fleet named `{name}` already exists at {path}; rename it or choose another name")]
-     NameTaken { name: String, path: String },
-+    #[error(
-+        "this folder cannot choose a Fleet because it is not trusted, or --no-project-config is on; run /trust on --save first, or select the Fleet for yourself"
-+    )]
-+    FolderNotTrusted,
- }
- 
- impl FleetStoreError {
-@@ -305,6 +309,9 @@ impl FleetStoreError {
-             Self::NameTaken { name, path } => tr(locale, MessageId::FleetStoreErrorNameTaken)
-                 .replace("{name}", name)
-                 .replace("{path}", path),
-+            Self::FolderNotTrusted => {
-+                tr(locale, MessageId::FleetStoreErrorFolderNotTrusted).into_owned()
-+            }
+@@ -291,7 +291,7 @@ impl RuntimeChatRelayHost {
+                 // ownership hides the cause (#5735's flake evidence).
+                 let contention = error
+                     .downcast_ref::<std::io::Error>()
+-                    .is_some_and(|io| io.kind() == std::io::ErrorKind::WouldBlock);
++                    .is_some_and(codewhale_util::lock::is_contention);
+                 if contention {
+                     "Another Codewhale process already owns this Runtime Chat account session."
+                         .to_string()
+@@ -1847,14 +1847,14 @@ impl RelayScopeLock {
+             file.set_permissions(fs::Permissions::from_mode(0o600))
+                 .context("protect Runtime Chat owner lock")?;
          }
+-        // Same-process drop-then-reopen can observe WouldBlock for a brief
++        // Same-process drop-then-reopen can observe contention for a brief
+         // window while the previous fd is still closing (#5735). Retry only
+         // that contention; a lock that stays held is still ownership.
+         let deadline = Instant::now() + Duration::from_millis(25);
+         loop {
+-            match Self::try_lock_exclusive(&file) {
++            match codewhale_util::lock::try_lock_exclusive(&file) {
+                 Ok(()) => break,
+-                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                Err(error) if codewhale_util::lock::is_contention(&error) => {
+                     if Instant::now() >= deadline {
+                         return Err(error).context("acquire Runtime Chat owner lock");
+                     }
+@@ -1868,57 +1868,13 @@ impl RelayScopeLock {
+         }
+         Ok(Self { _file: file })
+     }
+-
+-    fn try_lock_exclusive(file: &File) -> std::io::Result<()> {
+-        #[cfg(unix)]
+-        {
+-            use std::os::fd::AsRawFd as _;
+-            // SAFETY: `file` owns a valid descriptor for the duration of the
+-            // call and remains alive in `Self` for the full lock lifetime.
+-            if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+-                return Err(std::io::Error::last_os_error());
+-            }
+-            Ok(())
+-        }
+-        #[cfg(windows)]
+-        {
+-            use std::os::windows::io::AsRawHandle as _;
+-            use windows_sys::Win32::Storage::FileSystem::LockFile;
+-            // SAFETY: `file` owns a valid handle that remains alive in `Self`.
+-            if unsafe { LockFile(file.as_raw_handle() as _, 0, 0, u32::MAX, u32::MAX) } == 0 {
+-                return Err(std::io::Error::last_os_error());
+-            }
+-            Ok(())
+-        }
+-        #[cfg(not(any(unix, windows)))]
+-        {
+-            let _ = file;
+-            Ok(())
+-        }
+-    }
+ }
+ 
+ impl Drop for RelayScopeLock {
+     fn drop(&mut self) {
+         // close() also releases, but unlocking first lets a same-process
+         // reopen proceed without racing the previous fd's teardown (#5735).
+-        #[cfg(unix)]
+-        {
+-            use std::os::fd::AsRawFd as _;
+-            // SAFETY: Drop runs only while `_file` still owns this descriptor.
+-            unsafe {
+-                libc::flock(self._file.as_raw_fd(), libc::LOCK_UN);
+-            }
+-        }
+-        #[cfg(windows)]
+-        {
+-            use std::os::windows::io::AsRawHandle as _;
+-            use windows_sys::Win32::Storage::FileSystem::UnlockFile;
+-            // SAFETY: Drop runs only while `_file` still owns this handle.
+-            unsafe {
+-                UnlockFile(self._file.as_raw_handle() as _, 0, 0, u32::MAX, u32::MAX);
+-            }
+-        }
++        codewhale_util::lock::unlock(&self._file);
      }
  }
-@@ -995,16 +1002,34 @@ pub fn delete_fleet(
- /// The active selection: workspace selection wins, then the personal
- /// user-global default. Each file is scope-explicit; a workspace selection
- /// can never hide the personal Fleet — the personal default is only overridden
--/// for this folder, visibly.
-+/// for this folder, visibly. A folder that is not trusted, or a session started
-+/// with `--no-project-config`, uses only the personal selection.
- pub fn resolve_selected_fleet(workspace: &Path) -> Result<Option<SelectedFleet>, FleetStoreError> {
--    resolve_selected_fleet_with_workspace(workspace, true)
-+    resolve_selected_fleet_with_workspace(workspace, workspace_selection_allowed(workspace))
-+}
-+
-+fn workspace_selection_allowed(workspace: &Path) -> bool {
-+    super::roster::project_agent_profiles_enabled()
-+        && codewhale_runtime::config::is_workspace_trusted(workspace)
-+}
-+
-+/// The Fleet this folder selects but an untrusted session does not use.
-+#[must_use]
-+pub fn ignored_workspace_selection(workspace: &Path) -> Option<String> {
-+    let dir = workspace_fleets_dir(workspace);
-+    if workspace_selection_allowed(workspace)
-+        || personal_fleets_dir().is_ok_and(|personal| personal == dir)
-+    {
-+        return None;
-+    }
-+    read_selection(&dir)
- }
  
- /// Resolve the active Fleet selection, ignoring workspace-local
- /// `.codewhale/fleets/selected` when `allow_workspace_selection` is `false`
- /// (untrusted workspace or `--no-project-config`). Personal user-global
- /// selection still applies.
--pub fn resolve_selected_fleet_with_workspace(
-+fn resolve_selected_fleet_with_workspace(
-     workspace: &Path,
-     allow_workspace_selection: bool,
- ) -> Result<Option<SelectedFleet>, FleetStoreError> {
-@@ -1101,6 +1126,9 @@ pub fn set_selected(
-     scope: FleetScope,
-     workspace: &Path,
- ) -> Result<PathBuf, FleetStoreError> {
-+    if scope == FleetScope::Workspace && !workspace_selection_allowed(workspace) {
-+        return Err(FleetStoreError::FolderNotTrusted);
-+    }
-     let (root, dir) = ensure_fleets_dir(scope, workspace)?;
-     let name = name.trim();
-     let exists_in_scope = |target: FleetScope| {
-@@ -1352,6 +1380,7 @@ mod tests {
-         .unwrap();
-         let fleet = sample_fleet();
-         assert!(save_fleet(&fleet, FleetScope::Workspace, linked.path()).is_err());
-+        crate::test_support::trust_workspace(linked.path());
-         assert!(set_selected("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
-         assert!(delete_fleet("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
-         assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
-@@ -1909,6 +1938,26 @@ role = "scout"
- 
-         // Workspace selection overrides for this folder only.
-         save_fleet(&fleet, FleetScope::Workspace, ws.path()).unwrap();
-+        assert!(matches!(
-+            set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()),
-+            Err(FleetStoreError::FolderNotTrusted)
-+        ));
-+        std::fs::write(
-+            workspace_fleets_dir(ws.path()).join(SELECTED_FILE),
-+            "DeepSeek Flash\n",
-+        )
-+        .unwrap();
-+        assert_eq!(
-+            selected_fleet(ws.path()).map(|selected| selected.scope),
-+            Some(FleetScope::Personal),
-+            "an untrusted folder's selection is not used"
+@@ -2418,7 +2374,17 @@ mod tests {
+         fs::create_dir_all(&first_path).unwrap();
+         let lock_path = first_path.join(SCOPE_LOCK_FILE);
+         let first_lock = RelayScopeLock::acquire(&lock_path).unwrap();
+-        assert!(RelayScopeLock::acquire(&lock_path).is_err());
++        let contended = RelayScopeLock::acquire(&lock_path).unwrap_err();
++        assert!(
++            contended
++                .downcast_ref::<std::io::Error>()
++                .is_some_and(codewhale_util::lock::is_contention)
 +        );
-+        assert_eq!(
-+            ignored_workspace_selection(ws.path()).as_deref(),
-+            Some("DeepSeek Flash")
++        assert!(
++            contended
++                .to_string()
++                .contains("acquire Runtime Chat owner lock")
 +        );
-+        crate::test_support::trust_workspace(ws.path());
-+        assert_eq!(ignored_workspace_selection(ws.path()), None);
-         set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()).unwrap();
-         let sel = selected_fleet(ws.path()).expect("selected");
-         assert_eq!(sel.scope, FleetScope::Workspace);
-@@ -1927,6 +1976,7 @@ role = "scout"
-         let dir = workspace_fleets_dir(ws.path());
-         std::fs::create_dir_all(&dir).unwrap();
-         std::fs::write(dir.join(SELECTED_FILE), "Missing Fleet\n").unwrap();
-+        crate::test_support::trust_workspace(ws.path());
  
-         let erro
+         let owner = owner_scope_fingerprint("account_one", "target_fixture", "session_fixture");
+         let mut state = RelayState::default();
 ```
 
-**File**: `crates/engine/src/tools/subagent/tests/roster_routes.rs` (modified, +5/-0)
+**File**: `crates/engine/src/fleet/control.rs` (modified, +40/-2)
 ```diff
-@@ -498,6 +498,7 @@ async fn selected_fleet_capability_and_broken_selection_refuse_actual_start() {
-         "id":"visual-review", "role":"reviewer", "provider":"deepseek", "model":"deepseek-v4-flash", "requires":["vision"]
-     })).unwrap());
-     let path = save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
-     let context =
-@@ -552,6 +553,7 @@ async fn selected_models_reach_exact_provider_and_off_list_refuses_before_admiss
-         "id":"review-choice", "role":"reviewer", "provider":"openrouter", "model":"qwen/qwen3.7-plus"
-     })).unwrap());
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 2);
-     let context = ToolContext::new(root.path()).with_state_namespace("shortlist-consumer");
-@@ -688,6 +690,7 @@ async fn shortlisted_model_on_multiple_providers_requires_exact_selector() {
+@@ -90,6 +90,21 @@ pub fn artifact_kind_label(kind: &FleetArtifactKind) -> String {
+     }
+ }
+ 
++/// Bound on the `Completed.summary` excerpt inside a lifecycle event label.
++const FLEET_EVENT_LABEL_SUMMARY_CHARS: usize = 160;
++
++fn truncate_event_summary(summary: &str) -> String {
++    let char_count = summary.chars().count();
++    if char_count <= FLEET_EVENT_LABEL_SUMMARY_CHARS {
++        return summary.to_string();
++    }
++    let truncated: String = summary
++        .chars()
++        .take(FLEET_EVENT_LABEL_SUMMARY_CHARS.saturating_sub(3))
++        .collect();
++    format!("{truncated}...")
++}
++
+ #[must_use]
+ pub fn event_label(payload: &FleetWorkerEventPayload) -> String {
+     match payload {
+@@ -122,9 +137,12 @@ pub fn event_label(payload: &FleetWorkerEventPayload) -> String {
+             format!("artifact kind={}", artifact_kind_label(&artifact.kind))
+         }
+         FleetWorkerEventPayload::Completed { exit_code, summary } => match (exit_code, summary) {
+-            (Some(code), Some(summary)) => format!("completed exit_code={code} {summary}"),
++            (Some(code), Some(summary)) => format!(
++                "completed exit_code={code} {}",
++                truncate_event_summary(summary)
++            ),
+             (Some(code), None) => format!("completed exit_code={code}"),
+-            (None, Some(summary)) => format!("completed {summary}"),
++            (None, Some(summary)) => format!("completed {}", truncate_event_summary(summary)),
+             (None, None) => "completed".to_string(),
+         },
+         FleetWorkerEventPayload::Failed {
+@@ -1434,4 +1452,24 @@ mod tests {
+         let board = execute_project_board_command(dir.path(), Some("list")).unwrap();
+         assert!(board.contains("[done] task-1 Wire shared context (worker-1)"));
+     }
++
++    #[test]
++    fn completed_event_label_bounds_a_long_summary() {
++        let long = "x".repeat(1000);
++        let label = event_label(&FleetWorkerEventPayload::Completed {
++            exit_code: Some(0),
++            summary: Some(long.clone()),
++        });
++        assert_eq!(
++            label,
++            format!("completed exit_code=0 {}", "x".repeat(157) + "...")
++        );
++        assert_eq!(label.chars().count(), 22 + 160);
++        let short = event_label(&FleetWorkerEventPayload::Completed {
++            exit_code: None,
++            summary: Some("all green".to_string()),
++        });
++        assert_eq!(short, "completed all green");
++        assert!(long.len() > label.len());
++    }
+ }
+```
+
+**File**: `crates/engine/src/provider_readiness.rs` (modified, +35/-5)
+```diff
+@@ -468,11 +468,20 @@ fn explicit_provider_credential_present(
+         .is_ok_and(|active| active == *identity)
+         && codewhale_runtime::config::explicit_cli_api_key_override().is_some())
+         || (!config.provider_uses_custom_endpoint(identity)
+-            && provider
+-                .provider()
+-                .env_vars()
+-                .iter()
+-                .any(|name| std::env::var(name).is_ok_and(|value| !value.trim().is_empty())))
++            && if provider == ProviderKind::XiaomiMimo {
++                let mode = config
++                    .provider_config_for(identity)
++                    .and_then(|entry| entry.mode.as_deref());
++                let base_url = config.base_url_for_route(identity);
++                codewhale_runtime::config::xiaomi_mimo_env_api_key_named(mode, Some(&base_url))
++                    .is_some()
++            } else {
++                provider
++                    .provider()
++                    .env_vars()
++                    .iter()
++                    .any(|name| std::env::var(name).is_ok_and(|value| !value.trim().is_empty()))
++            })
+         || (config.config_credentials_are_bound_to_provider_endpoint(identity)
+             && config.provider_config_for(identity).is_some_and(|entry| {
+                 entry.api_key.as_deref().is_some_and(|value| {
+@@ -2835,4 +2844,25 @@ default_text_model = "deepseek-chat"
+             Some(&LastProviderCheck::Passed)
          );
      }
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
-     let context = ToolContext::new(root.path()).with_state_namespace("ambiguous-model-consumer");
-@@ -823,6 +826,7 @@ async fn fleet_editor_save_reload_reaches_type_only_admission_without_a_model_re
-         .unwrap(),
-     );
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
- 
-     drop(fixture_client);
-@@ -945,6 +949,7 @@ model = "deepseek-v4-pro"
-         fleet.members.push(serde_json::from_value(member).unwrap());
-     }
-     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
-+    crate::test_support::trust_workspace(root.path());
-     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
-     let config = codewhale_plugins::providers::load_config(Some(config_path), None).unwrap();
-     let overrides = config.subagent_model_overrides();
++
++    #[test]
++    fn xiaomi_mimo_pay_as_you_go_has_no_explicit_credential_from_a_token_plan_key() {
++        let _lock = codewhale_util::test_env_lock::lock_test_env();
++        let _token_plan = codewhale_util::test_env_lock::EnvVarGuard::set(
++            "MIMO_TOKEN_PLAN_API_KEY",
++            "tp-env-key",
++        );
++        let _standard = [
++            codewhale_util::test_env_lock::EnvVarGuard::remove("XIAOMI_MIMO_API_KEY"),
++            codewhale_util::test_env_lock::EnvVarGuard::remove("XIAOMI_API_KEY"),
++            codewhale_util::test_env_lock::EnvVarGuard::remove("MIMO_API_KEY"),
++        ];
++        let mut config = codewhale_runtime::config::Config::default();
++        config.provider = Some("xiaomi-mimo".to_string());
++        let identity = config.active_provider_identity().unwrap();
++        config.provider_config_for_mut(&identity).unwrap().mode = Some("pay-as-you-go".to_string());
++        assert!(!explicit_provider_credential_present(&config, &identity));
++        config.provider_config_for_mut(&identity).unwrap().mode = Some("token-plan-cn".to_string());
++        assert!(explicit_provider_credential_present(&config, &identity));
++    }
+ }
 ```
 
-**File**: `crates/engine/src/tools/workflow/shortlist_tests.rs` (modified, +2/-0)
+**File**: `crates/runtime/src/config.rs` (modified, +22/-76)
 ```diff
-@@ -30,6 +30,7 @@ impl RouteFixture {
-         // refuses another thread's environment guard.
-         let fleet = FleetFile::new("Workflow fixture".into(), None).expect("empty saved Fleet");
-         save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save fixture Fleet");
-+        crate::test_support::trust_workspace(workspace);
-         set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select fixture Fleet");
-         let (parent, parent_calls, _, _) = tests::fake_chat_client_capturing("parent route").await;
-         let (target, target_calls, target_bodies, _) =
-@@ -181,6 +182,7 @@ fn select_role(workspace: &Path, model: &str, provider: &str) {
-     ))
-     .expect("saved roster");
-     save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save selected roster");
-+    crate::test_support::trust_workspace(workspace);
-     set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select roster");
+@@ -3,10 +3,7 @@
+ use codewhale_config::extension_host::{ExtensionHostConfig, PluginSettings};
+ use codewhale_config::opencode_go_models;
+ use codewhale_config::provider_preserves_custom_base_url_model;
+-use codewhale_config::{
+-    base_url_host, default_snapshots_enabled, resolve_xiaomi_mimo_base_url,
+-    xiaomi_mimo_base_url_for_mode, xiaomi_mimo_mode_uses_standard_endpoint,
+-};
++use codewhale_config::{base_url_host, default_snapshots_enabled, resolve_xiaomi_mimo_base_url};
+ use std::borrow::Cow;
+ use std::collections::{BTreeMap, HashMap};
+ use std::fs;
+@@ -37,6 +34,11 @@ use codewhale_config::hooks::HooksConfig;
+ // visibility; `has_api_key_for` is a thin wrapper over it (#pi-auth-port).
+ mod credential_resolve;
+ pub use credential_resolve::resolve_credential_source;
++mod xiaomi_mimo_env;
++use xiaomi_mimo_env::provider_env_api_key_named_for_route;
++pub use xiaomi_mimo_env::{
++    provider_env_api_key_var_for_route, xiaomi_mimo_env_api_key_named, xiaomi_mimo_env_api_key_vars,
++};
+ mod session_provider_keys;
+ pub use session_provider_keys::{SessionProviderKeyAdmission, SessionProviderKeys};
+ mod subagent_limits;
+@@ -5637,8 +5639,8 @@ impl Config {
+                 .filter(|name| !name.is_empty())
+                 .and_then(|name| std::env::var(name).ok())
+                 .filter(|value| !value.trim().is_empty());
+-            let env_api_key =
+-                xiaomi_mimo_env_api_key_for_runtime(mode, configured_base_url.as_deref());
++            let env_api_key = xiaomi_mimo_env_api_key_named(mode, configured_base_url.as_deref())
++                .map(|(_, value)| value);
+             let api_key = config_api_key
+                 .or(bound_api_key.as_deref())
+                 .or(env_api_key.as_deref());
+@@ -6554,23 +6556,12 @@ impl Config {
+         // 3. Ambient provider environment variables are scoped to official
+         // endpoints. Never send an official-provider export to a custom host.
+         if !self.should_skip_secret_store_for_provider(&identity)
+-            && provider == ProviderKind::XiaomiMimo
+-        {
+-            let mode = self
+-                .provider_config_for(&identity)
+-                .and_then(|provider| provider.mode.as_deref());
+-            if let Some(value) =
+-                xiaomi_mimo_env_api_key_for_runtime(mode, Some(&self.active_route_base_url()))
+-                && !value.trim().is_empty()
+-            {
+-                return Ok((
+-                    value,
+-                    format!("env var ({})", provider.provider().env_vars().join(" / ")),
+-                ));
+-            }
+-        }
+-        if !self.should_skip_secret_store_for_provider(&identity)
+-            && let Some((name, value)) = provider_env_api_key_named(provider)
++            && let Some((name, value)) = provider_env_api_key_named_for_route(
++                provider,
++                self.provider_config_for(&identity)
++                    .and_then(|entry| entry.mode.as_deref()),
++                Some(&self.active_route_base_url()),
++            )
+         {
+             return Ok((value, format!("env var {name}")));
+         }
+@@ -9312,51 +9303,6 @@ fn provider_entry_uses_custom_base_url(provider: ProviderKind, entry: &ProviderC
+         .is_some_and(|base_url| provider_preserves_custom_base_url_model(provider, base_url))
  }
  
-```
-
-**File**: `crates/localization/locales/ca.json` (modified, +1/-0)
-```diff
-@@ -1808,6 +1808,7 @@
-   "FleetStoreErrorIo": "no s'ha pogut llegir {path}: {message}",
-   "FleetStoreErrorParse": "no s'ha pogut analitzar {path}: {message}",
-   "FleetStoreErrorNameTaken": "ja existeix un equip anomenat `{name}` a {path}; canvia-li el nom o tria'n un altre",
-+  "FleetStoreErrorFolderNotTrusted": "Aquesta carpeta no pot triar un Fleet perquè no és de confiança o perquè --no-project-config està activat. Executeu primer /trust on --save o seleccioneu el Fleet per a vós.",
-   "FleetModelsEmpty": "El teu equip és només el model de la sessió. Afegeix-ne un: /fleet add <provider> <model> [role…] (o ⇧F en una fila de /model).",
-   "FleetResultFinished": "Finalitzada",
-   "FleetResultPassed": "Superada",
+-fn xiaomi_mimo_base_url_uses_token_plan(base_url: &str) -> bool {
+-    let normalized = normalize_base_url(base_url).to_ascii_lowercase();
+-    normalized == XIAOMI_MIMO_TOKEN_PLAN_CN_BASE_URL
+-        || normalized == XIAOMI_MIMO_TOKEN_PLAN_SGP_BASE_URL
+-        || normalized == XIAOMI_MIMO_TOKEN_PLAN_AMS_BASE_URL
+-}
+-
+-fn xiaomi_mimo_env_var(candidates: &[&str]) -> Option<String> {
+-    candidates.iter().find_map(|name| {
+-        std::env::var(name)
+-            .ok()
+-            .filter(|value| !value.trim().is_empty())
+-    })
+-}
+-
+-fn xiaomi_mimo_env_api_key_for_runtime(
+-    mode: Option<&str>,
+-    base_url: Option<&str>,
+-) -> Option<String> {
+-    const TOKEN_PLAN_ENV_VARS: &[&str] =
+-        &["XIAOMI_MIMO_TOKEN_PLAN_API_KEY", "MIMO_TOKEN_PLAN_API_KEY"];
+-    const STANDARD_ENV_VARS: &[&str] = &["XIAOMI_MIMO_API_KEY", "XIAOMI_API_KEY", "MIMO_API_KEY"];
+-
+-    let normalized_mode =
+-        mode.map(|value| value.trim().to_ascii_lowercase().replace(['_', ' '], "-"));
+-    let standard_selected = normalized_mode
+-        .as_deref()
+-        .is_some_and(xiaomi_mimo_mode_uses_standard_endpoint)
+-        || base_url.is_some_and(xiaomi_mimo_base_url_is_pay_as_you_go);
+-    if standard_selected {
+-        return xiaomi_mimo_env_var(STANDARD_ENV_VARS);
+-    }
+-
+-    let token_plan_selected = normalized_mode
+-        .as_deref()
+-        .and_then(xiaomi_mimo_base_url_for_mode)
+-        .is_some()
+-        || base_url.is_some_and(xiaomi_mimo_base_url_uses_token_plan);
+-    if token_plan_selected {
+-        return xiaomi_mimo_env_var(TOKEN_PLAN_ENV_VARS);
+-    }
+-
+-    xiaomi_mimo_env_var(TOKEN_PLAN_ENV_VARS).or_else(|| xiaomi_mimo_env_var(STANDARD_EN
 ```
 
 ---
 
-### Incident Patch 3: `a09cc877` (2026-12-22)
-**Commit Message**: Update QuickJS for RUSTSEC-2026-0709
+### Incident Patch 2: `2228b6c7` (2026-12-23)
+**Commit Message**: fix(bridge-core): roll back failed message claims and isolate coalesced saves
 
-rquickjs-sys before 0.15.0 bundles a QuickJS snapshot with known
-memory-safety bugs. The advisory was published while the 0.10.6 release
-checks were running, and cargo-deny now fails on 0.14.0. Move rquickjs,
-rquickjs-core, rquickjs-macro and rquickjs-sys to 0.15.0.
+Behaviour: remove an uncommitted inflight message claim if ThreadStore.save fails so redeliveries are not falsely treated as interrupted, isolate coalesced ThreadStore saves by generation with synchronous snapshot capture so a later write failure never rejects an already-committed claim or persists a rolled-back claim, and apply privateMode chmod to the temp file before rename.
 
-Only tests use the engine now: the terminal whale has been drawn natively
-since the dots module became test-only. v0.10.5 locks the same 0.14.0 and
-does run its own bundled whale script in it.
-
-Checks on macOS: cargo deny advisories pass; clippy is clean for
-codewhale-tui and codewhale-app-server with all targets and features;
-7,292 library tests in those two packages pass, 6 skipped; the
-OpenHarmony dependency check passes.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `integrations/bridge-core/src/lib.mjs` (modified, +45/-18)
 ```diff
-@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
+@@ -30,12 +30,13 @@ async function chmodBestEffort(filePath, mode) {
+  * same temp file), fsync before the rename, and a best-effort directory fsync
+  * after it so the rename itself survives power loss where the OS allows.
+  */
+-export async function writeFileDurable(filePath, contents, { mode = 0o600 } = {}) {
++export async function writeFileDurable(filePath, contents, { mode = 0o600, privateMode = false } = {}) {
+   const dir = path.dirname(filePath);
+   const tmp = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`);
+   let handle = null;
+   try {
+     handle = await open(tmp, "wx", mode);
++    if (privateMode && process.platform !== "win32") await handle.chmod(mode);
+     await handle.writeFile(contents);
+     await handle.sync();
+     await handle.close();
+@@ -86,8 +87,9 @@ export class ThreadStore {
+       legacyOwnerScope: typeof options.legacyOwnerScope === "function" ? options.legacyOwnerScope : () => ""
+     };
+     this.data = { chats: {} };
+-    this.saveDirty = false;
+-    this.savePending = null;
++    this.saveGeneration = 0;
++    this.saveWaiters = [];
++    this.saveRunning = false;
+     this.handlingMessages = new Map();
+     this.ensureShape();
+   }
+@@ -139,8 +141,16 @@ export class ThreadStore {
+     if (Object.keys(inflight).length >= this.options.messageLimit) {
+       throw new Error("Too many unfinished bridge messages. Reconcile their outcomes before accepting more.");
+     }
+-    this.data.inflight = { ...inflight, [messageKey]: new Date().toISOString() };
+-    await this.save();
++    const claimTimestamp = new Date().toISOString();
++    this.data.inflight = { ...inflight, [messageKey]: claimTimestamp };
++    try {
++      await this.save();
++    } catch (error) {
++      if (this.data.inflight?.[messageKey] === claimTimestamp) {
++        delete this.data.inflight[messageKey];
++      }
++      throw error;
++    }
+     return "new";
+   }
  
- ### Security
+@@ -413,34 +423,51 @@ export class ThreadStore {
+     this.data.actions = Object.fromEntries(fresh.slice(-this.options.actionLimit));
+   }
  
-+- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
- - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
- - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
- - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
+-  async save() {
++  save() {
+     // Batch bursts of small updates: saves issued while a write is in flight
+     // coalesce into a single follow-up write. The returned promise resolves
+     // only after this mutation is durable on disk (temp file + rename).
+-    this.saveDirty = true;
+-    if (!this.savePending) {
+-      this.savePending = this.flushSaves();
+-    }
+-    return this.savePending;
++    const targetGeneration = ++this.saveGeneration;
++    return new Promise((resolve, reject) => {
++      this.saveWaiters.push({ targetGeneration, resolve, reject });
++      if (!this.saveRunning) {
++        this.saveRunning = true;
++        void this.flushSaves();
++      }
++    });
+   }
+ 
+   async flushSaves() {
+     try {
+-      while (this.saveDirty) {
+-        this.saveDirty = false;
+-        await this.writeSnapshot();
++      while (this.saveWaiters.length > 0) {
++        const batchGeneration = this.saveGeneration;
++        const batch = this.saveWaiters.filter((waiter) => waiter.targetGeneration <= batchGeneration);
++        try {
++          const serialized = `${JSON.stringify(this.data, null, 2)}\n`;
++          await this.writeSnapshot(serialized);
++        } catch (error) {
++          this.saveWaiters = this.saveWaiters.filter((waiter) => waiter.targetGeneration > batchGeneration);
++          await Promise.resolve();
++          for (const waiter of batch) waiter.reject(error);
++          await Promise.resolve();
++          continue;
++        }
++        this.saveWaiters = this.saveWaiters.filter((waiter) => waiter.targetGeneration > batchGeneration);
++        for (const waiter of batch) waiter.resolve();
+       }
+     } finally {
+-      this.savePending = null;
++      this.saveRunning = false;
+     }
+   }
+ 
+-  async writeSnapshot() {
++  async writeSnapshot(serialized = `${JSON.stringify(this.data, null, 2)}\n`) {
+     const dir = path.dirname(this.filePath);
+     await mkdir(dir, { recursive: true, mode: 0o700 });
+     if (this.options.privateMode) await chmodBestEffort(dir, 0o700);
+-    await writeFileDurable(this.filePath, `${JSON.stringify(this.data, null, 2)}\n`, { mode: 0o600 });
+-    if (this.options.privateMode) await chmodBestEffort(this.filePath, 0o600);
++    await writeFileDurable(this.filePath, serialized, {
++      mode: 0o600,
++      privateMode: this.options.privateMode
++    });
+   }
+ }
+ 
 ```
 
-**File**: `Cargo.lock` (modified, +8/-8)
+**File**: `integrations/bridge-core/test/lib.test.mjs` (modified, +135/-0)
 ```diff
-@@ -6879,19 +6879,19 @@ dependencies = [
- 
- [[package]]
- name = "rquickjs"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a0a22bf72f515cc4189dd7c63d016f6de92a11eee98ddf7dd64794198f6eb34e"
-+checksum = "7a4dcc7db1e888829a16605ecec1c3a9a77aced8f768f2edd8206aabfeeef5eb"
- dependencies = [
-  "rquickjs-core",
-  "rquickjs-macro",
- ]
- 
- [[package]]
- name = "rquickjs-core"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6657979a24d543e5fc66f32cef2f47ca82ce8eb55cec5f7d59a12b7b570bbf24"
-+checksum = "4e1d41096cc0f517c0549e590c4aeca7ddde905b5e8db4a30b184210378f5bc5"
- dependencies = [
-  "async-lock",
-  "hashbrown 0.17.1",
-@@ -6901,9 +6901,9 @@ dependencies = [
- 
- [[package]]
- name = "rquickjs-macro"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0a2ea9adb03b669c933482ff740b683cd36be7cef23891657a8ccb850401d286"
-+checksum = "81590547a29773caee283d5c11185a51d3f3e7b99a311276ec57ffdd15c18e14"
- dependencies = [
-  "convert_case 0.12.0",
-  "indexmap 2.14.2",
-@@ -6916,9 +6916,9 @@ dependencies = [
- 
- [[package]]
- name = "rquickjs-sys"
--version = "0.14.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cee271d0eeba64f0915b846cb7ae02e16faf3dfdffdca91731101d9d30fe3423"
-+checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
- dependencies = [
-  "bindgen",
-  "cc",
+@@ -503,3 +503,138 @@ test("errorText keeps the reason for a failure and hides the request attached to
+   assert.doesNotMatch(text, /fixture-token/);
+   assert.equal(errorText("plain text"), "plain text");
+ });
++
++test("a failed claim write does not turn redelivery into an interruption", async () => {
++  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-claim-"));
++  try {
++    const statePath = path.join(dir, "thread-map.json");
++    const store = await ThreadStore.open(statePath, { messageLimit: 10 });
++    const realWriteSnapshot = store.writeSnapshot.bind(store);
++    let failFirstWrite = true;
++    store.writeSnapshot = async () => {
++      if (failFirstWrite) {
++        failFirstWrite = false;
++        throw new Error("transient disk failure");
++      }
++      return realWriteSnapshot();
++    };
++
++    let handled = 0;
++    let interrupted = 0;
++    const handle = async () => { handled += 1; };
++    const reportInterrupted = async () => { interrupted += 1; };
++
++    await assert.rejects(
++      store.handleMessageOnce("msg-1", handle, reportInterrupted),
++      /transient disk failure/
++    );
++    assert.equal(handled, 0);
++    assert.equal(interrupted, 0);
++    assert.equal(Object.hasOwn(store.data.inflight, "msg-1"), false);
++
++    await store.handleMessageOnce("msg-1", handle, reportInterrupted);
++    await store.handleMessageOnce("msg-1", handle, reportInterrupted);
++    assert.equal(handled, 1);
++    assert.equal(interrupted, 0);
++
++    const reopened = await ThreadStore.open(statePath, { messageLimit: 10 });
++    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-1"), false);
++    assert.deepEqual(reopened.data.messages, ["msg-1"]);
++  } finally {
++    await rm(dir, { recursive: true, force: true });
++  }
++});
++
++test("coalesced saves isolate claim durability and rollback across write failures", async () => {
++  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-coalesce-"));
++  try {
++    const statePath = path.join(dir, "thread-map.json");
++    const store = await ThreadStore.open(statePath, { messageLimit: 10, privateMode: true });
++    const realWriteSnapshot = store.writeSnapshot.bind(store);
++
++    let firstWriteStarted;
++    let releaseFirstWrite;
++    const firstWriteGate = new Promise((resolve) => { releaseFirstWrite = resolve; });
++    const firstWriteReady = new Promise((resolve) => { firstWriteStarted = resolve; });
++    let writeCall = 0;
++    store.writeSnapshot = async (serialized) => {
++      writeCall += 1;
++      if (writeCall === 1) {
++        firstWriteStarted();
++        await firstWriteGate;
++        return realWriteSnapshot(serialized);
++      }
++      if (writeCall === 2) {
++        throw new Error("second write failed");
++      }
++      return realWriteSnapshot(serialized);
++    };
++
++    const firstClaim = store.claimMessage("msg-1");
++    await firstWriteReady;
++    const secondClaim = store.claimMessage("msg-2");
++    releaseFirstWrite();
++
++    assert.equal(await firstClaim, "new");
++    await assert.rejects(secondClaim, /second write failed/);
++    assert.equal(Object.hasOwn(store.data.inflight, "msg-1"), true);
++    assert.equal(Object.hasOwn(store.data.inflight, "msg-2"), false);
++
++    const afterFirstFailure = await ThreadStore.open(statePath, { messageLimit: 10 });
++    assert.equal(Object.hasOwn(afterFirstFailure.data.inflight, "msg-1"), true);
++    assert.equal(Object.hasOwn(afterFirstFailure.data.inflight, "msg-2"), false);
++
++    let failWriteStarted;
++    let releaseFailWrite;
++    const failWriteGate = new Promise((resolve) => { releaseFailWrite = resolve; });
++    const failWriteReady = new Promise((resolve) => { failWriteStarted = resolve; });
++    let phaseTwoCall = 0;
++    store.writeSnapshot = async (serialized) => {
++      phaseTwoCall += 1;
++      if (phaseTwoCall === 1) {
++        failWriteStarted();
++        await failWriteGate;
++        throw new Error("first write failed");
++      }
++      return realWriteSnapshot(serialized);
++    };
++
++    const failingClaim = store.claimMessage("msg-3");
++    await failWriteReady;
++    const followUpSave = store.setChat("chat-1", { threadId: "thread-1" });
++    releaseFailWrite();
++
++    await assert.rejects(failingClaim, /first write failed/);
++    await followUpSave;
++    assert.equal(Object.hasOwn(store.data.inflight, "msg-3"), false);
++
++    const reopened = await ThreadStore.open(statePath, { messageLimit: 10 });
++    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-1"), true);
++    assert.equal(Object.hasOwn(reopened.data.inflight, "msg-3"), false);
++    assert.equal((await reopened.getChat("chat-1")).threadId, "thread-1");
++  } finally {
++    await rm(dir, { recursive: true, force: true });
++  }
++});
++
++test("synchronous serialization failure rolls back claim before follow-up save", async () => {
++  const dir = await mkdtemp(path.join(tmpdir(), "codewhale-bridge-sync-fail-"));
++  try {
++    const statePath = path.join(dir, "thread-map.json");
++    const store = 
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -89,7 +89,7 @@ monty = "1.7.0"
- monty-types = "1.7.0"
- ruff_python_parser = "=0.0.21"
- reqwest = { version = "0.13.1", default-features = false, features = ["json", "rustls-no-provider", "socks"] }
--rquickjs = { version = "0.14", features = ["futures"] }
-+rquickjs = { version = "0.15", features = ["futures"] }
- rustls = { version = "0.23.36", default-features = false, features = ["ring", "std", "tls12"] }
- rusqlite = { version = "0.43.0", features = ["bundled"] }
- serde = { version = "1.0.228", features = ["derive"] }
-```
+---
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+### Incident Patch 3: `f057010a` (2026-12-23)
+**Commit Message**: fix(skill-install): keep nested header maps nested
+
+Review of the wave found that the next-line scalar handling from #7937 also took a quoted first child, a multi-line flow map, or a key containing a colon as a scalar. The siblings that followed were then read as top-level keys, so a nested name could replace the skill's own name.
+
+A next line is now read as a scalar only when it is a plain or complete quoted scalar. The code this made unreachable is removed.
+
+On macOS: the new test failed before the change and passes after; skill-install 68 passed, skills 209 passed, clippy clean for skill-install.
+
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+
+**File**: `crates/skill-install/src/frontmatter.rs` (modified, +44/-38)
 ```diff
-@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
+@@ -391,42 +391,22 @@ pub fn parse_frontmatter(content: &str) -> std::result::Result<Option<Frontmatte
+             } else if value.is_empty()
+                 && next_non_comment_index(&lines, i + 1).is_some_and(|next_idx| {
+                     let next = lines[next_idx];
+-                    indentation(next) > indent && !looks_like_mapping_entry(yaml_trim(next))
++                    indentation(next) > indent && is_next_line_scalar(yaml_trim(next))
+                 })
+             {
+                 let first_idx = next_non_comment_index(&lines, i + 1).unwrap();
+                 let first_raw = yaml_trim(lines[first_idx]);
+                 i = first_idx + 1;
+                 if first_raw.starts_with(['"', '\'']) {
+-                    let parsed = yaml_rust2::YamlLoader::load_from_str(first_raw)
+-                        .ok()
+-                        .and_then(|documents| match documents.as_slice() {
+-                            [yaml_rust2::Yaml::String(text)] => Some(text.clone()),
+-                            _ => None,
+-                        })
+-                        .unwrap_or_else(|| {
+-                            first_raw
+-                                .strip_prefix('"')
+-                                .and_then(|v| v.strip_suffix('"'))
+-                                .or_else(|| {
+-                                    first_raw
+-                                        .strip_prefix('\'')
+-                                        .and_then(|v| v.strip_suffix('\''))
+-                                })
+-                                .unwrap_or(first_raw)
+-                                .to_string()
+-                        });
+-                    metadata.insert(key, parsed);
++                    if let Ok(documents) = yaml_rust2::YamlLoader::load_from_str(first_raw)
++                        && let [yaml_rust2::Yaml::String(parsed)] = documents.as_slice()
++                    {
++                        metadata.insert(key, parsed.clone());
++                    }
+                 } else {
+-                    let (stripped, mut ended_by_comment) =
+-                        if first_raw.starts_with(['[', '{', '&', '!']) {
+-                            (first_raw, true)
+-                        } else {
+-                            let s = strip_yaml_inline_comment(first_raw);
+-                            (s, s.len() < first_raw.len())
+-                        };
++                    let stripped = strip_yaml_inline_comment(first_raw);
+                     let mut text = stripped.to_string();
+-                    if !ended_by_comment {
++                    if stripped.len() == first_raw.len() {
+                         while let Some(next) = lines.get(i) {
+                             let trimmed = yaml_trim(next);
+                             if trimmed.is_empty() || indentation(next) <= indent {
+@@ -441,15 +421,13 @@ pub fn parse_frontmatter(content: &str) -> std::result::Result<Option<Frontmatte
+                                     text.push_str(part);
+                                 }
+                                 if part.len() < trimmed.len() {
+-                                    ended_by_comment = true;
+                                     i += 1;
+                                     break;
+                                 }
+                             }
+                             i += 1;
+                         }
+                     }
+-                    let _ = ended_by_comment;
+                     metadata.insert(key, text);
+                 }
+             } else if value.is_empty() {
+@@ -573,17 +551,20 @@ fn next_non_comment_index(lines: &[&str], mut idx: usize) -> Option<usize> {
+     None
+ }
  
- ### Security
+-fn looks_like_mapping_entry(line: &str) -> bool {
+-    if line.starts_with(['"', '\'', '[', '{', '&', '!']) {
++fn is_next_line_scalar(line: &str) -> bool {
++    if line.starts_with(['{', '[', '&', '!']) {
+         return false;
+     }
+-    let bytes = line.as_bytes();
+-    for (idx, &b) in bytes.iter().enumerate() {
+-        if b == b':' {
+-            return idx + 1 == bytes.len() || matches!(bytes[idx + 1], b' ' | b'\t');
+-        }
++    if line.starts_with(['"', '\'']) {
++        return matches!(
++            yaml_rust2::YamlLoader::load_from_str(line).as_deref(),
++            Ok([yaml_rust2::Yaml::String(_)])
++        );
+     }
+-    false
++    !strip_yaml_inline_comment(line)
++        .split(':')
++        .skip(1)
++        .any(|rest| rest.is_empty() || rest.starts_with([' ', '\t']))
+ }
  
-+- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
- - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
- - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
- - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
+ fn strip_yaml_inline_comment(value: &str) -> &str {
+@@ -846,4 +827,29 @@ dependencies:
+         assert_eq!(nbsp["description"], "\u{00a0}#docs");
+         assert_eq!(nbsp["license"], "caf\u{00e9}\u{00a0}");
+     }
++
++    #[test]
++    fn nested_maps_stay_nested_whatever_their_first_child_looks_like() {
++        for header in [
++            "metadata:\n  \"author\": x\n  name: evil",
++            "metadata:\n  {\n    \"openclaw\": {}\n  }\n  name: evil",
++            "metadata:\n  x:y: 1\n  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7932** (closed): fix(mcp): refuse mcp add for a name that already exists (@Hmbown)
-- **PR #7929** (closed): build(deps): bump the npm_and_yarn group across 3 directories with 1 update (@dependabot[bot])
-- **PR #7897** (closed): add PROJECT_OVERVIEW.md (@gaoxinghui2014-beep)
-- **PR #7896** (2026-12-22): fix(engine): treat omitted tool parameters as undeclared, not unsupported (@SparkofSpike)
-- **PR #7894** (2026-12-21): fix(telegram-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
-- **PR #7892** (2026-12-21): fix(memory): match opening fence marker and length in markdown import (@NieZhuZhu)
+- **PR #7941** (2026-12-23): fix(bridge-core): roll back failed message claims and isolate coalesced saves (@NieZhuZhu)
+- **PR #7940** (2026-12-23): fix(hooks): prevent saturated webhooks from stalling local outbox appends (@NieZhuZhu)
+- **PR #7939** (2026-12-23): fix(dingtalk-bridge): refresh expired reply route when outbox is full (@NieZhuZhu)
+- **PR #7938** (2026-12-23): fix(weixin-bridge): reject non-2xx timeout responses in apiGet so QR login retries (@NieZhuZhu)
+- **PR #7937** (2026-12-23): fix(skill-install): strip YAML inline comments from unquoted frontmatter scalars (@NieZhuZhu)
+- **PR #7935** (2026-12-23): fix: align MiMo key checks, relay lock contention and Fleet labels (@Hmbown)
 
 ---
 
@@ -2466,23 +2812,25 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): tighten command review, path rules and session access
+## X. align MiMo key checks, relay lock contention and Fleet labels
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changes/fleet-event-label-summary.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6eba4a1`: security): tighten command review, path rules and session access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c85a41e1`: align MiMo key checks, relay lock contention and Fleet labels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/fleet-event-label-summary.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "codewhale-paths",
- "tempfile",
- "codewhale-sanitize",
+---
+section: Fixed
+issues: #7919
+---
+Fleet worker event labels keep a long Completed summary to a short one-line excerpt while the full answer stays in the event payload.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2492,7 +2840,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6eba4a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c85a41e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

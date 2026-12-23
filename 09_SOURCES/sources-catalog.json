@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
-    "lastHarvestedAt": "2026-12-18T22:31:18.934Z",
+    "contentHash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
+    "lastHarvestedAt": "2026-12-23T19:42:45.751Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "458e0d63",
+    "sourceVersion": "f057010a",
     "license": "MIT",
-    "contentHash": "84a4bead0e10bb70d84227767cebc76c28dfe3b24a29edbf18aa7ac3b608d8cb",
-    "lastHarvestedAt": "2026-12-23T03:36:44.922Z",
+    "contentHash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
+    "lastHarvestedAt": "2026-12-23T19:42:49.150Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "b548535e",
+    "sourceVersion": "b79cfead",
     "license": "MIT",
-    "contentHash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
-    "lastHarvestedAt": "2026-12-22T12:55:07.815Z",
+    "contentHash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
+    "lastHarvestedAt": "2026-12-23T19:42:56.390Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T19:29:22.302Z",
+  "last_updated": "2026-12-23T19:43:06.996Z",
   "total_verified_learnings": 9395,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40212,
+  "total_items": 40217,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227219,8 +227219,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "b548535e",
-      "content_hash": "fbdc050911fd144c1011ada2f2840027243dbbfec3fad477b8fe251cdba1b2bb",
+      "source_version": "b79cfead",
+      "content_hash": "2e5a5bc815b708a3444edfc50e125a421c6764cecbaaf5c5b18cef3faf61df49",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -227298,6 +227298,11 @@
           "number": 15444,
           "title": "run protoc before creating the RPC module and scaffold",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15665,
+          "title": "reject NaN in range validation when marshaling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227305,7 +227310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T12:55:07.247Z",
+      "verified_at": "2026-12-23T19:42:55.851Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227347,10 +227352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "b548535e",
-      "content_hash": "2db85fa20652a00b3de10c84979cd01335d1122993923b18d796e7083f7122ac",
+      "source_version": "b79cfead",
+      "content_hash": "f6bd5de47572811d721bd1487a7f6b36123a8f2d173b770c2a70085095bf6ed9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:55:08.705Z"
+      "persisted_at": "2026-12-23T19:42:57.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -227359,10 +227364,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "b548535e",
-      "content_hash": "a5de84ebce0d707d4a9accb95f49e8e96a6ab134341f43969fc0a1c1c51db6fc",
+      "source_version": "b79cfead",
+      "content_hash": "dc59e3b0033f207b71aed38584341d5b9f988c3789943671660fa5873c02f6a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:55:09.136Z"
+      "persisted_at": "2026-12-23T19:42:57.709Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -227420,9 +227425,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "016bbb56d4f9bb4e3c5d595f581b2bb03b1f25bd170ea386a0494c9592db5b7a",
+      "content_hash": "169e0894e2dbc731dcf09df41cd7c7dce6482116105da79e03cc488e4242d373",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T12:55:22.002Z"
+      "persisted_at": "2026-12-23T19:43:06.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -227432,9 +227437,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "c57399da9fd58585d56fb5d0834e54d996f86e9af0f0490bedcb08a6f4024d57",
+      "content_hash": "24293f1e21c245ec7070c00d81c65f1eb38b3506289a134f7a69624a68693e14",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T12:55:22.434Z"
+      "persisted_at": "2026-12-23T19:43:06.996Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -242337,8 +242342,8 @@
       "slug": "hmbown-codewhale",
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "458e0d63",
-      "content_hash": "84a4bead0e10bb70d84227767cebc76c28dfe3b24a29edbf18aa7ac3b608d8cb",
+      "source_version": "f057010a",
+      "content_hash": "953ac5fd6e72faf6b8df4f17f717a7d0e8ea2c0c9a6c46fe5a2cc880f01fa666",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -242611,6 +242616,11 @@
           "number": 15472,
           "title": "tighten command review, path rules and session access",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15664,
+          "title": "align MiMo key checks, relay lock contention and Fleet labels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242618,7 +242628,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T03:36:44.536Z",
+      "verified_at": "2026-12-23T19:42:48.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242660,10 +242670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "458e0d63",
-      "content_hash": "b60d5ec9f1fa8fcbe298cc1847c55cc682c75d401a67f83139e18f2367e21413",
+      "source_version": "f057010a",
+      "content_hash": "c6aba90dd412156205524890ccdb03501ee749ae0d9d95691363f52822f76ce5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T03:36:45.662Z"
+      "persisted_at": "2026-12-23T19:42:50.157Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -242672,10 +242682,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "458e0d63",
-      "content_hash": "c4798ec51d0604e63c33f4d407d23583f5b4077f2fedfb858a67bbc6db5ae9cb",
+      "source_version": "f057010a",
+      "content_hash": "7757b846a294fe7e673f82708d031368b5a342cb674cb00766d168b8ad910dfb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T03:36:45.980Z"
+      "persisted_at": "2026-12-23T19:42:50.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -242684,10 +242694,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "458e0d63",
-      "content_hash": "cb9eba12e277a4b91c97bc02707c37a5a7bdbb4377dba2159d90162e1a99f06a",
+      "source_version": "f057010a",
+      "content_hash": "a98f4cebfedff8ffc5f8c99556ab53b8aab9456d08b3ea02068d67b8a9b44645",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:36:46.268Z"
+      "persisted_at": "2026-12-23T19:42:50.982Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -255505,9 +255515,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0aaf35941ace20465010bb26cb3a07eacc600287aef96c4e0fcc70d346ee3b4a",
+      "content_hash": "ec91a1a1d3da69322c858de264640edf703ecc8c277f0713f3081d09c1894a0e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T03:37:02.305Z"
+      "persisted_at": "2026-12-23T19:43:02.401Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -255529,9 +255539,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f60dc221274d432856819512f6f30033a62c5f5592c5f2db7950f579691ce3d",
+      "content_hash": "0e43fe4e86bd679d756cd5a88137f9a0f24d754882bbdf0fea15d0818101aa8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T03:37:02.615Z"
+      "persisted_at": "2026-12-23T19:43:02.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -255541,9 +255551,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "7975b9bb2fa058448915a657ae3022c83117bb3e0d4308f78bcc74e6bbbf0dc7",
+      "content_hash": "5742ed042865ff5e7f34d9235ed616ee601a5f767f6fbfc1752de368a04ba2a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T03:37:02.888Z"
+      "persisted_at": "2026-12-23T19:43:03.161Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -306686,7 +306696,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
+      "content_hash": "f164fbe678eca850d5ccb09b8dfd908f5bc581ff285cd01c271975f706c27c90",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -306695,7 +306705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T22:31:18.467Z",
+      "verified_at": "2026-12-23T19:42:45.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306712,9 +306722,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "0db7c58f05b09f3f6ec5070b6df296d2f4e2db7086de44c000cc1cc5deb830fb",
+      "content_hash": "779348e7094a4017e2f364de4a2aea916acf1db2f12e307da0c386ed4e0df656",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T22:31:19.470Z"
+      "persisted_at": "2026-12-23T19:42:46.240Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -306750,9 +306760,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "369b683b0e650109791514c8220780b258b5b750acf58cd402240b51baa9d35b",
+      "content_hash": "c0daface10c443fc1bf848363fa2c5e30d8df9bb29ca34d1ed83f32486a88d32",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T22:31:35.994Z"
+      "persisted_at": "2026-12-23T19:43:04.061Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -565740,6 +565750,70 @@
       "content_hash": "ef2e5fe0193440ec96e92cb49387c85fe89d4211b68efc9c393614dbe4d85ec8",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T19:29:19.482Z"
+    },
+    "rule-15664": {
+      "learning_id": "rule-15664",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15664,
+      "title": "align MiMo key checks, relay lock contention and Fleet labels",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "f057010a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T19:42:48.631Z"
+    },
+    "candidate_directive-align-mimo-key-checks-relay-lock-contention-and-fleet-labels": {
+      "item_id": "candidate_directive-align-mimo-key-checks-relay-lock-contention-and-fleet-labels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IFA9-align-mimo-key-checks-relay-lock-contention-and-fleet-labels.md",
+      "title": "align MiMo key checks, relay lock contention and Fleet labels",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9453044bf66cb1f01d9f65f9ae11a23b7525809f79f1725b2ae277019c01aae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:43:01.859Z"
+    },
+    "rule-15665": {
+      "learning_id": "rule-15665",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15665,
+      "title": "reject NaN in range validation when marshaling",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "b79cfead",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T19:42:55.851Z"
+    },
+    "candidate_directive-reject-nan-in-range-validation-when-marshaling": {
+      "item_id": "candidate_directive-reject-nan-in-range-validation-when-marshaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBFG-reject-nan-in-range-validation-when-marshaling.md",
+      "title": "reject NaN in range validation when marshaling",
+      "repository": "zeromicro/go-zero",
+      "source_version": "b79cfead",
+      "content_hash": "3d0fb36b9e6833817c8e084567456bc22c0f52aa6fdc41e41272842fddddff91",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:42:56.862Z"
+    },
+    "candidate_directive-mapping-reject-nan-in-range-validation-when-marshaling": {
+      "item_id": "candidate_directive-mapping-reject-nan-in-range-validation-when-marshaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IIKD-mapping-reject-nan-in-range-validation-when-marshaling.md",
+      "title": "mapping): reject NaN in range validation when marshaling",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5aef7c35f7639eec1e25ff3e09fd5f8a527a2f4586afe9fb47fcb4d2f9790b53",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T19:43:06.110Z"
     }
   },
   "ai-builder-brain": {
