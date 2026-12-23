@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T13:00:15.688Z",
+  "timestamp": "2026-12-23T21:49:36.038Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T13:00:15.688Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T21:49:36.038Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `dd62fe75`  
+> **Source Version**: `099c4002`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T13:00:03.121Z  
+> **Timestamp**: 2026-12-23T21:49:12.490Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T13:00:02.063Z  
+> **Harvest Timestamp**: 2026-12-23T21:49:12.483Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5468 stars
+- **Stars / Engagement**: 5473 stars
 
 ---
 
@@ -1517,284 +1517,76 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd62fe75` (2026-12-21)
-**Commit Message**: skills: validate every mirrord config a skill generates (#5570)
+### Incident Patch 1: `94e7720e` (2026-12-23)
+**Commit Message**: fix: bump hyper to 1.13.1, a request could wait behind a watch (#5583)
 
-* skills: validate every mirrord config a skill generates
+* fix: bump hyper to 1.13.1, a request could wait behind a watch
 
-mirrord-up, mirrord-beyond, mirrord-kafka, mirrord-temporal and
-mirrord-propagation-discovery wrote configs without checking them, so
-an agent that used them without `mirrord mcp` could hand the user a
-config that fails at startup. They now validate each config with the
-`validate_config` tool when the MCP server is connected, and with the
-CLI otherwise.
+hyper up to 1.11 can report an HTTP/1 connection as free while a watch still
+streams on it (hyperium/hyper#4207). The client pool then gives it to the next
+request, which waits until the watch ends, up to 290 s.
 
-`mirrord verify-config` only reads a mirrord.json, so a mirrord-up.yaml
-is checked with `mirrord up list -f <file>`, which parses and verifies
-it as `mirrord up` does, offline, without starting anything.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* skills: say that the CLI check of a mirrord-up.yaml skips config_patch
+* fix: update the Bazel lock for hyper 1.13.1
 
-`mirrord up list` runs only the file-level checks, not the per-service
-verification that merges each config_patch, so a bad patch passes it and
-fails when `mirrord up` starts the service. The skills now tell the agent
-to report the patches as unvalidated when it checked with the CLI.
+Bazel resolves crates from MODULE.bazel.lock, which still named the old hyper.
 
-* skills: pass the project directory to validate_config
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Without `directory`, validate_config resolves a relative protobuf
-`schema_file` or `include_direc
+---------
 
-**File**: `changelog.d/+validate-configs-in-skills.changed.md` (added, +1/-0)
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +4/-4)
+```diff
+@@ -2966,9 +2966,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hyper"
+-version = "1.11.1"
++version = "1.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27b501faa50e7a26c3d3560ca625132f4078a17771f4810baf70475ae48cbe43"
++checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
+ dependencies = [
+  "atomic-waker",
+  "bytes",
+@@ -9224,9 +9224,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "want"
+-version = "0.3.1"
++version = "0.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e"
++checksum = "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
+ dependencies = [
+  "try-lock",
+ ]
+```
+
+**File**: `MODULE.bazel.lock` (modified, +2/-1)
+```diff
+@@ -7103,7 +7103,7 @@
+       "hyper-rustls_0.27.9": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"cfg-if\",\"req\":\"^1\"},{\"name\":\"http\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1\"},{\"default_features\":false,\"name\":\"hyper\",\"req\":\"^1\"},{\"default_features\":false,\"features\":[\"client-legacy\",\"tokio\"],\"name\":\"hyper-util\",\"req\":\"^0.1\"},{\"default_features\":false,\"features\":[\"server-auto\"],\"kind\":\"dev\",\"name\":\"hyper-util\",\"req\":\"^0.1\"},{\"name\":\"log\",\"optional\":true,\"req\":\"^0.4.4\"},{\"default_features\":false,\"name\":\"rustls\",\"req\":\"^0.23\"},{\"default_features\":false,\"features\":[\"tls12\"],\"kind\":\"dev\",\"name\":\"rustls\",\"req\":\"^0.23\"},{\"name\":\"rustls-native-certs\",\"optional\":true,\"req\":\"^0.8\"},{\"name\":\"rustls-platform-verifier\",\"optional\":true,\"req\":\"^0.7\"},{\"name\":\"tokio\",\"req\":\"^1.0\"},{\"features\":[\"io-std\",\"macros\",\"net\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1.0\"},{\"default_features\":false,\"name\":\"tokio-rustls\",\"req\":\"^0.26\"},{\"name\":\"tower-service\",\"req\":\"^0.3\"},{\"name\":\"webpki-roots\",\"optional\":true,\"req\":\"^1\"}],\"features\":{\"aws-lc-rs\":[\"rustls/aws_lc_rs\"],\"default\":[\"native-tokio\",\"http1\",\"tls12\",\"logging\",\"aws-lc-rs\"],\"fips\":[\"aws-lc-rs\",\"rustls/fips\"],\"http1\":[\"hyper-util/http1\"],\"http2\":[\"hyper-util/http2\"],\"logging\":[\"log\",\"tokio-rustls/logging\",\"rustls/logging\"],\"native-tokio\":[\"rustls-native-certs\"],\"ring\":[\"rustls/ring\"],\"tls12\":[\"tokio-rustls/tls12\",\"rustls/tls12\"],\"webpki-tokio\":[\"webpki-roots\"]}}",
+       "hyper-timeout_0.5.2": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1\"},{\"name\":\"hyper\",\"req\":\"^1.1\"},{\"features\":[\"http1\"],\"kind\":\"dev\",\"name\":\"hyper\",\"req\":\"^1.1\"},{\"kind\":\"dev\",\"name\":\"hyper-tls\",\"req\":\"^0.6\"},{\"features\":[\"client-legacy\",\"http1\"],\"name\":\"hyper-util\",\"req\":\"^0.1.10\"},{\"features\":[\"client-legacy\",\"http1\",\"server\",\"server-graceful\"],\"kind\":\"dev\",\"name\":\"hyper-util\",\"req\":\"^0.1.10\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2\"},{\"name\":\"tokio\",\"req\":\"^1.35\"},{\"features\":[\"io-std\",\"io-util\",\"macros\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1.35\"},{\"name\":\"tower-service\",\"req\":\"^0.3\"}],\"features\":{}}",
+       "hyper-util_0.1.20": "{\"dependencies\":[{\"name\":\"base64\",\"optional\":true,\"req\":\"^0.22\"},{\"name\":\"bytes\",\"req\":\"^1.7.1\"},{\"kind\":\"dev\",\"name\":\"bytes\",\"req\":\"^1\"},{\"name\":\"futures-channel\",\"optional\":true,\"req\":\"^0.3\"},{\"default_features\":false,\"name\":\"futures-util\",\"optional\":true,\"req\":\"^0.3.16\"},{\"default_features\":false,\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"futures-util\",\"req\":\"^0.3.16\"},{\"name\":\"http\",\"req\":\"^1.0\"},{\"name\":\"http-body\",\"req\":\"^1.0.0\"},{\"kind\":\"dev\",\"name\":\"http-body-util\",\"req\":\"^0.1.0\"},{\"name\":\"hyper\",\"req\":\"^1.8.0\"},{\"features\":[\"full\"],\"kind\":\"dev\",\"name\":\"hyper\",\"req\":\"^1.4.0\"},{\"name\":\"ipnet\",\"optional\":true,\"req\":\"^2.9\"},{\"name\":\"libc\",\"optional\":true,\"req\":\"^0.2\"},{\"name\":\"percent-encoding\",\"optional\":true,\"req\":\"^2.3\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2.4\"},{\"kind\":\"dev\",\"name\":\"pnet_datalink\",\"req\":\"^0.35.0\",\"target\":\"cfg(any(target_os = \\\"linux\\\", target_os = \\\"macos\\\"))\"},{\"kind\":\"dev\",\"name\":\"pretty_env_logger\",\"req\":\"^0.5\"},{\"features\":[\"all\"],\"name\":\"socket2\",\"optional\":true,\"req\":\">=0.5.9, <0.7\"},{\"name\":\"system-configuration\",\"optional\":true,\"req\":\"^0.7\",\"target\":\"cfg(target_os = \\\"macos\\\")\"},{\"default_features\":false,\"name\":\"tokio\",\"optional\":true,\"req\":\"^1\"},{\"features\":[\"macros\",\"test-util\",\"signal\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"tokio-test\",\"req\":\"^0.4\"},{\"name\":\"tower-layer\",\"optional\":true,\"req\":\"^0.3\"},{\"name\":\"tower-service\",\"optional\":true,\"req\":\"^0.3\"},{\"kind\":\"dev\",\"name\":\"tower-test\",\"req\":\"^0.4\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"tracing\",\"optional\":true,\"req\":\"^0.1\"},{\"name\":\"windows-registry\",\"optional\":true,\"req\":\">=0.3, <0.7\",\"target\":\"cfg(windows)\"}],\"features\":{\"__internal_happy_eyeballs_tests\":[],\"client\":[\"hyper/client\",\"tokio/net\",\"dep:tracing\",\"dep:futures-channel\",\"dep:tower-service\"],\"client-legacy\":[\"client\",\"dep:socket2\",\"tokio/sync\",\"dep:libc\",\"dep:futures-util\"],\"client-pool\":[\"client\",\"dep:futures-util\",\"dep:tower-layer\"],\"client-proxy\":[\"client\",\"dep:base64\",\"dep:ipnet\",\"dep:percent-encoding\"],\"client-proxy-system\":[\"dep:system-configuration\",\"dep:windows-registry\"],\"def
+```
+
+**File**: `changelog.d/+request-stuck-behind-watch.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+The `mirrord-up`, `mirrord-beyond`, `mirrord-kafka`, `mirrord-temporal` and `mirrord-propagation-discovery` skills tell AI agents to validate each mirrord config they write before presenting it: with the `validate_config` tool of `mirrord mcp` when it's connected, otherwise with `mirrord up list -f <file>` for a `mirrord-up.yaml` and `mirrord verify-config <file>` for a `mirrord.json`.
-```
-
-**File**: `skills/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "name": "mirrord",
-   "displayName": "mirrord",
-   "description": "Connect your agent to a live Kubernetes cluster with mirrord, so it tests code changes against real services. Covers setup, config, CI, database branching, queue splitting, and preview environments.",
--  "version": "1.3.16",
-+  "version": "1.3.17",
-   "author": {
-     "name": "MetalBear",
-     "email": "support@metalbear.com",
-```
-
-**File**: `skills/skills/mirrord-beyond/SKILL.md` (modified, +4/-0)
-```diff
-@@ -144,6 +144,8 @@ To upgrade the bootstrap later, rerun the merge with the new image tag and redep
-    ```
- 
-    The key under `services` (`payments` here) is a free-form label for the local service; what pairs it with the ECS task is `target.path` and `target.namespace`. The service runs in `split` mode by default: only requests with `baggage: mirrord-session=<KEY>` reach the local process. `default_mode: mirror` on the service (or `mirrord up --mode mirror`) copies traffic instead of taking it. To change the filter, set `http_filter` on the service (see the `mirrord-up` skill). A `serverless/` service can sit in the same file as services that target Kubernetes workloads.
-+
-+   Validate the file before the developer runs it: if the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise run `mirrord up list -f mirrord-up.yaml`, which checks the file without starting a session. Fix every issue reported and validate again until it passes.
- 6. **Run it.** In the directory of `mirrord-up.yaml`: `mirrord up --key <KEY>` (without `--key`, the OS username is the session key). The key goes into a regex filter, so pick one of letters, digits, `-` and `_`. `mirrord up`'s default filter also matches longer keys that start with yours (`alice` matches `alice2`), so agree on keys within the team that aren't prefixes of each other, or set a stricter `http_filter` like the one in the IDE example below. Check that mirrord prints `connecting through the MetalBear Cloud sessions-manager at https://sm-aws-use1.app.metalbear.com/sm`; if it names another sessions-manager, see [troubleshooting](references/troubleshooting.md#mirrord-output-on-the-developer-machine). Then send a request through the service's normal entry point (load balancer, API gateway) with the header: `curl -H "baggage: mirrord-session=<KEY>" <URL>`. In a browser, the mirrord browser extension can add the header.
- 7. **From the IDE.** The VS Code and IntelliJ extensions don't run `mirrord up`. Use this as the extension's active `mirrord.json` instead. It starts the kind of session `split` mode does (`steal` with a header filter on the session key), with a filter that matches the whole `mirrord-session` baggage member, so `alice` doesn't also take `alice2`'s requests. If the task sets `MIRRORD_REMOTE_ENVIRONMENT`, add `"namespace": "<ENVIRONMENT>"` under `target`:
- 
-@@ -167,6 +169,8 @@ To upgrade the bootstrap later, rerun the merge with the new image tag and redep
-    }
-    ```
- 
-+   Validate it the same way: `validate_config` if the mirrord MCP server is connected, otherwise save it and run `mirrord verify-config <file>`.
-+
- 8. **Tell the developer the limits up front:**
-    - **Shared data.** No queue splitting or DB branching for `serverless/` targets: the local process reads and writes the same databases and queues as the ECS task. `feature.split_queues`, `feature.kafka_branch`, `feature.db_branches` or `feature.copy_target` in a `config_patch` make mirrord refuse to start.
-    - **`split` or `mirror` only.** `replace` mode fails.
-```
-
-**File**: `skills/skills/mirrord-kafka/SKILL.md` (modified, +2/-0)
-```diff
-@@ -276,6 +276,8 @@ Notes to convey:
- 
- If the user has the mirrord-config skill, point them there for the full mirrord.json.
- 
-+Validate the example mirrord.json before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the absolute path of the directory the user runs mirrord from as `directory`, which a relative `schema_file` or `include_directories` resolves from; otherwise, if the mirrord CLI is installed, save it and run `mirrord verify-config <file>`. Fix every issue reported and validate again until it passes. A `config_patch` for a `mirrord-up.yaml` is validated as part of that file, as the `mirrord-up` skill describes, but only by `validate_config`: the CLI's check of a `mirrord-up.yaml` skips the patches, so without the MCP server tell the user the patch wasn't validated.
-+
- ## Validation
- 
- ### Required field checks
-```
-
-**File**: `skills/skills/mirrord-propagation-discovery/SKILL.md` (modified, +2/-0)
-```diff
-@@ -127,6 +127,8 @@ Load `references/filter-recipes.md` and use the simplest filter that matches the
- 
- Test jq programs locally first: `jq -n --arg h 'authorization: Bearer <token>' '$h | <program>'` must print `true` for the developer's token and nothing or `false` for others.
- 
-+Write the filter into `.mirrord/mirrord.json` and validate the file before you use it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise run `mirrord verify-config .mirrord/mirrord.json`. Fix every issue reported and validate again until it passes.
-+
- ### Step 6: Verify with a live session
- 
- Prove the filter on the deepest hop it should reach, in mirror mode so nothing is taken from the target. **Run a request recorder as the local process, not the real service:** mirror mode copies the request, so the deployed service still handles it, and a real local handler would repeat its writes and publishes against the same staging dependencies. `scripts/request_recorder.py` binds the service's port, logs method, path and the identifier header, and answers 200:
-```
-
-**File**: `skills/skills/mirrord-temporal/SKILL.md` (modified, +2/-0)
-```diff
-@@ -266,6 +266,8 @@ Notes to convey:
- 
- If the user has the mirrord-config skill, point them there for the full mirrord.json.
- 
-+Validate the example mirrord.json before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise, if the mirrord CLI is installed, save it and run `mirrord verify-config <file>`. Fix every issue reported and validate again until it passes. A `config_patch` for a `mirrord-up.yaml` is validated as part of that file, as the `mirrord-up` skill describes, but only by `validate_config`: the CLI's check of a `mirrord-up.yaml` skips the patches, so without the MCP server tell the user the patch wasn't validated.
-+
- ## Validation
- 
- ### Required field checks
-```
-
-**File**: `skills/skills/mirrord-up/SKILL.md` (modified, +9/-1)
-```diff
-@@ -69,7 +69,15 @@ mirrord up init -o path/to/mirrord-up.yaml
- 
- **Step 2:** Or write / edit `mirrord-up.yaml` by hand using only fields from the official docs (below).
- 
--**Step 3:** Run from the directory that contains the file (or pass `-f`):
-+**Step 3:** Validate every `mirrord-up.yaml` you generate or change before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the absolute path of the directory the user runs `mirrord up` from as `directory`. Otherwise, if the mirrord CLI (3.282.0 or later) is installed, save the file and list its services, which parses and checks the file without contacting the cluster or starting anything:
-+
-+```bash
-+mirrord up list -f path/to/mirrord-up.yaml
-+```
-+
-+Fix every issue reported and validate again until it passes. `mirrord up list` doesn't check what is inside a `config_patch`: an unknown key or a bad value in a patch fails only when `mirrord up` starts the service. When you validated with the CLI and the file has a `config_patch`, tell the user the patches weren't validated.
-+
-+**Step 4:** Run from the directory that contains the file (or pass `-f`):
- 
- ```bash
- mirrord up
-```
-
----
-
-### Incident Patch 2: `36ed0ab8` (2026-12-21)
-**Commit Message**: Say that PostgreSQL and CockroachDB copy.tables keys outside public need the schema name (#5518)
-
-* Say that PostgreSQL and CockroachDB copy.tables keys outside public need the schema name
-
-The operator resolves a `copy.tables` key as written: PostgreSQL through
-`regclass`, `pg_dump --table` and `COPY`, so a bare name follows the
-source's `search_path`, and CockroachDB splits `schema.table` and
-otherwise uses `public`. Say so on both docs pages, in the config
-reference and in the db-branching skill.
-
-INT-1344
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Say that a bare PostgreSQL copy.tables key resolves through search_path
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Say plainly that a PostgreSQL copy.tables key outside public needs the schema
-
-The export resolves a bare key through the source's search_path, which
-connection_settings can change, but the branch restores it with
-`COPY <key> FROM stdin` under the default search_path. A bare key that
-only works through a custom search_path fails on the branch or loads
-into public.orders instead, so the docs go back to the plain rule.
-
-Also lists CockroachDB in the skill's filtered clone heading.
-
-Co-Authored-By: Cl
-
-**File**: `changelog.d/+pg-copy-tables-schema.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+The configuration reference for PostgreSQL and CockroachDB database branches now says when a `copy.tables` key needs the schema name, such as `schema_a.orders`.
-```
-
-**File**: `docs/docs/sharing-the-cluster/db-branching/cockroachdb.md` (modified, +1/-0)
-```diff
-@@ -60,6 +60,7 @@ Copying large datasets can significantly increase branch creation time and stora
- ### Filtered Data Clone
- 
- Developers can customize what gets copied per table. This allows copying only specific rows or subsets of data using SQL query filters.
-+For tables outside the `public` schema, use a schema-qualified key in `copy.tables`, such as `schema_a.orders`.
- 
- ```Json
- {
-```
-
-**File**: `docs/docs/sharing-the-cluster/db-branching/postgresql.md` (modified, +1/-0)
-```diff
-@@ -58,6 +58,7 @@ Copying large datasets can significantly increase branch creation time and stora
- ### Filtered Data Clone
- 
- Developers can customize what gets copied per table. This allows copying only specific rows or subsets of data using SQL query filters.
-+For tables outside the `public` schema, use a schema-qualified key in `copy.tables`, such as `schema_a.orders`.
- 
- ```Json
- {
-```
-
-**File**: `mirrord-schema.json` (modified, +2/-2)
-```diff
-@@ -955,7 +955,7 @@
-       ]
-     },
-     "CockroachdbBranchCopyConfig": {
--      "description": "Users can choose from the following copy mode to bootstrap their CockroachDB branch database:\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables via `SHOW CREATE ALL TABLES`.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used\n  when the data volume of the source database is minimal.",
-+      "description": "Users can choose from the following copy mode to bootstrap their CockroachDB branch database:\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables via `SHOW CREATE ALL TABLES`.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used\n  when the data volume of the source database is minimal.\n\nA `tables` key without a schema names a table in the `public` schema, so a table outside it\nneeds a schema-qualified key, such as `schema_a.orders`.",
-       "oneOf": [
-         {
-           "type": "object",
-@@ -5119,7 +5119,7 @@
-       ]
-     },
-     "PgBranchCopyConfig": {
--      "description": "Users can choose from the following copy mode to bootstrap their PostgreSQL branch database.\n\nAll copy modes accept `dump_args`. When this field is set, it replaces the default `pg_dump`\narguments. The defaults are `--no-owner` and `--no-acl`; include them explicitly when\noverriding if you want to preserve the default behavior. An empty list means no dump args.\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used when the data volume\n  of the source database is minimal.",
-+      "description": "Users can choose from the following copy mode to bootstrap their PostgreSQL branch database.\n\nAll copy modes accept `dump_args`. When this field is set, it replaces the default `pg_dump`\narguments. The defaults are `--no-owner` and `--no-acl`; include them explicitly when\noverriding if you want to preserve the default behavior. An empty list means no dump args.\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used when the data volume\n  of the source database is minimal.\n\nA `tables` key without a schema names a table in the `public` schema, so a table outside it\nneeds a schema-qualified key, such as `schema_a.orders`.",
-       "oneOf": [
-         {
-           "type": "object",
-```
-
-**File**: `mirrord/config/src/feature/database_branches/cockroachdb.rs` (modified, +3/-0)
-```diff
-@@ -49,6 +49,9 @@ pub struct CockroachdbBranchConfig {
- ///
- ///   Copies both schema and data of all tables. This option shall only be used
- ///   when the data volume of the source database is minimal.
-+///
-+/// A `tables` key without a schema names a table in the `public` schema, so a table outside it
-+/// needs a schema-qualified key, such as `schema_a.orders`.
- #[derive(Clone, Debug, Eq, PartialEq, JsonSchema, Serialize, Deserialize)]
- #[serde(tag = "mode", rename_all = "lowercase", deny_unknown_fields)]
- pub enum CockroachdbBranchCopyConfig {
-```
-
-**File**: `mirrord/config/src/feature/database_branches/pg.rs` (modified, +3/-0)
-```diff
-@@ -323,6 +323,9 @@ impl PgBranchConfig {
- ///
- ///   Copies both schema and data of all tables. This option shall only be used when the data volume
- ///   of the source database is minimal.
-+///
-+/// A `tables` key without a schema names a table in the `public` schema, so a table outside it
-+/// needs a schema-qualified key, such as `schema_a.orders`.
- #[derive(Clone, Debug, Eq, PartialEq, JsonSchema, Serialize, Deserialize)]
- #[serde(tag = "mode", rename_all = "lowercase", deny_unknown_fields)]
- pub enum PgBranchCopyConfig {
-```
-
-**File**: `skills/.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "name": "mirrord",
-   "displayName": "mirrord",
-   "description": "Connect your agent to a live Kubernetes cluster with mirrord, so it tests code changes against real services. Covers setup, config, CI, database branching, queue splitting, and preview environments.",
--  "version": "1.3.15",
-+  "version": "1.3.16",
-   "author": {
-     "name": "MetalBear",
-     "email": "support@metalbear.com",
-```
-
-**File**: `skills/skills/mirrord-db-branching/SKILL.md` (modified, +2/-2)
-```diff
-@@ -390,9 +390,9 @@ operator:
- 
- The declared user can also log into the branch with its real password hash in either mode (never the plaintext). Accounts other than the declared user are recreated without a password and can't log in. Accounts are fixed at branch creation — changing the Helm value or rotating a source password affects only new branches. Accounts the server or cloud provider owns (`root`, `mysql.sys`/`mariadb.sys`, `rdsadmin`, `cloudsqladmin`, …) are always skipped. See the MySQL/MariaDB docs pages for the full login-plugin and TLS/X.509 caveats.
- 
--### Filtered clone (SQL engines: MySQL, MariaDB, PostgreSQL, MSSQL, ClickHouse, Spanner)
-+### Filtered clone (SQL engines: MySQL, MariaDB, PostgreSQL, CockroachDB, MSSQL, ClickHouse, Spanner)
- 
--Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables. **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`).
-+Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables. **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`). On PostgreSQL and CockroachDB, a key without a schema names a table in `public`, so a table in another schema needs a schema-qualified key, such as `schema_a.orders`.
- 
- ```json mirrord=feature.db_branches[]
- {
++Fixed a Kubernetes API request that could hang behind an open watch, by updating `hyper` to 1.13.1.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5570** (2026-12-21): skills: validate every mirrord config a skill generates (@MintSoup)
-- **PR #5567** (2026-12-20): docs: remove the alpha and beta tags from the pages (@eyalb181)
-- **PR #5566** (2026-12-20): Redraw the AI dev stack diagram in the docs diagram style (@eyalb181)
-- **PR #5563** (2026-12-20): docs: limit a PostgreSQL branch dump to one schema with --schema (@aris-cub)
-- **PR #5562** (2026-12-18): COR-2399 Read Windows system and user folders locally by default (@0x00A5)
-- **PR #5561** (2026-12-18): cli: mark successful preview sync and watch steps as done (@iniw)
+- **PR #5583** (2026-12-23): fix: bump hyper to 1.13.1, a request could wait behind a watch (@vladrbg)
+- **PR #5582** (2026-12-23): multi-cluster: run label targets on every cluster that has their pods (INT-1628) (@vladrbg)
+- **PR #5581** (2026-12-23): Release monitor: count git connection failures as GitHub being down (INT-1634) (@vladrbg)
+- **PR #5580** (2026-12-22): Keep IDE sessions alive while their start waits on the cluster (@MintSoup)
+- **PR #5576** (2026-12-22): bazel: sort wildcard workspace members so test cache keys match across machines (@vladrbg)
+- **PR #5575** (2026-12-22): ci: let Claude Code version the skills plugin by commit (@vladrbg)
 
 ---
 
@@ -1814,31 +1606,37 @@ Co-Authored-By: Cl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skills: validate every mirrord config a skill generates
+## X. bump hyper to 1.13.1, a request could wait behind a watch
 
 **RULE**:
-When implementing operations in `changelog.d/+validate-configs-in-skills.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd62fe75`: skills: validate every mirrord config a skill generates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94e7720e`: bump hyper to 1.13.1, a request could wait behind a watch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+validate-configs-in-skills.changed.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The `mirrord-up`, `mirrord-beyond`, `mirrord-kafka`, `mirrord-temporal` and `mirrord-propagation-discovery` skills tell AI agents to validate each mirrord config they write before presenting it: with the `validate_config` tool of `mirrord mcp` when it's connected, otherwise with `mirrord up list -f <file>` for a `mirrord-up.yaml` and `mirrord verify-config <file>` for a `mirrord.json`.
+version = "1.13.1"
+checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
+version = "0.3.2"
+checksum = "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "1.11.1"
+checksum = "27b501faa50e7a26c3d3560ca625132f4078a17771f4810baf70475ae48cbe43"
+version = "0.3.1"
+checksum = "bfa7760aed19e106de2c7c0b581b509f2f25d3dacaf737cb82ac61bc6d760b0e"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd62fe75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94e7720e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

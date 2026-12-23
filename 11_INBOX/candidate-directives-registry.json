@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T21:33:10.906Z",
+  "last_updated": "2026-12-23T21:49:40.583Z",
   "directives": [
     {
       "id": "CD-001",
@@ -184362,6 +184362,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-65F425-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-176H",
+      "directive_title": "bump hyper to 1.13.1, a request could wait behind a watch",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-176H-bump-hyper-to-1-13-1-a-request-could-wait-behind-a-watch.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0UOW",
+      "directive_title": "add the last migration guide lines for 6.0",
+      "source_repo": "callstack/react-native-paper",
+      "source_commit": "746045b6",
+      "staged_file": "11_INBOX/candidate-directives/CD-0UOW-add-the-last-migration-guide-lines-for-6-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-12UJ",
+      "directive_title": "Check the turn of training objects in the agentic ARC solver",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "87fad7d5",
+      "staged_file": "11_INBOX/candidate-directives/CD-12UJ-check-the-turn-of-training-objects-in-the-agentic-arc-solver.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-23",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5A6630",
+      "directive_title": "bump hyper to 1.13.1, a request could wait behind a watch",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5A6630-bump-hyper-to-1-13-1-a-request-could-wai.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-1AHY",
+      "directive_title": "docs: add the last migration guide lines for 6.0",
+      "source_repo": "callstack-react-native-paper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1AHY-docs-add-the-last-migration-guide-lines-for-6-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "I"
     }
   ]
 }

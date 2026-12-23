@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T21:32:22.353Z",
+  "last_updated": "2026-12-23T21:49:30.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "1486905b20d1321a33f3ed79cb02817b1fcdf9ebbb50b57aa7311640461c1182",
-      "verified_at": "2026-12-19T00:28:31.033Z",
+      "content_hash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
+      "verified_at": "2026-12-23T21:49:12.396Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:28:31.033Z"
+      "last_updated": "2026-12-23T21:49:12.396Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
-      "verified_at": "2026-12-23T20:47:26.477Z",
+      "content_hash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
+      "verified_at": "2026-12-23T21:49:30.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T20:47:26.477Z"
+      "last_updated": "2026-12-23T21:49:30.163Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "fbe5c9eacbab5e09866144aa9c83183fd97b93b85d0d0e971bbf128d197c4e1c",
-      "verified_at": "2026-12-23T05:20:50.232Z",
+      "content_hash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
+      "verified_at": "2026-12-23T21:49:15.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T05:20:50.232Z"
+      "last_updated": "2026-12-23T21:49:15.099Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "51f0149bf002c372f3d71a4db7249c04883e11b8e2d664987d63143e834f4a58",
-      "verified_at": "2026-12-20T02:32:36.230Z",
+      "content_hash": "f730f5e202ebed19404bc5e6b2072a7f8e540cbf3e628d1b74bd0bc8e4c55d6a",
+      "verified_at": "2026-12-23T21:49:19.574Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:32:36.231Z"
+      "last_updated": "2026-12-23T21:49:19.574Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",

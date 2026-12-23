@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T21:33:11.901Z",
+  "last_updated": "2026-12-23T21:49:41.495Z",
   "total_verified_learnings": 9396,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40240,
+  "total_items": 40246,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112755,9 +112755,9 @@
       "title": "Research & Knowledge Intelligence: fastino/GLiNER2.5-Decide Core Invariants",
       "repository": "fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "7a30f1e76f37ec7dd93e0d70fd845321179d7920e0fd99af0fc8fa734d9b2063",
+      "content_hash": "d53c8ca1d12068060332a4ae4061dee47647fed0f42495057ea420801030ff56",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:28:31.476Z"
+      "persisted_at": "2026-12-23T21:49:12.922Z"
     },
     "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275": {
       "item_id": "candidate_directive-mac-sai-website-in-13-languages-on-github-pages-275",
@@ -112851,9 +112851,9 @@
       "title": "Research & Knowledge Intelligence: hf-fastino-gliner2.5-decide-learnings Core Invariants",
       "repository": "hf-fastino-gliner2.5-decide-learnings",
       "source_version": "HEAD",
-      "content_hash": "58d99d729404ed95fb61af068f658eb9b7be1ee5942037885ba2360448bba410",
+      "content_hash": "b19c491b9865216a8e93ba2743905e859392135959c3d7611f7d4c6c25b5976a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T00:28:51.519Z"
+      "persisted_at": "2026-12-23T21:49:38.226Z"
     },
     "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iliyami-macsai-learnings-core-invariants",
@@ -220879,8 +220879,8 @@
       "slug": "callstack-react-native-paper",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-paper",
-      "source_version": "0df5e655",
-      "content_hash": "51f0149bf002c372f3d71a4db7249c04883e11b8e2d664987d63143e834f4a58",
+      "source_version": "746045b6",
+      "content_hash": "f730f5e202ebed19404bc5e6b2072a7f8e540cbf3e628d1b74bd0bc8e4c55d6a",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "promoted_rules": [
@@ -220945,7 +220945,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:32:35.765Z",
+      "verified_at": "2026-12-23T21:49:18.841Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220973,10 +220973,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "repository": "callstack/react-native-paper",
-      "source_version": "0df5e655",
-      "content_hash": "cbf4ed222162adeebd7373aba96ed9c6ae82fde62bb1667df7e5cf82a99fcc73",
+      "source_version": "746045b6",
+      "content_hash": "4718442fcd06d1f5c7d3af3aef7190281e1d0b94b1124b7f65e562ed88f33a29",
       "domain_letter": "F",
-      "persisted_at": "2026-12-20T02:32:37.011Z"
+      "persisted_at": "2026-12-23T21:49:20.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper",
@@ -220985,10 +220985,10 @@
       "relative_path": "08_VERIFICATION/callstack-react-native-paper-verification-protocol-empirical-defect-shield-for-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-paper",
       "repository": "callstack/react-native-paper",
-      "source_version": "0df5e655",
-      "content_hash": "794e281f065bd41250d7fac5eaab8b7df5c35f0803f0afc021a910a736524cbe",
+      "source_version": "746045b6",
+      "content_hash": "64bb1926d7cecb6d6474b5fcdad8bffba2172044b1d81fef3dc6eda0907519ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:32:37.410Z"
+      "persisted_at": "2026-12-23T21:49:21.053Z"
     },
     "learn-github-databendlabs-databend": {
       "learning_id": "learn-github-databendlabs-databend",
@@ -221352,9 +221352,9 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2b93f07bee05f3e66bd296b5c27f4c80bf17b812577a0d783f22b190d44b404",
+      "content_hash": "9ad1edcb4fe5df635706dcef0b83f31703046a4d800acfd2266db0edb9be26f4",
       "domain_letter": "F",
-      "persisted_at": "2026-12-20T02:32:52.589Z"
+      "persisted_at": "2026-12-23T21:49:41.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l",
@@ -221364,9 +221364,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-paper-learnings",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "91f72a718833f9aff77bbf3188c64f6a87d602dec538e8c609ac60d0232d20f4",
+      "content_hash": "40017450704c9f3b97c05226aa90da128b32622678952e8f9f86fb68d18b34a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:32:52.894Z"
+      "persisted_at": "2026-12-23T21:49:41.495Z"
     },
     "learn-github-xudong-huang-may": {
       "learning_id": "learn-github-xudong-huang-may",
@@ -239131,8 +239131,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b1b12a48",
-      "content_hash": "30628b5a2d3ace312f0a0afb98e5cc6a2b723827abd195680cd97f983f2f95ed",
+      "source_version": "87fad7d5",
+      "content_hash": "ade9647280e0045439c223364f203e80a02121d5170878606092df8b714b10a8",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -240005,6 +240005,11 @@
           "number": 15671,
           "title": "Update ARC solver instruction paths",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15675,
+          "title": "Check the turn of training objects in the agentic ARC solver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240012,7 +240017,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T20:47:25.887Z",
+      "verified_at": "2026-12-23T21:49:29.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240054,10 +240059,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d9b01204",
-      "content_hash": "af1f4e7e1f7b65196e2564e7957f3df9aa2b92831e2530e7248d9eb9e12e5ffd",
+      "source_version": "87fad7d5",
+      "content_hash": "ad74cb7fb94a1b89212f0b1ca5516921e110d3787d765ffe0a78192499d23d49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T00:41:29.873Z"
+      "persisted_at": "2026-12-23T21:49:31.127Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -240066,10 +240071,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b1b12a48",
-      "content_hash": "183ce1f02510a0366b09f913d1a980491b524c030291f545748d6125225a055f",
+      "source_version": "87fad7d5",
+      "content_hash": "0aecb61c3a1e1486260abae1f347ab7f5a14e594c89269503211ff1ee52a96ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T20:47:28.262Z"
+      "persisted_at": "2026-12-23T21:49:32.006Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -258032,8 +258037,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "c1b110a2",
-      "content_hash": "fbe5c9eacbab5e09866144aa9c83183fd97b93b85d0d0e971bbf128d197c4e1c",
+      "source_version": "099c4002",
+      "content_hash": "27066ef1b3acbff3d716a644804d2872682c5b880e0a00aef11f921bf938e341",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -258191,6 +258196,11 @@
           "number": 15267,
           "title": "validate every mirrord config a skill generates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15674,
+          "title": "bump hyper to 1.13.1, a request could wait behind a watch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258198,7 +258208,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T05:20:49.819Z",
+      "verified_at": "2026-12-23T21:49:14.476Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258240,10 +258250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "c1b110a2",
-      "content_hash": "df7f485cca50ef99f71b0ced2690d4ac847ab928d25a09857b8d4a33cc3d9b88",
+      "source_version": "099c4002",
+      "content_hash": "f45d0c2a984eeb43a849ec1a0111aa84dc87b2df327ba5441abd88918e07ad24",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T05:20:50.625Z"
+      "persisted_at": "2026-12-23T21:49:16.072Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -258252,10 +258262,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "95dc1215",
-      "content_hash": "2dc8c40b64b4c86f36723130cc2b069b92ae9f1266283fc8991b1a40f3cb422c",
+      "source_version": "099c4002",
+      "content_hash": "0fbc0b449f23d7705e287b7fe1de5477588599579a8d289dcd1081caa5fb86b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:29:33.428Z"
+      "persisted_at": "2026-12-23T21:49:16.549Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -258436,9 +258446,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8888cb2faa1c768d4ef4ff849907c04b56202c1b6e6260c59b964e5608c4980",
+      "content_hash": "613f5392fa407e20fa62d705c397ca007f287900b4f491569357d9632e3607c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T05:21:42.643Z"
+      "persisted_at": "2026-12-23T21:49:36.847Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -258448,9 +258458,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "3093cfd74b27581b9700354d749ae81a92e63d6fff73859be339800a941df286",
+      "content_hash": "2434f5f00bd38b212dff18853a7d291cc0084c1689c0b9a347d5ba49454f336b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:00:16.721Z"
+      "persisted_at": "2026-12-23T21:49:37.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -308171,7 +308181,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fastino/GLiNER2.5-Decide",
       "source_version": "hf-fastino-gliner2.5-decide",
-      "content_hash": "1486905b20d1321a33f3ed79cb02817b1fcdf9ebbb50b57aa7311640461c1182",
+      "content_hash": "ddab9aff3d24f5760b10a3deeb6aaa379e0db08a1458fe0a2bd774a8d55d61b2",
       "dossier_path": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md",
       "promoted_rules": [
@@ -308191,7 +308201,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:28:30.463Z",
+      "verified_at": "2026-12-23T21:49:11.784Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -374522,10 +374532,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b1b12a48",
-      "content_hash": "646e5ab041059514bea2b3d1f87bf5ea859762e3b6d0d51d80c79909e3ba44b1",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-23T20:47:27.891Z"
+      "source_version": "87fad7d5",
+      "content_hash": "ef138f26741714bf24c0b3941130e362152e3d050a1da6d50a90aa2a30afc2d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T21:49:31.587Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -566162,6 +566172,82 @@
       "content_hash": "51c2957360b01d13c5e4240317f633cca5173af247ce1bf7e8c045aceceacfd3",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T21:16:40.206Z"
+    },
+    "rule-15674": {
+      "learning_id": "rule-15674",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15674,
+      "title": "bump hyper to 1.13.1, a request could wait behind a watch",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "099c4002",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T21:49:14.476Z"
+    },
+    "candidate_directive-bump-hyper-to-1-13-1-a-request-could-wait-behind-a-watch": {
+      "item_id": "candidate_directive-bump-hyper-to-1-13-1-a-request-could-wait-behind-a-watch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-176H-bump-hyper-to-1-13-1-a-request-could-wait-behind-a-watch.md",
+      "title": "bump hyper to 1.13.1, a request could wait behind a watch",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70e0b859c653ed8fdf3b79e171d1f2e3e27c0ed0877cf8ff3be152bc8f8002e4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T21:49:36.284Z"
+    },
+    "candidate_directive-add-the-last-migration-guide-lines-for-6-0": {
+      "item_id": "candidate_directive-add-the-last-migration-guide-lines-for-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0UOW-add-the-last-migration-guide-lines-for-6-0.md",
+      "title": "add the last migration guide lines for 6.0",
+      "repository": "callstack/react-native-paper",
+      "source_version": "746045b6",
+      "content_hash": "979a7cf65d52009baedf869346ca68677716ade2660db8ebebbb6692bc3320b7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T21:49:20.097Z"
+    },
+    "rule-15675": {
+      "learning_id": "rule-15675",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15675,
+      "title": "Check the turn of training objects in the agentic ARC solver",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "87fad7d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T21:49:29.589Z"
+    },
+    "candidate_directive-check-the-turn-of-training-objects-in-the-agentic-arc-solver": {
+      "item_id": "candidate_directive-check-the-turn-of-training-objects-in-the-agentic-arc-solver",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12UJ-check-the-turn-of-training-objects-in-the-agentic-arc-solver.md",
+      "title": "Check the turn of training objects in the agentic ARC solver",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "87fad7d5",
+      "content_hash": "904e5a040de6a50729984828c3c999898d4d6c335a50cb6d88317974d1f5c890",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T21:49:30.668Z"
+    },
+    "candidate_directive-docs-add-the-last-migration-guide-lines-for-6-0": {
+      "item_id": "candidate_directive-docs-add-the-last-migration-guide-lines-for-6-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1AHY-docs-add-the-last-migration-guide-lines-for-6-0.md",
+      "title": "docs: add the last migration guide lines for 6.0",
+      "repository": "callstack-react-native-paper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d4376a96d8e2c54d8f8479503182927e144f8c9cda6d3f3f564985cc7566aae",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T21:49:40.583Z"
     }
   },
   "ai-builder-brain": {

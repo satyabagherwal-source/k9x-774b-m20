@@ -21445,3 +21445,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-23T21:32:09.677Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `efda76f2` | Multi-dimensional audit evidence | 2026-12-23T21:32:22.341Z |
 | `learn-dom-d-bd3c4353` | `project://cilium-cilium` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-23T21:33:06.280Z |
+| `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-23T21:49:12.384Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `099c4002` | Multi-dimensional audit evidence | 2026-12-23T21:49:15.087Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `746045b6` | Multi-dimensional audit evidence | 2026-12-23T21:49:19.417Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `87fad7d5` | Multi-dimensional audit evidence | 2026-12-23T21:49:30.151Z |

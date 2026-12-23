@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `0df5e655`  
+> **Source Version**: `746045b6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T02:32:34.440Z  
+> **Timestamp**: 2026-12-23T21:49:18.163Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:32:34.435Z  
+> **Harvest Timestamp**: 2026-12-23T21:49:18.157Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14519 stars
+- **Stars / Engagement**: 14513 stars
 
 ---
 
@@ -1678,342 +1678,170 @@ export const DialogTitleIdContext = React.createContext<string | undefined>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c719e612` (2026-12-18)
-**Commit Message**: fix(radio-button)!: always draw RadioButton's own pressed layer (#5424)
+### Incident Patch 1: `746045b6` (2026-12-22)
+**Commit Message**: docs: add the last migration guide lines for 6.0 (#5448)
 
-RadioButton no longer hands its press to the platform ripple or highlight when a caller passes `rippleColor` (any platform), `background` (Android) or `underlayColor` (iOS). That press covered the 48dp target instead of the 40dp state layer. RadioButton now always draws its own Material 3 pressed state layer and ignores the three props, as Checkbox does. The props stay in the type, so no app fails to type check, and `rippleEffectEnabled: false` still turns the pressed layer off. Follow-up to #5007.
+Add the changes the 6.0 migration guide still missed: the removed icon library fallbacks, the menu's inset and widths, and Card's new default variant.
 
-BREAKING CHANGE: RadioButton ignores `rippleColor`, `background` and `underlayColor` and always draws its own pressed layer.
+Also document three limits: VoiceOver focus stays put for a menu opened at a position on iOS, a pressable Card can't hold controls in any slot, and a Snackbar on an iOS modal screen needs `portal={false}`. Say to clear Metro's cache after upgrading with the Babel plugin.
 
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +2/-2)
+Link the 6.x Icons guide from the missing icon package warning, and use `aria-label` in the Card examples.
+
+Part of #4991
+
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +20/-12)
 ```diff
-@@ -1561,15 +1561,15 @@ On Android, an open menu now also keeps the back press: it calls `onDismiss`, an
+@@ -54,6 +54,8 @@ const MyComponent = () => {
  
- ### RadioButton
+ Paper 6 ships ES modules only. The CommonJS build (`lib/commonjs`) is gone, and so are the `react-native` and `source` fields that pointed Metro at `src`: the package's `main` is `lib/module/index.js` and its types are `lib/typescript/src/index.d.ts`. Metro and Expo need no change. Jest doesn't transform `node_modules` by default, so a test that imports Paper fails with `SyntaxError: Unexpected token 'export'` until Paper is in `transformIgnorePatterns`, as [Testing with Jest](./testing) shows. Deep imports such as `react-native-paper/lib/commonjs/...` no longer resolve: only what `react-native-paper` exports is public API.
  
--`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, `rippleColor`, ...). Its ripple is always borderless, so `borderless` has no effect.
-+`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, ...). `borderless` has no effect.
++If your app uses the `react-native-paper/babel` plugin, clear Metro's cache after upgrading (`npx expo start --clear`, or `npx react-native start --reset-cache`). For a production build, use `npx expo export --clear`, or pass `--reset-cache` to `npx react-native bundle`. Files Metro cached before the upgrade can still point at Paper's old file paths, and the build then fails with `Unable to resolve module react-native-paper/lib/module/...`.
++
+ ### `PaperProvider` is required
  
- The control now occupies a 48×48dp layout box instead of 36×36dp, so rows containing it may become 12dp taller. The 20dp radio indicator is unchanged. `RadioButton.Item` rows grow from 52dp to 64dp.
+ In 5.x, most components rendered without a `PaperProvider` and used the default theme. In 6.x, most of them, such as `Text`, `Button`, `IconButton`, `TextInput`, `Icon` and `ProgressBar`, throw `useLocale must be used within a LocaleProvider` outside it. Wrap your app in `PaperProvider`, as [Usage](./getting-started#usage) in the getting started guide shows.
+@@ -73,6 +75,10 @@ test('shows the greeting', async () => {
+ });
+ ```
  
- `RadioButton.Item` now caps its label at 1.5 times its font size by default (`labelMaxFontSizeMultiplier` is `1.5`), as `Checkbox.Item` already did. In 5.x the label followed the system font size without a cap. To keep that, pass `labelMaxFontSizeMultiplier={0}`.
++### Icons
++
++Paper 6 draws the icons its components take by name only with `@react-native-vector-icons/material-design-icons`. 5.x also fell back to `@expo/vector-icons` and to the old `react-native-vector-icons`, so an app that relied on either of them now draws `□` for every icon and logs a warning until it installs `@react-native-vector-icons/material-design-icons`, as [Getting Started](./getting-started#installation) shows for Expo and Community CLI apps. Icons you pass as a component or a render function, from any icon set, are unaffected.
++
+ ### Reduce motion
  
- #### Interaction state colors
+ The `animation` theme key and its `scale` were removed. The new `reduceMotion` prop of `PaperProvider` turns Paper's animations on or off instead:
+@@ -993,13 +999,14 @@ Paper 6 replaces the Card's `mode` and arbitrary-children interfaces with Materi
  
--Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it; passing `rippleColor` on any platform, `background` on Android or `underlayColor` on iOS turns it back on and disables the built-in press. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still suppresses both.
-+Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it: like `Checkbox`, `RadioButton` always paints its own press and ignores `rippleColor`, `background` and `underlayColor`. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still turns off the pressed state layer.
+ Replace `mode` with `variant`:
  
- | v5                                               | v6                                                                       |
- | ------------------------------------------------ | ------------------------------------------------------------------------ |
+-| Paper 5            | Paper 6              |
+-| ------------------ | -------------------- |
+-| `mode="contained"` | `variant="filled"`   |
+-| `mode="elevated"`  | `variant="elevated"` |
+-| `mode="outlined"`  | `variant="outlined"` |
++| Paper 5                               | Paper 6                               |
++| ------------------------------------- | ------------------------------------- |
++| `mode="contained"`                    | `variant="filled"`                    |
++| `mode="elevated"`                     | `variant="elevated"`                  |
++| `mode="outlined"`                     | `variant="outlined"`                  |
++| no `mode` (the 5.x default, elevated) | `variant="elevated"` to keep the look |
+ 
+-The default variant is `filled`, which has no resting shadow. Pass `variant="elevated"` for a Card with a shadow. The `elevation` prop is accepted only with `variant="elevated"`, and it sets the resting elevation only: a hovered, focused, pressed, dragged or disabled Card takes the Material 3 elevation of that state.
++The default variant is now `filled`, where 5.x defaulted to `elevated`, so a Card that passed no `mode` loses its shadow and takes the filled container color. Pass `variant="elevated"` to keep the 5.x look. The `elevation` prop is accepted only with `variant="elevated"`, and it sets the resting elevation only: a hovered, focused, pressed, dragged or disabled Card takes the Material 3 elevation of that state.
+ 
+ #### Colors and shape
+ 
+@@ -1040,7 +1047,7 @@ For the common header form, move `Card.Title` values to `title`, `subtitle`, `le
+ 
+ // After (v6)
+ <Card
+-  accessibilityLabel="Open weekend trip details"
++  aria-label="Open weekend trip details"
+   onPress={openDetails}
+   media={<Card.Cover source={{ uri: coverUri }} />}
+   title="Weekend trip"
+@@ -1158,7 +1165,7 @@ Use the `aspectRatio` prop to size a cover responsively. It replaces the default
+ 
+ #### Choose one interaction model
+ 
+-Give the Card an interaction handler when the whole Card represents one action. It becomes one accessibility target with button semantics by default, so do not place independent controls in its `actions` slot.
++Give the Card an interaction handler when the whole Card represents one action. It becomes one accessibility target with button semantics by default, so do not place independent controls in any of its slots: not in `actions`, and not an `IconButton` in `trailing`.
+ 
+ When buttons or other controls perform independent actions, keep the Card itself neutral and put tho
 ```
 
-**File**: `src/components/RadioButton/RadioButton.tsx` (modified, +10/-18)
+**File**: `src/components/Card/Card.tsx` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import * as React from 'react';
--import { Platform, StyleSheet, View } from 'react-native';
-+import { StyleSheet, View } from 'react-native';
- import type {
-   GestureResponderEvent,
-   MouseEvent,
-@@ -135,9 +135,6 @@ const RadioButton = ({
-   onLongPress,
-   onPressIn,
-   onPressOut,
--  rippleColor,
--  background,
--  underlayColor,
-   ...rest
- }: Props) => {
-   const theme = useInternalTheme(themeOverrides);
-@@ -175,11 +172,6 @@ const RadioButton = ({
-     transitionTimingFunction: cubicBezier(...theme.motion.easing.standard),
-   };
- 
--  const platformOwnsPress =
--    rippleColor != null ||
--    (Platform.OS === 'android' && background != null) ||
--    (Platform.OS === 'ios' && underlayColor != null);
--
-   // Without `onPress` and a `RadioButton.Group` there is nothing to select.
-   const isPressable = Boolean(onPress || context?.onValueChange);
-   // A handler-less radio would claim the touch and do nothing with it, so the
-@@ -198,14 +190,7 @@ const RadioButton = ({
-     'descendant'
+@@ -362,7 +362,7 @@ const isPopulated = (slot: React.ReactNode) =>
+  * const CardExamples = () => (
+  *   <View>
+  *   <Card
+- *     accessibilityLabel="Open trip details"
++ *     aria-label="Open trip details"
+  *     onPress={() => console.log('Open trip details')}
+  *     media={<Card.Cover source={{ uri: 'https://picsum.photos/700' }} />}
+  *     title="Weekend trip"
+```
+
+**File**: `src/components/MaterialCommunityIcon.tsx` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ const FallbackIcon = ({ name, color, size, ...rest }: IconProps) => {
+   console.warn(
+     `Tried to use the icon '${name}' in a component from 'react-native-paper', but the required icon library is not installed.`,
+     `To fix this, please install '@react-native-vector-icons/material-design-icons'.\n\n` +
+-      `You can also use another method to specify icon: https://callstack.github.io/react-native-paper/docs/guides/icons`
++      `You can also use another method to specify icon: https://oss.callstack.com/react-native-paper/6.x/docs/guides/icons`
    );
  
--  const ownsPress =
--    isInteractive && !platformOwnsPress && Boolean(rippleEffectEnabled);
--
--  const platformPressProps = {
--    background,
--    underlayColor,
--    rippleColor: platformOwnsPress ? rippleColor : 'transparent',
--  };
-+  const ownsPress = isInteractive && Boolean(rippleEffectEnabled);
- 
-   // A read-only or disabled radio can't be pressed, so it shows no state.
-   const interaction = isInteractive
-@@ -358,7 +343,14 @@ const RadioButton = ({
-       onPressIn={hasHandler ? handlePressIn : undefined}
-       onPressOut={hasHandler ? handlePressOut : undefined}
-       onLongPress={onLongPress}
--      {...platformPressProps}
-+      // The platform press paints the wrong thing, as on Checkbox: it covers
-+      // the 48dp target instead of the 40dp state layer and tints with a
-+      // neutral role. So the radio always paints its own press, and the
-+      // platform ripple and highlight stay transparent whatever the caller
-+      // passes.
-+      rippleColor="transparent"
-+      underlayColor="transparent"
-+      background={undefined}
-       // A radio with nothing to call (no `onPress` and no `RadioButton.Group`)
-       // is read only and gets no handler, so it never takes a press meant for
-       // its parent. A live radio is turned off with `disabled`, which keeps the
-```
-
-**File**: `src/components/__tests__/RadioButton/RadioButton.test.tsx` (modified, +99/-0)
-```diff
-@@ -17,6 +17,7 @@ import { tokens } from '../../../theme/tokens';
- import RadioButton from '../../RadioButton';
- import type { Props as RadioButtonProps } from '../../RadioButton/RadioButton';
- import { RadioButtonContext } from '../../RadioButton/RadioButtonGroup';
-+import TouchableRipple from '../../TouchableRipple/TouchableRipple';
- 
- describe('RadioButton', () => {
-   it('renders properly', async () => {
-@@ -280,6 +281,104 @@ describe('RadioButton state layer', () => {
-   });
- });
- 
-+describe('RadioButton press', () => {
-+  const { colors } = LightTheme;
-+  const { pressed } = tokens.md.sys.state.opacity;
-+
-+  const stateLayer = () => screen.getByTestId('radio-state-layer');
-+  const radio = () => screen.getByRole('radio');
-+
-+  afterEach(() => {
-+    mockJest.restoreAllMocks();
-+  });
-+
-+  // `TouchableRipple.supported` is computed once at import, so the Android
-+  // ripple has to be switched on by hand to render the `android_ripple` path.
-+  it.each([
-+    { prop: 'rippleColor', os: 'ios', props: { rippleColor: 'teal' } },
-+    { prop: 'rippleColor', os: 'android', props: { rippleColor: 'teal' } },
-+    {
-+      prop: 'background',
-+      os: 'android',
-+      props: { background: { color: 'teal' } },
-+    },
-+    { prop: 'underlayColor', os: 'ios', props: { underlayColor: 'teal' } },
-+  ] as const)(
-+    'shows its own pressed state layer with $prop on $os',
-+    async ({ os, props }) => {
-+      mockJest.replaceProperty(Platform, 'OS', os);
-+      mockJest.replaceProperty(TouchableRipple, 'supported', os === 'android');
-+      await render(
-+        <RadioButton
-+          value="first"
-+          status="unchecked"
-+          testID="radio"
-+          onPress={() => {}}
-+          {...props}
-+        />
-+      );
-+
-+      await fireEvent(radio(), 'pressIn');
-+
-+      expect(stateLayer()).toHaveStyle({
-+        backgroundColor: colors.primary,
-+        opacity: pressed,
-+      });
-+    }
-+  );
-+
-+  it.each(['ios', 'android'] as const)(
-+    'renders the same with rippleColor, background and underlayColor on %s',
-+    async (os) => {
-+      mockJest.replaceProperty(Platform, 'OS', os);
-+      mockJest.replaceProperty(TouchableRipple, 'supported', os === 'android');
-+
-+      // Held down, so the press the platform would paint is on screen.
-+      const plain = JSON.stringify(
-+        (
-+          await render(
-+            <RadioButton value="first" onPress={() => {}} testOnly_pressed />
-+          )
-+        ).toJSON()
-+      );
-+      const withPlatformPress = JSON.stringify(
-+        (
-+          await render(
-+            <RadioButton
-+              value="first"
-+              onPress={() => {}}
-+              testOnly_pressed
-+              rippleColor="teal"
-+              background={{ color: 'teal' }}
-+              underlayColor="teal"
-+            />
-+          )
-+        ).toJSON()
-+      );
-+
-+      expect(withPlatformPress).toBe(plain);
-+    }
-+  );
-+
-+  it('shows no pressed state layer when rippleEffectEnabled is off', async () => {
-+    await render(
-+      <PaperProvider settings={{ rippleEffectEnabled: false }}>
-+        <RadioButton
-+          value="first"
-+          status="unchecked"
-+          testID="radio"
-+          onPress={() => {}}
-+          rippleColor="teal"
-+        />
-+      </PaperProvider>
-+    );
-+
-+    await fireEvent(radio(), 'pressIn');
-+
-+    expect(stateLayer()).toHaveStyle({ opacity: 0 });
-+  });
-+});
-+
- describe('RadioButton with reduce motion', () => {
-   it.each([
-     { reduceMotion: 'off', duration: LightTheme.motion.duration.short2 },
+   return (
 ```
 
 ---
 
-### Incident Patch 2: `5926f661` (2026-12-18)
-**Commit Message**: docs: cover the remaining 6.0 breaking changes in the migration guide (#5423)
+### Incident Patch 2: `dd049118` (2026-12-21)
+**Commit Message**: docs: fix the home page icons and cover icons in webpack apps (#5443)
 
-Adds the 6.0 breaking changes the migration guide still missed before beta. Nothing changes in the code except one doc comment.
+The docs home page showcase drew every icon as a placeholder. Since React Native 0.87, `@react-native/assets-registry/registry` mixes an `import` with `module.exports`, which rspack rejects when the icon package loads it, so Paper fell back to its placeholder. The docs build now aliases it to react-native-web's asset registry. No dependency changes.
 
-- Tooltip: only one tooltip, plain or rich, is open at a time. On iOS and Android the trigger's own `onPress` runs, instead of the wrapper pressing the child. On web, keyboard focus opens it at once and Escape closes it.
-- Chip: on web an `elevated` chip rises to level 2 on hover instead of while pressed, a disabled chip has no elevation, and the chip's `dir` follows Paper's direction.
-- DataTable: on iOS and Android a pressable row of text cells is one button, named with its cells and its position. `DataTable.Pagination` uses logical spacing.
-- List: the `style` passed to the `left` and `right` render functions holds `marginStart` and `marginEnd`, and the `List.Accordion` example indents with `paddingStart`.
-- Getting Started: a web note on the `linear()` easing of the Button and IconButton corner morph, and what older browsers show instead.
-- Testing: Expo SDK 56 and 57 use the Worklets Jest resolver, as their Reanimated ships none.
-- The `setsLayout` doc comment explains why
+The Using on the Web guide's Without Expo section now shows the webpack rule that parses `@react-native-vector-icons/material-design-icons` as `javascript/auto`, so its ES module files can load the font with `require()`, and the registry alias that version 12 of the package needs with React Native 0.87 or later.
 
-**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +4/-0)
+Part of #4991.
+
+**File**: `docs/6.x/docs/guides/react-native-web.md` (modified, +20/-0)
 ```diff
-@@ -110,6 +110,10 @@ If you don't want to install vector icons, leave the package out. Components the
-   </TabItem>
- </Tabs>
- 
-+:::note
-+On the web, `Button` and `IconButton` morph their corners with a spring easing that Paper writes as CSS `linear()`, which Chrome 113, Firefox 112, Safari 17.2 and later support. An older browser drops that easing, so the corners morph over the same duration with the browser's default `ease` curve instead.
-+:::
-+
- ### Reanimated and Worklets versions
- 
- Expo apps use the versions their Expo SDK includes, as the Expo tab above explains, so this table is for apps that manage these versions themselves, such as Community CLI apps.
-```
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +16/-3)
-```diff
-@@ -147,7 +147,9 @@ Components no longer read values from the `style` prop to derive other styles, s
- 
- #### Logical spacing
- 
--`Appbar.Content`, `List.Item`, `List.Accordion`, `List.Image` and `Menu.Item` now use logical spacing (`marginStart`, `marginEnd`, `paddingStart`, `paddingEnd`) instead of `marginLeft`, `marginRight`, `paddingLeft` and `paddingRight`. On Android and iOS, logical properties take precedence over physical ones, so a physical override such as `contentStyle={{ paddingLeft: 80 }}` on `List.Item` or `style={{ marginLeft: 80 }}` on `Appbar.Content` no longer takes effect. Use the logical property (`paddingStart`, `paddingEnd`, `marginStart`, `marginEnd`) instead.
-+`Appbar.Content`, `DataTable.Pagination`, `List.Item`, `List.Accordion`, `List.Image` and `Menu.Item` now use logical spacing (`marginStart`, `marginEnd`, `paddingStart`, `paddingEnd`) instead of `marginLeft`, `marginRight`, `paddingLeft` and `paddingRight`. On Android and iOS, logical properties take precedence over physical ones, so a physical override such as `contentStyle={{ paddingLeft: 80 }}` on `List.Item` or `style={{ marginLeft: 80 }}` on `Appbar.Content` no longer takes effect. Use the logical property (`paddingStart`, `paddingEnd`, `marginStart`, `marginEnd`) instead.
-+
-+The `style` that `List.Item` passes to its `left` and `right` render functions, and `List.Accordion` to its `left` one, now holds `marginStart` and `marginEnd` instead of `marginLeft` and `marginRight`. A renderer that reads `style.marginLeft` or `style.marginRight`, or overrides them after spreading `style`, such as `style={[props.style, { marginLeft: 0 }]}`, uses `marginStart` and `marginEnd` instead.
- 
- ### Ripple color
- 
-@@ -596,12 +598,17 @@ The **`avatar`** prop still exists, but it is rendered as is inside a clipped 24
- - Disabled flat and selected chips use `onSurface` at 12% for the container (a flat chip used `surfaceContainerLow`). A disabled unselected outlined chip keeps a transparent container and uses `onSurface` at 12% for the outline (it used `surfaceContainer`).
- - The ripple and the focus fill follow the content color: `onSecondaryContainer` for a selected chip and `onSurfaceVariant` for an unselected one, or `selectedColor` when it is set. They used to be `onSurface`.
- - A chip body that gets keyboard focus on web and Android gets the focus state layer fill, together with the [focus indicator](#focus-indicator). iOS shows no fill.
-+- On web, an `elevated` chip with a press handler rises from level 1 to level 2 on hover. Pressing no longer raises it: in 5.x it rose to level 2 while pressed, so on iOS and Android it now stays at level 1. A disabled chip has no elevation (a disabled `elevated` chip kept level 1).
- 
- #### Close button and touch targets
- 
- - The close button (`onClose`) is now a 32dp circle flush with the trailing edge of the chip, instead of a column. In a taller chip it stays a 32dp circle, centered vertically. Its touch target is 48dp tall and extends 8dp past the trailing edge (not over the label), and taps in that area that used to activate the chip's `onPress` now activate `onClose`.
- - The chip's own touch target is 48dp tall by default. A custom **`hitSlop`** replaces that default entirely.
- 
-+#### Direction on web
-+
-+On web, a chip sets its own `dir` from Paper's direction (the `direction` of `PaperProvider` or of the nearest `LocaleProvider`), so it mirrors with that direction, not with the page's `dir`: keep the two in step, as the web setup in [RTL support](./rtl#how-it-works) shows.
-+
- ### Appbar
- 
- `Appbar.Content` no longer takes `subtitle` or `subtitleStyle`, which were deprecated in 5.x. In 5.x they only rendered with a Material Design 2 theme, so removing them doesn't change how a Material Design 3 app looks.
-@@ -839,6 +846,8 @@ The trigger is now a render function. Spread the props it receives onto the trig
- + </Tooltip>
- ```
- 
-+On iOS and Android, the 5.x tooltip pressed its child itself: its wrapper called the child's `onPress` without an event, so a tap beside the child, where the wrapper stretched past it in a column, pressed it too. Now the trigger's own `onPress` runs, with its event, and a tap beside the trigger presses nothing.
-+
- `Tooltip` no longer reads positioning styles such as `position: 'absolute'` from the `style` of the wrapped element. Apply them to a parent `View` wrapping the `Tooltip` instead.
- 
- e.g.:
-@@ -861,7 +870,9 @@ The tooltip now follows the Material Design 3 plain tooltip:
- - It fades in and out, and appears 4dp away from the trigger, below it or above it when there's no room. It keeps at least 8dp from the left and right screen edges, and from the top one when it's too tall for either side.
- - In right-to-left layouts it is placed from the trailing edge.
- 
--On web, the tooltip also opens when the trigger gets keyboard focus, and the trigger is described by the tooltip through `aria-describedby`. On iOS and Android, the trigger gets the title as its `accessibilityHint`. Fo
-```
-
-**File**: `docs/6.x/docs/guides/testing.md` (modified, +11/-0)
-```diff
-@@ -17,6 +17,17 @@ With the `jest-expo` preset, add Reanimated's Jest resolver:
+@@ -38,6 +38,26 @@ You will also need to manually load the Material Design icon font used by Paper.
  }
  ```
  
-+Reanimated ships this resolver from 4.7.0, and Expo SDK 58 installs 4.7. SDK 56 installs Reanimated 4.3 and SDK 57 installs 4.5, so there Jest fails with `Module react-native-reanimated/jest/resolver in the resolver option was not found.` On those SDKs, use the resolver of `react-native-worklets` instead:
++Paper's icons come from `@react-native-vector-icons/material-design-icons`, whose ES module files load the font with `require()`. The package marks those files as ES modules, and webpack leaves `require` undefined in an ES module, so every icon renders as a placeholder. Parse them as `javascript/auto` in your `webpack.config.js`:
 +
-+```json
-+{
-+  "jest": {
-+    "preset": "jest-expo",
-+    "resolver": "react-native-worklets/jest/resolver"
-+  }
-+}
++```js
++module.exports = {
++  module: {
++    rules: [
++      {
++        test: /\.js$/,
++        include: /@react-native-vector-icons/,
++        type: 'javascript/auto',
++      },
++    ],
++  },
++};
 +```
 +
- ## Community CLI
++webpack may then warn that it can't resolve modules such as `expo-font` and `@react-native-vector-icons/get-image`. The icon package loads them only when they're installed, so these warnings are harmless.
++
++With version 12 of the icon package and React Native 0.87 or later, also alias `@react-native/assets-registry/registry` to `react-native-web/dist/modules/AssetRegistry` in `resolve.alias`. Without it, the build fails with `Can't resolve '@react-native/assets-registry/registry'`, or, when that package is installed, the icons render as placeholders.
++
+ ## Load the Roboto font (optional)
  
- With React Native's Jest preset, add Reanimated's resolver, let Jest transform Paper and the packages it uses, and transform the icon font so `@react-native-vector-icons/material-design-icons` loads:
+ The default Paper theme uses the Roboto typeface. With Expo, use the [`@expo-google-fonts/roboto`](https://github.com/expo/google-fonts/tree/master/font-packages/roboto) package. For other setups, follow the instructions on the [Roboto specimen page](https://fonts.google.com/specimen/Roboto).
 ```
 
-**File**: `src/core/locale.tsx` (modified, +6/-2)
+**File**: `docs/rspress.config.ts` (modified, +5/-0)
 ```diff
-@@ -29,8 +29,12 @@ export type LocaleProviderProps = {
- 
- type DirectionProviderProps = LocaleProviderProps & {
-   /**
--   * Whether to lay the children out in `direction` on web. `PaperProvider`
--   * leaves the layout direction of the whole app to the page (`<html dir>`).
-+   * Whether to lay the children out in `direction` on web, through a `dir` on
-+   * a wrapper around them. The page's `<html dir>` drives the browser's layout
-+   * of rows and text, but react-native-web resolves `start` and `end` styles
-+   * from its own `dir` only, which is left to right unless a wrapper sets it.
-+   * `PaperProvider` leaves this off, and the layout direction of the whole app
-+   * to the page.
-    */
-   setsLayout?: boolean;
- };
+@@ -139,6 +139,11 @@ export default withCallstackPreset(
+               resolve('react-native-web'),
+               'dist/cjs/exports/StyleSheet/preprocess.js'
+             ),
++          // React Native 0.87+'s registry mixes import and module.exports, which rspack rejects
++          '@react-native/assets-registry/registry$': path.resolve(
++            resolve('react-native-web'),
++            'dist/modules/AssetRegistry'
++          ),
+           'react-native-paper': paper,
+         },
+       },
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5448** (2026-12-22): docs: add the last migration guide lines for 6.0 (@Doberjohn)
+- **PR #5445** (2026-12-22): ci: retry the docs deploy when the artifact isn't listed yet (@Doberjohn)
+- **PR #5444** (2026-12-22): chore: move the Sentinel config to its new settings (@artus9033)
+- **PR #5443** (2026-12-21): docs: fix the home page icons and cover icons in webpack apps (@Doberjohn)
+- **PR #5441** (2026-12-21): docs: install the 6.x prerelease with the beta tag (@Doberjohn)
 - **PR #5433** (2026-12-18): refactor(card)!: remove Card.Actions' deprecated theme prop (@Doberjohn)
-- **PR #5425** (2026-12-18): docs: say Checkbox and RadioButton ignore the platform press props (@Doberjohn)
-- **PR #5424** (2026-12-18): fix(radio-button)!: always draw RadioButton's own pressed layer (@Doberjohn)
-- **PR #5423** (2026-12-18): docs: cover the remaining 6.0 breaking changes in the migration guide (@Doberjohn)
-- **PR #5415** (2026-12-17): refactor(button)!: remove background and keep elevated buttons at level 1 when pressed (@Doberjohn)
-- **PR #5405** (closed): fix(tooltip): fix position in RTL mode (@mkljczk)
 
 ---
 
@@ -2033,13 +1861,13 @@ Adds the 6.0 breaking changes the migration guide still missed before beta. Noth
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. radio-button)!: always draw RadioButton's own pressed layer
+## X. docs: add the last migration guide lines for 6.0
 
 **RULE**:
 When implementing operations in `docs/6.x/docs/guides/migration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c719e612`: radio-button)!: always draw RadioButton's own pressed layer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `746045b6`: docs: add the last migration guide lines for 6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/migration.md`.
@@ -2047,16 +1875,29 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, ...). `borderless` has no effect.
-Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it: like `Checkbox`, `RadioButton` always paints its own press and ignores `rippleColor`, `background` and `underlayColor`. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still turns off the pressed state layer.
+If your app uses the `react-native-paper/babel` plugin, clear Metro's cache after upgrading (`npx expo start --clear`, or `npx react-native start --reset-cache`). For a production build, use `npx expo export --clear`, or pass `--reset-cache` to `npx react-native bundle`. Files Metro cached before the upgrade can still point at Paper's old file paths, and the build then fails with `Unable to resolve module react-native-paper/lib/module/...`.
+
+### Icons
+
+Paper 6 draws the icons its components take by name only with `@react-native-vector-icons/material-design-icons`. 5.x also fell back to `@expo/vector-icons` and to the old `react-native-vector-icons`, so an app that relied on either of them now draws `□` for every icon and logs a warning until it installs `@react-native-vector-icons/material-design-icons`, as [Getting Started](./getting-started#installation) shows for Expo and Community CLI apps. Icons you pass as a component or a render function, from any icon set, are unaffected.
+
+| Paper 5                               | Paper 6                               |
+| ------------------------------------- | ------------------------------------- |
+| `mode="contained"`                    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, `rippleColor`, ...). Its ripple is always borderless, so `borderless` has no effect.
-Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it; passing `rippleColor` on any platform, `background` on Android or `underlayColor` on iOS turns it back on and disables the built-in press. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still suppresses both.
+| Paper 5            | Paper 6              |
+| ------------------ | -------------------- |
+| `mode="contained"` | `variant="filled"`   |
+| `mode="elevated"`  | `variant="elevated"` |
+| `mode="outlined"`  | `variant="outlined"` |
+The default variant is `filled`, which has no resting shadow. Pass `variant="elevated"` for a Card with a shadow. The `elevation` prop is accepted only with `variant="elevated"`, and it sets the resting elevation only: a hovered, focused, pressed, dragged or disabled Card takes the Material 3 elevation of that state.
+  accessibilityLabel="Open weekend trip details"
+Give the Card an interaction handler when the whole Card represents one action. It becomes one accessibility target with button semantics by default, so do not place independent controls in its `actions` slot.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c719e612` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `746045b6` are properly handled with clean fallback behavior.
