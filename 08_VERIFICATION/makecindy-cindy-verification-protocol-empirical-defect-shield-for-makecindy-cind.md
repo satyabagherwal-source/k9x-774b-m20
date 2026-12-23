@@ -4,22 +4,22 @@
 {
   "source_repository": "makecindy/cindy",
   "source_url": "https://github.com/makecindy/cindy",
-  "source_version": "15ad14bd",
+  "source_version": "ce6fe1f2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T12:51:32.570Z",
+  "timestamp": "2026-12-23T01:34:29.862Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-makecindy-cindy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `15ad14bd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:51:32.570Z`  
+> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `ce6fe1f2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T01:34:29.862Z`  
 > **Learning ID**: `learn-github-makecindy-cindy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `makecindy/cindy` (Commit: `15ad14bd`)
+- **Target Repository**: `makecindy/cindy` (Commit: `ce6fe1f2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:51:30.367Z  
+> **Harvest Timestamp**: 2026-12-23T01:34:27.119Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11322 stars
+- **Stars / Engagement**: 11399 stars
 
 ---
 
@@ -759,15 +759,16 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22389** (2026-12-19): **bug: [Desktop] 伙伴跨设备接管后，已清空的对话和图片重新出现**
-  *Symptoms*: ## 问题描述  同账号的测试伙伴从 Windows 切到 Linux，在 Linux 主力上执行 `/clear` 后，客户端显示「历史内容已清除」。清空后继续对话正常，但把伙伴主力切回 Windows 时，清空前的文字和图片重新出现在历史中。  ## 环境  - Windows 11 x64 测试包，PR #22342，head `939357c2705ef0d3e19a0726ceb6b081fa6c7655`。 - Ubuntu 24.04 x64，Cindy `0.1.182`，作为另一台真实设备。两端属于同账号。使用仅含测试文本和合成 PNG 的独立测试伙伴，云端同步开启。 - 这是新旧客户端混合版本的实际复现。尚未比对同版本双端或基线，暂不能归因于本 PR。  ## 复现步骤  1. 在 Windows 创建测试伙伴，发送一轮纯文字和一轮带 PNG 的消息，等待两轮回复。 2. 把伙伴的主力电脑切到 Linux。通过 Windows 端打开这个远程伙伴，确认原有消息和 PNG 可查看；再发一轮新的文字并确认 Linux 主力回复。 3. 在远程伙伴输入框执行 `/clear`，确认界面显示「历史内容已清除」，旧记录从列表消失。再发一轮新的消息并确认回复。 4. 把同一个伙伴切回 Windows，重新查看本机对话并只读检查测试库。  ## 实际与期望  - 实际：清空前的两轮 Windows 消息、图片和一轮 Linux 消息都重新显示。Windows 测试库中该伙伴的会话 `sessions.cleared_at` 为 `NULL`。清空前 Linux 的用户消息和回复以 `cloud-history:` 客户端 ID 写回本地；清空后的新对话也正常保留。 - 期望：切换主力后仍遵循最近一次清空的边界。清空前的文字和附件不应重新出现在同一伙伴的历史，清空后的新对话应完整保留。  ## 定位与验收建议  [materialize.ts 的历史导入](https://github.com/makecindy/cindy/blob/939357c2705ef0d3e19a0726ceb6b081fa6c7655/apps/desktop/src/main/companion-cloud/materialize.ts#L557-L615) 会读取目标机本地的 `sessionClearedAt`。建议排查跨设备交接时清空边界是否随伙伴迁移，以及历史回补会不会在边界同步前开始。同一设备清空与提交竞态另见 #22386，本条的清空已完成，问题在切回另一设备后出现。
+- **Issue #23742** (2026-12-22): **Android 端话题里的诊断日志卡片按钮被输入框遮住，滑到底也无法点击**
+  *Symptoms*: **提交人**: Junyang HE **客户端版本**: 0.1.200  ---  ## 问题  在 Android 手机的话题页面里收到「手机诊断日志」请求卡片时，卡片底部被输入框遮住，两个操作按钮看不到也点不到，无法通过卡片开启记录或拒绝请求。  ## 出问题的环境  - 手机：Pixel 11 Pro XL，Android 17，Cindy 手机端 0.1.82 - 屏幕：1080 × 2404，显示密度 390 - 电脑：Windows，Cindy 0.1.200  ## 复现步骤  1. 在手机上打开与伙伴私聊里的一个话题。 2. 让伙伴请求手机诊断日志，等卡片出现在消息列表底部。 3. 把消息列表滑到最底部。  ## 实际结果  - 卡片只能看到说明文字和「24 小时后自动关闭记录」开关的上半部分。 - 「不用了」和「打开记录」两个按钮落在底部输入框后面，继续上滑也露不出来。 - 点「收起」后，折叠成的那一条同样被输入框遮住，滑到底也看不到，因此无法再展开。 - 重新发送一次请求，新卡片的情况相同。  ## 期望结果  消息列表滑到底时，卡片（包括收起后的折叠条）能完整显示在输入框上方，按钮可以点击。  ## 临时绕过办法  在手机端「设置 → 关于 Cindy → 开发者」里手动打开记录并导出日志。  ## 还不确定的  只在话题页面里见到，私聊主对话和普通任务里是否也有同样问题未知。 --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: win32 x64 (10.0.26300) **Harness**: Claude Code **Model ID**: ` claude-opus-5-6 ` **界面语言**: zh-CN
   **Post-Mortem & Fix Analysis**:
-  > **判断** 跨设备接管应延续同一伙伴最近一次清空后的历史范围。现有复现已确认，切回 Windows 后，本机原有记录和从云端重新导入的旧消息都会出现。最值得排查的是接管端为何没有生效的清空边界。当前只有混合版本的运行证据，尚不能认定是 #22342 引入的回归。  **行动** 建议由伙伴云同步开发接续 #22342 的历史导入工作，用两端相同的候选构建复跑原步骤，并保留 Windows 11 x64 测试包 `939357c270` 与 Ubuntu 24.04 x64 `0.1.182` 的混版对照。保持云同步开启，仍从 Windows 远程操作 Linux 主力执行 `/clear`，确认清空后的新问答完成，再切回 Windows。  请为同一次交接留下按时间排列的边界记录。用伙伴云端身份和房间 ID 对应两端各自的主会话，只读核对 Linux 清空后的 `sessions.cleared_at`、交接时发出及收到的边界、Windows 确定主会话后首次导入前及导入完成后的 `cleared_at`。交接数据若没有现成观测点，由开发在测试构建补充字段是否存在及其时间值，无需采集消息正文或图片。  - 若 Linux 已记录边界而交接未携带，补齐同一伙伴清空边界的同步。若 Windows 已收到，检查是否应用到正确的主会话，并确保首次展示和回补前已生效，且不会覆盖本机更新的清空时间。 - 仅当 Linux 清空后也没有持久化边界时，先查远程 `/clear` 的提交路径。若仅混版失败，记录旧端缺失的交接信息，明确兼容范围。  **验收** 切回 Windows 后首次打开、重新打开和上翻历史，清空前的 Windows 文字、PNG 及 Linux 问答均不再出现，清空后的新消息和回复完整且不重复。只拦截云端写入不足以通过验收，因为 Windows 原有记录也受本机会话边界控制。  **依据** 在 `c23a7cfff9` 主干静态核查中，[清空操作](https://github.com/makecindy/cindy/blob/c23a7cfff936789c0d306d248832db82fa04fce1/apps/desktop/src/main/localDb/ipc/sessions.ts#L957-L984)更新本机会话，[本地历史读取](htt
+  > 补一张截图。消息列表已经滑到最底部，卡片里的开关只露出一半，下面的「不用了」和「打开记录」两个按钮被输入框完全遮住。灰色块是我遮掉的电脑名称。  <img width="955" height="714" alt="issue2-卡片按钮被输入框遮住" src="https://github.com/user-attachments/assets/2fdb5470-f624-4913-9eab-6ebaace058bf" />
+  > **判断**　Android 伙伴私聊话题中的诊断请求需要修复底部遮挡。最新补充的[截图和说明](https://github.com/makecindy/cindy/issues/23742#issuecomment-7954477462)确认，列表已经滑到底，开关仍只露出一半，两个操作按钮完全不可见。当前代码中，展开的诊断卡和收起后的折叠条共用同一套底部留白规则，能够解释这两种现象。  **行动**　建议移动端开发在伙伴会话的内联诊断卡与可编辑输入框同时显示时，把消息列表尾部留白调整为输入区实测高度加原有间距，首次测量前沿用已有回退值。展开和收起都应生效，保留输入框正常编辑和卡片手动收展能力。  用原报告的 Pixel 11 Pro XL（Android 17，1080 × 2404，显示密度 390）在手机端 0.1.82 与修复构建上对比，配对 Windows 桌面端 0.1.200，在伙伴私聊话题末尾接收诊断请求。留下同一场景的录屏，验收以下行为：  - 滑到底并松手后，完整开关及「不用了」「打开记录」均位于输入框上方。用两次测试请求分别验证拒绝和开启记录能正常响应。 - 收起后折叠条完整可见，点击可以重新展开，按钮仍可操作。  **依据**　`main@748b505f` 中，[诊断请求不阻塞输入框](https://github.com/makecindy/cindy/blob/748b505fbbd33ef7b89777d2ada192686fd14841/packages/maker-shared/src/interaction.ts#L818-L831)。[会话页的内联卡片分支](https://github.com/makecindy/cindy/blob/748b505fbbd33ef7b89777d2ada192686fd14841/apps/mobile/app/sessions/%5BsessionId%5D.tsx#L14518-L14527)给诊断卡传入的底部留白只有 `spacing.md`，而[列表留白计算](https://github.com/makecindy/cindy/blob/748b505fbbd33ef7b89777d2ada192686fd14841/apps/mobile/src/session/messag
 
-- **Issue #22373** (2026-12-19): **bug: [Desktop] 离线数据库瘦身一次载入全部旧工具结果，内存不足时维护进程退出**
-  *Symptoms*: ## 问题描述 离线瘦身的 `compactOfflineBotHistoryAndTranscripts` 对全部符合条件的旧 `tool_result` 一次调用 `.all()` 并把原始内容放进 JavaScript 数组。峰值堆内存随符合条件的原始输出总大小增长。  ## 环境 Cindy 主干 `9da1a945f4c310d0ebce9ceb448c134e829537b3`，Windows x64，Node 22.23.5。隔离测试子进程的 V8 old space 限制为 160 MiB，用于受控验证，不代表正式版默认上限。  ## 复现步骤 1. 在合成 SQLite 库中建一条活跃伙伴会话，写入 `context_rebuild`，在边界前写入 4,096 条各约 48 KiB 的未压缩工具结果（合计约 192 MiB）。 2. 运行生产离线压缩函数，配置与应用一致的 8 KiB 最小输出大小。 3. 对照只插入数据不触发压缩，以及仅压缩 1,024 条（约 48 MiB）。  ## 实际结果 4,096 条样本在压缩阶段触发 `Reached heap limit / JavaScript heap out of memory`，子进程退出码 134。相同数据仅写库时退出正常，1,024 条样本也全部压缩成功。未在正版日用库或默认内存上限下触发崩溃。  ## 期望与验收 离线瘦身按有界批次读取和压缩。缓冲区大小不随所有匹配结果的总字节数增长。在同样的受限堆和全量样本下能完成压缩，并保留可见对话及原有维护恢复机制。  ## 代码与关联 `apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts` 的 `compactOfflineBotHistoryAndTranscripts`，引入自 #22158。候选修复 #22342 尚未合入。
+- **Issue #23593** (2026-12-22): **bug: Host 复制或搬迁任务时丢失对端拒绝原因，自建中转限制也提示不支持**
+  *Symptoms*: ### 问题描述  把任务复制或移动到另一台电脑时，即使接收方已明确说明空间不足，发送方仍可能提示版本不支持或结果未知。开启自建中转后，附件受线路策略限制，用户也会被提示升级，无法判断该怎么处理。  ### 环境  - Linux x64，Node 22，使用 Host 源码测试夹具和模拟对端。此前在 `19acf7c1` 复现空间不足的两条路径，已复核主干 `7e12f3ef`。 - [发送与预检](https://github.com/makecindy/cindy/blob/7e12f3ef6d46ce84c0d1c7d7ecbc61c25707f987/apps/host/src/agent/wave4/taskSendCore.ts#L122-L142)、[接收与回执](https://github.com/makecindy/cindy/blob/7e12f3ef6d46ce84c0d1c7d7ecbc61c25707f987/apps/host/src/agent/wave4/taskSendCore.ts#L232-L243)、[自建中转限制](https://github.com/makecindy/cindy/blob/7e12f3ef6d46ce84c0d1c7d7ecbc61c25707f987/apps/host/src/device-link/taskCopyPeerAttachmentCore.ts#L382-L413)。  ### 复现步骤与实际结果  1. 使用支持任务复制的两端，在 `preflight` 返回 `ok: false`，错误消息为 `MIGRATION_NO_SPACE`。源端得到 `MIGRATION_UNSUPPORTED`。 2. 改为预检通过，在 `receive` 返回相同拒绝，随后查询回执得到空状态。源端得到 `MIGRATION_OUTCOME_UNKNOWN`。 3. 在 Host 附件传输路径启用自建中转或使其配置不可读。传输按策略被阻止，报错与对端缺少能力相同。  ### 期望  - 区分对端拒绝、离线、缺少版本能力、自建中转限制和空间不足，显示可执行的下一步。对端的任意错误正文不应直接显示或保存。 - 接收成功回执优先，已提交的任务不能重复导入。若回包丢失或接收仍在进行，保留原有查回执和恢复机制。 - 继续遵守中转策略，禁止静默切到其他线路。
   **Post-Mortem & Fix Analysis**:
-  > **判断** 离线数据库瘦身需要控制同时载入内存的旧工具输出量，避免大库在维护过程中因堆内存耗尽而退出。本单已按 `not_planned` 关闭，暂无评论说明关闭原因。仍开放的 #22342 已提出针对这一读取路径的分批修复，建议在该 PR 接续验收。  **行动** 建议由 #22342 作者在包含候选修复的 Windows x64 构建上补充受限堆回归，并在 PR 记录测试提交、峰值堆内存、实际压缩行数和子进程退出码。  - 沿用 Node 22.23.5、160 MiB V8 old space 和 8 KiB 压缩阈值。在独立 SQLite 库的活跃伙伴会话中，于最新 `context_rebuild` 前放入 4,096 条各约 48 KiB 的普通未压缩工具结果，以 1,024 条样本作对照，运行生产离线压缩函数。 - 全量样本应正常退出，读回确认 4,096 条候选均已压缩，无跨批遗漏，峰值堆内存不再随全部原文总量同比增长。可见问答及边界后的工具结果保持原样，同时跑通 `dbSlimmingMaintenance.test.ts` 中已有的中断恢复与回滚用例。 - 仅当分批后仍出现内存耗尽或峰值随总量显著增长时，再比较各批读取、写回后的堆占用，检查是否仍持有前批正文。  **依据与证据边界**  主干 `f8c82fea` 的[离线压缩实现](https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/worker/opHandlers/toolResultCompactionTx.ts#L300-L325) 使用 `.all()` 取得所有候选的 `rowid` 和完整 `content`，随后才逐行写回。[维护入口](https://github.com/makecindy/cindy/blob/f8c82feaf59598b1c3f9fab4b2932370f22cc915/apps/desktop/src/main/localDb/dbSlimmingMaintenance.ts#L947-L963) 在工作副本上调用该函数，之后才执行 `VACUUM INTO`。#22342 描述
+  > ### 判断  Host 任务复制与搬迁路径在主干 `7e12f3ef` 存在三处错误归类失真，会把对端明确拒绝（如空间不足）和自建中转策略阻断误报为“需要升级版本”或“结果未知”，值得在开启 Host 客户端模式切换前修复（以下基于主干 `7e12f3ef` 静态源码与历史 PR 核查，未本地运行测试；当前默认内嵌模式仍走 Desktop 通道，其 `serviceCore.ts` 已在 `preflight`/`receive` 保留 `MIGRATION_NO_SPACE`）。  ### 行动  - **首要行动（Host 任务复制负责开发）**：补齐 Host 发送端对端拒绝码的受控映射、为自建中转策略阻断分配独立错误码，并补齐 13 语种提示与回归测试。若与在审的 #23549 并行推进，建议统一受控 `MIGRATION_*` 错误码白名单与文案键，避免重复或冲突。   - **对端拒绝映射（[`taskSendCore.ts`](https://github.com/makecindy/cindy/blob/7e12f3ef6d46ce84c0d1c7d7ecbc61c25707f987/apps/host/src/agent/wave4/taskSendCore.ts#L71-L140)）**：     - `preflightTaskCopy` 对 `!reply.ok` 按受控白名单区分通道不支持（`CHANNEL_NOT_ALLOWED` → `MIGRATION_UNSUPPORTED`）、离线/权限与已定义的 `MIGRATION_*` 码（如 `MIGRATION_NO_SPACE`、`MIGRATION_NO_MEMORY`、`MIGRATION_HOST_NOT_READY`、`MIGRATION_TARGET_UNKNOWN` 等），未知正文一律折叠为通用失败码，不直接展示或持久化对端原始文本；仅当能力字段不满足时再报 `MIGRATION_UNSUPPORTED`。建议同步核对同源的 `query('receipt' | 'cancel-receive')`（`#L71-L74`）及 [`taskCopyCore.ts`](https://github.com/makecindy/cindy/blob/7e12f3ef6d46ce
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -784,1982 +785,787 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c43f18df` (2026-12-19)
-**Commit Message**: fix(local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全 (#22342)
+### Incident Patch 1: `550e76cd` (2026-12-22)
+**Commit Message**: fix(web): 网页端任务列表实时更新 (#23857)
 
-* fix(local-db): harden companion DB slimming, hot-window pruning, and cloud scrollback data safety
+fix(web): deliver task list changes to the browser sidebar
 
-Addresses legacy user data safety, stability, and cross-phase integration gaps across the companion/group local DB optimization suite:
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
 
-- Protect active-session rich media/card tool_result payloads via 8KB threshold and card projection, stream-batch offline compaction to prevent large-DB OOM, persist resumable active-prefix compaction cursors past 25k rows, and wire auxiliary reclaimable counts into DB slimming scan/schedule/UI.
-- Harden hot-window pruning: restrict Gate 1 to context_rebuild, count true visible messages in Gate 2, preserve active dm-thread anchors, local attachments, cindy-media://blobs/, xdt-file://, and media_refs-linked rows, and align predicates/+id tie-breakers with 0182 partial indexes.
-- Respect cleared_at and avoid unnecessary context rebuilds on disable-sync rehydration, filter locally rewound/tombstoned rows from transcript pages, merge cloud scrollback chronologically alongside preserved local rows, trigger cloud backfill across localPrunedBefore, reset on /clear, add cloud-history search-jump fallback, 
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts` (modified, +191/-6)
+**File**: `apps/host/src/web-shim.test.mjs` (modified, +65/-0)
 ```diff
-@@ -76,6 +76,14 @@ function createPruneSchemaDb(): Database.Database {
-       ref_id TEXT NOT NULL,
-       created_at INTEGER NOT NULL
-     );
-+    CREATE TABLE bot_session_links (
-+      id TEXT PRIMARY KEY,
-+      session_id TEXT NOT NULL,
-+      bot_id TEXT NOT NULL,
-+      role TEXT NOT NULL,
-+      route_key TEXT,
-+      archived_at INTEGER
-+    );
-   `);
-   installDeletedTaskVectorCleanup(db);
-   return db;
-@@ -265,6 +273,7 @@ describe('runPruneCompanionHotWindow', () => {
-       createdAt: 67 * DAY_MS,
-     });
-     seedMessage(db, { id: 'keep-empty', sessionId: 's1', role: 'assistant', content: '', createdAt: 68 * DAY_MS });
-+    seedMessage(db, { id: 'keep-media-ref', clientId: 'cid-keep-media-ref', sessionId: 's1', role: 'user', content: 'message with media ref', createdAt: 69 * DAY_MS });
-     seedMessage(db, { id: 'del-at-mirror-a', sessionId: 's1', role: 'assistant', content: 'at mirror cursor a', createdAt: mirrorAt });
-     seedMessage(db, { id: 'keep-at-mirror-z', sessionId: 's1', role: 'assistant', content: 'past mirror cursor z', createdAt: mirrorAt });
-     seedMessage(db, { id: 'keep-post-mirror', sessionId: 's1', role: 'user', content: 'after mirror cursor', createdAt: 110 * DAY_MS });
-@@ -284,8 +293,8 @@ describe('runPruneCompanionHotWindow', () => {
-     const keepJobInfo = db.prepare("INSERT INTO embedding_jobs (source, source_id) VALUES ('chat', 'pre-since')").run();
-     db.prepare("INSERT INTO chat_messages_vec_v1 (rowid, embedding) VALUES (?, X'02')").run(Number(keepJobInfo.lastInsertRowid));
- 
--    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'del-user', 1)").run();
--    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-del-user', 1)").run();
-+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'keep-media-ref', 1)").run();
-+    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-keep-media-ref', 1)").run();
-     db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-keep', 'h3', 'bot-avatar', 'del-user', 1)").run();
- 
-     const batches: Array<ReturnType<typeof runPruneCompanionHotWindow>> = [];
-@@ -311,7 +320,7 @@ describe('runPruneCompanionHotWindow', () => {
-       [0, 3, true],
-       [0, 3, true],
-       [0, 3, true],
--      [1, 0, false],
-+      [1, 1, false],
-     ]);
-     expect(batches.reduce((sum, result) => sum + result.deletedCount, 0)).toBe(2);
-     expect(batches.at(-1)?.maxDeletedCreatedAt).toBe(mirrorAt);
-@@ -337,6 +346,7 @@ describe('runPruneCompanionHotWindow', () => {
-       'keep-hidden-input',
-       'keep-failed-sampling',
-       'keep-empty',
-+      'keep-media-ref',
-       'keep-at-mirror-z',
-       'keep-post-mirror',
-       'ctx-rebuild',
-@@ -350,7 +360,11 @@ describe('runPruneCompanionHotWindow', () => {
-     expect(db.prepare("SELECT source_id FROM embedding_jobs WHERE source = 'chat'").all()).toEqual([{ source_id: 'pre-since' }]);
-     expect(db.prepare('SELECT rowid FROM chat_messages_vec_v1').all()).toEqual([{ rowid: Number(keepJobInfo.lastInsertRowid) }]);
-     expect(db.prepare('SELECT count(*) FROM deleted_chat_vector_rows').pluck().get()).toBe(0);
--    expect(db.prepare('SELECT id FROM media_refs').all()).toEqual([{ id: 'mr-keep' }]);
-+    expect(db.prepare('SELECT id FROM media_refs ORDER BY id ASC').all()).toEqual([
-+      { id: 'mr-1' },
-+      { id: 'mr-2' },
-+      { id: 'mr-keep' },
-+    ]);
-     expect(db.prepare("SELECT list_preview, list_message_count FROM sessions WHERE id = 's1'").get()).toEqual({
-       list_preview: 'recent preview',
-       list_message_count: null,
-@@ -422,8 +436,16 @@ describe('runPruneCompanionHotWindow', () => {
-           runMigrationReplay(seedDb, { drizzleDir: DRIZZLE_DIR });
-           seedDb.prepare(
-             `INSERT INTO sessions (id, title, model, effort, permission_mode, status, agent_kind, workspace_kind, created_at, updated_at, list_message_count)
--             VALUES ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
-+             VALUES
-+               ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10),
-+               ('s-other', 'Other', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
-           ).run();
-+          for (let i = 0; i < 6; i += 1) {
-+            seedDb.prepare(
-+              `INSERT INTO messages (id, client_id, session_id, role, content, created_at)
-+               VALUES (?, ?, 's-other', ?, ?, ?)`,
-+            ).run(`other-${i}`, `cid-other-${i}`, i % 2 === 0 ? 'user' : 'assistant', `other text ${i}`, (10 + i) * DAY_MS);
-+          }
-         } else {
-           seedDb.exec(`
-             CREATE TABLE sessions (id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'active', list_message_count INTEGER);
-@@ -483
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/localOnly.test.ts` (modified, +80/-0)
-```diff
-@@ -1971,4 +1971,84 @@ describe('turning a companion\'s cloud sync off and on', () => {
-     expect((await off.runtime.searchOtherRooms('needle', {})).hits).toEqual([]);
-     expect((await off.runtime.searchLocalRooms(['bot_mia'], 'needle')).hits).toEqual([]);
-   });
-+
-+  it('skips rebuildContext when rehydrated history predates latestContextRebuildAt and clears pendingRebuild if busy', async () => {
-+    const oldMs = Date.parse('2026-08-01T00:00:00Z');
-+    const rebuildMs = Date.parse('2026-09-15T00:00:00Z');
-+    const t = setup({
-+      handler: (route) => {
-+        if (route.includes(`/conversations/${ROOM}/messages?`)) {
-+          return [
-+            { id: 'm-old', seq: '1', authorId: 'human', createdAt: new Date(oldMs).toISOString(), content: [{ type: 'text', text: 'old pruned prompt' }] },
-+          ];
-+        }
-+        return {};
-+      },
-+    });
-+    t.local.host.latestContextRebuildAt = vi.fn(async () => rebuildMs);
-+    t.state.update('bot_mia', 'actor-1', entry => {
-+      entry.roomId = ROOM;
-+      entry.localPrunedBefore = Date.parse('2026-09-01T00:00:00Z');
-+    });
-+
-+    expect(await t.runtime.setCloudSync('bot_mia', false, { clearCloud: false })).toEqual({ ok: true });
-+    expect(t.local.rows.map(r => r.clientId)).toContain('cloud-history:m-old');
-+    expect(t.local.host.rebuildContext).not.toHaveBeenCalled();
-+    expect(t.state.bot('bot_mia')?.localPrunedBefore).toBeUndefined();
-+    expect(t.state.bot('bot_mia')?.pendingRebuild).toBeUndefined();
-+  });
-+
-+  it('keeps independent cloud messages at the same timestamp as exact and ambiguous local removals', async () => {
-+    const at = Date.parse('2026-08-10T00:00:00Z');
-+    const message = (id: string, seq: number, authorId: string, time: number) =>
-+      ({ id, seq: String(seq), authorId, createdAt: new Date(time).toISOString(), content: [{ type: 'text', text: id }] });
-+    const t = setup({
-+      handler: (route) => route.includes('/messages?') ? [
-+        message('keep-before', 1, 'actor-1', at),
-+        message('rewound', 2, 'human', at),
-+        message('keep-same-role', 3, 'human', at),
-+        message('tombstone', 4, 'actor-1', at + 1),
-+        message('keep-reply', 5, 'actor-1', at + 1),
-+        message('unknown-one', 6, 'human', at + 2),
-+        message('unknown-two', 7, 'human', at + 2),
-+      ] : {},
-+    });
-+    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
-+    t.local.host.localMessageTimes = vi.fn(async () => [
-+      { role: 'user', createdAt: at, clientId: 'cloud-history:rewound', removed: true },
-+      { role: 'message_tombstone', createdAt: at + 1, clientId: 'cloud-history:tombstone', removed: true },
-+      { role: 'user', createdAt: at + 2, clientId: 'legacy-rewind', removed: true },
-+    ]);
-+
-+    const page = await t.runtime.transcript('bot_mia', '9');
-+    expect(page.messages.map(row => row.id)).toEqual([
-+      'keep-before', 'keep-same-role', 'keep-reply', 'unknown-one', 'unknown-two',
-+    ]);
-+  });
-+
-+  it('filters locally rewound, tombstoned, and cleared messages out of runtime.transcript for home-here companions', async () => {
-+    const baseMs = Date.parse('2026-08-10T00:00:00Z');
-+    const t = setup({
-+      handler: (route) => {
-+        if (route.includes(`/conversations/${ROOM}/messages?`)) {
-+          return [
-+            { id: 'm-keep', seq: '4', authorId: 'actor-1', createdAt: new Date(baseMs + 30_000).toISOString(), content: [{ type: 'text', text: 'visible answer' }] },
-+            { id: 'm-rewound', seq: '3', authorId: 'human', createdAt: new Date(baseMs + 20_000).toISOString(), content: [{ type: 'text', text: 'rewound prompt' }] },
-+            { id: 'm-tombstone', seq: '2', authorId: 'actor-1', createdAt: new Date(baseMs + 10_000).toISOString(), content: [{ type: 'text', text: 'deleted reply' }] },
-+            { id: 'm-cleared', seq: '1', authorId: 'human', createdAt: new Date(baseMs).toISOString(), content: [{ type: 'text', text: 'pre-clear prompt' }] },
-+          ];
-+        }
-+        return {};
-+      },
-+    });
-+    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
-+    t.local.host.localMessageTimes = vi.fn(async () => [
-+      { role: 'user', createdAt: baseMs + 20_000, clientId: 'local-rewound', removed: true },
-+      { role: 'message_tombstone', createdAt: baseMs + 10_000, clientId: 'cloud-history:m-tombstone', removed: true },
-+    ]);
-+    t.local.host.sessionClearedAt = vi.fn(async () => baseMs);
-+
-+    const page = await t.runtime.transcript('bot_mia');
-+    expect(page.messages.map(m => m.id)).toEqual(['m-keep']);
-+  });
+@@ -219,6 +219,71 @@ test('history events reach the browser preload subscribers exactly once', async
+   b.close();
  });
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/materialize.test.ts` (modified, +112/-0)
-```diff
-@@ -999,4 +999,116 @@ describe('skill files on take-over', () => {
-     expect(local.host.insertHistory).not.toHaveBeenCalled();
-     expect(state.bot(actor.externalId)).toBeNull();
-   });
-+
-+  it('rechecks a clear that completes during attachment download and preserves later messages', async () => {
-+    const now = 1_800_000_000_000;
-+    const { api } = cloud([], [
-+      roomMessage('after-clear', 2, 'actor-1', 'keep', now + 1),
-+      { ...roomMessage('old', 1, 'human', 'old attachment', now - 1),
-+        content: [{ type: 'media', mediaId: 'old-photo', caption: 'old photo' }] },
-+    ]);
-+    const enteredDownload = Promise.withResolvers<void>();
-+    const resumeDownload = Promise.withResolvers<void>();
-+    let clearedAt: number | null = null;
-+    const local = fakeLocal({ sessionClearedAt: async () => clearedAt });
-+    const pending = importCloudHistoryDetailed({
-+      api, host: local.host, sessionId: 'session-1', botActorId: actor.id, roomId: ROOM, mode: 'full',
-+      download: async () => {
-+        enteredDownload.resolve();
-+        await resumeDownload.promise;
-+        return { name: 'old.jpg', category: 'image', mimeType: 'image/jpeg', size: 10, url: 'cindy-media://old', path: null };
-+      },
-+    });
-+    await enteredDownload.promise;
-+    clearedAt = now;
-+    resumeDownload.resolve();
-+    expect(await pending).toEqual({ inserted: 1, hasMoreOlder: false, maxInsertedCreatedAt: now + 1 });
-+    expect(local.host.insertHistory).toHaveBeenCalledOnce();
-+    expect(local.host.insertHistory).toHaveBeenCalledWith('session-1', expect.objectContaining({
-+      clientId: 'cloud-history:after-clear', expectedClearBoundaryMs: now,
-+    }), expect.anything());
-+  });
-+
-+  it('does not count a historical insert rejected by a newer clear boundary at commit', async () => {
-+    const now = 1_800_000_000_000;
-+    const { api } = cloud([], [roomMessage('old', 1, 'human', 'before clear', now - 1)]);
-+    let clearedAt: number | null = null;
-+    const insert = vi.fn(async () => {
-+      clearedAt = now;
-+      throw Object.assign(new Error('clear boundary changed'), { code: 'REMOTE_OPTIMISTIC_INPUT_CLEARED' });
-+    });
-+    const local = fakeLocal({ sessionClearedAt: async () => clearedAt, insertHistory: insert });
-+    const outcome = await importCloudHistoryDetailed({
-+      api, host: local.host, sessionId: 'session-1', botActorId: actor.id, roomId: ROOM, mode: 'full',
-+    });
-+    expect(outcome).toEqual({ inserted: 0, hasMoreOlder: false, maxInsertedCreatedAt: null });
-+    expect(insert).toHaveBeenCalledWith('session-1', expect.objectContaining({ expectedClearBoundaryMs: null }), expect.anything());
-+  });
-+
-+  it('skips messages at or before sessionClearedAt and reports maxInsertedCreatedAt in full import mode', async () => {
-+    const now = 1_800_000_000_000;
-+    const room = [
-+      roomMessage('m3', 3, 'actor-1', 'after clear', now),
-+      roomMessage('m2', 2, 'human', 'at clear boundary', now - 10_000),
-+      roomMessage('m1', 1, 'human', 'before clear', now - 20_000),
-+    ];
-+    const { api } = cloud([], room);
-+    const local = fakeLocal();
-+    const outcome = await importCloudHistoryDetailed({
-+      api,
-+      host: {
-+        ...local.host,
-+        sessionClearedAt: async () => now - 10_000,
-+      },
-+      sessionId: 'session-1',
-+      botActorId: actor.id,
-+      roomId: ROOM,
-+      mode: 'full',
-+    });
-+    expect(outcome).toEqual({
-+      inserted: 1,
-+      hasMoreOlder: false,
-+      maxInsertedCreatedAt: now,
-+    });
-+    expect(vi.mocked(local.host.insertHistory).mock.calls.map(call => call[1].clientId)).toEqual([
-+      'cloud-history:m3',
-+    ]);
-+  });
-+
-+  it('retries a post-clear message with the refreshed clear boundary after a concurrent clear race', async () => {
-+    const now = 1_800_000_000_000;
-+    const { api } = cloud([], [
-+      roomMessage('after-clear', 2, 'actor-1', 'new message after clear', now + 5_000),
-+      roomMessage('before-clear', 1, 'human', 'old message before clear', now - 5_000),
-+    ]);
-+    let clearedAt: number | null = null;
-+    const seenBoundaries: Array<number | null | undefined> = [];
-+    const insert = vi.fn(async (_sessionId: string, entry: { clientId: string; expectedClearBoundaryMs?: number | null }) => {
-+      seenBoundaries.push(entry.expectedClearBoundaryMs);
-+      if (entry.expectedClearBoundaryMs === null) {
-+        clearedAt = now;
-+        throw Object.assign(new Error('clear boundary changed'), { code: 'REMOTE_OPTIMISTIC_INPUT_CLEARED' });
-+      }
-+    });
-+    const local = fakeLocal({ sessionClearedAt: async () => clearedAt, insertHistory: insert });
-+    const outcome = await importCloudHistoryDetailed({
-+      api,
-+      host: local.host,
-+      sessionId: 'session-1',
-+      botActorId: actor.id,
-+      roomId: ROOM,
-+      mode: 'full',
-+    });
-+    expect(outcome).toEqual({
-+      inserted: 1,
-+      hasMoreOlder: false,
-+      maxInsertedCreatedAt: now + 5_000,
-+    });
-+    expect(se
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/host.ts` (modified, +2/-1)
-```diff
-@@ -55,7 +55,8 @@ export function createCompanionCloudHost(input: DesktopPorts) {
-       await carryLegacyTodos(botId, ownerScopedUserDataPath(), todos, fence.assertCurrent);
-     },
-     commitImages: (sessionId, urls) => commitChatImageUrls({ sessionId, urls }),
--    insertHistory: (sessionId, body) => createMessage(sessionId, body),
-+    insertHistory: (sessionId, body, fence, expectedClearBoundaryMs) =>
-+      createMessage(sessionId, body, { expectedClearBoundaryMs, assertCommit: fence.assertCurrent }),
-     onLocalChange: onBotRemoteResourceChanged, onWorkbenchChanged: broadcastBotLinkedProjectsChanged,
-     onProfileChanged: botId => broadcastBotProfileChanged({ botId, change: 'updated' }),
-     removeRetiredCompanion: async (botId, disposition, assertCurrent) => {
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/hostCore.ts` (modified, +25/-2)
-```diff
-@@ -85,7 +85,8 @@ export interface CompanionCloudHostPorts {
-   applyLegacyTodos?: CompanionMaterializeHost['applyLegacyTodos'];
-   upgradeArrived?: CompanionCloudHost['upgradeArrived'];
-   commitImages(sessionId: string, urls: string[], fence: CompanionWriteFence): Promise<{ failed: number }>;
--  insertHistory(sessionId: string, body: { clientId: string; role: 'user' | 'assistant'; createdAt: number; content: unknown }, fence: CompanionWriteFence): Promise<unknown>;
-+  insertHistory(sessionId: string, body: { clientId: string; role: 'user' | 'assistant'; createdAt: number; content: unknown },
-+    fence: CompanionWriteFence, expectedClearBoundaryMs: number | null): Promise<unknown>;
-   flushAssistantSamplingMetadata(sessionId: string): Promise<boolean>;
-   getAssistantSamplingRuntimeId(sessionId: string): string | null;
-   onProfileChanged(botId: string): void;
-@@ -318,6 +319,27 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
-       .where(and(eq(messages.sessionId, sessionId), inArray(messages.role, ['user', 'assistant', 'message_tombstone']), gte(messages.createdAt, fromMs))))
-       .map(row => ({ role: row.role, createdAt: row.createdAt, clientId: row.clientId,
-         ...(row.rewindAt !== null || row.role === 'message_tombstone' ? { removed: true } : {}) })),
-+    sessionClearedAt: async (sessionId) => {
-+      const [row] = await getDbClient().drizzle
-+        .select({ clearedAt: sessions.clearedAt })
-+        .from(sessions)
-+        .where(eq(sessions.id, sessionId))
-+        .limit(1);
-+      return typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
-+    },
-+    latestContextRebuildAt: async (sessionId) => {
-+      const [row] = await getDbClient().drizzle
-+        .select({ createdAt: messages.createdAt })
-+        .from(messages)
-+        .where(and(
-+          eq(messages.sessionId, sessionId),
-+          inArray(messages.role, ['context_rebuild', 'agent_switch']),
-+          eq(messages.role, 'context_rebuild'),
-+        ))
-+        .orderBy(desc(messages.createdAt))
-+        .limit(1);
-+      return typeof row?.createdAt === 'number' && Number.isFinite(row.createdAt) ? row.createdAt : null;
-+    },
-     insertHistory: async (sessionId, row, fence) => {
-       fence.assertCurrent();
-       const files = row.attachments ?? [];
-@@ -329,7 +351,8 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
-         fence.assertCurrent();
-       }
-       await input.insertHistory(sessionId, { clientId: row.clientId, role: row.role, createdAt: row.createdAt,
--        content: row.role === 'user' ? { text: row.text, images, files: others } : replyTextWithFiles(row.text, files) }, fence);
-+        content: row.role === 'user' ? { text: row.text, images, files: others } : replyTextWithFiles(row.text, files) },
-+      fence, row.expectedClearBoundaryMs ?? null);
-     },
-     rebuildContext: input.rebuildContext,
-   };
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/materialize.ts` (modified, +86/-12)
-```diff
-@@ -12,7 +12,7 @@ import type { BotSkillFile } from '../maker-ipc/botSkillFiles.js';
- import { companionSkillFileFetch, parseCompanionSkillFiles } from './skillFiles.js';
- import type { CompanionBotState, CompanionCloudState } from './state.js';
- import { readCompanionRowsWithVersions, storedValueHash, type CompanionCloudKeyVersion, type CompanionStore } from './store.js';
--import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog } from './types.js';
-+import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog, structuredErrorCode } from './types.js';
- import {
-   COMPANION_AUTOMATION_PREFIX, COMPANION_CAPABILITIES_KEY, COMPANION_MEMORY_PREFIX, COMPANION_PROFILE_KEY, COMPANION_PROJECT_CARRYOVER_KEY,
-   COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX, COMPANION_TODO_PREFIX,
-@@ -73,9 +73,12 @@ export interface CompanionMaterializeHost {
-     options?: { allowMissingModel?: boolean },
-   ) => Promise<string | { sessionId: string; missingModel?: boolean }>;
-   localMessageTimes: (sessionId: string, fromMs: number) => Promise<Array<{ role: string; createdAt: number; clientId: string; removed?: boolean }>>;
-+  sessionClearedAt?: (sessionId: string) => Promise<number | null>;
-+  latestContextRebuildAt?: (sessionId: string) => Promise<number | null>;
-   insertHistory: (sessionId: string, row: {
-     clientId: string; role: 'user' | 'assistant'; text: string; createdAt: number;
-     attachments?: CompanionHistoryAttachment[];
-+    expectedClearBoundaryMs?: number | null;
-   }, fence: CompanionWriteFence) => Promise<void>;
-   rebuildContext: (sessionId: string, fence: CompanionWriteFence) => Promise<'rebuilt' | 'busy'>;
-   latestRows: (sessionId: string, limit: number, options?: { excludeClientIdPrefix?: string }) => Promise<CompanionMirrorRow[]>;
-@@ -458,7 +461,7 @@ export type CloudHistoryImportMode = 'hot-window' | 'incremental' | 'full';
  
- export interface CloudHistoryImportInput {
-   api: CompanionApi;
--  host: Pick<CompanionMaterializeHost, 'localMessageTimes' | 'insertHistory'>;
-+  host: Pick<CompanionMaterializeHost, 'localMessageTimes' | 'insertHistory' | 'sessionClearedAt'>;
-   sessionId: string;
-   botActorId: string;
-   roomId: string;
-@@ -477,6 +480,43 @@ export interface CloudHistoryImportInput {
- export interface CloudHistoryImportOutcome {
-   inserted: number;
-   hasMoreOlder: boolean;
-+  maxInsertedCreatedAt: number | null;
++async function receiveSessionPushes(frames) {
++  const b = browser(route => route === '/api/auth/state' ? { dataOwnerId: 'owner', ownerGeneration: 1 } : {}, source, () => new Response(new ReadableStream({ start(controller) {
++    controller.enqueue(new TextEncoder().encode(frames.map((frame, index) => `data: ${JSON.stringify({ seq: index + 1, type: 'session_changed', ...frame })}\n\n`).join('')));
++  } })));
++  const received = [];
++  const agentEvents = [];
++  b.api.maker.onEvent(event => agentEvents.push(event));
++  b.api.localDb.sessionsPush.onCreated((...args) => received.push(['created', ...args]));
++  b.api.localDb.sessionsPush.onPatched((...args) => received.push(['patched', ...args]));
++  for (let n = 0; n < 40; n++) await Promise.resolve();
++  b.close();
++  assert.deepEqual(agentEvents, []);
++  return received;
 +}
 +
-+function historyRoomId(clientId: string): string | null {
-+  return clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX)
-+    ? clientId.slice(COMPANION_HISTORY_CLIENT_PREFIX.length) || null
-+    : directRoomSourceId(clientId);
-+}
++test('created tasks reach the preload subscribers with the desktop payload', async () => {
++  const session = { id: 'with-row', status: 'archived' };
++  const received = await receiveSessionPushes([
++    { action: 'create', sessionId: 'id-only' },
++    { action: 'create', sessionId: 'with-row', session, includeArchived: true },
++    { action: 'create', session },
++  ]);
++  assert.deepEqual(JSON.parse(JSON.stringify(received)), [
++    ['created', { sessionId: 'id-only' }],
++    ['created', { sessionId: 'with-row', session, includeArchived: true }],
++    ['created', { sessionId: 'with-row', session }],
++  ]);
++  assert.deepEqual(Object.keys(received[0][1]), ['sessionId']);
++});
 +
-+export function removedCloudHistoryIds(
-+  localRows: Awaited<ReturnType<CompanionMaterializeHost['localMessageTimes']>>,
-+  messages: ReadonlyArray<{ id: string; createdAt: number; role: 'user' | 'assistant' }>,
-+  incompleteTimes: ReadonlySet<number>,
-+): Set<string> {
-+  const removedIds = new Set<string>();
-+  const legacyRows = localRows.filter(row => {
-+    if (!row.removed) return false;
-+    const id = historyRoomId(row.clientId);
-+    if (id) removedIds.add(id);
-+    return !id && !incompleteTimes.has(row.createdAt);
-+  });
-+  if (legacyRows.length === 0) return removedIds;
++test('task updates and deletions reach the preload subscribers with a usable patch', async () => {
++  const received = await receiveSessionPushes([
++    { action: 'update', sessionId: 'renamed', patch: { title: 'New title' } },
++    { sessionId: 'patch-only', patch: { status: 'archived' }, status: 'archived' },
++    { action: 'update', sessionId: 'no-patch' },
++    { action: 'update', sessionId: 'status-only', status: 'archived' },
++    { sessionId: 'no-change' },
++    { action: 'delete', sessionId: 'deleted' },
++    { action: 'discard_provisional', sessionId: 'discarded' },
++  ]);
++  assert.deepEqual(JSON.parse(JSON.stringify(received)), [
++    ['patched', { sessionId: 'renamed', patch: { title: 'New title' } }],
++    ['patched', { sessionId: 'patch-only', patch: { status: 'archived' } }],
++    ['patched', { sessionId: 'no-patch', patch: {} }],
++    ['patched', { sessionId: 'status-only', patch: { status: 'archived' } }],
++    ['patched', { sessionId: 'deleted', patch: { status: 'deleted' } }],
++    ['patched', { sessionId: 'discarded', patch: { status: 'deleted' } }],
++  ]);
++});
 +
-+  const byTime = new Map<number, typeof messages[number][]>();
-+  for (const message of messages) {
-+    const atTime = byTime.get(message.createdAt);
-+    if (atTime) atTime.push(message);
-+    else byTime.set(message.createdAt, [message]);
-+  }
++test('task changes stamped for another account never reach the current task list', async () => {
++  const ownerStamp = { dataOwnerId: 'owner', ownerGeneration: 1 };
++  const previous = { dataOwnerId: 'previous-owner', ownerGeneration: 1 };
++  const received = await receiveSessionPushes([
++    { action: 'create', sessionId: 'previous-created', ownerStamp: previous },
++    { action: 'update', sessionId: 'previous-updated', patch: { title: 'Old account' }, ownerStamp: previous },
++    { action: 'delete', sessionId: 'previous-deleted', ownerStamp: previous },
++    { action: 'create', sessionId: 'current-created', ownerStamp },
++    { type: 'auth_changed', user: null, dataOwnerId: 'next-owner', ownerGeneration: 2 },
++    { action: 'create', sessionId: 'late-created', ownerStamp },
++  ]);
++  assert.deepEqual(JSON.parse(JSON.stringify(received)), [['created', { sessionId: 'current-created' }]]);
++  assert.equal(received[0].length, 2);
++});
 +
-+  for (const row of legacyRows) {
-+    const matches = byTime.get(row.createdAt)?.filter(message =>
-+      row.role === 'message_tombstone' || row.role === message.role,
-+    );
-+    if (matches?.length === 1) removedIds.add(matches[0]!.id);
-+  }
-+  return removedIds;
- }
- 
- export async function importCloudHistoryDetailed(input: CloudHistoryImportInput): Promise<CloudHistoryImportOutcome> {
-@@ -516,15 +556,23 @@ export async function importCloudHistoryDetailed(input: CloudHistoryImportInput)
-       entry.localPrunedBefore = Math.max(entry.localPrunedBefore ?? boundary, boundary);
-     }, { required: true });
-   }
--  if (!messages.length) return { inserted: 0, hasMoreOlder };
--  const local = await input.host.localMessageTimes(input.sessionId, messages[0]!.createdAt);
--  const known = new Set(local.flatMap(row => (row.clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX)
--    ? row.clientId.slice(COMPANION_HISTORY_CLIENT_PREFIX.length) : directRoomSourceId(row.clientId)) ?? []));
--  const present = new Set(local.flatMap(row => row.clientId.startsWith(COMPANION_HISTORY_CLIENT_PREFIX) ? []
--    : row.removed ? [`user:${row.createdAt}`, `assistant:${row.createdAt}`] : [`${row.role}:${row.createdAt}`]));
-+  if (!messages.length) return { inserted: 0, hasMoreOlder, maxInse
+ test('task tags and conversation search reach the Host business service', async () => {
+   const requests = [];
+   const tags = { tags: [{ id: 'tag', name: 'Review', color: 'blue' }], sessions: [] };
 ```
 
-**File**: `apps/desktop/src/main/companion-cloud/runtime.ts` (modified, +54/-11)
+**File**: `apps/web/shim.js` (modified, +12/-7)
 ```diff
-@@ -32,7 +32,7 @@ import { isMobilePlatform } from '@cindy/maker-shared/device-list';
- import type { CompanionHomeRegistry } from './homes.js';
- import type { CompanionArrivalNotice } from './capabilities.js';
- import { assertCompanionIdentity, CompanionIdentityConflict, CompanionRestoreBlockedError, materializeCompanion, rebuildPending, type CompanionHistoryAttachment, type CompanionMaterializeHost, type CompanionMaterializeResult, type CompanionRoomDownload, type CompanionWriteFence } from './materialize.js';
--import { createCompanionMirror, type CompanionMediaUpload, type CompanionMirrorAttachment, type CompanionMirrorCursor, type CompanionMirrorRow } from './mirror.js';
-+import { COMPANION_HISTORY_CLIENT_PREFIX, createCompanionMirror, type CompanionMediaUpload, type CompanionMirrorAttachment, type CompanionMirrorCursor, type CompanionMirrorRow } from './mirror.js';
- import { COMPANION_HOT_WINDOW_PRUNE_INITIAL_DELAY_MS, COMPANION_HOT_WINDOW_PRUNE_INTERVAL_MS, logHotWindowPruneError, pruneCompanionHotWindowTick, type CompanionHotWindowPruneTickResult } from './hotWindowPrune.js';
- import type { PruneCompanionHotWindowArgs, PruneCompanionHotWindowResult } from '../localDb/worker/opHandlers/companionHotWindowPruneTx.js';
- import {
-@@ -46,7 +46,7 @@ import {
- } from './room.js';
- import { resolveCompanionSkillFiles } from './skillFiles.js';
- import { isCindyCompanion, readProfileSnapshot } from './merge.js';
--import { CLOUD_HISTORY_INCREMENTAL_OVERLAP_MS, importCloudHistoryDetailed } from './materialize.js';
-+import { CLOUD_HISTORY_INCREMENTAL_OVERLAP_MS, importCloudHistoryDetailed, removedCloudHistoryIds } from './materialize.js';
- import type { CompanionCloudState } from './state.js';
- import { chatRejection, errorCode, isCompanionModelUnavailableError, isUnreachable, structuredErrorCode, withCompanionRequestGuard, type CompanionApi, type CompanionLog } from './types.js';
- import { buildCompanionProfileConfigSnapshot } from './profileConfigSnapshot.js';
-@@ -1496,12 +1496,22 @@ export function startCompanionCloud(input: {
-       ...(input.log ? { log: input.log } : {}),
-     });
-     assertCurrent();
-+    const latestRebuildAt = host.latestContextRebuildAt
-+      ? await host.latestContextRebuildAt(sessionId)
-+      : null;
-+    assertCurrent();
-+    const needsRebuild = imported.inserted > 0
-+      && (latestRebuildAt === null || (imported.maxInsertedCreatedAt ?? Number.POSITIVE_INFINITY) > latestRebuildAt);
-     state.update(botId, actorId, next => {
-       delete next.localPrunedBefore;
--      if (imported.inserted > 0) next.pendingRebuild = true;
-+      if (needsRebuild) next.pendingRebuild = true;
-     });
--    if (imported.inserted > 0) {
--      await rebuildPending({ state, host, botId, actorId, sessionId, fence: { assertCurrent } }).catch(() => undefined);
-+    if (needsRebuild) {
-+      const outcome = await rebuildPending({ state, host, botId, actorId, sessionId, fence: { assertCurrent } })
-+        .catch(() => 'busy' as const);
-+      if (outcome === 'busy') {
-+        state.update(botId, actorId, next => { delete next.pendingRebuild; });
-+      }
-     }
-   }
- 
-@@ -2030,15 +2040,48 @@ export function startCompanionCloud(input: {
-       const actor = actorOf(botId);
-       if (!actor) throw new Error('COMPANION_NOT_FOUND');
-       const roomId = await mirror.ensureRoom(actor.externalId, actor.id, actor.name, assertWritable);
-+      let page: CompanionTranscriptPage;
-       if (input.transcriptPage) {
-         assertWritable?.();
--        return input.transcriptPage(roomId, actor.id, before, !before);
-+        page = await input.transcriptPage(roomId, actor.id, before, !before);
-+      } else {
-+        const api: CompanionApi = assertWritable
-+          ? <T>(route: string, method?: string, data?: unknown, targetActorId?: string) =>
-+            withCompanionRequestGuard(assertWritable, () => input.api<T>(route, method, data, targetActorId))
-+          : input.api;
-+        page = await readTranscriptPage(api, roomId, actor.id, before);
-+      }
-+      if (
-+        page.messages.length === 0
-+        || actor.homeDeviceId !== input.selfDeviceId
-+        || !input.host.materializer?.localMessageTimes
-+      ) {
-+        return page;
-+      }
-+      const sessionId = await input.host.canonicalSession(botId);
-+      assertWritable?.();
-+      if (!sessionId) return page;
-+      const oldestCreatedAt = page.messages.reduce(
-+        (min, msg) => Math.min(min, msg.createdAt),
-+        page.messages[0]!.createdAt,
-+      );
-+      const [localRows, clearedAt] = await Promise.all([
-+        input.host.materializer.localMessageTimes(sessionId, oldestCreatedAt),
-+        input.host.materializer.sessionClearedAt
-+          ? input.host.materializer.sessionClearedAt(sessionId)
-+          : Promise.resolve(null),
-+      ]);
-+      assertWritable?.();
-+      const incompleteTimes = new Set<number>();
-+      if (page.nextBefore) incompleteTimes.add(oldestCreatedAt);
-+      if (before) {
-+        incompleteTi
-```
-
-**File**: `apps/desktop/src/main/localDb/__tests__/dbSlimmingMaintenance.test.ts` (modified, +85/-0)
-```diff
-@@ -15,6 +15,7 @@ import {
-   runDbSlimmingMaintenance,
- } from '../dbSlimmingMaintenance';
- import { runPendingDbSlimmingAtStartup } from '../dbSlimmingStartup';
-+import { readDbSlimmingAuxSummary } from '../dbSlimmingScan';
- import {
-   DbSlimmingCancelledError,
-   DbSlimmingWorkerPreReplacementError,
-@@ -2637,4 +2638,88 @@ describe('adoptDbSlimmingBackup', () => {
-     expect(JSON.stringify(meta)).not.toContain(tmpDir);
-     expect(JSON.stringify(meta)).not.toContain('keep visible history');
-   });
-+
-+  it('preserves rich media/card tool_result rows and stream-compacts large pre-boundary batches during offline slimming', async () => {
-+    const db = new Database(dbFilePath);
-+    const richCard = JSON.stringify({
-+      ok: true,
-+      xdt_image_url: 'cindy-media://blobs/offline-img',
-+      xdt_card_id: 'offline-card-1',
-+      verbosePayload: 'V'.repeat(14 * 1024),
-+    });
-+    const richRaw = `xdt_video_url: cindy-media://blobs/vid ${'W'.repeat(12 * 1024)}`;
-+    const images = Array.from({ length: 65 }, (_, index) => `cindy-media://blobs/image-${index}`);
-+    const rich64 = JSON.stringify({ xdt_image_urls: images.slice(0, 63), xdt_audio_urls: ['cindy-media://blobs/audio'],
-+      verbosePayload: 'V'.repeat(9 * 1024) });
-+    const rich65 = JSON.stringify({ xdt_image_urls: images, verbosePayload: 'V'.repeat(9 * 1024) });
-+    const overBudget = JSON.stringify({ xdt_image_urls: Array.from({ length: 10 }, (_, index) =>
-+      `https://example.com/${'a'.repeat(1000)}/${index}.png`) });
-+    const oversizeField = JSON.stringify({ xdt_image_url: `https://example.com/${'a'.repeat(9 * 1024)}.png` });
-+    const plainBig = JSON.stringify({ stdout: 'P'.repeat(12 * 1024) });
-+    try {
-+      db.exec(`
-+        CREATE TABLE sessions (id TEXT PRIMARY KEY, status TEXT NOT NULL, source TEXT NOT NULL DEFAULT 'desktop', updated_at INTEGER NOT NULL);
-+        CREATE TABLE messages (id TEXT PRIMARY KEY, client_id TEXT NOT NULL, session_id TEXT NOT NULL, role TEXT NOT NULL, content TEXT NOT NULL, created_at INTEGER NOT NULL);
-+        INSERT INTO sessions VALUES ('bot-rich', 'active', 'bot', 9000);
-+      `);
-+      const insertMsg = db.prepare('INSERT INTO messages VALUES (?, ?, ?, ?, ?, ?)');
-+      for (let i = 0; i < 65; i += 1) {
-+        insertMsg.run(`plain-${i}`, `c-plain-${i}`, 'bot-rich', 'tool_result', plainBig, 100 + i);
-+      }
-+      insertMsg.run('rich-card', 'c-rich-card', 'bot-rich', 'tool_result', richCard, 300);
-+      insertMsg.run('rich-raw', 'c-rich-raw', 'bot-rich', 'tool_result', richRaw, 301);
-+      insertMsg.run('rich-64', 'c-rich-64', 'bot-rich', 'tool_result', rich64, 302);
-+      insertMsg.run('rich-65', 'c-rich-65', 'bot-rich', 'tool_result', rich65, 303);
-+      insertMsg.run('rich-budget', 'c-rich-budget', 'bot-rich', 'tool_result', overBudget, 304);
-+      insertMsg.run('long-field', 'c-long-field', 'bot-rich', 'tool_result', oversizeField, 305);
-+      insertMsg.run('ctx-1', 'c-ctx-1', 'bot-rich', 'context_rebuild', '{}', 500);
-+    } finally {
-+      db.close();
-+    }
-+
-+    const preview = readDbSlimmingAuxSummary(dbFilePath);
-+    expect(preview.compactableToolResultCount).toBe(67);
-+
-+    const req = request({ archivedBeforeMs: 1_000, scannedAt: Date.now(), messageCount: 0, deletedTaskCount: 0, archivedTaskCount: 0 });
-+    writeDbSlimmingRequest(tmpDir, req);
-+    const outcome = await runDbSlimmingMaintenance({
-+      userDataDir: tmpDir,
-+      dbFilePath,
-+      request: req,
-+      log,
-+    });
-+    expect(outcome.result.status).toBe('completed');
-+
-+    const verify = new Database(dbFilePath, { readonly: true });
-+    try {
-+      for (let i = 0; i < 65; i += 1) {
-+        const content = verify.prepare('SELECT content FROM messages WHERE id = ?').pluck().get(`plain-${i}`) as string;
-+        expect(JSON.parse(content)).toMatchObject({ type: 'tool_result_compacted', version: 1 });
-+      }
-+      const projectedCardRaw = verify.prepare("SELECT content FROM messages WHERE id = 'rich-card'").pluck().get() as string;
-+      const projectedCard = JSON.parse(projectedCardRaw) as Record<string, unknown>;
-+      expect(projectedCard.xdt_image_url).toBe('cindy-media://blobs/offline-img');
-+      expect(projectedCard.xdt_card_id).toBe('offline-card-1');
-+      expect(Buffer.byteLength(projectedCardRaw, 'utf8')).toBeLessThan(Buffer.byteLength(richCard, 'utf8'));
-+      const savedContent = verify.prepare('SELECT content FROM messages WHERE id = ?').pluck();
-+      expect(JSON.parse(savedContent.get('rich-64') as string)).toMatchObject({
-+        xdt_image_urls: images.slice(0, 63), xdt_audio_urls: ['cindy-media://blobs/audio'],
-+      });
-+      expect(savedContent.get('rich-raw')).toBe(richRaw);
-+      expect(savedContent.get('rich-65')).toBe(rich65);
-+      expect(savedContent.get('rich-budget')).toBe(overBudget);
-+      expect(savedContent.get('long-field')).toBe(oversizeField);
-+      const storedBytes = (verify.prepare('SELECT content FROM messages WHERE id = ?').pluck().g
+@@ -995,15 +995,20 @@ import { installAnalyticsRegionGuard } from './analytics-region-guard.js';
+         } else if (parsed.type === 'task_tags_changed') {
+           emit('localDb.taskTags.onChanged', parsed.payload, parsed.ownerStamp);
+         } else if (parsed.type === 'session_changed') {
++          if (parsed.ownerStamp && parsed.ownerStamp.dataOwnerId !== (window.__cindyBoot?.auth?.ownerId ?? null)) return;
++          const sessionId = parsed.sessionId ?? parsed.session?.id;
+           if (parsed.action === 'create') {
+-            emit('localDb.sessions.onCreated', parsed.session);
+-          } else if (parsed.action === 'update' || parsed.patch) {
+-            emit('localDb.sessions.onPatched', { sessionId: parsed.sessionId, patch: parsed.patch });
+-          } else if (parsed.action === 'discard_provisional' || parsed.status === 'deleted') {
+-            emit('localDb.sessions.onPatched', { sessionId: parsed.sessionId, patch: { status: 'deleted' } });
+-          } else if (parsed.status) {
+-            emit('localDb.sessions.onPatched', { sessionId: parsed.sessionId, patch: { status: parsed.status } });
++            emit('localDb.sessionsPush.onCreated', {
++              sessionId,
++              ...(parsed.session ? { session: parsed.session } : {}),
++              ...(parsed.includeArchived ? { includeArchived: true } : {}),
++            });
++            return;
+           }
++          const deleted = ['delete', 'discard_provisional'].includes(parsed.action) || parsed.status === 'deleted';
++          const status = deleted ? 'deleted' : parsed.status;
++          const patch = parsed.patch ?? (status ? { status } : {});
++          if (parsed.action === 'update' || parsed.patch || status) emit('localDb.sessionsPush.onPatched', { sessionId, patch });
+         } else if (parsed.type === 'message_created') {
+           emit('localDb.messages.onCreated', { sessionId: parsed.sessionId, message: parsed.message });
+         } else if (parsed.type === 'message_deleted') {
 ```
 
 ---
 
-### Incident Patch 2: `e963d3d5` (2026-12-19)
-**Commit Message**: fix(desktop): wait for macOS wake before recovering remote runs (#22215)
+### Incident Patch 2: `7dd16342` (2026-12-23)
+**Commit Message**: fix(desktop): show equivalent weekday schedules consistently in run history (#12973)
 
-* fix(desktop): wait for macOS wake before recovering remote runs
+* fix(desktop): label weekday lists in run history
 
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
 
-* fix(desktop): freeze remote wake clock across shadow false wakes
+* test(desktop): cover equivalent weekday run history summaries
 
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
+
+* test(desktop): avoid a color token in cron regression comment
+
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
+
+* test(desktop): verify weekday summaries in run history UI
+
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
+Signed-off-by: amanayayatu-tech <[REDACTED_EMAIL]>
+Signed-off-by: Nepha Peachy <[REDACTED_EMAIL]>
+Co-authored-by: Nepha Peachy <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/__tests__/sleepAware.test.ts` (modified, +89/-0)
+**File**: `apps/desktop/scripts/fixtures/webhook-detail/detail-fixture.tsx` (modified, +9/-1)
 ```diff
-@@ -90,6 +90,95 @@ describe('power-event awake clock', () => {
+@@ -11,6 +11,7 @@ import { RunHistoryPane } from '../../../src/renderer/features/scheduler/compone
+ const initial = ctx.case === 'initial';
+ const released = ctx.case === 'released';
+ const unsupported = ctx.case === 'unsupported';
++const cronExpr = typeof ctx.data.cronExpr === 'string' ? ctx.data.cronExpr : undefined;
+ const time = Date.now() - 60_000;
+ const schedule: Schedule = {
+   id: 'fixture', name: 'GitHub 项目动态', prompt: '检查项目的新动态并总结。',
+@@ -20,6 +21,13 @@ const schedule: Schedule = {
+   webhookTrigger: { endpointId: 'fixture-route', events: ['issues.opened'], source: ctx.case.startsWith('app-')
+     ? { preset: 'github-app', repositories: ['makecindy/cindy', 'example/project'] } : { preset: 'github' } },
+ };
++if (cronExpr) {
++  schedule.manual = false;
++  schedule.cronExpr = cronExpr;
++  schedule.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
++  schedule.status = 'paused';
++  schedule.webhookTrigger = undefined;
++}
+ if (ctx.case === 'expired' || ctx.case === 'expired-order') {
+   schedule.status = 'expired';
+   schedule.name = '检查本次构建';
+@@ -43,7 +51,7 @@ if (ctx.case === 'single-pr' || polling) {
+   schedule.webhookTrigger = undefined;
+   schedule.prTrigger = { url: 'https://github.com/example/project/pull/42', change: 'merged' };
+ }
+-const runs: ScheduleRun[] = initial || polling ? [] : [{
++const runs: ScheduleRun[] = initial || polling || Boolean(cronExpr) ? [] : [{
+   id: 'run', scheduleId: schedule.id, status: 'success', firedAt: time, finishedAt: time + 4600,
+   readAt: time + 5000, triggerSource: ctx.case === 'single-pr' ? 'pr-status' : 'webhook', resultText: '检查完成',
+ }];
+```
+
+**File**: `apps/desktop/scripts/fixtures/webhook-detail/ui-page.mjs` (modified, +16/-0)
+```diff
+@@ -12,6 +12,9 @@ export default {
+     'src/renderer/lib/errorDiagnosisPrompt': { partial: 'export const buildErrorDiagnosisPrompt = () => ""; export const prefillErrorDiagnosisDraft = () => {};' },
+   },
+   cases: {
++    'cron-full': { about: '完整工作日列表显示本地化摘要', data: { cronExpr: '0 9 * * 1,2,3,4,5', weekdays: true } },
++    'cron-range': { about: '工作日范围显示相同的本地化摘要', data: { cronExpr: '0 9 * * 1-5', weekdays: true } },
++    'cron-partial': { about: '部分工作日保留原 Cron', data: { cronExpr: '0 9 * * 1,3,5' } },
+     'expired-order': { about: '全部列表的同组已到期项排在近期暂停和活跃项之后', viewport: { width: 960, height: 640 }, data: {} },
+     expired: { about: '已到期的一次性自动化显示保留期限与未读失败保护', data: {} },
+     'feishu-delivery': { about: '官方飞书旧计划只在详情显示一个具名确认按钮', data: {} },
+@@ -32,6 +35,19 @@ export default {
+     await page.locator('[role="status"], textarea, h2').first().waitFor();
+   },
+   async check(page, ui) {
++    if (ui.data.cronExpr) {
++      const summary = ui.data.weekdays
++        ? await ui.t('scheduler.presentation.summary.weekdays', { time: '09:00' })
++        : ui.data.cronExpr;
++      const metadata = page.locator('header p[title]');
++      await metadata.waitFor();
++      const text = await metadata.innerText();
++      const title = await metadata.getAttribute('title');
++      if (!text.startsWith(`${summary} · `) || !title?.startsWith(`${summary} · `)) {
++        throw new Error(`Expected run history summary "${summary}", got text "${text}" and title "${title}"`);
++      }
++      return;
++    }
+     if (ui.case === 'expired-order') {
+       const rows = page.locator('aside [data-schedule-key]');
+       await rows.nth(2).waitFor();
+```
+
+**File**: `apps/desktop/src/renderer/features/scheduler/components/RunHistoryPane.tsx` (modified, +2/-2)
+```diff
+@@ -37,7 +37,7 @@ import { clearSessionAttentionMany } from '@/lib/sessionAttentionStore';
+ 
+ import { useRuns } from '../hooks/useRuns';
+ import { useSessionReferences } from '../hooks/useSessionReferences';
+-import { cronToConfig, formatIntervalDuration, summarizeConfig } from '../lib/cronCodexPreset';
++import { formatIntervalDuration, summarizeCron } from '../lib/cronCodexPreset';
+ import {
+   describeDestination,
+   formatDuration,
+@@ -448,7 +448,7 @@ export function RunHistoryPane({
+   const isProjectSchedule = s.source === 'project';
+   const timingText = s.manual
+     ? t('scheduler.detail.manualTrigger')
+-    : s.intervalMs ? formatIntervalDuration(s.intervalMs, appI18n.language) : summarizeConfig(cronToConfig(s.cronExpr), t);
++    : s.intervalMs ? formatIntervalDuration(s.intervalMs, appI18n.language) : summarizeCron(s.cronExpr, t);
+   const rules = schedulePrTriggers(s);
+   const prText = rules.map(rule => `${rule.url.replace(/^https:\/\/github\.com\//, '').replace('/pull/', '#')
+     .replace(/^https:\/\/[^/]+\//, '').replace('/-/merge_requests/', '!')} · ${t(`scheduler.prTrigger.${rule.change}`)}`).join(', ');
+```
+
+**File**: `apps/desktop/src/renderer/features/scheduler/lib/__tests__/cronToHuman.test.ts` (modified, +12/-0)
+```diff
+@@ -1,6 +1,7 @@
+ import { describe, expect, it } from 'vitest';
+ 
+ import { cronToHuman } from '../../../../../shared/scheduleCronLabel';
++import { summarizeCron } from '../cronCodexPreset';
+ 
+ import i18next from 'i18next';
+ import zhCN from '@/i18n/locales/zh-CN/common.json';
+@@ -28,3 +29,14 @@ describe('cronToHuman', () => {
+     expect(cronToHuman(cron, zh, 'zh-CN')).toBe(expected);
    });
  });
- 
-+describe('remote wake confirmation', () => {
-+  it('waits through short resume segments and releases after 20 stable seconds without unlock', () => {
-+    const h = harness();
-+    const wake = vi.fn();
-+    h.tracker.subscribeRemoteWake(wake);
-+    h.emit('lock-screen');
-+    h.emit('suspend');
-+    h.jump(12 * 60_000);
-+    h.emit('resume');
-+    h.setIdle(0);
-+    h.advance(10_000);
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
-+    expect(h.tracker.isHeld()).toBe(false);
-+    h.emit('suspend');
-+    h.jump(400_000);
-+    h.emit('resume');
-+    h.advance(SLEEP_WAKE_STABLE_MS - 1_000);
-+    expect(wake).not.toHaveBeenCalled();
-+    h.advance(1_000);
-+    expect(wake).toHaveBeenCalledOnce();
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
-+    expect(h.tracker.isSchedulerHeld()).toBe(true);
++
++describe('summarizeCron', () => {
++  it.each(['1-5', '1,2,3,4,5'])('localizes the run history summary for %s', (weekdays) => {
++    expect(summarizeCron(`0 9 * * ${weekdays}`, i18n.getFixedT('zh-CN'))).toBe('工作日 09:00');
 +  });
 +
-+  it('rejects a single HID input without resume and accepts sustained unlocked input', () => {
-+    const h = harness();
-+    h.emit('suspend');
-+    h.jump(150_000);
-+    h.setIdle(0);
-+    h.advance(3_000);
-+    h.setIdle(2);
-+    h.advance(1_000);
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
-+    h.setIdle(0);
-+    h.advance(SLEEP_INPUT_CONFIRMATION_MS + 1_000);
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
++  it('keeps a partial weekday list in its original Cron form', () => {
++    const cron = '0 9 * * 1,3,5';
++    expect(summarizeCron(cron, i18n.getFixedT('zh-CN'))).toBe(cron);
 +  });
-+
-+  it('releases after the clock fallback if resume and unlock are both lost', () => {
-+    const h = harness();
-+    const start = h.tracker.remoteWakeNow();
-+    h.emit('suspend');
-+    h.jump(150_000);
-+    h.advance(SLEEP_CLOCK_FALLBACK_MS);
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
-+    expect(h.tracker.remoteWakeNow()).toBe(start + SLEEP_CLOCK_FALLBACK_MS);
-+  });
-+
-+  it('freezes remoteWakeNow and restores powerSleepTime across a locked shadow user-input false wake', () => {
-+    const h = harness();
-+    const wake = vi.fn();
-+    h.tracker.subscribeRemoteWake(wake);
-+    h.emit('lock-screen');
-+    h.emit('suspend');
-+    const frozenAt = h.tracker.remoteWakeNow();
-+    h.jump(143_000);
-+    h.setIdle(8);
-+    h.advance(10_000);
-+    expect(h.tracker.getState()).toBe('awake');
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(true);
-+    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
-+    h.setIdle(Number.POSITIVE_INFINITY);
-+    h.jump(55_000);
-+    expect(h.tracker.getState()).toBe('asleep');
-+    expect(h.tracker.powerSleepTime()).toEqual({ suspended: true, suspendedMs: 208_000 });
-+    h.jump(300_000);
-+    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
-+    h.emit('resume');
-+    h.advance(2_500);
-+    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
-+    expect(wake).not.toHaveBeenCalled();
-+    h.emit('unlock-screen');
-+    expect(wake).toHaveBeenCalledOnce();
-+    expect(h.tracker.isRemoteWakeHeld()).toBe(false);
-+    expect(h.tracker.remoteWakeNow()).toBe(frozenAt);
-+    expect(h.tracker.powerSleepTime()).toEqual({ suspended: false, suspendedMs: 508_000 });
-+    h.advance(24_000);
-+    expect(h.tracker.remoteWakeNow()).toBe(frozenAt + 24_000);
-+  });
-+
-+  it.each([{ platform: 'darwin', mode: 'off' }, { platform: 'linux', mode: 'enforce' }] as const)(
-+    'does not hold on $platform with $mode', ({ platform, mode }) => {
-+      const h = harness(platform, mode);
-+      h.emit('suspend');
-+      expect(h.tracker.isRemoteWakeHeld()).toBe(false);
-+    },
-+  );
 +});
-+
- describe('sleep-aware shadow state', () => {
-   it('wakes on screen unlock after a system resume, never on screen lock alone', () => {
-     const h = harness();
 ```
 
-**File**: `apps/desktop/src/main/bootstrap-electron.ts` (modified, +4/-2)
+**File**: `apps/desktop/src/renderer/features/scheduler/lib/cronCodexPreset.ts` (modified, +5/-0)
 ```diff
-@@ -726,7 +726,7 @@ import {
- } from './powerWakeDiagnostics';
- import { onPowerMonitorEvent } from './powerMonitorHub.js';
- import { observeSendDiagnostic, sendDiagnosticPowerContext } from './remote-agent/sendDiagnostics.js';
--import { getPowerSleepTime, installSleepAware, resolveSleepAwareMode, subscribeSleepState } from './sleepAware.js';
-+import { getPowerSleepTime, installSleepAware, REMOTE_AGENT_WAKE_GATE, resolveSleepAwareMode, subscribeSleepState } from './sleepAware.js';
- import {
-   broadcastVoiceInputPowerState,
-   installVoiceInputPowerRelease,
-@@ -1140,6 +1140,7 @@ import {
-   snapshotPendingAutoResumesForQuit,
-   notifyNetworkRecoveryConnectivityChange,
-   notifyNetworkRecoverySleepHeld,
-+  notifyNetworkRecoveryRemoteWake,
-   notifyNetworkRecoveryRemoteDeviceOnline,
-   runStartupInterruptedAutoResumeForActiveOwner,
-   cancelStartupInterruptedAutoResume,
-@@ -10688,7 +10689,8 @@ async function initializeReadyDesktop(): Promise<void> {
-       notifyGoalConnectivityRecovered();
-     }
-   });
--  onQuit('sleep-aware', () => { stopSleepWake(); stopSleepAware(); }, 'sync');
-+  const stopRemoteWake = REMOTE_AGENT_WAKE_GATE.subscribeAwake(notifyNetworkRecoveryRemoteWake);
-+  onQuit('sleep-aware', () => { stopRemoteWake(); stopSleepWake(); stopSleepAware(); }, 'sync');
- 
-   configureRsbBrowserWebAuthn();
- 
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/networkRecoveryAutoResume.test.ts` (modified, +148/-7)
-```diff
-@@ -366,6 +366,67 @@ describe('NetworkRecoveryAutoResume', () => {
-     expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(1);
-   });
- 
-+  it('requires both confirmed wake and original host reachability for an ended run', async () => {
-+    let held = true;
-+    let reachable = false;
-+    let deferAtClaim = true;
-+    const continueSession = vi.fn(async () => deferAtClaim ? 'capacity-wait' as const : 'resumed' as const);
-+    const h = createHarness({
-+      remoteWakeGate: { isHeld: () => held, subscribeAwake: () => () => {} },
-+      isEndedRemoteRun: () => true,
-+      getAgentDeviceId: async () => 'original-host',
-+      isRemoteDeviceReachable: peer => reachable && peer === 'original-host',
-+      continueSession,
-+    });
-+    const token = h.nextToken();
-+    expect(await h.service.onRecoverableError('session', { reason: REMOTE_RUN_ENDED_REASON }, token)).toBe(true);
-+    reachable = true;
-+    h.service.notifyNetworkChanged('system-resume');
-+    h.service.notifyRemoteDeviceOnline('original-host');
-+    await h.advanceBy(5_400);
-+    expect(continueSession).not.toHaveBeenCalled();
-+    reachable = false;
-+    held = false;
-+    h.service.notifyRemoteWake();
-+    await h.advanceBy(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
-+    expect(h.service.canContinueEndedRun('session', token)).toBe(false);
-+    expect(continueSession).not.toHaveBeenCalled();
-+    reachable = true;
-+    h.service.notifyRemoteDeviceOnline('original-host');
-+    await h.advanceBy(500);
-+    expect(continueSession).toHaveBeenCalledOnce();
-+    expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(0);
-+    deferAtClaim = false;
-+    h.service.notifyRemoteDeviceOnline('original-host');
-+    await h.advanceBy(500);
-+    expect(continueSession).toHaveBeenCalledTimes(2);
-+    expect(h.service.getRecoveryBudget('session')?.onlineAttempts).toBe(1);
-+    expect(h.service.waitingCount).toBe(0);
-+  });
-+
-+  it('does not trust pre-suspend presence for an ended run waiting across a wake', async () => {
-+    let held = true;
-+    const peerProbe = vi.fn(async () => false);
-+    const h = createHarness({
-+      remoteWakeGate: { isHeld: () => held, subscribeAwake: () => () => {} },
-+      isEndedRemoteRun: () => true,
-+      getAgentDeviceId: async () => 'original-host',
-+      isRemoteDeviceReachable: () => true,
-+      remoteDeviceProbe: { authorizationEpoch: () => 1, probe: peerProbe },
-+    });
-+    const token = h.nextToken();
-+    expect(await h.service.onRecoverableError('session', { reason: REMOTE_RUN_ENDED_REASON }, token)).toBe(true);
-+    held = false;
-+    h.service.notifyRemoteWake();
-+    await h.advanceBy(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
-+    expect(peerProbe).toHaveBeenCalledExactlyOnceWith('original-host');
-+    expect(h.deps.continueSession).not.toHaveBeenCalled();
-+    peerProbe.mockResolvedValue(true);
-+    h.service.notifyRemoteDeviceOnline('original-host');
-+    await h.advanceBy(500);
-+    expect(h.deps.continueSession).toHaveBeenCalledOnce();
-+  });
-+
-   it('defers pending network attempts throughout sleep and resumes staggered without counting held interruptions', async () => {
-     let held = true;
-     const saveWait = vi.fn(async () => true);
-@@ -1212,6 +1273,7 @@ function loadRemoteProbeAuthorization(bindings: Record<string, unknown>):
- function createStartupNetworkWake(bindings: Record<string, unknown>): NetworkRecoveryAutoResumeDeps['continueSession'] {
-   bindings = {
-     isSleepWorkHeld: () => false,
-+    REMOTE_AGENT_WAKE_GATE: { isHeld: () => false },
-     interruptedRemoteReadProjection: () => undefined,
-     releaseInterruptedRemoteRead: () => {},
-     REMOTE_RUN_ENDED_REASON,
-@@ -1502,7 +1564,56 @@ describe('AgentInputCoordinator networkRecoveryWait integration', () => {
-     expect(poll).toHaveBeenCalledTimes(2);
-   });
- 
--  it.each(['same route', 'changed member', 'changed executor', 'changed native session'] as const)(
-+  it.each(['owner', 'permission', 'storage'] as const)('logs a redacted reason when remote read recovery is rejected by %s', async rejection => {
-+    const source = readFileSync(new URL('../register.ts', import.meta.url), 'utf8');
-+    const start = source.indexOf('export function recordRemoteReadInterrupted(');
-+    const end = source.indexOf('export function clearRemoteReadInterruption(', start);
-+    const code = transpileModule(source.slice(start, end).replace('export function', 'function')
-+      + '\nreturn recordRemoteReadInterrupted;', { compilerOptions: { target: ScriptTarget.ES2022 } }).outputText;
-+    const log = vi.fn();
-+    const persist = vi.fn(async () => { throw new Error('private workspace path'); });
-+    const pending = new Set<Promise<unknown>>();
-+    const active = { clientId: 'input' };
-+    const ports = {
-+      agentInputCoordinatorHolder: {
-+        activeTurnRecoveryOwner: (_id: string, reject: (reason: string) => void) => {
-+          if (rejection !== 'owner') return active;
-+          reject('pending-user-input');
-+          
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/agent-input-coordinator.ts` (modified, +27/-4)
-```diff
-@@ -3947,7 +3947,7 @@ export class AgentInputCoordinator {
-       expectedQueueHeadClientId?: string;
-       expectedSwitchRevision?: number;
-       usageLimitWait?: { token: number; info: AutoResumeInfo; recoveryOwner: 'quota-reset' | 'provider-group' };
--      networkRecoveryWait?: { token: number; info: AutoResumeInfo; scheduledContinuation?: AgentInputQueuedMessage; remoteRun?: RemoteRunResumePin };
-+      networkRecoveryWait?: { token: number; info: AutoResumeInfo; scheduledContinuation?: AgentInputQueuedMessage; remoteRun?: RemoteRunResumePin; canClaim?: () => boolean };
-       forceContinuationOnly?: boolean;
-       beforeRecoveryDispatch?: () => Promise<void>;
-       resumeExtra?: Pick<AutoResumeInfo, 'agentSwitch'>;
-@@ -4227,6 +4227,12 @@ export class AgentInputCoordinator {
-         : continuation ?? this.getState(sessionId).pendingQueue.find(item => item.clientId === recovery.clientId);
-       if (refreshedAdmittedRetry) this.deps.assertQueuedInputAdmissible?.(refreshedAdmittedRetry);
-     }
-+    if (networkWait?.canClaim) {
-+      if (this.getState(sessionId).recovery !== recovery || usageWaitSuperseded()) {
-+        return { projection: this.getProjection(sessionId), outcome: 'superseded' };
-+      }
-+      if (!networkWait.canClaim()) return { projection: this.getProjection(sessionId), outcome: 'superseded' };
-+    }
-     if (continuation) {
-       const replaced = queueRowAtFront(state.pendingQueue, continuation.clientId)!;
-       this.preserveCodexAccountReadRetry(replaced, continuation);
-@@ -10621,17 +10627,34 @@ export class AgentInputCoordinator {
-     this.emit(sessionId);
-   }
- 
-+  continueAfterNetworkRecovery(
-+    sessionId: string, token: number, info: AutoResumeInfo,
-+    scheduledContinuation?: AgentInputQueuedMessage, remoteRun?: RemoteRunResumePin,
-+  ): Promise<AutoRetryOutcome>;
-+  continueAfterNetworkRecovery(
-+    sessionId: string, token: number, info: AutoResumeInfo,
-+    scheduledContinuation: AgentInputQueuedMessage | undefined, remoteRun: RemoteRunResumePin | undefined,
-+    canClaim: (() => boolean) | undefined,
-+  ): Promise<AutoRetryOutcome | 'capacity-wait'>;
-   async continueAfterNetworkRecovery(
-     sessionId: string,
-     token: number,
-     info: AutoResumeInfo,
-     scheduledContinuation?: AgentInputQueuedMessage,
-     remoteRun?: RemoteRunResumePin,
--  ): Promise<AutoRetryOutcome> {
-+    canClaim?: () => boolean,
-+  ): Promise<AutoRetryOutcome | 'capacity-wait'> {
-+    let deferred = false;
-     const { outcome } = await this.performRetryLastError(sessionId, {
--      networkRecoveryWait: { token, info, scheduledContinuation, remoteRun },
-+      networkRecoveryWait: {
-+        token, info, scheduledContinuation, remoteRun,
-+        canClaim: canClaim && (() => {
-+          deferred = !canClaim();
-+          return !deferred;
-+        }),
-+      },
-     });
--    return outcome;
-+    return deferred ? 'capacity-wait' : outcome;
-   }
- 
-   listPendingAutoResumeSnapshots(): Array<{
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/networkRecoveryAutoResume.ts` (modified, +38/-4)
-```diff
-@@ -203,6 +203,7 @@ interface PendingNetworkWait {
-   sleepHeld?: boolean;
-   wakingTimer: unknown | null;
-   firing: boolean;
-+  needsFreshPeerProbe?: boolean;
+@@ -285,6 +285,11 @@ export function switchScheduleTimingMode(
+   };
  }
  
- type SessionAttemptTrack = NetworkRecoveryBudget;
-@@ -217,6 +218,8 @@ interface RemoteDeviceProbeSample {
- export interface NetworkRecoveryAutoResumeDeps {
-   observeSleepDecision?: ObserveSleepDecision;
-   sleepGate?: SleepWorkGate;
-+  remoteWakeGate?: SleepWorkGate;
-+  isEndedRemoteRun?(sessionId: string, token: number): boolean;
-   isLocalSleepExecution?(sessionId: string, token: number): boolean;
-   now(): number;
-   random(): number;
-@@ -427,6 +430,8 @@ export class NetworkRecoveryAutoResume {
-       expiresAt: input.expiresAt,
-       onlineAttempts: input.onlineAttempts,
-       sleepHeld: input.sleepHeld,
-+      needsFreshPeerProbe: this.deps.remoteWakeGate?.isHeld() === true
-+        && this.deps.isEndedRemoteRun?.(sessionId, input.token),
-       wakingTimer: null,
-       firing: false,
-     });
-@@ -479,6 +484,8 @@ export class NetworkRecoveryAutoResume {
-       expiresAt: entry.expiresAt,
-       onlineAttempts: entry.onlineAttempts,
-       sleepHeld: entry.sleepHeld,
-+      needsFreshPeerProbe: this.deps.remoteWakeGate?.isHeld() === true
-+        && this.deps.isEndedRemoteRun?.(sessionId, token),
-       wakingTimer: null,
-       firing: false,
-     });
-@@ -496,7 +503,7 @@ export class NetworkRecoveryAutoResume {
-   }
- 
-   notifySleepHeld(): void {
--    if (this.disposed || !this.deps.sleepGate?.isHeld()) return;
-+    if (this.disposed) return;
-     const held = [...this.waits].filter(([sessionId, wait]) => this.isWaitHeld(sessionId, wait));
-     if (held.length === 0) return;
-     if (held.length === this.waits.size) {
-@@ -506,13 +513,37 @@ export class NetworkRecoveryAutoResume {
-       this.probeTimer = null;
-       this.probeDueAt = null;
-     }
--    for (const [, wait] of held) {
-+    for (const [sessionId, wait] of held) {
-+      if (this.deps.isEndedRemoteRun?.(sessionId, wait.token) && wait.agentDeviceId) {
-+        wait.needsFreshPeerProbe = true;
-+        const peer = this.resolveRemoteDevicePeer(wait.agentDeviceId);
-+        if (peer) this.remoteDeviceProbeSamples.delete(peer);
-+      }
-       if (wait.wakingTimer !== null) this.deps.clearTimer(wait.wakingTimer);
-       wait.wakingTimer = null;
-     }
-     this.deps.observeSleepDecision?.('would-defer', { source: 'sleep', waitingCount: held.length });
-   }
- 
-+  notifyRemoteWake(): void {
-+    let waiting = false;
-+    for (const [sessionId, wait] of this.waits) {
-+      if (!this.deps.isEndedRemoteRun?.(sessionId, wait.token)) continue;
-+      waiting = true;
-+      if (wait.needsFreshPeerProbe && wait.agentDeviceId) {
-+        const peer = this.resolveRemoteDevicePeer(wait.agentDeviceId);
-+        if (peer) this.remoteDeviceProbeSamples.delete(peer);
-+      }
-+    }
-+    if (waiting) this.scheduleProbeIn(NETWORK_RECOVERY_EVENT_DEBOUNCE_MS);
-+  }
-+
-+  canContinueEndedRun(sessionId: string, token: number): boolean {
-+    const wait = this.waits.get(sessionId);
-+    return wait?.token === token && !this.isWaitHeld(sessionId, wait)
-+      && this.isRemoteDeviceReachable(sessionId, wait);
-+  }
-+
-   notifyNetworkChanged(source: 'network-change' | 'system-resume' | 'device-link-connected' = 'network-change'): void {
-     if (this.disposed) return;
-     this.outboundProbeGeneration += 1;
-@@ -569,7 +600,8 @@ export class NetworkRecoveryAutoResume {
-     };
-     const peer = wait.agentDeviceId ? this.resolveRemoteDevicePeer(wait.agentDeviceId) : null;
-     if (!peer) return observe('directory-unavailable');
--    if (this.deps.isRemoteDeviceReachable?.(peer) === true) return observe('ready');
-+    if ((!wait.needsFreshPeerProbe || !this.deps.remoteDeviceProbe)
-+      && this.deps.isRemoteDeviceReachable?.(peer) === true) return observe('ready');
-     const probe = this.deps.remoteDeviceProbe;
-     if (!probe) return observe('target-unreachable');
-     const epoch = probe.authorizationEpoch(sessionId, wait.token, peer);
-@@ -644,12 +676,14 @@ export class NetworkRecoveryAutoResume {
-   }
- 
-   private isWaitHeld(sessionId: string, wait: PendingNetworkWait): boolean {
-+    if (this.deps.remoteWakeGate && this.deps.isEndedRemoteRun?.(sessionId, wait.token)) {
-+      return this.deps.remoteWakeGate.isHeld();
-+    }
-     return this.deps.sleepGate?.isHeld() === true &&
-       (this.deps.isLocalSleepExecution?.(sessionId, wait.token) ?? wait.reason !== 'remote-device');
-   }
- 
-   private hasRunnableWaits(): boolean {
--    if (!this.deps.sleepGate?.isHeld()) return this.waits.size > 0;
-     return [...this.waits].some(([sessionId, wait]) => !this.isWaitHeld(sessionId, wait));
-   }
- 
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/register.ts` (modified, +74/-23)
-```diff
-@@ -503,7 +503,7 @@ import { pluginTokenAttribution } from '../product-token-usage/pluginAttribution
- import { createTurnModelAttribution } from './turnModelAttribution.js';
- import { createUserMessageDurableWrite } from './userMessageDurableWrite.js';
- import { createInterruptedTurnAutoResumeHooks } from './interruptedTurnAutoResumeHooks.js';
--import { DESKTOP_SLEEP_WORK_GATE, holdSleepDecision, isLocalSleepExecution, isSleepWorkHeld, observeSleepDecision } from '../sleepAware.js';
-+import { DESKTOP_SLEEP_WORK_GATE, REMOTE_AGENT_WAKE_GATE, holdSleepDecision, isLocalSleepExecution, isSleepWorkHeld, observeSleepDecision } from '../sleepAware.js';
- import { createAutoResumeRuntime } from './autoResumeRuntime.js';
- import { createSessionRuntimeFallback } from './sessionRuntimeFallback.js';
- import { handleDesktopSilentStopTurnEnd } from './silentStopTurnEnd.desktop.js';
-@@ -2774,26 +2774,39 @@ function releaseInterruptedRemoteRead(record: SavedNetworkRecoveryWait): void {
- export function recordRemoteReadInterrupted(
-   sessionId: string, read: RemoteRunReadCheckpoint, projection?: RemoteEventProjection,
- ): boolean {
-+  const logRejection = (reason: string) => log.info('remote read recovery declined', {
-+    sessionRef: sessionId.slice(0, 8), runRef: read.runId.slice(0, 8), reason,
-+  });
-   const coordinator = agentInputCoordinatorHolder;
--  const active = coordinator?.activeTurnRecoveryOwner(sessionId);
--  if (!coordinator || !active || isAppSessionBoundaryPending() || !readInterruptedTurnAutoResumeSettings().enabled
--      || isSessionSharedTaskActive(sessionId)) return false;
-+  const active = coordinator?.activeTurnRecoveryOwner(sessionId, logRejection);
-+  const reason = !coordinator ? 'coordinator-unavailable' : !active ? undefined
-+    : isAppSessionBoundaryPending() ? 'account-boundary'
-+      : !readInterruptedTurnAutoResumeSettings().enabled ? 'automatic-recovery-disabled'
-+        : isSessionSharedTaskActive(sessionId) ? 'inbound-shared-session' : undefined;
-+  if (reason) logRejection(reason);
-+  if (!coordinator || !active || reason) return false;
-   const entry = { id: randomUUID(), scope: activeOwnerScopeKey(), read, projection };
-   interruptedRemoteReads.set(sessionId, entry);
-   const isCurrent = () => interruptedRemoteReads.get(sessionId) === entry && entry.scope === activeOwnerScopeKey()
-     && !isAppSessionBoundaryPending() && !networkRecoverySuspended
-     && coordinator.isCurrentTurnRecoveryOwner(sessionId, active);
-   const saved = (async () => {
-     const row = await getSessionRowSnapshot(sessionId);
--    if (!row || row.status !== 'active' || !row.workingDir || !row.activeTurnStartedAt
--        || row.activeTurnStartedAt <= (row.lastTurnEndedAt ?? 0) || remoteRunRecoveryRoute(sessionId, row, read) === 'invalid'
--        || !isCurrent() || !await isStartupInterruptedSessionEligible(sessionId, row, async () => true, true)) return false;
-+    const rejection = !row || row.status !== 'active' || !row.workingDir || !row.activeTurnStartedAt
-+      || row.activeTurnStartedAt <= (row.lastTurnEndedAt ?? 0) ? 'no-unfinished-session'
-+      : remoteRunRecoveryRoute(sessionId, row, read) === 'invalid' ? 'route-changed'
-+        : !isCurrent() ? 'stale-owner'
-+          : !await isStartupInterruptedSessionEligible(sessionId, row, async () => true, true) ? 'session-ineligible' : undefined;
-+    if (rejection || !row?.activeTurnStartedAt) {
-+      if (rejection) logRejection(rejection);
-+      return false;
-+    }
-     const item = buildStartupContinueQueuedItem(row);
-     item.text = item.persistedContent = CONTINUE_AFTER_REMOTE_RUN_ENDED_PROMPT;
-     item.chatMessage = { ...item.chatMessage, content: CONTINUE_AFTER_REMOTE_RUN_ENDED_PROMPT };
-     item.origin = coordinator.remoteReadSchedulerOrigin(sessionId, active);
-     const now = Date.now();
--    return networkRecoveryStore.save({
-+    const retained = await networkRecoveryStore.save({
-       id: entry.id,
-       sessionId,
-       kind: 'queue-head',
-@@ -2810,7 +2823,12 @@ export function recordRemoteReadInterrupted(
-       route: usageLimitSavedRoute(row),
-       startupInterruptedAt: row.activeTurnStartedAt,
-     }, isCurrent);
--  })().catch(() => false).then(retained => {
-+    if (!retained) logRejection(isCurrent() ? 'checkpoint-not-saved' : 'stale-owner');
-+    return retained;
-+  })().catch(() => {
-+    logRejection('checkpoint-persistence-failed');
-+    return false;
-+  }).then(retained => {
-     if (!retained) entry.projection = undefined;
-   });
-   pendingNetworkRecoveryQuitSnapshots.add(saved);
-@@ -3146,6 +3164,10 @@ export function notifyNetworkRecoverySleepHeld(): void {
-   networkRecoveryAutoResume.notifySleepHeld();
- }
- 
-+export function notifyNetworkRecoveryRemoteWake(): void {
-+  networkRecoveryAutoResume.notifyRemoteWake();
++export function summarizeCron(expr: string, translate?: TFunction): string {
++  const displayExpr = expr.trim().replace(/^(?<prefix>\d+\s+\d+\s+\*\s+\*\s+)1,2,3,4,5$/, '$<prefix>1-5');
++  return summarizeConfig(cronToConfig(displayExpr), translate);
 +}
 +
- export function notifyNetworkRecoveryConnectivityChange(
-   source: 'network-change' | 'system-resume' | 'device-link-connected' = 'network-change',
- ): void {
-@@ -3650,6 +3672,8 @@ async function
-```
-
-**File**: `apps/desktop/src/main/remote-agent/__tests__/poll.test.ts` (modified, +129/-1)
-```diff
-@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
- import { REMOTE_AGENT_MAX_POLL_RUNS, REMOTE_AGENT_READ_MAX_BYTES, REMOTE_AGENT_READ_WAIT_MS, type RemoteAgentErrorInfo } from '@cindy/device-link';
- import { afterEach, describe, expect, it, vi } from 'vitest';
- import { createPeerRestartNoticeTracker } from '../../device-link/peerRestartNotice.js';
--import { createSleepTimeoutGate, installSleepAware } from '../../sleepAware.js';
-+import { createSleepTimeoutGate, installSleepAware, REMOTE_AGENT_WAKE_GATE, remoteWakeNow } from '../../sleepAware.js';
- 
- import {
-   REMOTE_AGENT_CONGESTED_GIVE_UP_MS,
-@@ -479,6 +479,134 @@ describe('multiplexed poll', () => {
-     }
-   });
- 
-+  it.each(['live', 'missing', 'offline'] as const)('keeps the original cursor through shadow sleep and a slow reconnect (%s)', async outcome => {
-+    vi.useFakeTimers();
-+    const power = new EventEmitter();
-+    const stop = installSleepAware({
-+      platform: 'darwin',
-+      subscribe: (event, listener) => { power.on(event, listener); return () => { power.off(event, listener); }; },
-+      now: Date.now, monotonicNow: Date.now, getSystemIdleTime: () => Infinity, startSampling: () => () => {}, log: vi.fn(),
-+    });
-+    const sink = collector(randomUUID());
-+    const host = fakeHost();
-+    const runLog = host.add(sink.run.runId);
-+    runLog.append({ n: 1 });
-+    let online = true;
-+    const poller = new RemoteAgentPoller(
-+      async args => {
-+        if (!online) throw createDeviceUnresponsiveError('host');
-+        return host.invoke(args);
-+      }, undefined, Date.now, undefined, undefined, undefined, undefined, undefined,
-+      { now: remoteWakeNow, hold: REMOTE_AGENT_WAKE_GATE.isHeld, subscribeAwake: REMOTE_AGENT_WAKE_GATE.subscribeAwake },
-+    );
-+    try {
-+      poller.register(sink.run);
-+      await vi.advanceTimersByTimeAsync(1);
-+      expect(sink.text()).toBe('{"n":1}\n');
-+      const cursor = Buffer.byteLength(sink.text());
-+      online = false;
-+      await vi.advanceTimersByTimeAsync(REMOTE_AGENT_READ_GIVE_UP_MS - 5_000);
-+      power.emit('suspend');
-+      await vi.advanceTimersByTimeAsync(320_000);
-+      power.emit('resume');
-+      await vi.advanceTimersByTimeAsync(5_400);
-+      expect(sink.lost).toBeNull();
-+      power.emit('suspend');
-+      await vi.advanceTimersByTimeAsync(620_000);
-+      power.emit('resume');
-+      power.emit('unlock-screen');
-+      await vi.advanceTimersByTimeAsync(7_700);
-+      expect(sink.lost).toBeNull();
-+      if (outcome === 'live') {
-+        runLog.append({ n: 2 });
-+        runLog.end();
-+      } else if (outcome === 'missing') {
-+        host.runs.delete(sink.run.runId);
-+      }
-+      online = outcome !== 'offline';
-+      await vi.advanceTimersByTimeAsync(20_000);
-+      if (outcome === 'live') {
-+        expect(host.calls.at(-1)?.runs[0]).toEqual({ runId: sink.run.runId, cursor });
-+        expect(sink.text()).toBe('{"n":1}\n{"n":2}\n');
-+        expect(sink.done).toBe(true);
-+      } else {
-+        expect(sink.lost?.reason).toBe(outcome === 'missing' ? 'missing' : 'unreachable');
-+      }
-+    } finally {
-+      poller.unregister(sink.run.runId);
-+      stop();
-+    }
-+  });
-+
-+  it('keeps the full reconnect budget after a locked shadow user-input false wake during sleep', async () => {
-+    vi.useFakeTimers();
-+    const power = new EventEmitter();
-+    let sample: (() => void) | undefined;
-+    let idleSeconds = Number.POSITIVE_INFINITY;
-+    const stop = installSleepAware({
-+      platform: 'darwin',
-+      subscribe: (event, listener) => { power.on(event, listener); return () => { power.off(event, listener); }; },
-+      now: Date.now,
-+      monotonicNow: Date.now,
-+      getSystemIdleTime: () => idleSeconds,
-+      startSampling: (listener) => { sample = listener; return () => { sample = undefined; }; },
-+      log: vi.fn(),
-+    });
-+    const sink = collector(randomUUID());
-+    const host = fakeHost();
-+    const runLog = host.add(sink.run.runId);
-+    runLog.append({ n: 1 });
-+    let online = true;
-+    const poller = new RemoteAgentPoller(
-+      async args => {
-+        if (!online) throw createDeviceUnresponsiveError('host');
-+        return host.invoke(args);
-+      }, undefined, Date.now, undefined, undefined, undefined, undefined, undefined,
-+      { now: remoteWakeNow, hold: REMOTE_AGENT_WAKE_GATE.isHeld, subscribeAwake: REMOTE_AGENT_WAKE_GATE.subscribeAwake },
-+    );
-+    const tickSample = async (ms: number) => {
-+      for (let elapsed = 0; elapsed < ms; elapsed += 1_000) {
-+        await vi.advanceTimersByTimeAsync(1_000);
-+        sample?.();
-+      }
-+    };
-+    const jump = async (ms: number) => {
-+      vi.setSystemTime(Date.now() + ms);
-+      sample?.();
-+      await Promise.resolve();
-+    };
-+    try {
-+      poller.register(sink.run);
-+      await vi.advanceTimersByTimeAsync(1);
-+      const cursor = Buffer.byteLength(sink.text());
-+      power.emit('lock-screen');
-+      power.emit('suspend');
-+      online = fals
-```
-
-**File**: `apps/desktop/src/main/remote-agent/controller/poller.ts` (modified, +21/-13)
-```diff
-@@ -16,6 +16,7 @@ export const REMOTE_AGENT_READ_GIVE_UP_MS = 2 * 60_000;
- export const REMOTE_AGENT_CONGESTED_GIVE_UP_MS = 5 * 60_000;
- const RETRY_BASE_MS = 500;
- const RETRY_MAX_MS = 5_000;
-+const WAKE_RECONNECT_GRACE_MS = 15_000;
- const MAX_INFLIGHT_POLLS = 2;
- const FRESH_RUN_EXTRA_POLLS = 1;
- const FRESH_RUN_WAIT_MS = 1_000;
-@@ -44,14 +45,14 @@ export interface PolledRun {
- 
- interface RemoteReadSleepGate {
-   now(): number;
-+  shareRefusalNow?(): number;
-   hold(): boolean;
-   subscribeAwake(listener: () => void): () => void;
- }
- 
--interface RemoteReadSleepGate {
--  now(): number;
--  hold(): boolean;
--  subscribeAwake(listener: () => void): () => void;
-+interface OutageTime {
-+  transport: number;
-+  shareRefusal: number;
- }
- 
- interface Entry {
-@@ -119,8 +120,8 @@ export class RemoteAgentPoller {
-   private readonly entries = new Map<string, Entry>();
-   private inflight = 0;
-   private needFresh = false;
--  private unreachableSince: number | null = null;
--  private congestedSince: number | null = null;
-+  private unreachableSince: OutageTime | null = null;
-+  private congestedSince: OutageTime | null = null;
-   private attempt = 0;
-   private readonly recoveringAuthorization = new WeakSet<PolledRun>();
-   private readonly completedForcedReauth = new WeakMap<PolledRun, number>();
-@@ -130,6 +131,7 @@ export class RemoteAgentPoller {
-   private pollBytes = REMOTE_AGENT_POLL_MAX_BYTES;
-   private readonly inflightCoverage = new Set<ReadonlySet<string>>();
-   private unsubscribeRecovery: (() => void) | null = null;
-+  private wakeReconnectUntil = 0;
-   private unsubscribeAwake: (() => void) | null = null;
- 
-   constructor(
-@@ -152,7 +154,10 @@ export class RemoteAgentPoller {
-       this.unsubscribeRecovery = this.onPeerRecovered(() => this.wake());
-     }
-     if (wasEmpty && this.sleepGate) {
--      this.unsubscribeAwake = this.sleepGate.subscribeAwake(() => this.wake());
-+      this.unsubscribeAwake = this.sleepGate.subscribeAwake(() => {
-+        this.wakeReconnectUntil = this.now() + WAKE_RECONNECT_GRACE_MS;
-+        this.wake();
-+      });
-     }
-     this.needFresh = true;
-     this.ensure();
-@@ -174,6 +179,7 @@ export class RemoteAgentPoller {
-     this.unsubscribeRecovery = null;
-     this.unsubscribeAwake?.();
-     this.unsubscribeAwake = null;
-+    this.wakeReconnectUntil = 0;
-   }
- 
-   wake(): void {
-@@ -399,20 +405,22 @@ export class RemoteAgentPoller {
-       this.ensureAfterReturn();
-       return;
-     }
--    const now = this.sleepGate?.now() ?? this.now();
-+    const wallNow = this.now();
-+    const transport = this.sleepGate?.now() ?? wallNow;
-+    const now: OutageTime = { transport, shareRefusal: this.sleepGate?.shareRefusalNow?.() ?? transport };
-     this.congestedSince ??= now;
-     if (!shareRefused && this.isPeerDelivering?.() === true) {
-       this.unreachableSince = now;
-     } else {
-       this.unreachableSince ??= now;
-     }
-+    const clock = shareRefused ? 'shareRefusal' : 'transport';
-+    const unreachableMs = now[clock] - this.unreachableSince[clock];
-+    const congestedMs = now[clock] - this.congestedSince[clock];
-     if (
--      (now - this.unreachableSince > REMOTE_AGENT_READ_GIVE_UP_MS
--        || now - this.congestedSince > REMOTE_AGENT_CONGESTED_GIVE_UP_MS)
--      && (shareRefused || !this.sleepGate?.hold())
-+      (unreachableMs > REMOTE_AGENT_READ_GIVE_UP_MS || congestedMs > REMOTE_AGENT_CONGESTED_GIVE_UP_MS)
-+      && (shareRefused || (!this.sleepGate?.hold() && wallNow >= this.wakeReconnectUntil))
-     ) {
--      const unreachableMs = now - this.unreachableSince;
--      const congestedMs = now - this.congestedSince;
-       this.unreachableSince = null;
-       this.congestedSince = null;
-       this.attempt = 0;
+ export function summarizeConfig(c: CodexScheduleConfig, translate?: TFunction): string {
+   const time = `${pad(c.hour)}:${pad(c.minute)}`;
+   const text = (key: string, fallback: string, values?: Record<string, string | number>) =>
 ```
 
 ---
 
-### Incident Patch 3: `ba91e46d` (2026-12-19)
-**Commit Message**: fix(companion-cloud): 跨设备同步伙伴清空边界，防止接管与云端视图重现已清空历史 (#22416)
+### Incident Patch 3: `15e4594c` (2026-12-22)
+**Commit Message**: fix(fork): 回退编辑消息后支持打开侧边追问并保留可行动历史错误提示 (#23810)
 
-* fix(companion-cloud): sync canonical session clear boundary across devices
+fix(fork): support post-rewind side chats and preserve actionable side-chat history errors
 
-Sync each companion's canonical session /clear boundary (sessions.cleared_at)
-via actor-scoped preference companion.session-clear.v1 so cross-device
-takeovers, cloud history mirroring, and offline cloud transcript views never
-resurrect cleared messages or attachments.
+1. Recognize message-rewind context_rebuild boundaries in fork history resolution
+   and persist source route metadata during native context reset so local plugin
+   engine (ACP) and rebuilt sessions can open side chats or fork from pre-rewind
+   replies without leaking rewound messages.
+2. Share sideChatIpcError between Desktop and Host so FORK_UNSUPPORTED_HISTORY
+   and CODEX_FORK_STATE_UNAVAILABLE are preserved with redacted wire messages
+   instead of collapsing into generic PRECONDITION_FAILED, and render actionable
+   localized feedback on Desktop and Mobile.
 
-- Desktop/Host uploader: emit companion.session-clear.v1 from the canonical
-  session, persist server clearedAtMs in sync state, enforce strictly
-  monotonic updates on seed/write/409 conflict, and never tombstone the key.
-- Desktop/Host clear notifications: trigger companion upload scheduling when
-  clearedAt is persisted on Desktop (broadcastSessionPatched) and Host
-  (input-queue clearSession -> onSessionCleared).
-- Desktop/Host takeover (materializeCompanion): apply the cloud clear
-  boundary monotonically before importCloudHistoryDetailed, skip pre-clear
-  messages/attachments, clear stale localPrunedBefore, and rebuild context
-  when a newer boundary is applied.
-- Mirror & cloud transcript views: skip pre-clear rows in companion mirror,
-  and enforce companion.session-clear.
+Refs #23725
 
-**File**: `apps/desktop/src/main/__tests__/touchUserSendBroadcast.test.ts` (modified, +14/-0)
+Assisted-by: Cindy (https://cindy.app)
+
+Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/main/__tests__/fork.test.ts` (modified, +224/-0)
 ```diff
-@@ -112,6 +112,7 @@ import {
-   persistSessionFields,
-   applyAgentSwitchToSessionRow,
-   broadcastSessionPatched,
-+  setSessionSnoozePatchedListener,
- } from '../localDb/ipc/sessions.js';
- import { setSessionRuntimeProjector } from '../localDb/mapper';
- import { dbToMakerAgentKind, makerToDbAgentKind } from '../../shared/agentKindConversion';
-@@ -493,6 +494,19 @@ describe('clearSessionContextInDb 广播 sessions:patched(device-link /clear 收
-     expect(backgroundTurnPredatesSessionClear(sessionId, requestedAt + 1)).toBe(false);
-     noteSessionClearBoundary(sessionId, null);
+@@ -3034,6 +3034,230 @@ describe('forkSessionAtMessage', () => {
+     expect(forkRecoveryContentFromTx()).toMatchObject({ sourceAgentKind: 'acp', consumed: false });
    });
-+
-+  it('notifies the session patched listener on clearedAt so companion cloud uploads the clear boundary', async () => {
-+    const notified: string[] = [];
-+    setSessionSnoozePatchedListener((sessionId) => { notified.push(sessionId); });
-+    try {
-+      const atMs = 1_700_000_789_000;
-+      h.selectResults.push([{ clearedAt: atMs, updatedAt: atMs }]);
-+      await clearSessionContextInDb('sess-clear-cloud', atMs);
-+      expect(notified).toEqual(['sess-clear-cloud']);
-+    } finally {
-+      setSessionSnoozePatchedListener(null);
-+    }
-+  });
- });
  
- describe('persistSessionFields(远程 set-* 回流:字段白名单 + 广播)', () => {
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/localOnly.test.ts` (modified, +86/-0)
-```diff
-@@ -2051,4 +2051,90 @@ describe('turning a companion\'s cloud sync off and on', () => {
-     const page = await t.runtime.transcript('bot_mia');
-     expect(page.messages.map(m => m.id)).toEqual(['m-keep']);
-   });
-+
-+  it('clamps nextBefore to undefined on home-here runtime.transcript once a full page crosses sessionClearedAt', async () => {
-+    const baseMs = Date.parse('2026-08-10T00:00:00Z');
-+    const clearAt = baseMs + 50_000;
-+    const pageRows = Array.from({ length: 100 }, (_, i) => {
-+      const seq = 200 - i;
-+      const ts = baseMs + (100 - i) * 1_000;
-+      return {
-+        id: `m-${seq}`,
-+        seq: String(seq),
-+        authorId: i % 2 === 0 ? 'actor-1' : 'human',
-+        createdAt: new Date(ts).toISOString(),
-+        content: [{ type: 'text', text: `msg-${seq}` }],
-+      };
-+    });
-+    const t = setup({
-+      handler: (route) => route.includes(`/conversations/${ROOM}/messages?`) ? pageRows : {},
-+    });
-+    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
-+    t.local.host.localMessageTimes = vi.fn(async () => []);
-+    t.local.host.sessionClearedAt = vi.fn(async () => clearAt);
-+
-+    const page = await t.runtime.transcript('bot_mia');
-+    expect(page.messages).toHaveLength(50);
-+    expect(page.messages.every(m => m.createdAt > clearAt)).toBe(true);
-+    expect(page.nextBefore).toBeUndefined();
-+  });
-+
-+  it('filters remote companion.session-clear.v1 messages and caches clear boundary on non-home transcript paging', async () => {
-+    const baseMs = Date.parse('2026-08-10T00:00:00Z');
-+    let remoteClearedAt = baseMs + 15_000;
-+    let prefReads = 0;
-+    const fullPage = Array.from({ length: 100 }, (_, i) => {
-+      const seq = 200 - i;
-+      const ts = baseMs + 20_000 + (100 - i) * 1_000;
-+      return {
-+        id: `newer-${seq}`,
-+        seq: String(seq),
-+        authorId: 'actor-1',
-+        createdAt: new Date(ts).toISOString(),
-+        content: [{ type: 'text', text: `newer-${seq}` }],
-+      };
-+    });
-+    const olderPage = Array.from({ length: 100 }, (_, i) => {
-+      const seq = 100 - i;
-+      const ts = baseMs + (100 - i) * 200;
-+      return {
-+        id: `older-${seq}`,
-+        seq: String(seq),
-+        authorId: 'human',
-+        createdAt: new Date(ts).toISOString(),
-+        content: [{ type: 'text', text: `older-${seq}` }],
-+      };
-+    });
-+    const t = setup({
-+      home: 'linux-host',
-+      handler: (route, method) => {
-+        if (route.startsWith('/preferences') && method === 'GET') {
-+          prefReads += 1;
-+          return [{ key: 'companion.session-clear.v1', value: { clearedAtMs: remoteClearedAt }, revision: prefReads }];
++  it.each([false, true])(
++    'opens a side chat for a local plugin engine task after message-rewind without leaking rewound history (inFlight=%s)',
++    async (inFlight) => {
++      const sqlite = new Database(':memory:');
++      try {
++        for (const table of [sessions, messages]) {
++          const config = getTableConfig(table);
++          sqlite.exec(`CREATE TABLE "${config.name}" (${config.columns.map(column =>
++            `"${column.name}" ${column.getSQLType()}${column.primary ? ' PRIMARY KEY' : ''}`,
++          ).join(', ')})`);
 +        }
-+        if (route.includes(`/conversations/${ROOM}/messages?`)) {
-+          return route.includes('before=101') ? olderPage : fullPage;
++        const db = drizzle(sqlite, { schema });
++        db.insert(sessions).values({
++          id: 'src-session',
++          title: 'Plugin task',
++          source: 'desktop',
++          agentKind: 'acp',
++          providerId: PLUGIN_PROVIDER,
++          model: 'deepseek-v4-pro',
++          sdkSessionId: null,
++          activeTurnStartedAt: inFlight ? 3000 : 2000,
++          lastTurnEndedAt: 2600,
++          createdAt: 1,
++          updatedAt: 1,
++        }).run();
++        const insertRow = (
++          id: string,
++          role: 'user' | 'assistant' | 'context_rebuild',
++          content: string,
++          createdAt: number,
++          rewindAt: number | null = null,
++        ) => {
++          db.insert(messages).values({
++            id,
++            clientId: id,
++            sessionId: 'src-session',
++            role,
++            content,
++            agentKind: role === 'context_rebuild' ? null : 'acp',
++            createdAt,
++            rewindAt,
++          }).run();
++        };
++        insertRow('u1', 'user', '"first question"', 1000);
++        insertRow('a1', 'assistant', '"first answer"', 1500);
++        insertRow('u2', 'user', '"rewound question"', 2000, 2700);
++        insertRow('a2', 'assistant', '"rewound answer"', 2500, 2700);
++        insertRow(
++          'rewind-marker',
++          'context_rebuild',
++          JSON.stringify({ handoff: 'kept history', consumed: false, reason: 'message-rewind', sourceAgentKind: 'acp' }),
++          2700,
++          2700,
++        );
++        if (inFlight) {
++          insertRow('u2-edited', 'user', '"edited question"', 3000);
++          insertRow('a2-partial', 'assistant', '"partial edited answer"', 3100);
 +        }
-+        return {};
-+      },
-+    });
-+    t.state.update('bot_mia', 'actor-1', entry => { entry.roomId = ROOM; });
++        snapshotClient = createDbClientForHandle({ db: sqlite, drizzle: db });
 +
-+    const first = await t.runtime.transcript('bot_mia');
-+    expect(prefReads).toBe(1);
-+    expect(first.messages).toHaveLength(100);
-+    expect(first.nextBefore).toBe('101');
++        const child = await createSideChat('src-session');
 +
-+    const second = await t.runtime.transcript('bot_mia', '101');
-+    expect(prefReads).toBe(1);
-+    expect(second.messages.every(m => m.createdAt > remoteClearedAt)).toBe(true);
-+    expect(second.messages.length).toBeLessThan(100);
-+    expect(second.nextBefore).toBeUndefined();
-+
-+    remoteClearedAt = baseMs + 100_000;
-+    const refreshed = await t.runtime.transcript('bot_mia');
-+    expect(prefReads).toBe(2);
-+    expect(refreshed.messages.every(m => m.createdAt > remoteClearedAt)).toBe(true);
-+    expect(refreshed.nextBefore).toBeUndefined();
-+  });
- });
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/materialize.test.ts` (modified, +151/-1)
-```diff
-@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
- import { CompanionRestoreBlockedError, importCloudHistoryDetailed, materializeCompanion } from '../materialize.js';
- import { createCompanionCloudState } from '../state.js';
- import { createCompanionStore, storedValueHash } from '../store.js';
--import { COMPANION_WORKBENCH_KEY, createCompanionUploader, valueHash } from '../uploader.js';
-+import { COMPANION_SESSION_CLEAR_KEY, COMPANION_WORKBENCH_KEY, createCompanionUploader, valueHash } from '../uploader.js';
- import { fakeApi, fakeLocal, memoryState } from './fakes.js';
- 
- const ROOM = '10000000-0000-4000-8000-000000000001';
-@@ -1111,4 +1111,154 @@ describe('skill files on take-over', () => {
-       expectedClearBoundaryMs: now,
-     }), expect.anything());
-   });
-+
-+  it('applies cloud clear boundary before importing history on cross-device takeover, skips pre-clear images, and drops stale localPrunedBefore', async () => {
-+    const now = 1_800_000_000_000;
-+    const clearAt = now - 5_000;
-+    const order: string[] = [];
-+    let localClearedAt: number | null = null;
-+    const download = vi.fn(async () => ({
-+      id: 'media-old',
-+      name: 'old.png',
-+      category: 'image' as const,
-+      mimeType: 'image/png',
-+      size: 3,
-+      url: 'cindy-media://blobs/old',
-+      path: null,
-+    }));
-+    const preClearWithImage = {
-+      id: 'pre-img',
-+      seq: '1',
-+      authorId: 'human',
-+      origin: 'chat',
-+      deleted: false,
-+      threadRootId: null,
-+      createdAt: iso(now - 20_000),
-+      content: [
-+        { type: 'text', text: 'old prompt' },
-+        { type: 'image', mediaId: 'media-old', mime: 'image/png', filename: 'old.png' },
-+      ],
-+    };
-+    const atClear = roomMessage('at-clear', 2, 'actor-1', 'old reply', clearAt);
-+    const postClearUser = roomMessage('post-user', 3, 'human', 'after clear prompt', now - 2_000);
-+    const postClearReply = roomMessage('post-reply', 4, 'actor-1', 'after clear reply', now);
-+    const { api } = cloud(
-+      [profilePref, { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearAt } }],
-+      [postClearReply, postClearUser, atClear, preClearWithImage],
-+    );
-+    const { state } = memoryState();
-+    state.update(actor.externalId, actor.id, entry => { entry.localPrunedBefore = clearAt - 1_000; });
-+    const local = fakeLocal({
-+      sessionClearedAt: async () => localClearedAt,
-+      applySessionClearedAt: vi.fn(async (_sessionId: string, ms: number) => {
-+        order.push(`clear:${ms}`);
-+        localClearedAt = ms;
-+        return true;
-+      }),
-+      insertHistory: vi.fn(async (_sessionId: string, entry: { clientId: string; expectedClearBoundaryMs?: number | null }) => {
-+        order.push(`insert:${entry.clientId}:${entry.expectedClearBoundaryMs}`);
-+      }),
-+    });
-+
-+    const result = await materializeCompanion({
-+      api,
-+      state,
-+      host: local.host,
-+      actor,
-+      roomId: async () => ROOM,
-+      download,
-+    });
-+
-+    expect(result.inserted).toBe(2);
-+    expect(result.rebuild).toBe('rebuilt');
-+    expect(order).toEqual([
-+      `clear:${clearAt}`,
-+      `insert:cloud-history:post-user:${clearAt}`,
-+      `insert:cloud-history:post-reply:${clearAt}`,
-+    ]);
-+    expect(download).not.toHaveBeenCalled();
-+    expect(state.bot(actor.externalId)?.localPrunedBefore).toBeUndefined();
-+    expect(state.bot(actor.externalId)?.prefs[COMPANION_SESSION_CLEAR_KEY]).toMatchObject({
-+      local: true,
-+      clearedAtMs: clearAt,
-+    });
-+  });
-+
-+  it('triggers context rebuild and drops stale localPrunedBefore when cloud clear advances with zero post-clear messages', async () => {
-+    const now = 1_800_000_000_000;
-+    const clearAt = now - 1_000;
-+    let localClearedAt: number | null = null;
-+    const { api } = cloud(
-+      [profilePref, { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearAt } }],
-+      [roomMessage('old-1', 1, 'human', 'before clear', now - 10_000)],
-+    );
-+    const { state } = memoryState();
-+    state.update(actor.externalId, actor.id, entry => { entry.localPrunedBefore = clearAt; });
-+    const local = fakeLocal({
-+      sessionClearedAt: async () => localClearedAt,
-+      applySessionClearedAt: vi.fn(async (_sessionId: string, ms: number) => {
-+        localClearedAt = ms;
-+        return true;
-+      }),
-+    });
-+
-+    const result = await materializeCompanion({
-+      api,
-+      state,
-+      host: local.host,
-+      actor,
-+      roomId: async () => ROOM,
-+    });
-+
-+    expect(result.inserted).toBe(0);
-+    expect(result.rebuild).toBe('rebuilt');
-+    expect(local.host.insertHistory).not.toHaveBeenCalled();
-+    expect(local.host.rebuildContext).toHaveBeenCalledTimes(1);
-+    expect(state.bot(actor.externalId)?.localPrunedBefore).toBeUndefined();
-+  });
-+
-+  it('skips spurious rebuild on idempotent re-takeover when local clear boundary already covers cloud clear', async () => {
-+    const clearAt = 1_800_000_000_000;
-+ 
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/mirror.test.ts` (modified, +41/-0)
-```diff
-@@ -451,4 +451,45 @@ describe('cursor safety', () => {
-     await t.mirror.syncBot('bot', 'actor', 'Mia');
-     expect(t.imported().at(-1)!.map(m => m.content[0]!.text)).toEqual(['typed after']);
-   });
-+
-+  it('skips rows at or before sessionClearedAt during backfill and incremental mirror', async () => {
-+    const before = user('before clear', { createdAt: 10_000 });
-+    const atBoundary = reply('at clear', { createdAt: 20_000 });
-+    const after = user('after clear', { createdAt: 30_000 });
-+    const rows = [before, atBoundary, after];
-+    let clearedAt: number | null = 20_000;
-+    const { api, calls } = fakeApi((route, method) => {
-+      if (route === '/conversations' && method === 'POST') return { id: ROOM };
-+      if (route.endsWith('/import')) return { messages: [] };
-+      throw new Error(`unexpected ${route}`);
-+    });
-+    const { state } = memoryState();
-+    const mirror = createCompanionMirror({
-+      api,
-+      state,
-+      humanActorId: () => 'human',
-+      canonicalSession: async () => 'session-1',
-+      sessionClearedAt: async () => clearedAt,
-+      rowsAfter: async (_sessionId, cursor, limit) => rows
-+        .filter(r => r.createdAt > cursor.createdAt || (r.createdAt === cursor.createdAt && r.id > cursor.id))
-+        .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
-+        .slice(0, limit),
-+      latestRows: async (_sessionId, limit) => [...rows].reverse().slice(0, limit),
-+    });
-+    const importedTexts = () => calls
-+      .filter(call => call.route.endsWith('/import'))
-+      .flatMap(call => (call.data as { messages: Array<{ content: Array<{ text: string }> }> }).messages)
-+      .map(message => message.content[0]!.text);
-+
-+    await mirror.syncBot('bot', 'actor', 'Mia');
-+    expect(importedTexts()).toEqual(['after clear']);
-+
-+    clearedAt = 40_000;
-+    rows.push(
-+      reply('pre-second-clear', { createdAt: 35_000 }),
-+      user('post-second-clear', { createdAt: 45_000 }),
-+    );
-+    await mirror.syncBot('bot', 'actor', 'Mia');
-+    expect(importedTexts()).toEqual(['after clear', 'post-second-clear']);
-+  });
- });
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/__tests__/uploader.test.ts` (modified, +99/-1)
-```diff
-@@ -1,7 +1,7 @@
- import { botProjectMemoryReview } from '../../maker-ipc/botProjectMode.js';
- import { describe, expect, it, vi } from 'vitest';
- import { resolveCompanionSkillFiles } from '../skillFiles.js';
--import { canonicalJson, COMPANION_VALUE_MAX_BYTES, createCompanionUploader, valueHash as canonicalHash, type CompanionPreferenceValue } from '../uploader.js';
-+import { canonicalJson, COMPANION_SESSION_CLEAR_KEY, COMPANION_VALUE_MAX_BYTES, createCompanionUploader, valueHash as canonicalHash, type CompanionPreferenceValue } from '../uploader.js';
- import { createCompanionStore, readCompanionRows, readCompanionValue, STORE_INLINE_MAX_BYTES } from '../store.js';
- import { fakeApi, memoryState, rejection } from './fakes.js';
- 
-@@ -835,3 +835,101 @@ describe('companion store', () => {
-     expect((await readCompanionRows(t.api, t.store, 'actor')).map(row => row.key)).toEqual(['companion.profile.v1']);
-   });
- });
-+
-+describe('companion session clear boundary sync', () => {
-+  it('uploads companion.session-clear.v1 monotonically and never tombstones it when omitted locally', async () => {
-+    const t = setup();
-+    t.setValues([profile('soul'), { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 5_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(2);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 5_000 },
-+      revision: 1,
-+    });
-+
-+    t.setValues([profile('soul')]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 5_000 });
-+
-+    t.setValues([profile('soul'), { key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 8_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 8_000 },
-+      revision: 2,
-+    });
-+  });
-+
-+  it('keeps a newer server clear boundary across seeded cycles and advances once local clear passes it', async () => {
-+    const t = setup([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 9_000 }, revision: 3 }]);
-+    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 4_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
-+    expect(t.writes()).toEqual([]);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 9_000 });
-+
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
-+    expect(t.writes()).toEqual([]);
-+
-+    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 12_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 12_000 },
-+      revision: 4,
-+    });
-+  });
-+
-+  it('does not regress a newer server clear boundary on a 409 revision conflict or subsequent syncs', async () => {
-+    const t = setup();
-+    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 2_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(1);
-+
-+    t.rows.set(COMPANION_SESSION_CLEAR_KEY, {
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 7_000 },
-+      revision: 2,
-+    });
-+    t.setValues([{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: 5_000 } }]);
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)).toEqual({
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 7_000 },
-+      revision: 2,
-+    });
-+
-+    const writesAfterConflict = t.writes().length;
-+    expect(await t.uploader.syncBot('bot', 'actor')).toBe(0);
-+    expect(t.writes()).toHaveLength(writesAfterConflict);
-+    expect(t.rows.get(COMPANION_SESSION_CLEAR_KEY)?.value).toEqual({ clearedAtMs: 7_000 });
-+  });
-+
-+  it('guards un-owned legacy state without cached clearedAtMs from overwriting a newer server clear boundary', async () => {
-+    const t = setup();
-+    t.rows.set(COMPANION_SESSION_CLEAR_KEY, {
-+      key: COMPANION_SESSION_CLEAR_KEY,
-+      value: { clearedAtMs: 10_000 },
-+      revision: 2,
-+    });
-+    t.state.update('bot', 'actor', entry => {
-+      entry.prefsSeeded = true;
-+      entry.prefs[COMPANION_SESSION_CLEAR_KEY] = { hash: canonicalHash({ clearedAtMs: 10_000 }), revision: 2 };
-+    });
-+    const { api, calls } = fakeApi((route, method, data) => {
-+      if (route.startsWith('/preferences') && method === 'GET') return [...t.rows.values()];
-+      const body = data as { key: string; expectedRevision: number; value: unknown };
-+      const current = t.rows.get(body.key)?.revision ?? 0;
-+      if (current !== body.expectedRevision) throw rejection(409, 'REVISION_CONFLICT', { revision: current });
-+      t.rows.set(body.key, { key: body.key, value: body.value,
-```
-
-**File**: `apps/desktop/src/main/companion-cloud/host.ts` (modified, +20/-0)
-```diff
-@@ -1,7 +1,11 @@
-+import { eq } from 'drizzle-orm';
- import { ownerScopedUserDataPath } from '../appSessionState.js';
-+import { getDbClient } from '../localDb/client/current.js';
- import { broadcastBotProfileChanged, createBotProfile, getBotMemoryService, setBotProfileAvatar, updateBotProfile } from '../localDb/ipc/bots.js';
- import { decodeBotAvatarImage } from '../localDb/ipc/botAvatarSelection.js';
- import { createMessage } from '../localDb/ipc/messages.js';
-+import { clearSessionContextInDb } from '../localDb/ipc/sessions.js';
-+import { sessions } from '../localDb/schema.js';
- import { flushAssistantSamplingMetadata, getAssistantSamplingRuntimeId } from '../messagePersistBroadcaster.desktop.js';
- import { parseBlobUrl, resolveSafe } from '../cindy-media/blobStore.desktop.js';
- import { commitChatImageUrls } from '../cindy-media/chatAttachments.js';
-@@ -27,6 +31,7 @@ export const readCompanionValues = createCompanionValuesReader(valuesPorts);
- type DesktopPorts = Pick<CompanionCloudHostPorts, 'deliverToCanonical' | 'discardInvitationWelcome' |
-   'rebuildContext' | 'isTurnActive' | 'listDevices' | 'probeCompanionCloud' | 'homeLink' | 'selfDeviceId' | 'stopTurn' | 'log'> & {
-   ensureCanonicalSession(botId: string, options?: { allowMissingModel?: boolean }): Promise<string | { sessionId: string; missingModel?: boolean }>;
-+  observeClearBoundary?: (sessionId: string, clearedAtMs: number) => void;
- };
- 
- export function createCompanionCloudHost(input: DesktopPorts) {
-@@ -42,6 +47,21 @@ export function createCompanionCloudHost(input: DesktopPorts) {
-       if (image) await setBotProfileAvatar(id, image);
-     },
-     ensureCanonicalSession: (botId, _fence, options) => input.ensureCanonicalSession(botId, options),
-+    async applySessionClearedAt(sessionId, clearedAtMs, fence) {
-+      fence.assertCurrent();
-+      const [row] = await getDbClient().drizzle
-+        .select({ clearedAt: sessions.clearedAt })
-+        .from(sessions)
-+        .where(eq(sessions.id, sessionId))
-+        .limit(1);
-+      fence.assertCurrent();
-+      const current = typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
-+      if (current !== null && current >= clearedAtMs) return false;
-+      await clearSessionContextInDb(sessionId, clearedAtMs);
-+      fence.assertCurrent();
-+      input.observeClearBoundary?.(sessionId, clearedAtMs);
-+      return true;
++        expect(forkSdkSessionMock).not.toHaveBeenCalled();
++        expect(child).toMatchObject({
++          source: 'side-chat',
++          parentSessionId: 'src-session',
++          agentKind: 'acp',
++          providerId: PLUGIN_PROVIDER,
++          model: 'deepseek-v4-pro',
++          sdkSessionId: null,
++        });
++        const childRows = sqlite
++          .prepare('SELECT role, content FROM messages WHERE session_id = ? ORDER BY created_at, rowid')
++          .all(child.id) as Array<{ role: string; content: string }>;
++        expect(childRows.map(row => row.role)).toEqual(['user', 'assistant', 'context_rebuild', 'assistant']);
++        expect(childRows.slice(0, 2)).toEqual([
++          { role: 'user', content: '"first question"' },
++          { role: 'assistant', content: '"first answer"' },
++        ]);
++        const childMarker = JSON.parse(childRows[2]!.content) as Record<string, unknown>;
++        expect(childMarker).toMatchObject({
++          reason: 'native-session-recovery',
++          consumed: false,
++          sourceAgentKind: 'acp',
++          sourceModel: 'deepseek-v4-pro',
++          sourceProviderId: PLUGIN_PROVIDER,
++        });
++        expect(String(childMarker.handoff)).not.toContain('rewound question');
++        expect(String(childMarker.handoff)).not.toContain('edited question');
++      } finally {
++        await snapshotClient?.dispose();
++        snapshotClient = null;
++        sqlite.close();
++      }
 +    },
-     restoreMemory: (botId, filename, raw) => getBotMemoryService().restoreRaw(botId, filename, raw),
-     removeMemory: (botId, filename) => getBotMemoryService().removeRaw(botId, filename),
-     applyRoutines: async (botId, routines, _remove, fence) => {
++  );
++
++  it('recovers pre-rewind plugin engine route across a later agent switch and excludes the post-rewind switch row in SQLite', async () => {
++    const sqlite = new Database(':memory:');
++    try {
++      for (const table of [sessions, messages]) {
++        const config = getTableConfig(table);
++        sqlite.exec(`CREATE TABLE "${config.name}" (${config.columns.map(column =>
++          `"${column.name}" ${column.getSQLType()}${column.primary ? ' PRIMARY KEY' : ''}`,
++        ).join(', ')})`);
++      }
++      const db = drizzle(sqlite, { schema });
++      db.insert(sessions).values({
++        id: 'src-session',
++        title: 'Switched plugin task',
++        source: 'desktop',
++        agentKind: 'cc',
++        providerId: 'xd',
++        model: 'claude-sonnet-4-6',
++        sdkSessionId: 'claude-now',
++        lastTurnEndedAt: 1500,
++        createdAt: 1,
++        updatedAt: 1,
++      }).run();
++      db.insert(mes
 ```
 
-**File**: `apps/desktop/src/main/companion-cloud/hostCore.ts` (modified, +17/-0)
+**File**: `apps/desktop/src/main/__tests__/rewindNativeBoundarySqlite.test.ts` (modified, +2/-2)
 ```diff
-@@ -44,6 +44,7 @@ import {
-   COMPANION_PROJECT_CARRYOVER_KEY,
-   COMPANION_PROJECT_RULES_KEY,
-   COMPANION_PROFILE_KEY,
-+  COMPANION_SESSION_CLEAR_KEY,
-   COMPANION_SKILL_PREFIX,
-   COMPANION_SKILL_FILES_PREFIX,
-   COMPANION_WORKBENCH_KEY,
-@@ -98,6 +99,7 @@ export interface CompanionCloudHostPorts {
-   parseBlobUrl(url: string): { hash: string } | null;
-   deliverToCanonical: CompanionCloudHost['deliverToCanonical'];
-   ensureCanonicalSession: CompanionMaterializeHost['ensureCanonicalSession'];
-+  applySessionClearedAt?: CompanionMaterializeHost['applySessionClearedAt'];
-   discardInvitationWelcome?: (sessionId: string) => Promise<boolean>;
-   rebuildContext: CompanionMaterializeHost['rebuildContext'];
-   isTurnActive?: (sessionId: string) => boolean | Promise<boolean>;
-@@ -154,6 +156,20 @@ export function createCompanionValuesReader(ports: Pick<CompanionCloudHostPorts,
-       const isProject = projectMode;
-       values.push(...await readProjectValues(botId, { ...ports.projectIo, projectDir: async () => isProject ? workspace : null }, selfDeviceId));
-     }
-+    await part(COMPANION_SESSION_CLEAR_KEY, async () => {
-+      const resolved = await resolveBotCanonicalSession(botId);
-+      if (resolved.status === 'conflict') throw new Error('COMPANION_TASK_CONFLICT');
-+      if (resolved.status !== 'resolved') return [];
-+      const [sessionRow] = await getDbClient().drizzle
-+        .select({ clearedAt: sessions.clearedAt })
-+        .from(sessions)
-+        .where(eq(sessions.id, resolved.sessionId))
-+        .limit(1);
-+      const clearedAt = sessionRow?.clearedAt;
-+      return typeof clearedAt === 'number' && Number.isSafeInteger(clearedAt) && clearedAt > 0
-+        ? [{ key: COMPANION_SESSION_CLEAR_KEY, value: { clearedAtMs: clearedAt } }]
-+        : [];
+@@ -493,9 +493,9 @@ describe('editing the latest message sent before the task changed engines', () =
+     const args = txMock.mock.calls.find(call => call[0] === 'rewind.commit')?.[1] as RewindCommitArgs | undefined;
+     expect(args).toMatchObject({ targetClientId: 'target', targetCreatedAt: 3000, requireLatestUser: true });
+     const marker = JSON.parse(args?.nativeContextReset?.markerContent ?? '{}') as {
+-      reason?: string; consumed?: boolean; handoff?: string;
++      reason?: string; consumed?: boolean; handoff?: string; sourceAgentKind?: string;
+     };
+-    expect(marker).toMatchObject({ reason: 'message-rewind', consumed: false });
++    expect(marker).toMatchObject({ reason: 'message-rewind', consumed: false, sourceAgentKind: dbAgentKind });
+     expect(marker.handoff).toContain('先列出本周待办');
+     expect(marker.handoff).toContain('本周待办有三项');
+     expect(marker.handoff).not.toContain('看看最新回复');
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/forkRequestErrorCore.test.ts` (modified, +50/-1)
+```diff
+@@ -1,7 +1,9 @@
+ import { describe, expect, it, vi } from 'vitest';
+-import { forkRequestIpcError } from '../forkRequestErrorCore.js';
++import { CODEX_RESUME_NOT_READY_WIRE_MESSAGE } from '@cindy/maker-shared/agent-input-projection';
++import { forkRequestIpcError, sideChatIpcError } from '../forkRequestErrorCore.js';
+ import { createIpcError } from '../../../shared/ipc-errors.js';
+ import { forkError } from '../../maker-orchestration/sessionBranchCreationCore.js';
++import { extractIpcError } from '../../../shared/ipcError.js';
+ 
+ describe('forkRequestIpcError', () => {
+   it.each([
+@@ -51,3 +53,50 @@ describe('forkRequestIpcError', () => {
+     expect(report).toHaveBeenCalledExactlyOnceWith('EIO');
+   });
+ });
++
++describe('sideChatIpcError', () => {
++  it('preserves actionable history error codes without leaking internal paths or details', () => {
++    const unsupported = sideChatIpcError(forkError('UNSUPPORTED_HISTORY', 'secret /Users/alice/.codex/rollout.jsonl'));
++    expect(extractIpcError(new Error(unsupported.message))).toEqual({
++      code: 'FORK_UNSUPPORTED_HISTORY',
++      message: 'Could not create a side chat from this history',
 +    });
-     await assertWorkspaceMoveReady(userDataDir, botId);
-     return values;
-   }
-@@ -327,6 +343,7 @@ function createMaterializer(input: CompanionCloudHostPorts): MaterializeLocal {
-         .limit(1);
-       return typeof row?.clearedAt === 'number' && Number.isFinite(row.clearedAt) ? row.clearedAt : null;
-     },
-+    ...(input.applySessionClearedAt ? { applySessionClearedAt: input.applySessionClearedAt } : {}),
-     latestContextRebuildAt: async (sessionId) => {
-       const [row] = await getDbClient().drizzle
-         .select({ createdAt: messages.createdAt })
++
++    const codexUnavailable = sideChatIpcError(
++      forkError('CODEX_FORK_STATE_UNAVAILABLE', 'rollout missing at /Users/alice/.codex/sessions/1.jsonl'),
++    );
++    expect(extractIpcError(new Error(codexUnavailable.message))).toEqual({
++      code: 'CODEX_FORK_STATE_UNAVAILABLE',
++      message: 'Native history state is unavailable',
++    });
++    expect(codexUnavailable.message).not.toContain('/Users/alice');
++
++    const codexNotReady = sideChatIpcError(
++      forkError('CODEX_FORK_STATE_UNAVAILABLE', CODEX_RESUME_NOT_READY_WIRE_MESSAGE),
++    );
++    expect(extractIpcError(new Error(codexNotReady.message))).toEqual({
++      code: 'CODEX_FORK_STATE_UNAVAILABLE',
++      message: CODEX_RESUME_NOT_READY_WIRE_MESSAGE,
++    });
++  });
++
++  it('preserves readiness, capability, missing source, shared recovery, and generic fallbacks', () => {
++    expect(extractIpcError(new Error(sideChatIpcError(forkError('NO_PRIOR_ASSISTANT', 'wait')).message)))
++      .toEqual({ code: 'NO_PRIOR_ASSISTANT', message: 'Wait for the first completed reply' });
++    expect(extractIpcError(new Error(sideChatIpcError(forkError('SOURCE_NEVER_RAN', 'wait')).message)))
++      .toEqual({ code: 'NO_PRIOR_ASSISTANT', message: 'Wait for the first completed reply' });
++    expect(extractIpcError(new Error(sideChatIpcError(forkError('REMOTE_NOT_SUPPORTED', 'remote')).message)))
++      .toEqual({ code: 'UNSUPPORTED_CAPABILITY', message: 'Native history is on another execution host' });
++    expect(extractIpcError(new Error(sideChatIpcError(forkError('SOURCE_NOT_FOUND', 'gone')).message)))
++      .toEqual({ code: 'NOT_FOUND', message: 'Source task is unavailable' });
++    expect(sideChatIpcError(new Error('[REMOTE_AGENT_BUSY] secret host')).message)
++      .toBe('[PRECONDITION_FAILED] [REMOTE_AGENT_BUSY] Could not create a side chat from this history');
++    expect(sideChatIpcError(new Error('[REMOTE_AGENT_UNAVAILABLE] [SHARED_TASK_RECOVERY_offline] secret')).message)
++      .toContain('[SHARED_TASK_RECOVERY_offline]');
++    expect(sideChatIpcError(new Error('unexpected failure')).message)
++      .toBe('[PRECONDITION_FAILED] Could not create a side chat from this history');
++
++    const denied = createIpcError('PERMISSION_DENIED', 'Owner changed');
++    expect(sideChatIpcError(denied)).toBe(denied);
++  });
++});
 ```
 
-**File**: `apps/desktop/src/main/companion-cloud/materialize.ts` (modified, +59/-19)
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/sideChatIpc.test.ts` (modified, +25/-1)
 ```diff
-@@ -15,8 +15,8 @@ import { readCompanionRowsWithVersions, storedValueHash, type CompanionCloudKeyV
- import { errorCode, isOversizedMemoryRestoreError, isTransientAttachmentFailure, type CompanionApi, type CompanionAutomationRestoreResult, type CompanionLog, structuredErrorCode } from './types.js';
- import {
-   COMPANION_AUTOMATION_PREFIX, COMPANION_CAPABILITIES_KEY, COMPANION_MEMORY_PREFIX, COMPANION_PROFILE_KEY, COMPANION_PROJECT_CARRYOVER_KEY,
--  COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX, COMPANION_TODO_PREFIX,
--  COMPANION_WORKBENCH_KEY, TOMBSTONE_HASH, isCompanionProfileSnapshot, valueHash,
-+  COMPANION_PROJECT_RULES_KEY, COMPANION_ROUTINE_PREFIX, COMPANION_SESSION_CLEAR_KEY, COMPANION_SKILL_FILES_PREFIX, COMPANION_SKILL_PREFIX,
-+  COMPANION_TODO_PREFIX, COMPANION_WORKBENCH_KEY, TOMBSTONE_HASH, isCompanionProfileSnapshot, parseCompanionSessionClear, valueHash,
- } from './uploader.js';
+@@ -22,6 +22,7 @@ import { markAppContentWindow } from '../../windowFocusClassifier';
+ import { configureOwnerContext } from '../../ownerContext';
+ import { registerMakerForkIpc } from '../fork';
+ import { MAKER_INVOKE } from '../channels';
++import { CODEX_RESUME_NOT_READY_WIRE_MESSAGE } from '@cindy/maker-shared/agent-input-projection';
+ import { forkError } from '../../maker-orchestration/sessionBranchCreationCore';
+ import { extractIpcError } from '../../../shared/ipcError';
  
- export interface CompanionLocalProfile { status: string; displayName: string; description: string }
-@@ -74,6 +74,7 @@ export interface CompanionMaterializeHost {
-   ) => Promise<string | { sessionId: string; missingModel?: boolean }>;
-   localMessageTimes: (sessionId: string, fromMs: number) => Promise<Array<{ role: string; createdAt: number; clientId: string; removed?: boolean }>>;
-   sessionClearedAt?: (sessionId: string) => Promise<number | null>;
-+  applySessionClearedAt?: (sessionId: string, clearedAtMs: number, fence: CompanionWriteFence) => Promise<boolean>;
-   latestContextRebuildAt?: (sessionId: string) => Promise<number | null>;
-   insertHistory: (sessionId: string, row: {
-     clientId: string; role: 'user' | 'assistant'; text: string; createdAt: number;
-@@ -210,7 +211,7 @@ export async function materializeCompanion(input: {
-   const systemPrompt = text(profile?.systemPrompt);
-   if (systemPrompt !== undefined) await step(() => host.writeSystemPrompt(botId, systemPrompt, fence));
+@@ -122,9 +123,32 @@ describe('side chat IPC caller boundary', () => {
+       message: 'Wait for the first completed reply',
+     });
  
--  const applied = new Map<string, { hash: string; revision: number }>();
-+  const applied = new Map<string, { hash: string; revision: number; clearedAtMs?: number }>();
-   const profileRow = prefs.get(COMPANION_PROFILE_KEY);
-   if (profileRow && profile) applied.set(COMPANION_PROFILE_KEY, { hash: valueHash(profileRow.value), revision: profileRow.revision });
-   const failedKeys = new Set<string>();
-@@ -411,6 +412,13 @@ export async function materializeCompanion(input: {
-   if (typeof ensured === 'object' && ensured.missingModel && !notices.includes('model_setup')) {
-     notices.push('model_setup');
-   }
-+  const clearRow = prefs.get(COMPANION_SESSION_CLEAR_KEY);
-+  const cloudClearedAt = clearRow ? parseCompanionSessionClear(clearRow.value) : null;
-+  let appliedClear = false;
-+  if (cloudClearedAt !== null && host.applySessionClearedAt) {
-+    appliedClear = await step(() => host.applySessionClearedAt!(sessionId, cloudClearedAt, fence));
-+    applied.set(COMPANION_SESSION_CLEAR_KEY, { hash: valueHash(clearRow!.value), revision: clearRow!.revision, clearedAtMs: cloudClearedAt });
+-    mocks.create.mockRejectedValueOnce(forkError('CODEX_FORK_STATE_UNAVAILABLE', 'codex archived'));
++    mocks.create.mockRejectedValueOnce(forkError('CODEX_FORK_STATE_UNAVAILABLE', 'codex archived at /private/path'));
+     const codexFailed = await invokeFailure();
+     expect(extractIpcError(new Error(codexFailed.message))).toEqual({
++      code: 'CODEX_FORK_STATE_UNAVAILABLE',
++      message: 'Native history state is unavailable',
++    });
++    expect(codexFailed.message).not.toContain('/private/path');
++
++    mocks.create.mockRejectedValueOnce(forkError('CODEX_FORK_STATE_UNAVAILABLE', CODEX_RESUME_NOT_READY_WIRE_MESSAGE));
++    const codexNotReady = await invokeFailure();
++    expect(extractIpcError(new Error(codexNotReady.message))).toEqual({
++      code: 'CODEX_FORK_STATE_UNAVAILABLE',
++      message: CODEX_RESUME_NOT_READY_WIRE_MESSAGE,
++    });
++
++    mocks.create.mockRejectedValueOnce(forkError('UNSUPPORTED_HISTORY', 'internal legacy boundary detail'));
++    const unsupportedHistory = await invokeFailure();
++    expect(extractIpcError(new Error(unsupportedHistory.message))).toEqual({
++      code: 'FORK_UNSUPPORTED_HISTORY',
++      message: 'Could not create a side chat from this history',
++    });
++    expect(unsupportedHistory.message).not.toContain('internal legacy boundary detail');
++
++    mocks.create.mockRejectedValueOnce(new Error('unexpected failure'));
++    const genericFailed = await invokeFailure();
++    expect(extractIpcError(new Error(genericFailed.message))).toEqual({
+       code: 'PRECONDITION_FAILED',
+       message: 'Could not create a side chat from this history',
+     });
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/fork.ts` (modified, +5/-14)
+```diff
+@@ -1,4 +1,4 @@
+-import { isScopedPeer, remoteAgentErrorCode } from '@cindy/device-link';
++import { isScopedPeer } from '@cindy/device-link';
+ import { ipcMain } from 'electron';
+ import { z } from 'zod';
+ import type { ForkRequest, ForkReceipt } from '@cindy/maker-shared/fork-request';
+@@ -15,7 +15,7 @@ import { emitSessionCreated } from '../localDb/ipc/sessionCreatedBroadcast.js';
+ import { assertTrustedAppRendererEvent } from '../security/trustedAppRenderer.js';
+ import { getDeviceLinkInvokeContext } from '../device-link/invoke-context.js';
+ import { assertTaskActionCurrent } from './taskActionAuthorization.js';
+-import { forkRequestIpcError } from './forkRequestErrorCore.js';
++import { forkRequestIpcError, sideChatIpcError } from './forkRequestErrorCore.js';
+ 
+ import { MAKER_INVOKE } from './channels.js';
+ 
+@@ -84,18 +84,9 @@ export function registerMakerForkIpc(): void {
+     return createSideChatWithWriter(sid, childId, {
+       activeDataOwnerId, ownerGeneration, isOwnerBoundaryPending, getDbClient, createSideChat, broadcastSessionCreated,
+       onFailure(error) {
+-        const code = (error as { code?: string }).code;
+-        const message = error instanceof Error ? error.message : String(error);
+-        log.warn('side chat creation failed', { sourceSessionId: sid, code, error: message });
+-        if (code === 'SOURCE_NOT_FOUND') throwIpcError('NOT_FOUND', 'Source task is unavailable');
+-        if (code === 'REMOTE_NOT_SUPPORTED') throwIpcError('UNSUPPORTED_CAPABILITY', 'Native history is on another execution host');
+-        if (code === 'NO_PRIOR_ASSISTANT' || code === 'SOURCE_NEVER_RAN') {
+-          throwIpcError('NO_PRIOR_ASSISTANT', 'Wait for the first completed reply');
+-        }
+-        const remoteCode = remoteAgentErrorCode(message);
+-        throwIpcError('PRECONDITION_FAILED', remoteCode
+-          ? `[${remoteCode}] Could not create a side chat from this history`
+-          : 'Could not create a side chat from this history');
++        throw sideChatIpcError(error, (code, message) => {
++          log.warn('side chat creation failed', { sourceSessionId: sid, code, error: message });
++        });
+       },
+     });
+   });
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/forkRequestErrorCore.ts` (modified, +44/-0)
+```diff
+@@ -1,9 +1,53 @@
+ import { remoteAgentErrorCode } from '@cindy/device-link';
++import {
++  CODEX_RESUME_NOT_READY_WIRE_MESSAGE,
++  isCodexResumeNotReadyProjectionError,
++} from '@cindy/maker-shared/agent-input-projection';
+ import { extractForkErrorCode } from '@cindy/maker-shared/fork-request';
+ import { createIpcError, isIpcError } from '../../shared/ipc-errors.js';
+ import { sharedTaskRecoveryError, sharedTaskRecoveryFor, sharedTaskRecoveryReason, sharedTaskRecoveryStage } from '../../shared/sharedTaskRecovery.js';
+ import { isForkError } from '../maker-orchestration/sessionBranchCreationCore.js';
+ 
++export function sideChatIpcError(
++  error: unknown,
++  onFailure?: (code: string | undefined, message: string) => void,
++): Error {
++  if (isIpcError(error) && !isForkError(error)) return error;
++  const fields = error && typeof error === 'object' ? error as { code?: unknown; message?: unknown } : undefined;
++  const code = typeof fields?.code === 'string' ? fields.code : undefined;
++  const message = error instanceof Error
++    ? error.message
++    : typeof fields?.message === 'string'
++      ? fields.message
++      : String(error);
++  onFailure?.(code, message);
++  if (code === 'SOURCE_NOT_FOUND') return createIpcError('NOT_FOUND', 'Source task is unavailable');
++  if (code === 'REMOTE_NOT_SUPPORTED') return createIpcError('UNSUPPORTED_CAPABILITY', 'Native history is on another execution host');
++  if (code === 'NO_PRIOR_ASSISTANT' || code === 'SOURCE_NEVER_RAN') {
++    return createIpcError('NO_PRIOR_ASSISTANT', 'Wait for the first completed reply');
 +  }
-   const roomId = await step(() => input.roomId());
-   const imported = await importCloudHistoryDetailed({
-     api,
-@@ -421,6 +429,7 @@ export async function materializeCompanion(input: {
-     fence,
-     mode: 'hot-window',
-     historyState: { state, botId },
-+    ...(cloudClearedAt !== null ? { minClearedAtMs: cloudClearedAt } : {}),
-     ...(input.download ? { download: input.download } : {}),
-     ...(log ? { log } : {}),
-   });
-@@ -429,15 +438,17 @@ export async function materializeCompanion(input: {
-   const cursor: CompanionMirrorCursor = latest ? { createdAt: latest.createdAt, id: latest.id } : { createdAt: 0, id: '' };
-   const keepCursor = known?.actorId === actor.id && known.mirror?.sessionId === sessionId
-     && (known.mirror.createdAt > cursor.createdAt || (known.mirror.createdAt === cursor.createdAt && known.mirror.id >= cursor.id));
--  const needsRebuild = inserted > 0 || known?.pendingRebuild === true;
-+  const needsRebuild = appliedClear || inserted > 0 || known?.pendingRebuild === true;
-   fence.assertCurrent();
-   state.update(botId, actor.id, entry => {
-     entry.prefsSeeded = false;
-     entry.storeSeeded = false;
-     persistRestoredContent(entry, 'restored');
-     if (!keepCursor) entry.mirror = { sessionId, ...cursor };
-     if (needsRebuild) entry.pendingRebuild = true;
--    if (!imported.hasMoreOlder) delete entry.localPrunedBefore;
-+    if (!imported.hasMoreOlder || (cloudClearedAt !== null && entry.localPrunedBefore !== undefined && entry.localPrunedBefore <= cloudClearedAt)) {
-+      delete entry.localPrunedBefore;
-+    }
-   });
-   const rebuild = needsRebuild ? await rebuildPending({ state, host, botId, actorId: actor.id, sessionId, fence }) : 'skipped';
-   if (rebuild === 'busy') throw new Error('CONTEXT_REBUILD_PENDING');
-@@ -474,6 +485,7 @@ export interface CloudHistoryImportInput {
-   maxAgeMs?: number;
-   maxPages?: number;
-   sinceCreatedAt?: nu
++  if (code === 'UNSUPPORTED_HISTORY') {
++    return createIpcError('FORK_UNSUPPORTED_HISTORY', 'Could not create a side chat from this history');
++  }
++  if (code === 'CODEX_FORK_STATE_UNAVAILABLE') {
++    return createIpcError(
++      'CODEX_FORK_STATE_UNAVAILABLE',
++      isCodexResumeNotReadyProjectionError(message)
++        ? CODEX_RESUME_NOT_READY_WIRE_MESSAGE
++        : 'Native history state is unavailable',
++    );
++  }
++  const retainedRecovery = sharedTaskRecoveryReason(message);
++  if (retainedRecovery) {
++    const safe = sharedTaskRecoveryError(sharedTaskRecoveryStage(message) ?? 'capability', retainedRecovery);
++    return createIpcError('PRECONDITION_FAILED', safe.message);
++  }
++  const remoteCode = remoteAgentErrorCode(message);
++  return createIpcError('PRECONDITION_FAILED', remoteCode
++    ? `[${remoteCode}] Could not create a side chat from this history`
++    : 'Could not create a side chat from this history');
++}
++
+ export function forkRequestIpcError(error: unknown, onFailure: (code: string | undefined) => void): Error {
+   if (isIpcError(error) && !isForkError(error)) return error;
+   const fields = error && typeof error === 'object' ? error as { code?: unknown; message?: unknown } : undefined;
+```
+
+**File**: `apps/desktop/src/main/maker-orchestration/fork.ts` (modified, +28/-8)
+```diff
+@@ -327,7 +327,10 @@ function buildForkRecoveryMarker(opts: {
+ }) {
+   const label = opts.agentKind === 'codex' ? 'Codex' : opts.agentKind === 'pi' ? 'Pi'
+     : opts.agentKind === 'acp' ? 'plugin' : 'Claude Code';
+-  const nativeCodexRecovery = !opts.chatHistoryOnly && opts.agentKind === 'codex' && opts.reason === 'native-session-recovery';
++  const nativeCodexRecovery = !opts.chatHistoryOnly
++    && opts.agentKind === 'codex'
++    && opts.reason === 'native-session-recovery'
++    && Boolean(opts.source.sdkSessionId);
+   const handoffRows = opts.rows.filter((row) => nativeCodexRecovery
+     || (row.role !== 'context_rebuild' && row.role !== 'agent_switch'));
+   const deliveredRows = opts.agentKind === 'cc' ? withoutInputsClaudeNeverReceived(handoffRows) : handoffRows;
+@@ -381,12 +384,13 @@ function parseContextRebuildBoundary(content: string): ParsedContextRebuildBound
+       parsed.reason !== 'model-window-switch' &&
+       parsed.reason !== 'pi-prompt-timeout' &&
+       parsed.reason !== 'native-session-recovery' &&
+-      parsed.reason !== 'idle-gap'
++      parsed.reason !== 'idle-gap' &&
++      parsed.reason !== 'message-rewind'
+     ) {
+       return null;
+     }
+     return {
+-      reason: parsed.reason,
++      reason: parsed.reason === 'message-rewind' ? 'native-session-recovery' : parsed.reason,
+       ...(parsed.sourceAgentKind === 'cc' ||
+       parsed.sourceAgentKind === 'codex' ||
+       parsed.sourceAgentKind === 'pi' ||
+@@ -701,15 +705,31 @@ async function resolveForkNativeSource(
+   }
+   if (rebuildReason) {
+     if (rebuildBoundary?.sourceAgentKind) {
++      const switchedAfterRebuild = Boolean(nextSwitch);
++      const exitMatchesRebuild = switchedAfterRebuild && (
++        (Boolean(pluginEngineExit) && rebuildBoundary.sourceAgentKind === 'acp')
++        || parsedNextSwitch?.fromAgentKind === rebuildBoundary.sourceAgentKind
++      );
++      const model = rebuildBoundary.sourceModel
++        ?? (switchedAfterRebuild ? (exitMatchesRebuild ? exitBoundary?.fromModel ?? null : null) : source.model);
++      const hasProvider = Object.hasOwn(rebuildBoundary, 'sourceProviderId');
++      const providerId = hasProvider
++        ? (rebuildBoundary.sourceProviderId ?? null)
++        : switchedAfterRebuild
++          ? (exitMatchesRebuild && exitBoundary && Object.hasOwn(exitBoundary, 'fromProviderId')
++            ? (exitBoundary.fromProviderId ?? null)
++            : undefined)
++          : source.providerId;
++      if (switchedAfterRebuild && (!model || providerId === undefined)) {
++        throw forkError('UNSUPPORTED_HISTORY', '无法确认目标消息对应的历史引擎');
++      }
+       return {
+         agentKind: rebuildBoundary.sourceAgentKind,
+         agentDeviceId,
+         sdkSessionId: null,
+-        model: rebuildBoundary.sourceModel ?? source.model,
+-        providerId: Object.hasOwn(rebuildBoundary, 'sourceProviderId')
+-          ? (rebuildBoundary.sourceProviderId ?? null)
+-          : source.providerId,
+-        nextSwitch: null,
++        model: model ?? source.model,
++        providerId: providerId === undefined ? source.providerId : providerId,
++        nextSwitch: nextSwitch ? { createdAt: nextSwitch.created_at, rowid: nextSwitch.rowid } : null,
+         reuseVendorSession: false,
+         rebuildReason,
+       };
+```
+
+**File**: `apps/desktop/src/main/maker-orchestration/rewind.ts` (modified, +17/-4)
+```diff
+@@ -740,14 +740,19 @@ export async function buildNativeContextReset(
+   const needsReplay = !complete || kept.some((message) => message.role === 'user');
+   const route = needsReplay ? await ports.getMaker().getSessionMeta(sessionId) : null;
+   let targetContextWindow: number | null = null;
++  let acpRow: { contextWindow: number | null; model: string | null; providerId: string | null } | undefined;
+   if (needsReplay) {
+     if (ctx.agentKind === 'acp') {
+-      const [row] = await getDbClient()
+-        .drizzle.select({ contextWindow: sessions.contextWindow })
++      [acpRow] = await getDbClient()
++        .drizzle.select({
++          contextWindow: sessions.contextWindow,
++          model: sessions.model,
++          providerId: sessions.providerId,
++        })
+         .from(sessions)
+         .where(eq(sessions.id, sessionId))
+         .limit(1);
+-      targetContextWindow = row?.contextWindow && row.contextWindow > 0 ? row.contextWindow : null;
++      targetContextWindow = acpRow?.contextWindow && acpRow.contextWindow > 0 ? acpRow.contextWindow : null;
+     } else if (route) {
+       targetContextWindow = await ports.resolveHandoffWindow(sessionId, { ...route, providerId: route.providerId ?? null });
+     }
+@@ -761,14 +766,22 @@ export async function buildNativeContextReset(
+         reason: 'message-rewind',
+       })
+     : { handoff: '' };
++  const sourceAgentKind = ctx.agentKind === 'claude-code' ? 'cc' : ctx.agentKind;
++  const sourceModel = acpRow?.model ?? route?.model;
++  const hasSourceProvider = acpRow
++    ? Object.hasOwn(acpRow, 'providerId')
++    : Boolean(route && Object.hasOwn(route, 'providerId'));
++  const sourceProviderId = acpRow ? (acpRow.providerId ?? null) : (route?.providerId ?? null);
+   return {
+     markerId: createId(),
+     markerClientId: `context-rebuild:${createId()}`,
+     markerContent: JSON.stringify({
+       ...replay,
+       consumed: false,
+       reason: 'message-rewind',
+-      ...(ctx.agentKind === 'acp' ? { sourceAgentKind: 'acp' } : {}),
++      sourceAgentKind,
++      ...(typeof sourceModel === 'string' && sourceModel ? { sourceModel } : {}),
++      ...(hasSourceProvider ? { sourceProviderId } : {}),
+     }),
+   };
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22434** (2026-12-19): fix(desktop): Codex 会话恢复按完整 64 位文件号判断同一文件 (@dashhuang)
-- **PR #22433** (2026-12-19): fix(auth): 避免冷启动超时清掉已恢复的桌面登录会话 (@guyong-zapo)
-- **PR #22431** (2026-12-19): fix(remote-desktop): 说明 Mac 远程桌面独立授权并突出可拖动的应用 (@dashhuang)
-- **PR #22429** (2026-12-19): fix(acp): allow remote task replies (@qsoyq)
-- **PR #22425** (2026-12-19): fix(mobile): prevent send follow-latest callbacks from overriding turn-top anchor (@KKgeigei)
-- **PR #22423** (2026-12-19): fix(im): 保留附件类型并补齐 Telegram、飞书和微信媒体信息 (@dashhuang)
+- **PR #23941** (2026-12-22): fix(desktop): 隔离插件操作面板并保留执行中的动作 (@kafeifei)
+- **PR #23918** (2026-12-22): fix(mobile): 提高浅色锁屏实时活动状态文字的对比度 (@kafeifei)
+- **PR #23905** (2026-12-22): fix(mobile): 在待发队列显示共享任务成员的署名 (@kafeifei)
+- **PR #23892** (2026-12-22): fix(mobile): 在导入列表中标明同名任务的来源和状态 (@kafeifei)
+- **PR #23891** (2026-12-22): fix(desktop): 收件箱的设备灯点按当前筛选显示 (@kafeifei)
+- **PR #23884** (2026-12-22): fix(desktop): 页面评论和截图提问不再丢掉草稿里的技能标记和群聊引用 (@spacegeologist)
 
 ---
 
@@ -2779,58 +1585,53 @@ resurrect cleared messages or attachments.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全
+## X. web): 网页端任务列表实时更新
 
 **RULE**:
-When implementing operations in `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/host/src/web-shim.test.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c43f18df`: local-db): 加固伙伴数据库瘦身、热窗裁剪与云端历史翻页的数据安全. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `550e76cd`: web): 网页端任务列表实时更新. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/companion-cloud/__tests__/hotWindowPrune.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/host/src/web-shim.test.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    CREATE TABLE bot_session_links (
-      id TEXT PRIMARY KEY,
-      session_id TEXT NOT NULL,
-      bot_id TEXT NOT NULL,
-      role TEXT NOT NULL,
-      route_key TEXT,
-      archived_at INTEGER
-    );
-    seedMessage(db, { id: 'keep-media-ref', clientId: 'cid-keep-media-ref', sessionId: 's1', role: 'user', content: 'message with media ref', createdAt: 69 * DAY_MS });
-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'keep-media-ref', 1)").run();
-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-keep-media-ref', 1)").run();
-      [1, 1, false],
-      'keep-media-ref',
-    expect(db.prepare('SELECT id FROM media_refs ORDER BY id ASC').all()).toEqual([
-      { id: 'mr-1' },
-      { id: 'mr-2' },
-      { id: 'mr-keep' },
-    ]);
-             VALUES
-               ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10),
-               ('s-other', 'Other', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
-          for (let i = 0; i < 6; i += 1) {
-            seedDb.prepare(
-              `INSERT INTO messages
+async function receiveSessionPushes(frames) {
+  const b = browser(route => route === '/api/auth/state' ? { dataOwnerId: 'owner', ownerGeneration: 1 } : {}, source, () => new Response(new ReadableStream({ start(controller) {
+    controller.enqueue(new TextEncoder().encode(frames.map((frame, index) => `data: ${JSON.stringify({ seq: index + 1, type: 'session_changed', ...frame })}\n\n`).join('')));
+  } })));
+  const received = [];
+  const agentEvents = [];
+  b.api.maker.onEvent(event => agentEvents.push(event));
+  b.api.localDb.sessionsPush.onCreated((...args) => received.push(['created', ...args]));
+  b.api.localDb.sessionsPush.onPatched((...args) => received.push(['patched', ...args]));
+  for (let n = 0; n < 40; n++) await Promise.resolve();
+  b.close();
+  assert.deepEqual(agentEvents, []);
+  return received;
+}
+
+test('created tasks reach the preload subscribers with the desktop payload', async () => {
+  const session = { id: 'with-row', status: 'archived' };
+  const received = await receiveSessionPushes([
+    { action: 'create', sessionId: 'id-only' },
+    { action: 'create', sessionId: 'with-row', session, includeArchived: true },
+    { action: 'create', session },
+  ]);
+  assert.d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-1', 'h1', 'message', 'del-user', 1)").run();
-    db.prepare("INSERT INTO media_refs (id, hash, ref_kind, ref_id, created_at) VALUES ('mr-2', 'h2', 'message', 'cid-del-user', 1)").run();
-      [1, 0, false],
-    expect(db.prepare('SELECT id FROM media_refs').all()).toEqual([{ id: 'mr-keep' }]);
-             VALUES ('s-worker', 'Cindy', 'm', 'medium', 'default', 'active', 'cc', 'dialogue', 1, 1, 10)`,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c43f18df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `550e76cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

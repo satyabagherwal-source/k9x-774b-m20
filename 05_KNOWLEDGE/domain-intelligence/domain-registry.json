@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T01:19:36.337Z",
+  "last_updated": "2026-12-23T01:34:41.881Z",
   "total_records": 4654,
   "domains": {
     "A": {
@@ -11222,8 +11222,8 @@
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "repository": "makecindy/cindy",
-      "content_hash": "534dcbbec13df62dcc6b59183e182d21dafc2cc4b11cd90d4324cb01cb5ddd68",
-      "created_at": "2026-12-19T12:51:32.896Z"
+      "content_hash": "b91dbc3de37a16061499d3927badfe8cdd4faf5d8d297744850461a7acaccff0",
+      "created_at": "2026-12-23T01:34:30.319Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants",
@@ -11291,8 +11291,8 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-learnings-technical-construction-intelligence-makecindy-cindy-le.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "8576f72e71ab2fbda30831a53978cab72c79e4a107475cdd910c8e15819148fb",
-      "created_at": "2026-12-19T12:51:47.970Z"
+      "content_hash": "c8af8f561b3d5b1ff29b8fd268cb7dd762d08579063b1e461452f828fc54c81d",
+      "created_at": "2026-12-23T01:34:41.881Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -41593,8 +41593,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-research-k.md",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "content_hash": "c4dcd87ac44a56f587be6dd290d0f70d791d1ae6122d064c59ba29c504e0a4f5",
-      "created_at": "2026-12-17T03:05:23.770Z"
+      "content_hash": "2bdc01866eaca15411f2a5c7953fd5e28ecfb841b7b48aa8cdcb39ca298bf5c9",
+      "created_at": "2026-12-23T01:34:20.845Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -41602,8 +41602,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-learnings-.md",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
-      "content_hash": "d8cd7b90b04ae6179491b997d4b02970cc680aaf4cd61ee1a9fdff329fc20188",
-      "created_at": "2026-12-17T03:05:36.635Z"
+      "content_hash": "e16334d07e22e29ff9678a593706043e3abc274aa3d90d6a6c65087105a97332",
+      "created_at": "2026-12-23T01:34:37.800Z"
     },
     "DOM-H-1273A85F": {
       "record_id": "DOM-H-1273A85F",
@@ -73169,8 +73169,8 @@
       "title": "Research & Knowledge Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-research-knowledge-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "1a09d6435934c5f53b6ca573c45f7b4953ddc41ac15fcc6ba98f7b5b7106c84a",
-      "created_at": "2026-12-16T06:26:05.193Z"
+      "content_hash": "d11e23aafb082d9b1c7f762725efd2386284ec6a738c3347c883517a196d3738",
+      "created_at": "2026-12-23T01:34:22.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants",
@@ -73178,8 +73178,8 @@
       "title": "Research & Knowledge Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-learnings-research-knowledge-intelligence-lapce-lapce-learnings-core.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "540b19fa64aef6fab4e2ba7f1b0a85b1fac111943042b395d35483d19fcb3aae",
-      "created_at": "2026-12-16T06:26:15.947Z"
+      "content_hash": "70ec5726b8ad1fdf45951cc2c3cf89ade30760c710d43ef339b958016a2fdb41",
+      "created_at": "2026-12-23T01:34:36.334Z"
     },
     "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants",

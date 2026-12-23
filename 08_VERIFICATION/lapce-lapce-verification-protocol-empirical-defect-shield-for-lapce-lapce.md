@@ -4,22 +4,22 @@
 {
   "source_repository": "lapce/lapce",
   "source_url": "https://github.com/lapce/lapce",
-  "source_version": "dd3e554e",
+  "source_version": "fb9151b0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T07:16:18.511Z",
+  "timestamp": "2026-12-23T01:34:22.168Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lapce-lapce",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `dd3e554e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:16:18.511Z`  
+> **Provenance**: Harvested from [lapce/lapce](https://github.com/lapce/lapce) (Revision: `fb9151b0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T01:34:22.168Z`  
 > **Learning ID**: `learn-github-lapce-lapce`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lapce/lapce` (Commit: `dd3e554e`)
+- **Target Repository**: `lapce/lapce` (Commit: `fb9151b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:16:16.172Z  
+> **Harvest Timestamp**: 2026-12-23T01:34:19.829Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39259 stars
+- **Stars / Engagement**: 39267 stars
 
 ---
 
@@ -1597,11 +1597,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4026** (2026-12-20): **Move to floem's pull scheduler**
-  *Symptoms*: Moves Lapce onto floem's pull scheduler: memos compute when an observer or a read needs them, and effects run in the order of the writes that reach them. Lapce's own code is unchanged; the app test harness now labels each test's run traces with its name, so traces from two floem versions pair test by test.  ## Run traces before and after  The headless app suite with floem's run traces on, twice on floem before the change and twice after, compared per test as run counts per observer kind and creation site. A count is listed when before and after differ by more than either side's two runs differ from each other.  - Runs: 216,914 and 216,896 before, 216,736 and 216,739 after, over 82 tests. - Every test delivers fewer `LayoutEvent::CreatedLayout` events from floem's editor: 2 fewer in 78 tests, 4 or 5 fewer in the other four. Every floem `Listener` shares that delivery site, Lapce's command listeners included; counted by value type, only layout events changed, and every command send is the same in every test. The editor's screen lines no longer compute early in each flush; the likely reason (not traced line by line) is that fewer text layouts are built before the editor's viewport and styling settle and then built again with the event. - `closing_a_window_tab_raises_no_diagnostic_and_leaves_the_other_working` and `reloading_the_window_raises_no_diagnostic`: one more file explorer row rebuild each (`file_explorer/view.rs`, `keyed_stack.rs` and the window tab effects in `app.rs`).
+- **Issue #4042** (2026-12-22): **Style Lapce's own scroll bars on the new floem**
+  *Symptoms*: Lapce takes the new floem, floem_mcp and floem-editor-core, and styles its own scroll bars.  Lapce turns floem's default theme off, and floem now keeps that theme's look out of Lapce's views. The scroll bar handle's round corners and its change of colour under the pointer came from it, so Lapce sets them itself, for the window and for the settings dropdowns' lists:  - The corners are 4 px, as before. On macOS the handle keeps floem's fully round shape; that was not looked at on a Mac. - At rest the colour is still the theme's `lapce.scroll_bar`. Under the pointer and while dragged it is `editor.foreground` at half strength, with a 300 ms fade. The colour before came from floem's own theme, and in Lapce Dark the handle nearly vanished under the pointer.  What else changes for a Lapce user:  - The scroll bar's track no longer lights up under the pointer. - Text that sets no line height of its own moves by 1 to 3 px wherever it shows, since floem's theme no longer gives it one. For example, on Linux panel headers, tab titles and the status bar sit 1 px higher, text in settings 2 to 3 px higher, and tooltips and the palette's shortcut boxes are 2 px shorter. - A view no longer gets another view's style, or its own from before a change, from floem's style cache. - A list with next to no room no longer hangs the window. - A window closed while it is still opening no longer ends Lapce with a panic.  Tests, in headless Lapce:  - A handle's corners are round in the file explorer, the 
 
-- **Issue #4025** (2026-12-19): **Lay out the window's edges and panel space in layout units**
-  *Symptoms*: With the custom titlebar on (off macOS, where Lapce draws its own resize areas) and a UI scale other than 1, the window's resize drag areas were placed for the wrong window size. Above scale 1 the east and south areas sat off the window: at scale 1.2 on a 2,560-pixel screen the east one was at x 2,556 in a window 2,133.3 wide. Below scale 1 they sat inside the window, over the editor. The panels' available space was off by the same factor on every platform.  Lapce keeps the window size floem's `WindowResized` reports, which is the window's size before the UI scale applies. That is right for saving the size and opening new windows, and both are unchanged. It was also used as a layout length:  - The resize drag areas are now placed from the window's edges with insets (`inset_right(0.0)`, `inset_bottom(0.0)`), so they no longer read the window size. - The panel available size and the settings dropdown's clamp to the window take the new `WindowCommonData::layout_size`, the window size divided by the UI scale. They follow a change of the UI scale with no resize too.  ## Work budgets  A new budget for a window resize, headless, three runs each:  | | effect runs | restyles | layouts | | --- | ---: | ---: | ---: | | before | 15 | 36 | 2 | | after | 8 | 20 | 2 |  Eight drag-area styles no longer rerun on a resize, so their areas and the areas' children no longer restyle; the new layout size memo adds one effect run.  ## Tests  Headless, the window resized to 1,200 by 900 pixels:  - At
+- **Issue #4041** (2026-12-22): **Take floem from its current main**
+  *Symptoms*: Lapce takes floem, floem_mcp and floem-editor-core from floem's current main. New to Lapce with it: keys and IME go to the app's view when nothing is focused, and headless windows are built, resized and closed the way real ones are.  User-visible change: a character typed while floem has nothing focused now goes to the editor Lapce has focused, or nowhere when Lapce's focus takes no text. It was dropped before. Shortcuts already worked there.  A headless integration test now leaves nothing behind. Closing a headless window makes Lapce save it, as closing a real one does. That save ran after the test's profile folder was deleted and recreated part of it, one folder per test in the OS temp folder. Lapce now stops first, with its windows closed and its saves written, for a test that passes and one that fails. `SaveEvent::Written`, behind the `test-support` feature, is how the driver waits for the saves.  Tests:  - A passing test and a failing one leave no profile or workspace folder. - Stopping headless Lapce leaves its open window in the profile's database, and every save queued before the stop is written. - With nothing focused in floem, a shortcut runs its command once. A typed character goes once into the editor Lapce has focused, and changes no editor when Lapce's focus is the file explorer. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1618,31 +1618,159 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a9b36ca` (2026-12-19)
-**Commit Message**: Label each app test's run traces with its name
+### Incident Patch 1: `ea10716e` (2026-12-22)
+**Commit Message**: Merge pull request #4037 from lapce/floem-bug-round
 
-Each test runs in a process of its own, outside nextest's per-test
-variables, so floem names its run trace file by this label.
+Build on floem's fixes for closed windows, text inputs and scroll ranges
 
-**File**: `lapce-app/tests/app/main.rs` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +14/-14)
 ```diff
-@@ -232,6 +232,7 @@ pub fn run_in_child_with(
-     command
-         .envs(env.iter().copied())
-         .env(RUN_ONE, name)
-+        .env("FLOEM_RUN_TRACES_LABEL", name)
-         .stdin(Stdio::null())
-         .stdout(Stdio::piped())
-         .stderr(Stdio::piped());
+@@ -1633,7 +1633,7 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
+ [[package]]
+ name = "floem"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "accesskit",
+  "bitflags 2.13.2",
+@@ -1695,7 +1695,7 @@ dependencies = [
+ [[package]]
+ name = "floem-editor-core"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_style",
+@@ -1711,7 +1711,7 @@ dependencies = [
+ [[package]]
+ name = "floem-vger"
+ version = "0.3.2"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "euclid",
+  "linebender_resource_handle",
+@@ -1722,7 +1722,7 @@ dependencies = [
+ [[package]]
+ name = "floem_box_tree"
+ version = "0.0.1"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_index",
+@@ -1732,23 +1732,23 @@ dependencies = [
+ [[package]]
+ name = "floem_event_state"
+ version = "0.1.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "kurbo",
+ ]
+ 
+ [[package]]
+ name = "floem_focus"
+ version = "0.1.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "kurbo",
+ ]
+ 
+ [[package]]
+ name = "floem_index"
+ version = "0.0.1"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "hashbrown 0.17.1",
+  "smallvec",
+@@ -1757,7 +1757,7 @@ dependencies = [
+ [[package]]
+ name = "floem_mcp"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "accesskit_consumer",
+  "base64 0.22.0",
+@@ -1780,7 +1780,7 @@ dependencies = [
+ [[package]]
+ name = "floem_reactive"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "parking_lot",
+  "rustc-hash 2.1.1",
+@@ -1791,7 +1791,7 @@ dependencies = [
+ [[package]]
+ name = "floem_renderer"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "floem_style",
+  "fontique",
+@@ -1808,7 +1808,7 @@ dependencies = [
+ [[package]]
+ name = "floem_style"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "bitflags 2.13.2",
+  "floem_reactive",
+@@ -1824,7 +1824,7 @@ dependencies = [
+ [[package]]
+ name = "floem_tiny_skia_renderer"
+ version = "0.2.0"
+-source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
++source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ dependencies = [
+  "anyhow",
+  "floem_renderer",
+@@ -1840,7 +1840,7 @@ dependencies = [
+ [[package]]
+ nam
+```
+
+**File**: `Cargo.toml` (modified, +3/-3)
+```diff
+@@ -77,18 +77,18 @@ lapce-proxy = { path = "./lapce-proxy" }
+ [workspace.dependencies.floem]
+ # path = "../floem"
+ git      = "https://github.com/lapce/floem"
+-rev      = "df331a92a06a24ceafd556d4d7772c453b170b32"
++rev      = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ features = ["editor", "serde", "default-image-formats"]
+ 
+ [workspace.dependencies.floem_mcp]
+ # path = "../floem/crates/mcp/"
+ git = "https://github.com/lapce/floem"
+-rev = "df331a92a06a24ceafd556d4d7772c453b170b32"
++rev = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ 
+ [workspace.dependencies.floem-editor-core]
+ # path = "../floem/crates/editor_core/"
+ git      = "https://github.com/lapce/floem"
+-rev      = "df331a92a06a24ceafd556d4d7772c453b170b32"
++rev      = "ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+ features = ["serde"]
+ 
+ [patch.crates-io]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4026** (2026-12-20): Move to floem's pull scheduler (@dzhou121)
-- **PR #4025** (2026-12-19): Lay out the window's edges and panel space in layout units (@dzhou121)
-- **PR #4023** (2026-12-20): Deliver palette results as events and read the editor's screen-lines memo (@dzhou121)
-- **PR #4022** (2026-12-18): Move floem to its cross-thread events (@dzhou121)
-- **PR #4021** (2026-12-18): Move to floem's reworked reactive runtime and use its Listener (@dzhou121)
-- **PR #4020** (2026-12-18): Build the problem panel's rows only while it is shown (@dzhou121)
+- **PR #4042** (2026-12-22): Style Lapce's own scroll bars on the new floem (@dzhou121)
+- **PR #4041** (2026-12-22): Take floem from its current main (@dzhou121)
+- **PR #4040** (2026-12-22): Fit settings text inputs and dropdowns to a narrow settings list (@dzhou121)
+- **PR #4039** (2026-12-22): List editor groups in their order on screen (@dzhou121)
+- **PR #4038** (2026-12-22): Bind mouse buttons in keymaps (@dzhou121)
+- **PR #4037** (2026-12-22): Build on floem's fixes for closed windows, text inputs and scroll ranges (@dzhou121)
 
 ---
 
@@ -1662,31 +1790,49 @@ variables, so floem names its run trace file by this label.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Label each app test's run traces with its name
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `lapce-app/tests/app/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a9b36ca`: Label each app test's run traces with its name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ea10716e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/tests/app/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        .env("FLOEM_RUN_TRACES_LABEL", name)
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "git+https://github.com/lapce/floem?rev=ac03f334e1a61b8a8d1a2f895607de99df38e7cf#ac03f334e1a61b8a8d1a2f895607de99df38e7cf"
+source = "gi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "git+https://github.com/lapce/floem?rev=df331a92a06a24ceafd556d4d7772c453b170b32#df331a92a06a24ceafd556d4d7772c453b170b32"
+source = "gi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a9b36ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ea10716e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

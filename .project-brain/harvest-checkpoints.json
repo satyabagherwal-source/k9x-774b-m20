@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T01:19:26.786Z",
+  "last_updated": "2026-12-23T01:34:29.342Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "eb044d9c9e0d4dbd4fc63fe934ffc4763c44a78dcf3b766c0706eeceb84819d3",
-      "verified_at": "2026-12-21T07:16:18.154Z",
+      "content_hash": "3f096b71d35ba1ed3ed16c5c8708af12db92705cb559915d13b496bd857d350c",
+      "verified_at": "2026-12-23T01:34:21.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T07:16:18.154Z"
+      "last_updated": "2026-12-23T01:34:21.517Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "681208652c5c591c572383802ab1829dc55d1293336c6d75e7d750e1e1ee0fcd",
-      "verified_at": "2026-12-19T12:51:32.186Z",
+      "content_hash": "9b8e944695d13325a78cc6c4da5995d6b83faa15c2cb5e09320cce0e5080df98",
+      "verified_at": "2026-12-23T01:34:29.341Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T12:51:32.186Z"
+      "last_updated": "2026-12-23T01:34:29.341Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",
@@ -18366,14 +18366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "000dfdbd343c218c844290c8b47b45eb65b714572c75e1dc6d49c687f11ee802",
-      "verified_at": "2026-12-17T03:05:23.372Z",
+      "content_hash": "919939b389274d270d66520510c06dcf9e2cb8edb4cdee8284029fd931398528",
+      "verified_at": "2026-12-23T01:34:20.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:05:23.372Z"
+      "last_updated": "2026-12-23T01:34:20.304Z"
     },
     "Scantist/GLM-5.3-SLIM-GGUF": {
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",

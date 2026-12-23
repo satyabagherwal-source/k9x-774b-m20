@@ -21196,3 +21196,6 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `bc05ce9d` | Multi-dimensional audit evidence | 2026-12-23T01:05:57.710Z |
 | `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-23T01:19:12.545Z |
 | `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `f38ce84e` | Multi-dimensional audit evidence | 2026-12-23T01:19:26.774Z |
+| `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-23T01:34:20.291Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `fb9151b0` | Multi-dimensional audit evidence | 2026-12-23T01:34:21.504Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `ce6fe1f2` | Multi-dimensional audit evidence | 2026-12-23T01:34:29.328Z |

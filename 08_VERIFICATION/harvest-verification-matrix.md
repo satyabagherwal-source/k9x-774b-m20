@@ -21163,3 +21163,6 @@
 | `CYCLE-20261223-LV49` | `2026-12-23T01:05:57.705Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md` | Yes (`eadde12d...`) |
 | `CYCLE-20261223-2WEZ` | `2026-12-23T01:19:12.539Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`884f35ff...`) |
 | `CYCLE-20261223-37E9` | `2026-12-23T01:19:26.769Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15538` | Yes (`b521f8b6...`) |
+| `CYCLE-20261223-MCU4` | `2026-12-23T01:34:20.284Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`919939b3...`) |
+| `CYCLE-20261223-MDRU` | `2026-12-23T01:34:21.498Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3f096b71...`) |
+| `CYCLE-20261223-MJT6` | `2026-12-23T01:34:29.322Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15539` | Yes (`9b8e9446...`) |
