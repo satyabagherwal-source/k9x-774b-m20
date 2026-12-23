@@ -21280,3 +21280,6 @@
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T10:16:05.177Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C010FC98` [Domain H] | Yes (`26e9d6af...`) |
 | `CYCLE-20261223-Z16X` | `2026-12-23T10:36:04.425Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`e987fd47...`) |
 | `CYCLE-20261223-Z67J` | `2026-12-23T10:36:10.927Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15602` | Yes (`c8e75743...`) |
+| `CYCLE-20261223-PTLG` | `2026-12-23T10:56:54.292Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`b68773c4...`) |
+| `CYCLE-20261223-PV4T` | `2026-12-23T10:56:56.285Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15603` | Yes (`4498b6df...`) |
+| `CYCLE-20261223-PZIP` | `2026-12-23T10:57:01.969Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13916` | Yes (`5d81fe1a...`) |

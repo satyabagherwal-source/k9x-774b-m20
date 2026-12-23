@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T10:36:10.941Z",
-  "total_cycles_completed": 19975,
-  "total_learnings_persisted": 19975,
-  "total_rules_promoted": 16869,
+  "last_updated": "2026-12-23T10:57:01.983Z",
+  "total_cycles_completed": 19978,
+  "total_learnings_persisted": 19978,
+  "total_rules_promoted": 16871,
   "history": [
-    {
-      "timestamp": "2026-12-22T18:05:15.226Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T18:05:19.727Z",
-      "repository": "wzh4869/AppPorts",
-      "learningId": "learn-github-wzh4869-appports",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T18:05:24.459Z",
-      "repository": "easegress-io/easegress",
-      "learningId": "learn-github-easegress-io-easegress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T18:18:39.385Z",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-23T10:36:10.941Z",
       "repository": "rook/rook",
       "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:56:54.306Z",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:56:56.299Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T10:57:01.983Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

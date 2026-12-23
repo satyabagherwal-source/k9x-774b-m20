@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T10:36:15.759Z",
-    "lastVerified": "2026-12-23T10:36:15.759Z",
+    "lastChecked": "2026-12-23T10:57:06.799Z",
+    "lastVerified": "2026-12-23T10:57:06.799Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -247,9 +247,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-23T09:33:35.896Z",
+    "lastChecked": "2026-12-23T10:57:05.477Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-23T09:33:35.896Z"
+    "lastVerified": "2026-12-23T10:57:05.477Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -280,14 +280,14 @@
     "officialUrl": "https://github.com/storybookjs/storybook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T21:46:11.652Z",
-    "lastVerified": "2026-12-19T21:46:11.652Z",
+    "lastChecked": "2026-12-23T10:57:00.560Z",
+    "lastVerified": "2026-12-23T10:57:00.560Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 13,
+    "contentHash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -710,12 +710,12 @@
     "lastVerified": "2026-12-23T06:57:57.291Z"
   },
   "qdrant-qdrant": {
-    "name": "qdrant/qdrant",
+    "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-22T02:12:29.288Z",
-    "lastVerified": "2026-12-22T02:12:29.288Z",
+    "lastChecked": "2026-12-23T10:57:03.108Z",
+    "lastVerified": "2026-12-23T10:57:03.108Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -724,7 +724,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "59dc45d1"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -1671,9 +1672,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-23T02:58:39.409Z",
+    "lastChecked": "2026-12-23T10:57:00.527Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-23T02:58:39.409Z"
+    "lastVerified": "2026-12-23T10:57:00.527Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3146,14 +3147,14 @@
     "officialUrl": "https://github.com/o2sh/onefetch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T17:32:47.728Z",
-    "lastVerified": "2026-12-21T17:32:47.728Z",
+    "lastChecked": "2026-12-23T10:56:53.999Z",
+    "lastVerified": "2026-12-23T10:56:53.999Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
+    "contentHash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6840,9 +6841,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-22T04:48:24.575Z",
+    "lastChecked": "2026-12-23T10:56:57.957Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-22T04:48:24.575Z"
+    "lastVerified": "2026-12-23T10:56:57.957Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -15095,13 +15096,13 @@
     "officialUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T11:23:57.796Z",
-    "lastVerified": "2026-12-17T11:23:57.796Z",
+    "lastChecked": "2026-12-23T10:56:52.964Z",
+    "lastVerified": "2026-12-23T10:56:52.964Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-    "contentHash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
-    "promotedRulesCount": 3,
+    "contentHash": "b68773c4a970cb5d125d703e69ecc5048df372c3fb5a77c2fcc93ba6e9acdbae",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

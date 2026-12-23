@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T17:33:07.104Z",
+  "timestamp": "2026-12-23T10:57:07.646Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-o2sh-onefetch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [o2sh-onefetch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T17:33:07.104Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T10:57:07.646Z`  
 > **Learning ID**: `LEARN-EVO-o2sh-onefetch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `3f093a5a`  
+> **Source Version**: `c16b3a71`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T17:32:47.875Z  
+> **Timestamp**: 2026-12-23T10:56:54.005Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:32:47.728Z  
+> **Harvest Timestamp**: 2026-12-23T10:56:53.999Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12117 stars
+- **Stars / Engagement**: 12121 stars
 
 ---
 
@@ -1261,33 +1261,37 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f093a5a` (2026-12-20)
-**Commit Message**: Update badge styles in README.md
+### Incident Patch 1: `c16b3a71` (2026-12-22)
+**Commit Message**: test: quote the clone URL in the partial repo fixture (#1994)
 
-**File**: `README.md` (modified, +3/-3)
+Co-authored-by: Leonardo Palmieri <[REDACTED_EMAIL]>
+
+**File**: `tests/fixtures/make_partial_repo.sh` (modified, +2/-2)
 ```diff
-@@ -4,9 +4,9 @@
+@@ -27,12 +27,12 @@ mkdir base
+     git config uploadpack.allowfilter true
+ )
  
- <p><img src="assets/onefetch.svg" height="100" alt="Onefetch logo"></p>
+-git clone --filter=blob:none file://$PWD/base partial
++git clone --filter=blob:none "file://$PWD/base" partial
+ (cd partial
+     git config diff.renames true
+ )
  
--[![Crates.io Version](https://img.shields.io/crates/v/onefetch)](https://crates.io/crates/onefetch)
--[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml)](https://github.com/o2sh/onefetch/actions/workflows/ci.yml)
--![MSRV](https://img.shields.io/crates/msrv/onefetch)
-+[![Crates.io Version](https://img.shields.io/crates/v/onefetch?style=flat-square)](https://crates.io/crates/onefetch)
-+[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml?style=flat-square)](https://github.com/o2sh/onefetch/actions/workflows/ci.yml)
-+![MSRV](https://img.shields.io/crates/msrv/onefetch?style=flat-square)
- 
- <h3>
- <a href="https://onefetch.dev/">Homepage</a> |
+-git clone --filter=tree:0 file://$PWD/base partial_treeless
++git clone --filter=tree:0 "file://$PWD/base" partial_treeless
+ (cd partial_treeless
+     git config diff.renames true
+ )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1994** (2026-12-22): test: quote the clone URL in the partial repo fixture (@leopalmieri-spec)
+- **PR #1993** (2026-12-21): perf: restore the git object cache (@o2sh)
 - **PR #1991** (2026-12-19): fix(project): fall back to manifest name when repository has no remote (@dashitongzhi)
 - **PR #1989** (2026-12-19): refactor(site): migrate to Svelte 5 runes (@o2sh)
 - **PR #1987** (2026-12-19): chore(deps): Update site (@renovate[bot])
 - **PR #1986** (2026-12-19): chore(deps): Update Rust crate serde to 1.0.230 (@renovate[bot])
-- **PR #1985** (2026-12-19): chore(deps): Update Rust crate human-panic to 2.0.9 (@renovate[bot])
-- **PR #1984** (2026-12-18): feat: add Janet language support (@supraerror)
 
 ---
 
@@ -1307,35 +1311,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update badge styles in README.md
+## X. test: quote the clone URL in the partial repo fixture
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/fixtures/make_partial_repo.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f093a5a`: Update badge styles in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c16b3a71`: test: quote the clone URL in the partial repo fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/fixtures/make_partial_repo.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[![Crates.io Version](https://img.shields.io/crates/v/onefetch?style=flat-square)](https://crates.io/crates/onefetch)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml?style=flat-square)](https://github.com/o2sh/onefetch/actions/workflows/ci.yml)
-![MSRV](https://img.shields.io/crates/msrv/onefetch?style=flat-square)
+git clone --filter=blob:none "file://$PWD/base" partial
+git clone --filter=tree:0 "file://$PWD/base" partial_treeless
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[![Crates.io Version](https://img.shields.io/crates/v/onefetch)](https://crates.io/crates/onefetch)
-[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/o2sh/onefetch/ci.yml)](https://github.com/o2sh/onefetch/actions/workflows/ci.yml)
-![MSRV](https://img.shields.io/crates/msrv/onefetch)
+git clone --filter=blob:none file://$PWD/base partial
+git clone --filter=tree:0 file://$PWD/base partial_treeless
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f093a5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c16b3a71` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

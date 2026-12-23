@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "3f093a5a",
+    "sourceVersion": "c16b3a71",
     "license": "MIT",
-    "contentHash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
-    "lastHarvestedAt": "2026-12-21T17:32:49.742Z",
+    "contentHash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
+    "lastHarvestedAt": "2026-12-23T10:56:56.291Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -10293,10 +10293,10 @@
     "repository": "storybookjs/storybook",
     "platform": "github",
     "sourceUrl": "https://github.com/storybookjs/storybook",
-    "sourceVersion": "3318858d",
+    "sourceVersion": "383d90d6",
     "license": "MIT",
-    "contentHash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
-    "lastHarvestedAt": "2026-12-19T21:46:12.690Z",
+    "contentHash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
+    "lastHarvestedAt": "2026-12-23T10:57:01.975Z",
     "learningId": "learn-github-storybookjs-storybook"
   },
   "enaqx-awesome-react": {
@@ -12765,8 +12765,8 @@
     "sourceUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceVersion": "hf-maxwell-model-maxwell-v1-flash",
     "license": "Open-Source",
-    "contentHash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
-    "lastHarvestedAt": "2026-12-17T11:27:25.550Z",
+    "contentHash": "b68773c4a970cb5d125d703e69ecc5048df372c3fb5a77c2fcc93ba6e9acdbae",
+    "lastHarvestedAt": "2026-12-23T10:56:54.298Z",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash"
   },
   "hf-minimaxai-minimax-h3-image-pe": {

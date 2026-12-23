@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T10:36:10.946Z",
+  "last_updated": "2026-12-23T10:57:01.987Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
-      "verified_at": "2026-12-21T17:32:49.751Z",
+      "content_hash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
+      "verified_at": "2026-12-23T10:56:56.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:32:49.751Z"
+      "last_updated": "2026-12-23T10:56:56.303Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
-      "verified_at": "2026-12-19T21:46:12.700Z",
+      "content_hash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
+      "verified_at": "2026-12-23T10:57:01.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:46:12.700Z"
+      "last_updated": "2026-12-23T10:57:01.986Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -19236,14 +19236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "content_hash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
-      "verified_at": "2026-12-17T11:27:25.560Z",
+      "content_hash": "b68773c4a970cb5d125d703e69ecc5048df372c3fb5a77c2fcc93ba6e9acdbae",
+      "verified_at": "2026-12-23T10:56:54.310Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:27:25.560Z"
+      "last_updated": "2026-12-23T10:56:54.310Z"
     },
     "MiniMaxAI/MiniMax-H3-Image-PE": {
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",

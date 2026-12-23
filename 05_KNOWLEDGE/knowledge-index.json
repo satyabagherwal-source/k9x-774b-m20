@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T10:36:22.231Z",
+  "last_updated": "2026-12-23T10:57:12.408Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40057,
+  "total_items": 40061,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114266,10 +114266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "3318858d",
-      "content_hash": "023a6d40eafd2b482ff8d86104e05f0a4b3f07143feb29cec378f38a2c8fd90c",
+      "source_version": "383d90d6",
+      "content_hash": "3c58d09b0dfbb7678e6946a4731f60da2b561ee37a2f97c6cdccabc0b146bdd8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:46:13.146Z"
+      "persisted_at": "2026-12-23T10:57:02.932Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook",
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "3318858d",
-      "content_hash": "54c4249ae7193fb61620f24d72f767b8e02ea5beb90a846396658ea759dff6ff",
+      "source_version": "383d90d6",
+      "content_hash": "f15f9d673b56262a701941a21634d87c2483d74a5036597b535a5d9c01b502bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:46:13.639Z"
+      "persisted_at": "2026-12-23T10:57:03.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114290,10 +114290,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "ad3ad365",
-      "content_hash": "602885c69b20490ab4116bbdb586ca1b32ee8089b86e5c9d94c3a11afc6e6e6e",
+      "source_version": "383d90d6",
+      "content_hash": "96b83ee721c138c7b194b2f59b3e254970cfb89dcf3b02ddff5ad8f520702134",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:13:06.465Z"
+      "persisted_at": "2026-12-23T10:57:03.816Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114315,9 +114315,9 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5ae3af1e7ecd0b9821dfa44268933f53b7daf68c3d337e77768c4fb1d23a58a",
+      "content_hash": "2de7bd99f7501c702b0b449f0e4613acc2a9e2a05670076b12d96e6ce5147ebd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:47:05.065Z"
+      "persisted_at": "2026-12-23T10:57:11.564Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "c58d56d54bdbbf4859caaf892317c2f9d942aa5ced85101d7ef14991845c7cb8",
+      "content_hash": "46bf8bd4dd4885f1e4ef2db972f5839a988238d3b5e3a568f846c8d5848904fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:47:05.439Z"
+      "persisted_at": "2026-12-23T10:57:12.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "800aa961c53f037b581f74bfb97e466ae131a2fa0b37e39376a5fc45ba37d948",
+      "content_hash": "91a7133b2d6e94abb8891572a90c6828244b4f9fa0f9e5a19562ace0496df5b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:47:05.775Z"
+      "persisted_at": "2026-12-23T10:57:12.408Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -293162,8 +293162,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "3318858d",
-      "content_hash": "f8acccb55542e8c8a6f2a924409e05a8fe19c77834498996c1bf310deaec67d9",
+      "source_version": "383d90d6",
+      "content_hash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -293228,6 +293228,11 @@
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
+          "number": 13916,
+          "title": "Empirical Invariant Guard in index.ts",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
           "number": 14398,
           "title": "Empirical Invariant Guard in test-manager.test.ts",
           "status": "PROMOTED_AND_VERIFIED"
@@ -293238,7 +293243,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:46:12.163Z",
+      "verified_at": "2026-12-23T10:57:01.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296725,7 +296730,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
+      "content_hash": "b68773c4a970cb5d125d703e69ecc5048df372c3fb5a77c2fcc93ba6e9acdbae",
       "dossier_path": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "promoted_rules": [
@@ -296765,7 +296770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:27:25.034Z",
+      "verified_at": "2026-12-23T10:56:53.737Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296782,9 +296787,9 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "repository": "maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "57d3660c1a2efda25a3032a7b3a2a8615c8fb0e4a3eba539ff6d09161a22742a",
+      "content_hash": "468aa07a2df684e4d23c8b8f5b1dea7d583b149a57dfcbf426770e73414dda53",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:18:52.368Z"
+      "persisted_at": "2026-12-23T10:56:54.778Z"
     },
     "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails": {
       "item_id": "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails",
@@ -296842,9 +296847,9 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "70a8aa66416c0de482c46363803a9f884cb2dd55b00a035646e41f24e2723e4e",
+      "content_hash": "5385995f32a5efbf84bbb970e55e20353de04d1ee0ceb963f528ebb2fed46609",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:19:12.989Z"
+      "persisted_at": "2026-12-23T10:57:09.753Z"
     },
     "rule-8959": {
       "learning_id": "rule-8959",
@@ -311083,8 +311088,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "3f093a5a",
-      "content_hash": "d1a1068bebb2d7031c592ce55500adc2a58298836a400a7fb1edea5ac1358fca",
+      "source_version": "c16b3a71",
+      "content_hash": "4498b6df57592c374075913eff96597e36620ec291a9dce4c18aca3602215972",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -311152,6 +311157,11 @@
           "number": 15305,
           "title": "Update badge styles in README.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15603,
+          "title": "quote the clone URL in the partial repo fixture",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311159,7 +311169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:32:49.283Z",
+      "verified_at": "2026-12-23T10:56:55.694Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315748,10 +315758,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "3f093a5a",
-      "content_hash": "2cf0e499d2ef72b14c775f594b6ef30789d8adc234ab9a5c64c8f1b5632648a9",
+      "source_version": "c16b3a71",
+      "content_hash": "729d85add541b2a2a02d589aef06e66bf36a13676c068ae4b2ca85c50ecdbcce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:32:50.782Z"
+      "persisted_at": "2026-12-23T10:56:57.689Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -315909,9 +315919,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "310c7ade58440d92b5cd57e76249fcef4d65122241cf5e94082b56601d97d28f",
+      "content_hash": "cac426fbc914f2370afbffb0beeb1a61fe0e4d401ddabe8a62ff94fc790da3d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:33:07.941Z"
+      "persisted_at": "2026-12-23T10:57:08.766Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -482777,10 +482787,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "3f093a5a",
-      "content_hash": "49a421b3665d8b531ec031b37ca629a4c943525252d0a28c6d8b0f8584f1768b",
+      "source_version": "c16b3a71",
+      "content_hash": "47417406395174705536c59cea1b8c30e296b27608a1d593cfb912e291bfb807",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:32:50.466Z"
+      "persisted_at": "2026-12-23T10:56:57.259Z"
     },
     "rule-13446": {
       "learning_id": "rule-13446",
@@ -482906,9 +482916,9 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b64840da72e07c4b47cbd5d3f7840d0d419790040d4f4a4b4156d7716806e469",
+      "content_hash": "25a062b7797beabc66f683051c4e40dae0978ef8c949ce222517b11c8f931aa6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:33:07.637Z"
+      "persisted_at": "2026-12-23T10:57:08.327Z"
     },
     "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders": {
       "item_id": "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders",
@@ -501339,15 +501349,15 @@
       "learning_id": "rule-13916",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13916,
-      "title": "Empirical Invariant Guard in index.tsx",
-      "source_url": "https://github.com/onejs/one",
-      "source_version": "8134c661",
+      "title": "Empirical Invariant Guard in index.ts",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "383d90d6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T04:37:34.603Z"
+      "verified_at": "2026-12-23T10:57:01.523Z"
     },
     "candidate_directive-empirical-invariant-guard-in-index-tsx": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-index-tsx",
@@ -563406,6 +563416,56 @@
       "content_hash": "d92167611309329a103a20749a063ca9f746447b8ede05ffa85996bf996b2dad",
       "domain_letter": "D",
       "persisted_at": "2026-12-23T10:36:18.693Z"
+    },
+    "rule-15603": {
+      "learning_id": "rule-15603",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15603,
+      "title": "quote the clone URL in the partial repo fixture",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "c16b3a71",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T10:56:55.694Z"
+    },
+    "candidate_directive-quote-the-clone-url-in-the-partial-repo-fixture": {
+      "item_id": "candidate_directive-quote-the-clone-url-in-the-partial-repo-fixture",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PVIA-quote-the-clone-url-in-the-partial-repo-fixture.md",
+      "title": "quote the clone URL in the partial repo fixture",
+      "repository": "o2sh/onefetch",
+      "source_version": "c16b3a71",
+      "content_hash": "7cdade0608815f55183f79c0066d18c01516b0d6a5c467d7b5b3ce841530ee48",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T10:56:56.771Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-index-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-index-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q6KO-empirical-invariant-guard-in-index-ts.md",
+      "title": "Empirical Invariant Guard in index.ts",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ab4a05730359cfe85ba69ab3152108f229a2ca4cc08ecbf35e70759fbbb0a5c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T10:57:11.113Z"
+    },
+    "candidate_directive-test-quote-the-clone-url-in-the-partial-repo-fixture": {
+      "item_id": "candidate_directive-test-quote-the-clone-url-in-the-partial-repo-fixture",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q41F-test-quote-the-clone-url-in-the-partial-repo-fixture.md",
+      "title": "test: quote the clone URL in the partial repo fixture",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2fd6d1a16f6b38aa46bb18a632135323b8e32fb1d132094c33ce190dae09339",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T10:57:07.828Z"
     }
   },
   "ai-builder-brain": {

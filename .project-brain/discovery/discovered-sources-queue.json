@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T10:36:18.049Z",
+  "updated_at": "2026-12-23T10:57:10.544Z",
   "stats": {
-    "total_discovered": 21987,
-    "approved_pending_harvest": 20911,
+    "total_discovered": 21988,
+    "approved_pending_harvest": 20912,
     "harvested_count": 0,
     "rejected_count": 1076,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20861,
+      "COMMUNITY_AND_EXPERT": 20862,
       "OFFICIAL_DOCUMENTATION": 669,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -476214,6 +476214,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
         "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-D0134A909BEF": {
+      "id": "SRC-D0134A909BEF",
+      "url": "https://github.com/storybook-tmp/fortanix-baklava/tree/4188adaf6c469d526064fb8d17dd48a1d6cc4e51",
+      "title": "https://github.com/storybook-tmp/fortanix-baklava/tree/4188adaf6c469d526064fb8d17dd48a1d6cc4e51",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:57:10.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
       }
     }
   }

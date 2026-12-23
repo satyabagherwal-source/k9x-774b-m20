@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T10:36:21.780Z",
+  "last_updated": "2026-12-23T10:57:11.564Z",
   "total_records": 4672,
   "domains": {
     "A": {
@@ -11777,8 +11777,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "023a6d40eafd2b482ff8d86104e05f0a4b3f07143feb29cec378f38a2c8fd90c",
-      "created_at": "2026-12-19T21:46:13.146Z"
+      "content_hash": "3c58d09b0dfbb7678e6946a4731f60da2b561ee37a2f97c6cdccabc0b146bdd8",
+      "created_at": "2026-12-23T10:57:02.932Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -11837,8 +11837,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "b5ae3af1e7ecd0b9821dfa44268933f53b7daf68c3d337e77768c4fb1d23a58a",
-      "created_at": "2026-12-19T21:47:05.065Z"
+      "content_hash": "2de7bd99f7501c702b0b449f0e4613acc2a9e2a05670076b12d96e6ce5147ebd",
+      "created_at": "2026-12-23T10:57:11.564Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -29695,8 +29695,8 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-research-knowledge-intelligence-maxwell-model-.md",
       "repository": "maxwell-model/Maxwell-V1-Flash",
-      "content_hash": "57d3660c1a2efda25a3032a7b3a2a8615c8fb0e4a3eba539ff6d09161a22742a",
-      "created_at": "2026-12-09T05:18:52.368Z"
+      "content_hash": "468aa07a2df684e4d23c8b8f5b1dea7d583b149a57dfcbf426770e73414dda53",
+      "created_at": "2026-12-23T10:56:54.778Z"
     },
     "DOM-D-5CFF0AF4": {
       "record_id": "DOM-D-5CFF0AF4",
@@ -29848,8 +29848,8 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-learnings-research-knowledge-intelligence-hf-m.md",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
-      "content_hash": "70a8aa66416c0de482c46363803a9f884cb2dd55b00a035646e41f24e2723e4e",
-      "created_at": "2026-12-09T05:19:12.989Z"
+      "content_hash": "5385995f32a5efbf84bbb970e55e20353de04d1ee0ceb963f528ebb2fed46609",
+      "created_at": "2026-12-23T10:57:09.753Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants",
@@ -67740,8 +67740,8 @@
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "49a421b3665d8b531ec031b37ca629a4c943525252d0a28c6d8b0f8584f1768b",
-      "created_at": "2026-12-21T17:32:50.466Z"
+      "content_hash": "47417406395174705536c59cea1b8c30e296b27608a1d593cfb912e291bfb807",
+      "created_at": "2026-12-23T10:56:57.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -67758,8 +67758,8 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-learnings-quality-verification-intelligence-o2sh-onefetch-learning.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "b64840da72e07c4b47cbd5d3f7840d0d419790040d4f4a4b4156d7716806e469",
-      "created_at": "2026-12-21T17:33:07.637Z"
+      "content_hash": "25a062b7797beabc66f683051c4e40dae0978ef8c949ce222517b11c8f931aa6",
+      "created_at": "2026-12-23T10:57:08.327Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core",
