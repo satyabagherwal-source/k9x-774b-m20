@@ -12535,8 +12535,8 @@
     "sourceUrl": "https://huggingface.co/laion/clap-htsat-fused",
     "sourceVersion": "hf-laion-clap-htsat-fused",
     "license": "Open-Source",
-    "contentHash": "ab9e91cc535e5765f11cbff9da9cdee8f3c1cbb473e2cd100880561079898a9d",
-    "lastHarvestedAt": "2026-12-17T07:20:32.821Z",
+    "contentHash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
+    "lastHarvestedAt": "2026-12-23T06:44:21.066Z",
     "learningId": "learn-huggingface-laion-clap-htsat-fused"
   },
   "onehumanbeing-esp32-iphone-agent": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "9301aa8d",
+    "sourceVersion": "b21d8866",
     "license": "AGPL-3.0",
-    "contentHash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
-    "lastHarvestedAt": "2026-12-21T23:05:26.520Z",
+    "contentHash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
+    "lastHarvestedAt": "2026-12-23T06:44:35.497Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

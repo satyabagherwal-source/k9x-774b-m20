@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T06:29:16.778Z",
+  "last_updated": "2026-12-23T06:44:35.510Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18861,14 +18861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
-      "content_hash": "ab9e91cc535e5765f11cbff9da9cdee8f3c1cbb473e2cd100880561079898a9d",
-      "verified_at": "2026-12-17T07:20:32.831Z",
+      "content_hash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
+      "verified_at": "2026-12-23T06:44:21.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:20:32.831Z"
+      "last_updated": "2026-12-23T06:44:21.079Z"
     },
     "onehumanbeing/esp32-iphone-agent": {
       "repository": "onehumanbeing/esp32-iphone-agent",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
-      "verified_at": "2026-12-21T23:05:26.532Z",
+      "content_hash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
+      "verified_at": "2026-12-23T06:44:35.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T23:05:26.532Z"
+      "last_updated": "2026-12-23T06:44:35.509Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

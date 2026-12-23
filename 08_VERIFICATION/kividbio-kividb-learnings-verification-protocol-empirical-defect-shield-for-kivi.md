@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T23:05:39.981Z",
+  "timestamp": "2026-12-23T06:44:42.009Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T23:05:39.981Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T06:44:42.009Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `9301aa8d`  
+> **Source Version**: `b21d8866`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:05:24.267Z  
+> **Timestamp**: 2026-12-23T06:44:33.299Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:05:24.260Z  
+> **Harvest Timestamp**: 2026-12-23T06:44:33.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1116 stars
+- **Stars / Engagement**: 1118 stars
 
 ---
 
@@ -1555,667 +1555,532 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9301aa8d` (2026-12-21)
-**Commit Message**: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (#1236)
+### Incident Patch 1: `4d6c666d` (2026-12-22)
+**Commit Message**: Fix replica-announce-ip reporting in replication (#1164)
 
-* AOF: a start stops on a checkpoint's new log without its old log, first checkpoint included
+* Fix replica-announce-ip reporting in replication
 
-A log on a later save number than the one on disk, with no appendonly.aof.prev
-beside it, stops the start also when there is no save number on disk (no
-checkpoint has finished in the data directory yet). The message names the files
-found and the length the new log records for its old log, and says how to go on:
-put appendonly.aof.prev back, or move appendonly.aof out of the data directory
-and start from dump.kdb. The files are left as they are.
+* Address replica-announce-ip review feedback
 
-* AOF: the turn-over moves the log aside, and syncs the directory, before the new log takes its name
+---------
 
-prepare_new_log, before writes are held, writes and syncs the new log,
-renames appendonly.aof to appendonly.aof.prev and syncs the directory; the
-writer appends to the same open file under its new name. At the turn-over,
-with the log locked, the new log takes the name appendonly.aof (one rename),
-and finish_turn_over syncs the old log and the directory before any of the
-new log's writes is reported synced. A checkpoint 
+Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +24/-0)
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -109,6 +109,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -240,6 +240,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ### Changed
+ ### Fixed
  
-+- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
-+  the new log takes its name.** The checkpoint writes and syncs the new log, moves
-+  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
-+  held; the writer goes on appending to the same file. At the turn-over the new log
-+  takes the name `appendonly.aof` (one rename with the log locked, in place of
-+  two), and the directory is synced before any of its writes is reported synced. A
-+  power failure at any step leaves every log the dataset on disk goes on from under
-+  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
-+  checkpoint that fails before its turn-over gives the log its name back; if it
-+  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
-+  next checkpoint turns the log over from there. From the move to the turn-over the
-+  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
-+  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
-+  the write path is unchanged. The files are those 1.3.0 writes and reads.
-+- **A start with the AOF on stops on a checkpoint's new log without its old log.**
-+  `appendonly.aof` on a later save number than the one on disk, with no
-+  `appendonly.aof.prev` beside it, stops the start also when there is neither a save
-+  number (`dump.kdb.gen`) nor a dump on disk, as at the first checkpoint in a data
-+  directory, as it does after one has finished. A dump and a log without
-+  `dump.kdb.gen`, as a restore leaves them, load as they are.
-+  The message names the files found, the length the new log records for the old log,
-+  and the two ways on: put `appendonly.aof.prev` back and start again, or move
-+  `appendonly.aof` out of the data directory and start from `dump.kdb`. The files are
-+  left as they are.
- - **The compatibility, client smoke and Sentinel workflows compare with Redis 8.12.2.**
-   The three workflows pin `redis:8.12.2` by digest in place of 8.10.3. The nine client
-   libraries get the same replies from both servers, Sentinel fails KiviDB nodes over,
++- **`replica-announce-ip` takes effect.** The replica sends the address to
++  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
++  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
++  or port mapping (#1157). A `replica-announce-ip` already in a configuration
++  file takes effect with this version. After a `CONFIG SET`, the new address
++  is sent when the replica next connects. The master refuses an address of
++  256 bytes or more, as Redis does, and one with a comma or a control
++  character, which Redis takes; the replica then replicates all the same,
++  listed by the address it connects from. `CLUSTER FAILOVER` finds the
++  replica's link by its node id.
++
+ - **A hash given its first field TTL keeps every field for the commands that read it.**
+   `HEXPIRE`, `HPEXPIRE`, `HEXPIREAT`, `HPEXPIREAT`, `HSETEX`, and `HGETEX` with a TTL,
+   on a hash without field TTLs, move its fields into the hash with field TTLs that
 ```
 
-**File**: `docs/ERRORS.md` (modified, +1/-1)
+**File**: `docs/CONFIGURATION.md` (modified, +1/-0)
 ```diff
-@@ -39,7 +39,7 @@ on disk.
- | `dump.kdb cannot be loaded: the snapshot ends inside its {section} section: it is cut short` (or `… inside a section's magic …`, `… before its last database does …`) | `dump.kdb`, the AOF's preamble, a `--preload-file` or a master's full sync is cut short, for example inside the section that holds search indexes, HNSW graphs or index aliases. The key TTLs and function libraries stored after that point would be lost, so since 1.2.1 the image is refused; 1.2.0 and earlier loaded it with a warning (`snapshot index section is unreadable`). In a full sync, the replica keeps its dataset. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. |
- | `dump.kdb cannot be loaded: compressed snapshot: block {n} (at byte {offset}) …` (`… is cut short`, `… does not match its checksum: it is damaged`, `… does not decompress …`), `compressed snapshot: it is cut short after block {n} …, before its end marker`, `… its end marker … is damaged or does not match …`, `… bytes follow its end marker …`, `… its header is damaged …` | A compressed snapshot (written with `rdbcompression yes`, opt-in since 1.3.0) is cut short or damaged: in `dump.kdb`, a `--preload-file`, a backup's base or a master's full sync. Each block is checked before any of it is used, and the file must end with its end marker; one that does not is refused whole, never loaded in part. In a full sync, the replica keeps its dataset and syncs again. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. `kividb kdb-decompress` refuses the file for the same reason. |
- | `appendonly.aof.prev, left by a checkpoint that finished, cannot be kept aside: {e}. dump.kdb was saved with the AOF off since, and may not hold its writes, so it is not removed without a copy. Free disk space in the data directory, or move appendonly.aof.prev out of it, and start again` | A checkpoint finished without removing its old log, and a save with the AOF off came after: the old log may hold writes the snapshot does not, so it is kept aside before it is removed. Keeping it aside failed, usually for lack of disk space on a filesystem without hard links. Nothing has been removed. | Free disk space in `dir`, or move `appendonly.aof.prev` out of `dir` (keep it: it may hold writes the snapshot does not), then start again. |
--| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. | **Now.** Restore a matching pair from a backup, or decide which file to keep and move the other away. |
-+| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…`, `appendonly.aof continues from save number {n}, but there is no save number on disk…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. When the log was started by a checkpoint, the message says so, with the length `appendonly.aof.prev` had then: the log goes on from that old log, which is not in `dir`. The second form is the same with no checkpoint finished in `dir` yet (no `dump.kdb.gen`, and no dump: a dump and a log without `dump.kdb.gen` load as they are). Nothing is changed on disk. | **Now.** Put `appendonly.aof.prev` back (a copy of it, of the length the message gives), or restore a matching pair from a backup, and start again. To start without those writes, move `appendonly.aof` out of `dir`: the server starts from `dump.kdb` (empty if there is none), and the writes in the moved file can be sent to it (`tail -c +17 <file> \| redis-cli --pipe`). |
- | `appendonly.aof ends in a partial record that could not be cut off: {e}` | The AOF ends mid-record (normal after a crash), but the file cannot be truncated to remove it. | Check the file's permissions and the disk. |
- | `appendonly.aof is older than dump.kdb and cannot be started again on it: {e}`, `appendonly.aof cannot be started again on dump.kdb with what was added to it: {e}`, `appendonly.aof.prev cannot be read: {e}` | The log is older than the snapshot (see the `older than dump.kdb` warning below), and a new log could not be made in its place: keeping the old one aside, writing the new one, or syncing `dir` failed. Nothing has been removed: the old logs, and any copy already kept aside, are still in `dir`. | Check the disk space and permissions of `dir`, then start again. |
- | `preload-file '{path}' could not be loaded: {e}` | `preload-file` names a file that is missing, cut short or damaged (`{e}` says which), or not a dataset KiviDB reads. An RDB file's checksum is checked unless `rdbchecksum no` is set. A file of a Dragonfly snapshot in Dragonfly's own format (a `-summary.dfs` file and a `-NNNN.dfs` file for each shard) is refused: by its `.dfs` name; renamed, by the fields Dragonfly 1.32 and later write in these files; and, for a summary from an earlier Dragonfly, as a file Dra
+@@ -138,6 +138,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--aclfile <path>` | none | ACL file to load users from. Not together with `user` lines in the config file |
+ | `--replicaof <HOST> <PORT>` | none | Replicate from a primary |
+ | `--replica-announced-port <port>` | server port (the TLS port with `--tls-replication yes` or `--port 0`) | Port announced to the primary via `REPLCONF listening-port` |
++| `--replica-announce-ip <addr>` | none | Address announced to the primary via `REPLCONF ip-address`: the primary lists the replica by it in `INFO replication` and `ROLE`. Unset, it lists the address the replica connects from. Changeable with `CONFIG SET` (empty unsets); the primary sees it when the replica next connects |
+ | `--replica-priority <n>` | `100` | Sentinel promotes the replica of lowest priority first, and never one of `0`. New in 1.2.1: 1.2.0 has no such flag, and ignores the setting in the file |
+ | `--replica-announced <yes\|no>` | `yes` | Whether Sentinel lists this replica. New in 1.2.1, as above |
+ | `--slowlog-log-slower-than <us>` | off | Slowlog threshold in microseconds (`0` logs every command) |
 ```
 
-**File**: `docs/PERSISTENCE.md` (modified, +27/-0)
+**File**: `docs/SENTINEL.md` (modified, +16/-5)
 ```diff
-@@ -95,6 +95,33 @@ If a checkpoint is stopped part way (a crash, a kill), the previous log is
- kept as `appendonly.aof.prev`. At the next start it is replayed, and then
- the new log, on top of the snapshot the checkpoint started from.
+@@ -96,8 +96,9 @@ See [CONFIGURATION.md](CONFIGURATION.md).
+ ## Addresses
  
-+The log is turned over in two renames, each on disk before the next step.
-+Before writes are held, the checkpoint writes and syncs the new, empty log
-+as `appendonly.aof.rewrite.tmp`, moves `appendonly.aof` to
-+`appendonly.aof.prev` and syncs the directory; the server goes on appending
-+to the same file under its new name. At the turn-over the new log takes the
-+name `appendonly.aof`, the one rename made with the log locked, and the
-+directory is synced again before any write in the new log is reported
-+synced. However a checkpoint stops, a power failure included, every log the
-+dataset on disk goes on from is under one of those three names.
-+
-+From the move to the turn-over, which takes as long as the capture of the
-+dataset, the log is `appendonly.aof.prev` and there is no `appendonly.aof`:
-+a copy of the data directory made then (a backup of the files, not a
-+`BGSAVE` or `BACKUP`) must take `appendonly.aof.prev` with `dump.kdb`, or it
-+holds the dump without the writes since. A checkpoint that fails before its
-+turn-over gives the log its name back; should that rename fail, the server
-+goes on writing to `appendonly.aof.prev` (`aof_current_size` in `INFO`
-+gives its size), a start replays it as the old log of a checkpoint that did
-+not finish, and the next checkpoint turns the log over from there.
-+
-+A start that finds `appendonly.aof` on a later save number than the one on
-+disk, with no `appendonly.aof.prev` beside it, stops, and says what to do
-+(see [ERRORS.md](ERRORS.md)). With no save number on disk (no
-+`dump.kdb.gen`), it stops only when there is no dump either: `dump.kdb` and
-+`appendonly.aof` copied without `dump.kdb.gen`, as a restore leaves them,
-+load as they are.
-+
- ### The old log is complete before the new one is replayed
+ Sentinel learns each replica's address from its master's `INFO
+-replication`, which gives the address the replica connected from. Sentinel
+-and the clients must be able to reach each replica at that address.
++replication`, which gives the address the replica connected from, or the
++one it announces with `replica-announce-ip`. Sentinel and the clients must
++be able to reach each replica at that address.
  
- The old log's last writes and the new log's first ones reach the disk
+ - **They can** on one network, with host networking, or with Sentinel and
+   the clients inside the same Kubernetes cluster (pod IPs).
+@@ -106,9 +107,19 @@ and the clients must be able to reach each replica at that address.
+   `replica-announced-port` gives, for example `172.22.0.3:17602`, and no
+   one outside reaches that.
+ 
+-KiviDB accepts `replica-announce-ip` but does not act on it, so there is no
+-setting that fixes this yet. Run the nodes with host networking, or on
+-addresses everyone can reach.
++Behind NAT or port mapping, set `replica-announce-ip` and
++`replica-announced-port` on each replica to the address and port the others
++reach it on. The replica sends them to its master when it connects; after a
++`CONFIG SET replica-announce-ip`, the master lists the new address once the
++replica reconnects, as in Redis. An address with a comma or a control
++character in it is refused, which Redis does not do: the replica logs the
++refusal and replicates all the same, listed by the address it connects from.
++
++`replica-announced-port` (or `replica-announce-port`, Redis's name for it)
++is read only when the server starts. `CONFIG SET replica-announce-port`
++answers `OK` but does not change the port the replica announces, even when
++it reconnects. To change it, set it in the configuration file, or run
++`CONFIG REWRITE` after the `CONFIG SET`, and restart the replica.
+ 
+ ## Clients
+ 
 ```
 
-**File**: `src/aof.rs` (modified, +228/-33)
+**File**: `src/client_registry.rs` (modified, +6/-0)
 ```diff
-@@ -179,7 +179,20 @@ static AOF_LAST_REWRITE_OK: std::sync::atomic::AtomicBool =
- /// an operator truncating it, a restart), and a *wrong* durability metric is
- /// worse than a slightly more expensive one. `INFO` is not a hot path.
- pub fn current_size() -> u64 {
--    std::fs::metadata(AOF_PATH).map(|m| m.len()).unwrap_or(0)
-+    std::fs::metadata(log_path()).map(|m| m.len()).unwrap_or(0)
-+}
-+
-+/// The name of the file the writer appends to: `appendonly.aof`, or
-+/// `appendonly.aof.prev` from a checkpoint's move of the log aside to its
-+/// turn-over (see [`prepare_new_log`]), and after a checkpoint that failed
-+/// before its turn-over could not give the log its name back (see
-+/// [`put_log_back`]).
-+fn log_path() -> &'static str {
-+    if LOG_MOVED_ASIDE.load(Ordering::Relaxed) {
-+        AOF_PREV_PATH
-+    } else {
-+        AOF_PATH
-+    }
- }
+@@ -645,6 +645,9 @@ pub struct ClientInfo {
+     /// connection turns into a replica link, so the master can list the
+     /// replica by the port it serves clients on.
+     pub replica_listening_port: u16,
++    /// Address announced with `REPLCONF ip-address`, empty if none: what the
++    /// master lists the replica by in place of this connection's address.
++    pub replica_ip_address: String,
+     /// The cluster node id given with `REPLCONF node-id`, if any: read when
+     /// the connection turns into a replica link.
+     pub replica_node_id: Option<String>,
+@@ -714,6 +717,7 @@ impl ClientInfo {
+             glide: false,
+             resp: 2,
+             replica_listening_port: 0,
++            replica_ip_address: String::new(),
+             replica_node_id: None,
+             replica_run_id: None,
+             replica_takes_digest: false,
+@@ -1317,6 +1321,7 @@ impl ClientRegistryInner {
+                 glide: c.glide,
+                 resp: c.resp,
+                 replica_listening_port: c.replica_listening_port,
++                replica_ip_address: c.replica_ip_address.clone(),
+                 replica_node_id: c.replica_node_id.clone(),
+                 replica_run_id: c.replica_run_id.clone(),
+                 replica_takes_digest: c.replica_takes_digest,
+@@ -1365,6 +1370,7 @@ impl ClientRegistryInner {
+             glide: c.glide,
+             resp: c.resp,
+             replica_listening_port: c.replica_listening_port,
++            replica_ip_address: c.replica_ip_address.clone(),
+             replica_node_id: c.replica_node_id.clone(),
+             replica_run_id: c.replica_run_id.clone(),
+             replica_takes_digest: c.replica_takes_digest,
+```
+
+**File**: `src/cluster/bus/heartbeat.rs` (modified, +82/-17)
+```diff
+@@ -17,6 +17,7 @@ use crate::cluster::bus::BusMessage;
+ use crate::cluster::bus::dialer;
+ use crate::cluster::node::{NodeFlags, NodeId, node_id_str};
+ use crate::cpus::BuilderExt as _;
++use crate::replication::{ReplState, ReplicaWanted, links_of_replicas};
+ use std::sync::Arc;
+ use std::sync::atomic::Ordering;
+ use std::time::Duration;
+@@ -948,6 +949,22 @@ pub const MANUAL_FAILOVER_TIMEOUT: Duration = Duration::from_secs(5);
+ /// until it knows: see `ClusterState::hold_writes_until_confirmed`.
+ const MANUAL_FAILOVER_PAUSE: Duration = Duration::from_secs(10);
  
- /// Bytes the AOF held at the last rewrite (or at startup). See [`AOF_BASE_SIZE`].
-@@ -599,6 +612,58 @@ fn old_log_end_on_disk(log: &[u8]) -> std::io::Result<OldLogEnd> {
-     old_log_end(log, prev_len, |len| hash_of_end_of(&prev, len))
- }
- 
-+/// The length the record at the start of `log` gives the old log it goes on
-+/// from (see [`old_log_end_record`]); `None` if it has no such record.
-+fn recorded_old_log_len(log: &[u8]) -> Option<u64> {
-+    aof_delta_generation(log)?;
-+    let (cmd, _) = parse_one_command(&log[AOF_DELTA_HEADER_LEN..])?;
-+    as_old_log_end(&cmd).map(|(len, _)| len)
-+}
-+
-+/// Stop a start whose log, `log`, goes on from save number `aof_generation`,
-+/// past `dump_generation`, the save number on disk (0: none), with no old log
-+/// beside it: the dump it goes on from is not here, nor, for the new log of a
-+/// checkpoint that did not finish, the old log. Its writes would be applied
-+/// over a dataset without the ones before them. Nothing is changed on disk,
-+/// and the message says which files were found and what can be done.
-+fn refuse_log_after_another_save(log: &[u8], aof_generation: u64, dump_generation: u64) -> ! {
-+    let found = if dump_generation == 0 {
-+        format!(
-+            "{AOF_PATH} continues from save number {aof_generation}, but there is no save number \
-+             on disk (no {AOF_GEN_PATH}: no checkpoint has finished in this data directory): the \
-+             log and the dataset on disk do not belong together, and the writes made before \
-+             save number {aof_generation} are in neither"
-+        )
-+    } else {
-+        format!(
-+            "{AOF_PATH} continues from save number {aof_generation}, but dump.kdb is save number \
-+             {dump_generation}: the two files do not belong together, and the writes made \
-+             between those saves are in neither"
-+        )
++/// The newest link of `replica_id`, matched as [`links_of_replicas`] does.
++fn link_of_replica(
++    repl_state: &ReplState,
++    replica_id: &NodeId,
++    ip: String,
++    port: u16,
++) -> Option<u64> {
++    let wanted = ReplicaWanted {
++        node_id: node_id_str(replica_id).to_string(),
++        ips: vec![ip],
++        ports: vec![port],
 +    };
-+    let started = match recorded_old_log_len(log) {
-+        Some(len) => format!(
-+            " {AOF_PATH} was started by a checkpoint after {AOF_PREV_PATH}, which was {len} bytes \
-+             long then and holds the writes made since the dump that checkpoint started from; \
-+             there is no {AOF_PREV_PATH} in the data directory."
-+        ),
-+        None => format!(
-+            " Neither the dump of save number {aof_generation} nor an {AOF_PREV_PATH} that \
-+             {AOF_PATH} goes on from is in the data directory."
-+        ),
-+    };
-+    log_fatal!(
-+        "{found}.{started} To load those writes, put {AOF_PREV_PATH} back (or the dump.kdb and \
-+         {AOF_GEN_PATH} of save number {aof_generation}) and start again: {AOF_PATH} is left \
-+         as it is. To start without them, move {AOF_PATH} out of the data directory: the \
-+         server then starts from what dump.kdb holds (empty if there is none), and the writes \
-+         in the file moved can be sent to it (`tail -c +17 <file> | redis-cli --pipe`; a first \
-+         record KIVIDB.AOF-OLD-LOG-END is refused as an unknown command and changes nothing), \
-+         knowing that the writes before them are not in the dataset"
-+    );
-+    std::process::exit(1);
++    let found = links_of_replicas(&[wanted], &repl_state.replica_links());
++    found[0].ids.iter().copied().max()
 +}
 +
- /// Say, at a start, that the old log of a checkpoint that did not finish
- /// stops short of where the new log goes on from, and what is done.
- fn warn_of_short_old_log(why: &str) {
-@@ -2265,32 +2330,62 @@ const TURN_OVER_APPENDING: &str = "appendonly.aof.prev.len";
- // Stopped at any point, a turn-over leaves files that recovery reads as they
- // were before it or as they are after it (see [`recover_turn_over`]). The
- // new, empty log is written in full first, under a name of its own; then the
--// log is moved aside, and the new one takes its name. It used to be the
--// other way round: a crash after the log was moved aside left
--// `appendonly.aof.prev` and no log at all, and a start that found no log
--// replayed nothing, `.prev` included — every write since the snapshot lost.
-+// log is moved aside, and the new one takes its name. Stopped in between,
-+// the new log is there to take the name, and a start that finds
-+// `appendonly.aof.prev` with no log beside i
-```
-
-**File**: `tests/checkpoint.rs` (modified, +480/-9)
-```diff
-@@ -826,6 +826,95 @@ fn a_crash_while_the_log_is_turned_over_loses_nothing() {
+ /// The master's side of `CLUSTER FAILOVER`: stop accepting writes, and tell
+ /// the replica how far it has to read to have everything.
+ ///
+@@ -1010,21 +1027,9 @@ pub(crate) async fn answer_mfstart(
+         let _ = barrier_rx.await;
      }
- }
  
-+/// A checkpoint's turn-over leaves its new log under the log's name and the
-+/// old log as `appendonly.aof.prev`. A data directory with the new log and
-+/// without the old log (taken away here) holds the old log's writes in no
-+/// file: the start is refused, whether a checkpoint finished before (the
-+/// dump has a save number) or this is the first one (there is none). The
-+/// message names the files and what to do, the log is left as it is, and
-+/// with the old log put back the start loads everything.
-+#[test]
-+fn a_new_log_without_its_old_log_stops_the_start_saying_what_to_do() {
-+    for &io in io_models() {
-+        for earlier in [false, true] {
-+            let what = format!("{io}, a checkpoint finished before: {earlier}");
-+            let mut server = Server::start(io, "turn-over-syncing");
-+            let mut c = server.conn();
-+            let mut held = 1;
-+            if earlier {
-+                fill(&mut c, "dumped", 100);
-+                send(&mut c, &["SAVE"]);
-+                server.pass("turn-over-syncing.1");
-+                assert!(c.read().ok(), "{what}");
-+                held = 2;
-+            }
-+            fill(&mut c, "k", 300);
-+            durable(&mut c);
-+            assert_eq!(c.cmd(&["BGREWRITEAOF"]).s(), STARTED, "{what}");
-+            assert!(
-+                server.reached(&format!("turn-over-syncing.{held}"), LONG),
-+                "{what}"
-+            );
-+            drop(c);
-+            server.kill();
-+            server.release(&format!("turn-over-syncing.{held}"));
-+            server.failpoints.clear();
-+            let prev = server.dir.join("appendonly.aof.prev");
-+            let old = std::fs::read(&prev).unwrap();
-+            std::fs::remove_file(&prev).unwrap();
-+            let log = std::fs::read(server.dir.join("appendonly.aof")).unwrap();
+-    // Find this replica's replication link. The master lists a replica by the
+-    // IP its connection came from and the port it announced; the cluster
+-    // knows it by the address it advertises. Those agree on the port, and
+-    // usually on the IP — but not behind NAT or an announce address, so an
+-    // exact match is preferred and a port match accepted.
+-    let target = {
+-        let peers: Vec<(u64, String, u16)> = repl_state.replica_peers.lock().clone();
+-        let progress = repl_state.replica_progress.lock();
+-        let same_port = || peers.iter().filter(|(_, _, port)| *port == replica_addr.1);
+-        same_port()
+-            .find(|(_, ip, _)| *ip == replica_addr.0)
+-            .or_else(|| same_port().next())
+-            .and_then(|(id, _, _)| progress.get(id))
+-            .map(|p| p.base + p.sent.load(Ordering::Relaxed))
+-    };
++    let target = link_of_replica(repl_state, &replica_id, replica_addr.0, replica_addr.1)
++        .and_then(|link| repl_state.replica(link))
++        .map(|p| p.base + p.sent.load(Ordering::Relaxed));
+     let Some(target_offset) = target else {
+         // The replica is not attached; there is nothing to hand over.
+         if !already_held {
+@@ -1340,8 +1345,10 @@ fn now_ms_local() -> u64 {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{Answer, data_too_old, stand_refusal, still_owner};
+-    use crate::cluster::node::{NODE_ID_ZERO, NodeId};
++    use super::{Answer, data_too_old, link_of_replica, stand_refusal, still_owner};
++    use crate::cluster::node::{NODE_ID_ZERO, NodeId, node_id_str};
++    use crate::replication::{HubMsg, ReplState, start_hub};
++    use std::sync::Arc;
+ 
+     fn id(n: u8) -> NodeId {
+         let mut id = NODE_ID_ZERO;
+@@ -1447,4 +1454,62 @@ mod tests {
+         // Factor 0 lets such a replica stand, as in Redis.
+         assert_eq!(stand_refusal(false, 0, now, timeout, ping, 0), None);
+     }
 +
-+            // Not `restart`: it waits for the server to answer.
-+            server.child = launch(&server.dir, server.port, server.io, "", true);
-+            server.wait_exit();
-+            let status = server.child.wait().unwrap();
-+            assert!(!status.success(), "{what}: {status:?}");
-+            let said = std::fs::read_to_string(server.dir.join("server.log")).unwrap();
-+            let found = if earlier {
-+                "appendonly.aof continues from save number 2, but dump.kdb is save number 1: the \
-+                 two files do not belong together"
-+            } else {
-+                "appendonly.aof continues from save number 1, but there is no save number on disk \
-+                 (no dump.kdb.gen: no checkpoint has finished in this data directory)"
-+            };
-+            assert!(said.contains(found), "{what}: {said}");
-+            assert!(
-+                said.contains(&format!(
-+                    "appendonly.aof was started by a checkpoint after appendonly.aof.prev, which \
-+                     was {} bytes long then",
-+                    old.len()
-+                )),
-+                "{what}: {said}"
-+            );
-+            assert!(
-+                said.contains(
-+                    "To load those writes, put appendonly.aof.prev back (or the dump.kdb and \
-+                     dump.kdb.gen of save number"
-+                ),
-+                "{what}: {said}"
-+            );
-+            assert!(
-+                said.contains(
-+                    "To start without them, move appendonly.aof out of the data directory"
-+                ),
-+                "{what}: {said}"
-+            );
-+            assert_eq!(
-+                std::fs::read(server.dir.join("appendonly.aof")).unwrap(),
-+                log,
-+                "{what}: the log was changed"
-+            );
-+
-+            // The old log put back: everything loads, the checkpoint's old
-+            // log and then its new one.
-+            std::fs::write(&prev, &old).unwrap();
-+            let mut c = server.restart();
-+            let dumped = if earlier { 100 } else { 0 };
-+            assert_eq!(c.cmd(&["DBSIZE"]).i(), 300 + dumped, "{what}");
-+        }
++    fn attach(state: &ReplState, link: u64, node: Option<u8>, ip: &str) {
++        state.note_replica_node_id(link, node.map(|n| node_id_str(&id(n)).to_string()));
++        state.register_replica(link, ip.to_string(), 7001, 0);
 +    }
-+}
 +
- /// What a crash in that window left before 1.1.3 — `appendonly.aof.prev`,
- /// and no log or an empty one (the writer creates it at start) — is
- /// recovered from too.
-@@ -2790,6 +2879,13 @@ struct Synced {
-     lengths: std::collections::HashMap<u64, u64>,
-     /// The directory was synced after the last turn-over.
-     dir_since_turn_over: bool,
-+    /// The last turn-over's log was moved aside, and the directory synced,
-+    /// before the turn-over: of its renames, the first was on disk before
-+    /// the second was made.
-+    moved_aside_ahead: bool,
-+    /// The log was moved aside, and nothing since: not the directory synced,
-+    /// not the turn-over made.
-+    move_pending: bool,
- }
- 
- #[cfg(unix)]
-@@ -2798,19 +2894,33 @@ impl Synced {
-         let notes = std::fs::read_to_string(dir.join("synced-lengths.test")).unwrap_o
++    fn link_of(state: &ReplState, node: u8) -> Option<u64> {
++        link_of_replica(state, &id(node), format!("10.0.0.{node}"), 7001)
++    }
++
++    #[tokio::test]
++    async fn a_manual_failover_finds_a_replicas_link_by_its_node_id() {
++        for order in [[11, 12], [12, 11]] {
++            let state = Arc::new(ReplState::new_master());
++            let hub = start_hub(Arc::clone(&state));
++            for link in order {
++                match link {
++                    11 => attach(&state, 11, Some(1), "203.0.113.1"),
++                    _ => attach(&state, 12, Some(2), "10.0.0.1"),
++                }
++            }
++            assert_eq!(link_of(&state, 1), Some(11), "{order:?}");
++            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
++            assert_eq!(link_of(&state, 3), None, "{order:?}");
++
++            hub.send(HubMsg::Deregister(11)).unwrap();
++            let (done, settled) = tokio::sync::oneshot::channel();
++            hub.send(HubMsg::Barrier(done)).unwrap();
++            settled.await.unwrap();
++            assert_eq!(link_of(&state, 1), None, "{order:?}");
++            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
++        }
++        // A reconnected replica reads only its newest link, whichever registered first.
++        let state = ReplState::new_master();
++        attach(&state, 22, Some(1), "203.0.113.1");
++        attach(&state, 21, Some(1), "203.0.113.1");
++        assert_eq!(link_of(&state, 1), Some(22));
++    }
++
++    #[test]
++    fn a_manual_failover_finds_a_link_without_a_node_id_
 ```
 
----
-
-### Incident Patch 2: `248363b4` (2026-12-21)
-**Commit Message**: docs: numbers for every 1.3.0 gain; RedisVL in the compat job (#784)
-
-* docs: numbers for every 1.3.0 gain; RedisVL in the compat job
-
-CHANGELOG [Unreleased]: each performance, memory and latency entry now
-states what was measured, before and after, and on what machine, taken
-from its PR: the cluster reshard (#294), search and MIGRATE connections
-(#723, #726), stream memory and its read cost (#683, new entry), pending
-entry memory (#637: 7 B, not about 5), string.format's cost (#747), the
-SAVE stall (#605), and the setups of #751, #752, #753, #754 and #697.
-The SCAN baseline (#751) is now master before #757 and #769.
-
-docs/PERFORMANCE.md: "What 1.3.0 changed", one row per gain and a table
-of what the gains cost, with the PRs' own measurements until the release
-regression suite re-records them on one VM.
-
-benchmarks/redisvl-compat: ci.sh per the compat contract, and --junitxml
-and --json flags on the harness, so compat.yml runs it as a fifth step.
-
-* compat: skip the redisvl step for releases before 1.3.0
-
-RedisVL's HybridQuery needs FT.HYBRID ... SCORER (#767), so a 1.2.x image
-would fail eight checks on every weekly run until 1.3.0 ships. The step
-reads the tag of KIVIDB_IMAGE and
-
-**File**: `.github/workflows/compat.yml` (modified, +18/-0)
+**File**: `src/commands/server.rs` (modified, +30/-1)
 ```diff
-@@ -76,6 +76,24 @@ jobs:
-         timeout-minutes: 15
-         run: benchmarks/ci/run-harness.sh gptcache
- 
-+      # RedisVL's HybridQuery needs FT.HYBRID ... SCORER, which KiviDB has from 1.3.0 (#767):
-+      # releases before it would fail eight checks every week, so they are skipped. A tag that is
-+      # not vMAJOR.MINOR.PATCH (a master build given by hand, say) always runs.
-+      - name: redisvl
-+        if: ${{ !cancelled() }}
-+        timeout-minutes: 5
-+        run: |
-+          tag=${KIVIDB_IMAGE##*/}
-+          tag=${tag%%@*}
-+          case $tag in *:*) tag=${tag#*:} ;; *) tag= ;; esac
-+          if [[ $tag =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)(-.*)?$ ]] &&
-+            (( BASH_REMATCH[1] < 1 || (BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 3) )); then
-+            echo "::notice title=redisvl::skipped for $tag: RedisVL's HybridQuery needs KiviDB 1.3.0 or later (#767)"
-+            printf '### redisvl\n\nSkipped: `%s` is older than 1.3.0, which RedisVL'"'"'s HybridQuery needs (#767).\n\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
-+            exit 0
-+          fi
-+          benchmarks/ci/run-harness.sh redisvl
-+
-       - name: langchain
-         if: ${{ !cancelled() }}
-         timeout-minutes: 5
+@@ -119,6 +119,8 @@ fn replication_and_cluster_config(ctx: &Ctx) -> Vec<(&'static str, String)> {
+             "replica-announced",
+             yes_no(rs.replica_announced.load(Relaxed)),
+         ),
++        ("replica-announce-ip", rs.replica_announce_ip()),
++        ("slave-announce-ip", rs.replica_announce_ip()),
+         (
+             "replica-full-sync-guard",
+             rs.full_sync_guard().as_str().to_string(),
+@@ -945,6 +947,11 @@ fn config_set_one(ctx: &mut Ctx, param: &str, value: &str, restoring: bool) -> V
+                 }
+                 _ => Some(resp_error("ERR argument must be 'yes' or 'no'")),
+             },
++            // Takes effect at the next handshake, as in Redis; the current link stays.
++            "replica-announce-ip" | "slave-announce-ip" => {
++                ctx.repl_state.set_replica_announce_ip(value);
++                Some(resp_simple("OK"))
++            }
+             "repl-timeout" => match value.parse::<u64>() {
+                 Ok(v) if v >= 1 => {
+                     ctx.repl_state
+@@ -6519,7 +6526,8 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+             // Replica sends: REPLCONF listening-port <port>
+             //                REPLCONF capa psync2
+             //                REPLCONF ACK <offset>  (periodic heartbeat)
+-            // We accept all subcommands and respond OK. ACKs are read off the
++            // We accept all subcommands and respond OK, except an
++            // `ip-address` too long or not fit for `INFO`. ACKs are read off the
+             // replica link itself once the connection has been handed over.
+             // A replica in its handshake from here on: `timeout` leaves it
+             // alone (`ClientRegistry::close_idle`).
+@@ -6537,6 +6545,27 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+                         info.replica_listening_port = port;
+                     });
+                 }
++                if cmd[i].eq_ignore_ascii_case(b"ip-address") {
++                    let ip = cmd[i + 1];
++                    if ip.len() >= 256 {
++                        return Some(resp_error(&format!(
++                            "ERR REPLCONF ip-address provided by replica instance is too long: \
++                             {} bytes",
++                            ip.len()
++                        )));
++                    }
++                    let ip = String::from_utf8_lossy(ip).into_owned();
++                    // Redis takes these, but they would break the `slaveN` line of `INFO`.
++                    if ip.contains(|c: char| c == ',' || c.is_control()) {
++                        return Some(resp_error(
++                            "ERR REPLCONF ip-address provided by replica instance contains a \
++                             comma or a control character",
++                        ));
++                    }
++                    ctx.client_registry.update(ctx.client_id, |info| {
++                        info.replica_ip_address = ip;
++                    });
++                }
+                 // A cluster replica's node id: its link is told apart by it
+                 // (`replication::links_of_replicas`).
+                 if cmd[i].eq_ignore_ascii_case(b"node-id")
 ```
 
-**File**: `CHANGELOG.md` (modified, +70/-12)
+**File**: `src/config.rs` (modified, +27/-4)
 ```diff
-@@ -988,6 +988,31 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+@@ -382,6 +382,12 @@ pub struct Config {
+     #[arg(long, default_value_t = 0)]
+     pub replica_announced_port: u16,
  
- ### Changed
- 
-+- **Streams take 10 to 25 times less memory (#683).** An entry was a tree
-+  node of its own, with each field and value allocated apart; entries are
-+  now packed into blocks that share their field names, with delta-encoded
-+  IDs. `used_memory` per entry, before and after, on an Azure D32s_v5
-+  (Linux x86-64, one thread): one field `f`=`v`, a million entries in one
-+  stream, 158.4 to 6.1 bytes (RSS 192.0 to 6.6); one field with an 8-byte
-+  value, 158.4 to 13.2; one field over 1,000 streams of 1,000 entries,
-+  159.0 to 14.0; five fields with the same names, 200,000 entries, 478.5 to
-+  51.2; five fields under four sets of names in turn, 478.5 to 70.4; five
-+  fields with names of their own, 498.6 to 101.1; one field with a 200-byte
-+  value, 350.9 to 215.8. A million one-field entries take 22 MB of process
-+  RSS, down from 207 MB. (These were measured with an anchor every 16
-+  entries; the released layout has one every 8, which adds about 0.13 bytes
-+  an entry.) Reading costs more instructions, since entries are decoded as
-+  they are returned: under callgrind on Linux aarch64, `XDEL` +3.7%,
-+  `XRANGE … COUNT 1` +3.4%, `XRANGE … COUNT 10` +5.7% with one field and
-+  +7.4% with five, `XREAD COUNT 10` +5.8%, while a five-field `XADD` takes
-+  about 21% fewer. In throughput on an Apple Silicon laptop, commands moved
-+  between -5% (`XREADGROUP` of a consumer's history) and +15% (`XRANGE` of
-+  one ID). A payload whose entries are out of order (a crafted `RESTORE` or
-+  RDB file) is sorted once at the end of its load: 2.0 s for 3.2 million
-+  shuffled entries, where 1.2 took 0.82 s; entries in order load in 85 ms
-+  instead of 271 ms. Snapshots, `DUMP` payloads, replication and the AOF
-+  keep their formats, in both directions.
++    /// This replica's announced address (for REPLCONF ip-address), listed by
++    /// the master in `INFO replication` and `ROLE`. Empty = the address it
++    /// connects from.
++    #[arg(long, alias = "slave-announce-ip", default_value = "")]
++    pub replica_announce_ip: String,
 +
- - **An atomic slot migration holds client writes on the source for a few
-   milliseconds at a time while it captures the slots.** The first cut
-   through the write stream attaches the tap and lists the keys' names: that
-@@ -4259,7 +4284,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   with 14 significant digits and `10 / 2` as `5`, and `cmsgpack` packs `10 / 2` as
-   an integer and `1.5` as a 32-bit float. The docs now say scripts run on
-   Lua 5.4 and list what differs from Redis, with workarounds
--  ([SCRIPTS.md](docs/SCRIPTS.md)).
-+  ([SCRIPTS.md](docs/SCRIPTS.md)). The check costs 201 to 368 more
-+  instructions per `string.format` call (callgrind, 200,000 calls in one
-+  `EVAL`): `EVALSHA` of a script of 20 `string.format` calls went from
-+  60.0k to 57.4k requests a second (-4.4%, `redis-benchmark -c 50`, Azure
-+  D4s_v5). A script with no `string.format` call measured 84k and 80k a
-+  second, within that VM's run-to-run noise.
- 
- - **Memory freed by a large delete goes back to the system once the server
-   is idle (#753).** Deleting a hash of 3M fields left `used_memory` at
-@@ -4272,6 +4302,10 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   tens of milliseconds: `MEMORY PURGE` gives the memory back on demand.
-   `INFO memory` has `allocator_trims` and `allocator_trims_skipped_busy`;
-   `allocator-give-back no` turns it off. Linux builds on glibc only.
-+  Measured on an Azure D4s_v5 (glibc 2.39), with the server idle after the
-+  delete: RSS is at 16.9 MiB 1.5 s after the 3M-field `DEL` and 16.8 MiB
-+  after the `HDEL`s. Redis 8.10.2 on the same VM went from 75.8 to
-+  62.7 MiB over about 10 s, and from 39.1 to 13.5 MiB over about 7 s.
- 
- - **A shard's table grows without holding up other clients (#752).** A
-   full table grew in one step, every key hashed again with the shard
-@@ -4286,6 +4320,9 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
-   to live, every 20 s, now hands the shard to a waiting writer between its
-   turns instead of taking it back first. The longest `PING` is now 21 ms
-   at 8 million keys and 20-24 ms at 17.5 million (Redis: 17-18 ms).
-+  Measured on an Azure D4s_v5 with the issue's harness: pipelines of 2,000
-+  `SET`s of 16-byte values from redis-py, and a `PING` every millisecond on
-+  another connection. Loading takes the same time.
- 
- - **An atomic slot import that does not complete keeps the keys the node
-   held of those slots before it (#745).** A canceled, failed or timed-out
-@@ -4302,8 +4339,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
- - **A long `KEYS`, `SCAN` or `DEL` of a big value no longer holds up every
-   other connection on the Tokio I/O model (#754).** The Tokio worker that
-   got such a command was often the one waiting on the sockets for everyone,
--  so a `PING` on another connection waited for the whole command (140 ms
--  behind a `KEYS` over 2M keys). That work now runs with the worker's other
-+  so a `PING` on another connection waited for the whole comman
+     /// Where this replica stands when Sentinel picks one to promote (Redis
+     /// `replica-priority`, reported as `slave_priority` by `INFO
+     /// replication`): a lower one goes first, and 0 is never promoted.
+@@ -833,6 +839,7 @@ impl Default for Config {
+             io_model: IoModel::default(),
+             replicaof: None,
+             replica_announced_port: 0,
++            replica_announce_ip: String::new(),
+             replica_priority: 100,
+             replica_announced: true,
+             requirepass: "".into(),
+@@ -999,6 +1006,7 @@ impl Config {
+             io_model: IoModel::Tokio,
+             replicaof: None,
+             replica_announced_port: 0,
++            replica_announce_ip: String::new(),
+             replica_priority: 100,
+             replica_announced: true,
+             requirepass: "".to_string(),
+@@ -1350,13 +1358,16 @@ impl Config {
+     pub fn with_values(&self, values: &[(String, String)]) -> Config {
+         let mut config = self.clone();
+         for (name, value) in values {
+-            // A password or a user name is taken whole, spaces, quotes and
+-            // all; empty unsets it.
++            // A password, a user name or an announced replica address is
++            // taken whole, spaces, quotes and all; empty unsets it.
+             let secret = match name.to_ascii_lowercase().as_str() {
+                 "requirepass" => Some(&mut config.requirepass),
+                 "masterauth" | "primaryauth" => Some(&mut config.masterauth),
+                 "masteruser" | "primaryuser" => Some(&mut config.masteruser),
+                 "cluster-bus-secret" => Some(&mut config.cluster_bus_secret),
++                "replica-announce-ip" | "slave-announce-ip" => {
++                    Some(&mut config.replica_announce_ip)
++                }
+                 _ => None,
+             };
+             if let Some(field) = secret {
+@@ -1779,6 +1790,12 @@ impl Config {
+                 self.replica_announced_port
+             ));
+         }
++        if !self.replica_announce_ip.is_empty() {
++            out.push_str(&format!(
++                "replica-announce-ip {}\n",
++                quote(&self.replica_announce_ip)
++            ));
++        }
+         // Read on every start, so kept as the file had it.
+         if !self.preload_file.is_empty() {
+             out.push_str(&format!("preload-file {}\n", quote(&self.preload_file)));
+@@ -2324,6 +2341,9 @@ impl Config {
+             "replica-announced-port" | "replica-announce-port" | "slave-announce-port" => {
+                 set!(replica_announced_port, number(key, one()?)?)
+             }
++            "replica-announce-ip" | "slave-announce-ip" => {
++                set!(replica_announce_ip, one()?.to_string())
++            }
+             "replica-priority" | "slave-priority" => {
+                 let priority: u32 = number(key, one()?)?;
+                 if priority > i32::MAX as u32 {
+@@ -3535,8 +3555,8 @@ mod config_file_tests {
+             repl-backlog-size 1mb\nrepl-backlog-ttl 1\nrepl-diskless-load swapdb\n\
+             hll-write-format redis\n\
+             replica-full-sync-guard off\nreplica-full-sync-guard-ratio 1\n\
+-            replica-announced-port 1\nreplica-priority 1\nreplica-announced no\n\
+-            replicaof h 1\nstream-idmp-duration 1\n\
++            replica-announced-port 1\nreplica-announce-ip a\nreplica-priority 1\n\
++            replica-announced no\nreplicaof h 1\nstream-idmp-duration 1\n\
+             stream-idmp-maxsize 1\nbackupdirname b\nbackup-sealed-ttl 1\npreload-file f\n\
+             tls-port 1\ntls-cert-file f\ntls-key-file f\ntls-ca-cert-file f\n\
+             tls-cluster no\ntls-replication no\ntls-client-cert-file f\ntls-client-key-file f\n\
+@@ -3631,6 +3651,7 @@ mod config_file_tests {
+             dir: tmp.path().join("data dir").to_string_lossy().into_owned(),
+             io_model: IoModel::Tokio,
+             replica_announced_port: 7100,
++            replica_announce_ip: "10.9.8.7".into(),
+             preload_file: "/backups/seed.kdb".into(),
+             tls_port: 6390,
+             tls_cert_file: "/etc/kividb/server.crt".into(),
+@@ -3651,6 +3672,7 @@ mod config_file_tests {
+         assert_eq!(back.dir, config.dir, "{written}");
+         assert_eq!(back.io_model, IoModel::Tokio, "{written}");
+         assert_eq!(back.replica_announced_port, 7100, "{written}");
++        assert_eq!(back.replica_announce_ip, "10.9.8.7", "{written}");
+         assert_eq!(back.preload_file, config.preload_file, "{written}");
+         assert_eq!(back.tls_port, 6390, "{written}");
+         assert_
 ```
 
-**File**: `benchmarks/README.md` (modified, +1/-0)
+**File**: `src/replication/mod.rs` (modified, +31/-16)
 ```diff
-@@ -57,6 +57,7 @@ add a step for it to `compat.yml` with its own `timeout-minutes`.
- | `semantic-kernel` | semantic-kernel 1.47.0 | a few seconds, after a `uv sync` of several minutes |
- | `haystack-valkey` | valkey-haystack 1.0.0 | under 30 s |
- | `gptcache` | GPTCache 0.1.44 | 1 to 5 min (the first run downloads its ONNX model) |
-+| `redisvl` | redisvl 0.32.0, through this folder's own harness (67 checks) | seconds, after an install of under a minute (not yet timed in CI) |
- | `langchain` | langchain-redis 0.2.6, through this folder's own harness (33 checks) | under 10 s in all, the install included |
- | `langgraph` | langgraph-checkpoint-redis 0.6.0 with langgraph 1.2.19, through this folder's own harness (23 checks) | under 10 s in all, the install included |
- | `llamaindex` | llama-index-core 0.14.25 with its Redis stores, through this folder's own harness (54 checks) | under 10 s in all, the install included |
-```
-
-**File**: `benchmarks/redisvl-compat/ci.sh` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env bash
-+# CI entry point for this harness (the contract is in benchmarks/README.md).
-+#   ci.sh setup DIR              a Python 3.12 venv with requirements.txt (redisvl 0.32.0, redis-py 8.1.0, ...)
-+#   ci.sh run DIR PORT OUT.xml   redisvl_kividb_compat.py against 127.0.0.1:PORT, as JUnit XML
-+# The checks are this folder's harness, which drives RedisVL's own SearchIndex, HybridQuery,
-+# AggregateHybridQuery, SemanticCache and SemanticRouter (REPORT.md). A stub plays the embedding
-+# model, so nothing is downloaded beyond the pinned packages and no API key is needed. Any port works.
-+set -euo pipefail
-+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-+cmd=${1:-} dir=${2:-}
-+case $cmd in
-+  setup)
-+    rm -rf "$dir/venv"
-+    uv venv -q --python 3.12 "$dir/venv"
-+    VIRTUAL_ENV=$dir/venv uv pip install -q -r "$here/requirements.txt"
-+    ;;
-+  run)
-+    port=$3 out=$4
-+    # The harness exits 1 when a check fails: that is a result, written to OUT.xml, not a failed run.
-+    timeout 300 "$dir/venv/bin/python" "$here/redisvl_kividb_compat.py" \
-+      --url "redis://127.0.0.1:$port" --label ci --json "$dir/results.json" --junitxml "$out" || true
-+    test -s "$out"
-+    ;;
-+  *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
-+esac
-```
-
-**File**: `benchmarks/redisvl-compat/redisvl_kividb_compat.py` (modified, +45/-3)
-```diff
-@@ -10,8 +10,11 @@
-   python redisvl_kividb_compat.py --url redis://127.0.0.1:6380 --label kividb
-   python redisvl_kividb_compat.py --url redis://127.0.0.1:6399 --label redis8
+@@ -220,6 +220,8 @@ pub struct ReplState {
+     /// promoted, and `replica_announced`).
+     pub replica_priority: AtomicU32,
+     pub replica_announced: AtomicBool,
++    /// `replica-announce-ip`, sent to the master with `REPLCONF ip-address`.
++    replica_announce_ip: RwLock<String>,
+     /// Set by a shutdown once no command runs: nothing more goes into the
+     /// write stream, not even the replica `PING` or a key that expires. See
+     /// [`end_stream_for_shutdown`].
+@@ -855,6 +857,7 @@ impl ReplState {
+             shutdown_timeout_secs: AtomicU64::new(10),
+             replica_priority: AtomicU32::new(100),
+             replica_announced: AtomicBool::new(true),
++            replica_announce_ip: RwLock::new(String::new()),
+             stream_closed: AtomicBool::new(false),
+             hll_write_redis: AtomicBool::new(false),
+             min_replicas_to_write: AtomicU32::new(0),
+@@ -1254,6 +1257,21 @@ impl ReplState {
+             .collect()
+     }
  
--Writes results-<label>.json next to the script. Run the same command against stock Redis
--(for example the `redis:8.10` image) with a different --label to get a comparison.
-+Writes results-<label>.json next to the script (--json PATH puts it elsewhere). Run the
-+same command against stock Redis (for example the `redis:8.10` image) with a different
-+--label to get a comparison. --junitxml PATH also writes the checks as JUnit XML, one
-+<testcase> per check, which is what benchmarks/ci/compare.py reads in the compat workflow
-+(ci.sh).
- 
- What it covers, from redisvl itself:
-   * SearchIndex: create, load, and query a hash index (FLAT and HNSW) and a JSON index.
-@@ -47,6 +50,7 @@
- import sys
- import time
- import uuid
-+import xml.etree.ElementTree as ET
- from importlib.metadata import version
- 
- import redis
-@@ -558,13 +562,47 @@ def added():
-             pass
- 
- 
-+def write_junit(path, seconds):
-+    """The checks as JUnit XML. A check named "Group: what" is classname "redisvl.Group" and
-+    name "what", so the same check has the same name against every server."""
-+    failed = sum(1 for row in results if row["status"] != "PASS")
-+    root = ET.Element("testsuites")
-+    suite = ET.SubElement(root, "testsuite", {
-+        "name": "redisvl-compat",
-+        "tests": str(len(results)),
-+        "failures": str(failed),
-+        "errors": "0",
-+        "skipped": "0",
-+        "time": f"{seconds:.3f}",
-+    })
-+    for row in results:
-+        group, sep, name = row["check"].partition(": ")
-+        if not sep:
-+            group, name = "", group
-+        case = ET.SubElement(suite, "testcase", {
-+            "classname": f"redisvl.{group}" if group else "redisvl",
-+            "name": name,
-+            "time": f"{row['ms'] / 1000:.3f}",
-+        })
-+        if row["status"] != "PASS":
-+            failure = ET.SubElement(case, "failure", {"message": str(row["detail"])[:400]})
-+            failure.text = str(row["detail"])
-+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
++    /// The replica links attached now, for [`links_of_replicas`].
++    pub fn replica_links(&self) -> Vec<LinkSeen> {
++        let ids = self.replica_node_ids.lock();
++        self.replica_peers
++            .lock()
++            .iter()
++            .map(|(id, ip, port)| LinkSeen {
++                id: *id,
++                ip: ip.clone(),
++                port: *port,
++                node_id: ids.get(id).cloned(),
++            })
++            .collect()
++    }
 +
-+
- # ---------------------------------------------------------------- main
- def main():
-     parser = argparse.ArgumentParser(
-         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-     parser.add_argument("--url", default="redis://127.0.0.1:6380")
-     parser.add_argument("--label", default="kividb")
-+    parser.add_argument("--json", metavar="PATH",
-+                        help="where to write the JSON results (default: results-<label>.json "
-+                             "next to this script)")
-+    parser.add_argument("--junitxml", metavar="PATH",
-+                        help="also write the checks as JUnit XML, for benchmarks/ci/compare.py")
-     args = parser.parse_args()
-+    started = time.time()
+     /// On a thread that may block (off the runtime, holding no gate or
+     /// lock): wait until each replica in `required` has a link to this
+     /// master, online, that has acknowledged everything written before now,
+@@ -1275,19 +1293,6 @@ impl ReplState {
+         deadline: std::time::Instant,
+     ) -> Result<(), ReplicaBehind> {
+         let pause = || std::thread::sleep(std::time::Duration::from_millis(1));
+-        let seen_links = || -> Vec<LinkSeen> {
+-            let ids = self.replica_node_ids.lock();
+-            self.replica_peers
+-                .lock()
+-                .iter()
+-                .map(|(id, ip, port)| LinkSeen {
+-                    id: *id,
+-                    ip: ip.clone(),
+-                    port: *port,
+-                    node_id: ids.get(id).cloned(),
+-                })
+-                .collect()
+-        };
+         let attached_from = |links: &[LinkSeen]| {
+             links
+                 .iter()
+@@ -1312,7 +1317,7 @@ impl ReplState {
+                         return Err(ReplicaBehind {
+                             index: 0,
+                             linked: None,
+-                            attached_from: attached_from(&seen_links()),
++                            attached_from: attached_from(&self.replica_links()),
+                         });
+                     }
+                     pause();
+@@ -1323,7 +1328,7 @@ impl ReplState {
+         let mut targets: std::collections::HashMap<u64, (Arc<ReplicaProgress>, u64)> =
+             std::collections::HashMap::new();
+         loop {
+-            let mut links = seen_links();
++            let mut links = self.replica_links();
+             {
+                 let live = self.replica_progress.lock();
+                 targets.retain(|id, _| live.contains_key(id));
+@@ -1353,7 +1358,7 @@ impl ReplState {
+                 return Err(ReplicaBehind {
+                     index,
+                     linked: Some(!of[index].ids.is_empty()),
+-                    attached_from: attached_from(&seen_links()),
++                    attached_from: attached_from(&self.replica_links()),
+                 });
+             }
+             pause();
+@@ -1540,6 +1545,15 @@ impl ReplState {
+         *self.requirepass.write() = password.to_string();
+     }
  
-     client = redis.Redis.from_url(args.url)
-     server_version = client.info("server").get("redis_version", "?")
-@@ -598,7 +636,8 @@ def main():
-     else:
-         print("lua commands seen: none")
- 
--    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
-+    out = args.json or os.path.join(
-+        os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
-     with open(out, "w") as fh:
-         json.dump({
-             "label": args.label,
-@@ -615,6 +654,9 @@ def main():
-         }, fh, indent=2)
-         fh.write("\n")
-     print(f"wrote {out}")
-+    if args.junitxml:
-+        write_junit(args.junitxml, time.time() - started)
-+        print(f"wrote {args.junitxml}")
-     return 1 if counts["FAIL"] else 0
- 
- 
-```
-
-**File**: `docs/PERFORMANCE.md` (modified, +57/-0)
-```diff
-@@ -8,6 +8,7 @@
- 
- - [Bare metal](#bare-metal)
- - [1.3.0 on Azure VMs](#130-on-azure-vms)
-+- [What 1.3.0 changed](#what-130-changed)
- - [The 1.2.0 suite, on Azure VMs](#the-120-suite-on-azure-vms)
- - [Memory of small sets](#memory-of-small-sets)
- - [Memory of small hashes](#memory-of-small-hashes)
-@@ -128,6 +129,62 @@ such row. These are cloud VMs, so absolute numbers are lower than on the
-   <img src="../assets/benchmarks/1.3.0/migration-write-hold-light.png" alt="Slot migration: longest hold of client writes" width="720">
- </picture>
- 
-+## What 1.3.0 changed
++    /// The current `replica-announce-ip` (empty: none).
++    pub fn replica_announce_ip(&self) -> String {
++        self.replica_announce_ip.read().clone()
++    }
 +
-+Every gain in 1.3.0 that has a regression suite, with the values the suite recorded:
-+[benchmarks/1.3.0/regressions/](../benchmarks/1.3.0/regressions/README.md) runs the 1.2.2
-+release binary, the build under test and Redis 8.10.2 on the same VM, one server at a time,
-+and `baseline.json` there holds every value below with its date, VM size and commit. The
-+"suite" column is the folder that measures the row again (`run-all.sh`, in that README). All
-+rows are from an Azure D4s_v5, except the three of `04-long-commands`, from a D8s_v5.
++    pub fn set_replica_announce_ip(&self, ip: &str) {
++        *self.replica_announce_ip.write() = ip.to_string();
++    }
 +
-+| What was measured | 1.2.2 | 1.3.0 | Redis 8.10.2 | Suite |
-+|---|---:|---:|---:|---|
-+| `redis-cli` 7.0.15 `--cluster reshard` of 1,000 slots (183,100 keys; 3 masters, 3M keys) | 381.8 s | 25.3 s | 7.1 s | `13-cluster-reshard` (#294) |
-+| Connections each other master received for 2,000 `FT.SEARCH` calls (3-master cluster) | 2,000 | 1 | n/a | `12-search-fanout` (#723) |
-+| Connections the target received for 2,000 `MIGRATE`s | 2,000 | 1 | 1 | `11-migrate-conns` (#726) |
-+| Stream memory, one field, 1M entries (`used_memory` an entry) | 158.4 B | 6.2 B | 13.1 B | `05-stream-memory` (#683) |
-+| Stream memory, five fields with shared names, 200,000 entries | 478.4 B | 14.7 B | 26.2 B | `05-stream-memory` |
-+| Stream memory, five fields with unique names | 478.4 B | 54.0 B | 75.4 B | `05-stream-memory` |
-+| Stream memory, one field with a 200-byte value | 350.9 B | 216.5 B | 216.3 B | `05-stream-memory` |
-+| Process RSS, 1M one-field stream entries | 195.8 MiB | 20.7 MiB | 25.4 MiB | `05-stream-memory` |
-+| `XINFO CONSUMERS`, 200,000 pending over 50 consumers | 65.2 ms | 0.40 ms | 0.36 ms | `06-stream-consumers` (#637) |
-+| `XADD` to a stream whose `XINFO CONSUMERS` is polled every 50 ms | 42,800/s | 117,400/s | 144,100/s | `06-stream-consumers` |
-+| Full `SCAN 0 MATCH schedule:* COUNT 1000`, 2,002,000 keys | 1,672 ms | 406 ms | 571 ms | `01-scan-match` (#751) |
-+| Full `SCAN 0 COUNT 1000`, same keys | 3,616 ms | 2,180 ms | 2,213 ms | `01-scan-match` |
-+| Longest `PING` on another connection while 8M keys are loaded (Tokio) | 112.1 ms | 9.7 ms | 8.2 ms | `02-growth-ping` (#752) |
-+| Longest `PING` while 17.5M keys with `EX` are loaded | 160.5 ms | 17.0 ms | 12.2 ms | `02-growth-ping`, `FULL=1` |
-+| Longest `PING` on another connection during `KEYS` over 2M keys (Tokio) | 129.3 ms | 0.4 ms | 210.6 ms | `04-long-commands` (#754) |
-+| Longest `PING` during `SCAN … COUNT 2000000` (Tokio) | 269.9 ms | 0.5 ms | 468.6 ms | `04-long-commands` |
-+| Longest `PING` during `DEL` of a 3M-field hash (Tokio) | 130.6 ms | 0.8 ms | 340.4 ms | `04-long-commands` |
-+| Another client's `PING` during a `SAVE` of 1.5M keys (Tokio, `--threads 1`) | 333.3 ms | 1.5 ms | 501.4 ms | `07-save-ping` (#605) |
-+| RSS 1.5 s after `DEL` of a 3M-field hash | 196.4 MiB | 13.6 MiB | 75.8 MiB (19.5 after 15 s) | `03-give-back` (#753) |
-+| RSS 1.5 s after `HDEL` of 1M fields | 74.1 MiB | 13.6 MiB | 39.3 MiB (13.6 after 15 s) | `03-give-back` |
-+| `FT.INFO` of a 1,000-document index beside 5.4M other keys | 116.3 ms | 0.12 ms | not measured | `08-ft-info` (#590) |
-+| `SET`s a second beside 4 clients polling `FT.INFO` | 113 | 47,430 | not measured | `08-ft-info` |
-+| Vector set memory, 768 dimensions, 50,000 vectors, `Q8` (bytes a vector, with the HNSW graph) | 3,168 (stored f32) | 1,255 | 1,526 | `09-vector-sets` (#697, #710) |
-+| The same, `BIN` | 3,168 (stored f32) | 551.9 | 854.2 | `09-vector-sets` |
-+| `VSIM` queries a second, 768 dimensions, 10,000 vectors, `Q8` | 921 | 11,880 | 7,461 | `09-vector-sets` |
-+| RedisVL 0.32.0 checks passed | 59 of 67 | 67 of 67 | 67 of 67 (8.10.3, [REPORT.md](../benchmarks/redisvl-compat/REPORT.md)) | `10-redisvl` (#767) |
-+
-+"n/a": Redis has no cluster-wide search to compare with. "Not measured": the suite does not
-+run Redis for that row.
-+
-+What these gains cost, as the same suites and the pull requests recorded it:
-+
-+| Cost | 1.2.2 | 1.3.0 | Where |
-+|---|---:|---:|---|
-+| `XRANGE … COUNT 10` over five-field entries, requests a second | 89,960 | 86,380 | `05-stream-memory`, D4s_v5 |
-+| `XRANGE` of one ID, requests a second | 485,400 | 443,300 | `05-stream-memory`, D4s_v5 |
-+| Stream reads, instructions a command (callgrind): `XDEL`, `XRANGE … COUNT 1`, `XRANGE … COUNT 10` with one and five fields, `XREAD COUNT 10` | | +3.7%, +3.4%, +5.7%, +7.4%, +5.8% | [#683](https://github.com/kividbio/kividb/pull/683), Linux aarc
+     /// A master-role state carrying the replication settings from `config`.
+     pub fn from_config(config: &crate::config::Config) -> Self {
+         let state = Self::new_master();
+@@ -1574,6 +1588,7 @@ impl ReplState {
+         state.set_master_user(&config.masteruser);
+         state.set_master_auth(&config.masterauth);
+         state.set_requirepass(&config.requirepass);
++        state.set_replica_announce_ip(&config.replica_announce_ip);
+         state
+             .backlog_size
+             .store(config.repl_backlog_size, Ordering::Relaxed);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1240** (2026-12-22): A full sync from Redis waits for as long as the snapshot takes (@murtazayusuf)
+- **PR #1238** (2026-12-22): Replies compared with Redis 8.12: vector sets, search, ACL and a few commands (part of #1200, #1135, #1139) (@murtazayusuf)
+- **PR #1237** (2026-12-22): Replication: role changes inside EXEC during a full sync or a save; hashes: the first field TTL (@murtazayusuf)
 - **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
 - **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
 - **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
-- **PR #1233** (2026-12-21): Capture large packed lists in parallel at chunk boundaries (@8000cabbage)
-- **PR #1232** (2026-12-17): Compat: the sidekiq-unique-jobs harness pins Sidekiq and requires examples to run (@murtazayusuf)
-- **PR #1231** (2026-12-17): Docs: Redis 8.12 is the version KiviDB behaves like; a parity page for its additions (@murtazayusuf)
 
 ---
 
@@ -2235,13 +2100,13 @@ reads the tag of KIVIDB_IMAGE and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AOF: the turn-over moves the log aside before the new log takes its name; a star
+## X. replica-announce-ip reporting in replication
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9301aa8d`: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d6c666d`: replica-announce-ip reporting in replication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2249,21 +2114,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
-  the new log takes its name.** The checkpoint writes and syncs the new log, moves
-  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
-  held; the writer goes on appending to the same file. At the turn-over the new log
-  takes the name `appendonly.aof` (one rename with the log locked, in place of
-  two), and the directory is synced before any of its writes is reported synced. A
-  power failure at any step leaves every log the dataset on disk goes on from under
-  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
-  checkpoint that fails before its turn-over gives the log its name back; if it
-  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
-  next checkpoint turns the log over from there. From the move to the turn-over the
-  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
-  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
-  the write path is unchanged. The files are those 1.3.0 writes and reads.
-- **A start with the AOF on stops on a checkp
+- **`replica-announce-ip` takes effect.** The replica sends the address to
+  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
+  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
+  or port mapping (#1157). A `replica-announce-ip` already in a configuration
+  file takes effect with this version. After a `CONFIG SET`, the new address
+  is sent when the replica next connects. The master refuses an address of
+  256 bytes or more, as Redis does, and one with a comma or a control
+  character, which Redis takes; the replica then replicates all the same,
+  listed by the address it connects from. `CLUSTER FAILOVER` finds the
+  replica's link by its node id.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2273,7 +2134,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9301aa8d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d6c666d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

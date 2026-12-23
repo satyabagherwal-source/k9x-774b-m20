@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T06:29:29.946Z",
+  "last_updated": "2026-12-23T06:44:45.222Z",
   "total_records": 4666,
   "domains": {
     "A": {
@@ -17328,8 +17328,8 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-research-knowledge-intelligence-laion-clap-htsat-fused.md",
       "repository": "laion/clap-htsat-fused",
-      "content_hash": "2365e0f13d8915cb552e44ad7be02065e99acf6f45d979984da1a9bdabac9305",
-      "created_at": "2026-12-17T07:20:33.167Z"
+      "content_hash": "cc7a9845097e9f48a8d4ea13bbee181a2fd0783473229016b9a8f35206d13d42",
+      "created_at": "2026-12-23T06:44:21.658Z"
     },
     "DOM-D-7AAC58BB": {
       "record_id": "DOM-D-7AAC58BB",
@@ -17379,8 +17379,8 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-learnings-research-knowledge-intelligence-hf-laion-cla.md",
       "repository": "hf-laion-clap-htsat-fused-learnings",
-      "content_hash": "41c38294477d0e15cd0f9fbcef99213bdb826dac6cc09aadb5ff1438cba35b44",
-      "created_at": "2026-12-17T07:20:51.429Z"
+      "content_hash": "edd9b83e3edd8ba5e470b5207ddbedd290df4b69ba5f177ea6f71f56a1149e50",
+      "created_at": "2026-12-23T06:44:40.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -17457,8 +17457,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "78130801747fb727dea7f71651a3375b3a0a932553c56c42217753ccfe332cfe",
-      "created_at": "2026-12-22T20:57:29.601Z"
+      "content_hash": "e654960fe27c931cb87471238125727dc2eb94c4aa3bc71105b05c34d1864493",
+      "created_at": "2026-12-23T06:44:45.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -48178,8 +48178,8 @@
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "repository": "kividbio/kividb",
-      "content_hash": "937e5a005c9e4e5ba4f00bb87bd073fb53feb3a6c831c5cd70da5130d7bdcdee",
-      "created_at": "2026-12-18T01:50:30.031Z"
+      "content_hash": "024890752a5653140d822c58261e8f986f9fae97d58ba989f408506ce5d5518e",
+      "created_at": "2026-12-23T06:44:36.492Z"
     },
     "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-higress-group-higress-core-invariants",
@@ -48205,8 +48205,8 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-learnings-design-intelligence-kividbio-kividb-learnings-core-inv.md",
       "repository": "kividbio-kividb-learnings",
-      "content_hash": "b718b99e1a8e31305d9d583446d5fe451420cc55aa5d12521404fb0f7c8de464",
-      "created_at": "2026-12-18T01:50:36.804Z"
+      "content_hash": "fa7cb66754c32c7b4de6ba6d26958625f197fe2ee8d08befb87b3ae2027719ad",
+      "created_at": "2026-12-23T06:44:42.715Z"
     },
     "DOM-H-D48F999D": {
       "record_id": "DOM-H-D48F999D",

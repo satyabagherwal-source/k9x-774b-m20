@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T06:29:30.382Z",
+  "last_updated": "2026-12-23T06:44:45.625Z",
   "total_verified_learnings": 9390,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40002,
+  "total_items": 40004,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237435,7 +237435,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "ab9e91cc535e5765f11cbff9da9cdee8f3c1cbb473e2cd100880561079898a9d",
+      "content_hash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "promoted_rules": [],
@@ -237444,7 +237444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:20:32.369Z",
+      "verified_at": "2026-12-23T06:44:20.572Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237461,9 +237461,9 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "repository": "laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "2365e0f13d8915cb552e44ad7be02065e99acf6f45d979984da1a9bdabac9305",
+      "content_hash": "cc7a9845097e9f48a8d4ea13bbee181a2fd0783473229016b9a8f35206d13d42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:20:33.167Z"
+      "persisted_at": "2026-12-23T06:44:21.658Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria",
@@ -237473,9 +237473,9 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "source_version": "HEAD",
-      "content_hash": "41c38294477d0e15cd0f9fbcef99213bdb826dac6cc09aadb5ff1438cba35b44",
+      "content_hash": "edd9b83e3edd8ba5e470b5207ddbedd290df4b69ba5f177ea6f71f56a1149e50",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T07:20:51.429Z"
+      "persisted_at": "2026-12-23T06:44:40.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -237560,9 +237560,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "78130801747fb727dea7f71651a3375b3a0a932553c56c42217753ccfe332cfe",
+      "content_hash": "e654960fe27c931cb87471238125727dc2eb94c4aa3bc71105b05c34d1864493",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T20:57:29.601Z"
+      "persisted_at": "2026-12-23T06:44:45.222Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237572,9 +237572,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3ac14076639cd9df685b9cc127ee6451ce32deed1f0e9aa737d9896701b6a27",
+      "content_hash": "d2981d3b8f46231597d43484e5d6b2ab7798bffab2881efa9920e5e767bed687",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T20:57:30.036Z"
+      "persisted_at": "2026-12-23T06:44:45.625Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -376784,8 +376784,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "9301aa8d",
-      "content_hash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
+      "source_version": "b21d8866",
+      "content_hash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -376873,6 +376873,11 @@
           "number": 15350,
           "title": "the turn-over moves the log aside before the new log takes its name; a star",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15581,
+          "title": "replica-announce-ip reporting in replication",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -376880,7 +376885,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:05:25.943Z",
+      "verified_at": "2026-12-23T06:44:35.012Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -376922,10 +376927,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-kividbio-kividb-design-intelligence-kividbio-kividb-core-invariants.md",
       "title": "Design Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "213de5f5",
-      "content_hash": "937e5a005c9e4e5ba4f00bb87bd073fb53feb3a6c831c5cd70da5130d7bdcdee",
+      "source_version": "b21d8866",
+      "content_hash": "024890752a5653140d822c58261e8f986f9fae97d58ba989f408506ce5d5518e",
       "domain_letter": "F",
-      "persisted_at": "2026-12-18T01:50:30.031Z"
+      "persisted_at": "2026-12-23T06:44:36.492Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb",
@@ -376934,10 +376939,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "9301aa8d",
-      "content_hash": "f30e07987bd9523c74ac958064aba6f301ee5083e46141263ecae37ad9bb3865",
+      "source_version": "b21d8866",
+      "content_hash": "cdb813444c6eba55284d8c7c3b46421268868fc554eb9e779c8a7fbe7e6c6cb8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:05:27.915Z"
+      "persisted_at": "2026-12-23T06:44:36.897Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -377023,9 +377028,9 @@
       "title": "Design Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b718b99e1a8e31305d9d583446d5fe451420cc55aa5d12521404fb0f7c8de464",
+      "content_hash": "fa7cb66754c32c7b4de6ba6d26958625f197fe2ee8d08befb87b3ae2027719ad",
       "domain_letter": "F",
-      "persisted_at": "2026-12-18T01:50:36.804Z"
+      "persisted_at": "2026-12-23T06:44:42.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kividbio-kividb-learnings",
@@ -377035,9 +377040,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "691721481205e9ad36725142c72d3f698a34ab10f3ed25c2ce176a6e8a99339d",
+      "content_hash": "a8f5240b1aa3d801593421b32610de7ad333f797d67c43390b66e6bee0ce4436",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T23:05:41.054Z"
+      "persisted_at": "2026-12-23T06:44:43.116Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -462544,13 +462549,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QBLX-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PJKW-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "492de695a972be3198220a7cf39404d58ab149818b2bcfdce82d03a5e32df4d3",
+      "content_hash": "feb82ced6eab81873197ec78b76b742672a0fa2669299c4dd37eaa4d535b8b14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T20:57:29.157Z"
+      "persisted_at": "2026-12-23T06:44:44.768Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -562576,6 +562581,32 @@
       "content_hash": "a2fbc9dd51bacb3092ccab14171a49dd55c1cd5430828a80894804fbf74981f1",
       "domain_letter": "G",
       "persisted_at": "2026-12-23T06:29:25.744Z"
+    },
+    "rule-15581": {
+      "learning_id": "rule-15581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15581,
+      "title": "replica-announce-ip reporting in replication",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "b21d8866",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T06:44:35.012Z"
+    },
+    "candidate_directive-replica-announce-ip-reporting-in-replication": {
+      "item_id": "candidate_directive-replica-announce-ip-reporting-in-replication",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHM8-replica-announce-ip-reporting-in-replication.md",
+      "title": "replica-announce-ip reporting in replication",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d69356694335ab0d24de3c4f21440067680207172730f778ff9caa71ad50ac2",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-23T06:44:42.225Z"
     }
   },
   "ai-builder-brain": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-MSP0",
-    "timestamp": "2026-12-21T05:43:16.932Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "f8d26d60ef51d30b1333b8f9d9d0b47087ce86132f3619e4510f2274309deb7d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-MUID",
-    "timestamp": "2026-12-21T05:43:19.285Z",
-    "repository": "lxml/lxml",
-    "learningId": "learn-github-lxml-lxml",
-    "contentHash": "bd43f3b1302036dfe24135c201eac5e44ea1333a7e54d2f511ea6be09e1525c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-MWG1",
     "timestamp": "2026-12-21T05:43:21.793Z",
     "repository": "pointfreeco/swift-composable-architecture",
@@ -7490,6 +7460,36 @@
     "repository": "flox/flox",
     "learningId": "learn-github-flox-flox",
     "contentHash": "cf9ee3595e191f67f849c1b5ab7212d0141bdad3a869828c67e4a97ba22bd68e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-P1AC",
+    "timestamp": "2026-12-23T06:44:21.060Z",
+    "repository": "laion/clap-htsat-fused",
+    "learningId": "learn-huggingface-laion-clap-htsat-fused",
+    "contentHash": "6e6644777c408a932880932c68d87831bff405dfa1b72fe2ab5fe39270a4c46d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-PCF7",
+    "timestamp": "2026-12-23T06:44:35.491Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "a82f54288a05328daa9cb779d2e07320aebd0f891b026916ade505142e957a3a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T01:50:36.183Z",
+  "timestamp": "2026-12-23T06:44:42.009Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kividbio-kividb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kividbio-kividb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T01:50:36.183Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T06:44:42.009Z`  
 > **Learning ID**: `LEARN-EVO-kividbio-kividb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio-kividb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source**: github ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
-> **Source Version**: `213de5f5`  
+> **Source Version**: `b21d8866`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T01:50:27.038Z  
+> **Timestamp**: 2026-12-23T06:44:33.299Z  
 > **Learning ID**: `learn-github-kividbio-kividb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:50:27.031Z  
+> **Harvest Timestamp**: 2026-12-23T06:44:33.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1310 stars
+- **Stars / Engagement**: 1118 stars
 
 ---
 
@@ -1558,586 +1558,532 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `213de5f5` (2026-12-17)
-**Commit Message**: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run (#1232)
+### Incident Patch 1: `4d6c666d` (2026-12-22)
+**Commit Message**: Fix replica-announce-ip reporting in replication (#1164)
 
-Gemfile.lock fixes Sidekiq at 8.1.7 and every other gem; the run leaves no
-results when fewer than 900 examples pass, so two servers that both fail
-the whole suite are reported as not run.
+* Fix replica-announce-ip reporting in replication
 
-**File**: `benchmarks/ci/ruby.sh` (modified, +5/-3)
+* Address replica-announce-ip review feedback
+
+---------
+
+Co-authored-by: murtazayusuf <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +11/-0)
 ```diff
-@@ -4,8 +4,8 @@
- # runner needs Docker and nothing else, and the suites find the server where
- # they look for it (localhost:6379): the servers run with host networking.
- #
--#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
--#                             Gemfile, bundle install into DIR/bundle
-+#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-+#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
- #   ruby_run DIR PORT OUT     run `bundle exec rspec` of DIR/src, JUnit XML to OUT
- #   ruby_exec DIR CMD...      run CMD in the image, in DIR/src, with the bundle
- #
-@@ -30,12 +30,14 @@ ruby_exec() {
- }
+@@ -240,6 +240,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ruby_setup() {
--  local dir=$1 repo=$2 tag=$3
-+  local dir=$1 repo=$2 tag=$3 lock=${4:-}
-   rm -rf "$dir/src" "$dir/bundle" "$dir/bundle-config"
-   mkdir -p "$dir"
-   git clone -q --depth 1 --branch "$tag" "https://github.com/$repo.git" "$dir/src" 2>&1 | grep -v 'detached HEAD' || true
-   [ -f "$dir/src/Gemfile" ] || return 1
-   printf '\n%s\n' "$JUNIT_GEM" >>"$dir/src/Gemfile"
-+  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
-+  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
-   docker pull -q "$RUBY_IMAGE" >/dev/null
-   _ruby_docker "$dir" bundle install --jobs 4 --quiet
- }
-```
-
-**File**: `benchmarks/sidekiq-unique-jobs-compat/Gemfile.lock` (added, +357/-0)
-```diff
-@@ -0,0 +1,357 @@
-+PATH
-+  remote: .
-+  specs:
-+    sidekiq-unique-jobs (8.1.0)
-+      concurrent-ruby (~> 1.0, >= 1.0.5)
-+      sidekiq (>= 7.0.0, < 9.0.0)
-+      thor (>= 1.0, < 3.0)
+ ### Fixed
+ 
++- **`replica-announce-ip` takes effect.** The replica sends the address to
++  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
++  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
++  or port mapping (#1157). A `replica-announce-ip` already in a configuration
++  file takes effect with this version. After a `CONFIG SET`, the new address
++  is sent when the replica next connects. The master refuses an address of
++  256 bytes or more, as Redis does, and one with a comma or a control
++  character, which Redis takes; the replica then replicates all the same,
++  listed by the address it connects from. `CLUSTER FAILOVER` finds the
++  replica's link by its node id.
 +
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    activesupport (8.1.4.1)
-+      base64
-+      bigdecimal
-+      concurrent-ruby (~> 1.0, >= 1.3.1)
-+      connection_pool (>= 2.2.5)
-+      drb
-+      i18n (>= 1.6, < 2)
-+      json
-+      logger (>= 1.4.2)
-+      minitest (>= 5.1)
-+      securerandom (>= 0.3)
-+      tzinfo (~> 2.0, >= 2.0.5)
-+      uri (>= 0.13.1)
-+    addressable (2.10.0)
-+      public_suffix (>= 2.0.2, < 8.0)
-+    appraisal (2.5.0)
-+      bundler
-+      rake
-+      thor (>= 0.14.0)
-+    ast (2.4.3)
-+    async (2.46.0)
-+      console (~> 1.29)
-+      fiber-annotation
-+      io-event (~> 1.21)
-+    async-http (0.105.0)
-+      async (>= 2.35.1)
-+      async-pool (~> 0.12)
-+      io-endpoint (~> 0.18)
-+      io-stream (~> 0.14)
-+      protocol-http (~> 0.72)
-+      protocol-http1 (~> 0.41)
-+      protocol-http2 (~> 0.28)
-+      protocol-url (~> 0.2)
-+    async-http-faraday (0.24.0)
-+      async-http (~> 0.99)
-+      faraday
-+    async-pool (0.12.0)
-+      async (>= 2.0)
-+    base64 (0.3.0)
-+    benchmark (0.5.0)
-+    benchmark-ips (2.15.1)
-+    benchmark-malloc (0.2.0)
-+    benchmark-memory (0.2.0)
-+      memory_profiler (~> 1)
-+    benchmark-perf (0.6.0)
-+    benchmark-trend (0.4.0)
-+    bigdecimal (4.1.4)
-+    coderay (1.1.3)
-+    concurrent-ruby (1.3.8)
-+    concurrent-ruby-ext (1.3.8)
-+      concurrent-ruby (= 1.3.8)
-+    connection_pool (3.0.3)
-+    console (1.38.0)
-+      fiber-annotation
-+      fiber-local (~> 1.1)
-+      json
-+    diff-lcs (1.6.2)
-+    docile (1.4.1)
-+    drb (2.3.0)
-+    erb (6.1.0)
-+    faraday (2.16.0)
-+      faraday-net_http (>= 2.0, < 3.6)
-+      json
-+      logger
-+    faraday-http-cache (3.0.1)
-+      faraday (>= 0.8)
-+    faraday-net_http (3.5.0)
-+      net-http (~> 0.5)
-+    faraday-retry (2.4.0)
-+      faraday (~> 2.0)
-+    fiber-annotation (0.2.0)
-+    fiber-local (1.1.0)
-+      fiber-storage
-+    fiber-storage (1.0.1)
-+    fuubar (2.5.1)
-+      rspec-core (~> 3.0)
-+      ruby-progressbar (~> 1.4)
-+    gem-release (2.2.4)
-+    github-markup (6.1.1)
-+      rdoc (< 9)
-+    github_changelog_generator (1.23.0)
-+      activesupport
-+      async (>= 1.25.0)
-+      async-http-faraday
-+      benchmark
-+      faraday-http-cache
-+      octokit (~> 4.6)
-+      rainbow (>= 2.2.1)
-+      rake (>= 10.0)
-+    i18n (1.15.2)
-+      concurrent-ruby (~> 1.0)
-+    io-console (0.9.6)
-+    io-endpoint (0.19.0)
-+      openssl (>= 3.3.0)
-+    io-event (1.22.3)
-+    io-stream (0.14.0)
-+      openssl (>= 3.3)
-+    irb (1.19.0)
-+      pp (>= 0.6.0)
-+      prism (>= 1.3.0)
-+      rdoc (>= 4.0.0)
-+      reline (>= 0.4.2)
-+    json (3.3.1)
-+    language_server-protocol (3.17.0.6)
-+    lint_roller (1.1.0)
-+    logger (1.7.0)
-+    memory_profiler (1.1.0)
-+    method_source (1.1.0)
-+    minitest (6.1.0)
-+      drb (~> 2.0)
-+      prism (>= 1.5, < 3)
-+    mustermann (3.1.1)
-+    mutex_m (0.3.0)
-+    net-http (0.11.1)
-+      net-protocol (>= 0.3.0)
-+      uri (>= 0.11.1)
-+    net-protocol (0.4.0)
-+      timeout
-+    nokogiri (1.19.7-aarch64-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-aarch64-linux-musl)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm-linux-musl)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm64-darwin)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-darwin)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-linux-musl)
-+      racc (~> 1.4)
-+    octokit (4.25.1)
-+      faraday (>= 1, < 3)
-+      sawyer (~> 0.9)
-+    openssl (4.1.0)
-+    ostruct (0.6.3)
-+    parallel (2.3.0)
-+    parser (3.3.14.0)
-+      ast (~> 2.4.1)
-+      racc
-+    pp (0.6.4)
-+      prettyprint
-+    prettyprint (0.2.1)
-+    prism (2.3.0-aarch64-linux-gnu)
-+    prism (2.3.0-aarch64-linux-musl)
-+    prism (2.3.0-arm-linux-gnu)
-+    prism (2.3.0-arm-linux-musl)
-+    prism (2.3.0-arm64-darwin)
-+    prism (2.3.0-x86_64-darwin)
-+    prism (2.3.0-x86_64-linux-gnu)
-+    prism (2.3.0-x86_64-linux-musl)
-+    protocol-hpack (1.5.1)
-+    protocol-http (0.72.1)
-+    protocol-http1 (0.41.1)
-+      protocol-http (~> 0.68)
-+    protocol-http2 (0.29.2)
-+      protocol-hpack (~> 1.4)
-+      protocol-http (~> 0.62)
-+    protocol-url (0.19.0)
-+    pry (0.16.1)
-+      coderay (~> 1.1)
-+      method_source (~> 1.0)
-+      reline (>= 0.6.0)
-+    public_suffix (7.1.0)
-+    racc (1.8.1)
-+    rack (3.2.9)
-+    rack-protection (4.2.2)
-+      base64 (>= 0.1.0)
-+      logger (>= 1.6.0)
-+      rack (>= 3.0.0, < 4)
-+    rack-session (2.1.2)
-+      base64 (>= 0.1.0)
-+      rack (>= 3.0.0)
-+    rack-test (2.3.0)
-+      rack (>= 1.3)
-+    rainbow (3.1.1)
-+    rake (13.4.2)
-+    rbs (4.3.0)
-+      logger
-+      prism (>= 1.6.0)
-+      tsort
-+    rdoc (8.1.0)
-+      erb
-+      prism (>= 1.6.0)
-+      rbs (>= 4.0.0)
-+      tsort
-+ 
+ - **A hash given its first field TTL keeps every field for the commands that read it.**
+   `HEXPIRE`, `HPEXPIRE`, `HEXPIREAT`, `HPEXPIREAT`, `HSETEX`, and `HGETEX` with a TTL,
+   on a hash without field TTLs, move its fields into the hash with field TTLs that
 ```
 
-**File**: `benchmarks/sidekiq-unique-jobs-compat/ci.sh` (modified, +20/-4)
+**File**: `docs/CONFIGURATION.md` (modified, +1/-0)
 ```diff
-@@ -1,18 +1,34 @@
- #!/usr/bin/env bash
- # CI entry point for this harness (the contract is in benchmarks/README.md).
--#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it, in the pinned Ruby image
-+#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it with the gems of Gemfile.lock, in the pinned Ruby image
- #   ci.sh run DIR PORT OUT.xml   its rspec suite against 127.0.0.1:6379, as JUnit XML
--# sidekiq-unique-jobs 8.1.0; its whole rspec suite (about 1,070 examples).
-+# sidekiq-unique-jobs 8.1.0 with Sidekiq 8.1.7; its whole rspec suite (about 1,070 examples).
-+# Gemfile.lock fixes every gem's version: Sidekiq 8.1.8 refuses the suite's second
-+# `config.redis=` assignment, so the suite must not float to the newest Sidekiq.
- # The suite hardcodes localhost:6379 in places, so it runs with host networking on port 6379
- # (benchmarks/ci/ruby.sh). Needs Docker. The checks that fail on Redis too (environment) are
- # compared as they are: only a check that passes on Redis and fails on KiviDB fails the job.
-+# A run in which fewer than MIN_PASSING examples pass leaves no results, on either server: the suite
-+# did not load, and comparing two empty runs would show nothing.
- set -euo pipefail
- here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
- # shellcheck source=../ci/ruby.sh
- . "$here/../ci/ruby.sh"
-+MIN_PASSING=900
- cmd=${1:-} dir=${2:-}
- case $cmd in
--  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 ;;
--  run) ruby_run "$dir" "$3" "$4" spec ;;
-+  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 "$here/Gemfile.lock" ;;
-+  run)
-+    ruby_run "$dir" "$3" "$4" spec
-+    # <testsuite tests="N" skipped="S" failures="F" errors="E" ...>
-+    suite=$(grep -o -m1 '<testsuite [^>]*>' "$4")
-+    attr() { sed -n "s/.* $1=\"\([0-9]*\)\".*/\1/p" <<<"$suite"; }
-+    passing=$(($(attr tests) - $(attr skipped) - $(attr failures) - $(attr errors)))
-+    if [ "$passing" -lt "$MIN_PASSING" ]; then
-+      echo "sidekiq-unique-jobs: only $passing examples passed (at least $MIN_PASSING expected): the suite did not run" >&2
-+      rm -f "$4"
-+      exit 1
-+    fi
-+    ;;
-   *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
- esac
+@@ -138,6 +138,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
+ | `--aclfile <path>` | none | ACL file to load users from. Not together with `user` lines in the config file |
+ | `--replicaof <HOST> <PORT>` | none | Replicate from a primary |
+ | `--replica-announced-port <port>` | server port (the TLS port with `--tls-replication yes` or `--port 0`) | Port announced to the primary via `REPLCONF listening-port` |
++| `--replica-announce-ip <addr>` | none | Address announced to the primary via `REPLCONF ip-address`: the primary lists the replica by it in `INFO replication` and `ROLE`. Unset, it lists the address the replica connects from. Changeable with `CONFIG SET` (empty unsets); the primary sees it when the replica next connects |
+ | `--replica-priority <n>` | `100` | Sentinel promotes the replica of lowest priority first, and never one of `0`. New in 1.2.1: 1.2.0 has no such flag, and ignores the setting in the file |
+ | `--replica-announced <yes\|no>` | `yes` | Whether Sentinel lists this replica. New in 1.2.1, as above |
+ | `--slowlog-log-slower-than <us>` | off | Slowlog threshold in microseconds (`0` logs every command) |
 ```
 
----
-
-### Incident Patch 2: `8f296f90` (2026-12-17)
-**Commit Message**: Idle hand-back measures its floor over a quiet look; tests draw free ports (#1219)
-
-**File**: `CHANGELOG.md` (modified, +8/-0)
+**File**: `docs/SENTINEL.md` (modified, +16/-5)
 ```diff
-@@ -60,6 +60,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -96,8 +96,9 @@ See [CONFIGURATION.md](CONFIGURATION.md).
+ ## Addresses
  
- ### Changed
+ Sentinel learns each replica's address from its master's `INFO
+-replication`, which gives the address the replica connected from. Sentinel
+-and the clients must be able to reach each replica at that address.
++replication`, which gives the address the replica connected from, or the
++one it announces with `replica-announce-ip`. Sentinel and the clients must
++be able to reach each replica at that address.
  
-+- **The builds with Lua: memory freed right after an idle hand-back goes
-+  back at the next one.** Two quiet seconds after a busy period the
-+  workers hand their free pages back, and the gap that is left between
-+  RSS and what is allocated is held as what a hand-back cannot return.
-+  That gap is measured a quarter of a second later, and only if the
-+  server stayed quiet meanwhile: when a burst of connections arrives in
-+  that moment, what it frees is counted for the hand-back that follows
-+  the burst, and RSS comes down without a `MEMORY PURGE`.
- - **Replication: `repl-timeout` also covers a replica receiving a full
-   sync.** The master writes the payload in writes of at most 4 MB and notes
-   each time the replica takes part of it; a replica that takes no part of it
+ - **They can** on one network, with host networking, or with Sentinel and
+   the clients inside the same Kubernetes cluster (pod IPs).
+@@ -106,9 +107,19 @@ and the clients must be able to reach each replica at that address.
+   `replica-announced-port` gives, for example `172.22.0.3:17602`, and no
+   one outside reaches that.
+ 
+-KiviDB accepts `replica-announce-ip` but does not act on it, so there is no
+-setting that fixes this yet. Run the nodes with host networking, or on
+-addresses everyone can reach.
++Behind NAT or port mapping, set `replica-announce-ip` and
++`replica-announced-port` on each replica to the address and port the others
++reach it on. The replica sends them to its master when it connects; after a
++`CONFIG SET replica-announce-ip`, the master lists the new address once the
++replica reconnects, as in Redis. An address with a comma or a control
++character in it is refused, which Redis does not do: the replica logs the
++refusal and replicates all the same, listed by the address it connects from.
++
++`replica-announced-port` (or `replica-announce-port`, Redis's name for it)
++is read only when the server starts. `CONFIG SET replica-announce-port`
++answers `OK` but does not change the port the replica announces, even when
++it reconnects. To change it, set it in the configuration file, or run
++`CONFIG REWRITE` after the `CONFIG SET`, and restart the replica.
+ 
+ ## Clients
+ 
 ```
 
-**File**: `src/give_back.rs` (modified, +47/-3)
+**File**: `src/client_registry.rs` (modified, +6/-0)
 ```diff
-@@ -58,7 +58,9 @@
- //! once, on its own heap (`hand_back_here`), and not again until the server
- //! has been busy once more ([`quiet_after_busy`]); only if RSS is then far
- //! enough above what is allocated, past the gap the last hand-back left
--//! ([`gap_worth_trimming`], as for a trim), and by no more than
-+//! ([`gap_worth_trimming`], as for a trim; the gap is taken a look after
-+//! the hand-back, and only if the server stayed quiet over that look:
-+//! [`floor_after_hand_back`]), and by no more than
- //! [`MAX_HAND_BACK`] ([`hand_back_worth`]): a worker returning pages is held
- //! about 0.1 ms for each MiB. An io_uring worker does
- //! it from a task of its own. A Tokio worker does it from one of as many
-@@ -205,6 +207,22 @@ pub fn hand_back_worth(rss: usize, allocated: usize, floor: usize) -> bool {
-     gap_worth_trimming(rss, allocated, floor) && drift <= MAX_HAND_BACK
- }
+@@ -645,6 +645,9 @@ pub struct ClientInfo {
+     /// connection turns into a replica link, so the master can list the
+     /// replica by the port it serves clients on.
+     pub replica_listening_port: u16,
++    /// Address announced with `REPLCONF ip-address`, empty if none: what the
++    /// master lists the replica by in place of this connection's address.
++    pub replica_ip_address: String,
+     /// The cluster node id given with `REPLCONF node-id`, if any: read when
+     /// the connection turns into a replica link.
+     pub replica_node_id: Option<String>,
+@@ -714,6 +717,7 @@ impl ClientInfo {
+             glide: false,
+             resp: 2,
+             replica_listening_port: 0,
++            replica_ip_address: String::new(),
+             replica_node_id: None,
+             replica_run_id: None,
+             replica_takes_digest: false,
+@@ -1317,6 +1321,7 @@ impl ClientRegistryInner {
+                 glide: c.glide,
+                 resp: c.resp,
+                 replica_listening_port: c.replica_listening_port,
++                replica_ip_address: c.replica_ip_address.clone(),
+                 replica_node_id: c.replica_node_id.clone(),
+                 replica_run_id: c.replica_run_id.clone(),
+                 replica_takes_digest: c.replica_takes_digest,
+@@ -1365,6 +1370,7 @@ impl ClientRegistryInner {
+             glide: c.glide,
+             resp: c.resp,
+             replica_listening_port: c.replica_listening_port,
++            replica_ip_address: c.replica_ip_address.clone(),
+             replica_node_id: c.replica_node_id.clone(),
+             replica_run_id: c.replica_run_id.clone(),
+             replica_takes_digest: c.replica_takes_digest,
+```
+
+**File**: `src/cluster/bus/heartbeat.rs` (modified, +82/-17)
+```diff
+@@ -17,6 +17,7 @@ use crate::cluster::bus::BusMessage;
+ use crate::cluster::bus::dialer;
+ use crate::cluster::node::{NodeFlags, NodeId, node_id_str};
+ use crate::cpus::BuilderExt as _;
++use crate::replication::{ReplState, ReplicaWanted, links_of_replicas};
+ use std::sync::Arc;
+ use std::sync::atomic::Ordering;
+ use std::time::Duration;
+@@ -948,6 +949,22 @@ pub const MANUAL_FAILOVER_TIMEOUT: Duration = Duration::from_secs(5);
+ /// until it knows: see `ClusterState::hold_writes_until_confirmed`.
+ const MANUAL_FAILOVER_PAUSE: Duration = Duration::from_secs(10);
  
-+/// The builds with mimalloc: the gap the last hand-back left, at the look
-+/// after it, `floor` being what it was held to be until now: RSS less what
-+/// is allocated, when the server stayed under [`BUSY_OPS`] over that look
-+/// (`rate`). Over a busy look `floor` stays: the gap then holds what that
-+/// look's commands and connections freed, which the next hand-back is
-+/// for, and a floor that counted it would keep those pages from going
-+/// back.
-+#[cfg_attr(not(all(target_os = "linux", feature = "mimalloc")), allow(dead_code))]
-+pub fn floor_after_hand_back(floor: usize, rate: u64, rss: usize, allocated: usize) -> usize {
-+    if rate >= BUSY_OPS {
-+        floor
-+    } else {
-+        rss.saturating_sub(allocated)
-+    }
++/// The newest link of `replica_id`, matched as [`links_of_replicas`] does.
++fn link_of_replica(
++    repl_state: &ReplState,
++    replica_id: &NodeId,
++    ip: String,
++    port: u16,
++) -> Option<u64> {
++    let wanted = ReplicaWanted {
++        node_id: node_id_str(replica_id).to_string(),
++        ips: vec![ip],
++        ports: vec![port],
++    };
++    let found = links_of_replicas(&[wanted], &repl_state.replica_links());
++    found[0].ids.iter().copied().max()
 +}
 +
- /// `CONFIG SET allocator-give-back`, and the setting at startup.
- pub fn set_enabled(on: bool) {
-     ENABLED.store(on, Ordering::Relaxed);
-@@ -335,7 +353,7 @@ fn run() {
-         last = now;
-         if refloor {
-             refloor = false;
--            floor = rss().saturating_sub(crate::memory_use::allocated());
-+            floor = floor_after_hand_back(floor, rate, rss(), crate::memory_use::allocated());
-         }
-         if !quiet_after_busy(&mut quiet, rate, crate::lazyfree::pending_objects()) || !enabled() {
-             continue;
-@@ -510,7 +528,8 @@ pub fn skipped_busy() -> u64 {
- mod tests {
-     use super::{
-         BUSY_OPS, IDLE_OPS, MAX_HAND_BACK, MIN_DRIFT, MIN_FALL, QUIET_LOOKS, Quiet,
--        gap_worth_trimming, hand_back_worth, idle, quiet_after_busy, worth_trimming,
-+        floor_after_hand_back, gap_worth_trimming, hand_back_worth, idle, quiet_after_busy,
-+        worth_trimming,
-     };
- 
-     #[test]
-@@ -588,6 +607,31 @@ mod tests {
-         assert!(!quiet_after_busy(&mut state, 0, 0));
+ /// The master's side of `CLUSTER FAILOVER`: stop accepting writes, and tell
+ /// the replica how far it has to read to have everything.
+ ///
+@@ -1010,21 +1027,9 @@ pub(crate) async fn answer_mfstart(
+         let _ = barrier_rx.await;
      }
  
-+    /// A burst that arrives in the look after a hand-back: what it frees
-+    /// is not part of the gap that hand-back left, and goes back two
-+    /// quiet seconds after the burst.
-+    #[test]
-+    fn a_busy_look_after_a_hand_back_leaves_the_floor_as_it_was() {
-+        let mib = 1usize << 20;
-+        // Quiet over the look: the gap that is left is the floor.
-+        assert_eq!(floor_after_hand_back(0, 0, 110 * mib, 80 * mib), 30 * mib);
-+        assert_eq!(
-+            floor_after_hand_back(40 * mib, BUSY_OPS - 1, 110 * mib, 80 * mib),
-+            30 * mib
-+        );
-+        // 500 connections came and went over the look, and left 130 MiB
-+        // of free pages: the floor stays, and the hand-back after the
-+        // burst is worth it.
-+        let floor = floor_after_hand_back(0, BUSY_OPS, 240 * mib, 110 * mib);
-+        assert_eq!(floor, 0);
-+        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
-+        let floor = floor_after_hand_back(8 * mib, 120_000, 240 * mib, 110 * mib);
-+        assert_eq!(floor, 8 * mib);
-+        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
-+        // Taken over that look it would have held the pages back.
-+        assert!(!hand_back_worth(240 * mib, 110 * mib, 130 * mib));
+-    // Find this replica's replication link. The master lists a replica by the
+-    // IP its connection came from and the port it announced; the cluster
+-    // knows it by the address it advertises. Those agree on the port, and
+-    // usually on the IP — but not behind NAT or an announce address, so an
+-    // exact match is preferred and a port match accepted.
+-    let target = {
+-        let peers: Vec<(u64, String, u16)> = repl_state.replica_peers.lock().clone();
+-        let progress = repl_state.replica_progress.lock();
+-        let same_port = || peers.iter().filter(|(_, _, port)| *port == replica_addr.1);
+-        same_port()
+-            .find(|(_, ip, _)| *ip == replica_addr.0)
+-            .or_else(|| same_port().next())
+-            .and_then(|(id, _, _)| progress.get(id))
+-            .map(|p| p.base + p.sent.load(Ordering::Relaxed))
+-    };
++    let target = link_of_replica(repl_state, &replica_id, replica_addr.0, replica_addr.1)
++        .and_then(|link| repl_state.replica(link))
++        .map(|p| p.base + p.sent.load(Ordering::Relaxed));
+     let Some(target_offset) = target else {
+         // The replica is not attached; there is nothing to hand over.
+         if !already_held {
+@@ -1340,8 +1345,10 @@ fn now_ms_local() -> u64 {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{Answer, data_too_old, stand_refusal, still_owner};
+-    use crate::cluster::node::{NODE_ID_ZERO, NodeId};
++    use super::{Answer, data_too_old, link_of_replica, stand_refusal, still_owner};
++    use crate::cluster::node::{NODE_ID_ZERO, NodeId, node_id_str};
++    use crate::replication::{HubMsg, ReplState, start_hub};
++    use std::sync::Arc;
+ 
+     fn id(n: u8) -> NodeId {
+         let mut id = NODE_ID_ZERO;
+@@ -1447,4 +1454,62 @@ mod tests {
+         // Factor 0 lets such a replica stand, as in Redis.
+         assert_eq!(stand_refusal(false, 0, now, timeout, ping, 0), None);
+     }
++
++    fn attach(state: &ReplState, link: u64, node: Option<u8>, ip: &str) {
++        state.note_replica_node_id(link, node.map(|n| node_id_str(&id(n)).to_string()));
++        state.register_replica(link, ip.to_string(), 7001, 0);
 +    }
 +
-     #[test]
-     fn trims_a_large_drift_of_rss_past_the_last_trims_gap_only() {
-         let mib = 1 << 20;
++    fn link_of(state: &ReplState, node: u8) -> Option<u64> {
++        link_of_replica(state, &id(node), format!("10.0.0.{node}"), 7001)
++    }
++
++    #[tokio::test]
++    async fn a_manual_failover_finds_a_replicas_link_by_its_node_id() {
++        for order in [[11, 12], [12, 11]] {
++            let state = Arc::new(ReplState::new_master());
++            let hub = start_hub(Arc::clone(&state));
++            for link in order {
++                match link {
++                    11 => attach(&state, 11, Some(1), "203.0.113.1"),
++                    _ => attach(&state, 12, Some(2), "10.0.0.1"),
++                }
++            }
++            assert_eq!(link_of(&state, 1), Some(11), "{order:?}");
++            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
++            assert_eq!(link_of(&state, 3), None, "{order:?}");
++
++            hub.send(HubMsg::Deregister(11)).unwrap();
++            let (done, settled) = tokio::sync::oneshot::channel();
++            hub.send(HubMsg::Barrier(done)).unwrap();
++            settled.await.unwrap();
++            assert_eq!(link_of(&state, 1), None, "{order:?}");
++            assert_eq!(link_of(&state, 2), Some(12), "{order:?}");
++        }
++        // A reconnected replica reads only its newest link, whichever registered first.
++        let state = ReplState::new_master();
++        attach(&state, 22, Some(1), "203.0.113.1");
++        attach(&state, 21, Some(1), "203.0.113.1");
++        assert_eq!(link_of(&state, 1), Some(22));
++    }
++
++    #[test]
++    fn a_manual_failover_finds_a_link_without_a_node_id_
 ```
 
-**File**: `tests/cluster.rs` (modified, +11/-8)
+**File**: `src/commands/server.rs` (modified, +30/-1)
 ```diff
-@@ -3645,14 +3645,17 @@ fn a_node_whose_nodes_conf_lists_fewer_masters_counts_the_reported_ones() {
-     let r = replica.conn().cmd(&["CLUSTER", "FAILOVER"]);
-     assert!(r.is_ok(), "{r:?}");
-     let replica_id = replica.id();
--    wait_until(
--        "the old master and the other replica to follow the new master",
--        Duration::from_secs(30),
--        || {
--            replica.is_master()
--                && nodes[0].my_row()[3] == replica_id
--                && other.my_row()[3] == replica_id
--        },
-+    let followed = wait_until_or(Duration::from_secs(30), || {
-+        replica.is_master() && nodes[0].my_row()[3] == replica_id && other.my_row()[3] == replica_id
-+    });
-+    assert!(
-+        followed,
-+        "timed out after 30s waiting for: the old master and the other replica to follow \
-+         the new master\n--- the replica asked to take over\n{}\n--- the old master\n{}\n\
-+         --- the other replica\n{}",
-+        replica.log(),
-+        nodes[0].log(),
-+        other.log()
-     );
-     nodes[0].kill();
-     // A and B take part in nothing of the next election, and hear nothing
+@@ -119,6 +119,8 @@ fn replication_and_cluster_config(ctx: &Ctx) -> Vec<(&'static str, String)> {
+             "replica-announced",
+             yes_no(rs.replica_announced.load(Relaxed)),
+         ),
++        ("replica-announce-ip", rs.replica_announce_ip()),
++        ("slave-announce-ip", rs.replica_announce_ip()),
+         (
+             "replica-full-sync-guard",
+             rs.full_sync_guard().as_str().to_string(),
+@@ -945,6 +947,11 @@ fn config_set_one(ctx: &mut Ctx, param: &str, value: &str, restoring: bool) -> V
+                 }
+                 _ => Some(resp_error("ERR argument must be 'yes' or 'no'")),
+             },
++            // Takes effect at the next handshake, as in Redis; the current link stays.
++            "replica-announce-ip" | "slave-announce-ip" => {
++                ctx.repl_state.set_replica_announce_ip(value);
++                Some(resp_simple("OK"))
++            }
+             "repl-timeout" => match value.parse::<u64>() {
+                 Ok(v) if v >= 1 => {
+                     ctx.repl_state
+@@ -6519,7 +6526,8 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+             // Replica sends: REPLCONF listening-port <port>
+             //                REPLCONF capa psync2
+             //                REPLCONF ACK <offset>  (periodic heartbeat)
+-            // We accept all subcommands and respond OK. ACKs are read off the
++            // We accept all subcommands and respond OK, except an
++            // `ip-address` too long or not fit for `INFO`. ACKs are read off the
+             // replica link itself once the connection has been handed over.
+             // A replica in its handshake from here on: `timeout` leaves it
+             // alone (`ClientRegistry::close_idle`).
+@@ -6537,6 +6545,27 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+                         info.replica_listening_port = port;
+                     });
+                 }
++                if cmd[i].eq_ignore_ascii_case(b"ip-address") {
++                    let ip = cmd[i + 1];
++                    if ip.len() >= 256 {
++                        return Some(resp_error(&format!(
++                            "ERR REPLCONF ip-address provided by replica instance is too long: \
++                             {} bytes",
++                            ip.len()
++                        )));
++                    }
++                    let ip = String::from_utf8_lossy(ip).into_owned();
++                    // Redis takes these, but they would break the `slaveN` line of `INFO`.
++                    if ip.contains(|c: char| c == ',' || c.is_control()) {
++                        return Some(resp_error(
++                            "ERR REPLCONF ip-address provided by replica instance contains a \
++                             comma or a control character",
++                        ));
++                    }
++                    ctx.client_registry.update(ctx.client_id, |info| {
++                        info.replica_ip_address = ip;
++                    });
++                }
+                 // A cluster replica's node id: its link is told apart by it
+                 // (`replication::links_of_replicas`).
+                 if cmd[i].eq_ignore_ascii_case(b"node-id")
 ```
 
-**File**: `tests/defrag.rs` (modified, +5/-1)
+**File**: `src/config.rs` (modified, +27/-4)
 ```diff
-@@ -13,6 +13,8 @@ use std::net::TcpStream;
- use std::thread;
- use std::time::{Duration, Instant};
+@@ -382,6 +382,12 @@ pub struct Config {
+     #[arg(long, default_value_t = 0)]
+     pub replica_announced_port: u16,
  
-+mod common;
++    /// This replica's announced address (for REPLCONF ip-address), listed by
++    /// the master in `INFO replication` and `ROLE`. Empty = the address it
++    /// connects from.
++    #[arg(long, alias = "slave-announce-ip", default_value = "")]
++    pub replica_announce_ip: String,
 +
- struct Conn {
-     reader: BufReader<TcpStream>,
-     writer: TcpStream,
-@@ -154,7 +156,9 @@ fn deleted(i: usize) -> bool {
- 
- #[test]
- fn values_move_off_half_empty_slabs_and_read_back() {
--    let port = 16_950;
-+    // A free port: under nextest the other tests' servers run at once,
-+    // on ports they draw from the same range.
-+    let port = common::free_port();
-     start_server(port);
-     let mut c = Conn::connect(port);
-     // Off while the slabs are made half empty, and small enough to start.
+     /// Where this replica stands when Sentinel picks one to promote (Redis
+     /// `replica-priority`, reported as `slave_priority` by `INFO
+     /// replication`): a lower one goes first, and 0 is never promoted.
+@@ -833,6 +839,7 @@ impl Default for Config {
+             io_model: IoModel::default(),
+             replicaof: None,
+             replica_announced_port: 0,
++            replica_announce_ip: String::new(),
+             replica_priority: 100,
+             replica_announced: true,
+             requirepass: "".into(),
+@@ -999,6 +1006,7 @@ impl Config {
+             io_model: IoModel::Tokio,
+             replicaof: None,
+             replica_announced_port: 0,
++            replica_announce_ip: String::new(),
+             replica_priority: 100,
+             replica_announced: true,
+             requirepass: "".to_string(),
+@@ -1350,13 +1358,16 @@ impl Config {
+     pub fn with_values(&self, values: &[(String, String)]) -> Config {
+         let mut config = self.clone();
+         for (name, value) in values {
+-            // A password or a user name is taken whole, spaces, quotes and
+-            // all; empty unsets it.
++            // A password, a user name or an announced replica address is
++            // taken whole, spaces, quotes and all; empty unsets it.
+             let secret = match name.to_ascii_lowercase().as_str() {
+                 "requirepass" => Some(&mut config.requirepass),
+                 "masterauth" | "primaryauth" => Some(&mut config.masterauth),
+                 "masteruser" | "primaryuser" => Some(&mut config.masteruser),
+                 "cluster-bus-secret" => Some(&mut config.cluster_bus_secret),
++                "replica-announce-ip" | "slave-announce-ip" => {
++                    Some(&mut config.replica_announce_ip)
++                }
+                 _ => None,
+             };
+             if let Some(field) = secret {
+@@ -1779,6 +1790,12 @@ impl Config {
+                 self.replica_announced_port
+             ));
+         }
++        if !self.replica_announce_ip.is_empty() {
++            out.push_str(&format!(
++                "replica-announce-ip {}\n",
++                quote(&self.replica_announce_ip)
++            ));
++        }
+         // Read on every start, so kept as the file had it.
+         if !self.preload_file.is_empty() {
+             out.push_str(&format!("preload-file {}\n", quote(&self.preload_file)));
+@@ -2324,6 +2341,9 @@ impl Config {
+             "replica-announced-port" | "replica-announce-port" | "slave-announce-port" => {
+                 set!(replica_announced_port, number(key, one()?)?)
+             }
++            "replica-announce-ip" | "slave-announce-ip" => {
++                set!(replica_announce_ip, one()?.to_string())
++            }
+             "replica-priority" | "slave-priority" => {
+                 let priority: u32 = number(key, one()?)?;
+                 if priority > i32::MAX as u32 {
+@@ -3535,8 +3555,8 @@ mod config_file_tests {
+             repl-backlog-size 1mb\nrepl-backlog-ttl 1\nrepl-diskless-load swapdb\n\
+             hll-write-format redis\n\
+             replica-full-sync-guard off\nreplica-full-sync-guard-ratio 1\n\
+-            replica-announced-port 1\nreplica-priority 1\nreplica-announced no\n\
+-            replicaof h 1\nstream-idmp-duration 1\n\
++            replica-announced-port 1\nreplica-announce-ip a\nreplica-priority 1\n\
++            replica-announced no\nreplicaof h 1\nstream-idmp-duration 1\n\
+             stream-idmp-maxsize 1\nbackupdirname b\nbackup-sealed-ttl 1\npreload-file f\n\
+             tls-port 1\ntls-cert-file f\ntls-key-file f\ntls-ca-cert-file f\n\
+             tls-cluster no\ntls-replication no\ntls-client-cert-file f\ntls-client-key-file f\n\
+@@ -3631,6 +3651,7 @@ mod config_file_tests {
+             dir: tmp.path().join("data dir").to_string_lossy().into_owned(),
+             io_model: IoModel::Tokio,
+             replica_announced_port: 7100,
++            replica_announce_ip: "10.9.8.7".into(),
+             preload_file: "/backups/seed.kdb".into(),
+             tls_port: 6390,
+             tls_cert_file: "/etc/kividb/server.crt".into(),
+@@ -3651,6 +3672,7 @@ mod config_file_tests {
+         assert_eq!(back.dir, config.dir, "{written}");
+         assert_eq!(back.io_model, IoModel::Tokio, "{written}");
+         assert_eq!(back.replica_announced_port, 7100, "{written}");
++        assert_eq!(back.replica_announce_ip, "10.9.8.7", "{written}");
+         assert_eq!(back.preload_file, config.preload_file, "{written}");
+         assert_eq!(back.tls_port, 6390, "{written}");
+         assert_
 ```
 
-**File**: `tests/give_back.rs` (modified, +5/-1)
+**File**: `src/replication/mod.rs` (modified, +31/-16)
 ```diff
-@@ -18,6 +18,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
- use std::thread;
- use std::time::{Duration, Instant};
+@@ -220,6 +220,8 @@ pub struct ReplState {
+     /// promoted, and `replica_announced`).
+     pub replica_priority: AtomicU32,
+     pub replica_announced: AtomicBool,
++    /// `replica-announce-ip`, sent to the master with `REPLCONF ip-address`.
++    replica_announce_ip: RwLock<String>,
+     /// Set by a shutdown once no command runs: nothing more goes into the
+     /// write stream, not even the replica `PING` or a key that expires. See
+     /// [`end_stream_for_shutdown`].
+@@ -855,6 +857,7 @@ impl ReplState {
+             shutdown_timeout_secs: AtomicU64::new(10),
+             replica_priority: AtomicU32::new(100),
+             replica_announced: AtomicBool::new(true),
++            replica_announce_ip: RwLock::new(String::new()),
+             stream_closed: AtomicBool::new(false),
+             hll_write_redis: AtomicBool::new(false),
+             min_replicas_to_write: AtomicU32::new(0),
+@@ -1254,6 +1257,21 @@ impl ReplState {
+             .collect()
+     }
  
-+mod common;
++    /// The replica links attached now, for [`links_of_replicas`].
++    pub fn replica_links(&self) -> Vec<LinkSeen> {
++        let ids = self.replica_node_ids.lock();
++        self.replica_peers
++            .lock()
++            .iter()
++            .map(|(id, ip, port)| LinkSeen {
++                id: *id,
++                ip: ip.clone(),
++                port: *port,
++                node_id: ids.get(id).cloned(),
++            })
++            .collect()
++    }
 +
- struct Conn {
-     reader: BufReader<TcpStream>,
-     writer: TcpStream,
-@@ -175,7 +177,9 @@ const VALUE: usize = 5_000;
+     /// On a thread that may block (off the runtime, holding no gate or
+     /// lock): wait until each replica in `required` has a link to this
+     /// master, online, that has acknowledged everything written before now,
+@@ -1275,19 +1293,6 @@ impl ReplState {
+         deadline: std::time::Instant,
+     ) -> Result<(), ReplicaBehind> {
+         let pause = || std::thread::sleep(std::time::Duration::from_millis(1));
+-        let seen_links = || -> Vec<LinkSeen> {
+-            let ids = self.replica_node_ids.lock();
+-            self.replica_peers
+-                .lock()
+-                .iter()
+-                .map(|(id, ip, port)| LinkSeen {
+-                    id: *id,
+-                    ip: ip.clone(),
+-                    port: *port,
+-                    node_id: ids.get(id).cloned(),
+-                })
+-                .collect()
+-        };
+         let attached_from = |links: &[LinkSeen]| {
+             links
+                 .iter()
+@@ -1312,7 +1317,7 @@ impl ReplState {
+                         return Err(ReplicaBehind {
+                             index: 0,
+                             linked: None,
+-                            attached_from: attached_from(&seen_links()),
++                            attached_from: attached_from(&self.replica_links()),
+                         });
+                     }
+                     pause();
+@@ -1323,7 +1328,7 @@ impl ReplState {
+         let mut targets: std::collections::HashMap<u64, (Arc<ReplicaProgress>, u64)> =
+             std::collections::HashMap::new();
+         loop {
+-            let mut links = seen_links();
++            let mut links = self.replica_links();
+             {
+                 let live = self.replica_progress.lock();
+                 targets.retain(|id, _| live.contains_key(id));
+@@ -1353,7 +1358,7 @@ impl ReplState {
+                 return Err(ReplicaBehind {
+                     index,
+                     linked: Some(!of[index].ids.is_empty()),
+-                    attached_from: attached_from(&seen_links()),
++                    attached_from: attached_from(&self.replica_links()),
+                 });
+             }
+             pause();
+@@ -1540,6 +1545,15 @@ impl ReplState {
+         *self.requirepass.write() = password.to_string();
+     }
  
- #[test]
- fn memory_of_a_deleted_hash_goes_back_to_the_system() {
--    let port = 16_960;
-+    // A free port: under nextest the other tests' servers run at once,
-+    // on ports they draw from the same range.
-+    let port = common::free_port();
-     start_server(port);
-     let mut c = Conn::connect(port);
-     assert_eq!(
-```
-
----
-
-### Incident Patch 3: `37a62223` (2026-12-17)
-**Commit Message**: CI: the Redis benchmark job builds Redis 8.10.2 from its tagged source (#1218)
-
-**File**: `.github/workflows/redis-benchmark.yml` (modified, +35/-28)
-```diff
-@@ -70,8 +70,8 @@ concurrency:
- 
- jobs:
-   benchmark:
--    # Pinned: packages.redis.io has no Redis for a new Ubuntu until some time
--    # after it ships, and ubuntu-latest moves to it on its own.
-+    # Pinned: the cached Redis build is for this image, and ubuntu-latest
-+    # moves to a new one on its own.
-     runs-on: ubuntu-24.04
-     timeout-minutes: 60
-     strategy:
-@@ -82,41 +82,48 @@ jobs:
-     steps:
-       - uses: actions/checkout@v4
- 
--      # Redis 8.10.2 from packages.redis.io, as vector-benchmark.yml does.
--      # Ubuntu's own redis-server is 7.0, which is not the Redis KiviDB is
--      # compared with anywhere else (it reports itself as 8.10). Pinned: do not
--      # float on whatever the repo's latest is on a given day.
-+      # Redis 8.10.2, built from its source at the release tag on GitHub and
-+      # checked against a recorded SHA-256, so the job depends on no package
-+      # repository or signing key being reachable. Ubuntu's own redis-server
-+      # is 7.0, which is not the Redis KiviDB is compared with anywhere else
-+      # (it reports itself as 8.10). Pinned: one version, one archive.
-+      # The build is cached: a run that finds it compiles nothing.
-+      - name: Cache the Redis 8.10.2 build
-+        id: redis-cache
-+        uses: actions/cache@v4
-+        with:
-+          path: /tmp/redis-bin
-+          key: redis-8.10.2-src-541a374b-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04
++    /// The current `replica-announce-ip` (empty: none).
++    pub fn replica_announce_ip(&self) -> String {
++        self.replica_announce_ip.read().clone()
++    }
 +
-+      - name: Build redis-benchmark and redis-server (Redis 8.10.2)
-+        if: steps.redis-cache.outputs.cache-hit != 'true'
-+        timeout-minutes: 15
-+        env:
-+          REDIS_VERSION: "8.10.2"
-+          REDIS_SHA256: "541a374b753a8405683dd88560465791acc98cf09445ef10ec1bd286904273e8"
-+        run: |
-+          set -euo pipefail
-+          cd "$RUNNER_TEMP"
-+          curl -fsSL --retry 3 -o redis.tar.gz \
-+            "https://github.com/redis/redis/archive/refs/tags/${REDIS_VERSION}.tar.gz"
-+          echo "${REDIS_SHA256}  redis.tar.gz" | sha256sum -c -
-+          tar xzf redis.tar.gz
-+          make -C "redis-${REDIS_VERSION}" -j"$(nproc)" BUILD_TLS=no
-+          mkdir -p /tmp/redis-bin
-+          cp "redis-${REDIS_VERSION}/src/redis-server" "redis-${REDIS_VERSION}/src/redis-benchmark" \
-+            "redis-${REDIS_VERSION}/src/redis-cli" /tmp/redis-bin/
++    pub fn set_replica_announce_ip(&self, ip: &str) {
++        *self.replica_announce_ip.write() = ip.to_string();
++    }
 +
-       - name: Install redis-benchmark and redis-server (Redis 8.10.2)
--        timeout-minutes: 10
-         env:
-           REDIS_VERSION: "8.10.2"
-         run: |
-           set -euo pipefail
--          sudo apt-get update -qq
--          sudo apt-get install -y -qq ca-certificates curl gnupg lsb-release
--          curl -fsSL https://packages.redis.io/gpg \
--            | sudo gpg --yes --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
--          echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] \
--            https://packages.redis.io/deb $(lsb_release -cs) main" \
--            | sudo tee /etc/apt/sources.list.d/redis.list
--          sudo apt-get update -qq
--          deb=$(apt-cache madison redis-server | awk -v v="$REDIS_VERSION" '$3 ~ (":" v "-") {print $3; exit}')
--          if [[ -z "$deb" ]]; then
--            echo "::error::packages.redis.io has no redis-server $REDIS_VERSION for $(lsb_release -cs)" >&2
--            apt-cache madison redis-server >&2
--            exit 1
--          fi
--          sudo apt-get install -y -qq --allow-downgrades \
--            "redis=$deb" "redis-server=$deb" "redis-tools=$deb"
-+          sudo install -m 0755 /tmp/redis-bin/redis-server /tmp/redis-bin/redis-benchmark \
-+            /tmp/redis-bin/redis-cli /usr/local/bin/
-           redis-benchmark --version
-           redis-server --version
-           redis-server --version | grep -q "v=$REDIS_VERSION " \
-             || { echo "::error::expected Redis $REDIS_VERSION" >&2; exit 1; }
--          # Installing redis-server starts it as a service on the default port;
--          # stop it so the benchmark controls its own instance on :7777 and
--          # nothing else is competing for CPU during a run.
--          sudo systemctl stop redis-server 2>/dev/null || true
--          sudo service redis-server stop 2>/dev/null || true
- 
-       - uses: dtolnay/rust-toolchain@stable
- 
+     /// A master-role state carrying the replication settings from `config`.
+     pub fn from_config(config: &crate::config::Config) -> Self {
+         let state = Self::new_master();
+@@ -1574,6 +1588,7 @@ impl ReplState {
+         state.set_master_user(&config.masteruser);
+         state.set_master_auth(&config.masterauth);
+         state.set_requirepass(&config.requirepass);
++        state.set_replica_announce_ip(&config.replica_announce_ip);
+         state
+             .backlog_size
+             .store(config.repl_backlog_size, Ordering::Relaxed);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1232** (2026-12-17): Compat: the sidekiq-unique-jobs harness pins Sidekiq and requires examples to run (@murtazayusuf)
-- **PR #1231** (2026-12-17): Docs: Redis 8.12 is the version KiviDB behaves like; a parity page for its additions (@murtazayusuf)
-- **PR #1230** (2026-12-17): CI and docs: the compat, client-smoke and Sentinel jobs compare against Redis 8.12.2 (@murtazayusuf)
-- **PR #1228** (2026-12-17): Cluster: a master's own claims reach the hub in the order their epochs were read (@murtazayusuf)
-- **PR #1226** (2026-12-17): Tests: the election test waits for the new master to report the cluster as up (@murtazayusuf)
-- **PR #1224** (2026-12-17): Capture large hashes in parallel using the sorted set worker budget (@8000cabbage)
+- **PR #1240** (2026-12-22): A full sync from Redis waits for as long as the snapshot takes (@murtazayusuf)
+- **PR #1238** (2026-12-22): Replies compared with Redis 8.12: vector sets, search, ACL and a few commands (part of #1200, #1135, #1139) (@murtazayusuf)
+- **PR #1237** (2026-12-22): Replication: role changes inside EXEC during a full sync or a save; hashes: the first field TTL (@murtazayusuf)
+- **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
+- **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
+- **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
 
 ---
 
@@ -2157,37 +2103,41 @@ the whole suite are reported as not run.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to r
+## X. replica-announce-ip reporting in replication
 
 **RULE**:
-When implementing operations in `benchmarks/ci/ruby.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `213de5f5`: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d6c666d`: replica-announce-ip reporting in replication. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/ci/ruby.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
-  local dir=$1 repo=$2 tag=$3 lock=${4:-}
-  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
-  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
+- **`replica-announce-ip` takes effect.** The replica sends the address to
+  its master when it connects (`REPLCONF ip-address`), and `INFO replication`
+  and `ROLE` list the replica by it, so Sentinel reaches a replica behind NAT
+  or port mapping (#1157). A `replica-announce-ip` already in a configuration
+  file takes effect with this version. After a `CONFIG SET`, the new address
+  is sent when the replica next connects. The master refuses an address of
+  256 bytes or more, as Redis does, and one with a comma or a control
+  character, which Redis takes; the replica then replicates all the same,
+  listed by the address it connects from. `CLUSTER FAILOVER` finds the
+  replica's link by its node id.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-#                             Gemfile, bundle install into DIR/bundle
-  local dir=$1 repo=$2 tag=$3
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `213de5f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d6c666d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
