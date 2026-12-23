@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T09:33:46.845Z",
+  "updated_at": "2026-12-23T10:01:15.355Z",
   "stats": {
-    "total_discovered": 21958,
-    "approved_pending_harvest": 20883,
+    "total_discovered": 21966,
+    "approved_pending_harvest": 20891,
     "harvested_count": 0,
     "rejected_count": 1075,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20833,
+      "COMMUNITY_AND_EXPERT": 20841,
       "OFFICIAL_DOCUMENTATION": 668,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -475583,6 +475583,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
         "fileName": "anshpay-simbox-learnings.md"
+      }
+    },
+    "SRC-6CF96B4CED62": {
+      "id": "SRC-6CF96B4CED62",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:13.680Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-B408DF7CB98F": {
+      "id": "SRC-B408DF7CB98F",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/github.com%2ftidwall%2fgjson/v1.22.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:13.961Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-CD5ABF7EF42F": {
+      "id": "SRC-CD5ABF7EF42F",
+      "url": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:14.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-CDDA77059272": {
+      "id": "SRC-CDDA77059272",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2ftidwall%2fgjson/v1.22.0/v1.22.1?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:14.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-718D2EF7E9E7": {
+      "id": "SRC-718D2EF7E9E7",
+      "url": "https://redirect.github.com/tidwall/gjson/compare/v1.22.0...v1.22.1",
+      "title": "https://redirect.github.com/tidwall/gjson/compare/v1.22.0...v1.22.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:14.638Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-728118EEAB38": {
+      "id": "SRC-728118EEAB38",
+      "url": "https://app.codecov.io/gh/argoproj/argo-workflows/pull/18235?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/argoproj/argo-workflows/pull/18235?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:14.873Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-6BCF641F69E3": {
+      "id": "SRC-6BCF641F69E3",
+      "url": "https://app.codecov.io/gh/argoproj/argo-workflows/commit/ee5218481179003d230976c7e8af76791818a132?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/argoproj/argo-workflows/commit/ee5218481179003d230976c7e8af76791818a132?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:15.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-0946C37A599C": {
+      "id": "SRC-0946C37A599C",
+      "url": "https://app.codecov.io/gh/argoproj/argo-workflows/commit/ed7551ad3377902a9b71484e8b68dda9b15aa33b?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/argoproj/argo-workflows/commit/ed7551ad3377902a9b71484e8b68dda9b15aa33b?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T10:01:15.355Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
+        "fileName": "argoproj-argo-workflows-learnings.md"
       }
     }
   }

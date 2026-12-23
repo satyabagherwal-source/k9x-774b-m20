@@ -21303,3 +21303,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-23T09:33:24.768Z |
 | `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `15ebc442` | Multi-dimensional audit evidence | 2026-12-23T09:33:34.777Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `996e7d63` | Multi-dimensional audit evidence | 2026-12-23T09:33:39.851Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `50edb5d0` | Multi-dimensional audit evidence | 2026-12-23T09:52:40.352Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `77789b22` | Multi-dimensional audit evidence | 2026-12-23T09:52:45.363Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-23T09:57:30.857Z |
+| `learn-github-pierridotite-mobile-agent-testers` | `https://github.com/pierridotite/mobile-agent-testers` | `5ade1d31` | Multi-dimensional audit evidence | 2026-12-23T10:01:05.262Z |

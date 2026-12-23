@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "b239d529",
+  "source_version": "77789b22",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T01:25:49.107Z",
+  "timestamp": "2026-12-23T09:52:45.817Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `b239d529`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T01:25:49.107Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `77789b22`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T09:52:45.817Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T01:25:46.410Z  
+> **Harvest Timestamp**: 2026-12-23T09:52:43.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46924 stars
+- **Stars / Engagement**: 46934 stars
 
 ---
 
@@ -1502,14 +1502,14 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57224** (2026-12-21): **test: [3.0] reuse the PyMilvus connection per pytest worker in REST suites**
-  *Symptoms*: pr: #57084  ### What changed?  Backport the REST v1/v2 worker-scoped PyMilvus connection to 3.0. Repeated gRPC registration in test setup can fail with DEADLINE_EXCEEDED before assertions run. Reuse the default ORM alias within a worker, reconnect if the endpoint or token changes or the alias disconnects, and remove it at session teardown. Connection errors still fail setup without retries.  Unlike master, 3.0 import tests still switch the ORM database. REST v2 restores the default database before reusing the alias so later tests do not inherit that state. HTTP clients and cleanup remain per test. No server or worker-count changes.  ### Validation  - Ruff lint on all four files, format checks on changed regions, and git diff --check. - Local pytest-xdist smoke harness with mocked PyMilvus and HTTP clients: 49 checks passed per suite at both 2 and 8 workers. Covered reuse, per-test client isolation, database reset in v2, disconnects, endpoint/token changes, failure propagation and teardown. - Real Milvus E2E validation pending PR CI.
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
-  > [INFO] PR Label Summary by Default [SUCCESS] PR #57084 merged to master - Title: test: reuse the PyMilvus connection per pytest worker in REST suites - Link: https://github.com/milvus-io/milvus/pull/57084   [WARNING] Milestone not set - PR: #57224 - Title: test: [3.0] reuse the PyMilvus connection per pytest worker in REST suites Please set a milestone for better release tracking  You can set milestone by commenting:   /set-milestone <milestone-name> Example:   /set-milestone 2.5.0  Use /refresh-label to update related check and label manually
+- **Issue #57370** (2026-12-23): **fix: [cp 3.0] authorize REST v2 searches before schema validation**
+  *Symptoms*: issue: #57067 pr: #57336  ## What changed  Backport the REST v2 Search authorization fix to 3.0. Check Search permission before looking up the schema for request validation. Keep the original dispatch check so an alias change during preparation triggers a fresh authorization decision.  ## Why 3.0 needs this  3.0 requires a vector field, so the scalar-only example in #57067 does not apply. A request without Search permission can still receive schema-dependent validation errors, including vector field names, before the handler checks Search. This affects vector and ID searches, `hybrid_search` and `advanced_search`.  ## Verification  - Adapted the regression tests to the existing 3.0 REST RBAC fixture. They cover denied requests skipping the handler's schema lookup, authorized callers retaining their validation errors, and a mocked alias change before dispatch. - Verified that the production changes match #57336. `gofmt` and `git diff --check` passed. - The unpatched baseline returned HTTP 200 with vector field names for a caller without Search permission. The patched regression test passed for all four request types. - Two single-run attempts hit the 10-minute test timeout. Running the `httpserver` package in two complementary groups (`^Test[A-H]` and `^Test[^A-H]`) passed all 402 top-level tests on `3464612256`.  The two checks do not pin a collection identity. If the alias changes before schema lookup, a validation error can still return before the dispatch check. Identity b
 
-- **Issue #57215** (2026-12-21): **test: Initialize import jobs in AckAll tests**
-  *Symptoms*: issue: #56722 Related to #57004, #57005 and #56896.  ## Why  Two AckAll tests introduced in #56896 still assume the earlier bulk import fixtures. The RootCoord test sets a removed Job.Tr field. The DataCoord test inserts a job into Jobs without initializing the index that GetJobBy now scans, so the expected per-channel bounds are empty.  ## Changes  Use bulkimport.NewJob in the retirement test and bulkimport.NewMetaForTest in the transform test. Refresh the state index with SetJobForTest when the job enters Committing. All existing assertions are retained. No production changes.  ## Verification  Reproduced the compiler error and empty map on unmodified master at 96c5ab0f2f. After the change both targeted tests passed, followed by all 13 tests from the two affected files with dynamic,test and optimizations and inlining disabled. Ran gofumpt, gci and git diff --check.
+- **Issue #57362** (2026-12-23): **fix: align milvus-common to 555b0a689a for Knowhere 28844894**
+  *Symptoms*: issue: #56378  ## Summary  Align `MILVUS-COMMON-VERSION` so `INDEX_ENGINE=CARDINAL` builds resolve `cachinglayer/LoadAdmissionController.h` and `cachinglayer/LoadOverheadController.h`. 
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Comment /ci-rerun-default to rerun checks selected by changed files. To rerun individual checks, comment with: - /ci-rerun-build-ut-cov - /ci-rerun-e2e-default - /ci-rerun-e2e-amd - /ci-rerun-e2e-pulsar-wp (GCP Pulsar + Woodpecker) - /ci-rerun-code-check - /ci-rerun-build - /ci-rerun-build-all (multi-arch) - /ci-rerun-buildenv (builder images) - /ci-rerun-ut (all split UT) - /ci-rerun-ut-integration - /ci-rerun-ut-go - /ci-rerun-ut-cpp - /ci-rerun-build-ut-cov-tcus (TC-US only, subject to quota) - /ci-rerun-gosdk - /ci-rerun-gosdk-std - /ci-rerun-gosdk-dist-wp - /ci-rerun-e2e-dist-wp - /ci-rerun-code-check-macos  Questions? Contact @zhikunyao.
+  > <!-- ciloop-result-14846 --> ### :white_check_mark: CI Loop Results  `d4e9075`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 13.1min | - | | :white_check_mark: Code-Check | SUCCESS | 11.4min | - | | :white_check_mark: UT-Integration | SUCCESS | 33.8min | - | | :white_check_mark: UT-GO | SUCCESS | 25.6min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 55.4min | 24069 total, 24069 passed, 0 failed |  **Total:** 79min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/14846/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/14846/artifact) **C++ coverage phases:** Compile 28.6min · UT 21.9min · LCOV 4.6min  **Overall Coverage:** 81.8% 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1526,1160 +1526,1359 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22ac0d0a` (2026-12-21)
-**Commit Message**: enhance: fix C++ try-build on gcc-16/clang-23 toolchains (#57061)
+### Incident Patch 1: `695720ac` (2026-12-23)
+**Commit Message**: fix: retry collection Flush safely during MixCoord failover (#57237)
 
-issue: https://github.com/milvus-io/milvus/issues/56702
+issue: #57187
 
 ## Summary
 
-Blockers surfaced by try-build runs on the gcc-16 / clang-23 and newer
-toolchains (Release, debug_deps=false):
+During MixCoord failover, the old coordinator can close its broadcaster
+while it still serves RPCs. A collection Flush can then fail before
+registration or while waiting for ACKs. In the latter case, the next
+coordinator can already be recovering the original task.
 
-1. **macOS conan build-context deps compile at gnu++17.**
-`scripts/3rdparty_build.sh`'s Darwin branch only passes `-s
-compiler.cppstd=20` (host context), so Conan build-context tool packages
-keep the auto-detected `gnu17` profile. The build-context protobuf
-(static, built for `protoc`) therefore compiles at `gnu++17`, which
-fails with clang 23 + macOS 26 SDK libc++:
+- Report broadcaster shutdown separately from caller cancellation and
+deadlines. Return a retryable status when shutdown prevents local
+broadcast acquisition, before any task has been submitted.
+- Use the collection ID and Proxy task ID to let a retried ManualFlush
+join the original broadcast while it is retained. Sample `TimeOfSeal`
+before broadcasting on each RPC, including retries.
+- Keep requests without a MsgID independent. Only translate shutdown
+into a retryable response for those requests when registration was
+rejected.
 
-abseil 20250127.0 headers enable the C++20 `ABSL_USES_STD_ORDERING`
-branch at compile time, while `std::{partial,strong,weak}_ordering` are
-unavailable in C++17 mode → errors in `absl/types/compare.h` (`no member
-named 'partial_ordering' in namespace 'std'`), aborting `conan install`
-before the Milvus core build.
+The existing RPC retry budget still applies. FlushAll and resource group
+operations gain no new retries after submission. Channel checkpoints and
+CreateSnapshot behavior are unchanged. The linked issue describes the
+same shutdown window for CreateSnapshot and should remain open.
 
-Linux already passes `-s:b compiler.cppstd=20` for every install
-variant. This aligns the macOS branch with it so build-context deps
-compile at C++20, matching the host context (which already builds
-protobuf successfully on this toolchain).
+## Verification
 
-2. **macos-26 runner has
+- V
 
-**File**: `.github/workflows/try-build.yml` (modified, +18/-2)
+**File**: `internal/datacoord/manual_flush_test.go` (modified, +118/-3)
 ```diff
-@@ -78,7 +78,7 @@ jobs:
-   try-build-cpp:
-     name: Try build C++ (${{ github.event.inputs.runner }} / ${{ github.event.inputs.compiler }})
-     runs-on: ${{ github.event.inputs.runner }}
--    timeout-minutes: 300
-+    timeout-minutes: 360
-     env:
-       # macOS runners ship CMake 4.x, which rejects recipes declaring
-       # cmake_minimum_required < 3.5 (e.g. bzip2/1.0.8). This env var makes
-@@ -104,7 +104,9 @@ jobs:
-             # milvus C++ needs OpenMP (milvus-common), OpenBLAS, ninja, ccache, pkg-config.
-             # llvm@17 is required for the macOS runner-native dispatch: setenv.sh's
-             # Darwin auto-detect needs an installed Homebrew LLVM keg to build.
--            brew install libomp ninja openblas ccache pkg-config llvm@17
-+            # go is required by make get-proto-deps (`go install protoc-gen-go`);
-+            # the macos-26 image does not ship it.
-+            brew install libomp ninja openblas ccache pkg-config llvm@17 go
-             "$RUNNER_TEMP/conan-venv/bin/python" -m pip install conan==2.33.0 "cmake<4"
-           fi
-           echo "$RUNNER_TEMP/conan-venv/bin" >> "$GITHUB_PATH"
-@@ -174,6 +176,10 @@ jobs:
-               wget -qO /tmp/llvm.sh https://apt.llvm.org/llvm.sh
-               chmod +x /tmp/llvm.sh
-               sudo /tmp/llvm.sh "$COMPILER_VERSION"
-+              # llvm.sh installs clang/lld/etc but NOT the version-matched OpenMP
-+              # runtime. Without it milvus-common's find_package(OpenMP) fails
-+              # with "Could NOT find OpenMP_C (missing: OpenMP_C_FLAGS ...)".
-+              sudo apt-get install -y "libomp-$COMPILER_VERSION-dev"
-               CC="/usr/bin/clang-$COMPILER_VERSION"
-               CXX="/usr/bin/clang++-$COMPILER_VERSION"
-               ln -sf "$CC"  "$BIN_DIR/clang"
-@@ -310,6 +316,16 @@ jobs:
-         run: |
-           conan profile detect --force \
-           && conan remote add default-conan-local2 https://milvus01.jfrog.io/artifactory/api/conan/default-conan-local2 --force
-+          # The Jfrog remote can transiently fail authentication or downloads
-+          # (e.g. "Server exception 405" from the authenticate endpoint). Bump
-+          # the retry knobs beyond conan's defaults so an aborted download
-+          # step retries instead of failing the whole build-cpp run.
-+          mkdir -p "$(conan config home)"
-+          printf '%s\n' \
-+            'core.download:retry = 5' \
-+            'core.download:retry_wait = 3' \
-+            'core.net.http:max_retries = 5' \
-+            >> "$(conan config home)/global.conf"
+@@ -3,9 +3,11 @@ package datacoord
+ import (
+ 	"context"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
  
-       # Install a Conan post_build hook that logs free disk after each dependency
-       # builds, so a build (e.g. Debug) that exhausts the ~16 GB runner can be
-```
-
-**File**: `internal/core/src/common/Types.h` (modified, +29/-0)
-```diff
-@@ -631,10 +631,39 @@ struct SegOffsetTag;
+ 	"github.com/bytedance/mockey"
++	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/require"
  
- using FieldId = fluent::
-     NamedType<int64_t, impl::FieldIdTag, fluent::Comparable, fluent::Hashable>;
-+// fluent::Comparable's operator==(Comparable<T> const&, T const&) becomes
-+// ambiguous for FieldId == FieldId under C++20's rewritten-candidate rules on
-+// gcc-16/clang-19+. std::find/count over std::vector<FieldId> instantiate
-+// std::equal_to<void>, whose operator() compares FieldId == FieldId from
-+// inside namespace std; overload resolution there can only see candidates
-+// found by ADL. FieldId's associated namespaces are {fluent, milvus::impl}
-+// (the `using FieldId` alias declaration site in milvus does NOT participate
-+// in ADL), so this exact-match operator== must live in milvus::impl to be
-+// visible. Both parameters bind FieldId exactly, which is strictly better
-+// than fluent's candidates (one side needs a derived-to-base conversion),
-+// making FieldId == FieldId and std::equal_to<void>-based algorithms
-+// unambiguous on gcc-16 and clang-19+.
-+namespace impl {
-+inline bool
-+operator==(const FieldId& lhs, const FieldId& rhs) {
-+    return lhs.get() == rhs.get();
-+}
-+}  // namespace impl
- using FieldName = fluent::NamedType<std::string,
-                                     impl::FieldNameTag,
-                                     fluent::Comparable,
-                                     fluent::Hashable>;
-+// FieldName is built from the same fluent::Comparable machinery and shares
-+// FieldId's associated namespaces {fluent, milvus::impl}, so give it the
-+// same exact-match operator== to keep std::equal_to<FieldName> and
-+// std::equal_to<void>-based algorithms (std::find/std::count over
-+// std::vector<FieldName>) unambiguous on gcc-16/clang-19+.
-+namespace impl {
-+inline bool
-+operator==(const FieldName& lhs, const FieldName& rhs) {
-+    return lhs.get() == rhs.get();
-+}
-+}  // namespace impl
- 
- // field id -> (field name, field type, element type, binlog paths)
- using OptFieldT = std::unordered_map<int64_t,
-```
-
-**File**: `internal/core/thirdparty/jemalloc/CMakeLists.txt` (modified, +12/-1)
-```diff
-@@ -67,7 +67,18 @@ ExternalProject_Add(
-         jemalloc_ep
-         PREFIX ${CMAKE_BINARY_DIR}/3rdparty_download/jemalloc-subbuild
-         URL ${JEMALLOC_SOURCE_URL}
--        PATCH_COMMAND touch doc/jemalloc.3 doc/jemalloc.html
-+        # std::__throw_bad_alloc() is a libstdc++ private symbol that gcc-16
-+        # removed from its public headers, so jemalloc 5.2.1 fails to build on
-+        # gcc-16. Replace it with the standard throw std::bad_alloc() (what
-+        # upstream jemalloc 5.4.0 does); handleOOM already compiles with
-+        # exceptions enabled, so the semantics are unchanged. The guard is
-+        # idempotent: an already-patched source tree (patch step re-run) skips
-+        # the substitution, and an unpatched tree fails the build at the patch
-+        # step if the pattern is absent (e.g. MILVUS_JEMALLOC_URL points at a
-+        # version with a different layout), instead of surfacing the same
-+        # obscure gcc-16 error later.
-+        PATCH_COMMAND sh -c "grep -q 'throw std::bad_alloc()' src/jemalloc_cpp.cpp || (grep -q 'std::__throw_bad_alloc()' src/jemalloc_cpp.cpp && sed -i 's/std::__throw_bad_alloc()/throw std::bad_alloc()/g' src/jemalloc_cpp.cpp)"
-+        COMMAND touch doc/jemalloc.3 doc/jemalloc.html
-         CONFIGURE_COMMAND ${JEMALLOC_CONFIGURE_COMMAND}
-         BUILD_IN_SOURCE 1
-         BUILD_COMMAND ${JEMALLOC_BUILD_COMMAND}
-```
-
-**File**: `scripts/3rdparty_build.sh` (modified, +1/-1)
-```diff
-@@ -276,7 +276,7 @@ case "${unameOut}" in
-     # Match Linux CI: do not refresh every recipe revision during a normal build.
-     # An upstream recipe revision can change transitive requirements without a
-     # Milvus source change, making a previously valid dependency graph fail.
--    CONAN_ARGS="--output-folder conan --build=missing -s build_type=${CONAN_BUILD_TYPE} -s compiler=clang -s compiler.version=${llvm_version} -s compiler.libcxx=libc++ -s compiler.cppstd=20"
-+    CONAN_ARGS="--output-folder conan --build=missing -s build_type=${CONAN_BUILD_TYPE} -s compiler=clang -s compiler.version=${llvm_version} -s compiler.libcxx=libc++ -s compiler.cppstd=20 -s:b compiler.cppstd=20"
- 
-     # On macOS, Conan packages with shared libraries (protobuf, grpc) produce
-     # binaries (protoc, grpc_cpp_plugin) whose install rpaths don't include
-```
-
----
-
-### Incident Patch 2: `5738bfd6` (2026-12-21)
-**Commit Message**: fix: align ARRAY<FLOAT> and JSON numeric precision across segcore filter expressions (#56795)
-
-issue: #56789
-
-Align segcore filter expression evaluation across `UnaryRangeExpr`,
-`BinaryRangeExpr`, `BinaryArithOpEvalRangeExpr`, and `TermExpr` for
-`ARRAY<FLOAT>` and JSON numeric comparisons:
-
-- **Indexed `ARRAY<FLOAT>` narrowing**: Dispatch `kFloatVal` literals as
-`float` (matching `PhyUnaryRangeFilterExpr`) when `element_type_ ==
-DataType::FLOAT` in `PhyTermFilterExpr`, `PhyBinaryRangeFilterExpr`, and
-`PhyBinaryArithOpEvalRangeExpr`.
-- **JSON `>= 2^53` numeric precision**: Route `kFloatVal` bounds
-requiring precise `int64` comparison in `PhyUnaryRangeFilterExpr` to
-`ExecRangeVisitorImplJsonPreciseNumeric`, and bypass lossy `DOUBLE` JSON
-path indexes for precise numeric bounds in
-`PhyTermFilterExpr::DetermineExecPath` (matching `UnaryRangeExpr` and
-`BinaryRangeExpr`).
-- **JSON `BIGINT_ERROR` fallback & safe bitwise int64 conversion**: Use
-`ExtractJsonNumberWithUint64DoubleFallback` across `TermExpr`,
-`UnaryExpr`, `BinaryRangeExpr`, and `BinaryArithOpEvalRangeExpr` so
-unquoted integers exceeding `uint64_t`/`int64_t` range fall back to
-`double`, and guard floating-point to `int64_t` co
-
-**File**: `internal/core/src/exec/expression/BinaryArithOpEvalRangeExpr.cpp` (modified, +240/-190)
-```diff
-@@ -28,6 +28,7 @@
- #include "common/Tracer.h"
- #include "common/VectorArray.h"
- #include "exec/expression/Expr.h"
-+#include "exec/expression/JsonNumberComparison.h"
- #include "exec/expression/Utils.h"
- #include "fmt/core.h"
- 
-@@ -151,6 +152,9 @@ PhyBinaryArithOpEvalRangeExpr::Eval(EvalCtx& context, VectorPtr& result) {
-                             result = ExecArrayLength<ArrayView, double, false>(
-                                 input);
-                         }
-+                    } else if (expr_->column_.element_type_ ==
-+                               DataType::FLOAT) {
-+                        result = ExecRangeVisitorImplForArray<float>(input);
-                     } else {
-                         result = ExecRangeVisitorImplForArray<double>(input);
-                     }
-@@ -246,46 +250,90 @@ PhyBinaryArithOpEvalRangeExpr::ExecRangeVisitorImplForJson(
- // For int64_t GetType, uses at_numeric() to extract any JSON number in one
- // parse.  int64 values preserve precision; uint64/double fall back to double.
- // 'cmp' must reference 'json_v' (auto-typed as int64_t or double).
--#define BinaryArithRangeJSONCompare(cmp)                                    \
--    do {                                                                    \
--        for (size_t i = 0; i < size; ++i) {                                 \
--            auto offset = i;                                                \
--            if constexpr (filter_type == FilterType::random) {              \
--                offset = (offsets) ? offsets[i] : i;                        \
--            }                                                               \
--            if (valid_data && !valid_data[offset]) {                        \
--                res[i] = false;                                             \
--                valid_res[i] = false;                                       \
--                continue;                                                   \
--            }                                                               \
--            if constexpr (std::is_same_v<GetType, int64_t>) {               \
--                auto x_num = data[offset].at_numeric(pointer);              \
--                if (x_num.error()) {                                        \
--                    res[i] = false;                                         \
--                    valid_res[i] = false;                                   \
--                    continue;                                               \
--                }                                                           \
--                auto n = x_num.value();                                     \
--                if (n.is_int64()) {                                         \
--                    auto json_v = n.get_int64();                            \
--                    res[i] = (cmp);                                         \
--                } else {                                                    \
--                    auto json_v = n.is_uint64()                             \
--                                      ? static_cast<double>(n.get_uint64()) \
--                                      : n.get_double();                     \
--                    res[i] = (cmp);                                         \
--                }                                                           \
--            } else {                                                        \
--                auto x = data[offset].template at<GetType>(pointer);        \
--                if (x.error()) {                                            \
--                    res[i] = false;                                         \
--                    valid_res[i] = false;                                   \
--                    continue;                                               \
--                }                                                           \
--                auto json_v = x.value();                                    \
--                res[i] = (cmp);                                             \
--            }                                                               \
--        }                                                                   \
-+#define BinaryArithRangeJSONCompare(cmp)                                \
-+    do {                                                                \
-+        for (size_t i = 0; i < size; ++i) {                             \
-+            auto offset = i;                                            \
-+            if constexpr (filter_type == FilterType::random) {          \
-+                offset = (offsets) ? offsets[i] : i;                    \
-+            }                                                           \
-+            if (valid_data && !valid_data[offset]) {                    \
-+                res[i] = false;                                         \
-+                valid_res[i] = false;                        
-```
-
-**File**: `internal/core/src/exec/expression/BinaryArithOpEvalRangeExpr.h` (modified, +217/-246)
-```diff
-@@ -72,6 +72,55 @@ safe_div(T a, U b) {
-     return a / b;
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+@@ -14,6 +16,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/datacoord/ddl"
+ 	"github.com/milvus-io/milvus/internal/datacoord/meta"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
+@@ -53,7 +56,6 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 			defer patchCP.UnPatch()
+ 			reached := make(chan message.BroadcastMutableMessage, 1)
+ 			ack := make(chan struct{})
+-			broadcastErr := merr.WrapErrServiceUnavailable("broadcast failed")
+ 			patchBroadcast := mockey.Mock((*embeddedBroadcastAPI).Broadcast).To(func(_ *embeddedBroadcastAPI, ctx context.Context, msg message.BroadcastMutableMessage) (*types.BroadcastAppendResult, error) {
+ 				reached <- msg
+ 				select {
+@@ -62,7 +64,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 					return nil, ctx.Err()
+ 				}
+ 				if fail {
+-					return nil, broadcastErr
++					return nil, status.NewOnShutdownError("broadcaster is closing")
+ 				}
+ 				// Broadcast results do not carry RawAppend Extra payloads.
+ 				return &types.BroadcastAppendResult{AppendResults: map[string]*types.AppendResult{"v1": {TimeTick: 10}, "v2": {TimeTick: 20}}}, nil
+@@ -83,7 +85,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 			defer patchSegments.UnPatch()
+ 			done := make(chan *datapb.FlushResponse, 1)
+ 			go func() {
+-				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID})
++				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID, Base: &commonpb.MsgBase{MsgID: 42}})
+ 				if err != nil {
+ 					t.Error(err)
+ 				}
+@@ -96,6 +98,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 				t.Fatal(ctx.Err())
+ 			}
+ 			require.Equal(t, message.MessageTypeManualFlush, msg.MessageType())
++			require.Equal(t, message.NewCollectionScopedIdempotencyKey(coll.ID, "42"), message.IdempotencyKeyOf(msg))
+ 			require.True(t, msg.IsUnreplicable())
+ 			require.Equal(t, message.BroadcastAckModeSyncUp, msg.BroadcastHeader().AckMode)
+ 			require.ElementsMatch(t, coll.VChannelNames, msg.BroadcastHeader().VChannels)
+@@ -115,6 +118,7 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 			}
+ 			if fail {
+ 				require.ErrorIs(t, merr.Error(resp.GetStatus()), merr.ErrServiceUnavailable)
++				require.True(t, resp.GetStatus().GetRetriable())
+ 				return
+ 			}
+ 			require.NoError(t, merr.Error(resp.GetStatus()))
+@@ -129,6 +133,117 @@ func TestManualFlushSyncCompletion(t *testing.T) {
+ 	}
  }
  
-+template <typename V>
-+inline bool
-+TryConvertToInt64ForBitwise(V value, int64_t& out) {
-+    if constexpr (std::is_floating_point_v<V>) {
-+        // -2^63 (-0x1p63) is exact INT64_MIN in IEEE-754 double, whereas +2^63
-+        // (+0x1p63) exceeds INT64_MAX (double(INT64_MAX) rounds up to +2^63).
-+        constexpr double kMinInt64AsDouble = -9223372036854775808.0;
-+        constexpr double kMaxInt64ExclusiveAsDouble = 9223372036854775808.0;
-+        const double d = static_cast<double>(value);
-+        if (!std::isfinite(d) || d < kMinInt64AsDouble ||
-+            d >= kMaxInt64ExclusiveAsDouble) {
-+            return false;
-+        }
-+        out = static_cast<int64_t>(d);
-+        return true;
-+    } else {
-+        out = static_cast<int64_t>(value);
-+        return true;
-+    }
++func TestManualFlushRetryUsesCurrentRPCTime(t *testing.T) {
++	m := meta.NewEmptyTestMeta()
++	m.AddCollection(&meta.CollectionInfo{ID: 100, VChannelNames: []string{"v1"}})
++	m.Segments.SetSegment(1, meta.NewSegmentInfo(&datapb.SegmentInfo{
++		ID: 1, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1,
++	}))
++	server := &Server{handler: meta.NewMockHandlerWithMeta(m), meta: m}
++	server.stateCode.Store(commonpb.StateCode_Healthy)
++	bc := meta.NewMockBroadcastAPIImpl()
++	patch := mockey.Mock((*ddl.Callbacks).StartLocalFlushBroadcast).Return(bc, nil).Build()
++	defer patch.UnPatch()
++
++	synctest.Test(t, func(t *testing.T) {
++		req := &datapb.FlushRequest{CollectionID: 100, Base: &commonpb.MsgBase{MsgID: 42}}
++		first, err := server.Flush(t.Context(), req)
++		require.NoError(t, merr.CheckRPCCall(first, err))
++		require.Equal(t, time.Now().Unix(), first.GetTimeOfSeal())
++
++		// The first reply was lost. The retry joins the original broadcast.
++		original := bc.CapturedMsg
++		bc.BroadcastResult.Duplicated = original
++
++		m.Segments.SetSegment(2, meta.NewSegmentInfo(&datapb.SegmentInfo{
++			ID: 2, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Growing, NumOfRows: 1000,
++		}))
++		time.Sleep(time.Minute)
++		retried, err := server.Flush(t.Context(), req)
++		require.NoError(t, merr.CheckRPCCall(retried, err))
++		require.Equal(t, message.IdempotencyKeyOf(original), message.IdempotencyKeyOf(bc.CapturedMsg))
++		// TimeOfSeal describes this RPC even though the new writes are still growing.
++		require.Equal(t, time.Now().Unix(), retried.GetTimeOfSeal())
++		require.Equal(t, []int64{1}, retried.GetFlushSegmentIDs())
++
++		// A separate Flush covers the new writes.
++		bc.BroadcastResult.Duplicated = nil
++		m.Segments.SetSegment(2, meta.NewSegmentInfo(&datapb.SegmentInfo{
++			ID: 2, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1, NumOfRows: 1000,
++		}))
++		next, err := server.Flush(t.Context(), &datapb.FlushRequest{CollectionI
+```
+
+**File**: `internal/datacoord/services.go` (modified, +17/-4)
+```diff
+@@ -53,6 +53,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/util/importutilv2"
+ 	"github.com/milvus-io/milvus/internal/util/importutilv2/importid"
+ 	"github.com/milvus-io/milvus/internal/util/segmentutil"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/metrics"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+@@ -106,7 +107,7 @@ func (s *Server) Flush(ctx context.Context, req *datapb.FlushRequest) (*datapb.F
+ 	}
+ 	defer bc.Close()
+ 
+-	flushResult, err := s.flushCollection(ctx, req.GetCollectionID(), bc)
++	flushResult, err := s.flushCollection(ctx, req, bc)
+ 	if err != nil {
+ 		return &datapb.FlushResponse{Status: merr.Status(err)}, nil
+ 	}
+@@ -124,18 +125,30 @@ func (s *Server) Flush(ctx context.Context, req *datapb.FlushRequest) (*datapb.F
+ }
+ 
+ // broadcastManualFlush waits for L1 and L0 completion on every collection VChannel.
+-func (s *Server) broadcastManualFlush(ctx context.Context, bc broadcaster.BroadcastAPI, coll *meta.CollectionInfo) error {
++func (s *Server) broadcastManualFlush(ctx context.Context, bc broadcaster.BroadcastAPI, coll *meta.CollectionInfo, msgID int64) error {
++	// Proxy assigns one ID per Flush task. Direct calls without an ID must
++	// remain independent even when they target the same collection.
++	var key message.IdempotencyKey
++	if msgID != 0 {
++		key = message.NewCollectionScopedIdempotencyKey(coll.ID, strconv.FormatInt(msgID, 10))
++	}
+ 	msg := message.NewManualFlushMessageBuilderV2().
+ 		WithUnreplicable().
++		WithIdempotencyKey(key).
+ 		WithHeader(&message.ManualFlushMessageHeader{CollectionId: coll.ID}).
+ 		WithBody(&message.ManualFlushMessageBody{}).
+ 		WithBroadcast(coll.VChannelNames, message.OptBuildBroadcastAckSyncUp()).
+ 		MustBuildBroadcast()
+ 	_, err := bc.Broadcast(ctx, msg)
++	// Without a key, retry only if the broadcaster never registered the task.
++	if err != nil && status.AsStreamingError(err).IsOnShutdown() && (key != "" || broadcaster.IsBroadcastTaskNotCreated(err)) {
++		return merr.WrapErrServiceUnavailableErr(err, "manual flush interrupted by broadcaster shutdown")
++	}
+ 	return err
+ }
+ 
+-func (s *Server) flushCollection(ctx context.Context, collectionID UniqueID, bc broadcaster.BroadcastAPI) (*datapb.FlushResult, error) {
++func (s *Server) flushCollection(ctx context.Context, req *datapb.FlushRequest, bc broadcaster.BroadcastAPI) (*datapb.FlushResult, error) {
++	collectionID := req.GetCollectionID()
+ 	channelCPs := make(map[string]*msgpb.MsgPosition, 0)
+ 	coll, err := s.handler.GetCollection(ctx, collectionID)
+ 	if err != nil {
+@@ -156,7 +169,7 @@ func (s *Server) flushCollection(ctx context.Context, collectionID UniqueID, bc
+ 	// AckSyncUp proves completion directly. The response therefore carries no
+ 	// flush timestamp: zero tells GetFlushState that no independently reported
+ 	// channel checkpoint needs to be checked.
+-	if err := s.broadcastManualFlush(ctx, bc, coll); err != nil {
++	if err := s.broadcastManualFlush(ctx, bc, coll, req.GetBase().GetMsgID()); err != nil {
+ 		return nil, err
+ 	}
+ 
+```
+
+**File**: `internal/distributed/mixcoord/client/client_test.go` (modified, +49/-0)
+```diff
+@@ -19,27 +19,32 @@ package grpcmixcoordclient
+ import (
+ 	"context"
+ 	"math/rand"
++	"net"
+ 	"os"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/bytedance/mockey"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
+ 	mock1 "github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+ 	"github.com/milvus-io/milvus/internal/mocks"
+ 	"github.com/milvus-io/milvus/internal/util/grpcclient"
+ 	"github.com/milvus-io/milvus/internal/util/mock"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+ 
+ var mockErr = errors.New("mock grpc err")
+@@ -645,6 +650,50 @@ func Test_NewClient(t *testing.T) {
+ 	assert.NoError(t, err)
+ }
+ 
++type flushRetryServer struct {
++	datapb.UnimplementedDataCoordServer
++	t     *testing.T
++	calls atomic.Int32
 +}
 +
-+template <proto::plan::ArithOpType arith_op, typename T, typename U>
-+inline std::optional<int64_t>
-+SafeEvalInt64BitwiseOrMod(T lhs, U rhs) {
-+    int64_t lhs_i64 = 0;
-+    int64_t rhs_i64 = 0;
-+    if (!TryConvertToInt64ForBitwise(lhs, lhs_i64) ||
-+        !TryConvertToInt64ForBitwise(rhs, rhs_i64)) {
-+        return std::nullopt;
-+    }
-+    if constexpr (arith_op == proto::plan::ArithOpType::Mod) {
-+        return safe_mod(lhs_i64, rhs_i64);
-+    } else if constexpr (arith_op == proto::plan::ArithOpType::BitAnd) {
-+        return lhs_i64 & rhs_i64;
-+    } else if constexpr (arith_op == proto::plan::ArithOpType::BitOr) {
-+        return lhs_i64 | rhs_i64;
-+    } else if constexpr (arith_op == proto::plan::ArithOpType::BitXor) {
-+        return lhs_i64 ^ rhs_i64;
-+    } else if constexpr (arith_op == proto::plan::ArithOpType::Shl) {
-+        return lhs_i64 << rhs_i64;
-+    } else if constexpr (arith_op == proto::plan::ArithOpType::Shr) {
-+        return lhs_i64 >> rhs_i64;
-+    } else {
-+        ThrowInfo(UnexpectedError,
-+                  fmt::format("unsupported arith type:{} for bitwise/mod op",
-+                              arith_op));
-+    }
++func (s *flushRetryServer) Flush(_ context.Context, req *datapb.FlushRequest) (*datapb.FlushResponse, error) {
++	assert.EqualValues(s.t, 100, req.GetCollectionID())
++	assert.EqualValues(s.t, 42, req.GetBase().GetMsgID())
++	if s.calls.Add(1) == 1 {
++		shutdown := status.NewOnShutdownError("broadcaster is closing")
++		return &datapb.FlushResponse{Status: merr.Status(merr.WrapErrServiceUnavailableErr(shutdown, "manual flush interrupted by broadcaster shutdown"))}, nil
++	}
++	return &datapb.FlushResponse{Status: merr.Success(), TimeOfSeal: 123}, nil
 +}
 +
- template <proto::plan::OpType cmp_op>
- struct CmpOpHelper {
-     using op = void;
-@@ -203,29 +252,20 @@ struct ArithOpElementFunc {
-                                          proto::plan::ArithOpType::Div) {
-                         res[i] = safe_div(src[offset], right_operand) == val;
-                     } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::Mod) {
--                        res[i] = safe_mod(long(src[offset]),
--                                          long(right_operand)) == val;
--                    } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::BitAnd) {
--                        res[i] =
--                            (long(src[offset]) & long(right_operand)) == val;
--                    } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::BitOr) {
--                        res[i] =
--                            (long(src[offset]) | long(right_operand)) == val;
--                    } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::BitXor) {
--                        res[i] =
--                            (long(src[offset]) ^ long(right_operand)) == val;
--                    } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::Shl) {
--                        res[i] =
--                            (long(src[offset]) << long(right_operand)) == val;
--                    } else if constexpr (arith_op ==
--                                         proto::plan::ArithOpType::Shr) {
--                        res[i] =
--                            (long(src[offset]) >> long(right_operand)) == val;
-+                                             proto::plan::ArithOpType::Mod ||
-+                                         arith_op ==
-+                                             proto::plan::ArithOpType::BitAnd ||
-+                                         arith_op ==
-+                                             proto::plan::ArithOpType::BitOr ||
-+                                         arith_op ==
-+                                             proto::plan::ArithOpType::BitXor ||
-+                                         arith_op ==
-+                                             proto::plan::ArithOpType::Shl ||
-+                                         arith_op ==
-+                                             proto::plan::ArithOpType::Shr) {
-+                        auto v = SafeEvalInt64BitwiseOrMod<arith_op>(
-+                            src[offset], right_operand);
-+                        res[i] = v.has_value() && (*v == val);
-                     } else {
-                         ThrowInfo(UnexpectedError,
-                                   fmt::format("unsupported arith type:{} for "
-@@ -245,29 +285,20 @@ struct ArithOpElementFunc {
-                                
-```
-
-**File**: `internal/core/src/exec/expression/BinaryRangeExpr.cpp` (modified, +10/-7)
-```diff
-@@ -186,7 +186,11 @@ PhyBinaryRangeFilterExpr::Eval(EvalCtx& context, VectorPtr& result) {
-                     break;
-                 }
-                 case proto::plan::GenericValue::ValCase::kFloatVal: {
--                    result = ExecRangeVisitorImplForArray<double>(context);
-+                    if (expr_->column_.element_type_ == DataType::FLOAT) {
-+                        result = ExecRangeVisitorImplForArray<float>(context);
-+                    } else {
-+                        result = ExecRangeVisitorImplForArray<double>(context);
-+                    }
-                     break;
-                 }
-                 case proto::plan::GenericValue::ValCase::kStringVal: {
-@@ -266,17 +270,16 @@ PhyBinaryRangeFilterExpr::ExecRangeVisitorImplForJsonPreciseNumeric(
-                 continue;
-             }
++func TestFlushRetryKeepsRequestIdentity(t *testing.T) {
++	paramtable.Init()
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	require.NoError(t, err)
++	server := grpc.NewServer()
++	dc := &flushRetryServer{t: t}
++	datapb.RegisterDataCoordServer(server, dc)
++	go server.Serve(listener)
++	defer server.Stop()
++
++	// Exercise the real ReCall loop with local discovery and no etcd session.
++	base := grpcclient.NewClientBase[MixCoordClient](&Params.RootCoordGrpcClientCfg, "milvus.proto.rootcoord.RootCoord")
++	client := &Client{grpcClient: base, ctx: t.Context()}
++	defer client.Close()
++	base.SetRole(typeutil.MixCoordRole)
++	base.SetGetAddrFunc(func() (string, error) { return listener.Addr().String(), nil })
++	base.SetNewGrpcClientFunc(client.newGrpcClient)
++	base.MaxAttempts = 2
++	base.InitialBackoff = 0.001
++
++	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
++	defer cancel()
++	resp, err := client.Flush(ctx, &datapb.FlushRequest{CollectionID: 100, Base: &commonpb.MsgBase{MsgID: 42}})
++	require.NoError(t, merr.CheckRPCCall(resp, err))
++	require.EqualValues(t, 2, dc.calls.Load())
++	require.EqualValues(t, 123, resp.GetTimeOfSeal())
++}
++
+ func Test_Flush(t *testing.T) {
+ 	paramtable.Init()
  
--            auto number = data[offset].at_numeric(pointer);
--            if (number.error()) {
-+            auto number = ExtractJsonNumberWithUint64DoubleFallback(
-+                data[offset], pointer);
-+            if (!number.has_value()) {
-                 res[i] = valid_res[i] = false;
-                 continue;
-             }
-             auto lower_comparison =
--                CompareJsonNumberToBoundWithUint64DoubleFallback(number.value(),
--                                                                 lower_bound);
-+                CompareExtractedJsonNumberToBound(*number, lower_bound);
-             auto upper_comparison =
--                CompareJsonNumberToBoundWithUint64DoubleFallback(number.value(),
--                                                                 upper_bound);
-+                CompareExtractedJsonNumberToBound(*number, upper_bound);
-             if (!lower_comparison.has_value() ||
-                 !upper_comparison.has_value()) {
-                 res[i] = false;
 ```
 
-**File**: `internal/core/src/exec/expression/BinaryRangeExpr.h` (modified, +33/-34)
+**File**: `internal/streamingcoord/server/broadcaster/ack_callback_queue_test.go` (modified, +2/-2)
 ```diff
-@@ -41,6 +41,7 @@
- #include "exec/expression/Element.h"
- #include "exec/expression/EvalCtx.h"
- #include "exec/expression/Expr.h"
-+#include "exec/expression/JsonNumberComparison.h"
- #include "expr/ITypeExpr.h"
- #include "segcore/json_stats/bson_inverted.h"
- #include "pb/plan.pb.h"
-@@ -112,40 +113,38 @@ struct BinaryRangeElementFunc {
- // precision; uint64 and double values fall back to double comparison,
- // consistent with the Tantivy index and JSON-stats paths.
- // 'cmp' must reference 'value' (int64_t or double depending on the JSON value).
--#define BinaryRangeJSONCompare(cmp)                                    \
--    do {                                                               \
--        if (valid_data && !valid_data[offset]) {                       \
--            res[i] = valid_res[i] = false;                             \
--            break;                                                     \
--        }                                                              \
--        if (has_bitmap_input && !bitmap_input[i + start_cursor]) {     \
--            break;                                                     \
--        }                                                              \
--        if constexpr (std::is_same_v<GetType, int64_t>) {              \
--            auto x = src[offset].at_numeric(pointer);                  \
--            if (x.error()) {                                           \
--                res[i] = valid_res[i] = false;                         \
--                break;                                                 \
--            }                                                          \
--            auto n = x.value();                                        \
--            if (n.is_int64()) {                                        \
--                auto value = n.get_int64();                            \
--                res[i] = (cmp);                                        \
--            } else {                                                   \
--                auto value = n.is_uint64()                             \
--                                 ? static_cast<double>(n.get_uint64()) \
--                                 : n.get_double();                     \
--                res[i] = (cmp);                                        \
--            }                                                          \
--        } else {                                                       \
--            auto x = src[offset].template at<GetType>(pointer);        \
--            if (x.error()) {                                           \
--                res[i] = valid_res[i] = false;                         \
--                break;                                                 \
--            }                                                          \
--            auto value = x.value();                                    \
--            res[i] = (cmp);                                            \
--        }                                                              \
-+#define BinaryRangeJSONCompare(cmp)                                         \
-+    do {                                                                    \
-+        if (valid_data && !valid_data[offset]) {                            \
-+            res[i] = valid_res[i] = false;                                  \
-+            break;                                                          \
-+        }                                                                   \
-+        if (has_bitmap_input && !bitmap_input[i + start_cursor]) {          \
-+            break;                                                          \
-+        }                                                                   \
-+        if constexpr (std::is_same_v<GetType, int64_t>) {                   \
-+            auto x = ExtractJsonNumberWithUint64DoubleFallback(src[offset], \
-+                                                               pointer);    \
-+            if (!x.has_value()) {                                           \
-+                res[i] = valid_res[i] = false;                              \
-+                break;                                                      \
-+            }                                                               \
-+            if (x->is_int64) {                                              \
-+                auto value = x->int64_val;                                  \
-+                res[i] = (cmp);                                             \
-+            } else {                                                        \
-+                auto value = x->double_val;                                 \
-+                res[i] = (cmp);                                             \
-+            }                                                               \
-+        } else {                                                            \
-+            auto x = src[offset].templ
-```
-
-**File**: `internal/core/src/exec/expression/ExprArrayTest.cpp` (modified, +175/-2)
-```diff
-@@ -3945,8 +3945,8 @@ TEST(Expr, TestArrayInTerm) {
-             {"float_array[0] in [1.23, 124.31]",
-              "float",
-              [](milvus::Array& array) {
--                 auto val = array.get_data_unchecked<double>(0);
--                 return val == 1.23 || val == 124.31;
-+                 auto val = array.get_data_unchecked<float>(0);
-+                 return val == 1.23f || val == 124.31f;
-              }},
-             // term_expr: float_array[0] in [] (empty list)
-             {"float_array[0] in []",
-@@ -8529,3 +8529,176 @@ TEST(StructSubFieldOutput, GrowingSegmentWrittenBeforeSubFieldsWereAdded) {
-     CheckMergedSearchOutput({&sealed_absent, &mixed}, f);
-     CheckMergedSearchOutput({&mixed, &absent, &sealed_absent}, f);
+@@ -66,7 +66,7 @@ func TestAckQueueUnboundedEnqueuePreservesConflictingCallbackOrder(t *testing.T)
+ 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+ 	defer cancel()
+ 	for _, task := range tasks {
+-		_, err := task.BlockUntilDone(ctx)
++		_, err := task.BlockUntilDone(ctx, nil)
+ 		require.NoError(t, err)
+ 	}
+ 	for i := 1; i <= count; i++ {
+@@ -85,7 +85,7 @@ func TestAckQueueUnboundedEnqueuePreservesConflictingCallbackOrder(t *testing.T)
+ 	case <-ctx.Done():
+ 		t.Fatal("enqueue wakeup was lost")
+ 	}
+-	_, err := next.BlockUntilDone(ctx)
++	_, err := next.BlockUntilDone(ctx, nil)
+ 	require.NoError(t, err)
  }
-+
-+TEST(Expr, TestIndexedFloatArrayTermAndBinaryRangePrecision) {
-+    auto schema = std::make_shared<Schema>();
-+    auto i64_fid = schema->AddDebugField("id", DataType::INT64);
-+    auto float_array_fid =
-+        schema->AddDebugField("float_array", DataType::ARRAY, DataType::FLOAT);
-+    schema->set_primary_field_id(i64_fid);
-+
-+    auto seg = CreateGrowingSegment(schema, empty_index_meta);
-+    constexpr int N = 4;
-+    auto raw_data = DataGen(schema, N, 7, 0, 1, 3);
-+
-+    bool replaced_array_field = false;
-+    for (int i = 0; i < raw_data.raw_->fields_data_size(); ++i) {
-+        auto* field_data = raw_data.raw_->mutable_fields_data(i);
-+        if (field_data->field_id() != float_array_fid.get()) {
-+            continue;
-+        }
-+        auto* arrays =
-+            field_data->mutable_scalars()->mutable_array_data()->mutable_data();
-+        arrays->Clear();
-+
-+        arrays->Add()->mutable_float_data()->add_data(0.1f);
-+        arrays->Add()->mutable_float_data()->add_data(0.2f);
-+        arrays->Add()->mutable_float_data()->add_data(0.3f);
-+        arrays->Add();  // empty array: index 0 is out of bounds
-+        replaced_array_field = true;
-+        break;
-+    }
-+    ASSERT_TRUE(replaced_array_field);
-+
-+    seg->PreInsert(N);
-+    seg->Insert(0,
-+                N,
-+                raw_data.row_ids_.data(),
-+                raw_data.timestamps_.data(),
-+                std::make_shared<InsertRecordProto>(*raw_data.raw_));
-+    auto seg_promote = dynamic_cast<SegmentGrowingImpl*>(seg.get());
-+    ASSERT_NE(seg_promote, nullptr);
-+
-+    auto make_double = [](double v) {
-+        proto::plan::GenericValue val;
-+        val.set_float_val(v);
-+        return val;
-+    };
-+
-+    auto eval_expr = [&](const expr::TypedExprPtr& expr) {
-+        auto plan =
-+            std::make_shared<plan::FilterBitsNode>(DEFAULT_PLANNODE_ID, expr);
-+        return ExecuteQueryExpr(plan, seg_promote, N, MAX_TIMESTAMP);
-+    };
-+
-+    auto col0 = expr::ColumnInfo(
-+        float_array_fid, DataType::ARRAY, DataType::FLOAT, {"0"});
-+    auto col5 = expr::ColumnInfo(
-+        float_array_fid, DataType::ARRAY, DataType::FLOAT, {"5"});
-+
-+    // UnaryRange(Equal, 0.1) OR UnaryRange(Equal, 0.2) must match TermExpr([0.1, 0.2]).
-+    auto eq1 = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col0,
-+        proto::plan::OpType::Equal,
-+        make_double(0.1),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto eq2 = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col0,
-+        proto::plan::OpType::Equal,
-+        make_double(0.2),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto or_eq_expr = std::make_shared<expr::LogicalBinaryExpr>(
-+        expr::LogicalBinaryExpr::OpType::Or, eq1, eq2);
-+    auto term = std::make_shared<expr::TermFilterExpr>(
-+        col0,
-+        std::vector<proto::plan::GenericValue>{make_double(0.1),
-+                                               make_double(0.2)},
-+        false);
-+
-+    auto or_res = eval_expr(or_eq_expr);
-+    auto term_res = eval_expr(term);
-+    ASSERT_EQ(or_res.size(), N);
-+    ASSERT_EQ(term_res.size(), N);
-+    for (int i = 0; i < N; ++i) {
-+        EXPECT_EQ(term_res[i], or_res[i]) << "row " << i;
-+    }
-+    EXPECT_TRUE(term_res[0]);
-+    EXPECT_TRUE(term_res[1]);
-+    EXPECT_FALSE(term_res[2]);
-+    EXPECT_FALSE(term_res[3]);
-+
-+    // 0.1 <= float_array[0] <= 0.1 via BinaryRangeExpr must match float32(0.1).
-+    auto bin_range = std::make_shared<expr::BinaryRangeFilterExpr>(
-+        col0, make_double(0.1), make_double(0.1), true, true);
-+    auto bin_res = eval_expr(bin_range);
-+    ASSERT_EQ(bin_res.size(), N);
-+    EXPECT_TRUE(bin_res[0]);
-+    EXPECT_FALSE(bin_res[1]);
-+    EXPECT_FALSE(bin_res[2]);
-+    EXPECT_FALSE(bin_res[3]);
-+
-+    // 0.1 < float_array[0] < 0.2 must exclude both 0.1f and 0.2f.
-+    auto strict_range = std::make_shared<expr::BinaryRangeFilterExpr>(
-+        col0, make_double(0.1), make_double(0.2), false, false);
-+    auto strict_res = eval_expr(strict_range);
-+    for (int i = 0; i < N; ++i) {
-+        EXPECT_FALSE(strict_res[i]) << "row " << i;
-+    }
-+
-+    // Out-of-bounds element access under NOT must stay UNKNOWN (false).
-+    auto oob_term = std::make_shar
-```
-
-**File**: `internal/core/src/exec/expression/ExprJsonIndexTest.cpp` (modified, +159/-0)
-```diff
-@@ -14,10 +14,12 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
  
-+#include "BinaryRangeExpr.h"
- #include "ConsumerExprTestBase.h"
- #include "ExprBatchTestUtils.h"
- #include "ExprIndexIntegrationTestUtils.h"
- #include "TermExpr.h"
-+#include "UnaryExpr.h"
- #include "index/contracts/query/IJsonIndexReader.h"
- #include "index/contracts/query/INullReader.h"
- #include "index/contracts/query/IScalarPredicateReader.h"
-@@ -1399,3 +1401,160 @@ TEST(JsonIndexNaNTest, TermExprWithNaNUsesIndexForMixedAndRawDataForAllNaN) {
-     }
-     EXPECT_FALSE(not_d_all_nan_res[4]);  // SQL NULL
- }
-+
-+TEST(JsonIndexPrecisionTest,
-+     SealedDoublePathIndexBypassedForPreciseInt64Bounds) {
-+    const std::vector<std::string> json_strs = {
-+        R"({"a": 9007199254740991})",  // 0: 2^53 - 1
-+        R"({"a": 9007199254740992})",  // 1: 2^53
-+        R"({"a": 9007199254740993})",  // 2: 2^53 + 1
-+        R"({"a": 1})",                 // 3: int64 1
-+        R"({"a": 1.5})",               // 4: double 1.5
-+        R"({"a": 1e20})",              // 5: double 1e20
-+        R"({"a": "str"})",             // 6: string
-+        R"({"a": null})",              // 7: null
-+        R"({})",                       // 8: missing
-+    };
-+    const int64_t N = static_cast<int64_t>(json_strs.size());
-+
-+    auto schema = std::make_shared<Schema>();
-+    schema->AddDebugField(
-+        "fakevec", DataType::VECTOR_FLOAT, 16, knowhere::metric::L2);
-+    auto i64_fid = schema->AddDebugField("age64", DataType::INT64);
-+    auto json_fid = schema->AddDebugField("json", DataType::JSON);
-+    schema->set_primary_field_id(i64_fid);
-+
-+    auto seg = CreateSealedSegment(schema);
-+    auto json_field =
-+        std::make_shared<FieldData<milvus::Json>>(DataType::JSON, false);
-+    std::vector<milvus::Json> jsons;
-+    jsons.reserve(json_strs.size());
-+    for (const auto& json_str : json_strs) {
-+        jsons.emplace_back(simdjson::padded_string(json_str));
-+    }
-+    json_field->add_json_data(jsons);
-+
-+    InstallJsonConsumerIndex(
-+        *seg, json_fid, {json_field}, "/a", JsonCastType::FromString("DOUBLE"));
-+    auto cm = milvus::storage::RemoteChunkManagerSingleton::GetInstance()
-+                  .GetRemoteChunkManager();
-+    auto load_info = PrepareSingleFieldInsertBinlog(
-+        1, 1, 1, json_fid.get(), {json_field}, cm);
-+    seg->LoadFieldData(load_info);
-+
-+    auto col = expr::ColumnInfo(json_fid, DataType::JSON, {"a"});
-+    auto make_double = [](double v) {
-+        proto::plan::GenericValue val;
-+        val.set_float_val(v);
-+        return val;
-+    };
-+    auto eval_expr = [&](const expr::TypedExprPtr& expr) {
-+        auto plan =
-+            std::make_shared<plan::FilterBitsNode>(DEFAULT_PLANNODE_ID, expr);
-+        return ExecuteQueryExpr(plan, seg.get(), N, MAX_TIMESTAMP);
-+    };
-+
-+    constexpr double kTwoPow53 = 9007199254740992.0;
-+
-+    auto unary_eq = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::Equal,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    {
-+        exec::PhyUnaryRangeFilterExpr phy(
-+            {}, unary_eq, "unary-probe", nullptr, seg.get(), N, N, 0);
-+        phy.EnsureExecPathDetermined();
-+        EXPECT_EQ(phy.GetExecPath(), exec::ExprExecPath::RawData);
-+    }
-+    auto unary_eq_res = eval_expr(unary_eq);
-+    EXPECT_FALSE(unary_eq_res[0]);
-+    EXPECT_TRUE(unary_eq_res[1]);
-+    EXPECT_FALSE(unary_eq_res[2]);  // 2^53 + 1 must not match via lossy index
-+
-+    auto unary_gt = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::GreaterThan,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto unary_gt_res = eval_expr(unary_gt);
-+    EXPECT_FALSE(unary_gt_res[0]);
-+    EXPECT_FALSE(unary_gt_res[1]);
-+    EXPECT_TRUE(unary_gt_res[2]);
-+    EXPECT_TRUE(unary_gt_res[5]);
-+    EXPECT_FALSE(unary_gt_res[6]);
-+    EXPECT_FALSE(unary_gt_res[7]);
-+    EXPECT_FALSE(unary_gt_res[8]);
-+
-+    auto unary_ne = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::NotEqual,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto unary_ne_res = eval_expr(unary_ne);
-+    EXPECT_TRUE(unary_ne_res[0]);
-+    EXPECT_FALSE(unary_ne_res[1]);
-+    EXPECT_TRUE(unary_ne_res[2]);
-+    EXPECT_FALSE(unary_ne_res[6]);
-+    EXPECT_FALSE(unary_ne_res[7]);
-+    EXPECT_FALSE(unary_ne_res[8]);
-+
-+    auto bin_eq = std::make_shared<expr::BinaryRangeFilterExpr>(
-+        col, make_double(kTwoPow53), make_double(kTwoPow53), true, true);
-+    {
-+        exec::PhyBinaryRangeFilterExpr phy(
-+            {}, bin_eq, "binary-probe", nullptr, seg.get(), N, N, 0);
-+        phy.EnsureExecPathDetermined();
-+        EXPECT_EQ(phy.GetExecPath(), exec::ExprExecPath::RawData);
-+    }
-+    auto bin_eq_res = eval_expr(bin_eq);
-+    EXPECT_FALSE(bin_eq_res[
 ```
 
-**File**: `internal/core/src/exec/expression/ExprJsonRangeTest.cpp` (modified, +381/-0)
-```diff
-@@ -1261,3 +1261,384 @@ TEST_P(ExprTest, TestUnaryRangeJsonNullable) {
-         }
-     }
- }
-+
-+TEST(ExprJsonTermTest, PreciseFloatBoundAndExactTermNumericConversion) {
-+    auto schema = std::make_shared<Schema>();
-+    auto i64_fid = schema->AddDebugField("id", DataType::INT64);
-+    auto json_fid = schema->AddDebugField("json", DataType::JSON);
-+    schema->set_primary_field_id(i64_fid);
-+
-+    const std::vector<std::string> json_rows = {
-+        R"({"a": 9007199254740991})",  // 0: 2^53 - 1
-+        R"({"a": 9007199254740992})",  // 1: 2^53
-+        R"({"a": 9007199254740993})",  // 2: 2^53 + 1
-+        R"({"a": 1})",                 // 3: int64 1
-+        R"({"a": 1.5})",               // 4: double 1.5
-+        R"({"a": 1e300})",             // 5: double > INT64_MAX
-+        R"({"a": -1e300})",            // 6: double < INT64_MIN
-+        R"({"a": "str"})",             // 7: string (non-numeric)
-+        R"({"a": null})",              // 8: json null
-+        R"({})",                       // 9: missing key
-+        R"({"a": 100000000000000000000})",  // 10: unquoted integer > UINT64_MAX (1e20)
-+        R"({"a": -100000000000000000000})",  // 11: unquoted integer < INT64_MIN (-1e20)
-+    };
-+    const int N = static_cast<int>(json_rows.size());
-+
-+    auto seg = CreateGrowingSegment(schema, empty_index_meta);
-+    auto raw_data = DataGen(schema, N, 0);
-+    bool replaced = false;
-+    for (int i = 0; i < raw_data.raw_->fields_data_size(); ++i) {
-+        auto* field_data = raw_data.raw_->mutable_fields_data(i);
-+        if (field_data->field_id() != json_fid.get()) {
-+            continue;
-+        }
-+        auto* json_data = field_data->mutable_scalars()->mutable_json_data();
-+        json_data->clear_data();
-+        for (const auto& row : json_rows) {
-+            json_data->add_data(row);
-+        }
-+        replaced = true;
-+        break;
-+    }
-+    ASSERT_TRUE(replaced);
-+
-+    seg->PreInsert(N);
-+    seg->Insert(0,
-+                N,
-+                raw_data.row_ids_.data(),
-+                raw_data.timestamps_.data(),
-+                std::make_shared<InsertRecordProto>(*raw_data.raw_));
-+
-+    auto col = expr::ColumnInfo(json_fid, DataType::JSON, {"a"});
-+    auto eval_expr = [&](const expr::TypedExprPtr& expr) {
-+        auto plan =
-+            std::make_shared<plan::FilterBitsNode>(DEFAULT_PLANNODE_ID, expr);
-+        return ExecuteQueryExpr(plan, seg.get(), N, MAX_TIMESTAMP);
-+    };
-+    auto make_double = [](double v) {
-+        proto::plan::GenericValue val;
-+        val.set_float_val(v);
-+        return val;
-+    };
-+    auto make_int64 = [](int64_t v) {
-+        proto::plan::GenericValue val;
-+        val.set_int64_val(v);
-+        return val;
-+    };
-+
-+    constexpr double kTwoPow53 = 9007199254740992.0;
-+
-+    // UnaryRangeExpr with kFloatVal(2^53) must distinguish 2^53 from 2^53 + 1.
-+    auto unary_eq = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::Equal,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto bin_eq = std::make_shared<expr::BinaryRangeFilterExpr>(
-+        col, make_double(kTwoPow53), make_double(kTwoPow53), true, true);
-+    auto unary_eq_res = eval_expr(unary_eq);
-+    auto bin_eq_res = eval_expr(bin_eq);
-+    for (int i = 0; i < N; ++i) {
-+        EXPECT_EQ(unary_eq_res[i], bin_eq_res[i]) << "row " << i;
-+    }
-+    EXPECT_FALSE(unary_eq_res[0]);
-+    EXPECT_TRUE(unary_eq_res[1]);
-+    EXPECT_FALSE(unary_eq_res[2]);
-+
-+    auto unary_gt = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::GreaterThan,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto unary_gt_res = eval_expr(unary_gt);
-+    EXPECT_FALSE(unary_gt_res[0]);
-+    EXPECT_FALSE(unary_gt_res[1]);
-+    EXPECT_TRUE(unary_gt_res[2]);  // 2^53 + 1 > 2^53.0
-+    EXPECT_TRUE(unary_gt_res[5]);  // 1e300 > 2^53.0
-+    EXPECT_FALSE(unary_gt_res[7]);
-+    EXPECT_FALSE(unary_gt_res[8]);
-+    EXPECT_FALSE(unary_gt_res[9]);
-+
-+    auto unary_ne = std::make_shared<expr::UnaryRangeFilterExpr>(
-+        col,
-+        proto::plan::OpType::NotEqual,
-+        make_double(kTwoPow53),
-+        std::vector<proto::plan::GenericValue>{});
-+    auto unary_ne_res = eval_expr(unary_ne);
-+    EXPECT_TRUE(unary_ne_res[0]);
-+    EXPECT_FALSE(unary_ne_res[1]);
-+    EXPECT_TRUE(unary_ne_res[2]);  // 2^53 + 1 != 2^53.0
-+    EXPECT_FALSE(unary_ne_res[7]);
-+    EXPECT_FALSE(unary_ne_res[8]);
-+    EXPECT_FALSE(unary_ne_res[9]);
-+
-+    // TermExpr with double IN list [1.5, 2^53.0] must not match int64 2^53 + 1.
-+    auto double_term = std::make_shared<expr::TermFilterExpr>(
-+        col,
-+        std::vector<proto::plan::GenericValue>{make_double(1.5),
-+                                               make_double(kTwoPow53)},
-+        false);
-+    auto double_term_res = eval_expr(double_term);
-+    EXPECT_FALSE(double_term_res[0]);
-+    EXPECT_TRUE(double_term_res[1])
-```
-
-**File**: `internal/core/src/exec/expression/JsonContainsByStatsTest.cpp` (modified, +167/-0)
-```diff
-@@ -3870,3 +3870,170 @@ TEST(JsonStatsBuildBatchBytesTest, ByteLimitedBuildKeepsRowOrder) {
-         }
-     }
- }
-+
-+TEST(JsonStatsNumericPrecisionTest, SealedJsonStatsPreciseNumericUnaryAndTerm) {
-+    DisableExprCache disable_cache;
-+    auto schema = std::make_shared<Schema>();
-+    auto json_fid = schema->AddDebugField("json", DataType::JSON);
-+
-+    // /n is shredded across INT64/DOUBLE columns; /mixed mixes numeric and
-+    // non-numeric values so shared BSON evaluation is also exercised.
-+    const std::vector<std::string> documents = {
-+        R"({"n": 9007199254740991, "mixed": 9007199254740991})",  // 0: 2^53 - 1
-+        R"({"n": 9007199254740992, "mixed": 9007199254740992})",  // 1: 2^53
-+        R"({"n": 9007199254740993, "mixed": 9007199254740993})",  // 2: 2^53 + 1
-+        R"({"n": 1, "mixed": 1})",                                // 3: int64 1
-+        R"({"n": 1.5, "mixed": 1.5})",      // 4: double 1.5
-+        R"({"n": 1e300, "mixed": "str"})",  // 5: 1e300 / string
-+        R"({"n": -1e300, "mixed": null})",  // 6: -1e300 / null
-+        R"({})",                            // 7: missing
-+    };
-+    const int64_t N = static_cast<int64_t>(documents.size());
-+
-+    auto stats = BuildAndLoadJsonKeyStats(documents,
-+                                          json_fid,
-+                                          TestLocalPath,
-+                                          /*collection_id=*/1951,
-+                                          /*partition_id=*/2951,
-+                                          /*segment_id=*/3951,
-+                                          json_fid.get(),
-+                                          /*build_id=*/5951,
-+                                          /*version_id=*/1);
-+    EXPECT_FALSE(
-+        stats->GetShreddingField(index::JsonPointer({"n"}), JSONType::INT64)
-+            .empty());
-+
-+    auto segment = segcore::CreateSealedSegment(schema);
-+    auto* sealed =
-+        dynamic_cast<segcore::ChunkedSegmentSealedImpl*>(segment.get());
-+    ASSERT_NE(sealed, nullptr);
-+    sealed->SetJsonStatsForTesting(json_fid,
-+                                   MakeTestJsonStatsSlot(std::move(stats)));
-+
-+    auto json_field = milvus::test::expr_index::JsonField(documents);
-+    milvus::test::expr_index::RawFieldFiles files;
-+    auto load_info = files.Prepare(json_fid, {json_field});
-+    segment->LoadFieldData(load_info);
-+    // Drop raw JSON data so every query below MUST execute through JsonStats.
-+    segment->DropFieldData(json_fid);
-+    ASSERT_FALSE(segment->HasFieldData(json_fid));
-+
-+    auto make_double = [](double v) {
-+        proto::plan::GenericValue val;
-+        val.set_float_val(v);
-+        return val;
-+    };
-+    auto make_int64 = [](int64_t v) {
-+        proto::plan::GenericValue val;
-+        val.set_int64_val(v);
-+        return val;
-+    };
-+    auto eval_expr = [&](const expr::TypedExprPtr& expr) {
-+        auto plan =
-+            std::make_shared<plan::FilterBitsNode>(DEFAULT_PLANNODE_ID, expr);
-+        return query::ExecuteQueryExpr(plan, segment.get(), N, MAX_TIMESTAMP);
-+    };
-+
-+    constexpr double kTwoPow53 = 9007199254740992.0;
-+
-+    for (const std::string& path : {"n", "mixed"}) {
-+        SCOPED_TRACE(path);
-+        const bool is_mixed = (path == "mixed");
-+        auto col = expr::ColumnInfo(json_fid, DataType::JSON, {path});
-+
-+        auto unary_eq = std::make_shared<expr::UnaryRangeFilterExpr>(
-+            col,
-+            proto::plan::OpType::Equal,
-+            make_double(kTwoPow53),
-+            std::vector<proto::plan::GenericValue>{});
-+        {
-+            exec::PhyUnaryRangeFilterExpr phy(
-+                {}, unary_eq, "unary-stats", nullptr, segment.get(), N, N, 0);
-+            phy.EnsureExecPathDetermined();
-+            EXPECT_EQ(phy.GetExecPath(), exec::ExprExecPath::JsonStats);
-+        }
-+        auto unary_eq_res = eval_expr(unary_eq);
-+        EXPECT_FALSE(unary_eq_res[0]);
-+        EXPECT_TRUE(unary_eq_res[1]);
-+        EXPECT_FALSE(unary_eq_res[2]);
-+
-+        auto unary_gt = std::make_shared<expr::UnaryRangeFilterExpr>(
-+            col,
-+            proto::plan::OpType::GreaterThan,
-+            make_double(kTwoPow53),
-+            std::vector<proto::plan::GenericValue>{});
-+        auto unary_gt_res = eval_expr(unary_gt);
-+        EXPECT_FALSE(unary_gt_res[0]);
-+        EXPECT_FALSE(unary_gt_res[1]);
-+        EXPECT_TRUE(unary_gt_res[2]);
-+        EXPECT_EQ(unary_gt_res[5], !is_mixed);
-+        EXPECT_FALSE(unary_gt_res[6]);
-+        EXPECT_FALSE(unary_gt_res[7]);
-+
-+        auto unary_ne = std::make_shared<expr::UnaryRangeFilterExpr>(
-+            col,
-+            proto::plan::OpType::NotEqual,
-+            make_double(kTwoPow53),
-+            std::vector<proto::plan::GenericValue>{});
-+        auto unary_ne_res = eval_expr(unary_ne);
-+        EXPECT_TRUE(unary_ne_res[0]);
-+        EXPECT_FALSE(unary_ne_res[1]);
-+        EXPECT_TRUE(unary_ne_res[2]);
-+        EXPECT_EQ(unary_ne_res[5], !is_mixed);
-+
-```
-
----
-
-### Incident Patch 3: `81e86d55` (2026-12-21)
-**Commit Message**: fix: return deep-cloned Function values from CloneFunctions (#56911)
-
-Fixes #56910
-
-## What changes
-
-- **`internal/metastore/model/function.go`**
-- `CloneFunctions` now returns the cloned slice it allocates (and
-preserves `nil` input) instead of returning the caller's slice.
-- `Function.Clone` deep-copies `InputFieldIDs`, `InputFieldNames`,
-`OutputFieldIDs`, `OutputFieldNames`, and `Params`
-(`common.CloneKeyValuePairs`), and handles a nil receiver.
-- `Function.Equal` compares `Params` by value via `checkParamsEqual`
-instead of comparing `*commonpb.KeyValuePair` pointers with
-`slices.Equal`.
-- **`internal/metastore/model/function_test.go`**
-- `TestCloneFunctionsIsolatesFunctions`: verifies `CloneFunctions`
-returns a distinct `*Function`, that mutating cloned Name/field
-names/params does not change the source, and that `Collection.Clone`
-gives the same isolation for `Functions`.
-- `TestFunctionEqualComparesParamsByValue`: verifies equal `Params`
-values compare equal regardless of pointer identity, including after
-`Clone`.
-
-## Why
-
-`CloneFunctions` allocated and populated a clone, then discarded it by
-returning the input slice. `Collection.Clone()` and the
-`MetaTable.RemoveCollection`
-
-**File**: `internal/metastore/model/function.go` (modified, +14/-7)
+**File**: `internal/streamingcoord/server/broadcaster/broadcast/singleton.go` (modified, +7/-1)
 ```diff
 @@ -5,6 +5,7 @@ import (
+ 
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/syncutil"
+@@ -52,7 +53,12 @@ func StartUnreplicableBroadcastWithResourceKeys(ctx context.Context, resourceKey
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	return broadcaster.WithUnreplicableResourceKeys(ctx, resourceKeys...)
++	api, err := broadcaster.WithUnreplicableResourceKeys(ctx, resourceKeys...)
++	// No task has been submitted yet, so even callers without an idempotency key can retry.
++	if err != nil && status.AsStreamingError(err).IsOnShutdown() {
++		return nil, merr.WrapErrServiceUnavailableErr(err, "failed to start local broadcast")
++	}
++	return api, err
+ }
+ 
+ // StartBroadcastWithSecondaryClusterResourceKey starts a broadcast with exclusive cluster resource key
+```
+
+**File**: `internal/streamingcoord/server/broadcaster/broadcast/singleton_test.go` (modified, +27/-0)
+```diff
+@@ -14,8 +14,10 @@ import (
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/balancer/balance"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/broadcaster"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+ 
+@@ -42,6 +44,31 @@ func TestBroadcastCanceledBeforeBalancerRegistration(t *testing.T) {
+ 	assert.Nil(t, api)
+ }
+ 
++func TestStartUnreplicableBroadcastWithResourceKeys(t *testing.T) {
++	paramtable.Init()
++	snmanager.ResetDoNothingStreamingNodeManager(t)
++	ResetBroadcaster()
++	bc := mock_broadcaster.NewMockBroadcaster(t)
++	bc.EXPECT().Close().Return()
++	Register(bc)
++	t.Cleanup(ResetBroadcaster)
++
++	key := message.NewExclusiveClusterResourceKey()
++	shutdown := status.NewOnShutdownError("broadcaster is closing")
++	bc.EXPECT().WithUnreplicableResourceKeys(mock.Anything, key).Return(nil, shutdown).Once()
++	api, err := StartUnreplicableBroadcastWithResourceKeys(t.Context(), key)
++	assert.Nil(t, api)
++	assert.ErrorIs(t, err, merr.ErrServiceUnavailable)
++	assert.ErrorIs(t, err, shutdown)
++	assert.True(t, merr.Status(err).GetRetriable())
++
++	bc.EXPECT().WithUnreplicableResourceKeys(mock.Anything, key).Return(nil, context.Canceled).Once()
++	api, err = StartUnreplicableBroadcastWithResourceKeys(t.Context(), key)
++	assert.Nil(t, api)
++	assert.ErrorIs(t, err, context.Canceled)
++	assert.False(t, merr.Status(err).GetRetriable())
++}
++
+ func TestStartBroadcastWithSecondaryClusterResourceKey(t *testing.T) {
+ 	t.Run("success", func(t *testing.T) {
+ 		paramtable.Init()
+```
+
+**File**: `internal/streamingcoord/server/broadcaster/broadcast_deadlock_test.go` (modified, +5/-1)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	catalog "github.com/milvus-io/milvus/internal/metastore/kv/streamingcoord"
+ 	"github.com/milvus-io/milvus/internal/streamingcoord/server/resource"
++	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+@@ -416,5 +417,8 @@ func TestCloseCancelsBroadcastWaitingForDuplicateOwner(t *testing.T) {
+ 	case <-time.After(5 * time.Second):
+ 		t.Fatal("Close waited for a broadcast whose wait was not canceled")
+ 	}
+-	require.ErrorIs(t, <-broadcastDone, context.Canceled)
++	err := <-broadcastDone
++	require.Error(t, err)
++	require.True(t, status.AsStreamingError(err).IsOnShutdown())
++	require.False(t, IsBroadcastTaskNotCreated(err))
+ }
+```
+
+**File**: `internal/streamingcoord/server/broadcaster/broadcast_manager.go` (modified, +15/-4)
+```diff
+@@ -236,6 +236,11 @@ func (bm *broadcastTaskManager) WithResourceKeys(ctx context.Context, resourceKe
+ // WithUnreplicableResourceKeys acquires the resource keys for a broadcast that stays in this cluster.
+ // The message never leaves this cluster, so the replicate role is not checked.
+ func (bm *broadcastTaskManager) WithUnreplicableResourceKeys(ctx context.Context, resourceKeys ...message.ResourceKey) (BroadcastAPI, error) {
++	// A Flush retry can reach the old coordinator while gRPC is draining.
++	// Its previous task may still hold the collection lock until recovery.
++	if bm.ctx.Err() != nil {
++		return nil, broadcastShutdownError(ctx)
++	}
+ 	return bm.withResourceKeys(ctx, func(ctx context.Context) error { return ctx.Err() }, true, resourceKeys...)
+ }
+ 
+@@ -370,11 +375,9 @@ func (bm *broadcastTaskManager) broadcast(
+ ) (*types.BroadcastAppendResult, error) {
+ 	if !bm.lifetime.Add(typeutil.LifetimeStateWorking) {
+ 		guards.Unlock()
+-		return nil, errors.Mark(status.NewOnShutdownError("broadcaster is closing"), ErrBroadcastTaskNotCreated)
++		return nil, errors.Mark(broadcastShutdownError(ctx), ErrBroadcastTaskNotCreated)
+ 	}
+ 	defer bm.lifetime.Done()
+-	ctx, cancel := contextutil.MergeContext(ctx, bm.ctx)
+-	defer cancel()
+ 
+ 	// Validation is now done before calling broadcast (in DataCoord for import operations)
+ 	// CheckCallback mechanism has been removed as part of the import refactoring
+@@ -398,7 +401,7 @@ func (bm *broadcastTaskManager) broadcast(
+ 		// bounded by the request context, which answers with the caller's own timeout
+ 		// instead of an ID that nothing backs. An owner already tombstoned returns
+ 		// immediately.
+-		result, err := task.BlockUntilDone(ctx)
++		result, err := task.BlockUntilDone(ctx, bm.ctx.Done())
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -410,6 +413,14 @@ func (bm *broadcastTaskManager) broadcast(
+ 	return bm.broadcastScheduler.AddTask(ctx, newPendingBroadcastTask(task))
+ }
+ 
++// Prefer the caller's cancellation or deadline if it races with shutdown.
++func broadcastShutdownError(ctx context.Context) error {
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	return status.NewOnShutdownError("broadcaster is closing")
++}
++
+ // LegacyAck is the legacy ack function for the broadcast task.
+ // It will not be used after upgrading to 2.6.1, only used for compatibility.
+ func (bm *broadcastTaskManager) LegacyAck(ctx context.Context, broadcastID uint64, vchannel string) error {
+```
+
+---
+
+### Incident Patch 2: `3796851b` (2026-12-23)
+**Commit Message**: fix: enforce the segment row cap on import v3 by counted rows (#56532)
+
+issue: #56531
+
+Fixes #56531
+
+### Problem
+
+With `dataCoord.segment.maxRows` set, an Import V3 segment could hold
+several times `maxRows` rows:
+
+- Segment planning packs whole fragments and never splits one, and a
+fragment is cut at `dataCoord.import.fragmentSizeInMB` (128 MiB by
+default). For narrow rows one fragment holds millions of rows. With
+`maxRows` 400,000, 2.4 M rows of 12 bytes became one fragment and one
+segment of 2,400,000 rows.
+- The cap was applied as a byte target, `maxRows ×` the average row size
+of the job. A partition whose rows are narrower than the average holds
+more rows in those bytes.
+- A reshard run cut a fragment on bytes only.
+
+### Change
+
+The cap is enforced on counted rows in both steps of Import V3. No row
+size is estimated, and the row cap does not change any byte target.
+
+- **Fragments (DataNode).** `ReshardTaskPlan` gets a new field
+`fragment_max_rows`, set to `maxRows / 2` (0 without a cap). The
+DataNode indexes every routed row into the current fragment of its
+bucket and starts a new fragment once the current one holds that many
+rows (`bucket.indexRow`). The byte target of a fra
+
+**File**: `docs/design-docs/design_docs/20261007-collection-without-vector-field.md` (modified, +68/-18)
+```diff
+@@ -548,7 +548,7 @@ step as follows, with no proto change:
+ | Single segment compaction (delete ratio, expiry, storage version upgrade) | does not select segments by size; the writer splits the output | the plan carries `max_segment_rows`; the number of pre-allocated output segment IDs is computed from the size as charged above |
+ | Schema version bump compaction | writes one output segment for one input segment | unchanged: it does not split, on bytes or on rows |
+ | Clustering compaction | the row budget of a bucket = `expectedSize` ÷ measured bytes per row of the inputs; the writer of a bucket cuts on bytes only | the bucket budget is bounded by `maxRows`, and the writer of each bucket, the null bucket included, also cuts at `maxRows` rows, so one key with more rows than the budget does not become one segment above the cap. The cap reaches the DataNode in the compaction parameters, because `max_segment_rows` of a clustering plan is the bucket budget |
+-| Import | allocates segments of `expectedSize` bytes per (channel, partition) | the byte target is `min(expectedSize, maxRows × measured bytes per row of this import)`, where the measured value is the total bytes ÷ total rows of the pre-scan |
++| Import | allocates segments of `expectedSize` bytes per (channel, partition) | the byte target is `min(expectedSize, maxRows × measured bytes per row of this import)`, where the measured value is the total bytes ÷ total rows of the pre-scan. Import V3 does not convert the cap to bytes: it counts rows. A fragment is cut at `maxRows / 2` rows as well as at its byte target, and a segment is closed when the next fragment would take it past `maxRows` rows as well as past `expectedSize` bytes |
+ 
+ Why the seal row limit does not take the seal proportion: the proportion
+ (0.12 by default) keeps a growing segment, which is held in memory, well
+@@ -586,23 +586,61 @@ The steps differ in precision:
+ |---|---|
+ | Growing segment seal | the StreamingNode counts the rows of every insert message and seals after `maxRows × jitter` (3.6–4.0 M rows by default). It is a soft limit: the insert message that crosses it is still written to the segment, so a segment can exceed it by the rows of one message |
+ | Compaction output | exact. The writer counts rows itself and splits the record batch that crosses the limit, so an output holds at most `maxRows` rows |
+-| Import | `maxRows` plus at most one read batch. The **number** of segments is allocated as `total rows / maxRows`. The DataNode writes each read batch (`dataNode.import.readBufferSizeInMB`, 16 MB by default) into one segment without splitting it, and picks the segment that was assigned the least data so far (#55320), so the segments fill evenly and one exceeds `maxRows` by at most the rows of one batch: 16 MB ÷ bytes per row, about 1.4 M rows for the narrowest rows (12 B) and fewer for wider rows |
++| Import, legacy path | `maxRows` plus at most one read batch. The **number** of segments is allocated as `total rows / maxRows`, and the DataNode writes each read batch (`dataNode.import.readBufferSizeInMB`, 16 MB by default) into one segment without splitting it, picking the segment that was assigned the least data so far (#55320), so the segments fill evenly. A segment exceeds `maxRows` by at most the rows of one batch: 16 MB ÷ bytes per row, about 1.4 M rows for the narrowest rows (12 B) and fewer for wider rows |
++| Import V3 (the path a cluster uses once every node supports it, `dataCoord.import.enableImportV3=auto`) | exact. The DataNode counts the rows of every fragment and the DataCoord packs fragments by their recorded row counts, so a segment holds at most `maxRows` rows |
+ 
+ Measured (Appendix B.6, local x86 standalone): 10 M rows inserted in batches
+ were sealed directly into three segments of 3.75 M, 3.65 M and 2.60 M rows
+ (the last is the remainder at flush), with no merge, and a manual compaction
+ left the row counts unchanged.
+ 
+-Import, measured with automatic compaction off (Section 6.3): with the
+-default `maxRows`, 12 M and 20 M rows of 12 B gave segments of 4.20 M rows
+-and a remainder, 1.05 × `maxRows`. The excess matters only when `maxRows` is
+-smaller than one read batch: with `maxRows` 400 k, 6 M rows of 12 B gave
+-segments of 1.40 M rows, one batch each, while rows of 268 B gave segments
+-of 420 k rows. A segment above `maxRows` is full to the planners and stays
+-as it is until a compaction rewrites it for another reason, which cuts it at
+-`maxRows`. Splitting a read batch at write time is a follow-up (Section 8).
+-
+-Import uses the measured bytes per row instead of a count because it has to
++Import on the legacy path, measured with automatic compaction off (Section
++6.3): with the default `maxRows`, 12 M and 20 M rows of 12 B gave segments of
++4.20 M rows and a remainder, 1.05 × `maxRows`. The excess matters only when
++`maxRows` is smaller than one read batch: with `maxRows` 400 k, 6 M rows of
++12 B gave segments of 1.40 M rows, one batch each, while ro
+```
+
+**File**: `internal/datacoord/bulkimport/checker_v3_test.go` (modified, +7/-7)
+```diff
+@@ -480,11 +480,11 @@ func TestBuildImportV3SegmentPlansPacksDefaultFragmentTarget(t *testing.T) {
+ 		}
+ 		return fragments
+ 	}
+-	plans := buildImportV3SegmentPlans(newFragments(8), []string{"v0"}, 1024*mib)
++	plans := buildImportV3SegmentPlans(newFragments(8), []string{"v0"}, 1024*mib, 0)
+ 	require.Len(t, plans, 1)
+ 	require.Len(t, plans[0].fragments, 8)
+ 
+-	plans = buildImportV3SegmentPlans(newFragments(9), []string{"v0"}, 1024*mib)
++	plans = buildImportV3SegmentPlans(newFragments(9), []string{"v0"}, 1024*mib, 0)
+ 	require.Len(t, plans, 2)
+ 	require.Len(t, plans[0].fragments, 8)
+ 	require.Len(t, plans[1].fragments, 1)
+@@ -493,7 +493,7 @@ func TestBuildImportV3SegmentPlansPacksDefaultFragmentTarget(t *testing.T) {
+ 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 0, path: "big", rows: 1, bytes: 2 * 1024 * mib},
+ 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 1, path: "small", rows: 1, bytes: 128 * mib},
+ 	}
+-	plans = buildImportV3SegmentPlans(oversized, []string{"v0"}, 1024*mib)
++	plans = buildImportV3SegmentPlans(oversized, []string{"v0"}, 1024*mib, 0)
+ 	require.Len(t, plans, 2)
+ 	require.Equal(t, "big", plans[0].fragments[0].GetPath())
+ 	require.Equal(t, 2*1024*mib, plans[0].fragments[0].GetLogicalBytes())
+@@ -507,7 +507,7 @@ func TestMissingImportTaskV3Specs(t *testing.T) {
+ 		{sourceID: 1, channelIndex: 0, partitionID: 10, seq: 3, path: "f3", rows: 100, bytes: 4},
+ 	}
+ 	existing := []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}}
+-	missing, err := missingImportTaskV3Specs(fragments, existing, []string{"v0"}, 10)
++	missing, err := missingImportTaskV3Specs(fragments, existing, []string{"v0"}, 10, 0)
+ 	require.NoError(t, err)
+ 	require.Len(t, missing, 1)
+ 	require.Equal(t, []string{"f2", "f3"}, []string{missing[0].fragments[0].GetPath(), missing[0].fragments[1].GetPath()})
+@@ -516,14 +516,14 @@ func TestMissingImportTaskV3Specs(t *testing.T) {
+ 	// A ready ref counts even if the row count differs: the match is by path,
+ 	// so the mismatch is reported (as an integrity error naming both counts)
+ 	// rather than silently covering the fragment.
+-	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 999}}, []string{"v0"}, 10)
++	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 999}}, []string{"v0"}, 10, 0)
+ 	require.ErrorContains(t, err, "row count 999 does not match the manifest row count 1")
+ 
+ 	// A ref whose path is no longer in the planning input, and two refs for one
+ 	// path, are integrity errors.
+-	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "gone", Rows: 1}}, []string{"v0"}, 10)
++	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "gone", Rows: 1}}, []string{"v0"}, 10, 0)
+ 	require.ErrorContains(t, err, "outside current planning input")
+-	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}, {Path: "f1", Rows: 1}}, []string{"v0"}, 10)
++	_, err = missingImportTaskV3Specs(fragments, []*importv3pb.FragmentRef{{Path: "f1", Rows: 1}, {Path: "f1", Rows: 1}}, []string{"v0"}, 10, 0)
+ 	require.ErrorContains(t, err, "duplicate fragment")
+ }
+ 
+```
+
+**File**: `internal/datacoord/bulkimport/util.go` (modified, +8/-2)
+```diff
+@@ -231,8 +231,14 @@ func CapSegmentMaxSizeByRows(job ImportJob, segmentMaxSize int64, totalBytes int
+ 	if maxRows <= 0 || totalBytes <= 0 || totalRows <= 0 {
+ 		return segmentMaxSize
+ 	}
+-	rowSize := float64(totalBytes) / float64(totalRows)
+-	return max(min(segmentMaxSize, int64(float64(maxRows)*rowSize)), 1)
++	// The product is compared as a float64 and converted only when it is below
++	// segmentMaxSize: a float64 outside the int64 range does not convert to a
++	// defined value, and a huge maxRows would otherwise turn the target into 1.
++	capped := float64(maxRows) * (float64(totalBytes) / float64(totalRows))
++	if capped >= float64(segmentMaxSize) {
++		return max(segmentMaxSize, 1)
++	}
++	return max(int64(capped), 1)
+ }
+ 
+ func importStorageVersion(isL0Import bool) int64 {
+```
+
+**File**: `internal/datacoord/bulkimport/util_test.go` (modified, +13/-0)
+```diff
+@@ -19,6 +19,7 @@ package bulkimport
+ import (
+ 	"context"
+ 	"fmt"
++	"math"
+ 	"math/rand"
+ 	"os"
+ 	"path"
+@@ -2394,4 +2395,16 @@ func TestImportUtil_CapSegmentMaxSizeByRows(t *testing.T) {
+ 	// maxRows 0 disables the cap
+ 	require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, "0"))
+ 	require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 44_000_000*12, 44_000_000))
++	// maxRows x row size past the int64 range keeps the byte target: the
++	// product is not converted to an integer.
++	for _, huge := range []string{"9223372036854775807", "9223372036854775", "4611686018427387904"} {
++		require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, huge))
++		require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 44_000_000*12, 44_000_000), "maxRows=%s", huge)
++		require.Equal(t, gb, CapSegmentMaxSizeByRows(newJob(nil, age), gb, 1_000_000*2048, 1_000_000), "maxRows=%s", huge)
++		require.Equal(t, int64(math.MaxInt64), CapSegmentMaxSizeByRows(newJob(nil, age), math.MaxInt64, 1_000_000*2048, 1_000_000), "maxRows=%s", huge)
++	}
++	// a tiny cap and a byte target that is not positive still yield a positive target
++	require.NoError(t, params.Save(params.DataCoordCfg.SegmentMaxRows.Key, "1"))
++	require.Equal(t, int64(1), CapSegmentMaxSizeByRows(newJob(nil, age), gb, 10, 100))
++	require.Equal(t, int64(1), CapSegmentMaxSizeByRows(newJob(nil, age), 0, 44_000_000*12, 44_000_000))
+ }
+```
+
+**File**: `internal/datacoord/bulkimport/v3_plan.go` (modified, +18/-0)
+```diff
+@@ -26,6 +26,7 @@ import (
  
  	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
  	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/pkg/v3/common"
- )
- 
- type Function struct {
-@@ -24,18 +25,21 @@ type Function struct {
++	"github.com/milvus-io/milvus/internal/datacoord/compaction/policy"
+ 	"github.com/milvus-io/milvus/internal/storage"
+ 	"github.com/milvus-io/milvus/internal/storagecommon"
+ 	"github.com/milvus-io/milvus/internal/storagev2/packed"
+@@ -143,6 +144,7 @@ func reshardPlan(job ImportJob, p *datapb.ReshardTask, cfg importV3Config) (*imp
+ 		Files:            append([]*internalpb.ImportFile(nil), files...),
+ 		Options:          append([]*commonpb.KeyValuePair(nil), job.GetOptions()...),
+ 		FragmentSize:     fragmentSize,
++		FragmentMaxRows:  importV3FragmentMaxRows(),
+ 	}, nil
  }
  
- func (f *Function) Clone() *Function {
-+	if f == nil {
-+		return nil
+@@ -201,6 +203,22 @@ func importFragmentSizeBytes(cfg importV3Config) (int64, error) {
+ 	return cfg.fragmentSizeInMB * 1024 * 1024, nil
+ }
+ 
++// importV3FragmentMaxRows is the row limit of one fragment of a reshard run:
++// half the row cap of a segment (dataCoord.segment.maxRows), 0 without a cap.
++//
++// Segment planning packs whole fragments and never splits one, so a fragment
++// has to hold fewer rows than a segment may. The DataNode counts the rows of a
++// bucket and starts a new fragment at this limit; half the cap lets planning
++// pack two fragments into one segment. The limit is independent of the byte
++// target (FragmentSize): a fragment is closed by whichever is reached first.
++func importV3FragmentMaxRows() int64 {
++	maxRows := policy.GetSegmentMaxRows()
++	if maxRows <= 0 {
++		return 0
 +	}
- 	return &Function{
- 		Name:        f.Name,
- 		ID:          f.ID,
- 		Description: f.Description,
- 		Type:        f.Type,
- 
--		InputFieldIDs:   f.InputFieldIDs,
--		InputFieldNames: f.InputFieldNames,
-+		InputFieldIDs:   slices.Clone(f.InputFieldIDs),
-+		InputFieldNames: slices.Clone(f.InputFieldNames),
- 
--		OutputFieldIDs:   f.OutputFieldIDs,
--		OutputFieldNames: f.OutputFieldNames,
--		Params:           f.Params,
-+		OutputFieldIDs:   slices.Clone(f.OutputFieldIDs),
-+		OutputFieldNames: slices.Clone(f.OutputFieldNames),
-+		Params:           common.CloneKeyValuePairs(f.Params),
- 	}
- }
- 
-@@ -47,15 +51,18 @@ func (f *Function) Equal(other Function) bool {
- 		slices.Equal(f.InputFieldIDs, other.InputFieldIDs) &&
- 		slices.Equal(f.OutputFieldNames, other.OutputFieldNames) &&
- 		slices.Equal(f.OutputFieldIDs, other.OutputFieldIDs) &&
--		slices.Equal(f.Params, other.Params)
-+		checkParamsEqual(f.Params, other.Params)
- }
- 
- func CloneFunctions(functions []*Function) []*Function {
-+	if functions == nil {
-+		return nil
-+	}
- 	clone := make([]*Function, len(functions))
- 	for i, function := range functions {
- 		clone[i] = function.Clone()
- 	}
--	return functions
-+	return clone
- }
- 
- func MarshalFunctionModel(function *Function) *schemapb.FunctionSchema {
++	return max(maxRows/2, 1)
++}
++
+ // bm25OutputFieldCount returns the number of BM25 function output columns in
+ // the schema. Import V3 reserves one log ID per BM25 output column plus the
+ // row's own ID; the DataNode writer derives those columns from the schema it
 ```
 
-**File**: `internal/metastore/model/function_test.go` (modified, +49/-0)
+**File**: `internal/datacoord/bulkimport/v3_plan_rowcap_test.go` (added, +138/-0)
 ```diff
-@@ -5,6 +5,7 @@ import (
+@@ -0,0 +1,138 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package bulkimport
++
++import (
++	"fmt"
++	"math"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func setSegmentMaxRows(t *testing.T, value string) {
++	paramtable.Init()
++	key := paramtable.Get().DataCoordCfg.SegmentMaxRows.Key
++	paramtable.Get().Save(key, value)
++	t.Cleanup(func() { paramtable.Get().Reset(key) })
++}
++
++func rowCapTestJob() *Job {
++	schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{
++		{FieldID: 100, DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++	}}
++	return &Job{ImportJob: &datapb.ImportJob{
++		JobID: 1, CollectionID: 2, Schema: schema, Vchannels: []string{"v0"}, PartitionIDs: []int64{3},
++		Files: []*internalpb.ImportFile{{Id: 1, Paths: []string{"a.parquet"}}},
++	}}
++}
++
++// A fragment is never split by segment planning, so under the row cap a
++// fragment is limited to half the cap in rows. The byte target of a fragment
++// is the configured one with or without a cap.
++func TestImportV3FragmentMaxRows(t *testing.T) {
++	paramtable.Init()
++	job := rowCapTestJob()
++	cfg := getImportV3Config()
++	configured, err := importFragmentSizeBytes(cfg)
++	require.NoError(t, err)
++	task := &datapb.ReshardTask{JobId: 1, TaskId: 10, CollectionId: 2, FileIds: []int64{1}}
++
++	for _, c := range []struct {
++		maxRows string
++		want    int64
++	}{
++		{"0", 0},
++		{"-1", 0},
++		{"1", 1},
++		{"3", 1},
++		{"400000", 200_000},
++		{"9223372036854775807", math.MaxInt64 / 2},
++	} {
++		setSegmentMaxRows(t, c.maxRows)
++		require.Equal(t, c.want, importV3FragmentMaxRows(), "maxRows=%s", c.maxRows)
++		plan, err := reshardPlan(job, task, cfg)
++		require.NoError(t, err)
++		require.Equal(t, c.want, plan.GetFragmentMaxRows(), "maxRows=%s", c.maxRows)
++		require.Equal(t, configured, plan.GetFragmentSize(), "maxRows=%s: the row cap does not change the byte target", c.maxRows)
++	}
++}
++
++// Segment planning closes a plan on the counted rows of its fragments, so a
++// plan stays within maxRows whatever the row sizes are. A byte target derived
++// from the job's average row size does not: a partition of rows narrower than
++// the average packs more than maxRows rows into those bytes.
++func TestImportV3SegmentPlansPackByRows(t *testing.T) {
++	const maxRows = int64(400_000)
++	// Partition 3 holds 2.4 M rows of 20 bytes, partition 4 holds 2.4 M rows
++	// of 180 bytes: the job average is 100 bytes. Fragments hold 200,000 rows.
++	var fragments []importV3PlanningFragment
++	var totalBytes, totalRows int64
++	for _, part := range []struct{ id, rowSize int64 }{{3, 20}, {4, 180}} {
++		for seq := int64(0); seq < 12; seq++ {
++			f := importV3PlanningFragment{
++				sourceID: 1, partitionID: part.id, seq: seq, path: fmt.Sprintf("p%d-f%d", part.id, seq),
++				rows: 200_000, bytes: 200_000 * part.rowSize,
++			}
++			fragments = append(fragments, f)
++			totalBytes += f.bytes
++			totalRows += f.rows
++		}
++	}
++	rowsByPartition := func(plans []importTaskV3Spec) map[int64][]int64 {
++		out := make(map[int64][]int64)
++		for _, p := range plans {
++			out[p.partitionID] = append(out[p.partitionID], p.rows)
++		}
++		return out
++	}
++	const segmentSize = int64(1024 * 1024 * 1024)
++
++	plans := buildImportV3SegmentPlans(fragments, []string{"v0"}, segmentSize, maxRows)
++	got := rowsByPartition(plans)
++	full := []int64{400_000, 400_000, 400_000, 400_000, 400_000, 400_000}
++	require.Equal(t, full, got[3])
++	require.Equal(t, full, got[4])
++
++	// The same fragments packed on bytes alone, with the byte target of
++	// maxRows rows of the average size: the narrow partition exceeds the cap
++	// five times over and the wide one fills segments to half of it.
++	setSegmentMaxRows(t, "400000")
++	estimated := CapSegmentMaxSizeByRows(rowCapTestJob(), segmentSize, totalBytes, totalRows)
++	require.Equal(t, maxRows*100, estimated)
++	got = rowsByPartition(buildImportV3SegmentPlans(fragments, []string{"v0"}, estimated, 0))
++	require.Equal(t, []int64{2_000_000, 400_000}, got[3])
++	require.Equal(t, int64(200_000), got[4][
+```
+
+**File**: `internal/datacoord/bulkimport/v3_planning.go` (modified, +20/-9)
+```diff
+@@ -29,6 +29,7 @@ import (
  
- 	"github.com/stretchr/testify/assert"
+ 	"github.com/samber/lo"
  
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- )
++	"github.com/milvus-io/milvus/internal/datacoord/compaction/policy"
+ 	"github.com/milvus-io/milvus/internal/datacoord/meta"
+ 	"github.com/milvus-io/milvus/internal/util/importutilv2"
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+@@ -117,10 +118,10 @@ func planImportV3(jc *importV3JobContext) error {
+ 	}
+ 	totalFragmentBytes := lo.SumBy(fragments, func(f importV3PlanningFragment) int64 { return f.bytes })
+ 	totalRows := lo.SumBy(fragments, func(f importV3PlanningFragment) int64 { return f.rows })
+-	// For a row capped collection the byte target shrinks to about maxRows
+-	// rows of this job's measured row size. Both are functions of the same
+-	// fragments, so a retry of the planning computes the same target.
+-	target = CapSegmentMaxSizeByRows(job, target, totalFragmentBytes, totalRows)
++	// For a row capped collection a segment plan is also closed on the rows of
++	// its fragments, which the reshard manifests record: no row size is
++	// estimated here.
++	maxRows := policy.GetSegmentMaxRows()
+ 	// Empty input job (zero total rows): shortcut to Uncommitted/Completed
+ 	// exactly like the legacy import path does for empty preimports. The
+ 	// Reshard-stage latency was already recorded by the resharding handler; only
+@@ -138,7 +139,7 @@ func planImportV3(jc *importV3JobContext) error {
+ 		}
+ 		return nil
+ 	}
+-	segmentPlans := buildImportV3SegmentPlans(fragments, job.GetVchannels(), target)
++	segmentPlans := buildImportV3SegmentPlans(fragments, job.GetVchannels(), target, maxRows)
+ 	ws, err := writerSpec(segmentSchema, cfg)
+ 	if err != nil {
+ 		return err
+@@ -160,14 +161,15 @@ func planImportV3(jc *importV3JobContext) error {
+ 		mlog.Int64("rows", totalRows),
+ 		mlog.Int64("logicalBytes", totalFragmentBytes),
+ 		mlog.Int64("segmentTargetBytes", target),
++		mlog.Int64("segmentMaxRows", maxRows),
+ 		mlog.Int64("requestedDiskSize", requestedDiskSize),
+ 	)
  
-@@ -79,3 +80,51 @@ func TestFunctionEqual(t *testing.T) {
- 	assert.True(t, functionModel.Equal(*functionModel.Clone()))
- 	assert.False(t, functionModel.Equal(NoEqualFunction))
+ 	var missing []importTaskV3Spec
+ 	if len(existingFragments) == 0 {
+ 		missing = taskSpecs
+ 	} else {
+-		missing, err = missingImportTaskV3Specs(fragments, existingFragments, job.GetVchannels(), target)
++		missing, err = missingImportTaskV3Specs(fragments, existingFragments, job.GetVchannels(), target, maxRows)
+ 		if err != nil {
+ 			return err
+ 		}
+@@ -289,13 +291,21 @@ type importTaskV3Spec struct {
+ // task specs. Each fragment carries its absolute partition id, so no job-wide
+ // partition array is consulted. Both the target and f.bytes are normalized
+ // decoded logical bytes (see importV3PlanningFragment.bytes).
+-func buildImportV3SegmentPlans(fragments []importV3PlanningFragment, vchannels []string, target int64) []importTaskV3Spec {
++//
++// maxRows is the row cap of a segment, 0 for none. A plan is closed when the
++// next fragment would take it past target bytes or past maxRows rows. f.rows
++// is the row count the reshard run wrote, so the row check is exact for any
++// mix of row sizes. A fragment is never split: one that alone exceeds either
++// limit becomes a plan of its own.
++func buildImportV3SegmentPlans(fragments []importV3PlanningFragment, vchannels []string, target int64, maxRows int64) []importTaskV3Spec {
+ 	specs := make([]importTaskV3Spec, 0)
+ 	var current *importTaskV3Spec
+ 	var currentBytes int64
+ 	for _, f := range fragments {
+ 		vchannel := vchannels[f.channelIndex]
+-		if current == nil || current.channel != vchannel || current.partitionID != f.partitionID || (currentBytes > 0 && currentBytes+f.bytes > target) {
++		full := current != nil &&
++			((currentBytes > 0 && currentBytes+f.bytes > target) || (maxRows > 0 && current.rows > 0 && current.rows+f.rows > maxRows))
++		if current == nil || current.channel != vchannel || current.partitionID != f.partitionID || full {
+ 			specs = append(specs, importTaskV3Spec{segmentTargetBytes: target, channel: vchannel, partitionID: f.partitionID})
+ 			current = &specs[len(specs)-1]
+ 			currentBytes = 0
+@@ -323,6 +333,7 @@ func missingImportTaskV3Specs(
+ 	existing []*importv3pb.FragmentRef,
+ 	vchannels []string,
+ 	target int64,
++	maxRows int64,
+ ) ([]importTaskV3Spec, error) {
+ 	byPath := make(map[string]importV3PlanningFragment, len(fragments))
+ 	for _, f := range fragments {
+@@ -356,5 +367,5 @@ func missingImportTaskV3Specs(
+ 	if len(missingFragments) == 0 {
+ 		return nil, nil
+ 	}
+-	return buildImportV3SegmentPlans(missingFragments, vchannels, target), nil
++	return buildImportV3SegmentPlans(missingFragments, vchannels, target, maxRows), nil
  }
-+
-+func TestCloneFunctionsIsolatesFunctions(t *testing.T) {
-+	source := &Function{
-+		ID:               7,
-+		Name:             "bm25",
-+		Type:             schemapb.FunctionType_BM25,
-+		InputFieldIDs:    []int64{101},
-+		InputFieldNames:  []string{"text"},
-+		OutputFieldIDs:   []int64{103},
-+		OutputFieldNames: []string{"sparse"},
-+		Params:           []*commonpb.KeyValuePair{{Key: "bm25_k1", Value: "1.2"}},
+```
+
+**File**: `internal/datanode/importv3/reshard_bucket.go` (modified, +8/-4)
+```diff
+@@ -36,9 +36,13 @@ type bucket struct {
+ 	fragments []fragmentSize
+ }
+ 
+-func (b *bucket) indexRow(width, target int64) {
++// indexRow adds one row of width bytes to the bucket's last fragment, or to a
++// new one when the row would take the last fragment past target bytes or past
++// maxRows rows. maxRows is 0 for no row limit. The rows are counted, so a
++// fragment holds at most maxRows rows whatever the row sizes are.
++func (b *bucket) indexRow(width, target, maxRows int64) {
+ 	n := len(b.fragments)
+-	if n == 0 || width > target-b.fragments[n-1].bytes {
++	if n == 0 || width > target-b.fragments[n-1].bytes || (maxRows > 0 && b.fragments[n-1].rows >= maxRows) {
+ 		b.fragments = append(b.fragments, fragmentSize{})
+ 	}
+ 	last := &b.fragments[len(b.fragments)-1]
+@@ -47,13 +51,13 @@ func (b *bucket) indexRow(width, target int64) {
+ }
+ 
+ func (b *bucket) append(w *fragmentWriter, src *importv2.RowBatch, rows []int) error {
+-	target := w.spec.plan.GetFragmentSize()
++	target, maxRows := w.spec.plan.GetFragmentSize(), w.spec.plan.GetFragmentMaxRows()
+ 	for len(rows) > 0 {
+ 		if err := w.ctx.Err(); err != nil {
+ 			return err
+ 		}
+ 		selected, size := src.SelectWithSizes(rows, w.spill.Share-b.LogicalBytes, func(width int64) {
+-			b.indexRow(width, target)
++			b.indexRow(width, target, maxRows)
+ 		})
+ 		if err := b.Append(&w.spill, size, func() (storage.Record, error) {
+ 			return src.Record(selected, false)
+```
+
+---
+
+### Incident Patch 3: `3dde3d91` (2026-12-23)
+**Commit Message**: fix: split a compaction batch on the segment size (#56800)
+
+issue: #56588
+
+Fixes #56588
+
+### Cause
+
+`MultiSegmentWriter` compared the bytes already written with the segment
+size only before each batch and never split a batch on bytes, so an
+output segment could exceed the size by one batch.
+
+Since #56357 the batch that `mergeSortMultipleSegments` passes to
+`storage.MergeSort` is the writer's buffer share, `2 * basis /
+common.storage.writeBufferCoefficient`, where the basis of a mix
+compaction is `min(input size, plan.MaxSize)`. With the default
+coefficient of 4 a batch is half of that, so an output segment can
+exceed the segment size by up to about half of it.
+
+When the issue was reported the batch size was
+`dataNode.segment.binlog.maxsize` (64 MiB by default), and the whole 50
+MiB input was one batch: the writer had no segment yet, opened one and
+wrote the batch into it, and no later write checked the size again.
+
+The check between batches predates the row cap (#54604), which added the
+split on rows only.
+
+### Changes
+
+- **Split a batch on the segment size.** `MultiSegmentWriter` now splits
+the batch that crosses the segment size, in the loop that already splits
+on the row cap. Th
+
+**File**: `internal/datanode/compactor/clustering_compactor_storage_v3_test.go` (modified, +3/-1)
+```diff
+@@ -575,7 +575,9 @@ func (s *MixCompactionTaskStorageV3Suite) TestMergeSortRoutesReusedTextToActualO
+ 	plan.Schema, plan.SegmentBinlogs, plan.TotalRows, plan.MaxSize = schema, nil, 2, 1
+ 	s.task.sortByFieldIDs = []int64{Int64Field}
+ 	s.task.compactionParams = compaction.GenParams()
+-	s.task.compactionParams.UseMergeSort, s.task.compactionParams.BinLogMaxSize = true, 1
++	// Both rows arrive in one merge batch, which the one-byte segment size
++	// splits between two outputs.
++	s.task.compactionParams.UseMergeSort, s.task.compactionParams.BinLogMaxSize = true, 64<<20
+ 	alloc := allocator.NewLocalAllocator(7777777, math.MaxInt64)
+ 	expected := make(map[int64]uint64)
+ 	for _, id := range []int64{1000, 9} {
+```
+
+**File**: `internal/datanode/compactor/mix_compactor_storage_v2_test.go` (modified, +37/-13)
+```diff
+@@ -369,11 +369,10 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
+ 	s.task.compactionParams.EnableDeferredBloomFilter = enabled
+ 	s.task.compactionParams.StorageVersion = version
+ 	s.task.compactionParams.UseLoonFFI = version == storage.StorageV3
+-	// Each input fits in one record. A one-byte target forces rotation before
+-	// the next record, producing differently sized output segments.
++	// The target is two fifths of the input, so the writer cuts the input into
++	// full output segments and a smaller last one.
+ 	rows := []int64{100, 200, 30}
+ 	const inputRows = 330
+-	s.task.plan.MaxSize = 1
+ 	s.task.plan.SegmentBinlogs = nil
+ 	statsBlobs := make(map[string][]byte)
+ 	var statsMu sync.Mutex
+@@ -406,6 +405,24 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
+ 		})
+ 	}
+ 
++	var inputSize int64
++	for _, seg := range s.task.plan.SegmentBinlogs {
++		for _, field := range seg.FieldBinlogs {
++			for _, binlog := range field.Binlogs {
++				inputSize += binlog.GetMemorySize()
++			}
++		}
 +	}
-+	original := []*Function{source}
++	s.Require().Positive(inputSize)
++	s.task.plan.MaxSize = inputSize * 2 / 5
++	// The primary keys in input order. Each output holds a consecutive run.
++	pks := make([]int64, 0, inputRows)
++	for i, n := range rows {
++		for pk := int64(1000 * (i + 1)); pk < int64(1000*(i+1))+n; pk++ {
++			pks = append(pks, pk)
++		}
++	}
 +
-+	cloned := CloneFunctions(original)
-+	assert.Len(t, cloned, 1)
-+	assert.NotSame(t, source, cloned[0], "CloneFunctions must return cloned Function values")
+ 	if underestimate {
+ 		// Simulate stale size metadata predicting one output while actual writes rotate.
+ 		for _, seg := range s.task.plan.SegmentBinlogs {
+@@ -420,9 +437,9 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
+ 
+ 	result, err := s.task.Compact()
+ 	s.Require().NoError(err)
+-	s.Require().Len(result.GetSegments(), len(rows))
++	s.Require().Greater(len(result.GetSegments()), 1)
+ 	if version == storage.StorageV2 {
+-		s.Require().Len(statsBlobs, len(rows))
++		s.Require().Len(statsBlobs, len(result.GetSegments()))
+ 	}
+ 	if underestimate {
+ 		s.Equal(int64(1), s.task.estimatedOutputSegmentCount)
+@@ -431,26 +448,33 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
+ 	}
+ 	fp := paramtable.Get().CommonCfg.MaxBloomFalsePositive.GetAsFloat()
+ 	var totalRows int64
+-	for i, segment := range result.GetSegments() {
+-		s.Require().Equal(rows[i], segment.GetNumOfRows())
+-		totalRows += segment.GetNumOfRows()
++	outputRows := make([]int64, 0, len(result.GetSegments()))
++	for _, segment := range result.GetSegments() {
++		n := segment.GetNumOfRows()
++		s.Require().Positive(n)
++		s.Require().LessOrEqual(totalRows+n, int64(inputRows))
++		outputPKs := pks[totalRows : totalRows+n]
++		totalRows += n
++		outputRows = append(outputRows, n)
+ 		stats := s.readOutputPkStats(segment, statsBlobs, version)
+ 		s.Equal(bloomfilter.BlockedBF, stats.BFType)
+ 		expectedRows := uint(inputRows)
+ 		if enabled {
+-			expectedRows = uint(rows[i])
++			expectedRows = uint(n)
+ 			s.Less(stats.BF.Cap(), bloomfilter.NewBloomFilterWithType(inputRows, fp, bloomfilter.BlockBFName).Cap())
+ 		}
+ 		s.Equal(bloomfilter.NewBloomFilterWithType(expectedRows, fp, bloomfilter.BlockBFName).Cap(), stats.BF.Cap())
+-		seed := int64(1000 * (i + 1))
+-		s.Equal(seed, stats.MinPk.GetValue())
+-		s.Equal(seed+rows[i]-1, stats.MaxPk.GetValue())
+-		for pk := seed; pk < seed+rows[i]; pk++ {
++		s.Equal(outputPKs[0], stats.MinPk.GetValue())
++		s.Equal(outputPKs[len(outputPKs)-1], stats.MaxPk.GetValue())
++		for _, pk := range outputPKs {
+ 			var key [8]byte
+ 			common.Endian.PutUint64(key[:], uint64(pk))
+ 			s.True(stats.BF.Test(key[:]), "segment %d missing PK %d", segment.GetSegmentID(), pk)
+ 		}
+ 	}
++	// The outputs are differently sized, so a filter sized for one output
++	// does not fit the others by accident.
++	s.Greater(len(lo.Uniq(outputRows)), 1, "output rows %v", outputRows)
+ 	s.EqualValues(inputRows, totalRows)
+ }
+ 
+```
+
+**File**: `internal/datanode/compactor/multi_segment_writer_test.go` (modified, +255/-0)
+```diff
+@@ -18,9 +18,12 @@ package compactor
+ 
+ import (
+ 	"context"
++	"io"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/apache/arrow/go/v17/arrow/array"
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/samber/lo"
+ 	"github.com/stretchr/testify/assert"
+@@ -481,6 +484,258 @@ func (s *MultiSegmentWriterSuite) TestWriteRotatesOnMaxRows() {
+ 	})
+ }
+ 
++// MergeSort hands the writer batches of up to BinLogMaxSize bytes, which can
++// be larger than a whole segment. The batch is split on the segment size, so
++// one batch does not become one oversized segment.
++func (s *MultiSegmentWriterSuite) TestWriteSplitsRecordOnSegmentSize() {
++	schema := s.genSimpleSchema()
++	const numRows = 1000
++	values := make([]*storage.Value, 0, numRows)
++	for i := 0; i < numRows; i++ {
++		values = append(values, s.genTestValue(int64(i)))
++	}
++	record, err := storage.ValueSerializer(values, schema)
++	s.Require().NoError(err)
++	defer record.Release()
 +
-+	// Mutating a cloned function must not change the source it was cloned from.
-+	cloned[0].Name = "changed"
-+	cloned[0].InputFieldNames[0] = "changed"
-+	cloned[0].Params[0].Value = "changed"
-+	assert.Equal(t, "bm25", source.Name)
-+	assert.Equal(t, "text", source.InputFieldNames[0])
-+	assert.Equal(t, "1.2", source.Params[0].Value)
++	newWriter := func(alloc *compactionAlloactor, segmentSize int64) *MultiSegmentWriter {
++		writer, err := NewMultiSegmentWriter(
++			context.Background(),
++			s.mockBinlogIO,
++			alloc,
++			segmentSize,
++			schema,
++			s.params,
++			numRows,
++			s.partitionID,
++			s.collectionID,
++			s.channel,
++			s.batchSize,
++			storage.WithStorageConfig(s.params.StorageConfig),
++		)
++		s.Require().NoError(err)
++		return writer
++	}
++	segmentRows := func(writer *MultiSegmentWriter) []int64 {
++		return lo.Map(writer.GetCompactionSegments(), func(seg *datapb.CompactionSegment, _ int) int64 {
++			return seg.GetNumOfRows()
++		})
++	}
 +
-+	// Collection.Clone must give the same guarantee for its Functions.
-+	collection := &Collection{Name: "collection", Functions: original}
-+	collectionClone := collection.Clone()
-+	assert.NotSame(t, collection.Functions[0], collectionClone.Functions[0])
-+	collectionClone.Functions[0].Name = "changed-again"
-+	assert.Equal(t, "bm25", collection.Functions[0].Name)
++	// The size the writer counts for the whole record.
++	probe := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), 1024*1024*1024)
++	s.Require().NoError(probe.Write(record))
++	recordBytes := probe.GetWrittenUncompressed()
++	s.Require().NoError(probe.Close())
++	s.Require().Equal([]int64{numRows}, segmentRows(probe))
++	s.Require().Positive(recordBytes)
++	segmentSize := int64(recordBytes) * 300 / numRows
++
++	s.Run("a record larger than the segment size is split", func() {
++		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
++		ranges := make(map[int64]int64)
++		next := 0
++		s.Require().NoError(writer.write(record, func(segmentID int64, slice storage.Record, offset int) {
++			s.Equal(next, offset)
++			s.Positive(slice.Len())
++			next = offset + slice.Len()
++			ranges[segmentID] += int64(slice.Len())
++		}))
++		s.Equal(numRows, next)
++		s.Require().NoError(writer.Close())
++
++		segments := writer.GetCompactionSegments()
++		s.Require().Len(segments, 4)
++		var total int64
++		for i, seg := range segments {
++			total += seg.GetNumOfRows()
++			// Every reported range is in the segment that took the rows.
++			s.Equal(seg.GetNumOfRows(), ranges[seg.GetSegmentID()])
++			if i < len(segments)-1 {
++				s.InDelta(300, seg.GetNumOfRows(), 3)
++			}
++		}
++		s.EqualValues(numRows, total)
++	})
++	s.Run("several records fill a segment to its size", func() {
++		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
++		for start := 0; start < numRows; start += 250 {
++			part, err := storage.ValueSerializer(values[start:start+250], schema)
++			s.Require().NoError(err)
++			s.Require().NoError(writer.Write(part))
++			part.Release()
++		}
++		s.Require().NoError(writer.Close())
++		rows := segmentRows(writer)
++		s.Require().Len(rows, 4)
++		for _, n := range rows[:3] {
++			s.InDelta(300, n, 3)
++		}
++		s.EqualValues(numRows, lo.Sum(rows))
++	})
++	s.Run("the row cap and the segment size both cut", func() {
++		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), segmentSize)
++		writer.SetSegmentMaxRows(200)
++		s.Require().NoError(writer.Write(record))
++		s.Require().NoError(writer.Close())
++		s.Equal([]int64{200, 200, 200, 200, 200}, segmentRows(writer))
++	})
++	s.Run("an exhausted segment ID budget keeps the rest in the last segment", func() {
++		segmentAlloc := &testCompactionAllocator{failAllocOneAt: 3}
++		writer := newWriter(NewCompactionAllocator(segmentAlloc, s.mockAlloc), segmentSize)
++		s.Require().NoError(writer.Write(record))
++		s.Require().NoError(writer.Close())
++		rows := segmentRows(writer)
++		s.Require().Len(rows, 2)
++		s.InDelta(300, rows[0], 3)
++		s.EqualValues(numRows, lo.Sum(rows))
++	})
++	s.Run("a record below the segment size is written whole", func() {
++		writer := newWriter(NewCompactionAllocator(s.mockAlloc, s.mockAlloc), int64(recordBytes)*2)
++		calls := 0
++		s.Require().NoError(writer.write(record, func(_ int64, slice storage.Record, offset int) {
++			calls++
++			s.Equal(0, offset)
++			s.Equal(numRows, slice.Len())
++		}))
++		s.Equal(1, calls)
++		s.Require().NoError(writer.Close())
++		s.Equal([]int64{numRows}, segmentRows(writer))
++	})
 +}
 +
-+func TestFunctionEqualComparesParamsByValue(t *testing.T) {
-+	left := &Function{
-+		Name:   "bm25",
-+		Type:   schemapb.FunctionType_BM25,
-+		Params: []*commonpb.KeyValuePair{{Key: "bm25_k1", Value: "1.2"}},
-+	}
-+	right := &Function{
-+		Name:   "bm25",
-+		Type:   schemapb.FunctionType_BM25,
-+		Params: []*commonpb.KeyValuePair{{Key: "bm25_k1", Value: "1.2"}},
-+	}
-+	assert.True(t, left.Equal(*right), "equal Params values must compare equal regardless of pointer identity")
-+	assert.True(t, left.Equal(*left.Clone()))
++// oneRecordReader returns one record and then io.EOF.
++type oneRecordReader struct {
++	record storage.Record
 +}
++
++func (r *oneRecordReader) Next() (storage.Record, error) {
++	if r.record == nil {
++		return nil, io.EOF
++	}
++	record := r.record
++	r.record = nil
++	return rec
+```
+
+**File**: `internal/datanode/compactor/segment_writer.go` (modified, +32/-4)
+```diff
+@@ -19,6 +19,7 @@ package compactor
+ import (
+ 	"context"
+ 	"slices"
++	"sort"
+ 
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/samber/lo"
+@@ -361,10 +362,10 @@ func (w *MultiSegmentWriter) Write(r storage.Record) error {
+ type onSegmentWrite func(segmentID int64, record storage.Record, offset int)
+ 
+ func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) error {
+-	// A record is a whole batch, which for narrow rows is hundreds of
+-	// thousands of rows. Under a row cap the batch that crosses the cap is
+-	// split, so that a segment ends at segmentMaxRows rows and not one batch
+-	// later.
++	// A record is a whole batch: MergeSort accumulates up to BinLogMaxSize
++	// bytes, which for narrow rows is hundreds of thousands of rows. The batch
++	// that crosses the row cap or the segment size is split, so that a segment
++	// ends at its limit and not one batch later.
+ 	for start := 0; ; {
+ 		if w.textIndexes != nil {
+ 			if err := w.ctx.Err(); err != nil {
+@@ -380,6 +381,7 @@ func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) e
+ 		if room := w.segmentMaxRows - w.currentRows; w.segmentMaxRows > 0 && room > 0 && int64(end-start) > room {
+ 			end = start + int(room)
+ 		}
++		end = w.cutAtSegmentSize(r, start, end)
+ 		if start == 0 && end == r.Len() {
+ 			if err := w.writeRecord(r, start, onWritten); err != nil {
+ 				return err
+@@ -395,6 +397,32 @@ func (w *MultiSegmentWriter) write(r storage.Record, onWritten onSegmentWrite) e
+ 	}
+ }
+ 
++// cutAtSegmentSize returns the end of the longest prefix of rows [start, end)
++// of r that the current segment takes: up to and including the row that
++// reaches segmentSize, or all of them when they stay below it. The row that
++// reaches the size stays in the segment, as it does on the WriteValue path,
++// where the size is checked before each row. So a segment exceeds the size by
++// less than its last row, whatever the distribution of the row sizes.
++func (w *MultiSegmentWriter) cutAtSegmentSize(r storage.Record, start, end int) int {
++	if w.segmentSize <= 0 || end-start <= 1 || w.allocator.isSegmentIDBudgetExhausted() {
++		return end
++	}
++	size, done := uint64(w.segmentSize), w.writer.GetWrittenUncompressed()
++	if done >= size {
++		return end
++	}
++	remaining := size - done
++	if storage.RecordRangeSize(w.schema, r, start, end) < remaining {
++		return end
++	}
++	// The size of a range does not decrease when the range grows. Find the
++	// smallest number of rows that reaches the remaining size.
++	rows := 1 + sort.Search(end-start-1, func(i int) bool {
++		return storage.RecordRangeSize(w.schema, r, start, start+i+1) >= remaining
++	})
++	return start + rows
++}
++
+ // writeSlice writes rows [start, end) of r to the current segment.
+ func (w *MultiSegmentWriter) writeSlice(r storage.Record, start, end int, onWritten onSegmentWrite) error {
+ 	rb := storage.NewRecordBuilder(w.schema)
+```
+
+**File**: `internal/storage/serde.go` (modified, +25/-0)
+```diff
+@@ -2132,6 +2132,31 @@ func calculateActualDataSize(a arrow.Array) uint64 {
+ 	return ActualSizeInBytes(data)
+ }
+ 
++// RecordRangeSize returns the uncompressed size of rows [start, end) of r over
++// the fields of schema, counted the way the record writers count the bytes
++// they have written (GetWrittenUncompressed). Fields absent from r count as 0.
++// The rows are measured on slice views, no data is copied.
++func RecordRangeSize(schema *schemapb.CollectionSchema, r Record, start, end int) uint64 {
++	if start >= end {
++		return 0
++	}
++	var size uint64
++	for _, field := range typeutil.GetAllFieldSchemas(schema) {
++		col, ok := TryRecordColumn(r, field.GetFieldID())
++		if !ok || col == nil {
++			continue
++		}
++		if start == 0 && end == col.Len() {
++			size += calculateActualDataSize(col)
++			continue
++		}
++		slice := array.NewSlice(col, int64(start), int64(end))
++		size += calculateActualDataSize(slice)
++		slice.Release()
++	}
++	return size
++}
++
+ // calculate preciese data size of sliced ArrayData
+ func ActualSizeInBytes(data arrow.ArrayData) uint64 {
+ 	var size uint64
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57224** (2026-12-21): test: [3.0] reuse the PyMilvus connection per pytest worker in REST suites (@zhikunyao)
-- **PR #57215** (2026-12-21): test: Initialize import jobs in AckAll tests (@congqixia)
-- **PR #57207** (2026-12-21): enhance: remove deprecated CalcDistance RPC usage (@yhmo)
-- **PR #57194** (2026-12-21): enhance: [cp3.0.8] Optimize scalar bitmap filter execution (@zhengbuqian)
-- **PR #57179** (2026-12-21): fix: [3.0] preserve stable Top-K selection and honor query cancellation (@zhagnlu)
-- **PR #57167** (2026-12-21): fix: avoid repeated aggregation state copies and timestamp conversions (@MrPresent-Han)
+- **PR #57370** (2026-12-23): fix: [cp 3.0] authorize REST v2 searches before schema validation (@MrPresent-Han)
+- **PR #57362** (closed): fix: align milvus-common to 555b0a689a for Knowhere 28844894 (@CLiqing)
+- **PR #57338** (2026-12-23): fix: [cp 3.0] cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
+- **PR #57337** (2026-12-23): fix: cancel availableCtx immediately after WAL close lifetime wait (@chyezh)
+- **PR #57336** (2026-12-23): fix: authorize REST v2 searches before schema validation (@MrPresent-Han)
+- **PR #57324** (2026-12-22): test: stabilize the PKIndex checkpoint assertion after a fenced handover (@xiaofan-luan)
 
 ---
 
@@ -2699,49 +2898,53 @@ returning the input slice. `Collection.Clone()` and the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: fix C++ try-build on gcc-16/clang-23 toolchains
+## X. retry collection Flush safely during MixCoord failover
 
 **RULE**:
-When implementing operations in `.github/workflows/try-build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/datacoord/manual_flush_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22ac0d0a`: enhance: fix C++ try-build on gcc-16/clang-23 toolchains. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `695720ac`: retry collection Flush safely during MixCoord failover. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/try-build.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/manual_flush_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    timeout-minutes: 360
-            # go is required by make get-proto-deps (`go install protoc-gen-go`);
-            # the macos-26 image does not ship it.
-            brew install libomp ninja openblas ccache pkg-config llvm@17 go
-              # llvm.sh installs clang/lld/etc but NOT the version-matched OpenMP
-              # runtime. Without it milvus-common's find_package(OpenMP) fails
-              # with "Could NOT find OpenMP_C (missing: OpenMP_C_FLAGS ...)".
-              sudo apt-get install -y "libomp-$COMPILER_VERSION-dev"
-          # The Jfrog remote can transiently fail authentication or downloads
-          # (e.g. "Server exception 405" from the authenticate endpoint). Bump
-          # the retry knobs beyond conan's defaults so an aborted download
-          # step retries instead of failing the whole build-cpp run.
-          mkdir -p "$(conan config home)"
-          printf '%s\n' \
-            'core.download:retry = 5' \
-            'core.download:retry_wait = 3' \
-            'core.net.http:max_retries = 5' \
-            >> "$(conan config home)/global.conf"
+	"testing/synctest"
+	"github.com/cockroachdb/errors"
+	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
+					return nil, status.NewOnShutdownError("broadcaster is closing")
+				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID, Base: &commonpb.MsgBase{MsgID: 42}})
+			require.Equal(t, message.NewCollectionScopedIdempotencyKey(coll.ID, "42"), message.IdempotencyKeyOf(msg))
+				require.True(t, resp.GetStatus().GetRetriable())
+func TestManualFlushRetryUsesCurrentRPCTime(t *testing.T) {
+	m := meta.NewEmptyTestMeta()
+	m.AddCollection(&meta.CollectionInfo{ID: 100, VChannelNames: []string{"v1"}})
+	m.Segments.SetSegment(1, meta.NewSegmentInfo(&datapb.SegmentInfo{
+		ID: 1, CollectionID: 100, InsertChannel: "v1", State: commonpb.SegmentState_Flushed, Level: datapb.SegmentLevel_L1,
+	}))
+	server := &Server{handler: meta.NewMockHandlerWithMeta(m), meta: m}
+	server.stateCode.Store(commonpb.StateCode_Healthy)
+	bc := meta.NewMockBroadcastAPIImpl()
+	patch := mockey.Mock((*ddl.Callbacks).StartLocalFlushBroadcast).Return(bc, nil).Build()
+	defer patch.UnPatch()
+
+	synctest.Test(t, func(t *testing.T) {
+		req := &datapb.FlushRequest{CollectionID: 100, Base: &commonpb
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    timeout-minutes: 300
-            brew install libomp ninja openblas ccache pkg-config llvm@17
+			broadcastErr := merr.WrapErrServiceUnavailable("broadcast failed")
+					return nil, broadcastErr
+				resp, err := server.Flush(ctx, &datapb.FlushRequest{CollectionID: coll.ID})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22ac0d0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `695720ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

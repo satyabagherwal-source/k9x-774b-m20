@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T09:33:39.866Z",
+  "last_updated": "2026-12-23T10:01:05.274Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "908fc267cdac8be9cfaae863f015219e5f59f0c48fd1c78a6b88cc1ae2485732",
-      "verified_at": "2026-12-22T04:08:31.674Z",
+      "content_hash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
+      "verified_at": "2026-12-23T09:52:40.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T04:08:31.674Z"
+      "last_updated": "2026-12-23T09:52:40.363Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "9f7a43bc88bae9908b1634dddde17ea5ecc75e69af9aeafe2a17257beffb6f10",
-      "verified_at": "2026-12-22T01:25:48.594Z",
+      "content_hash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
+      "verified_at": "2026-12-23T09:52:45.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T01:25:48.594Z"
+      "last_updated": "2026-12-23T09:52:45.374Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -19161,14 +19161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
-      "content_hash": "7a0a6d8e07efc66e20dd7acd141395c3f10d49a338cf57eb06439094eca37aa0",
-      "verified_at": "2026-12-17T10:27:51.031Z",
+      "content_hash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
+      "verified_at": "2026-12-23T09:57:30.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T10:27:51.031Z"
+      "last_updated": "2026-12-23T09:57:30.868Z"
     },
     "yazinsai/OpenOats": {
       "repository": "yazinsai/OpenOats",
@@ -22296,14 +22296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pierridotite-mobile-agent-testers",
-      "content_hash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
-      "verified_at": "2026-12-19T21:09:02.020Z",
+      "content_hash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
+      "verified_at": "2026-12-23T10:01:05.273Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:09:02.020Z"
+      "last_updated": "2026-12-23T10:01:05.273Z"
     },
     "kuratlielia/uiarc": {
       "repository": "kuratlielia/uiarc",

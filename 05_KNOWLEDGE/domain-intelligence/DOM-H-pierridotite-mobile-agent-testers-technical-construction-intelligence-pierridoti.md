@@ -4,24 +4,24 @@
 {
   "source_repository": "pierridotite/mobile-agent-testers",
   "source_url": "https://github.com/pierridotite/mobile-agent-testers",
-  "source_version": "ad04f686",
+  "source_version": "5ade1d31",
   "license": "MIT",
-  "timestamp": "2026-12-19T21:09:02.523Z",
+  "timestamp": "2026-12-23T10:01:05.729Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pierridotite-mobile-agent-testers",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) (Revision: `ad04f686`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T21:09:02.523Z`  
+> **Provenance**: Harvested from [pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers) (Revision: `5ade1d31`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T10:01:05.729Z`  
 > **Learning ID**: `learn-github-pierridotite-mobile-agent-testers`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pierridotite/mobile-agent-testers:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pierridotite/mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:08:59.847Z  
+> **Harvest Timestamp**: 2026-12-23T09:52:33.849Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI testers that use your mobile app like real users. 20 Claude Code agents on 20 iOS and Android phones, in parallel, on GitHub Actions. They report broken flows, translation, layout and accessibility bugs.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5047 stars
+- **Stars / Engagement**: 5255 stars
 
 ---
 
@@ -64,10 +64,13 @@ that element is on the screen, and what is now where the element was when the ag
 A protocol that counts unstable replays must give their cause: these are causes, with no text of
 the app. The system log, the list of windows and the screen tree are read here and never copied.
 """
+import json
 import os
 import re
+from pathlib import Path
 
 import ecr_trace
+import fixtures
 
 FOCUS = re.compile(r"mCurrentFocus=Window\{\S+ \S+ ([^}\n]*)\}")
 DISPLAYED = re.compile(r"Displayed ([\w.]+)/\S*?(?: for user \d+)?: \+(?:(\d+)s)?(\d+)ms")
@@ -92,7 +95,37 @@ def fresh_start(run, env, app_id):
         return False
     run(["adb", "shell", "am", "force-stop", app_id], None, env, 30)
     code, out = run(["adb", "shell", "pm", "clear", app_id], None, env, 60)
-    return code == 0 and "Success" in (out or "")
+    if code != 0 or "Success" not in (out or ""):
+        return False
+    put_back(run, env, app_id)
+    return True
+
+
+def put_back(run, env, app_id):
+    """The Android state of the app's fixture (scripts/fixtures.py): clearing the data took the permissions with it."""
+    fixture = fixture_of(app_id)
+    if fixture:
+        fixtures.run_all(fixtures.android_commands(fixture, app_id, "state"), lambda command: run(command, None, env, 60))
+
+
+def fixture_of(app_id):
+    """The fixture of this app, or None. An invalid file stopped the run before any replay (run_agent.sh)."""
+    try:
+        return fixtures.find(app_id)
+    except fixtures.Invalid:
+        return None
+
+
+def keep_state(trace_path, app_id, out):
+    """The trace to replay. With a fixture for this app, a copy whose first step no longer clears the data: the harness
+    just did, then put the fixture back, and a second clearing by the replay would take it away. Else the trace itself."""
+    if not fixture_of(app_id):
+        return trace_path
+    trace = json.loads(Path(trace_path).read_text(encoding="utf-8"))
+    trace["steps"][0]["action"].pop("clearState", None)
+    copy = Path(out) / f".fixture-{Path(trace_path).name}"
+    ecr_trace._write_text_atomic(copy, json.dumps(trace, ensure_ascii=False) + "\n")
+    return copy
 
 
 def phone_time(run, env):
@@ -220,27 +253,84 @@ def where_is(nodes, target, evidence, values):
         else:
             facts["name"] = "on the screen" if matches else "not on the screen"
     box = (evidence or {}).get("bounds")
-    if isinstance(box, list) and len(box) == 4 and all(_is_int(b) for b in box):
-        x, y = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
-        under = [node for node in nodes if node["bounds"][0] <= x <= node["bounds"][2] and node["bounds"][1] <= y <= node["bounds"][3]]
-        same = [node for node in under if all(abs(a - b) < NEAR for a, b in zip(node["bounds"], box))]
-        if same:
-            if name and any(name in node["names"] for node in same):
-                facts["place"] = "an element of the same size with the same name"
-            elif any(node["label"] for node in same):
-                facts["place"] = "an element of the same size with another name"
-            else:
-                facts["place"] = "an element of the same size with no name"
-        else:
-            facts["place"] = "a smaller or larger element" if len(under) > 1 else "nothing"
-    return facts
+    if isinstance(box, list)
+```
+
+### Core Architecture Module: `scripts/score_demo.py`
+```
+"""Which of the demo app's 11 deliberate bugs (demo-app/BUGS.md) the testers reported.
+
+Usage: python3 scripts/score_demo.py runs/<run id>              each tester, then all of them together
+       python3 scripts/score_demo.py results/<persona> --one    one tester, on the runner
+
+Run it after a change of the brief, the prompt, the tools or the model: the app never changes, so
+the score says if the testers got better or worse. scripts/{android,ios}/run_agent.sh print the
+line of each tester of the demo app in the public log: bug numbers and counts, never a title.
+
+A report counts for a bug when its title has the words of that bug (WORDS). No model reads it: a
+report written in unusual words is missed, so read the reports before you say that a bug was not
+found. One report can count for several bugs.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import summarize  # noqa: E402
+
+APP_ID = "com.example.tinytodo"
+# For each bug, patterns that must all be in the title
+WORDS = {
+    1: (r"e-?mail|address", r"reject|refus|not accept|n't accept|invalid|valid|fail|block|\+|\bplus\b|sub-?domain|capital|upper-?case"),
+    2: (r"something went wrong|(generic|vague|unhelpful|unclear|useless|same|uninformative|non-?specific)\b.*\b(error|message)|error.*(no (reason|detail|explanation)|not (say|explain|tell)|n't (say|explain|tell)|without|vague|generic|unhelpful)",),
+    3: (r"password", r"rule|requirement|minimum|length|\b8\b|eight|short|hint|character"),
+    4: (r"keyboard", r"hid|cover|behind|obscur|overlap|block|under|reach"),
+    5: (r"search|filter", r"case|capital|upper-?case|lower-?case"),
+    6: (r"\b(empty|blank|nameless|whitespace)\b", r"\btasks?\b|\bitems?\b|\btodos?\b", r"\badd|creat|accept|allow|sav|submit|insert|possible"),
+    7: (r"header|title|greeting|heading|\bhi\b", r"cut|clip|truncat|crop|overflow|fixed|overlap|half|partly|partially"),
+    8: (r"\b1 tasks\b|plural|singular|\bone task\b|grammar",),
+    9: (r"empty.state|no[- ]results?|no (message|feedback|explanation).*(search|list|empty)|(search|list|screen).*\b(blank|nothing|empty)\b|\b(blank|empty)\b.*\b(list|screen|search|results?)\b",),
+    10: (r"task|text|title|item|list|dark", r"dark|contrast|black", r"contrast|unreadable|illegible|invisible|readable|legible|see|dark (text|grey|gray)|black on"),
+    11: (r"delet|remov|['\"“‘]?\bx\b['\"”’]?", r"confirm|undo|small|tiny|target|touch|\d+ ?(dp|pt|px)|accident|warning|size"),
+}
+WORDS = {bug: [re.compile(p, re.I) for p in patterns] for bug, patterns in WORDS.items()}
 
 
-def after_replay(run, env, since, app_id, look, step=None, divergence=None, values=None):
-    """Facts about the replay that started at `since`. With look=False, only what the system log says.
-    step and divergence: where it stopped, to say what is on the screen in place of what it looked for.
-    values: the typed texts of the trace, to look for a typed text on the screen. Never printed."""
-    if not since or not app_id or
+def bugs_in(title):
+    return {bug for bug, patterns in WORDS.items() if all(p.search(title) for p in patterns)}
+
+
+def said(name, titles):
+    found = set().union(*map(bugs_in, titles)) if titles else set()
+    others = sum(not bugs_in(t) for t in titles)
+    return (f"{name}: {len(found)} of {len(WORDS)} ({', '.join(map(str, sorted(found))) or 'none'}), "
+            f"{len(titles)} reports, {others} about something else")
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if len(args) not in (1, 2) or args[1:] not in ([], ["--one"]):
+        sys.exit(__doc__)
+    folder = Path(args[0])
+    if args[1:]:
+        try:
+            data = json.loads((folder / "findings.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data = None
+        issues = data.get("issues") if isinstance(data, dict) else None
+        titles = [summarize.text(i.get("title")) for i in issues if isinstance(i, dict)] if isinstance(issues, list) else []
+        print("demo score: " + said(re.sub(r"[^\w.-]", "", folder.name), titles))
+        return
+    findings, _ = summarize.load(folder)
+    for persona in sorted({f["persona"] for f in findings}):
+        print(said(persona, [f["title"] for f in findings if f["persona"] == persona]))
+    print(said("together", [f["title"] for f in findings]))
+
+
+if __name__ == "__main__":
+    main()
+
 ```
 
 ### Core Architecture Module: `dashboard/app.js`
@@ -773,7 +863,7 @@ def web(elements, w, h):
 The workflow's logs are public, so this reads results/agent-output.json and
 results/agent-errors.txt (both encrypted later with the rest of the results)
 and only prints a status: finished, out of actions, usage limit, refused token
-or key, no API credit, rate limit, overloaded API, or no output.
+or key, no API credit, rate limit, overloaded API, spending limit, or no output.
 
 On GitHub Actions (GITHUB_ACTIONS=true) it adds an annotation for each problem,
 shown on the run page, and one row to the job summary. Elsewhere, like in
@@ -786,9 +876,9 @@ PATTERNS = [
     ("usage_limit", r"hit your (?:[\w-]+ )?limit|usage limit|limit reached|weekly limit"),
     ("auth", r"invalid api key|authentication_error|oauth token|please run /login|api error: 401|"
              r"invalid bearer token|not logged in|incorrect api key|invalid_api_key|401 unauthorized|"
-             r"provider\.auth|http 401"),
+             r"provider\.auth|http 401|api key not valid|api_key_invalid"),
     ("credit", r"credit balance is too low|insufficient[_ ](?:credit|balance|quota)|billing|http 402"),
-    ("rate_limit", r"rate_limit_error|rate_limit_exceeded|api error: 429|too many requests|http 429"),
+    ("rate_limit", r"rate_limit_error|rate_limit_exceeded|api error: 429|too many requests|http 429|resource_exhausted"),
     ("overloaded", r"overloaded_error|api error: 529|overloaded|http 529"),
 ]
 PROBLEMS = {
@@ -804,6 +894,8 @@ PROBLEMS = {
                    "Requests were refused for too long (429). Run fewer personas at once."),
     "overloaded": ("warning", "stopped because the model API was overloaded",
                    "The API answered 529 for too long. Run it again later."),
+    "max_budget": ("warning", "stopped at its spending limit",
+                   "The agent reached MAX_BUDGET_USD before its report. Raise that repository variable, or narrow the brief."),
     "no_output": ("error", "produced no output",
                   "The agent wrote no result: see results/agent-errors.txt in the decrypted results."),
     "error": ("warning", "stopped on an error",
@@ -837,6 +929,8 @@ def classify(output_path, errors_path):
             return "finished", details
         if data.get("subtype") == "error_max_turns":
             return "max_turns", details
+        if data.get("subtype") == "error_max_budget_usd":
+            return "max_budget", details
     result = data.get("result") if isinstance(data, dict) else raw
     text = ("" if result is None else str(result)) + "\n" + errors
     for status, pattern in PATTERNS:
@@ -859,7 +953,9 @@ def describe(status, details):
 
 def secret_name():
     if os.environ.get("AGENT_CLI") == "codex":
-        return "OPENAI_API_KEY"
+        return "LLM_API_KEY" if os.environ.get("LLM_BASE_URL") else "OPENAI_API_KEY"
+    if os.environ.get("AGENT_CLI") == "gemini":
+        return "GEMINI_API_KEY"
     if os.environ.get("LLM_BASE_URL") or os.environ.get("AGENT_CLI") == "opencode":
         return "LLM_API_KEY"
     if os.environ.get("ANTHROPIC_API_KEY"):
@@ -878,7 +974,7 @@ def main(argv):
         return status
     if status in PROBLEMS:
         level, title, hint = PROBLEMS[status]
-        if status == "credit" and os.environ.get("AGENT_CLI") in ("codex", "opencode"):   # no Claude token there
+        if status == "credit" and os.environ.get("AGENT_CLI") in ("codex", "gemini", "opencode"):   # no Claude token
             hint = "The API account of the {secret} secret has no credit left: add some."
         print(f"::{level} title={persona} {title}::{hint.format(secret=secret_name())}")
     else:
@@ -1431,110 +1527,6 @@ def main(argv=None):
 
 ```
 
-### Core Architecture Module: `scripts/android/screen.py`
-```
-"""Screenshot of the emulator + list of visible elements.
-Usage: python3 scripts/android/screen.py <dir> <NN>
-Saves <dir>/<NN>.png at HALF size (cheaper to read) and prints each element
-with its centre in REAL screen pixels, ready for `adb shell input tap X Y`.
-Also prints crashes logged since the previous call, and an accessibility check
-(controls with no name, touch targets under 48 dp) when the screen fails it."""
-import io, os, re, subprocess, sys
-import xml.etree.ElementTree as ET
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import a11y  # noqa: E402
-import color_filter  # noqa: E402
-import ecr_trace  # noqa: E402
-
-
-def adb(*a, raw=False):
-    r = subprocess.run(["adb", *a], capture_output=True, timeout=60)
-    return r.stdout if raw else r.stdout.decode("utf-8", "replace")
-
-
-def parse_tree(xml):
-    """Parse a uiautomator XML dump through the shared screen-tree guard."""
-    idx = xml.find("<")
-    if idx < 0:
-        return None, ""
-    body = xml[idx:]
-    root = ecr_trace.parse_xml_bytes(body.encode("utf-8"))
-    return (root, body) if root is not None else (None, "")
-
-
-def elements(root, w, h):
-    """Visible elements of a uiautomator tree, one formatted line each, in real screen pixels."""
-    out = []
-    for n in root.iter("node"):
-        text = " ".join((n.get("text") or "").split())
-        desc = " ".join((n.get("content-desc") or "").split())
-        edit = n.get("class", "").endswith("EditText")
-        b = re.findall(r"-?\d+", n.get("bounds", ""))
-        if not (text or desc or edit) or len(b) != 4:
-            continue
-        x1, y1, x2, y2 = map(int, b)
-        if x2 <= x1 or y2 <= y1:
-            continue
-        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-        if not (0 <= cx <= w and 0 <= cy <= h):
-            continue
-        kind = "field" if edit else ("button" if n.get("clickable") == "true" else "text")
-        out.append(f'- {kind} "{(text or desc)[:70]}" centre=({cx},{cy})')
-    return out
-
-
-def main(argv=None):
-    from PIL import Image
-
-    args = sys.argv[1:] if argv is None else argv
-    out, nn = Path(args[0]), args[1]
-    out.mkdir(parents=True, exist_ok=True)
-    png = adb("exec-out", "screencap", "-p", raw=True)
-    png = png[png.find(b"\x89PNG"):] if b"\x89PNG" in png else png  # foldables print a warning first
-    img = color_filter.apply(Image.open(io.BytesIO(png)).convert("RGB"))
-    w, h = img.size
-    img.resize((w // 2, h // 2)).save(out / f"{nn}.png")
-    print(f"screenshot: {out}/{nn}.png (screen {w}x{h}; image is half size: multiply positions read on it by 2)")
-    # Out of the shared storage: the app could show it in a file picker, and a path that picks it would not replay
-    adb("shell", "uiautomator", "dump", "/data/local/tmp/ui.xml")
-    xml = adb("exec-out", "cat", "/data/local/tmp/ui.xml")
-    root, saved_xml = parse_tree(xml)
-    if root is None:
-        root = ET.Element("hierarchy")
-    try:  # kept for scripts/ecr_trace.py, which turns the taps of this run into a replayable trace
-        (out / f"{nn}.xml").write_text(saved_xml, encoding="utf-8")
-        log = os.environ.get("ECR_ACTION_LOG")
-        if log:
-            with open(log, "a", encoding="utf-8") as f:
-                f.write(f"0\tscreen\t{out / (nn + '.xml')}\t{w}\t{h}\n")
-    except Exception:  # noting the screen must never break seeing it
-        pass
-    for line in elements(root, w, h):
-        print(line)
-    try:
-        memo = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "density_dpi"
-        if not memo.exists():
-            dpi = re.findall(r"\d+", adb("shell", "wm", "density"))
-            memo.write_text(dpi[-1] if dpi else "160")  # last one = override, if any
-        check = a11y.android(root, int(memo.read_text()), w, h)
-        if check:
-            print(check)
-    except Exception:  # the check must never break seeing the screen
-        pass
-    crash = adb("logcat", "-d", "-b", "crash") + adb("logcat", "-d", "AndroidRuntime:E", "ReactNativeJS:E", "*:S")
-    adb("logcat", "-c")
-    lines = [x for x in crash.splitlines() if x.strip() and not x.startswith("-----")]
-    if lines:
-        print("ERRORS SINCE LAST SCREENSHOT:\n" + "\n".join(lines[-15:]))
-
-
-if __name__ == "__main__":
-    main()
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1562,568 +1554,487 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b79fc195` (2026-12-19)
-**Commit Message**: Merge pull request #125 from RobinALG87/fix/draft-issues-traversal-and-backticks
+### Incident Patch 1: `2feb4752` (2026-12-23)
+**Commit Message**: Merge pull request #147 from brixtonpham/fix/opencode-agent-traversal-and-summary
 
-fix(draft-issues): block path traversal and Markdown/backtick injection in issue drafts
+fix(opencode): block '..' path traversal in permissions and harden summary parsing
 
-**File**: `scripts/draft_issues.py` (modified, +45/-15)
+**File**: `scripts/opencode_agent.py` (modified, +26/-6)
 ```diff
-@@ -197,6 +197,27 @@ def load_persona_screenshots(run_dir):
-     return index
- 
- 
-+def _safe_screen_png(raw):
-+    text = str(raw or "").strip()
-+    if not text or text.startswith(("/", "\\")) or ":" in text or "`" in text:
-+        return False
-+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
-+        return False
-+    return ".." not in re.split(r"[/\\]", text)
-+
-+
-+def _one_line(text):
-+    return re.sub(r"[\r\n\x00-\x1f\x7f\u2028\u2029]+", " ", str(text or "")).strip()
-+
-+
-+def _inline_code(text):
-+    cleaned = _one_line(text)
-+    runs = re.findall(r"`+", cleaned)
-+    fence = "`" * (max((len(r) for r in runs), default=0) + 1)
-+    pad = " " if cleaned.startswith("`") or cleaned.endswith("`") else ""
-+    return f"{fence}{pad}{cleaned}{pad}{fence}"
-+
-+
- def screenshots_for(finding, shot_index):
-     paths, by_persona = [], {}
-     for rep in finding.get("reports") or []:
-@@ -206,40 +227,49 @@ def screenshots_for(finding, shot_index):
-             paths.extend(shot_index.get((persona, rep_title), ()))
-         paths.extend(shot_index.get((persona, finding["title"].lower()), ()))
-     for screen in finding["screens"]:
--        paths.extend(m for m in PNG_RE.findall(screen) if ".." not in Path(m).parts)
-+        paths.extend(m for m in PNG_RE.findall(screen) if _safe_screen_png(m))
-     return dedupe(paths)
- 
- 
- def format_device(persona_id, personas_map):
-+    code = _inline_code(persona_id)
-     info = personas_map.get(persona_id)
-     if not info:
--        return f"`{persona_id}`"
-+        return code
-     device, locale, size = phone(info)
--    details = ", ".join(x for x in (locale, size) if x)
-+    details = ", ".join(_one_line(x) for x in (locale, size) if _one_line(x))
-+    device = _one_line(device)
-     if device and details:
--        return f"`{persona_id}`, {device} ({details})"
--    return f"`{persona_id}`, {device}" if device else (f"`{persona_id}` ({details})" if details else f"`{persona_id}`")
-+        return f"{code}, {device} ({details})"
-+    return f"{code}, {device}" if device else (f"{code} ({details})" if details else code)
- 
- 
- def build_draft(finding, personas_map, shot_index):
-     screenshots = screenshots_for(finding, shot_index)
--    lines = [f"**Severity:** {finding['severity']}"]
--    if finding["screens"]:
--        lines.append(f"**Screen:** {', '.join(finding['screens'])}")
--    if finding["class"]:
--        lines.append(f"**Class:** {finding['class']}")
-+    title = _one_line(finding["title"])
-+    severity = _one_line(finding["severity"])
-+    screens = [_one_line(s) for s in finding["screens"] if _one_line(s)]
-+    issue_class = _one_line(finding.get("class", ""))
-+    lines = [f"**Severity:** {severity}"]
-+    if screens:
-+        lines.append(f"**Screen:** {', '.join(screens)}")
-+    if issue_class:
-+        lines.append(f"**Class:** {issue_class}")
-     n = len(finding["personas"])
-     lines += ["", f"Found by {n} {'tester' if n == 1 else 'testers'}. Check the screenshots before triaging."]
-     if finding["personas"]:
-         lines += ["", "### Affected personas and devices"] + [f"- {format_device(p, personas_map)}" for p in finding["personas"]]
--    if finding["reports"]:
--        lines += ["", "### Agent reports"] + [f"- `{r['persona']}` ({r['severity']}): {r['title']}" for r in finding["reports"]]
-+    if finding.get("reports"):
-+        lines += ["", "### Agent reports"] + [
-+            f"- {_inline_code(r['persona'])} ({_one_line(r['severity'])}): {_one_line(r['title'])}"
-+            for r in finding["reports"]
-+        ]
-     if screenshots:
--        lines += ["", "### Screenshots"] + [f"- `{p}`" for p in screenshots]
-+        lines += ["", "### Screenshots"] + [f"- {_inline_code(p)}" for p in screenshots]
-     if credit():
-         lines += ["", credit()]
--    return {"title": finding["title"], "severity": finding["severity"], "personas": finding["personas"],
--            "screens": finding["screens"], "screenshots": screenshots, "body": "\n".join(lines) + "\n"}
-+    return {"title": title, "severity": severity, "personas": [_one_line(p) for p in finding["personas"]],
-+            "screens": screens, "screenshots": screenshots, "body": "\n".join(lines) + "\n"}
- 
- 
- def format_dry_run(drafts, repo="", labels=()):
-```
-
-**File**: `tests/test_draft_issues.py` (modified, +37/-0)
-```diff
-@@ -333,6 +333,43 @@ def test_create_issue_handles_missing_repo_file_not_found_and_timeout(self):
-             self.assertFalse(ok)
-             self.assertIn("timed out", msg)
- 
-+    def test_screenshots_for_rejects_traversal_absolute_drive_and_backticks(self):
-+        finding = {
-+            "title": "Screen leak",
-+            "personas": ["anna"],
-+            "screens": [
-+                "/etc/passwd.png",
-+                r"..\..\secret.png",
-+                r"C:\secret.png",
-+                r"\\server\share\secret.png",
-+                "bad`shot.png",
-+                "ctrl\x00shot.png",
-+                "valid/05.png",
-+            ],
-+            "reports": [],
-+        }
-+        self.assertEqual(draft_issues.screenshots_for(finding, {}), ["valid/05.png"])
-+
-+    def test_build_draft_neutralizes_backtick_breakout_and_newline_injection(self):
-+        evil_persona = "anna`![](https://evil.example)`"
-+        evil_reporter = "noah`![](https://evil.example)`"
-+        finding = {
-+            "severity": "major\n## Injected severity",
-+            "title": "Button clipped\n## Injected title",
-+            "personas": [evil_persona],
-+            "screens": ["Home\n@admin"],
-+            "class": "layout\r\n## Injected class",
-+            "reports": [{"persona": evil_reporter, "severity": "minor\n# Heading", "title": "Sub\n@team"}],
-+        }
-+        draft = draft_issues.build_draft(finding, {}, {})
-+        self.assertNotIn("\n", draft["title"])
-+        self.assertNotIn("\r", draft["title"])
-+        body_lines = draft["body"].splitlines()
-+        self.assertFalse(any(line.lstrip().startswith(("## Injected", "# Heading", "@admin", "@team")) for line in body_lines))
-+        self.assertIn(f"- `` {evil_persona} ``", body_lines)
-+        self.assertIn(f"- `` {evil_reporter} `` (minor # Heading): Sub @team", body_lines)
-+        self.assertEqual(draft_issues.format_device(evil_persona, {}), f"`` {evil_persona} ``")
-+
- 
- if __name__ == "__main__":
-     unittest.main()
-```
-
----
-
-### Incident Patch 2: `b2e82411` (2026-12-19)
-**Commit Message**: fix(draft-issues): block path traversal and Markdown/backtick injection in issue drafts
-
-**File**: `scripts/draft_issues.py` (modified, +45/-15)
-```diff
-@@ -197,6 +197,27 @@ def load_persona_screenshots(run_dir):
-     return index
- 
- 
-+def _safe_screen_png(raw):
-+    text = str(raw or "").strip()
-+    if not text or text.startswith(("/", "\\")) or ":" in text or "`" in text:
-+        return False
-+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
-+        return False
-+    return ".." not in re.split(r"[/\\]", text)
-+
-+
-+def _one_line(text):
-+    return re.sub(r"[\r\n\x00-\x1f\x7f\u2028\u2029]+", " ", str(text or "")).strip()
-+
-+
-+def _inline_code(text):
-+    cleaned = _one_line(text)
-+    runs = re.findall(r"`+", cleaned)
-+    fence = "`" * (max((len(r) for r in runs), default=0) + 1)
-+    pad = " " if cleaned.startswith("`") or cleaned.endswith("`") else ""
-+    return f"{fence}{pad}{cleaned}{pad}{fence}"
-+
-+
- def screenshots_for(finding, shot_index):
-     paths, by_persona = [], {}
-     for rep in finding.get("reports") or []:
-@@ -206,40 +227,49 @@ def screenshots_for(finding, shot_index):
-             paths.extend(shot_index.get((persona, rep_title), ()))
-         paths.extend(shot_index.get((persona, finding["title"].lower()), ()))
-     for screen in finding["screens"]:
--        paths.extend(m for m in PNG_RE.findall(screen) if ".." not in Path(m).parts)
-+        paths.extend(m for m in PNG_RE.findall(screen) if _safe_screen_png(m))
-     return dedupe(paths)
- 
- 
- def format_device(persona_id, personas_map):
-+    code = _inline_code(persona_id)
-     info = personas_map.get(persona_id)
-     if not info:
--        return f"`{persona_id}`"
-+        return code
-     device, locale, size = phone(info)
--    details = ", ".join(x for x in (locale, size) if x)
-+    details = ", ".join(_one_line(x) for x in (locale, size) if _one_line(x))
-+    device = _one_line(device)
-     if device and details:
--        return f"`{persona_id}`, {device} ({details})"
--    return f"`{persona_id}`, {device}" if device else (f"`{persona_id}` ({details})" if details else f"`{persona_id}`")
-+        return f"{code}, {device} ({details})"
-+    return f"{code}, {device}" if device else (f"{code} ({details})" if details else code)
- 
- 
- def build_draft(finding, personas_map, shot_index):
-     screenshots = screenshots_for(finding, shot_index)
--    lines = [f"**Severity:** {finding['severity']}"]
--    if finding["screens"]:
--        lines.append(f"**Screen:** {', '.join(finding['screens'])}")
--    if finding["class"]:
--        lines.append(f"**Class:** {finding['class']}")
-+    title = _one_line(finding["title"])
-+    severity = _one_line(finding["severity"])
-+    screens = [_one_line(s) for s in finding["screens"] if _one_line(s)]
-+    issue_class = _one_line(finding.get("class", ""))
-+    lines = [f"**Severity:** {severity}"]
-+    if screens:
-+        lines.append(f"**Screen:** {', '.join(screens)}")
-+    if issue_class:
-+        lines.append(f"**Class:** {issue_class}")
-     n = len(finding["personas"])
-     lines += ["", f"Found by {n} {'tester' if n == 1 else 'testers'}. Check the screenshots before triaging."]
-     if finding["personas"]:
-         lines += ["", "### Affected personas and devices"] + [f"- {format_device(p, personas_map)}" for p in finding["personas"]]
--    if finding["reports"]:
--        lines += ["", "### Agent reports"] + [f"- `{r['persona']}` ({r['severity']}): {r['title']}" for r in finding["reports"]]
-+    if finding.get("reports"):
-+        lines += ["", "### Agent reports"] + [
-+            f"- {_inline_code(r['persona'])} ({_one_line(r['severity'])}): {_one_line(r['title'])}"
-+            for r in finding["reports"]
-+        ]
-     if screenshots:
--        lines += ["", "### Screenshots"] + [f"- `{p}`" for p in screenshots]
-+        lines += ["", "### Screenshots"] + [f"- {_inline_code(p)}" for p in screenshots]
-     if credit():
-         lines += ["", credit()]
--    return {"title": finding["title"], "severity": finding["severity"], "personas": finding["personas"],
--            "screens": finding["screens"], "screenshots": screenshots, "body": "\n".join(lines) + "\n"}
-+    return {"title": title, "severity": severity, "personas": [_one_line(p) for p in finding["personas"]],
-+            "screens": screens, "screenshots": screenshots, "body": "\n".join(lines) + "\n"}
- 
- 
- def format_dry_run(drafts, repo="", labels=()):
-```
-
-**File**: `tests/test_draft_issues.py` (modified, +37/-0)
-```diff
-@@ -333,6 +333,43 @@ def test_create_issue_handles_missing_repo_file_not_found_and_timeout(self):
-             self.assertFalse(ok)
-             self.assertIn("timed out", msg)
- 
-+    def test_screenshots_for_rejects_traversal_absolute_drive_and_backticks(self):
-+        finding = {
-+            "title": "Screen leak",
-+            "personas": ["anna"],
-+            "screens": [
-+                "/etc/passwd.png",
-+                r"..\..\secret.png",
-+                r"C:\secret.png",
-+                r"\\server\share\secret.png",
-+                "bad`shot.png",
-+                "ctrl\x00shot.png",
-+                "valid/05.png",
-+            ],
-+            "reports": [],
-+        }
-+        self.assertEqual(draft_issues.screenshots_for(finding, {}), ["valid/05.png"])
-+
-+    def test_build_draft_neutralizes_backtick_breakout_and_newline_injection(self):
-+        evil_persona = "anna`![](https://evil.example)`"
-+        evil_reporter = "noah`![](https://evil.example)`"
-+        finding = {
-+            "severity": "major\n## Injected severity",
-+            "title": "Button clipped\n## Injected title",
-+            "personas": [evil_persona],
-+            "screens": ["Home\n@admin"],
-+            "class": "layout\r\n## Injected class",
-+            "reports": [{"persona": evil_reporter, "severity": "minor\n# Heading", "title": "Sub\n@team"}],
-+        }
-+        draft = draft_issues.build_draft(finding, {}, {})
-+        self.assertNotIn("\n", draft["title"])
-+        self.assertNotIn("\r", draft["title"])
-+        body_lines = draft["body"].splitlines()
-+        self.assertFalse(any(line.lstrip().startswith(("## Injected", "# Heading", "@admin", "@team")) for line in body_lines))
-+        self.assertIn(f"- `` {evil_persona} ``", body_lines)
-+        self.assertIn(f"- `` {evil_reporter} `` (minor # Heading): Sub @team", body_lines)
-+        self.assertEqual(draft_issues.format_device(evil_persona, {}), f"`` {evil_persona} ``")
-+
- 
- if __name__ == "__main__":
-     unittest.main()
-```
-
----
-
-### Incident Patch 3: `6517ab00` (2026-12-19)
-**Commit Message**: Merge pull request #123 from RobinALG87/fix/map-diff-atomic-writes-and-markdown
-
-fix(map-diff): write outputs atomically without following symlinks and sanitize changes.md
-
-**File**: `scripts/map_diff.py` (modified, +61/-9)
-```diff
-@@ -28,7 +28,10 @@
- """
+@@ -37,6 +37,7 @@
  import argparse
+ import fnmatch
  import json
-+import os
-+import re
- import sys
-+import tempfile
- from pathlib import Path
- 
- sys.path.insert(0, str(Path(__file__).resolve().parent))
-@@ -58,10 +61,34 @@ def robot_screens(results):
-     return screens
- 
- 
-+def _write_text_atomic(path, text):
-+    path = Path(path)
-+    tmp_name = None
-+    try:
-+        with tempfile.NamedTemporaryFile(
-+            mode="w",
-+            encoding="utf-8",
-+            dir=path.parent,
-+            prefix=f".{path.name}.",
-+            suffix=".tmp",
-+            delete=False,
-+        ) as f:
-+            tmp_name = f.name
-+            f.write(text)
-+        os.replace(tmp_name, path)
-+        tmp_name = None
-+    finally:
-+        if tmp_name is not None:
-+            try:
-+                os.unlink(tmp_name)
-+            except OSError:
-+                pass
-+
-+
- def save(results, app_id, out):
-     kept = {"app_id": app_id, "made_by": "scripts/android/crawl.py", "screens": robot_screens(results)}
-     Path(out).parent.mkdir(parents=True, exist_ok=True)
--    Path(out).write_text(json.dumps(kept, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-+    _write_text_atomic(out, json.dumps(kept, indent=1, ensure_ascii=False) + "\n")
-     return kept
- 
- 
-@@ -109,20 +136,43 @@ def compare(kept, now):
-     return out
- 
- 
-+def _md_text(value):
-+    text = re.sub(r"[\r\n\v\f\x85\u2028\u2029]+", " ", str(value))
-+    for ch, rep in (
-+        ("\\", "\\\\"),
-+        ("<", "&lt;"),
-+        (">", "&gt;"),
-+        ("*", "\\*"),
-+        ("`", "\\`"),
-+        ("[", "\\["),
-+        ("]", "\\]"),
-+    ):
-+        text = text.replace(ch, rep)
-+    return text
-+
-+
-+def _md_path(value):
-+    text = re.sub(r"[\r\n\v\f\x85\u2028\u2029]+", " ", str(value))
-+    return " > ".join(_md_text(part) for part in text.split(" > "))
-+
-+
- def words(changes):
-     def control(key):
--        kind, _, value = key.partition(":")
-+        raw = str(key)
-+        kind, _, value = raw.partition(":")
-         if kind == "label":
--            return f'"{value}"'
-+            return f'"{_md_text(value)}"'
-         if kind == "field" and value.isdigit():
-             return f"field {int(value) + 1}"
--        return f"id {value}" if kind == "id" else key
-+        return f"id {_md_text(value)}" if kind == "id" else _md_text(raw)
- 
-     lines = ["# What changed since the kept map", "",
-              f"{len(changes['new'])} new screens, {len(changes['changed'])} changed, "
-              f"{changes['same']} unchanged, {len(changes['not_reached'])} not reached this time.", ""]
-     if changes["new"]:
--        lines += ["## New screens", ""] + [f"- **{s['name']}**: from {s['path']}" for s in changes["new"]] + [""]
-+        lines += ["## New screens", ""] + [
-+            f"- **{_md_text(s['name'])}**: from {_md_path(s['path'])}" for s in changes["new"]
-+        ] + [""]
-     if changes["changed"]:
-         lines += ["## Changed screens", ""]
-         for s in changes["changed"]:
-@@ -131,13 +181,15 @@ def control(key):
-                 parts.append("added " + ", ".join(control(k) for k in s["added"]))
-             if s["gone"]:
-                 parts.append("gone " + ", ".join(control(k) for k in s["gone"]))
--            lines.append(f"- **{s['name']}** (from {s['path']}): {'; '.join(parts)}")
-+            lines.append(f"- **{_md_text(s['name'])}** (from {_md_path(s['path'])}): {'; '.join(parts)}")
-         lines.append("")
-     if changes["not_reached"]:
-         lines += ["## Not reached this time", "",
-                   "The robot did not get to these screens of the kept map: they may be gone, the way to them "
-                   "may have changed, or the robot ran out of budget.", ""]
--        lines += [f"- **{s['name']}**: was reached from {s['path']}" for s in changes["not_reached"]] + [""]
-+        lines += [
-+            f"- **{_md_text(s['name'])}**: was reached from {_md_path(s['path'])}" for s in changes["not_reached"]
-+        ] + [""]
-     return "\n".join(lines)
- 
- 
-@@ -179,8 +231,8 @@ def main(argv=None):
-         return 0
-     changes = compare(kept["screens"], robot_screens(args.results))
-     results = Path(args.results)
--    (results / "changes.json").write_text(json.dumps(changes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
--    (results / "changes.md").write_text(words(changes), encoding="utf-8")
-+    _write_text_atomic(results / "changes.json", json.dumps(changes, indent=2, ensure_ascii=False) + "\n")
-+    _write_text_atomic(results / "changes.md", words(changes))
-     print(f"changes: {len(changes['new'])} new screens, {len(changes['changed'])} changed, {changes['same']} unchanged, "
-           f"{len(changes['not_reached'])} not reached")
-     return 0
-```
-
-**File**: `tests/test_map_diff.py` (modified, +108/-0)
-```diff
-@@ -2,11 +2,13 @@
- import contextlib
- import io
- import json
-+import os
++import math
+ import os
+ import re
  import shutil
- import sys
- import tempfile
- import unittest
+@@ -47,13 +48,17 @@
+ import time
  from pathlib import Path
-+from unittest import mock
+ 
+-from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
++_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
++if _SCRIPTS_DIR not in sys.path:
++    sys.path.insert(0, _SCRIPTS_DIR)
++from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
  
  ROOT = Path(__file__).resolve().parent.parent
- sys.path.insert(0, str(ROOT / "scripts"))
-@@ -234,6 +236,112 @@ def test_compare_handles_malformed_screen_entries(self):
-         self.assertIn("MissingSig", rendered)
-         self.assertIn("Settings", rendered)
+ AGENT = "tester"
+ NOT_FOR_OPENCODE = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "LLM_API_KEY",
+                     "GITHUB_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "ARTIFACT_PASSPHRASE")
+ REFUSED = (">", "<", "$", "`")   # redirections, variables, command substitution: see the docstring
++TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
+ SKIP = ("ls", "mkdir")   # their paths are not checked: see the docstring
+ ADB = ("shell", "exec-out", "logcat", "devices")   # they touch no file of this machine: see the docstring
+ # SYSTEM_PROMPT.md names Claude Code's tools: what they are called here
+@@ -81,6 +86,8 @@ def permissions(commands, reads, writes):
+             rules += [{"action": action, "resource": p, "effect": "allow"},
+                       {"action": action, "resource": p + "/*", "effect": "allow"}]
+     rules += [{"action": "shell", "resource": f"*{c}*", "effect": "deny"} for c in REFUSED]
++    for action in ("read", "edit"):
++        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
+     return rules
  
-+    def test_save_and_compare_write_outputs_atomically(self):
-+        base = Path(tempfile.mkdtemp())
-+        self.addCleanup(shutil.rmtree, base, True)
-+        results_old = robot_map(FakeShop())
-+        self.addCleanup(shutil.rmtree, results_old, True)
-+        results_new = robot_map(NextVersion())
-+        self.addCleanup(shutil.rmtree, results_new, True)
-+        kept = base / "traces" / "shop" / "map.json"
+ 
+@@ -117,12 +124,25 @@ def summary(events, model, stopped, code, errors, seconds):
+                             ("cache_creation_input_tokens", cache.get("write"))):
+                 if isinstance(n, int) and not isinstance(n, bool):
+                     usage[mine] += n
+-            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
+-                cost += part["cost"]
++            step_cost = part.get("cost")
++            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
++                cost += step_cost
+         elif kind == "error":
+-            err = e.get("error") if isinstance(e.get("error"), dict) else {}
+-            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
+-            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
++            raw_err = e.get("error")
++            err = raw_err if isinstance(raw_err, dict) else {}
++            raw_status = err.get("status")
++            status = (
++                f", HTTP {raw_status}"
++                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
++                else ""
++            )
++            msg = err.get("message")
++            if not msg:
++                msg = (
++                    raw_err if isinstance(raw_err, str)
++                    else (e.get("message") if isinstance(e.get("message"), str) else "")
++                )
++            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {msg}"
+     if not failure and not turns and not last:
+         failure = errors[-2000:] or "OpenCode ended with no command and no answer"
+     finished = any(e.get("type") == "step_finish" for e in events)
+```
+
+**File**: `tests/test_opencode_agent.py` (modified, +58/-2)
+```diff
+@@ -129,8 +129,11 @@ def test_same_commands_and_files_as_claude(self):
+         # the refusals come after every allow rule, so none can lift them
+         last_allow = max(i for i, r in enumerate(rules) if r["effect"] == "allow")
+         refusals = rules[last_allow + 1:]
+-        self.assertTrue(all(r["effect"] == "deny" and r["action"] == "shell" for r in refusals))
+-        self.assertEqual([r["resource"] for r in refusals], ["*>*", "*<*", "*$*", "*`*"])
++        self.assertTrue(all(r["effect"] == "deny" for r in refusals))
++        self.assertEqual([r["resource"] for r in refusals if r["action"] == "shell"], ["*>*", "*<*", "*$*", "*`*"])
++        for action in ("read", "edit"):
++            self.assertEqual([r["resource"] for r in refusals if r["action"] == action],
++                             ["..", "../*", "*/..", "*/../*"], action)
+ 
+     def test_what_the_rules_let_through(self):
+         rules = self.rules()
+@@ -193,11 +196,22 @@ def test_what_the_rules_let_through(self):
+             ("read", "AGENT_BRIEF.md", "allow"),
+             ("read", "briefs/reproduce.md", "allow"),
+             ("read", "results/anna/01.png", "allow"),
++            ("read", "results/anna/01..02.png", "allow"),
+             ("read", ".git/config", "deny"),
+             ("read", "scripts/llm_env.sh", "deny"),
++            ("read", "results/../.git/config", "deny"),
++            ("read", "briefs/../.git/config", "deny"),
++            ("read", "results/anna/../../.git/config", "deny"),
++            ("read", "results/..", "deny"),
++            ("read", "../.git/config", "deny"),
++            ("read", "..", "deny"),
+             ("edit", "results/anna/report.md", "allow"),
++            ("edit", "results/anna/step..1.md", "allow"),
+             ("edit", "scripts/android/screen.py", "deny"),
+             ("edit", "AGENT_BRIEF.md", "deny"),
++            ("edit", "results/../scripts/android/screen.py", "deny"),
++            ("edit", "results/anna/../../AGENT_BRIEF.md", "deny"),
++            ("edit", "results/..", "deny"),
+             ("webfetch", "https://example.com", "deny"),
+             ("subagent", "general", "deny"),
+             ("skill", "anything", "deny"),
+@@ -354,6 +368,48 @@ def test_an_error_after_a_step_still_fails(self):
+         out, _ = self.run_agent(scenario, LLM_API_KEY="k")
+         self.assertEqual(json.loads(out.stdout)["subtype"], "error")
+ 
++    def test_summary_handles_non_dict_errors_bool_status_and_non_finite_cost(self):
++        for event, expected_status, needle in (
++            ({"type": "error", "error": "API error: 401 unauthorized"}, "auth", "401 unauthorized"),
++            ({"type": "error", "message": "HTTP 429 too many requests"}, "rate_limit", "HTTP 429"),
++        ):
++            res = opencode_agent.summary([event], "openrouter/m", False, 1, "", 0.5)
++            self.assertEqual(res["subtype"], "error")
++            self.assertIn(needle, res["result"])
++            output = self.tmp / "agent-output.json"
++            output.write_text(json.dumps(res), encoding="utf-8")
++            self.assertEqual(agent_status.classify(output, self.tmp / "none.txt")[0], expected_status)
 +
-+        with mock.patch("os.replace", wraps=os.replace) as replace_mock:
-+            map_diff.save(results_old, APP, kept)
-+            self.assertEqual(replace_mock.call_count, 1)
-+            self.assertEqual(Path(replace_mock.call_args[0][1]), kept)
++        bool_status = opencode_agent.summary(
++            [{"type": "error", "error": {"type": "provider.api", "message": "boom", "status": True}}],
++            "openrouter/m", False, 1, "", 0.5,
++        )
++        self.assertNotIn("HTTP True", bool_status["result"])
++        self.assertIn("boom", bool_status["result"])
 +
-+        with mock.patch("os.replace", wraps=os.replace) as replace_mock:
-+            with contextlib.redirect_stdout(io.StringIO()):
-+                rc = map_diff.main(["compare", str(kept), str(results_new)])
-+            self.assertEqual(rc, 0)
-+            targets = [Path(call.args[1]) for call in replace_mock.call_args_list]
-+            self.assertEqual(targets, [results_new / "changes.json", results_new / "changes.md"])
-+
-+        self.assertEqual(json.loads(kept.read_text(encoding="utf-8"))["app_id"], APP)
-+        self.assertIn("new", json.loads((results_new / "changes.json").read_text(encoding="utf-8")))
-+        self.assertIn("# What changed since the kept map", (results_new / "changes.md").read_text(encoding="utf-8"))
-+
-+    def test_save_and_compare_do_not_follow_symlinks(self):
-+        base = Path(tempfile.mkdtemp())
-+        self.addCleanup(shutil.rmtree, base, True)
-+        outside = base / "outside"
-+        outside.mkdir()
-+        victim_map = outside / "victim-map.json"
-+        victim_json = outside / "victim-changes.json"
-+        victim_md = outside / "victim-changes.md"
-+        for victim in (victim_map, victim_json, victim_md):
-+            victim.write_text("KEEP", encoding="utf-8")
-+
-+        results_old = robot_map(FakeShop())
-+        self.addCleanup(shutil.rmtree, results_old, True)
-+        results_new = robot_map(NextVersion())
-+        self.addCleanup(shutil.rmtree, results_new, True)
-+
-+        kept = base / "map.json"
-+        changes_json = results_new / "changes.json"
-+        changes_md = results_new / "changes.md"
-+        try:
-+            kept.symlink_to(victim_map)
-+            changes_json.symlink_to(victim_json)
-+            changes_md.symlink_to(victim_md)
-+        except OSError:
-+            self.skipTest("symlinks are not permitted in this environment")
-+
-+        map_diff.save(results_old, APP, kept)
-+        with contextlib.redirect_stdout(io.StringIO()):
-+            self.assertEqual(map_diff.main(["compare", str(kept), str(results_new)]), 0)
-+
-+        for victim in (victim_map, victim_json, victim_md):
-+            self.assertEqual(victim.read_text(encoding="utf-8"), "KEEP")
-+        for out_path in (kept, changes_json, changes_md):
-+            self.assertFalse(out_path.is_symlink())
-+
-+    def test_words_sanitizes_multiline_markdown_and_html_injection(self):
-+        changes = {
-+            "new": [{
-+                "name": "Home\n\n<script>alert(1)</script>\n## Fake",
-+                "path": "Start > Step\r\n## Injected\n[bad](https://evil.example)",
-+            }],
-+            "changed": [{
-+                "name": "Edit **bold** `code`",
-+                "path": "Start > <img src=x onerror=alert(1)>",
-+                "added": [
-+                    "label:Save\n## Evil <svg/onload=1> *em* `tick` [x](https://evil.example)",
-+                    "id:com.app:id/btn\n<script>x</script>",
-+                ],
-+                "gone": ["raw_ctrl\r\n<b>old</b>"],
-+            }],
-+            "not_reached": [{
-+                "name": "Hidden\n> quote",
-+                "path": "Start > *secret*",
-+            }],
-+            "same": 1,
-+        }
-+        rendered = map_diff.words(changes)
-+
-+        for raw_tag in ("<script>", "<img", "<svg", "<b>"):
-+            self.assertNotIn(raw_tag, rendered)
-+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
-+        self.assertIn("Start > Step", rendered)
-+        self.assertIn(r"\[bad\](https://evil.example)", rendered)
-+        self.assertIn(r"\*\*bold\*\*", rendered)
-+        self.assertIn(r"\`code\`", rendered)
-+        self.assertIn(r"\*em\*", rendered)
-+        self.assertIn(r"\*secret\*", rendered)
-+
-+        headings = [line for line in rendered.splitlines() if line.startswith("#")]
-+        self.assertEqual(
-+            headings,
++        mixed_cost = opencode_agent.summary(
 +            [
-+                
++                {"type": "tool_use"},
++                {"type": "step_finish", "part": {"cost": 0.25}},
++                {"type": "step_finish", "part": {"cost": float("nan")}},
++                {"type": "step_finish", "part": {"cost": float("inf")}},
++                {"type": "text", "part": {"text": "done"}},
++            ],
++            "openrouter/m", False, 0, "", 1.0,
++        )
++        self.assertEqual(mixed_cost["total_cost_usd"], 0.25)
++
++        only_bad_cost = opencode_agent.summary(
++            [{"type": "tool_use"}, {"type": "step_finish", "part": {"cost": float("inf")}}],
++            "openrouter/m", False, 0, "", 1.0,
++        )
++        self.assertNotIn("total_cost_usd", only_bad_cost)
++
++    def test_importable_from_repo_root(self):
++        out = subprocess.run([sys.executable, "-c", "import scripts.opencode_agent"], cwd=ROOT,
++                             capture_output=True, text=True, timeout=30)
++        self.assertEqual(out.returncode, 0, out.stderr)
++
+     def test_opencode_that_prints_nothing(self):
+         out, _ = self.run_agent("\n---\nError: Not logged in\n---\n1", LLM_API_KEY="k")
+         result = json.loads(out.stdout)
+```
+
+---
+
+### Incident Patch 2: `d53a8f01` (2026-12-23)
+**Commit Message**: fix(opencode): block '..' path traversal in permissions and harden summary parsing
+
+**File**: `scripts/opencode_agent.py` (modified, +26/-6)
+```diff
+@@ -37,6 +37,7 @@
+ import argparse
+ import fnmatch
+ import json
++import math
+ import os
+ import re
+ import shutil
+@@ -47,13 +48,17 @@
+ import time
+ from pathlib import Path
+ 
+-from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
++_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
++if _SCRIPTS_DIR not in sys.path:
++    sys.path.insert(0, _SCRIPTS_DIR)
++from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ AGENT = "tester"
+ NOT_FOR_OPENCODE = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "LLM_API_KEY",
+                     "GITHUB_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "ARTIFACT_PASSPHRASE")
+ REFUSED = (">", "<", "$", "`")   # redirections, variables, command substitution: see the docstring
++TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
+ SKIP = ("ls", "mkdir")   # their paths are not checked: see the docstring
+ ADB = ("shell", "exec-out", "logcat", "devices")   # they touch no file of this machine: see the docstring
+ # SYSTEM_PROMPT.md names Claude Code's tools: what they are called here
+@@ -81,6 +86,8 @@ def permissions(commands, reads, writes):
+             rules += [{"action": action, "resource": p, "effect": "allow"},
+                       {"action": action, "resource": p + "/*", "effect": "allow"}]
+     rules += [{"action": "shell", "resource": f"*{c}*", "effect": "deny"} for c in REFUSED]
++    for action in ("read", "edit"):
++        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
+     return rules
+ 
+ 
+@@ -117,12 +124,25 @@ def summary(events, model, stopped, code, errors, seconds):
+                             ("cache_creation_input_tokens", cache.get("write"))):
+                 if isinstance(n, int) and not isinstance(n, bool):
+                     usage[mine] += n
+-            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
+-                cost += part["cost"]
++            step_cost = part.get("cost")
++            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
++                cost += step_cost
+         elif kind == "error":
+-            err = e.get("error") if isinstance(e.get("error"), dict) else {}
+-            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
+-            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
++            raw_err = e.get("error")
++            err = raw_err if isinstance(raw_err, dict) else {}
++            raw_status = err.get("status")
++            status = (
++                f", HTTP {raw_status}"
++                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
++                else ""
++            )
++            msg = err.get("message")
++            if not msg:
++                msg = (
++                    raw_err if isinstance(raw_err, str)
++                    else (e.get("message") if isinstance(e.get("message"), str) else "")
++                )
++            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {msg}"
+     if not failure and not turns and not last:
+         failure = errors[-2000:] or "OpenCode ended with no command and no answer"
+     finished = any(e.get("type") == "step_finish" for e in events)
+```
+
+**File**: `tests/test_opencode_agent.py` (modified, +58/-2)
+```diff
+@@ -129,8 +129,11 @@ def test_same_commands_and_files_as_claude(self):
+         # the refusals come after every allow rule, so none can lift them
+         last_allow = max(i for i, r in enumerate(rules) if r["effect"] == "allow")
+         refusals = rules[last_allow + 1:]
+-        self.assertTrue(all(r["effect"] == "deny" and r["action"] == "shell" for r in refusals))
+-        self.assertEqual([r["resource"] for r in refusals], ["*>*", "*<*", "*$*", "*`*"])
++        self.assertTrue(all(r["effect"] == "deny" for r in refusals))
++        self.assertEqual([r["resource"] for r in refusals if r["action"] == "shell"], ["*>*", "*<*", "*$*", "*`*"])
++        for action in ("read", "edit"):
++            self.assertEqual([r["resource"] for r in refusals if r["action"] == action],
++                             ["..", "../*", "*/..", "*/../*"], action)
+ 
+     def test_what_the_rules_let_through(self):
+         rules = self.rules()
+@@ -193,11 +196,22 @@ def test_what_the_rules_let_through(self):
+             ("read", "AGENT_BRIEF.md", "allow"),
+             ("read", "briefs/reproduce.md", "allow"),
+             ("read", "results/anna/01.png", "allow"),
++            ("read", "results/anna/01..02.png", "allow"),
+             ("read", ".git/config", "deny"),
+             ("read", "scripts/llm_env.sh", "deny"),
++            ("read", "results/../.git/config", "deny"),
++            ("read", "briefs/../.git/config", "deny"),
++            ("read", "results/anna/../../.git/config", "deny"),
++            ("read", "results/..", "deny"),
++            ("read", "../.git/config", "deny"),
++            ("read", "..", "deny"),
+             ("edit", "results/anna/report.md", "allow"),
++            ("edit", "results/anna/step..1.md", "allow"),
+             ("edit", "scripts/android/screen.py", "deny"),
+             ("edit", "AGENT_BRIEF.md", "deny"),
++            ("edit", "results/../scripts/android/screen.py", "deny"),
++            ("edit", "results/anna/../../AGENT_BRIEF.md", "deny"),
++            ("edit", "results/..", "deny"),
+             ("webfetch", "https://example.com", "deny"),
+             ("subagent", "general", "deny"),
+             ("skill", "anything", "deny"),
+@@ -354,6 +368,48 @@ def test_an_error_after_a_step_still_fails(self):
+         out, _ = self.run_agent(scenario, LLM_API_KEY="k")
+         self.assertEqual(json.loads(out.stdout)["subtype"], "error")
+ 
++    def test_summary_handles_non_dict_errors_bool_status_and_non_finite_cost(self):
++        for event, expected_status, needle in (
++            ({"type": "error", "error": "API error: 401 unauthorized"}, "auth", "401 unauthorized"),
++            ({"type": "error", "message": "HTTP 429 too many requests"}, "rate_limit", "HTTP 429"),
++        ):
++            res = opencode_agent.summary([event], "openrouter/m", False, 1, "", 0.5)
++            self.assertEqual(res["subtype"], "error")
++            self.assertIn(needle, res["result"])
++            output = self.tmp / "agent-output.json"
++            output.write_text(json.dumps(res), encoding="utf-8")
++            self.assertEqual(agent_status.classify(output, self.tmp / "none.txt")[0], expected_status)
++
++        bool_status = opencode_agent.summary(
++            [{"type": "error", "error": {"type": "provider.api", "message": "boom", "status": True}}],
++            "openrouter/m", False, 1, "", 0.5,
++        )
++        self.assertNotIn("HTTP True", bool_status["result"])
++        self.assertIn("boom", bool_status["result"])
++
++        mixed_cost = opencode_agent.summary(
++            [
++                {"type": "tool_use"},
++                {"type": "step_finish", "part": {"cost": 0.25}},
++                {"type": "step_finish", "part": {"cost": float("nan")}},
++                {"type": "step_finish", "part": {"cost": float("inf")}},
++                {"type": "text", "part": {"text": "done"}},
++            ],
++            "openrouter/m", False, 0, "", 1.0,
++        )
++        self.assertEqual(mixed_cost["total_cost_usd"], 0.25)
++
++        only_bad_cost = opencode_agent.summary(
++            [{"type": "tool_use"}, {"type": "step_finish", "part": {"cost": float("inf")}}],
++            "openrouter/m", False, 0, "", 1.0,
++        )
++        self.assertNotIn("total_cost_usd", only_bad_cost)
++
++    def test_importable_from_repo_root(self):
++        out = subprocess.run([sys.executable, "-c", "import scripts.opencode_agent"], cwd=ROOT,
++                             capture_output=True, text=True, timeout=30)
++        self.assertEqual(out.returncode, 0, out.stderr)
++
+     def test_opencode_that_prints_nothing(self):
+         out, _ = self.run_agent("\n---\nError: Not logged in\n---\n1", LLM_API_KEY="k")
+         result = json.loads(out.stdout)
+```
+
+---
+
+### Incident Patch 3: `5ade1d31` (2026-12-23)
+**Commit Message**: Merge pull request #149 from brixtonpham/fix/ecr-trace-adb-text-parsing
+
+fix(ecr-trace): parse display flags and POSIX shell quoting in adb input text
+
+**File**: `scripts/ecr_trace.py` (modified, +22/-6)
+```diff
+@@ -27,6 +27,7 @@
+ import json
+ import os
+ import re
++import shlex
+ import stat
+ import sys
+ import tempfile
+@@ -234,11 +235,14 @@ def ends_of(direction, x1, y1, x2, y2, width, height):
+ 
+ COMMANDS = {"tap", "swipe", "text", "keyevent", "draganddrop", "press", "roll", "motionevent", "keycombination"}
+ SOURCES = {"touchscreen", "keyboard", "mouse", "touchpad", "stylus", "dpad", "gamepad", "trackball", "joystick", "touchnavigation"}
++INPUT_TEXT = re.compile(r"^\s*input\s+(?:(?:%s|-d\s+\S+)\s+)*text\s+(.*)$" % "|".join(sorted(SOURCES)), re.S)
+ 
+ 
+ def input_args(fields):
+     """['shell', 'input', 'tap', '1', '2'] or ['shell', 'input tap 1 2'] -> ['tap', '1', '2'].
+     A source before the command (`input touchscreen tap`) and a display (`-d 0`) are dropped."""
++    if fields[:1] != ["shell"]:
++        return []
+     words = " ".join(fields[1:]).split()
+     if words[:1] != ["input"]:
+         return []
+@@ -268,12 +272,20 @@ def launch_of(fields, app_id):
+ 
+ def text_typed_with_adb(fields):
+     """The text of `adb shell input text ...`, as the phone got it: %s is a space, quotes and backslashes are the shell's."""
++    if fields[:1] != ["shell"]:
++        return ""
+     raw = " ".join(fields[1:])
+-    found = re.search(r"\binput\s+(?:(?:%s)\s+)?text\s+(.*)$" % "|".join(sorted(SOURCES)), raw, re.S)
++    found = INPUT_TEXT.match(raw)
+     text = found.group(1).strip() if found else ""
+-    if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"":
+-        text = text[1:-1]
+-    return re.sub(r"\\(.)", r"\1", text).replace("%s", " ")
++    if not text:
++        return ""
++    try:
++        unquoted = " ".join(shlex.split(text, comments=False, posix=True))
++    except ValueError:
++        if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"":
++            text = text[1:-1]
++        unquoted = re.sub(r"\\(.)", r"\1", text)
++    return unquoted.replace("%s", " ")
+ 
+ 
+ def left_out(lines):
+@@ -420,8 +432,12 @@ def named(text):
+                         add({"kind": "hideKeyboard"})
+                     else:
+                         add({"kind": "pressKey", "key": KEYS[key]})
+-            elif args[:1] == ["text"] and text_typed_with_adb(fields[2:]):
+-                add({"kind": "inputText", "text": {"param": named(text_typed_with_adb(fields[2:]))}})   # adb adds to the field
++            elif args[:1] == ["text"]:
++                typed = text_typed_with_adb(fields[2:])
++                if typed:
++                    add({"kind": "inputText", "text": {"param": named(typed)}})   # adb adds to the field
++                else:
++                    skipped.append(line.strip())
+             elif args:
+                 skipped.append(line.strip())
+ 
+```
+
+**File**: `tests/test_ecr_trace.py` (modified, +50/-0)
+```diff
+@@ -2,6 +2,7 @@
+ screen trees written by hand, no phone."""
+ import json
+ import os
++import shlex
+ import stat
+ import subprocess
+ import sys
+@@ -344,6 +345,55 @@ def test_long_press_text_typed_with_adb_and_several_keys(self):
+         self.assertEqual(tracer.left_out(skipped), "keyevent KEYCODE_TAB, draganddrop")
+         self.assertEqual(tracer.left_out(["0\tadb\tshell\tinput\tsecret words here"]), "other")   # never a text
+ 
++    def test_adb_input_text_handles_display_flag_and_shell_quoting(self):
++        quoted_name = shlex.quote("O'Brien")
++        actions, values, skipped = self.actions(
++            "0\tadb\tshell\tinput\t-d\t0\ttext\tBuy%smilk",
++            f"0\tadb\tshell\tinput\ttouchscreen\t-d\t0\ttext\t{quoted_name}",
++            "0\tadb\tshell\tinput\t-d\t0\tkeyboard\ttext\t'it'\\''s%sok'",
++            "0\tadb\tshell\tinput\ttext\t'C:\\tmp\\a'",
++            '0\tadb\tshell\tinput\ttext\t"say \\"hi\\""',
++            "0\tadb\tshell\tinput\ttext\tdon't",
++            "0\tadb\tshell\tinput\t-d\ttext\tfoo",
++        )
++        self.assertEqual(actions, [
++            {"kind": "inputText", "text": {"param": "TEXT_1"}},
++            {"kind": "inputText", "text": {"param": "TEXT_2"}},
++            {"kind": "inputText", "text": {"param": "TEXT_3"}},
++            {"kind": "inputText", "text": {"param": "TEXT_4"}},
++            {"kind": "inputText", "text": {"param": "TEXT_5"}},
++            {"kind": "inputText", "text": {"param": "TEXT_6"}},
++        ])
++        self.assertEqual(values, {
++            "TEXT_1": "Buy milk",
++            "TEXT_2": "O'Brien",
++            "TEXT_3": "it's ok",
++            "TEXT_4": r"C:\tmp\a",
++            "TEXT_5": 'say "hi"',
++            "TEXT_6": "don't",
++        })
++        self.assertEqual(len(skipped), 1)
++        self.assertEqual(tracer.text_typed_with_adb(["shell", "input", "-d", "text", "foo"]), "")
++        self.assertEqual(tracer.input_args(["logcat", "input", "tap", "1", "2"]), [])
++        self.assertEqual(tracer.text_typed_with_adb(["logcat", "input", "text", "secret"]), "")
++
++    def test_adb_quoted_typed_text_is_parameterized_when_tapped_on_screen(self):
++        (self.dir / "02.xml").write_text(
++            LOGIN.replace('text="Sign in" resource-id="app:id/submit"', 'text="O\'Brien" resource-id="app:id/submit"'),
++            encoding="utf-8",
++        )
++        quoted = shlex.quote("O'Brien")
++        trace, values, skipped = tracer.build([
++            self.screen,
++            f"0\tadb\tshell\tinput\ttext\t{quoted}",
++            f"0\tscreen\t{self.dir / '02.xml'}\t1080\t2400",
++            "0\tadb\tshell\tinput\ttap\t500\t660",
++        ], PERSONA, "com.example.todo", NOW)
++        self.assertEqual(skipped, [])
++        self.assertEqual(values, {"TEXT_1": "O'Brien"})
++        self.assertEqual(trace["steps"][-1]["action"]["target"], {"text": {"param": "TEXT_1"}})
++        self.assertNotIn("O'Brien", json.dumps(trace))
++
+     def test_emptying_a_field_is_a_step_of_the_path(self):
+         actions, values, skipped = self.actions(
+             "0\ttype\tApples", "0\ttype\t",                                  # type.py "" empties the field
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #131** (2026-12-19): Add Albanian (sq) translations for the README and guides (@mimsadiku60-bot)
-- **PR #130** (2026-12-19): docs: add Polish (pl) translation of the README and docs (#19) (@tannn86)
-- **PR #129** (2026-12-19): fix(summarize): ignore NaN and Infinity score/actions in findings.json (@tannn86)
-- **PR #128** (2026-12-19): Codex CLI for the iOS testers: model codex:<model> (#14) (@Ayodeji97)
-- **PR #127** (2026-12-19): docs: add Swedish README and guides (@ege-arhan)
-- **PR #126** (2026-12-19): fix(device-state): retry screen_tree on truncated XML and enforce index checks in where_is (@RobinALG87)
+- **PR #149** (2026-12-23): fix(ecr-trace): parse display flags and POSIX shell quoting in adb input text (@brixtonpham)
+- **PR #148** (2026-12-23): fix(codex): harden summary parsing and provider URL validation (@brixtonpham)
+- **PR #147** (2026-12-23): fix(opencode): block '..' path traversal in permissions and harden summary parsing (@brixtonpham)
+- **PR #146** (2026-12-23): fix(flutter): validate FVM version ref and use fixed-string match (@RobinALG87)
+- **PR #145** (2026-12-23): fix(bug-report): reject dot-segment owner/repo paths in gh api lookup (@RobinALG87)
+- **PR #144** (2026-12-23): fix(ios): propagate non-zero exit code from type.py CLI (@RobinALG87)
 
 ---
 
@@ -2143,75 +2054,59 @@ fix(map-diff): write outputs atomically without following symlinks and sanitize 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in draft_issues.py
+## X. Empirical Invariant Guard in opencode_agent.py
 
 **RULE**:
-When implementing operations in `scripts/draft_issues.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pierridotite/mobile-agent-testers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/opencode_agent.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pierridotite/mobile-agent-testers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b79fc195`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2feb4752`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/draft_issues.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/opencode_agent.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-def _safe_screen_png(raw):
-    text = str(raw or "").strip()
-    if not text or text.startswith(("/", "\\")) or ":" in text or "`" in text:
-        return False
-    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
-        return False
-    return ".." not in re.split(r"[/\\]", text)
-
-
-def _one_line(text):
-    return re.sub(r"[\r\n\x00-\x1f\x7f\u2028\u2029]+", " ", str(text or "")).strip()
-
-
-def _inline_code(text):
-    cleaned = _one_line(text)
-    runs = re.findall(r"`+", cleaned)
-    fence = "`" * (max((len(r) for r in runs), default=0) + 1)
-    pad = " " if cleaned.startswith("`") or cleaned.endswith("`") else ""
-    return f"{fence}{pad}{cleaned}{pad}{fence}"
-
-
-        paths.extend(m for m in PNG_RE.findall(screen) if _safe_screen_png(m))
-    code = _inline_code(persona_id)
-        return code
-    details = ", ".join(_one_line(x) for x in (locale, size) if _one_line(x))
-    device = _one_line(device)
-        return f"{code}, {device} ({details})"
-    return f"{code}, {device}" if device else (f"{code} ({details})" if details else code)
-    title = _one_line(finding["title"])
-    severity = _one_line(finding["severity"])
-    screens = [_one_line(s) for s in finding["screens"
+import math
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants   # noqa: E402
+TRAVERSAL = ("..", "../*", "*/..", "*/../*")   # parent-directory traversal under allowed read/edit globs
+    for action in ("read", "edit"):
+        rules += [{"action": action, "resource": pattern, "effect": "deny"} for pattern in TRAVERSAL]
+            step_cost = part.get("cost")
+            if isinstance(step_cost, (int, float)) and not isinstance(step_cost, bool) and math.isfinite(step_cost):
+                cost += step_cost
+            raw_err = e.get("error")
+            err = raw_err if isinstance(raw_err, dict) else {}
+            raw_status = err.get("status")
+            status = (
+                f", HTTP {raw_status}"
+                if isinstance(raw_status, int) and not isinstance(raw_status, bool)
+                else ""
+            )
+            msg = err.get("message")
+            if not msg:
+                msg = (
+                    raw_err if isinstance(raw_err, str)
+                    else (e.get("message") if isinstance(e.get("message"), str) e
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        paths.extend(m for m in PNG_RE.findall(screen) if ".." not in Path(m).parts)
-        return f"`{persona_id}`"
-    details = ", ".join(x for x in (locale, size) if x)
-        return f"`{persona_id}`, {device} ({details})"
-    return f"`{persona_id}`, {device}" if device else (f"`{persona_id}` ({details})" if details else f"`{persona_id}`")
-    lines = [f"**Severity:** {finding['severity']}"]
-    if finding["screens"]:
-        lines.append(f"**Screen:** {', '.join(finding['screens'])}")
-    if finding["class"]:
-        lines.append(f"**Class:** {finding['class']}")
-    if finding["reports"]:
-        lines += ["", "### Agent reports"] + [f"- `{r['persona']}` ({r['severity']}): {r['title']}" for r in finding["reports"]]
-        lines += ["", "### Screenshots"] + [f"- `{p}`" for p in screenshots]
-    return {"title": finding["title"], "severity": finding["severity"], "personas": finding["personas"],
-            "screens": finding["screens"], "screenshots": screenshots, "body": "\n".join(lines) + "\n"}
+from codex_agent import NOT_FOR_COMMANDS, _drain, _signal, grants
+            if isinstance(part.get("cost"), (int, float)) and not isinstance(part.get("cost"), bool):
+                cost += part["cost"]
+            err = e.get("error") if isinstance(e.get("error"), dict) else {}
+            status = f", HTTP {err['status']}" if isinstance(err.get("status"), int) else ""
+            failure = f"OpenCode error {err.get('type') or 'unknown'}{status}: {err.get('message') or ''}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b79fc195` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2feb4752` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

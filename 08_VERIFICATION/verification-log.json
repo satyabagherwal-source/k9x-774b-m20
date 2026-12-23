@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-E8T3",
-    "timestamp": "2026-12-21T09:20:34.839Z",
-    "repository": "sindresorhus/got",
-    "learningId": "learn-github-sindresorhus-got",
-    "contentHash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-EF2G",
-    "timestamp": "2026-12-21T09:20:42.952Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LNVR",
-    "timestamp": "2026-12-21T09:54:20.583Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "f0fe54b1b9b1476308d2dec5b05ea80bb5b113a2e3825c7802fff578f7597570",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-LP9O",
-    "timestamp": "2026-12-21T09:54:22.380Z",
-    "repository": "nodejs/undici",
-    "learningId": "learn-github-nodejs-undici",
-    "contentHash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-922J",
     "timestamp": "2026-12-21T10:12:32.059Z",
     "repository": "ParthJadhav/app-store-screenshots",
@@ -7490,6 +7430,66 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "4926de594e3e91a73d3f7beea314c995cba8a72c13485cf898a709c9f6596afd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-F7VF",
+    "timestamp": "2026-12-23T09:52:40.347Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-FBQL",
+    "timestamp": "2026-12-23T09:52:45.357Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-LG10",
+    "timestamp": "2026-12-23T09:57:30.852Z",
+    "repository": "n4ze3m/tiny-voca",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-Q1GO",
+    "timestamp": "2026-12-23T10:01:05.256Z",
+    "repository": "pierridotite/mobile-agent-testers",
+    "learningId": "learn-github-pierridotite-mobile-agent-testers",
+    "contentHash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

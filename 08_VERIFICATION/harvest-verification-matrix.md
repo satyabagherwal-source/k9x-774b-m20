@@ -21270,3 +21270,7 @@
 | `CYCLE-20261223-QG7T` | `2026-12-23T09:33:24.762Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`fa23db24...`) |
 | `CYCLE-20261223-QNXU` | `2026-12-23T09:33:34.770Z` | `anshpay/simbox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15595` | Yes (`f8901ee1...`) |
 | `CYCLE-20261223-QRUS` | `2026-12-23T09:33:39.844Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15596` | Yes (`4926de59...`) |
+| `CYCLE-20261223-F7VF` | `2026-12-23T09:52:40.347Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15597` | Yes (`505214c0...`) |
+| `CYCLE-20261223-FBQL` | `2026-12-23T09:52:45.357Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15598` | Yes (`820882c1...`) |
+| `CYCLE-20261223-LG10` | `2026-12-23T09:57:30.852Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`13edf425...`) |
+| `CYCLE-20261223-Q1GO` | `2026-12-23T10:01:05.256Z` | `pierridotite/mobile-agent-testers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15599` | Yes (`7bade37b...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T09:33:50.746Z",
+  "last_updated": "2026-12-23T10:01:16.899Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40044,
+  "total_items": 40050,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "b239d529",
-      "content_hash": "2545a39820e5e4c826747657b05a5182a7d019e8fa51bf7536964fce6dbeb018",
+      "source_version": "77789b22",
+      "content_hash": "b878c683b5937ee1f236719daab2f4e974daee43b8058bede5034558f0bf898d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T01:25:49.553Z"
+      "persisted_at": "2026-12-23T09:52:46.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "b239d529",
-      "content_hash": "bc5b0a8327aecdc073c3314af88b6ebce62af040b9accf6a93d76b7887378166",
+      "source_version": "77789b22",
+      "content_hash": "e3ebe37cb720f6af872f933bba290215e5eb7d845e11a4a1fcd3f5697d31fca9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T01:25:50.034Z"
+      "persisted_at": "2026-12-23T09:52:46.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "d2fb586d",
-      "content_hash": "908fc267cdac8be9cfaae863f015219e5f59f0c48fd1c78a6b88cc1ae2485732",
+      "source_version": "50edb5d0",
+      "content_hash": "505214c09b6a8c17bfe61f034ac1f29f5adc484109cc75596b3714f95d29f102",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212549,6 +212549,11 @@
           "number": 15388,
           "title": "show the status of each ContainerSet container",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15597,
+          "title": "test(sync): move throttler and lock fixtures into testdata",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212556,7 +212561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:08:31.186Z",
+      "verified_at": "2026-12-23T09:52:39.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212598,10 +212603,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-argoproj-argo-workflows-human-need-intelligence-argoproj-argo-workflows-core-inv.md",
       "title": "Human & Need Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "50aa01c7",
-      "content_hash": "8125ddf7aa75956855b7a80cc56f500039d3cac34e878f75c51566f90b9c0ac5",
+      "source_version": "50edb5d0",
+      "content_hash": "c902bf49f72b67b91ff23619b95ddd3b7c468129ba60c9e57bf1a06db36f49d8",
       "domain_letter": "A",
-      "persisted_at": "2026-12-02T21:40:23.196Z"
+      "persisted_at": "2026-12-23T09:52:41.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows",
@@ -212610,10 +212615,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "d2fb586d",
-      "content_hash": "a565598d9e5264df8a135914d3ef9ddcb8f65dd3e4e5c5c3ca1b6f1690270e21",
+      "source_version": "50edb5d0",
+      "content_hash": "92f88f54e4321bdd23f4d0abe4b16bb6f9a735eed2abba038bc78eec6a8f1ec0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:08:33.073Z"
+      "persisted_at": "2026-12-23T09:52:41.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212647,9 +212652,9 @@
       "title": "Human & Need Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2d09259055768ab60aae4f21802093e6049d525840dbab8edf3ede8a05e4124",
+      "content_hash": "5ba1d50b80d616083adb2bac69b203e34f516fa6568c4d46f593d122d72c0efd",
       "domain_letter": "A",
-      "persisted_at": "2026-12-02T21:40:27.125Z"
+      "persisted_at": "2026-12-23T10:01:16.470Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni",
@@ -212659,9 +212664,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "138e1d6fe47f6f900c67841c10b260c14429bc817a4bcc2cdf7092f3b44aa04b",
+      "content_hash": "a10149b1847af5d9f8381cf5e7ea3eef2d3e4086d6b3798b2b9cff882e79b7f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:08:39.579Z"
+      "persisted_at": "2026-12-23T10:01:16.899Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -258291,8 +258296,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "b239d529",
-      "content_hash": "9f7a43bc88bae9908b1634dddde17ea5ecc75e69af9aeafe2a17257beffb6f10",
+      "source_version": "77789b22",
+      "content_hash": "820882c141d1df2d4f327f716b5a7bfa1a245f63475d2e21fe79bd2ef119c8e5",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -258475,6 +258480,11 @@
           "number": 15373,
           "title": "fix C++ try-build on gcc-16/clang-23 toolchains",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15598,
+          "title": "retry collection Flush safely during MixCoord failover",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258482,7 +258492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T01:25:48.101Z",
+      "verified_at": "2026-12-23T09:52:44.754Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280614,7 +280624,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "c5c0fd7daf41a34beaefe25c082d67829b80225c205e1491c8ac4e22607e492f",
+      "content_hash": "13edf4251ff0fd61fe5241b6b964b0c1ba90f04b420886c9680be267879141d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "promoted_rules": [],
@@ -280623,7 +280633,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:44:34.274Z",
+      "verified_at": "2026-12-23T09:57:30.345Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280640,9 +280650,9 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "repository": "n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "f5d3721ce4940cafdbc64b70d959dbc3e02094fc1fe786c00ee990a81b56564c",
+      "content_hash": "ec8d065e9d4ade55a456750fef7bac2a381af39cfb897dcd6dcea758c0768db9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T10:27:51.367Z"
+      "persisted_at": "2026-12-23T09:57:31.312Z"
     },
     "learn-github-yazinsai-openoats": {
       "learning_id": "learn-github-yazinsai-openoats",
@@ -280806,9 +280816,9 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
       "source_version": "HEAD",
-      "content_hash": "c45461257c3eacf02909d8bd347356d49822a4f0542c1eb005c774fb465a6a36",
+      "content_hash": "75ee146b9395aac5ea5badad23c04daa784118bf8eb239500f4b1e526bf1dbd8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T10:27:59.714Z"
+      "persisted_at": "2026-12-23T10:01:10.392Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -489511,8 +489521,8 @@
       "slug": "pierridotite-mobile-agent-testers",
       "platform": "github",
       "source_url": "https://github.com/pierridotite/mobile-agent-testers",
-      "source_version": "ad04f686",
-      "content_hash": "34f9e7192cd60fd9893f12aed003f553321f9a8f075d3e94fd15cc060c56906c",
+      "source_version": "5ade1d31",
+      "content_hash": "7bade37b5efe8adeb2150579829bd5655b37b76851996c3608218b43fc95d7d9",
       "dossier_path": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pierridotite-mobile-agent-testers-learnings.md",
       "promoted_rules": [
@@ -489540,6 +489550,11 @@
           "number": 15040,
           "title": "Empirical Invariant Guard in draft_issues.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15599,
+          "title": "Empirical Invariant Guard in opencode_agent.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -489547,7 +489562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:09:01.534Z",
+      "verified_at": "2026-12-23T10:01:04.696Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -489589,10 +489604,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pierridotite-mobile-agent-testers-technical-construction-intelligence-pierridoti.md",
       "title": "Technical Construction Intelligence: pierridotite/mobile-agent-testers Core Invariants",
       "repository": "pierridotite/mobile-agent-testers",
-      "source_version": "ad04f686",
-      "content_hash": "f19ef7d68a54f8c9dc8d0a608c418f7db1baf642db203b9e781ea957215ec91a",
+      "source_version": "5ade1d31",
+      "content_hash": "e4f6ba78cec7dc1929176b44685c1ed89ca28fd557768288ecb5a45ffb2d7124",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:09:02.953Z"
+      "persisted_at": "2026-12-23T10:01:06.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pierridotite-mobile-agent-test",
@@ -489602,9 +489617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pierridotite-mobile-agent-testers-learnings",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b3dc896b1a1650956de8c8b68ebbf21b6fe3651dc8c9ece11b31480792ad5ea",
+      "content_hash": "1237b931dbe1278878a2cc7672bbc86232834ebb98b212b155dfa508f93a6d45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:09:20.027Z"
+      "persisted_at": "2026-12-23T10:01:12.687Z"
     },
     "learn-github-someengineering-fixinventory": {
       "learning_id": "learn-github-someengineering-fixinventory",
@@ -489665,9 +489680,9 @@
       "title": "Technical Construction Intelligence: pierridotite-mobile-agent-testers-learnings Core Invariants",
       "repository": "pierridotite-mobile-agent-testers-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1eacf10e6c8b503d7c26046c19debd50bf20534623b375f6ab67efef554430f",
+      "content_hash": "b198a0fc785e5bed1ce74d10928e9f3cdc23813d3aefa73536dab5d327aa7d7a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:09:19.634Z"
+      "persisted_at": "2026-12-23T10:01:12.260Z"
     },
     "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-someengineering-fixinventory-learnings-core-",
@@ -563208,6 +563223,84 @@
       "content_hash": "b33a3d99ee27037700e96f3b786103f4f31e81a885d214cdd261e118470cf1a7",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T09:33:49.515Z"
+    },
+    "rule-15597": {
+      "learning_id": "rule-15597",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15597,
+      "title": "test(sync): move throttler and lock fixtures into testdata",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "50edb5d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T09:52:39.822Z"
+    },
+    "candidate_directive-test-sync-move-throttler-and-lock-fixtures-into-testdata": {
+      "item_id": "candidate_directive-test-sync-move-throttler-and-lock-fixtures-into-testdata",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q9RE-test-sync-move-throttler-and-lock-fixtures-into-testdata.md",
+      "title": "test(sync): move throttler and lock fixtures into testdata",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b3be03ec9e34e956b8d271681c040ea23aa2774c96b86fc2ebe96c7b76a5f8e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T10:01:16.011Z"
+    },
+    "rule-15598": {
+      "learning_id": "rule-15598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15598,
+      "title": "retry collection Flush safely during MixCoord failover",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "77789b22",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T09:52:44.754Z"
+    },
+    "candidate_directive-retry-collection-flush-safely-during-mixcoord-failover": {
+      "item_id": "candidate_directive-retry-collection-flush-safely-during-mixcoord-failover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FC3D-retry-collection-flush-safely-during-mixcoord-failover.md",
+      "title": "retry collection Flush safely during MixCoord failover",
+      "repository": "milvus-io/milvus",
+      "source_version": "77789b22",
+      "content_hash": "b96ded8a600bb6088d587699b5419feed76ecbe34e2703e563796c2f718125d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T09:52:45.819Z"
+    },
+    "rule-15599": {
+      "learning_id": "rule-15599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15599,
+      "title": "Empirical Invariant Guard in opencode_agent.py",
+      "source_url": "https://github.com/pierridotite/mobile-agent-testers",
+      "source_version": "5ade1d31",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T10:01:04.696Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-opencode_agent-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-opencode_agent-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q6I2-empirical-invariant-guard-in-opencode_agent-py.md",
+      "title": "Empirical Invariant Guard in opencode_agent.py",
+      "repository": "pierridotite-mobile-agent-testers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7841618623edf6aea321bfd56635a0bcd226b3d698164be041b162ade7ab047e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-23T10:01:11.787Z"
     }
   },
   "ai-builder-brain": {
