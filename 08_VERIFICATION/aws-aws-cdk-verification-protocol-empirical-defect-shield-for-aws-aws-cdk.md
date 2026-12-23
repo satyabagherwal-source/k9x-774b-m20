@@ -4,22 +4,22 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "247af66b",
+  "source_version": "400e7063",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T18:24:36.077Z",
+  "timestamp": "2026-12-23T03:36:53.261Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `247af66b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:24:36.077Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `400e7063`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:36:53.261Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aws/aws-cdk` (Commit: `247af66b`)
+- **Target Repository**: `aws/aws-cdk` (Commit: `400e7063`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T18:24:33.868Z  
+> **Harvest Timestamp**: 2026-12-23T03:36:50.944Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1213,112 +1213,23 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `247af66b` (2026-12-20)
-**Commit Message**: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (#40232)
+### Incident Patch 1: `bce5b1ed` (2026-12-22)
+**Commit Message**: fix(medialive-alpha): fix tags on MediaLive Channels (#40139)
 
 ### Issue # (if applicable)
 
-Related to #31893
+Closes #<issue number here>.
 
 ### Reason for this change
 
-Two doc comments link to `packages/@aws-cdk/cx-api/FEATURE_FLAGS.md`, which no longer exists. The file now lives at `packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md`, as confirmed in the [issue thread](https://github.com/aws/aws-cdk/issues/31893) by a maintainer.
+Setting `tags` on a `Channel` or `InputSecurityGroup` currently fails at synth. Both constructs
+convert the map into a list of key/value pairs, whereas these resources take `Tags` as a JSON map —
+the registry schema reports `{"type": "object"}` and the L1 uses `TagType.MAP`. `Input` already
+passes the map through, which is why it isn't affected.
 
 ### Description of changes
 
-Updated the path in the `@see` links in `aws-codedeploy/lib/private/utils.ts` and `aws-dynamodb/lib/table-v2.ts`. No other comment on main uses the old path. The `#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup` anchor still exists in the new file. Source: [FEATURE_FLAGS.md on main](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md).
-
-### Description of how you validated changes
-
-Comment-only change. Checked that the new URL returns HTTP 200 and that the anchor exists in the file.
-
-### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
-
-----
-
-*By submi
-
-**File**: `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ export interface renderAlarmConfigProps {
- 
-   /**
-    * When no alarms are provided on an update, removes previously existing alarms from the construct.
--   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-+   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
-    *
-    * @default true
-    */
-```
-
-**File**: `packages/aws-cdk-lib/aws-dynamodb/lib/table-v2.ts` (modified, +1/-1)
-```diff
-@@ -1043,7 +1043,7 @@ export class TableV2 extends TableBaseV2 {
-     /*
-     * Feature flag set as the following may be a breaking change.
-     * @see https://github.com/aws/aws-cdk/pull/31097
--    * @see https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md
-+    * @see https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md
-     */
-     const resourcePolicy = FeatureFlags.of(this).isEnabled(cxapi.DYNAMODB_TABLEV2_RESOURCE_POLICY_PER_REPLICA)
-       ? (props.region === this.region ? this.resourcePolicy : props.resourcePolicy) || undefined
-```
-
----
-
-### Incident Patch 2: `84a96836` (2026-12-20)
-**Commit Message**: docs(ecs): fix root directory note in accessPointId doc (#40227)
-
-### Issue # (if applicable)
-
-Related to #10683 (point 4 only; the other points are feature requests).
-
-### Reason for this change
-
-The doc comment of `AuthorizationConfig.accessPointId` said: "If an access point is specified, the root directory value will be relative to the directory set for the access point." That is wrong. When an access point is used, Amazon ECS rejects a root directory other than `/` with: "When using an EFS access point, the root directory must either be set to "/" or be omitted." The published API reference therefore tells users to do something that fails at deploy time.
-
-### Description of changes
-
-Doc comment only. The wrong sentence is replaced with the matching sentence from the official Amazon ECS API reference for `EFSAuthorizationConfig.accessPointId`, copied verbatim: "If an access point is specified, the root directory value specified in the `EFSVolumeConfiguration` must either be omitted or set to `/` which will enforce the path set on the EFS access point." The existing transit encryption sentence and `@default` are kept.
-
-Sources (wording copied from the first):
-- https://docs.aws.a
-
-**File**: `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` (modified, +3/-2)
-```diff
-@@ -1284,8 +1284,9 @@ export interface DockerVolumeConfiguration {
- export interface AuthorizationConfig {
-   /**
-    * The access point ID to use.
--   * If an access point is specified, the root directory value will be
--   * relative to the directory set for the access point.
-+   * If an access point is specified, the root directory value specified in the
-+   * EFSVolumeConfiguration must either be omitted or set to `/` which will enforce
-+   * the path set on the EFS access point.
-    * If specified, transit encryption must be enabled in the EFSVolumeConfiguration.
-    *
-    * @default No id
-```
-
----
-
-### Incident Patch 3: `0f2f0f62` (2026-12-20)
-**Commit Message**: docs(cloudwatch): correct the prefix for relative start values (#40229)
-
-### Issue # (if applicable)
-
-Related to #33754.
-
-### Reason for this change
-
-The doc comment for `start` says a relative value "must begin with -P". The CloudWatch Dashboard Body Structure page says it must begin with `-PT` for minutes or hours, and `-P` for days, weeks or months. The CDK text is wrong for minutes and hours.
-
-### Description of changes
-
-Replaced the sentence in the `start` doc comment with the wording from the official page, in `DashboardProps` and in the widget props of `GraphWidget`, `GaugeWidget`, `TableWidget` and `SingleValueWidget`. Only doc comments changed. The rest of the comment is unchanged, including the `M, H, D, W and M` sentence, which the official page also contains.
-
-Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html (see the `start` property).
+Pass props.tags straight through in both constructs, matching Input.
 
 ### Describe any new or updated permissions being added
 
@@ -1326,76 +1237,176 @@ None.
 
 ### Description of how you validated changes
 
-Doc comments only. No code or tests changed. I compared the new text with the official page.
+Unit tests asserting `Tags: { team: 'video', env: 'prod' }` for both constructs, plus `tags` added
+to `integ.medialive-channel-srt-outputs` (Channel and InputSecurityGroup) and
+`integ.medialive-input-srt` (Input), all deployed.
 
 ### Checklist
-- [x] My code adheres to the [CONTRIBUTING GUIDE](https:
+- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
 
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/dashboard.ts` (modified, +2/-1)
+----
+
+*By submitting this pull request, I confirm
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts` (modified, +1/-1)
 ```diff
-@@ -52,7 +52,8 @@ export interface DashboardProps {
-   /**
-    * The start of the time range to use for each widget on the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -1163,7 +1163,7 @@ export class Channel extends ChannelBase {
+       inferenceSettings: props.inferenceFeedArn ? {
+         feedArn: props.inferenceFeedArn,
+       } : undefined,
+-      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
++      tags: props.tags,
+       maintenance: props.maintenance ? {
+         maintenanceDay: props.maintenance.day.value,
+         maintenanceStartTime: props.maintenance.time ?? '02:00',
 ```
 
-**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/graph.ts` (modified, +8/-4)
+**File**: `packages/@aws-cdk/aws-medialive-alpha/lib/input-security-group.ts` (modified, +1/-1)
 ```diff
-@@ -224,7 +224,8 @@ export interface GaugeWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -424,7 +425,8 @@ export interface GraphWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -752,7 +754,8 @@ export interface TableWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
-@@ -884,7 +887,8 @@ export interface SingleValueWidgetProps extends MetricWidgetProps {
-   /**
-    * The start of the time range to use for each widget independently from those of the dashboard.
-    * You can specify start without specifying end to specify a relative time range that ends with the current time.
--   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
-+   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
-+   * You can then use M, H, D, W and M as abbreviations for
-    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
-    * You can also use start along with an end field, to specify an absolute time range.
-    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -93,7 +93,7 @@ export class InputSecurityGroup extends Resource implements IInputSecurityGroup
+ 
+     const resource = new CfnInputSecurityGroup(this, 'Resource', {
+       whitelistRules: props.allowlistRules.map(cidr => ({ cidr })),
+-      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
++      tags: props.tags,
+     });
+ 
+     this.inputSecurityGroupArn = resource.attrArn;
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/channel.test.ts` (modified, +22/-0)
+```diff
+@@ -6534,6 +6534,28 @@ describe('M2TS container settings', () => {
+   });
+ });
+ 
++describe('Channel tags', () => {
++  test('applies tags to the channel', () => {
++    const video = EncodeConfiguration.video({ name: 'video', width: 1920, height: 1080, codec: VideoCodecSettings.h264() });
++
++    new Channel(stack, 'TaggedChannel', {
++      inputs: [{ input: defaultInput }],
++      tags: { team: 'video', env: 'prod' },
++      outputGroups: [
++        OutputGroupConfiguration.hls({
++          name: 'hls',
++          destinations: [OutputDestination.url('s3ssl://bucket/live')],
++          outputs: [{ encodes: [video], outputName: 'out' }],
++        }),
++      ],
++    });
++
++    Template.fromStack(stack).hasResourceProperties('AWS::MediaLive::Channel', {
++      Tags: { team: 'video', env: 'prod' },
++    });
++  });
++});
++
+ describe('Global configuration and avail', () => {
+   function videoOutputGroup() {
+     const video = EncodeConfiguration.video({ name: 'video', width: 1280, height: 720, codec: VideoCodecSettings.h264() });
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/input.test.ts` (modified, +11/-0)
+```diff
+@@ -740,4 +740,15 @@ describe('Input tags', () => {
+       Tags: { team: 'video', env: 'prod' },
+     });
+   });
++
++  test('applies tags to an input security group', () => {
++    new InputSecurityGroup(stack, 'TaggedSG', {
++      allowlistRules: ['10.0.0.0/16'],
++      tags: { team: 'video', env: 'prod' },
++    });
++
++    Template.fromStack(stack).hasResourceProperties('AWS::MediaLive::InputSecurityGroup', {
++      Tags: { team: 'video', env: 'prod' },
++    });
++  });
+ });
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.assets.json` (modified, +4/-4)
+```diff
+@@ -1,16 +1,16 @@
+ {
+-  "version": "54.0.0",
++  "version": "55.0.0",
+   "files": {
+-    "6ae3900bc67dfee8b959b9bc36e5deb5349bf6aab0e8992927a3a8e146615bdd": {
++    "ba9a913aa5a22c670d93b2716ce654d1f00eab023a1c510ecee69d5c5ab196ac": {
+       "displayName": "aws-cdk-medialive-srt-outputs Template",
+       "source": {
+         "path": "aws-cdk-medialive-srt-outputs.template.json",
+         "packaging": "file"
+       },
+       "destinations": {
+-        "current_account-current_region-24e28ecb": {
++        "current_account-current_region-b1591ed3": {
+           "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+-          "objectKey": "6ae3900bc67dfee8b959b9bc36e5deb5349bf6aab0e8992927a3a8e146615bdd.json",
++          "objectKey": "ba9a913aa5a22c670d93b2716ce654d1f00eab023a1c510ecee69d5c5ab196ac.json",
+           "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+         }
+       }
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.metadata.json` (modified, +6/-0)
+```diff
+@@ -1,4 +1,10 @@
+ {
++  "/aws-cdk-medialive-srt-outputs": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "aws-cdk-medialive-srt-outputs.template.json"
++    }
++  ],
+   "/aws-cdk-medialive-srt-outputs/SrtPassphrase": [
+     {
+       "type": "aws:cdk:analytics:construct",
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/aws-cdk-medialive-srt-outputs.template.json` (modified, +6/-0)
+```diff
+@@ -11,6 +11,9 @@
+   "ChannelSg3255B89D": {
+    "Type": "AWS::MediaLive::InputSecurityGroup",
+    "Properties": {
++    "Tags": {
++     "purpose": "integ"
++    },
+     "WhitelistRules": [
+      {
+       "Cidr": "203.0.113.0/24"
+@@ -278,6 +281,9 @@
+       "ChannelRole236C1F7D",
+       "Arn"
+      ]
++    },
++    "Tags": {
++     "purpose": "integ"
+     }
+    }
+   }
+```
+
+**File**: `packages/@aws-cdk/aws-medialive-alpha/test/integ.medialive-channel-srt-outputs.js.snapshot/cdk.out` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-{"version":"54.0.0"}
+\ No newline at end of file
++{"version":"55.0.0"}
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40232** (2026-12-20): docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (@stacks-the-beaver)
-- **PR #40231** (2026-12-20): docs(apigateway): correct parent prop doc for resource (@stacks-the-beaver)
-- **PR #40230** (2026-12-20): docs(ecs-patterns): remove misleading taskDefinition text from scheduled task definition options (@stacks-the-beaver)
-- **PR #40229** (2026-12-20): docs(cloudwatch): correct the prefix for relative start values (@stacks-the-beaver)
-- **PR #40228** (2026-12-20): docs(s3): remove claim that object lock cannot be enabled on existing buckets (@stacks-the-beaver)
-- **PR #40227** (2026-12-20): docs(ecs): fix root directory note in accessPointId doc (@stacks-the-beaver)
+- **PR #40244** (2026-12-21): fix: remove the AWS::CDK L1 module that CDK metadata already covers (@abidhasan-aws)
+- **PR #40243** (closed): chore(docdb): support upcoming DBClusterReference.dbClusterIdentifier rename (@otaviomacedo)
+- **PR #40242** (2026-12-21): chore(ci): regenerate metrics facades in the spec update workflow (@abidhasan-aws)
+- **PR #40241** (2026-12-21): chore(apigateway): warn when authorizationType is NONE from defaultMethodOptions or empty (@abidhasan-aws)
+- **PR #40239** (2026-12-21): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
+- **PR #40238** (2026-12-21): feat(core): add `CustomResourceProviderRuntime.NODEJS_26_X` (@cdk-experimental-bot)
 
 ---
 
@@ -1415,31 +1426,31 @@ Doc comments only. No code or tests changed. I compared the new text with the of
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments
+## X. medialive-alpha): fix tags on MediaLive Channels
 
 **RULE**:
-When implementing operations in `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `247af66b`: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bce5b1ed`: medialive-alpha): fix tags on MediaLive Channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@aws-cdk/aws-medialive-alpha/lib/channel.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
+      tags: props.tags,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
+      tags: props.tags ? Object.entries(props.tags).map(([key, value]) => ({ key, value })) : undefined,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `247af66b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bce5b1ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

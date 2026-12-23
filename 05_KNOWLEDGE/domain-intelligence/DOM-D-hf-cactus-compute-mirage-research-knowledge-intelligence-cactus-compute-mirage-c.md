@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Cactus-Compute/mirage",
   "source_version": "hf-cactus-compute-mirage",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T04:59:06.204Z",
+  "timestamp": "2026-12-23T03:36:42.779Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Cactus-Compute/mirage](https://huggingface.co/Cactus-Compute/mirage) (Revision: `hf-cactus-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T04:59:06.204Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T03:36:42.779Z`  
 > **Learning ID**: `learn-huggingface-cactus-compute-mirage`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Cactus-Compute/mirage](https://huggingface.co/Cactus-Compute/mirage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:59:04.590Z  
+> **Harvest Timestamp**: 2026-12-23T03:36:41.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 146298 downloads | 1008 likes
+- **Stars / Engagement**: 142348 downloads | 988 likes
 
 ---
 

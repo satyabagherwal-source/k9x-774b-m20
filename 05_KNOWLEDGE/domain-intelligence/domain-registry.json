@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T03:24:10.207Z",
-  "total_records": 4656,
+  "last_updated": "2026-12-23T03:37:05.397Z",
+  "total_records": 4658,
   "domains": {
     "A": {
       "total": 57,
@@ -1883,7 +1883,7 @@
       ]
     },
     "G": {
-      "total": 698,
+      "total": 700,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2582,7 +2582,9 @@
         "domain_intelligence-architecture-intelligence-stencil-hq-tern-core-invariants",
         "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
-        "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-core-invariants",
+        "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18495,10 +18497,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "54c2e7a6f33778589895ca422a37f7456708fc374f6c26c4695c27c91493661d",
-      "created_at": "2026-12-22T17:10:56.566Z"
+      "content_hash": "b60d5ec9f1fa8fcbe298cc1847c55cc682c75d401a67f83139e18f2367e21413",
+      "created_at": "2026-12-23T03:36:45.662Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -20168,8 +20170,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "2cbb56fd4d258395c133341ab8d3d1cb2e5ecb20429824817df5f07a15d45501",
-      "created_at": "2026-12-21T22:49:49.841Z"
+      "content_hash": "268a5f97e063b7ce8ecf3274e928b8891b3864c43fc7b3cf3ed0423e450adb2e",
+      "created_at": "2026-12-23T03:36:53.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -20988,8 +20990,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "62314bf8cfc4a606d28cc449dced30ea05066d3273dea6d35eb885f61dd1a538",
-      "created_at": "2026-12-21T10:34:48.057Z"
+      "content_hash": "0aaf35941ace20465010bb26cb3a07eacc600287aef96c4e0fcc70d346ee3b4a",
+      "created_at": "2026-12-23T03:37:02.305Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -25069,8 +25071,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-research-knowledge-intelligence-cactus-compute-mirage-c.md",
       "repository": "Cactus-Compute/mirage",
-      "content_hash": "845ba1a072756377c70f0f49b47f57b192257942813d6ddcffc6dab76cd5810b",
-      "created_at": "2026-12-17T04:59:06.205Z"
+      "content_hash": "bd5c97ec77e5c7de6cec5903c79983533d2a0e62d4cb2028019bd478926e6f35",
+      "created_at": "2026-12-23T03:36:42.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -25078,8 +25080,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-learnings-research-knowledge-intelligence-hf-cactus-com.md",
       "repository": "hf-cactus-compute-mirage-learnings",
-      "content_hash": "991a3176bd6575ddd667ce12e71f69f68611f661ed3e4f0120b278785fa57a2e",
-      "created_at": "2026-12-17T04:59:27.662Z"
+      "content_hash": "472078d67e45d6ceb0a008b4efd0736e40816c1c1572a5c2d2feddb432ea0bc4",
+      "created_at": "2026-12-23T03:37:03.644Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar",
@@ -30207,8 +30209,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "4fae0ed09d35e59613dc877011a68a9ac0627609d0e3267ef79af9b99562c039",
-      "created_at": "2026-12-21T20:17:41.491Z"
+      "content_hash": "c202e408e60e64d3e0bc6c5e908af5d3e4fcbaa461df49a4ef3213fd5d7991da",
+      "created_at": "2026-12-23T03:36:57.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -84290,6 +84292,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-23T02:59:33.417Z"
+    },
+    "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Mahmud0808/TeleDrive Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mahmud0808-teledrive-architecture-intelligence-mahmud0808-teledrive-core-invaria.md",
+      "repository": "Mahmud0808/TeleDrive",
+      "content_hash": "fbe56fb6d72fa404d460a2b2b27b3c5c07980e1aa08fdbab485b0a07dd52abbc",
+      "created_at": "2026-12-23T03:36:50.167Z"
+    },
+    "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mahmud0808-teledrive-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mahmud0808-teledrive-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mahmud0808-teledrive-learnings-architecture-intelligence-mahmud0808-teledrive-le.md",
+      "repository": "mahmud0808-teledrive-learnings",
+      "content_hash": "6aed3ef608d4c471f6556a1eefbf0cde64788456987bc8f15607067e3e289d5a",
+      "created_at": "2026-12-23T03:37:05.397Z"
     }
   }
 }

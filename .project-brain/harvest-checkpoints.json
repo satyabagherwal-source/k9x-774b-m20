@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T03:24:02.413Z",
+  "last_updated": "2026-12-23T03:36:57.047Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "e8d6f6d4945b293eeae532096104217a2fd86e1ad5dba5d6dfa54f6550b9ab21",
-      "verified_at": "2026-12-22T17:10:55.824Z",
+      "content_hash": "84a4bead0e10bb70d84227767cebc76c28dfe3b24a29edbf18aa7ac3b608d8cb",
+      "verified_at": "2026-12-23T03:36:44.931Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T17:10:55.824Z"
+      "last_updated": "2026-12-23T03:36:44.931Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "e88cb8fecaf6a5b02da2f03378d45e7822f149dc80edc79b93c8ce5e58a04c1f",
-      "verified_at": "2026-12-21T22:49:49.495Z",
+      "content_hash": "e010d4f90ba1a8f6a1001299da977ac86cb7d166969c9a567f1204cbbffdd51a",
+      "verified_at": "2026-12-23T03:36:52.895Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T22:49:49.495Z"
+      "last_updated": "2026-12-23T03:36:52.895Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "711b25d0ea61ae92e4650c4e62e91f891898a9ccc9afd31d705b5ead676f7acb",
-      "verified_at": "2026-12-21T20:17:40.634Z",
+      "content_hash": "dfd257e18557f4b368d0081e49580ffd07acff6394626f2dc4fe21bc36a53228",
+      "verified_at": "2026-12-23T03:36:57.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T20:17:40.634Z"
+      "last_updated": "2026-12-23T03:36:57.047Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -18561,14 +18561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-mirage",
-      "content_hash": "0e12949cdd1fbc4bff99bc3fe116aea0444b95e76cb8e88bc70cc5d054952316",
-      "verified_at": "2026-12-17T04:59:05.720Z",
+      "content_hash": "48877a9c0532dd205efa8a8dbef7a2e00fa02af9de4bbfecded1a6c297c847f3",
+      "verified_at": "2026-12-23T03:36:42.392Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:59:05.720Z"
+      "last_updated": "2026-12-23T03:36:42.392Z"
     },
     "ConwayResearch/Underdog-Woof": {
       "repository": "ConwayResearch/Underdog-Woof",
@@ -22911,14 +22911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mahmud0808-teledrive",
-      "content_hash": "bcb2eba0253e4cecbfca383b73e2bca990cfb581243600dac64aa1521fe738ab",
-      "verified_at": "2026-12-19T16:11:39.071Z",
+      "content_hash": "8292be38705b8908318fc2d5ac249e538778f91dab658fbf3b220836e6e7ea80",
+      "verified_at": "2026-12-23T03:36:49.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:11:39.071Z"
+      "last_updated": "2026-12-23T03:36:49.427Z"
     },
     "nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
       "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",

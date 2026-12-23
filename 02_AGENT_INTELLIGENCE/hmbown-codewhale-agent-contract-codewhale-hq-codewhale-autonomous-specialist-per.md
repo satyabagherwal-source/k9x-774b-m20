@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/Hmbown/Codewhale",
-  "source_version": "db09d0d9",
+  "source_version": "458e0d63",
   "license": "MIT",
-  "timestamp": "2026-12-21T10:29:43.707Z",
+  "timestamp": "2026-12-23T03:36:45.313Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `db09d0d9`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T10:29:43.707Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `458e0d63`).  
+> **License**: MIT | **Timestamp**: `2026-12-23T03:36:45.313Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T10:29:38.044Z  
+> **Harvest Timestamp**: 2026-12-23T03:36:43.563Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41300 stars
+- **Stars / Engagement**: 41313 stars
 
 ---
 
@@ -1907,746 +1907,546 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a60adc41` (2026-12-21)
-**Commit Message**: test: keep two engine tests off fixed real-time budgets on slow Windows runners
+### Incident Patch 1: `b6eba4a1` (2026-12-22)
+**Commit Message**: fix(security): tighten command review, path rules and session access
 
-No-behaviour-change: test code only. Both tests failed once on hosted Windows because a slow runner outran a fixed real-time budget.
+Auto-Review runs a command without a reviewer only when it recognizes the
+whole argument list. Command and file rules follow the program and file a
+call reaches. Git reads start no programs named by the repository. Sessions
+with limited access cannot hand work to a conversation that has more. Logs,
+exports and crash reports hide credentials.
 
-The RLM bridge deadline test set a 500 ms real-time parent deadline and
-asserted one settled usage record. On Windows run 50711925244 (9fd91a8df742,
-shard 1/4) the deadline elapsed before the provider request was recorded, and
-the test failed at bridge.rs:665 with 0 records. It now waits in real time
-until the pending client has been entered, advances a paused clock just past
-the inherited 45 s deadline and resumes it. That deadline stays below the
-fixture caller's own 60 s deadline and the final wait is 10 s, so a child that
-replaced the inherited budget still fails.
+Also fixes composer selection, mixed line endings in patches, the prompt
+cache after steps with many tool calls, and several smaller reports.
 
-The agent-cohort crash-loop test failed on Windows run 50704130484
-(f002fd220c08, shard 4/4) with "host wait timed out" after 16.4 s. Passing
-runs took 5.7 s to 10.4 s across ten Windows runs, against a 10 s wait and a
-10 s crash window. Why that run was slow is not established; it did not
-reproduce on macOS. The helper now matches extension_host/tests.rs: a 60 s
-wait whose panic also prints the manager di
+Credits for each report are in CHANGELOG.md and docs/CONTRIBUTORS.md.
 
-**File**: `crates/engine/src/extension_host/cohort_tests.rs` (modified, +7/-3)
+Co-authored-by: 7jrxt42BxFZo4iAnN4CX <[REDACTED_EMAIL]>
+Co-authored-by: Android-Login-Analysis <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +3/-0)
 ```diff
-@@ -34,7 +34,7 @@ fn fast_supervision() -> super::SupervisionOptions {
-         ping_timeout: Duration::from_secs(3),
-         hang_timeout: Duration::from_secs(8),
-         restart_backoff: Duration::from_millis(10),
--        crash_window: Duration::from_secs(10),
-+        crash_window: Duration::from_secs(5 * 60),
-         crash_limit: 3,
-         start_retry_cooldown: Duration::from_millis(10),
-         dirty_window: Duration::from_secs(10),
-@@ -47,14 +47,18 @@ fn fast_supervision() -> super::SupervisionOptions {
- }
+@@ -1376,11 +1376,13 @@ name = "codewhale-execpolicy"
+ version = "0.10.6"
+ dependencies = [
+  "anyhow",
++ "codewhale-paths",
+  "codewhale-protocol",
+  "regex",
+  "serde",
+  "serde_json",
+  "shlex 2.0.1",
++ "tempfile",
+  "toml 1.2.1+spec-1.1.0",
+ ]
  
- async fn wait_host(manager: &ExtensionHostManager, predicate: impl Fn() -> bool) {
--    tokio::time::timeout(Duration::from_secs(10), async {
-+    tokio::time::timeout(Duration::from_secs(60), async {
-         while !predicate() {
-             tokio::time::sleep(Duration::from_millis(10)).await;
-         }
-     })
-     .await
-     .unwrap_or_else(|_| {
--        panic!("host wait timed out: status={:?}", manager.status());
-+        panic!(
-+            "host wait timed out: status={:?}; {:?}",
-+            manager.status(),
-+            manager.diagnostics()
-+        );
-     });
- }
- 
+@@ -2041,6 +2043,7 @@ dependencies = [
+  "codewhale-models",
+  "codewhale-paths",
+  "codewhale-protocol",
++ "codewhale-sanitize",
+  "codewhale-telemetry",
+  "futures-util",
+  "gix",
 ```
 
-**File**: `crates/engine/src/rlm/bridge.rs` (modified, +32/-10)
+**File**: `changes/ask-rules-every-spelling.md` (added, +5/-0)
 ```diff
-@@ -611,7 +611,7 @@ mod tests {
-         assert!(bridge.usage_snapshot().await.nested_events.is_empty());
-     }
- 
--    struct PendingClient(MockLlmClient);
-+    struct PendingClient(MockLlmClient, Arc<tokio::sync::Notify>);
- 
-     impl Replies for PendingClient {
-         fn effective_route_envelope(
-@@ -628,30 +628,52 @@ mod tests {
-             &self,
-             _: MessageRequest,
-         ) -> Pin<Box<dyn Future<Output = Result<MessageResponse>> + Send + '_>> {
-+            self.1.notify_one();
-             Box::pin(std::future::pending())
-         }
-     }
- 
-     #[tokio::test]
-     async fn parent_deadline_interrupts_plain_and_recursive_model_calls() {
-         for depth in [0, 1] {
-+            let entered = Arc::new(tokio::sync::Notify::new());
-+            let deadline = tokio::time::Instant::now() + Duration::from_secs(45);
-             let bridge = BridgeFixture::new(
--                Arc::new(PendingClient(MockLlmClient::new(Vec::new()))),
-+                Arc::new(PendingClient(
-+                    MockLlmClient::new(Vec::new()),
-+                    entered.clone(),
-+                )),
-                 "child-model".into(),
-                 depth,
-             )
--            .with_deadline(Some(
--                tokio::time::Instant::now() + Duration::from_millis(500),
--            ))
-+            .with_deadline(Some(deadline))
-             .with_gate(Some(
-                 crate::tools::codemode::NestedCallGate::admitting_for_test(),
-             ));
--            let response = tokio::time::timeout(
--                Duration::from_secs(5),
--                bridge.dispatch_rlm("bounded nested context".into(), None),
--            )
-+            let mut dispatch =
-+                std::pin::pin!(bridge.dispatch_rlm("bounded nested context".into(), None));
-+            tokio::time::timeout(Duration::from_secs(45), async {
-+                tokio::select! {
-+                    biased;
-+                    () = entered.notified() => {}
-+                    response = &mut dispatch => panic!(
-+                        "the nested call ended before reaching the model: {:?}",
-+                        response.error
-+                    ),
-+                }
-+            })
-             .await
--            .expect("a child must not replace the inherited budget");
-+            .expect("the nested call must reach the model");
-+            tokio::time::pause();
-+            tokio::time::advance(
-+                deadline.saturating_duration_since(tokio::time::Instant::now())
-+                    + Duration::from_millis(1),
-+            )
-+            .await;
-+            tokio::time::resume();
-+            let response = tokio::time::timeout(Duration::from_secs(10), &mut dispatch)
-+                .await
-+                .expect("a child must not replace the inherited budget");
-             assert!(
-                 response
-                     .error
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @Android-Login-Analysis
++---
++A command `ask` rule in `permissions.toml` now prompts for every spelling of that command, including a full path, quoting, a wrapper or a chained command, as `deny` rules already did.
+```
+
+**File**: `changes/auto-review-known-arguments.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @manus-pi, @zachary-satterly
++---
++Auto-Review now runs a shell command without review only when it recognizes the whole argument list. Options that run other programs, package installers such as `npm install` and `pip install`, `cmake`, `ninja`, programs named by path, commands that change shell variables or settings, and options it does not know go to the reviewer. Ordinary reads, tests, builds and simple workspace writes still run on their own.
+```
+
+**File**: `changes/auto-review-target-directory.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @yjhannis
++---
++Auto-Review reads the target directory of `cp`, `mv`, `ln` and `install` in every spelling the tools accept, so copies into protected folders or outside the workspace are held.
+```
+
+**File**: `changes/automation-due-trigger-retry-pause.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++When a delayed task is due but cannot start yet, Codewhale now pauses for a second before trying again instead of retrying nonstop and using a full CPU core.
+```
+
+**File**: `changes/deny-rules-run-time-subcommand.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Security
++---
++A `deny` or `ask` command rule such as `git push` now holds when the subcommand is a variable, substitution or glob that is only known when the command runs. Commands with run-time arguments elsewhere, such as `git log $FLAGS`, still run.
+```
+
+**File**: `changes/fix-composer-collapsed-selection.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++Text you type or paste after pressing Shift with an arrow, Home or End key that selected nothing no longer disappears on the next keystroke.
+```
+
+**File**: `changes/fix-config-edit-editor-arguments.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++---
++section: Fixed
++---
++`codewhale config edit` now accepts an editor with arguments on macOS and Linux, such as `EDITOR="code --wait"`. It ignores a blank `VISUAL` and says so when the setting names no editor to run.
 ```
 
 ---
 
-### Incident Patch 2: `b1299faa` (2026-12-21)
-**Commit Message**: fix(engine): scale the prior cost check by the session's peak
+### Incident Patch 2: `c626c661` (2026-12-22)
+**Commit Message**: fix(trust): apply folder trust to Fleet selection everywhere and say so
 
-Behaviour: Correcting a large request's cost down to nothing no longer blocks later cost updates, or a Runtime API save, for the smaller requests left in the session.
+The merged fix gated a folder's Fleet at three launch sites. Sub-agents,
+app-server and the manager resolved it through load_effective_roster without
+that check. The decision now lives in resolve_selected_fleet, so every caller
+gets the same answer, and --no-project-config is honoured there too. The
+personal selection still applies in every folder.
 
-When a request's cost is revised, the session total is reduced by the old amount and raised by the new one. Taking a large amount off a total leaves the remainder with the rounding error of the large total. The next revision of a small request compared its old cost with that remainder and allowed a fixed 2.2e-16. Over 200,000 random sessions with one request of 1 to 60 corrected to zero and one of up to 0.005 left, that check refused 40.9%. An allowance relative to the current total still refused 11.4%.
+A skipped .env or Fleet was silent. Startup, exec and serve now name what was
+ignored and how to trust the folder. Choosing a Fleet for an untrusted folder
+is refused with the reason instead of saving a choice that would not apply.
 
-The error scales with the largest total the session has reached, which is already saved as the displayed cost high-water mark. Both checks now use one rule: the allowance is the larger of the previous fixed step and one part in 1e12 of that peak. It refused none of the same sessions. On a session that peaked at 1,000 it is a billionth of a unit, so a lost contribution is still refused.
+The .env loader moves from lib.rs to workspace_dotenv.rs unchanged apart from
+reading and applying being separate steps, which keeps lib.rs under budget.
+Tests that select a folder Fleet now trust the folder first.
 
-The same drift could refuse a save through merge_legacy, which #7887 
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `changes/session-cost-rounding.md` (modified, +1/-1)
+**File**: `changes/fix-folder-trust-env-and-fleet.md` (added, +5/-0)
 ```diff
-@@ -4,4 +4,4 @@ issues: #7886
- prs: #7887
- credit: @lisniuse
- ---
--Saving a resumed session through the Runtime API no longer fails with a server error when the same request costs add up to a very slightly different total in a different order.
-+Saving a resumed session through the Runtime API no longer fails with a server error when the same request costs add up to a very slightly different total in a different order. The same rounding no longer blocks later cost updates after a large request's cost is corrected down.
+@@ -0,0 +1,5 @@
++---
++section: Security
++credit: @Zechariah-0703
++---
++**Trust a folder before its keys and Fleet apply.** Codewhale now uses the API keys in a folder's `.env`, and the Fleet that folder selects, only when you trust the folder. This also covers sub-agents. If something was ignored, Codewhale says what and how to trust the folder: run `/trust on --save` there, then start Codewhale again. Your own keys and Fleet choice work everywhere, as before.
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +5/-0)
+**File**: `crates/engine/src/fleet/identity.rs` (modified, +2/-0)
 ```diff
-@@ -18,6 +18,7 @@ pub use permission_rules::{
-     StandingGrantView, StandingGrantsListing, StandingRuleIneligible,
- };
- use session_cost::merge_legacy;
-+pub(crate) use session_cost::require_prior_spend;
- pub(super) use tool_receipts::redact_runtime_tool_history;
- pub use tool_receipts::{receipt_secret_values, tool_receipt_detail};
- use workspace_mcp::WorkspaceMcpAuth;
-@@ -10405,24 +10406,28 @@ impl RuntimeThreadManager {
-                 old_primary.usd,
-                 all.parent.cost_usd,
-                 primary.usd,
-+                cost.displayed_cost_high_water_usd,
-             )?;
-             merge_legacy(
-                 &mut cost.session_cost_cny,
-                 old_primary.cny,
-                 all.parent.cost_cny,
-                 primary.cny,
-+                cost.displayed_cost_high_water_cny,
-             )?;
-             merge_legacy(
-                 &mut cost.subagent_cost_usd,
-                 old_aux.usd,
-                 all.routed_children.cost_usd,
-                 auxiliary.usd,
-+                cost.displayed_cost_high_water_usd,
-             )?;
-             merge_legacy(
-                 &mut cost.subagent_cost_cny,
-                 old_aux.cny,
-                 all.routed_children.cost_cny,
-                 auxiliary.cny,
-+                cost.displayed_cost_high_water_cny,
-             )?;
-             let combined = all.combined();
-             for (total, old, all, current) in [
+@@ -591,6 +591,7 @@ model = "qwen/qwen3.7-plus"
+         )
+         .unwrap();
+         save_fleet(&fleet, FleetScope::Workspace, workspace.path()).unwrap();
++        crate::test_support::trust_workspace(workspace.path());
+         set_selected(&fleet.name, FleetScope::Workspace, workspace.path()).unwrap();
+         let roster = load_effective_roster(&Default::default(), workspace.path(), None);
+         assert!(
+@@ -886,6 +887,7 @@ model = "qwen/qwen3.7-plus"
+         let workspace = tempfile::TempDir::new().expect("workspace");
+         let fleets = workspace.path().join(".codewhale/fleets");
+         std::fs::create_dir_all(&fleets).unwrap();
++        crate::test_support::trust_workspace(workspace.path());
+         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
+         std::fs::write(
+             fleets.join("broken.toml"),
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager/session_cost.rs` (modified, +54/-19)
+**File**: `crates/engine/src/fleet/manager.rs` (modified, +5/-5)
 ```diff
-@@ -1,21 +1,37 @@
- const SUMMATION_ORDER_TOLERANCE: f64 = 1e-12;
+@@ -3753,7 +3753,6 @@ mod tests {
+         provider: Option<&str>,
+     ) {
+         use crate::fleet::store::{FleetFile, FleetMember, FleetScope, save_fleet, set_selected};
+-
+         let mut fleet = FleetFile::new("Manager Test Fleet".to_string(), None).unwrap();
+         fleet.members = members
+             .iter()
+@@ -3770,6 +3769,7 @@ mod tests {
+             })
+             .collect();
+         save_fleet(&fleet, FleetScope::Workspace, workspace).unwrap();
++        crate::test_support::trust_workspace(workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, workspace).unwrap();
+     }
  
--fn covers_sources(total: f64, sources: f64) -> bool {
-+fn covers_sources(total: f64, sources: f64, peak: f64) -> bool {
-+    let scale = if peak.is_finite() {
-+        total.max(peak)
-+    } else {
-+        total
-+    };
-     total.is_finite()
-         && sources.is_finite()
-         && total >= 0.0
-         && sources >= 0.0
--        && total + f64::EPSILON.max(total * SUMMATION_ORDER_TOLERANCE) >= sources
-+        && total + f64::EPSILON.max(scale * SUMMATION_ORDER_TOLERANCE) >= sources
+@@ -6937,6 +6937,7 @@ esac
+         let tmp = TempDir::new().unwrap();
+         let fleets = tmp.path().join(".codewhale/fleets");
+         std::fs::create_dir_all(&fleets).unwrap();
++        crate::test_support::trust_workspace(tmp.path());
+         std::fs::write(fleets.join("selected"), "Broken\n").unwrap();
+         std::fs::write(
+             fleets.join("broken.toml"),
+@@ -6958,11 +6959,10 @@ esac
+             )
+             .expect_err("a broken explicit Fleet must block dispatch");
+ 
++        let message = format!("{error:#}");
+         assert!(
+-            error
+-                .to_string()
+-                .contains("Selected folder Fleet `Broken` is invalid or unreadable"),
+-            "{error:#}"
++            message.contains("Selected folder Fleet `Broken` is invalid or unreadable"),
++            "{message}"
+         );
+         assert!(manager.rebuild_state().unwrap().runs.is_empty());
+     }
+```
+
+**File**: `crates/engine/src/fleet/members.rs` (modified, +3/-0)
+```diff
+@@ -700,6 +700,7 @@ mod tests {
+         let model = "shared-wire-model";
+         let fleet = fleet_with(Some(("TeamA", model)), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "teama", model, &[]).unwrap(),
+@@ -729,6 +730,7 @@ mod tests {
+         let (_temp, _home, workspace) = isolated_workspace();
+         let fleet = fleet_with(Some(("meta", "muse-spark-1.3")), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "MUSE", "muse-spark-1.3", &[]).unwrap(),
+@@ -885,6 +887,7 @@ mod tests {
+         let lower = "preview-fixture";
+         let fleet = fleet_with(Some(("openrouter", upper)), &[]);
+         save_fleet(&fleet, FleetScope::Workspace, &workspace).unwrap();
++        crate::test_support::trust_workspace(&workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, &workspace).unwrap();
+         assert!(matches!(
+             add_fleet_model(&workspace, "openrouter", lower, &[]).unwrap(),
+```
+
+**File**: `crates/engine/src/fleet/store.rs` (modified, +53/-3)
+```diff
+@@ -279,6 +279,10 @@ pub enum FleetStoreError {
+     Parse { path: String, message: String },
+     #[error("a fleet named `{name}` already exists at {path}; rename it or choose another name")]
+     NameTaken { name: String, path: String },
++    #[error(
++        "this folder cannot choose a Fleet because it is not trusted, or --no-project-config is on; run /trust on --save first, or select the Fleet for yourself"
++    )]
++    FolderNotTrusted,
+ }
+ 
+ impl FleetStoreError {
+@@ -305,6 +309,9 @@ impl FleetStoreError {
+             Self::NameTaken { name, path } => tr(locale, MessageId::FleetStoreErrorNameTaken)
+                 .replace("{name}", name)
+                 .replace("{path}", path),
++            Self::FolderNotTrusted => {
++                tr(locale, MessageId::FleetStoreErrorFolderNotTrusted).into_owned()
++            }
+         }
+     }
+ }
+@@ -995,16 +1002,34 @@ pub fn delete_fleet(
+ /// The active selection: workspace selection wins, then the personal
+ /// user-global default. Each file is scope-explicit; a workspace selection
+ /// can never hide the personal Fleet — the personal default is only overridden
+-/// for this folder, visibly.
++/// for this folder, visibly. A folder that is not trusted, or a session started
++/// with `--no-project-config`, uses only the personal selection.
+ pub fn resolve_selected_fleet(workspace: &Path) -> Result<Option<SelectedFleet>, FleetStoreError> {
+-    resolve_selected_fleet_with_workspace(workspace, true)
++    resolve_selected_fleet_with_workspace(workspace, workspace_selection_allowed(workspace))
 +}
 +
-+pub(crate) fn require_prior_spend(total: f64, prior: f64, peak: f64) -> std::io::Result<()> {
-+    if covers_sources(total, prior, peak) {
-+        return Ok(());
++fn workspace_selection_allowed(workspace: &Path) -> bool {
++    super::roster::project_agent_profiles_enabled()
++        && codewhale_runtime::config::is_workspace_trusted(workspace)
++}
++
++/// The Fleet this folder selects but an untrusted session does not use.
++#[must_use]
++pub fn ignored_workspace_selection(workspace: &Path) -> Option<String> {
++    let dir = workspace_fleets_dir(workspace);
++    if workspace_selection_allowed(workspace)
++        || personal_fleets_dir().is_ok_and(|personal| personal == dir)
++    {
++        return None;
 +    }
-+    Err(std::io::Error::new(
-+        std::io::ErrorKind::InvalidData,
-+        "usage projection is missing its prior monetary contribution",
-+    ))
++    read_selection(&dir)
  }
  
- pub(super) fn merge_legacy(
-     total: &mut f64,
-     old: f64,
-     all: f64,
-     current: f64,
-+    peak: f64,
- ) -> anyhow::Result<()> {
-     anyhow::ensure!(
--        covers_sources(*total, old) && covers_sources(all, current),
-+        covers_sources(*total, old, peak) && covers_sources(all, current, all),
-         "session cost has no exact legacy/source decomposition"
-     );
-     *total = (*total - old).max((all - current).max(0.0)) + old;
-@@ -31,19 +47,19 @@ mod tests {
-         let mut saved = (0.1_f64 + 0.4) + 1.8;
-         let by_source = (0.1_f64 + 1.8) + 0.4;
-         assert_eq!(saved.next_up(), by_source);
--        merge_legacy(&mut saved, by_source, 0.0, 0.0).unwrap();
-+        merge_legacy(&mut saved, by_source, 0.0, 0.0, 0.0).unwrap();
-         assert_eq!(saved, by_source);
--        merge_legacy(&mut saved, by_source, by_source, by_source).unwrap();
-+        merge_legacy(&mut saved, by_source, by_source, by_source, 0.0).unwrap();
-         assert_eq!(saved, by_source);
-     }
- 
-     #[test]
-     fn reordered_runtime_costs_preserve_legacy_spend() {
-         let mut saved = 3.25;
-         let runtime = 2.3_f64;
--        merge_legacy(&mut saved, 2.0, runtime, runtime.next_up()).unwrap();
-+        merge_legacy(&mut saved, 2.0, runtime, runtime.next_up(), 0.0).unwrap();
-         assert_eq!(saved, 3.25);
--        merge_legacy(&mut saved, 2.0, 5.0, 3.0).unwrap();
-+        merge_legacy(&mut saved, 2.0, 5.0, 3.0, 0.0).unwrap();
-         assert_eq!(saved, 4.0);
-     }
- 
-@@ -55,42 +71,61 @@ mod tests {
-         let mut saved = costs.iter().fold(0.0_f64, |total, cost| total + cost);
-         let by_source = costs.iter().rev().fold(0.0_f64, |total, cost| total + cost);
-         assert!(by_source > saved.next_up().next_up());
--        merge_legacy(&mut saved, by_source, 0.0, 0.0).unwrap();
-+        merge_legacy(&mut saved, by_source, 0.0, 0.0, 0.0).unwrap();
-         assert_eq!(saved, by_source);
-     }
- 
-     #[test]
-     fn inconsistent_costs_still_block_publication() {
-         let mut saved = 2.3_f64;
-         let larger = saved + 1e-9;
--        assert!(merge_legacy(&mut saved, larger, 0.0, 0.0).is_err());
--        assert!(merge_legacy(&mut saved, 0.0, 2.3, larger).is_err());
--        assert!(merge_legacy(&mut saved, 2.4, 0.0, 0.0).is_err());
-+        assert!(merge_legacy(&mut saved, larger, 0.0, 0.0, 0.0).is_err());
-+        assert!(merge_legacy(&mut saved, 0.0, 2.3, larger, 0.0).is_err());
-+        assert!(merge_legacy(&mut saved, 2.4, 0.0, 0.0, 0.0).is_err());
-         assert_eq!(saved, 2.3);
-     }
- 
-     #[test]
-     fn small_amounts_keep_the_existing_absolute_tolerance() {
-         let mut saved = 0.25;
-         let sources = saved + f64::EPSILON;
--        merge_legacy(&mut saved, sources, 0.0, 0.0).unwrap();
-+        merge_legacy(&mut saved, sources, 0.0, 0.0, 0.0).unwrap();
-         assert_eq!(saved, sources);
-     }
- 
-     #[test]
-     fn the_allowance_scales_with_the_total_and_keeps_its_floor() {
--        assert!(super::covers_sources(1000.0, 1000.0 + 5e-10));
--        assert!(!super::covers_sources(1000.0, 1000.0 + 2e-9));
--        assert!(super::covers_sources(0.0, f64::EPSILON));
--        assert!(!super::covers_sources(0.0, 2.0 * f64::EPSILON));
-+        assert!(super::covers_sources(1000.0, 1000.0 + 5e-10, 0.0));
-+        assert!(!super::covers_sources(1000.0, 1000.0 + 2e-9, 0.0));
-+        assert!(super::covers_sources(0.0, f64::EPSILON, 0.0));
-+        assert!(!super::covers_sources(0.0, 2.0 * f64::EPSILON, 0.0));
+ /// Resolve the active Fleet selection, ignoring workspace-local
+ /// `.codewhale/fleets/selected` when `allow_workspace_selection` is `false`
+ /// (untrusted workspace or `--no-project-config`). Personal user-global
+ /// selection still applies.
+-pub fn resolve_selected_fleet_with_workspace(
++fn resolve_selected_fleet_with_workspace(
+     workspace: &Path,
+     allow_workspace_selection: bool,
+ ) -> Result<Option<SelectedFleet>, FleetStoreError> {
+@@ -1101,6 +1126,9 @@ pub fn set_selected(
+     scope: FleetScope,
+     workspace: &Path,
+ ) -> Result<PathBuf, FleetStoreError> {
++    if scope == FleetScope::Workspace && !workspace_selection_allowed(workspace) {
++        return Err(FleetStoreError::FolderNotTrusted);
 +    }
-+
-+    #[test]
-+    fn a_large_cost_corrected_to_zero_does_not_block_a_session_save() {
-+        let (large, small) = (40.0_f64, 0.001_f64);
-+        let peak = large + small;
-+        let mut saved = peak - large;
-+        assert!(!super::covers_sources(saved, small, saved));
-+        merge_legacy(&mut saved, small, 0.0, 0.0, peak).unwrap();
-+        assert_eq!(saved, small);
-+    }
-+
-+    #[test]
-+    fn a_high_peak_does_not_hide_a_real_deficit() {
-+        assert!(super::require_prior_spend(0.001, 0.001 + 5e-10, 1000.0).is_ok());
-+        assert!(super::require_prior_spend(0.001, 0.00
-```
-
-**File**: `crates/engine/src/session_manager.rs` (modified, +3/-6)
-```diff
-@@ -10,6 +10,7 @@ use crate::approval_log::{ApprovalReceipt, ApprovalReceiptStore, ApprovalReplay}
- use crate::model_routing::AutoRouteReceipt;
- use crate::project_context::find_git_root;
- use crate::route_runtime::ContextWindowResolution;
-+use crate::runtime_threads::manager::require_prior_spend;
- use crate::tools::goal::{GoalPauseReason, GoalSnapshot};
- use crate::tools::plan::PlanSnapshot;
- use crate::tools::todo::TodoListSnapshot;
-@@ -1599,12 +1600,8 @@ impl SessionCostSnapshot {
-         } else {
-             (&mut self.subagent_cost_usd, &mut self.subagent_cost_cny)
-         };
--        if *usd + f64::EPSILON < old_usd || *cny + f64::EPSILON < old_cny {
--            return Err(io::Error::new(
--                io::ErrorKind::InvalidData,
--                "usage projection is missing its prior monetary contribution",
--            ));
--        }
-+        require_prior_spend(*usd, old_usd, self.displayed_cost_high_water_usd)?;
-+        require_prior_spend(*cny, old_cny, self.displayed_cost_high_water_cny)?;
-         if previous.is_some_and(|old| {
-             self.priced_turns < old.priced
-                 || self.unpriced_turns < old.unpriced
-```
-
-**File**: `crates/engine/src/session_manager/test_cases_01.rs` (modified, +61/-0)
-```diff
-@@ -1611,6 +1611,67 @@
-         assert_eq!(loaded.metadata.cost.accounted_usage_sources.len(), 1);
-     }
+     let (root, dir) = ensure_fleets_dir(scope, workspace)?;
+     let name = name.trim();
+     let exists_in_scope = |target: FleetScope| {
+@@ -1352,6 +1380,7 @@ mod tests {
+         .unwrap();
+         let fleet = sample_fleet();
+         assert!(save_fleet(&fleet, FleetScope::Workspace, linked.path()).is_err());
++        crate::test_support::trust_workspace(linked.path());
+         assert!(set_selected("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
+         assert!(delete_fleet("DeepSeek Flash", FleetScope::Workspace, linked.path()).is_err());
+         assert_eq!(std::fs::read_dir(outside.path()).unwrap().count(), 0);
+@@ -1909,6 +1938,26 @@ role = "scout"
  
-+    #[test]
-+    fn a_large_request_corrected_to_zero_does_not_block_later_cost_updates() {
-+        use crate::cost_status::{
-+            EffectiveRouteEnvelope, NativeUsageSource, RuntimeUsageMissingReason,
-+            UsageSourceContribution, UsageSpendOwner, usage_source_fingerprint,
-+        };
-+        use crate::llm_client::ProviderUsageCoverage;
-+
-+        let route = EffectiveRouteEnvelope::capture_observed(
-+            ProviderKind::Deepseek,
-+            "deepseek",
-+            "deepseek-v4-flash",
-+            Some("https://api.deepseek.com/v1"),
-+            Utc::now(),
+         // Workspace selection overrides for this folder only.
+         save_fleet(&fleet, FleetScope::Workspace, ws.path()).unwrap();
++        assert!(matches!(
++            set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()),
++            Err(FleetStoreError::FolderNotTrusted)
++        ));
++        std::fs::write(
++            workspace_fleets_dir(ws.path()).join(SELECTED_FILE),
++            "DeepSeek Flash\n",
++        )
++        .unwrap();
++        assert_eq!(
++            selected_fleet(ws.path()).map(|selected| selected.scope),
++            Some(FleetScope::Personal),
++            "an untrusted folder's selection is not used"
 +        );
-+        let revise = |source: &NativeUsageSource, input_tokens, coverage| {
-+            source.prepare(
-+                &route,
-+                &codewhale_models::Usage {
-+                    input_tokens,
-+                    ..Default::default()
-+                },
-+                coverage,
-+                RuntimeUsageMissingReason::RequestOutcomeUnknown,
-+            )
-+        };
-+        let corrected = |small_tokens| {
-+            let large = NativeUsageSource::capture("large", UsageSpendOwner::Primary);
-+            let small = NativeUsageSource::capture("small", UsageSpendOwner::Primary);
-+            let mut cost = SessionCostSnapshot::default();
-+            for record in [
-+                revise(&large, 40_000_000, ProviderUsageCoverage::Incomplete),
-+                revise(&small, small_tokens, ProviderUsageCoverage::Incomplete),
-+                revise(&large, 0, ProviderUsageCoverage::Rejected),
-+            ] {
-+                cost.project_usage_record(&record).unwrap();
-+            }
-+            (cost, small)
-+        };
-+        let key = usage_source_fingerprint("small");
-+        let tokens = (1..500)
-+            .find(|tokens| {
-+                let (cost, _) = corrected(*tokens);
-+                cost.session_cost_cny + f64::EPSILON < cost.accounted_usage_sources[&key].cny
-+            })
-+            .expect("a large correction leaves the total short of the remaining request");
-+
-+        let (mut cost, small) = corrected(tokens);
-+        let settled = revise(&small, tokens + 1, ProviderUsageCoverage::Reported);
-+        cost.project_usage_record(&settled).unwrap();
-+        let expected = UsageSourceContribution::for_record(&settled);
-+        assert!((cost.session_cost_usd - expected.usd).abs() < 1e-12);
-+        assert!((cost.session_cost_cny - expected.cny).abs() < 1e-12);
-+        assert_eq!((cost.priced_turns, cost.unpriced_turns), (1, 0));
-+
-+        let (mut short, small) = corrected(tokens);
-+        short.session_cost_cny = 0.0;
-+        let settled = revise(&small, tokens + 1, ProviderUsageCoverage::Reported);
-+        assert!(short.project_usage_record(&settled).is_err());
-+    }
-+
-     /// The USD and CNY totals a snapshot reports are projections of one
-     /// dual-currency accumulation, never two independent sums that could
-     /// disagree (#4939).
++        assert_eq!(
++            ignored_workspace_selection(ws.path()).as_deref(),
++            Some("DeepSeek Flash")
++        );
++        crate::test_support::trust_workspace(ws.path());
++        assert_eq!(ignored_workspace_selection(ws.path()), None);
+         set_selected("DeepSeek Flash", FleetScope::Workspace, ws.path()).unwrap();
+         let sel = selected_fleet(ws.path()).expect("selected");
+         assert_eq!(sel.scope, FleetScope::Workspace);
+@@ -1927,6 +1976,7 @@ role = "scout"
+         let dir = workspace_fleets_dir(ws.path());
+         std::fs::create_dir_all(&dir).unwrap();
+         std::fs::write(dir.join(SELECTED_FILE), "Missing Fleet\n").unwrap();
++        crate::test_support::trust_workspace(ws.path());
+ 
+         let erro
+```
+
+**File**: `crates/engine/src/tools/subagent/tests/roster_routes.rs` (modified, +5/-0)
+```diff
+@@ -498,6 +498,7 @@ async fn selected_fleet_capability_and_broken_selection_refuse_actual_start() {
+         "id":"visual-review", "role":"reviewer", "provider":"deepseek", "model":"deepseek-v4-flash", "requires":["vision"]
+     })).unwrap());
+     let path = save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
+     let context =
+@@ -552,6 +553,7 @@ async fn selected_models_reach_exact_provider_and_off_list_refuses_before_admiss
+         "id":"review-choice", "role":"reviewer", "provider":"openrouter", "model":"qwen/qwen3.7-plus"
+     })).unwrap());
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 2);
+     let context = ToolContext::new(root.path()).with_state_namespace("shortlist-consumer");
+@@ -688,6 +690,7 @@ async fn shortlisted_model_on_multiple_providers_requires_exact_selector() {
+         );
+     }
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let manager = new_shared_subagent_manager(root.path().to_path_buf(), 1);
+     let context = ToolContext::new(root.path()).with_state_namespace("ambiguous-model-consumer");
+@@ -823,6 +826,7 @@ async fn fleet_editor_save_reload_reaches_type_only_admission_without_a_model_re
+         .unwrap(),
+     );
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+ 
+     drop(fixture_client);
+@@ -945,6 +949,7 @@ model = "deepseek-v4-pro"
+         fleet.members.push(serde_json::from_value(member).unwrap());
+     }
+     save_fleet(&fleet, FleetScope::Workspace, root.path()).unwrap();
++    crate::test_support::trust_workspace(root.path());
+     set_selected(&fleet.name, FleetScope::Workspace, root.path()).unwrap();
+     let config = codewhale_plugins::providers::load_config(Some(config_path), None).unwrap();
+     let overrides = config.subagent_model_overrides();
+```
+
+**File**: `crates/engine/src/tools/workflow/shortlist_tests.rs` (modified, +2/-0)
+```diff
+@@ -30,6 +30,7 @@ impl RouteFixture {
+         // refuses another thread's environment guard.
+         let fleet = FleetFile::new("Workflow fixture".into(), None).expect("empty saved Fleet");
+         save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save fixture Fleet");
++        crate::test_support::trust_workspace(workspace);
+         set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select fixture Fleet");
+         let (parent, parent_calls, _, _) = tests::fake_chat_client_capturing("parent route").await;
+         let (target, target_calls, target_bodies, _) =
+@@ -181,6 +182,7 @@ fn select_role(workspace: &Path, model: &str, provider: &str) {
+     ))
+     .expect("saved roster");
+     save_fleet(&fleet, FleetScope::Workspace, workspace).expect("save selected roster");
++    crate::test_support::trust_workspace(workspace);
+     set_selected(&fleet.name, FleetScope::Workspace, workspace).expect("select roster");
+ }
+ 
+```
+
+**File**: `crates/localization/locales/ca.json` (modified, +1/-0)
+```diff
+@@ -1808,6 +1808,7 @@
+   "FleetStoreErrorIo": "no s'ha pogut llegir {path}: {message}",
+   "FleetStoreErrorParse": "no s'ha pogut analitzar {path}: {message}",
+   "FleetStoreErrorNameTaken": "ja existeix un equip anomenat `{name}` a {path}; canvia-li el nom o tria'n un altre",
++  "FleetStoreErrorFolderNotTrusted": "Aquesta carpeta no pot triar un Fleet perquè no és de confiança o perquè --no-project-config està activat. Executeu primer /trust on --save o seleccioneu el Fleet per a vós.",
+   "FleetModelsEmpty": "El teu equip és només el model de la sessió. Afegeix-ne un: /fleet add <provider> <model> [role…] (o ⇧F en una fila de /model).",
+   "FleetResultFinished": "Finalitzada",
+   "FleetResultPassed": "Superada",
 ```
 
 ---
 
-### Incident Patch 3: `db09d0d9` (2026-12-21)
-**Commit Message**: fix(release): package the license and notices with codewhale-tui-persistence
+### Incident Patch 3: `a09cc877` (2026-12-22)
+**Commit Message**: Update QuickJS for RUSTSEC-2026-0709
 
-The crate split out in a9346200286 (#7871) is on the publish list but had no codewhale-notices folder. The package preflight on 14d1819ab21 failed on it after 55 minutes: LICENSE, THIRD_PARTY_NOTICES.md and docs/THIRD_PARTY_NOTICES.md were missing from the archive (run 50750908752). All other crates and both npm packages were in sync. publish-crates.sh runs the same check before it uploads anything, so publishing 0.10.6 would have stopped there.
+rquickjs-sys before 0.15.0 bundles a QuickJS snapshot with known
+memory-safety bugs. The advisory was published while the 0.10.6 release
+checks were running, and cargo-deny now fails on 0.14.0. Move rquickjs,
+rquickjs-core, rquickjs-macro and rquickjs-sys to 0.15.0.
 
-sync-package-notices.sh writes these copies. It now has a --check mode, and the version job runs it on every push, so a new crate without them fails in seconds rather than at release time.
+Only tests use the engine now: the terminal whale has been drawn natively
+since the dots module became test-only. v0.10.5 locks the same 0.14.0 and
+does run its own bundled whale script in it.
 
-No-behaviour-change: only packaged license files, a CI step and the release runbook change.
+Checks on macOS: cargo deny advisories pass; clippy is clean for
+codewhale-tui and codewhale-app-server with all targets and features;
+7,292 library tests in those two packages pass, 6 skipped; the
+OpenHarmony dependency check passes.
 
-Checked on macOS: --check passes for 49 packages here, fails naming the three files without them, and names a file that differs by one byte. cargo package --list now includes all three files. The full archive verification runs on GitHub once this is on main.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -187,6 +187,8 @@ jobs:
-         run: python3 scripts/check-bundled-plugin-claims.py
-       - name: Check docs version drift
-         run: python3 scripts/check-docs-drift.py --version-drift-only
-+      - name: Check packaged license and notices
-+        run: ./scripts/release/sync-package-notices.sh --check
-       - name: Check OHOS dependency graph
-         run: ./scripts/release/check-ohos-deps.sh
-       - name: Check release helper contracts
-```
-
-**File**: `crates/tui-persistence/codewhale-notices/LICENSE` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+MIT License
-+
-+Copyright (c) 2024-2025 DeepSeek-TUI Contributors
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
-```
-
-**File**: `crates/tui-persistence/codewhale-notices/THIRD_PARTY_NOTICES.md` (added, +1039/-0)
-```diff
-@@ -0,0 +1,1039 @@
-+# Third-party notices
-+
-+Source vendored or ported into this repository, beyond the crates resolved by
-+Cargo (whose licences are enforced by `deny.toml`).
-+
-+## pi (`pi-mono`) — MIT
-+
-+`crates/config/src/device_code.rs` is a Rust port of pi's OAuth device-code
-+polling loop and verification-URI check:
-+
-+- `packages/ai/src/auth/oauth/device-code.ts` (`pollOAuthDeviceCodeFlow`,
-+  the RFC 8628 polling behaviours)
-+- `packages/ai/src/auth/oauth/xai.ts` (`validateVerificationUri`)
-+
-+Upstream: <https://github.com/badlogic/pi-mono>
-+
-+```
-+MIT License
-+
-+Copyright (c) 2025 Mario Zechner
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
-+```
-+
-+## OpenAI Codex (`codex-rs`) — Apache-2.0
-+
-+`crates/tui/src/tui/frame_rate_limiter.rs` is adapted from Codex's TUI draw-rate
-+limiter, `codex-rs/tui/src/tui/frame_rate_limiter.rs`. It was simplified for a
-+poll-based render loop; the file header records the change.
-+
-+Upstream: <https://github.com/openai/codex>
-+
-+The App Server request-ID, RPC envelope and initialization contracts in
-+`crates/app-server-protocol/src/{rpc,lifecycle}.rs` are adapted from official
-+Codex `rust-v0.166.0`, commit `6ff1e1ca3b30fc8b914720681fcf5fe62e95f856`.
-+The changes and exact source paths are recorded in that crate's `UPSTREAM.md`.
-+The crate retains `LICENSE-APACHE`, `LICENSE-MIT` and the upstream `NOTICE`;
-+its combined license expression is `MIT AND Apache-2.0`.
-+
-+Upstream NOTICE, retained unchanged:
-+
-+```text
-+OpenAI Codex
-+Copyright 2025 OpenAI
-+
-+This project includes code derived from [Ratatui](https://github.com/ratatui/ratatui), licensed under the MIT license.
-+Copyright (c) 2016-2022 Florian Dehau
-+Copyright (c) 2023-2025 The Ratatui Developers
-+```
-+
-+```
-+Copyright 2025 OpenAI
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+```
-+
-+The full Apache License 2.0 text ships in this repository at
-+`patches/unicode-width-0.2.2/LICENSE-APACHE`.
-+
-+## Cordis, schemastery and cosmokit (Shigma, via DeepSeek Harness) — MIT
-+
-+The embedded extension host bundle
-+(`crates/engine/extension-host/dist/codewhale-extension-host.mjs`) contains these
-+packages, as published by DeepSeek Harness:
-+
-+- `@deepseek-ai/cordis` 4.1.0
-+- `@deepseek-ai/schemastery` 3.19.0
-+- `@deepseek-ai/cosmokit` 1.9.0
-+
-+Upstream: <https://github.com/deepseek-ai/deepseek-harness> (`vendor/cordis`,
-+`vendor/schemastery`, `vendor/cosmokit`)
-+
-+```
-+MIT License
-+
-+Copyright (c) 2021-present Shigma
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
-+```
-+
-+## DeepSeek Harness 
-```
-
-**File**: `crates/tui-persistence/codewhale-notices/docs/THIRD_PARTY_NOTICES.md` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+# Third-party notices
-+
-+Codewhale is MIT licensed (see [`LICENSE`](../LICENSE)). Portions of it are
-+adapted from other open-source projects. Their copyright and permission
-+notices are reproduced here, and each adapted file carries an attribution
-+header pointing back to its origin.
-+
-+Rust crate dependencies are covered by `cargo deny` (see [`deny.toml`](../deny.toml))
-+and are not duplicated here; this file records source-level adaptations, where
-+the licence obligation travels with the code rather than with a package.
-+
-+---
-+
-+## pi-mono — credential resolution design
-+
-+- **Project:** pi-mono (<https://github.com/earendil-works/pi-mono>)
-+- **Author:** Mario Zechner
-+- **Licence:** MIT
-+- **Used in:** `crates/runtime/src/credentials/` and
-+  `crates/runtime/src/config/credential_resolve.rs`
-+- **What was taken:** the design of `packages/ai/src/auth/` — one type-tagged
-+  credential per provider, `modify` as the only serialized write path, a single
-+  stated precedence rule enforced in one place, an injectable auth context, and
-+  a resolution result that names its source. This is a design port into
-+  idiomatic synchronous Rust over Codewhale's existing stores, not a
-+  line-for-line copy; several doc comments are adapted closely.
-+
-+```
-+MIT License
-+
-+Copyright (c) 2025 Mario Zechner
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
-+```
-+
-+---
-+
-+## Other source-level adaptations
-+
-+These predate this file. Each already names its origin in a header comment on
-+the adapting file; they are listed here so the set is discoverable from one
-+place. Their licence text has not been reproduced below — that is a gap, not a
-+claim that none is required.
-+
-+| Codewhale file | Adapted from |
-+| --- | --- |
-+| `crates/tui/src/tui/frame_rate_limiter.rs` | `codex-rs/tui/src/tui/frame_rate_limiter.rs`, [openai/codex](https://github.com/openai/codex) |
-+| `crates/tui/src/tui/display_refresh.rs` | Grok CLI's host display-refresh probe |
-+| `patches/unicode-width-0.2.2/` | vendored patch; upstream `LICENSE-MIT` retained in-tree |
-+| `patches/crossterm-0.29.0/` | vendored patch (surrogate key-up handling in `src/event/sys/windows/parse.rs`, the change proposed upstream as crossterm-rs/crossterm#1073); upstream MIT `LICENSE` retained in-tree |
-```
-
-**File**: `docs/RELEASE_RUNBOOK.md` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ Every subsequent release must be signed. Confirm
- `codewhale-artifacts-sha256.txt.sig` is among the release assets before the
- release is announced.
+@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
  
--After changing `LICENSE`, `THIRD_PARTY_NOTICES.md` or `docs/THIRD_PARTY_NOTICES.md`, run `scripts/release/sync-package-notices.sh` and commit the refreshed package files. Cargo and npm archive checks compare their contents with these sources.
-+After adding a published crate, or changing `LICENSE`, `THIRD_PARTY_NOTICES.md` or `docs/THIRD_PARTY_NOTICES.md`, run `scripts/release/sync-package-notices.sh` and commit the refreshed package files. CI runs it with `--check`. Cargo and npm archive checks compare their contents with these sources.
+ ### Security
  
- `publish-crates.sh` requires Cargo 1.90 or newer for multi-package verification;
- this release-tool requirement is separate from the workspace's Rust 1.89 MSRV.
++- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
+ - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
+ - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
+ - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
 ```
 
-**File**: `scripts/release/sync-package-notices.sh` (modified, +28/-3)
+**File**: `Cargo.lock` (modified, +8/-8)
 ```diff
-@@ -1,6 +1,13 @@
- #!/usr/bin/env bash
- set -euo pipefail
+@@ -6879,19 +6879,19 @@ dependencies = [
  
-+check=false
-+case "${1:-}" in
-+  "") ;;
-+  --check) check=true ;;
-+  *) echo "usage: scripts/release/sync-package-notices.sh [--check]" >&2; exit 2 ;;
-+esac
-+
- cd "$(dirname "$0")/../.."
- source scripts/release/crates.sh
- metadata="$(cargo metadata --offline --locked --format-version 1 --no-deps)"
-@@ -10,8 +17,26 @@ for name in "${release_crates[@]}"; do
-   packages+=("$(dirname "$manifest")")
- done
+ [[package]]
+ name = "rquickjs"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a0a22bf72f515cc4189dd7c63d016f6de92a11eee98ddf7dd64794198f6eb34e"
++checksum = "7a4dcc7db1e888829a16605ecec1c3a9a77aced8f768f2edd8206aabfeeef5eb"
+ dependencies = [
+  "rquickjs-core",
+  "rquickjs-macro",
+ ]
  
-+stale=()
- for package in "${packages[@]}"; do
--  mkdir -p "$package/codewhale-notices/docs"
--  cp LICENSE THIRD_PARTY_NOTICES.md "$package/codewhale-notices/"
--  cp docs/THIRD_PARTY_NOTICES.md "$package/codewhale-notices/docs/"
-+  for document in LICENSE THIRD_PARTY_NOTICES.md docs/THIRD_PARTY_NOTICES.md; do
-+    copy="$package/codewhale-notices/$document"
-+    if cmp -s "$document" "$copy"; then
-+      continue
-+    fi
-+    if "$check"; then
-+      stale+=("${copy#"$PWD/"}")
-+      continue
-+    fi
-+    mkdir -p "$(dirname "$copy")"
-+    cp "$document" "$copy"
-+  done
- done
-+
-+if ((${#stale[@]})); then
-+  printf 'Missing or out of date: %s\n' "${stale[@]}" >&2
-+  echo "Run scripts/release/sync-package-notices.sh and commit the result." >&2
-+  exit 1
-+fi
-+"$check" && echo "Package notices OK: ${#packages[@]} packages match the repository's license and notices."
-+exit 0
+ [[package]]
+ name = "rquickjs-core"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6657979a24d543e5fc66f32cef2f47ca82ce8eb55cec5f7d59a12b7b570bbf24"
++checksum = "4e1d41096cc0f517c0549e590c4aeca7ddde905b5e8db4a30b184210378f5bc5"
+ dependencies = [
+  "async-lock",
+  "hashbrown 0.17.1",
+@@ -6901,9 +6901,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs-macro"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0a2ea9adb03b669c933482ff740b683cd36be7cef23891657a8ccb850401d286"
++checksum = "81590547a29773caee283d5c11185a51d3f3e7b99a311276ec57ffdd15c18e14"
+ dependencies = [
+  "convert_case 0.12.0",
+  "indexmap 2.14.2",
+@@ -6916,9 +6916,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs-sys"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cee271d0eeba64f0915b846cb7ae02e16faf3dfdffdca91731101d9d30fe3423"
++checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
+ dependencies = [
+  "bindgen",
+  "cc",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ monty = "1.7.0"
+ monty-types = "1.7.0"
+ ruff_python_parser = "=0.0.21"
+ reqwest = { version = "0.13.1", default-features = false, features = ["json", "rustls-no-provider", "socks"] }
+-rquickjs = { version = "0.14", features = ["futures"] }
++rquickjs = { version = "0.15", features = ["futures"] }
+ rustls = { version = "0.23.36", default-features = false, features = ["ring", "std", "tls12"] }
+ rusqlite = { version = "0.43.0", features = ["bundled"] }
+ serde = { version = "1.0.228", features = ["derive"] }
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -292,6 +292,7 @@ Codewhale v0.10.6 adds Agent View (`F6` or `/view`), which lists every conversat
+ 
+ ### Security
+ 
++- The QuickJS dependency moves to a release with memory-safety fixes (RUSTSEC-2026-0709). 0.10.5 used the affected version to draw the terminal whale from its own bundled script. The whale no longer uses QuickJS, and this version runs no JavaScript through it.
+ - Bundled web and extension dependencies move to patched `semver` releases, closing a denial-of-service advisory in version-range parsing (GHSA-rfgr-cjwv-66j6).
+ - When a request to Feishu fails, the bridge's log no longer contains the app secret or an access token. If you have shared a Feishu bridge log, reset the app secret.
+ - Credential files for Grok CLI, DeepSeek Harness and user-consented external provider logins stay unreachable from agent tools. MCP OAuth endpoints must be HTTPS or loopback HTTP, browser sign-in URLs are validated clean, unsafe MCP server and tool names are rejected, and reserved MCP metadata is stripped from tool responses.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7890** (2026-12-21): fix(runtime-sdk): bound HTTP error body reads before buffering (@NieZhuZhu)
-- **PR #7889** (2026-12-21): fix(feishu-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
-- **PR #7888** (2026-12-21): fix(paths): hash raw encoded path bytes in stable_hex (@NieZhuZhu)
-- **PR #7887** (2026-12-21): fix(engine): tolerate one ULP of session cost roundoff (@lisniuse)
-- **PR #7885** (2026-12-21): fix(plugins): enforce marketplace state 1 MiB limit before saving (@NieZhuZhu)
-- **PR #7884** (2026-12-21): fix(memory): allow reusing expired checkpoint keys without expected revision (@NieZhuZhu)
+- **PR #7932** (closed): fix(mcp): refuse mcp add for a name that already exists (@Hmbown)
+- **PR #7929** (closed): build(deps): bump the npm_and_yarn group across 3 directories with 1 update (@dependabot[bot])
+- **PR #7897** (closed): add PROJECT_OVERVIEW.md (@gaoxinghui2014-beep)
+- **PR #7896** (2026-12-22): fix(engine): treat omitted tool parameters as undeclared, not unsupported (@SparkofSpike)
+- **PR #7894** (2026-12-21): fix(telegram-bridge): avoid resurrecting cleared activeTurnId on interrupt (@NieZhuZhu)
+- **PR #7892** (2026-12-21): fix(memory): match opening fence marker and length in markdown import (@NieZhuZhu)
 
 ---
 
@@ -2666,39 +2466,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: keep two engine tests off fixed real-time budgets on slow Windows runners
+## X. security): tighten command review, path rules and session access
 
 **RULE**:
-When implementing operations in `crates/engine/src/extension_host/cohort_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a60adc41`: test: keep two engine tests off fixed real-time budgets on slow Windows runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6eba4a1`: security): tighten command review, path rules and session access. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/extension_host/cohort_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        crash_window: Duration::from_secs(5 * 60),
-    tokio::time::timeout(Duration::from_secs(60), async {
-        panic!(
-            "host wait timed out: status={:?}; {:?}",
-            manager.status(),
-            manager.diagnostics()
-        );
+ "codewhale-paths",
+ "tempfile",
+ "codewhale-sanitize",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        crash_window: Duration::from_secs(10),
-    tokio::time::timeout(Duration::from_secs(10), async {
-        panic!("host wait timed out: status={:?}", manager.status());
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a60adc41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6eba4a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

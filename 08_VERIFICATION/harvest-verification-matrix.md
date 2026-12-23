@@ -21193,3 +21193,8 @@
 | `CYCLE-20261223-J3RR` | `2026-12-23T03:23:47.031Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`2dc4d8b0...`) |
 | `CYCLE-20261223-JAPS` | `2026-12-23T03:23:56.032Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15551` | Yes (`3356cef2...`) |
 | `CYCLE-20261223-JFMJ` | `2026-12-23T03:24:02.395Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15552` | Yes (`16ed2ba0...`) |
+| `CYCLE-20261223-ZQ14` | `2026-12-23T03:36:42.376Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`48877a9c...`) |
+| `CYCLE-20261223-ZRZO` | `2026-12-23T03:36:44.916Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15472` | Yes (`84a4bead...`) |
+| `CYCLE-20261223-ZVGH` | `2026-12-23T03:36:49.409Z` | `Mahmud0808/TeleDrive` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15553` | Yes (`8292be38...`) |
+| `CYCLE-20261223-ZY4V` | `2026-12-23T03:36:52.879Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15554` | Yes (`e010d4f9...`) |
+| `CYCLE-20261223-01C6` | `2026-12-23T03:36:57.030Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15555` | Yes (`dfd257e1...`) |

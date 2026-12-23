@@ -21226,3 +21226,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-23T03:23:47.038Z |
 | `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `dbf1b4f4` | Multi-dimensional audit evidence | 2026-12-23T03:23:56.039Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `4522ec39` | Multi-dimensional audit evidence | 2026-12-23T03:24:02.402Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-23T03:36:42.382Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `458e0d63` | Multi-dimensional audit evidence | 2026-12-23T03:36:44.922Z |
+| `learn-github-mahmud0808-teledrive` | `https://github.com/Mahmud0808/TeleDrive` | `f86f99c4` | Multi-dimensional audit evidence | 2026-12-23T03:36:49.416Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `400e7063` | Multi-dimensional audit evidence | 2026-12-23T03:36:52.885Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `1dfb3e45` | Multi-dimensional audit evidence | 2026-12-23T03:36:57.037Z |

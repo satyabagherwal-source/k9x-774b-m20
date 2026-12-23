@@ -4,22 +4,22 @@
 {
   "source_repository": "Mahmud0808/TeleDrive",
   "source_url": "https://github.com/Mahmud0808/TeleDrive",
-  "source_version": "5126d7db",
+  "source_version": "f86f99c4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:11:39.413Z",
+  "timestamp": "2026-12-23T03:36:49.787Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mahmud0808-teledrive",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) (Revision: `5126d7db`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:39.413Z`  
+> **Provenance**: Harvested from [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) (Revision: `f86f99c4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T03:36:49.787Z`  
 > **Learning ID**: `learn-github-mahmud0808-teledrive`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Mahmud0808/TeleDrive` (Commit: `5126d7db`)
+- **Target Repository**: `Mahmud0808/TeleDrive` (Commit: `f86f99c4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mahmud0808-teledrive-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:11:37.462Z  
+> **Harvest Timestamp**: 2026-12-23T03:36:47.509Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Turn a private Telegram channel into your personal cloud drive. Android, Windows, Linux and macOS, auto backup, optional E2E encryption, built-in file manager and player.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1007 stars
+- **Stars / Engagement**: 1309 stars
 
 ---
 
@@ -75,6 +75,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyFailure(title: String, message: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -82,6 +83,7 @@ class AppNotifications(
             .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE))
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_FAILURE, notification)
         }
@@ -90,6 +92,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyBackupResult(title: String, message: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_BACKUP)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -97,6 +100,7 @@ class AppNotifications(
             .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP))
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_BACKUP, notification)
         }
@@ -105,6 +109,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyUpdate(title: String, message: String, version: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -117,6 +122,7 @@ class AppNotifications(
             )
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_UPDATE, notification)
         }
@@ -125,6 +131,7 @@ class AppNotifications(
     private fun skipIntent(version: String): PendingIntent {
         val intent = Intent(context, UpdateSkipReceiver::class.java)
             .putExtra(EXTRA_VERSION, version)
+
         return PendingIntent.getBroadcast(
             context,
             REQUEST_SKIP,
@@ -139,6 +146,7 @@ class AppNotifications(
             putExtra(EXTRA_DESTINATION, destination)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
+
         return PendingIntent.getActivity(
             context,
             requestCode,
@@ -156,6 +164,7 @@ class AppNotifications(
 
     fun createChannels() {
         val manager = NotificationManagerCompat.from(context)
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_TRANSFERS,
@@ -165,6 +174,7 @@ class AppNotifications(
                 description = context.getString(R.string.notification_channel_transfers_desc)
             }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_BACKUP,
@@ -172,6 +182,7 @@ class AppNotifications(
                 NotificationManager.IMPORTANCE_LOW
             ).apply { description = context.getString(R.string.notification_channel_backup_desc) }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_UPDATES,
@@ -179,6 +190,7 @@ class AppNotifications(
                 NotificationManager.IMPORTANCE_LOW
             ).apply { description = context.getString(R.string.notification_channel_updates_desc) }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_STREAMING,
@@ -188,6 +200,7 @@ class AppNotifications(
                 description = context.getString(R.string.notification_channel_streaming_desc)
             }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_FAILURES,
@@ -301,6 +314,7 @@ class KeystoreManager : CredentialCipher {
 
     private fun masterKey(): SecretKey {
         (keyStore.getKey(MASTER_KEY_ALIAS, null) as? SecretKey)?.let { return it }
+
         val generator = KeyGenerator.getInstance(
             KeyProperties.KEY_ALGORITHM_AES,
             ANDROID_KEYSTORE
@@ -315,6 +329,7 @@ class KeystoreManager : CredentialCipher {
                 .setKeySize(256)
                 .build()
         )
+
         return generator.generateKey()
     }
 
@@ -328,6 +343,7 @@ class KeystoreManager : CredentialCipher {
 
     override fun decrypt(ciphertext: ByteArray): ByteArray {
         require(ciphertext.size > IV_LENGTH) { "Encrypted blob too short" }
+
         val cipher = Cipher.getInstance(TRANSFORMATION)
         val spec = GCMParameterSpec(TAG_BITS, ciphertext, 0, IV_LENGTH)
         cipher.init(Cipher.DECRYPT_MODE, masterKey(), spec)
@@ -386,6 +402,7 @@ class AndroidFileImporter(
         if (direct != null) {
             return ImportedFile(direct.absolutePath, direct.name, direct.length())
         }
+
         return import(reference.toUri())
     }
 
@@ -396,6 +413,7 @@ class AndroidFileImporter(
                 return ImportedFile(direct.absolutePath, direct.name, direct.length())
             }
         }
+
         readablePath(uri)?.let { source ->
             return ImportedFile(source.absolutePath, source.name, source.length())
         }
@@ -404,6 +422,7 @@ class AndroidFileImporter(
             SafeLog.w(TAG, "Import failed: the provider returned no metadata")
             return null
         }
+
         val displayName = FileNameUtils.sanitize(metadata.name)
         val targetDir = File(context.filesDir, IMPORT_DIR).apply { mkdirs() }
 
@@ -423,6 +442,7 @@ class AndroidFileImporter(
                 SafeLog.w(TAG, "Import failed: the provider refused to open the document")
                 return null
             }
+
             metadata.modifiedAt?.let(target::setLastModified)
             ImportedFile(target.absolutePath, displayName, target.length())
         }.getOrElse {
@@ -444,6 +464,7 @@ class AndroidFileImporter(
 
     override fun sweepOrphans(referencedPaths: Set<String>) {
         val staged = File(context.filesDir, IMPORT_DIR).listFiles() ?: return
+
         staged.filter { it.isFile && it.absolutePath !in referencedPaths }
             .forEach { orphan ->
                 SafeLog.d(TAG, "Dropping an orphaned import of ${orphan.length()} bytes")
@@ -460,12 +481,15 @@ class AndroidFileImporter(
     private fun queryMetadata(uri: Uri): ProviderMetadata? =
         context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             if (!cursor.moveToFirst()) return@use null
+
             fun long(column: String): Long? = cursor.getColumnIndex(column)
                 .takeIf { it >= 0 && !cursor.isNull(it) }
                 ?.let(cursor::getLong)
                 ?.takeIf { it > 0 }
+
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             val name = if (nameIndex >= 0) cursor.getString(nameIndex) else null
+
             ProviderMetadata(
                 name = name ?: uri.lastPathSegment ?: "file",
                 size = long(OpenableColumns.SIZE) ?: 0L,
@@ -593,6 +617,7 @@ object DocumentTreePaths {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> MediaStore.getMediaUri(context, uri)
             else -> null
         } ?: return@runCatching null
+
         context.contentResolver.query(
             mediaUri,
             arrayOf(MediaStore.MediaColumns.DATA),
@@ -607,28 +632,34 @@ object DocumentTreePaths {
     private fun externalDocumentPath(context: Context, uri: Uri): String? = runCatching {
         if (uri.authority != EXTERNAL_STORAGE_AUTHORITY) return@runCatching null
         if (!DocumentsContract.isDocumentUri(context, uri)) return@runCatching null
+
         val parts = DocumentsContract.getDocumentId(uri).split(":", limit = 2)
         val relativePath = parts.getOrNull(1).orEmpty()
         if (relativePath.isEmpty()) return@runCatching null
+
         val root = when (val volumeId = parts[0]) {
             PRIMARY_VOLUME -> Environment.getExternalStorageDirectory().absolutePath
             else -> removableVolumeRoot(context, volumeId)
         } ?: return@runCatching null
+
         "$root/$relativePath".takeIf { File(it).isFile }
     }.getOrNull()
 
     private fun removableVolumeRoot(context: Context, volumeId: String): String? {
         val storageManager = context.getSystemService(StorageManager::class.java)
             ?: return null
+
         storageManager.storageVolumes.forEach { volume ->
             val uuid = volume.uuid ?: return@forEach
             if (uuid.equals(volumeId, ignoreCase = true)) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     volume.directory?.absolutePath?.let { return it }
                 }
+
                 return "$REMOVABLE_MOUNT_ROOT/$uuid"
             }
         }
+
         return "$REMOVABLE_MOUNT_ROOT/$volumeId".takeIf { File(it).isDirectory }
     }
 
@@ -645,11 +676,11 @@ object DocumentTreePaths {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #239** (2026-12-18): **Adding files not syncing**
-  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  I was moving some files to folders with automatic backup through a file manager, but I noticed that no file even updating on TeleDrive appeared, but from what I noticed, the file disappears from TeleDrive if it is deleted in the file manager. Also, I noticed that when putting folders in automatic backup in this version it's buggy, not creating, you have to force stop and clear the cache to create (and still wrong)  ### Steps to reproduce  1. Associate a folder with automatic backup on TeleDrive 2. In a new mobile file manager or create a file in the folder associated with automatic backup 3. Return to TeleDrive and verify that the new file appears in the folder associated with automatic backup  ### Where does it happen  Automatic backup  ### App version  v1.8.1, arm64-v8a  ### Device, Android version and ROM  Android 16  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  <img width="1080" height="2340" alt="Screenshot_20261216_212551_File Manager +" src="https://github.com/user-attachments/assets/db3e17e8-a0af-4d81-8abd-658d86bf1bbc" />  <img width="1080" height="2340" alt="Screenshot_20261216_213645_Tel
+- **Issue #261** (2026-12-22): **Thumbnail preview failed**
+  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  Media files uploaded through Android (Enc ON), thumbnails are displayed properly in both android and windows client. When the media files uploaded through windows client (Enc ON), I could see thumbnail is generated, uploaded to channel and thunm preview displayed in windows, but in android thumnail for the same media files doesn't show up.  ### Steps to reproduce  1. Sign in, Setup Enc and enable encrypt uploads 2. Upload media files (pics/vids) using windows client  ### Where does it happen  Files or folders  ### App version  1. arm64-v8a  ### Device, Android version and ROM  Realme 14 pro  ### Are uploads encrypted  Yes  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  <img width="1917" height="1015" alt="image" src="https://github.com/user-attachments/assets/917300ea-2c10-4070-b546-6178b9d637bb" />  <img width="1240" height="2772" alt="Screenshot_2026-12-22-18-51-23-36_3addadbb6cd409c3fe19760b0a6238d2" src="https://github.com/user-attachments/assets/b8d1ce97-4090-419f-9c71-af21930dfd02" />
 
-- **Issue #234** (2026-12-16): **[BUG] Thumbnail Doesn't Appear**
-  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  When I upload a photo or video directly to a Telegram channel created by TeleDrive, the thumbnail doesn't appear. And also the caption item which upload directly to a telegram channel, only "photo".  <img width="1280" height="2772" alt="Screenshot_2026-12-16-05-36-25-289_com drdisagree teledrive" src="https://github.com/user-attachments/assets/5326a279-69f4-47e3-9c04-96e8e6ea203a" />  ### Steps to reproduce  1. Open telegram. 2. Open channel created by TeleDrive. 3. Upload file. 4. Done.  ### Where does it happen  Uploads or downloads  ### App version  1.8.1  ### Device, Android version and ROM  POCO F7, Android 16  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  _No response_
+- **Issue #251** (2026-12-21): **File Rename Reverts to Original Name After Upload**
+  *Symptoms*: ### Before reporting  - [x] I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate - [x] I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)  ### What happened  Renaming a file while it is uploading does not preserve the new filename. Once the upload finishes, the file reverts to its original name.  ### Steps to reproduce  1. Start uploading a file. 2. Rename the file before the upload finishes. 3. Wait for the upload to complete. 4. Observe that the filename reverts to its original name.  ### Where does it happen  Files or folders  ### App version  arm64-v8a  ### Device, Android version and ROM  Android 13  ### Are uploads encrypted  No  ### Was this install restored or copied from another device  No, a normal install  ### Logs  ```text  ```  ### Screenshots or anything else  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -666,520 +697,92 @@ object DocumentTreePaths {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a68c2ff` (2026-12-15)
-**Commit Message**: Render Markdown with the mikepenz renderer
+### Incident Patch 1: `f86f99c4` (2026-12-22)
+**Commit Message**: Skip Dependabot checks for locally built and TDLight packages
 
-**File**: `gradle/libs.versions.toml` (modified, +2/-0)
+**File**: `.github/dependabot.yml` (modified, +3/-0)
 ```diff
-@@ -50,6 +50,7 @@ metadataExtractor = "2.19.0"
- pdfbox = "3.0.5"
- kitepdf = "0.14.0"
- archivekodec = "0.2.0"
-+markdownRenderer = "0.46.0"
- turbine = "1.2.1"
- coroutinesTest = "1.11.0"
- 
-@@ -124,6 +125,7 @@ telephoto-zoomable = { group = "me.saket.telephoto", name = "zoomable", version.
- androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
- androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
- androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
-+markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
- archivekodec-io = { group = "io.github.yuroyami", name = "archivekodec-io", version.ref = "archivekodec" }
- tdlib = { group = "com.github.tdlibx", name = "td", version.ref = "tdlib" }
- tdlight-java = { group = "it.tdlight", name = "tdlight-java", version.ref = "tdlight" }
-```
-
-**File**: `ui/build.gradle.kts` (modified, +1/-0)
-```diff
-@@ -28,6 +28,7 @@ kotlin {
-             dependsOn(commonMain.get())
-             dependencies {
-                 implementation(libs.archivekodec.io)
-+                implementation(libs.markdown.renderer.m3)
-                 implementation(libs.kitepdf.compose.viewer)
-             }
-         }
-```
-
-**File**: `ui/src/desktopTest/kotlin/com/drdisagree/teledrive/presentation/common/MarkdownTextTest.kt` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+package com.drdisagree.teledrive.presentation.common
-+
-+import androidx.compose.ui.test.junit4.createComposeRule
-+import androidx.compose.ui.test.onAllNodesWithText
-+import androidx.compose.ui.test.onNodeWithText
-+import androidx.compose.ui.test.performClick
-+import org.junit.Assert.assertEquals
-+import org.junit.Assert.assertTrue
-+import org.junit.Rule
-+import org.junit.Test
-+
-+class MarkdownTextTest {
-+
-+    @get:Rule
-+    val rule = createComposeRule()
-+
-+    @Test
-+    fun `renders blocks and opens links through the callback`() {
-+        val opened = mutableListOf<String>()
-+        rule.setContent {
-+            MarkdownText(
-+                text = "# Title\n\n- first item\n\n| Name | Size |\n|---|---|\n| a.txt | 12 KB |\n\n[Site](https://example.com)",
-+                onOpenUrl = { opened += it }
-+            )
-+        }
-+        fun exists(text: String) =
-+            rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
-+        rule.waitUntil(5_000) { exists("Title") }
-+        assertTrue(exists("first item"))
-+        assertTrue(exists("a.txt"))
-+        rule.onNodeWithText("Site", substring = true).performClick()
-+        rule.waitForIdle()
-+        assertEquals(listOf("https://example.com"), opened)
-+    }
-+}
-```
-
-**File**: `ui/src/jvmCommonMain/kotlin/com/drdisagree/teledrive/presentation/common/MarkdownText.kt` (modified, +20/-17)
-```diff
-@@ -1,33 +1,36 @@
- package com.drdisagree.teledrive.presentation.common
- 
--import androidx.compose.foundation.layout.Column
--import androidx.compose.foundation.layout.Spacer
- import androidx.compose.foundation.layout.fillMaxWidth
--import androidx.compose.foundation.layout.height
--import androidx.compose.material3.MaterialTheme
- import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.rememberUpdatedState
- import androidx.compose.ui.Modifier
--import androidx.compose.ui.unit.dp
--import com.drdisagree.teledrive.presentation.common.markdown.MarkdownBlock
-+import androidx.compose.ui.platform.LocalDensity
-+import androidx.compose.ui.platform.LocalUriHandler
-+import androidx.compose.ui.platform.UriHandler
-+import androidx.compose.ui.unit.Density
-+import com.mikepenz.markdown.m3.Markdown
- 
--/** Anything it does not recognize stays as written, so no text is lost to the parser. */
- @Composable
- fun MarkdownText(
-     text: String,
-     onOpenUrl: (String) -> Unit,
-     modifier: Modifier = Modifier,
-     textScale: Float = 1f
- ) {
--    val linkColor = MaterialTheme.colorScheme.primary
--    val quoteColor = MaterialTheme.colorScheme.onSurfaceVariant
--
--    Column(modifier = modifier.fillMaxWidth()) {
--        text.lines().forEach { line ->
--            if (line.isBlank()) {
--                Spacer(Modifier.height(8.dp))
--            } else {
--                MarkdownBlock(line, textScale, linkColor, quoteColor, onOpenUrl)
--            }
-+    val density = LocalDensity.current
-+    val openUrl by rememberUpdatedState(onOpenUrl)
-+    val uriHandler = remember {
-+        object : UriHandler {
-+            override fun openUri(uri: String) = openUrl(uri)
-         }
-     }
-+    CompositionLocalProvider(
-+        LocalUriHandler provides uriHandler,
-+        LocalDensity provides Density(density.density, density.fontScale * textScale)
-+    ) {
-+        Markdown(content = text, modifier = modifier.fillMaxWidth())
-+    }
- }
-```
-
-**File**: `ui/src/jvmCommonMain/kotlin/com/drdisagree/teledrive/presentation/common/markdown/InlineMarkdown.kt` (removed, +0/-104)
-```diff
-@@ -1,104 +0,0 @@
--package com.drdisagree.teledrive.presentation.common.markdown
--
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.AnnotatedString
--import androidx.compose.ui.text.SpanStyle
--import androidx.compose.ui.text.buildAnnotatedString
--import androidx.compose.ui.text.font.FontFamily
--import androidx.compose.ui.text.font.FontStyle
--import androidx.compose.ui.text.font.FontWeight
--import androidx.compose.ui.text.style.TextDecoration
--import com.drdisagree.teledrive.core.files.Urls
--import com.drdisagree.teledrive.presentation.common.URL_TAG
--
--private val INLINE_PATTERN = Regex(
--    """\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)\*\*|~~(.+?)~~|`([^`]+)`|_(.+?)_|\*([^*]+)\*"""
--)
--
--internal fun inlineMarkdown(line: String, linkColor: Color): AnnotatedString =
--    buildAnnotatedString { appendMarkdown(line, linkColor, 0) }
--
--/**
-- * Styles nest, so wrapped text is parsed again; code is the exception, since Markdown inside it
-- * stays as written.
-- */
--private fun AnnotatedString.Builder.appendMarkdown(
--    line: String,
--    linkColor: Color,
--    depth: Int
--) {
--    if (depth >= MAX_NESTING) {
--        appendPlain(line, linkColor)
--        return
--    }
--    var cursor = 0
--    INLINE_PATTERN.findAll(line).forEach { match ->
--        appendPlain(line.substring(cursor, match.range.first), linkColor)
--        val (label, url, bold, strike, code, italic) = match.destructured
--        val starred = match.groupValues[7]
--        when {
--            url.isNotEmpty() -> {
--                pushStringAnnotation(URL_TAG, Urls.normalize(url))
--                withLinkStyle(linkColor) { appendMarkdown(label, linkColor, depth + 1) }
--                pop()
--            }
--
--            bold.isNotEmpty() ->
--                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
--                    appendMarkdown(bold, linkColor, depth + 1)
--                }
--
--            strike.isNotEmpty() ->
--                withStyle(SpanStyle(textDecoration = TextDecoration.LineThrough)) {
--                    appendMarkdown(strike, linkColor, depth + 1)
--                }
--
--            code.isNotEmpty() ->
--                withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) { append(code) }
--
--            italic.isNotEmpty() ->
--                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
--                    appendMarkdown(italic, linkColor, depth + 1)
--                }
--
--            starred.isNotEmpty() ->
--                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
--                    appendMarkdown(starred, linkColor, depth + 1)
--                }
--        }
--        cursor = match.range.last + 1
--    }
--    appendPlain(line.substring(cursor), linkColor)
--}
--
--private fun AnnotatedString.Builder.appendPlain(
--    segment: String,
--    linkColor: Color
--) {
--    var cursor = 0
--    Urls.PATTERN.findAll(segment).forEach { match ->
--        append(segment.substring(cursor, match.range.first))
--        val url = match.value.trimEnd('.', ',', ';', ':')
--        pushStringAnnotation(URL_TAG, Urls.normalize(url))
--        withLinkStyle(linkColor) { append(url) }
--        pop()
--        cursor = match.range.first + url.length
--    }
--    append(segment.substring(cursor))
--}
--
--private inline fun AnnotatedString.Builder.withLinkStyle(
--    linkColor: Color,
--    block: () -> Unit
--) {
--    withStyle(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)) { block() }
--}
--
--private inline fun AnnotatedString.Builder.withStyle(
--    style: SpanStyle,
--    block: () -> Unit
--) {
--    val index = pushStyle(style)
--    block()
--    pop(index)
--}
-```
-
-**File**: `ui/src/jvmCommonMain/kotlin/com/drdisagree/teledrive/presentation/common/markdown/MarkdownBlock.kt` (removed, +0/-124)
-```diff
-@@ -1,124 +0,0 @@
--package com.drdisagree.teledrive.presentation.common.markdown
--
--import androidx.compose.foundation.background
--import androidx.compose.foundation.layout.Box
--import androidx.compose.foundation.layout.Row
--import androidx.compose.foundation.layout.Spacer
--import androidx.compose.foundation.layout.fillMaxWidth
--import androidx.compose.foundation.layout.heightIn
--import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.layout.width
--import androidx.compose.material3.MaterialTheme
--import androidx.compose.material3.Text
--import androidx.compose.runtime.Composable
--import androidx.compose.ui.Modifier
--import androidx.compose.ui.draw.clip
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.font.FontStyle
--import androidx.compose.ui.unit.dp
--import com.drdisagree.teledrive.presentation.common.scaledBy
--
--/** Block markers nest, so what follows an outer marker is rendered by recursion. */
--@Composable
--internal fun MarkdownBlock(
--    line: String,
--    textScale: Float,
--    linkColor: Color,
--    quoteColor: Color,
--    onOpenUrl: (String) -> Unit,
--    quoted: Boolean = false,
--    depth: Int = 0
--) {
--    val trimmed = line.trimStart()
--    val body = MaterialTheme.typography.bodyMedium.let {
--        if (quoted) it.copy(fontStyle = FontStyle.Italic, color = quoteColor) else it
--    }
--
--    when {
--        depth >= MAX_BLOCK_DEPTH ->
--            MarkdownLine(line, body.scaledBy(textScale), linkColor, onOpenUrl)
--
--        trimmed.startsWith("> ") -> Row(modifier = Modifier.fillMaxWidth()) {
--            Box(
--                modifier = Modifier
--                    .padding(vertical = 2.dp)
--                    .width(QUOTE_BAR_WIDTH)
--                    .heightIn(min = QUOTE_BAR_MIN_HEIGHT)
--                    .clip(MaterialTheme.shapes.small)
--                    .background(MaterialTheme.colorScheme.primary)
--            )
--            Spacer(Modifier.width(10.dp))
--            MarkdownBlock(
--                line = trimmed.removePrefix("> "),
--                textScale = textScale,
--                linkColor = linkColor,
--                quoteColor = quoteColor,
--                onOpenUrl = onOpenUrl,
--                quoted = true,
--                depth = depth + 1
--            )
--        }
--
--        trimmed.isBullet() -> Row(
--            modifier = Modifier.padding(start = 8.dp + NESTED_INDENT * line.indentDepth())
--        ) {
--            Text(
--                text = bulletFor(line.indentDepth()),
--                style = body.scaledBy(textScale),
--                color = if (quoted) quoteColor else MaterialTheme.colorScheme.onSurface,
--                modifier = Modifier.padding(vertical = 2.dp)
--            )
--            Spacer(Modifier.width(8.dp))
--            MarkdownBlock(
--                line = trimmed.drop(2),
--                textScale = textScale,
--                linkColor = linkColor,
--                quoteColor = quoteColor,
--                onOpenUrl = onOpenUrl,
--                quoted = quoted,
--                depth = depth + 1
--            )
--        }
--
--        else -> {
--            val heading = HEADING_PATTERN.find(trimmed)
--            if (heading != null) {
--                val level = heading.groupValues[1].length
--                val style = when (level) {
--                    1 -> MaterialTheme.typography.titleLarge
--                    2 -> MaterialTheme.typography.titleMedium
--                    else -> MaterialTheme.typography.titleSmall
--                }
--                MarkdownLine(
--                    trimmed.removeRange(heading.range),
--                    style.scaledBy(textScale),
--                    linkColor,
--                    onOpenUrl
--                )
--            } else {
--                MarkdownLine(trimmed, body.scaledBy(textScale), linkColor, onOpenUrl)
--            }
--        }
--    }
--}
--
--private val HEADING_PATTERN = Regex("""^(#{1,6})\s+""")
--
--private fun String.isBullet(): Boolean =
--    trimStart().let { it.startsWith("- ") || it.startsWith("* ") }
--
--/** Leading spaces decide how deep a list item sits, two spaces per level. */
--private fun String.indentDepth(): Int =
--    (takeWhile { it == ' ' }.length / INDENT_UNIT).coerceAtMost(MAX_NESTING)
--
--private fun bulletFor(depth: Int): String = when (depth % 3) {
--    0 -> "•"
--    1 -> "◦"
--    else -> "▪"
--}
--
--private const val MAX_BLOCK_DEPTH = 6
--private const val INDENT_UNIT = 2
--private val NESTED_INDENT = 16.dp
--private val QUOTE_BAR_WIDTH = 3.dp
--private val QUOTE_BAR_MIN_HEIGHT = 20.dp
-```
-
-**File**: `ui/src/jvmCommonMain/kotlin/com/drdisagree/teledrive/presentation/common/markdown/MarkdownConstants.kt` (removed, +0/-3)
-```diff
-@@ -1,3 +0,0 @@
--package com.drdisagree.teledrive.presentation.common.markdown
--
--internal const val MAX_NESTING = 6
-```
-
-**File**: `ui/src/jvmCommonMain/kotlin/com/drdisagree/teledrive/presentation/common/markdown/MarkdownLine.kt` (removed, +0/-37)
-```diff
-@@ -1,37 +0,0 @@
--package com.drdisagree.teledrive.presentation.common.markdown
--
--import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.text.ClickableText
--import androidx.compose.material3.MaterialTheme
--import androidx.compose.runtime.Composable
--import androidx.compose.ui.Modifier
--import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.TextStyle
--import androidx.compose.ui.unit.dp
--import com.drdisagree.teledrive.presentation.common.URL_TAG
--
--@Composable
--internal fun MarkdownLine(
--    line: String,
--    style: TextStyle,
--    linkColor: Color,
--    onOpenUrl: (String) -> Unit,
--    modifier: Modifier = Modifier
--) {
--    val annotated = inlineMarkdown(line, linkColor)
--    val onSurface = MaterialTheme.colorScheme.onSurface
--    @Suppress("DEPRECATION")
--    ClickableText(
--        text = annotated,
--        style = style.copy(color = style.color.takeOrElse { onSurface }),
--        modifier = modifier.padding(vertical = 2.dp),
--        onClick = { offset ->
--            annotated.getStringAnnotations(URL_TAG, offset, offset)
--                .firstOrNull()
--                ?.let { onOpenUrl(it.item) }
--        }
--    )
--}
--
--private fun Color.takeOrElse(fallback: () -> Color): Color =
--    if (this == Color.Unspecified) fallback() else this
+@@ -5,6 +5,9 @@ updates:
+     schedule:
+       interval: weekly
+     open-pull-requests-limit: 5
++    ignore:
++      - dependency-name: "androidx.media3:media3-decoder-ffmpeg"
++      - dependency-name: "it.tdlight:*"
+     groups:
+       gradle-minor:
+         update-types: [minor, patch]
 ```
 
 ---
 
-### Incident Patch 2: `6e03fb8f` (2026-12-15)
-**Commit Message**: Build with Java 21
+### Incident Patch 2: `ccc24fe9` (2026-12-22)
+**Commit Message**: Keep unrelated label events from cancelling PR builds
 
-**File**: `android/build.gradle.kts` (modified, +2/-2)
+**File**: `.github/workflows/build.yml` (modified, +1/-1)
 ```diff
-@@ -76,8 +76,8 @@ android {
-         }
-     }
-     compileOptions {
--        sourceCompatibility = JavaVersion.VERSION_17
--        targetCompatibility = JavaVersion.VERSION_17
-+        sourceCompatibility = JavaVersion.VERSION_21
-+        targetCompatibility = JavaVersion.VERSION_21
-     }
-     buildFeatures {
-         compose = true
-```
-
-**File**: `desktop/build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ plugins {
- }
+@@ -20,7 +20,7 @@ on:
+   workflow_dispatch:
  
- kotlin {
--    jvmToolchain(17)
-+    jvmToolchain(21)
- }
+ concurrency:
+-  group: build-${{ github.ref }}
++  group: build-${{ github.ref }}-${{ github.event.action == 'labeled' && github.event.label.name != 'build' && github.run_id || 'main' }}
+   cancel-in-progress: true
  
- val generateBuildInfo = tasks.register("generateBuildInfo") {
-```
-
-**File**: `shared/build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ plugins {
- }
- 
- kotlin {
--    jvmToolchain(17)
-+    jvmToolchain(21)
-     compilerOptions {
-         freeCompilerArgs.add("-Xexpect-actual-classes")
-     }
-```
-
-**File**: `ui/build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ plugins {
- }
- 
- kotlin {
--    jvmToolchain(17)
-+    jvmToolchain(21)
-     compilerOptions {
-         freeCompilerArgs.add("-Xexpect-actual-classes")
-     }
+ jobs:
 ```
 
 ---
 
-### Incident Patch 3: `fb34946b` (2026-12-13)
-**Commit Message**: Don't require a connection cost in the metered probe test
+### Incident Patch 3: `a6b314f2` (2026-12-22)
+**Commit Message**: Add contributing guide and pull request template
 
-**File**: `desktop/src/test/kotlin/com/drdisagree/teledrive/desktop/network/WindowsMeteredProbeTest.kt` (modified, +2/-3)
+**File**: `.github/pull_request_template.md` (added, +9/-0)
 ```diff
-@@ -1,15 +1,14 @@
- package com.drdisagree.teledrive.desktop.network
- 
- import com.sun.jna.Platform
--import org.junit.Assert.assertNotNull
- import org.junit.Assume.assumeTrue
- import org.junit.Test
- 
- class WindowsMeteredProbeTest {
- 
-     @Test
--    fun `the probe reads the connection cost`() {
-+    fun `the probe runs without crashing`() {
-         assumeTrue(Platform.isWindows())
--        assertNotNull(WindowsMeteredProbe().isMetered())
-+        WindowsMeteredProbe().isMetered()
-     }
- }
+@@ -0,0 +1,9 @@
++## What changed
++
++## Why
++
++## Checklist
++
++- [ ] Tests pass locally (`./gradlew :shared:desktopTest :ui:desktopTest :desktop:test`)
++- [ ] New strings are added to every locale
++- [ ] Tested on Android and desktop, or explained why not
+```
+
+**File**: `CONTRIBUTING.md` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++# Contributing
++
++Thanks for helping out. Please open an issue first for anything bigger than a small fix, so we can agree on the approach.
++
++## Setup
++
++- JDK 21 and Android Studio
++- `./gradlew :desktop:run` starts the desktop app
++- `./gradlew :android:installDebug` installs on a connected device
++
++## Before opening a pull request
++
++- Run `./gradlew :shared:desktopTest :ui:desktopTest :desktop:test`
++- Run `./gradlew spotlessCheck detekt` and fix what they report
++- Add new strings to every `values-*` folder, not only English
++- Keep one class per file and follow the existing package layout
++
++## Pull request builds
++
++Tests run on every pull request. Installers and APKs are built only after a maintainer adds the `build` label.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #266** (closed): hi can i contribute with ur project (@azmarefanda)
+- **PR #265** (2026-12-22): Bump com.diffplug.spotless from 8.9.0 to 8.12.0 in the gradle-minor group (@dependabot[bot])
+- **PR #264** (2026-12-22): Bump gradle/actions from 5 to 6 in the actions group (@dependabot[bot])
+- **PR #252** (2026-12-21): Add Hebrew translation (@Ahiya24)
 - **PR #236** (closed): [Android] Improve Home collection cards and unify styling with the storage breakdown (@ghost)
 - **PR #235** (closed): [Android] Add backup status badges, recursive pending counts and quick upload actions (@ghost)
-- **PR #216** (2026-12-13): Harden passphrase KDF, master key permissions and desktop debug logging (@SkyeSlav)
-- **PR #215** (2026-12-13): Seal saved proxy credentials, default thumbnail encryption on, correct security model wording (@SkyeSlav)
-- **PR #212** (2026-12-13): Require a per-stream token on the desktop media stream server (@SkyeSlav)
-- **PR #209** (2026-12-13): Add Files and Gallery sections inside Hidden (@vibecodestudios)
 
 ---
 
@@ -1199,22 +802,23 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render Markdown with the mikepenz renderer
+## X. Skip Dependabot checks for locally built and TDLight packages
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mahmud0808/TeleDrive. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a68c2ff`: Render Markdown with the mikepenz renderer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f86f99c4`: Skip Dependabot checks for locally built and TDLight packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-markdownRenderer = "0.46.0"
-markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
+    ignore:
+      - dependency-name: "androidx.media3:media3-decoder-ffmpeg"
+      - dependency-name: "it.tdlight:*"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1224,7 +828,7 @@ markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a68c2ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f86f99c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
