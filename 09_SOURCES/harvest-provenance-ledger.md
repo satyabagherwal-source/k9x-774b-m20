@@ -21460,3 +21460,4 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `d7131633` | Multi-dimensional audit evidence | 2026-12-23T22:37:50.175Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `619a62fd` | Multi-dimensional audit evidence | 2026-12-23T22:38:01.712Z |
 | `learn-dom-h-7b740d2c` | `project://fallow-rs-fallow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | 2026-12-23T22:38:39.770Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-23T22:54:16.014Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T22:38:46.479Z",
+  "last_updated": "2026-12-23T22:54:33.202Z",
   "total_verified_learnings": 9397,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "80a3a6792e9c78f677759699abdd831f754ed03022cf610508d946aac4140759",
+      "content_hash": "7654770229ec9d4fba3c5a6e0c0eafa5793375bf733f1b328dc06b5553726b71",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T20:02:13.207Z"
+      "persisted_at": "2026-12-23T22:54:32.799Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b7a5e49990f53328819e5796a095f2d53aa285e3d46b945828c7a386618e9da",
+      "content_hash": "7dc43071cfbdf789e9281af3291ddb10724c8eabfb2ff3ae1cf3a0a6575ec390",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T20:02:13.685Z"
+      "persisted_at": "2026-12-23T22:54:33.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113391,9 +113391,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "839df1e7f285e4ca88cf1f45fd3477d2e1c60da7d8d1ebb30710d72ef04a934b",
+      "content_hash": "042ccb28de664bb236954870949d4791c1d28a867dbe356e9df52958f1039d2c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:24:41.329Z"
+      "persisted_at": "2026-12-23T22:54:16.604Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113451,9 +113451,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c240783faac6814354af2fa19c52b5e366e16fb1ac62aaec9f874dd0f2e8ecd5",
+      "content_hash": "ff3ff0242830e2824c19dc85fdaebd37dcf1b2d94c8fa6b2ad80a67f8b94de03",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T01:25:38.139Z"
+      "persisted_at": "2026-12-23T22:54:27.806Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cfb68fa100e3fc93798d526b3410aecfb24d35bd009d338694077352cf7af78",
+      "content_hash": "4d3855b0263783c29b23eb1783c43bd162192fcb42c99693a294dbb41761c11d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:00:23.627Z"
+      "persisted_at": "2026-12-23T22:54:30.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2d2ba6f3a4ec53fa82f53be5ae9cbd0b07d1d241fb21a6eb73dd5d12238ee20",
+      "content_hash": "834e4170303f6f94a261c716d50f2cf49b7735fc62d3f5a788a3b9a415d139aa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T21:00:24.031Z"
+      "persisted_at": "2026-12-23T22:54:30.629Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -308699,7 +308699,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "b28db0dbdd0078cccb2a25e9196a28366a70f9fc9613baaa613a6f3ca59550c0",
+      "content_hash": "f4e856024a6edf1dc25f0036488a32cd2b3c5afd1c037623eb0f0bf4fbb6083d",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [
@@ -308724,7 +308724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:24:40.320Z",
+      "verified_at": "2026-12-23T22:54:15.519Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -544917,13 +544917,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9WKP-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CNE6-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9493e0fc7b9f918ee69c69f60ea71a4c638d1eebff77b56b073e7021c64bf2f0",
+      "content_hash": "e02191f76d327a624ed0c8c993a3c43c448430f12b548cbbc2ece534e1345749",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T21:00:23.210Z"
+      "persisted_at": "2026-12-23T22:54:29.743Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -565898,13 +565898,13 @@
       "item_id": "candidate_directive-webhooks-github-add-option-to-omit-repository-name-from-topics",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-73B0-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CPDL-webhooks-github-add-option-to-omit-repository-name-from-topics.md",
       "title": "webhooks/github: Add option to omit repository name from topics.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "230597445e26a3c2eabe6866d6c8902e6ea93299aef828785ced7c06a22841c4",
+      "content_hash": "7e1596769f6a9f511b751e3bcf747b32005a42327166dab196ca66d13097eb98",
       "domain_letter": "G",
-      "persisted_at": "2026-12-23T20:02:12.732Z"
+      "persisted_at": "2026-12-23T22:54:32.314Z"
     },
     "rule-15667": {
       "learning_id": "rule-15667",

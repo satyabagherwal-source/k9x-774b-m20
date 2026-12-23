@@ -21427,3 +21427,4 @@
 | `CYCLE-20261223-R848` | `2026-12-23T22:37:50.168Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15678` | Yes (`ddaf2ab5...`) |
 | `CYCLE-20261223-RH0P` | `2026-12-23T22:38:01.705Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15679` | Yes (`e3c931e9...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T22:38:39.770Z` | `fallow-rs-fallow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B740D2C` [Domain H] | Yes (`17ca5b28...`) |
+| `CYCLE-20261223-CCSO` | `2026-12-23T22:54:16.008Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`f4e85602...`) |
