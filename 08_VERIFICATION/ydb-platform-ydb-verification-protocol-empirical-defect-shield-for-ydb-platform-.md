@@ -4,22 +4,22 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "f412564e",
+  "source_version": "b809d5f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-21T17:18:28.152Z",
+  "timestamp": "2026-12-23T00:46:50.287Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `f412564e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T17:18:28.152Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `b809d5f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T00:46:50.287Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ydb-platform/ydb` (Commit: `f412564e`)
+- **Target Repository**: `ydb-platform/ydb` (Commit: `b809d5f4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T17:18:26.157Z  
+> **Harvest Timestamp**: 2026-12-23T00:46:47.601Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4793 stars
+- **Stars / Engagement**: 4795 stars
 
 ---
 
@@ -2076,759 +2076,762 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dfb137fe` (2026-12-21)
-**Commit Message**: fix: await a fresh build tx after a recovered one and keep alter errors on the target (#64072)
+### Incident Patch 1: `a9920d48` (2026-12-22)
+**Commit Message**: YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes when formatting invalid values (#64047)
 
-**File**: `ydb/core/tx/replication/controller/dst_schema_changer.cpp` (modified, +1/-1)
+**File**: `ydb/core/grpc_services/rpc_load_rows.cpp` (modified, +49/-1)
 ```diff
-@@ -587,7 +587,7 @@ class TSchemaChangeDstAlterer: public TActorBootstrapped<TSchemaChangeDstAlterer
-             // before all destination shards finish ProposedWaitParts. The
-             // persisted TxId may still own an in-flight DDL after recovery.
-             // A fresh TxId that was never proposed has nothing to wait for.
--            if (!AlterCompletionConfirmed && !RecoveredTxWaited && (StartedWithTxId || MayHaveProposedTxId)) {
-+            if (!AlterCompletionConfirmed && (MayHaveProposedTxId || (StartedWithTxId && !RecoveredTxWaited))) {
-                 return SubscribeTx(TxId);
-             }
+@@ -9,6 +9,7 @@
+ #include <ydb/core/ydb_convert/ydb_convert.h>
  
-```
-
-**File**: `ydb/core/tx/replication/controller/schema_change_ut.cpp` (modified, +19/-0)
-```diff
-@@ -5377,6 +5377,25 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
-         UNIT_ASSERT_VALUES_EQUAL(static_cast<int>(modify->Record.GetTransaction(0).GetOperationType()),
-             static_cast<int>(NKikimrSchemeOp::ESchemeOpCreateIndexBuild));
+ #include <ydb/library/aclib/user_context.h>
++#include <ydb/library/mkql_proto/mkql_proto.h>
  
-+        // the proposal reply is lost; the retry sees the index while the build tx may still be running
-+        env.Runtime.Send(env.Alterer, env.PipeCache,
-+            new TEvPipeCache::TEvDeliveryProblem(env.DstPathId.OwnerId, false));
-+        env.Runtime.Send(env.Alterer, env.Parent, new TEvents::TEvWakeup());
-+        env.Runtime.GrabEdgeEvent<TEvTxUserProxy::TEvAllocateTxId>(env.Allocator);
-+        NTxProxy::TTxProxyServices services;
-+        services.LeaderPipeCache = env.PipeCache;
-+        env.Runtime.Send(env.Alterer, env.Allocator,
-+            new TEvTxUserProxy::TEvAllocateTxIdResult(dstAlterTxId + 2, services, {}));
-+        env.ReplyMatchingDescription(false, true);
-+        TAutoPtr<IEventHandle> handle;
-+        const auto [subscription2, early] = env.Runtime.GrabEdgeEvents<TEvPipeCache::TEvForward,
-+            TEvPrivate::TEvSchemaChangeDstAlterResult>(handle);
-+        UNIT_ASSERT_C(!early, "workers released before build tx " << dstAlterTxId + 1 << " completed");
-+        UNIT_ASSERT_VALUES_EQUAL(subscription2->Ev->Type(),
-+            NSchemeShard::TEvSchemeShard::TEvNotifyTxCompletion::EventType);
-+        UNIT_ASSERT_VALUES_EQUAL(static_cast<NSchemeShard::TEvSchemeShard::TEvNotifyTxCompletion*>(
-+            subscription2->Ev.Get())->Record.GetTxId(), dstAlterTxId + 1);
-+
-         env.CompleteAlter(dstAlterTxId + 1);
-         env.ReplyMatchingDescription(false, true);
-         const auto result = env.Runtime.GrabEdgeEvent<TEvPrivate::TEvSchemaChangeDstAlterResult>(env.Parent);
-```
-
-**File**: `ydb/core/tx/replication/controller/schema_sync_topic_ut.cpp` (modified, +48/-4)
-```diff
-@@ -75,24 +75,29 @@ void InstallUndescribedTopicGate(TSchemaSyncEnv& env) {
- }
+ #include <yql/essentials/public/udf/udf_types.h>
+ #include <yql/essentials/minikql/dom/yson.h>
+@@ -22,6 +23,7 @@
+ #include <util/string/vector.h>
+ #include <util/generic/size_literals.h>
+ #include <algorithm>
++#include <cstring>
  
- // Forwards everything to the pipe cache; while armed, answers a topic alter that clears MirrorFrom with an error.
-+// An armed attach rejects the next topic alter that sets MirrorFrom once.
- class TDetachRejectGate: public TActor<TDetachRejectGate> {
- public:
--    TDetachRejectGate(const TActorId& pipeCache, std::shared_ptr<std::atomic<bool>> armed)
-+    TDetachRejectGate(const TActorId& pipeCache, std::shared_ptr<std::atomic<bool>> armed,
-+            std::shared_ptr<std::atomic<bool>> attachArmed)
-         : TActor(&TThis::StateWork)
-         , PipeCache(pipeCache)
-         , Armed(std::move(armed))
-+        , AttachArmed(std::move(attachArmed))
-     {
+ namespace NKikimr {
+ namespace NGRpcService {
+@@ -602,7 +604,8 @@ class TUploadColumnsRPCPublic : public NTxProxy::TUploadRowsBase<NKikimrServices
+     bool ValidateInputBatch(TString& errorMessage) {
+         return ValidateNotNullColumns(errorMessage) &&
+             ValidateUtf8(errorMessage) &&
+-            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
++            (!IsBulkUpsertValidationEnabled() ||
++                (ValidateTemporalColumns(errorMessage) && ValidateDecimal(errorMessage)));
      }
  
-     STATEFN(StateWork) {
--        if (ev->GetTypeRewrite() == TEvPipeCache::EvForward && Armed->load()) {
-+        if (ev->GetTypeRewrite() == TEvPipeCache::EvForward) {
-             namespace TEvSchemeShard = NSchemeShard::TEvSchemeShard;
-             auto* forward = ev->Get<TEvPipeCache::TEvForward>();
-             if (forward->Ev && forward->Ev->Type() == TEvSchemeShard::EvModifySchemeTransaction) {
-                 const auto& record = static_cast<TEvSchemeShard::TEvModifySchemeTransaction*>(forward->Ev.Get())->Record;
-+                const bool attach = record.TransactionSize()
-+                    && record.GetTransaction(0).GetAlterPersQueueGroup().GetPQTabletConfig().GetPartitionConfig().HasMirrorFrom();
-                 if (record.TransactionSize()
-                     && record.GetTransaction(0).GetOperationType() == NKikimrSchemeOp::ESchemeOpAlterPersQueueGroup
--                    && !record.GetTransaction(0).GetAlterPersQueueGroup().GetPQTabletConfig().GetPartitionConfig().HasMirrorFrom())
-+                    && (attach ? AttachArmed->exchange(false) : Armed->load()))
-                 {
-                     Send(ev->Sender, new TEvSchemeShard::TEvModifySchemeTransactionResult(
-                         NKikimrScheme::StatusSchemeError, record.GetTxId(), forward->TabletId, "injected"));
-@@ -106,6 +111,7 @@ class TDetachRejectGate: public TActor<TDetachRejectGate> {
- private:
-     const TActorId PipeCache;
-     std::shared_ptr<std::atomic<bool>> Armed;
-+    std::shared_ptr<std::atomic<bool>> AttachArmed;
- };
- 
- class TTopicSyncEnv: public TSchemaSyncEnv {
-@@ -214,13 +220,24 @@ class TTopicSyncEnv: public TSchemaSyncEnv {
-         auto& runtime = Destination.GetRuntime();
-         if (!DetachGate) {
-             const auto pipeCache = runtime.GetLocalServiceId(MakePipePerNodeCacheID(false));
--            DetachGate = runtime.Register(new TDetachRejectGate(pipeCache, DetachRejected));
-+            DetachGate = runtime.Register(new TDetachRejectGate(pipeCache, DetachRejected, AttachRejected));
-             runtime.RegisterService(MakePipePerNodeCacheID(false), DetachGate);
-         }
-         DetachRejected->store(reject);
+     template <typename TYdb, typename TArray>
+@@ -702,6 +705,51 @@ class TUploadColumnsRPCPublic : public NTxProxy::TUploadRowsBase<NKikimrServices
+         return true;
      }
  
-+    void RejectNextAttach() {
-+        RejectDetach(false);
-+        AttachRejected->store(true);
-+    }
-+
-+    void SetState(TStringBuf state) {
-+        Exec(Destination, TStringBuilder() << "ALTER ASYNC REPLICATION `" << TSchemaSyncEnv::ReplicationPath
-+            << "` SET (STATE = '" << state << "');");
-+    }
-+
-     std::shared_ptr<std::atomic<bool>> DetachRejected = std::make_shared<std::atomic<bool>>(false);
-+    std::shared_ptr<std::atomic<bool>> AttachRejected = std::make_shared<std::atomic<bool>>(false);
-     TActorId DetachGate;
- 
-     TVector<TString> Consumers(const TString& path) {
-@@ -665,6 +682,33 @@ Y_UNIT_TEST_SUITE(SchemaSyncTopics) {
-         UNIT_ASSERT(env.HasTopicIssue("split replay is disabled"));
-     }
- 
-+    // A retried alter clears its error before the next walk and keeps the confirmed split warning.
-+    Y_UNIT_TEST(RetriedAlterClearsItsErrorAndKeepsSplitIssue) {
-+        TTopicSyncEnv env({"CREATE TOPIC `/Root/src/topic`;"}, WithoutSplitReplay());
-+        env.WriteTopic(env.Source, SrcTopic, {"a"});
-+        env.WaitMirrored({"a"});
-+        env.SplitSourcePartition(SrcTopic, 0);
-+        env.WaitFor([&] { return env.HasTopicIssue("split replay is disabled"); }, "split issue");
-+        InstallUndescribedTopicGate(env); // no walk rewrites the topic issue
-+
-+        env.SetState("PAUSED");
-+        env.WaitFor([&] { return env.Describe().GetState().HasPaused(); }, "paused");
-+        env.RejectNextAttach();
-+        env.SetState("STANDBY");
-+        env.WaitFor([&] { return env.TargetIssue(DstTopic).Contains("Alter dst error"); }, "attach rejected");
-+
-+        env.SetState("PAUSED");
-+        env.WaitFor([&] { return env.Describe().GetState().HasPaused(); }, "paused again");
-+        env.SetState("STANDBY");
-+        env.WaitFor([&] {
-+            return !env.MirrorConsumer(DstTopic).empty() && env.Describe().GetState().HasStandBy();
-+        }, "mirror attached by the retry");
-+        const auto issues = env.TargetIssue(DstTopic);
-+        UNIT_ASSERT_C(!issues.Contains("Alter dst error"), is
-```
-
-**File**: `ydb/core/tx/replication/controller/tx_alter_dst_result.cpp` (modified, +0/-3)
-```diff
-@@ -105,9 +105,6 @@ class TController::TTxAlterDstResult: public TTxBase {
-             }
-             if (object) {
-                 // Only this object fails: schema-sync rounds go on.
--                object->Issue = target->GetIssue();
--                NIceDb::TNiceDb db(txc.DB);
--                PersistSchemaObject(db, rid, *object);
-                 // This target may have been the last one a resume waited for.
-                 if (Replication->GetState() != desired && desired == TReplication::EState::Ready
-                     && !Self->DeferredAlters.contains(rid) && Replication->CheckAlterDone())
-```
-
----
-
-### Incident Patch 2: `9f4211a4` (2026-12-21)
-**Commit Message**: Make S3 Parquet UUID predicate pushdown opt-in (#64022)
-
-**File**: `ydb/library/yql/providers/s3/provider/yql_s3_logical_opt.cpp` (modified, +45/-16)
-```diff
-@@ -28,9 +28,43 @@ struct TPushdownSettings: public NPushdown::TSettings {
-     TPushdownSettings()
-         : NPushdown::TSettings(NLog::EComponent::ProviderS3)
-     {
-+    }
-+
-+    bool Configure(const TS3Settings& config, const TExprNode& predicate, const TExprNode& arg) {
-+        const bool pushdownNonUuid = config.UsePredicatePushdown.GetOrDefault();
-+        const bool pushdownUuid = config.UseUuidPredicatePushdown.GetOrDefault();
-+        if (!pushdownNonUuid && !pushdownUuid) {
-+            return false;
-+        }
-+
-         using EFlag = NPushdown::TSettings::EFeatureFlag;
--        Enable(EFlag::ExpressionAsPredicate | EFlag::ArithmeticalExpressions | EFlag::ImplicitConversionToInt64 | EFlag::DateTimeTypes |
--               EFlag::TimestampCtor | EFlag::UuidType);
-+        if (pushdownNonUuid) {
-+            Enable(EFlag::ExpressionAsPredicate | EFlag::ArithmeticalExpressions | EFlag::ImplicitConversionToInt64 | EFlag::DateTimeTypes |
-+                   EFlag::TimestampCtor);
-+        }
-+        Enable(EFlag::UuidType, pushdownUuid);
-+        if (pushdownNonUuid && pushdownUuid) {
++    bool ValidateDecimal(TString& errorMessage) {
++        if (!Batch) {
 +            return true;
 +        }
 +
-+        bool hasEnabledMember = false;
-+        VisitExpr(predicate, [&](const TExprNode& node) {
-+            if (!node.IsCallable("Member") || &node.Head() != &arg) {
-+                return true;
++        for (const auto& [columnName, columnType] : YdbSchema) {
++            if (columnType.GetTypeId() != NScheme::NTypeIds::Decimal) {
++                continue;
 +            }
-+            const auto* type = RemoveOptionalType(node.GetTypeAnn());
-+            if (!type) {
++
++            const auto column = Batch->GetColumnByName(columnName);
++            if (!column) {
++                if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
++                    continue;
++                }
++                errorMessage = "Missing Decimal column: " + columnName;
 +                return false;
 +            }
-+            const bool isUuid = type->GetKind() == ETypeAnnotationKind::Data && type->Cast<TDataExprType>()->GetSlot() == NUdf::EDataSlot::Uuid;
-+            if (isUuid ? pushdownUuid : pushdownNonUuid) {
-+                EnableMember(TString(node.Tail().Content()));
-+                hasEnabledMember = true;
++
++            if (column->type_id() != arrow::Type::FIXED_SIZE_BINARY ||
++                static_cast<const arrow::FixedSizeBinaryType&>(*column->type()).byte_width() != sizeof(NYql::NDecimal::TInt128)) {
++                errorMessage = Sprintf("Unexpected Arrow type %s for Decimal column '%s'",
++                    column->type()->ToString().c_str(), columnName.c_str());
++                return false;
 +            }
-+            return false;
-+        });
-+        // An empty member allowlist would allow every column.
-+        return hasEnabledMember;
-     }
- };
- 
-@@ -198,10 +232,6 @@ class TS3LogicalOptProposalTransformer: public TOptimizeTransformerBase {
-     }
- 
-     TMaybeNode<TExprBase> PushFilterToS3ReadObject(TExprBase node, TExprContext& ctx) const {
--        if (!State_->Configuration->UsePredicatePushdown.GetOrDefault()) {
--            return node;
--        }
--
-         auto flatmap = node.Cast<TCoFlatMap>();
-         auto maybeRight = flatmap.Input().Maybe<TCoRight>();
-         if (!maybeRight) {
-@@ -238,10 +268,6 @@ class TS3LogicalOptProposalTransformer: public TOptimizeTransformerBase {
-     }
- 
-     TMaybeNode<TExprBase> PushFilterToDqSourceWrap(TExprBase node, TExprContext& ctx) const {
--        if (!State_->Configuration->UsePredicatePushdown.GetOrDefault()) {
--            return node;
--        }
--
-         auto flatmap = node.Cast<TCoFlatMap>();
-         auto maybeSourceWrap = flatmap.Input().Maybe<TDqSourceWrap>();
-         if (!maybeSourceWrap) {
-@@ -302,19 +328,22 @@ class TS3LogicalOptProposalTransformer: public TOptimizeTransformerBase {
-     }
- 
-     TMaybeNode<TCoLambda> MakePushdownPredicate(const TCoLambda& lambda, TExprContext& ctx, const TPositionHandle& pos) const {
--        auto lambdaArg = lambda.Args().Arg(0).Ptr();
--
--        YQL_CLOG(TRACE, ProviderS3) << "Push filter. Initial filter lambda: " << NCommon::ExprToPrettyString(ctx, lambda.Ref());
--
-         auto maybeOptionalIf = lambda.Body().Maybe<TCoOptionalIf>();
-         if (!maybeOptionalIf.IsValid()) {   // Nothing to push
-             return {};
-         }
- 
-+        const auto lambdaArg = lambda.Args().Arg(0).Ptr();
-         TCoOptionalIf optionalIf = maybeOptionalIf.Cast();
-+        TPushdownSettings settings;
-+        if (!settings.Configure(*State_->Configuration, optionalIf.Predicate().Ref(), *lambdaArg)) {
-+            return {};
++
++            const auto& values = static_cast<const arrow::FixedSizeBinaryArray&>(*column);
++            const auto& decimalType = columnType.GetDecimalType();
++            for (i64 row = 0; row < values.length(); ++row) {
++                if (values.IsNull(row)) {
++                    continue;
++                }
++
++                NYql::NDecimal::TInt128 value;
++                std::memcpy(&value, values.GetValue(row), sizeof(value));
++                if (!NMiniKQL::IsValidDecimal(decimalType.GetPrecision(), value)) {
++                    errorMessage = TStringBuilder() << "Decimal value out of range in column " << columnName << " at row " << row;
++                    return false;
++                }
++            }
 +        }
 +
-+        YQL_CLOG(TRACE, ProviderS3) << "Push filter. Initial filter lambda: " << NCommon::ExprToPrettyString(ctx, lambda.Ref());
++        return true;
++    }
 +
-         NPushdown::TPredicateNode predicateTree(optionalIf.Predicate());
--        NPushdown::CollectPredicates(
--            ctx, optionalIf.Predicate(), predicateTree, TExprBase(lambdaArg), TExprBase(lambdaArg), TPushdownSettings());
-+        NPushdown::CollectPredicates(ctx, optionalIf.Predicate(), predicateTree, TExprBase(lambdaArg), TExprBase(lambdaArg), settings);
-         YQL_ENSURE(predicateTree.IsValid(), "Collected filter predicates are invalid");
- 
-         NPushdown::TPredicateNode predicateToPush = SplitForPartialPushdown(predicateTree, ctx, pos);
+     bool ValidateNotNullColumns(TString& errorMessage) {
+         if (!Batch || NotNullColumns.empty()) {
+             return true;
 ```
 
-**File**: `ydb/library/yql/providers/s3/provider/yql_s3_settings.cpp` (modified, +1/-0)
+**File**: `ydb/core/scheme/scheme_tablecell_ut.cpp` (modified, +10/-0)
 ```diff
-@@ -33,6 +33,7 @@ TS3Configuration::TS3Configuration(bool strictConfigValidation)
-     REGISTER_SETTING(*this, FileQueuePrefetchSize);
-     REGISTER_SETTING(*this, AsyncDecoding);
-     REGISTER_SETTING(*this, UsePredicatePushdown);
-+    REGISTER_SETTING(*this, UseUuidPredicatePushdown);
-     REGISTER_SETTING(*this, AsyncDecompressing);
-     REGISTER_SETTING(*this, OutputKeyFlushTimeout);
+@@ -2,6 +2,7 @@
+ 
+ #include <library/cpp/testing/unittest/registar.h>
+ #include <util/generic/vector.h>
++#include <util/stream/str.h>
+ 
+ #include <yql/essentials/minikql/mkql_type_ops.h>
+ 
+@@ -425,6 +426,15 @@ Y_UNIT_TEST_SUITE(Scheme) {
+         UNIT_ASSERT_LT(CompareTypedCells(cell3, cell2, typeDescending), 0);
+     }
+ 
++    Y_UNIT_TEST(InvalidDecimalFormatting) {
++        const NScheme::TDecimalType type(3, 1);
++        const std::pair<ui64, i64> cell{1000, 0};
++        TStringStream out;
++        type.CellValueToStream(cell, out);
++        UNIT_ASSERT_VALUES_EQUAL(out.Str(), "[invalid decimal]");
++        UNIT_ASSERT_VALUES_EQUAL(type.CellValueToString(cell), out.Str());
++    }
++
+     Y_UNIT_TEST(CompareOrder) {
+         ui64 intVal42 = 42;
+         ui64 intVal51 = 51;
+```
+
+**File**: `ydb/core/scheme_types/scheme_decimal_type.cpp` (modified, +6/-2)
+```diff
+@@ -12,6 +12,8 @@
+ 
+ namespace NKikimr::NScheme {
+ 
++static constexpr char InvalidDecimal[] = "[invalid decimal]";
++
+ TDecimalType::TDecimalType(ui32 precision, ui32 scale)
+     : Precision(precision)
+     , Scale(scale)
+@@ -25,13 +27,15 @@ bool TDecimalType::operator==(const TDecimalType& other) const {
+ } 
+ 
+ TString TDecimalType::CellValueToString(const std::pair<ui64, i64>& cellValue) const {
+-    return NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
++    const auto value = NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
+         Precision, Scale);
++    return TString(value ? value : InvalidDecimal);
  }
+ 
+ void TDecimalType::CellValueToStream(const std::pair<ui64, i64>& cellValue, IOutputStream& out) const {
+-    out << NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
++    const auto value = NYql::NDecimal::ToString(NYql::NDecimal::FromHalfs(cellValue.first, cellValue.second),
+         Precision, Scale);
++    out << (value ? value : InvalidDecimal);
+ }    
+ 
+ const std::optional<TDecimalType> TDecimalType::ParseTypeName(const TStringBuf& typeName) {
 ```
 
-**File**: `ydb/library/yql/providers/s3/provider/yql_s3_settings.h` (modified, +1/-0)
+**File**: `ydb/services/ydb/ydb_bulk_upsert_olap_ut.cpp` (modified, +62/-0)
 ```diff
-@@ -92,6 +92,7 @@ struct TS3Settings {
-     TS3ConfSettingOptional<ui64> FileQueuePrefetchSize;
-     TS3ConfSettingDefault<bool, false> AsyncDecoding;   // Parse and decode input data at separate mailbox/thread of TaskRunner
-     TS3ConfSettingDefault<bool, false> UsePredicatePushdown;
-+    TS3ConfSettingDefault<bool, false> UseUuidPredicatePushdown;
-     TS3ConfSettingDefault<bool, false> AsyncDecompressing;   // Decompression and parsing input data in different mailbox/thread
-     TS3ConfSettingOptional<TDuration> OutputKeyFlushTimeout;
- };
-```
-
-**File**: `ydb/tests/fq/s3/test_parquet_pushdown.py` (modified, +111/-1)
-```diff
-@@ -10,6 +10,7 @@
+@@ -1,7 +1,9 @@
+ #include "ydb_common_ut.h"
  
- import pyarrow as pa
- import pyarrow.parquet as pq
-+import pytest
++#include <ydb/library/testlib/helpers.h>
+ #include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/result/result.h>
+ #include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/table/table.h>
++#include <ydb/public/lib/yson_value/ydb_yson_value.h>
  
- import yatest
+ #include <yql/essentials/public/issue/yql_issue.h>
+ #include <yql/essentials/public/issue/yql_issue_message.h>
+@@ -262,6 +264,66 @@ Y_UNIT_TEST_SUITE(YdbTableBulkUpsertOlap) {
+         }
+     }
  
-@@ -47,10 +48,114 @@ def _assert_pushdown_correctness(self, client, sql, expected_rows, column_names=
-         rows_with = [tuple(row[i] for i in range(len(row))) for row in data.rows]
-         assert sorted(rows_with) == sorted(expected_rows), f"With pushdown: {rows_with}"
- 
-+    def _explain_s3_source(self, client, sql):
-+        plan = client.execute(sql, explain=True).check().statistics
-+        source_ops = []
-+        nodes = [plan["Plan"]]
-+        while nodes:
-+            node = nodes.pop()
-+            nodes.extend(node.get("Plans", []))
-+            source_ops.extend(op for op in node.get("Operators", []) if op.get("SourceType") == "s3")
-+        assert len(source_ops) == 1, plan
-+        return source_ops[0]
++    Y_UNIT_TEST_TWIN(UpsertArrowDecimalPrecision, Enabled) {
++        auto config = GetAppConfig();
++        config.MutableColumnShardConfig()->SetEnableBulkUpsertValidation(Enabled);
++        TKikimrWithGrpcAndRootSchema server(config);
++        NYdb::TDriver driver(TDriverConfig().SetEndpoint("localhost:" + std::to_string(server.GetPort())));
++        NYdb::NTable::TTableClient client(driver);
++        auto session = client.GetSession().ExtractValueSync().GetSession();
++        const TString tablePath = "/Root/Decimals";
++        auto tableBuilder = client.GetTableBuilder();
++        tableBuilder
++            .AddNonNullableColumn("id", EPrimitiveType::Uint64)
++            .AddNullableColumn("amount", TDecimalType(3, 1))
++            .SetPrimaryKeyColumn("id");
++        auto created = session.CreateTable(tablePath, tableBuilder.Build()).ExtractValueSync();
++        UNIT_ASSERT_C(created.IsSuccess(), created.GetIssues().ToString());
 +
-     # =========================================================================
-     # UUID pushdown tests
-     # =========================================================================
- 
-+    @pytest.mark.parametrize("enabled", [False, True], ids=["disabled", "enabled"])
-+    def test_s3_push_down_parquet_uuid_pragma(self, s3, client, unique_prefix, enabled):
-+        uuid = "11111111-1111-4111-8111-111111111111"
-+        table = pa.table({'event_id': pa.array([self._yql_uuid_bytes(uuid)], type=pa.binary(16))})
-+        filename = 'uuid_pragma.parquet'
-+        conn = self.setup_s3_and_connection(s3, client, unique_prefix, filename, table)
-+        sql = f'''
-+            PRAGMA s3.UsePredicatePushdown = "false";
-+            PRAGMA s3.UseUuidPredicatePushdown = "{str(enabled).lower()}";
-+            SELECT event_id
-+            FROM `{conn}`.`/{filename}`
-+            WITH (FORMAT="parquet", SCHEMA=(event_id Uuid NOT NULL))
-+            WHERE event_id = Uuid("{uuid}");
-+            '''
-+
-+        source = self._explain_s3_source(client, sql)
-+        if enabled:
-+            assert "event_id" in source["Filter"], source
-+        else:
-+            assert "Filter" not in source, source
-+
-+    def test_s3_push_down_parquet_uuid_pragma_with_timestamp(self, s3, client, unique_prefix):
-+        uuid = "11111111-1111-4111-8111-111111111111"
-+        table = pa.table(
-+            {
-+                'event_id': pa.array([self._yql_uuid_bytes(uuid)], type=pa.binary(16)),
-+                'event_time': pa.array([86_400_000], type=pa.timestamp('ms')),
++        const auto schema = arrow::schema({
++            arrow::field("id", arrow::uint64(), false),
++            arrow::field("amount", arrow::fixed_size_binary(16))
++        });
++        auto upsert = [&](std::initializer_list<std::optional<arrow::Decimal128>> coefficients) {
++            arrow::UInt64Builder ids;
++            arrow::FixedSizeBinaryBuilder amounts(schema->field(1)->type());
++            for (const auto& coefficient : coefficients) {
++                UNIT_ASSERT(ids.Append(ids.length()).ok());
++                if (coefficient) {
++                    UNIT_ASSERT(amounts.Append(coefficient->ToBytes()).ok());
++                } else {
++                    UNIT_ASSERT(amounts.AppendNull().ok());
++                }
 +            }
-+        )
-+        filename = 'uuid_pragma_with_timestamp.parquet'
-+        conn = self.setup_s3_and_connection(s3, client, unique_prefix, filename, table)
-+        sql = f'''
-+            SELECT *
-+            FROM `{conn}`.`/{filename}`
-+            WITH (FORMAT="parquet", SCHEMA=(event_id Uuid NOT NULL, event_time Timestamp NOT NULL))
-+            WHERE event_id = Uuid("{uuid}") AND event_time >= Timestamp("1970-01-02T00:00:00Z");
-+            '''
++            auto batch = arrow::RecordBatch::Make(schema, coefficients.size(),
++                {ids.Finish().ValueOrDie(), amounts.Finish().ValueOrDie()});
++            return client.BulkUpsert(tablePath, NYdb::NTable::EDataFormat::ApacheArrow,
++                NArrow::SerializeBatchNoCompression(batch), NArrow::SerializeSchema(*schema)).ExtractValueSync();
++        };
++        auto read = [&] {
++            auto result = session.ExecuteDataQuery("SELECT amount FROM `/Root/Decimals` ORDER BY id",
++                NYdb::NTable::TTxControl::BeginTx().CommitTx()).ExtractValueSync();
++            UNIT_ASSERT_C(result.IsSuccess(), result.GetIssues().ToString());
++            return result.GetResultSet(0);
++        };
 +
-+        for global_setting, uuid_setting in (
-+            ('true', None),
-+            ('true', 'false'),
-+            ('true', 'true'),
-+            ('false', 'true'),
-+            ('false', 'false'),
-+        ):
-+            pragmas = f'PRAGMA s3.UsePredicatePushdown = "{global_setting}";\n'
-+            if uuid_setting is not None:
-+                pragmas += f'PRAGMA s3.UseUuidPredicatePushdown = "{uuid_setting}";\n'
-+            source = self._explain_s3_source(client, pragmas + sql)
-+            pushed_filter = source.get("Filter", "")
-+            assert ("event_time" in pushed_filter) == (global_setting == 'true'), source
-+            assert ("event_id" in pushed_filter) == (uuid_setting == 'true'), source
++        auto overflow = upsert({999, 1000});
++        if (Enabled) {
++            UNIT_ASSERT_EQUAL_C(overflow.GetStatus(), EStatus::BAD_REQUEST, overflow.GetIssues().ToString());
++            UNIT_ASSERT_STRING_CONTAINS(overflow.GetIssues().ToString(), "Decimal value out of range in column amount at row 1");
++            UNIT_ASSERT_VALUES_EQUAL(read().RowsCount(), 0);
++        } else {
++            UNIT_ASSERT_C(overflow.IsSuccess(), overflow.GetIssues().ToString());
++        }
 +
-+        uuid_only_pragmas = (
-+            'PRAGMA s3.UsePredicatePushdown = "false";\n' 'PRAGMA s3.UseUuidPredicatePushdown = "true";\n'
-+        )
-+        source = self._explain_s3_source(client, uuid_only_pragmas + sql.replace(' AND ', ' OR '))
-+        assert "Filter" not in source, source
++        // YDB reserves ±10^35 for infinities and 10^35 + 1 for NaN.
++        const auto inf = arrow::Decimal128::GetScaleMultiplier(NKikimr::NScheme::DECIMAL_MAX_PRECISION);
++        auto accepted = upsert({999, -999, std::nullopt, inf, -inf, inf + 1});
++        UNIT_ASSERT_C(accepted.IsSuccess(), accepted.GetIssues().ToString());
++        UNIT_ASSERT_VALUES_EQUAL(NYdb::FormatResultSetYson(read()),
++            R"([[["99.9"]];[["-99.9"]];[#];[["inf"]];[["-inf"]];[["nan"]]])");
++    }
 +
-+        timestamp_only_sql = f'''
-+            SELECT event_time
-+            FROM `{conn}`.`/{filename}`
-+            WITH (FORMAT="parquet", SCHEMA=(event_time Timestamp NOT NULL))
-+            WHERE event_time >= Timestamp("1970-01-02T00:00:00Z");
-+            '''
-+        source = self._explain_s3_source(client, uuid_only_pragmas + timestamp_only_sql)
-+        assert "Filter" not in source, source
-+
-+    def test_s3_push_down_parquet_uuid_nullable(self, s3, client, unique_prefix):
-+        table = pa.table(
-+            {
-+                'event_id': pa.array([None, bytes(16)], type=pa.binary(16)),
-+                'attempt': pa.array([1, 2], type=pa.int32()),
-+            }
-+        )
-+        filename = 'uuid_nullable.parquet'
-+        conn = self.setup_s3_and_connection(s3, client, unique_prefix, filename, table)
-+        # Neither IS NULL nor an integer comparison requires a UUID literal.
-+        sql = f'''
-+            SELECT *
-+            FROM `{conn}`.`/{filename}`
-+            WITH (FORMAT="parquet", SCHEMA=(event_id Uuid, attempt Int32 NOT NULL))
-+         
+     Y_UNIT_TEST(UpsertArrowDupField) {
+         TKikimrWithGrpcAndRootSchema server(GetAppConfig());
+         server.Server_->GetRuntime()->SetLogPriority(NKikimrServices::TX_COLUMNSHARD, NActors::NLog::PRI_DEBUG);
 ```
 
 ---
 
-### Incident Patch 3: `43ce8d21` (2026-12-21)
-**Commit Message**: [BlobStorage] Simplify donor replication and fix metadata-only recovery in Mirror-3-of-4 (#64095)
+### Incident Patch 2: `c0e98fb0` (2026-12-22)
+**Commit Message**: fix datashard : defer async index changes until GLOBAL replication commit (2/3: split and merge) (#63698)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/donor.cpp` (modified, +41/-0)
+KIKIMR-27718
+
+**File**: `ydb/core/protos/counters_datashard.proto` (modified, +2/-0)
 ```diff
-@@ -369,6 +369,47 @@ Y_UNIT_TEST_SUITE(Donor) {
-         UNIT_ASSERT_C(found, "acceptor slot must stay unchanged after rejected manual reassign");
-     }
- 
-+    Y_UNIT_TEST(ReplicationFromMetadataOnlyDonor) {
-+        TEnvironmentSetup env(true, TBlobStorageGroupType::ErasureMirror3of4);
-+        env.EnableDonorMode();
-+        env.CreateBoxAndPool(2, 1);
-+        env.CommenceReplication();
-+        env.Sim(TDuration::Seconds(30));
+@@ -539,4 +539,6 @@ enum ETxTypes {
+     TXTYPE_SYNC_SCHEME_ON_FOLLOWER = 90                   [(TxTypeOpts) = {Name: "TxSyncSchemeOnFollower"}];
+     TXTYPE_DATABASE_FREEZE = 91                           [(TxTypeOpts) = {Name: "TxDatabaseFreeze"}];
+     TXTYPE_PUBLISH_CHECKSUM_RESULT = 92                   [(TxTypeOpts) = {Name: "TxPublishChecksumResult"}];
++    TXTYPE_READ_LOCK_CHANGE_RECORDS_PAGE = 93             [(TxTypeOpts) = {Name: "TxReadLockChangeRecordsPage"}];
++    TXTYPE_SAVE_LOCK_CHANGE_RECORDS_PAGE = 94             [(TxTypeOpts) = {Name: "TxSaveLockChangeRecordsPage"}];
+ }
+```
+
+**File**: `ydb/core/protos/tx_datashard.proto` (modified, +38/-0)
+```diff
+@@ -1098,6 +1098,44 @@ message TEvSplitTransferSnapshot {
+     // owner's LockNodeId, including broken locks that still need lifetime tracking.
+     repeated TSplitSrcLockInfo Locks = 20;
+     optional TIndexBuildUploadFence IndexBuildUploadFence = 21;
++    optional bool TransferLockChangeRecords = 22;
++}
 +
-+        const ui32 groupId = env.GetGroups().front();
-+        const auto info = env.GetGroupInfo(groupId);
-+        const TString data = "metadata-only donor";
-+        const TLogoBlobID id(1, 1, 1, 0, data.size(), 0);
-+        env.PutBlob(groupId, id, data);
-+        env.WaitForSync(info, id);
++message TLockChangeRecordsCursor {
++    optional uint64 WriteTxId = 1;
++    optional uint64 RecordIndex = 2;
++}
 +
-+        const auto checkMetadata = [&](const TVDiskID& vdiskId) {
-+            env.WithQueueId(vdiskId, NKikimrBlobStorage::GetFastRead, [&](TActorId queue) {
-+                using TVGet = TEvBlobStorage::TEvVGet;
-+                auto result = env.SyncQueryFactory<TEvBlobStorage::TEvVGetResult>(queue, [&] {
-+                    return TVGet::CreateExtremeIndexQuery(vdiskId, TInstant::Max(), NKikimrBlobStorage::FastRead,
-+                        TVGet::EFlags::None, {}, {id});
-+                });
-+                UNIT_ASSERT_VALUES_EQUAL(result->Record.GetStatus(), NKikimrProto::OK);
-+                UNIT_ASSERT_VALUES_EQUAL(result->Record.ResultSize(), 1);
-+                const auto& item = result->Record.GetResult(0);
-+                UNIT_ASSERT_VALUES_EQUAL(item.GetStatus(), NKikimrProto::OK);
-+                UNIT_ASSERT_VALUES_EQUAL(item.PartsSize(), 1);
-+                UNIT_ASSERT_VALUES_EQUAL(item.GetParts(0), 3);
-+            });
-+        };
++message TLockChangeRecord {
++    optional uint64 WriteTxId = 1;
++    optional uint32 Kind = 2;
++    optional NKikimrProto.TPathID PathId = 3;
++    optional NKikimrProto.TPathID TableId = 4;
++    optional uint64 SchemaVersion = 5;
++    optional bytes Body = 6;
++    optional uint64 RecordIndex = 7;
++}
 +
-+        // Mirror-3-of-4 assigns metadata starting at the end of the subgroup.
-+        const auto donor = info->GetVDiskInSubgroup(info->Type.BlobSubgroupSize() - 1, id.Hash());
-+        const auto actorId = info->GetActorId(donor);
-+        checkMetadata(donor);
-+        env.SettlePDisk(actorId);
-+        CheckHasDonor(env, actorId, donor);
++message TLockChangeRecordsPage {
++    repeated TLockChangeRecord Records = 1;
++    optional TLockChangeRecordsCursor Cursor = 2;
++}
 +
-+        env.CommenceReplication();
-+        checkMetadata(env.GetGroupInfo(groupId)->GetVDiskId(TVDiskIdShort(donor)));
++message TEvGetLockChangeRecords {
++    optional uint64 DstTabletId = 1;
++    optional TLockChangeRecordsCursor Cursor = 2;
++    optional uint64 MaxBytes = 3;
++}
++
++message TEvLockChangeRecords {
++    enum EStatus {
++        UNKNOWN = 0;
++        OK = 1;
++        WRONG_SHARD_STATE = 2;
 +    }
 +
-     Y_UNIT_TEST(SkipBadDonor) {
-         TEnvironmentSetup env{{
-             .NodeCount = 8,
++    optional EStatus Status = 1;
++    optional TLockChangeRecordsPage Page = 2;
+ }
+ 
+ message TEvSplitTransferSnapshotAck {
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/REPLICATION.md` (modified, +69/-50)
+**File**: `ydb/core/tx/datashard/datashard.cpp` (modified, +1/-1)
 ```diff
-@@ -24,12 +24,13 @@ an actor running for one VDisk may consume a limiter owned by its node or PDisk.
- | `TReplCtx` | VDisk replication lifetime | Shares the destination VDisk, Hull, PDisk, group, configuration, monitoring, and write-accounting objects with replication children. |
- | `TReplScheduler` | Destination VDisk | Owns the complete replication pass, peer queues, donor order, replication-token lifecycle, quantum progression, retry/relaxation, and completion reporting. |
- | `TGroupStatusTracker` | One active replication scheduler | Polls all other VDisks in the group and converts their status into this scheduler's replication-token priority. |
--| Backpressure queue clients | Source VDisk, created by one destination scheduler | Maintain connectivity and flow control from a destination VDisk to every peer VDisk and donor it may read. |
--| `THullReplJobActor` | One destination VDisk quantum | Executes one bounded unit of recovery: plan, fetch, merge/reconstruct, and write. |
-+| Backpressure queue clients | Destination scheduler, one client per source and queue class | Maintain connectivity and flow control from a destination VDisk to every peer VDisk and donor it may read. |
-+| `THullReplJobActor` | One destination VDisk quantum | Batches peer reads or starts a donor proxy, consumes results in plan order, and coordinates writes and phantom checks. |
- | `THullReplPlannerActor` | One quantum; Batch pool | Scans a Hull snapshot and constructs the bounded set of missing parts to recover. |
--| `TVDiskProxyActor` | One source VDisk within one quantum | Batches `VGet` requests, preserves result order, prefetches data, and accounts for in-flight memory and requesting-node traffic. |
-+| DSProxy | Group on the destination node | Fetches or reconstructs requested physical parts through the scheduler's peer queues and handles separate phantom checks. |
-+| `TVDiskProxyActor` | At most one per donor quantum | Batches donor `VGet` requests, prefetches ordered results, and accounts for memory and incoming traffic. |
- | VDisk query/read actors | Source VDisk | Serve replication `VGet` requests and apply source-side PDisk-read and node-response limits. |
--| `TRecoveryMachine` | One quantum | Combines replies, performs erasure reconstruction, classifies missing/phantom-like blobs, and produces recovered records. |
-+| `TRecoveryMachine` | One quantum | Generates metadata locally, reconstructs missing parts when possible, prepares recovered records, and identifies unresolved blobs. |
- | `TReplSstStreamWriter` | Destination VDisk, one quantum | Builds and commits replicated small-blob SST data to the destination Hull LogoBlob level index. |
- | Group topology and quorum checker | Group metadata, read locally | Determine which parts belong on the destination and, optionally, how urgent its recovery is under the group's failure model. |
+@@ -1610,7 +1610,7 @@ void TDataShard::ScheduleRemoveLockChanges(ui64 lockId) {
+ }
  
-@@ -58,7 +59,10 @@ flowchart LR
-         RB[TReplBroker]
-         JOB[THullReplJobActor]
-         PLAN[THullReplPlannerActor]
-+        DS[DSProxy]
-+        PQ[Peer queue clients]
-         VP[TVDiskProxyActor]
-+        DQ[Donor queue client]
-         RM[TRecoveryMachine]
-         W[TReplSstStreamWriter / huge-blob path]
-         DPWQ[Destination PDisk write quoter]
-@@ -69,21 +73,26 @@ flowchart LR
-         RS <--> RB
-         RS --> JOB
-         JOB <--> PLAN
--        JOB --> VP
--        VP --> RM --> W --> DPWQ --> DPD
-+        JOB <-->|Peer parts| DS
-+        DS <--> PQ
-+        JOB <-->|Donor parts| VP
-+        VP <--> DQ
-+        JOB <--> RB
-+        JOB --> RM --> W --> DPWQ --> DPD
-         W --> SK
-         VP <--> RB
-     end
+ bool TDataShard::ShouldKeepStagedIndexChanges(const NTable::TDatabase& db, const TUserTable& table, ui64 writeTxId) const {
+-    return table.IsReplicated() && db.HasOpenTx(table.LocalTid, writeTxId);
++    return table.IsReplicated() && (State == TShardState::SplitDstReceivingSnapshot || db.HasOpenTx(table.LocalTid, writeTxId));
+ }
  
--    VP --> SQ
--    SRQ --> VP
-+    PQ --> SQ
-+    DQ --> SQ
-+    SRQ --> PQ
-+    SRQ --> DQ
-     GST -. VStatus polls .-> SVD
- ```
- 
--The diagram omits the other peer VDisks: a generic recovery quantum may create a
--proxy for every relevant peer in the blob's subgroup. The job merges their ordered
--responses and uses the erasure codec if the exact required part is unavailable but
--enough other parts exist.
-+The diagram shows one representative source. A quantum uses either group peers
-+through DSProxy or a single donor through `TVDiskProxyActor`. After a donor scan,
-+the scheduler passes unresolved blobs to the next donor or to group peers.
- 
- ## Lifecycle of a replication pass
- 
-@@ -134,39 +143,47 @@ If replication-token priority is disabled, requests use the default priority and
- the broker preserves FIFO order. If it is enabled, the scheduler first waits for a
- group-status result as described in [Replication-token priority](#replication-token-priority).
- 
--### 4. Reading peers
--
--After `TEvReplResume`, the job creates a `TVDiskProxyActor` for each source it
--needs. A proxy groups blob IDs into extreme-data `VGet` requests using the
--`AsyncRead` handle class. Requests travel through the scheduler's backpressure
--queue client to the source VDisk.
--
--Before issuing a request, the proxy reserves its estimated reply size from the
--node-wide replication memory budge
+ void TDataShard::ScheduleRemoveAbandonedLockChanges(const NTable::TDatabase& db) {
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/repl/blobstorage_hullrepljob.cpp` (modified, +79/-188)
+**File**: `ydb/core/tx/datashard/datashard.h` (modified, +9/-0)
 ```diff
-@@ -22,10 +22,6 @@ namespace NKikimr {
+@@ -419,6 +419,9 @@ namespace TEvDataShard {
+         EvPublishChecksumResult,
+         EvPublishChecksumResultResponse,
  
-     using namespace NRepl;
++        EvGetLockChangeRecords,
++        EvLockChangeRecords,
++
+         EvEnd
+     };
  
--    // a vector of proxies we are using to interoperate with other disks; index designates VDisk order number inside the
--    // group; for those disks we don't use, the pointer is set to null
--    using TVDiskProxySet = TStackVec<TVDiskProxyPtr, 32>;
--
-     struct TEvReplPlanFinished : public TEventLocal<TEvReplPlanFinished, TEvBlobStorage::EvReplPlanFinished> {
-         std::unique_ptr<TRecoveryMachine> RecoveryMachine;
-         TLogoBlobID LastKey;
-@@ -277,11 +273,6 @@ namespace NKikimr {
-     ////////////////////////////////////////////////////////////////////////////
-     class THullReplJobActor : public TActorBootstrapped<THullReplJobActor> {
-     private:
--        struct TLogoBlobInfo {
--            TLogoBlobID Id;
--            TIngress Ingress;
--        };
--
-         enum class EProcessQueueAction {
-             Continue,
-             Restart,
-@@ -292,7 +283,6 @@ namespace NKikimr {
-         TIntrusivePtr<TBlobStorageGroupInfo> GInfo;
-         const TActorId ParentId;
-         const TLogoBlobID StartKey;
--        TVector<TVDiskProxyPtr> MergeHeap;
-         TEvReplFinished::TInfoPtr ReplInfo;
-         TRecoveryMachine::TRecoveredBlobsQueue RecoveryQueue;
-         TReplSstStreamWriter Writer;
-@@ -310,13 +300,13 @@ namespace NKikimr {
-         TUnreplicatedBlobRecords UnreplicatedBlobRecords;
-         TMilestoneQueue MilestoneQueue;
-         std::optional<std::pair<TVDiskID, TActorId>> Donor;
-+        TVDiskProxyPtr DonorProxy;
-+        std::optional<TRecoveryMachine::TPartSet> DonorItem;
- 
-         // parameters from planner
-         std::unique_ptr<TRecoveryMachine> RecoveryMachine;
-         TLogoBlobID LastKey;
-         bool Eof = false;
--        TVDiskProxySet DiskProxySet;
--        ui32 NumRunningProxies = 0;
- 
-         struct TPeerRead {
-             ui32 NumBlobs = 0;
-@@ -349,9 +339,6 @@ namespace NKikimr {
- 
-         friend class TActorBootstrapped<THullReplJobActor>;
- 
--        std::optional<TRecoveryMachine::TPartSet> CurrentItem;
--        TLogoBlobID LastProcessedKey;
--
-         // OOS handling
-         constexpr static TDuration OOSRecoveryRetryDelay = TDuration::Seconds(60);
-         enum class EStatus {
-@@ -381,21 +368,11 @@ namespace NKikimr {
+@@ -2091,6 +2094,12 @@ namespace TEvDataShard {
          }
+     };
  
-         void HandleDetectedPhantomBlobCommitted() {
--            bool dropDonor = true;
--            bool bsQueueNotReady = true;
--            for (const auto& proxy : DiskProxySet) {
--                dropDonor = dropDonor && proxy && proxy->NoTransientErrors();
--                bsQueueNotReady = bsQueueNotReady && proxy && proxy->IsBSQueueNotReady();
--            }
--            ReplInfo->Finish(LastKey, Eof, Donor && dropDonor, Donor && bsQueueNotReady, std::move(UnreplicatedBlobRecords), std::move(MilestoneQueue));
--
--            TProxyStat stat = PeerStat;
--            for (const TVDiskProxyPtr& p : DiskProxySet) {
--                if (p) {
--                    stat += p->Stat;
--                }
--            }
--            ReplInfo->ProxyStat = std::make_unique<TProxyStat>(stat);
-+            const bool dropDonor = Donor && (!DonorProxy || DonorProxy->NoTransientErrors());
-+            const bool donorNotReady = DonorProxy && DonorProxy->IsBSQueueNotReady();
-+            ReplInfo->Finish(LastKey, Eof, dropDonor, donorNotReady, std::move(UnreplicatedBlobRecords),
-+                std::move(MilestoneQueue));
-+            ReplInfo->ProxyStat = std::make_unique<TProxyStat>(DonorProxy ? DonorProxy->Stat : PeerStat);
- 
-             TimeAccount.SetState(ETimeState::COUNT);
-             TimeAccount.UpdateInfo(*ReplInfo);
-@@ -464,45 +441,70 @@ namespace NKikimr {
-                 {"marker", "BSVR04"});
-             TimeAccount.SetState(ETimeState::PROXY_WAIT);
- 
--            if (!Donor) {
-+            Become(&TThis::StateMerge);
-+            if (Donor) {
-+                SetupDonorProxy();
-+                if (DonorProxy) {
-+                    ActiveActors.Insert(DonorProxy->Run(SelfId()), __FILE__, __LINE__, TActivationContext::AsActorContext(),
-+                        NKikimrServices::BLOBSTORAGE);
-+                    return;
-+                }
-+            } else {
-                 PeerReadOwner = std::make_shared<TMessageRelevanceTracker>();
-                 ReplicationQueues = std::make_shared<TReplicationQueues>(QueueActorMapPtr, PeerReadOwner);
--                Become(&TThis::StateMerge);
-                 PrefetchPeerReads();
--                Merge();
--                return;
-             }
-+            Merge();
-+        }
- 
--            SetupDonorProxy();
--            Y_VERIFY_S(!NumRunningProxies, ReplCtx->VCtx->VDiskLogPrefix);
--            for (const TVDiskProxyPtr& p : DiskProxySet) {
--                if (p) {
--                    ActiveActors.Insert(p->Run(SelfId()), __FILE__, __LINE__, TActivationContext::AsActorContext(),
--                        NKikimrServices::BLOBSTORAGE);
--                    ++NumRunningProxies;
-+        void SetupDonorProxy() {
++    struct TEvGetLockChangeRecords : TEventPB<TEvGetLockChangeRecords,
++        NKikimrTxDataShard::TEvGetLockChangeRecords, EvGetLockChangeRecords> {};
++
++    struct TEvLockChangeRecords : TEventPB<TEvLockChangeRecords,
++        NKikimrTxDataShard::TEvLockChangeRecords, EvLockChangeRecords> {};
++
+     struct TEvGetReplicationSourceOffsets
+         : public TEventPB<TEvGetReplicationSourceOffsets,
+                           NKikimrTxDataShard::TEvGetReplicationSourceOffsets,
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/repl/blobstorage_replproxy.h` (modified, +0/-8)
+**File**: `ydb/core/tx/datashard/datashard__init.cpp` (modified, +5/-0)
 ```diff
-@@ -295,14 +295,6 @@ namespace NKikimr {
-             TDataPortion DataPortion;
-             bool HasTransientErrors = false;
-             bool BSQueueNotReady = false;
--
--        public:
--            struct TPtrGreater {
--                bool operator() (const TVDiskProxyPtr &x, const TVDiskProxyPtr &y) const {
--                    Y_DEBUG_ABORT_UNLESS(x->Valid() && y->Valid());
--                    return x->GenLogoBlobId() > y->GenLogoBlobId();
--                }
--            };
+@@ -340,6 +340,7 @@ bool TDataShard::TTxInit::ReadEverything(TTransactionContext &txc) {
+         PRECHARGE_SYS_TABLE(Schema::ReplicationSources);
+         PRECHARGE_SYS_TABLE(Schema::ReplicationSourceOffsets);
+         PRECHARGE_SYS_TABLE(Schema::DstReplicationSourceOffsetsReceived);
++        PRECHARGE_SYS_TABLE(Schema::LockChangeRecordsTransfers);
+         PRECHARGE_SYS_TABLE(Schema::UserTablesStats);
+         PRECHARGE_SYS_TABLE(Schema::SchemaSnapshots);
+         PRECHARGE_SYS_TABLE(Schema::Locks);
+@@ -699,6 +700,10 @@ bool TDataShard::TTxInit::ReadEverything(TTransactionContext &txc) {
+     }
+ 
+     Self->ReceiveReplicationSourceOffsetsFrom.clear();
++    if (!Self->LoadLockChangeRecordsTransfers(db)) {
++        return false;
++    }
++
+     if (Self->State == TShardState::SplitDstReceivingSnapshot && txc.DB.GetScheme().GetTableInfo(Schema::DstReplicationSourceOffsetsReceived::TableId)) {
+         auto rowset = db.Table<Schema::DstReplicationSourceOffsetsReceived>().Select();
+         if (!rowset.IsReady()) {
+```
+
+**File**: `ydb/core/tx/datashard/datashard_impl.h` (modified, +45/-1)
+```diff
+@@ -202,6 +202,9 @@ class TDataShard
+     class TTxStartSplit;
+     class TTxSplitSnapshotComplete;
+     class TTxSplitReplicationSourceOffsets;
++    class TTxReadLockChangeRecordsPage;
++    class TTxSaveLockChangeRecordsPage;
++    struct TLockChangeRecordsTransfersTable;
+     class TTxSplitTransferSnapshot;
+     class TTxSplitLastSnapshotReceived;
+     class TTxSplitTransferSnapshotAck;
+@@ -1033,6 +1036,15 @@ class TDataShard
+             using TColumns = TableColumns<SrcTabletId, PathOwnerId, TablePathId>;
          };
  
-     } // NRepl
++        struct LockChangeRecordsTransfers : Table<46> {
++            struct SrcTabletId : Column<1, NScheme::NTypeIds::Uint64> {};
++            struct CursorWriteTxId : Column<2, NScheme::NTypeIds::Uint64> {};
++            struct CursorRecordIndex : Column<3, NScheme::NTypeIds::Uint64> {};
++
++            using TKey = TableKey<SrcTabletId>;
++            using TColumns = TableColumns<SrcTabletId, CursorWriteTxId, CursorRecordIndex>;
++        };
++
+         struct UserTablesStats : Table<27> {
+             struct Tid :                 Column<1, NScheme::NTypeIds::Uint64> {};
+ 
+@@ -1320,7 +1332,7 @@ class TDataShard
+             DeadlineQueue, SchemaOperations, SplitSrcSnapshots, SplitDstReceivedSnapshots, TxArtifacts, ScanProgress,
+             Snapshots, S3Uploads, S3Downloads, ChangeRecords, ChangeRecordDetails, ChangeSenders, S3UploadedParts,
+             SrcChangeSenderActivations, DstChangeSenderActivations,
+-            ReplicationSourceOffsets, ReplicationSources, DstReplicationSourceOffsetsReceived,
++            ReplicationSourceOffsets, ReplicationSources, DstReplicationSourceOffsetsReceived, LockChangeRecordsTransfers,
+             UserTablesStats, SchemaSnapshots, Locks, LockRanges, LockConflicts,
+             LockChangeRecords, LockChangeRecordDetails, ChangeRecordCommits,
+             TxVolatileDetails, TxVolatileParticipants, CdcStreamScans,
+@@ -1527,6 +1539,27 @@ class TDataShard
+     void Handle(TEvDataShard::TEvSplit::TPtr& ev, const TActorContext& ctx);
+     void Handle(TEvDataShard::TEvSplitTransferSnapshot::TPtr& ev, const TActorContext& ctx);
+     void Handle(TEvPrivate::TEvReplicationSourceOffsets::TPtr& ev, const TActorContext& ctx);
++
++    bool ShouldTransferLockChangeRecords(const TEvDataShard::TEvSplitTransferSnapshot& snapshot) const;
++    bool IsLockChangeRecordsTransferRunning(ui64 srcTabletId) const;
++    bool IsLockChangeRecordsTransferFinished(ui64 srcTabletId) const;
++    void TransferLockChangeRecords(ui64 srcTabletId);
++    async<NKikimrTxDataShard::TLockChangeRecordsPage> RequestLockChangeRecordsPage(ui64 srcTabletId);
++    void SaveLockChangeRecords(
++        NIceDb::TNiceDb& db,
++        const google::protobuf::RepeatedPtrField<NKikimrTxDataShard::TLockChangeRecord>& records);
++    void SaveLockChangeRecordsCursor(
++        NIceDb::TNiceDb& db,
++        ui64 srcTabletId,
++        const std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>& cursor);
++    void ApplySplitSnapshot(TEvDataShard::TEvSplitTransferSnapshot::TPtr&& ev, const TActorContext& ctx);
++    void RemoveLockChangeRecordsTransfer(NIceDb::TNiceDb& db, ui64 srcTabletId);
++    bool LoadLockChangeRecordsTransfers(NIceDb::TNiceDb& db);
++
++    void Handle(TEvDataShard::TEvGetLockChangeRecords::TPtr& ev, const TActorContext& ctx);
++    bool IsSendingSplitSnapshotTo(ui64 dstTabletId) const;
++    void ReplyLockChangeRecordsNotReady(TEvDataShard::TEvGetLockChangeRecords::TPtr& ev, const TActorContext& ctx);
++
+     void Handle(TEvDataShard::TEvSplitTransferSnapshotAck::TPtr& ev, const TActorContext& ctx);
+     void Handle(TEvDataShard::TEvSplitPartitioningChanged::TPtr& ev, const TActorContext& ctx);
+     void Handle(TEvDataShard::TEvGetTableStats::TPtr& ev, const TActorContext& ctx);
+@@ -3295,6 +3328,8 @@ class TDataShard
+     bool DstSplitSchemaInitialized = false;
+     std::shared_ptr<NKikimrTxDataShard::TSplitMergeDescription> DstSplitDescription;
+     std::shared_ptr<NKikimrTxDataShard::TSplitMergeDescription> SrcSplitDescription;
++    using TLockChangeRecordKey = std::pair<ui64, ui64>;
++    THashMap<TLockChangeRecordKey, ui64> SrcSplitDstTabletIdByLockChangeRecord;
+     THashSet<TActorId> SrcAckSplitTo;
+     THashMap<TActorId, THashSet<ui64>> SrcAckPartitioningChangedTo;
+     const ui32 SysTablesToTransferAtSplit[4] = {
+@@ -3796,6 +3831,13 @@ class TDataShard
+     THashMap<ui64, TReplicationSourceOffsetsReceiveState> ReceiveReplicationSourceOffsetsFrom;
+     THashMap<ui64, TSerializedTableRange> SrcTabletToRange;
+ 
++    struct TLockChangeRecordsTransfer {
++        std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor> Cursor = NKikimrTxDataShard::TLockChangeRecordsCursor();
++        TEvDataShard::TEvSplitTransferSnapshot::TPtr Snapshot;
++    };
++
++    THashMap<ui64, TLockChangeRecordsTransfer> LockChangeRecordsTransfers;
++
+     friend class TReplicationSourceOffsetsDb;
+     friend class TReplicationSourceState;
+     friend class TReplicatedTableState;
+@@ -4106,6 +4148,8 @@ class TData
 ```
 
-**File**: `ydb/core/blobstorage/vdisk/repl/blobstorage_replrecoverymachine.h` (modified, +2/-32)
+**File**: `ydb/core/tx/datashard/datashard_split_dst.cpp` (modified, +16/-0)
 ```diff
-@@ -139,26 +139,10 @@ namespace NKikimr {
-             void Recover(TPartSet& item, TRecoveredBlobsQueue& rbq, TBlobProcessor&& processor) {
-                 const TLogoBlobID& id = item.Id;
-                 Y_VERIFY_S(!id.PartId(), ReplCtx->VCtx->VDiskLogPrefix);
--                Y_VERIFY_S(!LastRecoveredId || *LastRecoveredId < id, ReplCtx->VCtx->VDiskLogPrefix);
--                LastRecoveredId = id;
--
-+                Y_VERIFY_S(!LostVec.empty() && LostVec.front().Id == id, ReplCtx->VCtx->VDiskLogPrefix);
-                 RecoverMetadata(id, rbq);
+@@ -555,6 +555,7 @@ class TDataShard::TTxSplitTransferSnapshot : public NTabletFlatExecutor::TTransa
+         // Persist the fact that the snapshot has been received, so that duplicate event can be ignored
+         db.Table<Schema::SplitDstReceivedSnapshots>().Key(srcTabletId).Update();
+         Self->ReceiveSnapshotsFrom.erase(srcTabletId);
++        Self->RemoveLockChangeRecordsTransfer(db, srcTabletId);
  
--                while (!LostVec.empty() && LostVec.front().Id < id) {
--                    SkipItem(LostVec.front(), processor);
--                    LostVec.pop_front();
--                }
--
--                if (LostVec.empty() || LostVec.front().Id != id) {
--                    YDB_LOG_ERROR_COMP(BS_REPL, VDISKP(ReplCtx->VCtx->VDiskLogPrefix, "blob not in LostVec"),
--                        {"marker", "BSVR27"},
--                        {"blobId", id});
--                    return;
--                }
--
-                 const TLost& lost = LostVec.front();
--                Y_VERIFY_S(lost.Id == id, ReplCtx->VCtx->VDiskLogPrefix);
--
-                 const NMatrix::TVectorType parts = lost.PartsToRecover;
+         if (record.GetWaitForActivation()) {
+             Self->ReceiveActivationsFrom.insert(srcTabletId);
+@@ -940,6 +941,21 @@ void TDataShard::Handle(TEvDataShard::TEvInitSplitMergeDestination::TPtr& ev, co
+ }
  
-                 const TBlobStorageGroupType groupType = ReplCtx->VCtx->Top->GType;
-@@ -360,25 +344,12 @@ namespace NKikimr {
-                 return LostVec.at(index);
-             }
+ void TDataShard::Handle(TEvDataShard::TEvSplitTransferSnapshot::TPtr& ev, const TActorContext& ctx) {
++    const ui64 srcTabletId = ev->Get()->Record.GetSrcTabletId();
++    if (IsLockChangeRecordsTransferRunning(srcTabletId)) {
++        auto& snapshot = LockChangeRecordsTransfers[srcTabletId].Snapshot;
++        if (ev->Get()->Record.GetSrcTabletGeneration() >= snapshot->Get()->Record.GetSrcTabletGeneration()) {
++            snapshot = std::move(ev);
++        }
++    } else if (ShouldTransferLockChangeRecords(*ev->Get())) {
++        LockChangeRecordsTransfers[srcTabletId].Snapshot = std::move(ev);
++        TransferLockChangeRecords(srcTabletId);
++    } else {
++        ApplySplitSnapshot(std::move(ev), ctx);
++    }
++}
++
++void TDataShard::ApplySplitSnapshot(TEvDataShard::TEvSplitTransferSnapshot::TPtr&& ev, const TActorContext& ctx) {
+     const auto* msg = ev->Get();
+     const ui64 srcTabletId = msg->Record.GetSrcTabletId();
+     const ui64 srcTabletGen = msg->Record.GetSrcTabletGeneration();
+```
+
+**File**: `ydb/core/tx/datashard/datashard_split_dst_lock_change_records.cpp` (added, +232/-0)
+```diff
+@@ -0,0 +1,232 @@
++#include "datashard_impl.h"
++
++#include <ydb/core/base/tablet_pipecache.h>
++#include <ydb/core/tablet_flat/tablet_flat_executor.h>
++#include <ydb/library/actors/async/continuation.h>
++#include <ydb/library/actors/async/sleep.h>
++#include <ydb/library/actors/async/timeout.h>
++#include <ydb/library/actors/async/wait_for_event.h>
++
++#define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_DATASHARD
++
++namespace NKikimr {
++namespace NDataShard {
++
++namespace {
++
++constexpr TDuration LockChangeRecordsRequestTimeout = TDuration::Seconds(10);
++constexpr TDuration LockChangeRecordsNotReadyRetryInterval = TDuration::Seconds(1);
++
++}
++
++struct TDataShard::TLockChangeRecordsTransfersTable {
++    using TTable = Schema::LockChangeRecordsTransfers;
++
++    // Transfer state of a source tablet:
++    // - no row: no page is saved yet, or the split snapshot is already applied;
++    // - row with a cursor: the next page starts at the cursor;
++    // - row with a null cursor: all pages are saved, the split snapshot is not applied yet.
++    using TCursors = THashMap<ui64, std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>>;
++
++    static std::optional<TCursors> Select(NIceDb::TNiceDb& db) {
++        TCursors cursors;
++        if (!db.HaveTable<TTable>()) {
++            return cursors;
++        }
++        auto rows = db.Table<TTable>().Select();
++        if (!rows.IsReady()) {
++            return std::nullopt;
++        }
++        while (!rows.EndOfSet()) {
++            cursors[rows.GetValue<TTable::SrcTabletId>()] = ReadCursor(rows);
++            if (!rows.Next()) {
++                return std::nullopt;
++            }
++        }
++        return cursors;
++    }
++
++    static void WriteCursor(
++            NIceDb::TNiceDb& db,
++            ui64 srcTabletId,
++            const std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor>& cursor)
++    {
++        if (cursor) {
++            db.Table<TTable>().Key(srcTabletId).Update(
++                NIceDb::TUpdate<TTable::CursorWriteTxId>(cursor->GetWriteTxId()),
++                NIceDb::TUpdate<TTable::CursorRecordIndex>(cursor->GetRecordIndex()));
++        } else {
++            db.Table<TTable>().Key(srcTabletId).Update(
++                NIceDb::TNull<TTable::CursorWriteTxId>(),
++                NIceDb::TNull<TTable::CursorRecordIndex>());
++        }
++    }
++
++    static void Delete(NIceDb::TNiceDb& db, ui64 srcTabletId) {
++        db.Table<TTable>().Key(srcTabletId).Delete();
++    }
++
++private:
++    template <typename TRowset>
++    static std::optional<NKikimrTxDataShard::TLockChangeRecordsCursor> ReadCursor(TRowset& rows) {
++        if (!rows.template HaveValue<TTable::CursorWriteTxId>()) {
++            return std::nullopt;
++        }
++        NKikimrTxDataShard::TLockChangeRecordsCursor cursor;
++        cursor.SetWriteTxId(rows.template GetValue<TTable::CursorWriteTxId>());
++        cursor.SetRecordIndex(rows.template GetValue<TTable::CursorRecordIndex>());
++        return cursor;
++    }
++};
++
++bool TDataShard::ShouldTransferLockChangeRecords(const TEvDataShard::TEvSplitTransferSnapshot& snapshot) const {
++    const ui64 srcTabletId = snapshot.Record.GetSrcTabletId();
++    return snapshot.Record.GetTransferLockChangeRecords()
++        && ReceiveSnapshotsFrom.contains(srcTabletId)
++        && !IsLockChangeRecordsTransferFinished(srcTabletId);
++}
++
++bool TDataShard::IsLockChangeRecordsTransferRunning(ui64 srcTabletId) const {
++    const auto it = LockChangeRecordsTransfers.find(srcTabletId);
++    return it != LockChangeRecordsTransfers.end() && it->second.Snapshot;
++}
++
++bool TDataShard::IsLockChangeRecordsTransferFinished(ui64 srcTabletId) const {
++    const auto it = LockChangeRecordsTransfers.find(srcTabletId);
++    return it != LockChangeRecordsTransfers.end() && !it->second.Cursor;
++}
++
++class TDataShard::TTxSaveLockChangeRecordsPage : public NTabletFlatExecutor::TTransactionBase<TDataShard> {
++    const ui64 SrcTabletId;
++    const NKikimrTxDataShard::TLockChangeRecordsPage Page;
++    TAsyncContinuation<void> Continuation;
++
++public:
++    TTxSaveLockChangeRecordsPage(
++            TDataShard* ds,
++            ui64 srcTabletId,
++            NKikimrTxDataShard::TLockChangeRecordsPage&& page,
++            TAsyncContinuation<void>&& continuation)
++        : TTransactionBase(ds)
++        , SrcTabletId(srcTabletId)
++        , Page(std::move(page))
++        , Continuation(std::move(continuation))
++    {}
++
++    TTxType GetTxType() const override { return TXTYPE_SAVE_LOCK_CHANGE_RECORDS_PAGE; }
++    bool IsKeyedOperation() const override { return false; }
++
++    bool Execute(TTransactionContext& txc, const TActorContext& ctx) override {
++        YDB_LOG_DEBUG_CTX(ctx, "Received lock change records from srcTablet",
++            {"tabletId", Self->TabletID()},
++            {"srcTabletId", SrcTabletId},
++            {"records", Page.RecordsSize()},
++            {"finished", !Page.HasCursor()});
++
++        NIceDb::TNiceDb db(txc.DB);
++        Self->SaveLockCha
+```
+
+---
+
+### Incident Patch 3: `5f2d3a16` (2026-12-22)
+**Commit Message**: Backup hang fix (#64204)
+
+**File**: `ydb/core/tx/datashard/export_scan.cpp` (modified, +4/-2)
+```diff
+@@ -98,6 +98,8 @@ class TExportScan: private NActors::TActorWithExceptionHandler<NActors::IActorCa
+         if (!ev) {
+             Success = false;
+             Error = Buffer->GetError();
++            YDB_LOG_ERROR("[Export] Failed to prepare buffer",
++                {"error", Error});
+             return EScan::Final;
+         }
  
--            void ClearPossiblePhantom() {
--                for (TLost& item : LostVec) {
--                    item.PossiblePhantom = false;
--                }
--            }
--
--            template<typename TCallback>
--            void ForEach(TCallback&& callback) {
--                for (const TLost& item : LostVec) {
--                    callback(item.Id, item.PartsToRecover, item.Ingress);
--                }
--            }
--
-         private:
-             // structure for a lost part
-             struct TLost {
-                 const TLogoBlobID Id;
-                 const NMatrix::TVectorType PartsToRecover;
--                bool PossiblePhantom;
-+                const bool PossiblePhantom;
-                 const TIngress Ingress;
+@@ -131,8 +133,8 @@ class TExportScan: private NActors::TActorWithExceptionHandler<NActors::IActorCa
  
-                 TLost(const TLogoBlobID &id, const NMatrix::TVectorType &partsToRecover, const bool possiblePhantom,
-@@ -398,7 +369,6 @@ namespace NKikimr {
-             TLostVec LostVec;
-             TDeque<TLogoBlobID> MetadataParts;
-             TRopeArena Arena;
--            std::optional<TLogoBlobID> LastRecoveredId;
+         State.Set(ES_UPLOADER_READY).Reset(ES_BUFFER_SENT);
+         Spent->Alter(true);
+-        if (EScan::Feed == MaybeSendBuffer()) {
+-            Driver->Touch(EScan::Feed);
++        if (const auto next = MaybeSendBuffer(); next != EScan::Sleep) {
++            Driver->Touch(next);
+         }
+     }
  
-             void AddBlobToQueue(const TLogoBlobID& id, TRope blob, NMatrix::TVectorType parts, bool isHugeBlob,
-                     TRecoveredBlobsQueue& rbq) {
+```
+
+**File**: `ydb/core/tx/datashard/ut_export/export_scan_ut.cpp` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++#include <ydb/core/tx/datashard/export_scan.h>
++
++#include <ydb/core/tablet_flat/flat_util_misc.h>
++#include <ydb/core/testlib/basics/appdata.h>
++#include <ydb/core/testlib/basics/runtime.h>
++
++#include <library/cpp/testing/unittest/registar.h>
++
++namespace NKikimr::NDataShard {
++namespace {
++
++class TFailingBuffer : public NExportScan::IBuffer {
++public:
++    void ColumnsOrder(const TVector<ui32>&) override {}
++    bool Collect(const NTable::IScan::TRow&) override { return true; }
++    void Clear() override {}
++    bool IsFilled() const override { return false; }
++    ui64 GetMemoryBytes() const override { return 0; }
++    TString GetError() const override { return "last flush failed"; }
++
++    IEventBase* PrepareEvent(bool last, TStats&) override {
++        Y_ENSURE(last);
++        return nullptr;
++    }
++};
++
++class TTestUploader : public TActor<TTestUploader> {
++public:
++    explicit TTestUploader(TActorId edge)
++        : TActor(&TTestUploader::StateWork)
++        , Edge(edge)
++    {}
++
++    void StateWork(IEventHandle::TPtr& ev) {
++        if (ev->GetTypeRewrite() == TEvExportScan::EvReady) {
++            Send(ev->Forward(Edge));
++        } else {
++            PassAway();
++        }
++    }
++
++private:
++    const TActorId Edge;
++};
++
++struct TTestDriver : NTable::IDriver {
++    NTable::IScan* Scan = nullptr;
++    TAutoPtr<IDestructable> Result;
++
++    void Touch(NTable::EScan state) override {
++        UNIT_ASSERT_EQUAL(state, NTable::EScan::Final);
++        UNIT_ASSERT(!Result);
++        Result = Scan->Finish(NTable::EStatus::Done);
++    }
++
++    void Throw(const std::exception& e) override { UNIT_FAIL(e.what()); }
++    ui64 GetTotalCpuTimeUs() const override { return 0; }
++};
++
++} // namespace
++
++Y_UNIT_TEST_SUITE(ExportScan) {
++    Y_UNIT_TEST(LastFlushFailsAfterExhausted) {
++        TTestActorRuntime runtime;
++        runtime.Initialize(TAppPrepare().Unwrap());
++        const auto edge = runtime.AllocateEdgeActor();
++        TTestDriver driver;
++
++        const auto exhausted = runtime.RunCall([&] {
++            TVector<NTable::TColumn> columns;
++            columns.emplace_back("key", 0, NScheme::TTypeInfo(NScheme::NTypeIds::Uint64), "").KeyOrder = 0;
++            driver.Scan = CreateExportScan(MakeHolder<TFailingBuffer>(), [edge] { return new TTestUploader(edge); });
++            driver.Scan->Prepare(&driver, NTable::TRowScheme::Make(columns, NUtil::TAsIs()));
++            NTable::TLead lead;
++            UNIT_ASSERT_EQUAL(driver.Scan->Seek(lead, 0), NTable::EScan::Feed);
++            return driver.Scan->Exhausted();
++        });
++        UNIT_ASSERT_EQUAL(exhausted, NTable::EScan::Sleep);
++
++        // The uploader accepts the last part only after the scan has gone to sleep.
++        auto ready = runtime.GrabEdgeEventRethrow<TEvExportScan::TEvReady>(edge);
++        runtime.Send(ready->Sender, edge, new TEvExportScan::TEvFeed());
++
++        UNIT_ASSERT(driver.Result);
++        const auto* product = static_cast<TExportScanProduct*>(driver.Result.Get());
++        UNIT_ASSERT_EQUAL(product->Outcome, EExportOutcome::Error);
++        UNIT_ASSERT_VALUES_EQUAL(product->Error, "last flush failed");
++    }
++}
++
++} // namespace NKikimr::NDataShard
+```
+
+**File**: `ydb/core/tx/datashard/ut_export/ya.make` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ SRCS(
+     backup_restore_traits_ut.cpp
+     export_parquet_ut.cpp
+     export_common_ut.cpp
++    export_scan_ut.cpp
+     export_s3_buffer_ut.cpp
+ )
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #64146** (2026-12-21): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64130** (2026-12-21): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64128** (2026-12-21): Read the migration topic when a STD queue receives nothing from its tables (@nshestakov)
-- **PR #64124** (2026-12-21): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64122** (2026-12-21): [Optimizer] Fold nested UDF calls in new RBO maps (@denis0x0D)
-- **PR #64121** (2026-12-21): Split C++ SDK reader metrics tests by server dependency (@Shfdis)
+- **PR #64367** (2026-12-23): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64366** (2026-12-23): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #64361** (2026-12-22): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #64357** (2026-12-22): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #64356** (2026-12-22): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #64355** (2026-12-22): fix: retry stream creator topic alter on stale path version (@Enjection)
 
 ---
 
@@ -2848,31 +2851,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. await a fresh build tx after a recovered one and keep alter errors on the target
+## X. YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes 
 
 **RULE**:
-When implementing operations in `ydb/core/tx/replication/controller/dst_schema_changer.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/grpc_services/rpc_load_rows.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dfb137fe`: await a fresh build tx after a recovered one and keep alter errors on the target. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9920d48`: YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes when formatting invalid values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/replication/controller/dst_schema_changer.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/rpc_load_rows.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            if (!AlterCompletionConfirmed && (MayHaveProposedTxId || (StartedWithTxId && !RecoveredTxWaited))) {
+#include <ydb/library/mkql_proto/mkql_proto.h>
+#include <cstring>
+            (!IsBulkUpsertValidationEnabled() ||
+                (ValidateTemporalColumns(errorMessage) && ValidateDecimal(errorMessage)));
+    bool ValidateDecimal(TString& errorMessage) {
+        if (!Batch) {
+            return true;
+        }
+
+        for (const auto& [columnName, columnType] : YdbSchema) {
+            if (columnType.GetTypeId() != NScheme::NTypeIds::Decimal) {
+                continue;
+            }
+
+            const auto column = Batch->GetColumnByName(columnName);
+            if (!column) {
+                if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
+                    continue;
+                }
+                errorMessage = "Missing Decimal column: " + columnName;
+                return false;
+            }
+
+            if (column->type_id() != arrow::Type::FIXED_SIZE_BINARY ||
+                static_cast<const arrow::FixedSizeBinaryType&>(*column->type()).byte_width() != sizeof(NYql::NDecimal::TInt128)) {
+                errorMessage = Sprintf("Unexpected Arrow type %s for Decimal column '%s'",
+                    column->type()->ToString().c_str(), columnNam
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            if (!AlterCompletionConfirmed && !RecoveredTxWaited && (StartedWithTxId || MayHaveProposedTxId)) {
+            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dfb137fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9920d48` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

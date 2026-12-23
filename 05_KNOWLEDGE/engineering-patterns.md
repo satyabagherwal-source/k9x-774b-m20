@@ -1234510,3 +1234510,99 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `aebc328f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15537. YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes (Harvested from ydb-platform/ydb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes",
+  "source": "ydb-platform/ydb",
+  "source_url": "https://github.com/ydb-platform/ydb",
+  "source_version": "b809d5f4",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-23T00:46:48.671Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ydb-platform-ydb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `b809d5f4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ydb/core/grpc_services/rpc_load_rows.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a9920d48`: YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes when formatting invalid values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/grpc_services/rpc_load_rows.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+#include <ydb/library/mkql_proto/mkql_proto.h>
+#include <cstring>
+            (!IsBulkUpsertValidationEnabled() ||
+                (ValidateTemporalColumns(errorMessage) && ValidateDecimal(errorMessage)));
+    bool ValidateDecimal(TString& errorMessage) {
+        if (!Batch) {
+            return true;
+        }
+
+        for (const auto& [columnName, columnType] : YdbSchema) {
+            if (columnType.GetTypeId() != NScheme::NTypeIds::Decimal) {
+                continue;
+            }
+
+            const auto column = Batch->GetColumnByName(columnName);
+            if (!column) {
+                if (GetSourceType() == EUploadSource::CSV && GetCsvSettings().header()) {
+                    continue;
+                }
+                errorMessage = "Missing Decimal column: " + columnName;
+                return false;
+            }
+
+            if (column->type_id() != arrow::Type::FIXED_SIZE_BINARY ||
+                static_cast<const arrow::FixedSizeBinaryType&>(*column->type()).byte_width() != sizeof(NYql::NDecimal::TInt128)) {
+                errorMessage = Sprintf("Unexpected Arrow type %s for Decimal column '%s'",
+                    column->type()->ToString().c_str(), columnNam
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+            (!IsBulkUpsertValidationEnabled() || ValidateTemporalColumns(errorMessage));
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a9920d48` are properly handled with clean fallback behavior.

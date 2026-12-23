@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T00:31:37.495Z",
+  "last_updated": "2026-12-23T00:46:58.980Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,14 +169983,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-T5A7",
+      "id": "CD-XGH0",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-T5A7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XGH0-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-22",
+      "date_staged": "2026-12-23",
       "domain_letter": "H"
     },
     {
@@ -181373,6 +181373,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-XEC7",
+      "directive_title": "YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XEC7-ydbbugs-1465-cs-bulkupsert-arrow-validate-decimal-precision-and-fix-crashes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F5BEE5",
+      "directive_title": "YDBBUGS-1465 [cs bulkupsert] [arrow] Validate Decimal precision and fix crashes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5BEE5-ydbbugs-1465-cs-bulkupsert-arrow-validat.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-REV-3C0669",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3C0669-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

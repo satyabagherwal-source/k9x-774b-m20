@@ -21157,3 +21157,5 @@
 | `CYCLE-20261223-D54I` | `2026-12-23T00:31:11.154Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`71b68023...`) |
 | `CYCLE-20261223-DEUH` | `2026-12-23T00:31:23.753Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12783` | Yes (`4ddf64ba...`) |
 | `CYCLE-20261223-DI9I` | `2026-12-23T00:31:28.182Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15536` | Yes (`a2a89920...`) |
+| `CYCLE-20261223-WWSW` | `2026-12-23T00:46:33.488Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`babe6789...`) |
+| `CYCLE-20261223-X9CO` | `2026-12-23T00:46:49.752Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15537` | Yes (`dd38bf29...`) |

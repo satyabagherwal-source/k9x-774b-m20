@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T00:31:28.200Z",
+  "last_updated": "2026-12-23T00:46:49.771Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "df2457b37d0492031a9c69943782ef509fa3aeb020b110e61d5ccc624838ec51",
-      "verified_at": "2026-12-21T17:18:27.773Z",
+      "content_hash": "dd38bf29d55c488335f6c20ecd30bd9f7b38a926df0daa00307bd2e82c6b510e",
+      "verified_at": "2026-12-23T00:46:49.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T17:18:27.773Z"
+      "last_updated": "2026-12-23T00:46:49.770Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -19851,14 +19851,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prunaai-p-h3-image",
-      "content_hash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
-      "verified_at": "2026-12-17T02:18:27.285Z",
+      "content_hash": "babe67897c205a8d005a7cceed43c331424cc51b491d5bc34c7339d5961ba1f9",
+      "verified_at": "2026-12-23T00:46:33.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:18:27.285Z"
+      "last_updated": "2026-12-23T00:46:33.507Z"
     },
     "apache/maka": {
       "repository": "apache/maka",

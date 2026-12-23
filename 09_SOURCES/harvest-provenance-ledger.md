@@ -21190,3 +21190,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-23T00:31:11.161Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `6bc09038` | Multi-dimensional audit evidence | 2026-12-23T00:31:23.760Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `abca41ec` | Multi-dimensional audit evidence | 2026-12-23T00:31:28.188Z |
+| `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-23T00:46:33.496Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `b809d5f4` | Multi-dimensional audit evidence | 2026-12-23T00:46:49.758Z |
