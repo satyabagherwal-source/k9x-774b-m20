@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-DMJP",
-    "timestamp": "2026-12-21T07:28:07.525Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-HDTE",
-    "timestamp": "2026-12-21T07:59:02.450Z",
-    "repository": "Systran/faster-whisper-small",
-    "learningId": "learn-huggingface-systran-faster-whisper-small",
-    "contentHash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-HL0U",
     "timestamp": "2026-12-21T07:59:11.790Z",
     "repository": "darrylmorley/whatcable",
@@ -7492,6 +7462,36 @@
     "contentHash": "5041c377bd994c94fb4dd09adf6efe88fdae56bd1c004c77047ae678b74de50b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-XZ97",
+    "timestamp": "2026-12-23T08:15:17.179Z",
+    "repository": "Sandflow/dust-research-v1-9b",
+    "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
+    "contentHash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-ZNF2",
+    "timestamp": "2026-12-23T08:16:35.150Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

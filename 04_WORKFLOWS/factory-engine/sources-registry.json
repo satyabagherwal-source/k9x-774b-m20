@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-23T07:57:01.784Z",
-    "lastVerified": "2026-12-23T07:57:01.784Z",
+    "lastChecked": "2026-12-23T08:16:40.511Z",
+    "lastVerified": "2026-12-23T08:16:40.511Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -124,12 +124,12 @@
     "revisionIdentifier": "6bc09038"
   },
   "mintplex-labs-anything-llm": {
-    "name": "Mintplex-Labs/anything-llm",
+    "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-22T00:27:05.756Z",
-    "lastVerified": "2026-12-22T00:27:05.756Z",
+    "lastChecked": "2026-12-23T08:15:21.037Z",
+    "lastVerified": "2026-12-23T08:15:21.037Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mintplex-labs-anything-llm",
@@ -138,7 +138,8 @@
     "recentFixesCount": 25,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5290caa9"
   },
   "dathere-qsv": {
     "name": "qsv",
@@ -337,8 +338,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T07:11:15.591Z",
-    "lastVerified": "2026-12-23T07:11:15.591Z",
+    "lastChecked": "2026-12-23T08:15:23.171Z",
+    "lastVerified": "2026-12-23T08:15:23.171Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1056,8 +1057,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-23T01:19:18.833Z",
-    "lastVerified": "2026-12-23T01:19:18.833Z",
+    "lastChecked": "2026-12-23T08:15:18.446Z",
+    "lastVerified": "2026-12-23T08:15:18.446Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2682,14 +2683,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T15:57:32.570Z",
-    "lastVerified": "2026-12-21T15:57:32.570Z",
+    "lastChecked": "2026-12-23T08:15:13.474Z",
+    "lastVerified": "2026-12-23T08:15:13.474Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "contentHash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6416,9 +6417,9 @@
   "kcl-lang-kcl": {
     "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
-    "lastChecked": "2026-12-22T03:06:01.670Z",
+    "lastChecked": "2026-12-23T08:15:15.805Z",
     "revisionIdentifier": "ebd6893b",
-    "lastVerified": "2026-12-22T03:06:01.670Z"
+    "lastVerified": "2026-12-23T08:15:15.805Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -13281,9 +13282,9 @@
   "mhss1-mybrain": {
     "name": "MyBrain",
     "officialUrl": "https://github.com/mhss1/MyBrain",
-    "lastChecked": "2026-12-19T20:15:09.837Z",
+    "lastChecked": "2026-12-23T08:15:13.138Z",
     "revisionIdentifier": "36b27267",
-    "lastVerified": "2026-12-19T20:15:09.837Z"
+    "lastVerified": "2026-12-23T08:15:13.138Z"
   },
   "hf-unsloth-flint-gguf": {
     "name": "unsloth/flint-GGUF",
@@ -14987,12 +14988,12 @@
     "officialUrl": "https://huggingface.co/Sandflow/dust-research-v1-9b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-17T09:15:28.754Z",
-    "lastVerified": "2026-12-17T09:15:28.754Z",
+    "lastChecked": "2026-12-23T08:15:10.795Z",
+    "lastVerified": "2026-12-23T08:15:10.795Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
-    "contentHash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
+    "contentHash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

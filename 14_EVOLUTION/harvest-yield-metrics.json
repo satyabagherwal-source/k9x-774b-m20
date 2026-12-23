@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:56:57.334Z",
-  "total_cycles_completed": 19959,
-  "total_learnings_persisted": 19959,
-  "total_rules_promoted": 16858,
+  "last_updated": "2026-12-23T08:16:35.161Z",
+  "total_cycles_completed": 19961,
+  "total_learnings_persisted": 19961,
+  "total_rules_promoted": 16861,
   "history": [
-    {
-      "timestamp": "2026-12-22T16:55:42.858Z",
-      "repository": "Veirt/weathr",
-      "learningId": "learn-github-veirt-weathr",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-22T16:55:51.801Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-22T16:55:54.054Z",
       "repository": "DefGuard/defguard",
@@ -1403,6 +1389,20 @@
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T08:15:17.189Z",
+      "repository": "Sandflow/dust-research-v1-9b",
+      "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-23T08:16:35.161Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

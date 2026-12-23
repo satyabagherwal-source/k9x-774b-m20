@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-23T07:56:57.338Z",
+  "last_updated": "2026-12-23T08:16:35.164Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
-      "verified_at": "2026-12-21T15:57:34.944Z",
+      "content_hash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
+      "verified_at": "2026-12-23T08:16:35.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:57:34.944Z"
+      "last_updated": "2026-12-23T08:16:35.163Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -22701,14 +22701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sandflow-dust-research-v1-9b",
-      "content_hash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
-      "verified_at": "2026-12-17T09:15:34.584Z",
+      "content_hash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
+      "verified_at": "2026-12-23T08:15:17.192Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T09:15:34.584Z"
+      "last_updated": "2026-12-23T08:15:17.192Z"
     },
     "ego-ai/Gemma-4-31B-Persona-Voice-GGUF": {
       "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",

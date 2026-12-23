@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T07:57:46.362Z",
-  "total_verified_learnings": 9391,
+  "last_updated": "2026-12-23T08:17:16.735Z",
+  "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40032,
+  "total_items": 40039,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -261205,8 +261205,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "d6a999f7",
-      "content_hash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
+      "source_version": "a3071040",
+      "content_hash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -261349,6 +261349,21 @@
           "number": 15284,
           "title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15592,
+          "title": "Separation of Transport Receipt from Process Termination Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15593,
+          "title": "Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15594,
+          "title": "Transcript-Visible Index Decoupling for Safe Agent Reversal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261356,7 +261371,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T15:57:34.440Z",
+      "verified_at": "2026-12-23T08:16:34.718Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261410,10 +261425,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "d6a999f7",
-      "content_hash": "b10bc6822dedc1c7266477ec973b676d94ce3f83b49a5ed97e21af457918b203",
+      "source_version": "a3071040",
+      "content_hash": "4576f68f1ad1485cd4dd24253bde924dd2a032622671bd600aab537a3a9c65f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:57:36.393Z"
+      "persisted_at": "2026-12-23T08:16:37.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -261422,10 +261437,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "c7eee1bd",
-      "content_hash": "9e0c5e748a81d375a42576da872a470cfb7541852dc818754baced5881778f37",
+      "source_version": "a3071040",
+      "content_hash": "350c47da4a069cd7c8bc05c2c0e66567d1de65117967a94ecdcc2ab7e76e466a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:44:58.640Z"
+      "persisted_at": "2026-12-23T08:16:37.634Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -261510,9 +261525,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ea1ed623264551f0b29e7d947f7509a46834daeacec0da5c256dfac04982f47",
+      "content_hash": "511367868ca05ca1fa69ef1436726d7628e57d1f1b4eddde6ca2d4680f094742",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:57:55.740Z"
+      "persisted_at": "2026-12-23T08:17:13.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -261522,9 +261537,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e35f13c0462e67b62d39097ca84cbbefb6578f8112d13070f334b2d1295bd71",
+      "content_hash": "946685f0de6e1d47bf676bd246fedae738268dbe60f9905c6172d8c50bd8e6ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:57:56.092Z"
+      "persisted_at": "2026-12-23T08:17:13.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -286468,10 +286483,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "d6a999f7",
-      "content_hash": "78c44c64cd7fb0fcc840b05e9d119ce001c234c6b67aa1fcd4071e55b157abe3",
+      "source_version": "a3071040",
+      "content_hash": "b5ca615548528c7f63d029de0d56f6c07282cf313ecf0273d95c938ba3c7cd66",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:57:35.949Z"
+      "persisted_at": "2026-12-23T08:16:36.677Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -286667,9 +286682,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "5769764da8f0d529bca10403bb002332dcc4752aba1577224ea69ab2e698ec95",
+      "content_hash": "25519ec077fad05705c2fe66db1dc82cda793c057dafe56e5dfc57c321a9d061",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T15:57:55.344Z"
+      "persisted_at": "2026-12-23T08:17:12.409Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -310027,10 +310042,10 @@
       "relative_path": "12_DECISIONS/ADR-1jehuang-jcode-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "f3fc98fb",
-      "content_hash": "b52b37e40deb599667addd84e2a3d5a132accd5638d85c4bb5cf8e43adde3456",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-18T15:06:04.760Z"
+      "source_version": "a3071040",
+      "content_hash": "ac19679f1a75fe6f3ee85c826a2cceade5d224ddf58c6c9e57220e6dd5de2ed0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T08:16:37.012Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -310052,9 +310067,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "860ab600bb14dfdcbc90decaa0257a57ab8e3f9d10efc79393c2890e649125b5",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-18T15:06:14.717Z"
+      "content_hash": "ab3e95ee9641bf1b7c1f9a0facf29815cbe8713f8dc3c308e6fac46bd5db01d5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T08:17:12.750Z"
     },
     "learn-github-sqlpage-sqlpage": {
       "learning_id": "learn-github-sqlpage-sqlpage",
@@ -525466,9 +525481,9 @@
       "title": "Research & Knowledge Intelligence: Sandflow/dust-research-v1-9b Core Invariants",
       "repository": "Sandflow/dust-research-v1-9b",
       "source_version": "hf-sandflow-dust-research-v1-9b",
-      "content_hash": "d5ce5a9fc6db7412c91fec30283fd2e58d89c14f69009ac099c2bf1ca143024d",
+      "content_hash": "a1425f5fd570441d68161fde4f283a0f200a9b5328b5fea32f55804c4545efcb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T09:15:35.052Z"
+      "persisted_at": "2026-12-23T08:15:17.612Z"
     },
     "rule-14573": {
       "learning_id": "rule-14573",
@@ -525554,9 +525569,9 @@
       "title": "Research & Knowledge Intelligence: hf-sandflow-dust-research-v1-9b-learnings Core Invariants",
       "repository": "hf-sandflow-dust-research-v1-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "551eb56e1a271f31a1e35b62a4c25f3544687d6f79a958afda028a8dc8971561",
+      "content_hash": "d357e342ec89dec8350bc310fb801bff3003a65a7a75b5e033e281ee3606494c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T09:21:16.758Z"
+      "persisted_at": "2026-12-23T08:17:14.261Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker-learnings",
@@ -544491,13 +544506,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DWZ3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0IUE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "6146d8f6588ca8d09a1f480e8496477cbc1d41a131eee73c22a88490850aaf7f",
+      "content_hash": "a29bac5ed1615c9c4ca04badf90c7fbd7ec1e66fdc2ed596f2756703a9ea9b52",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T07:31:41.488Z"
+      "persisted_at": "2026-12-23T08:17:15.879Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544507,9 +544522,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "29f21d1892a9e8d786889b3838e39683229f877326855b8cc88e5767280c380b",
+      "content_hash": "a85cf6e4ae82ba2608068de11ee4de3060dae668cf494c8ed40c80d66792f015",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T07:31:41.959Z"
+      "persisted_at": "2026-12-23T08:17:16.301Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -544519,9 +544534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b168d7113b2403721d1d5850f09856c00ba30d553459144a426b8bf698cdcad7",
+      "content_hash": "2cd32fce88472ad7e1f949c6c9862006121cc31dfd39a9d9cdd52fe68224a3e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T07:31:42.370Z"
+      "persisted_at": "2026-12-23T08:17:16.735Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -563014,6 +563029,111 @@
       "content_hash": "88454fc6d42cc995bdaea187b7db464836608ca6c21e4759d482fd09fb4cc491",
       "domain_letter": "H",
       "persisted_at": "2026-12-23T07:57:45.342Z"
+    },
+    "learn-huggingface-sandflow-dust-research-v1-9b": {
+      "learning_id": "learn-huggingface-sandflow-dust-research-v1-9b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Sandflow/dust-research-v1-9b",
+      "repository": "Sandflow/dust-research-v1-9b",
+      "slug": "hf-sandflow-dust-research-v1-9b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+      "source_version": "hf-sandflow-dust-research-v1-9b",
+      "content_hash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
+      "dossier_path": "07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-23T08:15:16.733Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15592": {
+      "learning_id": "rule-15592",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15592,
+      "title": "Separation of Transport Receipt from Process Termination Invariant",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "a3071040",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T08:16:34.718Z"
+    },
+    "rule-15593": {
+      "learning_id": "rule-15593",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15593,
+      "title": "Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "a3071040",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T08:16:34.718Z"
+    },
+    "rule-15594": {
+      "learning_id": "rule-15594",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15594,
+      "title": "Transcript-Visible Index Decoupling for Safe Agent Reversal",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "a3071040",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T08:16:34.718Z"
+    },
+    "candidate_directive-separation-of-transport-receipt-from-process-termination-invariant": {
+      "item_id": "candidate_directive-separation-of-transport-receipt-from-process-termination-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0FAM-separation-of-transport-receipt-from-process-termination-invariant.md",
+      "title": "Separation of Transport Receipt from Process Termination Invariant",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ee857139f011b9e1be8bd84443978a06aba34f6bd18f69b8108589fc3b9940e5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T08:17:11.280Z"
+    },
+    "candidate_directive-multi-hop-rpc-write-budgeting-and-graceful-drain-invariant": {
+      "item_id": "candidate_directive-multi-hop-rpc-write-budgeting-and-graceful-drain-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0FAN-multi-hop-rpc-write-budgeting-and-graceful-drain-invariant.md",
+      "title": "Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3fa375efa21edd81248bd9f4a97aff5d6b0a94ad6035495b89ad65d37768457",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-23T08:17:11.701Z"
+    },
+    "candidate_directive-transcript-visible-index-decoupling-for-safe-agent-reversal": {
+      "item_id": "candidate_directive-transcript-visible-index-decoupling-for-safe-agent-reversal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0FAN-transcript-visible-index-decoupling-for-safe-agent-reversal.md",
+      "title": "Transcript-Visible Index Decoupling for Safe Agent Reversal",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5218177c20bbf536f0b4149b2ee35557e4ea66e7af0128beba1e4184e4f053f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T08:17:12.056Z"
     }
   },
   "ai-builder-brain": {

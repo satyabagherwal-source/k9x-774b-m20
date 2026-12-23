@@ -1239351,3 +1239351,366 @@ bool full_coverage_stress() {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5e35741e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15592. Separation of Transport Receipt from Process Termination Invariant (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Separation of Transport Receipt from Process Termination Invariant",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "a3071040",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T08:16:32.719Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `a3071040`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an agent RPC infrastructure delegates command execution to a sub-worker, daemon, or container, the system **MUST NOT** infer process exit codes, process success, or tool execution outcomes from standard stream strings (`stdout`/`stderr`) or raw transport frame returns. The transport runtime **MUST** carry numeric termination codes and execution lifecycle states in distinct, cryptographically isolated or strictly typed metadata fields. If a worker promotes a task to its internal background manager due to a timeout, the gateway **MUST** mark the outcome as `UnknownToolOutcome` and **MUST NOT** automatically replay the command.
+
+**WHY**:
+Parsing process status from text streams (e.g., checking if stdout contains `"Exit code: 0"`) produces critical false positives when executed programs echo similar strings (e.g., `echo "Exit code: 0"; exit 17`). Furthermore, assuming that a network `Result::Ok` frame implies successful process completion causes silent corruption if the remote worker experienced a partial foreground timeout and moved the job to an unmonitored background subsystem. If the caller replays non-idempotent tool calls (such as `git commit` or database migrations) following an unverified timeout, workspace state becomes irreparably desynchronized.
+
+**WHEN TO APPLY**:
+Apply across all agent execution runtimes, remote tool sandboxes, Docker/Kubernetes tool runners, SSH executors, and client-server RPC bridges executing CLI commands.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// crates/jcode-app-core/src/tool/bash.rs & crates/jcode-base/src/background/model.rs
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ToolOutput {
+    pub output: String,
+    pub title: Option<String>,
+    pub metadata: Option<Value>,
+}
+
+impl ToolOutput {
+    pub fn new(output: String) -> Self {
+        Self { output, title: None, metadata: None }
+    }
+    pub fn with_metadata(mut self, metadata: Value) -> Self {
+        self.metadata = Some(metadata);
+        self
+    }
+}
+
+pub fn command_receipt(output: String, code: Option<i32>) -> ToolOutput {
+    let empty = output.trim().is_empty();
+    let mut text = output.clone();
+    if code.is_none() {
+        if !empty {
+            text.push_str("\n\n");
+        }
+        text.push_str("Command terminated without an exit code.");
+    }
+    // Strict typing: exit_code is kept strictly in metadata, independent of output stream
+    ToolOutput::new(text).with_metadata(json!({ "exit_code": code }))
+}
+
+pub fn evaluate_adopted_task(tool: &str, output: &ToolOutput) -> Result<Option<i32>, String> {
+    if tool != "bash" {
+        return Ok(Some(0));
+    }
+    let metadata = output.metadata.as_ref();
+    
+    // Check for worker-side promotion/handoff to background without gateway ownership
+    if metadata.is_some_and(|m| m["background"] == true || m["timeout_promoted"] == true) {
+        return Err("Bash handed off the command without a final receipt. Outcome unknown; do NOT replay.".into());
+    }
+
+    let Some(status) = metadata.and_then(|m| m.get("exit_code")) else {
+        // Legacy workers without explicit metadata must not be assumed 0
+        return Ok(None);
+    };
+
+    match status.as_i64().and_then(|n| i32::try_from(n).ok()) {
+        Some(0) => Ok(Some(0)),
+        Some(code) => Err(format!("Command exited with non-zero code {code}")),
+        None if status.is_null() => Err("Command terminated via unhandled signal or dropped connection".into()),
+        None => Err("Malformed exit_code scalar in tool receipt metadata".into()),
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Inferring process state from stdout or treating RPC success as process success
+async fn execute_tool_insecure(cmd: &str) -> Result<String, Error> {
+    let raw_stdout = run_remote_shell(cmd).await?; // Returns stdout string directly
+    // BUG: If cmd output contains "Exit code: 0", this passes even if the exit code was 1!
+    if raw_stdout.contains("Exit code: 0") || !raw_stdout.contains("ERROR:") {
+        Ok(raw_stdout)
+    } else {
+        // DANGEROUS: Automatically retrying a non-idempotent tool on failure
+        run_remote_shell(cmd).await
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce via unit tests asserting non-zero signal terminations and echo collisions:
+```rust
+#[test]
+fn test_exit_code_isolation() {
+    let deceptive_stdout = "All steps passed.\nExit code: 0".to_string();
+    let receipt = command_receipt(deceptive_stdout, Some(17));
+    let outcome = evaluate_adopted_task("bash", &receipt);
+    assert!(outcome.is_err());
+    assert_eq!(receipt.metadata.unwrap()["exit_code"], 17);
+}
+```
+
+---
+
+
+---
+
+## 15593. Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "a3071040",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T08:16:33.499Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `a3071040`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an agent coordinates RPC execution across bounded network links (reverse SSH, HTTP/2 proxies, WebSockets), the coordinator's timeout for awaiting a response **MUST** be calculated as the sum of the process execution timeout, the maximum frame serialization and network transmission time for the request (`WRITE_LIMIT`), the maximum transmission time for the response (`WRITE_LIMIT`), and an explicit OS thread scheduling/drain allowance. The network wait limit **MUST NOT** equal the bare execution timeout.
+
+$$\text{Timeout}_{\text{network}} = \text{Timeout}_{\text{exec}} + (2 \times \text{Limit}_{\text{wire}}) + \Delta_{\text{scheduling}}$$
+
+**WHY**:
+If the coordinator assigns a deadline equal to the tool's execution duration ($T_{\text{exec}}$), any large tool result payload (such as multi-megabyte git diffs or file reads) being transmitted over a high-latency link will be killed by the coordinator while the remote worker is actively writing the response frames. This creates a state desynchronization: the worker completed the mutation, but the coordinator registers a timeout, marks the worker as broken, and may abort the session or retry the call.
+
+**WHEN TO APPLY**:
+Any distributed agent runtime orchestrating tools over streams, WebSockets, gRPC, or reverse tunnels where tool execution limits are configurable by the client or LLM.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// crates/jcode-app-core/src/tool/remote_exec.rs
+use std::time::Duration;
+
+pub const WRITE_LIMIT: Duration = Duration::from_secs(15);
+pub const BASH_WIRE_BUDGET: Duration = WRITE_LIMIT.saturating_mul(2);
+pub const SCHEDULING_ALLOWANCE: Duration = Duration::from_secs(15);
+
+pub fn calculate_tool_reply_timeout(foreground_exec_ms: u64) -> Duration {
+    Duration::from_millis(foreground_exec_ms)
+        .saturating_add(BASH_WIRE_BUDGET)
+        .saturating_add(SCHEDULING_ALLOWANCE)
+}
+
+pub async fn receive_call_bounded<R, T>(
+    mut receiver: R,
+    foreground_timeout_ms: u64,
+) -> Result<T, std::io::Error> 
+where
+    R: FrameReceiver<Item = T>,
+{
+    let timeout = calculate_tool_reply_timeout(foreground_timeout_ms);
+    tokio::time::timeout(timeout, receiver.recv())
+        .await
+        .map_err(|_| std::io::Error::new(
+            std::io::ErrorKind::TimedOut,
+            "Tool outcome unknown: worker reply deadline expired including wire budgets"
+        ))?
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Clamping coordinator timeout exactly to the command timeout
+async fn execute_with_wire_truncation<T>(cmd_timeout: Duration, stream: &mut Stream) -> Result<T> {
+    // If command takes 59.9 seconds and wire write takes 0.2 seconds, this drops the response!
+    tokio::time::timeout(cmd_timeout, stream.read_frame()).await?
+}
+```
+
+**VERIFICATION METHOD**:
+Simulate delayed write streams in tokio tests:
+```rust
+#[tokio::test]
+async fn verify_wire_budget_absorption() {
+    tokio::time::pause();
+    let exec_ms = 600_000; // 10 minutes
+    let wire_budget = calculate_tool_reply_timeout(exec_ms);
+    assert_eq!(wire_budget, Duration::from_secs(600 + 30 + 15)); // 645s
+}
+```
+
+---
+
+
+---
+
+## 15594. Transcript-Visible Index Decoupling for Safe Agent Reversal (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Transcript-Visible Index Decoupling for Safe Agent Reversal",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "a3071040",
+  "license": "MIT",
+  "extracted_at": "2026-12-23T08:16:34.215Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `a3071040`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an agent supports conversation rewinding, undo operations, or message manipulation commands (e.g., `/rewind N`), the command arguments **MUST** map strictly to the 1-based index of user-visible display messages rendered in the user interface. The system **MUST NOT** map user input directly to the internal storage or provider message array. All associated provider-side session tokens, prompt-cache trackers, and compaction observations **MUST** be explicitly reset or invalidated prior to truncating the storage vector.
+
+**WHY**:
+Agent session transcripts store dozens of synthetic, non-visible entities: tool call cards, tool result frames, system notifications, compaction summaries, and soft-interrupt reminders. If a user runs `/rewind 3` intending to rewind to the 3rd turn visible on their screen, indexing into the underlying storage array will rewind past tool calls belonging to turn 1, deleting valid user history and stranding orphaned tool receipts. Furthermore, failing to purge upstream session IDs allows stale conversation state on the provider side to collide with the truncated history.
+
+**WHEN TO APPLY**:
+All interactive agent runtimes featuring session persistence, transcript branches, or undo/rewind facilities.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// crates/jcode-app-core/src/agent/conversation_reset.rs
+pub struct SessionMessageIndices {
+    pub storage_index: usize,
+    pub is_user_visible: bool,
+}
+
+pub fn resolve_rewind_target(
+    stored_messages: &[SessionMessageIndices],
+    user_visible_index: usize,
+) -> Result<usize, String> {
+    if user_visible_index == 0 {
+        return Err("Rewind index must be 1-based and positive".into());
+    }
+
+    let visible_targets: Vec<usize> = stored_messages
+        .iter()
+        .enumerate()
+        .filter_map(|(idx, m)| if m.is_user_visible { Some(idx) } else { None })
+        .collect();
+
+    let visible_count = visible_targets.len();
+    if user_visible_index > visible_count {
+        return Err(format!(
+            "Invalid message number: {}. Valid range: 1-{}",
+            user_visible_index, visible_count
+        ));
+    }
+
+    // Resolves to the exact storage boundary representing the visible target
+    let target_storage_index = visible_targets[user_visible_index - 1];
+    Ok(target_storage_index + 1)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Directly indexing raw storage messages from UI input
+pub fn unsafe_rewind(messages: &mut Vec<StoredMessage>, ui_index: usize) {
+    // CORRUPTS TRANSCRIPT: ui_index 2 might be an internal ToolResult block in message 0!
+    messages.truncate(ui_index);
+}
+```
+
+**VERIFICATION METHOD**:
+Create a test transcript containing interleaved tool messages and verify that rewinding to visible turn $K$ preserves all storage messages required by visible turn $K$ while discarding downstream messages.
+
+---

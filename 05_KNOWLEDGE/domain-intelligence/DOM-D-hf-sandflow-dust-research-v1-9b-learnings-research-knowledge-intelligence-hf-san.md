@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T09:21:16.560Z",
+  "timestamp": "2026-12-23T08:17:14.115Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-sandflow-dust-research-v1-9b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-sandflow-dust-research-v1-9b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T09:21:16.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-23T08:17:14.115Z`  
 > **Learning ID**: `LEARN-EVO-hf-sandflow-dust-research-v1-9b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-sandflow-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T09:15:33.215Z  
+> **Timestamp**: 2026-12-23T08:15:16.271Z  
 > **Learning ID**: `learn-huggingface-sandflow-dust-research-v1-9b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Sandflow/dust-research-v1-9b](https://huggingface.co/Sandflow/dust-research-v1-9b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T09:15:28.754Z  
+> **Harvest Timestamp**: 2026-12-23T08:15:10.795Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 584 downloads | 231 likes
+- **Stars / Engagement**: 4215 downloads | 525 likes
 
 ---
 

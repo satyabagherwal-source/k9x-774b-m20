@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:57:45.342Z",
+  "last_updated": "2026-12-23T08:17:15.879Z",
   "directives": [
     {
       "id": "CD-001",
@@ -9545,15 +9545,15 @@
       "domain_letter": "B"
     },
     {
-      "id": "CD-ZNP9",
-      "directive_title": "report zero progress for zero-height Android keyboards (#1731)",
-      "source_repo": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "id": "CD-0FAM",
+      "directive_title": "Separation of Transport Receipt from Process Termination Invariant",
+      "source_repo": "1jehuang-jcode-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZNP9-report-zero-progress-for-zero-height-android-keyboards-1731.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0FAM-separation-of-transport-receipt-from-process-termination-invariant.md",
       "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; DIRECTIVE_OPPOSITION: Contradicts canonical rule RULE-CANON-003 (Atomic Persistence File Staging Invariant): Opposing directive on 'write': candidate forbids action ('never write') while canonical Rule CANON-003 prescribes it ('always write'); CONTRADICTORY_CLAIM: Directly opposes canonical rule RULE-CANON-003 (Atomic Persistence File Staging Invariant)",
-      "date_staged": "2026-11-13",
-      "domain_letter": "H"
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
     },
     {
       "id": "CD-REV-BF9C10",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-DWZ3",
+      "id": "CD-0IUE",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DWZ3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0IUE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
@@ -182635,6 +182635,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-23",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-0FAN",
+      "directive_title": "Transcript-Visible Index Decoupling for Safe Agent Reversal",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0FAN-transcript-visible-index-decoupling-for-safe-agent-reversal.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5FF947",
+      "directive_title": "Bash Background Task Promotion Classification Desynchronization (BUG-JCODE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "1jehuang-jcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5FF947-bash-background-task-promotion-classific.md",
+      "staged_date": "2026-12-23"
+    },
+    {
+      "id": "CD-0FAN",
+      "directive_title": "Multi-Hop RPC Write-Budgeting and Graceful Drain Invariant",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0FAN-multi-hop-rpc-write-budgeting-and-graceful-drain-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-23",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-717782",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-717782-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-23"
     }
   ]
 }

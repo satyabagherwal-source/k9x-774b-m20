@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T07:57:45.843Z",
-  "total_records": 4670,
+  "last_updated": "2026-12-23T08:17:16.301Z",
+  "total_records": 4671,
   "domains": {
     "A": {
       "total": 58,
@@ -2593,7 +2593,7 @@
       ]
     },
     "H": {
-      "total": 1270,
+      "total": 1271,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3864,7 +3864,8 @@
         "DOM-H-1AA7F0F5",
         "domain_intelligence-technical-construction-intelligence-facebook-dinov3-vitl16-pretrain-lvd1689m-cor",
         "domain_intelligence-technical-construction-intelligence-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-",
-        "DOM-H-B0E8C3F7"
+        "DOM-H-B0E8C3F7",
+        "DOM-H-83DF609C"
       ]
     },
     "I": {
@@ -27681,8 +27682,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "78c44c64cd7fb0fcc840b05e9d119ce001c234c6b67aa1fcd4071e55b157abe3",
-      "created_at": "2026-12-21T15:57:35.949Z"
+      "content_hash": "b5ca615548528c7f63d029de0d56f6c07282cf313ecf0273d95c938ba3c7cd66",
+      "created_at": "2026-12-23T08:16:36.677Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27750,8 +27751,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "5769764da8f0d529bca10403bb002332dcc4752aba1577224ea69ab2e698ec95",
-      "created_at": "2026-12-21T15:57:55.344Z"
+      "content_hash": "25519ec077fad05705c2fe66db1dc82cda793c057dafe56e5dfc57c321a9d061",
+      "created_at": "2026-12-23T08:17:12.409Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -77027,8 +77028,8 @@
       "title": "Research & Knowledge Intelligence: Sandflow/dust-research-v1-9b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-research-knowledge-intelligence-sandflow-dust-re.md",
       "repository": "Sandflow/dust-research-v1-9b",
-      "content_hash": "d5ce5a9fc6db7412c91fec30283fd2e58d89c14f69009ac099c2bf1ca143024d",
-      "created_at": "2026-12-17T09:15:35.052Z"
+      "content_hash": "a1425f5fd570441d68161fde4f283a0f200a9b5328b5fea32f55804c4545efcb",
+      "created_at": "2026-12-23T08:15:17.612Z"
     },
     "DOM-D-797CAD5D": {
       "record_id": "DOM-D-797CAD5D",
@@ -77078,8 +77079,8 @@
       "title": "Research & Knowledge Intelligence: hf-sandflow-dust-research-v1-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-learnings-research-knowledge-intelligence-hf-san.md",
       "repository": "hf-sandflow-dust-research-v1-9b-learnings",
-      "content_hash": "551eb56e1a271f31a1e35b62a4c25f3544687d6f79a958afda028a8dc8971561",
-      "created_at": "2026-12-17T09:21:16.758Z"
+      "content_hash": "d357e342ec89dec8350bc310fb801bff3003a65a7a75b5e033e281ee3606494c",
+      "created_at": "2026-12-23T08:17:14.261Z"
     },
     "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
@@ -81077,8 +81078,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "29f21d1892a9e8d786889b3838e39683229f877326855b8cc88e5767280c380b",
-      "created_at": "2026-12-23T07:31:41.959Z"
+      "content_hash": "a85cf6e4ae82ba2608068de11ee4de3060dae668cf494c8ed40c80d66792f015",
+      "created_at": "2026-12-23T08:17:16.301Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -84560,6 +84561,40 @@
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings",
       "content_hash": "be6755e4484d127f0dccfbdd42c659176e2e098a57cefab40efb7034688da48a",
       "created_at": "2026-12-23T07:57:40.472Z"
+    },
+    "DOM-H-83DF609C": {
+      "record_id": "DOM-H-83DF609C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "TypeScript SDK Event Listener and Timer Leak in Failed Transports (BUG-JCODE-02)",
+      "content": "Any operation that registers listeners or schedules timers prior to initiating an I/O write must bind teardown logic to both the write failure path and the rejection path via strict RAII or `try ... finally` blocks.",
+      "content_hash": "13f85e7fa98be741ae3bb2c5cf9d63d3ed8a8502ffcee108ef8aa969ed8975d6",
+      "summary": "Missing `try ... finally` containment around waiter registration and transport execution. The stream lacked automatic teardown on submission -> Any operation that registers listeners or schedules timers prior to initiating an I/O write must bind teardown logic to both the write failu",
+      "provenance": {
+        "source_uri": "project://1jehuang-jcode/1jehuang-jcode-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-23T08:16:40.694Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1jehuang-jcode)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #2711, closed December 16, 2026."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-23T08:17:10.639Z"
     }
   }
 }

@@ -21295,3 +21295,6 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `071a8075` | Multi-dimensional audit evidence | 2026-12-23T07:56:53.628Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `d9dfd79d` | Multi-dimensional audit evidence | 2026-12-23T07:56:57.326Z |
 | `learn-dom-j-41e38f3b` | `project://hf-meta-models-muse-glimmer-1.5-30b-nvfp4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md` | 2026-12-23T07:57:39.628Z |
+| `learn-huggingface-sandflow-dust-research-v1-9b` | `https://huggingface.co/Sandflow/dust-research-v1-9b` | `hf-sandflo` | Multi-dimensional audit evidence | 2026-12-23T08:15:17.184Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `a3071040` | Multi-dimensional audit evidence | 2026-12-23T08:16:35.155Z |
+| `learn-dom-h-83df609c` | `project://1jehuang-jcode` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-23T08:17:10.695Z |

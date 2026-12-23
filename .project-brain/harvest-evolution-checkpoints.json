@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-23T07:57:46.801Z",
+  "last_updated": "2026-12-23T08:17:17.014Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-22T00:56:30.101Z",
@@ -548,8 +548,8 @@
       "staged_for_review": 1
     },
     "1jehuang-jcode-learnings.md": {
-      "processed_at": "2026-12-21T15:57:53.171Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-23T08:17:10.695Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "mrkai77-loop-learnings.md": {
@@ -4968,8 +4968,8 @@
       "staged_for_review": 0
     },
     "hf-sandflow-dust-research-v1-9b-learnings.md": {
-      "processed_at": "2026-12-17T09:21:15.997Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-23T08:17:13.710Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "ouch-org-ouch-learnings.md": {
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-23T07:31:40.019Z",
+      "processed_at": "2026-12-23T08:17:14.651Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5233,7 +5233,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 13149,
-  "total_canonical_promoted": 1167,
-  "total_staged_for_review": 9735
+  "total_dossiers_evaluated": 13152,
+  "total_canonical_promoted": 1168,
+  "total_staged_for_review": 9737
 }

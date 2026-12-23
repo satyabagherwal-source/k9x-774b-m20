@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "d6a999f7",
+    "sourceVersion": "a3071040",
     "license": "MIT",
-    "contentHash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
-    "lastHarvestedAt": "2026-12-21T15:57:34.932Z",
+    "contentHash": "87b469656cd81f05ed5f3752a6c7472e71baff88cbf3f62c52176c9f4030b8fa",
+    "lastHarvestedAt": "2026-12-23T08:16:35.155Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -14995,8 +14995,8 @@
     "sourceUrl": "https://huggingface.co/Sandflow/dust-research-v1-9b",
     "sourceVersion": "hf-sandflow-dust-research-v1-9b",
     "license": "Open-Source",
-    "contentHash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
-    "lastHarvestedAt": "2026-12-17T09:15:34.563Z",
+    "contentHash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
+    "lastHarvestedAt": "2026-12-23T08:15:17.184Z",
     "learningId": "learn-huggingface-sandflow-dust-research-v1-9b"
   },
   "hf-ego-ai-gemma-4-31b-persona-voice-gguf": {

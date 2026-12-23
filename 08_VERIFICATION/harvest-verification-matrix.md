@@ -21262,3 +21262,6 @@
 | `CYCLE-20261223-ABQU` | `2026-12-23T07:56:53.622Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15590` | Yes (`66b6ff62...`) |
 | `CYCLE-20261223-AELK` | `2026-12-23T07:56:57.320Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15591` | Yes (`5041c377...`) |
 | `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T07:57:39.628Z` | `hf-meta-models-muse-glimmer-1.5-30b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-41E38F3B` [Domain J] | Yes (`686e755a...`) |
+| `CYCLE-20261223-XZ97` | `2026-12-23T08:15:17.179Z` | `Sandflow/dust-research-v1-9b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | Yes (`ff63fdd7...`) |
+| `CYCLE-20261223-ZNF2` | `2026-12-23T08:16:35.150Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15592, Rule 15593, Rule 15594` | Yes (`87b46965...`) |
+| `CYCLE-2026-12-23-PROJ-EVOLVE` | `2026-12-23T08:17:10.695Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-83DF609C` [Domain H] | Yes (`13f85e7f...`) |

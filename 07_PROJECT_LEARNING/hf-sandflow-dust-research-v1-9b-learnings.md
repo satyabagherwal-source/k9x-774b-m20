@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sandflow-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T09:15:33.215Z  
+> **Timestamp**: 2026-12-23T08:15:16.271Z  
 > **Learning ID**: `learn-huggingface-sandflow-dust-research-v1-9b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Sandflow/dust-research-v1-9b](https://huggingface.co/Sandflow/dust-research-v1-9b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T09:15:28.754Z  
+> **Harvest Timestamp**: 2026-12-23T08:15:10.795Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 584 downloads | 231 likes
+- **Stars / Engagement**: 4215 downloads | 525 likes
 
 ---
 
