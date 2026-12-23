@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source**: github ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
-> **Source Version**: `b5036bdf`  
+> **Source Version**: `ca35e580`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T12:15:59.644Z  
+> **Timestamp**: 2026-12-23T11:15:46.185Z  
 > **Learning ID**: `learn-github-topoteretes-cognee`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:15:59.638Z  
+> **Harvest Timestamp**: 2026-12-23T11:15:46.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34081 stars
+- **Stars / Engagement**: 34149 stars
 
 ---
 
@@ -1525,393 +1525,705 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a244bd7` (2026-12-19)
-**Commit Message**: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28) (#7285)
+### Incident Patch 1: `54ccbd2c` (2026-12-21)
+**Commit Message**: fix(chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-7680) (#7246) (#7250)
 
-Docstring-only changes to
-`cognee/modules/observability/trace_context.py`, produced by the
-`docstring-author` and `docstring-critic` skills (RES-28).
+## Description
 
-The author explains what the capability unlocks, what Cognee handles
-for callers, and which conditions apply. A separate critic checks
-truthfulness and overly promotional tone, preserving supported
-positive framing and recording evidence in the ledger below.
+`chunk_by_word` only emitted `"paragraph_end"` when sentence-ending
+punctuation (`SENTENCE_ENDINGS`) was immediately followed by a line
+break. Paragraphs separated by blank lines without terminal punctuation
+(Markdown headings, list items, code, plain text) had their blank lines
+swallowed into the next `"word"` token, so the paragraph boundary never
+existed.
 
-`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
-trees without docstrings, and comment text. Review the final diff for
-useful benefits, relevant conditions, and evidence for its claims.
-*Reviewer should check* lists plausible claims the critic removed
-because their evidence remained unclear.
+This change:
+- Adds `BLANK_LINE_RE` in `cognee/tasks/chunks/chunk_by_word.py` to
+match runs of two or more line breaks (`\n\n`, `\r\n\r\n`, `\r\r`, and
+blank lines containing spaces/tabs) without consuming leading
+indentation on the following line.
+- Tracks `has_paragraph_content` so a blank-line run after
+non-whitespace content emits a single `"paragraph_end"` token (including
+after trailing spaces like `"Para 1 \n\nPara 2"`). It prevents a
+duplicate `"paragraph_end"` after punctuated paragraphs
+(`"Hello.\n\nWorld"`) and a spurious one for leading blank lines
+(`"\n\nPara 1"`). Single-newline behavior is unchanged.
+- Adds regression tests in
+`cognee/tests/unit/processing/chunks/chunk_by_word_test.py` covering
 
-- Target: `cognee/modules/observability/trace_context.py`
-- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
-- Published head: `23fb2792d3e14e8df60da9beedacf4e94681a47f`
-- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
+**File**: `cognee/tasks/chunks/chunk_by_word.py` (modified, +20/-2)
+```diff
+@@ -3,6 +3,7 @@
+ 
+ SENTENCE_ENDINGS = r"[.;!?…。！？]"
+ PARAGRAPH_ENDINGS = r"[\n\r]"
++BLANK_LINE_RE = re.compile(r"(?:\r\n|\r(?!\n)|\n)(?:[ \t]*(?:\r\n|\r(?!\n)|\n))+")
+ 
+ 
+ def is_real_paragraph_end(last_char: str, current_pos: int, text: str) -> bool:
+@@ -45,8 +46,9 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
+     """
+     Chunk text into words and sentence endings, preserving whitespace.
+ 
+-    Whitespace is included with the preceding word. Outputs can be joined with "" to
+-    recreate the original input.
++    Whitespace is included with the preceding word. Blank lines (two or more line
++    breaks) end the current paragraph. Outputs can be joined with "" to recreate the
++    original input.
+ 
+     Parameters:
+     -----------
+@@ -55,12 +57,26 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
+           endings.
+     """
+     current_chunk = ""
++    has_paragraph_content = False
+     i = 0
+ 
+     while i < len(data):
+         character = data[i]
+ 
++        if character in ("\n", "\r"):
++            blank_line_match = BLANK_LINE_RE.match(data, i)
++            if blank_line_match:
++                current_chunk += blank_line_match.group(0)
++                i = blank_line_match.end()
++                if has_paragraph_content:
++                    yield (current_chunk, "paragraph_end")
++                    current_chunk = ""
++                    has_paragraph_content = False
++                continue
++
+         current_chunk += character
++        if not character.isspace():
++            has_paragraph_content = True
+ 
+         if character == " ":
+             yield (current_chunk, "word")
+@@ -78,6 +94,8 @@ def chunk_by_word(data: str) -> Iterator[tuple[str, str]]:
+             is_paragraph_end = next_i < len(data) and re.match(PARAGRAPH_ENDINGS, data[next_i])
+             yield (current_chunk, "paragraph_end" if is_paragraph_end else "sentence_end")
+             current_chunk = ""
++            if is_paragraph_end:
++                has_paragraph_content = False
+             i = next_i
+             continue
+ 
+```
+
+**File**: `cognee/tests/integration/documents/TextDocument_test.py` (modified, +2/-2)
+```diff
+@@ -16,8 +16,8 @@
+ 
+ GROUND_TRUTH = {
+     "code.txt": [
+-        {"word_count": 252, "len_text": 1376, "cut_type": "paragraph_end"},
+-        {"word_count": 56, "len_text": 481, "cut_type": "paragraph_end"},
++        {"word_count": 256, "len_text": 1341, "cut_type": "sentence_end"},
++        {"word_count": 59, "len_text": 516, "cut_type": "paragraph_end"},
+     ],
+     "Natural_language_processing.txt": [
+         {"word_count": 128, "len_text": 984, "cut_type": "paragraph_end"},
+```
+
+**File**: `cognee/tests/unit/processing/chunks/chunk_by_paragraph_test.py` (modified, +27/-0)
+```diff
+@@ -1,6 +1,8 @@
+ import sys
+ from unittest.mock import patch
+ 
++import pytest
++
+ from cognee.tasks.chunks import chunk_by_paragraph
+ 
+ chunk_by_sentence_module = sys.modules.get("cognee.tasks.chunks.chunk_by_sentence")
+@@ -81,3 +83,28 @@ def test_chunking_whole_text():
+ 
+ def test_chunking_cut_text():
+     run_chunking_test(INPUT_TEXT["cut_text"], GROUND_TRUTH["cut_text"])
++
++
++@pytest.mark.parametrize(
++    ("input_text", "expected_chunks"),
++    [
++        (
++            "Para 1\n\nPara 2\n\nPara 3",
++            ["Para 1\n\n", "Para 2\n\n", "Para 3"],
++        ),
++        (
++            "Para 1 \n\nPara 2\r\n\r\nPara 3",
++            ["Para 1 \n\n", "Para 2\r\n\r\n", "Para 3"],
++        ),
++    ],
++)
++def test_chunk_by_paragraph_splits_blank_line_paragraphs(input_text, expected_chunks):
++    with patch.object(
++        chunk_by_sentence_module, "get_embedding_engine", side_effect=mock_get_embedding_engine
++    ):
++        chunks = list(
++            chunk_by_paragraph(data=input_text, batch_paragraphs=False, max_chunk_size=12)
++        )
++    assert [chunk["text"] for chunk in chunks] == expected_chunks
++    assert [chunk["cut_type"] for chunk in chunks][:2] == ["paragraph_end", "paragraph_end"]
++    assert "".join(chunk["text"] for chunk in chunks) == input_text
+```
+
+**File**: `cognee/tests/unit/processing/chunks/chunk_by_word_test.py` (modified, +67/-0)
+```diff
+@@ -36,3 +36,70 @@ def test_chunk_by_word_splits(input_text):
+     space_test = np.array([" " not in chunk[0].strip() for chunk in chunks])
+ 
+     assert np.all(space_test), f"These chunks contain spaces within them: {chunks[~space_test]}"
++
++
++def assert_single_paragraph_end(input_text, expected_paragraph_end_token=None):
++    tokens = list(chunk_by_word(input_text))
++    paragraph_end_tokens = [token for token, token_type in tokens if token_type == "paragraph_end"]
++    assert len(paragraph_end_tokens) == 1, f"expected one paragraph_end in {tokens!r}"
++    if expected_paragraph_end_token is not None:
++        assert paragraph_end_tokens == [expected_paragraph_end_token], f"tokens: {tokens!r}"
++    assert "".join(token for token, _ in tokens) == input_text
++    for token in (token for token, _ in tokens):
++        assert " " not in token.strip(), f"token {token!r} contains spaces"
++
++
++@pytest.mark.parametrize(
++    "input_text",
++    [
++        "Para 1\n\nPara 2",
++        "Para 1\n\n\nPara 2",
++        "Para 1\n\n   Indented",
++        "Para 1\r\n\r\nPara 2",
++        "Para 1\r\rPara 2",
++        "Para 1\n   \nPara 2",
++        "Para 1\n\t \nPara 2",
++        "Para 1\r\n  \t\r\nPara 2",
++        "Para 1   \r\n\r\nPara 2",
++        "Hello.\n\nWorld",
++        "Hello.  \n   \n  World",
++        "Hello!\r\n\r\nWorld",
++    ],
++)
++def test_chunk_by_word_blank_line_paragraph_end(input_text):
++    assert_single_paragraph_end(input_text)
++
++
++def test_chunk_by_word_blank_line_trailing_space_token_content():
++    assert_single_paragraph_end("Para 1 \n\nPara 2", expected_paragraph_end_token="\n\n")
++
++
++@pytest.mark.parametrize(
++    "input_text",
++    [
++        "Line 1\nLine 2",
++        "Line 1\r\nLine 2",
++    ],
++)
++def test_chunk_by_word_single_newline_is_not_paragraph_end(input_text):
++    tokens = list(chunk_by_word(input_text))
++    assert all(token_type != "paragraph_end" for _, token_type in tokens), f"tokens: {tokens!r}"
++    assert "".join(token for token, _ in tokens) == input_text
++
++
++@pytest.mark.parametrize(
++    "input_text",
++    [
++        "\n\nPara 1",
++        "\r\n\r\nPara 1",
++        "\n   \n   Para 1",
++        "\n\n",
++        "   \n\t   \r\n   ",
++    ],
++)
++def test_chunk_by_word_leading_blank_lines_emit_no_paragraph_end(input_text):
++    tokens = list(chunk_by_word(input_text))
++    assert all(token_type != "paragraph_end" for _, token_type in tokens), f"tokens: {tokens!r}"
++    assert "".join(token for token, _ in tokens) == input_text
++    for token in (token for token, _ in tokens):
++        assert " " not in token.strip(), f"token {token!r} contains spaces"
+```
 
 ---
 
-## Verdict
+### Incident Patch 2: `66c8ab0d` (2026-12-21)
+**Commit Message**: fix(embeddings): report embedding timeouts as 504 instead of 422 (COG-7633) (#7072) (#7139)
 
-changed
+## Summary
 
-## Claim ledger — cognee/modules/observability/trace_context.py
+Embedding timeouts were previously caught and wrapped as
+`EmbeddingException` (HTTP 422), making slow-provider timeouts
+indistinguishable from bad endpoint, model, or input configuration
+errors.
 
-| Claim introduced or strength
+This PR retains @chuiwenwei's full implementation from #7077
+(`754d9772fa3987b2be6d03cf9016423f16d3e63d`) adding
+`EmbeddingTimeoutError` (HTTP 504) across `LiteLLMEmbeddingEngine`,
+`OpenAICompatibleEmbeddingEngine`, and `OllamaEmbeddingEngine` (covering
+`asyncio.TimeoutError`, `httpx.TimeoutException`,
+`litellm.exceptions.Timeout`, and `openai.APITimeoutError` while keeping
+`httpx.ConnectError` / configuration errors at 422 and letting
+`asyncio.CancelledError` propagate), and fixes two test regressions
+against current `dev`:
 
-**File**: `cognee/modules/observability/trace_context.py` (modified, +48/-6)
+- `_without_retries()` now wraps `engine._embed_request.retry_with(...)`
+instead of `engine.embed_text` (on `dev`, `embed_text()` delegates to
+`_embed_request()` via `embed_in_windows()` and the tenacity `@retry`
+decorator is on `_embed_request`).
+- `test_ollama_timeout_is_reported_as_504()` now mocks
+`engine._get_embeddings` (renamed from `_get_embedding` on `dev`
+
+**File**: `cognee/infrastructure/databases/exceptions/__init__.py` (modified, +1/-0)
 ```diff
-@@ -1,4 +1,13 @@
--"""Public tracing API: enable/disable tracing and retrieve traces."""
-+"""Public tracing API: enable/disable tracing and retrieve traces.
+@@ -16,6 +16,7 @@
+     EmbeddingCredentialsError,
+     EmbeddingEncodingError,
+     EmbeddingException,
++    EmbeddingTimeoutError,
+     MissingQueryParameterError,
+     MutuallyExclusiveQueryParametersError,
+     CacheConnectionError,
+```
+
+**File**: `cognee/infrastructure/databases/exceptions/exceptions.py` (modified, +17/-0)
+```diff
+@@ -137,6 +137,23 @@ def __init__(
+         super().__init__(message, name, status_code)
+ 
+ 
++class EmbeddingTimeoutError(EmbeddingException):
++    """The embedding provider did not answer before the request deadline.
 +
-+Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
-+calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
-+in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
-+span hierarchy and errors without any external backend. The same spans also go to an OTLP
-+backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
-+serves the buffered traces that belong to the caller and the caller's agents. Tracing
-+requires the OpenTelemetry packages (``pip install cognee[tracing]``).
++    This is not a configuration rejection: the settings may be correct and the
++    request may succeed when retried, but the provider was too slow. Reporting
++    it as 504 lets a caller distinguish it from a 422 (bad endpoint, model or
++    input) and back off or raise the deadline instead of changing settings.
++    """
++
++    def __init__(
++        self,
++        message: str = "Embedding request timed out.",
++        name: str = "EmbeddingTimeoutError",
++    ):
++        super().__init__(message, name, status.HTTP_504_GATEWAY_TIMEOUT)
++
++
+ class EmbeddingContextWindowTooSmallError(EmbeddingException):
+     """Raised when over-length embedding input cannot be split any further."""
+ 
+```
+
+**File**: `cognee/infrastructure/databases/vector/embeddings/LiteLLMEmbeddingEngine.py` (modified, +2/-1)
+```diff
+@@ -19,6 +19,7 @@
+     EmbeddingContextWindowTooSmallError,
+     EmbeddingEncodingError,
+     EmbeddingException,
++    EmbeddingTimeoutError,
+ )
+ from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
+     EmbeddingEngine,
+@@ -457,7 +458,7 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
+                 "Verify that the endpoint is reachable and correct.",
+                 str(self.endpoint),
+             )
+-            raise EmbeddingException(embedding_timeout_message(self.http_timeout)) from e
++            raise EmbeddingTimeoutError(embedding_timeout_message(self.http_timeout)) from e
+ 
+         except httpx.ConnectError as e:
+             logger.error(
+```
+
+**File**: `cognee/infrastructure/databases/vector/embeddings/OllamaEmbeddingEngine.py` (modified, +12/-1)
+```diff
+@@ -13,7 +13,10 @@
+     wait_exponential_jitter,
+ )
+ 
+-from cognee.infrastructure.databases.exceptions import EmbeddingException
++from cognee.infrastructure.databases.exceptions import (
++    EmbeddingException,
++    EmbeddingTimeoutError,
++)
+ from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
+     EmbeddingEngine,
+     EmbeddingResult,
+@@ -164,6 +167,14 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
+                 vectors=handle_embedding_response(original_texts, embeddings, self.dimensions),
+                 tokens=sum(result.tokens for result in results),
+             )
++        except asyncio.TimeoutError as error:
++            logger.error(
++                "Embedding endpoint timed out. EMBEDDING_ENDPOINT='%s'.",
++                self.endpoint,
++            )
++            raise EmbeddingTimeoutError(
++                "Embedding request timed out. Check EMBEDDING_ENDPOINT connectivity."
++            ) from error
+         except Exception as error:
+             # A spend cap is terminal and is neither a context-window nor a
+             # connectivity problem, so it must not fall through to the branches
+```
+
+**File**: `cognee/infrastructure/databases/vector/embeddings/OpenAICompatibleEmbeddingEngine.py` (modified, +5/-2)
+```diff
+@@ -32,6 +32,7 @@
+     EmbeddingCredentialsError,
+     EmbeddingEncodingError,
+     EmbeddingException,
++    EmbeddingTimeoutError,
+ )
+ from cognee.infrastructure.databases.vector.embeddings.EmbeddingEngine import (
+     EmbeddingEngine,
+@@ -285,12 +286,14 @@ async def _embed_request(self, text: list[str]) -> EmbeddingResult:
+                         tokens=left_result.tokens + right_result.tokens,
+                     )
+ 
+-            if isinstance(error, (openai.APITimeoutError, httpx.TimeoutException)):
++            if isinstance(
++                error, (asyncio.TimeoutError, openai.APITimeoutError, httpx.TimeoutException)
++            ):
+                 logger.error(
+                     "Embedding endpoint timed out. EMBEDDING_ENDPOINT='%s'.",
+                     self.endpoint,
+                 )
+-                raise EmbeddingException(embedding_timeout_message(self.http_timeout)) from error
++                raise EmbeddingTimeoutError(embedding_timeout_message(self.http_timeout)) from error
+ 
+             if isinstance(error, httpx.ConnectError):
+                 logger.error(
+```
+
+**File**: `cognee/tests/unit/infrastructure/test_embedding_timeout_classification.py` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++"""Embedding timeouts must be reported as 504, not as a 422 configuration error.
++
++The telemetry report in #7072 counts recall/search failures where a slow provider
++surfaced as ``EmbeddingException`` (422). A caller cannot tell that apart from a
++bad endpoint or model, so it changes settings instead of backing off. Each engine
++now raises the shared ``EmbeddingTimeoutError`` (504); configuration failures keep
++the existing 422 and cancellation keeps propagating.
 +"""
- 
- import os
- 
-@@ -22,6 +31,16 @@ def enable_tracing(console_output: bool = False) -> None:
-     MeterProvider for memory-semconv metrics, and an OTel log bridge so
-     all cognee loggers emit OTel log records.
-     Optionally prints spans/metrics to the console when *console_output* is True.
 +
-+    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
-+    configured (directly or derived from Langfuse keys), spans are also exported there.
-+    When an external tool such as ``opentelemetry-instrument`` has already installed a
-+    TracerProvider, the in-memory exporter is attached to that provider instead of
-+    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
-+    works when that provider supports ``add_span_processor``.
++import asyncio
++from unittest.mock import AsyncMock, MagicMock, patch
 +
-+    Raises ImportError when the OpenTelemetry packages are not installed. A failure to set
-+    up metrics or the log bridge is logged at debug level and does not stop tracing.
++import httpx
++import litellm
++import openai
++import pytest
++from tenacity import stop_after_attempt
++
++from cognee.infrastructure.databases.exceptions import (
++    EmbeddingException,
++    EmbeddingTimeoutError,
++)
++from cognee.infrastructure.databases.vector.embeddings.LiteLLMEmbeddingEngine import (
++    LiteLLMEmbeddingEngine,
++)
++from cognee.infrastructure.databases.vector.embeddings.OllamaEmbeddingEngine import (
++    OllamaEmbeddingEngine,
++)
++from cognee.infrastructure.databases.vector.embeddings.OpenAICompatibleEmbeddingEngine import (
++    OpenAICompatibleEmbeddingEngine,
++)
++
++
++def _without_retries(engine):
++    """Collapse the tenacity ladder so one simulated timeout is the whole call."""
++    engine._embed_request = engine._embed_request.retry_with(stop=stop_after_attempt(1)).__get__(
++        engine
++    )
++    return engine
++
++
++@pytest.mark.asyncio
++async def test_litellm_timeout_is_reported_as_504(monkeypatch):
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++
++    async def _timeout(**_kwargs):
++        raise asyncio.TimeoutError()
++
++    monkeypatch.setattr(litellm, "aembedding", _timeout)
++    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
++
++    with pytest.raises(EmbeddingTimeoutError) as info:
++        await engine.embed_text(["hello"])
++
++    assert info.value.status_code == 504
++
++
++@pytest.mark.asyncio
++async def test_litellm_cancellation_still_propagates(monkeypatch):
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++
++    async def _cancel(**_kwargs):
++        raise asyncio.CancelledError()
++
++    monkeypatch.setattr(litellm, "aembedding", _cancel)
++    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
++
++    with pytest.raises(asyncio.CancelledError):
++        await engine.embed_text(["hello"])
++
++
++@pytest.mark.asyncio
++async def test_litellm_provider_timeout_is_reported_as_504(monkeypatch):
++    """litellm raises its own Timeout for a provider-level deadline, not asyncio's."""
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++
++    async def _timeout(**_kwargs):
++        raise litellm.exceptions.Timeout(
++            message="provider timed out", llm_provider="openai", model="test-model"
++        )
++
++    monkeypatch.setattr(litellm, "aembedding", _timeout)
++    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
++
++    with pytest.raises(EmbeddingTimeoutError) as info:
++        await engine.embed_text(["hello"])
++
++    assert info.value.status_code == 504
++
++
++@pytest.mark.asyncio
++async def test_litellm_httpx_read_timeout_is_reported_as_504(monkeypatch):
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++
++    async def _timeout(**_kwargs):
++        raise httpx.ReadTimeout("read timed out")
++
++    monkeypatch.setattr(litellm, "aembedding", _timeout)
++    engine = _without_retries(LiteLLMEmbeddingEngine(dimensions=4))
++
++    with pytest.raises(EmbeddingTimeoutError) as info:
++        await engine.embed_text(["hello"])
++
++    assert info.value.status_code == 504
++
++
++@pytest.mark.asyncio
++async def test_openai_compatible_provider_timeout_is_reported_as_504(monkeypatch):
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++    engine = _without_retries(
++        OpenAICompatibleEmbeddingEngine(
++            model="test-model",
++            dimensions=4,
++            endpoint="http://localhost:1",
++            api_key="test-key",
++        )
++    )
++    engine._client = MagicMock()
++    engine._client.embeddings.create = AsyncMock(
++        side_effect=openai.APITimeoutError(request=httpx.Request("POST", "http://localhost:1"))
++    )
++
++    with pytest.raises(EmbeddingTimeoutError) as info:
++        await engine.embed_text(["hello"])
++
++    assert info.value.status_code == 504
++
++
++@pytest.mark.asyncio
++async def test_openai_compatible_timeout_is_reported_as_504(monkeypatch):
++    monkeypatch.setenv("MOCK_EMBEDDING", "false")
++    engine = _without_retries(
++        OpenAICompatibleEmbeddingEngine(
++            model="test-model",
++            dimensions=4,
++            endpoint="http://localhost:1",
++            api_key="test-key",
++        )
++    )
++    engine._client = MagicMock()
++    engine._client.embeddings.create = AsyncMock(side_effect=asyncio.TimeoutError())
++
++    with pytest.raises(EmbeddingTimeoutError) as info:
++        await engine.embed_text(["hello"])
++
++    assert info.value.status_code == 504
++
++
++@pytest.mark.asyncio
++async def test_ollama_timeout_is_r
+```
+
+---
+
+### Incident Patch 3: `4a60b5d1` (2026-12-22)
+**Commit Message**: fix(web_scraper): Raise when every provider URL is blocked (SDK-2226)
+
+A Tavily or Keenable batch in which every URL failed the outbound URL
+check returned {}, which a caller cannot tell from a page with no
+content. It now raises the first URL's SSRFProtectionError, before the
+Tavily client is imported or the Keenable HTTP client is created.
+
+A blocked URL in a mixed batch is still skipped with a warning.
+
+The docstrings now list what the check refuses: a scheme other than
+http(s), no host, a host this machine cannot resolve, or a non-public
+address.
+
+Signed-off-by: Igor Ilic <[REDACTED_EMAIL]>
+
+**File**: `cognee/tasks/web_scraper/utils.py` (modified, +17/-15)
+```diff
+@@ -27,13 +27,16 @@ async def _filter_outbound_urls(url_list: list[str]) -> list[str]:
+     """Pre-flight SSRF check for provider-backed fetches; returns the URLs that may be sent.
+ 
+     Tavily and Keenable resolve and fetch URLs on their own side, so this does not
+-    pin DNS resolution; it drops URLs that are obviously non-public before they are
+-    handed to a third party. Like the default crawler, a blocked URL is skipped with
+-    a warning instead of failing the whole batch. Duplicate URLs are checked (and
+-    returned) once, and lookups run concurrently.
++    pin DNS resolution; it keeps a URL that fails ``validate_outbound_url`` from
++    being handed to a third party: a scheme other than http(s), no host, a host
++    this machine cannot resolve, or a non-public address. A blocked URL in a batch
++    is skipped with a warning and the rest are returned. Duplicate URLs are checked
++    (and returned) once, and lookups run concurrently.
+ 
+     Raises:
+-        SSRFProtectionError: if outbound HTTP requests are disabled altogether.
++        SSRFProtectionError: if outbound HTTP requests are disabled, or if every
++            URL is blocked (the first one's error), so a refused request is not
++            returned to the caller as an empty result.
      """
-     global _tracing_enabled
-     setup_tracing(console_output=console_output)
-@@ -41,7 +60,12 @@ def enable_tracing(console_output: bool = False) -> None:
+     require_http_requests_allowed()
+     unique_urls = list(dict.fromkeys(url_list))
+@@ -42,13 +45,17 @@ async def _filter_outbound_urls(url_list: list[str]) -> list[str]:
+     )
+ 
+     allowed_urls = []
++    blocked = []
+     for position, (url, outcome) in enumerate(zip(unique_urls, outcomes), start=1):
+         if isinstance(outcome, SSRFProtectionError):
+             logger.warning("Skipping URL %d of %d: %s", position, len(unique_urls), outcome)
++            blocked.append(outcome)
+         elif isinstance(outcome, BaseException):
+             raise outcome
+         else:
+             allowed_urls.append(url)
++    if blocked and not allowed_urls:
++        raise blocked[0]
+     return allowed_urls
  
  
- def disable_tracing() -> None:
--    """Disable tracing, metrics, and log bridge; shut down their providers."""
-+    """Disable tracing, metrics, and log bridge; shut down their providers.
-+
-+    Pending spans are flushed to the configured exporters first. The in-memory buffer is
-+    discarded, so read any traces you need before calling this. If the provider was
-+    installed by an external tool, that provider is shut down too.
-+    """
-     global _tracing_enabled
-     shutdown_tracing()
+@@ -163,17 +170,15 @@ async def fetch_with_tavily(
+             URLs that fail SSRF validation are skipped with a warning.
+ 
+     Raises:
+-        SSRFProtectionError: If outbound HTTP requests are disabled.
++        SSRFProtectionError: If outbound HTTP requests are disabled, or every URL
++            fails SSRF validation.
+         ImportError: If tavily-python is not installed.
+         Exception: If the Tavily API request fails.
+     """
+     tavily_config = tavily_config or TavilyConfig()
+     url_list = [urls] if isinstance(urls, str) else urls
+ 
+     url_list = await _filter_outbound_urls(url_list)
+-    if not url_list:
+-        logger.warning("No URLs left to send to Tavily after SSRF validation")
+-        return {}
+ 
      try:
-@@ -68,7 +92,11 @@ def is_tracing_enabled() -> bool:
-     ``cognee_tracing_enabled`` config field, then falls back to the env var
-     directly (to support runtime changes, e.g. in tests). When enabled but
-     not yet initialized, lazily calls ``enable_tracing()`` if OpenTelemetry
--    is available.
-+    is available. Without OpenTelemetry it still returns True, but spans are no-ops.
-+
-+    ``new_span``, the LLM adapters and ``GET /api/v1/activity/spans`` call this before recording
-+    or reading spans, so setting ``COGNEE_TRACING_ENABLED=true`` or Langfuse keys is enough
-+    to turn tracing on without calling ``enable_tracing()`` in code.
+         from tavily import AsyncTavilyClient
+@@ -236,18 +241,15 @@ async def fetch_with_keenable(
+             with a warning.
+ 
+     Raises:
+-        SSRFProtectionError: If outbound HTTP requests are disabled.
++        SSRFProtectionError: If outbound HTTP requests are disabled, or every URL
++            fails SSRF validation (Keenable is not contacted).
+         Exception: If every URL that passed SSRF validation fails to fetch
+-            (e.g., invalid API key). A batch in which every URL is blocked by
+-            SSRF validation returns ``{}`` without contacting Keenable.
++            (e.g., invalid API key).
      """
-     global _tracing_enabled
+     keenable_config = keenable_config or KeenableConfig()
+     url_list = [urls] if isinstance(urls, str) else urls
  
-@@ -99,7 +127,13 @@ def is_tracing_enabled() -> bool:
+     url_list = await _filter_outbound_urls(url_list)
+-    if not url_list:
+-        logger.warning("No URLs left to send to Keenable after SSRF validation")
+-        return {}
  
- 
- def get_last_trace() -> CogneeTrace | None:
--    """Return the most recent completed trace from the in-memory buffer."""
-+    """Return the most recent completed trace from the in-memory buffer.
-+
-+    Call it right after an operation to inspect that operation: the returned ``CogneeTrace``
-+    offers ``summary()`` (root operation, total duration, per-span-name breakdown, errors),
-+    ``tree()`` and ``spans()``. Returns None when tracing is not set up or nothing has been
-+    recorded yet.
-+    """
-     exporter = get_exporter()
-     if exporter is None:
-         return None
-@@ -110,7 +144,12 @@ def get_last_trace() -> CogneeTrace | None:
- 
- 
- def get_all_traces() -> list[CogneeTrace]:
--    """Return all traces currently held in the in-memory buffer."""
-+    """Return all traces currently held in the in-memory buffer.
-+
-+    The buffer keeps the 50 most recent traces and evicts older ones. Returns an empty
-+    list when tracing is not set up. Traces of all users are included; use
-+    ``GET /api/v1/activity/spans`` for a per-user view.
-+    """
-     exporter = get_exporter()
-     if exporter is None:
-         return []
-@@ -119,7 +158,10 @@ def get_all_traces() -> list[CogneeTrace]:
- 
- 
- def clear_traces() -> None:
--    """Clear the in-memory trace buffer."""
-+    """Clear the in-memory trace buffer.
-+
-+    Spans already sent to an OTLP backend are not affected. Tracing stays enabled.
-+    """
-     exporter = get_exporter()
-     if exporter is not None:
-         exporter.clear()
+     headers = {}
+     if keenable_config.api_key:
 ```
 
----
-
-### Incident Patch 2: `4f1b7872` (2026-12-19)
-**Commit Message**: docs: Strengthen docstrings in cognee/api/v1/visualize/memory_provenance.py (RES-28) (#7281)
-
-Docstring-only changes to
-`cognee/api/v1/visualize/memory_provenance.py`, produced by the
-`docstring-author` and `docstring-critic` skills (RES-28).
-
-The author explains what the capability unlocks, what Cognee handles
-for callers, and which conditions apply. A separate critic checks
-truthfulness and overly promotional tone, preserving supported
-positive framing and recording evidence in the ledger below.
-
-`tools/check_docstring_pilot_diff.py` checks changed paths, syntax
-trees without docstrings, and comment text. Review the final diff for
-useful benefits, relevant conditions, and evidence for its claims.
-*Reviewer should check* lists plausible claims the critic removed
-because their evidence remained unclear.
-
-- Target: `cognee/api/v1/visualize/memory_provenance.py`
-- Validation base: `4970c1cc27276085071fdda910f857e2441c319d` on `dev`
-- Published head: `845c5b714c117cfba15bf3dcdf81c5f2249c4bce`
-- Run: https://github.com/topoteretes/cognee/actions/runs/50319794823
-
----
-
-## Verdict
-
-changed
-
-## Claim ledger — cognee/api/v1/visualize/memory_provenance.py
-
-| Claim introduced or strengthened
-
-**File**: `cognee/api/v1/visualize/memory_provenance.py` (modified, +38/-6)
+**File**: `cognee/tests/unit/tasks/web_scraper/test_provider_ssrf_validation.py` (modified, +23/-6)
 ```diff
-@@ -9,8 +9,14 @@
- The actor layer is read purely from the relational database (no knowledge-graph
- DB and no LLM required), so it works even when the graph backend is unavailable.
- When ``include_memory=True`` the extracted memory (entities/relationships) is
--folded in from the relational ``nodes``/``edges`` tables and linked back to the
--files it was extracted from.
-+folded in and linked back to the files it was extracted from by ``mentions``
-+edges. The memory comes from the graph's own provenance when the graph store is
-+marked as carrying it, and otherwise from the relational ``nodes``/``edges``
-+tables; only the memory layer touches the graph backend. The memory layer is
-+restricted to the same in-scope datasets as the actor layer, so within the
-+caller's scope one call shows who owns a dataset, which grants and agents can
-+read or change it, which sessions were recorded in it, and what memory was
-+extracted from its files.
+@@ -1,7 +1,8 @@
+ """Provider-backed scraper paths drop non-public URLs before dispatch.
  
- Entry points:
-     * ``build_provenance_graph(...)`` — pure, side-effect-free assembly from
-@@ -192,6 +198,13 @@ def build_provenance_graph(
+-Like the default crawler, a blocked URL is skipped with a warning instead of
+-failing the whole batch. The tests below use the real validator with IP
++A blocked URL in a batch is skipped with a warning and the rest are sent. A
++batch in which every URL is blocked raises, so a refused request is not
++returned as an empty result. The tests below use the real validator with IP
+ literals, which are checked without a DNS lookup, so they run offline.
+ """
  
-     Node ids are namespaced (``user:<id>`` etc.) so the actor layers never
-     collide with each other or with raw memory-node ids.
+@@ -78,10 +79,12 @@ async def test_tavily_skips_private_url_and_sends_the_rest(monkeypatch, bad_url)
+ 
+ 
+ @pytest.mark.asyncio
+-async def test_tavily_all_blocked_returns_empty_without_importing_client(monkeypatch):
++async def test_tavily_all_blocked_raises_without_importing_client(monkeypatch):
++    """The error is the first blocked URL's; reaching the import would raise another."""
+     _block_tavily_import(monkeypatch)
+ 
+-    assert await fetching.fetch_with_tavily(PRIVATE_URLS) == {}
++    with pytest.raises(SSRFProtectionError, match=r"127\.0\.0\.1"):
++        await fetching.fetch_with_tavily(PRIVATE_URLS)
+ 
+ 
+ @pytest.mark.asyncio
+@@ -96,11 +99,12 @@ async def test_keenable_skips_private_url_and_fetches_the_rest(monkeypatch, bad_
+ 
+ 
+ @pytest.mark.asyncio
+-async def test_keenable_all_blocked_returns_empty_without_creating_client(monkeypatch):
++async def test_keenable_all_blocked_raises_without_creating_client(monkeypatch):
+     client = Mock()
+     monkeypatch.setattr(fetching.httpx, "AsyncClient", client)
+ 
+-    assert await fetching.fetch_with_keenable(PRIVATE_URLS) == {}
++    with pytest.raises(SSRFProtectionError, match=r"127\.0\.0\.1"):
++        await fetching.fetch_with_keenable(PRIVATE_URLS)
+     client.assert_not_called()
+ 
+ 
+@@ -116,6 +120,19 @@ async def test_fetch_page_content_skips_private_url_for_keenable(monkeypatch):
+     assert result == {PUBLIC_URL: f"content of {PUBLIC_URL}"}
+ 
+ 
++@pytest.mark.asyncio
++@pytest.mark.parametrize("tool", ["tavily", "keenable"])
++async def test_fetch_page_content_raises_for_a_single_blocked_url(monkeypatch, tool):
++    """One refused URL is an error for the caller, not an empty result."""
++    client = Mock()
++    monkeypatch.setattr(fetching.httpx, "AsyncClient", client)
++    _block_tavily_import(monkeypatch)
 +
-+    An edge is created only when both of its endpoints are nodes, and repeated
-+    edges are collapsed, so a reference to a record that was not passed in is
-+    dropped rather than left dangling. ACL permissions map to ``reads``,
-+    ``writes``, ``can_delete`` and ``can_share`` edges; other permission names
-+    are ignored. The result has the shape of ``GraphDBInterface.get_graph_data()``,
-+    so the same visualization code that renders a knowledge graph renders it.
-     """
-     tenants = tenants or []
-     users = users or []
-@@ -558,8 +571,10 @@ async def _read_roles_and_grants(
-     scope_user_ids: list[str] | None = None,
-     scope_dataset_ids: list[str] | None = None,
- ) -> tuple[list[RoleRecord], list[AclGrantRecord]]:
--    """Best-effort read of roles (with membership) and ACL grants on the
--    in-scope datasets.
-+    """Read roles (with membership) and ACL grants on the in-scope datasets.
++    with pytest.raises(SSRFProtectionError, match="non-public"):
++        await fetching.fetch_page_content("http://127.0.0.1/", preferred_tool=tool)
++    client.assert_not_called()
 +
-+    Unlike the agent and session readers, this read is not best-effort: a
-+    database error propagates to the caller.
- 
-     ``Principal.id``/``Principal.type`` are read as bare columns rather than
-     through ``select(Principal)`` or an outer join onto ``User``/``Role``/
-@@ -653,8 +668,13 @@ async def get_memory_provenance_graph(
-     """Read live relational data and project it into a provenance ``(nodes, edges)``.
- 
-     Args:
--        include_memory: when True, fold in the extracted memory from the
--            relational ``nodes``/``edges`` tables and link it to source files.
-+        include_memory: when True, fold in the extracted memory of the in-scope
-+            datasets and link it to source files. The memory is read from the
-+            graph's own provenance when the graph store is marked as carrying
-+            it and that read finds memory nodes, and otherwise from the
-+            relational ``nodes``/``edges`` tables.
-+            An error raised by the graph read propagates and is not replaced by
-+            the relational read. Either reader returns at most 5000 memory nodes.
-         scope_tenant_ids: when set, restrict the graph to these tenants (and the
-             users/datasets/agents/sessions/memory within them). REQUIRED in
-             multi-tenant deployments — without a scope this reads EVERY tenant's
-@@ -688,6 +708,12 @@ async def get_memory_provenance_graph(
-             empty list projects none.
-         When neither scope is given the read is global — the OSS local default,
-         where the single user owns everything.
 +
-+    Returns:
-+        ``(nodes, edges)`` from ``build_provenance_graph``, in the shape that
-+        ``get_graph_data()`` returns. Agent connections, sessions and the
-+        relational memory read are best-effort: when they cannot be read they
-+        are left out and the rest of the graph is still returned.
-     """
-     from sqlalchemy import select
-     from sqlalchemy.orm import joinedload, selectinload
-@@ -907,6 +933,11 @@ async def visualize_memory_provenance(
- ) -> str:
-     """Render the live memory-provenance graph to a self-contained HTML file.
- 
-+    The HTML is written to ``destination_file_path``, or to
-+    ``~/graph_visualization.html`` when no path is given, and is also returned
-+    as a string. ``GET /api/v1/schema/provenance`` serves this HTML after resolving
-+    the scope arguments for the authenticated caller.
-+
-     ``scope_tenant_ids`` / ``scope_user_ids`` restrict the graph to a tenant or
-     user, and ``scope_dataset_ids`` narrows it further to the caller's readable
-     datasets and the files, grants, memory, agents and sessions hanging off them
-@@ -951,6 +982,7 @@ async def get_memory_provenance_payload(
-     instead of interpolated into a template. The two cannot drift on the
-     data for the same reason CLO-4
-```
-
----
-
-### Incident Patch 3: `3da7e9f1` (2026-12-19)
-**Commit Message**: docs: Tidy start_ui, visualization and conflict docstrings (RES-28)
-
-start_ui: use reST literals, wrap long lines, say that an MCP container
-exiting after launch is not detected, list a failed npm install and other
-startup errors among the None results, and say the frontend comes from a
-tag's source archive. Wrap a broken line in cognee_network_visualization.
-Tie the resolve_conflict explanation note to EXPLANATIONS_WRITABLE instead
-of to the current release.
-
-**File**: `cognee/api/v1/ui/ui.py` (modified, +21/-17)
-```diff
-@@ -524,14 +524,14 @@ def start_ui(
-     """
-     Start the cognee frontend UI server, optionally with the backend API server and MCP server.
- 
--    This is the launcher behind `cognee-cli -ui`, which enables all three servers. One call
-+    This is the launcher behind ``cognee-cli -ui``, which enables all three servers. One call
-     gives a local web interface on this machine. The frontend runs in local mode
-     (``NEXT_PUBLIC_IS_CLOUD_ENVIRONMENT=false`` unless the environment already sets it), so
-     it talks to a cognee API at ``http://localhost:8000`` instead of the cloud service. The
-     frontend does not follow ``backend_port``; set ``COGNEE_BACKEND_URL`` to point it at
--    another address. With ``start_backend=True`` this call
--    also starts that API; otherwise the caller must already serve it, as the cookbook UI
--    scripts do with an in-process uvicorn server on port 8000.
-+    another address. With ``start_backend=True`` this call also starts that API; otherwise
-+    the caller must already serve it, as the cookbook UI scripts do with an in-process
-+    uvicorn server on port 8000.
- 
-     This function will:
-     1. Check that the frontend port and, if requested, the backend port are free
-@@ -543,23 +543,26 @@ def start_ui(
-     7. Start the frontend server (``npm run dev``)
-     8. Optionally open the browser
- 
--    The backend and MCP server bind to localhost only. The backend runs ``cognee.api.client:app`` with
--    ``DEFAULT_USER_PASSWORD`` set to ``default_password`` unless the environment already
--    sets it. This lets the login form sign in as the default user on a fresh install.
-+    The backend and MCP server bind to localhost only. The backend runs
-+    ``cognee.api.client:app`` with ``DEFAULT_USER_PASSWORD`` set to ``default_password``
-+    unless the environment already sets it. This lets the login form sign in as the default
-+    user on a fresh install.
- 
-     The MCP server is optional, and its failures do not stop the launch. It runs the
-     ``cognee/cognee-mcp:main`` Docker image with the SSE transport. If its port is in use,
--    the Docker daemon is unreachable, or the image pull or container start fails, the
--    launcher logs the reason and continues without it. When ``start_backend`` is True, MCP
--    runs in API mode: it sends requests to the started backend, and each MCP client sends an
--    API key of that backend. The MCP server forwards that key in the ``X-Api-Key`` header,
--    where the API reads API keys. Otherwise it runs in direct mode: it reads
--    ``.env`` from the current working directory and needs an account that callers can sign
--    in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
-+    the Docker daemon is unreachable, the image pull fails or ``docker run`` cannot be
-+    launched, the launcher logs the reason and continues without it. A container that exits
-+    after launch is not detected; its error shows in the ``[MCP]`` output. When
-+    ``start_backend`` is True, MCP runs in API mode: it sends requests to the started
-+    backend, and each MCP client sends an API key of that backend. The MCP server forwards
-+    that key in the ``X-Api-Key`` header, where the API reads API keys. Otherwise it runs in
-+    direct mode: it reads ``.env`` from the current working directory and needs an account
-+    that callers can sign in with, such as ``DEFAULT_USER_PASSWORD`` in that file.
- 
-     A checkout that contains ``cognee-frontend/`` uses it directly. A pip install downloads
--    the frontend from the GitHub release that matches the installed cognee version and
--    caches it in ``~/.cognee/ui-cache/`` until that version changes.
-+    the source archive of the GitHub tag that matches the installed cognee version, takes
-+    ``cognee-frontend/`` from it and caches it in ``~/.cognee/ui-cache/`` until that version
-+    changes.
- 
-     This call blocks for several seconds while servers start (longer on the first download
-     or ``npm install``). In async code, run it in a worker thread, for example with
-@@ -582,7 +585,8 @@ def start_ui(
-     Returns:
-         subprocess.Popen object representing the running frontend server, or None if failed
-         A busy frontend or backend port, an early backend or frontend exit, a declined or
--        failed download, or missing Node.js/npm causes a None result.
-+        failed download, missing Node.js/npm, a failed ``npm install`` or any other startup
-+        exception (which is logged) causes a None result.
-         The UI is reachable once Next.js finishes compiling, which can be after this returns.
-         Failed startup cleans up processes and containers created by this call.
-         After successful startup, the caller owns shutdown of all resources reported
-```
-
-**File**: `cognee/modules/conflicts/methods.py` (modified, +2/-2)
-```diff
-@@ -185,8 +185,8 @@ async def resolve_conflict(
-     ids. A decision is idempotent over the same facts and a new one revises it; automatic
-     improve preserves it while a fact it stands on exists.
- 
--    This release refuses an explanation with ``ExplanationsNotEnabled`` (see
--    ``EXPLANATIONS_WRITABLE``), so choosing a fact is currently the only way to resolve a
-+    While ``EXPLANATIONS_WRITABLE`` is false, an explanation is refused with
-+    ``ExplanationsNotEnabled``, so choosing a fact is the only way to resolve a
-     conflict. Requires write permission on the dataset (the default user when ``user`` is
-     omitted). The graph write holds the same dataset lock as ingestion and improve. After
-     the write, cached session answers that used a competing fact, the conflict or one of
-```
-
-**File**: `cognee/modules/visualization/cognee_network_visualization.py` (modified, +3/-3)
-```diff
-@@ -181,9 +181,9 @@ async def cognee_network_visualization(
- 
-     This function neither fetches the graph nor checks permissions. Use
-     ``visualize_graph`` to render a dataset with a read-permission check
--    and a bounded fetch;
--    call this directly when you already hold ``graph_data`` (for example
--    from ``aggregate_multi_user_graphs`` or a custom pipeline).
-+    and a bounded fetch; call this directly when you already hold
-+    ``graph_data`` (for example from ``aggregate_multi_user_graphs`` or a
-+    custom pipeline).
- 
-     Args:
-         graph_data: ``(nodes_data, edges_data)`` tuple as produced by
+ @pytest.mark.asyncio
+ @pytest.mark.parametrize("fetch", [fetching.fetch_with_tavily, fetching.fetch_with_keenable])
+ async def test_disabled_http_requests_still_raise(monkeypatch, fetch):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7305** (2026-12-19): docs: Strengthen docstrings in cognee/modules/migration/export.py (RES-28) (@ArmagedonFlamer)
-- **PR #7304** (2026-12-19): docs: Strengthen docstrings across the public API (RES-28) (@ArmagedonFlamer)
-- **PR #7302** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
-- **PR #7301** (2026-12-18): fix(deps): Cap torch below 2.16 in cognee-mcp (SDK-2164) (@dexters1)
-- **PR #7299** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
-- **PR #7298** (2026-12-18): chore: bump mcp version to 1.0.1 (@siillee)
+- **PR #7387** (2026-12-23): test(observability): Run CI for PR 6950 (SDK-529) (@lxobr)
+- **PR #7376** (closed): chore(deps): test two-pass SDK upgrades on dev (SDK-2232) (@dexters1)
+- **PR #7375** (2026-12-22): fix(agents): match an agent's write access on listed datasets to its owner's (SDK-2235) (@dexters1)
+- **PR #7374** (2026-12-22): fix: Restore CI compatibility with refreshed dependencies (SDK-2233) (@dexters1)
+- **PR #7373** (2026-12-22): chore(skills): add the Cognee release dependency skill (SDK-2232) (@dexters1)
+- **PR #7372** (2026-12-22): test(embeddings): exercise OpenAI-compatible requests on fresh installs (@dexters1)
 
 ---
 
@@ -1931,51 +2243,48 @@ of to the current release.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RE
+## X. chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768
 
 **RULE**:
-When implementing operations in `cognee/modules/observability/trace_context.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cognee/tasks/chunks/chunk_by_word.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a244bd7`: docs: Strengthen docstrings in cognee/modules/observability/trace_context.py (RES-28). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54ccbd2c`: chunking): emit paragraph_end on blank-line boundaries in chunk_by_word (COG-7680). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/modules/observability/trace_context.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee/tasks/chunks/chunk_by_word.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-"""Public tracing API: enable/disable tracing and retrieve traces.
+BLANK_LINE_RE = re.compile(r"(?:\r\n|\r(?!\n)|\n)(?:[ \t]*(?:\r\n|\r(?!\n)|\n))+")
+    Whitespace is included with the preceding word. Blank lines (two or more line
+    breaks) end the current paragraph. Outputs can be joined with "" to recreate the
+    original input.
+    has_paragraph_content = False
+        if character in ("\n", "\r"):
+            blank_line_match = BLANK_LINE_RE.match(data, i)
+            if blank_line_match:
+                current_chunk += blank_line_match.group(0)
+                i = blank_line_match.end()
+                if has_paragraph_content:
+                    yield (current_chunk, "paragraph_end")
+                    current_chunk = ""
+                    has_paragraph_content = False
+                continue
 
-Once tracing is on, Cognee operations such as ``add``, ``forget``, retrieval steps and LLM
-calls record OpenTelemetry spans through ``new_span``. Every finished span lands in an
-in-memory buffer, so ``get_last_trace()`` and ``get_all_traces()`` can inspect timings, the
-span hierarchy and errors without any external backend. The same spans also go to an OTLP
-backend (including Langfuse) when one is configured, and ``GET /api/v1/activity/spans``
-serves the buffered traces that belong to the caller and the caller's agents. Tracing
-requires the OpenTelemetry packages (``pip install cognee[tracing]``).
-"""
-
-    When Cognee creates its own TracerProvider and ``OTEL_EXPORTER_OTLP_ENDPOINT`` is
-    configured (directly or derived from Langfuse keys), spans are also exported there.
-    When an external tool such as ``opentelemetry-instrument`` has already installed a
-    TracerProvider, the in-memory exporter is attached to that provider instead of
-    replacing it, so the existing instrumentation keeps working. ``get_last_trace()`` then
-    works when that provider supports ``add_span_processor``.
-
-    Raises ImportError w
+        if not character.isspace():
+            has_paragraph_content = True
+            if is_paragraph_end:
+                has_paragraph_content = False
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-"""Public tracing API: enable/disable tracing and retrieve traces."""
-    """Disable tracing, metrics, and log bridge; shut down their providers."""
-    is available.
-    """Return the most recent completed trace from the in-memory buffer."""
-    """Return all traces currently held in the in-memory buffer."""
-    """Clear the in-memory trace buffer."""
+    Whitespace is included with the preceding word. Outputs can be joined with "" to
+    recreate the original input.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a244bd7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54ccbd2c` are properly handled with clean fallback behavior.

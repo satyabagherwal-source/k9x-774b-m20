@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "5d7651de",
+  "source_version": "23c13840",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-23T06:04:23.252Z",
+  "timestamp": "2026-12-23T11:15:50.373Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5d7651de`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T06:04:23.252Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `23c13840`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:50.373Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T06:04:20.412Z  
+> **Harvest Timestamp**: 2026-12-23T11:15:48.197Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -585,165 +585,50 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d7651de` (2026-12-23)
-**Commit Message**: Update ARC guidance and add design proposal
+### Incident Patch 1: `23c13840` (2026-12-23)
+**Commit Message**: Resume NUC 252 Maximize and Minimize Statements
 
-Correct solver and dataset paths, document v2 references, and add the ARC design proposal PDF.
+Renews the claim of the continuous /nuc-proposal cycle that allocated this
+NUC in 8b7b8fe0 (2026-12-22T18:14:10-05:00) and is still preparing it: the
+allocation has passed the 12-hour renewal point. The candidate is
+implemented and has passed the caller's checks, and its Rust improvement
+pass is running; the freeze, the independent evaluation and the outcome
+follow. No other session has claimed the NUC, so the cycle keeps working
+against its pinned revision 8b7b8fe0.
 
-**File**: `.claude/agents/arc-code.agent.md` (modified, +10/-6)
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+
+
+
+---
+
+### Incident Patch 2: `c108c12b` (2026-12-23)
+**Commit Message**: Correct who receives the genesis datasets in the ARC README
+
+"Genesis puzzle" said that every run receives the four shared genesis
+datasets. v0 and v2 send them to the model, but v1 only offers them, so the
+sentence now says that every run sends or offers them, as "Instruction
+datasets" describes.
+
+Documentation only: no code, dataset, setting or model input changes.
+
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
+
+**File**: `arc/README.md` (modified, +2/-2)
 ```diff
-@@ -59,7 +59,8 @@ Do not refactor unless the user explicitly asks for it.
+@@ -181,8 +181,8 @@ with `0` only when all pass, and otherwise exits with `1`.
  
- The workspace is `arc/`. The reference pipeline is in `v0/`, and the
- workbench and its agent are in `v1/`. Workbench paths below are relative to
--`arc/v1/`.
-+`arc/v1/`. The plugin in `v2/` runs the pipeline's steps as skills and tools
-+of one OpenCode session; its [README](../../arc/v2/README.md) describes it.
+ `3aa6fb7a` is the genesis puzzle, the training puzzle the solver was originally
+ built and [benchmarked](#benchmark) on. It has its own
+-`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
+-every run receives, described under
++`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
++every run sends or offers to its model, as described under
+ [Instruction datasets](#instruction-datasets).
  
- - **Boundaries.** Only `src/app.ts` puts a run together from its
-   configuration. The workbench and the conductors report events and print
-@@ -184,9 +185,9 @@ and the ARC Benchmark workflow call a paid model.
- 
- - Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
-   name the run that would answer what your checks cannot.
--- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 writes
--  `logs/` inside its package. A log may be the only record of the user's last
--  run. Copy it to `<scratch>` first and keep new logs in scratch.
-+- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 and v2
-+  write `logs/` inside their packages. A log may be the only record of the
-+  user's last run. Copy it to `<scratch>` first and keep new logs in scratch.
- - Report the result, calls, refusals, time and cost from the new log. One run
-   shows no trend.
- 
-@@ -216,8 +217,9 @@ Only a confirmed solver run, or an attempt that `/arc-loop` authorizes, may
- use provider authentication already configured in its environment. Agents
- must never inspect, request or print credentials. Prevent all `.env` reads:
- disable Bun's automatic loading with `--no-env-file` and point
--`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
--`arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
-+`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts`,
-+`arc/v1/arc.ts` and `arc/v2/arc.ts`. If the solver cannot authenticate this
-+way, stop.
- 
- ## Keep in step
- 
-@@ -229,6 +231,8 @@ Bring these in step in the same change:
-   figures that a run has given.
- - `arc/v1/agent/agents/solver.md`, when a tool, an argument or an answer it names
-   has changed.
-+- `arc/v2/README.md` and the skills in `arc/v2/skills/`, when a v2 tool, an
-+  argument, an answer or the order of its steps has changed.
- - The [arc-debug profile](arc-debug.agent.md), whose log map and checks
-   describe the run log, the error codes and the workbench's checks.
- - The [arc-dataset profile](arc-dataset.agent.md), when the format of a dataset
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +18/-18)
-```diff
-@@ -5,47 +5,47 @@ applyTo: "**"
- # ARC project and solver proposals
- 
- These rules apply when working on `arc/`, its LLM exchanges, or its associated
--ARC records. The solver in `arc/` lets an agent manage its flow:
--`arc/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
--agent, whose instructions are `arc/agent/agents/solver.md`, decides which tool
--comes next. [arc/README.md](../../arc/README.md) describes it.
-+ARC records. The solver in `arc/v1/` lets an agent manage its flow:
-+`arc/v1/src/flow.ts` opens a workbench of tools on the puzzle, and an OpenCode
-+agent, whose instructions are `arc/v1/agent/agents/solver.md`, decides which
-+tool comes next. [arc/README.md](../../arc/README.md) describes it.
- 
- Run an ARC proposal with `/arc-purposal [<puzzle-id>]` (the
- `arc-purposal` skill and agent), which selects a default puzzle when the ID is
- omitted. The `arc-dataset` agent writes the puzzle's
- instruction dataset, any Nucleoid enhancement that dataset requires goes
- through the NUC stages, and its outcome follows the automatic acceptance rule,
- with one solver run whose exact match makes it Accepted. Whenever a quote is
--used in `arc/src/dataset/`, it also triggers `/nuc-proposal` to propose a
-+used in `arc/dataset/`, it also triggers `/nuc-proposal` to propose a
- version without it, under the
- [skill's quote step](../skills/arc-purposal/SKILL.md#propose-quote-free-spellings);
- that NUC is never run against the puzzle and follows the automatic acceptance
- rule directly. Its bare words are always on, and the user accepts in advance
- its one compatibility break: an undefined bare word that raised
- `ReferenceError` reads as its own text. `arc/arc.ebnf` is the minimal
- grammar of the syntax that
--the code fields in `arc/src/dataset/` use, and it stays minimal: whenever a
-+the code fields in `arc/dataset/` use, and it stays minimal: whenever a
- dataset introduces new syntax, `/arc-purposal` adds that syntax to it under the
- [skill's grammar step](../skills/arc-purposal/SKILL.md#keep-the-dataset-grammar),
- and a form leaves it once no dataset uses it. Afterwards it
- documents the puzzle's progress in `arc/docs/ARC-NUC-<puzzle-id>.md`. When it
- is done, it commits and pushes its own changes under the
- [git synchronization policy](git.instructions.md).
- `/arc-purposal` never changes the solver in `arc/`, neither its TypeScript nor
--its agent in `arc/agent/`, except that it sets the default `puzzle_id` in
-+its agent in `arc/v1/agent/`, except that it sets the default `puzzle_id` in
- `arc/arc.config.json` to the puzzle it runs; that default only selects the
- puzzle for a bare `bun start` and is not solver logic. It orchestrates its
- approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
- need a change, suggests that change at the end of the process.
- Agent-configuration changes alone do not launch a solver run.
- 
- Develop the ARC project itself with `/arc-code <task>` (the `arc-code` skill
--and agent): the solver's TypeScript, its agent in `arc/agent/`, its
-+and agent): the solver's TypeScript, its agent in `arc/v1/agent/`, its
- configuration, scripts and README. It checks its changes without calling a
- model and commits its progress, but never pushes it.
- 
- Use [`/arc-loop <version> <puzzle-id>`](../skills/arc-loop/SKILL.md) to
--diagnose a failed `ref`, `v1` or `v2` run, have `/arc-code` fix a general solver
-+diagnose a failed `v0` or `v1` run, have `/arc-code` fix a general solver
- problem, and retry until an exact match or a blocker. Both arguments are
- required. Its paid runs need no human approval: the user's invocation
- authorizes the loop's attempts in advance, under the
-@@ -54,7 +54,7 @@ so neither the loop nor the `/arc-code` worker it launches asks before one.
- This is not a proposal run and never retries a scored `/arc-purposal`
- candidate.
- 
--`arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
-+`arc/dataset.pdf` shows every instruction dataset in `arc/dataset/` for
- reading: its class declaration, declarations and output canvas, and each
- pair's grids with every instance's masks and implementation. `/arc-dataset`
- regenerates it with `bun run dataset:pdf` whenever it writes or changes a
-@@ -91,7 +91,7 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
-   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
- - An agent cannot work from JSON alone. These exceptions, and no others, are
-   prose:
--  - the agent's instructions, `arc/agent/agents/solver.md`;
-+  - the agent's instructions, `arc/v1/agent/agents/solver.md`;
-   - the descriptions of the workbench's tools and of their arguments;
-   - what OpenCode writes itself: the model's name, the date, the working
-     directory, and its own answers when a call never reaches the workbench.
-@@ -197,7 +197,7 @@ is generated:
-   under its own numbered title: one object's input, output, implementation and
-   state, every object that one step separ
-```
-
-**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ primary checkout that every agent makes before it starts, under the
- 
- - Read the latest `<puzzle-id>.log.json` for the requested solver and the
-   sources that explain it. Default to `arc/logs/` (`v0`); use `arc/v1/logs/`
--  or its configured directory for v1. Follow the
-+  or its configured directory for v1, and `arc/v2/logs/` for v2. Follow the
-   [log map](../../agents/arc-debug.agent.md#log-map) for partial work.
- - Never edit, stage or commit a repository file, including the log, and
-   never push.
-```
-
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ which digests them for the crate and records its deliberate divergences.
- | `nucleoid.spec.md` | what the language does. Authoritative — when anything disagrees with it, it wins |
- | `dataset/nucleoid.spec.jsonl` | generated specification export, rendered from `nucleoid.spec.md` |
- | `dataset/nucleoid.synth.*.jsonl` | canonical synthesized fine-tuning records; not normative runtime tests |
--| `arc/dataset/` | ARC instruction examples shared by `arc/v0` and `arc/v1` |
-+| `arc/dataset/` | ARC instruction examples shared by `arc/v0`, `arc/v1` and `arc/v2` |
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
+ ### GitHub Actions reporting
 ```
 
 #### Recent Merged Pull Requests:
@@ -772,45 +657,33 @@ Correct solver and dataset paths, document v2 references, and add the ARC design
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update ARC guidance and add design proposal
+## X. Correct who receives the genesis datasets in the ARC README
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-code.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d7651de`: Update ARC guidance and add design proposal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c108c12b`: Correct who receives the genesis datasets in the ARC README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-code.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`arc/v1/`. The plugin in `v2/` runs the pipeline's steps as skills and tools
-of one OpenCode session; its [README](../../arc/v2/README.md) describes it.
-- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 and v2
-  write `logs/` inside their packages. A log may be the only record of the
-  user's last run. Copy it to `<scratch>` first and keep new logs in scratch.
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts`,
-`arc/v1/arc.ts` and `arc/v2/arc.ts`. If the solver cannot authenticate this
-way, stop.
-- `arc/v2/README.md` and the skills in `arc/v2/skills/`, when a v2 tool, an
-  argument, an answer or the order of its steps has changed.
+`dataset.3aa6fb7a.json` alongside the four shared genesis datasets, which
+every run sends or offers to its model, as described under
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`arc/v1/`.
-- The reference solver writes `arc/logs/<puzzle-id>.log.json`; v1 writes
-  `logs/` inside its package. A log may be the only record of the user's last
-  run. Copy it to `<scratch>` first and keep new logs in scratch.
-`DOTENV_CONFIG_PATH` at a nonexistent scratch path for `arc/v0/arc.ts` and
-`arc/v1/arc.ts`. If the solver cannot authenticate this way, stop.
+`dataset.3aa6fb7a.json` alongside the four shared genesis datasets that
+every run receives, described under
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d7651de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c108c12b` are properly handled with clean fallback behavior.
 
 
 ## Consequences

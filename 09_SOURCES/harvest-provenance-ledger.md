@@ -21316,3 +21316,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-23T10:56:54.298Z |
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `c16b3a71` | Multi-dimensional audit evidence | 2026-12-23T10:56:56.291Z |
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `383d90d6` | Multi-dimensional audit evidence | 2026-12-23T10:57:01.975Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `48bb0953` | Multi-dimensional audit evidence | 2026-12-23T11:15:37.089Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `7feb3da1` | Multi-dimensional audit evidence | 2026-12-23T11:15:42.282Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `ca35e580` | Multi-dimensional audit evidence | 2026-12-23T11:15:47.936Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `23c13840` | Multi-dimensional audit evidence | 2026-12-23T11:15:50.006Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-23T11:20:32.518Z |

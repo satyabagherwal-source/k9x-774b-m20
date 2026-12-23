@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-23T10:57:11.564Z",
+  "last_updated": "2026-12-23T11:20:40.345Z",
   "total_records": 4672,
   "domains": {
     "A": {
@@ -12704,8 +12704,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "345a4dbff86fbc9f171363e6d90e77c56d1faf02cafa1d701c2e0b6032e89a91",
-      "created_at": "2026-12-22T04:59:45.087Z"
+      "content_hash": "11f43851a4910c90a6a3962354fc4ca0752159bd297193ee595aed95b93d122c",
+      "created_at": "2026-12-23T11:15:43.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12773,8 +12773,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "d69f5dc29e57c1abeeb1c9cfe1db6f860b511d9f06d0df120fa401f5c4303f9f",
-      "created_at": "2026-12-22T04:59:52.621Z"
+      "content_hash": "c5a9ffca62c2c01594829b1be37c54c3c73e2e0e54dccaf368379bda60835e31",
+      "created_at": "2026-12-23T11:20:40.345Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -18435,8 +18435,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "3c5c8844ac9b3f42057bf2ed4b6075d8e8bbbf7d06a77a88b6f6c8dc91402dc3",
-      "created_at": "2026-12-23T06:04:23.705Z"
+      "content_hash": "0ab7e5469e64abaa625577e4e1c68264e13619654cebc3ab4234328cc42e8e63",
+      "created_at": "2026-12-23T11:15:50.702Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -23062,8 +23062,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "95125817677670eddcca414b03a0ce9a4a51449e8edfe3ea9255ff018537b7d5",
-      "created_at": "2026-12-20T00:41:06.656Z"
+      "content_hash": "307a7ff60d2cc955da811bd0fa79307a6d75e947776eff7121e49c5c70acccdc",
+      "created_at": "2026-12-23T11:15:37.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -23080,8 +23080,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "c49bc464d142db470bf7dc9c8d8629224f4a6af2aac21db8cfaf36a6912860c7",
-      "created_at": "2026-12-20T00:41:23.975Z"
+      "content_hash": "ac9ef638a50ad73256288724ba57bd73ff5930a0016595f50ab303ac29b3c24b",
+      "created_at": "2026-12-23T11:20:36.805Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -29935,8 +29935,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-research-knowledge-intelligence-minimaxai-minim.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "content_hash": "2f403dd9eb220571190871426dba6e62a5ac2216bf1b074a9733fce65eaf9a41",
-      "created_at": "2026-12-17T11:43:28.383Z"
+      "content_hash": "4ce2dd6257549a6df261a8991bda372c67818b895f44a80fae7b0aae208c341d",
+      "created_at": "2026-12-23T11:20:32.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants",
@@ -30004,8 +30004,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-learnings-research-knowledge-intelligence-hf-mi.md",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
-      "content_hash": "67a65fd434f3fbdf850111abd6ad976e9e1fa20b59604b8b32e3e71e35da340c",
-      "created_at": "2026-12-17T11:43:51.876Z"
+      "content_hash": "bc8fe4eee04878b6a91cfbfb2f410a444a2f39be7ff9512b2bf2ba8b6723f099",
+      "created_at": "2026-12-23T11:20:37.882Z"
     },
     "DOM-D-84284456": {
       "record_id": "DOM-D-84284456",
@@ -35898,8 +35898,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "f66337e2b3c5cae640ad02d87ab5dcb5e928ef8348ffeb9052ae891ad871712c",
-      "created_at": "2026-12-19T12:16:02.362Z"
+      "content_hash": "388243cc3a7191bb31ffe6a6d11ad9154e2ad84a78569289e475ffa78bd6cc9f",
+      "created_at": "2026-12-23T11:15:48.676Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",

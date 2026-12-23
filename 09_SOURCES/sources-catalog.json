@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5d7651de",
+    "sourceVersion": "23c13840",
     "license": "Apache-2.0",
-    "contentHash": "09826eb6d5daa7a5031fe85e9c3509634ad4ad26756bf9b6112808abeebedd09",
-    "lastHarvestedAt": "2026-12-23T06:04:22.734Z",
+    "contentHash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
+    "lastHarvestedAt": "2026-12-23T11:15:50.006Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "cb7fb5c2",
+    "sourceVersion": "48bb0953",
     "license": "Apache-2.0",
-    "contentHash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
-    "lastHarvestedAt": "2026-12-21T17:47:50.737Z",
+    "contentHash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
+    "lastHarvestedAt": "2026-12-23T11:15:37.089Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "ab50890b",
+    "sourceVersion": "7feb3da1",
     "license": "Apache-2.0",
-    "contentHash": "c3876aa1021fafd4d2b1be68f877f6a0931e2fc06da304788bebd3ded50040df",
-    "lastHarvestedAt": "2026-12-22T04:59:44.325Z",
+    "contentHash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
+    "lastHarvestedAt": "2026-12-23T11:15:42.282Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "b5036bdf",
+    "sourceVersion": "ca35e580",
     "license": "Apache-2.0",
-    "contentHash": "fecbbfdf04d422ea585df5e6d8ff5255d613d748a32dbc55738288aa28a95419",
-    "lastHarvestedAt": "2026-12-19T12:16:01.544Z",
+    "contentHash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
+    "lastHarvestedAt": "2026-12-23T11:15:47.936Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
-    "lastHarvestedAt": "2026-12-17T11:43:28.028Z",
+    "contentHash": "fc7e8b908333a2f1ec147591884d13bbc0e102b327adf6a22954f39bd5a55a43",
+    "lastHarvestedAt": "2026-12-23T11:20:32.518Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

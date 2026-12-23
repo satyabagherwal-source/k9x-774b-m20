@@ -21283,3 +21283,8 @@
 | `CYCLE-20261223-PTLG` | `2026-12-23T10:56:54.292Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`b68773c4...`) |
 | `CYCLE-20261223-PV4T` | `2026-12-23T10:56:56.285Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15603` | Yes (`4498b6df...`) |
 | `CYCLE-20261223-PZIP` | `2026-12-23T10:57:01.969Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13916` | Yes (`5d81fe1a...`) |
+| `CYCLE-20261223-DVY3` | `2026-12-23T11:15:37.083Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15604` | Yes (`9699c569...`) |
+| `CYCLE-20261223-DZYC` | `2026-12-23T11:15:42.276Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15605` | Yes (`3ecd83ce...`) |
+| `CYCLE-20261223-E4BE` | `2026-12-23T11:15:47.930Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15606` | Yes (`ba33eb1f...`) |
+| `CYCLE-20261223-E5WW` | `2026-12-23T11:15:50.000Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15607` | Yes (`3ebb867b...`) |
+| `CYCLE-20261223-K7WF` | `2026-12-23T11:20:32.511Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`fc7e8b90...`) |

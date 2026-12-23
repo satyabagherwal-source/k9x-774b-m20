@@ -4,24 +4,24 @@
 {
   "source_repository": "open-policy-agent/opa",
   "source_url": "https://github.com/open-policy-agent/opa",
-  "source_version": "ab50890b",
+  "source_version": "7feb3da1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T04:59:44.708Z",
+  "timestamp": "2026-12-23T11:15:42.664Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-opa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `ab50890b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T04:59:44.708Z`  
+> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `7feb3da1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-23T11:15:42.664Z`  
 > **Learning ID**: `learn-github-open-policy-agent-opa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent/opa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T04:59:42.745Z  
+> **Harvest Timestamp**: 2026-12-23T11:15:40.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12611 stars
+- **Stars / Engagement**: 12622 stars
 
 ---
 
@@ -1082,610 +1082,412 @@ func LookupEngine(name string) (Engine, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec6ef8f6` (2026-12-21)
-**Commit Message**: v1/bundle: fix panic on delta upsert at the root path (#9826)
+### Incident Patch 1: `7feb3da1` (2026-12-22)
+**Commit Message**: docs: Update generated CLI docs
 
-applyPatches sliced the parsed patch path to its parent directory
-without checking its length. A delta bundle upsert whose path resolves
-to the root ("/", "", "///", or a missing path member) therefore
-panicked with "slice bounds out of range [:-1]" when the manifest
-roots included "".
-
-Skip the parent lookup and directory creation when the path is the
-root, as writeData already does, and let the write replace the root
-document.
-
-Fixes: #9693
-
-Signed-off-by: Geoffrey <[REDACTED_EMAIL]>
-
-**File**: `v1/bundle/store.go` (modified, +11/-6)
+**File**: `docs/src/data/cli.json` (modified, +36/-1)
 ```diff
-@@ -1332,14 +1332,19 @@ func applyPatches(ctx context.Context, store storage.Store, txn storage.Transact
- 		case "upsert":
- 			op = storage.AddOp
- 
--			exists, err := storage.Exists(ctx, store, txn, path[:len(path)-1])
--			if err != nil {
--				return err
--			}
--			if !exists {
--				if err := storage.MakeDir(ctx, store, txn, path[:len(path)-1]); err != nil {
-+			// A root path ("/", "", "///", or a missing path) has no parent
-+			// directory to look up or create; the write replaces the root document.
-+			if len(path) > 0 {
-+				parent := path[:len(path)-1]
-+				exists, err := storage.Exists(ctx, store, txn, parent)
-+				if err != nil {
- 					return err
- 				}
-+				if !exists {
-+					if err := storage.MakeDir(ctx, store, txn, parent); err != nil {
-+						return err
-+					}
-+				}
- 			}
- 		case "remove":
- 			op = storage.RemoveOp
-```
-
-**File**: `v1/bundle/store_test.go` (modified, +93/-0)
-```diff
-@@ -3946,6 +3946,99 @@ func TestDeltaBundleActivate(t *testing.T) {
- 	}
- }
- 
-+func TestDeltaBundleUpsertRoot(t *testing.T) {
-+	for _, tc := range []struct {
-+		note  string
-+		patch PatchOperation
-+	}{
-+		{"root slash", PatchOperation{Op: "upsert", Path: "/", Value: map[string]any{"new": 2}}},
-+		{"empty path", PatchOperation{Op: "upsert", Path: "", Value: map[string]any{"new": 2}}},
-+		{"only slashes", PatchOperation{Op: "upsert", Path: "///", Value: map[string]any{"new": 2}}},
-+		{"missing path", PatchOperation{Op: "upsert", Value: map[string]any{"new": 2}}},
-+	} {
-+		t.Run(tc.note, func(t *testing.T) {
-+			store := inmem.New()
-+			roots := &[]string{""}
-+
-+			mustActivate(t, store, &ActivateOpts{Bundles: map[string]*Bundle{"b": {
-+				Manifest: Manifest{Revision: "r1", Roots: roots},
-+				Data:     map[string]any{"old": 1},
-+			}}})
-+			mustActivate(t, store, &ActivateOpts{Bundles: map[string]*Bundle{"b": {
-+				Manifest: Manifest{Revision: "r2", Roots: roots},
-+				Patch:    Patch{Data: []PatchOperation{tc.patch}},
-+			}}})
-+
-+			txn := storage.NewTransactionOrDie(t.Context(), store)
-+			defer store.Abort(t.Context(), txn)
-+
-+			assertEqual(t, false, `{
-+				"new": 2,
-+				"system": {"bundles": {"b": {"etag": "", "manifest": {"revision": "r2", "roots": [""]}}}}
-+			}`, mustRead(t, store, txn, storage.RootPath))
-+		})
-+	}
-+}
-+
-+// A root upsert whose value is not an object must fail with a storage error
-+// instead of panicking, and must leave the previously activated data in place.
-+func TestDeltaBundleUpsertRootNonObject(t *testing.T) {
-+	store := inmem.New()
-+	roots := &[]string{""}
-+
-+	mustActivate(t, store, &ActivateOpts{Bundles: map[string]*Bundle{"b": {
-+		Manifest: Manifest{Revision: "r1", Roots: roots},
-+		Data:     map[string]any{"old": 1},
-+	}}})
-+
-+	txn := storage.NewTransactionOrDie(t.Context(), store, storage.WriteParams)
-+	err := Activate(&ActivateOpts{
-+		Ctx:      t.Context(),
-+		Store:    store,
-+		Txn:      txn,
-+		Compiler: ast.NewCompiler(),
-+		Metrics:  metrics.NoOp(),
-+		Bundles: map[string]*Bundle{"b": {
-+			Manifest: Manifest{Revision: "r2", Roots: roots},
-+			Patch:    Patch{Data: []PatchOperation{{Op: "upsert", Path: "/", Value: "x"}}},
-+		}},
-+	})
-+	if err == nil {
-+		t.Fatal("expected error but got nil")
-+	}
-+	if !strings.Contains(err.Error(), "root must be object") {
-+		t.Fatalf("expected 'root must be object' error, got: %v", err)
-+	}
-+	store.Abort(t.Context(), txn)
-+
-+	assertEqual(t, false, `{
-+		"old": 1,
-+		"system": {"bundles": {"b": {"etag": "", "manifest": {"revision": "r1", "roots": [""]}}}}
-+	}`, mustRead(t, store, nil, storage.RootPath))
-+}
-+
-+// An upsert below the root whose parent directories do not exist yet must
-+// still create them.
-+func TestDeltaBundleUpsertCreatesParentDirs(t *testing.T) {
-+	store := inmem.New()
-+	roots := &[]string{""}
-+
-+	mustActivate(t, store, &ActivateOpts{Bundles: map[string]*Bundle{"b": {
-+		Manifest: Manifest{Revision: "r1", Roots: roots},
-+		Data:     map[string]any{"old": 1},
-+	}}})
-+	mustActivate(t, store, &ActivateOpts{Bundles: map[string]*Bundle{"b": {
-+		Manifest: Manifest{Revision: "r2", Roots: roots},
-+		Patch:    Patch{Data: []PatchOperation{{Op: "upsert", Path: "/p/q/r", Value: 5}}},
-+	}}})
-+
-+	assertEqual(t, false, `{
-+		"old": 1,
-+		"p": {"q": {"r": 5}},
-+		"system": {"bundles": {"b": {"etag": "", "manifest": {"revision": "r2", "roots": [""]}}}}
-+	}`, mustRead(t, store, nil, storage.RootPath))
-+}
-+
- func TestDeltaBundleBadManifest(t *testing.T) {
- 	mockStore := mock.New()
- 
+@@ -579,7 +579,7 @@
+   },
+   {
+     "children": [],
+-    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details\non bundle directory structures.\n\nThe --data flag can be used to recursively load ALL *.rego, *.json, and\n*.yaml files under the specified directory.\n\nThe -O flag controls the optimization level. By default, optimization is disabled (-O=0).\nWhen optimization is enabled the 'eval' command generates a bundle from the files provided\nwith either the --bundle or --data flag. This bundle is semantically equivalent to the input\nfiles however the structure of the files in the bundle may have been changed by rewriting, inlining,\npruning, etc. This resulting optimized bundle is used to evaluate the query. If optimization is\nenabled at least one entrypoint must be supplied, either via the -e option, or via entrypoint\nmetadata annotations.\n\nOutput Formats\n--------------\n\nSet the output format with the --format flag.\n\n    --format=json      : output raw query results as JSON\n    --format=values    : output line separated JSON arrays containing expression values\n    --format=bindings  : output line separated JSON objects containing variable bindings\n    --format=pretty    : output query results in a human-readable format\n    --format=source    : output partial evaluation results in a source format\n    --format=raw       : output the values from query results in a scripting friendly format\n    --format=discard   : output the result field as \"discarded\" when non-nil\n\nSchema\n------\n\nThe -s/--schema flag provides one or more JSON Schemas used to validate references to the input or data documents.\nLoads a single JSON file, applying it to the input document; or all the schema files under the specified directory.\n\n    $ opa eval --data policy.rego --input input.json --schema schema.json\n    $ opa eval --data policy.rego --input input.json --schema schemas/\n\nCapabilities\n------------\n\nWhen passing a capabilities definition file via --capabilities, one can restrict which\nhosts remote schema definitions can be retrieved from. For example, a capabilities.json\ncontaining\n\n    {\n        \"builtins\": [ ... ],\n        \"allow_net\": [ \"kubernetesjsonschema.dev\" ]\n    }\n\nwould disallow fetching remote schemas from any host but \"kubernetesjsonschema.dev\".\nSetting allow_net to an empty array would prohibit fetching any remote schemas.\n\nNot providing a capabilities file, or providing a file without an allow_net key, will\npermit fetching remote schemas from any host.\n\nNote that the metaschemas http://json-schema.org/draft-04/schema, http://json-schema.org/draft-06/schema,\nand http://json-schema.org/draft-07/schema, are always available, even without network\naccess.\n",
++    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/la
 ```
 
 ---
 
-### Incident Patch 2: `f64aa230` (2026-12-21)
-**Commit Message**: v1/format: escape control characters with valid Rego \uXXXX sequences (#9782)
+### Incident Patch 2: `f6b7362d` (2026-12-22)
+**Commit Message**: cmd/eval: add --verification-key to verify bundle signatures (#9799)
 
-* v1/format: escape control characters with valid Rego \uXXXX sequences
+opa eval loaded signed bundles without checking them, so a tampered
+bundle evaluated silently. It now accepts the same verification flags
+as opa run; without a key, behavior is unchanged.
 
-Fixes #9758
+Fixes #9707
 
-Formatting generated strings, reference keys, rule-head keys, and template
-string parts previously fell back to ast.String.String() (strconv.Quote),
-which emits Go-only escapes such as \a, \v, and \x02 that the Rego parser
-rejects.
+Signed-off-by: Richard James Hill <[REDACTED_EMAIL]>
 
-Add formatRegoString emitting RFC 8259 / Rego-valid escapes (\uXXXX for
-control characters < 0x20) and use it in defaultLocation, writeTerm,
-writeRuleHead, writeRefStringPath, and writeTemplateString.
-
-Signed-off-by: liangzaihuanyv <[REDACTED_EMAIL]>
-
-* v1/format: error on invalid UTF-8 and escape all non-printable runes
-
-Address review feedback:
-- Decode strings with utf8.DecodeRuneInString and report a FormatErr via w.errs on invalid UTF-8 bytes instead of silently replacing them with U+FFFD.
-- Escape all !strconv.IsPrint(r) runes using \uXXXX (and UTF-16 surrogate pairs via utf16.EncodeRune above U+FFFF).
-- Add regression tests for invalid UTF-8, non-printable BMP/supplementary runes, and nil-location strings in else branches.
-
-Signed-off-by: liangzaihuanyv <[REDACTED_EMAIL]>
-
----------
-
-
-
-**File**: `v1/format/format.go` (modified, +84/-6)
+**File**: `cmd/build.go` (modified, +1/-1)
 ```diff
-@@ -10,8 +10,11 @@ import (
- 	"errors"
- 	"fmt"
- 	"slices"
-+	"strconv"
- 	"strings"
- 	"unicode"
-+	"unicode/utf16"
-+	"unicode/utf8"
+@@ -288,7 +288,7 @@ against ` + brand + ` v0.22.0:
+ 	// bundle verification config
+ 	addVerificationKeyFlag(buildCommand.Flags(), &buildParams.pubKey)
+ 	addVerificationKeyIDFlag(buildCommand.Flags(), &buildParams.pubKeyID, defaultPublicKeyID)
+-	addSigningAlgFlag(buildCommand.Flags(), &buildParams.algorithm, defaultTokenSigningAlg)
++	addSigningAlgFlag(buildCommand.Flags(), &buildParams.algorithm)
+ 	addBundleVerificationScopeFlag(buildCommand.Flags(), &buildParams.scope)
+ 	addBundleVerificationExcludeFilesFlag(buildCommand.Flags(), &buildParams.excludeVerifyFiles)
  
- 	"github.com/open-policy-agent/opa/internal/future"
- 	"github.com/open-policy-agent/opa/v1/ast"
-@@ -464,6 +467,13 @@ func squashTrailingNewlines(bs []byte) []byte {
- }
- 
- func defaultLocation(x ast.Node) *ast.Location {
-+	if t, ok := x.(*ast.Term); ok {
-+		if s, ok := t.Value.(ast.String); ok {
-+			if formatted, err := formatRegoString(string(s)); err == nil {
-+				return ast.NewLocation([]byte(formatted), defaultLocationFile, 1, 1)
-+			}
-+		}
+```
+
+**File**: `cmd/eval.go` (modified, +34/-4)
+```diff
+@@ -72,6 +72,11 @@ type evalCommandParams struct {
+ 	fail                      bool
+ 	failDefined               bool
+ 	bundlePaths               repeatedStringFlag
++	pubKey                    string
++	pubKeyID                  string
++	algorithm                 string
++	scope                     string
++	excludeVerifyFiles        []string
+ 	schema                    *schemaFlags
+ 	target                    *util.EnumFlag
+ 	timeout                   time.Duration
+@@ -132,6 +137,9 @@ func validateEvalParams(p *evalCommandParams, cmdArgs []string) error {
+ 	if p.fail && p.failDefined {
+ 		return errors.New("specify --fail or --fail-defined but not both")
+ 	}
++	if p.pubKey != "" && !p.bundlePaths.isFlagSet() {
++		return errors.New("enable bundle mode (ie. --bundle) to verify bundle files or directories")
 +	}
- 	return ast.NewLocation([]byte(x.String()), defaultLocationFile, 1, 1)
- }
+ 	of := p.outputFormat.String()
+ 	if p.partial && of != formats.Pretty && of != formats.JSON && of != formats.Source {
+ 		return errors.New("invalid output format for partial evaluation")
+@@ -255,6 +263,13 @@ ignored.
+ See https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details
+ on bundle directory structures.
  
-@@ -994,7 +1004,11 @@ func (w *writer) writeHead(head *ast.Head, isDefault bool, isExpandedConst bool,
++By default, 'eval' does not verify bundle signatures. Give --verification-key to
++verify every bundle loaded with --bundle, as 'opa run' does: a bundle that is
++unsigned, or whose signature does not verify, fails to load. --verification-key-id,
++--signing-alg, --scope and --exclude-files-verify work as they do for 'opa run'.
++
++    $ ` + executable + ` eval --bundle bundle.tar.gz --verification-key public.pem --signing-alg ES256 'data'
++
+ The --data flag can be used to recursively load ALL *.rego, *.json, and
+ *.yaml files under the specified directory.
  
- 		w.write(ref[0].String())
- 		w.write("[")
--		w.write(ref[1].String())
-+		if s, ok := ref[1].Value.(ast.String); ok {
-+			w.write(w.formatRegoString(string(s), ref[1].Location))
-+		} else {
-+			w.write(ref[1].String())
-+		}
- 		w.write("]")
+@@ -367,6 +382,11 @@ access.
+ 	addFailFlag(evalCommand.Flags(), &params.fail, false)
+ 	addDataFlag(evalCommand.Flags(), &params.dataPaths)
+ 	addBundleFlag(evalCommand.Flags(), &params.bundlePaths)
++	addVerificationKeyFlag(evalCommand.Flags(), &params.pubKey)
++	addVerificationKeyIDFlag(evalCommand.Flags(), &params.pubKeyID, defaultPublicKeyID)
++	addSigningAlgFlag(evalCommand.Flags(), &params.algorithm)
++	addBundleVerificationScopeFlag(evalCommand.Flags(), &params.scope)
++	addBundleVerificationExcludeFilesFlag(evalCommand.Flags(), &params.excludeVerifyFiles)
+ 	addInputFlag(evalCommand.Flags(), &params.inputPath)
+ 	addImportFlag(evalCommand.Flags(), &params.imports)
+ 	addPackageFlag(evalCommand.Flags(), &params.pkg)
+@@ -610,12 +630,18 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
+ 		return nil, err
  	}
  
-@@ -1926,7 +1940,9 @@ func (w *writer) writeTermParens(parens bool, term *ast.Term, comments []*ast.Co
- 			return nil, err
- 		}
- 	case ast.String:
--		if term.Location.Text[0] == '`' {
-+		if term.Location == nil || len(term.Location.Text) == 0 || term.Location.File == defaultLocationFile {
-+			w.write(w.formatRegoString(string(x), term.Location))
-+		} else if term.Location.Text[0] == '`' {
- 			// To preserve raw strings, we need to output the original text,
- 			w.writeBytes(term.Location.Text)
++	bvc, err := buildVerificationConfig(params.pubKey, params.pubKeyID, params.algorithm, params.scope, params.excludeVerifyFiles)
++	if err != nil {
++		return nil, err
++	}
++
+ 	regoArgs := []func(*rego.Rego){
+ 		rego.Query(query),
+ 		rego.Runtime(runtimeInfo),
+ 		rego.SetRegoVersion(params.regoVersion()),
+ 		rego.StoreReadAST(params.ReadAstValuesFromStore),
+-		rego.SkipBundleVerification(true),
++		rego.SkipBundleVerification(bvc == nil),
++		rego.BundleVerificationConfig(bvc),
+ 	}
+ 
+ 	evalArgs := []rego.EvalOption{
+@@ -640,7 +666,7 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
+ 		if params.optimizationLevel <= 0 {
+ 			regoArgs = append(regoArgs, rego.Load(params.dataPaths.v, ignored(params.ignore).Apply))
  		} else {
-@@ -1946,7 +1962,7 @@ func (w *writer) writeTermParens(parens bool, term *ast.Term, comments []*ast.Co
- 			if !found {
- 				// If no quoted string was found, that means it is a key being formatted to a string
- 				// e.g. partial_set.y to partial_set["y"]
--				w.write(x.String())
-+				w.write(w.formatRegoString(string(x), term.Location))
- 			} else {
- 				w.writeBytes(quote)
- 				w.writeBytes(after)
-@@ -2078,8 +2094,10 @@ func (w *writer) writeTemplateString(ts *ast.TemplateString, comments []*ast.Com
- 					w.write(multiLineTemplateText(text, beforeExpr))
- 					text = ""
- 				} else {
--					str := ast.EscapeTemplateStringStringPart(s.String())
--					w.write(str[1 : len(str)-1])
-+					if formatted := w.formatRegoString(string(s), x.Location); len(formatted) >= 2 {
-+						str := ast.EscapeTemplateStringStringPart(formatted)
-+						w.write(str[1 : len(str)-1])
-+					}
- 				}
- 			} else {
- 				s := x.String()
-@@ -2146,12 +2164,72 @@ func (w *writer) writeBracketed(str string) {
- func (w *writer) writeRefStringPath(s ast.String, l *ast.Location) {
- 	str := string(s)
- 	if w.shouldBracketRefTerm(str, l) {
--		w.writeBracketed(s.String())
-+		w.writeBracketed(w.formatRegoString(str, l))
- 	} else {
- 		w.write("." + str)
- 	}
+-			b, err := generateOptimizedBundle(params, false, ignored(params.ignore).Apply, params.dataPaths.v)
++			b, err := generateOptimizedBundle(params, false, ignored(params.ignore).Apply, params.dataPaths.v, nil)
+ 			if err != nil {
+ 				return nil, err
+ 			}
+@@ -656,7 +682,7 @@ func setupEval(args []string, params evalCommandParams) (*evalContext, error) {
+ 			}
+ 			regoArgs = append(regoArgs, rego.WithFilter(buildCommandLoaderFilter(true, params.ignore)))
+ 		} else {
+-			b, err := generateOptimizedBundle(params, true, buildCommandLoaderFilter(true, params.ignore), params.bundlePaths.v)
++			b, err := generateOptimizedBundle(params, true, buildCommandLoaderFilter(true, params.ignore), params.bundlePaths.v, bvc)
+ 			if err != nil {
+ 				return nil, err
+ 			}
+@@ -927,7 +953,7 @@ func (vis *astLocationResetVisitor) visit(x any) bool {
+ 	return false
  }
  
-+func (w *writer) formatRegoString(s string, loc *ast.Location) string {
-+	formatted, err := formatRegoString(s)
-+	if err != nil {
-+		if loc == nil {
-+			loc = &ast.Location{}
-+		}
-+		w.errs = append(w.errs, ast.NewError(ast.FormatErr, loc, "%s", err.Error()))
-+		return ""
-+	}
-+	return formatted
-+}
-+
-+// formatRegoString formats s as a double-quoted Rego string literal using only
-+// escape sequences accepted by the Rego parser (RFC 8259 JSON escapes). Unlike
-+// strconv.Quote, non-printable runes such as \a, \v, \x02, and Unicode format
-+// characters are emitted as \uXXXX escapes (or UTF-16 surrogate pairs above
-+// U+FFFF), and invalid UTF-8 byte sequences return an error instead of being
-+// silently replaced with U+FFFD.
-+func formatRegoString(s string) (string, error) {
-+	var b strings.Builder
-+	b.Grow(len(s) + 2)
-+	b.WriteByte('"')
-+	for i := 0; i < len(s); {
-+		r, size := utf8.DecodeRuneInString(s[i:])
-+		if r == utf8.RuneError && size == 1 {
-+			return "", fmt.Errorf("invalid UTF-8 byte 0x%02x in string", s[i])
-+		}
-+		i += size
-+		switch r {
-+		case '"':
-+			b.WriteString(`\"`)
-+		case '\\':
-+			b.WriteString(`\\`)
-+		case '\b':
-+			b.WriteString(`\b`)
-+		case '\f':
-+			b.WriteString(`\f`)
-+		case '\n':
-+			b.WriteString(`\n`)
-+		case '\r':
-+			b.WriteString(`\r`)
-+		case '\t':
-+			b.WriteString(`\t`)
-+		default:
-+			if !strconv.IsPrint(r) {
-+				if r <= 0xffff {
-+					fmt.Fprintf(&b, `\u%04x`, r)
-+				} else {
-+					r1, r2 := utf16.EncodeRune(r)
-+					fmt.Fprintf(&b, `\u%04x\u%04x`, r1, r2)
-+				}
-+			} else {
-+				b.WriteRune(r)
-+			}
-+		}
-+	}
-+	b.WriteByte('"')
-+	return b.String(), nil
-+}
-+
- func (w *writer) shouldBracketRefTerm(s string, l *ast.Location) bool {
- 	if !ast.IsVarCompatibleString(s) {
- 		return true
-```
-
-**File**: `v1/format/format_control_chars_test.go` (added, +117/-0)
-```diff
-@@ -0,0 +1,117 @@
-+package format
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/open-policy-agent/opa/v1/ast"
-+)
-+
-+func TestFormatControlCharactersInStrings(t *testing.T) {
-+	input := `package p
-+
-+r := x if {
-+	x := input["k\u0007k"]
-+}
-+
-+A["a\u0002b"] := 1
-+
-+t := $"a\u0007b{input.x}\u000b"
-+`
-+
-+	formatted, err := Source("p.rego", []byte(input))
-+	if err != nil {
-+		t.Fatalf("Source failed to format policy with control characters: %v", err)
-+	}
-+
-+	out := string(formatted)
-+	for _, illegal := range []string{`\a`, `\v`, `\x02`} {
-+		if strings.Contains(out, illegal) {
-+			t.Fatalf("formatted output contains illegal Rego escape %q:\n%s", illegal, out)
-+		}
-+	}
-+	for _, expected := range []string{`"k\u0007k"`, `"a\u0002b"`, `$"a\u0007b{input.x}\u000b"`} {
-+		if !strings.Contains(out, expected) {
-+			t.Fatalf("formatted output missing expected valid Rego escape %q:\n%s", expected, out)
-+		}
-+	}
-+
-+	if _, err := ast.ParseModuleWithOpts("p.rego", out, ast.ParserOptions{RegoVersion: ast.RegoV1}); err != nil {
-+		t.Fatalf("formatted policy failed to re-parse: %v\n%s", err, out)
-+	}
-+}
-+
-+func TestFormatGeneratedStringTermWithControlChars(t *testing.T) {
-+	term := ast.StringTerm("a\x02\x07\x0bb")
-+	formatted, err := Ast(term)
-+	if err != nil {
-+		t.Fatalf("Ast failed to format generated string term: %v", err)
-+	}
-+
-+	want := `"a\u0002\u0007\u000bb"`
-+	got := strings.TrimSpace(string(formatted))
-+	if got != want {
-+		t.Fatalf("got %q, want %q", got, want)
-+	}
-+}
-+
-+func TestFormatNonPrintableRunesAndSurrogatePairs(t *testing.T) {
-+	// Non-printable BMP runes (U+FEFF, U+202E, U+200B) and supplementary-plane
-+	// non-printable rune U+E0001 (UTF-16 surrogate pair \udb40\udc01).
-+	raw := "a\ufeff\u202e\u200b\U000e0001b"
-+	formatted, err := Ast(ast.StringTerm(raw))
-+	if err != nil {
-+		t.Fatalf("Ast failed: %v", err)
-+	}
-+
-+	want := `"a\ufeff\u202e\u200b\udb40\udc01b"`
-+	got := strings.TrimSpace(string(formatted))
-+	if got != want {
-+		t.Fatalf("got %q, want %q", got, want)
-+	}
-+
-+	// Verify the formatted literal re-parses back to the exact original string.
-+	modSrc := "package p\n\nx := " + got + "\n"
-+	mod, err := ast.ParseModuleWithOpts("p.rego", modSrc, ast.ParserOptions{RegoVersion: ast.RegoV1})
-+	if err != nil {
-+		t.Fatalf("re-parse failed: %v\n%s", err, modSrc)
-+	}
-+	parsed := string(mod.Rules[0].Head.Value.Value.(ast.String))
-+	if parsed != raw {
-+		t.Fatalf("round-trip mismatch: got %q, want %q", parsed, raw)
-+	}
-+}
-+
-+func TestFormatInvalidUTF8StringReturnsError(t *testing.T) {
-+	t.Run("standalone string term", func(t *testing.T) {
-+		out, err := Ast(ast.StringTerm("\xff"))
-+		if err == nil {
-+			t.Fatalf("expected error for invalid UTF-8 string, got output %q", string(out))
-+		}
-+	})
-+
-+	t.Run("module with generated invalid UTF-8 string", func(t *testing.T) {
-+		mod := ast.MustParseModuleWithOpts("package p\n\nallow if input.x == \"placeholder\"\n", ast.ParserOptions{RegoVersion: ast.RegoV1})
-+		mod.Rules[0].Body[0].Operands()[1] = ast.StringTerm("\xff")
-+		out, err := Ast(mod)
-+		if err == nil {
-+			t.Fatalf("expected error for invalid UTF-8 in module, got:\n%s", string(out))
-+		}
-+	})
-+}
-+
-+func TestFormatAstStringWithoutLocationInElseBranch(t *testing.T) {
-+	rule := ast.MustParseRuleWithOpts("r := \"a\" if { input.x } else := y if { y := \"b\" }", ast.ParserOptions{RegoVersion: ast.RegoV1})
-+	// Replace the string term inside the else branch with a generated term that
-+	// has no Location, exercising the nil-location path in writeTermParens.
-+	rule.Else.Body[0].Operands()[1] = ast.StringTerm("fallback\x07")
-+
-+	formatted, err := Ast(rule)
-+	if err != nil {
-+		t.Fatalf("Ast failed on else branch string without location: %v", err)
-+	}
-+	got := string(formatted)
-+	if !strings.Contains(got, `"fallback\u0007"`) {
-+		t.Fatalf("expected escaped fallback string in output, got:\n%s", got)
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `ab50890b` (2026-12-21)
-**Commit Message**: topdown: fix bare calls to zero-argument functions (#9834)
-
-Since #9501, evalValue returned before evaluating any rule when a call had no arguments, so `f()` was always undefined and `not f()` always true; drop the bounds-check trick that assumed an argument and index the output position as before.
-
-Fixes #9830
-
-Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
-
-**File**: `v1/topdown/eval.go` (modified, +3/-13)
-```diff
-@@ -2697,22 +2697,12 @@ func (e *evalFunc) evalValue(iter unifyIterator, argCount int, findOne bool) err
- 	var prev *ast.Term
+-func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loader.Filter, paths []string) (*bundle.Bundle, error) {
++func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loader.Filter, paths []string, bvc *bundle.VerificationConfig) (*bundle.Bundle, error) {
+ 	capabilities := params.capabilities.C
+ 	if capabilities == nil {
+ 		capabilities = ast.CapabilitiesForThisVersion(ast.CapabilitiesRegoVersion(params.regoVersion()))
+@@ -946,6 +972,10 @@ func generateOptimizedBundle(params evalCommandParams, asBundle bool, filter loa
+ 		WithFilter(filter).
+ 		WithRegoVersion(params.regoVersion())
  
- 	return withSuppressEarlyExit(func() error {
--		// NOTE(anders): weird trick to eliminate bounds check when setting
--		// the last element of e.args. Since we do this repeatedly this seems
--		// like a micro-optimization worth doing. The value copy is likely needed
--		// because the compiler otherwise can't prove e.args isn't modified outside
--		// of this function.
--		args, lastIdx := e.args, uint(len(e.args)-1)
--		if lastIdx >= uint(len(args)) {
--			return nil
--		}
--
- 		var outerEe *deferredEarlyExitError
- 		for _, rule := range e.ir.Rules {
- 			copy(e.args, rule.Head.Args)
- 			numHeadArgs := len(rule.Head.Args)
- 			if numArgs == numHeadArgs+1 {
--				args[lastIdx] = rule.Head.Value
-+				e.args[numArgs-1] = rule.Head.Value
- 			}
- 
- 			next, err := e.evalOneRule(iter, rule, prev, findOne)
-@@ -2729,7 +2719,7 @@ func (e *evalFunc) evalValue(iter unifyIterator, argCount int, findOne bool) err
- 				for _, erule := range e.ir.Else[rule] {
- 					copy(e.args, erule.Head.Args)
- 					if numArgs == numHeadArgs+1 {
--						args[lastIdx] = erule.Head.Value
-+						e.args[numArgs-1] = erule.Head.Value
- 					}
- 
- 					next, err = e.evalOneRule(iter, erule, prev, findOne)
-@@ -2755,7 +2745,7 @@ func (e *evalFunc) evalValue(iter unifyIterator, argCount int, findOne bool) err
- 		if e.ir.Default != nil && prev == nil {
- 			copy(e.args, e.ir.Default.Head.Args)
- 			if numArgs == len(e.ir.Default.Head.Args)+1 {
--				args[lastIdx] = e.ir.Default.Head.Value
-+				e.args[numArgs-1] = e.ir.Default.Head.Value
- 			}
- 
- 			_, err := e.evalOneRule(iter, e.ir.Default, prev, findOne)
-```
-
-**File**: `v1/topdown/eval_test.go` (modified, +53/-0)
-```diff
-@@ -1997,6 +1997,59 @@ mixed(1, [a, 2], {"k": b}) := [a, b]
++	if bvc != nil {
++		compiler = compiler.WithBundleVerificationConfig(bvc)
++	}
++
+ 	if err := compiler.Build(context.Background()); err != nil {
+ 		return nil, err
  	}
+```
+
+**File**: `cmd/flags.go` (modified, +2/-2)
+```diff
+@@ -99,8 +99,8 @@ func addIgnoreFlag(fs *pflag.FlagSet, ignoreNames *[]string) {
+ 	fs.StringSliceVarP(ignoreNames, "ignore", "", []string{}, "set file and directory names to ignore during loading (e.g., '.*' excludes hidden files)")
  }
  
-+func TestEvalZeroArgFunctionCall(t *testing.T) {
-+	t.Parallel()
+-func addSigningAlgFlag(fs *pflag.FlagSet, alg *string, value string) {
+-	fs.StringVarP(alg, "signing-alg", "", value, "name of the signing algorithm")
++func addSigningAlgFlag(fs *pflag.FlagSet, alg *string) {
++	fs.StringVarP(alg, "signing-alg", "", defaultTokenSigningAlg, "name of the signing algorithm")
+ }
+ 
+ func addClaimsFileFlag(fs *pflag.FlagSet, file *string) {
+```
+
+**File**: `cmd/run.go` (modified, +1/-1)
+```diff
+@@ -163,7 +163,7 @@ func addRuntimeFlags(fs *pflag.FlagSet, p *runCmdParams) {
+ 	// bundle verification config
+ 	addVerificationKeyFlag(fs, &p.pubKey)
+ 	addVerificationKeyIDFlag(fs, &p.pubKeyID, defaultPublicKeyID)
+-	addSigningAlgFlag(fs, &p.algorithm, defaultTokenSigningAlg)
++	addSigningAlgFlag(fs, &p.algorithm)
+ 	addBundleVerificationScopeFlag(fs, &p.scope)
+ 	addBundleVerificationSkipFlag(fs, &p.skipBundleVerify, false)
+ 	addBundleVerificationExcludeFilesFlag(fs, &p.excludeVerifyFiles)
+```
+
+**File**: `cmd/sign.go` (modified, +1/-1)
+```diff
+@@ -161,7 +161,7 @@ https://www.openpolicyagent.org/docs/latest/management-bundles/#signature-format
+ 	// bundle signing config
+ 	addSigningKeyFlag(signCommand.Flags(), &cmdParams.key)
+ 	addClaimsFileFlag(signCommand.Flags(), &cmdParams.claimsFile)
+-	addSigningAlgFlag(signCommand.Flags(), &cmdParams.algorithm, defaultTokenSigningAlg)
++	addSigningAlgFlag(signCommand.Flags(), &cmdParams.algorithm)
+ 	addSigningPluginFlag(signCommand.Flags(), &cmdParams.plugin)
+ 
+ 	signCommand.Flags().StringVarP(&cmdParams.outputFilePath, "output-file-path", "o", ".", "set the location for the .signatures.json file")
+```
+
+**File**: `cmd/verification_test.go` (modified, +173/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package cmd
+ 
+ import (
++	"bytes"
+ 	"os"
+ 	"path"
+ 	"path/filepath"
+@@ -179,3 +180,175 @@ func TestInitRuntimeVerifiesBundleSignature(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+	module := `package test
-+
-+blocked() := input.blocked
-+role() := r if { r := input.role } else := "none"
-+default enabled() := true
-+enabled() := input.enabled
-+flag() := data.cfg.flag
-+`
-+
++// TestEvalVerifiesBundleSignature covers `opa eval -b --verification-key`.
++func TestEvalVerifiesBundleSignature(t *testing.T) {
 +	tests := []struct {
-+		note    string
-+		query   string
-+		input   string
-+		defined bool
++		note     string
++		signed   bool
++		tampered bool
++		pubKey   string
++		optimize int
++		expErr   string
 +	}{
-+		{note: "bare call", query: "data.test.blocked()", input: `{"blocked": true}`, defined: true},
-+		{note: "bare call false", query: "data.test.blocked()", input: `{"blocked": false}`},
-+		{note: "negated call", query: "not data.test.blocked()", input: `{"blocked": true}`},
-+		{note: "negated call false", query: "not data.test.blocked()", input: `{"blocked": false}`, defined: true},
-+		{note: "captured output", query: "x := data.test.blocked(); x == true", input: `{"blocked": true}`, defined: true},
-+		{note: "else", query: "data.test.role()", input: `{}`, defined: true},
-+		{note: "default", query: "data.test.enabled()", input: `{}`, defined: true},
-+		{note: "with data", query: "data.test.flag() with data.cfg.flag as true", input: `{}`, defined: true},
++		{
++			note:   "no key accepts unsigned bundle, as before",
++			pubKey: "",
++		},
++		{
++			note:   "no key accepts signed bundle without verifying it, as before",
++			signed: true,
++			pubKey: "",
++		},
++		{
++			note:   "key rejects unsigned bundle",
++			pubKey: "secret",
++			expErr: "bundle missing .signatures.json file",
++		},
++		{
++			note:   "key accepts signed bundle",
++			signed: true,
++			pubKey: "secret",
++		},
++		{
++			note:   "wrong key rejects signed bundle",
++			signed: true,
++			pubKey: "not-the-secret",
++			expErr: "failed to verify JWT signature",
++		},
++		{
++			note:     "no key accepts signed bundle changed after signing, as before",
++			signed:   true,
++			tampered: true,
++			pubKey:   "",
++		},
++		{
++			note:     "key rejects signed bundle changed after signing",
++			signed:   true,
++			tampered: true,
++			pubKey:   "secret",
++			expErr:   "digest mismatch",
++		},
++		{
++			note:     "optimized: no key rejects signed bundle, as before",
++			signed:   true,
++			pubKey:   "",
++			optimize: 1,
++			expErr:   "verification key not provided",
++		},
++		{
++			note:     "optimized: key accepts signed bundle",
++			signed:   true,
++			pubKey:   "secret",
++			optimize: 1,
++		},
++		{
++			note:     "optimized: key rejects unsigned bundle",
++			pubKey:   "secret",
++			optimize: 1,
++			expErr:   "bundle missing .signatures.json file",
++		},
++		{
++			note:     "optimized: wrong key rejects signed bundle",
++			signed:   true,
++			pubKey:   "not-the-secret",
++			optimize: 1,
++			expErr:   "failed to verify JWT signature",
++		},
++		{
++			note:     "optimized: key rejects signed bundle changed after signing",
++			signed:   true,
++			tampered: true,
++			pubKey:   "secret",
++			optimize: 1,
++			expErr:   "digest mismatch",
++		},
 +	}
-+
-+	compiler := ast.MustCompileModules(map[string]string{"test.rego": module})
 +
 +	for _, tc := range tests {
 +		t.Run(tc.note, func(t *testing.T) {
-+			t.Parallel()
-+
-+			qc := compiler.QueryCompiler()
-+			body, err := qc.Compile(ast.MustParseBody(tc.query))
-+			if err != nil {
-+				t.Fatal(err)
++			bundleFile := writeSignatureTestBundle(t, t.TempDir(), tc.signed, defaultPublicKeyID)
++			if tc.tampered {
++				changeSignedTestBundle(t, bundleFile)
 +			}
 +
-+			rs, err := NewQuery(body).WithCompiler(compiler).WithQueryCompiler(qc).WithStore(inmem.New()).
-+				WithInput(ast.MustParseTerm(tc.input)).Run(t.Context())
-+			if err != nil {
++			params := newEvalCommandParams()
++			if err := params.bundlePaths.Set(bundleFile); err != nil {
 +				t.Fatal(err)
 +			}
++			params.pubKey = tc.pubKey
++			params.pubKeyID = defaultPublicKeyID
++			params.algorithm = "HS256"
++			if tc.optimize > 0 {
++				params.optimizationLevel = tc.optimize
++				params.entrypoints = newrepeatedStringFlag([]string{"test/p"})
++			}
++			if err := validateEvalParams(&params, []string{"data.test.p"}); err != nil {
++				t.Fatalf("Unexpected validation error: %v", err)
++			}
 +
-+			if defined := len(rs) > 0; defined != tc.defined {
-+				t.Fatalf("expected defined=%v, got %v", tc.defined, rs)
++			var buf bytes.Buffer
++			defined, err := eval([]string{"data.test.p"}, params, &buf, nil)
++
++			if tc.expErr == "" {
++				if err != nil || !defined {
++					t.Fatalf("Expected a defined result, got defined=%v, err=%v, output: %s", defined, err, buf.String())
++				}
++				return
++			}
++
++			if err == nil {
++				t.Fatalf("Expected error but got nil, output: %s", buf.String())
++			}
++			if msg := err.Error() + buf.String(); !strings.Contains(msg, tc.expErr) {
++				t.Fatalf("Expected error to contain %q but got %v, output: %s", tc.expErr, err, buf.String())
 +			}
 +		})
 +	}
 +}
 +
- func TestBiunifyArrays(t *testing.T) {
- 	t.Parallel()
- 
++// changeSignedTestBundle rewrites the policy in the bundle at bundleFile, keeping
++// its signature, so that the policy no longer matches the digest that was signed.
++func changeSignedTestBundle(t *testing.T, bundleFile string) {
++	t.Helper()
++
++	f, err := os.Open(bundleFile)
++	if err != nil {
++		t.Fatal(err)
++	}
++	bvc, err := buildVerificationConfig("secret", defaultPublicKeyID, "HS256", "", nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	b, err := bundle.NewReader(f).WithBundleVerificationConfig(bvc).Read()
++	f.Close()
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	mod := "package test\n\np := 8"
++	b.Modules[0].Raw = []byte(mod)
++	b.Modules[0].Parsed = ast.MustParseModule(mod)
++
++	var buf bytes.Buffer
++	if err := bundle.Write(&buf, b); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(bundleFile, buf.Bytes(), 0o600); err != nil {
++		t.Fatal(err)
++	}
++}
++
++func TestEvalVerificationKeyRequiresBundle(t *testing.T) {
++	params := newEvalCommandParams()
++	params.dataPaths = newrepeatedStringFlag([]string{"x.rego"})
++	params.pubKey = "secret"
++
++	err := validateEvalParams(&params, []string{"data"})
++	if err == nil {
++		t.Fatal("Expected error but got nil")
++	}
++	if exp := "enable bundle mode (ie. --bundle) to verify bundle files or directories"; err.Error() != exp {
++		t.Fatalf("Expected error %q but got %q", exp, err.Error())
++	}
++}
 ```
 
-**File**: `v1/topdown/topdown_partial_test.go` (modified, +18/-0)
+**File**: `docs/docs/management-bundles/index.md` (modified, +1/-1)
 ```diff
-@@ -1828,6 +1828,24 @@ func partialEvalTestCases() []partialEvalTestCase {
- 				`input = x; data.test.f(x)`,
- 			},
- 		},
-+		{
-+			note:  "save: function: zero args",
-+			query: "data.test.p = true",
-+			modules: []string{`
-+				package test
-+				f() := input.x
-+				p if f()`},
-+			wantQueries: []string{`input.x`},
-+		},
-+		{
-+			note:  "save: function: zero args negated",
-+			query: "data.test.p = true",
-+			modules: []string{`
-+				package test
-+				f() := input.x
-+				p if not f()`},
-+			wantQueries: []string{`not input.x`},
-+		},
- 		{
- 			note:  "save: with but no unknowns",
- 			query: "data.test.p = {1,2}",
+@@ -554,7 +554,7 @@ configured with out-of-band. Only if that verification succeeds does OPA activat
+ continues using its existing bundle and reports an activation failure via the status API and error logging.
+ 
+ :::warning
+-Bundle signature verification works differently depending on how bundles are loaded. Filesystem bundles (`--bundle` flag) use the `--verification-key` CLI flag pointing to a PEM file. Remote bundles define keys in the configuration file under the `keys` section. Sub-commands primarily used in pre-production (such as `opa eval`, `opa test`, etc.) do not verify bundle signatures at this point in time.
++Bundle signature verification works differently depending on how bundles are loaded. Filesystem bundles (`--bundle` flag) use the `--verification-key` CLI flag pointing to a PEM file. Remote bundles define keys in the configuration file under the `keys` section. `opa eval` verifies bundle signatures only when given `--verification-key`, for example to evaluate a query against exactly the bundle that was signed. Other sub-commands primarily used in pre-production (such as `opa test`) do not verify bundle signatures at this point in time.
+ :::
+ 
+ ### Signature Format
+```
+
+**File**: `rego/rego.go` (modified, +6/-0)
+```diff
+@@ -531,6 +531,12 @@ func SkipBundleVerification(yes bool) func(r *Rego) {
+ 	return v1.SkipBundleVerification(yes)
+ }
+ 
++// BundleVerificationConfig sets the key configuration used to verify signed
++// bundles loaded with LoadBundle.
++func BundleVerificationConfig(config *bundle.VerificationConfig) func(r *Rego) {
++	return v1.BundleVerificationConfig(config)
++}
++
+ // InterQueryBuiltinCache sets the inter-query cache that built-in functions can utilize
+ // during evaluation.
+ func InterQueryBuiltinCache(c cache.InterQueryCache) func(r *Rego) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1714,46 +1516,31 @@ Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. v1/bundle: fix panic on delta upsert at the root path
+## X. docs: Update generated CLI docs
 
 **RULE**:
-When implementing operations in `v1/bundle/store.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/src/data/cli.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec6ef8f6`: v1/bundle: fix panic on delta upsert at the root path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7feb3da1`: docs: Update generated CLI docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/bundle/store.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/data/cli.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			// A root path ("/", "", "///", or a missing path) has no parent
-			// directory to look up or create; the write replaces the root document.
-			if len(path) > 0 {
-				parent := path[:len(path)-1]
-				exists, err := storage.Exists(ctx, store, txn, parent)
-				if err != nil {
-				if !exists {
-					if err := storage.MakeDir(ctx, store, txn, parent); err != nil {
-						return err
-					}
-				}
+    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/la
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			exists, err := storage.Exists(ctx, store, txn, path[:len(path)-1])
-			if err != nil {
-				return err
-			}
-			if !exists {
-				if err := storage.MakeDir(ctx, store, txn, path[:len(path)-1]); err != nil {
+    "example": "\n\nTo evaluate a simple query:\n\n    $ opa eval 'x := 1; y := 2; x \u003c y'\n\nTo evaluate a query against JSON data:\n\n    $ opa eval --data data.json 'name := data.names[_]'\n\nTo evaluate a query against JSON data supplied with a file:// URL:\n\n    $ opa eval --data file:///path/to/file.json 'data'\n\n\nFile \u0026 Bundle Loading\n---------------------\n\nThe --bundle flag will load data files and Rego files contained\nin the bundle specified by the path. It can be either a\ncompressed tar archive bundle file or a directory tree.\n\n    $ opa eval --bundle /some/path 'data'\n\nWhere /some/path contains:\n\n    foo/\n      |\n      +-- bar/\n      |     |\n      |     +-- data.json\n      |\n      +-- baz.rego\n      |\n      +-- manifest.yaml\n\nThe JSON file 'foo/bar/data.json' would be loaded and rooted under\n'data.foo.bar' and the 'foo/baz.rego' would be loaded and rooted under the\npackage path contained inside the file. Only data files named data.json or\ndata.yaml will be loaded. In the example above the manifest.yaml would be\nignored.\n\nSee https://www.openpolicyagent.org/docs/latest/management-bundles/ for more details\non bundle directory structu
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec6ef8f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7feb3da1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

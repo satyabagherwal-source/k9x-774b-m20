@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261221-5XIW",
-    "timestamp": "2026-12-21T12:02:04.664Z",
-    "repository": "aio-libs/aiohttp",
-    "learningId": "learn-github-aio-libs-aiohttp",
-    "contentHash": "762642437162809a27d1cea43597d19106197bc652d9e635fd2de1012ba2ca15",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-51KX",
-    "timestamp": "2026-12-21T12:29:22.881Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-759G",
-    "timestamp": "2026-12-21T12:31:00.964Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-8J4X",
-    "timestamp": "2026-12-21T13:00:05.217Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261221-8KPC",
-    "timestamp": "2026-12-21T13:00:07.248Z",
-    "repository": "RDFLib/rdflib",
-    "learningId": "learn-github-rdflib-rdflib",
-    "contentHash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261221-8NCD",
     "timestamp": "2026-12-21T13:00:10.669Z",
     "repository": "TableProApp/TablePro",
@@ -7492,6 +7417,81 @@
     "contentHash": "5d81fe1a6105568156148ab4fe04e940639d692e1d86e391a474184b37ca51c5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-DVY3",
+    "timestamp": "2026-12-23T11:15:37.083Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-DZYC",
+    "timestamp": "2026-12-23T11:15:42.276Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-E4BE",
+    "timestamp": "2026-12-23T11:15:47.930Z",
+    "repository": "topoteretes/cognee",
+    "learningId": "learn-github-topoteretes-cognee",
+    "contentHash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-E5WW",
+    "timestamp": "2026-12-23T11:15:50.000Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261223-K7WF",
+    "timestamp": "2026-12-23T11:20:32.511Z",
+    "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+    "contentHash": "fc7e8b908333a2f1ec147591884d13bbc0e102b327adf6a22954f39bd5a55a43",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

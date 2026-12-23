@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-23T10:57:10.544Z",
+  "updated_at": "2026-12-23T11:20:39.535Z",
   "stats": {
-    "total_discovered": 21988,
-    "approved_pending_harvest": 20912,
+    "total_discovered": 21992,
+    "approved_pending_harvest": 20914,
     "harvested_count": 0,
-    "rejected_count": 1076,
+    "rejected_count": 1078,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20862,
+      "COMMUNITY_AND_EXPERT": 20866,
       "OFFICIAL_DOCUMENTATION": 669,
       "STANDARDS_AND_SPECIFICATIONS": 255,
       "ENGINEERING_BLOGS": 12,
@@ -476236,6 +476236,80 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
         "fileName": "storybookjs-storybook-learnings.md"
+      }
+    },
+    "SRC-B1D29138EE64": {
+      "id": "SRC-B1D29138EE64",
+      "url": "https://www.openpolicyagent.org/docs/latest/management-bundles",
+      "title": "https://www.openpolicyagent.org/docs/latest/management-bundles",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T11:20:38.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-8EBA201A7DF8": {
+      "id": "SRC-8EBA201A7DF8",
+      "url": "http://json-schema.org/draft-04/schema",
+      "title": "http://json-schema.org/draft-04/schema",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T11:20:39.062Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-C9CCE35FC3D0": {
+      "id": "SRC-C9CCE35FC3D0",
+      "url": "http://json-schema.org/draft-06/schema,/nand",
+      "title": "http://json-schema.org/draft-06/schema,/nand",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-23T11:20:39.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-745D33FCE8CB": {
+      "id": "SRC-745D33FCE8CB",
+      "url": "https://www.openpolicyagent.org/docs/la",
+      "title": "https://www.openpolicyagent.org/docs/la",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-23T11:20:39.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
+        "fileName": "open-policy-agent-opa-learnings.md"
       }
     }
   }

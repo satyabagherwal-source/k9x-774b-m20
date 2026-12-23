@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T10:57:12.408Z",
+  "last_updated": "2026-12-23T11:20:40.649Z",
   "total_verified_learnings": 9392,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 40061,
+  "total_items": 40071,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "b5036bdf",
-      "content_hash": "0e2ce25923cbb101f4698c7192beac62f2d5ad813a9dfe258f4c41c6ed17928d",
+      "source_version": "ca35e580",
+      "content_hash": "3b68680a1c6dfb790793e615e8314a33652b32a68c864c23e6576d59c9cdc672",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:16:02.841Z"
+      "persisted_at": "2026-12-23T11:15:49.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -215296,8 +215296,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "ab50890b",
-      "content_hash": "c3876aa1021fafd4d2b1be68f877f6a0931e2fc06da304788bebd3ded50040df",
+      "source_version": "7feb3da1",
+      "content_hash": "3ecd83cea20d8e53a4622be9d92633aabd5f7d4807e6f0c504e64b0efaf7ed87",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -215415,6 +215415,11 @@
           "number": 15395,
           "title": "v1/bundle: fix panic on delta upsert at the root path",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15605,
+          "title": "Update generated CLI docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215422,7 +215427,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T04:59:43.982Z",
+      "verified_at": "2026-12-23T11:15:41.867Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215464,10 +215469,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "ab50890b",
-      "content_hash": "345a4dbff86fbc9f171363e6d90e77c56d1faf02cafa1d701c2e0b6032e89a91",
+      "source_version": "7feb3da1",
+      "content_hash": "11f43851a4910c90a6a3962354fc4ca0752159bd297193ee595aed95b93d122c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:59:45.087Z"
+      "persisted_at": "2026-12-23T11:15:43.006Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -215476,10 +215481,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "ab50890b",
-      "content_hash": "c3b5bb8d8e26ef845532d07ca22ab2a9db84a4e4aebd1507fab973de06ef1f69",
+      "source_version": "7feb3da1",
+      "content_hash": "91a6dd63135c990fef90cd509b8408c7af99447eb8a67059353d737982051e9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:59:45.442Z"
+      "persisted_at": "2026-12-23T11:15:43.325Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -216265,9 +216270,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "d69f5dc29e57c1abeeb1c9cfe1db6f860b511d9f06d0df120fa401f5c4303f9f",
+      "content_hash": "c5a9ffca62c2c01594829b1be37c54c3c73e2e0e54dccaf368379bda60835e31",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T04:59:52.621Z"
+      "persisted_at": "2026-12-23T11:20:40.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -216277,9 +216282,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "6507e57489ba760aad2c4e6c97acc6804f0981decfd40cb09cc2c5fa300d36c1",
+      "content_hash": "dc7f4b369f11864a0265ca638f0d454a4c254360362eb040fc221c35105b4bdd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-22T04:59:52.894Z"
+      "persisted_at": "2026-12-23T11:20:40.649Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -238966,8 +238971,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "5d7651de",
-      "content_hash": "09826eb6d5daa7a5031fe85e9c3509634ad4ad26756bf9b6112808abeebedd09",
+      "source_version": "23c13840",
+      "content_hash": "3ebb867b3c3de7f632f75bc576b102441f63cc7afb61c9cba45e28d0da64282b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239820,6 +239825,11 @@
           "number": 15579,
           "title": "Update ARC guidance and add design proposal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15607,
+          "title": "Correct who receives the genesis datasets in the ARC README",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239827,7 +239837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T06:04:22.236Z",
+      "verified_at": "2026-12-23T11:15:49.638Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239881,10 +239891,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5d7651de",
-      "content_hash": "e36cd345c3ba674bb467d958815a0c7f2d0b0887804ce5660df3664dd2ac3795",
+      "source_version": "23c13840",
+      "content_hash": "0e717c6b279c7bb3f0c03d48dd62689b0fff8543506a94b771cc30481eec90ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-23T06:04:24.543Z"
+      "persisted_at": "2026-12-23T11:15:51.304Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -242100,10 +242110,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5d7651de",
-      "content_hash": "3c5c8844ac9b3f42057bf2ed4b6075d8e8bbbf7d06a77a88b6f6c8dc91402dc3",
+      "source_version": "23c13840",
+      "content_hash": "0ab7e5469e64abaa625577e4e1c68264e13619654cebc3ab4234328cc42e8e63",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:04:23.705Z"
+      "persisted_at": "2026-12-23T11:15:50.702Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -263608,8 +263618,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "cb7fb5c2",
-      "content_hash": "38f37744bbc016165a987847146124fdc52875e7b55dd5e9dc4d21a78100d042",
+      "source_version": "48bb0953",
+      "content_hash": "9699c5691f0ba61eb187876fd74ea929689c59478be852bf0ec6997af5b1d681",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -263772,6 +263782,11 @@
           "number": 15308,
           "title": "Accept macOS peer-close errors in the fsmonitor timeout test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15604,
+          "title": "keep linked checkouts usable when organizing repositories",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263779,7 +263794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T17:47:50.257Z",
+      "verified_at": "2026-12-23T11:15:36.713Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263821,10 +263836,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "3a268c29",
-      "content_hash": "95125817677670eddcca414b03a0ce9a4a51449e8edfe3ea9255ff018537b7d5",
+      "source_version": "48bb0953",
+      "content_hash": "307a7ff60d2cc955da811bd0fa79307a6d75e947776eff7121e49c5c70acccdc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T00:41:06.656Z"
+      "persisted_at": "2026-12-23T11:15:37.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -263833,10 +263848,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "cb7fb5c2",
-      "content_hash": "856312f87a4edf81cb6a7573bcaed7a2ec6ced7f41cf2c3aecfbd2b106445607",
+      "source_version": "48bb0953",
+      "content_hash": "61921919ee9ba737ceb8ffd17402105dfe7dd6c246c2808b8fa8677929efff30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:47:52.235Z"
+      "persisted_at": "2026-12-23T11:15:38.183Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -264018,9 +264033,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "c49bc464d142db470bf7dc9c8d8629224f4a6af2aac21db8cfaf36a6912860c7",
+      "content_hash": "ac9ef638a50ad73256288724ba57bd73ff5930a0016595f50ab303ac29b3c24b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T00:41:23.975Z"
+      "persisted_at": "2026-12-23T11:20:36.805Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -264030,9 +264045,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d5a4d713e8535bbc01401613a014a081b14504fb429c0c6e2c2c3471a9a47d8",
+      "content_hash": "18e5add4ce64e38d808813899366f66aed52df9cd24ec7d9c96d22c752e4c229",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T17:48:11.081Z"
+      "persisted_at": "2026-12-23T11:20:37.141Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -278798,8 +278813,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "b5036bdf",
-      "content_hash": "fecbbfdf04d422ea585df5e6d8ff5255d613d748a32dbc55738288aa28a95419",
+      "source_version": "ca35e580",
+      "content_hash": "ba33eb1f5fda82f5977140e69921b6a6810ab150628405d92f611df74a456b59",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -278872,6 +278887,11 @@
           "number": 14982,
           "title": "Strengthen docstrings in cognee/modules/observability/trace_context.py (RE",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15606,
+          "title": "emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278879,7 +278899,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:16:01.033Z",
+      "verified_at": "2026-12-23T11:15:47.558Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297120,7 +297140,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
+      "content_hash": "fc7e8b908333a2f1ec147591884d13bbc0e102b327adf6a22954f39bd5a55a43",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "promoted_rules": [],
@@ -297129,7 +297149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:43:27.668Z",
+      "verified_at": "2026-12-23T11:20:32.125Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297146,9 +297166,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "2f403dd9eb220571190871426dba6e62a5ac2216bf1b074a9733fce65eaf9a41",
+      "content_hash": "4ce2dd6257549a6df261a8991bda372c67818b895f44a80fae7b0aae208c341d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T11:43:28.383Z"
+      "persisted_at": "2026-12-23T11:20:32.891Z"
     },
     "learn-huggingface-internlm-sage-s2-1-flash": {
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
@@ -297328,9 +297348,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
       "source_version": "HEAD",
-      "content_hash": "67a65fd434f3fbdf850111abd6ad976e9e1fa20b59604b8b32e3e71e35da340c",
+      "content_hash": "bc8fe4eee04878b6a91cfbfb2f410a444a2f39be7ff9512b2bf2ba8b6723f099",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T11:43:51.876Z"
+      "persisted_at": "2026-12-23T11:20:37.882Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar",
@@ -321492,10 +321512,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "b5036bdf",
-      "content_hash": "f66337e2b3c5cae640ad02d87ab5dcb5e928ef8348ffeb9052ae891ad871712c",
+      "source_version": "ca35e580",
+      "content_hash": "388243cc3a7191bb31ffe6a6d11ad9154e2ad84a78569289e475ffa78bd6cc9f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T12:16:02.362Z"
+      "persisted_at": "2026-12-23T11:15:48.676Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -374201,10 +374221,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5d7651de",
-      "content_hash": "5181519f30736cecaff426e95b7cd6119f9a38c19aff3d8bb0d0435cf48421ac",
+      "source_version": "23c13840",
+      "content_hash": "bcbd1c9d199c79d97126605eadc0ceb0e9db394cbe102e068e2d1d470b2ea9ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-23T06:04:24.191Z"
+      "persisted_at": "2026-12-23T11:15:51.047Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -563466,6 +563486,134 @@
       "content_hash": "b2fd6d1a16f6b38aa46bb18a632135323b8e32fb1d132094c33ce190dae09339",
       "domain_letter": "K",
       "persisted_at": "2026-12-23T10:57:07.828Z"
+    },
+    "rule-15604": {
+      "learning_id": "rule-15604",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15604,
+      "title": "keep linked checkouts usable when organizing repositories",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "48bb0953",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T11:15:36.713Z"
+    },
+    "candidate_directive-keep-linked-checkouts-usable-when-organizing-repositories": {
+      "item_id": "candidate_directive-keep-linked-checkouts-usable-when-organizing-repositories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DW8L-keep-linked-checkouts-usable-when-organizing-repositories.md",
+      "title": "keep linked checkouts usable when organizing repositories",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "48bb0953",
+      "content_hash": "320f98f586151931aff63bc045f14fa49e4415244d3f929a37161158d372093c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T11:15:37.462Z"
+    },
+    "rule-15605": {
+      "learning_id": "rule-15605",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15605,
+      "title": "Update generated CLI docs",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "7feb3da1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T11:15:41.867Z"
+    },
+    "candidate_directive-update-generated-cli-docs": {
+      "item_id": "candidate_directive-update-generated-cli-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E093-update-generated-cli-docs.md",
+      "title": "Update generated CLI docs",
+      "repository": "open-policy-agent/opa",
+      "source_version": "7feb3da1",
+      "content_hash": "b2c08d738ee92f7243f891458111342eda6abfca216de6d47b419accd8b9a85c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T11:15:42.664Z"
+    },
+    "rule-15606": {
+      "learning_id": "rule-15606",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15606,
+      "title": "emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "ca35e580",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T11:15:47.558Z"
+    },
+    "candidate_directive-emit-paragraph_end-on-blank-line-boundaries-in-chunk_by_word-cog-768": {
+      "item_id": "candidate_directive-emit-paragraph_end-on-blank-line-boundaries-in-chunk_by_word-cog-768",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E4M7-emit-paragraph_end-on-blank-line-boundaries-in-chunk_by_word-cog-768.md",
+      "title": "emit paragraph_end on blank-line boundaries in chunk_by_word (COG-768",
+      "repository": "topoteretes/cognee",
+      "source_version": "ca35e580",
+      "content_hash": "7810ce511692e36098f32720b827bb6a1ae407f9d0b3a868d842f074b20710d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T11:15:48.320Z"
+    },
+    "rule-15607": {
+      "learning_id": "rule-15607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15607,
+      "title": "Correct who receives the genesis datasets in the ARC README",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "23c13840",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-23T11:15:49.638Z"
+    },
+    "candidate_directive-correct-who-receives-the-genesis-datasets-in-the-arc-readme": {
+      "item_id": "candidate_directive-correct-who-receives-the-genesis-datasets-in-the-arc-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E679-correct-who-receives-the-genesis-datasets-in-the-arc-readme.md",
+      "title": "Correct who receives the genesis datasets in the ARC README",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "23c13840",
+      "content_hash": "6c63a1fa5eb8864b76920f79cab5263a29b134c53a46747435d8bf7f18a4117a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-23T11:15:50.374Z"
+    },
+    "candidate_directive-gitoxide-core-keep-linked-checkouts-usable-when-organizing-repositories": {
+      "item_id": "candidate_directive-gitoxide-core-keep-linked-checkouts-usable-when-organizing-repositories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAY0-gitoxide-core-keep-linked-checkouts-usable-when-organizing-repositories.md",
+      "title": "gitoxide-core): keep linked checkouts usable when organizing repositories",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "331541622f4fee54739ee403429c6a9986b40d9c777a3349aa9ddae5c19d7439",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-23T11:20:36.457Z"
+    },
+    "candidate_directive-docs-update-generated-cli-docs": {
+      "item_id": "candidate_directive-docs-update-generated-cli-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDOF-docs-update-generated-cli-docs.md",
+      "title": "docs: Update generated CLI docs",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b9d106d98c443dacdb87ea98d27b1d37ccdf118d7b989ba80c14f7e3856713ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-23T11:20:39.999Z"
     }
   },
   "ai-builder-brain": {
